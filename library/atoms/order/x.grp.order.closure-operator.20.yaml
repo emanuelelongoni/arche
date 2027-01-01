@@ -17,3 +17,10 @@ task:
 references:
 - grp.order.convex-sets
 - grp.order.generated-from-below
+requires:
+- atom: grp.order.convex-sets
+  capability: read
+  reason: The question takes the segment rule from that entry, so the meaning of the segment between two points and of $\operatorname{conv}(A)$ is needed.
+- atom: grp.order.generated-from-below
+  capability: read
+  reason: The stages $A_0=A$, $A_1$ and $A_2$ are the stages of generation from below described there.

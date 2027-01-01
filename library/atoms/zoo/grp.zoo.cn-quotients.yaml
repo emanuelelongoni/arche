@@ -12,6 +12,22 @@ source:
   first: 180
   last: 182
 references: []
+requires:
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: read
+  reason: The quotients are taken by the subgroups $H_d$ of $\mathbb{Z}/n$, one for each divisor $d$ of $n$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first claim is that every subgroup of $\mathbb{Z}/n$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem identifies the quotient group $(\mathbb{Z}/n)/H_d$, whose elements are cosets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that each such quotient, and every quotient of $\mathbb{Z}$, is cyclic.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The quotient $(\mathbb{Z}/n)/H_d$ is claimed to be isomorphic to $\mathbb{Z}/(n/d)$.
 relations:
 - relation: uses
   target: grp.homs.first-isomorphism

@@ -21,3 +21,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element $a$ is given to have order $m$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Step (1) uses that $a^0,a^1,\dots,a^{m-1}$ are distinct and are all the elements of $\langle a\rangle$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The rule $\varphi(a^i)=b^i$ uses integer powers of $b$.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Step (3) uses $a^i a^j=a^{i+j}=(a^m)^q a^r=a^r$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The task is to see that the rule $\varphi$ is a homomorphism and to supply the missing product-preservation step.

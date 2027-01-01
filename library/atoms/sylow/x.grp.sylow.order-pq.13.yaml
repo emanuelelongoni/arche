@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Both parts ask for the least $n$ such that $S_n$ contains a specified subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) uses the cyclic group $C_{pq}$ and asks when $S_n$ contains a copy of it.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether a subgroup is isomorphic to $C_{pq}$ or to the non-abelian group of order $pq$.
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: The definite phrase the non-abelian group of order $pq$ uses the classification under the assumption $p \mid q-1$.

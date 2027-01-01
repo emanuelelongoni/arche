@@ -17,3 +17,16 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbits-on-pairs
 - x.grp.actions.orbit-counting.12
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The assertions that $S_n$ is transitive on points and on ordered pairs of distinct points are stated in this sense before the averages are taken.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It converts transitivity on points and on ordered pairs into the averages $\frac{1}{n!} \sum_{g \in S_n} f(g) = 1$ and $\frac{1}{n!} \sum_{g \in S_n} f(g)^2 = 2$.
+- atom: grp.actions.orbits-on-pairs
+  capability: apply
+  reason: Parts 1 and 3 give the partition of ordered pairs into $2$ orbits and turn that count into the average of $f(g)^2$.
+- atom: prob.finite.space
+  capability: read
+  reason: The two averages are read as $E(X)$ and $E(X^2)$ of the number $X$ of fixed points, and the variance is $E(X^2)-E(X)^2$.

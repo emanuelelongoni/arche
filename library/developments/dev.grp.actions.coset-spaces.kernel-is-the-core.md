@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows how a group moves the cosets of a subgroup: which elements move no coset, why they form the
   largest normal subgroup inside the given one, and what this says at the two ends, where the subgroup is normal and
   where it is trivial (Cayley's theorem).
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.transitive-is-coset-action, capability: apply}
@@ -96,6 +98,8 @@ The core has two descriptions, and they work from two sides. Each conjugate that
 
 ::drills inside
 
+::live grp-actions/own-cosets show=forgets
+
 Let us go back to the splittings, and find the four elements from one splitting only.
 
 :::atom grp.actions.eg-s4-on-cosets-of-d4 | Four elements out of eight
@@ -147,6 +151,8 @@ So the group axioms, which mention no set that is moved, describe nothing but gr
 
 We have two proofs. In one, the theorem is the end $H = \lbrace e \rbrace$ of a statement about all subgroups. In the other, one looks at where $e$ goes. They rest on the same fact: only $e$ leaves the point $e$ in its place. The second proof uses it directly, without cosets and the core, and so it is shorter. The first also covers the cosets of larger subgroups.
 
+::proofs two-proofs
+
 ::drills cayley
 
 ## What is left
@@ -167,6 +173,8 @@ For the splittings, $S_4/V$ has $24/4 = 6$ elements and acts faithfully on three
   The $24$ elements of $S_4$ in the six cosets of $V$. Below, the six permutations of the splittings. The elements of one coset all act as the same permutation.
 
 ::drills seen
+
+::live grp-actions/own-cosets show=seen
 
 Cayley's theorem uses as many points as the group has elements. Often one can do with fewer. Let us keep the single orbit, and ask which numbers of points are possible.
 

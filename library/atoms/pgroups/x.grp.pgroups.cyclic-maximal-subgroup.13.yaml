@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow $2$-subgroup is the maximal $2$-subgroup whose isomorphism type the question asks for.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It gives the group $GL_2(\mathbb{F}_3)$ in which the first Sylow subgroup is to be found.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It gives the subgroup $SL_2(\mathbb{F}_3)$ in which the second Sylow subgroup is to be found.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It supplies the field $\mathbb{F}_3$ with three elements over which the matrices are taken.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The words "up to isomorphism" ask for the isomorphism class of each Sylow subgroup.

@@ -25,11 +25,46 @@ references:
 - grp.linear.false-heisenberg-over-f2-is-q8
 - grp.linear.heisenberg-group
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The groups $B_n(F)$, $T_n(F)$ and $U_n(F)$ used in the proof are defined there.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It supplies the fact that non-zero scalar matrices commute with every invertible matrix, so the scalar matrices in $B_n(F)$ are central.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof tests that an element commutes with all of $B_n(F)$, which is membership in the centre.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The matrices $E_{ij}(1)$ and $E_{13}(1)$ appearing in the proof are elementary transvections.
+- atom: grp.linear.centraliser-of-elementary-matrices.proof-compare-entries
+  capability: reconstruct
+  reason: For a matrix commuting with $E_{ij}(1)$ the comparison of the $(i,j)$ entries of $ze_{ij}$ and $e_{ij}z$ gives $z_{ii}=z_{jj}$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It is used in part (b) to conclude that the group $B_2(\mathbb{F}_2)$ of order $2$ is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Together with the previous fact this shows that $B_2(\mathbb{F}_2)$ is abelian.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The product formula $(a,b,c)(a',b',c') = (a + a',\ b + b',\ c + c' + ab')$ is read off by matrix multiplication.
+- atom: fld.power.one-field
+  capability: read
+  reason: The description of $\mathbb{F}_2$ as having only $0$ and $1$, and its arithmetic, uses the field of two elements.
 annotations:
   technique_note:
-  - None from the registry. Both centres are computed entry by entry, using elements of the group that
-    are easy to multiply by.
+  - None from the registry. Both centres are computed entry by entry, using elements of the group that are easy
+    to multiply by.
   related_uses:
   - The centre of $U_n(F)$ is the set of matrices $I + a\, e_{1n}$, as part of [[grp.linear.unitriangular-group]];
-    for $n = 3$ this is the centre of the Heisenberg group [[grp.linear.heisenberg-group]]. Which group
-    of order $8$ the group $B_3(\mathbb{F}_2)$ is, is settled in [[grp.linear.false-heisenberg-over-f2-is-q8]].
+    for $n = 3$ this is the centre of the Heisenberg group [[grp.linear.heisenberg-group]]. Which group of order
+    $8$ the group $B_3(\mathbb{F}_2)$ is, is settled in [[grp.linear.false-heisenberg-over-f2-is-q8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol10
+  scope: For n >= 2 and a field with at least three elements the centre of B_n(F) is the scalars; over ZMod 2 the
+    group B_2 is {I, E_12(1)} and equals its centre, the centre of B_3 is {I, E_13(1)}, diagonal entries of B_n
+    are 1 and invertible diagonal matrices are trivial. The multiplication rule for 3 by 3 unitriangular matrices
+    is not stated as a claim.

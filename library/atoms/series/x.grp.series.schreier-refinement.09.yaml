@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The question concerns the subnormal series $G = H_0 \ge ... \ge H_m = 1$ and whether the inserted chain is a subnormal refinement.
+- atom: grp.series.refinement
+  capability: read
+  reason: The claim to be checked is that inserting the intersections gives a refinement of the first series, so the definition of refinement is needed to judge it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps (2) and (6) assert normality, and checking them requires the condition on conjugates that defines a normal subgroup.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: Step (1) uses that each intersection $H_i \cap K_j$ is a subgroup of $H_i$.

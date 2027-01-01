@@ -3,7 +3,7 @@ kind: proof
 cluster: comb-counting
 status: draft
 title: Where does the last element go?
-gist: Remove the last element from its cycle, and a smaller permutation of the same kind remains.
+gist: Remove the last element from its cycle, or the whole cycle if it has only two elements, and a smaller permutation of the same kind remains.
 body: |-
   *The idea*
 
@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The proof counts permutations of $\{1,\ldots,n\}$ without fixed points and constructs $\sigma'$ as a permutation of $\{1,\ldots,n-1\}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof uses fixed points; it removes $n$ from its cycle when $\sigma(i)\ne n$, whereas when $\sigma(i)=n$ it forgets the $2$-cycle.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The $n-1$ choices of $i$ and the cases $\sigma(i)=n$ and $\sigma(i)\ne n$ are combined to obtain $D_n=(n-1)(D_{n-1}+D_{n-2})$.
 proves: comb.count.derangements
 parts:
 - id: idea
@@ -39,14 +49,14 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.split-off-one-piece
-  citation: The element $n$ is taken out of its cycle in a permutation without fixed points. What remains is a permutation
+  citation: The element $n$ is taken out of its cycle in a permutation without fixed points, together with its partner if the cycle has only two elements. What remains is a permutation
     without fixed points of $n-1$ or of $n-2$ elements.
   distance: 1
   span:
   - s1
 - atom: tech.telescope
   citation: After division by $n!$ the recursion says that $\frac{D_n}{n!}-\frac{D_{n-1}}{(n-1)!}=\frac{(-1)^n}{n!}$.
-    Adding these differences leaves $\frac{D_n}{n!}$ on one side and the sum on the other.
+    Adding these differences leaves $\frac{D_n}{n!}-\frac{D_0}{0!}=\frac{D_n}{n!}-1$ on one side and the terms with $k\ge1$ on the other. The $1$ is the term with $k=0$.
   distance: 1
   span:
   - s2

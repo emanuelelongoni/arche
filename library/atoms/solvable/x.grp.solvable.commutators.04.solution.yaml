@@ -21,6 +21,16 @@ references:
 - grp.solvable.normal-subgroup-without-commutators-central
 - lesson.grp.solvable.derived-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The argument introduces $[h,k]=hkh^{-1}k^{-1}$ and studies which subgroup contains it.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $K$ and of $H$ puts $hkh^{-1}$ in $K$ and $kh^{-1}k^{-1}$ in $H$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Once $[h,k]=e$ is known, the criterion gives $hk=kh$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'

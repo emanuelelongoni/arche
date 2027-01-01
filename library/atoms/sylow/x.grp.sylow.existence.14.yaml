@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the meaning of an element of order $p$ in part (a).
+- atom: grp.actions.cauchy
+  capability: state
+  reason: Part (b) asks whether a proof of the existence of a subgroup of full prime-power order gives a proof of Cauchy's theorem, whose exact assertion must be known.
+- atom: grp.sylow.existence.proof-wielandt-subsets
+  capability: read
+  reason: This is Wielandt's proof, the first of the four that part (b) asks you to examine for a use of Cauchy's theorem.
+- atom: grp.sylow.existence.proof-class-equation-induction
+  capability: read
+  reason: This is the induction through the class equation, the second proof that part (b) asks you to examine for a use of Cauchy's theorem.
+- atom: grp.sylow.existence.proof-embed-in-gl
+  capability: read
+  reason: This is the proof that embeds $G$ in $GL_N(\mathbb{F}_p)$, the third that part (b) asks you to examine for a use of Cauchy's theorem.
+- atom: grp.sylow.existence.proof-maximal-subgroup-index
+  capability: read
+  reason: This is the proof through a maximal $p$-subgroup, the fourth that part (b) asks you to examine for a use of Cauchy's theorem.

@@ -23,10 +23,36 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.order-of-conjugate
 - grp.foundations.subgroup-tests
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: It gives $|x^{-1}|=|x|$, used in the proof that $T(G)$ contains inverses.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: Part 1 shows that the product of two finite-order elements has finite order in the abelian case.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It combines the identity, inverse and product closure to conclude that $T(G)$ is a subgroup.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It supplies $xy=yx$ in part (a) and the abelian structure of the pair group in part (b).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive group modulo $n$ in which $(0,y)$ and its order are computed.
+- atom: grp.foundations.mixed-group
+  capability: read
+  reason: It is the definition used to conclude that the pair group is mixed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It gives the meaning of the additive multiple formula $k(x,y)=(kx,ky)$ in part (b).
 annotations:
   technique_note:
-  - None from the registry. Part (a) applies the theorem on commuting products to check the subgroup test;
-    part (b) reads the orders off the definition.
+  - None from the registry. Part (a) applies the theorem on commuting products to check the subgroup test; part
+    (b) reads the orders off the definition.
   related_uses:
-  - '[[grp.abelian.torsion-subgroup]]; [[grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1]];
-    [[grp.foundations.eg-neither-torsion-nor-torsion-free]].'
+  - '[[grp.abelian.torsion-subgroup]]; [[grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1]]; [[grp.foundations.eg-neither-torsion-nor-torsion-free]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.torsionSubgroup
+  scope: The torsion elements of every abelian group form a subgroup; for every n at least 2 the torsion subgroup
+    of Z x Z/n is {0} x Z/n of size n, and the group is mixed.

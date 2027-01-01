@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: It supplies the set $G/H$ of left cosets on which the maps $\mu_a$ are to be defined.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: It explains the assertion $xH=yH\Rightarrow y^{-1}x\in H$ in step (1) and the corresponding conclusion in step (3).
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: It says what has to be checked for a rule defined by representatives to give a well-defined map on $G/H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It fixes what the conclusion $a\mapsto\mu_a$ is a homomorphism means.

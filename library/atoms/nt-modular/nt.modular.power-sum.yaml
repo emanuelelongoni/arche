@@ -15,3 +15,10 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.field-size
+  capability: apply
+  reason: The proof needs that a field of $q$ elements has prime-power size, so that adding $1$ exactly $q$ times gives $0$ in the case $k=0$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The proof uses that the nonzero elements of $F$ form a cyclic group of order $q-1$, which decides when $x^k=1$ for every nonzero $x$ and hence when $q-1$ divides $k$.

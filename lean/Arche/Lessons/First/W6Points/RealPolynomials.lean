@@ -15,7 +15,7 @@ namespace Arche.Lessons.First.W6Points.RealPolynomials
 
 open Polynomial ComplexConjugate
 
-/-- The value of a real polynomial at a complex number is a homomorphism `ℝ[X] → ℂ`. -/
+/-- For a fixed complex number `z`, taking the value `f ↦ f(z)` is a homomorphism `ℝ[X] → ℂ`. -/
 noncomputable def value (z : ℂ) : ℝ[X] →+* ℂ := eval₂RingHom Complex.ofRealHom z
 
 /-- The real polynomials that vanish at `z`. -/
@@ -98,7 +98,8 @@ theorem value_conj (z : ℂ) (f : ℝ[X]) : value (conj z) f = conj (value z f) 
     · rw [RingHom.comp_apply, value_X, value_X]
   rw [h, RingHom.comp_apply]
 
-/-- Step 2. `w` is a zero of the generator of `P z`, and the zeros of this are `z` and `z̄`. -/
+/-- Step 2. `w` is a zero of the generator of `P z`. For real `z` this has only the zero `z = z̄`, and otherwise
+the zeros are `z` and `z̄`. -/
 theorem equal_iff (z w : ℂ) : P z = P w ↔ w = z ∨ w = conj z := by
   constructor
   · intro h
@@ -168,8 +169,8 @@ theorem bot_not_maximal : ¬ (⊥ : Ideal ℝ[X]).IsMaximal := by
   have := congrArg (eval 0) hq
   simp at this
 
-/-- Step 4, first half. A maximal ideal consists of the multiples of a monic polynomial `m` of
-least degree in it, and `m` is not constant. -/
+/-- Step 4, first half. A maximal ideal consists of the multiples of a monic polynomial `m` that is not
+constant. In the proof `m` has the least degree among the elements other than `0`. -/
 theorem least (M : Ideal ℝ[X]) (hM : M.IsMaximal) :
     ∃ m : ℝ[X], m.Monic ∧ m.natDegree ≠ 0 ∧ M = Ideal.span {m} := by
   classical

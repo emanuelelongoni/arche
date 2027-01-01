@@ -37,6 +37,19 @@ references:
 - tech.fold-a-labelled-graph
 - tech.interpret-the-fixed-points
 - x.grp.free.nielsen-schreier.19
+requires:
+- atom: grp.free.folding
+  capability: apply
+  reason: Folding the wedges for $H_1$ and $H_2$ gives complete graphs with two and three vertices, so their indices are $2$ and $3$.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: 'Following walks from the base decides membership: $1,2,2,1$ closes for $bab$ in the graph of $H_1$, $1,2,3,3$ reads $bab$ without returning in the graph of $H_2$, and $1,1,2,1,1$ reads $ab^2a^{-1}$.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that $H_1$, which has index $2$, is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Because $a\in H_2$ while $bab^{-1}\notin H_2$, the subgroup $H_2$ is not normal.
 annotations:
   technique_note:
   - '[[tech.fold-a-labelled-graph]]; [[tech.interpret-the-fixed-points]] in the test for normality: a

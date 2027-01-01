@@ -27,6 +27,19 @@ references:
 - grp.products.false-pairwise-trivial-suffices
 - tech.recognise-a-product-from-inside
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: state
+  reason: Its condition requires each factor to meet the product of the earlier ones only in $e$, which identifies the missing statement.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $|XY| \cdot |X \cap Y| = |X| \cdot |Y|$ shows that $|XY|$ divides $|X| \cdot |Y|$, and hence that $|M_{k-1}|$ divides $p_1^{a_1} \cdots p_{k-1}^{a_{k-1}}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $M_{k-1} \cap P_k$ divides both $|M_{k-1}|$ and $|P_k|$, and these are coprime, so the intersection is trivial.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It states that every Sylow $p$-subgroup has order the full prime power, giving $|P_k| = p_k^{a_k}$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]] for the missing step, inside [[tech.recognise-a-product-from-inside]]

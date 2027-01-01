@@ -14,3 +14,19 @@ refutes: grp.products.false-inverting-element-gives-dihedral
 references:
 - grp.classification.dihedral-from-inverting-involution
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness is the quaternion group $Q_8$ with its elements $i$ and $j$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $i$ order $4$ and $j i j^{-1} = -i = i^{-1}$, while $j \notin \langle i \rangle$, and shows that $Q_8$ has one element of order $2$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It is the subgroup $\langle i \rangle$ used to verify that $j \notin \langle i \rangle$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $n = 4$ it counts the five elements of order $2$ in $D_4$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the counts one and five of elements of order $2$ distinguish $Q_8$ from $D_4$.

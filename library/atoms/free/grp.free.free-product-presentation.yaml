@@ -20,6 +20,25 @@ source:
   last: 175
 references:
 - grp.free.every-group-a-quotient
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem builds the presentation $P$ from the presentations $\langle X_i \mid R_i \rangle$ of the groups $G_i$.
+- atom: grp.free.free-product
+  capability: read
+  reason: The conclusion is that $(P, (j_i))$ is a free product of the family $(G_i)$.
+- atom: grp.free.free-group
+  capability: read
+  reason: Consequence (a) identifies $F(X) \ast F(Y)$ with the free group $F(X \cup Y)$.
+- atom: grp.free.rank
+  capability: read
+  reason: Consequence (a) speaks of $F_m \ast F_n \cong F_{m+n}$ and of a free group of rank $n$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: state
+  reason: Consequence (b) writes $C_m \ast C_n$ as $\langle a, b \mid a^m, b^n \rangle$, which uses the cyclic presentations of $C_m$ and $C_n$.
+- atom: grp.free.every-group-a-quotient
+  capability: apply
+  reason: Consequence (c) gets a free product for every family of groups from presentations of its members.
 relations:
 - relation: generalises
   target: grp.free.free-group

@@ -31,6 +31,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.transc.e.proof
+  capability: apply
+  reason: The polynomial $f(x)$ and the sum $F=f+f'+f''+...+f^{(8)}$ are taken from the proof that $e$ is transcendental, here specialized to $n=2$ and $p=3$.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The sum $F$ and the remark on the only derivative not divisible by $p$ use ordinary differentiation of the displayed polynomial.
 relations:
 - relation: illuminates
   target: nt.transc.e.proof

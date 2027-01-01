@@ -15,6 +15,31 @@ source:
   first: 256
   last: 264
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ acting on $X$ and its subgroup $A_4$ are the alternating groups of this definition.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part 1 says that the action of $A_5$ on $X = \lbrace 1, 2, 3, 4, 5 \rbrace$ is $2$-transitive.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Part 1 says the action is primitive, which is defined by the absence of blocks.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part 1 asserts that the kernel of the action is $\lbrace e \rbrace$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part 2 identifies the stabiliser of $5$ with $A_4$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part 4 computes the commutator $[(1\,2\,3), (1\,2\,4)] = (1\,2)(3\,4)$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: Part 4 concludes that $A_5$ is perfect.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion, part 5, is that $A_5$ is simple.
 relations:
 - relation: equivalent-to
   target: grp.permutations.a5-simple

@@ -25,8 +25,8 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- With weights that are not negative and have a finite sum, the terms of a sequence with a limit have
-an absolutely convergent weighted sum. -/
+/-- With weights that are not negative and have a finite sum, the weighted terms of a sequence with a limit
+have sizes with a finite sum. In a complete space they then have a sum themselves. -/
 theorem summable_weighted {w : ℕ → ℝ} (h0 : ∀ k, 0 ≤ w k) (h1 : Summable w) {a : ℕ → E} {l : E}
     (ha : Tendsto a atTop (𝓝 l)) : Summable fun k => ‖w k • a k‖ := by
   obtain ⟨M, hM⟩ := ha.norm.bddAbove_range

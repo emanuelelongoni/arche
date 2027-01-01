@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Step 1 and the final comparison use the derived subgroup $G'$ and locate it in the centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The letter $Z(G)$ in the claim is the centre, whose order and centrality are asserted in the argument.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The bracket $[y,x]$ in the collection formula is the commutator, and the argument uses its $p$-th power.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The conclusion that $G$ has exponent $p$ is the property that every element satisfies $x^p=e$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 3 defines $\varphi(x)=x^p$ as a homomorphism and speaks of its kernel $K$ as a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 4 works with the quotient $G/Z(G)$ and with the cosets $xZ(G)$ and $yZ(G)$ as elements of it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step 4 reasons about the order of $x$ and $y$ and the statement that their cosets have order $p$.

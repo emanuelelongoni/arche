@@ -20,3 +20,22 @@ source_proof_group:
 references:
 - grp.order.eg-conjugating-into-is-a-monoid
 - grp.order.false-conjugate-inside-is-equal
+requires:
+- atom: grp.order.conjugates-form-antichain.proof-same-size-or-same-index
+  capability: reconstruct
+  reason: It is the size proof that compares the order or index of conjugate subgroups.
+- atom: grp.order.conjugates-form-antichain.proof-iterate-until-the-identity
+  capability: reconstruct
+  reason: It is the iteration proof that uses the finite order of $g$ and closure under powers.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The comparison uses that conjugate subgroups have the same order and the same index.
+- atom: grp.cosets.index
+  capability: read
+  reason: The size proof works only when the order or the index is finite.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The iteration proof requires $g$ to have finite order.
+- atom: grp.order.eg-conjugating-into-is-a-monoid
+  capability: apply
+  reason: The comparison quotes this example to show that the set of elements conjugating into $H$ is closed under products.

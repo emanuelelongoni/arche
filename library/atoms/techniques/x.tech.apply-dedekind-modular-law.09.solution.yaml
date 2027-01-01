@@ -27,6 +27,25 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.apply-dedekind-modular-law.eg-diamond-of-intervals
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The hypothesis of a complement for $N$ gives $G=NH$ and $H\cap N=\lbrace e\rbrace$, which are used to replace $L$ and then to simplify the second isomorphism theorem.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: Since $L$ contains $N$, the intermediate-subgroup factorisation gives $L=N(H\cap L)$, which is the description of $L$ fed into the calculation.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Normality of $N$ lets us rewrite $L$ as $(H\cap L)N$, so that $N$ appears on the right in the quotient calculation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The fact that $N$ is a normal subgroup of $L$ follows from the normality of $N$ in $G$, and this is the condition needed for the quotient in the second isomorphism theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $L/N$ and the quotient appearing in the isomorphism are interpreted with the group of cosets of the normal subgroup $N$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The isomorphism $L/N\cong(H\cap L)/(H\cap L\cap N)$ is exactly the second isomorphism theorem applied to $H\cap L$ and $N$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], then [[tech.slide-across-the-diamond]].'

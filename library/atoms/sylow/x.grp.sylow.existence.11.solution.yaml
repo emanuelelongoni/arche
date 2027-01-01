@@ -28,6 +28,37 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.sylow-of-dihedral
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: For $200=2^3\cdot25$ with $25$ odd it produces the subgroup of order $8$ required in part (a).
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: It provides the cyclic groups $C_8$ and $C_5$ used in the counterexample $C_8\times C_5\times C_5$ for part (b).
+- atom: grp.products.direct-product
+  capability: read
+  reason: It explains coordinatewise multiplication in $C_8\times C_5\times C_5$ and why that group has order $200$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since the $40$th power of every element is $e$, it gives that every element order divides $40$, and so $25$ cannot occur.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It lets subgroups of order $25$ and order $8$ be recognised as the Sylow $5$-subgroups and Sylow $2$-subgroups of the group of order $200$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that $n_5$ divides $8$ and is congruent to $1$ modulo $5$, which forces $n_5=1$ in part (c).
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $n_5=1$, it makes the unique Sylow $5$-subgroup normal, proving part (c) and also ruling out a normal subgroup of order $8$ when two Sylow $2$-subgroups are exhibited.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the normal forms $r^{25i}$ and $r^{25i}s$ in $P$ and the relation $s r s^{-1}=r^{-1}$ used to calculate $r^2s$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It shows that $rPr^{-1}$ is again a subgroup of order $8$ conjugate to $P$, so $P$ and $rPr^{-1}$ are two distinct Sylow $2$-subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It gives the assertion that every subgroup of order $8$ is conjugate to $P$, which together with $rPr^{-1}\ne P$ shows that none is normal.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (c).'

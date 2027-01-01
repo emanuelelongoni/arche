@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is a normal subgroup of the finite group $G$.
+- atom: grp.solvable.solvable-radical
+  capability: read
+  reason: The identity $R(N)=R(G)\cap N$ uses the solvable radical, so that subgroup must be understood.

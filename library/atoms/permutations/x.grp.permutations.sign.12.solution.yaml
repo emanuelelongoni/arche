@@ -29,6 +29,31 @@ references:
 - grp.permutations.order-twice-odd
 - grp.permutations.subgroup-half-even
 - tech.fibres-are-cosets
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The proof evaluates signs multiplicatively in $sgn(gh^{-1}) = sgn(g)sgn(h)^{-1}$ and uses $sgn(t) = -1$, which is the sign homomorphism.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: The sets $E$ and $O$ are the even and odd elements of $H$, and the calculations use that their signs are $1$ and $-1$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The proof shows that $e$ lies in $E$ and that $gh^{-1}$ lies in $E$ whenever $g$ and $h$ do, which is the one-step subgroup test.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The left cosets are found to be $E$ itself and $tE = O$, so the definition of a coset is used.
+- atom: grp.cosets.index
+  capability: apply
+  reason: 'The conclusion that $[H : E] = 2$ is read from the two cosets, which is the definition of index.'
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The assertion that $H$ is finite because it is a subset of $S_n$ uses the finiteness of the symmetric group.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The second solution identifies $E$ as the kernel of the sign restricted to $H$ and uses that a kernel is normal.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: 'The second solution applies the first isomorphism theorem to $H/E$ and the two-element image to obtain $[H : E] = 2$.'
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

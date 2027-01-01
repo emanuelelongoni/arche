@@ -15,8 +15,7 @@ source:
 solves: x.grp.cosets.poincare.06
 techniques:
 - atom: tech.bound-the-index-of-an-intersection
-  citation: '[[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime
-    indices.'
+  citation: '[[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime indices.'
 references:
 - grp.cosets.coprime-indices
 - grp.cosets.eg-s4-dihedral-meets-others
@@ -26,9 +25,15 @@ annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime indices.'
   related_uses:
-  - '[[grp.cosets.coprime-indices]]; [[grp.solvable.hall-existence]], where Hall subgroups of coprime
-    indices are intersected.'
+  - '[[grp.cosets.coprime-indices]]; [[grp.solvable.hall-existence]], where Hall subgroups of coprime indices are
+    intersected.'
 requires:
 - atom: grp.cosets.eg-s4-dihedral-meets-others
   capability: apply
   reason: 'Shows line X false: coprime indices with intersection V_4.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.poincare06
+  scope: The theorem with each intermediate line of the ordered proof for every group, the counterexample in the
+    symmetric group on four letters for line X, and the divisibilities of line Y for finite groups. The ordering
+    of the lines is not itself formalised.

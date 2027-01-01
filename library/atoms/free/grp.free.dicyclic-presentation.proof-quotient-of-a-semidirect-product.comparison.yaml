@@ -19,3 +19,16 @@ source_proof_group:
 references:
 - grp.free.product-presentations
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.free.dicyclic-presentation.proof-model-in-the-unit-quaternions
+  capability: apply
+  reason: The comparison identifies this as the quaternion proof, whose model consists of matrices that can be multiplied inside the unit quaternions.
+- atom: grp.free.dicyclic-presentation.proof-quotient-of-a-semidirect-product
+  capability: apply
+  reason: The comparison identifies this as the semidirect-quotient proof, whose model explains the presentation as a quotient of a semidirect product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The comparison says the second model is the presentation of $C_{2n} \rtimes C_4$ with one relator added, so the semidirect product in that notation must be understood.
+- atom: grp.free.presentation
+  capability: read
+  reason: The comparison speaks of one relator added to a presentation that identifies $a^n$ with $b^2$, so presentation and relator are used.

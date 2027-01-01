@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.mixed-sheet.11
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups
-    to meet only in $e$.'
+  citation: '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet
+    only in $e$.'
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.eg-element-of-order-12-from-orders-4-and-6
@@ -24,11 +24,42 @@ references:
 - grp.foundations.order-of-commuting-product
 - tech.compute-order-as-lcm
 - x.grp.foundations.coprime-orders.20
+requires:
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: The order of $C = \langle a \rangle \cap \langle b \rangle$ is bounded by part 3 of this theorem, giving that $|C|$ divides $2$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The set $C = \langle a \rangle \cap \langle b \rangle$ is a subgroup because an intersection of subgroups is again a subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Since $\langle a \rangle$ and $\langle b \rangle$ are cyclic, the order of the subgroup $C$ divides $4$ and $6$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The solution calls $\langle a \rangle$ and $\langle b \rangle$ cyclic subgroups, so the definition of a cyclic group is used.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The witness takes $a = 3$ and $b = 2$ in $\mathbb{Z}/12$ and adds them as residue classes modulo $12$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The proof expands $(ab)^4$ as $a^4 b^4$ and $(ab)^6$ as $a^6 b^6$ for commuting $a$ and $b$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The inequalities $b^4 \ne e$ and $a^2 \ne e$ come from $6$ not dividing $4$ and $4$ not dividing $6$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equality $a^6 = a^2$ when $|a| = 4$ is an exponent reduction.
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet
-    only in $e$.'
+  - '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet only in
+    $e$.'
   related_uses:
   - '[[grp.foundations.false-order-lcm-forces-trivial-intersection]]; [[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]];
-    [[x.grp.foundations.coprime-orders.20]], which says for which pairs of orders $ab$ always has order
-    the least common multiple.'
+    [[x.grp.foundations.coprime-orders.20]], which says for which pairs of orders $ab$ always has order the least
+    common multiple.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B23.lean
+  declaration: Arche.Lessons.Sol.L1.B23.sheet11
+  scope: The intersection of the two cyclic subgroups has order dividing 2, the witness 3 and 2 in Z/12 against
+    step 3, and the true claim that commuting elements of orders 4 and 6 have a product of order 12. The comments
+    on the other steps of the argument are not stated separately.

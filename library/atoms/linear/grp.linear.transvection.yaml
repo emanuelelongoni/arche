@@ -16,3 +16,10 @@ source:
   last: 136
 references:
 - grp.linear.transvection-properties
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: A transvection is a linear map.
+- atom: lin.maps.functional
+  capability: read
+  reason: The map is built from a vector and a linear form.

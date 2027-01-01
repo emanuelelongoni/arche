@@ -31,6 +31,31 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbit-equation
 - grp.actions.orbit-stabiliser-finite-count
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The first paragraph checks $e(B)=B$ and $(gh)(B)=g(h(B))$ to verify the two laws of an action.
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: The empty set and the whole set are identified as fixed points, and every other subset is shown not to be fixed.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: It is shown that orbits stay inside the classes of subsets of equal size and that the listed subsets lie in distinct orbits.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The stabilisers $\lbrace e,s\rbrace$, $\lbrace e,rs\rbrace$ and $\lbrace e,r^2,s,r^2s\rbrace$ are computed for the chosen representatives.
+- atom: grp.actions.eg-dihedral-on-vertices
+  capability: apply
+  reason: The worked example gives $r^a(i)=i+a$ and $r^a s(i)=2-i+a$ on the corners, so the action is transitive and $G_1=\lbrace e,s\rbrace$.
+- atom: grp.actions.eg-pairs-of-corners
+  capability: apply
+  reason: 'The orbit decomposition of the two-element subsets is taken directly from the example: the sides form one orbit and the diagonals another.'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The final count uses that each orbit size is $8$ divided by the order of its stabiliser.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The equation $16=2+4+4+4+2$ is identified with the orbit equation.
 annotations:
   technique_note:
   - None from the registry. The action is given, and the orbits are found by an invariant (the size of

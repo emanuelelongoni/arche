@@ -28,6 +28,25 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.products.semidirect-intermediate-subgroups
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Elements of $H$ commute with elements of $K$, which gives $kh'=h'k$ and lets $h_0$ commute with every $g=hk$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The internal direct product gives each $g$ as $hk$ in exactly one way and supplies the intersections with which both parts conclude.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The definitions of $Z(H)$, $Z(K)$ and $Z(G)$ are used to show that $z=hk\in Z(G)$ forces $h\in Z(H)$ and $k\in Z(K)$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: From $hh'k=h'hk$ the computation cancels $k$ on the right to obtain $hh'=h'h$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $Z(G)$ is abelian, the subgroups $Z(H)$ and $Z(K)$ are normal in $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In part (b), $H$ and $L\cap K$ are normal in $L$ by the conjugate condition $l(L\cap K)l^{-1}\subseteq L\cap lKl^{-1}=L\cap K$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]].'

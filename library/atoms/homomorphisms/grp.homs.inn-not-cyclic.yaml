@@ -11,6 +11,19 @@ source:
   first: 183
   last: 185
 references: []
+requires:
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The theorem is about the group $\operatorname{Inn}(G)$ of inner automorphisms of $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim concerns what happens when $\operatorname{Inn}(G)$ is cyclic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group $\operatorname{Inn}(G)$ is said to be trivial exactly when $G$ is abelian.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion excludes $\operatorname{Inn}(G) \cong C_n$ for $n \ge 2$ and $\operatorname{Inn}(G) \cong \mathbb{Z}$.
 relations:
 - relation: uses
   target: grp.cosets.quotient-by-centre-cyclic

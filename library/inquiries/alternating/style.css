@@ -1,0 +1,15 @@
+.piece--machine,.piece--four,.piece--ball{display:grid;gap:14px 40px;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.piece--beads>svg,.piece--full>svg,.piece--riffles>svg{max-width:760px;margin:auto}.piece--four>svg{max-width:360px;margin:auto}
+.piece--beads>.side,.piece--full>.side,.piece--random>.side,.piece--riffles>.side{width:100%;max-width:760px;margin:auto}
+.groove{fill:none;stroke:#0f172026;stroke-width:62}.ring__name{font:600 44px Hanken,sans-serif;text-anchor:middle;fill:#0f172080}
+.bead{fill:#fff;stroke:var(--ink);stroke-width:2.5}.bead--off{fill:var(--you);stroke:var(--you)}.bead__num,.slot__num,.card__num{font:600 24px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}.bead__num--off,.slot__num--on{fill:#fff}
+.slot{fill:#fff;stroke:var(--ink);stroke-width:2.5}.slot--on{fill:var(--you);stroke:var(--you)}.slot--still{stroke-dasharray:4 5;stroke-width:2}.press:hover .slot{stroke:var(--you);stroke-width:5}
+.way{fill:none;stroke-width:3.5;stroke-linecap:round}.way--now{stroke:var(--ink)}.way--mine{stroke:var(--you);stroke-width:5}.way--given{stroke:#0f172077}
+.tip{stroke:none}.tip.way--now{fill:var(--ink)}.tip.way--mine{fill:var(--you)}.tip.way--given{fill:#0f172099}
+.arc{fill:none;stroke:var(--you);stroke-width:4}.card{fill:#fff;stroke:var(--ink);stroke-width:2.5}.card--low{fill:#f3dfc4}
+.ball{fill:#e8d3b6;fill-opacity:.45;stroke:var(--you);stroke-width:2}.axis{stroke-width:4;stroke-linecap:round}.axis--first{stroke:var(--ink);stroke-width:6}.axis--second{stroke:var(--you);stroke-width:6}.axis--left{stroke:#b06a2c;stroke-dasharray:3 9}.axis--1{opacity:.75}.axis--2{opacity:.55}.axis--3{opacity:.4}.axis--4{opacity:.3}
+.tallies{display:grid;gap:7px;margin:.4em 0 .8em}.tallies__row{display:grid;grid-template-columns:13em 1fr 3.4em;gap:12px;align-items:center;font-size:16px}.tallies__row i{height:16px;border-radius:3px;background:linear-gradient(var(--you),var(--you)) 0/calc(100%*var(--part)) 100% no-repeat #0f172014}.tallies__row b{text-align:right}
+.piece--ball .tallies__row{grid-template-columns:7em 1fr 4em}
+.uses{min-height:4.6em;color:#0f1720cc}.pair{min-height:3.1em}
+.piece--machine .says,.piece--ball .says{min-height:4.6em}.piece--four .says{min-height:6.2em}.piece--full .says,.piece--random .says,.piece--riffles .says{min-height:3.1em}
+@media(max-width:760px){.uses{min-height:6.2em}.pair{min-height:6.2em}.piece--machine,.piece--four,.piece--ball{grid-template-columns:minmax(0,1fr)}.tallies__row{grid-template-columns:8.6em 1fr 3em;font-size:15px}.piece--ball .says,.piece--full .says,.piece--random .says{min-height:4.6em}.piece--riffles .says,.piece--machine .says{min-height:6.2em}.piece--riffles .card__num{font-size:28px}.piece--full .slot__num{font-size:30px}.piece--beads .bead__num{font-size:28px}}

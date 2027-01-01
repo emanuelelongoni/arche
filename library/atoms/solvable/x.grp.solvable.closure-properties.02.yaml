@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The definition $G''=1$ and the phrase derived length at most $2$ refer to the derived series.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (c) and (d) assume a normal subgroup $N$ of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (b), (c) and (d) use quotient groups such as $G/N$.

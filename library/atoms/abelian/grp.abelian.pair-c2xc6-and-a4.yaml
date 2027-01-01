@@ -52,3 +52,28 @@ source:
 references:
 - grp.abelian.eg-a4-not-clt
 - grp.cosets.product-is-subgroup
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second case studies $A_4$ as the even permutations of $1,2,3,4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first case writes $G = \langle a \rangle \times \langle b \rangle$ as an external direct product and uses componentwise products.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of elements and subgroups obey Lagrange's theorem, for example when a subgroup of order $4$ cannot contain an element of order $3$ or $6$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The closed set of four elements $e, a, b^3, ab^3$ is thereby a subgroup of order $4$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $6$ has two generators, which counts the three subgroups of order $6$ in $C_2 \times C_6$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies elements of order $2$ and $3$ in an abelian subgroup of order $6$, whose product has order $6$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The criterion $HK$ is a subgroup exactly when $HK = KH$ is used to show that $HK$ is not a subgroup in $A_4$.
+- atom: grp.abelian.eg-a4-not-clt
+  capability: apply
+  reason: The lack of a subgroup of order $6$ in $A_4$ is the statement proved in that example.

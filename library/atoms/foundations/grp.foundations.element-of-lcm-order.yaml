@@ -19,6 +19,16 @@ source:
 references:
 - grp.abelian.element-of-lcm-order
 - grp.foundations.false-commuting-product-order-is-lcm
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis gives $a$ and $b$ finite orders $m$ and $n$, and the conclusion is an order $\operatorname{lcm}(m,n)$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The product $a^{m/m'}b^{n/n'}$ and its order are written with integer powers.
+- atom: nt.division.exponent
+  capability: read
+  reason: The definitions of $m'$ and $n'$ use the exponent $v_p(m)$ and $v_p(n)$ of each prime $p$.
 relations:
 - relation: uses
   target: grp.foundations.commuting-coprime-orders

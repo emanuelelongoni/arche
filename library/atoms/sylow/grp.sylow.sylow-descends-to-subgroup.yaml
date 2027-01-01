@@ -5,7 +5,7 @@ status: draft
 title: Passing a Sylow subgroup down to a subgroup
 gist: If a finite group has a Sylow subgroup, every subgroup gets one by meeting a suitable conjugate of it.
 body: |-
-  Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $P$ be a subgroup of $G$ of order $p^n$, and let $H$ be any subgroup of $G$, with $|H| = p^a b$ and $p \nmid b$. Then for some $g \in G$,
+  Let $p$ be a prime, let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $P$ be a subgroup of $G$ of order $p^n$, and let $H$ be any subgroup of $G$, with $|H| = p^a b$ and $p \nmid b$. Then for some $g \in G$,
 
   $$|H \cap gPg^{-1}| = p^a .$$
 
@@ -19,3 +19,16 @@ source:
 references:
 - grp.sylow.false-intersection-with-subgroup-is-sylow
 - grp.sylow.first-facts
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion identifies $H\cap gPg^{-1}$ as a Sylow $p$-subgroup of $H$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (c) applied in $H$ shows that a subgroup of $H$ with the full $p$-power order is Sylow.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The subgroup $gPg^{-1}$ is a conjugate of $P$ and has the same order as $P$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The subgroup $H\cap gPg^{-1}$ and its order are considered inside $H$.

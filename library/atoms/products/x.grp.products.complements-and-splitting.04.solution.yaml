@@ -25,6 +25,22 @@ references:
 - lesson.grp.products.internal-semidirect-product
 - tech.show-normal-as-a-kernel
 - tech.split-with-a-section
+requires:
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: That entry identifies the sections $s$ with $\pi\circ s=\mathrm{id}$ with the complements of $\ker\pi=V_4$.
+- atom: grp.products.eg-complements-of-klein-in-s4
+  capability: apply
+  reason: The complements are the four point stabilisers, so there are exactly four sections and one may choose $\mathrm{Stab}(4)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answer uses the cycle notation $(1\,3)$ and $(2\,4)$ for the permutations induced on the labels.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The images of the other three sections are the conjugate subgroups $vHv^{-1}$ of the chosen point stabiliser $H$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating the section and comparing which permutation it sends the exchange to uses the relabelling rule for conjugation in symmetric groups.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]].'

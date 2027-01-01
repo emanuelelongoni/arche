@@ -23,6 +23,34 @@ references:
 - grp.free.normal-subgroups-by-quotient
 - grp.free.schreier-index-formula
 - grp.zoo.cn-automorphisms
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that each subgroup of index $2$ in $F_n$ is normal, as used in (a).
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It identifies a quotient of order $2$ or $p$ as $C_2$ or $C_p$ in (a) and (b).
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: It implies that $\mathrm{Aut}(C_2)$ is trivial and gives $\lvert\mathrm{Aut}(C_p)\rvert=p-1$.
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: It converts the epimorphism counts into numbers of normal subgroups in (a) and (b).
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It identifies an $n$-tuple in $C_2$ or $C_p$ with a homomorphism from $F_n$, which justifies the epimorphism counts.
+- atom: grp.free.finitely-many-subgroups-of-index-n
+  capability: apply
+  reason: It expresses the number of index $3$ subgroups as transitive homomorphisms $F_2\to S_3$ divided by $2!=2$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It identifies the transitive subgroups of $S_3$ as $A_3$ and $S_3$ in (c).
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It shows that a subgroup of $S_3$ of order at most $2$ has an orbit of size at most $2$ and so is not transitive on three points.
+- atom: grp.free.eg-homs-from-f2-to-s3
+  capability: apply
+  reason: It supplies the count of $18$ generating pairs of $S_3$ used in (c).
 annotations:
   technique_note:
   - None from the registry. Each part applies [[grp.free.normal-subgroups-by-quotient]] or [[grp.free.finitely-many-subgroups-of-index-n]]

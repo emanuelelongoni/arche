@@ -22,3 +22,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The claim and every step use the commutators $[x,y]$ and $[y,x]$.
+- atom: grp.solvable.commutator-identities
+  capability: read
+  reason: Step 1 quotes the inverse rule $[y,x]=c^{-1}$, which the reader must be able to check.

@@ -17,16 +17,46 @@ references:
 - grp.zoo.d4-recognition
 - grp.zoo.false-normal-in-normal-is-normal
 - grp.zoo.q8-automorphisms
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first part shows that $\varphi(z)$ is central using the definition of the centre and the surjectivity of $\varphi$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The argument uses that an automorphism $\varphi$ is onto and preserves the group operations.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: It is used that $\varphi$ maps elements of order $4$ to elements of order $4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The only elements of order $4$ are $r$ and $r^3$, and the products $r^2 \cdot rs = r^3 s$ use the multiplication of $D_4$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The conclusion $\varphi(\langle r \rangle) = \langle \varphi(r) \rangle = \langle r \rangle$ uses that the powers of an element form the cyclic subgroup it generates.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: The existence of the automorphism with $\alpha(r) = r$ and $\alpha(s) = rs$ uses the recognition lemma, since $rs \notin \langle r \rangle$, $(rs)^2 = e$ and it inverts $r$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both subgroups are normal because they have index $2$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The conclusion that $K_1$ and $K_2$ are not characteristic uses the definition of a characteristic subgroup as one mapped onto itself by every automorphism.
 annotations:
   technique_note:
-  - None from the registry. The solution reads off which properties an automorphism preserves (being central,
-    the order of an element) and exhibits one automorphism.
+  - None from the registry. The solution reads off which properties an automorphism preserves (being central, the
+    order of an element) and exhibits one automorphism.
   related_uses:
-  - 'Characteristic subgroups are the subject of [[grp.homs.characteristic-subgroup]]; the fact that a
-    characteristic subgroup of a normal subgroup is normal cannot be applied to $\langle s \rangle \le
-    K_1 \trianglelefteq D_4$ in [[grp.zoo.false-normal-in-normal-is-normal]], because its hypothesis fails:
-    $\langle s \rangle$ is normal in $K_1$ but not characteristic, since conjugation by $r$ maps $K_1$
-    onto itself and moves $s$ to $r^2 s$. In $Q_8$ the picture is different: its automorphisms permute
-    the three cyclic subgroups of order $4$ in all six possible ways ([[grp.zoo.q8-automorphisms]]), so
-    none of the three is characteristic, whereas in $D_4$ the automorphisms fix $\langle r \rangle$ and
-    can only swap $K_1$ and $K_2$.'
+  - 'Characteristic subgroups are the subject of [[grp.homs.characteristic-subgroup]]; the fact that a characteristic
+    subgroup of a normal subgroup is normal cannot be applied to $\langle s \rangle \le K_1 \trianglelefteq D_4$
+    in [[grp.zoo.false-normal-in-normal-is-normal]], because its hypothesis fails: $\langle s \rangle$ is normal
+    in $K_1$ but not characteristic, since conjugation by $r$ maps $K_1$ onto itself and moves $s$ to $r^2 s$. In
+    $Q_8$ the picture is different: its automorphisms permute the three cyclic subgroups of order $4$ in all six
+    possible ways ([[grp.zoo.q8-automorphisms]]), so none of the three is characteristic, whereas in $D_4$ the automorphisms
+    fix $\langle r \rangle$ and can only swap $K_1$ and $K_2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.ex12
+  scope: 'In D4: the centre and the rotation subgroup are characteristic, the elements of order 4 are r and r^3,
+    and the two Klein subgroups are normal of index 2, swapped by an automorphism with r to r and s to rs, so neither
+    is characteristic. D4 is taken as Mathlib''s DihedralGroup 4.'

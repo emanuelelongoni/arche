@@ -40,10 +40,46 @@ references:
 - tech.bezout-on-exponents
 - tech.compute-order-as-lcm
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: The containment $gG_pg^{-1}\subseteq G_p$ follows because conjugation preserves the order of an element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Once $G_p$ is contained in itself under all conjugations it is normal, and the commutator argument uses products inside the normal subgroups $G_p$ and $G_r$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The domain $G_{p_1}\times\cdots\times G_{p_m}$ and the multiplication map $\mu$ are read through the external direct product.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The value $|g_1|\cdots|g_m|$ for the order of the product in the injectivity proof uses commuting elements of coprime orders repeatedly.
+- atom: grp.abelian.primary-decomposition.proof-bezout-idempotents
+  capability: apply
+  reason: The decomposition $g=g^{d_1k_1}\cdots g^{d_sk_s}$ into factors of prime-power order is the computation from that proof.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element of $\langle g\rangle$ has order dividing $k$, and $k$ divides $|G|$, by the theorem that an element's order divides the group order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic group $\langle g\rangle$ is abelian, which is why the Bezout computation can be applied inside it.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Checking that $\mu$ preserves products uses the definition of a homomorphism between the direct product and $G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Once $\mu$ is shown to be a homomorphism that is injective and onto, it is an isomorphism by the definition of isomorphism.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.compute-order-as-lcm]], [[tech.recognise-a-product-from-inside]].'
   related_uses:
-  - The characterisation of finite nilpotent groups is [[grp.nilpotent.finite-characterisation]], and
-    a Sylow subgroup that is normal is unique by [[grp.sylow.normal-iff-unique]]. That two normal subgroups
-    meeting only in $e$ commute elementwise is also the key step of [[grp.products.internal-direct-product]].
+  - The characterisation of finite nilpotent groups is [[grp.nilpotent.finite-characterisation]], and a Sylow subgroup
+    that is normal is unique by [[grp.sylow.normal-iff-unique]]. That two normal subgroups meeting only in $e$ commute
+    elementwise is also the key step of [[grp.products.internal-direct-product]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.primaryDecomposition
+  scope: 'For any finite group whose p-power-order elements form a subgroup for each prime p: these subgroups are
+    normal, commute pairwise, multiplication is an isomorphism from their product over the primes dividing the order,
+    G is nilpotent and each is every Sylow p-subgroup; also finite nilpotent groups satisfy the hypothesis, and
+    in S3 the 2-power-order elements are no subgroup. The further phrase that S3 is not such a product and the pointers
+    to other atoms are left out.'

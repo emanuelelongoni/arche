@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the centre of the quaternion group.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: It asks for the conjugacy classes of $Q_8$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It asks for the centraliser of $i$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: It asks for the class equation of $Q_8$.

@@ -13,3 +13,19 @@ source:
 refutes: grp.series.false-both-conditions-on-normal-subgroups-imply-finite
 references:
 - grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The witness says $\mathrm{FAlt}(\mathbb{N})$ satisfies Max-n and Min-n, and even Max-sn and Min-sn, which are the chain conditions defined there.
+- atom: grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+  capability: read
+  reason: This example supplies the infinite group $\mathrm{FAlt}(\mathbb{N})$ having every condition on normal and subnormal subgroups, hence Max-n and Min-n.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The first object named is an infinite simple group, justified by saying its only normal subgroups are $1$ and itself.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.maxMinInfinite
+  scope: The group of even finitary permutations of N is infinite and simple, and it, like every infinite simple
+    group, has Max and Min on normal and on subnormal subgroups (as well-foundedness) and a composition series of
+    length one; an abelian simple group has prime order; so the claim is false.

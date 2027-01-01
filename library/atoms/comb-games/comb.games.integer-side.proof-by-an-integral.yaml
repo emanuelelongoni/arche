@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.zoo.circle-exponential-isomorphism
+  capability: read
+  reason: The function integrated is $f(x,y)=e^{2\pi i(x+y)}$, so the complex exponential $t\mapsto\exp(2\pi it)$ is needed.
+- atom: ana.integral.riemann
+  capability: read
+  reason: The real and imaginary parts of $e^{2\pi i x}$ are continuous, so their integrals over intervals are Riemann integrals as defined there.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: For the real and imaginary parts, Fubini turns the integral over the rectangle into iterated one-variable integrals, from which the product formula follows.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Applied to the real and imaginary parts, the linearity and interval additivity in the rules combine the integrals over the rectangles of the partition into the integral over $R$.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Applied to the real and imaginary parts, the fundamental theorem evaluates $\int_p^{p+a}e^{2\pi i x}\,dx$ as the difference of an antiderivative.
+- atom: ring.divisors.field
+  capability: apply
+  reason: The product of the two integral factors being zero forces the first factor or the corresponding factor for $y$ to vanish.
 proves: comb.games.integer-side
 parts:
 - id: idea

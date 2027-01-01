@@ -19,6 +19,22 @@ references:
 - grp.free.false-epimorphisms-count-normal-subgroups
 - grp.free.normal-subgroups-by-quotient
 - grp.free.normal-subgroups-by-quotient.proof-epimorphisms-modulo-automorphisms
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It guarantees that $\bar f$ and $\bar f'$ are isomorphisms for every $Q$, which is why line G is not needed.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: It makes $\bar f^{-1}$ in line A an isomorphism $Q\to G/N$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It makes $\alpha=\bar f'\circ\bar f^{-1}$ an automorphism and justifies composing the maps in line B.
+- atom: grp.free.false-epimorphisms-count-normal-subgroups.witness
+  capability: apply
+  reason: It supplies two different epimorphisms onto $C_3$ with the same kernel, showing that line C is false.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It supplies the quotient map $q\colon G\to G/N$ and the quotient used in the valid order D, F, A, B, E.
 annotations:
   technique_note:
   - None from the registry. Each line is placed after the lines that introduce the objects it uses.

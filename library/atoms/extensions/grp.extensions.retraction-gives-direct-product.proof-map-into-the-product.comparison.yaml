@@ -25,3 +25,19 @@ source_proof_group:
 references:
 - grp.extensions.split-iff-complement
 - grp.products.crt
+requires:
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: state
+  reason: The comparison refers to clauses (c) implies (a) and to the equivalence of retractions with normal complements, which are stated there.
+- atom: grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction
+  capability: read
+  reason: The comparison describes the kernel proof's route of finding the complement as the kernel of $r$ and then quoting splitting, so that proof's structure must be known.
+- atom: grp.extensions.retraction-gives-direct-product.proof-map-into-the-product
+  capability: read
+  reason: The comparison contrasts it with writing $g \mapsto (r(g), \pi(g))$ at once, which is the two-component proof.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Both proofs need the fact that two normal subgroups with trivial intersection commute.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: The kernel proof quotes it to turn a complement into a direct product, and the comparison uses it again with only a homomorphic section to get a semidirect product.

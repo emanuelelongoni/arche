@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map $p_1$ and its kernel are defined on the direct product $G \times H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The exercise asks whether $p_1$ is a homomorphism, takes its kernel, and uses surjectivity and image.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The fourth line invokes the first isomorphism theorem to conclude $(G \times H)/(1 \times H) \cong G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion $(G \times H)/(1 \times H) \cong G$ uses the meaning of isomorphic groups.

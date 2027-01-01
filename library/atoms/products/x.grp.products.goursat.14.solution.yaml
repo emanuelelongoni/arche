@@ -21,6 +21,34 @@ references:
 - grp.products.subdirect-is-fibre-product
 - grp.zoo.s4
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.subdirect-is-fibre-product
+  capability: apply
+  reason: For a proper subdirect product $L \ne G \times H$ it gives isomorphic quotients $G/A_0 \cong H/B_0 \ne 1$.
+- atom: grp.products.fibre-product
+  capability: apply
+  reason: The converse forms the fibre product $F$ of the maps to $H/N$; the proposition says that $F$ is subdirect with first axis part $M$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient maps $G \to G/M$ and $H \to H/N$ used to build the fibre product are surjective homomorphisms.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The map $\alpha$ is the quotient map $G \to G/M$ followed by the isomorphism $\varphi$, so it is a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient groups and their orders, such as the quotients of $S_3$ of orders $6$, $2$ and $1$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives the normal subgroups $1$, $A_3$ and $S_3$ of $S_3$, whose quotients have orders $6$, $2$ and $1$.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: It gives the normal subgroups $1$, $V_4$, $A_4$ and $S_4$ of $S_4$, whose quotients have orders $24$, $6$, $2$ and $1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the only subgroups and hence only quotient orders $3$ and $1$ for $C_3$.
+- atom: grp.products.subdirect-product
+  capability: apply
+  reason: The diagonal of $A_5 \times A_5$ has both projections equal to $A_5$, so the definition makes it a subdirect product.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'

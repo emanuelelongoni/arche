@@ -1,0 +1,73 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $B$ has at least one point
+- id: B
+  says: $A$ and $B$ have no common point
+- id: C
+  says: $a^n$ throws $B$ into $A$, for each $n \ne 0$
+- id: D
+  says: $b^n$ throws $A$ into $B$, for each $n \ne 0$
+lines:
+- says: Take a reduced word $w$ that begins and ends with a power of $a$, and a point $p$ of $B$.
+  uses:
+  - A
+- says: The last block of $w$ is a power of $a$. It throws $p$ into $A$.
+  uses:
+  - 1
+  - C
+- says: The next blocks are by turns powers of $b$ and of $a$. They throw the point by turns into $B$ and into $A$.
+  uses:
+  - 2
+  - C
+  - D
+- says: The first block is a power of $a$. So at the end the point $wp$ lies in $A$.
+  uses:
+  - 3
+- says: But $p$ does not lie in $A$. So $wp \ne p$, and $w \ne e$.
+  uses:
+  - 1
+  - 4
+  - B
+- says: For any other reduced word $v$ that is not empty there is an $r \neq 0$ such that $a^rva^{-r}$, after cancelling, begins and ends with a power of $a$.
+  uses: []
+- says: If $v$ were $e$, so would $a^rva^{-r}$ be. So $v \ne e$.
+  uses:
+  - 5
+  - 6
+without:
+  A:
+    instead: $B$ may be empty
+    stands:
+    - 6
+    why: 'The very first line falls: there is no point to follow.'
+    still: Line 6 stands. It speaks only of words.
+    example: Let $A$ and $B$ both be empty, and $a = b = e$. An empty set is thrown wherever one likes. But $a = e$ is a relation.
+  B:
+    instead: $A$ and $B$ may have common points
+    stands:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 6
+    why: Line 5 falls. The point is in $A$ at the end, but it may have been there all the time.
+    still: The point still goes to and fro as lines 1 to 4 say, and line 6 speaks only of words.
+    example: Let $A$ and $B$ both be the whole set, and $a = b = e$.
+  C:
+    instead: only $a$ and $a^{-1}$ throw $B$ into $A$
+    stands:
+    - 1
+    - 6
+    why: Line 2 falls, if the last block of the word is $a^2$ or another power.
+    still: Line 1 only chooses a point, and line 6 speaks only of words.
+    example: Let the points be the directions in the plane, $B$ those less than $30°$ from the $x$-axis and $A$ those more than $30°$ from it. The turn $a$ by $60°$ and its inverse throw $B$ into $A$. The matrix $b = \begin{pmatrix}16&48\\3&16\end{pmatrix}$ and all its powers with exponents other than $0$ throw $A$ into $B$. But $a^6 = e$.
+  D:
+    instead: only $b$ and $b^{-1}$ throw $A$ into $B$
+    stands:
+    - 1
+    - 2
+    - 6
+    why: Line 3 falls, if a block $b^2$ or another power occurs.
+    still: The first stroke belongs to $a$, so line 2 stands. Line 6 speaks only of words.
+    example: Exchange the two players in the example for the condition on $a$. Then $b$ is the turn by $60°$, and $b^6 = e$.

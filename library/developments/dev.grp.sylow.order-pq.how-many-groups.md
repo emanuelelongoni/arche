@@ -9,6 +9,9 @@ purpose: >-
   leave only the cyclic group; twenty-one leave room for one more, and the room is a multiplier modulo 7.
   The reader sees that a count can forbid and cannot build, meets the affine maps that do the building, and
   ends with the numbers for which there is only one group.
+mathematics: dev.grp.sylow.order-pq.how-many-groups/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -39,6 +42,8 @@ $$1 + (p - 1) + (q - 1) = p + q - 1$$
 in number. This is less than $pq$, since $pq - (p + q - 1) = (p - 1)(q - 1)$. So something is left over, and it generates the group.
 
 There is a second way to see this. Let $a$ generate the only subgroup of order $q$, and $b$ the only one of order $p$. Both subgroups are normal. So $aba^{-1}b^{-1}$ lies in both, as the brackets $a(ba^{-1}b^{-1})$ and $(aba^{-1})b^{-1}$ show. The orders $p$ and $q$ have no common factor, so the two subgroups have only $e$ in common, and $aba^{-1}b^{-1} = e$. So $a$ and $b$ commute. Since their orders have no common factor, $ab$ has order $pq$. The count shows that there must be a generator, and [this argument][^two-ways] names one.
+
+::proofs two-proofs
 
 [^two-ways]: The first way is to [count elements by their orders](/atom/tech.count-elements-by-order). The second asks what [two normal subgroups](/atom/grp.cosets.disjoint-normals-commute) do to each other. It also works for normal subgroups that are not cyclic: if they have only $e$ in common, every element of the one commutes with every element of the other.
 
@@ -83,6 +88,8 @@ Why are there $p$ such numbers? The $q - 1$ numbers other than $0$ form a group 
   The residues other than $0$ modulo $5$ and modulo $7$. One step clockwise multiplies by $2$ on the left and by $3$ on the right. The dark dots are the solutions of $c^3 = 1$.
 
 ::drills multipliers
+
+::live grp-sylow/affine show=maps
 
 ## Is that all of them?
 
@@ -132,7 +139,7 @@ $$a^q = e, \qquad b^p = e, \qquad ba = a^sb .$$
 The third rule is $bab^{-1} = a^s$, written so that one sees what it is good for. It brings a letter $b$ past a letter $a$. With it [every product of the two letters can be sorted][^sorted], first the powers of $a$ and then those of $b$. The first two rules make the exponents small. So whatever two elements obey these rules, they generate at most the $pq$ elements $a^ib^j$ with $0 \le i < q$ and $0 \le j < p$.
 
 [^sorted]: ![sorted]
-  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The pale dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
+  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The lower left dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
 
 At most: but do the rules leave that many? A rule can have consequences that one did not intend.
 
@@ -157,6 +164,8 @@ has exactly $pq$ elements, the products $a^ib^j$ with $0 \le i < q$ and $0 \le j
 :::
 
 ::drills rules
+
+::live grp-sylow/affine show=rules
 
 ## Which numbers have only one group?
 
@@ -188,6 +197,8 @@ elements. But they do not hold all $n - 1$, as $n/m$ is at least $2$. So [some e
   Each family of conjugates needs at least $n/2$ places. The line on the right marks the $n - 1$ elements other than $e$. Two families do not fit.
 
 ::drills one-group
+
+::live grp-sylow/single
 
 ## What to take with you
 

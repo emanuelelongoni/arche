@@ -34,6 +34,16 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: The arguments use the Euclidean inner product $x\cdot x'$ on $\mathbb R^3$.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: The estimate $\langle v,v'\rangle\ge tt'-|x||x'|$ and the equality statement use Cauchy-Schwarz with its equality case.
+- atom: ana.ineq.minkowski
+  capability: apply
+  reason: The spatial step uses $|x+x'|\le|x|+|x'|$ for the Euclidean norm.
 proves: geo.spacetime.velocities
 parts:
 - id: idea

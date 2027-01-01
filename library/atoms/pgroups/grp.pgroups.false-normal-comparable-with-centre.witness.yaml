@@ -12,3 +12,24 @@ source:
   last: 370
 refutes: grp.pgroups.false-normal-comparable-with-centre
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The ambient group uses $D_4$, so you need its generators $r$ and $s$ to see that the rotation subgroup is normal and $r$ is not central.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The construction of $C_2$ by $D_4$ uses coordinatewise multiplication and conjugation, which is what makes $N$ normal.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The computed centre is the product of the centre of $C_2$ and that of $D_4$, so you need the coordinatewise centre theorem to obtain the displayed centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The intersections and the two non-containment claims are tested against the centre of $G$, so you need its definition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $N$ follows from normality of the rotation subgroup in $D_4$, so you need the definition of a normal subgroup.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ComparableWithCentre.lean
+  declaration: Arche.Lessons.EasyPieces.ComparableWithCentre.main
+  scope: 'Both witnesses, C2 x D4 of order 16 and C3 times the Heisenberg group mod 3 of order 81: the centre, the
+    normal subgroup, their intersection, and that neither contains the other. The false claim is refuted.'

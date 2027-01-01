@@ -12,3 +12,13 @@ source:
   first: 185
   last: 190
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 1 says that two matrices generate the whole of $SL_2(\mathbb{Z})$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The two generators are the elementary matrices $E_{12}(1)$ and $E_{21}(1)$.
+- atom: ring.residues.classes
+  capability: read
+  reason: Part 2 reduces entries into the ring $\mathbb{Z}/m$, over which determinants and matrix products must make sense.

@@ -13,3 +13,13 @@ source:
 refutes: grp.pgroups.false-aut-maps-onto-gl
 references:
 - grp.pgroups.order-of-aut-divides
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The counterexample is $D_4$, with its rotations $r, r^3$ and reflections $s, r^2 s$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: It identifies $\Phi(D_4)$, so that the sets $A$ and $B$ are cosets forming elements of $V = D_4/\Phi(D_4)$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An automorphism cannot send the elements of order $4$ in $A$ to the elements of order $2$ in $B$.

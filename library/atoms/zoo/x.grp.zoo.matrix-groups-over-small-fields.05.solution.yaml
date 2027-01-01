@@ -25,11 +25,42 @@ references:
 - grp.zoo.two-by-two-normal-form
 - tech.act-by-conjugation-on-elements
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The answer identifies the centraliser with the matrices that commute with $u$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The conjugacy question is settled by solving the equation $k u k^{-1} = u^{-1}$ for $k$.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Because $u$ is not scalar, the form $\alpha I + \beta u$ of every matrix commuting with it is read from the normal-form lemma.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The determinant of $\begin{pmatrix} \alpha & \beta \\ 0 & \alpha \end{pmatrix}$ is computed as $\alpha^2$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The class sizes $48/6$ and $24/6$ are obtained from the finite orbit–stabiliser count with centraliser of order $6$.
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The quotient $48/6$ uses the order of $GL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The quotient $24/6$ uses the order of $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace
+  capability: apply
+  reason: The proof shows that a matrix $k$ with $ku k^{-1}=u^{-1}$ has the form $\begin{pmatrix}\alpha & \beta \\ 0 & -\alpha\end{pmatrix}$, so $\det k=-\alpha^2$, which cannot equal $1$ over $\mathbb{F}_3$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.classify-matrices-by-canonical-form]].'
   related_uses:
   - A class of the larger group splitting in a subgroup of index $2$ is [[grp.permutations.class-splitting-in-an]]
-    for $S_n$ and $A_n$, where a class splits exactly when no odd permutation centralises its elements;
-    here no matrix of determinant $-1$ centralises $u$. The same split over $\mathbb{F}_7$ gives the two
-    classes of order $7$ in [[grp.zoo.psl2-f7-classes-and-simplicity]].
+    for $S_n$ and $A_n$, where a class splits exactly when no odd permutation centralises its elements; here no
+    matrix of determinant $-1$ centralises $u$. The same split over $\mathbb{F}_7$ gives the two classes of order
+    $7$ in [[grp.zoo.psl2-f7-classes-and-simplicity]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B23.lean
+  declaration: Arche.Lessons.Sol.L8.B23.unipotent_class
+  scope: The centraliser of u in GL_2(F_3) and SL_2(F_3) with its two descriptions and order 6, class sizes 8 and
+    4, conjugacy of u to its inverse by diag(1,-1) in GL_2 and not in SL_2, and the splitting of the GL class into
+    the two SL classes of u and its inverse.

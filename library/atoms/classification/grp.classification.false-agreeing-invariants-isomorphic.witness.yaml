@@ -3,9 +3,9 @@ kind: witness
 cluster: classification
 status: draft
 body: |-
-  $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]). Both have order $8$, neither is abelian, and both centres have order $2$: $Z(D_4) = \lbrace e, r^2 \rbrace$ and $Z(Q_8) = \lbrace 1, -1 \rbrace$. But $D_4$ has five elements of order $2$ and $Q_8$ has one. By the forward reference above, order $8$ is the smallest possible order of a witness.
+  $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]). Both have order $8$, neither is abelian, and both centres have order $2$: $Z(D_4) = \lbrace e, r^2 \rbrace$, since a reflection inverts $r$, and $Z(Q_8) = \lbrace 1, -1 \rbrace$, since $ij = k = -ji$ and likewise for the other pairs of units. But $D_4$ has five elements of order $2$ and $Q_8$ has one. By the forward reference above, order $8$ is the smallest possible order of a witness.
 
-  *Where the argument fails.* There is no argument: agreement of three invariants is not a proof of anything, unless together they form an invariant known to be complete on a family containing both groups. Exercise 8 is a proof that makes this step.
+  *Where the argument fails.* There is no argument. That three invariants agree shows only that the groups have these three values in common. It proves an isomorphism only if all groups with these values are known to be isomorphic. That is so for some values, for example for the order $6$, not abelian, and a trivial centre. It is not so for the values here. Exercise 8 is a proof that makes this step.
 source:
   path: lessons/groups/classification/01-what-classifying-means.md
   first: 272
@@ -14,3 +14,19 @@ refutes: grp.classification.false-agreeing-invariants-isomorphic
 references:
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness counts elements of order $2$ in the two groups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness names $D_4$ and writes its centre as $\lbrace e, r^2 \rbrace$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness names $Q_8$ and writes its centre as $\lbrace 1, -1 \rbrace$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: This theorem gives that $D_4$ and $Q_8$ have the same order $8$ and centres of order $2$ yet different numbers of elements of order $2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The different counts, five elements of order $2$ in $D_4$ and one in $Q_8$, rule out an isomorphism by this theorem.

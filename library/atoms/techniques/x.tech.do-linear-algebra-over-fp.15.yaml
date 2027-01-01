@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the upper unitriangular group $U$ of $4\times4$ matrices over $\mathbb{F}_2$.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: Part (a) asks for the least number of elements that generate $U$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (b) asks how many maximal subgroups $U$ has.

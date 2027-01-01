@@ -13,3 +13,13 @@ source:
   first: 224
   last: 234
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The claim concludes the existence of a non-abelian semidirect product of $N$ by $H$, so the reader needs the semidirect-product construction.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The hypothesis speaks of the automorphism group of $N$ being non-trivial, so the reader needs how automorphisms form that group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim asserts the existence of a non-trivial homomorphism into the automorphism group, so the reader needs the definition of a group homomorphism.

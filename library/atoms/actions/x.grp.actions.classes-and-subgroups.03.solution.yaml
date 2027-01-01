@@ -19,6 +19,28 @@ references:
 - grp.actions.false-splitting-is-all-or-nothing
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.s4
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The counts of $3$ double transpositions and eight $3$-cycles for the two classes in $S_4$ come from conjugacy by cycle type.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The equalities $|C_{S_4}(x)| = 24/3 = 8$ and $|C_{S_4}(y)| = 3$ use the finite-group relation between class size and centraliser order.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The assertion that the centraliser is $\langle y \rangle$ uses that the $3$-cycle $y$ has order $3$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $y$ has order $3$, $\langle y \rangle$ has exactly $3$ elements, filling the centraliser of order $3$.
+- atom: grp.actions.class-splitting-in-normal-subgroup
+  capability: apply
+  reason: 'The count $[S_4 : V_4\,C_{S_4}(x)] = 3$, the size $3/3 = 1$, and the $2$ pieces of $4$ elements in $A_4$ are exactly the splitting theorem''s conclusion.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C_{S_4}(x)$ and the identification of $C_{S_4}(y)$ with $\langle y \rangle$ use the definition of the centraliser.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Since $A_4$ is the alternating group of index $2$ in $S_4$, the product $A_4\,C_{S_4}(y) = A_4$ has index $2$ in $S_4$.
 annotations:
   technique_note:
   - None from the registry. The general splitting theorem is applied with centralisers found from class

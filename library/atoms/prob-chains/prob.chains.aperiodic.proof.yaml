@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Every row of the stochastic matrix $P$ has a positive entry, so positivity of $P^m$ forces positivity of $P^{m+1}$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The entries of $P^{m+1}$ are row combinations in the matrix product, so positivity passes from $P^m$ to $P^{m+1}$.
+- atom: prob.chains.chain
+  capability: read
+  reason: Irreducibility gives paths from $x$ to $a$ and from $a$ to $y$, and return times of $a$ can be concatenated.
+- atom: prob.chains.steps
+  capability: apply
+  reason: The decomposition from $x$ to $a$, cycles at $a$, and then to $y$ shows $(P^m)_{xy}>0$ for every $x,y$.
 proves: prob.chains.aperiodic
 parts:
 - id: idea

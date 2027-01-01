@@ -25,6 +25,22 @@ references:
 - grp.classification.eg-affine-model
 - grp.zoo.f20
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.classification.eg-affine-model
+  capability: apply
+  reason: The solution takes $G=A_U$ and uses the conjugation computation for the maps $(u,c)$ from this example.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The invertibility of $c$ and of $1-u$ uses that the residues modulo $q$ form a field.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The division of the translations into classes uses the cosets of $U$ in the units.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The definition of conjugacy class is used when the orbits of $(1,c)$ and of $(u,c)$ are described.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The last comparison speaks of the dihedral group $D_q$, whose definition as symmetries of the regular $q$-gon is given there.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Sorting the extensions uses equivalence classes and asks for the middle group belonging to each class.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The extensions being classified have kernel $C_p$ and quotient $C_p \times C_p$ and are required to be central.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: Part (b) pairs the commutator pairing $c_E$ of the extension with the power map $P$.

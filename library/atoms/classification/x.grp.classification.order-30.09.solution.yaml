@@ -25,6 +25,28 @@ references:
 - tech.act-on-itself-by-translation
 - tech.track-a-parity-invariant
 - x.grp.actions.n-factorial.13
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order-of-an-element criterion turns $g^k x = x$ into $g^k = e$, which with order $4$ keeps the four points $x, gx, g^2x, g^3x$ distinct.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The $4$-cycles are indexed by the right cosets $\langle g \rangle x$, so the notion of a coset is used.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem supplies that $x \mapsto \lambda_x$ is a homomorphism, which lets the sign pass to a homomorphism from $G$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The parity theorem makes a product of three transpositions odd and makes the sign a homomorphism, so a product of $m$ odd permutations is odd and $\varepsilon(g) = -1$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of the homomorphism $\varepsilon$ is a normal subgroup, as asserted in the conclusion.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $\varepsilon$ is onto the group with elements $1$ and $-1$, the quotient by its kernel has order $2$, so that kernel has index $2$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The explanation that a subgroup of order $4$ in a group of order $8$ need not be a Sylow $2$-subgroup uses the definition of a Sylow $p$-subgroup.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'

@@ -20,3 +20,28 @@ references:
 - grp.classification.f4p
 - grp.classification.order-4p
 - grp.classification.order-4p-by-twist
+requires:
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: The five groups and the order-$p$ subgroup used here are exactly those in the classification theorem for order $4p$.
+- atom: grp.classification.order-4p-by-twist
+  capability: apply
+  reason: The twist values $1$, $-1$ and $i$ name the groups by the lemma on twists, which the example uses.
+- atom: grp.classification.f4p
+  capability: read
+  reason: The group $F_{4p}$ is listed with twist $i$, so its definition is needed.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The bullet for $\mathrm{Dic}_p$ uses $a=x^2$ and $b=y$ with the inverse twist, so the definition of the dicyclic group is needed.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The bullet for $D_{2p}$ uses its rotation $r$ and reflection $s$, so the dihedral group definition is needed.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The statements that $a=r^2$ has order $p$, that $k=r^p$ is central and that $s$ inverts $a$ use the normal form and multiplication in $D_{2p}$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The bullet identifying $C_{2p} \times C_2$ with $C_p \times V_4$ uses the product decomposition of coprime cyclic factors.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The bullet $C_{4p} = \langle g \rangle$ gets orders $p$ and $4$ for $g^4$ and $g^p$ from the formula for the order of a power.

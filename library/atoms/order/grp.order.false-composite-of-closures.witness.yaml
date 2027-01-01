@@ -12,3 +12,16 @@ source:
   last: 555
 refutes: grp.order.false-composite-of-closures
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The argument checks that $c_1$ and $c_2$ are closure operators and then shows that applying $c_2\circ c_1$ twice does not fix its value, using the defining conditions of a closure operator.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The map $c_1(A)=\langle A\rangle$ is subgroup generation, so the value $\langle (1\,2)\rangle$ and the later subgroup on $S_3$ are read from the definition of generated subgroups.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The map $c_2(A)=\bigcup_{g} g A g^{-1}$ uses conjugates of subsets, so $g A g^{-1}$ must be interpreted as the conjugate of $A$ by $g$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The specific permutations $(1\,2)$, $(1\,3)$ and $(2\,3)$ are those of $S_3$, and their products show that they generate the whole group.

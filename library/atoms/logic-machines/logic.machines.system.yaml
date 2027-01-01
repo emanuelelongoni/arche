@@ -24,6 +24,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: cat.examples.partial-functions
+  capability: read
+  reason: The step $s:C\rightharpoonup C$ is a partial map, which need not be defined at every configuration.
 relations:
 - relation: generalises
   target: logic.diagonal.register-machine

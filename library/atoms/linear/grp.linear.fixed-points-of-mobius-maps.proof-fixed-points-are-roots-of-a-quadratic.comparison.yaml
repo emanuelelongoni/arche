@@ -18,3 +18,16 @@ source_proof_group:
 - grp.linear.fixed-points-of-mobius-maps.proof-fixed-points-are-roots-of-a-quadratic
 references:
 - grp.linear.fixed-points-of-mobius-maps
+requires:
+- atom: grp.linear.fixed-points-of-mobius-maps.proof-fixed-points-are-eigenlines
+  capability: read
+  reason: The comparison contrasts the eigenline proof with the quadratic proof of statement 2.
+- atom: grp.linear.fixed-points-of-mobius-maps.proof-fixed-points-are-roots-of-a-quadratic
+  capability: read
+  reason: This is the quadratic proof whose computation in one coordinate is compared.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: read
+  reason: The comparison refers to the three fixed-point counts and eigenline cases of this theorem.
+- atom: ring.roots.discriminant
+  capability: read
+  reason: The final comparison uses the discriminant of the quadratic and of the characteristic polynomial mentioned there.

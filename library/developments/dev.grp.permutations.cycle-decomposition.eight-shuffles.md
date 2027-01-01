@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-permutation-cut-into-cycles" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.cycle-decomposition.eight-shuffles/checks/
 mathematics: dev.grp.permutations.cycle-decomposition.eight-shuffles/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -99,6 +101,8 @@ The product of no cycles at all is the identity. A point that stays where it is 
 
 ::drills cutting
 
+::live grp-permutations/own
+
 :::note
 *What a cut is good for.* If every point must be coloured like the point to which $\sigma$ sends it, you can choose freely for each cycle, but only once for each.
 :::
@@ -134,6 +138,8 @@ $1$ stays, and then goes to $2$. $2$ goes to $3$ and stays there. $3$ goes to $2
 
 So before you read off an order, make the cycles disjoint.
 
+::live grp-permutations/own show=order
+
 ::drills orders
 
 ## Taking longer steps
@@ -155,6 +161,8 @@ For a permutation with several cycles this happens to each cycle by itself, sinc
 
 ::drills longer-steps
 
+::live grp-permutations/own show=steps
+
 ## Fifty-two and fifty-four
 
 We come back to the large decks. One could write down the journeys of all $52$ cards. But look again at the table for $8$ cards. The upper half goes from $i$ to $2i$. The lower half goes from $i$ to $2i - 7$. So *a shuffle doubles the place*, and takes away $7$ if the result is $7$ or more. The last card, in place $7$, goes to $14 - 7 = 7$ and stays. For all the others the new place is the remainder of $2i$ on division by $7$.
@@ -175,6 +183,8 @@ Let $1 \le j \le 52$. The card from place $j$ is back after $m$ shuffles exactly
 :::
 
 So for $54$ cards the number of shuffles is $1$, $2$, $4$, $13$, $26$ or $52$. If it were not $52$, it would divide $4$ or $26$. Now $2^4$ leaves the remainder $16$. For $26$, note that $2^6 = 64$ leaves $11$, so $2^{12}$ leaves the remainder of $121$, which is $15$, and $2^{13}$ leaves $30$, and $2^{26}$ leaves the remainder of $900$, which is $52$. Neither is $1$. So it takes $52$ shuffles, and the second card has then been in every place but the first and the last.
+
+::live grp-permutations/deck
 
 :::recall guess
 You guessed for $8$ and for $10$ cards. What would you now say decides the number?

@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-left-coset-to-right-coset
 references:
 - grp.cosets.left-right-bijection
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: It gives the cosets of $H$ in $S_3$, so the displayed left and right sets can be read.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality test for cosets shows that the two displayed representatives name the same left coset.

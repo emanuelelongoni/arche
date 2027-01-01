@@ -1,0 +1,164 @@
+owner: dev.top.fixed.watching.water-in-a-bowl
+piles:
+- name: watch
+  title: Is this a height?
+  show: 2
+  place: after the theorem on heights
+  note: '*Three questions.* Is it lowest only at the point? Does a step never raise it? Does it really fall elsewhere?'
+  items:
+  - id: dev.top.fixed.watching.water-in-a-bowl/choose-height
+    marks:
+      purpose: test-a-height
+      capability: apply
+      about:
+      - top.fixed.watching
+      needs: []
+      world: plane
+      load: 2
+      belief: A coordinate that shrinks is enough.
+    form: choice
+    question: 'For the step $(x, y) \mapsto \bigl(y, -\frac x2\bigr)$ and the point $(0, 0)$: which of these quantities never rises in a step, and is a
+      bowl?'
+    many: true
+    options:
+    - $x^2$
+    - $x^2 + y^2$
+    - $y^2$
+    - $|x| + |y|$
+    notes:
+    - What becomes of $(0, 1)$?
+    - ''
+    - Where is it $0$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'The step sends $(x, y)$ to $(y, -\frac x2)$. $x^2 + y^2$ becomes $y^2 + \frac{x^2}4$, never more. $|x| + |y|$ becomes $|y| + \frac{|x|}2$,
+      never more. $x^2$ becomes $y^2$, and $y^2$ is no bowl: it is $0$ on a whole line.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.watching.water-in-a-bowl/what-follows
+    marks:
+      purpose: stable-or-more
+      capability: recognise
+      about:
+      - top.fixed.watching
+      needs: []
+      world: plane
+      load: 2
+      belief: If the height falls almost everywhere, the theorem gives convergence.
+    form: choice
+    question: 'Take the step $(x, y) \mapsto \bigl(y, -\frac x2\bigr)$ and $V = x^2 + y^2$. At which points does the height stand still in one step, and what does the theorem give for this step and this height?'
+    options:
+    - only at $(0, 0)$; asymptotically stable
+    - on the line $y = 0$; stable
+    - on the line $x = 0$; stable
+    notes:
+    - Calculate the difference for $(0, 1)$.
+    - Calculate the difference once more.
+    - ''
+    answer: 2
+    explanation: '$V$ falls by $\frac34x^2$. So it stands still for $x = 0$, on a whole line. The theorem in its first part gives stability. (The point
+      also attracts: after two steps the height is a quarter of $V$. But that needs one more look.)'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.watching.water-in-a-bowl/jump
+    marks:
+      purpose: the-trap-for-steps
+      capability: explain
+      about:
+      - top.fixed.watching
+      needs: []
+      world: metric space
+      load: 2
+      belief: Continuity is only there for convenience.
+    form: choice
+    question: Where does the proof use that the step $T$ is continuous at $p$, if one wants to show only that $p$ is stable?
+    options:
+    - To see that a point near $p$ cannot jump over the rim.
+    - To see that the rim is compact.
+    - To see that the height does not rise.
+    notes:
+    - ''
+    - That is a property of the rim.
+    - That is assumed, for points of $K$ that stay in $K$.
+    answer: 0
+    explanation: A step could jump over the rim to a point outside, at which nothing is known about the height. Continuity at $p$ gives a smaller disc from
+      which no step leaves the larger one.
+    lean:
+      status: open
+      scope: To be written.
+- name: flow
+  title: Without solving
+  show: 2
+  place: after the pendulum
+  note: '*Calculate $\dot V$* from the law: each partial derivative of $V$ times the speed of its coordinate.'
+  items:
+  - id: dev.top.fixed.watching.water-in-a-bowl/compute-dot
+    marks:
+      purpose: compute-the-slope
+      capability: apply
+      about:
+      - ana.plane-flows.lyapunov
+      needs: []
+      world: plane
+      load: 1
+      belief: One has to solve the equation first.
+    form: numbers
+    question: Let $x' = -x + y$, $y' = -x - y$ and $V = x^2 + y^2$. How large is $\dot V$ at $(1, 2)$? And at $(3, 0)$?
+    rows:
+    - at $(1, 2)$
+    - at $(3, 0)$
+    answer:
+    - -10
+    - -18
+    explanation: $\dot V = 2x(-x + y) + 2y(-x - y) = -2x^2 - 2y^2$. The mixed terms cancel. So it is $-2V$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.watching.water-in-a-bowl/silent-height
+    marks:
+      purpose: stable-only
+      capability: explain
+      about:
+      - ana.plane-flows.lyapunov
+      needs: []
+      world: plane
+      load: 1
+      belief: Stable points attract in the end.
+    form: yesno
+    question: For $x' = y$, $y' = -x$ the height $x^2 + y^2$ is constant along the solutions. Does $(0, 0)$ attract what is near?
+    answer: false
+    explanation: The solutions run on circles. A height that is constant shows stability and at the same time that nothing except the point itself tends
+      to the point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.watching.water-in-a-bowl/flaw-wrong-bowl
+    marks:
+      purpose: failing-height
+      capability: explain
+      about:
+      - ana.plane-flows.lyapunov
+      - top.fixed.watching
+      needs: []
+      world: plane
+      load: 1
+      belief: A height that fails proves instability.
+    form: choice
+    question: The law $x' = f(x)$ in the plane rests at $(0, 0)$. Somebody tries $V = x^2 + y^2$ and finds a point where $\dot V > 0$. What follows about the stability of $(0, 0)$?
+    options:
+    - It is not stable.
+    - Nothing.
+    - It is stable but does not attract.
+    notes:
+    - The theorem says "if", not "only if".
+    - ''
+    - The theorem says nothing if its condition fails.
+    answer: 1
+    explanation: The point found rules out this height for every region that contains the point. Smaller regions have to be tested by themselves. The same height may work nearer to $(0, 0)$, or another one may work. For $x' = -x + 3y$, $y' = -y$ the height $x^2 + y^2$ rises at $(1, 1)$, since $\dot V = 2$ there. But for $x^2 + 4y^2$ we get $\dot V = -2\bigl(x - \frac32y\bigr)^2 - \frac72y^2$, so $(0, 0)$ is asymptotically stable. For $x' = x$, $y' = -y$ there are such points too, and $(0, 0)$ is not stable.
+    lean:
+      status: open
+      scope: To be written.

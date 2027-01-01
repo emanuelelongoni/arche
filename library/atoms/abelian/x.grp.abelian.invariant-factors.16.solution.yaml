@@ -36,6 +36,16 @@ references:
 - lesson.grp.abelian.converse-of-lagrange
 - lesson.grp.abelian.generators
 - tech.tabulate-and-guess
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The formula for $N(n)$ as the product of partition numbers is used throughout, including $N(p^a) = P(a)$ and the value $N(64) = P(6) = 11$.
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic
+  capability: apply
+  reason: Part (c) uses that $N(n) = 1$ exactly for squarefree $n$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: The distinctions between squarefree integers and between one, two or three primes in an exponent rely on unique prime factorisation.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

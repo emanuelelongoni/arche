@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.forcing.martin
+  capability: apply
+  reason: The proof uses $\mathrm{MA}_{\aleph_1}$ to obtain a filter $G$ in $W$ meeting every tail $W_\beta$, and uses the ccc of the orders.
+- atom: logic.forcing.order
+  capability: apply
+  reason: The proof works with the order of conditions, compatibility, antichains, dense subsets and filters.
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: The recursion runs through $\xi<\omega_1$ and takes suprema at limits, so it uses that $\omega_1$ is the first uncountable ordinal.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: At each stage one chooses a condition $q_\xi\in W_{\alpha_\xi}$ with the required incompatibility, a choice not determined by a rule.
 proves: logic.forcing.linked
 parts:
 - id: idea

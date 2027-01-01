@@ -19,6 +19,28 @@ references:
 - grp.permutations.false-splits-iff-all-cycles-odd
 - grp.permutations.sign-of-a-cycle
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: The corollary states that the centraliser consists of products of powers of the cycles when their lengths are pairwise distinct, which is the hypothesis missing from step 2.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: It provides the true class of the twenty $3$-cycles in $A_5$, showing that the claim is false.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Step 3 begins from the fact that a cycle of odd length is even.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: A power of a cycle of odd length is a power of an even permutation, so it is even by the sign homomorphism.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: Step 4 is justified by applying the splitting criterion to the absence of an odd centralising permutation.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The corrected centraliser has order $3 \cdot 1^2 \cdot 2! = 6$, which is the formula for the centraliser from the cycle multiplicities.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The transposition $(4\,5)$ commutes with $(1\,2\,3)$ because they act on disjoint points.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by checking the hypothesis of the centraliser formula against

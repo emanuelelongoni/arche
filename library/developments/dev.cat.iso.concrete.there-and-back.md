@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-same" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.iso.concrete.there-and-back/checks/
 mathematics: dev.cat.iso.concrete.there-and-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -114,12 +116,16 @@ A homomorphism makes no such promise either. It says: if $ab = c$, then $f(a)f(b
 
 > A bijection that respects a *relation* may make new pairs true. A bijection that respects an *operation* cannot: for all $a$ and $b$ the result was already there, and there is no room for a second one.
 
+::proofs one-result
+
 The map from the divisors of $6$ to those of $8$ made one more pair true. $2$ does not divide $3$, but the image $2$ divides the image $4$. [There was room for it][^room]. This is why nothing has to be checked on the way back for [monoids][^monoid], rings and vector spaces. They are described by operations. For orders and for spaces something has to be checked, because in them some things may hold or not hold.
 
 [^room]: ![room]
   A large dot in row $a$ and column $b$ means that $a$ divides $b$. There are nine for the divisors of $6$ and ten for those of $8$. The new one is ringed.
 
 [^monoid]: A monoid has a product with $(ab)c = a(bc)$ and an identity. Maps between monoids are asked to respect both.
+
+::live cat-iso/divisors
 
 :::pause
 If you know continuous maps: can a continuous map be one-to-one and reach everything, although the way back is not continuous?

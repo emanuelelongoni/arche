@@ -23,3 +23,13 @@ source_proof_group:
 references:
 - grp.linear.isometry-determined-by-three-points
 - grp.linear.orthogonal-group
+requires:
+- atom: grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
+  capability: read
+  reason: The comparison contrasts the basis-following proof with the proof from preserved dot products.
+- atom: grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved
+  capability: read
+  reason: This is the dot-product proof whose direct proof of linearity is compared.
+- atom: grp.linear.isometry-determined-by-three-points
+  capability: read
+  reason: The basis-following proof is said to confirm its answer by this uniqueness theorem about three points.

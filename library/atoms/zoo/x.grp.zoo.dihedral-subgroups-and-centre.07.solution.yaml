@@ -17,10 +17,28 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.zoo.dn-subgroup-count
 - grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
+requires:
+- atom: grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
+  capability: state
+  reason: The solution declares steps (A), (B) and (C) valid by referring to this proof's intersection, cyclic and reflection cases.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The multiplication rules show that $\langle r^d, s r^k\rangle$ contains every $s r^{k+dj}$, so only the residue of $k$ modulo $d$ matters.
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: The corrected number of subgroups is $\tau(n)+\sigma(n)$, with $d$ subgroups of the reflection kind for each divisor $d$.
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: The comparison $28$ versus $16$ for $n=6$ uses the values of the divisor-count and divisor-sum functions at $6$.
 annotations:
   technique_note:
-  - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value
-    of $n$.
+  - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value of $n$.
   related_uses:
-  - '[[grp.zoo.dn-subgroup-count]]; overcounting of the same kind in counting subgroups of order $p$ by
-    their generators, each subgroup having $p - 1$ of them ([[grp.actions.cauchy]]); [[grp.pgroups.counting-subgroups]].'
+  - '[[grp.zoo.dn-subgroup-count]]; overcounting of the same kind in counting subgroups of order $p$ by their generators,
+    each subgroup having $p - 1$ of them ([[grp.actions.cauchy]]); [[grp.pgroups.counting-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B20.lean
+  declaration: Arche.Lessons.Sol.L8.B20.flawed_count
+  scope: 'Proved for every n at least 1: steps A to C, the failure of the distinctness in step D (each d gives d
+    distinct subgroups, each obtained n/d times), the total tau(n) + sigma(n), agreement with tau(n) + n tau(n)
+    only for n = 1, and the values 28 and 16 for n = 6.'

@@ -24,6 +24,37 @@ references:
 - grp.pgroups.minimal-normal-order-p
 - grp.pgroups.unique-subgroup-of-order-p
 - tech.act-on-cosets
+requires:
+- atom: grp.pgroups.minimal-normal-order-p
+  capability: apply
+  reason: Its third statement puts $\Omega$ inside every non-trivial normal subgroup of $G$ that lies in $H$, which yields the equivalence in (a).
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It shows that a non-trivial subgroup of the prime-order group $\Omega$ must be all of $\Omega$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Since $\Omega$ lies in the centre, it shows that $\Omega$ is a normal subgroup of $G$ other than $1$ in the last implication of (a).
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It identifies the kernel of the action on the left cosets of $H$ with the largest normal subgroup of $G$ contained in $H$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It supplies the criterion that an action is faithful exactly when its kernel is $1$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: It writes the kernel of the action on $X$ as the intersection of the stabilisers $G_x$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives orbit size $8$ when a stabiliser in $Q_8$ is trivial and stabiliser order $8/4=2$ for a corner in $D_4$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It supplies the centre $Z(Q_8)=\lbrace I,-I\rbrace$, so in (c) the subgroup $\Omega$ of order $2$ is $\lbrace\pm I\rbrace$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that every non-trivial subgroup of $Q_8$ contains $-1$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies the action of $D_4$ on the four corners of a square and the half turn $r^2$ that fixes no corner.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]].'

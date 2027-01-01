@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-linear-law-change-solved" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.exponential.ball-on-the-ice/checks/
 mathematics: dev.ana.ode.exponential.ball-on-the-ice/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -105,6 +107,8 @@ Now we can say which functions occur. This was your list:
 
 *In every solution stand only sums of functions $t^ke^{\lambda t}$*, where $\lambda$ is an eigenvalue and $k$ is smaller than the size of the matrix. In real terms these are $t^ke^{\alpha t}\cos\beta t$ and $t^ke^{\alpha t}\sin\beta t$. No $\frac1t$ can occur, no $\sqrt t$, no $e^{t^2}$, and no end after a finite time. If you see one of these in nature, the law was not linear, or it changed with time, or there were infinitely many numbers.
 
+::live ana-ode/own-law
+
 ## What the exponential keeps
 
 The splitting can be said for the whole operator at once. Let $D$ be the operator that is $\lambda$ on the part that belongs to $\lambda$. Then $T = D + N$ with a nilpotent $N$, and the two commute.
@@ -155,7 +159,11 @@ $e^{(t + h)A} = e^{tA}e^{hA}$, so $d(t + h) = d(t)\,d(h)$. So the slope at $t$ i
 
 For a real matrix $A$ the number $e^{t\operatorname{tr}A}$ is the factor by which $e^{tA}$ changes volumes. *The trace of a real law is the relative rate at which volume grows*, everywhere and at all times: in a short time $h$ about the part $h\operatorname{tr}A$ is added. (With eigenvalues there is a second proof: the determinant is the product of all $e^{\lambda_i}$, and the trace is the sum of all $\lambda_i$, both counted with multiplicity.)
 
+::proofs two-proofs
+
 ::drills volume
+
+::live ana-ode/own-law show=cloud
 
 :::write whole-proof proof | All solutions
 Let $A$ be a complex $n$ by $n$ matrix. Prove without looking back that each component of each solution of $x' = Ax$ is a sum of functions $c\,t^ke^{\lambda t}$ with constants $c$, eigenvalues $\lambda$ of $A$ and $k < n$. You may use that $e^{tA}x_0$ is the solution, that $e^{B + C} = e^Be^C$ if $B$ and $C$ commute, and that every vector is a sum of vectors $v$ with $(A - \lambda)^nv = 0$ for eigenvalues $\lambda$.

@@ -13,3 +13,16 @@ source:
 refutes: grp.homs.false-characteristic-through-normal
 references:
 - grp.homs.false-normal-is-characteristic
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The witness asserts that $H$ is not characteristic in $V_4$, so its defining condition under all automorphisms is needed.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $V_4$, the subgroup $K$ is normal only because every subgroup of an abelian group is normal.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: read
+  reason: The notation $V_4$ and the order-two subgroup $H=K=\lbrace e,a\rbrace$ are read from the list of subgroups of the four-group.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: To see that $H$ is not characteristic, the reader uses that an automorphism of $V_4$ may move $a$ to another non-identity element.

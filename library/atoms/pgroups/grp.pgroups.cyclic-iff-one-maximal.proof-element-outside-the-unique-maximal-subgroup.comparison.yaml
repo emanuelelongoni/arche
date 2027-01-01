@@ -17,3 +17,10 @@ source_proof_group:
 - grp.pgroups.cyclic-iff-one-maximal.proof-lift-one-generator
 - grp.pgroups.cyclic-iff-one-maximal.proof-element-outside-the-unique-maximal-subgroup
 references: []
+requires:
+- atom: grp.pgroups.cyclic-iff-one-maximal.proof-lift-one-generator
+  capability: read
+  reason: The comparison describes the lifting proof as tying all five conditions to the number $d(G)$ and relying on the basis theorem.
+- atom: grp.pgroups.cyclic-iff-one-maximal.proof-element-outside-the-unique-maximal-subgroup
+  capability: read
+  reason: The comparison describes the outside-element proof as shorter and independent of the Frattini quotient for the one equivalence.

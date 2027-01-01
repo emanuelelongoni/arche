@@ -18,3 +18,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: It defines the commutator subgroup $[L,H]$ and hence the iterated commutator $[L,H,K]=[[L,H],K]$ asked about in the question.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step (4) says that the elements $[c, k]$ generate $[L, H, K]$, so the meaning of generating is needed.

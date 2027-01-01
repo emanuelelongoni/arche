@@ -28,3 +28,22 @@ source_proof_group:
 - grp.homs.butterfly.proof-kill-a0-first
 - grp.homs.butterfly.proof-wing-to-wing
 references: []
+requires:
+- atom: grp.homs.butterfly.proof-diamond
+  capability: read
+  reason: The comparison calls this the double-diamond proof and follows how it applies the second isomorphism theorem one wing at a time.
+- atom: grp.homs.butterfly.proof-wing-to-wing
+  capability: read
+  reason: The comparison describes this proof as unpacking the identification into one chain from wing to wing.
+- atom: grp.homs.butterfly.proof-kill-a0-first
+  capability: read
+  reason: The comparison describes the quotient-first proof obtained by dividing by $A_0$ first.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: read
+  reason: Both the double-diamond and wing-to-wing proofs use the lemma that the body meets each wing in the same subgroup.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The double-diamond proof hands the identification of each wing to the second isomorphism theorem.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: The quotient-first proof uses the rule that going down and back up multiplies by the kernel when it identifies $K$ as a preimage.

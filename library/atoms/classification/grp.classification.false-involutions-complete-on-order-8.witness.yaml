@@ -5,10 +5,32 @@ status: draft
 body: |-
   $C_8$ and $Q_8$ each have exactly one element of order $2$. They are not isomorphic: $C_8$ is abelian and $Q_8$ is not.
 
-  *Where the argument fails.* Four different values among five groups leave one value shared. Equal values prove isomorphism only for values that no two classes share, and only once the list of the family is known: given the list of the groups of order $8$, two groups of order $8$ with $3$, $5$ or $7$ elements of order $2$ are isomorphic. For a pair with the shared value $1$, another invariant is needed. Here the number of elements of order $4$ (two in $C_8$, six in $Q_8$) separates them.
+  *Where the argument fails.* Four different values among five groups leave one value shared. Equal values prove isomorphism only for values that no two classes share, and that they do not share them must be proved. The list of the groups of order $8$ is one way: it shows that two groups of order $8$ are isomorphic if both have the same number $k$ of elements of order $2$ and $k$ is $3$, $5$ or $7$. For a pair with the shared value $1$ one needs more information. Here the number of elements of order $4$ (two in $C_8$, six in $Q_8$) separates them.
 source:
   path: lessons/groups/classification/01-what-classifying-means.md
   first: 281
   last: 289
 refutes: grp.classification.false-involutions-complete-on-order-8
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness counts the elements of order $2$ in both groups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness uses the quaternion group $Q_8$, whose definition supplies its elements.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication theorem for $Q_8$ shows that it has exactly one element of order $2$ and that it is not abelian.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: In the cyclic group $C_8$, the count of elements of each order gives exactly one element of order $2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic group $C_8$ is abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Abelian and non-abelian are the properties used to separate $C_8$ and $Q_8$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism preserves commutativity, so an abelian group cannot be isomorphic to a non-abelian one.

@@ -16,3 +16,19 @@ refutes: grp.actions.false-subgroup-has-no-more-classes
 references:
 - grp.actions.commuting-probability-bound
 - x.grp.actions.class-equation.08
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Counting the four classes of $D_5$ and the five classes of its subgroup uses the definition of conjugacy class.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness uses $D_5$ of order $10$ and the rotation $r$ in the notation of the dihedral group.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_5$ the theorem identifies the classes of rotations as the inverse pairs and puts the five reflections in one class, giving the four classes listed.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup $\langle r\rangle$ is asserted to be abelian through the theorem that cyclic groups are abelian, so its elements can be counted as singleton classes.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: In an abelian group the one-element classes are exactly the central elements, so the five elements of $\langle r\rangle$ give five classes.

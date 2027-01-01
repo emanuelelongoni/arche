@@ -17,3 +17,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The task asks for injective homomorphisms from the stated sources to $S_4$, so the definition of homomorphism is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (a) and (c) name $C_4$ and $C_8$ as cyclic groups, so the definition of a cyclic group is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The groups are specified by their orders, as in the cyclic group of order $4$ and the order $8$, so the term order of a group is used.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target $S_4$ is the symmetric group on four letters, which must be known as a group.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (b) describes $V_4$ using squares such as $a^2 = b^2 = c^2 = e$, so integer powers must be understood.

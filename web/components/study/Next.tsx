@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, type Belief } from "../../lib/study/known";
 import {
@@ -11,6 +12,7 @@ import {
   byReading,
   choose,
   mostDoubt,
+  nextCheck,
   due,
   further,
   questionFor,
@@ -26,12 +28,14 @@ import {
   type Said,
 } from "../../lib/study/next";
 import { aim as aimOf } from "../../lib/study/path";
-import { wayTo } from "../../lib/study/way";
+import { compose, progress, settled } from "../../lib/study/stretch";
+import { EVERYTHING, wayTo } from "../../lib/study/way";
 import { answered, Asking, Back, FromMemory } from "./Asked";
+import { Calendar } from "./Calendar";
 import { Grown } from "./Grown";
-import { Short } from "./Path";
 import { data } from "./readings";
 import { Talk } from "./Talk";
+import { Weeks } from "./Weeks";
 
 /** During an assessment the belief is worked out after every answer, so it is drawn more roughly. */
 const QUICK = 600;
@@ -44,7 +48,7 @@ function Why({ data: d, belief: b, of, goal, minutes }: { data: NextData; belief
   const link = (i: number) => <Link href={d.readings[i].href}>{name(d.readings[i])}</Link>;
   const weak = r.needs.filter((i) => b.held[i] < 0.7);
   const firm = r.needs.filter((i) => b.held[i] >= 0.7);
-  const aim = goal && wayTo(d, goal).has(of) ? aimOf(d, goal)?.title : null;
+  const aim = goal && goal !== EVERYTHING && wayTo(d, goal).has(of) ? aimOf(d, goal)?.title : null;
   return (
     <p className="why">
       {d.subjects[r.tree].title}, about {r.minutes} minutes{r.minutes > minutes && ", which need not be in one go"}. {!r.needs.length && "It needs nothing before it. "}
@@ -93,7 +97,11 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data().then(setData, () => fail(true));
+    const end = begin("placement");
+    data(said().goal).then(
+      (next) => { end?.("ok"); setData(next); },
+      (e) => { end?.(failure(e)); fail(true); },
+    );
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;
@@ -113,11 +121,12 @@ function Known({ data: d }: { data: NextData }) {
   const [f, setForm] = useState<Form>(form);
   const work = useCallback(
     (minutes: number): View => {
-      const s = said();
+      const told = said();
       const log = answers();
       const now = Date.now();
-      const running = !!s.began && !s.ended;
-      const belief = beliefOf(d, log, s, now, running ? QUICK : undefined);
+      const running = !!told.began && !told.ended;
+      const belief = beliefOf(d, log, told, now, running ? QUICK : undefined);
+      const s = settled(d, belief, log, told, now);
       return { s, log, now, belief, items: running ? [] : today(d, belief, log, s, now, minutes) };
     },
     [d],
@@ -191,7 +200,7 @@ function Known({ data: d }: { data: NextData }) {
           data={d}
           said={s}
           start={(told, questions) => {
-            change((x) => Object.assign(x, told, { scope: x.goal ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
+            change((x) => Object.assign(x, told, { scope: x.goal && x.goal !== EVERYTHING ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
             setTalk(false);
             top();
           }}
@@ -232,10 +241,11 @@ function Known({ data: d }: { data: NextData }) {
     );
 
   const chosen = choose(d, belief, log, s, now);
+  const weeks = progress(d, belief, log, s, now);
   const planned = v.items.find((i) => i.kind === "step");
   const steps = (["deepen", "expand"] as const).map((kind) => further(d, belief, log, s, now, kind)).filter((x) => x !== null && x.id !== (planned?.kind === "step" ? planned.step.id : null)) as Further[];
   const known = (r: { id: string }, has: boolean) => change((x) => void (x.says[r.id] = { has, at: Date.now() }));
-  const Acts = ({ of }: { of: { id: string } }) => (
+  const Acts = ({ of, plan }: { of: { id: string }; plan?: NextReading }) => (
     <p className="next__acts">
       <button type="button" className="rows__let" onClick={() => known(of, true)}>
         I know this
@@ -243,6 +253,7 @@ function Known({ data: d }: { data: NextData }) {
       <button type="button" className="rows__let" onClick={() => change((x) => void (x.later[of.id] = Date.now() + 7 * DAY))}>
         Not this week
       </button>
+      {plan && <Calendar of={plan} />}
     </p>
   );
   const Offer = ({ of }: { of: number }) => (
@@ -251,7 +262,7 @@ function Known({ data: d }: { data: NextData }) {
         {name(d.readings[of])}
       </Link>
       <Why data={d} belief={belief} of={of} goal={s.goal} minutes={f.minutes} />
-      <Acts of={d.readings[of]} />
+      <Acts of={d.readings[of]} plan={d.readings[of]} />
     </>
   );
   const Step = ({ of: x }: { of: Further }) => (
@@ -261,13 +272,13 @@ function Known({ data: d }: { data: NextData }) {
       </Link>
       <p className="why">
         {x.idea && `The idea is “${x.idea}”. `}
-        <span dangerouslySetInnerHTML={{ __html: x.why }} /> It starts from{" "}
+        <span dangerouslySetInnerHTML={{ __html: x.why }} /> {x.from.length > 0 && "It starts from "}
         {listed(x.from.map((i) => <Link href={d.readings[i].href}>{name(d.readings[i])}</Link>))}
       </p>
       <Acts of={x} />
     </>
   );
-  const ways = (x: Further) => (x.kind === "deepen" ? "Go deeper" : `Look across, to ${x.in!.toLowerCase()}`);
+  const ways = (x: Further) => (x.last ? "Go on" : x.kind === "deepen" ? "Go deeper" : `Look across, to ${x.in!.toLowerCase()}`);
   const heading = (x: Item) => (x.kind === "back" ? "Coming back" : x.kind === "assess" ? "Some questions" : x.kind === "read" ? "Go on" : x.kind === "write" ? "From memory" : ways(x.step));
   const show = (x: Item, done: () => void, open: boolean) => {
     if (x.kind === "read") return <Offer of={x.of} />;
@@ -278,7 +289,7 @@ function Known({ data: d }: { data: NextData }) {
       return (
         <>
           <p className="why">
-            {x.scope.startsWith("tree:") ? `You said that you have been at ${title.toLowerCase()} before. What do you have already?` : x.why === "begin" ? `Before you begin with ${title.toLowerCase()}: do you have what its first readings need, and are they new to you?` : `You have read on in ${title.toLowerCase()}, and time has passed. What is still there?`} At most {most} questions.
+            {x.why === "reached" ? "You have done what the last weeks were for. What of it has stayed? The answers shape what comes now." : x.scope.startsWith("tree:") ? `You said that you have been at ${title.toLowerCase()} before. What do you have already?` : x.why === "begin" ? `Before you begin with ${title.toLowerCase()}: do you have what its first readings need, and are they new to you?` : `You have read on in ${title.toLowerCase()}, and time has passed. What is still there?`} At most {most} questions.
           </p>
           <p className="next__acts">
             <button type="button" className="btn" onClick={() => assess(x.scope)}>
@@ -298,8 +309,7 @@ function Known({ data: d }: { data: NextData }) {
 
   return (
     <div className="desk next">
-      {inIt.length > 0 && scope && now - s.ended! < DAY && <Found data={d} belief={belief} among={scope.among} log={inIt} />}
-      <Short data={d} belief={belief} log={log} said={s} now={now} assess={() => assess(`goal:${s.goal}`)} />
+      {inIt.length > 0 && scope && now - s.ended! < DAY && <Found data={d} belief={belief} among={scope.among} log={inIt} shown={log.some((l) => l.result === "right") || Object.values(s.says).some((x) => x.has)} />}
       <section ref={box} tabIndex={-1} aria-label="What to do now">
         <div className="next__form">
           <h2 className="t-h2">Now</h2>
@@ -334,6 +344,19 @@ function Known({ data: d }: { data: NextData }) {
           </details>
         )}
       </section>
+      {weeks && (
+        <Weeks
+          data={d}
+          progress={weeks}
+          said={s}
+          check={nextCheck(d, log, s)}
+          known={(id) => known({ id }, true)}
+          // Not for four weeks: then something else has its turn.
+          swap={(ids) => change((x) => (ids.forEach((id) => (x.later[id] = Date.now() + 28 * DAY)), (x.stretch = null)))}
+          next={() => change((x) => void (x.stretch = compose(d, belief, log, { ...s, stretch: null }, Date.now())))}
+          whole={() => change((x) => void (x.fresh = {}))}
+        />
+      )}
 
       {steps.map((x) => (
         <section key={x.kind} className="next__step" data-kind={x.kind}>
@@ -450,11 +473,11 @@ function Session({ items, one, heading, show, anew }: { items: Item[]; one: bool
 }
 
 /** What an assessment found, in words: how far the reader seems to have come, and where it ends. */
-function Found({ data: d, belief: b, among, log }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[] }) {
+function Found({ data: d, belief: b, among, log, shown }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[]; shown: boolean }) {
   const own = d.readings.flatMap((_, i) => (among[i] ? [i] : []));
-  // Without one good answer the questions showed nothing of the kind, however probable a reading was before them.
-  const some = log.some((l) => l.result === "right");
-  const has = (i: number) => some && b.held[i] >= 0.75;
+  // The belief is drawn by chance and varies by some hundredths. Without a single right answer, and without a word of the
+  // reader's own, it is a guess from the others, and nothing is said to be there.
+  const has = (i: number) => shown && b.held[i] >= 0.75;
   // The last ones that they seem to have, nearest to what was asked.
   const last = own.filter((i) => has(i) && !own.some((k) => has(k) && d.readings[k].needs.includes(i))).sort((x, y) => b.held[y] - b.held[x]);
   const edge = own.filter((i) => b.edge[i] > 0.25).sort((x, y) => b.edge[y] - b.edge[x]);
@@ -463,8 +486,8 @@ function Found({ data: d, belief: b, among, log }: { data: NextData; belief: Bel
     <section className="next__found">
       <h2 className="t-h2">What the {log.length === 1 ? "question" : "questions"} showed</h2>
       <p>
-        {last.length ? <>You seem to have come as far as {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
-        {edge.length > 0 && <>The next things within your reach, and probably new to you, are {listed(edge.slice(0, 3).map(link))}</>}
+        {last.length ? <>The furthest that you seem to have come: {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
+        {edge.length > 0 && <>The next things within your reach, and probably new to you: {listed(edge.slice(0, 3).map(link))}</>}
       </p>
     </section>
   );
@@ -579,7 +602,7 @@ export function NextLine() {
     const look = async () => {
       const s = said();
       if (!asked(s)) return set({ r: null, back: 0 });
-      const d = await data().catch(() => null);
+      const d = await data(s.goal).catch(() => null);
       if (!d || gone) return;
       const log = answers();
       const b = beliefOf(d, log, s, Date.now(), QUICK);

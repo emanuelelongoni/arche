@@ -32,6 +32,34 @@ references:
 - grp.pgroups.false-converse-of-lagrange
 - grp.sylow.no-simple-below-60
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The lists for $S_3$ and $S_4$ and the permutations written in the $A_5$ part require the group of all permutations of a finite set.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The symbol $A_3$ in the $S_3$ list and the even permutations used for $A_5$ are cases of the alternating group.
+- atom: grp.permutations.order-of-sn
+  capability: read
+  reason: The inequality $60 > 24$ uses the number of elements of the symmetric groups $S_m$ with $m$ at most $4$.
+- atom: grp.pgroups.eg-s4-has-every-order
+  capability: apply
+  reason: The answer for $S_4$ is taken directly from the example showing that it has a subgroup of every dividing order.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The statement that $A_4$ has subgroups of orders $1, 2, 3, 4, 12$ but none of order $6$ is the subgroup list of $A_4$.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The subgroups exhibited for $D_6$ use its generators $r$ and $s$ and the relation $s r s^{-1} = r^{-1}$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The assertion that the kernel of the action on the $m$ left cosets lies in $H$ is what the $n!$ theorem records.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The simplicity of $A_5$ gives the trivial kernel, and its order $60$ enters the final inequality.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Identifying the kernel of the homomorphism into $S_m$ as a normal subgroup of $A_5$ uses that kernels are normal.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]].'

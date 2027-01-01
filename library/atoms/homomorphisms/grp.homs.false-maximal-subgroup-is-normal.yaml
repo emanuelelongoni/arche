@@ -12,3 +12,16 @@ source:
   last: 469
 references:
 - grp.homs.maximal-normal-subgroup
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim uses the notion of a maximal subgroup of a group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that a maximal subgroup is normal uses the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient by a maximal subgroup is the quotient group mentioned in the claim.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim says that the resulting quotient is a simple group, so the definition of simple group is needed.

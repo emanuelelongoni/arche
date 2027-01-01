@@ -14,3 +14,16 @@ source:
   last: 400
 references:
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The example decides which subgroups are minimal and whether a least element exists in the inclusion order.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: state
+  reason: The list of the five non-trivial subgroups of $S_3$ and their orders is the one supplied by that theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem leaves a subgroup of prime order $2$ or $3$ with no subgroup other than itself and $\lbrace e \rbrace$.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: Statement 4 turns the existence of four minimal elements into the absence of a least element in this subgroup poset.

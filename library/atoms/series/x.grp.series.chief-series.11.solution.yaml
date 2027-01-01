@@ -5,7 +5,7 @@ status: draft
 body: |-
   (a) Let $V = \mathbb{F}_2^3$ with basis $e_1, e_2, e_3$, and let $T$ be the linear map with $T e_1 = e_2$, $T e_2 = e_3$, $T e_3 = e_1 + e_2$. Following $e_1$:
 
-  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+  $$\begin{gathered}e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \\ \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .\end{gathered}$$
 
   These are seven different vectors, so $T$ permutes the seven non-zero vectors of $V$ in one cycle; in particular $T$ is invertible of order $7$. Let $G$ be the group of the $56$ maps $v \mapsto T^i v + w$ of $V$ ($0 \le i < 7$, $w \in V$), and $N$ the subgroup of the $8$ translations $\tau_w : v \mapsto v + w$, isomorphic to $C_2^3$. Conjugating $\tau_w$ by $v \mapsto T^i v + w'$ gives $\tau_{T^i w}$, so $N \trianglelefteq G$. Let $1 \ne X \le N$ be normal in $G$, and $\tau_w \in X$ with $w \ne 0$. Then $X$ contains $\tau_{T^i w}$ for all $i$, that is, every $\tau_u$ with $u \ne 0$; so $X = N$. Hence $N$ is a minimal normal subgroup of $G$, and $N/1 \cong C_2^3$ is a chief factor. The chief series is $G > N > 1$.
 
@@ -30,6 +30,37 @@ references:
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
 - x.grp.series.minimal-normal-subgroups.07
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: The construction begins with the linear map $T$ on $V=\mathbb{F}_2^3$ defined on the basis $e_1,e_2,e_3$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: The subgroup $N$ of translations is identified with the elementary abelian group $C_2^3$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof checks that $N$ is normal in $G$ and that no non-trivial normal subgroup $X$ of $G$ lies properly inside $N$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The conclusions identify $N/1$ and $B/1$ as chief factors and produce the chief series $G>N>1$ and $W>B>1$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Showing that no non-trivial proper normal subgroup lies inside $N$ or $B$ proves that these are minimal normal subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The group has $56$ elements and $N$ has $8$, so Lagrange's theorem gives $[G:N]=7$.
+- atom: grp.series.chief-factor-structure
+  capability: apply
+  reason: Part 1 describes a chief factor that is neither abelian nor simple as a direct power of a non-abelian simple group with at least two factors.
+- atom: grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap
+  capability: apply
+  reason: This construction supplies the group $W$ of order $7200$ and shows that no normal subgroup of $W$ lies strictly between $1$ and $B$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $A$ is a proper non-trivial normal subgroup of $B$, the group $B$ is not simple.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Since $[G:N]=7$ is prime, the prime index theorem makes $N$ maximal, so no subgroup lies strictly between $N$ and $G$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] in (a): a vector space extended by a linear map that leaves no

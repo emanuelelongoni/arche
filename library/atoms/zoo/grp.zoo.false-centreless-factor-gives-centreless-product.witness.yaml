@@ -13,3 +13,28 @@ source:
 refutes: grp.zoo.false-centreless-factor-gives-centreless-product
 references:
 - grp.cosets.product-formula
+requires:
+- atom: grp.zoo.s3-times-c2
+  capability: apply
+  reason: It provides $G = S_3 \times C_2$ and the value $Z(G) = \lbrace e \rbrace \times C_2$ of order $2$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the displayed count $|HK| = 6 \cdot 6 / 3 = 12$ for the two subgroups.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the homomorphism $S_3 \to C_2$ that records parity and whose graph is $K$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The even permutations of $S_3$ form $A_3$, giving $H \cap K = A_3 \times \lbrace e \rbrace$ of order $3$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $S_3$ trivial centre, and the subgroup $K$ isomorphic to $S_3$ therefore also has trivial centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument must see that $H$ and $K$ are centreless while $G$ is not.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The maps $x \mapsto (x, \bar\varepsilon(x))$ and the identifications with $S_3$ are isomorphisms of groups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: One must verify that $H$ and $K$ are subgroups and that the graph of the homomorphism is a subgroup.

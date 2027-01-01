@@ -19,6 +19,13 @@ source:
 references:
 - grp.sylow.false-intersection-with-subgroup-is-sylow
 - grp.sylow.false-sylow-count-divides
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem relates the Sylow $p$-subgroups of $H$ to those of $G$ and compares their numbers.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) intersects $H$ with a conjugate $gPg^{-1}$.
 relations:
 - relation: same-idea-as
   target: grp.sylow.sylow-descends-to-subgroup

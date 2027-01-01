@@ -1,0 +1,40 @@
+id: lin.positive.wielandt.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Wait on the shortest round
+gist: Whoever stands on the shortest round trip can wait there, in units of its length.
+body: |-
+  *The idea*
+
+  Go to the shortest round trip. If one counts only every $s$-th step, where $s$ is its length, one can rest at each of its places. For (b) count how often a trip uses each of the two ways back.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n=1$ the matrix is one positive number. Let $n\ge2$, and let $s$ be the smallest length of a round trip. Such a trip visits $s$ different places. If $s$ were $n$, let us see that all lengths would be multiples of $n$: each round trip can be cut into round trips that visit no place twice inside, and their lengths are at most $n$ and at least $s$. So the period would be $n$, against [[lin.positive.primitive]]. So $s\le n-1$. Let $C$ be the set of the $s$ places. From any place $j$ one comes to $C$ in at most $n-s$ steps, and then one can go on along the round trip, so that it takes exactly $n-s$ steps to some place $c\in C$. Now look at $A^s$. It is primitive, because its powers are powers of $A$. In its picture there is an arrow from $c$ to $c$. There is a path from $c$ to any place $i$ of length at most $n-1$, and by waiting at $c$ first one makes its length exactly $n-1$. So one comes from $j$ to $i$ with exactly $n-s+s(n-1)=n+s(n-2)\le n+(n-1)(n-2)=(n-1)^2+1$ arrows of $A$. So $A^k$ is positive for some $k\le(n-1)^2+1$. Then $A^{k+1}=A\,A^k$ is positive as well, because each row of $A$ has a positive entry, and so on.
+
+  *Step 2.* Part (b) holds. All places can be reached from all, and there are round trips of the lengths $n$ and $n-1$, so the period is $1$. Follow a round trip from $1$ to $1$. After each arrow $n\to1$ the way is forced for the next $n-1$ steps, until $n$, and after each arrow $n\to2$ for the next $n-2$ steps. So the length is $an+b(n-1)$, where $a$ is the number of the arrows $n\to1$ and $b$ that of the arrows $n\to2$. The last arrow leads to $1$, so $a\ge1$. If the length were $(n-1)^2$, then $n-1$ would divide $an$, so also $a$. Then $a\ge n-1$, and the length would be at least $n(n-1)>(n-1)^2$. So there is no such trip. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.wielandt
+requires:
+- atom: lin.positive.primitive
+  capability: apply
+  reason: Exclude that all round trips have multiples of $n$ as their length.
+- atom: lin.positive.irreducible
+  capability: apply
+  reason: Read positive entries as paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Going and waiting
+- id: s2
+  output: Part (b) holds.
+  title: A matrix that needs all this time

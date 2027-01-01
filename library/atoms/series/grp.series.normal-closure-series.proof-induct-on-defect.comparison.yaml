@@ -16,3 +16,19 @@ source_proof_group:
 - grp.series.normal-closure-series.proof-descend-at-least-as-fast
 - grp.series.normal-closure-series.proof-induct-on-defect
 references: []
+requires:
+- atom: grp.series.normal-closure-series.proof-descend-at-least-as-fast
+  capability: read
+  reason: The term-by-term proof is the one the comparison says walks down a fixed chain and reaches statement 3.
+- atom: grp.series.normal-closure-series.proof-induct-on-defect
+  capability: read
+  reason: The defect-induction proof is the one the comparison says changes the ambient group and proves only the forward half of statement 4.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Both proofs are said to rest on the fact that the normal closure is the smallest normal subgroup containing $H$.
+- atom: grp.series.normal-closure-series
+  capability: state
+  reason: The comparison names statements 3 and 4 of this theorem, so its exact statement is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The proof by induction varies the defect of a subnormal subgroup, so the reader needs the definition of defect.

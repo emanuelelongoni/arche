@@ -15,3 +15,14 @@ references:
 - grp.linear.same-order-not-isomorphic
 - grp.small-simple.one-six-eight
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.linear.same-order-not-isomorphic
+  capability: apply
+  reason: It provides the two simple groups $PSL_3(\mathbb{F}_4)$ and $A_8$ of order $20160$ and states that they are not isomorphic.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.simple_order_not_iso
+  scope: For every field of 4 elements, PSL_3 and A_8 are simple of order 20160 and not isomorphic, with the stated
+    numbers of elements of orders 2, 4 and 7 in both, differing numbers for orders 3 and 5, elements of orders 6
+    and 15 in A_8, and the claim is false. The uniqueness theorems for orders 60 and 168 and the quoted fact that
+    20160 is the smallest such order are left out.

@@ -24,7 +24,8 @@ function scene(view: View, from: number, time: number, wide: boolean) {
   const cells = flight(from);
   // Each walker is on its way from one step to the next. At the end of the flight it begins again.
   const folk = Array.from({ length: WALKERS }, (_, i) => {
-    const s = (time + (i * STEPS) / WALKERS) % STEPS;
+    // Counted from the break, so that nobody jumps when it is moved: seen from the front, all stay where they are.
+    const s = (((time + (i * STEPS) / WALKERS - from) % STEPS) + STEPS) % STEPS;
     const n = Math.floor(s);
     const a = cells[n];
     const b = cell(a.n + 1);

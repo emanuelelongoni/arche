@@ -32,6 +32,25 @@ references:
 - grp.products.complements-are-isomorphic
 - grp.zoo.heisenberg-p
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: recognise
+  reason: The witness group is the integer Heisenberg group of matrices $M(a,b,c)$, with the product rule quoted in the solution.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: To check that $\theta$ is a homomorphism one compares products using $M(a,b,c)M(a',b',c')=M(a+a',b+b',c+c'+ab')$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem turns the kernel $N$ into a normal subgroup with $G/N\cong\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.products.complement
+  capability: read
+  reason: The assumption that $K$ is a complement is what lets the proof choose $x=M(1,0,c)$ and $y=M(0,1,c')$ in $K$ from the required cosets.
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: The cited theorem says a complement is isomorphic to the quotient, so $K$ would be abelian because $G/N\cong\mathbb{Z}\times\mathbb{Z}$ is.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The quotient $\mathbb{Z}\times\mathbb{Z}$ is a direct product and hence is abelian, which forces the contradiction with $xy\ne yx$.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'

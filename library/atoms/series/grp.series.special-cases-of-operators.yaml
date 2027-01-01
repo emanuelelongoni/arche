@@ -20,6 +20,31 @@ source:
 references:
 - grp.homs.characteristic-subgroup
 - grp.series.chief-series
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: Every part chooses a set $W$ of operators on $G$ and says what the $W$-subgroups then are.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The theorem says what $W$-series and $W$-composition series become for each choice of $W$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: With no operators the $W$-composition series are claimed to be the ordinary composition series.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: In part 2 an element $g$ of $W = G$ acts on $G$ by the conjugation $c_g$.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: Part 3 takes the group $\operatorname{Inn}(G)$ of inner automorphisms as the set of operators.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts 4 and 5 take $\operatorname{Aut}(G)$ and $\operatorname{End}(G)$ as operators and use the inclusions between them.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 4 identifies the $\operatorname{Aut}(G)$-subgroups with the characteristic subgroups.
+- atom: mod.balance.linear
+  capability: read
+  reason: Part 6 reads an $R$-module as a group with operators, whose $W$-subgroups are submodules and whose $W$-homomorphisms are linear maps.
 relations:
 - relation: illuminates
   target: grp.extensions.maschke

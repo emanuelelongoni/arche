@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The map $(g_1,g_2,g_3)\mapsto(g_2-g_1,\;g_3-g_2,\;-g_1-g_3)$ is the Čech differential whose kernel and cokernel are computed.
+- atom: top.sheaves.nerve
+  capability: apply
+  reason: On the arcs of this cover the constant sheaf has one integer on each piece with identity restrictions, which is the constant-coefficient comparison.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cokernel is the quotient of $\mathbb{Z}^3$ by the image, so its classes must be understood as cosets.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The computation identifies a class by the sum modulo $2$ in the first case and by the sum being $0$ in the constant case, which yields the cokernels $\mathbb{Z}/2$ and $\mathbb{Z}$.
 solves: x.top.sheaves.twisted
 parts:
 - id: answer

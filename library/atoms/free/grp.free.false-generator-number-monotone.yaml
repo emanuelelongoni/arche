@@ -11,3 +11,10 @@ source:
   first: 473
   last: 481
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim compares $d(H)$ and $d(G)$ for a subgroup, so the definition of the number $d(G)$ is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both $H$ and $G$ are assumed finite, so the meaning of finite group is needed.

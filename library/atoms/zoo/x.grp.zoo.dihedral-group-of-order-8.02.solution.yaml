@@ -15,17 +15,39 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.02
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting
-    with all eight elements.'
+  citation: '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with
+    all eight elements.'
 references:
 - grp.zoo.d4-realisations
 - grp.zoo.dn
 - grp.zoo.heisenberg-p
 - tech.check-on-generators
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that $U(a,b,c)$ is central exactly when $ab' = a'b$ for all $a', b' \in \mathbb{F}_2$ uses the definition of a central element.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Commuting with every element of $D_4$ is reduced to commuting with $r$ and $s$ because these generate $D_4$, which is the test of the centre on a generating set.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The step saying that a set of elements commuting with $r$ and $s$ contains the group they generate uses that the centraliser of an element is a subgroup.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The computations $s r^k s^{-1} = r^{-k}$, $r (r^i s) = r^{i+1} s$ and $(r^i s) r = r^{i - 1} s$ use the multiplication rules and the elements of $D_4$.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: The solution writes the elements as $U(a,b,c)$ and uses the product formula $U(a,b,c)U(a',b',c') = U(a+a', b+b', c+c'+ab')$, which is the multiplication in this group.
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with
-    all eight elements.'
+  - '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with all eight
+    elements.'
   related_uses:
-  - The centre of every $D_n$ is found the same way ([[grp.zoo.dn]]); the centre of the unitriangular
-    group over $\mathbb{F}_p$ is found as in (b) ([[grp.zoo.heisenberg-p]]).
+  - The centre of every $D_n$ is found the same way ([[grp.zoo.dn]]); the centre of the unitriangular group over
+    $\mathbb{F}_p$ is found as in (b) ([[grp.zoo.heisenberg-p]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.centres
+  scope: The centre of the dihedral group of order 8 is {1, r^2}; the unitriangular 3 by 3 matrices over F_2 commuting
+    with all such matrices are I and U(0,0,1), and U(1,1,0)^2 = U(0,0,1). The isomorphism between the two groups
+    cited from another atom is not restated.

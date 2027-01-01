@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: apply
+  reason: 'The witness uses the verifier''s checks of that protocol: $s_1(0)+s_1(1)=1$ passes the first round and $s_1(r)=0=g(r)$ makes him accept at the end.'
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: Since $F$ has an odd number $q$ of elements, its characteristic is odd, so $2\ne0$ and $\frac12$ exists.
+- atom: ring.divisors.field
+  capability: apply
+  reason: The formula divides by $1-2r$ whenever $2r\ne1$, and in a field the equation $2r=1$ has only the solution $\frac12$.
+- atom: prob.finite.space
+  capability: apply
+  reason: Only one of the $q$ possible values of $r$ fails, so the false claim is accepted with probability at least $\frac{q-1}{q}$.
 refutes: logic.interactive.false-early-coins
 parts:
 - id: what-is-true

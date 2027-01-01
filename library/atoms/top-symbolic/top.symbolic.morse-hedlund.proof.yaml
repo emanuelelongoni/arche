@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjection between two finite sets of equal size is concluded to be a bijection when words are shortened by one letter.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Finitely many words of length $m$ force two equal windows among sufficiently many starting positions.
 proves: top.symbolic.morse-hedlund
 parts:
 - id: idea

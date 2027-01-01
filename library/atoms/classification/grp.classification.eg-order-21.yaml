@@ -25,3 +25,37 @@ references:
 - grp.classification.twist-congruence
 - grp.classification.twist-determines-the-group
 - grp.classification.twist-up-to-generator-change
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count of subgroups of order $7$ is shown to divide $3$ and to be $1$ modulo $7$ by this theorem.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: apply
+  reason: Since the subgroup of order $7$ is the only one, this result says that $\langle a\rangle$ is normal.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives the element $a$ of order $7$ and the element $b$ of order $3$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: It gives $t^3\equiv 1\pmod 7$ and explains why the twist of $b$ on $a$ has exactly three possible values.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In the case $t=1$, $a$ and $b$ commute, so this result gives that $ab$ has order $21$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $ab$ of order $21$ generates a subgroup of $21$ elements, hence $G\cong C_{21}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_{21}$ and the cyclic case of the classification are understood through this definition.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: For $t=2$ this theorem says that any two groups with the same data are isomorphic.
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: Replacing $b$ by $b^2$ changes the twist from $4$ to $4^2=16\equiv 2$, reducing that case to $t=2$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Relabelling the cycle of $a$ by $b$ gives $bab^{-1}=(0\,2\,4\,6\,1\,3\,5)=a^2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes $C_{21}$ abelian, which distinguishes it from the non-abelian group $A_U$.

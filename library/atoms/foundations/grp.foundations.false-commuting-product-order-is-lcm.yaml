@@ -11,3 +11,10 @@ source:
   first: 523
   last: 531
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion compares $|ab|$ with $|a|$ and $|b|$, so the definition of the order of an element is needed.
+- atom: nt.division.divides
+  capability: read
+  reason: The right side is the least positive common multiple of the two orders, as defined there for integers.

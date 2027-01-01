@@ -25,3 +25,10 @@ relations:
   reason: Characters of a finite abelian group are homomorphisms into the non-zero complex numbers, and
     the one-element step of the one-element-at-a-time proof needs only that the values have k-th roots, which is divisibility
     of the target restricted to roots of unity.
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: A character of the subgroup is extended to the whole group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of extensions is the index of the subgroup.

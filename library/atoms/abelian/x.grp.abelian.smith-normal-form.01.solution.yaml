@@ -23,9 +23,27 @@ references:
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The column and row subtractions producing the rows $(3,0)$ and $(0,-9)$ are the elementary operations used in the Smith normal form.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The diagonal entries $3,9$ give the quotient $C_3\times C_9$ by the theorem reading a quotient off a diagonal.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The check with $\Delta_1(A)=3$ and $\Delta_2(A)=\lvert 9-36\rvert=27$ uses the determinantal divisors that determine $d_1=3$ and $d_2=27/3=9$.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The final order check $27=\lvert\det A\rvert$ uses the theorem that the index is the determinant.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]].'
   related_uses:
-  - '[[grp.abelian.eg-two-relations-c2-x-c10]] and Exercise 3 use the same reduction; the same group $C_3
-    \times C_9$ appears among the abelian groups of order $27$ counted in [[grp.abelian.number-of-abelian-groups]].'
+  - '[[grp.abelian.eg-two-relations-c2-x-c10]] and Exercise 3 use the same reduction; the same group $C_3 \times
+    C_9$ appears among the abelian groups of order $27$ counted in [[grp.abelian.number-of-abelian-groups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.snf01
+  scope: Unimodular P, Q with PAQ = diag(3, 9) and 3 dividing 9, the quotient of Z^2 by the row subgroup is C3 x
+    C9 of order 27, the gcd of the entries is 3 and |det A| = 27. Uniqueness of the Smith form is not reproved.

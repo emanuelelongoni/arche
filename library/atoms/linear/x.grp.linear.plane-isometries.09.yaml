@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: It defines the centre as the elements commuting with every element, which is the object to be found for both groups.
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines the groups $O_2$ and $E_2$ whose centres are asked for.

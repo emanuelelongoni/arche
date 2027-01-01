@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.padic.numbers
+  capability: apply
+  reason: The proof uses that rationals approach every $p$-adic integer, that a Cauchy sequence has a $p$-adic limit, and that elements of the integers have absolute value at most one.
+- atom: nt.padic.absolute-value
+  capability: apply
+  reason: Congruence estimates are converted to bounds $|x-r_n|_p$ and the multiplicativity of this absolute value is used.
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: The estimate comparing $|r_{n+1}-r_n|_p$ with the two error terms uses the strong triangle inequality.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Choosing an integer $c$ with $bc$ congruent to $1$ modulo $p^n$ uses the solvability criterion for a linear congruence.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The final assertion that congruences may be added and multiplied and that the bijection respects sums and products comes from the definition of congruence of integers.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Only $p$ remainders modulo $p$ are possible, so infinitely many terms share one remainder, and the same argument is repeated for higher powers.
 proves: nt.padic.inverse-limit
 parts:
 - id: idea

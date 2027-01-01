@@ -39,24 +39,20 @@ solves: x.grp.linear.psl-simple.17
 techniques:
 - atom: tech.catch-one-generator-and-conjugate
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.count-fixed-points-mod-p
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.pass-through-a-characteristic-subgroup
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 - atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
   citation: '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]]
+    in (d), for the group $\langle y \rangle$ of order $3$ acting on $7$ elements.'
 references:
 - grp.homs.characteristic-in-normal
 - grp.linear.fixed-points-of-mobius-maps
@@ -69,15 +65,60 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.pass-through-a-characteristic-subgroup
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
+requires:
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: It gives that $G=\pi(SL_2(\mathbb{F}_7))$ acts $2$-transitively on $P^1(\mathbb{F}_7)$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It gives that a nonidentity element fixes at most two points, used in classifying the elements of order $7$ and $3$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The Möbius action provides the forms $z\mapsto az+b$, $z\mapsto -1/z$ and $t(z)=\lambda/z$ and their composition.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: It makes the stabiliser of $\infty$ the maps $z\mapsto az+b$ with $a\in\lbrace1,2,4\rbrace$ and the maps fixing $0$ and $\infty$ the maps $z\mapsto az$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: Orbit sizes divide the order of the group acting, so an element of order $7$ or $3$ has cycles of lengths dividing $7$ or $3$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It makes the pointwise stabilisers of the $\binom82=28$ pairs conjugate, so each pair has the same two nonidentity fixing elements.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $7$ or $3$ divides $|N|$, Cauchy's theorem supplies an element of order $7$ or of order $3$ in $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality puts every conjugate of an element of $N$ back in $N$ and lets $y$ act on the normal subgroup $T$ by conjugation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|N|\mid168$, the divisor list $\lbrace7,14,28,56\rbrace$, and that the order of an element of $T$ divides $8$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A subgroup $N$ of order $56$ has a subgroup $T$ of order $8$, the full power of $2$ dividing $56$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Once every automorphism of $N$ fixes $T$, the entry makes $T$ normal in $G$ from the normality of $N$.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The $2$-transitive action on the eight points is primitive, as used in the last case of the order count for $N$.
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: apply
+  reason: A nontrivial normal subgroup of the faithful primitive group $G$ is transitive, so $8$ divides $|N|$.
 annotations:
   technique_note:
-  - '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
-    and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]] (through the theorem on primitive groups) in
-    (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle y \rangle$ of order $3$ acting
-    on $7$ elements.'
+  - '[[tech.catch-one-generator-and-conjugate]] in (b); [[tech.pass-through-a-characteristic-subgroup]] and [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    (through the theorem on primitive groups) in (c); [[tech.count-fixed-points-mod-p]] in (d), for the group $\langle
+    y \rangle$ of order $3$ acting on $7$ elements.'
   related_uses:
   - '[[grp.zoo.psl2-f7-classes-and-simplicity]] is the proof with all the classes; [[grp.sylow.simple-168-first-facts]]
-    counts elements in any simple group of order $168$ by Sylow''s theorems. A normal subgroup of order
-    $8$ does occur in other groups of order $168$ (for instance in the group of maps $x \mapsto a\sigma(x)
-    + b$ of $\mathbb{F}_8$, with $a \ne 0$ and $\sigma$ a power of the map $x \mapsto x^2$), which is
-    why (d) needs a computation in $G$.'
+    counts elements in any simple group of order $168$ by Sylow''s theorems. A normal subgroup of order $8$ does
+    occur in other groups of order $168$ (for instance in the group of maps $x \mapsto a\sigma(x) + b$ of $\mathbb{F}_8$,
+    with $a \ne 0$ and $\sigma$ a power of the map $x \mapsto x^2$), which is why (d) needs a computation in $G$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl17
+  scope: G, the image of SL_2(F_7) in PGL_2(F_7), has order 168, the elements of order 7 and 3 are those with one
+    and two fixed points (48 and 56, the latter all conjugate), the statements (b), (c), (d) hold, and G is simple.
+    Simplicity is taken from the certified general theorem that PSL_n is simple, not from the elementary route the
+    exercise asks for, so (b), (c), (d) are deduced from it.

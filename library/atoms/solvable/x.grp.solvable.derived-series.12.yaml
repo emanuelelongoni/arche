@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis says that $G$ is solvable.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The hypothesis says that every subgroup of $G$ is finitely generated.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The conclusion asks for a subnormal series.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Every factor in the required series must be cyclic.

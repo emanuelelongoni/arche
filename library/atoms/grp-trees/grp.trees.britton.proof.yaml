@@ -28,6 +28,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.trees.hnn
+  capability: read
+  reason: The proof uses the extension $G*_{\varphi}$ with the relation $ta=\varphi(a)t$ and makes $t$ act by $\tau$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $S_A$ and $S_B$ choose one representative of each coset of $A$ and of $B$ used in the normal forms.
+- atom: grp.actions.action
+  capability: read
+  reason: The group $G$ acts on the sequences $N$, and $\tau$ is defined so that the extension $G*_{\varphi}$ acts on $N$.
 proves: grp.trees.britton
 parts:
 - id: idea

@@ -14,6 +14,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.roads.knot
+  capability: state
+  reason: The witness verifies that the explicit $H_t$ satisfies the map condition that defines not being knotted.
+- atom: geo.roads.summits
+  capability: read
+  reason: The calculation $K=6\pi$ uses the notion of outer angle and its sum.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: The definition of $H_t$ uses the asserted continuity and positivity of $r(u)$ and $q(u)$.
+- atom: geo.motions.space
+  capability: read
+  reason: The distances $r(u)$ and $q(u)$ and the length $|x|$ are Euclidean lengths in the plane.
 refutes: geo.roads.false-costly
 relations:
 - relation: uses

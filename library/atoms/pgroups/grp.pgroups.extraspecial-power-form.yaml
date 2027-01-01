@@ -20,3 +20,19 @@ source:
   first: 236
   last: 249
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The group $G$ and its centre $Z=Z(G)$ satisfy the defining conditions of an extraspecial group.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The quotient $V=G/Z$, the commutator form $f$ for a generator $z$ of $Z$, and the order $p^{1+2n}$ come from the commutator-form theorem.
+- atom: grp.pgroups.extraspecial-normal-form
+  capability: read
+  reason: A symplectic family with data $(\varepsilon_i,\delta_i)$ is the structure used in part 4.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The quotient $V=G/Z$ is treated as a vector space over $\mathbb{F}_p$ so that the addition in $q:V\to\mathbb{F}_p$ makes sense.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Part 4 states that $G$ has exponent $p$ or exponent $p^2$.

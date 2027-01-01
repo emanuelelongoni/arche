@@ -20,3 +20,28 @@ references:
 - grp.products.aut-of-product-factorwise
 - grp.products.central-automorphisms-of-product
 - grp.products.centre-of-product
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: It defines even and odd permutations and the sign, which here is written additively as the map $S_3\to C_2$ taking $0$ on even and $1$ on odd permutations.
+- atom: grp.products.aut-of-product-factorwise
+  capability: apply
+  reason: It supplies the factorwise automorphisms $\alpha\times\mathrm{id}$ and the conclusion that an automorphism keeping both factors must be of this form.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: It gives $\operatorname{Aut}(S_3)\cong S_3$, so the factorwise automorphisms form a subgroup of order $6$.
+- atom: grp.products.central-automorphisms-of-product
+  capability: apply
+  reason: Its second form produces $\psi(g,c)=(g,c+\operatorname{sgn}(g))$ as an automorphism of $S_3\times C_2$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It yields $Z(W)=Z(S_3)\times C_2=1\times C_2$ for $W=S_3\times C_2$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It makes $1\times C_2=Z(W)$ invariant under every $\varphi\in\operatorname{Aut}(W)$, a step used for $\psi^\epsilon\circ\varphi$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives the element orders and parity in $S_3$ and shows that $S_3$ has no normal subgroup of order $2$, ruling out a nontrivial kernel of $p_1|_T$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: The final conclusion reads the commuting subgroups of orders $6$ and $2$ as an internal direct product $\operatorname{Aut}(W)\cong S_3\times C_2$.

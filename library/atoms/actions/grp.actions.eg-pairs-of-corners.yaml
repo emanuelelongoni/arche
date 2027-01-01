@@ -11,3 +11,16 @@ source:
   first: 358
   last: 362
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The six pairs of corners split into the orbit of four sides and the orbit of two diagonals.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabilisers $\lbrace e, rs \rbrace$ and $\lbrace e, r^2, s, r^2 s \rbrace$ are used to give the two non-fixed orbit sizes.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The indices $4$ and $2$ attached to the stabilisers are the orbit sizes of the sides and diagonals.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The readings $6 = 0 + 4 + 2$ and $6 = 2 + 2 + 2$ are the orbit equations for $D_4$ and then for $\langle r^2 \rangle$.

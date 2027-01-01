@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis speaks of every element other than the identity having order $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claimed conclusion $G \cong C_2^n$ uses the notion of an isomorphism of groups.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $C_2^n$ in the conclusion is the elementary abelian $2$-group described there.

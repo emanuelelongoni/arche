@@ -21,3 +21,16 @@ source_proof_group:
 - grp.extensions.commutator-pairing.proof-read-off-the-factor-set
 references:
 - grp.pgroups.class-two-commutator-pairing
+requires:
+- atom: grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements
+  capability: read
+  reason: The comparison describes this proof's work with two lifts and centrality to compare them.
+- atom: grp.extensions.commutator-pairing.proof-read-off-the-factor-set
+  capability: read
+  reason: The comparison describes this proof's work with one function and the cocycle identity.
+- atom: grp.pgroups.class-two-identities
+  capability: read
+  reason: The lift-changing proof is said to need the product rules for commutators, which are the class-two identities.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The comparison speaks of the cocycle identity and of antisymmetrising any $2$-cocycle, which this definition supplies.

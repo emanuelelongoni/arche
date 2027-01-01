@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.quaternions
+  capability: read
+  reason: The question multiplies quaternions and uses $\omega=\frac{1}{2}(1+i+j+k)$, so the multiplication and inverse of quaternions must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks whether $Q_8$ is a normal subgroup of $T$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) asks what the quotient $T/Q_8$ is.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for the orders of the elements of $T$.

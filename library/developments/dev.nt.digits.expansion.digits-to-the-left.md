@@ -5,6 +5,8 @@ status: draft
 commission: the reading "digits-to-the-left" of the inquiry "approximations" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.digits.expansion.digits-to-the-left/checks/
 mathematics: dev.nt.digits.expansion.digits-to-the-left/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -84,6 +86,8 @@ A good picture is [a tree][^tree]. At the root nothing is known about $x$. At ea
 
 ::drills digits
 
+::live nt-digits/to-the-left
+
 ## A number that is its own square
 
 Calculate $90625^2 = 8212890625$. The result ends in $90625$ again. This is not the only such number:
@@ -107,7 +111,7 @@ Nothing is wrong. But among these numbers a product can be $0$ although no facto
 There is a good reason. A remainder modulo $10^n$ is the same as [a pair of remainders][^pair], one modulo $2^n$ and one modulo $5^n$. So a $10$-adic integer is a pair of a $2$-adic and a $5$-adic integer, and one calculates with the two entries separately. The number $e$ is the pair $(1, 0)$, and $1 - e$ is the pair $(0, 1)$. Their product is $(0, 0)$.
 
 [^pair]: ![pair]
-  The last digits, sorted by their remainders modulo $2$ (rows) and modulo $5$ (columns). The dark digits $5$ and $6$ are the last digits of $e$ and of $1 - e$.
+  The last digits, sorted by their remainders modulo $2$ (rows) and modulo $5$ (columns). The digits $5$ and $6$ in the shaded cells are the last digits of $e$ and of $1 - e$.
 
 ::drills ten
 
@@ -135,7 +139,7 @@ Prove (c) from (a) and (b).
 Let $x \ne 0$ and $y \ne 0$, and write $x = p^v u$ and $y = p^w t$ with units $u$ and $t$. Then $xy = p^{v + w}\, ut$. The product $ut$ is a unit, because the product of the two inverses is its inverse. So $xy$ has exactly $v + w$ zeros at its right end, and then a digit that is not $0$.
 :::
 
-By (a) every fraction $\frac ab$ whose denominator is not divisible by $p$ is a $p$-adic integer. For $p = 5$ [one finds][^third] $\frac13 = \ldots 1313132$. From some place on its digits repeat, and this is true for all these fractions. We do not prove it here.
+By (a) every fraction $\frac ab$ whose denominator is not divisible by $p$ is a $p$-adic integer. For $p = 5$ [one finds][^third] $\frac13 = \ldots 1313132$. From some place on its digits repeat, and [this is true for all these fractions](/atom/nt.padic.expansion.proof).
 
 [^third]: *Check the last digits.* In base five $132$ is $25 + 3 \cdot 5 + 2 = 42$, and $3 \cdot 42 = 126 = 125 + 1$. So the last three digits of $3 \cdot \ldots 132$ are $001$.
 
@@ -204,6 +208,8 @@ The same works for every polynomial $f$ with integer coefficients, if $f(r)$ is 
 
 ::drills root
 
+::live nt-digits/square-roots
+
 :::recall guess
 Was there any place where you could choose a digit?
 :::
@@ -220,7 +226,7 @@ Let $p$ be a prime number. For a fraction $x = p^v \frac ab \ne 0$, with integer
 The field $\mathbb Q_p$ of *$p$-adic numbers* consists of the Cauchy sequences of fractions, where two sequences are regarded as equal if their difference tends to $0$. Sums and products are formed term by term, and $|x|_p$ is the limit of the sizes of the terms.
 :::
 
-A *field* is a ring in which every element except $0$ has an inverse, and $0 \ne 1$. The elements of $\mathbb Q_p$ with $|x|_p \le 1$ are [exactly the $p$-adic integers](/atom/nt.padic.inverse-limit) of this page. For each of them is given by a Cauchy sequence of integers. From some place on the last $n$ digits of these integers do not change any more, and so the sequence tells us all remainders. The other elements of $\mathbb Q_p$ are $p$-adic integers divided by a power of $p$. They have finitely many digits to the right of the point.
+A *field* is a ring in which every element except $0$ has an inverse, and $0 \ne 1$. The elements of $\mathbb Q_p$ with $|x|_p \le 1$ are [exactly the $p$-adic integers](/atom/nt.padic.inverse-limit) from above. For each of them is given by a Cauchy sequence of integers. From some place on the last $n$ digits of these integers do not change any more, and so the sequence tells us all remainders. The other elements of $\mathbb Q_p$ are $p$-adic integers divided by a power of $p$. They have finitely many digits to the right of the point.
 
 So there is one field of fractions, and there are many ways to be close. Each prime number gives one, and the usual distance is another.
 
@@ -232,7 +238,7 @@ So there is one field of fractions, and there are many ways to be close. Each pr
 | one number, two lists of digits | $0.999\dots = 1$ | never |
 | larger and smaller | yes | [no order fits][^order] |
 
-[^order]: *Why not.* In an ordering that respects sums and products, squares are never negative. But for example in $\mathbb Z_7$ the number $-6$ is a square, because modulo $7$ it is $1$, and the digits can be continued as for $2$. For the other primes no order fits either. We do not prove this here.
+[^order]: *Why not.* In an ordering that respects sums and products, squares are never negative. But for example in $\mathbb Z_7$ the number $-6$ is a square, because modulo $7$ it is $1$, and the digits can be continued as for $2$. For the other primes [no order fits either](/atom/nt.padic.no-order.proof).
 
 :::write whole-proof proof | A product that is not zero, from the definition alone
 Let $p$ be a prime number. A $p$-adic integer is a sequence $x = (r_0, r_1, r_2, \dots)$ of integers with $0 \le r_n < p^n$ and $r_{n+1} \equiv r_n \pmod{p^n}$, and one multiplies remainder by remainder. Show directly that $xy \ne 0$ if $x \ne 0$ and $y \ne 0$. Say where you use that $p$ is a prime number.

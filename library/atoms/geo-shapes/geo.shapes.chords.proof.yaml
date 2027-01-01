@@ -20,6 +20,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.homs.circle-models
+  capability: read
+  reason: Points of absolute value $1$, their arguments and the relation $z\bar z=1$ are used through the unit-circle model of the circle.
+- atom: geo.triangles.centres
+  capability: read
+  reason: Part (c) concerns a triangle with circumradius $R$, so the circumcircle and its radius must be known.
 proves: geo.shapes.chords
 parts:
 - id: argument

@@ -24,13 +24,35 @@ references:
 - grp.foundations.finite-group-is-torsion
 - grp.zoo.q-and-q-mod-z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The two constructions use the complex numbers, their multiplication, inverses and commutativity, which are provided by this example.
+- atom: grp.foundations.group
+  capability: read
+  reason: To conclude that $U$ and $H$ are groups the text checks closure under products and inverses and uses associativity of multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution asks that every element of $U$ has finite order, computes $|\zeta_n|=n$, and shows that elements of $H$ with $k\ne 0$ have infinite order.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The numbers $\zeta^j$ with $0\le j<n$ are distinct because $\zeta$ has order $n$, as this proposition states for the powers of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $(z^{-1})^m=(z^m)^{-1}$ and $(\zeta^j 2^k)^m=\zeta^{jm}2^{km}$ use the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - The group in (a) is a copy of the rationals modulo the integers, [[grp.zoo.q-and-q-mod-z]], through
-    $r \mapsto e^{2\pi i r}$. In a finite group the orders are bounded by $|G|$ ([[grp.foundations.finite-group-is-torsion]]);
-    part (a) shows that a torsion group can have unbounded orders, and then the group has no exponent
-    of a group; this gap between being a torsion group and having a finite exponent of a group is studied
-    in lesson 10 (`grp.foundations.degrees-of-finiteness`). The elements of finite order in the group
-    of (b) form a subgroup; in an abelian group they always do ([[grp.abelian.torsion-subgroup]]).
+  - The group in (a) is a copy of the rationals modulo the integers, [[grp.zoo.q-and-q-mod-z]], through $r \mapsto
+    e^{2\pi i r}$. In a finite group the orders are bounded by $|G|$ ([[grp.foundations.finite-group-is-torsion]]);
+    part (a) shows that a torsion group can have unbounded orders, and then the group has no exponent of a group;
+    this gap between being a torsion group and having a finite exponent of a group is studied in lesson 10 (`grp.foundations.degrees-of-finiteness`).
+    The elements of finite order in the group of (b) form a subgroup; in an abelian group they always do ([[grp.abelian.torsion-subgroup]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_13
+  scope: The complex roots of unity form an infinite torsion group in which exp(2 pi i/n) has order n, and for each
+    positive n the numbers zeta^j 2^k with zeta = exp(2 pi i/n), j below n and k an integer form an infinite group
+    whose elements of finite order are the powers zeta^j, exactly n of them. The closing remarks on n = 1 and 2
+    are left out.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Making the action*
 
-  The direct check [[grp.actions.coset-action.proof-well-defined-then-axioms]] verifies by hand that the rule makes sense, which is the move every definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$). The orbit proof [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. The orbit proof does not reach the kernel.
+  The direct check [[grp.actions.coset-action.proof-well-defined-then-axioms]] verifies by hand that the rule makes sense, which is the move every definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$ when $a^{-1}Ha \le K$). The orbit proof [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. The orbit proof does not reach the kernel.
 
   *Finding the kernel*
 
@@ -13,7 +13,7 @@ body: |-
 
   *What generalises*
 
-  The proof through normal subgroups is the one that generalises. In any action, the kernel is the largest normal subgroup of $G$ contained in every point stabiliser. In a transitive action, a normal subgroup that fixes one point fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the largest normal subgroup inside a single point stabiliser ([[grp.actions.kernel-of-transitive-action]]). Transitivity is needed for the second statement: let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.
+  Both descriptions of the kernel generalise. In any action, the kernel is the intersection of all the point stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]), and it is the largest normal subgroup of $G$ contained in every one of them. In a transitive action, a normal subgroup that fixes one point fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the largest normal subgroup inside a single point stabiliser ([[grp.actions.kernel-of-transitive-action]]). Transitivity is needed for the second statement: let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 276
@@ -29,8 +29,7 @@ references:
 - grp.actions.kernel-of-transitive-action
 - grp.cosets.core
 title: Three proofs about the action on cosets
-gist: Two ways to make the action on cosets and two ways to find its kernel, and which of them carries
-  over to an arbitrary action.
+gist: Two ways to make the action on cosets and two ways to find its kernel, and what the kernel is in an arbitrary action.
 compares:
 - grp.actions.coset-action.proof-well-defined-then-axioms
 - grp.actions.coset-action.proof-orbit-of-the-translation-action
@@ -45,7 +44,7 @@ parts:
   reason: One proof gives the kernel as a formula and the other as a property.
 - id: which-generalises
   title: What generalises
-  reason: The description by normal subgroups survives when the set is no longer a coset space, and the
+  reason: Both descriptions of the kernel survive when the set is no longer a coset space, and the
     example shows what transitivity adds.
 requires:
 - atom: grp.actions.coset-action
@@ -54,6 +53,9 @@ requires:
 - atom: grp.actions.kernel-of-left-coset-action
   capability: state
   reason: Two of the proofs are compared by how they reach this description of the kernel.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: state
+  reason: It is one of the two descriptions of the kernel that hold for every action.
 - atom: grp.cosets.core
   capability: state
   reason: The comparison says which half of the characterisation of the core the two kernel computations

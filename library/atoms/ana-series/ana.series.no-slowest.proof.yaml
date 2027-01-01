@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Comparing with the growth of the partial sums
-gist: A block of the first series adds almost one, and the second series is bounded by a collapsing sum.
+gist: From every place on, a block of the first series adds more than one half, and after its first term the second series is bounded by a collapsing sum.
 body: |-
   *The idea*
 
-  The number $a_n$ is the increase from $S_{n-1}$ to $S_n$. So $\frac{a_n}{S_n}$ behaves like the increase of $\ln S_n$, which is unbounded, and $\frac{a_n}{S_n^2}$ like the decrease of $\frac1{S_n}$, which is bounded.
+  The number $a_n$ is the increase from $S_{n-1}$ to $S_n$. In a block of the first series every denominator is at most the last one. If $S_n$ at least doubles in the block, the block is worth at least one half. For $n\ge2$ the number $\frac{a_n}{S_n^2}$ is at most the decrease from $\frac1{S_{n-1}}$ to $\frac1{S_n}$, and all these decreases together are at most $\frac1{S_1}$. Only the first term $\frac{a_1}{S_1^2}$ has to be added.
 
   *The argument*
 
@@ -25,7 +25,7 @@ references: []
 proves: ana.series.no-slowest
 techniques:
 - atom: tech.telescope
-  citation: The term $\frac{a_n}{S_n^2}$ is at most the difference $\frac1{S_{n-1}}-\frac1{S_n}$. The sum of these
+  citation: For $n\ge2$ the term $\frac{a_n}{S_n^2}$ is at most the difference $\frac1{S_{n-1}}-\frac1{S_n}$. The sum of these
     differences collapses to $\frac1{S_1}$.
   distance: 1
   span:

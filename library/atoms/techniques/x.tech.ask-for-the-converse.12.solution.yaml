@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The conclusion is false (Problem 1: $Q_8$), so some step fails, and the witness locates it. The repair, a hypothesis under which the argument goes through, is the third outcome of the move.
+  *How the choice could be made.* The conclusion is false (every subgroup of $Q_8$ is normal, and $Q_8$ is not abelian), so some step fails, and the witness locates it. The repair, a hypothesis under which the argument goes through, is the third outcome of the move.
 
   **Answer.** Step 5. Two different cyclic subgroups can meet in more than the identity: in $Q_8$, $\langle i \rangle \cap \langle j \rangle = \lbrace \pm 1 \rbrace$. With $x = i$ and $y = j$, steps 1 to 4 are correct and give $c = i j i^{-1} j^{-1} = k \cdot (-i)(-j) = k \cdot k = -1$, which lies in that intersection and is not $1$.
 
@@ -28,6 +28,28 @@ references:
 - grp.zoo.false-all-subgroups-normal-implies-abelian
 - tech.ask-for-the-converse
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It supplies the fact that every subgroup of $Q_8$ is normal while $Q_8$ is not abelian, so the argument reaches step 5.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $\langle i \rangle$ and $\langle j \rangle$ is what makes the first four steps valid in $Q_8$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It identifies $\langle i \rangle$, $\langle j \rangle$ and $\langle x \rangle$ with their powers and shows that $x$ lies in $\langle y \rangle$ when the intersection is $\langle x \rangle$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The repaired hypothesis speaks of the order of every element other than $e$, so the definition of element order is used.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $x$ has prime order, $\langle x\rangle$ is a group of prime order; the only subgroups of such a group are $\lbrace e\rbrace$ and the whole group, so the intersection is one of those.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The conclusion that $x$ and $y$ commute is the commuting condition the repaired argument establishes.
+- atom: grp.foundations.eg-diagrams-of-z8-and-q8
+  capability: apply
+  reason: It gives the relations $ij=k$, $i^2=j^2=k^2=-1$ and the orders of all elements of $Q_8$, so the computation of $c$ and the orders $4$ of $\pm i,\pm j,\pm k$ are justified.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]]

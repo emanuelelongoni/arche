@@ -45,6 +45,40 @@ references:
 - grp.products.internal-direct-product
 - tech.lift-from-a-quotient
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes a subgroup $H$ of index $2$ normal with quotient $G/H$ of order $2$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: It forces every square, in particular $x^2$, to lie in $H$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives $\langle x^2\rangle$ order $2^{n-2}$ and the orders of the powers used for $H_1$ and $H_2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $B$ index $4$ and gives each of $H_1$ and $H_2$ order $2^{n-1}$.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: Part 5 gives $(xy)^2=x^{1+r+s}$, and the data $(r,s)$ govern $H_1$ and $H_2$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns the three subgroups of order $2$ in $G/B$ into the subgroups of index $2$ of $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It identifies the modular $H_1$ as $C_{2^{n-2}}\times C_2$.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives the order of $xy$ in the modular case as $2^{n-1}$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It identifies the quotient of order $4$ with two different elements of order $2$ as $V_4$, whose three nonidentity elements give the three subgroups of order $2$.
+- atom: grp.cosets.subgroup-of-normal-cyclic
+  capability: apply
+  reason: It makes $B=\langle x^2\rangle$ normal in $G$ as a subgroup of the cyclic normal subgroup $\langle x\rangle$.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: It identifies the four types $D$, $Q$, $SD$ and $M$ being followed through the table.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the subgroups of index $2$ are found in the quotient $G/\langle x^2

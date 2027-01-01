@@ -21,13 +21,11 @@ source:
 solves: x.grp.foundations.coprime-orders.13
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements
-    of orders $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives
-    the order of the product.'
+  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
+    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements
-    of orders $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives
-    the order of the product.'
+  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
+    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.eg-units-mod-19-by-order
@@ -36,11 +34,31 @@ references:
 - grp.foundations.primitive-root-mod-p
 - tech.argue-one-prime-at-a-time
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the groups in which products such as $5\cdot 3=2$ are computed and shows that $(\mathbb{Z}/p)^\times$ has $p-1$ elements.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement that all these groups are abelian is used to see that any two chosen elements commute, so that the coprime-product rule applies.
+- atom: grp.foundations.pairwise-coprime-orders-product
+  capability: apply
+  reason: It gives the orders of $5\cdot 3=2$, $30\cdot 5\cdot 2=21$ and $3\cdot 10=30$ from the pairwise coprime orders of their factors.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $5^3=1$, $2^5=1$, $3^8=1$ and $10^5=1$ into divisibility statements for the corresponding element orders.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 is used when an element of order $p-1$ in the group $(\mathbb{Z}/p)^\times$ of $p-1$ elements is said to generate the group.
 annotations:
   technique_note:
-  - '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
-    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order
-    of the product.'
+  - '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders $2^a$,
+    $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
   related_uses:
-  - '[[grp.foundations.primitive-root-mod-p]], which proves that such elements exist for every prime $p$;
-    [[grp.foundations.eg-units-mod-19-by-order]]; [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.foundations.primitive-root-mod-p]], which proves that such elements exist for every prime $p$; [[grp.foundations.eg-units-mod-19-by-order]];
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.elementsFromCoprimeOrders
+  scope: All orders and product elements of (a) to (c), and that the three unit groups are cyclic with generators
+    2, 21 and 30.

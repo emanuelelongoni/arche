@@ -22,3 +22,28 @@ references:
 - grp.solvable.eg-maximal-subgroups-of-s4
 - grp.solvable.maximal-subgroup-prime-power-index
 - grp.solvable.minimal-normal-elementary-abelian
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Maximality of $M$ forces $MN=G$ when $N$ is not contained in $M$, and $M/N$ inherits maximality in $G/N$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimality of $N$ forces the normal subgroup formed by the intersection of $M$ and $N$ to be the identity.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Because $G$ is not trivial, it provides a minimal normal subgroup $N$ for the induction.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It tells that $N$ is an elementary abelian $p$-group, so $|N|$ is a power of $p$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: It makes the quotient $G/N$ solvable, so the induction can be applied to this smaller group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It shows that $M/N$ is maximal in $G/N$ and keeps the index $[G:M]$ equal to the index in the quotient.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $N$ is normal, $MN$ is a subgroup, and maximality then makes it $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the index $[G:M]$ as the size of $N$ divided by the size of the intersection of $M$ and $N$.

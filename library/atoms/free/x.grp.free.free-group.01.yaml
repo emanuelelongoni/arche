@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The words $u=a^2b^{-1}$ and $v=ba^{-1}b$ are elements of the free group $F(a,b)$.
+- atom: grp.free.word
+  capability: read
+  reason: The expressions $a^2b^{-1}$ and $ba^{-1}b$ are read as words and values in the generators $a$ and $b$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question asks for the reduced word of each product, so the notion of an inverse pair and of a reduced word is required.

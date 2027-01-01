@@ -30,9 +30,24 @@ references:
 - grp.linear.projective-space-action
 - tech.count-by-successive-choices
 - tech.count-two-ways
+requires:
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: The point counts $(4^3-1)/(4-1)=21$, the line count $\\binom{4}{2}_3=130$ and the other totals are read from its counts of projective subspaces.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: For a line $W$ in $P^3(\\mathbb{F}_2)$, the planes through it are described by the points of $\\mathbb{F}_2^4/W$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The text uses that $\\mathbb{F}_2^4/W$ is two-dimensional, which gives three one-dimensional subspaces and hence three planes through $W$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (c) and (d); (c) is also an instance of [[tech.count-two-ways]].'
   related_uses:
   - The triples in (d) are the complete flags of $\mathbb{F}_2^4$, and $315 = |GL_4(\mathbb{F}_2)|/|B_4(\mathbb{F}_2)|
     = 20160/64$ ([[grp.linear.flag-action]]); subspaces are counted in [[grp.linear.counting-subspaces]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.space01
+  scope: All numbers of parts (a) to (d), for every field (in Type) of order 4, 3 and 2 respectively, with lines
+    and planes as subspaces of dimension 2 and 3.

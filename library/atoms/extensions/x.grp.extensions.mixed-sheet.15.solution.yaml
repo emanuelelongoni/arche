@@ -34,6 +34,22 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.take-a-minimal-counterexample
 - x.grp.extensions.burnside-normal-complement.05
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $|N|$ and $|G/N|$ as divisors of $|G|$ when $N$ is proper and non-trivial.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The trivial group and every abelian group are solvable because a single abelian factor is enough.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The extension clause says that solvability of $N$ and $G/N$ makes $G$ solvable.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The absence of a proper non-trivial normal subgroup is what makes the minimal counterexample simple.
+- atom: grp.extensions.simple-group-order-restriction
+  capability: apply
+  reason: The theorem forces a non-abelian finite simple group to have order divisible by $12$ or by a prime cube, contradicting admissibility.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors,

@@ -200,7 +200,8 @@ piles:
     - 1
     - 0
     explanation: There are $3 \cdot 2 \cdot 1 = 6$ of each. A permutation that no renaming changes commutes with all permutations,
-      and with three elements only the identity does. An order is changed by every $f$ except the identity. So the two kinds
+      and with three elements only the identity does. For if $s$ commutes with the exchange of $1$ and $2$, this exchange
+      leaves $s(3)$ in its place, so $s(3) = 3$. In the same way $s(2) = 2$, by the exchange of $1$ and $3$, and then $s(1) = 1$. An order is changed by every $f$ except the identity. So the two kinds
       of things are equally many, but renaming acts on them in different ways.
     lean:
       status: certified
@@ -217,7 +218,7 @@ piles:
       to one, such that every bijection $X \to Y$ carries matched pairs to matched pairs.* Which is the first line that
       does not follow?'
     lines:
-    - Choose an order $x_1, \dots, x_n$ of each finite set $X$.
+    - Let an order $x_1, \dots, x_n$ of each finite set $X$ be chosen. (We take it as given that one can choose for all these sets at once.)
     - Match the permutation $s$ of $X$ with the order $s(x_1), \dots, s(x_n)$. For each $X$ this is a bijection from the
       permutations to the orders.
     - 'A bijection $f : X \to Y$ carries permutations to permutations and orders to orders. So it carries matched pairs

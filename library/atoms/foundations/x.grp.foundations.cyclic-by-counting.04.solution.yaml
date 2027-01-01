@@ -21,8 +21,8 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.04
 techniques:
 - atom: tech.exponent-map
-  citation: '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic
-    on the exponent.'
+  citation: '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic on
+    the exponent.'
 references:
 - grp.abelian.converse-of-lagrange
 - grp.foundations.eg-generators-mod-small-primes
@@ -32,11 +32,38 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.primitive-root-mod-p
 - tech.exponent-map
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It provides that $(\mathbb{Z}/p)^\times$ is cyclic of order $p-1$, and its test is used for the primes in part (a).
+- atom: grp.foundations.eg-generators-mod-small-primes
+  capability: apply
+  reason: It supplies the primitive-root data for the small primes referred to in part (a).
+- atom: x.grp.foundations.cyclic-by-counting.02.solution
+  capability: apply
+  reason: It supplies the previously computed orders and primitive roots, in particular the primitive root $3$ modulo $31$ used for $3^{30/10}=27$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives that the order of $2$ in $(\mathbb{Z}/p)^\times$ divides $p-1$, so only divisors of $p-1$ need to be tried.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It is used when $2^{11}=1$ or $2^5=1$ makes the order divide the prime $11$ or $5$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives $|g^{(p-1)/d}|=(p-1)/\gcd(p-1,(p-1)/d)=d$ in part (c).
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It says that the cyclic group has exactly $\varphi(d)$ elements of order $d$ and identifies them as generators of the indicated subgroup.
 annotations:
   technique_note:
-  - '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic
-    on the exponent.'
+  - '[[tech.exponent-map]]: an element of each order is found as a power of a generator, by arithmetic on the exponent.'
   related_uses:
   - '[[grp.foundations.eg-subgroup-of-order-4-mod-13]]; [[grp.foundations.eg-powers-of-an-element-of-order-100]];
-    [[grp.abelian.converse-of-lagrange]], where an abelian group is shown to have a subgroup of every
-    order dividing its order.'
+    [[grp.abelian.converse-of-lagrange]], where an abelian group is shown to have a subgroup of every order dividing
+    its order.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol04
+  scope: (a) the whole table of orders of 2 and for which primes 2 is a primitive root, (b) the named elements and
+    the complete lists of elements of orders 6, 4 and 10, (c) for every prime p and divisor d of p-1 the count phi(d),
+    the element g^((p-1)/d) and that the elements of order d are the generators of its subgroup.

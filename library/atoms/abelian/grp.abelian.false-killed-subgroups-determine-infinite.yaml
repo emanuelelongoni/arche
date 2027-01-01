@@ -12,3 +12,10 @@ source:
   last: 399
 references:
 - grp.abelian.isomorphism-criterion
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The hypothesis compares the cardinalities of $G[n]$ and $H[n]$ for every $n$, so the definition of these $n$-torsion sets is needed to read the claim.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion says the two abelian groups are isomorphic, so the defining condition for a group isomorphism must be available.

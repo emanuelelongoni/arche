@@ -25,6 +25,25 @@ references:
 - grp.solvable.solvable-group
 - grp.solvable.supersolvable-group
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: It gives the commutator condition that is preserved when a subgroup $H$ is inserted between $G_i$ and $G_{i+1}$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It supplies the monotonicity behind $[H, G] \le [G_{i+1}, G] \le G_i$ and $[G_{i+1}, G] \le G_i \le H$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It gives an element of order $p$ when a prime $p$ divides $\lvert A \rvert$, producing $B$ in the induction on a finite abelian group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It lifts a chain in $G_{i+1}/G_i$ to subgroups between $G_i$ and $G_{i+1}$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It identifies the successive quotients of the lifted chain with the factors of the chain in $A = G_{i+1}/G_i$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It ensures the quotient $A/B$ has smaller order in the induction on $\lvert A \rvert$.
 annotations:
   technique_note:
   - '[[tech.translate-into-commutator-language]].'

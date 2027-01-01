@@ -18,6 +18,22 @@ source:
   last: 207
 references:
 - grp.series.chief-series
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The notions of a chief factor and a chief series, including $K<H$ with no normal subgroup between them, are defined there.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Statement 1 and the equivalence concern whether the finite group $G$ is nilpotent.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centrality condition $H/K\le Z(G/K)$ uses the centre of the quotient group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/K$ and the factor group $H/K$ are groups in the sense defined there.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The equivalent condition $[H,G]\le K$ uses the subgroup commutator notation defined there.
 relations:
 - relation: uses
   target: grp.series.centraliser-of-a-chief-factor

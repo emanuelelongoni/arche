@@ -22,6 +22,25 @@ references:
 - grp.products.false-trivial-intersection-not-needed
 - grp.products.internal-semidirect-product
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The computation $j^2=-1$ and the list $1,j,-1,-j$ come from the multiplication table of $Q_8$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The explanation of why a coset of order $2$ can have a representative of order $4$ uses the quotient group $G/N$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It supplies that $-1$ is the only element of order $2$ and lies in every subgroup of order $4$ of $Q_8$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Part 3 of the recognition theorem turns an isomorphism $Q_8 \cong C_4 \rtimes C_2$ into a normal $C_4$ with a complement of order $2$.
+- atom: grp.products.complement
+  capability: read
+  reason: The contradiction argues about a complement of $N$ in $Q_8$ and the order that such a complement would have.
+- atom: grp.products.eg-no-decomposition
+  capability: apply
+  reason: This example records the conclusion that $Q_8$ is not a semidirect product.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]], for the falsity of the claim.'

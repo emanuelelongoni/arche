@@ -12,3 +12,16 @@ source:
   last: 223
 refutes: tech.fibres-are-cosets.false-every-fibre-is-non-empty
 references: []
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_2$ is cyclic and hence abelian, so it meets the finite abelian hypothesis of the claim.'
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives the two elements of $C_2$ as $e$ and $a$, so $x^2=e$ has two solutions and $x^2=a$ has none.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B40.lean
+  declaration: Arche.Lessons.Sol.L8.B40.empty_fibre
+  scope: In C2 with n = 2 the equation with right side e has two solutions and with right side a has none; the claim
+    holds in the trivial group and is false; the number of values times the number of solutions of x^n = e is the
+    order, so each equation has exactly one solution or some has none.

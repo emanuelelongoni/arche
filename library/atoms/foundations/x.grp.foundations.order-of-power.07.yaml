@@ -18,3 +18,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question works throughout in the group of units modulo $17$ under multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It asks for the order of $3$, lists elements of each order dividing $16$, and compares sets of powers.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The phrases powers of $3$, powers of $9$ and $x^{12}=1$ use integer powers in the unit group.

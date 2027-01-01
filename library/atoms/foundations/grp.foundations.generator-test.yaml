@@ -13,3 +13,10 @@ source:
   first: 181
   last: 187
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The test decides when the order $|g|$ is exactly $m$, given that $g^m = e$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The finite case asks when $g$ generates $G$, that is, when $G$ consists of the powers of $g$.

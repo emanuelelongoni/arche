@@ -2,7 +2,7 @@ id: grp.sylow.number-is-one-modulo-p
 kind: statement
 cluster: sylow
 status: draft
-title: The number of Sylow subgroups is 1 modulo p
+title: The number of Sylow p-subgroups is 1 modulo p
 gist: However many Sylow p-subgroups a finite group has, their number leaves the remainder 1 on division
   by p.
 body: |-
@@ -14,13 +14,13 @@ body: |-
 
   *What it does not need*
 
-  This is part 2 of [[grp.sylow.counting]], stated apart because it does not need the conjugacy theorem [[grp.sylow.conjugacy]]: the set counted is the set of all Sylow $p$-subgroups, whether or not they form a single orbit under conjugation by $G$. The other two parts of [[grp.sylow.counting]], which say that $n_p$ is the index of a normaliser and divides $m$, do need it.
+  This is part 2 of [[grp.sylow.counting]], stated apart because it has a proof without the conjugacy theorem [[grp.sylow.conjugacy]]: the set counted is the set of all Sylow $p$-subgroups, whether or not they form a single orbit under conjugation by $G$. The other two parts of [[grp.sylow.counting]], say that $n_p$ is the index of a normaliser and divides $m$, where $|G| = p^n m$ and $p \nmid m$. Their proofs use it, and the formula for $n_p$ as an index is equivalent to it.
 parts:
 - id: statement
   title: The statement
 - id: not-needed
   title: What it does not need
-  reason: It is the one part of the count of Sylow subgroups that holds before they are known to be conjugate.
+  reason: It is the one part of the count of Sylow p-subgroups that can be proved before they are known to be conjugate.
 source:
   path: docs/vision/maps/orbit-sums.md
   original: true
@@ -48,8 +48,8 @@ relations:
   reason: A Sylow p-subgroup fixed by S is one that S normalises, and that statement puts S inside it.
 - relation: contrasts-with
   target: grp.sylow.conjugacy
-  reason: The count modulo p holds without this theorem, while the formula for n_p as an index needs it.
+  reason: The count modulo p is proved without this theorem, while the formula for n_p as an index is equivalent to it.
 lean:
   path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
   declaration: Arche.Lessons.Sylow.ConjugateAndCounted.oneMod
-  scope: "The statement is the second assertion of the declaration, for any finite group and any prime. The first, that each Sylow subgroup fixes only itself among all of them, is proved on the way. Conjugacy is not used."
+  scope: "The statement is the second assertion of the declaration, for any finite group and any prime. The first, that each Sylow p-subgroup fixes only itself among all Sylow p-subgroups, is proved on the way. Conjugacy is not used."

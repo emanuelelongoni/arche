@@ -16,3 +16,22 @@ references:
 - grp.homs.complement-copies-quotient
 - grp.homs.diamond-indices
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example uses $D_n$ and the forms $r^k, sr^k$ together with $srs^{-1} = r^{-1}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The rotations $R=\langle r\rangle$ are normal because they have index $2$.
+- atom: grp.homs.complement-copies-quotient
+  capability: apply
+  reason: The isomorphism $D_n/R \cong \langle s\rangle$ is obtained from this result.
+- atom: grp.homs.diamond-indices
+  capability: apply
+  reason: The size $|HN| = 4 \cdot 3 = 12$ in $D_6$ is computed by this result.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: The subgroup $N=\langle r^2\rangle$ is normal after checking conjugation on the generators by $s$ and by $r$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup $H$ is identified as a copy of $V_4$.

@@ -12,3 +12,10 @@ source:
   last: 504
 references:
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim concerns subnormal series without repeated terms and compares their lengths.
+- atom: grp.series.refinement
+  capability: read
+  reason: The conclusion says that two such series are equivalent, in the sense of equivalence of series defined there.

@@ -21,3 +21,19 @@ source_proof_group:
 references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.products.factors-in-product.proof-kernel-of-projection
+  capability: read
+  reason: 'The comparison begins with what the projection-kernel proof does: it uses a surjective homomorphism with the right kernel instead of computing cosets.'
+- atom: grp.products.factors-in-product.proof-cosets-are-rows
+  capability: read
+  reason: The comparison contrasts the first proof with the row proof, which computes cosets and collapses each row of the grid to a point.
+- atom: tech.identify-a-quotient-by-a-surjection
+  capability: read
+  reason: The comparison says that the move in the projection-kernel proof uses this technique together with the kernel test, so a reader must know what identifying a quotient by a surjection means.
+- atom: tech.show-normal-as-a-kernel
+  capability: read
+  reason: The comparison names this technique as the second half of the move that finds a quotient through a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison says that the row proof needs nothing beyond the definition of the quotient group and that the block table is the table of a quotient.

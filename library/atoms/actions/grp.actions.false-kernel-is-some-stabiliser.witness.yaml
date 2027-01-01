@@ -16,3 +16,16 @@ refutes: grp.actions.false-kernel-is-some-stabiliser
 references:
 - grp.cosets.lagrange
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The witness describes $W$ by cycle notation inside $S_4$, acting on the set with elements $1, 2, 3, 4$, so this permutation model must be understood.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The witness computes the stabilisers of $1$, $2$, $3$ and $4$ as two explicit subgroups.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The witness speaks of the kernel of this action, so the kernel of the permutation representation must be understood.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The witness identifies the kernel with the intersection of those stabilisers to conclude that it is $\lbrace e \rbrace$.

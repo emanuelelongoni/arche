@@ -31,6 +31,40 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.stabilise-a-flag
 - tech.work-in-a-quotient
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: For $n = 1$, $GL_1(\mathbb{F}_p)$ has order $p - 1$, prime to $p$, so a $p$-subgroup is trivial.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The number of vectors fixed by every element of $P$ is congruent to $p^n$, hence to $0$, modulo $p$, giving a non-zero fixed vector $v_1$.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The proof forms the quotient space $W = V/L$, of dimension $n - 1$.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Because every $g\in P$ maps $L$ onto itself, it induces an invertible linear map $\bar g$ on $W=V/L$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The quotient $W = V/L$ has dimension $n - 1$, so the induction hypothesis applies to $\bar P$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image $\bar P$ is a $p$-group because it is the image of the finite $p$-group $P$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $P$ is a subgroup of $U_n(\mathbb{F}_p)$, Lagrange's theorem gives $|P| \le p^{n(n-1)/2}$.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The proof places $P$ in the stability group $S$ of the complete flag $V > \langle v_1, \dots, v_{n-1} \rangle > \dots > \langle v_1 \rangle > 0$.
+- atom: grp.nilpotent.stability-group-nilpotent
+  capability: apply
+  reason: The theorem gives $\gamma_n(S) = 1$ for the stability group $S$ of the complete flag.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The final induction uses $\gamma_{j+1}(P) = [\gamma_j(P), P] \le [\gamma_j(S), S]$ to conclude $\gamma_n(P) = 1$.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Setting $k=1$ in $|U_{n,k}(\mathbb{F}_q)|=q^{(n-k)(n-k+1)/2}$ gives $|U_n(\mathbb{F}_p)|=p^{n(n-1)/2}$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'

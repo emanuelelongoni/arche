@@ -14,3 +14,25 @@ source:
   last: 527
 refutes: grp.products.false-conjugate-images-infinite-cyclic
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The normal subgroup $N=\mathbb{Z}/11$ is treated as an additive group, so the group structure of $\mathbb{Z}/11$ is used.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The computation of $(0, 1)(n, 0)(0, 1)^{-1}=(\varphi_x(n), 0)$ and of conjugation by $(n_0, \varepsilon)$ uses the multiplication in $N \rtimes_\varphi H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The set $\widehat{N}$ is described through elements of finite order and $(n, j)$ with $j\ne0$ through infinite order, so the order of an element is used.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The powers of $4$ and the claim that $5=4^2$ generates the same subgroup $\lbrace 1, 3, 4, 5, 9 \rbrace$ of $(\mathbb{Z}/11)^\times$ use the unit group modulo $11$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The last step uses that $\operatorname{Aut}(\mathbb{Z}/11)$ is abelian, so $\alpha\varphi_x\alpha^{-1}=\varphi_x$.
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The induced isomorphism of infinite cyclic groups sends a generator to a generator, giving $\theta(0, 1) = (n_0, \varepsilon)$ with $\varepsilon = \pm 1$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map induced by $\theta$ on $G/\widehat{N}$ and $G'/\widehat{N}$ uses the quotient group construction.

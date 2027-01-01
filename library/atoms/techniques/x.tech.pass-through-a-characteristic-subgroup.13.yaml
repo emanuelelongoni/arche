@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The required subgroup must be normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The required subgroup is to have index $2$ in $G$.

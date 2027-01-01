@@ -38,7 +38,7 @@ body: |-
 
   *Where it fails*
 
-  *One place may get two values.* Let $0,1,2$ stand on a circle, with steps from $0$ to $1$, from $1$ to $2$ and from $2$ back to $0$. A map $r$ to the whole numbers is to have $r(0)=0$ and to grow by $1$ at each step. Then $r(1)=1$ and $r(2)=2$, and the last step gives $r(0)=3$. So $0$ has two values, and there is no such map. See [[set.numbers.false-induction-suffices.witness]].
+  *One place may get two values.* Let $0,1,2$ stand on a circle, with steps from $0$ to $1$, from $1$ to $2$ and from $2$ back to $0$. A map $r$ to the whole numbers is to have $r(0)=0$ and to grow by $1$ at each step. Then $r(1)=1$ and $r(2)=2$, and the step from $2$ back to $0$ gives $r(0)=3$. So $0$ has two values, and there is no such map. See [[set.numbers.false-induction-suffices.witness]].
 
   *A condition that was not used may be false.* A map $f$ from the integers to the integers is to respect sums and products, with $f(1)=2$. The sums force $f(n)=2n$. But $f(1\cdot1)=2$ and $f(1)f(1)=4$. The only candidate fails.
 
@@ -70,6 +70,7 @@ references:
 - tech.guess-where-it-is-forbidden
 - tech.solve-for-one-piece-at-a-time
 - top.nearness.axioms.proof
+requires: []
 grain: strategy
 parts:
 - id: cue

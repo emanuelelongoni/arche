@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.invariants.invariant
+  capability: read
+  reason: The comparison speaks of the averages that generate all invariant polynomials, so it uses the notion of a polynomial fixed by the group action.
+- atom: ring.invariants.hilbert
+  capability: read
+  reason: The comparison says that Hilbert's argument is what makes the step from an ideal statement to generators of the ring of invariants.
+- atom: ring.characteristic
+  capability: read
+  reason: The contrast between dividing by $k!$ and dividing only by $|G|$ depends on whether these field elements are nonzero and invertible, hence on the characteristic.
 compares:
 - ring.invariants.noether.proof
 - ring.invariants.noether.proof-by-a-vanishing-product

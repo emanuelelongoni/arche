@@ -14,3 +14,10 @@ source:
   last: 577
 refutes: grp.series.false-socle-is-a-minimal-normal-subgroup
 references: []
+requires:
+- atom: grp.series.socle
+  capability: read
+  reason: In $V_4$ the three subgroups of order $2$ are minimal normal and generate the whole group, so the definition of the socle gives $\operatorname{Soc}(V_4) = V_4$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: To see that each subgroup of order $2$ is minimal normal and that $V_4$ itself is not, the definition of a minimal normal subgroup is needed.

@@ -2,11 +2,12 @@ id: x.ring.cancel.adjoin-one
 kind: problem
 cluster: ring-cancel
 status: draft
-title: Giving a one to a ring that has none
-gist: A one can always be added from outside, and it does little if there was one already.
+title: Adding a one from outside
+gist: A one can always be added from outside, and if there was one already, the result is a product of two rings.
 body: |-
   Let $N$ be an abelian group with a multiplication that satisfies the associative law and both distributive laws, but need not have an identity. On $N^+=\mathbb Z\times N$ take the sum in each coordinate and the product
   $$(k,x)(l,y)=(kl,\;ky+lx+xy).$$
+  Here $ky$ is the multiple of $y$ in the group $N$: the sum of $k$ copies of $y$ for $k\ge0$, and $(-k)y=-(ky)$.
 
   (a) Show that $N^+$ is a ring with identity, and that $x\mapsto(0,x)$ respects sums and products and is injective.
 
@@ -17,6 +18,28 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The construction has to be checked against the laws of a ring and the identity required in part (a).
+- atom: ring.seq.ambient
+  capability: read
+  reason: The set of convergent sequences is considered with termwise addition and multiplication inherited from the ring of all real sequences described there.
+- atom: ring.seq.fades
+  capability: read
+  reason: Part (c) uses the set $c_0$ of real sequences with limit zero, which is defined there.
+- atom: ring.seq.fades-closure
+  capability: read
+  reason: Closure of $c_0$ under sums and coordinatewise products is what makes the displayed sequences a ring after a multiple of the constant sequence is added.
+- atom: ring.seq.fades-identity
+  capability: read
+  reason: The assertion that $c_0$ has no identity is the fact established in that entry.
+- atom: ring.divisors.pairs
+  capability: read
+  reason: Part (b) compares the twist on pairs with coordinatewise multiplication in the direct product of two rings.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Part (b) asks for an isomorphism of rings, so the notion of a bijective ring map is needed.
 exercises:
 - atom: ring.cancel.corner
   capability: apply

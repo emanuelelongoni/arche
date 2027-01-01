@@ -20,6 +20,25 @@ references:
 - grp.cosets.quotient-group
 - grp.sylow.normal-sylow-index
 - x.grp.sylow.sylow-subgroups.16
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: The whole answer turns on the criterion that coset multiplication is well defined exactly when $P$ is normal.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It justifies the equality of the cosets $gP$ and $gxP$ for $x\in P$ before the product of cosets is used.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Steps 3 and 4 use $G/P$ as a quotient group once $P$ has been shown to be normal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The verification that the product of the cosets forces $g x g^{-1}\in P$ reads membership in $P$ as the conjugacy condition of normality.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The solution says Cauchy's theorem applies to $G/P$ once $P$ is normal, which makes step 3 sound under step 2.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The solution says the correspondence theorem applies to $G/P$ once $P$ is normal, which makes step 4 sound under step 2.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking where normality is used.

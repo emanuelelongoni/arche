@@ -28,6 +28,25 @@ references:
 - grp.products.unique-nontrivial-action-of-prime
 - tech.change-the-generator
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Part (a) identifies $\operatorname{Aut}(C_q)$ with the unit group modulo $q$.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: That unit group is cyclic of order $q - 1$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism from $C_p$ is fixed by the image of a generator, which must satisfy $\gamma^p = 1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In a cyclic group with $p$ dividing its order there is a unique subgroup of order $p$, giving exactly $p$ homomorphisms.
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Part (b) uses that all nontrivial actions have the same image and are therefore equivalent.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Part (c) constructs $\beta(j) = 4j$ and verifies the criterion's condition with multiplier $4$ and $3$.
 annotations:
   technique_note:
   - '[[tech.change-the-generator]]; [[tech.classify-actions-up-to-equivalence]].'

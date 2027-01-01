@@ -26,11 +26,32 @@ references:
 - grp.linear.counting-subspaces
 - grp.linear.order-of-gl
 - tech.count-by-successive-choices
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: The count classifies matrices by the dimension of their column space, which is what their rank measures.
+- atom: lin.coords.basis
+  capability: read
+  reason: Coordinates in a basis $w_1, \dots, w_r$ turn each matrix with column space inside $W$ into a unique coefficient matrix $C$.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It gives the $\binom{n}{r}_q$ choices of the column space $W$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: It turns the independence of the $r$ rows of $C$ into the statement that $C$ has rank $r$.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: It gives $N_q(n, r) = \prod_{i=0}^{r-1} (q^n - q^i)$, the number of independent lists of rows used in the formula.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - The case $r = n$ is [[grp.linear.order-of-gl]]. Exercise 5 is the wrong way to count the singular
-    $2 \times 2$ matrices. The matrices of rank $r$ form a single orbit of $GL_n \times GL_n$ acting by
-    $(g, h) \cdot M = g M h^{-1}$, which is the method of [[grp.actions.orbit-stabiliser-finite-count]] applied to
-    rank.
+  - The case $r = n$ is [[grp.linear.order-of-gl]]. Exercise 5 is the wrong way to count the singular $2 \times
+    2$ matrices. The matrices of rank $r$ form a single orbit of $GL_n \times GL_n$ acting by $(g, h) \cdot M =
+    g M h^{-1}$, which is the method of [[grp.actions.orbit-stabiliser-finite-count]] applied to rank.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex06
+  scope: The general count of rank r matrices as the number of r-dimensional subspaces times N_q(n,r) for every
+    finite field and r at most n, all ranks for n = 2 over every finite field, and 1, 49, 294, 168 for 3 by 3 matrices
+    over F_2.

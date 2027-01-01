@@ -1,5 +1,5 @@
 import { gunzipSync, gzipSync } from "node:zlib";
-import { foreign, ready, reader, sql } from "../../../lib/account/server";
+import { exists, foreign, ready, reader, sql, staying } from "../../../lib/account/server";
 import type { Question, Reply } from "../../../lib/account/papers";
 import { readPaper, VERSION } from "../../../lib/study/backup";
 
@@ -14,7 +14,7 @@ function questionOf(body: Buffer): Question | null {
   try {
     const q = JSON.parse(gunzipSync(body, { maxOutputLength: 48_000_000 }).toString()) as Question;
     const whole = (n: unknown) => Number.isSafeInteger(n) && (n as number) >= 0;
-    if (typeof q.reader !== "string" || !whole(q.form) || !whole(q.since) || !Array.isArray(q.send) || q.send.length > 200) return null;
+    if (typeof q.reader !== "string" || !whole(q.form) || !whole(q.since) || !whole(q.life ?? 0) || !Array.isArray(q.send) || q.send.length > 200) return null;
     if (new Set(q.send.map((s) => s.id)).size !== q.send.length) return null;
     return q.send.every((s) => typeof s.id === "string" && s.id.length <= 500 && whole(s.version)) ? q : null;
   } catch {
@@ -42,6 +42,10 @@ export async function POST(request: Request) {
 
   await ready();
   const db = sql();
+  // Before anything is kept: this browser counts from a time that the account no longer knows.
+  const life = ((await db`select life::float8 as life from study_readers where reader = ${who.id}`)[0]?.life as number | undefined) ?? 0;
+  if (life !== (q.life ?? 0)) return Response.json({ why: "life", life }, { status: 409, headers: { "cache-control": "no-store" } });
+
   const adding = send.reduce((n, s) => n + (s.body?.length ?? 0), 0);
   if (adding) {
     const [{ size }] = await db`select coalesce(sum(size), 0)::float8 as size from study_papers where reader = ${who.id} and id <> all(${send.map((s) => s.id)})`;
@@ -50,8 +54,9 @@ export async function POST(request: Request) {
   // One writer at a time for each reader: the first statement holds their row until the end. Versions
   // therefore become visible in their order, and whoever has read up to one has missed none before it.
   const n = send.length;
-  const [, ...rows] = await db.transaction([
-    db`insert into study_readers as r (reader, version) values (${who.id}, ${n}) on conflict (reader) do update set version = r.version + excluded.version`,
+  const [, there, ...rows] = await db.transaction([
+    staying(who.id),
+    db`insert into study_readers as r (reader, version) select ${who.id}, ${n}::bigint where ${exists(who.id)} on conflict (reader) do update set version = r.version + excluded.version returning reader`,
     ...send.map(
       (s, i) => db`
         insert into study_papers as p (reader, id, version, body, size)
@@ -66,6 +71,8 @@ export async function POST(request: Request) {
         from study_papers where reader = ${who.id} and version > ${q.since}::bigint
       ) as news where upto - size <= ${ANSWER}::int order by version limit 1000`,
   ]);
+  // The account was deleted after the sign-in check, or on another device.
+  if (!there.length) return no(401, "signin");
   const news = rows.pop() as { id: string; version: number; body: string | null; last: number }[];
   const taken = rows.flat() as Reply["taken"];
   const own = new Map(taken.map((x) => [x.id, x.version]));

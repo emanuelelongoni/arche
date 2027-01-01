@@ -14,3 +14,10 @@ refutes: grp.order.false-pentagon-as-subposet
 references:
 - grp.order.distributive-lattice
 - grp.order.false-sublattice-is-subposet-lattice
+requires:
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: It gives that the divisor lattice $D(12)$ is distributive and therefore modular.
+- atom: grp.order.pentagon-criterion
+  capability: recognise
+  reason: You need the shape of the pentagon $N_5$ to see that $1, 2, 4, 3, 12$ are ordered in the same way.

@@ -1,0 +1,136 @@
+owner: ana.duality.alaoglu
+piles:
+- name: spaces
+  title: Say it for this space
+  show: 2
+  place: after the table
+  note: '*First find the space below.*'
+  items:
+  - id: ana.duality.alaoglu/limit-of-masses
+    marks:
+      purpose: weak-star-limit-measure
+      capability: apply
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 1
+      belief: Weak-star limits spread out over the interval.
+    form: numbers
+    question: Put the mass $\frac12$ at $\frac1n$ and the mass $\frac12$ at $1 - \frac1n$. What number do the reports for the function $h(t) = 6t^2 + 1$
+      tend to?
+    rows:
+    - limit
+    answer:
+    - 4
+    explanation: The limit has the mass $\frac12$ at $0$ and $\frac12$ at $1$, so the reports tend to $\frac12(h(0) + h(1)) = \frac12(1 + 7) = 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.duality.alaoglu/which-below
+    marks:
+      purpose: find-predual
+      capability: recognise
+      about:
+      - ana.duality.alaoglu
+      - ana.duality.sequence-spaces
+      needs: []
+      world: real
+      load: 2
+      belief: One takes the space in which the sequences live.
+    form: choice
+    question: You have sequences $y^{(k)}$ with $\sum_n|y^{(k)}_n| \le 1$ and want a part that converges at every place, with a limit of the same kind.
+      Which space $X$ do you take?
+    options:
+    - $c_0$
+    - $\ell^1$
+    - $\ell^\infty$
+    notes:
+    - ''
+    - Its measurements are the bounded sequences. The limit would only be known to be bounded.
+    - Are the $y^{(k)}$ all measurements of this space, and has it a countable dense set?
+    answer: 0
+    explanation: The measurements of $c_0$ are the sequences with a finite sum, and the unit vectors $e_n$ in $c_0$ test each place. The space $\ell^\infty$
+      also has these measurements, but further ones too, and it has no countable dense set.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.duality.alaoglu/sines
+    marks:
+      purpose: oscillation-limit
+      capability: apply
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 2
+      belief: The limit of the squares is the square of the limit.
+    form: numbers
+    question: For $w_n(t) = \sin^2(2\pi nt)$ on $[0, 1]$ and every integrable $g$ the integrals $\int w_ng$ tend to $c\int g$. What is $c$?
+    rows:
+    - $c$
+    answer:
+    - 1/2
+    explanation: $\sin^2 = \frac12 - \frac12\cos(4\pi nt)$, and the cosine part tends to $0$ against every integrable $g$. The limit is the average and
+      not the square of the limit of the sines, which is $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: limits
+  title: What survives the limit?
+  show: 2
+  place: after "What it does not say"
+  note: '*What can be tested on one vector at a time.*'
+  items:
+  - id: ana.duality.alaoglu/which-survive
+    marks:
+      purpose: properties-pass-to-limit
+      capability: recognise
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 2
+      belief: Everything that holds for all members holds for the limit.
+    form: choice
+    question: Let $f_k \to f$ in the weak-star sense, on the continuous functions on $[0, 1]$. Which properties pass from all $f_k$ to $f$?
+    many: true
+    options:
+    - $f_k(1) = 1$
+    - $f_k(h) \ge 0$ for all $h \ge 0$
+    - $\|f_k\| = 2$
+    - $f_k(h) \ne h(0)$ for $h(t) = t$
+    - $|f_k(h)| \le \max|h|$ for all $h$
+    notes:
+    - ''
+    - ''
+    - What do the masses $1$ at $\frac1n$ and $-1$ at $0$ do?
+    - A strict inequality can become an equality.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'Equations and inequalities at fixed vectors survive. The norm can fall: the mass $1$ at $\frac1n$ and $-1$ at $0$ have the norm $2$ together
+      and tend to $0$. The point masses at $\frac1n$ all give $f_k(h) \ne h(0)$ for $h(t) = t$, but the limit gives $h(0)$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.duality.alaoglu/compact-sequence
+    marks:
+      purpose: compact-not-sequential
+      capability: explain
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 1
+      belief: Compact always means that sequences have convergent parts.
+    form: yesno
+    question: $B^*$ is compact. Must every sequence in it have a subsequence that converges at every $x \in X$?
+    answer: false
+    explanation: For a compact set that is described by a distance this holds. Without a countable dense set in $X$ the weak-star topology on $B^*$ may
+      come from no distance, and $x \mapsto x_n$ on $\ell^\infty$ is a counterexample.
+    lean:
+      status: open
+      scope: To be written.

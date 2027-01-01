@@ -125,7 +125,7 @@ theorem number3 : {P : Subgroup (A 5) | Nat.card P = 3}.ncard = 10 := by
   have := share_out (G := A 5) Nat.prime_three
   rw [count3] at this; omega
 
-/-- The `3`-cycle `(a b c)`: `a ↦ b ↦ c ↦ a`. -/
+/-- For different `a`, `b`, `c` this is the `3`-cycle `(a b c)`: `a ↦ b ↦ c ↦ a`. -/
 def cyc (a b c : Fin 5) : Perm (Fin 5) := swap a b * swap b c
 
 theorem cyc_mem {a b c : Fin 5} (ab : a ≠ b) (bc : b ≠ c) : cyc a b c ∈ A 5 := by

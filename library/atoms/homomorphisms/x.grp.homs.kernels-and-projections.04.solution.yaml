@@ -20,6 +20,19 @@ references:
 - grp.cosets.normal-subgroup
 - grp.homs.kernel-normal
 - grp.homs.preimage-of-subgroup
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The computations $f(e)=f(ee)=f(e)f(e)$ and $f(g)f(g^{-1})=f(gg^{-1})$ use the defining product rule of a homomorphism.
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: After $f(g)f(g^{-1})=e$, uniqueness of inverses in $H$ forces $f(g^{-1})=f(g)^{-1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It turns $gKg^{-1}\subseteq K$ for every $g$ into normality and identifies the left and right coset equality that follows.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: It supplies the product rules for subsets used when conjugating $g^{-1}Kg\subseteq K$ and multiplying $gKg^{-1}=K$ on the right by $g$.
 annotations:
   technique_note:
   - None from the registry. The step is the rule that a homomorphism carries inverses to inverses, applied

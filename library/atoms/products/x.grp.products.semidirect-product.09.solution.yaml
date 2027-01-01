@@ -19,6 +19,22 @@ references:
 - grp.products.semidirect-structure
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The ordering uses the product rule for $gx$ and the pair notation of the semidirect product.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Line (b) is justified through the inverse formula $g^{-1}$ in the semidirect product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Rejecting line (e) uses that a homomorphism carries a product to a product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion sought in line (f) is normality of the coordinate copy, so the normal subgroup condition is in use.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line (a) is rejected because $N$ is not assumed abelian.
 annotations:
   technique_note:
   - None from the registry. The proof is a direct computation with the product rule.

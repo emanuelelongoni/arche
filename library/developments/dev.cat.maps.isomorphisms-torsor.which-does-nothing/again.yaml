@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One of them is enough
+  ask: You know one isomorphism $j$ from $A$ to $B$. How do you get all the others, and in which two ways?
+  say: 'By the symmetries of either side: each one is $b \circ j$ for exactly one $b$ in $\operatorname{Aut}(B)$, and $j \circ a$ for
+    exactly one $a$ in $\operatorname{Aut}(A)$. None of them is marked as the one that does nothing. And $a \mapsto j \circ a \circ
+    j^{-1}$ carries the symmetries of $A$ over to those of $B$, in a way that may depend on $j$.'
+- part: With a single object
+  ask: What is a group, if one sees it as a category? And what does one get if one allows more objects?
+  say: A category with one object, whose arrows form a set, and in which every arrow can be undone. The elements are the arrows, and
+    composing is multiplying. With any number of objects, a category in which every arrow can be undone is a groupoid.
+- part: A puzzle that is not a group
+  ask: Why do the moves of the frame with three tiles form no group, and what do they form?
+  say: 'Not every two moves can be done one after the other, since a move needs the empty cell in the right place. They form a groupoid,
+    whose objects are the places of the empty cell. There are three arrows from each place to each place: one round moves the tiles
+    in a circle, and three rounds bring them home.'
+- part: The reasons why two points belong together
+  ask: A group acts on a set. What does the groupoid of the action know that the orbits do not?
+  say: The orbits say whether $x$ can be carried to $y$. The groupoid keeps every $g$ that does it, as an arrow. The arrows from $x$
+    to itself are the stabiliser $G_x$, and those from $x$ to $y$, if there is one, form a coset of it.
+- part: Do the symmetries know the thing?
+  ask: Two objects have isomorphic groups of symmetries. Why need they not be isomorphic?
+  say: An isomorphism of the two groups sends arrows $A \to A$ to arrows $B \to B$, and gives no arrow from $A$ to $B$. The cyclic groups
+    with $3$ and with $4$ elements both have exactly two symmetries.

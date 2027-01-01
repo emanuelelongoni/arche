@@ -18,3 +18,10 @@ source:
 references:
 - grp.foundations.intersection-closed-family-is-complete-lattice
 - grp.foundations.subgroups-form-a-complete-lattice
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: It defines a vector space and its subspaces, so that the family of subspaces of $V$ contains $V$ and is closed under intersections.
+- atom: grp.foundations.intersection-closed-family-is-complete-lattice
+  capability: apply
+  reason: The theorem gives the complete lattice of subspaces, with meet the intersection and join the intersection of all subspaces containing the union.

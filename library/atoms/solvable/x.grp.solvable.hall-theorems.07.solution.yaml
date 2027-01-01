@@ -26,6 +26,43 @@ references:
 - grp.solvable.eg-sylow-system-of-d15
 - grp.solvable.sylow-systems-exist
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.solvable.sylow-system
+  capability: apply
+  reason: The definition requires the Sylow subgroups in a system to permute pairwise, which is what the $S_4$ count checks.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: It supplies the ambient group $S_4$ and its action on the four points used to describe the stabiliser.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three Sylow $2$-subgroups and the four Sylow $3$-subgroups of $S_4$ used in the count.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|S_2S_3|=24$ from $S_2\cap S_3=\lbrace e\rbrace$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $|N(S_2)|=24/3$ and $|N(S_3)|=6$ from the numbers of Sylow subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the indices supplied by the Sylow count into the orders $24/3$ and $6$ and gives index $4$ in $A_4$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: It is the subgroup read off as $N(S_2)=S_2$ and $N(V_4)=A_4$ by equality of orders.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It gives that $A_4$ has four Sylow $3$-subgroups and a unique Sylow $2$-subgroup $V_4$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It gives that $V_4$ is normal in $A_4$, so $N(V_4)=A_4$.
+- atom: grp.solvable.eg-sylow-system-of-d15
+  capability: apply
+  reason: It supplies the $15$ Sylow systems of $D_{15}$ and the subgroup $\lbrace e, s \rbrace$.
+- atom: grp.solvable.sylow-systems-exist
+  capability: apply
+  reason: It states that any two Sylow systems of a solvable group are conjugate, so the action by conjugation is transitive.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: It gives that the number of systems equals the index of the stabiliser, matching the counts.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: conjugation acts on families of subgroups, with the intersection

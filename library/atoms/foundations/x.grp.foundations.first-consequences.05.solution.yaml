@@ -26,13 +26,30 @@ references:
 - grp.foundations.laws-of-exponents
 - grp.homs.inner-automorphisms
 - grp.products.semidirect-product
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The nonnegative induction uses the recursive product for $(aba^{-1})^{n+1}$ and the identity $b^n b=b^{n+1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: For negative $n$ it uses statement 2 to replace $(aba^{-1})^{-k}$ by the inverse of $(aba^{-1})^k$, and part (b) uses $(b^k)^n=b^{kn}$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The reversal rule rewrites the inverse of the three-factor product as $(a^{-1})^{-1}(b^k)^{-1}a^{-1}$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The base and induction steps use the group identities $a^{-1}a=e$ and $aa^{-1}=e$.
 annotations:
   technique_note:
-  - None from the registry. Part (a) is an induction on $n$ upwards from $0$, with the negative case reduced
-    to it by the rule for inverses; part (b) substitutes.
+  - None from the registry. Part (a) is an induction on $n$ upwards from $0$, with the negative case reduced to
+    it by the rule for inverses; part (b) substitutes.
   related_uses:
-  - Part (a) says that $x \mapsto axa^{-1}$ respects powers; it respects all products, which is the statement
-    that conjugation is an automorphism ([[grp.homs.inner-automorphisms]]). It gives at once that $b$
-    and $aba^{-1}$ have the same order, part of `grp.foundations.order-of-conjugate` in the next lesson.
-    Part (b) is the computation behind [[grp.foundations.eg-relation-forces-a-fifth-power]] and Exercise
-    12, and it is used to multiply in semidirect products ([[grp.products.semidirect-product]]).
+  - Part (a) says that $x \mapsto axa^{-1}$ respects powers; it respects all products, which is the statement that
+    conjugation is an automorphism ([[grp.homs.inner-automorphisms]]). It gives at once that $b$ and $aba^{-1}$
+    have the same order, part of `grp.foundations.order-of-conjugate` in the next lesson. Part (b) is the computation
+    behind [[grp.foundations.eg-relation-forces-a-fifth-power]] and Exercise 12, and it is used to multiply in semidirect
+    products ([[grp.products.semidirect-product]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B17.lean
+  declaration: Arche.Lessons.Sol.L1.B17.first05
+  scope: Both parts for every group and all integers n and k.

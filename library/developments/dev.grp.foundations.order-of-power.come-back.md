@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows the laws of exponents: why the powers of an element are either all different or go round in
   one circle, how the length of the circle decides which powers agree, and how to find the order of every power
   without calculating it.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.laws-of-exponents, capability: apply}
@@ -24,6 +26,8 @@ How many hours do you visit in steps of nine? Can you tell, without walking, for
 +++
 In steps of nine you come to $9$, $6$, $3$ and $0$, four hours. The second question needs some thought. We shall answer it for all groups at once.
 :::
+
+::live grp-foundations/dial
 
 :::write guess short | A guess
 On a dial with $n$ hours you walk in steps of $k$ hours. After how many steps are you back at the start for the first time? Write down a rule, and try it on steps of five, eight and nine on a dial with twelve hours.
@@ -175,6 +179,8 @@ The steps of eight and the steps of four visit [the same hours][^same], but in t
 [^same]: ![same]
   Steps of eight hours and steps of four hours. The dark dots are the hours that are visited.
 
+::live grp-foundations/dial show=why
+
 :::recall guess
 Your rule for a dial with $n$ hours can now be compared with $n/\gcd(n, k)$. Do they agree when $k$ does not divide $n$?
 :::
@@ -209,6 +215,8 @@ Let $|g| = n$ be finite, let $m$ be an integer, and let $d = \gcd(m, n)$. Exactl
 :::
 
 For $x = g^j$ the equation says that $n$ divides $jm$. As before, this holds exactly when $n/d$ divides $j$. So the solutions are the powers of $g^{n/d}$. This element has order $d$, so there are $d$ of them.
+
+::live grp-foundations/dial show=roots
 
 :::atom grp.foundations.eg-powers-of-an-element-of-order-100 | Order one hundred
 Let $|g| = 100$. The powers $x$ of $g$ with $x^{15} = e$ are $e, g^{20}, g^{40}, g^{60}, g^{80}$, since $\gcd(100, 15) = 5$. The powers of order $10$ are $g^{10}, g^{30}, g^{70}, g^{90}$. For $g^k$ has order $10$ exactly when $\gcd(100, k) = 10$.

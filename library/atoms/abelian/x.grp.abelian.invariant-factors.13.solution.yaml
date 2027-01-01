@@ -28,6 +28,34 @@ references:
 - grp.abelian.order-p-squared
 - tech.argue-one-prime-at-a-time
 - tech.count-by-successive-choices
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It supplies the primary decomposition of an abelian group and, in part (d), the $2$-component $G_2$ of order $8$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The proof uses types such as $(2)$, $(1, 1)$ and $(1, 1, 1)$ and the type of $G_2$.
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: Part (c) uses $P(4) = 5$, and part (b) counts $3 + 3 - 1 = 5$ of the $9$ pairs of types.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: Parts (b) and (d) use that $d(G)$ is the larger of the numbers of parts of the two types, and hence that $d(G) \ge 3$ when $|G[2]| = 8$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives $C_{p^2} \times C_q \cong C_{p^2 q}$ and lets $C_p \times C_p \times C_q$ become $C_p \times C_{pq}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It is behind the statement that $C_p \times C_{pq}$ has exponent $pq$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: Part (a) distinguishes the two groups by saying that $C_p \times C_{pq}$ has exponent $pq$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: In part (d), an element of order $8$ would have its square of order $4$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part (d) uses the subgroup $G[2]$ and $|G[2]| = 8$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.count-by-successive-choices]].'

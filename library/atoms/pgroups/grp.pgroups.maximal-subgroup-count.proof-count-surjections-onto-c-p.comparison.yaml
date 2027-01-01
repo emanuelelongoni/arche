@@ -17,3 +17,16 @@ source_proof_group:
 - grp.pgroups.maximal-subgroup-count.proof-hyperplanes-of-the-frattini-quotient
 - grp.pgroups.maximal-subgroup-count.proof-count-surjections-onto-c-p
 references: []
+requires:
+- atom: grp.pgroups.maximal-subgroup-count.proof-hyperplanes-of-the-frattini-quotient
+  capability: read
+  reason: This is the hyperplane proof that counts subspaces and proves the bijection with hyperplanes.
+- atom: grp.pgroups.maximal-subgroup-count.proof-count-surjections-onto-c-p
+  capability: read
+  reason: This is the homomorphism-counting proof that counts linear forms and divides by $p-1$.
+- atom: comb.partitions.gaussian
+  capability: read
+  reason: The hyperplane proof needs the Gaussian binomial coefficient, or at least its case $k=d-1$.
+- atom: grp.linear.projective-hyperplane-duality
+  capability: read
+  reason: The comparison uses the duality that a hyperplane is the kernel of a non-zero linear form up to a non-zero scalar.

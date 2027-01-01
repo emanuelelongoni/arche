@@ -65,3 +65,10 @@ lean:
   scope: The root data encode the defining cone and the reflection facts of grp.reflections.roots. Coefficient elimination
     and disjoint sums give the angles and unique signed coordinates, then the permutation and minimum-height arguments
     give both orbit and generation claims.
+requires:
+- atom: grp.reflections.roots
+  capability: read
+  reason: It defines the roots, the positive roots and the simple roots.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: apply
+  reason: A reflection moves a vector by a multiple of the root.

@@ -28,9 +28,39 @@ references:
 - grp.zoo.q8-classes-and-centre
 - grp.zoo.sl2-f3-data-sheet
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The proposed group is $Q_8 \times C_3$, and its componentwise multiplication gives $(x, y)^2 = (x^2, y^2)$.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: For the factor $C_3$, only the identity squares to $e$, as recorded in the cyclic group of order $3$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: This theorem gives $Z(Q_8)=\{\pm I\}$ and shows that $Q_8$ is not abelian, since $ABA^{-1}B^{-1}=-I$.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The centre $Z(Q_8) \times C_3$ of order $6$ is calculated with the rule for the centre of a direct product.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The separation from $SL_2(\mathbb{F}_3)$ uses the fact that $SL_2(\mathbb{F}_3)$ has centre of order $2$.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: The conclusion that the two groups are not isomorphic rests on the centre order being preserved by every isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The verification that $(-1, e)$ is the only element of order $2$ uses the definition of element order.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication theorem gives $A^2=B^2=C^2=-I$ and $(-X)(-Y)=XY$, so only $\pm I$ square to $I$ in $Q_8$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'
   related_uses:
   - Groups with a single involution are catalogued in [[grp.zoo.false-unique-involution-means-cyclic-or-two-group]];
     telling groups of equal order apart by their centres is used in [[grp.zoo.f20-not-dicyclic]] and [[grp.zoo.gl2-f3-not-a-direct-product]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B24.lean
+  declaration: Arche.Lessons.Sol.L8.B24.ex06
+  scope: All three answers Q8 x C3, the dicyclic group of order 24 and C3 semidirect C8, with order, single involution,
+    non-commutativity, centres, element orders and the non-isomorphisms claimed.

@@ -21,6 +21,25 @@ references:
 - grp.sylow.frattini-argument
 - tech.choose-an-extremal-object
 - tech.frattini-argument
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The ordering uses $M\ne G$ and the fact that no subgroup lies strictly between $M$ and $G$.
+- atom: grp.order.maximal-subgroup-exists
+  capability: apply
+  reason: The ordering needs the fact that the proper subgroup $N_G(P)$ of the finite group $G$ lies in a maximal subgroup $M$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugates of $P$ are compared through the assumed normality of $M$ in $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The argument has to recognise $P$ and its conjugate as Sylow $p$-subgroups of $G$ or of $M$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Membership in $N_G(P)$ is used to show that $m^{-1}g$ lies in $M$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It gives $m\in M$ with $g P g^{-1}=m P m^{-1}$ for the two Sylow $p$-subgroups of $M$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'

@@ -12,3 +12,10 @@ source:
   last: 440
 references:
 - grp.solvable.abelian-minimal-normal-prime-exponent
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The premise concerns a minimal normal subgroup, so the reader needs the condition that no smaller nontrivial normal subgroup lies inside it.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The conclusion asserts that such a subgroup is elementary abelian, so the definition in terms of prime exponent is what is at issue.

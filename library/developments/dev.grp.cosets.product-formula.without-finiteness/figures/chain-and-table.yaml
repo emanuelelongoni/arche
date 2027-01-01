@@ -1,0 +1,38 @@
+# Every strut is a true dependence: what stands lower is used by what stands higher (web/lib/proofmap.ts).
+alt: >-
+  Two stems that rise to one goal, Poincaré's inequality for the index of the intersection of H and K. The ground: two elements lie in one coset of the intersection exactly when they lie in one coset of H and in one coset of K. Left stem, a chain: the index of the intersection is the index of H in G times its index in H, and the second factor is at most the index of K in G. Right stem, a table: each cell holds at most one coset of the intersection.
+caption: 'The chain goes down from $G$ through $H$, and it treats $H$ and $K$ differently. The table treats them alike.'
+height: {wide: 690, narrow: 760}
+ground: {wide: 548, narrow: 616}
+rooms:
+  goal:
+    text: '$[G : H \cap K] \le [G : H] \cdot [G : K]$'
+    wide: [50, 52, 56, 84]
+    narrow: [50, 52, 84, 84]
+    tone: goal
+  left:
+    text: '**A chain**<br>$[G : H \cap K]$ is $[G : H]$<br>times $[H : H \cap K]$'
+    wide: [23, 226, 41, 108]
+    narrow: [24, 232, 43, 128]
+  right:
+    text: '**A table**<br>In each cell stands<br>one coset of $H \cap K$<br>or nothing'
+    wide: [77, 226, 41, 108]
+    narrow: [76, 232, 43, 128]
+  leftfoot:
+    text: 'Different cosets go to<br>different cosets, so<br>$[H : H \cap K] \le [G : K]$'
+    wide: [23, 410, 41, 104]
+    narrow: [24, 444, 43, 124]
+  foot:
+    text: 'In one coset of $H \cap K$:<br>in one coset of $H$ and in one of $K$'
+    wide: [50, 616, 58, 96]
+    narrow: [50, 684, 84, 100]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [leftfoot, left, 13, -8]
+  - [foot, leftfoot, 14, -20]
+  - [foot, right, 14, 20]
+routes:
+  - {text: step by step, wide: [16, 136], narrow: [13, 142]}
+  - {text: at a glance, wide: [84, 136], narrow: [87, 142]}

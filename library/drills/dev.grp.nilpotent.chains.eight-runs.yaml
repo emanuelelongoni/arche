@@ -1,0 +1,131 @@
+owner: dev.grp.nilpotent.chains.eight-runs
+piles:
+- name: machines
+  title: Until it is back
+  show: 2
+  place: before "The proof for any number of layers"
+  note: '*How many bits does $N$ jump?*'
+  items:
+  - id: dev.grp.nilpotent.chains.eight-runs/runs
+    marks:
+      purpose: find-the-order-of-a-machine
+      capability: apply
+      about:
+      - grp.nilpotent.stability-group-nilpotent
+      needs: []
+      world: strings of eight bits
+      load: 2
+      belief: The number of runs is the number of wires.
+    form: numbers
+    question: A machine works on eight bits. What is the smallest number $k \ge 1$ such that after $k$ runs all $256$ strings are back at the same time?
+    rows:
+    - Each bit adds the bit just before it, if there is one.
+    - Each bit adds the bit three places before it, if there is one.
+    - Each bit adds the bit four places before it, if there is one.
+    - Every bit except the first adds the first bit.
+    answer:
+    - 8
+    - 4
+    - 2
+    - 2
+    explanation: $(1 + N)^k = 1 + N^k$ for $k = 2, 4, 8$. $N^k$ moves a bit by $k$ jumps. A jump of $1$ fits seven times, so $N^4 \ne 0$. A jump of $3$
+      fits twice, so $N^2 \ne 0$ and $N^4 = 0$. A jump of $4$ fits once, so $N^2 = 0$. In the last machine the first bit adds nothing, so $N^2 = 0$ too.
+      So look for the smallest of the numbers $1, 2, 4, 8$ with $N^k = 0$.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.chains.eight-runs/two-steps
+    marks:
+      purpose: two-layers-commute
+      capability: explain
+      about:
+      - grp.nilpotent.stability-group-of-two-steps
+      - grp.nilpotent.false-stability-group-abelian
+      needs: []
+      world: strings of bits
+      load: 2
+      belief: All symmetries that do nothing on layers commute.
+    form: choice
+    many: true
+    question: In which cases do any two machines of this kind commute?
+    options:
+    - Strings of three bits, and each bit may add any bits before it.
+    - Strings of eight bits, and only the last four bits may add something, and only from the first four.
+    - Strings of two bits, and each bit may add any bits before it.
+    notes:
+    - For $N$ with the wire from bit $1$ to bit $2$ and $M$ with the wire from $2$ to $3$ one has $MN \ne 0$ and $NM = 0$.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: 'In the second case all products $MN$ are $0$: the first four bits are never changed, and only these are added. This is a chain with two
+      steps, and there everything commutes. With two bits there is only one possible wire, so
+      $MN = 0$ too. Three bits give a chain with three steps. There the machines $s$ and $t$ with a single wire from $1$ to $2$ and from $2$ to $3$ have order $2$, and
+      $st$ has order $4$, since $(st)^2$ has the single wire from $1$ to $3$. So they behave like two reflections of a square whose product is a quarter turn, and the
+      eight machines form a group that is isomorphic to the group of the square.'
+    lean:
+      status: open
+- name: rest
+  title: At rest or not?
+  show: 2
+  place: before "What to take with you"
+  note: '*Compare the order* with the number of elements of the group.'
+  items:
+  - id: dev.grp.nilpotent.chains.eight-runs/which-line
+    marks:
+      purpose: nothing-on-layers-is-not-identity
+      capability: explain
+      about:
+      - grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial
+      needs: []
+      world: finite groups
+      load: 3
+      belief: A symmetry that does nothing on N and on G/N is the identity.
+    form: fault
+    question: $a$ is an automorphism of $G$ that fixes each element of the normal subgroup $N$ and maps each coset of $N$ to itself. Which is the first
+      line that does not follow?
+    lines:
+    - For each $x$ there is an $f(x)$ in $N$ with $a(x) = xf(x)$.
+    - $a$ fixes $f(x)$, so $a^k(x) = xf(x)^k$ for all $k$.
+    - So $a$ has finite order if $N$ is finite.
+    - As $a$ does nothing on $N$ and on $G/N$, it does nothing on $G$.
+    answer: 3
+    explanation: On $\mathbb{Z}/4$ the map $x \mapsto -x$ fixes $0$ and $2$, and it carries $\{1, 3\}$ to itself. But it exchanges $1$ and $3$. The movement
+      inside the cosets is what the layers do not see. If $N$ is finite and the order of $a$ has no common prime with $|N|$, the last line becomes true. For $a^{|N|}(x) = xf(x)^{|N|} = x$.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.chains.eight-runs/orders
+    marks:
+      purpose: orders-in-a-stability-group
+      capability: apply
+      about:
+      - grp.nilpotent.finite-chain-stability-prime-support
+      needs: []
+      world: finite groups
+      load: 2
+      belief: The order of such a symmetry divides the number of layers.
+    form: choice
+    many: true
+    question: $G$ has $72 = 2^3 \cdot 3^2$ elements. Which orders are impossible, whatever the group $G$ is, for an automorphism that does nothing on every
+      layer of a chain of normal subgroups from $G$ to $\{e\}$?
+    options:
+    - $5$
+    - $7$
+    - $2$
+    - $10$
+    - $3$
+    notes:
+    - ''
+    - ''
+    - In $\mathbb{Z}/8 \times \mathbb{Z}/9$ take $(x, y) \mapsto (5x, y)$, and the chain with the middle term $N$ of all $(4u, 3v)$.
+    - ''
+    - In $\mathbb{Z}/8 \times \mathbb{Z}/9$ take $(x, y) \mapsto (x, 4y)$, and the chain with the middle term $N$ of all $(4u, 3v)$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Only the primes $2$ and $3$ can divide the order. If $a$ had order $10$, then $a^2$ would have order $5$ and would do nothing on the layers
+      either. So $10$ is excluded with $5$. The orders $2$ and $3$ occur for $\mathbb{Z}/8 \times \mathbb{Z}/9$. Both maps
+      fix each element of $N$, and they change each element only by one of $N$. This does not mean that these orders occur for each $G$.
+    lean:
+      status: open

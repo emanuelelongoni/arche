@@ -13,3 +13,13 @@ source:
 refutes: grp.sylow.false-conjugacy-in-infinite-groups
 references:
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The counterexample is the infinite dihedral group, whose translations, reflections and composition law give the order computations in the witness.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The maximality of the reflection subgroups is checked by showing that no larger $2$-subgroup can contain them, which uses the contained-in-no-larger condition of the Sylow definition.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The two subgroups $\lbrace e,\rho_0\rbrace$ and $\lbrace e,\rho_1\rbrace$ are distinguished by showing that no conjugation carries one to the other.

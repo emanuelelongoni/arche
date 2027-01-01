@@ -19,3 +19,25 @@ references:
 - grp.products.centre-of-product
 - grp.products.holomorph-of-complete-group
 - grp.zoo.a4-automorphisms
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The three assertions all concern the group $\operatorname{Hol}(G)$ built here from $G$ and its automorphisms.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison is with the direct product $G \times G$, whose pairs multiply coordinatewise.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first condition is that $Z(G)$ is trivial, so the centre as defined there is what the claim tests.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The notation $|\operatorname{Aut}(G)| = |G|$ uses the automorphism group defined there.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The second condition, that every automorphism of $G$ is inner, is the notion defined there.
+- atom: grp.zoo.a4-automorphisms
+  capability: apply
+  reason: For $A_4$ this theorem supplies the quoted count of $24$ automorphisms, of which $12$ are inner.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the order of $A_4$ and its trivial centre, giving the factor $12$ in $|\operatorname{Hol}(A_4)| = 12 \cdot 24$.

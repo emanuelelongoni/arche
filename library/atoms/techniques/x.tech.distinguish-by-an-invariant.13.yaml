@@ -12,3 +12,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The first group is $GL_2(\mathbb{F}_3)$, the invertible matrices over the field with three elements.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The factor $S_4$ is the symmetric group on four letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The direct factor $C_2$ is a cyclic group of order $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_4\times C_2$ in the question is the direct product of those two groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The problem asks to show that the two displayed groups are not isomorphic.

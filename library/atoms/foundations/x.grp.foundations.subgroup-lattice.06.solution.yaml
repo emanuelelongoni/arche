@@ -24,11 +24,33 @@ references:
 - grp.foundations.meet-and-join
 - grp.foundations.order-isomorphism
 - grp.order.poset
+requires:
+- atom: grp.foundations.order-isomorphism
+  capability: apply
+  reason: The map from $P$ to $Q$ preserves order but fails to reflect it, because $a \le b$ in $Q$ and not in $P$, so it is not an order isomorphism.
+- atom: grp.foundations.lattice
+  capability: apply
+  reason: The examples $P$ and $Q$ must be lattices, and (b) starts from a finite lattice and the definition that every two elements have a join and a meet.
+- atom: grp.foundations.meet-and-join
+  capability: apply
+  reason: The witness computes $a \vee b = 1$ in $P$ and $a \vee b = b$ in $Q$, and (b) uses the join and meet of the empty set.
+- atom: grp.foundations.poset
+  capability: apply
+  reason: Parts (c) and (d) test maximal and greatest elements in the poset of proper subgroups and then in an arbitrary poset.
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: The counterexample in (c) uses the proper subgroups $\langle(1 2)\rangle$ and $\langle(1 2 3)\rangle$ of $S_3$ listed there.
 annotations:
   technique_note:
-  - None from the registry. (a) and (c) are settled by small witnesses written down from the definitions;
-    (b) and (d) are read off the definitions.
+  - None from the registry. (a) and (c) are settled by small witnesses written down from the definitions; (b) and
+    (d) are read off the definitions.
   related_uses:
   - The distinction in (c) and (d) is why a group can have many maximal subgroups ([[grp.foundations.maximal-subgroup]]);
-    the converse of (a) for lattices, that a bijection preserving joins is an order isomorphism, is proved
-    in [[grp.foundations.order-isomorphism]]; posets in general are [[grp.order.poset]].
+    the converse of (a) for lattices, that a bijection preserving joins is an order isomorphism, is proved in [[grp.foundations.order-isomorphism]];
+    posets in general are [[grp.order.poset]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.lat06
+  scope: 'All four verdicts: a witness on subsets of a two-element set mapped to a four-element chain, completeness
+    of non-empty finite lattices, the proper subgroups of S3, and uniqueness of the maximal element under a greatest
+    one. The second witness with subgroups of V4 and Z/16 is left out.'

@@ -19,3 +19,19 @@ references:
 - grp.cosets.centre
 - grp.order.eg-centraliser-reverses-order
 - grp.order.galois-closure
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: The comparison of the two maps $\rho$ and $\lambda$ attached to the symmetric relation $xy=yx$, and their identification with $A\mapsto C_G(A)$, uses the Galois-connection setup.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The closure operator $A\mapsto C_G(C_G(A))$, the triple identity and the description of closed sets as centralisers of subsets are taken from this theorem.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The value $C_G(A)$ for a subset $A$ is the centraliser supplied by that definition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The identification of the least closed set $C_G(G)$ with $Z(G)$ uses this description of the centre.
+- atom: grp.order.eg-centraliser-reverses-order
+  capability: apply
+  reason: The assertion that $H\mapsto C_G(H)$ reverses inclusion and induces an order-reversing map between the closed sets uses the verification in this example.

@@ -17,3 +17,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The definition of a chain in a finite group and the bound in part (c) both use the order of a group.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Part (a) works in $\mathbb{Z}/n$ as a finite group, whose order is $n$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) asks for chains in $S_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) also asks for chains in $D_4$.
+- atom: nt.division.exponents
+  capability: read
+  reason: Parts (a) and (c) ask for formulas in the prime factorisation of $n$, so prime exponents are needed.

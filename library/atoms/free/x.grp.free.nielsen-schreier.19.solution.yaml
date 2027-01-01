@@ -67,6 +67,37 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.rewrite-along-a-transversal
 - tech.tabulate-and-guess
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The correspondence uses $Hw=Hw'$ exactly when $1\cdot w=1\cdot w'$ and reads $Hw$ as the coset numbered $1\cdot w$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The construction starts with $H$ of index $3$ and numbers its three right cosets $1,2,3$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Permutations of $\lbrace 1,2,3\rbrace$ and their renaming describe the pairs $(\alpha,\beta)$ and act by conjugation on the subgroups.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set $H=\lbrace w:1\cdot w=1\rbrace$ is checked to be a subgroup of $F(a,b)$ in the reverse construction.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Choosing the base point $1\cdot g$ gives the conjugate $g^{-1}Hg$, so renaming all three points records all conjugates.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A subgroup is normal exactly when all its conjugates coincide, which distinguishes the four normal subgroups from the other classes.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counting uses the six permutations of $S_3$, its three order-$2$ subgroups, the fact that two transpositions generate it, and its trivial centre.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The final table selects a Schreier transversal such as $\epsilon,b,b^{-1}$ for each subgroup class.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: Each listed free basis is obtained from its transversal by the Schreier basis theorem, as in the computation $\gamma(b,b)=b^2$.
+- atom: grp.free.rank
+  capability: apply
+  reason: It makes the number of elements of a free basis depend only on the subgroup, so one basis of four elements forces four for that subgroup.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index $3$ are

@@ -19,6 +19,19 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: logic.interactive.three-colouring
+  capability: apply
+  reason: The witness uses the two rounds in which the verifier names the edges $xy$ and $yz$ and sees the colours revealed for their ends.
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The example is the graph with vertices $x,y,z$ and the two edges $xy$ and $yz$.
+- atom: prob.finite.space
+  capability: apply
+  reason: The witness compares the probability $\frac13$ for two independent uniform pairs with the certainty that the two colours seen at $y$ are equal.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: The projection from each pair to its entry at $y$ is a function, so part (b) keeps the two entries independent when the pairs are independent.
 refutes: logic.interactive.false-same-colours
 parts:
 - id: what-is-true

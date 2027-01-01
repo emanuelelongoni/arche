@@ -1,0 +1,213 @@
+owner: dev.ana.complex-dynamics.koenigs.where-is-the-circle
+piles:
+- name: coordinate
+  title: Multiply and wait
+  show: 2
+  place: after Koenigs' coordinate
+  note: '*For $0 < |\lambda| < 1$: $\lambda^{-n}f^n(z)$ for large $n$.* For $|\lambda| > 1$ take the inverse step. If you suspect a formula, test $\varphi(f(z)) = \lambda\varphi(z)$ and the slope $1$ at $0$.'
+  items:
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/test-formula
+    marks:
+      purpose: test-a-coordinate
+      capability: apply
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 2
+      belief: The coordinate is a polynomial if the map is one.
+    form: choice
+    question: Let $f(z) = 3z + 3z^2 + z^3$. Which function is the coordinate of Koenigs at $0$?
+    options:
+    - $3z$
+    - $\ln(1 + z)$
+    - $e^z - 1$
+    - $(1 + z)^3 - 1$
+    notes:
+    - Test it at a small number.
+    - ''
+    - This is the inverse.
+    - This is the map itself.
+    answer: 1
+    explanation: $1 + f(z) = (1 + z)^3$. So the logarithm of $1 + z$ is multiplied by $3$, and its slope at $0$ is $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/numerical
+    marks:
+      purpose: compute-the-limit
+      capability: apply
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 2
+      belief: The limit is the start itself.
+    form: numbers
+    question: For $f(z) = \frac z{2 + z}$ one has $\frac1{f(z)} = \frac2z + 1$. To which number does $2^nf^n(1)$ tend?
+    rows:
+    - limit
+    answer:
+    - 1/2
+    explanation: Let $u_n = \frac1{f^n(1)}$. Then $u_0 = 1$ and $u_{n+1} = 2u_n + 1$, so $u_n + 1 = 2^n \cdot 2$. So $2^nf^n(1) = \frac{2^n}{2^{n+1} - 1}
+      \to \frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/why-squared
+    marks:
+      purpose: where-smoothness-enters
+      capability: explain
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 2
+      belief: Every $s < 1$ will do.
+    form: choice
+    question: The slope is $\lambda = \frac12$. Put each pair of bounds, just as it stands, into the estimate of $|\varphi_{n+1}(z) - \varphi_n(z)|$. Which pair gives bounds with a finite sum?
+    options:
+    - $|f(w)| \le 0.8|w|$ and an error of at most $|w|^2$
+    - $|f(w)| \le 0.6|w|$ and an error of at most $\frac1{10}|w|$
+    - $|f(w)| \le 0.6|w|$ and an error of at most $|w|^2$
+    notes:
+    - Compare $0.8^2$ with $\frac12$.
+    - Is $\frac{0.6}{0.5}$ less than $1$?
+    - ''
+    answer: 2
+    explanation: With $|f^n(z)| \le 0.6^nr$ the squares are $0.36^nr^2$, and $\frac{0.36}{0.5} < 1$. With $0.8$ one gets $\frac{0.64}{0.5} > 1$. With the error $\frac{|w|}{10}$ one gets $\frac{0.6}{0.5} > 1$. (With the first pair one can still save the proof. In a smaller disc it gives a better factor than $0.8$.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/outside
+    marks:
+      purpose: repelling-case
+      capability: explain
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 1
+      belief: For a repelling point there is no coordinate.
+    form: choice
+    question: A holomorphic $f$ keeps $0$ and has there the slope $\lambda = 5$. Which way leads to the coordinate for every such $f$?
+    options:
+    - as the limit of $5^{-n}f^n(z)$
+    - as the limit of $5^ng^n(z)$, where $g$ is the inverse near $0$
+    - There is none.
+    notes:
+    - For $z \ne 0$ near $0$ the points $f^n(z)$ leave each small disc in which one knows $f$.
+    - ''
+    - The theorem asks only for $\lambda \ne 0$ and $|\lambda| \ne 1$.
+    answer: 1
+    explanation: The inverse $g$ has the slope $\frac15$. Its coordinate satisfies $\varphi(g(w)) = \frac15\varphi(w)$, and with $w = f(z)$ this says $\varphi(f(z))
+      = 5\varphi(z)$. It is the limit of $5^ng^n(z)$.
+    lean:
+      status: open
+      scope: To be written.
+- name: unique
+  title: Only one
+  show: 2
+  place: after the uniqueness
+  note: '*Compare coefficients.* The coefficient of $w^j$ is multiplied by $\lambda^j$ on one side and by $\lambda$ on the other.'
+  items:
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/minus-one
+    marks:
+      purpose: on-the-unit-circle
+      capability: explain
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 1
+      belief: Uniqueness holds for every factor.
+    form: yesno
+    question: Let $\lambda = -1$. Does $k(-w) = -k(w)$, with $k(0) = 0$ and $k'(0) = 1$, force $k(w) = w$?
+    answer: false
+    explanation: Each odd function satisfies it, for example $w + w^3$. Here $\lambda^3 = \lambda$, so the term $w^3$ keeps step.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/normalise
+    marks:
+      purpose: role-of-the-slope
+      capability: recognise
+      about:
+      - ana.complex-dynamics.koenigs
+      needs: []
+      world: complex plane
+      load: 2
+      belief: Then there are as many as for continuous names.
+    form: choice
+    question: Let $f$ be as in the theorem of Koenigs. Which holomorphic $\varphi$ near $0$ satisfy $\varphi(0) = 0$ and $\varphi(f(z)) = \lambda\varphi(z)$, if one does not ask for the slope $1$?
+    options:
+    - only the coordinate of Koenigs
+    - exactly the multiples of the coordinate of Koenigs
+    - every holomorphic function with $\varphi(0) = 0$
+    notes:
+    - Multiply $\varphi$ by $2$.
+    - ''
+    - Test $z^2$ for $f(z) = \frac z2$.
+    answer: 1
+    explanation: With $\varphi$ each multiple $c\,\varphi$ satisfies the equation, also $c = 0$. If $\varphi'(0) = c$, comparing coefficients shows that
+      $\varphi$ is $c$ times the coordinate of Koenigs.
+    lean:
+      status: open
+      scope: To be written.
+- name: power
+  title: The slope zero
+  show: 2
+  place: after Böttcher's coordinate
+  note: '*The order of the zero* is the exponent of the model.'
+  items:
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/order
+    marks:
+      purpose: find-the-model
+      capability: recognise
+      about:
+      - ana.complex-dynamics.boettcher
+      needs: []
+      world: complex plane
+      load: 1
+      belief: The highest power decides.
+    form: choice
+    question: Which map near $0$ has the model $w \mapsto w^3$?
+    options:
+    - $z^2 + z^3$
+    - $3z$
+    - $z - \sin z$
+    - $z + z^3$
+    notes:
+    - Which is the lowest power?
+    - What is the slope at $0$?
+    - ''
+    - What is the slope at $0$?
+    answer: 2
+    explanation: $z - \sin z = \frac{z^3}6 - \cdots$ has a zero of the order $3$. $z^2 + z^3$ has the order $2$. $3z$ has the slope $3$ and is a multiplication.
+      $z^3 + z$ has the slope $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/newton-digits
+    marks:
+      purpose: squaring-in-disguise
+      capability: apply
+      about:
+      - ana.complex-dynamics.boettcher
+      needs: []
+      world: real numbers
+      load: 1
+      belief: Each step divides it by ten.
+    form: numbers
+    question: For Newton's step $N$ for $\sqrt a$ with the root $r$ let $\frac{x - r}{x + r} = \frac1{10}$. What is this quotient after one step, and after
+      three?
+    rows:
+    - after one
+    - after three
+    answer:
+    - 1/100
+    - 1/100000000
+    explanation: 'Each step squares it: $10^{-1}$, $10^{-2}$, $10^{-4}$, $10^{-8}$.'
+    lean:
+      status: open
+      scope: To be written.

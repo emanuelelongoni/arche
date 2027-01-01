@@ -8,7 +8,7 @@ body: |-
   - (B) is false: $G$ is simple and $H$ is a proper subgroup with more than one element, so $H$ is not normal. The six cosets are a set that $G$ permutes, not a group.
   - (G) is false: $6! = 720 = 2 \cdot 360$. (The comparison of $|G|$ with $n!$ is the right thing to try when one wants to show a group is not simple; here it shows that there is exactly room.)
 
-  The order is forced: (F) and (A) speak of the kernel of the $\lambda$ defined in (D); (A) needs (F) to know the kernel is not $G$; (H) and (C) speak of $\lambda(G)$ as a group isomorphic to $G$, which is (A); (E) needs (C).
+  Line (H) needs only (D), so it may stand anywhere between (D) and (C): D, F, H, A, C, E and D, H, F, A, C, E are correct too. The rest of the order is forced: (F) and (A) speak of the kernel of the $\lambda$ defined in (D); (A) needs (F) to know the kernel is not $G$; (C) speaks of the index in (H), and needs (A) to know that $\lambda(G)$ is simple; (E) needs (A) for $|\lambda(G)| = 360$, and (C).
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 892
@@ -25,6 +25,37 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-on-cosets
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $G$ is simple and $H$ is a proper subgroup with more than one element, $H$ is not normal in line (B), while the kernel of $\lambda$ in (A) must be trivial.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel of the homomorphism $\lambda$ and the equalities involving $\lambda(G)$ are read from this definition.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $\lambda$ is normal, so simplicity of $G$ forces it to be trivial once (F) shows it is not $G$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Line (D) gives the action by left multiplication on the six left cosets and the homomorphism $\lambda$; (F) uses that fixing $H$ puts an element in $H$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The subgroup $H$ of order $60$ in $G$ of order $360$ gives six left cosets.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Line (B) is false because the cosets of a non-normal subgroup do not form the quotient group $G/H$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Line (E) uses $|A_6|=360$ to conclude $\lambda(G)=A_6$.
+- atom: grp.permutations.subgroup-half-even
+  capability: apply
+  reason: Line (H) supplies the subgroup of even permutations of index $1$ or $2$ in $\lambda(G)$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Line (C) uses that a subgroup of index $2$ is normal, and then simplicity forces the index to be $1$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once the kernel of $\lambda$ is trivial, (A) gives an isomorphism from $G$ onto $\lambda(G)$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'

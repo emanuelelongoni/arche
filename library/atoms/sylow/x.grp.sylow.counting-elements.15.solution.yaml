@@ -135,6 +135,88 @@ references:
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The restriction of the allowed exponents uses that $p^j$ is congruent to $1$ modulo $q$ exactly when the order $d$ of $p$ divides $j$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The congruences involving $k^2$ and $2m$ modulo $7$ are manipulated using compatibility of congruence with sums and products.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $7$ dividing $(k-1)(k+1)$ to $k$ being congruent to $1$ or $-1$ modulo $7$ uses Euclid's lemma for a prime divisor of a product.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Every restriction on $n_q$, $n_2$, $n_7$ and on the Sylow numbers of $G/L$ comes from the divisibility and congruence rules of the counting theorem.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof identifies $S$, the Sylow $7$-subgroups and $L$ as Sylow subgroups and uses that they have the full prime-power order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: When $n_p=1$ is obtained, and when $S$ or $S/L$ is shown normal, the conclusion uses that a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count of $p^a(q-1)$ elements of order $q$, used to leave room for only one Sylow $p$-subgroup, comes from distinct order-$q$ subgroups sharing only the identity.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: The situations where only $p^a$ elements or only $8$ elements remain use the lemma that this forces a unique Sylow subgroup.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The examples at orders $24$ and $48$ use that $S_4$ has four Sylow $3$-subgroups and three Sylow $2$-subgroups.
+- atom: grp.sylow.sylow-of-direct-product
+  capability: apply
+  reason: The Sylow numbers of $S_4 \times C_2$ are obtained from the fact that the Sylow subgroups of a direct product are products of the Sylow subgroups of the factors.
+- atom: grp.sylow.self-normalising-sylow
+  capability: apply
+  reason: The equality $N_G(S)=S$ for a Sylow $2$-subgroup follows from the criterion when $n_2=[G:S]$.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The kernel of conjugation on the seven Sylow $2$-subgroups is identified as their common intersection through this result on the number of Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Transitivity of conjugation on the seven Sylow $2$-subgroups uses the theorem that all Sylow $p$-subgroups are conjugate.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof uses that a normal subgroup is stable under conjugation when it passes from $L$ being normal to $t v t^{-1}$ lying in $L$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/L$ and its order $112/|L|$ require the construction and order formula for the quotient by a normal subgroup.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The size of a $W$-orbit is shown to divide $|W|$ by the finite orbit–stabiliser formula.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: An element of order $7$ in $S_7$ is recognised as a $7$-cycle through the fact that the order of a permutation is the least common multiple of its cycle lengths.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign map identifies the even permutations as a subgroup of index $2$, and a $7$-cycle is even because it is a product of six transpositions.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The argument that $16$ does not divide $|A_7| = 2520$ and that $G/L$ is not contained in $A_7$ requires the alternating group and its order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: No subgroup of order $16$ can lie in $A_7$ because $16$ does not divide $2520$, by Lagrange's theorem.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: The subgroups $E$ and $M$ of index $2$ contain every element of odd order because a subgroup of index $2$ contains all odd-order elements.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: The normal Sylow $2$-subgroup of the normal subgroup $E$ is concluded normal in the whole group by this theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroup $S$ is obtained as the full preimage of $S/L$, and $M$ as the full preimage of its Sylow $7$-subgroup, through the correspondence theorem.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An element of order $2$ in $N_G(P)$ is supplied by Cauchy's theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Conjugation by an element of order $2$ on the cyclic subgroup of order $7$ is a power map sending $x$ to $x^k$ with $k^2$ congruent to $1$ modulo $7$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The deduction that $t x t^{-1}=x^{-1}$ uses that $P \cap L$ is trivial because $|P|$ and $|L|$ are coprime.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The W-orbits partition the seven points, so their common size divides 7.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] and [[tech.search-the-small-groups-first]] in (c) and (d); [[tech.narrow-the-sylow-count]]

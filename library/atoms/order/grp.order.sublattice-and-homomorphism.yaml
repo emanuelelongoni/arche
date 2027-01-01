@@ -21,6 +21,16 @@ source:
 references:
 - grp.order.false-monotone-is-homomorphism
 - grp.order.false-sublattice-is-subposet-lattice
+requires:
+- atom: grp.order.lattice
+  capability: state
+  reason: Sublattices and lattice homomorphisms are defined by what they do to the meet $x \wedge y$ and the join $x \vee y$ of a lattice.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Claim 2 says that a map preserving meets, or joins, is order-preserving.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Claim 4 identifies the lattice isomorphisms with the bijections that are order isomorphisms.
 relations:
 - relation: same-idea-as
   target: grp.foundations.subgroup

@@ -55,6 +55,46 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
 - tech.turn-the-commutator-into-a-form
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups containing $Z$ are matched with subspaces of $V=G/Z$, turning the count of such subgroups in (a) into a subspace count.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It gives the values $1,15,35,15,1$ for the subspaces of dimensions $0,1,2,3,4$ of $\mathbb{F}_2^4$.
+- atom: x.grp.pgroups.extraspecial.05.solution
+  capability: apply
+  reason: It shows that every subgroup containing $Z$ is normal and that every non-trivial normal subgroup contains $Z$; the first fact is used when all normal subgroups are listed, the second when a subgroup avoiding $Z$ is excluded.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The commutator form $f$ decides when a preimage is abelian, when $v^\perp$ is non-degenerate, and how $V=P\oplus P^\perp$ splits.
+- atom: x.grp.pgroups.extraspecial.10.solution
+  capability: apply
+  reason: Its count gives the $15$ isotropic planes, hence the $15$ abelian subgroups of order $8$ containing $Z$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (b) writes the paired order-$8$ subgroups as $C_G(H)$ and the order-$16$ groups as $C_G(x)$.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: apply
+  reason: The quadratic form $q$ decides the types of order-$16$ subgroups and the counts of involutions and singular vectors in (b) to (d).
+- atom: grp.pgroups.extraspecial-classification
+  capability: apply
+  reason: It identifies each non-abelian group of order $8$ as $D_4$ or $Q_8$ and determines the type $T$ of a non-degenerate plane complement.
+- atom: x.grp.pgroups.extraspecial.11.solution
+  capability: apply
+  reason: It supplies the identification of the order-$16$ central product with $C_4\circ D_4$ and the direct-product case used for order-$16$ subgroups.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: When $q(v)=0$, the involution $x$ outside $T$ commutes with $T$, giving the direct product $\langle x\rangle \times T$.
+- atom: grp.pgroups.eg-extraspecial-groups-of-order-32
+  capability: apply
+  reason: It supplies the two order-$32$ models, their counts of non-central involutions, and the fact that in $D_4\circ Q_8$ non-central involutions in different cosets of $Z$ do not commute.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The decompositions into two order-$8$ subgroups and the models $D_4\circ D_4$, $C_4\circ D_4$ are read as central products.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The counts distinguish non-central involutions, elements of order $2$, from the cyclic subgroups of order $4$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]; [[tech.turn-the-commutator-into-a-form]] (abelian subgroups are isotropic

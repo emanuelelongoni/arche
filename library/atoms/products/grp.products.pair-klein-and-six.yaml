@@ -50,3 +50,19 @@ source:
 references:
 - grp.products.crt
 - grp.products.order-in-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The entry forms groups of pairs and multiplies or adds entry by entry, so the direct product construction is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The whole comparison is about the orders of $(0,0)$, $(a,b)$ and $(1,1)$, so the definition of order of an element is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first case shows that no element generates all four pairs, while the second says that the group is cyclic, so cyclic groups are used.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The second case takes $\mathbb{Z}/2$ and $\mathbb{Z}/3$ written additively, so the additive group of residues modulo $n$ is used.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The shared explanation takes the first return to be the least common multiple of the two orders, so the notion of least common multiple is needed.

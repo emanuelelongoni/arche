@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on orders: a power is the identity when both entries are.**
 
-  *Idea.* Powers of a pair are computed entry by entry, so $(g, h)^k$ is the identity exactly when $k$ kills $g$ and kills $h$; the least such $k \ge 1$ is the least common multiple of the two orders.
+  *Idea.* Powers of a pair are computed entry by entry, so $(g, h)^k$ is the identity exactly when $k$ kills $g$ and kills $h$. If both orders are finite, the least such $k \ge 1$ is their least common multiple. If one is infinite, there is no such $k \ge 1$.
 
   First, $(g, h)^k = (g^k, h^k)$ for every integer $k$. For $k \ge 0$ this follows by induction on $k$: it holds for $k = 0$, where both sides are $(e, e)$, and if it holds for $k$ then $(g, h)^{k+1} = (g^k, h^k)(g, h) = (g^{k+1}, h^{k+1})$ by the definition of the multiplication. For $k < 0$, $(g, h)^k$ is the inverse of $(g, h)^{-k} = (g^{-k}, h^{-k})$, and the inverse of a pair is the pair of inverses, which is $(g^k, h^k)$. So, for every integer $k$,
 
@@ -15,7 +15,7 @@ body: |-
 
   *Part 2.* Let $|g| = m$ and $|h| = n$ be finite, and let $k \ge 1$. By [[grp.foundations.order-of-element]], $g^k = e$ exactly when $m$ divides $k$, and $h^k = e$ exactly when $n$ divides $k$. So by $(\ast)$, $(g, h)^k = (e, e)$ exactly when $k$ is a common multiple of $m$ and $n$. The order of $(g, h)$ is the least such $k \ge 1$, which is $\operatorname{lcm}(m, n)$ by definition.
 
-  *Part 3.* The same argument with $n$ entries: $(g_1, \dots, g_n)^k = (g_1^k, \dots, g_n^k)$, which is the identity exactly when $k$ is a multiple of every $|g_i|$. $\blacksquare$
+  *Part 3.* The same argument with $n$ entries: $(g_1, \dots, g_n)^k = (g_1^k, \dots, g_n^k)$, which is the identity exactly when every $g_i^k$ is $e$. If some $g_i$ has infinite order, only $k = 0$ has this property. Otherwise these are the multiples of all the $|g_i|$, and the least positive one is their least common multiple. $\blacksquare$
 source:
   path: lessons/groups/products/01-direct-product.md
   first: 256

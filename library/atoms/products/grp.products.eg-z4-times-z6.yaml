@@ -23,3 +23,19 @@ source:
   last: 472
 references:
 - grp.products.order-in-product
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The quoted orders of $u$ and $v$ are obtained from the order formula for an element of a product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The later conclusion that $s=0$ and $t=0$ follows from the orders of $u$ and $v$, so the notion of the order of an element is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The rule $(s, t) \mapsto su + tv$ is checked to be a homomorphism, and its kernel and image are examined to prove it is an isomorphism.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroups $\langle u \rangle$ and $\langle v \rangle$ used in the intersection and the direct sum are formed as the powers of one element.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The final identification of the whole group as the internal direct sum of $\langle u \rangle$ and $\langle v \rangle$ uses the definition of internal direct sum.

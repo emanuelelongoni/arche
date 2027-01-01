@@ -39,6 +39,34 @@ references:
 - grp.linear.projective-line-action
 - tech.let-the-group-act
 - tech.play-ping-pong
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof works with the action on lines and with $\tau^n\cdot A'\subseteq B'$ and $\sigma\cdot B'\subseteq A'$.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: It gives the homomorphism out of $C_2\ast\mathbb{Z}$ and describes the reduced sequences sent to alternating products of $\sigma$ and $\tau^n$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It produces the factor homomorphisms because the generator of $C_2$ may be sent to $\sigma$ and any element may be the image of $1\in\mathbb{Z}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $\tau^n\ne\mathrm{id}$ for $n\ne0$, the cyclic subgroup $H=\langle\tau\rangle$ is infinite and its non-identity elements are the non-zero powers.
+- atom: grp.free.ping-pong-for-free-products
+  capability: apply
+  reason: Statement 1 is applied with $H=\langle\tau\rangle$ and $K=\langle\sigma\rangle$ throwing $A'$ and $B'$ into one another.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Statement 2 gives that the reduced sequence with the generator of $C_2$ and $1\in\mathbb{Z}$ has infinite order, so its cube is not the identity.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Triviality of the kernel of $f$ is turned into injectivity.
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: It supplies $ST=U$ and $U^3=-I$, so $(\sigma\tau)^3$ is given by $-I$ and is the identity on lines.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Matrix multiplication computes the product $ST$ and the matrix of $\tau^n$ used in the inequalities.
 annotations:
   technique_note:
   - '[[tech.play-ping-pong]]; [[tech.let-the-group-act]] for the passage from vectors to lines, which

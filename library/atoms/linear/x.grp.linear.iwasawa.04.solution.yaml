@@ -15,11 +15,34 @@ techniques: []
 references:
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.permutations.false-normal-subgroup-of-primitive-is-primitive
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: '$A_4$ is the even-permutation group on four points, and its four-group $V_4$ is made of the double transpositions.'
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A permutation $\sigma\in S_4$ is chosen with $\sigma(a)=c$ and $\sigma(b)=d$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: If $\sigma$ is odd, multiplying on the right by the transposition of the other two points changes its sign and makes it even.
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: apply
+  reason: Statement 3 turns the $2$-transitive action of $A_4$ on four points into a primitive action.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The list of normal subgroups of $A_4$ contains $V_4$, showing that $V_4$ is normal in $A_4$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: The translates of $\lbrace1,2\rbrace$ under $V_4$ are $\lbrace1,2\rbrace$ or $\lbrace3,4\rbrace$, so it is a block and the action of $V_4$ is not primitive.
 annotations:
   technique_note:
-  - None from the registry. Degree four is the least possible for this failure, since a transitive action
-    of degree two or three is primitive.
+  - None from the registry. Degree four is the least possible for this failure, since a transitive action of degree
+    two or three is primitive.
   related_uses:
-  - This counterexample is recorded in [[grp.permutations.false-normal-subgroup-of-primitive-is-primitive]].
-    Statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]] gives transitivity of $N$ and no
-    more.
+  - This counterexample is recorded in [[grp.permutations.false-normal-subgroup-of-primitive-is-primitive]]. Statement
+    2 of [[grp.linear.normal-subgroups-of-primitive-groups]] gives transitivity of $N$ and no more.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B24.lean
+  declaration: Arche.Lessons.Sol.L4.B24.iwasawa04
+  scope: 'The claim is false: A_4 is 2-transitive and primitive on four points, V_4 is normal and transitive with
+    block {1,2} (here {0,1}), so not primitive; also every transitive action on two or three points is primitive.'

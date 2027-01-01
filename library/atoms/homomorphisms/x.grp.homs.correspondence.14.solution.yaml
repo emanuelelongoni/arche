@@ -19,6 +19,19 @@ references:
 - grp.homs.restriction-of-projection
 - grp.homs.simple-group
 - grp.homs.two-maximal-normal
+requires:
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: It supplies the quotient map $\pi:G\to G/N$ whose image of $M$ is considered.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Part 3 says the image of the normal subgroup $M$ under the surjective map $\pi$ is normal in $G/N$.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: It states that $\pi(M)=MN/N$ and that $MN$ is a subgroup containing $N$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part 1 converts $MN/N=N/N$ and $MN/N=G/N$ into $MN=N$ and $MN=G$.
 annotations:
   technique_note:
   - None from the registry. The image of $M$ is pushed into the quotient, where the hypothesis leaves

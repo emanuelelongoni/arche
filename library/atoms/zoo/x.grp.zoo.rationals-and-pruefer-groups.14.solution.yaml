@@ -15,24 +15,39 @@ source:
 solves: x.grp.zoo.rationals-and-pruefer-groups.14
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing
-    $1 = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$
-    is split into its parts of prime-power order).'
+  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1 =
+    um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$ is split into
+    its parts of prime-power order).'
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing
-    $1 = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$
-    is split into its parts of prime-power order).'
+  citation: '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1 =
+    um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$ is split into
+    its parts of prime-power order).'
 references:
 - grp.abelian.primary-decomposition
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.bezout-on-exponents
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The answer works with the quotient class $\overline{7/60}$ and with the three summand classes.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It gives that the class $\overline{7/60}$ has order $60$, which the decomposition uses as $60 = 4 \cdot 15$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The uniqueness argument compares an element whose order is a power of $2$ with one killed by a power of $15$, and uses that the only order dividing both is $1$.
 annotations:
   technique_note:
-  - '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1
-    = um + vn$) and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$ is
-    split into its parts of prime-power order).'
+  - '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1 = um + vn$)
+    and [[tech.argue-one-prime-at-a-time]] (the finite cyclic group $\langle x \rangle$ is split into its parts
+    of prime-power order).'
   related_uses:
-  - '[[grp.abelian.primary-decomposition]] does this for every finite abelian group, and [[grp.products.crt]]
-    is the same computation for $\mathbb{Z}/60$. Applied to every class, it shows that $\mathbb{Q}/\mathbb{Z}$
-    is the direct sum of the groups $\mathbb{Z}(p^\infty)$.'
+  - '[[grp.abelian.primary-decomposition]] does this for every finite abelian group, and [[grp.products.crt]] is
+    the same computation for $\mathbb{Z}/60$. Applied to every class, it shows that $\mathbb{Q}/\mathbb{Z}$ is the
+    direct sum of the groups $\mathbb{Z}(p^\infty)$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B28.lean
+  declaration: Arche.Lessons.Sol.L8.B28.seven_sixtieths
+  scope: In Q/Z, with Z(p^infinity) the elements killed by a power of p, the decomposition 1/4 + 2/3 + 1/5 of 7/60
+    exists and is the only one, together with the order 60 and the intermediate multiples computed in the answer.

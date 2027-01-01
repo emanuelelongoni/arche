@@ -12,6 +12,28 @@ source:
   last: 206
 references:
 - grp.sylow.eg-sylow-numbers-of-orders-12-and-30
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem concerns the Sylow $3$-subgroup $P_3$ and the Sylow $5$-subgroup $P_5$.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The claim $n_3 = n_5 = 1$ is about the numbers of Sylow subgroups.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The subgroup $H$ is defined as the product set $P_3P_5$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$H$ is claimed to be cyclic of order $15$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: '$H$ is claimed to be normal in $G$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: '$H$ is said to have index $2$ in $G$.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: '$H$ is said to contain every element of $G$ of odd order.'
 relations:
 - relation: specialises
   target: grp.sylow.order-pqr

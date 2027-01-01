@@ -36,3 +36,13 @@ source:
   first: 100
   last: 129
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first case is the quaternion group, whose matrices $A^k$ and $A^kB$ are put through the tests.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The second case is the dicyclic group of order $12$, tested through the matrices $A^k$ and $A^kB$ constructed with $\zeta$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The answers about elements of order $2$ and the stated orders $4$ and $6$ of $A$ use the meaning of the order of an element.

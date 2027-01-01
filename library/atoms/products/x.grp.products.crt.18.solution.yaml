@@ -21,6 +21,22 @@ references:
 - grp.products.false-crt-without-coprime
 - grp.products.homs-out-of-product
 - grp.products.order-in-product
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The maps are read modulo $12$, $18$, $36$ and $24$, and $1$ is used as a generator of the additive group modulo $36$ or $24$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: With the target abelian, the theorem says the sum of the two homomorphisms on the factors is a homomorphism from the product.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The theorem gives $|(a,b)|$ as the least common multiple of the orders $|a|$ and $|b|$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives that the order of each coordinate in $\mathbb{Z}/12$ or $\mathbb{Z}/18$ divides the order of its group.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: It implies that a homomorphic image of any $(a, b)$ has order dividing the order of $(a, b)$.
 annotations:
   technique_note:
   - None from the registry. The obstruction is the order of an element and its image; the construction

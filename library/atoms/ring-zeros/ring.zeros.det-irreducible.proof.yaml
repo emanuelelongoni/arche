@@ -1,0 +1,61 @@
+id: ring.zeros.det-irreducible.proof
+kind: proof
+cluster: ring-zeros
+status: draft
+title: A row cannot be shared
+gist: No term contains two entries of one row or one column, so one factor gets them all.
+body: '*The idea*
+
+
+  Every term of the determinant contains exactly one entry of each row and of each column.
+
+
+  *The argument*
+
+
+  Let $\det(X_{ij})=gh$.
+
+
+  *Step 1.* Two variables of one row, or of one column, cannot occur in different factors. Suppose that $X$ occurs
+  in $g$ and $Y$ in $h$. The degree in $X$ of a product is the sum of the degrees, because a polynomial ring over
+  a field has no zero divisors. The determinant has degree $1$ in $X$ and in $Y$. So $h$ does not contain $X$, and
+  $g$ does not contain $Y$. Let $g=g_1X+g_0$ and $h=h_1Y+h_0$ with $g_1,h_1\ne0$ free of $X$ and $Y$. Then $gh$
+  contains the terms $g_1h_1XY\ne0$. But no term of the determinant contains two variables of one row or of one
+  column.
+
+
+  *Step 2.* One factor is constant. Let $X_{11}$ occur in $g$. Each $X_{1j}$ occurs in the determinant, so in one
+  factor, and by the first step in $g$. In the same way each $X_{ij}$, being in the column of $X_{1j}$, occurs in
+  $g$. So no variable occurs in $h$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The proof reads $\det(X_{ij})$ as the signed sum whose terms choose one entry from each row and each column, which is why a term with two such entries cannot occur.
+- atom: ring.poly.many
+  capability: read
+  reason: The polynomial ring in the $X_{ij}$ over $K$ is a domain, so the degree argument cannot lose its leading coefficient.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The additivity of degree in $X$ turns $\det(X_{ij})=gh$ into the exclusion of $X$ from $h$ and of $Y$ from $g$.
+- atom: ring.content.criteria
+  capability: read
+  reason: Showing that one factor in $\det(X_{ij})=gh$ is constant proves irreducibility only because an irreducible element admits no factorization into two non-units.
+proves: ring.zeros.det-irreducible
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two variables of one row, or of one column, cannot occur in different factors.
+  title: Two entries of a row
+- id: s2
+  output: One factor is constant.
+  title: One factor gets all
+  after:
+  - s1

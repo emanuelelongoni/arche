@@ -20,3 +20,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The candidate arguments appeal to minimality of $M_1$ and $M_3$, and the question is about three different minimal normal subgroups.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The inclusion $M_3 \le M_1 M_2$ and the factorization $x = m_1 m_2$ require reading $M_1 M_2$ as the product of subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The quoted assertion uses that the centre $Z(M_1)$ is characteristic in $M_1$, so invariance under every automorphism is at work.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proposed argument works with the centre $Z(M_1)$ and with the condition $m_1 \in Z(M_1)$.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: read
+  reason: One quoted assertion is that two different minimal normal subgroups meet only in $e$ and commute elementwise, which is exactly this theorem.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The inference that $Z(M_1)$ is normal in $G$ from its being characteristic in $M_1$ needs the fact that characteristic in a normal subgroup is normal.

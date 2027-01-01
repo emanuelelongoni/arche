@@ -18,3 +18,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The definition supplies what it means for a class $x$ modulo $n$ to satisfy $x^2 \equiv 1 \pmod n$, which is what $s(n)$ counts.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (d) asks about the unit groups $(\mathbb{Z}/n)^\times$, so the reader needs how invertible residue classes form a group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (d) asks what the count says about which unit groups are cyclic, so the meaning of cyclic is required.

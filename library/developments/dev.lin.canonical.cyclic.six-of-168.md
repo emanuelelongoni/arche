@@ -5,6 +5,8 @@ status: draft
 commission: the reading "there-normal-form-over-every" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.cyclic.six-of-168/checks/
 mathematics: dev.lin.canonical.cyclic.six-of-168/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -48,7 +50,7 @@ So the kernel has no complement that $T$ keeps. It was the wrong place to begin.
 
 ## The longest first
 
-What is the longest here? Let $f_v$ be the smallest monic polynomial with $f_v(T)v = 0$. It divides the minimal polynomial $\mu_T$. And [there is a vector with $f_v = \mu_T$][^whole]. Choose this one. Let $d$ be the degree, and let $U$ be the span of $v, Tv, \dots, T^{d-1}v$.
+What is the longest here? If $V = \{0\}$, there is nothing to split off. So let $V \ne \{0\}$. Let $f_v$ be the smallest monic polynomial with $f_v(T)v = 0$. It divides the minimal polynomial $\mu_T$. And [there is a vector with $f_v = \mu_T$][^whole]. Choose this one. Let $d \ge 1$ be the degree, and let $U$ be the span of $v, Tv, \dots, T^{d-1}v$.
 
 [^whole]: Some vector needs the whole minimal polynomial. This is proved in [When does one vector carry the whole operator?](/read/dev.lin.annihilate.cyclic.move-the-list)
 
@@ -89,6 +91,10 @@ Split off $U$ with the polynomial $\mu_T$, and go on with $T$ on $W$. The minima
 
 ::drills pieces
 
+Take a matrix and a vector of your own, modulo $2$. When does the piece of the vector have a complement that is kept?
+
+::live lin-canonical/own-class show=path
+
 ## A name for every operator
 
 So every operator has a list of polynomials, each of which divides the next. Could it have two lists? For different irreducible factors one can look at the pieces separately. So let all members be powers of one irreducible $p$. On a cyclic piece with the polynomial $p^a$ the operator $p(T)^e$ has the image spanned by the $p(T)^eT^jv$, and its dimension is $(a - e)\deg p$ for $e \le a$. So the rank falls by $\deg p$ when one goes from $p(T)^{e-1}$ to $p(T)^e$, as long as $e \le a$, and then it stays $0$. [So the ranks count the pieces][^count], as they counted chains. They do not know which pieces we chose.
@@ -128,6 +134,10 @@ These are six. And they are really different: the characteristic polynomials are
 *Two of the six have no eigenvalue in the field.* And $t^3 + 1 = (t + 1)(t^2 + t + 1)$ has only one root there, because $t^2 + t + 1$ has none. So three of the six have no Jordan form over this field.
 
 ::drills classes
+
+Find all six yourself.
+
+::live lin-canonical/own-class show=six
 
 :::write whole-proof proof | A complement for the largest piece
 Let $T$ be an operator on a space $V$ of finite dimension over a field, with the minimal polynomial $\mu$ of degree $d \ge 1$. Let $v$ be a vector for which $v, Tv, \dots, T^{d-1}v$ are independent, and let $U$ be their span. Prove without looking back that there is a subspace $W$ with $V = U \oplus W$ and $T(W) \subseteq W$.
@@ -191,5 +201,7 @@ Let $G$ be the group of the $168$ invertible matrices of size three over the fie
 
 (c) $1$ is not a root of $t^3 + t + 1$, so $A$ fixes no vector but $0$. The length of the circle of $x \ne 0$ divides $7$, and it is not $1$. So it is $7$, and all seven vectors lie in one circle.
 
-*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random:* they write down one coordinate after each step. Here the sequence repeats after seven steps. For size $n$ and a well chosen polynomial of degree $n$ it repeats only after $2^n - 1$ steps.
+*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random:* they begin with a vector that is not $0$ and write down one coordinate after each step. Here the sequence repeats after seven steps and not before. For every size $n$ [there is a polynomial of degree $n$][^long] for which it repeats only after $2^n - 1$ steps.
 :::
+
+[^long]: Take the field with $2^n$ elements. The elements other than $0$ are the powers of one of them, say $g$, because [a finite group of elements of a field under multiplication is always cyclic](/atom/grp.abelian.finite-subgroup-of-field-cyclic). So $g$ lies in no smaller field, and its minimal polynomial $f$ over the field with two elements has the degree $n$. In the basis $1, g, \dots, g^{n-1}$ the multiplication by $g$ has the matrix $C(f)$. So $C(f)$ moves all $N = 2^n - 1$ vectors that are not $0$ around in one circle. In this circle a given coordinate is $1$ exactly $2^{n-1}$ times. Let the sequence of this coordinate repeat after $m$ steps and not before. Then $m$ divides $N$, and the circle consists of $N/m$ equal parts. So $N/m$ divides $2^{n-1}$. But it also divides the odd number $N$, so it is $1$. It is not enough that $f$ is irreducible: $t^4 + t^3 + t^2 + t + 1$ is, but it divides $t^5 + 1$, and there everything repeats already after $5$ steps, and not only after $15$.

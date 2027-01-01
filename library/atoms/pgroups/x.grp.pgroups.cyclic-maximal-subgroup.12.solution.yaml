@@ -35,6 +35,46 @@ references:
 - grp.classification.eg-order-16-families
 - grp.pgroups.order-p-squared-classification
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The groups of order $1$ or $p$ in the first case are cyclic because every group of prime order is cyclic.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It gives the alternatives $C_{p^2}$ and $C_p \times C_p$ for a group of order $p^2$ when $n=2$.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic
+  capability: apply
+  reason: It gives that a finite abelian $p$-group with only one subgroup of order $p$ is cyclic, so $G$ is not of that kind when it is not cyclic.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It gives index $p$ for a maximal subgroup of a finite $p$-group, so the subgroup in the hypothesis is cyclic of index $p$.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: It classifies the non-abelian $G$ with cyclic maximal subgroup as $M_{p^n}$, or a dihedral, generalised quaternion or semidihedral group.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: It supplies the subgroup $\langle w,y\rangle \cong C_p \times C_p$ inside $M_{p^n}$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: These definitions give the commuting involutions $z,y$ and the elements $x^2,y$ that exhibit non-cyclic proper subgroups in the other families.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since a cyclic group is abelian, the non-abelian subgroup $\langle x^2,y\rangle$ of $Q_{2^n}$ is not cyclic.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives $x^2$ order $2^{n-2}\ge4$ in $Q_{2^n}$, so $x^{-2}\ne x^2$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives that every subgroup of a cyclic group is cyclic, which settles the cyclic kind.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the proper subgroups of $C_p \times C_p$ to orders $1$ and $p$, and those of $Q_8$ to orders $1,2,4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It records that $Q_8$ has exactly one involution and that its subgroups of order $4$ are cyclic.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies the three involutions of $V_4$; with the classification of groups of order $4$, a non-cyclic subgroup of order $4$ would have three involutions.
 annotations:
   technique_note:
   - None from the registry. The solution passes to a maximal subgroup, which the hypothesis makes cyclic,

@@ -16,3 +16,19 @@ source:
   last: 525
 references:
 - grp.pgroups.aut-of-small-p-groups
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example works with the dihedral groups $D_4$ and $D_8$, their rotations and reflections and their orders.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The example uses that $\langle r, s \rangle$ is normal in $D_8$ because it has index $2$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The example distinguishes the inner automorphisms from those that are not inner.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final column pairing uses that $\varrho^4$ is the non-identity element of $Z(D_8)$.
+- atom: grp.pgroups.aut-of-small-p-groups.proof-d4-images-of-generators
+  capability: apply
+  reason: The octagon proof computes conjugation by $\varrho^a t^\varepsilon$ as the automorphism $f_{i,j}$ with $i = (-1)^\varepsilon$ and $j \equiv a \pmod 4$.

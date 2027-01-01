@@ -13,6 +13,10 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.between.sides
+  capability: read
+  reason: The statement counts points lying in each closed half-space $H$ containing $c$, so the notion of a closed half-space of the Euclidean space of dimension $d$ is being used.
 relations:
 - relation: illuminates
   target: x.geo.discrete.centre-point

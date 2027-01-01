@@ -33,6 +33,34 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - grp.zoo.s4-cube
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: It identifies $R$ as the rotations of the cube, so a rotation acts on the corners and on the four long diagonals.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: It makes each rotation $g\in R$ a linear orthogonal map, which allows $g v_4=\varepsilon_2 v_2+\varepsilon_3 v_3-\varepsilon_1 v_1$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target of $\pi\colon R\to S_4$ is the symmetric group on the four diagonals.
+- atom: grp.actions.action
+  capability: apply
+  reason: The permutation of the four diagonals by rotations is an action, and the action entry turns it into the homomorphism $\pi\colon R\to S_4$.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Linear independence of $v_1,v_2,v_3$ lets the coefficients in $\varepsilon_4 v_4=\varepsilon_2 v_2+\varepsilon_3 v_3-\varepsilon_1 v_1$ be compared.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: Three independent vectors $v_1,v_2,v_3$ in the ambient three-dimensional space form a basis.
+- atom: lin.bases.free
+  capability: apply
+  reason: A linear map that equals $\varepsilon I$ on the basis $v_1,v_2,v_3$ equals $\varepsilon I$ everywhere.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It gives that $\det(\varepsilon I)=\varepsilon^3$, which together with $\det g=1$ forces $\varepsilon=1$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once the kernel of $\pi$ is shown to be trivial, the kernel criterion gives injectivity of $\pi$.
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]]. The present move was used only as a test, and its

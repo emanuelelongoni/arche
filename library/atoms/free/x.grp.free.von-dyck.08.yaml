@@ -21,3 +21,13 @@ task:
   form: fill-step
 references:
 - grp.free.consequence-of-relations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The setting is a presented group $G=\langle X\mid R\rangle$ and the value $\bar w$ of a word in it.
+- atom: grp.free.word
+  capability: read
+  reason: The argument uses words, their formal inverses and the value assigned to a word.
+- atom: grp.free.consequence-of-relations
+  capability: read
+  reason: It defines the moves by inserting or deleting inverse pairs and relators, and line 1 describes when $w$ has $\bar w=e$.

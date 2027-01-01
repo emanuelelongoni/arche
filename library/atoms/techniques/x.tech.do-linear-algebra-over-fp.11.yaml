@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_3$ in $C_3 \times C_3 \times C_3$ and $C_3 \times C_3$ are cyclic groups of order $3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both source and target are direct products, so a map on them respects componentwise multiplication.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms onto a group and their kernels, notions defined in that entry.

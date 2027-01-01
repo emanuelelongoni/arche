@@ -16,3 +16,19 @@ source:
 references:
 - grp.foundations.powers-of-a-power
 - grp.foundations.roots-of-identity-among-powers
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives $|g^{35}|=100/5=20$ and reduces $|g^k|=10$ to $\gcd(100,k)=10$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: It gives $\langle g^{35}\rangle=\langle g^5\rangle$ and the common subgroup $\langle g^{10}\rangle$ of the four listed powers.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: It identifies the solutions of $x^{15}=e$ among the powers of $g$ as the five powers of $g^{20}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The explicit formula $g^5=(g^{35})^3(g^{100})^{-1}$ uses the laws of exponents.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: The step $\gcd(10r,100)=10\gcd(r,10)$ is the gcd scaling rule.

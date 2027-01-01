@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: The proof compares prefix codes by their average length and repeatedly uses that in a prefix code one word cannot be an initial part of another.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The proof shortens a longest word $w$ to $v$, changes its last letter to obtain $w'$, and uses the length of words and their last letters.
 proves: prob.codes.huffman
 parts:
 - id: idea

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B_2(\mathbb{F}_3)$, $U_2(\mathbb{F}_3)$ and $T_2(\mathbb{F}_3)$ are defined there.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The element $E_{12}(1)$ whose conjugate and class are computed is an elementary transvection.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (b) asks for the conjugate $gE_{12}(1)g^{-1}$ and part (c) for conjugacy by elements of $B_2(\mathbb{F}_3)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (c) asks for the order of the centraliser of $E_{12}(1)$ in $B_2(\mathbb{F}_3)$.

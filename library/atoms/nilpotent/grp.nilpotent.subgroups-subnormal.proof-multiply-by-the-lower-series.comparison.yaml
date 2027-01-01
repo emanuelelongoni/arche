@@ -23,3 +23,28 @@ source_proof_group:
 references:
 - grp.nilpotent.central-series
 - tech.climb-by-normalisers
+requires:
+- atom: grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series
+  capability: reconstruct
+  reason: It is the proof that multiplies $H$ by the terms of the lower series and yields one of the chains compared.
+- atom: grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-upper-series
+  capability: reconstruct
+  reason: It is the proof that multiplies $H$ by the terms of the upper series and supplies the normaliser tower.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: The comparison quotes the inequality $\gamma_{c+1-k} \le Z_k$ between the two chains.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The comparison begins with a central series $(G_k)$ of length $n$ and the products $HG_k$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Both proofs produce subnormal chains from $H$ to $G$, which is the subnormality being proved.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The tower of normalisers is the second subnormal chain discussed in the comparison.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The lower-series proof compares its terms $\gamma_{c+1-k}$ with the upper terms.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The upper-series proof uses the terms $Z_k$ and their normaliser descriptions.

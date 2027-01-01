@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Line A uses the action of $G$ by left multiplication on the $m$ left cosets of $S$ to get a homomorphism to $S_m$.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: read
+  reason: Line B uses that the kernel of this coset action is a normal subgroup contained in $S$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line C uses simplicity to force that kernel to be $\lbrace e \rbrace$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line D says $p^k m$ divides $|S_m| = m!$ by Lagrange's theorem.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Line G is tested with the relation between $n_p$, a Sylow subgroup and its normaliser.

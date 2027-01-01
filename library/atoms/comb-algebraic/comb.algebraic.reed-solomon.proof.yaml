@@ -22,6 +22,28 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The degrees of $f-g$ and of $(X-a_1)\cdots(X-a_{k-1})$ are compared with $k-1$ and $k$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The word of $f$ is $(f(a_1),\ldots,f(a_n))$, and $f$ and $g$ agree at $a_i$ exactly when the value of $f-g$ there is zero.
+- atom: ring.free.roots
+  capability: apply
+  reason: A nonzero polynomial $f-g$ of degree less than $k$ has at most $k-1$ roots, so different words differ in at least $n-k+1$ places.
+- atom: lin.bases.staircase
+  capability: apply
+  reason: The polynomials of degree less than $k$ have a basis of $k$ elements, so this space has dimension $k$.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Injectivity of the evaluation map makes the images of a basis independent and spanning for the code, so the code has dimension $k$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: A vector space of dimension $k$ over a field with $q$ elements has $q^k$ vectors, so the code has $q^k$ words.
+- atom: comb.algebraic.code-bounds
+  capability: apply
+  reason: Part (a) bounds the number of words by $q^{n-d+1}=q^k$ for $d=n-k+1$, and the exhibited word attains this distance.
 proves: comb.algebraic.reed-solomon
 parts:
 - id: idea

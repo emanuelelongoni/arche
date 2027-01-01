@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.cauchy
+  capability: state
+  reason: The problem requires using Cauchy's theorem, which forces an element of order $q$ when the prime $q$ divides the order of the group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final deduction is that the unique subgroup of order $q$ is normal in $G$.

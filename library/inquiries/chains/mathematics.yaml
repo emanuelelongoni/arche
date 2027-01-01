@@ -1,0 +1,157 @@
+# The mathematics that the text states in its own words and that no entry holds. The certificates are still to be written.
+- id: powers-of-two
+  place: 'The law "The law of the glasses" and try eight'
+  claim: >-
+    All beginnings of n numbers can be made exactly equal by finitely many replacements of two numbers by their mean if and only if n is a
+    power of two. For n = 2^m the least length of a list of pairs that makes every beginning equal is m 2^(m-1), and from (1, 0, ..., 0) one
+    needs exactly n - 1 replacements.
+  lean:
+    status: open
+    scope: To be written.
+- id: squares
+  place: try nearly
+  claim: >-
+    A replacement of a and b by their mean lowers the sum of the squared deviations by (a-b)^2/2, and always taking the largest and the
+    smallest number multiplies it by at most 1 - 1/(2n).
+  lean:
+    status: open
+    scope: To be written.
+- id: stairs-sink
+  place: try staircase
+  claim: >-
+    If a and b are replaced by ta + (1-t)b and (1-t)a + tb with 0 <= t <= 1, then for no k does the sum of the k largest numbers grow.
+  lean:
+    status: open
+    scope: To be written.
+- id: undo
+  place: try undo
+  claim: >-
+    If D and E are matrices without negative entries, all rows and columns of D have the sum 1 and ED = I, then D is a permutation matrix.
+  lean:
+    status: open
+    scope: To be written.
+- id: exchange
+  place: 'The law "The exchange", try backwards, try coins, try play_on and try distance'
+  claim: >-
+    Let t(0,j) = 1 for j >= 1, t(i,0) = 0 for i >= 1 and t(i,j) = (t(i-1,j) + t(i,j-1))/2 for i, j >= 1. Then t(N,j) is the chance of at least N heads in N + j - 1 fair tosses,
+    and the mean of t(N,1), ..., t(N,N) is C(2N,N)/4^N.
+  lean:
+    status: open
+    scope: To be written.
+- id: pairs
+  place: try pairs
+  claim: >-
+    If a pair among n numbers is chosen uniformly and replaced by its mean, the expected sum of the squared deviations is (1 - 1/(n-1))
+    times the old one.
+  lean:
+    status: open
+    scope: To be written.
+- id: slowest
+  place: 'The law "The slowest difference" and try slowest'
+  claim: >-
+    On a connected graph with at least two vertices and e edges, with an edge chosen uniformly and independently of the past averaged in
+    each step, the expected sum of the squared deviations after
+    k steps is at most (1 - L/(2e))^k times the first one, where L is the smallest positive eigenvalue of the Laplacian; if the first vector
+    is an eigenvector for L, it is at least (1 - L/(2e))^(2k) times the first one.
+  lean:
+    status: open
+    scope: To be written.
+- id: villages
+  place: try bridge
+  claim: >-
+    For two complete graphs with m vertices each that are joined by one edge, the smallest positive eigenvalue of the Laplacian is at most
+    2/m.
+  lean:
+    status: open
+    scope: To be written.
+- id: upper
+  place: try upper
+  claim: >-
+    For n numbers with the sum 1 the half of the sum of |x_i - 1/n| is at most (1/2) sqrt(n S) with the sum S of the squared deviations;
+    from (1, 0, ..., 0) the expected square of this half after at least n ln n + cn averagings of independent uniform pairs is at most
+    e^(-c)/4.
+  lean:
+    status: open
+    scope: To be written.
+- id: drop
+  place: try drop
+  claim: >-
+    If one of n people holds everything, and pairs chosen uniformly and independently share, then for every fixed theta with 0 <= theta < 1
+    the expected half of the sum of |x_i - 1/n| after floor(theta (n/2) log2 n) meetings tends to 1 as n tends to infinity.
+  lean:
+    status: open
+    scope: To be written.
+- id: four-meet
+  place: try four_meet
+  claim: >-
+    If independently and uniformly chosen pairs among four numbers are replaced by their mean again and again, with the chance 1 all are
+    exactly equal after finitely many steps. Three numbers can be made equal by a finite list of pairs if and only if one of them is the
+    mean of the three.
+  lean:
+    status: open
+    scope: To be written.
+- id: voices
+  place: try voices
+  claim: >-
+    If asking is mutual, everybody counts themselves, all who are asked by one person have equal weights and the network is connected, then
+    the only stationary row of weights is proportional to the number of people whom each one asks; if one person asks only themselves and
+    can be reached from all, this person has the whole weight.
+  lean:
+    status: open
+    scope: To be written.
+- id: copying
+  place: try copy
+  claim: >-
+    If in each step, independently of the past, a uniformly chosen person among n copies the number of a uniformly chosen other one, the
+    expected time until all numbers
+    come from one person is (n-1)^2, and each person is this one with the chance 1/n.
+  lean:
+    status: open
+    scope: To be written.
+- id: gap
+  place: try mediator and try order
+  claim: >-
+    If each of finitely many points on a line moves to the mean of all points at the distance at most 1, their order is kept and a gap of
+    more than 1 between neighbours never becomes smaller.
+  lean:
+    status: open
+    scope: To be written.
+- id: mediator
+  place: try mediator
+  claim: >-
+    If three points on a line stand at 0, 2 and c and move to the mean of all points at the distance at most 1, they come together if and
+    only if c = 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: bath
+  place: try bath
+  claim: >-
+    One litre at the temperature 1 that meets N parts of the size 1/N at 0 one after the other ends at (1 + 1/N)^(-N), which tends to 1/e.
+  lean:
+    status: open
+    scope: To be written.
+- id: richest
+  place: try richest
+  claim: >-
+    Under sharing in part the k people who are the richest at the beginning never hold more together than at the beginning, and neither do
+    the k richest at any later time.
+  lean:
+    status: open
+    scope: To be written.
+- id: triples
+  place: try triples
+  claim: >-
+    With replacements of two or of three numbers by their mean all beginnings of n numbers can be made equal if and only if n has no prime
+    factor greater than 3.
+  lean:
+    status: open
+    scope: To be written.
+- id: ring
+  place: try ring
+  claim: >-
+    If everybody on a circle takes the mean of the two neighbours, four people need not agree and five always do; four who count themselves
+    with the same weight always agree.
+  lean:
+    status: open
+    scope: To be written.

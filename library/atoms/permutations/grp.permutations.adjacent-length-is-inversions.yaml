@@ -13,3 +13,10 @@ source:
   last: 167
 references:
 - grp.permutations.inversions
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation $\sigma$ is written as a product of transpositions, which are the cycles of length $2$.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: read
+  reason: The least $m$ exists because the adjacent transpositions $(i\,\,i{+}1)$ generate $S_n$.

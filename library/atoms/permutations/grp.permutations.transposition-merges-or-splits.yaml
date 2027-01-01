@@ -15,3 +15,10 @@ source:
   first: 153
   last: 161
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The formulas multiply cycles written out entry by entry by the transposition $(a\,b)$.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Counting the cycles of $\sigma$ makes sense because $\sigma$ has an essentially unique decomposition into disjoint cycles.

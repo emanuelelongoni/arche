@@ -26,3 +26,19 @@ references:
 - grp.linear.false-iwasawa-without-primitive
 - grp.linear.primitive-iff-maximal-stabiliser
 - grp.linear.sl-two-transitive-on-points
+requires:
+- atom: grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks
+  capability: read
+  reason: The comparison contrasts the block proof of statement 2 with the maximal-subgroup proof.
+- atom: grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal
+  capability: read
+  reason: This is the maximal-subgroup proof of statement 2 that is paired with the block proof.
+- atom: grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser
+  capability: read
+  reason: The comparison explains this subgroup-side proof of statement 3 and its translation from the block proof.
+- atom: grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points
+  capability: read
+  reason: The comparison says the block proof of statement 3 is the proof that a point stabiliser moves the other points.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: read
+  reason: It uses the correspondence between a block through $x$ and the subgroup generated with the point stabiliser.

@@ -69,6 +69,13 @@ references:
 - tech.reduce-to-finitely-many
 - top.compact.countable-product.proof
 - top.filters.false-unordered-series.witness
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The opening situation concerns a sum with infinitely many terms, which is defined through the limits of its finite beginnings.
+- atom: ana.line.supremum
+  capability: read
+  reason: It defines what it means for a sequence of real numbers to converge, which is the 'moment from which' condition on the terms in the move.
 grain: strategy
 parts:
 - id: cue

@@ -15,3 +15,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Parts (a), (c) and (d) concern the groups $\mathbb{Z}(p^\infty)$ and their elements.
+- atom: grp.products.eg-roots-of-unity
+  capability: read
+  reason: Part (b) uses $\mu_{2^\infty}$ for the complex roots of unity of $2$-power order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) asks about subgroups of the direct product $\mu_{2^\infty} \times \mu_{2^\infty}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) speaks of the quotient of $\mathbb{Z}(p^\infty)$ by any proper subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (d) ask about isomorphisms between groups, so the notion must be understood.

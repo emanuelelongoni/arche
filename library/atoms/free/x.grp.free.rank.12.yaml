@@ -18,3 +18,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: It supplies the additive group $\mathbb{Q}$ occurring in (a) and (b).
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the free groups $F(X)$, $F_n$ and $F(a,b)$ in the four statements.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It fixes what it means for one group to be a quotient of a free group or of $F(a,b)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the direct product $\mathbb{Z}\times\mathbb{Z}$ in part (d).
+- atom: grp.cosets.index
+  capability: read
+  reason: It fixes what a subgroup of index $2$ means in part (d).
+- atom: grp.free.eg-index-two-subgroups-of-f2
+  capability: read
+  reason: The words $F(a,b)$ does quote the count of three index-$2$ subgroups with which (d) compares $\mathbb{Z}\times\mathbb{Z}$.

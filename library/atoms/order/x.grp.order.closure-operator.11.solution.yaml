@@ -25,6 +25,16 @@ references:
 - grp.order.eg-divisibility-complete
 - grp.order.eg-fixed-points-and-stabilisers
 - grp.order.galois-closure
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: The sets $\rho(A)$ and $\lambda(B)$ whose closed subsets are listed are the two maps of the Galois connection described there.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: Statement 4 identifies the closed sets on the two sides as the values $\lambda(B)$ and $\rho(A)$ and gives the bijection between them.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The identification of $\lambda(B)$ with the divisors of $d=\gcd(B)$ and of $\rho(A)$ with the multiples of $m=\operatorname{lcm}(A)$ uses the defining properties of greatest common divisors and least common multiples.
 annotations:
   technique_note:
   - None from the registry. Each closed set is computed as the image of a set on the other side, using

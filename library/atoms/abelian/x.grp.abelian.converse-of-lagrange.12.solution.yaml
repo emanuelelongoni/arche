@@ -46,6 +46,31 @@ references:
 - tech.fibres-are-cosets
 - tech.induct-on-the-order
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: In (a) it supplies $x\ne e$ with $x^p=e$, so the map $\varphi$ has $\varphi(x)=\varphi(e)$ and is not injective.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It makes the image $G^p$ of the homomorphism $\varphi$ a subgroup of $G$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: It turns non-injectivity of $\varphi$ on the finite group into $G^p\ne G$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They justify $(gh)^p=g^ph^p$ in the abelian case and the reductions $x^{t+t'}=x^{t+t'-p}x^p$ used when checking $M'$ is a subgroup.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The product and inverse computations for $M'$, together with $e\in M\subseteq M'$, make $M'$ a subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It turns $x^tM=x^{t'}M$ into $x^{t'-t}\in M$ and also separates $M$ from $xM$ when $x\notin M$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: For a prime $p$ and $0<t'-t<p$, Bézout's identity gives $\alpha(t'-t)+\beta p=1$, leading to $x\in M$ from $x^{t'-t}\in M$ and $x^p\in M$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|M|=|G|/p$ from an index $p$ in part (c), and it underlies the finite coset count that concludes part (b).
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]

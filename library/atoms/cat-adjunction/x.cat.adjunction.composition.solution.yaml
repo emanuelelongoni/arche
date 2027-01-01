@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: cat.adjoint.hom
+  capability: apply
+  reason: Part (a) combines the hom-set bijections of two adjunctions, so the characterisation of an adjunction by its hom-set bijections is used.
+- atom: ring.free.monoid
+  capability: apply
+  reason: The monoid ring $\mathbb Z[M]$ and its universal property for maps into a ring are used to build the left adjoint.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: The additive group of $\mathbb Z[M]$ is taken to be the free abelian group with basis $M$, so homomorphisms out of a free abelian group are used.
+- atom: alg.laws.normal-forms
+  capability: apply
+  reason: The free commutative monoid on $S$ is identified with the monomials $\prod X_s^{k_s}$ with almost all $k_s=0$, as the normal forms describe.
+- atom: cat.group.monoids
+  capability: read
+  reason: The functor has commutative monoids as objects and monoid homomorphisms as arrows, so the category of monoids and its homomorphisms are needed.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: The functor starts from commutative rings and uses ring homomorphisms, so the category of rings described there is needed.
 solves: x.cat.adjunction.composition
 parts:
 - id: answer

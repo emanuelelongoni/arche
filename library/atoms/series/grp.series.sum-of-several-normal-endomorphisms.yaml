@@ -17,3 +17,19 @@ references:
 - grp.series.indecomposable-normal-endomorphisms
 - grp.series.sum-of-endomorphisms
 - grp.series.sum-of-nilpotent-normal-endomorphisms
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The lemma is about endomorphisms $f_j$ of $H$ and about which of their sums are normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The standing hypothesis is that elements of $\operatorname{im} f_j$ and $\operatorname{im} f_k$ commute for $j \ne k$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: That hypothesis is about the images $\operatorname{im} f_j$ of the maps.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Part 2 assumes that $H$ is indecomposable to conclude that some $f_j$ is an automorphism.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Part 2 also assumes that $H$ satisfies Max-n and Min-n.

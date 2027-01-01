@@ -24,10 +24,33 @@ solves: x.grp.zoo.rationals-and-pruefer-groups.17
 techniques: []
 references:
 - grp.foundations.cyclic-classification
+requires:
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: The description expands the sets written $S = z S_{1,M}$ in terms of $M$, the entries $m_p$, and admissibility.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The reduced denominator of $x/z$ is what carries the condition on the exponent at each prime into membership in $S$.
+- atom: nt.division.exponent
+  capability: read
+  reason: The proof starts from $v_p(a/b) = v_p(a) - v_p(b)$ for a non-zero rational and uses $h_p = v_p(z) - m_p$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The rule $v_p(xy) = v_p(x) + v_p(y)$ and the cancellation of prime factors are used to track the numbers $h_p + v_p(c)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: 'The map $f : S \to S''$ is an isomorphism, and the proof uses injectivity to know that $c$ is non-zero.'
 annotations:
   technique_note:
-  - None from the registry. The solution reduces isomorphism to equality after scaling (Exercise 11) and
-    then compares the two subgroups at each prime separately.
+  - None from the registry. The solution reduces isomorphism to equality after scaling (Exercise 11) and then compares
+    the two subgroups at each prime separately.
   related_uses:
-  - The invariant $h_p$ is the one found at the end of Exercise 6; that the non-zero cyclic subgroups
-    all fall in one class is [[grp.foundations.cyclic-classification]] for infinite cyclic groups.
+  - The invariant $h_p$ is the one found at the end of Exercise 6; that the non-zero cyclic subgroups all fall in
+    one class is [[grp.foundations.cyclic-classification]] for infinite cyclic groups.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B29.lean
+  declaration: Arche.Lessons.Sol.L8.B29.rational_subgroups_iso_iff
+  scope: 'S_{z,M} and S_{z'',M''} are isomorphic exactly when the infinite exponents occur at the same primes and
+    the exponent sequences differ at only finitely many primes. Left out: the closing examples (Z[1/2] against Z[1/3],
+    squarefree denominators, cyclic subgroups) and the intermediate remark that each height is the least value of
+    the valuation on S, which this proof does not use.'

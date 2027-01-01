@@ -18,3 +18,13 @@ source:
 references:
 - grp.extensions.retraction-gives-direct-product
 - grp.extensions.split-iff-complement
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of a complement of $V$ is computed as $24/4 = 6$ by the product formula.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Once $H_4$ is seen to meet $V$ only in $e$, the theorem gives $S_4 \cong V \rtimes S_3$.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: The absence of a normal complement among the four point stabilisers is used to conclude that there is no retraction $S_4 \to V$.

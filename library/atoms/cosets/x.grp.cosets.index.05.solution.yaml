@@ -28,8 +28,9 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - The same unstated finiteness is the flaw to look for whenever an index is written as a quotient of
-    orders, for instance in the formula for [[grp.cosets.product-formula]] or in [[grp.actions.orbit-stabiliser-finite-count]]. The index formula [[grp.actions.orbit-stabiliser-index]] also applies to infinite groups.
+  - The same unstated finiteness is the flaw to look for whenever an index is written as a quotient of orders, for
+    instance in the formula for [[grp.cosets.product-formula]] or in [[grp.actions.orbit-stabiliser-finite-count]].
+    The index formula [[grp.actions.orbit-stabiliser-index]] also applies to infinite groups.
 requires:
 - atom: grp.foundations.subgroups-of-z
   capability: read
@@ -37,3 +38,8 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The conclusion is the tower law, which is true.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index05
+  scope: Step 1 is false by the tower 6Z, 2Z, Z; steps 2 to 4 hold for finite groups; the tower law holds for all
+    groups with both indices finite.

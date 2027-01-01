@@ -11,3 +11,10 @@ source:
   first: 298
   last: 306
 references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The claim asks whether two points with the same stabiliser are in the same orbit, so the reader must know which elements of the group leave a point fixed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The conclusion speaks of two points lying in the same orbit, so the reader must know that an orbit consists of all the places to which the group can carry a point.

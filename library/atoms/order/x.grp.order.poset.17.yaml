@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The relation $H \preccurlyeq K$ and the comparison $H \approx K$ are stated through conjugating subgroups, so that notion must be understood.
+- atom: grp.order.preorder-quotient
+  capability: read
+  reason: Part (b) asks for the poset of classes given by the theorem on preorders.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: Part (b) asks for the Hasse diagram of that poset.

@@ -16,3 +16,16 @@ source_proof_group:
 - grp.zoo.v4-automorphisms.proof-permute-the-involutions
 - grp.zoo.v4-automorphisms.proof-change-of-basis-over-f2
 references: []
+requires:
+- atom: grp.zoo.v4-automorphisms.proof-change-of-basis-over-f2
+  capability: read
+  reason: The basis proof is the one that hides the multiplication symmetry behind linear algebra and admits the generalisation to automorphisms over prime fields.
+- atom: grp.zoo.v4-automorphisms.proof-permute-the-involutions
+  capability: read
+  reason: The involution proof is the one that works from the multiplication of $V_4$ being symmetric in its three involutions.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison's generalisation says that the basis changes form the general linear group of $C_p^n$ over the field with $p$ elements.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The involution proof is described through the three involutions of $V_4$, so the comparison uses the meaning of an element of order $2$.

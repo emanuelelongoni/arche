@@ -16,3 +16,19 @@ source:
 references:
 - grp.free.roots-in-free-groups
 - grp.free.universal-property
+requires:
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: Statement 3 of the roots theorem gives the unique solution $x = ab$ of $x^2 = abab$ and $x = a^2$ of $x^3 = a^6$.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: It gives $C_F(a) = \langle a \rangle$, so the solutions of $x a = a x$ are exactly the powers $x = a^i$.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: It says conjugacy between cyclically reduced words is rotation, which rules out $x a x^{-1} = b$ because $b$ is not a rotation of $a$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: It defines rotations of a reduced word, which lets the reader check that the one-letter words $a$ and $b$ are cyclically reduced and that $b$ is not a rotation of $a$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It produces the exponent-sum homomorphism $\sigma_a \colon F(a, b) \to \mathbb{Z}$ with $a \mapsto 1$, $b \mapsto 0$ that gives the second obstruction.

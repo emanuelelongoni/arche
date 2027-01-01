@@ -20,3 +20,19 @@ references:
 - grp.abelian.finite-structure
 - grp.cosets.cyclic-over-central
 - grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G$ is constructed as the semidirect product $C_4 \rtimes C_4$ with the generator of the second factor acting on the first by inversion.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The calculation shows that $\langle a^2, b^2 \rangle$ lies in $Z(G)$ and then determines the whole centre $Z(G)$.
+- atom: grp.cosets.cyclic-over-central
+  capability: apply
+  reason: Because $G$ is not abelian, $G/Z(G)$ cannot be cyclic, and the cited theorem forces $|Z(G)| \le 4$ and also rules out a nonabelian group of order $p^3$ having a larger cyclic centre.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The main conclusion is that $G$ is indecomposable, which is tested by assuming a decomposition $G = H \times K$ with both factors other than $1$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: By this theorem every group of order $4$ is abelian, so the two nontrivial factors cannot both have order $4$ and the non-abelian one must have order $8$.

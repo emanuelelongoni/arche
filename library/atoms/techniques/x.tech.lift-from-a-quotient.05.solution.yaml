@@ -30,6 +30,25 @@ references:
 - grp.sylow.existence
 - tech.lift-from-a-quotient
 - tech.lift-from-a-quotient.eg-sylow-from-a-central-element
+requires:
+- atom: tech.lift-from-a-quotient
+  capability: apply
+  reason: The orders divisible by $7$ are obtained by lifting the subgroups of $G/N$ back to $G$.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: A group of order $8$ has subgroups of orders $1,2,4,8$, which gives the quotient subgroups and the subgroups inside a Sylow $2$-subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimages of subgroups $\overline{X}_1,\overline{X}_2,\overline{X}_4,\overline{X}_8$ are subgroups containing $N$ of orders $7,14,28,56$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The Sylow $2$-subgroup $P$ of order $8$ exists by Sylow existence.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$ has order $8$ and is the group to which the subgroup theorem is applied.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Every Sylow $7$-subgroup has order $7^1=7$, which is the order of $N$ used in lifting the subgroup orders.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

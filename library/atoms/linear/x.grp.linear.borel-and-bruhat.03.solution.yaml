@@ -18,9 +18,31 @@ references:
 - grp.linear.false-double-cosets-equal-size
 - grp.cosets.lagrange
 - grp.linear.bruhat
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: It says the cells $C(231)$ and $C(312)$ are disjoint, so $P_{231}$ and its inverse lie in different double cosets.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: In $GL_2$ it gives the double-coset size $|BwB| = 4$ and the corresponding size over $\mathbb{F}_3$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_2(\mathbb{F}_2)| = 6$ and the order $48$ of $GL_2(\mathbb{F}_3)$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: It gives $P_w^{-1} = P_{w^{-1}}$ and hence pairs the inverse of $P_w$ with $w^{-1} = 312$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: It inverts the double coset to obtain $(BP_wB)^{-1} = BP_w^{-1}B$.
 annotations:
   technique_note:
   - None from the registry. The examples are read off from the list of cells and their sizes.
   related_uses:
-  - '[[grp.linear.false-double-cosets-equal-size]]; [[grp.linear.false-double-cosets-equal-size]];
-    for cosets, where the size always divides, [[grp.cosets.lagrange]].'
+  - '[[grp.linear.false-double-cosets-equal-size]]; [[grp.linear.false-double-cosets-equal-size]]; for cosets, where
+    the size always divides, [[grp.cosets.lagrange]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution03
+  scope: The example in GL_2(F_2) with its isomorphism to S_3, the example in GL_2(F_3), the example with w = 231
+    over every field, inversion carries C(w) to C(w^-1) for every n, and over every field g and its inverse lie
+    in the same double coset for n = 2, with the lower left entry of the inverse.

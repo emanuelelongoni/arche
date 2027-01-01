@@ -1,0 +1,34 @@
+.limits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.limits > * {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border-radius: 21px;
+}
+.limits > span {
+  padding: 0 14px;
+  font-style: italic;
+  background: var(--air-2);
+}
+.limits b {
+  font-weight: 400;
+  color: var(--ink-4);
+  border: 1.5px dashed var(--rule-strong);
+}
+.limits [data-on] {
+  color: var(--air);
+  background: var(--canopy);
+  border: 0;
+}
+.limits [data-long] {
+  color: var(--ink);
+  background: var(--fruit);
+}

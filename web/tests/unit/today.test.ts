@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Logged } from "../../lib/study/drilled.ts";
 import { DAY } from "../../lib/study/known.ts";
+import { ask } from "../../lib/study/known.ts";
 import { again, beliefOf, choose, doubtful, due, evidence, rests, scopeOf, today, type NextData, type Pooled, type Said } from "../../lib/study/next.ts";
 
 /** Two subjects: a chain of six readings, and one of four whose first needs the second reading of the other. */
@@ -97,7 +98,7 @@ test("before a subject that builds on another there are a few questions, and non
   assert.deepEqual(first(s), { kind: "assess", scope: "before:b", why: "begin" });
 });
 
-test("a check follows the work: after twelve readings, or after four weeks with any, and never without", () => {
+test("a check follows the work: after twelve readings, or after four weeks, and never before anything was answered", () => {
   const s = said({ ended: now - 40 * DAY });
   const readings = chain("a", 0, 12, 0, []);
   const long: NextData = { ...d, readings, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
@@ -108,7 +109,9 @@ test("a check follows the work: after twelve readings, or after four weeks with 
   assert.equal(at(read(1, 1)), 0);
   assert.equal(at([]), null);
   // What was read before the last assessment does not count again.
-  assert.equal(at(read(12, 60)), null);
+  assert.equal(at(read(12, 60), said({ ended: now - 3 * DAY })), null);
+  // But after a pause of weeks one is asked what has stayed.
+  assert.equal(at(read(12, 60)), 0);
 });
 
 test("coming back asks something new: the same purpose after a mistake, another after a success", () => {
@@ -121,4 +124,21 @@ test("coming back asks something new: the same purpose after a mistake, another 
   const all = ["p1", "p2", "r1", "r2"].map((id, i) => log(id, 40 - 10 * i));
   assert.notEqual(again(pool, all, ["matrices"], now)!.id, "r2");
   assert.equal(again([q("x", "s", 1, ["matrices"])], [], ["matrices"], now), null);
+});
+
+test("an assessment begins in the subject the reader named, with something they probably have", () => {
+  const first = (s: Said, name = "all") => {
+    const scope = scopeOf(d, name, s, []);
+    const at = ask(beliefOf(d, [], s, now), scope.among, d.readings.map(() => 0.25), 0, scope);
+    return at === null ? null : d.subjects[d.readings[at].tree].id;
+  };
+  for (const id of ["a", "b"]) {
+    const far = { a: 0, b: 0, [id]: 0.7 };
+    assert.equal(first(said({ far })), id);
+    assert.equal(first(said({ far }), `tree:${id}`), id);
+  }
+  // Of two they have begun, the one they want to study now.
+  assert.equal(first(said({ far: { a: 0.3, b: 1 }, focus: ["a"] })), "a");
+  // Nothing begun there: what it needs comes first, as before.
+  assert.equal(scopeOf(d, "tree:b", said({ far: { a: 0.5, b: 0 } }), []).first, undefined);
 });

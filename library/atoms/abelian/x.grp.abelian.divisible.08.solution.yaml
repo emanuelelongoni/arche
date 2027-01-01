@@ -18,6 +18,16 @@ references:
 - grp.abelian.divisible-and-reduced-parts
 - grp.abelian.torsion-free-divisible-is-rational-vector-space
 - grp.zoo.q-subgroup-classification
+requires:
+- atom: grp.foundations.torsion
+  capability: apply
+  reason: Torsion-freeness is used to pass from $n(y - mz) = ny - x = 0$ to $y - mz = 0$ in the missing step.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Membership in $U$ gives $x \in nmA$, so there is $z \in A$ with $nmz = x$, and the conclusion is $y = mz \in mA$.
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The end of the supplied proof gives $nU = U$ for every $n \ge 1$, which is exactly divisibility of $U$.
 annotations:
   technique_note:
   - None from the registry. The step is one cancellation, justified by the hypothesis that $A$ is torsion-free.

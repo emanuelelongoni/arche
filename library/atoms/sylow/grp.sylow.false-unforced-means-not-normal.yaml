@@ -11,6 +11,16 @@ source:
   first: 300
   last: 308
 references: []
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The claim starts from an order not forced at $p$, so the definition of being forced at a prime is indispensable.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion concerns a non-normal Sylow $p$-subgroup, so that subgroup notion must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The counterexample is about normality of a Sylow subgroup, so the definition of normal subgroup is needed.
 relations:
 - relation: contrasts-with
   target: grp.sylow.forced-means-normal

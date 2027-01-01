@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks about subgroups, complements of subgroups and whether certain subsets are subgroups, so the definition of subgroup is required.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (c) involves the coset $gH$ with $g\in G\setminus H$, whose definition is needed to understand the question.

@@ -17,3 +17,10 @@ source:
 references:
 - grp.actions.cauchy
 - grp.solvable.odd-order-equivalent-forms
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem asserts that every finite group of odd order is solvable.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The equivalent form says that every non-abelian finite simple group has even order.

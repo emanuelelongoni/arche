@@ -1,0 +1,47 @@
+# Two ways to e^(it) = cos t + i sin t. Every strut is a true dependence.
+alt: >-
+  At the top stands the formula: e to the power it is cos t plus i sin t. Two rooms carry it, in two different ways. The left one says that what one owns after n payments has a length that tends to 1 and an angle that tends to t. It rests on two grounds: lengths are multiplied and angles added, and the slope of the sine at 0 is 1. The right one says that the sum of the heaps is sorted into two sums. It rests on two grounds: the powers of i repeat after four, and the sums of cosine and sine.
+caption: 'Below stand the reasons, above what follows from them. Each of the two rooms in the middle needs both of its grounds. The left way finds the limit of the payments, and shows the turning. The right way finds the sum of the heaps, and explains the signs. One way is enough if one takes its number as the meaning of $e^{it}$. That the limit and the sum are the same number is a third fact. The proof linked above shows it by multiplying out.'
+height: {wide: 530, narrow: 600}
+ground: {wide: 385, narrow: 430}
+rooms:
+  euler:
+    text: '$e^{it}=\cos t+i\sin t$'
+    wide: [50, 76, 40, 92]
+    narrow: [50, 80, 64, 100]
+    tone: goal
+  payments:
+    text: 'Length to $1$,<br>angle to $t$'
+    wide: [27, 262, 28, 104]
+    narrow: [26, 284, 42, 116]
+  heaps:
+    text: 'Real and imaginary<br>heaps'
+    wide: [73, 262, 30, 104]
+    narrow: [75, 284, 43, 116]
+  angles:
+    text: 'Angles add,<br>lengths multiply'
+    wide: [14, 470, 24, 108]
+    narrow: [13, 520, 25, 140]
+    tone: ground
+  slope:
+    text: 'Slope of the<br>sine at $0$'
+    wide: [38, 470, 20, 108]
+    narrow: [38, 520, 21, 140]
+    tone: ground
+  powers:
+    text: 'Powers<br>of $i$'
+    wide: [62, 470, 18, 108]
+    narrow: [62, 520, 20, 140]
+    tone: ground
+  sums:
+    text: 'Sums for cosine<br>and sine'
+    wide: [86, 470, 24, 108]
+    narrow: [87, 520, 25, 140]
+    tone: ground
+struts:
+  - [payments, euler, 14, -8]
+  - [heaps, euler, 14, 8]
+  - [angles, payments, 13, 0]
+  - [slope, payments, 13, 0]
+  - [powers, heaps, 13, 0]
+  - [sums, heaps, 13, 0]

@@ -38,3 +38,10 @@ relations:
   reason: Both send an element to the value of a word that names it and check that the value does not
     depend on the word, because moves keep values wherever the relations hold; lesson 01 needed normal
     forms and a model, von Dyck's theorem needs neither.
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The homomorphisms start in a presented group.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The homomorphism is onto exactly when the images generate the group.

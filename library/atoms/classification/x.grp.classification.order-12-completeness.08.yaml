@@ -21,3 +21,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 1 uses the normality of $\langle a \rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of an element $a$ of order $3$ and an element $b$ of order $4$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Step 1 says that $b a b^{-1}$ is an element of order $3$ of $\langle a \rangle$, which uses invariance of order under conjugation.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Step 2 uses $b^2 a b^{-2} = (b a b^{-1})^2$ in the second case.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: In Step 5 the subgroups $\langle a \rangle$ and $\langle b \rangle$ of orders $3$ and $4$ meet only in $e$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula makes the product of those two subgroups have $12$ elements, as Step 5 says.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: If $a$ and $b$ commuted and their product gave all of $G$, commuting generators would make $G$ abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim whose proof is examined says that $G$ is abelian.

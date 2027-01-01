@@ -1,0 +1,92 @@
+owner: dev.grp.reflections.length.forty-five-exchanges
+piles:
+- name: find-length
+  title: How far from home?
+  show: 2
+  place: after the example of the shelf
+  note: '*Count the mirrors between, not the letters.*'
+  items:
+  - id: dev.grp.reflections.length.forty-five-exchanges/five
+    marks:
+      purpose: count-inversions
+      capability: apply
+      about:
+      - grp.reflections.length
+      needs: []
+      world: sorting with neighbours
+      load: 1
+      belief: The number of volumes in a wrong place decides.
+    form: numbers
+    question: Six volumes stand in the order $3,1,6,4,2,5$. How many exchanges of neighbours are needed at least to sort them?
+    rows:
+    - exchanges
+    answer:
+    - 6
+    explanation: The wrong pairs are $3,1$ and $3,2$, then $6,4$ and $6,2$ and $6,5$, and $4,2$. These are six.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.length.forty-five-exchanges/parity
+    marks:
+      purpose: longer-by-two
+      capability: explain
+      about:
+      - grp.reflections.length
+      needs: []
+      world: words of different lengths for one element
+      load: 2
+      belief: A word may be too long by any number of letters.
+    form: yesno
+    question: An element of a finite group of mirrors has the length $5$. Can a word with $8$ letters give it?
+    answer: false
+    explanation: Two letters at a time can be left out until the word is shortest. So the number of letters differs from $5$ by an even number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.length.forty-five-exchanges/greedy
+    marks:
+      purpose: which-wall
+      capability: recognise
+      about:
+      - grp.reflections.length
+      needs: []
+      world: the choice of the next step
+      load: 2
+      belief: One must choose the wall with care.
+    form: choice
+    question: You stand in a room, and two of its walls separate you from home. Which one should you cross?
+    options:
+    - Any of the two.
+    - The one that is nearer to home.
+    - One must first compare the two walks to the end.
+    answer: 0
+    notes:
+    - Each of them takes away one separating mirror, and at the next room there is again a good wall.
+    - Distances in space do not matter. Only the number of separating mirrors counts.
+    - Both have the same number of steps, namely the number of separating mirrors.
+    explanation: The number of steps is $\ell(w)$ for each choice.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.length.forty-five-exchanges/fault
+    marks:
+      purpose: first-wrong-line
+      capability: explain
+      about:
+      - grp.reflections.length
+      needs: []
+      world: a walk that is folded
+      load: 3
+      belief: After folding the letters between change.
+    form: fault
+    question: Somebody shortens $w = r_1r_2r_3r_4r_5$, where the steps $2$ and $5$ cross the same mirror. Which line is the first that is wrong?
+    options:
+    - The part between the two crossings is reflected in this mirror.
+    - The folded walk arrives in the same room.
+    - The letters $r_3$ and $r_4$ are replaced by other letters, since the rooms have changed.
+    - The new word has three letters.
+    answer: 2
+    explanation: 'A reflection of the group carries walls of the first kind to walls of the first kind, and so on. So the letters stay the same: $w = r_1r_3r_4$.'
+    lean:
+      status: open
+      scope: To be written.

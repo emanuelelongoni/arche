@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The requested list must present each group in invariant factor form, so the invariant factor decomposition is the notion the question works with.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The requirement that every abelian group is isomorphic to exactly one group on the list uses the notion of isomorphic groups.

@@ -2,6 +2,10 @@
 id: top.trace.connected
 status: draft
 reading:
+  - id: dev.top.connected.intervals.nobody-at-a-border
+    says: Two colours without a border, which parts of the line are in one piece, and what a continuous map does to them.
+  - id: dev.top.connected.building.no-first-step
+    says: How a connected part makes larger ones, and a connected space that no path crosses.
   - id: dev.top.nearness.homeomorphism-tests.the-same-space
     says: How one tells spaces apart by what is left when a point is taken away.
   - id: dev.ana.linearise.antiderivatives.two-altimeters

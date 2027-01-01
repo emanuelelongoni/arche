@@ -11,3 +11,13 @@ source:
   first: 475
   last: 483
 references: []
+requires:
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: The claim speaks of the value of a word in $X$ inside $G$, so words in a subset and their values must be understood.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The words quantified in the claim are reduced words, so the definition of reduced words is needed.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion that $G$ is free on $X$ uses the definition of a free group and a free basis.

@@ -25,6 +25,19 @@ references:
 - grp.sylow.counting
 - tech.count-fixed-points-mod-p
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The statement that each orbit has size dividing $25$ is the finite orbit–stabiliser formula for this action.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbit sizes add up to $11$, so without an orbit of size $1$ the number $11$ would have to be a sum of $5$s.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: An orbit consisting of one point is a point fixed by the whole group, which gives the required conclusion.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The congruence statement gives that the number of fixed points is congruent to $11\equiv1$ modulo $5$, hence is not $0$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], or in the first form of the argument [[tech.orbit-sizes-divide-the-order]].'

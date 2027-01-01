@@ -1,0 +1,31 @@
+id: x.lin.wedge.faces
+kind: problem
+cluster: lin-wedge
+status: draft
+title: The faces of a tetrahedron
+gist: The faces of a tetrahedron cancel, and a right corner gives a theorem like that of Pythagoras.
+body: 'Let $a,b,c\in\mathbb R^n$, and consider the tetrahedron with the corners $0,a,b,c$.
+
+
+  (a) Show that $(b-a)\wedge(c-a)=a\wedge b+b\wedge c+c\wedge a$.
+
+
+  (b) Let $a,b,c$ be perpendicular to each other. Show that the square of the area of the triangle with the corners
+  $a,b,c$ is the sum of the squares of the areas of the three other faces.
+
+
+  (c) Which term is added to this sum if $a,b,c$ are any vectors?'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.areas
+  capability: read
+  reason: Know how the area is read from the product.
+exercises:
+- atom: lin.wedge.areas
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

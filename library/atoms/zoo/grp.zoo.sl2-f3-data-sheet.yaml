@@ -24,3 +24,28 @@ source:
   last: 215
 references:
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: It defines the group $SL_2(\mathbb{F}_3)$ and the elements $u$, $a$, $b$, $c$, $r$ and the set $Q$ that the table refers to.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table sorts the $24$ matrices by their orders $1$, $2$, $3$, $4$ and $6$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The seven classes and the class of $u$ listed in the table are conjugacy classes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The table states that the centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The table identifies the derived subgroup of $SL_2(\mathbb{F}_3)$ with $Q$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last row lists the four subgroups of $SL_2(\mathbb{F}_3)$ that are normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients by $Q$ and by $\lbrace \pm I \rbrace$ are formed as groups of cosets.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The central quotient $G / \lbrace \pm I \rbrace$ is described as being isomorphic to $A_4$.

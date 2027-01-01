@@ -22,3 +22,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The proof chooses a basis $w_1,\dots,w_m$ and forms the matrix with entries $f(w_i,w_j)$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Step 2 uses the determinant identities $\det A=\det A^{T}$ and $\det(-A)=(-1)^m\det A$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It shows that $\mathbb{Z}/p$ is a field for prime $p$, giving the prime field $\mathbb{F}_p$ used for the vector space and the matrix entries.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The commutator form has an alternating property beyond $f(u,v)=-f(v,u)$, which is what excludes the characteristic-two example of odd dimension.

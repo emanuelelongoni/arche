@@ -31,6 +31,34 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The restrictions on $n_q$ and $n_p$ come from the Sylow counting theorem.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $q$ dividing $(p-1)(p+1)$ and not dividing $p-1$, Euclid's lemma gives that $q$ divides $p+1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusions $n_q=1$ and $n_p=1$ make $P$ and $Q$ normal by the uniqueness criterion.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of $P$ and $Q$ has order dividing both $p^2$ and $q$, so it must be trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Once the intersection is trivial, the product formula gives $|PQ|=p^2q=|G|$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $P$ and $Q$ normal, meeting trivially and filling $G$, the group $G$ is the internal direct product $P \times Q$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The factor $P$ of order $p^2$ is abelian by the theorem on groups of order $p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factor $Q$ of order $q$ is cyclic by the theorem on groups of prime order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Together with the cyclicity of $Q$, this makes $Q$ abelian so that the two abelian factors make $G$ abelian.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'

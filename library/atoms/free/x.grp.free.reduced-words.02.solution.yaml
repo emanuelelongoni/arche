@@ -30,6 +30,22 @@ references:
 - grp.free.rank
 - grp.free.tree-of-reduced-words
 - tech.count-by-successive-choices
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The solution counts words of lengths $j$, $0$, $3$ and $4$ and builds them letter by letter, so it uses the length of a word.
+- atom: grp.free.word
+  capability: apply
+  reason: The count uses $2n$ choices for a first letter and exactly one excluded inverse for each later letter, so it needs both the letter and the inverse attached to each member.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: 'The count keeps only reduced words: after the first letter it forbids the inverse of the previous letter, which leaves $2n-1$ choices.'
+- atom: tech.count-by-successive-choices
+  capability: apply
+  reason: The formula $2n(2n-1)^{j-1}$ and the walk count $4\cdot 3=12$ are obtained by multiplying the choices available at each successive step.
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Statement 3 turns having reduced form $\epsilon$ into a four-step walk from $\epsilon$ back to $\epsilon$, and statement 2 supplies the letter of every step of such a walk.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

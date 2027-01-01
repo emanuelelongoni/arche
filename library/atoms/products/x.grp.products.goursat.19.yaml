@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement uses $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ and asks that certain products be normal subgroups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $(A \cap B_0)A_0$ and $(A \cap B)A_0$ are products of subsets of the ambient group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The displayed isomorphism is a statement about the quotient groups appearing in the two fractions.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The symbol $\cong$ in the displayed formula asks for an isomorphism between the two quotient groups.

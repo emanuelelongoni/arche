@@ -3,6 +3,8 @@ id: dev.ring.quotient.kill.polynomial-ring
 title: What is a polynomial ring for?
 status: draft
 commission: polynomial-ring in docs/proposals/levels/designs/kill.yaml
+raised: 2026-12-27
+mathematics-changed: no
 purpose: >-
   For a reader who knows ring maps and has computed with polynomials: why a polynomial is more than a function, what
   the ring maps out of a polynomial ring are, how one changes coefficients, and how polynomials describe the subring
@@ -38,6 +40,8 @@ Take $(X - r_1)(X - r_2) \cdots (X - r_n)$. At $r_i$ one factor is $0$. But the 
 So over such a ring there are always different formulas for the same function. For $\mathbb{Z}/2$ this is $X(X - 1)$, and that is $X^2 + X$, since $-1 = 1$.
 :::
 
+::live ring-quotient/formula
+
 We choose the second way. Two polynomials are equal if they have the same coefficients, where those that are not written count as $0$. The sum adds coefficients, and the product is found by multiplying out and collecting: if $p$ has the coefficients $p_i$ and $q$ the coefficients $q_j$, the coefficient of $X^n$ in $pq$ is the sum of all $p_iq_j$ with $i + j = n$. All rings on this page are commutative, unless we say something else.
 
 :::atom ring.seq.variables | The polynomial ring
@@ -69,6 +73,8 @@ In $pq$ it is the sum of the $p_iq_j$ with $i + j = n$. Since $\sigma$ respects 
 :::
 
 To change the coefficients is already useful. Has $X^2 + X + 1$ an integer root? Modulo $2$ its values are $0 + 0 + 1 = 1$ and $1 + 1 + 1 = 1$. If $n$ were an integer root, one could compute modulo $2$ in the equation $n^2 + n + 1 = 0$, and the class of $n$ would be a root there. So [there is none][^odd].
+
+::live ring-quotient/modulo
 
 [^odd]: ![odd]
   Above some integers $n$, below the values of $n^2 + n + 1$. They are all odd, so none is $0$.

@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-one-stage-is-enough
 references:
 - grp.cosets.lagrange
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The first computation shows that the map sends $\lbrace g \rbrace$ to $\lbrace g, g^2 \rbrace$ and that to $\lbrace g, g^2, e \rbrace = C_3$, so it is not idempotent as a closure operator must be.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: In $C_3$ the first computation forms the union of $A$, $A^{-1}$ and $AA$, so the reader needs products and inverses of subsets.

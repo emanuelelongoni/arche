@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The two groups whose isomorphism is requested are products $C_m \times C_n$ and $C_{\gcd(m, n)} \times C_{\operatorname{lcm}(m, n)}$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion to prove is that these two direct products are isomorphic.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The second sentence asks to deduce the invariant factors of $C_m \times C_n$.

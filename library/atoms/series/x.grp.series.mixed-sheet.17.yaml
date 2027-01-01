@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The characteristic series in the question are built from characteristic subgroups.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Several parts concern Max-n and Min-n.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) ask about the existence of a minimal normal subgroup.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Part (c) concerns a group with a chief series whose factors are finite.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (f) assumes that every normal subgroup is a direct factor.

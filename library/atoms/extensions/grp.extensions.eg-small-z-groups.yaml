@@ -31,3 +31,22 @@ source:
 references:
 - grp.extensions.z-group-isomorphism
 - grp.zoo.dicn
+requires:
+- atom: grp.extensions.z-group-isomorphism
+  capability: apply
+  reason: The theorem on when two of these groups are isomorphic is used for the table and for the order $24$ row.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The structure theorem supplies the description of every Z-group by the coprime data $m$, $n$ and $r$, including the completeness claim for order $24$.
+- atom: grp.extensions.z-group-converse
+  capability: apply
+  reason: The converse theorem ensures that the valid choices of $H$ of order dividing $n$ really do yield a Z-group.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: For $n = 4$ and $r \equiv -1$ the resulting group is identified as the dicyclic group of order $4m$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The cyclic subgroups $H$ are chosen inside $(\mathbb{Z}/m)^\times$, the group of invertible classes modulo $m$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table uses the order of $r$, and the discussion of $b$ uses that $b$ has order $4$ and $a b^2$ has order $2m$.

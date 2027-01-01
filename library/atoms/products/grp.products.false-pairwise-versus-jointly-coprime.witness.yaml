@@ -12,3 +12,19 @@ source:
   last: 499
 refutes: grp.products.false-pairwise-versus-jointly-coprime
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample is in $C_2 \times C_2 \times C_3$ and uses cyclic groups such as $C_6$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $C_2 \times C_2 \times C_3$ is the direct product under consideration.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identification $C_2 \times C_2 \times C_3 \cong C_2 \times C_6$ uses the two-factor theorem on the last two factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The bound that every element has order dividing $\operatorname{lcm}(2, 2, 3) = 6$ comes from the order of an element in a product.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $12$ would have a generator of order $12$, which $6 < 12$ rules out.

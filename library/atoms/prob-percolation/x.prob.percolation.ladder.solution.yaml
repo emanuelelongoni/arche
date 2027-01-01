@@ -19,6 +19,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.percolation.critical
+  capability: read
+  reason: The solution answers with the critical value $p_c(G)$ and about clusters being finite or infinite, so the definition of percolation and its critical probability is needed.
+- atom: ana.measure.probability
+  capability: apply
+  reason: The calculation of the chance $(1-p)^m$ for one block and the independence of different blocks use a probability space and the product rule for independent events.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: To pass from the probability $(1-(1-p)^m)^L\to0$ for every block to probability $0$ of eventually missing all such places, the continuity of a measure for decreasing intersections is used.
+- atom: ana.line.supremum
+  capability: read
+  reason: The computation that $(1-(1-p)^m)^L\to0$ as $L\to\infty$ uses the notion of convergence of real sequences.
 solves: x.prob.percolation.ladder
 parts:
 - id: answer

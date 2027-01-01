@@ -1,0 +1,187 @@
+owner: geo.convex.extreme
+piles:
+- name: corners
+  title: Which points are corners?
+  show: 2
+  note: '*Try to be in the middle.* If you can go a little way from the point in some direction, and just as far in the opposite one, without leaving the
+    set, it is no corner.'
+  items:
+  - id: geo.convex.extreme/ice-cream
+    marks: {purpose: recognise-corners, capability: recognise, about: [geo.convex.extreme], needs: [], world: a solid in space, load: 2, belief: Corners
+        are points where a solid is pointed.}
+    form: choice
+    question: 'An ice-cream cone with its inside: a disc of radius $1$ lies at the height $2$, and its hull with the point $0$ on the ground is formed.
+      Which points are corners?'
+    options:
+    - the point $0$ and all points of the circle around the disc
+    - only the point $0$
+    - the point $0$ and all points of the disc
+    - all points of the surface
+    notes:
+    - ''
+    - Which paints would mix the points of the circle?
+    - The centre of the disc is in the middle of a segment in the disc.
+    - On the surface run straight lines from $0$ to the circle.
+    answer: 0
+    explanation: 'A point of the disc that is not on its circle is in the middle of a segment in the disc. Any other point of the solid except $0$ lies
+      inside a segment from $0$ to a point of the disc. The points of the circle are found by walls: the disc is touched there by a line, and a wall through
+      this line, slightly tilted, touches the solid only in the one point.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/from-hull-to-list
+    marks: {purpose: corners-lie-in-the-list, capability: apply, about: [geo.helly.compact-hull], needs: [], world: a hull of five points, load: 1}
+    form: choice
+    question: $C$ is the hull of $(0, 0)$, $(4, 0)$, $(4, 4)$, $(0, 4)$ and $(3, 2)$. How many corners has it?
+    options:
+    - $4$
+    - $5$
+    - $8$
+    - infinitely many
+    notes:
+    - ''
+    - Is $(3, 2)$ between two other points of $C$?
+    - What are the other three?
+    - A hull of finitely many points has its corners among them.
+    answer: 0
+    explanation: All corners are among the five points. The point $(3, 2)$ is in the middle of $(2, 2)$ and $(4, 2)$. The other four are the corners of
+      a square.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/intersect
+    marks: {purpose: corners-of-a-part, capability: explain, about: [geo.convex.extreme], needs: [], world: two convex sets, load: 2, belief: The corners
+        of a common part are corners of one of the two sets.}
+    form: choice
+    many: true
+    question: $C$ and $D$ are compact convex sets in the plane. Which statements are always true?
+    options:
+    - If $e \in C \cap D$ is a corner of $C$, it is a corner of $C \cap D$.
+    - Every corner of $C \cap D$ is a corner of $C$ or of $D$.
+    - If $C \cap D$ is not empty, it has a corner.
+    - If $e \in C \cap D$ is a corner of $C$, it is a corner of $D$.
+    notes:
+    - ''
+    - Lay two squares over each other, one of them a little shifted.
+    - ''
+    - Let $D$ be much larger than $C$.
+    answer:
+    - 0
+    - 2
+    explanation: If $e$ is not in the middle of two different points of $C$, then all the more not of two points of the smaller set $C \cap D$. The common
+      part is compact and convex, so if it is not empty, it is the hull of its corners and has at least one. But two squares that overlap have a common
+      part with corners where two sides cross, and these are corners of neither square.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/moved-corners
+    marks: {purpose: corners-under-a-map, capability: apply, about: [geo.convex.extreme], needs: [], world: a linear map, load: 2, belief: The image of
+        a corner is a corner.}
+    form: choice
+    question: Let $C$ be the cube $0 \le x, y, z \le 1$, and let $L(x, y, z) = (x + y, z)$ be a map to the plane. What are the corners of the image of $C$?
+    options:
+    - the four points $(0, 0)$, $(2, 0)$, $(0, 1)$, $(2, 1)$
+    - the six points $(0, 0)$, $(1, 0)$, $(2, 0)$, $(0, 1)$, $(1, 1)$, $(2, 1)$
+    - the eight images of the corners of $C$
+    - the four points $(0, 0)$, $(1, 0)$, $(0, 1)$, $(1, 1)$
+    notes:
+    - ''
+    - Is $(1, 0)$ between two other points of the image?
+    - Some of the images are equal. And are all of them corners?
+    - What is the greatest value of $x + y$?
+    answer: 0
+    explanation: The image is the hull of the images of the eight corners, which are the six points in the second answer. It is the rectangle $0 \le u \le
+      2$, $0 \le v \le 1$. The point $(1, 0) = L(1, 0, 0)$ is the image of a corner but no corner. In the other direction every corner of an image is the
+      image of some corner.
+    lean:
+      status: open
+      scope: To be written.
+- name: use
+  title: Mixing from the corners
+  show: 2
+  note: '*Who can be left out?* An average of corners needs few of them, and the wall decides which come next.'
+  items:
+  - id: geo.convex.extreme/by-the-first-corner
+    marks: {purpose: go-through-the-point, capability: apply, about: [geo.convex.extreme], needs: [], world: a square, load: 2}
+    form: numbers
+    question: $C$ is the square with the corners $(0, 0)$, $(4, 0)$, $(4, 4)$, $(0, 4)$, and $x = (2, 1)$. Go from $(0, 0)$ through $x$ to the edge, and
+      write $x$ as an average of corners. Which weights do they get?
+    rows:
+    - $(0, 0)$
+    - $(4, 0)$
+    - $(4, 4)$
+    - $(0, 4)$
+    answer:
+    - 1/2
+    - 1/4
+    - 1/4
+    - 0
+    explanation: The line leaves the square at $y = (4, 2)$, and $x$ is the middle of $(0, 0)$ and $y$. The wall at $y$ is the side from $(4, 0)$ to $(4,
+      4)$, and $y$ is its middle. So $x = \frac12(0, 0) + \frac14(4, 0) + \frac14(4, 4)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/two-ways
+    marks: {purpose: compare-two-averages, capability: recognise, about: [geo.convex.extreme], needs: [], world: a square, load: 2, belief: The weights
+        of the corners are determined by the point.}
+    form: choice
+    many: true
+    question: Which averages give the point $(2, 1)$ of the square with the corners $(0, 0)$, $(4, 0)$, $(4, 4)$, $(0, 4)$?
+    options:
+    - $\frac12(0, 0) + \frac14(4, 0) + \frac14(4, 4)$
+    - $\frac14(0, 0) + \frac12(4, 0) + \frac14(0, 4)$
+    - $\frac38(0, 0) + \frac38(4, 0) + \frac18(4, 4) + \frac18(0, 4)$
+    - $\frac14(0, 0) + \frac14(4, 0) + \frac14(4, 4) + \frac14(0, 4)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - This is the centre.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Compute the two coordinates each time. The third average is the middle of the first two. A square has four corners in a plane, one more
+      than a triangle, and so there is room for many ways.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/fewest-paints
+    marks: {purpose: count-what-is-needed, capability: recognise, about: [geo.convex.caratheodory], needs: [], world: a disc, load: 2, belief: Every point
+        needs as many corners as the dimension plus one.}
+    form: choice
+    question: Let $C$ be a closed disc in the plane. What is the smallest number of corners that is enough to write *any* one of its points as an average?
+    options:
+    - $2$
+    - $3$
+    - $1$
+    - infinitely many
+    notes:
+    - ''
+    - This number is enough in every compact convex set of the plane. Does the disc need it?
+    - Only points of the circle are corners themselves.
+    - All corners together are infinitely many, but one point does not need all of them.
+    answer: 0
+    explanation: Draw any line through the point. It meets the circle in two points (or the point is on the circle), and the point is between them. The
+      same holds for balls in every dimension.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.convex.extreme/which-line-fails
+    marks: {purpose: find-the-step, capability: explain, about: [geo.convex.extreme.proof], needs: [], world: any dimension, load: 3, belief: A corner of
+        the part in any plane that cuts the set is a corner of the set.}
+    form: fault
+    question: Someone proves that a point $x$ inside a compact convex set $C$ in space is an average of corners of $C$. Which is the first line that does
+      not follow?
+    lines:
+    - Let $E$ be any plane through $x$. The part $F = C \cap E$ is compact and convex.
+    - The theorem holds in the plane, so $x$ is an average of corners of $F$.
+    - A corner of $F$ is not the middle of two different points of $F$.
+    - So it is not the middle of two different points of $C$, and it is a corner of $C$.
+    - So $x$ is an average of corners of $C$.
+    answer: 3
+    explanation: The plane $E$ cuts through $C$, and there are points of $C$ on both sides. A corner of $F$ can lie in the middle between two of them, like
+      the places where a plane cuts the edges of a cube. If $E$ is a wall, with $C$ on one side, the conclusion is right.
+    lean:
+      status: open
+      scope: To be written.

@@ -35,6 +35,37 @@ references:
 - grp.sylow.sylow-intersection-normaliser
 - tech.act-by-conjugation-on-subgroups
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.self-normalising-sylow
+  capability: apply
+  reason: Since $n_2=3=[G:S_i]$, each Sylow $2$-subgroup is its own normaliser by the self-normalising criterion.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The kernel of conjugation on the three Sylow $2$-subgroups is identified as $S_1 \cap S_2 \cap S_3$ by this result.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The inequality $|K|\ge 2$ follows from the first isomorphism theorem, because the image of the action lies in a group of order $6$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $|S_i S_j|=16/|S_i\cap S_j|$ is given by the subgroup product formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Because a proper intersection of two order-$4$ subgroups has order dividing $4$, Lagrange's theorem leaves order $2$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The number $3 \times 4 - 3 \times 2 + 2 = 8$ in the union of the three subgroups is computed by inclusion and exclusion.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Every element whose order is a power of $2$ lies in some Sylow $2$-subgroup, hence in one of the three listed subgroups.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: With $n_2\ne 1$, the theorem on order $12$ forces $n_3=1$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The unique subgroup of order $3$ contributes exactly two elements of order $3$, since groups of prime order are cyclic.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The products $zy$ and $zy^2$ have order $6$ because $z$ is central and the commuting elements have coprime orders $2$ and $3$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-elements-by-order]].'

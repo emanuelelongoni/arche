@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Before, Standing } from "../account/Standing";
 import { Copy } from "./Copy";
-import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
+import { blank, isEmpty, newId, remove, save, useAll, type Mark, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
+import { isWritten } from "../../lib/study/backup";
 import { hrefOf, placesOf } from "./Board";
 import { Thumb } from "./Card";
 import { HandView } from "./Pad";
@@ -53,6 +54,47 @@ function Boards({ of, papers }: { of: Paper[]; papers: Paper[] }) {
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+/** The highlights and comments on one page, also those whose words are no longer there. */
+function Remarks({ of, onRemove }: { of: Mark[]; onRemove: (id: string) => void }) {
+  const [every, setEvery] = useState(false);
+  const [asked, setAsked] = useState<string | null>(null);
+  const shown = every ? of : of.slice(0, 4);
+  return (
+    <ul className="remarks">
+      {shown.map((m) => (
+        <li key={m.id}>
+          {m.anchor && <blockquote dangerouslySetInnerHTML={{ __html: wordsToHtml(m.anchor.quote) }} />}
+          {m.source.trim() && <div dangerouslySetInnerHTML={{ __html: wordsToHtml(m.source) }} />}
+          {m.hand && <HandView hand={m.hand} />}
+          <p className="remarks__acts">
+            {asked === m.id ? (
+              <>
+                <button type="button" className="rows__let" onClick={() => onRemove(m.id)}>
+                  Remove for good
+                </button>
+                <button type="button" className="rows__let" onClick={() => setAsked(null)}>
+                  Keep
+                </button>
+              </>
+            ) : (
+              <button type="button" className="rows__let" aria-label={`Remove the ${isWritten(m) ? "comment" : "highlight"}${m.anchor ? ` on “${m.anchor.quote.slice(0, 60)}”` : ""}`} onClick={() => setAsked(m.id)}>
+                Remove
+              </button>
+            )}
+          </p>
+        </li>
+      ))}
+      {of.length > shown.length && (
+        <li>
+          <button type="button" className="rows__let" onClick={() => setEvery(true)}>
+            {of.length - shown.length} more
+          </button>
+        </li>
+      )}
     </ul>
   );
 }
@@ -105,7 +147,8 @@ export function Desk({ children }: { children?: ReactNode }) {
           <h2 className="t-h2">Pages you have written on</h2>
           <ul className="rows">
             {pages.map((p) => {
-              const quotes = [...new Set([...p.strokes, ...p.things].map((x) => x.quote).filter(Boolean))].slice(0, 3);
+              const quotes = [...new Set([...p.strokes, ...p.things.filter((t) => t.type !== "mark")].map((x) => x.quote).filter(Boolean))].slice(0, 3);
+              const marks = p.things.filter((t): t is Mark => t.type === "mark");
               return (
                 <li key={p.id}>
                   <Link href={hrefOf(p.id)}>{p.title}</Link>
@@ -118,6 +161,7 @@ export function Desk({ children }: { children?: ReactNode }) {
                       ))}
                     </small>
                   )}
+                  {marks.length > 0 && <Remarks of={marks} onRemove={(id) => void save({ ...p, things: p.things.filter((t) => t.id !== id) })} />}
                 </li>
               );
             })}
@@ -141,6 +185,9 @@ export function Desk({ children }: { children?: ReactNode }) {
       )}
       {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and reading you keep, will be here.</p>}
       <Copy papers={papers} />
+      <p className="quiet">
+        Pages you have opened stay on this device: <Link href="/offline">what can be read without a connection</Link>.
+      </p>
     </div>
   );
 }

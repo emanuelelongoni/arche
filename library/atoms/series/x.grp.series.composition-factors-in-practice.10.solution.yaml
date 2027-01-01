@@ -23,6 +23,19 @@ references:
 - grp.series.counting-composition-series
 - grp.series.false-count-multiplies-over-direct-products
 - tech.bezout-on-exponents
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The Chinese remainder theorem for congruences supplies the integer $k$ whose residues modulo $m$ and $n$ are prescribed in line A.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $a^m = e$ and $b^n = e$ from the orders of $A$ and $B$ in line C.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The direct-product definition explains why powers in $A \times B$ are taken componentwise.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The preimage theorem shows that the sets $H_A$ and $H_B$ are subgroups, as noted after the ordered proof.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]: a power of $(a, b)$ chosen by the Chinese remainder theorem splits

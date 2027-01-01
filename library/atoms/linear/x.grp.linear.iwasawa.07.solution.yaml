@@ -20,9 +20,29 @@ references:
 - grp.cosets.normality-is-relative
 - grp.linear.a5-by-iwasawa
 - grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is exactly the assertion $gNg^{-1} = N$, which is different from the claim that elements of $N$ normalise $A$.
+- atom: grp.linear.iwasawa-factorisation-for-normal-subgroups.proof-normalise-the-product
+  capability: apply
+  reason: The correct replacement for the false claim is the inclusion $nAn^{-1} \subseteq NA$.
+- atom: grp.linear.a5-by-iwasawa
+  capability: apply
+  reason: The concrete failure takes $G = N = A_5$ acting on five points with $A = V$ at the point $5$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by $n$ sends the double transpositions fixing $5$ to those fixing $n(5)=1$, so $nVn^{-1}=V_1$, which is not $V$.
 annotations:
   technique_note:
   - None from the registry. The solution compares what a hypothesis says with what a step needs.
   related_uses:
   - The same confusion between "$N$ is normalised by" and "$N$ normalises" is behind [[grp.cosets.normality-is-relative]];
     the correct step is step 3 of [[grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.findTheFlaw
+  scope: 'For a general primitive action: steps 1 to 3 hold, n A n^-1 lies in NA, and steps 5 and 6 follow from
+    step 4. Step 4 and the claim fail for A5 on five points with V at the last point and n the 3-cycle moving it,
+    where the conjugate is V at the image point. The explanation of why normality of N does not give step 4 is given
+    only through this counterexample.'

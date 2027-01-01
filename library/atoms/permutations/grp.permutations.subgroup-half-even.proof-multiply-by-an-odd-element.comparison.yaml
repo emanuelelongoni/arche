@@ -16,3 +16,10 @@ source_proof_group:
 - grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element
 references:
 - grp.cosets.index-two-meets-subgroup
+requires:
+- atom: grp.permutations.subgroup-half-even.proof-restrict-the-sign
+  capability: read
+  reason: The comparison contrasts the sign proof's restriction of the quotient map to $K$ with the multiplication proof's use of an element outside.
+- atom: grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element
+  capability: read
+  reason: The comparison contrasts the multiplication proof's use of an element of $K$ outside $N$ with the restriction proof.

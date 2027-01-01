@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-natural" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.natural.power-maps.a-rule-for-everyone/checks/
 mathematics: dev.cat.natural.power-maps.a-rule-for-everyone/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -47,6 +49,8 @@ If one asks in addition that the rule is a homomorphism $G \to G$ for every grou
 So there are infinitely many, but they stand in a single row, one for each integer. The second sentence is a problem at the end.
 
 ::drills rules
+
+::live cat-natural/own-rule
 
 :::pause
 Now the rule gets *two* elements $x$ and $y$ of the same group, and answers with one. Again it has to agree with all homomorphisms. Which rules can you think of?

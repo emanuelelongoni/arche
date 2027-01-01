@@ -16,6 +16,22 @@ source:
   last: 243
 references:
 - grp.linear.false-derived-subgroup-of-triangular-always-unitriangular
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The groups $B_n(F)$ and $U_n(F)$ in the theorem are the triangular matrix subgroups defined there.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroups written $B_n(F)'$ in parts 2 and 3 are what the definition of the derived subgroup supplies.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The notation $U_n(F)^{(d)}$ and the derived length in all three parts are defined by the derived series.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The statements that $U_n(F)$ and $B_n(F)$ are solvable use the definition of a solvable group.
+- atom: grp.linear.superdiagonal-filtration
+  capability: read
+  reason: The subgroups $U_{n,2^d}$ are the levels of the superdiagonal filtration $U_{n,k}$ defined there.
 relations:
 - relation: specialises
   target: grp.solvable.solvable-group

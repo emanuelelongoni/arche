@@ -13,3 +13,13 @@ source:
 references:
 - grp.permutations.normal-subgroups-of-sn
 - grp.zoo.s3
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup named in the claim is the alternating group $A_n$, so its definition is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim selects normal subgroups, so the defining condition of normality is needed.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The words non-trivial and proper exclude the trivial subgroup and the whole group, whose conventions are needed.

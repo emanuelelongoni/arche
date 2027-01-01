@@ -18,6 +18,13 @@ source:
   last: 173
 references:
 - grp.foundations.false-one-subgroup-per-order-abelian
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both conditions count subgroups of $G$ of each order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The equivalence concerns whether $G$ is cyclic and counts cyclic subgroups of order $d$.
 relations:
 - relation: uses
   target: grp.foundations.elements-of-order-d-multiple-of-phi

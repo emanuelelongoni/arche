@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: nt.digits.expansion
+  capability: read
+  reason: The binary expansion of $s$ supplies the highest power $2^k$ in Step 2 and the digit of $s$ at that place.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: Coordinatewise binary addition gives the identities $a\oplus a=0$ and the associative and commutative laws for $\oplus$ used in Steps 1 and 2.
 proves: comb.games.nim
 parts:
 - id: idea

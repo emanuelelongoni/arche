@@ -40,6 +40,25 @@ references:
 - grp.extensions.transfer-into-central-subgroup
 - tech.use-the-transfer
 - x.grp.extensions.transfer.03
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The computation of $V(r)$, $V(s)$, $W(r)$ and $W(s)$ follows the definition of transfer along a left transversal.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It explains why $P' = R' = \lbrace e \rbrace$ lets the transfers into the abelian subgroups $P$ and $R$ take values there.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The reductions of expressions such as $s r^k$ and $(r^3 s)^2$ use the multiplication in $D_6$ given by the normal form theorem.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The list $e, r, r^2$ is checked to be a left transversal by describing the cosets $r^i P$ and showing that they cover $D_6$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: It gives that a kernel of order $3$ in a group of order $12$ leaves an image with $12/3 = 4$ elements.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since $r$ and $s$ generate $D_6$, the vanishing of $W$ on both makes $W$ trivial by the theorem on homomorphisms determined on generators.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]].'

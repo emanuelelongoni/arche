@@ -13,3 +13,10 @@ source_proof_group:
 - grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones
 - grp.zoo.binary-words-hamming-weight.proof-sum-of-coordinates-is-linear
 references: []
+requires:
+- atom: grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones
+  capability: read
+  reason: The comparison says this proof derives parity from the exact weight formula and so also gives parts 3 and 5 about the integer weight.
+- atom: grp.zoo.binary-words-hamming-weight.proof-sum-of-coordinates-is-linear
+  capability: read
+  reason: The comparison says this shorter proof sums coordinates modulo $2$ and generalises to $\mathbb{F}_p^n$ with kernel of index $p$.

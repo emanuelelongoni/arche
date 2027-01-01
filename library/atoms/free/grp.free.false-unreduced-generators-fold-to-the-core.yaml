@@ -11,3 +11,16 @@ source:
   first: 842
   last: 852
 references: []
+requires:
+- atom: grp.free.folding
+  capability: read
+  reason: The claim asks what happens when one folds the wedge of words, so the reader must know how the wedge is formed and how folding works.
+- atom: grp.free.core-graph
+  capability: read
+  reason: The conclusion compares the folded graph with the core of $H$, so the reader must know the core of a subgroup.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The words are required to generate $H$, so the reader must know what it means for a list of words to generate the subgroup.
+- atom: grp.free.word
+  capability: read
+  reason: The claim allows any words rather than only reduced ones, so the reader needs the definition of words in a free-group alphabet.

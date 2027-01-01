@@ -31,6 +31,31 @@ references:
 - grp.solvable.closure-properties
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.lifting-from-quotient
+  capability: apply
+  reason: The cited theorem gives $|G|=|N|\cdot|G/N|$ in part (a).
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: Since the product of two powers of $p$ is a power of $p$, part (a) concludes that $G$ is a $p$-group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotients of order $2$ used in the counterexamples of parts (b) and (c).
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data for $S_3$ provide the cyclic subgroup $A_3$ of order $3$, the quotient of order $2$, and the fact that $S_3$ is not abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the groups of orders $2$ and $3$ occurring in parts (b) and (c) cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It gives the abelianness of the cyclic subgroup and cyclic quotient in part (b).
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It provides $V_4$ with its subgroup $N$ and shows that $V_4$ has no element of order $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $4$ would have an element of order $4$, so the absence of such an element in $V_4$ rules out cyclicness.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] in (a); [[tech.search-the-small-groups-first]]

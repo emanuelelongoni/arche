@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.metabelian-group
+  capability: read
+  reason: Statements (a), (b) and (d) use the definition of a metabelian group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Statements (c) and (d) use the derived series and derived length.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Statements (c) and (e) use the definition of a solvable group.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Statement (e) speaks of a normal series and its factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Statement (e) requires cyclic groups and their factors.

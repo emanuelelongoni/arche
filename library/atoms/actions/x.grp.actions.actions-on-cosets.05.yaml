@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It supplies the action on the cosets $G/H$ and the translate rule $h\cdot aH=haH$ used in step (3).
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: It fixes what it means for $g$ or $h$ to fix a coset in steps (1), (4) and (5).
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: It supplies the test by which $gH=H$ gives $g\in H$, and by which $haH=aH$ would have to be checked.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It defines the kernel of an action, so $\mathcal{K}$ is the set of elements fixing every coset.

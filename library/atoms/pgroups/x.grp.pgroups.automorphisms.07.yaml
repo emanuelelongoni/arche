@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the argument is $G=C_4\times C_2$ with $x=(1,0)$ and $y=(0,1)$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Step 1 identifies $\Phi(G)=\lbrace0,2x\rbrace$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: Step 1 states that $G/\Phi(G)$ is a vector space of dimension $2$ and that $d(G)=2$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Step 2 speaks of ordered bases of $G/\Phi(G)$.
+- atom: grp.cosets.cosets-same-size
+  capability: read
+  reason: Step 2 uses that every coset of $\Phi(G)$ has the same two elements as $\Phi(G)$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Steps 2 and 4 concern pairs $(u,v)$ that generate $G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Steps 3 to 5 concern the map from $\operatorname{Aut}(G)$ to pairs $(\alpha(x),\alpha(y))$.

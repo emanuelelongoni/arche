@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: nt.q-series.binomial
+  capability: read
+  reason: This fixes the finite product $(q)_n$ that occurs in $G(z)$ and in the coefficient comparison.
+- atom: ana.series.sum
+  capability: read
+  reason: The functions $G(z)$, $G(qz)$ and $G(q^2z)$ are infinite series, so their convergence and values use the definition of an infinite sum.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Absolute convergence of $G(z)$ is obtained by showing that $\frac{|z|q^{2n+1}}{1-q^{n+1}}$ tends to $0$, which is exactly an application of the ratio test.
+- atom: ana.series.rearrangement
+  capability: apply
+  reason: Absolute convergence is what permits the three series to be combined term by term before comparing the coefficient of $z^n$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The last step proves convergence of the finite fractions to $c_0$ by showing that $|c_0-f_n|\le q\cdot q^2\cdots q^n\,|c_n-1|$ tends to $0$.
 solves: x.nt.q-series.fraction
 parts:
 - id: answer

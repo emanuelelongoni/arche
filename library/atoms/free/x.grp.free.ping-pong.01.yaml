@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.eg-the-game-played-by-hand
+  capability: read
+  reason: It fixes the shears $a$ and $b$ for this exercise and names the two regions $A$ and $B$.
+- atom: grp.free.sanov-subgroup
+  capability: read
+  reason: It gives the explicit shear matrices used when part (b) asks for the matrix $g$.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Computing $g=b\,a^{-1}b^2$ requires the multiplication rule for square matrices.
+- atom: lin.bases.matrix-laws
+  capability: read
+  reason: It explains how applying $b^2$, then $a^{-1}$, then $b$ corresponds to the matrix product asked for in parts (a) and (b).

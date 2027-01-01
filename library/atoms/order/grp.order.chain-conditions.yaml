@@ -18,3 +18,13 @@ source:
   last: 147
 references:
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The conditions are about sequences in a partially ordered set.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The maximal and the minimal condition ask for such elements in every subset.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: In a total order it makes a minimal element the least one.

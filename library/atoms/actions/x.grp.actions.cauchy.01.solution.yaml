@@ -25,6 +25,13 @@ references:
 - grp.actions.orbit-counting
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: With a group of order $2$ or $3$ acting, every non-fixed orbit has size $p$, so the $6$ remaining pairs form $3$ orbits and the $78$ remaining triples form $26$ orbits.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: In $C_9$ the equation $(g^k)^3=e$ holds exactly when $9$ divides $3k$, giving the fixed triples for $k\in\{0,3,6\}$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]]: the number of orbits is found from the number of fixed points

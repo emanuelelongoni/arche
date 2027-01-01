@@ -12,3 +12,19 @@ source:
   last: 498
 refutes: grp.foundations.false-no-proper-subgroups-implies-prime-order
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The witness uses the trivial group, whose order is $1$, and $1$ is not prime.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It checks that the trivial group is cyclic, since its single element generates it.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The witness says its only subgroup is itself, so the meaning of a subgroup must be understood.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.no_proper_subgroups_false
+  scope: The trivial group has only one subgroup, is cyclic and has order 1, so the claim is false even for abelian
+    groups, and a group has no subgroups besides the trivial one and itself exactly when it is trivial or cyclic
+    of prime order. The remarks on the proof are left out.

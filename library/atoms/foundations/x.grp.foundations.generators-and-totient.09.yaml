@@ -21,3 +21,7 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: Line E counts the set $P$ by its first entry using $\varphi(d)$, so the reader must know what $\varphi(d)$ counts.

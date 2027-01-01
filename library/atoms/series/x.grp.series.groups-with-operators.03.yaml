@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: A $W$-homomorphism and a normal $W$-subgroup are the basic notions in the question.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It defines kernels and images, and the condition $N\le\ker f$ uses the kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced map is to be defined on the quotient $G/N$ and checked against its coset multiplication.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: Part (b) uses the notion of a $W$-simple group and its normal $W$-subgroups.

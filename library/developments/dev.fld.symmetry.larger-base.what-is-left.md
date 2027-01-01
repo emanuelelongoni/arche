@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-remains" of the inquiry "symmetric-extension" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.symmetry.larger-base.what-is-left/checks/
 mathematics: dev.fld.symmetry.larger-base.what-is-left/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.galois.group, capability: apply}
   - {atom: fld.symmetry.torsor, capability: apply}
@@ -61,6 +63,8 @@ $$\operatorname{Aut}(LE/E)\to\operatorname{Aut}\bigl(L/(L\cap E)\bigr).$$
 :::
 
 That is the answer to the question about the real numbers. Of the field of real numbers only the part in $L$ matters, and this is $L\cap\mathbb{R}=\mathbb{Q}(c)$. It contains $\mathbb{Q}(c)$ and is not all of $L$, and $L$ has degree $2$ over $\mathbb{Q}(c)$. In the picture [the two marked sides][^diamond] have the same group.
+
+::live fld-symmetry/base
 
 [^diamond]: ![diamond]
   Four fields. The two sides with a double mark have the same group and the same degree. The field $K$ lies in $L\cap E$ and is not drawn.

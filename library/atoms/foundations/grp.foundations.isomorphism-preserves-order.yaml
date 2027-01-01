@@ -18,6 +18,25 @@ source:
 references:
 - grp.foundations.false-order-preserving-bijection-is-isomorphism
 - grp.foundations.false-product-respecting-map-keeps-orders
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem starts from an isomorphism $f$, a bijection that respects products.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part 1 says that $f(x^k) = f(x)^k$ for every integer $k$, negative ones included.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 says that $x$ and $f(x)$ have the same order, finite or infinite.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 says that $G$ is abelian exactly when $H$ is.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part 4 compares the image of $\langle x \rangle$ with the subgroup $\langle f(x) \rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 4 concludes that $G$ is cyclic exactly when $H$ is, and compares their generators.
 relations:
 - relation: generalises
   target: grp.foundations.order-of-conjugate

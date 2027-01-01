@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns matrices in the general linear group defined there.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The condition on the determinant requires the definition of the determinant of a square matrix.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The field with seven elements in which the determinant must be a square has the prime residue-field structure given there.

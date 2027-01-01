@@ -13,3 +13,19 @@ source:
 refutes: grp.permutations.false-every-class-splits
 references:
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness uses the product $(1 2)(3 4)$ and its conjugates, so cycle notation is used.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The class is taken in $A_4$, so the definition of the alternating group is needed.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: Calling the three products one class of $A_4$ uses conjugacy by even permutations inside $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation that $(1 3 2)$ carries $(1 2)(3 4)$ to $(3 1)(2 4)$ uses the relabelling rule for a conjugated permutation.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: To know that $(1 3 2)$ and $(1 2 3)$ may conjugate inside $A_4$, the witness uses that these cycles are even, which follows from the sign of a cycle.

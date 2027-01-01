@@ -1,0 +1,38 @@
+# Two proofs that only one conic passes through five points (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that exactly one conic passes through five points, drawn as two stems. The left one combines two solutions, the right one writes
+  down all conics through four points. Both stand on the fact that three zeros on a line are too many. The left one also uses the count of
+  coefficients.
+caption: 'Both proofs cut with the line through the first two points. The left one leads to a contradiction, and the right one to a formula.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Five points, one conic**<br>no four on a line'
+    wide: [50, 56, 46, 84]
+    narrow: [50, 54, 80, 84]
+    tone: goal
+  wish:
+    text: '**A free wish**<br>combine two solutions'
+    wide: [23, 232, 38, 92]
+    narrow: [25, 240, 46, 120]
+  four:
+    text: '**All conics through four**<br>two pairs of lines'
+    wide: [77, 232, 42, 92]
+    narrow: [75, 240, 47, 120]
+  count:
+    text: '**Six coefficients**<br>five linear equations'
+    wide: [23, 484, 38, 112]
+    narrow: [25, 612, 46, 140]
+    tone: ground
+  three:
+    text: '**Three zeros on a line**<br>then the line splits off'
+    wide: [77, 484, 40, 112]
+    narrow: [75, 612, 47, 140]
+    tone: ground
+struts:
+  - [wish, goal, 14, -20]
+  - [four, goal, 14, 20]
+  - [count, wish, 13, 0]
+  - [three, wish, 12, -16]
+  - [three, four, 13, 0]

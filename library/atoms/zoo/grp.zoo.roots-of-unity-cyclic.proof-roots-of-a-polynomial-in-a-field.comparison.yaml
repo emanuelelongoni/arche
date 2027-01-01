@@ -15,3 +15,16 @@ source_proof_group:
 - grp.zoo.roots-of-unity-cyclic.proof-exponential-map-from-z-mod-n
 - grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field
 references: []
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic.proof-exponential-map-from-z-mod-n
+  capability: reconstruct
+  reason: This is the exponential proof compared, which uses the exponential function and gives a generator with the order of every element.
+- atom: grp.zoo.roots-of-unity-cyclic.proof-roots-of-a-polynomial-in-a-field
+  capability: reconstruct
+  reason: This is the polynomial proof compared, which uses factorisation over $\mathbb{C}$ and only shows that some generator exists.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The comparison concerns two proofs that $\mu_n$ is cyclic of order $n$ and contrasts naming a generator with proving that one exists.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The polynomial proof is said to work in any field in which $x^n-1$ splits into linear factors, which is the notion of splitting.

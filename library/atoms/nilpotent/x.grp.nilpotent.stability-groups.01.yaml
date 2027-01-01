@@ -19,3 +19,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: Each part asks for the order of the stability group of the displayed chain.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Chains (b) and (c) use direct products such as $C_2\times C_2$ and $C_4\times C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (d) and (e) contain the terms $Z(D_4)$ and $Z(Q_8)$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) uses the group $D_4$ and its element $r$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (e) uses the quaternion group $Q_8$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Parts (a), (b), and (c) and the answers use the cyclic groups $C_2$ and $C_4$.

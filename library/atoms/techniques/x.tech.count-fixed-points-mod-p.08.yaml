@@ -17,3 +17,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Both parts ask for an action of a group of order $12$ or $20$ on a five-point or three-point set.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Both parts require that no point of the set be fixed by the whole group.

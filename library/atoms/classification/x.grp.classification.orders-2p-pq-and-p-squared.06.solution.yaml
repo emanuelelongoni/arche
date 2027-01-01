@@ -30,6 +30,34 @@ references:
 - grp.zoo.f20
 - tech.conjugate-by-relabelling
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The step that a subgroup of $S_n$ has order dividing $n!$ uses the fact that $|S_n| = n!$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is what makes the order of a subgroup of $S_n$ divide $n!$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The factors $7$ and $3$ in the size $7 \cdot 3 / 1 = 21$ come from the lengths of the cycles in $a$ and $b$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $b a b^{-1} = a^2$ is obtained by the rule that conjugating a cycle relabels its entries by $b$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The criterion for a product of subgroups to be a subgroup confirms that $AB$ with $B = \langle b \rangle$ is a subgroup once $AB = BA$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $7 \cdot 3 / 1 = 21$ of $AB$ is given by the product formula for subgroups.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The intersection $A \cap B$ is trivial because the orders $7$ and $3$ are coprime.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because a cyclic group is abelian, the relation $b a b^{-1} = a^2 \ne a$ shows that the subgroup is not cyclic.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $AB$ contains $a$ and $b$ and lies in the subgroup they generate, so the definition of the generated subgroup gives equality.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]], [[tech.conjugate-by-relabelling]].'

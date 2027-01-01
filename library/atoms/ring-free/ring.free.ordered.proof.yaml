@@ -3,11 +3,11 @@ kind: proof
 cluster: ring-free
 status: draft
 title: Compare the largest exponents
-gist: The product of the two largest exponents occurs only once, and this term survives.
+gist: Among the exponents that occur in two factors other than 0, only the two largest ones have the largest product. Its coefficient is the product of two coefficients other than 0, so it is not 0.
 body: |-
   *The argument*
 
-  *Step 1.* If $M$ is ordered as in (a) and $u,v\ne0$, then $uv\ne0$. Let $m$ be the largest element of $M$ with a coefficient $a\ne0$ in $u$, and let $n$ be the largest with a coefficient $b\ne0$ in $v$. If $m'\le m$ and $n'\le n$, and one of the two is not an equality, then $m'n'<mn$. Indeed $m'n'\le mn'\le mn$, and one of these steps is strict. So $mn$ arises in $uv$ from the pair $(m,n)$ only, and its coefficient is $ab\ne0$.
+  *Step 1.* If $M$ is ordered as in (a) and $u,v\ne0$, then $uv\ne0$. Only finitely many elements of $M$ have a coefficient other than $0$ in $u$ or in $v$. Let $m$ be the largest element of $M$ with a coefficient $a\ne0$ in $u$, and let $n$ be the largest with a coefficient $b\ne0$ in $v$. If $m'\le m$ and $n'\le n$, and one of the two is not an equality, then $m'n'<mn$. Indeed $m'n'\le mn'\le mn$ by multiplying with $n'$ on the right and with $m$ on the left, and one of these steps is strict. So $mn$ arises in $uv$ from the pair $(m,n)$ only, and its coefficient is $ab\ne0$.
 
   *Step 2.* The monoids $\mathbb N^n$ and $\mathbb Z^n$ have orders as in (a). Put $d<d'$ if $d\ne d'$ and at the first place $i$ where they differ $d_i<d'_i$. Two different elements are comparable. If $d<d'$ and $d'<d''$, then at the first place where not all three agree $d_i\le d_i'\le d_i''$ with at least one strict inequality, so $d<d''$. Adding the same $e$ to $d$ and $d'$ changes neither the first place nor the inequality there.
 
@@ -19,8 +19,7 @@ references: []
 proves: ring.free.ordered
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: The largest m that occurs in u and the largest n that occurs in v are taken. Every other pair has a
-    smaller product, so the term at mn has nothing to cancel with.
+  citation: The largest m that occurs in u and the largest n that occurs in v are taken. Every other pair of an element that occurs in u and one that occurs in v has a smaller product, so the coefficient at mn is the product of the two coefficients, which is not 0.
   distance: 1
   span:
   - s1
@@ -42,7 +41,7 @@ steps:
   output: If $g\ne1$ has the order $n$, then $u=1-g$ and $v=1+g+\cdots+g^{n-1}$ are not $0$ and $uv=0$.
   title: An element of finite order
 hypotheses:
-- hypothesis: The order is total and multiplication respects it
+- hypothesis: The order is total and multiplication on both sides strictly respects it
   used_in:
   - s1
 - hypothesis: $R$ has no zero divisors

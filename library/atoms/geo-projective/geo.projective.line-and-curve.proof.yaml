@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: The zeros $(s:t)$ on $P^1(K)$ and the points of $P^2(K)$ at which both $\ell$ and $F$ vanish are the projective points of this definition.
+- atom: ring.free.roots
+  capability: apply
+  reason: From $G(a,1)=0$ one gets that $s-at$ divides $G$, because a polynomial with the root $a$ is a multiple of its linear factor.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: The distinct linear factors are multiplied and their product divides $G$ by unique factorisation in $K[s,t]$.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The product of the linear factors has degree at most $d$, since degrees add under multiplication.
+- atom: lin.dual.hyperplane
+  capability: apply
+  reason: A nonzero linear form such as $\ell$ has a hyperplane as kernel, so an invertible linear change of the variables may assume $\ell=z$.
 proves: geo.projective.line-and-curve
 parts:
 - id: idea

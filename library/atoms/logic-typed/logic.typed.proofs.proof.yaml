@@ -15,6 +15,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: logic.typed.types
+  capability: read
+  reason: The proof replaces each term constructor, such as $\lambda x.t$, pairs, $\operatorname{inl}$, $\operatorname{inr}$ and $\operatorname{case}$, by its typing rule.
+- atom: logic.lambda.kripke
+  capability: state
+  reason: It matches each typing rule with the corresponding intuitionistic rule for assumptions, $\land$, $\lor$, $\to$ and $\bot$.
 proves: logic.typed.proofs
 steps:
 - id: s1

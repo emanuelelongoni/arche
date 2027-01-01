@@ -26,9 +26,38 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
 - tech.count-elements-by-order
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: It is the field rule that a product is zero only if one factor is, used to solve $a^4 - 1 = 0$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb{F}_q^\ast$ cyclic of order $q - 1$, which underlies the counting in (b).
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives $a^6 = 1$ for $a \ne 0$ in $\mathbb{F}_7$ and $a^7 = 1$ in $\mathbb{F}_8$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $(\gamma^j)^n = 1$ into the divisibility $m \mid jn$ used in the count.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It makes the powers $\gamma^j$ for $0 \le j < m$ run through the cyclic group once, so counting such $j$ counts the solutions.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies rewriting $a^2 = a^6 \cdot (a^4)^{-1}$ and the analogous computation in $\mathbb{F}_8$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies the centre of $SL_4(\mathbb{F}_9)$ with the scalars $aI$ satisfying $a^4 = 1$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
   - The same count of solutions of $x^n = e$ in a cyclic group is used in [[grp.linear.centre-of-gl.proof-commute-with-elementary-matrices]],
     and it is the heart of [[grp.foundations.cyclic-by-counting]] and [[grp.homs.aut-of-cyclic]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol05
+  scope: The four lists of fourth roots of 1 (F_13 and F_7 as ZMod; any field of 8 or 9 elements, with existence
+    of i), the count gcd(n, q-1) of solutions of a^n = 1 for every finite field and n >= 1, and the centre of SL_4
+    over any field of 9 elements. The intermediate reduction a^2 = 1 or -1 and the arithmetic check of the four
+    gcd values are not stated.

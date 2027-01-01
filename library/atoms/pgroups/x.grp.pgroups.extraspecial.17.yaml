@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The object whose order and largest abelian subgroups are asked for is an extraspecial group.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The given number $131$ counts the conjugacy classes of the group, so the notion of a conjugacy class is needed.

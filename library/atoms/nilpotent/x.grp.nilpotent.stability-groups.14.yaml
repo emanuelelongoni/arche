@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{2^a}$ and $C_{2^b}$ are cyclic groups of those orders.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks whether $\mathrm{Aut}(C_{2^a} \times C_{2^b})$ is a $2$-group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The object is the direct product $C_{2^a} \times C_{2^b}$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion says that the automorphism group is or is not a $2$-group.

@@ -13,3 +13,22 @@ source:
   first: 289
   last: 295
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The group $C_2 \times D_4$ is a direct product, so conjugation and the centre are computed coordinate by coordinate.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: It gives the classes of $D_4$, which yield the ten classes of $C_2 \times D_4$ and their sizes.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives $Z(D_4) = \lbrace e, r^2 \rbrace$, the second factor of the centre of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The point of the example is that the centre of this group of order $16$ has order $4$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The sizes of the classes are assembled into the class equation of $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The centre is shown not to be cyclic because none of its elements has order above $2$.

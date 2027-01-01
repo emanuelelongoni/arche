@@ -39,6 +39,34 @@ references:
 - grp.pgroups.extraspecial-classes
 - tech.build-normal-subgroups-from-classes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.pgroups.pair-normal-subgroups-of-d4-and-heisenberg
+  capability: apply
+  reason: It lists the normal subgroups of $H_3$ and $D_4$ for which $k_G(N)$ is computed in part (a).
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives the classes of $D_4$ from which the four values in part (a) are read off.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: It supplies the product and conjugation rules of $H_p$ from which the classes in $H_3$ and $H_5$ are obtained.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: It writes $|N|$ as the sum of the sizes of the $k_G(N)$ classes inside $N$.
+- atom: grp.pgroups.class-sizes-powers-of-p
+  capability: apply
+  reason: It says that every class size $|K|$ is a power of $p$, hence is $1$ modulo $p-1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|N|$ a power of $p$, since $N$ is a subgroup of the finite $p$-group $G$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It supplies the meaning of $Z(G)$ in the count $N\cap Z(G)$ of singleton classes inside $N$.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: It identifies the size-$1$ classes inside $N$ with the central elements, giving $|N\cap Z(G)|$ of them.
+- atom: grp.pgroups.class-number-congruence
+  capability: apply
+  reason: Its first statement is the congruence $k(G)\equiv 1\pmod{p-1}$ obtained in (d) by taking $N=G$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.build-normal-subgroups-from-classes]].'

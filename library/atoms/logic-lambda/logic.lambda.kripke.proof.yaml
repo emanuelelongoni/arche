@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Among the finitely many sets $\Delta\subseteq\Phi$ with $\Gamma\subseteq\Delta$ and $\Delta\nvdash C$ it chooses one maximal under inclusion, using that a finite ordered set has a maximal element.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The bound that the model has at most $2^{|\Phi|}$ states counts the subsets of the finite set $\Phi$.
 proves: logic.lambda.kripke
 parts:
 - id: idea

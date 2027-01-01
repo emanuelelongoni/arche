@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels
 - grp.solvable.normal-subgroup-without-commutators-central
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: It gives $[g,h]\,h = ghg^{-1}h^{-1}h = ghg^{-1}$, which identifies the missing factor.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: A commutator belongs to $G'$, so the first factor $[g,h]$ lies in $G' \le H$.
 annotations:
   technique_note:
   - None from the registry. The step rewrites a conjugate as a commutator times the original element,

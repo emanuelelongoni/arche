@@ -33,6 +33,34 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.squeeze-by-coprime-divisibility
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The first sentence uses that $N$ of order $p$ is cyclic of order $p$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The quotient $G/C_G(N)$ is isomorphic to a subgroup of $Aut(N)$ by the N/C theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The order $p-1$ of $Aut(N)$ comes from the theorem on automorphisms of a cyclic group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives $k\mid\lvert G\rvert$ from $\lvert G\rvert=k\lvert C_G(N)\rvert$, and $k\mid p-1$ from the subgroup of $\operatorname{Aut}(N)$ of order $k$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: When $k>1$, the choice of a prime $q$ dividing $k$ uses the existence of a prime divisor.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conclusion $C_G(N)=G$ means every element commutes with every element of $N$, so the centraliser must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final inclusion is $N\subseteq Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The N/C theorem is applied to the normal subgroup $N$, which is why the theorem is used with $G$ in place of the normaliser.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexample uses that $A_3$ is normal of order $3$ in $S_3$ and that $Z(S_3)$ is trivial.
 annotations:
   packaging:
   - Contradiction on the prime $q$; the core is the squeeze of $k$ between $\lvert G \rvert$ and $p -

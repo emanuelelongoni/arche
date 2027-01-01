@@ -1,20 +1,25 @@
 // The drills of library/drills, set for a page. The format is in library/drills/README.md.
+import { marked } from "./said";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import { isBrief, keyOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
+import { isBrief, keyOf, writtenOf, type DrillView, type FamilyView, type PileItem, type PileView } from "./drill";
 import { escapeHtml, inline, md } from "./render";
-import { ROOT, listDir, type LeanRecord } from "./repo";
+import { ROOT, fromPack, listDir, type LeanRecord } from "./repo";
+import { signOf, type Signs } from "./study/signs";
+import { onSite } from "./subjectKeys";
 
 const DIR = path.join(ROOT, "library", "drills");
 
-interface RawDrill {
+export interface RawDrill {
   id: string;
   form: DrillView["form"] | "tool";
   question: string;
   explanation: string;
   options?: string[];
   lines?: string[];
+  /** For the form `tool`, whose choices may also stand once at the top of the file. */
+  tools?: string[];
   notes?: string[];
   many?: boolean;
   rows?: string[];
@@ -23,13 +28,28 @@ interface RawDrill {
   marks?: { purpose?: string; load?: 1 | 2 | 3; needs?: string[] };
   lean?: LeanRecord;
 }
-interface RawPile {
+export interface RawPile {
   name: string;
   title: string;
   show?: number;
   note?: string;
   items: ((Partial<RawDrill> & { use?: undefined }) | { use: string } | { check: string } | { family: string })[];
 }
+
+export const DRILLS = "drills.json";
+interface DrillPack {
+  piles: [string, RawPile][];
+  drills: [string, RawDrill][];
+  mistakes: RawMistake[];
+}
+/** What `npm run build` puts into the pack. A drill that stands in its pile unchanged is not written twice. */
+export function packedDrills(): DrillPack {
+  const { piles, drills } = read();
+  const there = new Set<unknown>([...piles.values()].flatMap((p) => p.items));
+  return { piles: [...piles], drills: [...drills].filter(([, d]) => !there.has(d)), mistakes: mistakes() };
+}
+let kept: DrillPack | null | undefined;
+const packed = () => (kept === undefined ? (kept = fromPack<DrillPack>(DRILLS)) : kept);
 
 const g = globalThis as typeof globalThis & { __archeDrills?: { piles: Map<string, RawPile>; drills: Map<string, RawDrill> } };
 
@@ -38,21 +58,54 @@ function read() {
   if (g.__archeDrills) return g.__archeDrills;
   const piles = new Map<string, RawPile>();
   const drills = new Map<string, RawDrill>();
+  const all = packed();
+  if (all) {
+    for (const [name, p] of all.piles) {
+      piles.set(name, p);
+      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, i as RawDrill);
+    }
+    for (const [id, d] of all.drills) drills.set(id, d);
+    return (g.__archeDrills = { piles, drills });
+  }
   for (const f of existsSync(DIR) ? listDir("library/drills") : []) {
-    if (!f.endsWith(".yaml") || f === "background.yaml") continue;
-    const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; piles?: RawPile[] };
+    if (!f.endsWith(".yaml") || f === "background.yaml" || !onSite(f)) continue;
+    const file = parse(readFileSync(path.join(DIR, f), "utf8")) as { owner: string; tools?: string[]; piles?: RawPile[] };
     for (const p of file.piles ?? []) {
       piles.set(`${file.owner}#${p.name}`, p);
-      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, i as RawDrill);
+      for (const i of p.items) if ("form" in i && i.id) drills.set(i.id, (i.form === "tool" && !i.tools ? { ...i, tools: file.tools } : i) as RawDrill);
     }
   }
   return (g.__archeDrills = { piles, drills });
 }
 
-export type Figure = (name: string) => string | null;
-export const drillFigure: Figure = (name) => {
+interface RawMistake {
+  id: string;
+  says: string;
+  signs: Record<string, unknown>;
+  ask: string[];
+  /** Those that use an idea of their own page. */
+  later?: string[];
+  earlier: string[];
+}
+const m = globalThis as typeof globalThis & { __archeMistakes?: RawMistake[]; __archeSigns?: Map<string, Signs[]> };
+/** The mistakes of library/mistakes, in their order. */
+export const mistakes = () =>
+  (m.__archeMistakes ??= packed()?.mistakes ?? listDir("library/mistakes").flatMap((f) =>
+    f.endsWith(".yaml") ? (parse(readFileSync(path.join(ROOT, "library", "mistakes", f), "utf8")) as { mistakes: RawMistake[] }).mistakes : [],
+  ));
+/** For each drill, which wrong answers show which mistake. */
+function signs() {
+  if (m.__archeSigns) return m.__archeSigns;
+  const out = new Map<string, Signs[]>();
+  for (const { id, signs } of mistakes()) for (const [drill, sign] of Object.entries(signs)) out.set(drill, [...(out.get(drill) ?? []), { of: id, sign: signOf(sign) }]);
+  return (m.__archeSigns = out);
+}
+
+/** A figure by its name, with the marks for what `caption` says of its colours (lib/said.ts). */
+export type Figure = (name: string, caption?: string) => string | null;
+export const drillFigure: Figure = (name, caption = "") => {
   const file = path.join(DIR, "figures", `${name}.svg`);
-  return existsSync(file) ? readFileSync(file, "utf8") : null;
+  return existsSync(file) ? marked(readFileSync(file, "utf8"), caption) : null;
 };
 
 const FIG = /^!\[([\w-]+)\]\s*$/m;
@@ -63,7 +116,7 @@ export function noteHtml(text: string, figure: Figure): string {
   const flat = (html: string) => html.replace(/<p>/g, '<span class="aside__p">').replace(/<\/p>/g, "</span>");
   return text
     .split(FIG)
-    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
+    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p, text) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
     .join("");
 }
 /** A note of the teacher, which hangs on no phrase. */
@@ -89,6 +142,8 @@ function view(d: RawDrill): DrillView {
     rows: d.rows?.map((r) => ({ label: inline(r) })),
     make: d.make,
     answer: keyOf(d.answer),
+    ...(d.form === "numbers" && { written: writtenOf(d.answer) }),
+    signs: signs().get(d.id),
   };
 }
 
@@ -127,6 +182,11 @@ export function drillsOf(owner: string): { ids: string[]; shown: number } {
     shown: own.reduce((n, p) => n + (p.show ?? p.items.length), 0),
   };
 }
+
+/** A pile, a drill and a family as their files have them, for whoever needs the words and no page. */
+export const pileAsWritten = (id: string) => read().piles.get(id);
+export const drillAsWritten = (id: string) => read().drills.get(id);
+export const familyAsWritten = (name: string) => (families().includes(name) ? rawFamily(name) : undefined);
 
 /** A pile with its fixed drills set. `older` finds an exercise of the older kind; one drill or family that is missing is an error. */
 export function pileOf(owner: string, name: string, older: (id: string) => { item: PileItem; lean?: LeanRecord } | null): PileView | null {

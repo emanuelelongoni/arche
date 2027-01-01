@@ -19,3 +19,10 @@ source_proof_group:
 - grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain
 references:
 - grp.permutations.an-simple
+requires:
+- atom: grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes
+  capability: read
+  reason: The comparison calls this the class-size proof, which uses only class sizes and arithmetic and then has to test each candidate set for being a subgroup.
+- atom: grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain
+  capability: read
+  reason: The comparison calls this the element proof and reports what it uses, the generators of $S_4$ and $A_4$ and one product of two $4$-cycles, and what it shows about which subgroup an element forces.

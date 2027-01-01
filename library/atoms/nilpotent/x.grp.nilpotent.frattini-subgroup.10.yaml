@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The question concerns $K \le \Phi(U)$ and $K \le \Phi(G)$, so the Frattini subgroup must be understood.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Several listed lines speak of a maximal subgroup $M$ of $G$ and of $U \cap M$ being maximal in $U$.
+- atom: grp.nilpotent.frattini-supplement
+  capability: state
+  reason: The statement in line 8 that $\Phi(U)$ has no proper supplement in $U$ is a quoted theorem used to judge the ordering.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The claim that $KM$ is a subgroup because $K$ is normal uses the product theorem for a subgroup and a normal subgroup.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The passage in line 7 from $G = KM$ with $K \le U$ to $U = K(U \cap M)$ is Dedekind's law.

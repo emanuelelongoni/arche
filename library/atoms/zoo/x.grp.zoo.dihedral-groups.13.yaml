@@ -18,3 +18,13 @@ task:
   form: explore
 references:
 - grp.zoo.dn-presentation-rotation-reflection
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The two-element subsets and the rotations and reflections being sorted belong to $D_n$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question asks which two-element subsets generate $D_n$, so the meaning of a generating set must be known.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: Part (c) asks for a formula in terms of Euler's function $\varphi$.

@@ -19,3 +19,13 @@ source:
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.centraliser-sandwich
+requires:
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The step saying that $D_4/Z(D_4)$ of order $4$ is $C_4$ or $V_4$ by the classification uses the classification of groups of order $p^2$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The observation that $D_4/Z(D_4) \cong V_4$ is the non-cyclic possibility allowed for a non-abelian group is this theorem on a cyclic quotient by the centre.
+- atom: grp.pgroups.centraliser-sandwich
+  capability: apply
+  reason: The order $4$ of the centraliser of $s$ lying strictly between the centre and $D_4$ uses this sandwich proposition.

@@ -35,6 +35,31 @@ references:
 - tech.lift-from-a-quotient
 - x.grp.sylow.normalisers-and-inheritance.08
 - x.grp.sylow.normalisers-and-inheritance.19
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The step $gPNg^{-1}=(gPg^{-1})(gNg^{-1})=PN$ uses $gNg^{-1}=N$ because $N$ is normal in $G$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Normality of $PN$ in $L=N_G(PN)$ and the membership $g \in N_G(PN)$ come from the definition of the normaliser, which also gives $N_L(P) \le N_G(P)$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal, products such as $N_G(P)N$ and $PN$ are subgroups and $N_G(P)N=N\,N_G(P)$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns $(gPNg^{-1})/N=PN/N$ into $gPNg^{-1}=PN$ and preserves the index used in the count.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: It recognises $P$ as a Sylow $p$-subgroup of $PN$ from its full $p$-power order in $|G|$ and hence in $|PN|$.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: Applied in $L=N_G(PN)$ to the normal subgroup $PN$ and its Sylow subgroup $P$, it gives $L=PN\,N_L(P)$.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: It identifies $PN/N$ as a Sylow $p$-subgroup of $G/N$ to which the counting theorem applies.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'It gives $n_p(G/N)=[G/N : N_G(P)N/N]=[G : N_G(P)N]$, the required index formula.'
 annotations:
   technique_note:
   - '[[tech.frattini-argument]], [[tech.lift-from-a-quotient]].'

@@ -16,6 +16,25 @@ source:
   first: 211
   last: 220
 references: []
+requires:
+- atom: grp.zoo.s4-action-on-pairings
+  capability: read
+  reason: It introduces the three splittings $\Pi_k$ of the four points into two pairs, which the permutations of $S_4$ move.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The theorem uses the four-group $V$ and its elements $v_k$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: '$P_k$ is the stabiliser of the splitting $\Pi_k$, and $G_x$ that of the point $x$.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: '$P_k$ is also claimed to be the centraliser of $v_k$.'
+- atom: grp.zoo.d4
+  capability: read
+  reason: Each subgroup of order $8$ is claimed to be a copy of $D_4$, the symmetry group of a square.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim $P_k \cong D_4$ is a statement of isomorphism.
 relations:
 - relation: specialises
   target: grp.sylow.sylow-of-sn

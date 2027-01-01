@@ -148,7 +148,7 @@ theorem inverse_contracts :
     constructor <;> intro h <;> linarith
 
 /-- Drill `ana.contract.banach/one-look`. In every space, for every contraction with the factor `3/4`
-and every `y` that moves by `1/100`, the distance of `y` from the fixed point is at most `1/25`, the
+that has a fixed point, and every `y` that moves by `1/100`, the distance of `y` from the fixed point is at most `1/25`, the
 next step is at most `3/400`, and the distance of `T y` from the fixed point is at most `3/100`. The
 number `1/25` is the smallest bound that is right already for all such maps of the line, so the three
 other options are no bounds. For `3x/4` and `y = 1/25` all three estimates are attained. -/

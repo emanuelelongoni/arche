@@ -12,3 +12,13 @@ source:
   first: 462
   last: 464
 references: []
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Theorem 2 gives the uniqueness modulo $105$ of the residue that is $1$ modulo $m_i$ and $0$ modulo the other moduli.
+- atom: grp.products.crt-congruences.proof-euler-idempotents
+  capability: apply
+  reason: The formula $y_i=(M/m_i)^{\varphi(m_i)}$ and the claim that these powers produce the idempotents come from the Euler proof of Theorem 2.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: Euler's function explains why the exponents in $35^2$, $21^4$ and $15^6$ are the values of $\varphi(m_i)$ in that formula.

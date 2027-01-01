@@ -15,3 +15,29 @@ source:
 refutes: grp.linear.false-sl-isomorphic-to-pgl
 references:
 - grp.linear.projective-groups-centreless
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The counterexample compares $SL_2(\mathbb{F}_3)$ with the quotient group $PGL_2(\mathbb{F}_3)$ defined there.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order $24$ of $PGL_2(\mathbb{F}_3)$ is obtained by dividing the order of the general linear group by the scalar centre of order $2$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The order formula gives $24$ for $SL_2(\mathbb{F}_3)$, so the two groups have equal order.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I,-I\rbrace$, of order $2$, as computed from the scalar matrices of determinant $1$.
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: The centre of $PGL_2(\mathbb{F}_3)$ is trivial by this theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: An isomorphism carries central elements to central elements, so the differing centres defined there prevent an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B01.lean
+  declaration: Arche.Lessons.Sol.First.B01.sl_not_isomorphic_pgl
+  scope: Both groups over the field of three elements have order 24, their centres have orders 2 and 1, so they
+    are not isomorphic; they have 1 and 9 elements of order 2; the trace facts, for every 2x2 matrix over that field,
+    and the counts 12 and 6 are checked. The closing remark on the kernel of the natural map for general n and q
+    is left out.

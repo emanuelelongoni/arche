@@ -13,3 +13,16 @@ source:
 refutes: grp.free.false-free-on-image-of-a-non-injective-map
 references:
 - grp.free.free-group-unique
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample uses the group $\mathbb{Z} \times C_2$ and its componentwise products, so the definition of the direct product is needed.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: If $G$ were free on the one-element set, the theorem determining a free group by its set would make it isomorphic to $F(x) \cong \mathbb{Z}$.
+- atom: grp.free.free-group-rank-one-and-nonabelianness
+  capability: apply
+  reason: The fact $F(x) \cong \mathbb{Z}$ identifies the alleged free group with the infinite cyclic group, which has no element of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The contradiction compares $(0, 1)$ of order $2$ with the absence of such an element in $F(x) \cong \mathbb{Z}$, using the definition of order of an element.

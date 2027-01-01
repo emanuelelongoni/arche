@@ -1,0 +1,60 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\varphi$ is continuous on the closed bounded interval $[a, b]$'
+- id: B
+  says: '$c$ is the only highest point of $\varphi$'
+- id: C
+  says: '$c$ lies inside the interval'
+- id: D
+  says: '$\varphi''''$ is continuous near $c$, and $\varphi''''(c) < 0$'
+- id: E
+  says: '$g$ is continuous on $[a, b]$'
+lines:
+- says: 'For every small $\delta > 0$ the interval $[c - \delta, c + \delta]$ lies in $[a, b]$.'
+  uses: [C]
+- says: 'Outside it $\varphi \le \varphi(c) - \eta$ with some $\eta > 0$, which depends on $\delta$.'
+  uses: [1, A, B]
+- says: 'So the part outside is at most $\sqrt\lambda\,e^{-\lambda\eta}(b - a)\max|g|$, and this tends to $0$.'
+  uses: [2, E]
+- says: 'If $\delta$ is small, then inside, for $t = c + \frac u{\sqrt\lambda}$, the exponent is $\frac12\varphi''''(\xi)u^2 \le -\frac\kappa4u^2$ with some $\xi$ between $c$ and $t$.'
+  uses: [1, B, D]
+- says: 'For each fixed $u$ the integrand tends to $g(c)\,e^{-\kappa u^2/2}$.'
+  uses: [4, D, E]
+- says: 'Its size is at most $\max|g|\,e^{-\kappa u^2/4}$, whatever $\lambda$ is.'
+  uses: [4, E]
+- says: 'So the limit may be taken under the integral. The part inside tends to $g(c)\sqrt{\frac{2\pi}\kappa}$.'
+  uses: [5, 6]
+- says: 'The two parts together tend to this number.'
+  uses: [3, 7]
+without:
+  A:
+    instead: 'the interval is the whole line'
+    stands: [1, 4, 5, 6, 7]
+    why: 'Line 2 falls. Far away $\varphi$ may come as near to $\varphi(c)$ as it likes.'
+    still: 'What is near $c$ does not notice how long the interval is. Take the largest value of $|g|$ on $[c - \delta, c + \delta]$ in line 6.'
+    example: 'For $\varphi(t) = -\frac{t^2}{1 + t^4}$ and $g(t) = \frac1{1 + t^2}$ the integral is about twice what the formula gives.'
+  B:
+    instead: '$\varphi$ may be higher at another place'
+    stands: [1]
+    why: 'Line 2 falls.'
+    still: 'Line 1 speaks only of the place of $c$. Line 4 would need at least the slope $0$ at $c$.'
+    example: 'Let $\varphi(t) = t^4 - t^2$ on $[-2, 2]$ and $c = 0$. Then $\varphi(2) = 12$, and the integral with $g = 1$ grows at least like $e^{11\lambda}$, not like $\frac1{\sqrt\lambda}$.'
+  C:
+    instead: '$c$ may be an end point'
+    stands: []
+    why: 'Line 1 falls. There is something on one side of $c$ only.'
+    still: 'Line 2 stays true with half of the neighbourhood, but the picture under the glass is half a bell or no bell.'
+    example: 'For $\varphi(t) = -t^2$ on $[0, 1]$, $c = 0$ and $g = 1$ one gets half of the formula.'
+  D:
+    instead: '$\varphi''''(c)$ may be $0$'
+    stands: [1, 2, 3]
+    why: 'Line 4 falls. The top is flatter, and $\frac1{\sqrt\lambda}$ is not its width.'
+    still: 'That far places do not count has nothing to do with derivatives.'
+    example: 'For $\varphi(t) = -t^4$ on $[-1, 1]$ and $g = 1$ the integral is of the size $\lambda^{-1/4}$.'
+  E:
+    instead: '$g$ may have an infinite value at $c$, with a finite integral'
+    stands: [1, 2, 4]
+    why: 'Line 3 falls, since $\max|g|$ does not exist. It could be mended, but line 5 could not.'
+    still: 'Lines 1, 2 and 4 speak only of $\varphi$.'
+    example: 'For $\varphi(t) = -t^2$ and $g(t) = \frac1{\sqrt{|t|}}$ on $[-1, 1]$ the integral is of the size $\lambda^{-1/4}$.'

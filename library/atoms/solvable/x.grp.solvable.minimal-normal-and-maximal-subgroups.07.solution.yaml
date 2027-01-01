@@ -23,6 +23,34 @@ references:
 - grp.solvable.solvable-radical
 - tech.choose-an-extremal-object
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Line F uses the correspondence theorem to rule out a normal subgroup $L/M$ between $1$ and $G/M$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The ordering explains why line E gives the simple group $G/M$ from which line A starts.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Line A needs the quotient $G/M$ of the solvable group $G$ to be solvable.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: Line C supplies that a simple solvable group is cyclic of prime order, so $[G:M] = |G/M|$ is prime.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The ordered proof repeatedly works in the quotient group $G/M$, which has order $[G:M]$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: In $C_6$ the derived subgroup is $G'=1$, so it cannot be a maximal normal subgroup.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes $C_6$, being cyclic, abelian, as used in the counterexample to line D.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $C_6$ it makes $\lbrace 0, 2, 4 \rbrace$ a normal subgroup properly containing $G'=1$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The proper containment $G'=1 < \lbrace 0, 2, 4 \rbrace$ defeats line D's claim that $G'$ is a maximal normal subgroup.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]], [[tech.choose-an-extremal-object]].'

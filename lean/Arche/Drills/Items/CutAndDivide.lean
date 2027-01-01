@@ -283,7 +283,8 @@ theorem laws_for_the_numbers :
   obtain ⟨R, hR⟩ := sylow_extend N Q
   exact ⟨R, hR.symm, by rw [← hR, Subgroup.subgroupOf_map_subtype]; exact inf_le_left⟩
 
-/-- The Sylow subgroups of a product are the products of Sylow subgroups. -/
+/-- For a fixed prime `p` and finite `G`, `H`, the Sylow `p`-subgroups of `G × H` are the products of a Sylow `p`-subgroup
+of `G` and one of `H`. -/
 theorem sylow_product {G H : Type*} [Group G] [Group H] [Finite G] [Finite H] (p : ℕ) [Fact p.Prime] :
     (∀ (P : Sylow p G) (Q : Sylow p H), ∃ R : Sylow p (G × H),
       (R : Subgroup (G × H)) = (P : Subgroup G).prod Q) ∧
@@ -306,7 +307,7 @@ theorem sylow_product {G H : Type*} [Group G] [Group H] [Finite G] [Finite H] (p
   rw [hT]
   exact fun x hx => ⟨⟨x, hx, rfl⟩, ⟨x, hx, rfl⟩⟩
 
-/-- In a product the numbers of Sylow subgroups multiply. -/
+/-- For a fixed prime `p` the numbers of Sylow `p`-subgroups of finite groups multiply in a product. -/
 theorem numbers_multiply {G H : Type*} [Group G] [Group H] [Finite G] [Finite H] (p : ℕ) [Fact p.Prime] :
     Nat.card (Sylow p (G × H)) = Nat.card (Sylow p G) * Nat.card (Sylow p H) := by
   choose f hf using (sylow_product (G := G) (H := H) p).1

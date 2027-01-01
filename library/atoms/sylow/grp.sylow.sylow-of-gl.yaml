@@ -20,6 +20,31 @@ source:
   last: 171
 references:
 - grp.linear.triangular-and-diagonal-groups
+requires:
+- atom: fld.power.one-field
+  capability: read
+  reason: It gives the field $\mathbb{F}_q$ with $q$ elements over which the matrices are taken.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group studied is $GL_n(\mathbb{F}_q)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The Sylow subgroup $U$ and its normaliser $B$ are the unitriangular and the upper triangular matrices.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem names one Sylow $p$-subgroup and counts all of them.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The second part states that $N_G(U) = B$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The bijection carries the conjugate $gPg^{-1}$ to the image of the flag of $P$ under $g$.
+- atom: lin.systems.rank
+  capability: read
+  reason: A complete flag is a chain of subspaces with $\dim W_j = j$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The standard flag consists of the spans $\langle e_1, \dots, e_j \rangle$.
 relations:
 - relation: uses
   target: grp.linear.triangular-and-diagonal-groups

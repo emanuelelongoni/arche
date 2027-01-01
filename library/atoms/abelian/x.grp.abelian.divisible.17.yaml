@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The target group $\mathbb{Z}(p^\infty)$ is the Prüfer $p$-group defined in that entry.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is an isomorphism $G\cong\mathbb{Z}(p^\infty)$, so the meaning of isomorphic groups is needed.

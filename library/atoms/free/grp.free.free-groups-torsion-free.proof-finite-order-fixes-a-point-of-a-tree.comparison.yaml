@@ -19,3 +19,10 @@ source_proof_group:
 - grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree
 references:
 - grp.free.free-action-implies-free
+requires:
+- atom: grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
+  capability: read
+  reason: The cyclic-reduction proof is one of the two proofs compared, and it gives the length of every power of $g$.
+- atom: grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree
+  capability: read
+  reason: The tree-action proof is the other proof compared, and it uses that no element other than $e$ fixes a vertex or turns an edge round.

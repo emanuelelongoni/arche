@@ -17,3 +17,13 @@ source:
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes
+requires:
+- atom: grp.order.classes-equal-or-disjoint
+  capability: state
+  reason: The false claim drops one hypothesis at a time from this theorem, so its exact statement about the classes $[x]$ is needed.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The claim speaks of two of the three axioms, so reflexivity, symmetry and transitivity and the classes $[x]$ must be known.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion is that the sets $[x]$ partition $X$, and the first witness shows that $[1]$ and $[3]$ meet without being equal.

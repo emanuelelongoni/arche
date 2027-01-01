@@ -13,3 +13,13 @@ source:
 refutes: grp.classification.false-4p-normal-sylow-p
 references:
 - grp.zoo.a4
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness uses $A_4$, the alternating group of degree four, of order $12 = 4 \cdot 3$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: This theorem shows that $A_4$ has four subgroups of order $3$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroups of $A_4$ are only $1$, $V$ and $A_4$, so none of those four subgroups of order $3$ is normal.

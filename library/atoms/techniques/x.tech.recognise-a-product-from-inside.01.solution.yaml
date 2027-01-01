@@ -25,6 +25,25 @@ references:
 - grp.products.order-in-product
 - grp.zoo.units-mod-n
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The listed residues are the units modulo $20$, and their products are computed in the unit group $U$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The powers of $3$ and of $11$ show that $\langle3\rangle$ has order $4$ and $\langle11\rangle$ has order $2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $U$ is abelian, both cyclic subgroups found are normal in $U$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Because the two subgroups meet only at $1$, the subgroup product has order $8$, as stated in the solution.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The normal subgroups $\langle3\rangle$ and $\langle11\rangle$ with trivial intersection and product $U$ identify $U$ with $C_4\times C_2$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: In $C_4\times C_2$ the order of an element is the least common multiple of the coordinate orders, so no element has order $8$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

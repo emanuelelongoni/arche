@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The question concerns finite $W$-groups, normal $W$-subgroups and their behaviour under the chosen operators.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The terms $W$-series, $W$-simple and $W$-composition series occur throughout the lines and in the required final chain.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Several lines form quotients such as $G/M$ and speak of the $W$-simplicity or order of such a quotient.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Line (X) uses the notion of a maximal subgroup of $G$, not merely a maximal normal $W$-subgroup.

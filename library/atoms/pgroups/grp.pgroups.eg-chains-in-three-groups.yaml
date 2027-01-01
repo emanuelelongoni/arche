@@ -29,3 +29,31 @@ source:
 references:
 - grp.pgroups.normal-subgroups-around-a-normal-subgroup
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The example aims to exhibit central chains, so the definition of a central series fixes what the chains must satisfy.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The chains and the checks of normality are written with generated subgroups such as $\langle r^4 \rangle$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The middle chain is built in the Heisenberg group $H_p$ of order $27$ with the coordinates $(a, b, c)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example uses matrix multiplication, inverses and upper unitriangular matrices over $\mathbb{F}_3$ and $\mathbb{F}_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The examples identify the centre in $D_8$, in $H_p$ and in the group of $4 \times 4$ matrices.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The normal subgroups $B$ and $K$ are kernels of homomorphisms, so their normality follows from this theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem transfers normality from subgroups of $U/K$ to subgroups of $U$ containing $K$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The direct conjugation computations for $L$ and $C$ use the criterion for a subgroup to be normal.
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n
+  capability: apply
+  reason: The closing remark of this proof shows that every chain of normal subgroups whose steps have index $p$ is a central chain.

@@ -5,11 +5,8 @@ status: draft
 body: '**Comparing the three proofs.** The division and pull-back proofs rest on one idea, the least positive exponent. The pull-back proof hands the division to [[grp.foundations.subgroups-of-z]], whose proof is the division proof done in $\mathbb{Z}$,
   so by the standard of this library they are one idea in two packagings. What the pull-back proof adds is the map
   $H \mapsto E_H$. It matches the subgroups of $G$ with the subgroups of $\mathbb{Z}$ that contain the
-  exponents of $e$, and so it carries the whole lattice of $\mathbb{Z}$ over to $G$ at once (the lattice-carrying proof of
-  the next theorem). That is the first appearance of the correspondence theorem ([[grp.homs.correspondence]]).
-  The solution-counting proof is a different idea. It never finds a generator of $H$; it identifies $H$ as the set of solutions
-  of an equation, and uniqueness comes from counting those solutions. The solution-counting proof needs part 1 to know that
-  $H$ is cyclic, but nothing else about $H$, and it shows something the others hide: uniqueness holds
+  exponents of $e$, and so it identifies the lattice of subgroups of $G$ with the part of the lattice of $\mathbb{Z}$ above the exponents of $e$. This part is the whole lattice when $g$ has infinite order (the lattice-carrying proof of the next theorem). That is the first appearance of the correspondence theorem ([[grp.homs.correspondence]]).
+  The solution-counting proof is a different idea. It uses that $H$ is cyclic, which is part 1, but not which power of $g$ generates $H$. It identifies $H$ as the set of solutions of an equation, and uniqueness comes from counting those solutions. Only then does it follow that $H = \langle g^{n/d} \rangle$. The proof shows something the others hide: uniqueness holds
   because $x^d = e$ has few solutions. That is the idea that generalises. Any finite group in which $x^d
   = e$ has at most $d$ solutions for every $d$ has at most one subgroup of each order, and is cyclic ([[grp.foundations.cyclic-by-counting]]).
   The division and pull-back proofs, in turn, cover the infinite case, which the solution-counting proof cannot reach.'
@@ -25,3 +22,22 @@ references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.subgroups-of-z
 - grp.homs.correspondence
+requires:
+- atom: grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+  capability: apply
+  reason: The comparison identifies this as the division proof, whose repeated division by the least positive exponent is contrasted with the pull-back and solution-counting proofs.
+- atom: grp.foundations.subgroups-of-cyclic.proof-pull-back-to-the-integers
+  capability: apply
+  reason: The comparison describes this as the pull-back proof, which hands the division to the subgroups of $\mathbb{Z}$ and so packages the same least-exponent idea.
+- atom: grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+  capability: apply
+  reason: The comparison contrasts this solution-counting proof, which identifies $H$ by the equation $x^d = e$, with the two exponent-based proofs.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The description of the pull-back proof rests on what the theorem on the subgroups of $\mathbb{Z}$ supplies before the subgroup is pulled back.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison speaks of exponents of powers of $g$ and of the equation $x^d=e$, for which that entry gives the exponent criterion.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The claim that the pull-back proof carries the whole lattice of $\mathbb{Z}$ over to $G$ uses the subgroup lattice.

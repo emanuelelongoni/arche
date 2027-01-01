@@ -1,0 +1,41 @@
+# Two proofs that the determinant of e^A is e^(tr A). Every strut is a true dependence.
+alt: >-
+  At the top the determinant of e to the A is e to the trace of A. Two proofs lead there. On the left the volume follows the law of the bank with the rate trace of A, which rests on the statement that near 1 the percents add and on the rule that e to the t plus h times A is a product. On the right the determinant is the product of all e to the lambda, and the trace is the sum of all lambda. This rests on the parts of the space for the single eigenvalues.
+caption: 'Two proofs, with $d(t) = \det e^{tA}$. The left one follows the volume in time and needs no eigenvalue. The right one does not look at time at all.'
+height: {wide: 540, narrow: 600}
+ground: {wide: 392, narrow: 430}
+rooms:
+  goal:
+    text: '$\det e^A = e^{\operatorname{tr}A}$'
+    wide: [50, 72, 34, 80]
+    narrow: [50, 74, 56, 92]
+    tone: goal
+  law:
+    text: 'The law of the bank:<br>$d'' = \operatorname{tr}(A)\,d$'
+    wide: [27, 258, 32, 96]
+    narrow: [26, 280, 47, 112]
+  values:
+    text: 'The product of all $e^{\lambda_i}$,<br>the sum of all $\lambda_i$'
+    wide: [76, 258, 34, 96]
+    narrow: [78, 280, 41, 124]
+  near:
+    text: 'Near $1$ the<br>percents add'
+    wide: [13, 476, 24, 106]
+    narrow: [15, 526, 29, 130]
+    tone: ground
+  wait:
+    text: '$e^{(t + h)A}$<br>$= e^{tA}e^{hA}$'
+    wide: [44, 476, 24, 106]
+    narrow: [48, 526, 27, 130]
+    tone: ground
+  split:
+    text: 'One part for<br>each eigenvalue'
+    wide: [79, 476, 28, 106]
+    narrow: [82, 526, 33, 130]
+    tone: ground
+struts:
+  - [near, law, 13, 0]
+  - [wait, law, 13, 0]
+  - [split, values, 13, 0]
+  - [law, goal, 14, 0]
+  - [values, goal, 14, 0]

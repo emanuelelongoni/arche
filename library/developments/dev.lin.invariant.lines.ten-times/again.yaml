@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Two lines are enough'
+  ask: '$T$ multiplies $(1, 1)$ by $5$ and $(1, -2)$ by $2$. In which direction does $T^{10}v$ point?'
+  say: 'Write $v$ as a part along $(1, 1)$ and a part along $(1, -2)$. Each time the first becomes $5$ times as long and the second only $2$ times. So the direction comes near to the line of $(1, 1)$, unless $v$ has no part along it.'
+- part: 'First the numbers'
+  ask: 'How does one find the eigenvectors of a matrix, when neither $v$ nor $\lambda$ is known?'
+  say: 'First the numbers: $(A - \lambda)v = 0$ has a solution $v \neq 0$ exactly if $\det(\lambda I - A) = 0$. So the eigenvalues are the roots of the characteristic polynomial, and there are at most $n$. For each root one solves linear equations.'
+- part: 'Different numbers, independent vectors'
+  ask: 'Why are eigenvectors for different eigenvalues independent?'
+  say: 'Apply $T$ to a relation, and subtract $\lambda_m$ times the relation. The last vector is gone, and the coefficients of the others are only multiplied by $\lambda_i - \lambda_m \neq 0$. So a relation would lead to a shorter one, down to a single eigenvector, which is not $0$.'
+- part: 'Two maps at once'
+  ask: '$\lambda$ is an eigenvalue of $S$ and $\mu$ one of $T$. Is $\lambda + \mu$ an eigenvalue of $S + T$?'
+  say: 'It is if the two have a common eigenvector. Otherwise it need not be: for $S(x, y) = (y, 0)$ and $T(x, y) = (0, x)$ both numbers are $0$, and $S + T$ is injective.'

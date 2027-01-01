@@ -4,6 +4,8 @@ title: Is it enough to look at the prime ideals?
 status: draft
 commission: the reading "enough-to-look-at-prime-ideals" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.gcd.prime-criterion.worst-exception/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -119,6 +121,10 @@ Compare the two proofs line by line:
 
 In both cases *the property of the two larger ideals is passed on to a product. If $ab$ were in $M$, this product would fall back into $M$, and $M$ would be no exception.*
 
+::proofs fall-back
+
+::live ring-avoid/own-avoid
+
 ## Unique factorisation
 
 Now we can also ask the prime ideals about factorisation. *Unique* always means: up to the order of the factors and up to units, as in $6 = 2 \cdot 3 = (-3)(-2)$. An element is [prime][^el] if it is not $0$ and generates a prime ideal.
@@ -132,9 +138,9 @@ Let $R$ be an integral domain. Factorisation into irreducible elements exists an
 One direction is short.
 
 :::pause
-Let factorisation be unique, and let $P \ne \{0\}$ be a prime ideal. Find a prime element in $P$.
+Suppose that factorisation into irreducible elements exists and is unique, and let $P \ne \{0\}$ be a prime ideal. Find a prime element in $P$.
 +++
-Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. If factorisation is unique, [irreducible elements are prime][^irr]. So this one is a prime element in $P$.
+Take $a \ne 0$ in $P$. It is no unit, because $P$ is not the whole ring. So it is a product of irreducible elements. As $P$ is prime, it contains one of them. As factorisation is unique, [irreducible elements are prime][^irr]. So this one is a prime element in $P$.
 :::
 
 [^irr]: Let an irreducible $q$ divide $ab$. If $a$ or $b$ is $0$ or a unit, $q$ divides $a$ or $b$. Otherwise write $ab = qc$, and factor $a$, $b$ and, if it is not a unit, $c$. As $ab$ has only one factorisation, $q$ is up to a unit one of the factors of $a$ or of $b$.

@@ -25,3 +25,19 @@ references:
 - grp.products.eg-affine-maps-of-z4
 - grp.products.holomorph-of-cyclic
 - grp.zoo.f20
+requires:
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: Each row of the table comes from describing $\operatorname{Hol}(C_n)$ as the maps $x \mapsto ax + b$ of order $n\varphi(n)$.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: For $n = 3, 4, 6$ it identifies $C_n \rtimes_{-1} C_2$ with $D_n$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: For $n = 6$ a normal $S_3$ meeting the centre trivially gives $\operatorname{Hol}(C_6) \cong S_3 \times C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument for $n = 6$ works with the centre $\lbrace \mathrm{id}, t_3 \rbrace$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: For $n = 5, 7$ the holomorph is named as the affine group $\operatorname{Aff}(\mathbb{F}_n)$.

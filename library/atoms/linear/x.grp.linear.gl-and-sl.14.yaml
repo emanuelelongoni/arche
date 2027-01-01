@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The formula $\theta(A)=(A^T)^{-1}$ is defined on $GL_n(F)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subset $SL_n(F)$ occurs among the sets whose images under $\theta$ are to be found.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The sets $B_n(F)$ and $B_n^-(F)$ are the upper and lower triangular groups in the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The first part asks that $\theta$ be an automorphism with $\theta\circ\theta$ the identity.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The second part asks whether $\theta$ is an inner automorphism of $GL_n(F)$.

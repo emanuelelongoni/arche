@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The assumption that $N$ is abelian is what makes the restriction of $c_g$ depend only on the coset and allows $N$ to be written additively.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks when a subgroup inside $N$ is a normal subgroup of $G$, and the hypothesis already takes $N$ to be normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cosets $gN$ and the group $G/N$ are the operators acting on $N$ throughout the question.
+- atom: grp.series.operator-group
+  capability: read
+  reason: The terms set of operators and $G/N$-subgroup are the notions of a group with operators that the question asks the reader to work with.
+- atom: mod.balance.linear
+  capability: read
+  reason: The finite-sum construction asks the reader to verify that $N$ is a module over the resulting ring and to identify its submodules.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The final specialization unpacks the construction for the concrete groups $S_3$ and $A_3$.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: read
+  reason: The symbol $c_g$ used in the question denotes conjugation by $g$, whose restriction to $N$ is the map under study.

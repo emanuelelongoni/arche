@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $E = C_p \times C_p$ and $A_5 \times A_5$ are direct products.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part (a) asks how many minimal normal subgroups $E$ has.
+- atom: grp.series.socle
+  capability: read
+  reason: Part (a) asks for the socle of $E$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Parts (b) and (c) ask for decompositions as an internal direct product $X \times Y$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_p$ of $E$ are cyclic groups.
+- atom: grp.zoo.a5
+  capability: read
+  reason: Part (c) asks the same counting question for $A_5 \times A_5$ in place of $E$.

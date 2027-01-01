@@ -29,6 +29,16 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.track-a-parity-invariant
 - x.grp.solvable.mixed-sheet.17
+requires:
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The equation $tx=x$ is cancelled on the right to obtain $t=e$, so that $\lambda(t)$ fixes no element.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Because $\lambda(t)^2$ is the identity, every cycle has length $1$ or $2$, and since there are no fixed points every cycle has length $2$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign theorem gives the sign of a product of $45$ transpositions as $-1$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

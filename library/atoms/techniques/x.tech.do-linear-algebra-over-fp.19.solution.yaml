@@ -35,6 +35,46 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size
 - tech.project-onto-a-factor
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The solution concludes from $G$ being non-abelian that $G$ cannot be cyclic, which is the contrapositive of every cyclic group being abelian.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It uses the description of $A_5$ as the even permutations on five letters and its order $60$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The assertions that the $5$-cycle and the $3$-cycle are both even use the sign of a cycle of odd length.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The stated orders $5$ and $3$ come from the lengths of the two cycles.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that the order of the generated subgroup is divisible by $5$ and $3$ and divides $60$, and it also gives the indices $4$ and $2$ in the excluded cases.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A possible subgroup of index $4$ or $2$ gives an action of $A_5$ on its cosets and hence a homomorphism to a symmetric group that is non-trivial because the coset action is transitive.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Simplicity of $A_5$ forces that kernel to be trivial and later forces the non-trivial normal subgroup $K$ to be all of $A_5$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The solution uses that the kernel of the homomorphism into a symmetric group is a normal subgroup, so that simplicity can be applied to it.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A trivial kernel gives the embedding of $A_5$ into the symmetric group used to contradict its size being at most $24$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The upper bound $24$ on the size of the symmetric group in the two excluded degrees uses its number of elements.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The construction of the generators and the use of the two factors inside the product rely on the componentwise multiplication and inverses of the direct product.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The solution uses the factor subgroups $A_5 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times A_5$ as subgroups of $G$, and their generation of $G$, which is what this theorem gives.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To conclude that $K$ is normal from checking that each conjugate stays in $K$, the reader needs the conjugate criterion for a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]], and [[tech.compare-the-order-with-n-factorial]] to show that $\sigma$

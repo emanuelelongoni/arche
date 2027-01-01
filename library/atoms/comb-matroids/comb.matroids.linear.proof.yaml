@@ -18,6 +18,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: apply
+  reason: 'The proof uses the definition of a matroid: it verifies the three rules for the linearly independent subsets, and it uses the definition of the rank as the largest size of an independent subset.'
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The proof considers subsets $A$ and $B$ for which the vectors are linearly independent.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: It asks whether $v_b$ lies outside the span of the vectors of $A$ and later whether a largest independent subset spans all $v_e$ with $e\in X$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: At the end the elements of a largest independent subset $A$ of $X$ are said to give a basis of the span.
+- atom: lin.systems.rank
+  capability: read
+  reason: 'The proof uses the definition of dimension of a finite-dimensional vector space: a basis with $|A|$ vectors gives a space of dimension $|A|$.'
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Since $v_b$ lies outside the span of $A$, the criterion for adding a vector outside the span shows that $A+b$ is independent.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: The span with dimension $|A|$ cannot contain the $|B|$ independent vectors of $B$, by the bound on independent lists inside a spanning list.
 proves: comb.matroids.linear
 parts:
 - id: idea

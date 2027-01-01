@@ -18,3 +18,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices have entries in $\mathbb{F}_5$, whose field structure is described there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The isomorphisms with $C_5$ and $C_4\times C_4$ use cyclic groups and a product of them.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $B$ and its subgroups $U$ and $T$ are the triangular and diagonal matrix groups.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part (a) asks for the internal semidirect decomposition $B=U\rtimes T$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The identification $T\cong C_4\times C_4$ uses the external direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (c) asks for the kernel of the conjugation homomorphism from $T$ to automorphisms of $U$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (d) counts complements of $U$ in $B$ and asks whether one is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final question asks whether a complement is normal in $B$.

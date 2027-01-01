@@ -36,6 +36,31 @@ references:
 - grp.homs.determined-on-generators
 - grp.products.direct-product
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: When $xy=yx$, it allows the factor $y^n$ to pass $x^{m'}$ in the product defining $\psi$ and so verifies that $\psi$ is a homomorphism.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies combining the powers to obtain $x^{m+m'}y^{n+n'}$ in the displayed computation of $\psi(m,n)\,\psi(m',n')$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Because $(1,0)$ and $(0,1)$ generate $\mathbb{Z}^2$, agreement on them makes the homomorphism $\psi$ unique.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The count by the first coordinate uses the centraliser $C_G(x)$ of an element $x$ and its order.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The sum is rearranged by grouping the elements $x$ into conjugacy classes $K$, and $k(G)$ is the number of those classes.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For $x$ in a class $K$, the conjugation orbit has size $|K|$ and stabiliser $C_G(x)$, so $|K|\cdot|C_G(x)|=|G|$.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: It gives the class counts $3$ for $S_3$, $5$ for $Q_8$ and $4$ for $A_4$, yielding $18$, $40$ and $48$.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: It ensures that each centraliser $C_G(x)$ is a subgroup, so the counting formula can be applied to $C_G(x)$ when counting homomorphisms from $\mathbb{Z}^3$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]] in part (b): the commuting pairs are counted by first coordinate,

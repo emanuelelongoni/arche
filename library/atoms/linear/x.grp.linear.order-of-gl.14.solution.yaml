@@ -28,10 +28,39 @@ references:
 - grp.linear.singer-cycle
 - tech.realise-inside-a-concrete-group
 - x.grp.linear.gl-and-sl.10
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The divisibility check uses the values $1$, $6$, $168$ and $20160$ for the orders of $GL_n(\mathbb{F}_2)$, which this theorem gives.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $m$ generates a subgroup of order $m$, as used when inferring that $m$ divides the group order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step that $m$ divides $|GL_n(\mathbb{F}_2)|$ is Lagrange's theorem applied to the generated subgroup.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $5$ divides $|GL_4(\mathbb{F}_2)|$, Cauchy's theorem supplies an element of order $5$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In characteristic $2$ one has $-1=1$ and $(C+I)^2=C^2+I$, which gives $C^7=I$ and the analogous $D^5=I$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Once $C^7=I$ and $C\ne I$ with $7$ prime, the order of $C$ is $7$, and similarly $D^5=I$ gives order $5$.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: The matrices $C$ and $D$ are read on the basis vectors $e_1,\dots,e_4$, so the rule that columns record the images of a basis lets the polynomial relations be checked there.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - The matrix $C$ is a *Singer cycle*, the subject of [[grp.linear.singer-cycle]]; the possible element
-    orders in $GL_2(\mathbb{F}_q)$ are listed in [[grp.linear.element-order-in-gl2-by-eigenvalues]]. Ruling out an element
+  - The matrix $C$ is a *Singer cycle*, the subject of [[grp.linear.singer-cycle]]; the possible element orders
+    in $GL_2(\mathbb{F}_q)$ are listed in [[grp.linear.element-order-in-gl2-by-eigenvalues]]. Ruling out an element
     order by Lagrange's theorem and producing it by Cauchy's theorem is the pattern of [[grp.actions.cauchy]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B28.lean
+  declaration: Arche.Lessons.Sol.L4.B28.order_of_gl_14_all
+  scope: The smallest n is 3 for order 7 and 4 for order 5, with the displayed matrices C and D, their polynomial
+    identities and the orders of GL_1 to GL_4 over F_2. The reading of C as multiplication in F_8 is left out. The
+    permutation matrices of a 5-cycle and a 7-cycle over F_2 have orders 5 and 7. The comparison with permutations
+    and the marking remark are left out.

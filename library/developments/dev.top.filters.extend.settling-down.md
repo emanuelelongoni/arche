@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-does-equally-close-mean" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.extend.settling-down/checks/
 mathematics: dev.top.filters.extend.settling-down/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -25,6 +27,8 @@ Let us call two integers *$k$-close* if their difference is divisible by $k$. Th
 [^limit]: They would have the limit $a$ if for each $k$ they were finally $k$-close to $a$. This is convergence in the topology in which an open set contains with each of its points [a whole progression](/read/dev.top.nearness.base-criterion.a-few-sets) around it.
 
 So here is something that settles down and has no limit. To say this we could not speak of the neighbourhoods of *one* point. We had to compare *two* moving points with each other, and with the same measure wherever they are.
+
+::live top-filters/own-settle
 
 ## Can a topology say it?
 

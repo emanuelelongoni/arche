@@ -33,6 +33,34 @@ references:
 - tech.orbit-sizes-divide-the-order
 - x.grp.actions.fixed-point-congruence.05
 - x.grp.actions.orbit-stabiliser.04
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit–stabiliser formula makes each orbit size divide the group order, so in parts (a), (c) and (d) only sizes dividing $16$, $9$ or $8$ can occur.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition the set, which is why the non-fixed orbit sizes add up to $15-f$ in (a) and why the congruence involving $f$ in (c) follows.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The letter $f$ denotes the number of points fixed by the whole group, while the witnesses use the fixed points of the single permutation $g$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witnesses are written in cycle notation, and the supports of the three cycles describe the resulting orbits.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: For the action given by $k \mapsto g^k$, the orbits are the cycles of $g$, so in (b) they are the three cycle supports and the point $15$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The least common multiple of the cycle lengths gives the order $8$ in (b) and the order $4$ in (d).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The exponent criterion makes $g^{16}=e$ sufficient for $k \mapsto g^k$ to be a well-defined homomorphism from $C_{16}$ or $C_8$.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: It turns the homomorphisms $k \mapsto g^k$ from $C_{16}$ and $C_8$ into actions on the $15$ points and on the six points.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the groups $C_{16}=\mathbb{Z}/16\mathbb{Z}$ and $C_8$ of orders $16$ and $8$ used for those homomorphisms.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.orbit-sizes-divide-the-order]].'

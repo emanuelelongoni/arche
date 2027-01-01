@@ -1,0 +1,162 @@
+owner: dev.ring.noether.words.two-codes
+piles:
+- name: matrices
+  title: From words to matrices and back
+  show: 2
+  place: before "A pair of codes is a point"
+  note: '*Subtract the smaller row.* The letter that you take away belongs to the larger row, the upper one for $a$ and the
+    lower one for $b$.'
+  items:
+  - id: dev.ring.noether.words.two-codes/matrix-of-a-word
+    marks:
+      purpose: word-to-matrix
+      capability: apply
+      about:
+      - ring.climb.words-as-matrices
+      needs: []
+      world: matrices
+      load: 2
+      belief: The matrix depends only on how often each letter occurs.
+    form: numbers
+    question: The word $bba$ has a matrix. Give its entries.
+    rows:
+    - upper left
+    - upper right
+    - lower left
+    - lower right
+    answer:
+    - 1
+    - 1
+    - 2
+    - 3
+    explanation: '$BB$ has the rows $(1, 0)$ and $(2, 1)$. Multiplying by $A$ from the right adds the first column to the
+      second: $(1, 1)$ and $(2, 3)$. The word $abb$ has the same letters and the matrix with the rows $(3, 1)$ and $(2, 1)$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.words.two-codes/read-the-word
+    marks:
+      purpose: matrix-to-word
+      capability: apply
+      about:
+      - ring.climb.words-as-matrices
+      needs: []
+      world: matrices
+      load: 2
+      belief: One reads the word from the end.
+    form: choice
+    question: Which word has the matrix with the upper row $(2, 5)$ and the lower row $(1, 3)$?
+    options:
+    - $abaa$
+    - $aaba$
+    - $abab$
+    - $baaa$
+    notes:
+    - ''
+    - This one has the upper row $(3, 5)$.
+    - This one has the upper row $(5, 3)$.
+    - With $b$ at the beginning the lower row would be the larger one.
+    answer: 0
+    explanation: 'The upper row is larger, so the word begins with $a$, and $(1, 2)$, $(1, 3)$ are left. Now the lower one
+      is larger: $b$, and $(1, 2)$, $(0, 1)$ are left. Then $a$ twice.'
+    lean:
+      scope: To be written.
+      status: open
+- name: tests
+  title: What a test can do
+  show: 2
+  place: before "What to take with you"
+  note: '*Every pair of codes.* A test must work for all pairs at once. One clever pair shows that a word is missing from
+    it.'
+  items:
+  - id: dev.ring.noether.words.two-codes/pairs-that-agree
+    marks:
+      purpose: agree-or-not
+      capability: apply
+      about:
+      - ring.climb.powers-of-two-letters
+      needs: []
+      world: words
+      load: 2
+      belief: Codes that agree on $ab$ agree on $aabb$.
+    form: choice
+    many: true
+    question: Which of these pairs of codes agree on $ab$? The first code is written before the bar.
+    options:
+    - $a \mapsto 01,\ b \mapsto 10 \;\mid\; a \mapsto 0,\ b \mapsto 110$
+    - $a \mapsto 0,\ b \mapsto 11 \;\mid\; a \mapsto 00,\ b \mapsto 1$
+    - $a \mapsto 0,\ b \mapsto 0 \;\mid\; a \mapsto 00,\ b \mapsto$ nothing
+    notes:
+    - ''
+    - $011$ and $001$ are different.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: One writes both words down. The first pair gives $0110$ twice, the third gives $00$ twice. In the second
+      pair one gets $011$ and $001$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.words.two-codes/where-the-set-is-used
+    marks:
+      purpose: what-a-proof-uses
+      capability: explain
+      about:
+      - ring.climb.test-words
+      needs: []
+      world: words
+      load: 3
+      belief: The proof needs a rule for the words in $S$.
+    form: choice
+    question: What does the proof use about the set $S$ of words?
+    options:
+    - Only that one finite alphabet contains all letters of all words in $S$.
+    - That there is a rule for the words in $S$.
+    - That the words in $S$ do not become too long.
+    - That $S$ is finite.
+    notes:
+    - ''
+    - No rule is ever used.
+    - A long word also gives only four equations.
+    - Then nothing would have to be proved.
+    answer: 0
+    explanation: 'Each word gives four equations in the same finitely many unknowns, and any set of such equations has a finite
+      part with the same solutions. For the last answer: the letters of all words together must be finitely many, and not the words.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.words.two-codes/forced-agreement
+    marks:
+      purpose: what-agreement-forces
+      capability: apply
+      about:
+      - ring.climb.test-words
+      needs: []
+      world: two codes
+      load: 3
+      belief: Two words never determine the codes.
+    form: choice
+    many: true
+    question: Two codes for the letters $a$ and $b$ agree on $ab$ and on $aab$. On which words must they agree?
+    options:
+    - $a$
+    - $b$
+    - $ba$
+    - $aabb$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 1
+    - 2
+    - 3
+    explanation: 'The code of $aab$ is the code of $a$ followed by the code of $ab$. Both codes write the same for $aab$,
+      and the same for $ab$ at its end. So they write the same in front of it, for $a$. Now take $a$ away from the beginning
+      of $ab$: they agree on $b$. So they agree on every word in $a$ and $b$. With $ab$ and $ba$ it was different.'
+    lean:
+      scope: To be written.
+      status: open

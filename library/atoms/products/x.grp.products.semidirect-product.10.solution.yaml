@@ -29,6 +29,34 @@ references:
 - grp.products.semidirect-direct-iff-trivial-action
 - grp.products.semidirect-universal-property
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison in part (a) writes the direct product product as $(n_1n_2,h_1h_2)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The twisted product in part (a) comes from the semidirect product rule and differs from the direct one exactly by the action term.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The equality of the two products is reduced by cancelling $n_1$ from both sides.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The identity map is an isomorphism exactly when it is a homomorphism, and part (b) verifies the defining bijective homomorphism condition for its new map.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) uses $S_3$ and its cycle notation when it conjugates the $3$-cycle by the transposition.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The action is shown non-trivial by relabelling the points of the cycle under conjugation by the transposition.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The map on the order-two acting group is fixed by sending its generator to the transposition, which is possible because the transposition has square $e$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The maps into the direct product are homomorphisms because both coordinate maps are.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: The condition in the universal property produces the homomorphism from the semidirect product to the direct product, which is then seen to be bijective.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]]: the map out of the semidirect product is defined

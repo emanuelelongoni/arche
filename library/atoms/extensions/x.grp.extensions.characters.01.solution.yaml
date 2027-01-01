@@ -28,6 +28,22 @@ references:
 - grp.extensions.character-determines-representation
 - grp.extensions.eg-decomposing-by-inner-products
 - tech.take-inner-products-with-the-irreducible-characters
+requires:
+- atom: grp.extensions.character
+  capability: apply
+  reason: The inner product with weights $1, 3, 2$ is computed from its definition, and property 4 says that a sum of characters is the character of a direct sum.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: If $c$ were a character, $\langle c, 1_G \rangle = \tfrac43$ would be the multiplicity of the trivial representation and hence an integer.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The class sizes $1, 3, 2$ that weight the inner product formula come from the three classes of $S_3$.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Taking inner products with the three irreducible characters extracts the coefficients in the expansion of an arbitrary class function.
+- atom: grp.extensions.character-table-facts
+  capability: apply
+  reason: The irreducible characters form a basis of the class functions on $S_3$, a space of dimension $3$, which is why the three coefficients decide the question.
 annotations:
   technique_note:
   - '[[tech.take-inner-products-with-the-irreducible-characters]].'

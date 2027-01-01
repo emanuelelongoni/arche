@@ -15,3 +15,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The question asks whether each of the listed groups is extraspecial, so the defining relations among its centre, derived subgroup and Frattini subgroup are tested.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first requested invariant is the order of the centre $Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second requested invariant is the order of the derived subgroup $G'$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The third requested invariant is the order of the Frattini subgroup $\Phi(G)$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: '$D_4$ enters as a named group whose centre, derived and Frattini subgroups are to be found.'
+- atom: grp.zoo.q8
+  capability: read
+  reason: '$Q_8$ is one of the groups whose invariants and extraspecial status are asked for.'
+- atom: grp.pgroups.eg-pauli-group-not-extraspecial
+  capability: read
+  reason: It identifies $C_4\circ D_4$ as the specific group of order $16$ referred to as the non-example.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: '$H_5$ is the Heisenberg group whose centre, derived subgroup and Frattini subgroup are requested.'

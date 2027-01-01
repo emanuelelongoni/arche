@@ -24,6 +24,19 @@ references:
 - grp.solvable.false-join-of-solvable-subgroups-is-solvable
 - grp.solvable.products-of-solvable-groups
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The answer that $K$ need not be normal in $L$ turns on the definition of normality in $L$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Step (2) is justified once step (1) is granted because the product $HK$ of a subgroup with a normal subgroup is a subgroup.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Step (3), $L/K = HK/K \cong H/(H\cap K)$, is justified by the second isomorphism theorem.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Steps (4) and (5) use parts 2 and 3 of the closure theorem on quotients and extensions.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]].'

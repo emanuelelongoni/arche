@@ -29,9 +29,39 @@ references:
 - grp.zoo.psl2-f7-classes-and-simplicity
 - grp.zoo.psl2-f7-fano-model
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.zoo.psl2-f7
+  capability: apply
+  reason: The arguments use that $PSL_2(\mathbb{F}_7)$ has order $168$, and the exclusion of a normal subgroup of order $84$ depends on it.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ would be normal, which excludes the possibility in the first question and also rules out a normal index-$2$ subgroup of $K$.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: The solution uses the simplicity of $PSL_2(\mathbb{F}_7)$, and hence of its isomorphic image $K$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The phrase that the group is simple is worked with through its meaning that the only normal subgroups are trivial and the whole group.
+- atom: grp.zoo.psl2-f7-fano-model
+  capability: apply
+  reason: The identification with $GL_3(\mathbb{F}_2)$ supplies the faithful action on seven points used to obtain the index-$7$ subgroup and the embedding in $S_7$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The stabiliser of one point under the transitive action on the seven non-zero vectors has index $7$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The intersection $K \cap A_7$ is the kernel of the sign restricted to $K$ and has index $1$ or $2$ in $K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $720 / 168$ is not an integer, Lagrange's theorem rules out a subgroup of order $168$ in $S_6$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'
   related_uses:
   - The argument of (c), that a simple group acting faithfully acts by even permutations, appears in [[grp.zoo.a5-icosahedron]]
     and in the proof that a simple group of order $60$ is $A_5$ ([[grp.sylow.simple-of-order-60]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B24.lean
+  declaration: Arche.Lessons.Sol.L8.B24.ex11
+  scope: All four verdicts, with simplicity, the order 168, the isomorphism with GL3 over F_2 and transitivity on
+    nonzero vectors.

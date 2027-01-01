@@ -13,3 +13,12 @@ source:
 refutes: grp.foundations.false-not-isomorphic-to-proper-subgroup
 references:
 - grp.foundations.subgroups-of-infinite-cyclic
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The map $k\mapsto2k$ is checked to be an isomorphism by its bijectivity and the identity $2(k+l)=2k+2l$, while $2\mathbb{Z}\ne\mathbb{Z}$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.isomorphic_to_proper_subgroup
+  scope: Doubling is an isomorphism from the integers onto the proper subgroup of even integers, and every infinite
+    cyclic group is isomorphic to each of its non-trivial subgroups, so the claim is false.

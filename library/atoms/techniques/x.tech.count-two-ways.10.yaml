@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis that the action is transitive is part of the question.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion asks for an element that fixes no point.

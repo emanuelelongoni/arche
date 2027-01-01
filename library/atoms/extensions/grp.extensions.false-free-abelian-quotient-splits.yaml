@@ -12,3 +12,13 @@ source:
   last: 311
 references:
 - grp.extensions.free-quotient-splits
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The claim says that an extension with a free abelian quotient splits, so the middle group and quotient data of an extension have to be understood.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The quotient is assumed merely free abelian, whose basis and integer combinations are the notion weakened from free.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The assertion is that every such extension splits, which is the property of admitting a homomorphic section.

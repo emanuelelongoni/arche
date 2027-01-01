@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The question writes $S=\operatorname{SL}_2(\mathbb{F}_p)$, so the definition of the determinant-one matrices fixes exactly the group being examined.
+- atom: grp.linear.order-of-sl
+  capability: read
+  reason: The stated order $p(p^2-1)$ of $S$ is the order given for this special linear group at the prime $p$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (a) asks for involutions, so this definition tells the reader which elements are meant.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (b) and (c) concern a Sylow $2$-subgroup of $S$, so the defining maximality condition on a Sylow subgroup must be known.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: read
+  reason: Part (b) asks what the lesson says about the Sylow subgroup of $S$, and that lesson is the dichotomy stated in that theorem.

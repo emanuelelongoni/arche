@@ -27,6 +27,31 @@ references:
 - grp.series.subnormal-closure-properties
 - grp.series.unique-composition-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example gives the composition factors $C_3, C_2, C_2$ of $A_4$ and the value $c(S_4) = 3$ used in parts (a) and (b).
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The entry shows that $A_4$ has no subgroup of order $6$, completing the counterexample to part (a).
+- atom: grp.series.pair-c12-and-d4
+  capability: apply
+  reason: The comparison supplies the value $c(D_4) = 7$ needed to see that $c(D_4)$ exceeds $c(S_4)$.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Part 1 on transitivity shows that every subnormal subgroup of $N$ is subnormal in $G$ when $N$ is normal in $G$.
+- atom: grp.series.unique-composition-series
+  capability: apply
+  reason: The theorem says that the subnormal subgroups form a chain exactly when there is a unique composition series, applied here to both $G$ and $N$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: A quotient by a maximal normal subgroup is simple, so $G/M$ and $H/K$ are simple quotients.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: The quotient-of-product theorem shows that the products $M \times H$ and $G \times K$ are normal with simple quotients $G/M$ and $H/K$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Part 1 turns the two different maximal normal subgroups into the asserted lower bound for the number of composition series of $G \times H$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (b).'

@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The groups $B_2(\mathbb F_q)$ and $B_3(\mathbb F_q)$, and $B_3(\mathbb F_2)$, are the upper triangular groups whose derived series are asked for.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for the derived series and the derived length of each group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: It also asks for the order of each term.

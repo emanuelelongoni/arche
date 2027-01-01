@@ -13,3 +13,10 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: Points such as $A,B,C$ and the condition that $D,E,F$ lie on one line are read in the affine plane over $K$, whose points and lines are flats.
+- atom: geo.affine.ratio
+  capability: read
+  reason: The point $D$ is described by saying that it divides the segment from $B$ to $C$ in the ratio $\frac{x}{1-x}$, so the meaning of a ratio on a line is needed.

@@ -17,11 +17,24 @@ techniques: []
 references:
 - grp.order.pair-cycle-type-and-composition-factors
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.multiset
+  capability: apply
+  reason: The answer computes the sum, union and intersection through the multiplicities of $2,3,5,7$, exactly as the operations on multisets are defined there.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The argument that $84=2^2\cdot 3\cdot 7$ and that multiplying numbers adds their prime multisets uses uniqueness of prime factorisation.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The comparison of multiplicities at each prime, including that $d$ divides $a$ exactly when its multiplicity is no larger, is the rule for prime exponents in products and divisibility stated there.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: The conclusion that the intersection gives the greatest common divisor and the union the least common multiple uses the divisibility characterisations of $\gcd$ and $\operatorname{lcm}$ from that entry.
 annotations:
   technique_note:
   - None from the registry. The answers are read off multiplicity by multiplicity; the lesson calls this
     move "keep the multiplicities" and proposes it as a technique.
   related_uses:
-  - The orders of the factors along any chain of subgroups of $C_{360}$, each of prime index in the one
-    before, form the multiset of prime factors of $360$, as in [[grp.order.pair-cycle-type-and-composition-factors]].
+  - The orders of the factors along any chain of subgroups from $C_{360}$ down to the trivial group, each of
+    prime index in the one before, form the multiset of prime factors of $360$, as in [[grp.order.pair-cycle-type-and-composition-factors]].
     The lattice of divisors of $n$ under gcd and lcm is the lattice of subgroups of $C_n$ ([[grp.order.subgroups-of-cyclic-as-divisors]]).

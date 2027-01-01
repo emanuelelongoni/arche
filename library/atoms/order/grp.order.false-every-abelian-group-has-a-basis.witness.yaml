@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-every-abelian-group-has-a-basis
 references:
 - grp.order.eg-families-not-closed-under-chain-unions
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: 'The witness uses the definitions of an integer relation and of independence: the relation $cb\cdot\tfrac{a}{b} - ad\cdot\tfrac{c}{d} = 0$ shows that a $\mathbb{Z}$-independent subset of $\mathbb{Q}$ has at most one element.'
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The witness writes the span of one rational as $\langle q \rangle$ and the span of the empty set as $\lbrace 0 \rbrace$, so the generated-subgroup construction is being used directly.
+- atom: grp.order.eg-families-not-closed-under-chain-unions
+  capability: apply
+  reason: The parenthetical reference is what rules out a single rational $q$ spanning all of $\mathbb{Q}$.

@@ -12,3 +12,13 @@ source:
   last: 580
 references:
 - grp.order.subgroups-form-a-chain
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is about the normal subgroups of a group, so the reader needs to know when a subgroup is normal.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis says that the normal subgroups form a chain, so the reader needs the definition of a chain in a poset.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion says that the group is cyclic, so the reader needs the definition of a cyclic group.

@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: The computation replaces a normalised section $s$ by $s'$, so the meaning of a section and its normalisation must be understood.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The expression $dc$ in the statement uses the definition of the coboundary of a one-cochain.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The text writes $f_s$ and discusses changing the section, notions supplied by the factor-set theorem.

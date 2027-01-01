@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The equivalence compares $P$ with the direct product $G\times H$, and condition 3 speaks of $\varepsilon_1(P)\cong G$ and $\varepsilon_2(P)\cong H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $\varepsilon_1,\varepsilon_2:P\to P$ are required to be homomorphisms.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim is $P\cong G\times H$ together with the isomorphisms in condition 3.

@@ -40,6 +40,31 @@ references:
 - grp.series.series-on-subgroups-and-quotients.proof-second-and-third-isomorphism-theorems
 - tech.apply-dedekind-modular-law
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes the product of the normal subgroups $G_{i+1}$ and $G_i \cap N$ a normal subgroup of $G_i$, namely $L_i$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Applied inside $G_i$, it gives $L_i/G_{i+1} \cong (G_i \cap N)/(G_{i+1} \cap N)$ in part (b).
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Part 2 makes $G_{i+1}N$ normal in $G_iN$, allowing the quotient $G_iN/G_{i+1}N$ in part (c).
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: With $G_{i+1} \le G_i$ it gives $G_{i+1}N \cap G_i = G_{i+1}(N \cap G_i) = L_i$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: 'It supplies the quotient homomorphism used in the map $f : G_i \to G_i N / G_{i+1} N$.'
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $f$ is onto with kernel $L_i$, it gives $G_i/L_i \cong G_i N / G_{i+1} N$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It identifies $G_i N / G_{i+1} N$ with $(G_i N/N)/(G_{i+1}N/N)$, the $i$-th factor induced on $G/N$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: For finite $G$ it gives $|G_i/G_{i+1}| = [G_i:L_i][L_i:G_{i+1}]$, the product of the two factor orders.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.slide-across-the-diamond]].'

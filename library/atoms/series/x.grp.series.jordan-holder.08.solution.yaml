@@ -23,6 +23,25 @@ references:
 - grp.solvable.closure-properties
 - tech.restrict-and-project-a-series
 - x.grp.series.composition-series.13
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Its first part gives the induced series $D_i=D\cap G_i$ and the identification of its factors used in the argument.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map $G_i\to G_i/G_{i+1}$ is onto, which is why the image of a normal subgroup is normal in the whole quotient.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: It carries the normal subgroup $D_i=D\cap G_i$ to a normal subgroup $D_iG_{i+1}/G_{i+1}$ of the quotient.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A normal subgroup of the simple group $G_i/G_{i+1}$ is trivial or the whole group.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Its first part justifies that deleting repeated terms removes precisely the trivial factors.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The resulting subnormal series with no repeated terms and simple factors is what counts as a composition series of $D$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup $D$,

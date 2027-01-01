@@ -11,3 +11,13 @@ source:
   first: 518
   last: 526
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis $|a| = d_1 d_2$ uses the order of $a$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The two factors are the generated subgroups $\langle a^{d_2} \rangle$ and $\langle a^{d_1} \rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion is that $\langle a \rangle$ is the internal direct product of those two subgroups.

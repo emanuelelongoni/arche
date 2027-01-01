@@ -71,3 +71,40 @@ references:
 - grp.linear.iwasawa
 - grp.linear.psl-simple
 - grp.zoo.sl2-f3-quaternion-subgroup
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The comparison computes with the determinant-one groups $SL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_5)$ and uses their orders and elements.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quotient by $\lbrace I, -I \rbrace$ and the resulting groups $PSL_2(\mathbb{F}_3)$ and $PSL_2(\mathbb{F}_5)$ are the objects whose simplicity is decided.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The elements are counted through their action on the four or six points of $P^1$ and through the listed Möbius maps.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The last rows count the eight and twenty-four transvections and record that their conjugates generate the two groups.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The six trace-zero matrices are shown to have order $2$ through $A^2 = -I$, which is attributed to the Cayley–Hamilton theorem.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Conjugate matrices have the same trace, which is what makes conjugation permute the three trace-zero classes and keeps $V$ normal.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: In Case 2 a normal subgroup is treated as a union of conjugacy classes before its order is tested against the group order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a normal subgroup is required to divide $60$, which excludes the listed intermediate sums.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The class-size tests are used to conclude that $PSL_2(\mathbb{F}_3)$ is not simple and $PSL_2(\mathbb{F}_5)$ is simple.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The answer identifies the missing row as the derived subgroup of each group.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The eight agreeing rows are read as the first three hypotheses of Iwasawa's criterion, which controls where normal subgroups can lie.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: The derived subgroup of $SL_2(\mathbb{F}_3)$ is identified with the quaternion subgroup of order $8$, whose image is $V$.

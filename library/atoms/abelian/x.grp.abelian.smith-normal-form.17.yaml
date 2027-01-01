@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: It supplies the meaning of the assertion that finitely many elements $h_1,\dots,h_m$ generate $H$ in step (1).
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: It supplies the meanings of $R(A)$ and of the unimodular matrices $P,Q$ used in the quoted argument.
+- atom: grp.abelian.smith-normal-form
+  capability: read
+  reason: The quoted step (2) invokes this existence theorem for $A$, so the reader needs the asserted content of $D=PAQ$ in Smith normal form.

@@ -27,6 +27,25 @@ references:
 - grp.products.complement
 - tech.recognise-a-product-from-inside
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The rotation $r$, reflection $s$, their powers and the relation $s r^2 s^{-1}=r^{-2}$ used in both parts come from the structure of $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both candidates for $N$ have index $2$, so the theorem that such subgroups are normal is applied twice.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equalities showing that $NH$ has eight elements in part (a) come from the formula for the size of a subgroup product.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: The second normal subgroup is recognised as $V_4$ because its three non-identity elements are involutions multiplying pairwise to the third.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The computation in (b) that each non-identity element of $Q_8$ other than $-1$ squares to $-1$ comes from the multiplication table of $Q_8$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The verification that the displayed sets are subgroups and that squares of subgroup elements stay inside uses the subgroup definition.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] in (a); [[tech.rule-out-a-complement-by-element-orders]]

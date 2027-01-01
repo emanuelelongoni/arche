@@ -20,3 +20,16 @@ source_proof_group:
 - grp.order.generated-from-below.proof-least-fixed-point-of-one-round
 references:
 - grp.order.knaster-tarski
+requires:
+- atom: grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed
+  capability: read
+  reason: The union-of-stages side shows that the union is closed and lies in every closed set containing $A$.
+- atom: grp.order.generated-from-below.proof-least-fixed-point-of-one-round
+  capability: read
+  reason: The comparison contrasts the hand proof with the least-fixed-point proof, so the latter proof's role must be known.
+- atom: grp.order.generated-from-below
+  capability: read
+  reason: The comparison speaks of the rules, the stages, the closure of $A$ and the one-round map set up in the theorem.
+- atom: grp.order.knaster-tarski
+  capability: read
+  reason: The fixed-point proof places the closure theorem inside the Knaster-Tarski fixed-point theorem and uses its least fixed point.

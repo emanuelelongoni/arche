@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for non-isomorphic groups and for $Inn(G) \cong Inn(H)$, so the notion of isomorphic groups is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question uses $Inn(G)$ and $Inn(H)$, so the definition of an inner automorphism is needed.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The question treats $Inn(G)$ as a group whose isomorphism type and order are considered, so the subgroup theorem for inner automorphisms is needed.

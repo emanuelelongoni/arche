@@ -12,3 +12,16 @@ source:
   first: 136
   last: 138
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The elements and the operation come from a given monoid.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The units are the elements of the monoid that have an inverse.
+- atom: grp.foundations.group
+  capability: read
+  reason: The claim is that the units form a group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last claim says when the group of units is abelian.

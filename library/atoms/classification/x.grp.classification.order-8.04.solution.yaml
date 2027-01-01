@@ -26,6 +26,22 @@ references:
 - grp.products.internal-direct-product
 - tech.choose-better-generators
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: If $c \in A$, then $b = a^{-1} c$ would also lie in the subgroup $A$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The computation $c^2 = a^2 b^2$ uses that $a$ and $b$ commute in the abelian group $G$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The equation $a^4 = e$ for an element $a$ of order $4$ shows $c^2 = e$, and $c \ne e$ then gives order $2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: From $b^2 = a^2$ one gets $c^2 = a^2 b^2 = a^2 \cdot a^2 = a^4 = e$ by the laws of exponents.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $c$ of order $2$ generates $\langle c \rangle = \lbrace e, c \rbrace$.
 annotations:
   technique_note:
   - '[[tech.choose-better-generators]]: replace $b$ by $ab$ so that the outside generator becomes an involution.

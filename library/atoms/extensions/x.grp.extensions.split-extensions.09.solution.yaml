@@ -25,10 +25,31 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.crt
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the unique subgroup of each order dividing $n$, the fact that $N$ is cyclic, and the subgroup of $N$ of order $g$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The proof reduces a complement to a subgroup $K$ with $N\cap K$ trivial and $NK=C_n$, and then verifies these conditions for $M$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The identity $|N K| = |N| |K| / |N \cap K|$ and the final count $|NM| = dm / 1 = n$ use the product formula for subgroups.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The comparison requires that $N\cap M$ is a subgroup of both $N$ and $M$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Because $N\cap M$ is a subgroup of $N$ and of $M$, Lagrange's theorem gives that its order divides $d$ and $m$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The case $g = 1$ is the splitting $C_n \cong C_d \times C_m$ of [[grp.products.crt]]. Coprime orders
-    guarantee a complement in general by [[grp.extensions.schur-zassenhaus-abelian-kernel]]; here, conversely,
-    without coprimality there is none.
+  - The case $g = 1$ is the splitting $C_n \cong C_d \times C_m$ of [[grp.products.crt]]. Coprime orders guarantee
+    a complement in general by [[grp.extensions.schur-zassenhaus-abelian-kernel]]; here, conversely, without coprimality
+    there is none.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B04.lean
+  declaration: Arche.Lessons.Sol.First.B04.cyclic_complement_solution
+  scope: In every finite cyclic group, a subgroup of order d has a complement iff gcd(d, n/d) = 1; a complement
+    must be the unique subgroup of order n/d, which meets it in gcd(d, n/d) elements; the C_4 and C_6 examples.

@@ -3,7 +3,7 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  *Existence.* Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over the residues modulo $5$. Then $M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ and $M^3 = I$. So a generator of $C_3$ can act on $C_5 \times C_5$ by $M$, and this gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$ with $75$ elements ([[grp.classification.eg-order-45-and-75]]).
+  *Existence.* Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over the residues modulo $5$. Then $M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ and $M^3 = I$, and $M \ne I$. So a generator of $C_3$ can act on $C_5 \times C_5$ by $M$. It moves $(1, 0)$ to $(0, 1)$, so it does not commute with $(1, 0)$, and this gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$ with $75$ elements ([[grp.classification.eg-order-45-and-75]]).
 
   *Uniqueness.*
 
@@ -39,11 +39,41 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.do-linear-algebra-over-fp
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.classification.eg-order-45-and-75
+  capability: apply
+  reason: The existence part uses the semidirect product of $C_5\times C_5$ by $C_3$ through a matrix of order $3$.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: apply
+  reason: Part 1 gives $G\cong N\rtimes_\varphi H$, and part 2 identifies the semidirect products when the actions differ by conjugation and an automorphism of $H$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of subgroups $N$ of order $25$ divides $3$ and is $1$ modulo $5$, so there is only one.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: That unique subgroup $N$ of order $25$ is normal.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The normal subgroup $N$ of order $25$ is either $C_{25}$ or $C_5\times C_5$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of $C_{25}$ has order $20$, the number of possible images of a generator.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: A group of order $20$ has no element of order $3$, since its element orders divide $20$.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: For $N=C_5\times C_5$ one gets $\mathrm{Aut}(N)=GL_2(\mathbb{F}_5)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of $GL_2(\mathbb{F}_5)$ is $480=2^5\cdot3\cdot5$, so its subgroups of order $3$ are Sylow $3$-subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Any two subgroups of order $3$ in $GL_2(\mathbb{F}_5)$ are conjugate, which allows the actions $\varphi$ and $\psi$ to be compared.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.classify-actions-up-to-equivalence]], [[tech.build-a-semidirect-product]],
     [[tech.do-linear-algebra-over-fp]].'
   related_uses:
   - The same use of Sylow's theorem inside an automorphism group, to make all subgroups of order $q$ conjugate,
-    is [[grp.products.unique-nontrivial-action-of-prime]]; Sylow subgroups of $GL_n(\mathbb{F}_p)$ are
-    [[grp.sylow.sylow-of-gl]].
+    is [[grp.products.unique-nontrivial-action-of-prime]]; the Sylow subgroups of $GL_n(\mathbb{F}_p)$ for the prime $p$ itself, here $5$ and not $3$, are in [[grp.sylow.sylow-of-gl]].

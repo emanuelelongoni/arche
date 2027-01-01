@@ -12,3 +12,7 @@ source:
   last: 427
 references:
 - grp.foundations.totient-multiplicative
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The formula involves $\varphi(n^k)$, so the reader needs Euler's function.

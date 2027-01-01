@@ -14,3 +14,27 @@ refutes: grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cu
 references:
 - grp.linear.false-heisenberg-over-f2-is-q8
 - grp.pgroups.order-p-cubed
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The comparison group is the Heisenberg group $H(\mathbb{F}_p)$.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: It gives that every element of $H(\mathbb{F}_p)$ other than $e$ has order $p$.
+- atom: ring.residues.classes
+  capability: read
+  reason: The maps on $\mathbb{Z}/p^2$ use addition and multiplication in the residue ring.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The map $x \mapsto x + 1$ is shown to have order $p^2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would preserve the order $p^2$ of this element, which $H(\mathbb{F}_p)$ cannot supply.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B8.lean
+  declaration: Arche.Lessons.Sol.L4.B8.anotherNonAbelianOfOrderPCubed
+  scope: For every prime p there is a non-abelian group of order p^3 not isomorphic to H(F_p). The affine maps of
+    Z/p^2 with u = 1 mod p have the stated order, commutator example, element of order p^2 and semidirect splitting
+    C_{p^2} by C_p; for p = 2 the witness is Q8 (QuaternionGroup 2), which has order 8, is non-abelian and is not
+    isomorphic to H(F_2). The closing remark on what the centre, central quotient and exponent determine is left
+    out.

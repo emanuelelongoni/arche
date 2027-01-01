@@ -33,12 +33,46 @@ references:
 - grp.linear.conjugacy-classes-of-gl2
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.psl2-f7-is-gl3-f2
+requires:
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: Maps fixing $\infty$ are written $z\mapsto az+b$, which separates the non-translations with two fixed points from the translations with one fixed point.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Conjugates of $z\mapsto az$ and of translations are placed at every pair or point, and the proof in part (c) may conjugate $x,y$ to $0,\infty$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A non-identity element of $PGL_2(\mathbb{F}_{49})$ fixes at most two points of $P^1(\mathbb{F}_{49})$, which controls intersections of the stabilisers $S_z$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: In part (c), $g^m\ne1$ for $1<m<d$, and the contradiction $d\le2=m$ is read from the order of $g$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugating $g$ so that its cycle points become $0$ and $\infty$ does not change its order $d$.
+- atom: fld.finite.quoted-frobenius
+  capability: apply
+  reason: Raising the entries of $A$ to the $7$th power is a ring homomorphism of $\mathbb{F}_{49}$ fixing $\mathbb{F}_7$.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: It gives $z^{49}=z$ for $z\in\mathbb{F}_{49}$ and helps show that the roots of $x^7-x$ include the seven elements of $\mathbb{F}_7$.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The degree-$7$ polynomial $x^7-x$ has at most seven roots in $\mathbb{F}_{49}$, so the seven elements of $\mathbb{F}_7$ are all of them.
+- atom: x.grp.linear.projective-line.17.solution
+  capability: apply
+  reason: The no-fixed-point count uses the cyclic stabiliser $S_z$ of order $8$ from part (a) of that solution, and the fact from part (b) that every element without fixed point on $P^1(\mathbb{F}_7)$ lies in such an $S_z$.
 annotations:
   technique_note:
-  - None from the registry. The table is a computation, and the proof bounds a cycle by the number of
-    fixed points of a power.
+  - None from the registry. The table is a computation, and the proof bounds a cycle by the number of fixed points
+    of a power.
   related_uses:
-  - That a cyclic group acting with no fixed points other than those of the whole group has all its orbits
-    of the same size is the semiregularity used in [[grp.actions.free-orbits]]; the classes behind the
-    table are [[grp.linear.conjugacy-classes-of-gl2]]; for $q = 7$ the group $PSL_2(\mathbb{F}_7)$ inside
-    this one is [[grp.linear.psl2-f7-is-gl3-f2]].
+  - That a cyclic group acting with no fixed points other than those of the whole group has all its orbits of the
+    same size is the semiregularity used in [[grp.actions.free-orbits]]; the classes behind the table are [[grp.linear.conjugacy-classes-of-gl2]];
+    for $q = 7$ the group $PSL_2(\mathbb{F}_7)$ inside this one is [[grp.linear.psl2-f7-is-gl3-f2]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.line16
+  scope: 'Over F_7: the order of PGL_2, the number of points and the eight rows of the table (elements of order
+    d with k cycles of length d, so 8 - kd fixed points). Over every field (in Type): a point moved by an element
+    of finite order d of PGL_2 has period d. The hand count of the table through point stabilisers in F_49 and the
+    closing remark on which orders occur are not certified.'

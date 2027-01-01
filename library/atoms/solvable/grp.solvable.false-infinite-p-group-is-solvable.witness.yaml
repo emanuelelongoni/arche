@@ -13,3 +13,16 @@ source:
 refutes: grp.solvable.false-infinite-p-group-is-solvable
 references:
 - grp.solvable.false-infinite-product-of-solvable-is-solvable
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: You must see that every element of $P$ has order a power of $2$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $P$ consists of the sequences with only finitely many non-identity entries, multiplied entry by entry.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Not being solvable means that no term $P^{(k)}$ is trivial.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: The projection onto $P_n$ is surjective, so it maps $P^{(k)}$ onto $P_n^{(k)}$.

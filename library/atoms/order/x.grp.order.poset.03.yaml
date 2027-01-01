@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The question asks for maximal and minimal subgroups, and for a greatest proper or least non-trivial subgroup, which are the extremal notions defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) uses the cyclic group $C_n = \langle a \rangle$ and its subgroups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) asks for the maximal and minimal subgroups of $D_4 = \langle r, s \rangle$, so its subgroup structure is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks for the maximal and minimal subgroups of $Q_8$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (d) asks for the maximal and minimal subgroups of $A_4$.

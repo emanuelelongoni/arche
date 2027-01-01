@@ -16,6 +16,13 @@ solves: x.grp.order.mixed-sheet.01
 techniques: []
 references:
 - grp.order.supremum
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (b), a subgroup of order $2$ cannot lie in $A_3$ of order $3$, nor conversely, since Lagrange's theorem forces subgroup orders to divide the ambient order.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The argument uses that there are three subgroups of order $2$ and that $A_3$ has order $3$ in $S_3$.
 annotations:
   technique_note:
   - None from the registry. Each part reads the definition off a short list.

@@ -21,6 +21,19 @@ references:
 - grp.products.crt
 - grp.products.product-universal-property-family
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: The injective and surjective parts compare families $\varphi(z)$ and $\psi(z)$ by their entries $\pi_i$, which is how elements of the product are defined.
+- atom: grp.products.family-product-group-laws
+  capability: apply
+  reason: The equation $\varphi(kk')=\varphi(k)\varphi(k')$ is checked entry by entry, and the identity of $P$ is the family of identities, using the product group structure stated there.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The condition for being a homomorphism and the definition of $\ker \varphi$ are the ones stated there, and the kernel computation identifies the entries equal to the identity.
+- atom: grp.order.product-empty-cases
+  capability: apply
+  reason: The case $I$ empty uses that then $P$ has one element, the empty family, as stated there.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]].'

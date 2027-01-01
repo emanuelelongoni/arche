@@ -1,50 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../../components/Mark";
-import { subjects } from "../../lib/subjects";
+import { LibraryReference } from "../../components/study/Reference";
+import { shelves } from "../../lib/themes";
 
-export const metadata: Metadata = { title: "All subjects" };
+export const metadata: Metadata = { title: "Reference" };
 
-/** Everything in the library, by subject and family. */
 export default function LibraryPage() {
   return (
     <>
-      <Header>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href="/map">The map</Link>
+      <Header />
+      <main className="page library">
+        <LibraryReference>
+          <h1 className="t-h1">Reference</h1>
+          {/* The same as components/study/Reference.tsx draws in its place, so that nothing moves when that has loaded. */}
+          <nav className="reference-index" aria-label="Reference by subject">
+            {shelves().map((s) => (
+              <details key={s.id} data-subject={s.id}>
+                <summary>
+                  <b>{s.title}</b>
+                  <span>{s.themes.join(", ")}</span>
+                </summary>
+                <ul>
+                  {s.families.map((f) => <li key={f.name}><a href={`/family/${f.name}`}>{f.title}</a></li>)}
+                </ul>
+              </details>
+            ))}
+          </nav>
+        </LibraryReference>
+        <nav className="reference-also" aria-label="Across the subjects">
+          <Link href="/techniques">Techniques, by what one sees</Link>
+          <Link href="/false">False claims, by the theorem they come from</Link>
         </nav>
-      </Header>
-      <main className="page page--subjects">
-        <header className="page__head">
-          <h1 className="t-h1">All subjects</h1>
-          <p className="draft">These texts are drafts.</p>
-        </header>
-        <nav className="subjects" aria-label="Subjects">
-          {subjects().map((s) => (
-            <a key={s.key} href={`#${s.key}`}>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-        {subjects().map((s) => (
-          <section key={s.key} id={s.key} className="subject">
-            <h2 className="t-h2">{s.key === "techniques" ? <Link href="/techniques">{s.title}</Link> : s.title}</h2>
-            {s.key === "techniques" && (
-              <p>
-                <Link href="/techniques">By what one wants to do</Link>, and <Link href="/techniques/practice">practice in seeing them</Link>
-              </p>
-            )}
-            <ul>
-              {s.families.map((f) => (
-                <li key={f.name}>
-                  <Link href={`/family/${f.name}`} prefetch={false}>
-                    {f.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <p className="draft">These texts are drafts.</p>
       </main>
     </>
   );

@@ -1,0 +1,177 @@
+owner: ring.comm.weak-nullstellensatz
+piles:
+- name: induction
+  title: One unknown at a time
+  show: 2
+  note: '*First the equations without the last unknown.*'
+  items:
+  - id: ring.comm.weak-nullstellensatz/eliminated-equations
+    marks:
+      purpose: find-the-smaller-system
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: One may simply forget the equations that contain the last unknown.
+    form: choice
+    question: Let $J=(y^2-x,\;xy-1)$ in $\mathbb C[x,y]$. Which polynomial in $x$ alone generates $J'$, the elements of $J$
+      without $y$?
+    options:
+    - $x^3-1$
+    - $0$
+    - $x-1$
+    notes:
+    - ''
+    - Then every $x$ would be allowed.
+    - $x=\omega$ occurs too, with $y=\omega^2$.
+    answer: 0
+    explanation: From $x=y^2$ and $xy=1$ follows $y^3=1$ and $x^3=y^6=1$. The three values $x=1,\omega,\omega^2$ occur, so
+      no smaller polynomial will do.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.weak-nullstellensatz/is-it-monic
+    marks:
+      purpose: monic-is-needed
+      capability: recognise
+      about:
+      - ring.comm.weak-nullstellensatz
+      - ring.over.point-above
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Any equation that contains the last unknown will do.
+    form: choice
+    many: true
+    question: For which ideals can one take the last unknown $y$ without a turn, because some element is monic in $y$?
+    options:
+    - $(xy-1,\;y^2-x)$
+    - $(xy-1)$
+    - $(2y^3+x^5y)$
+    - $(x^2-1)$
+    notes:
+    - ''
+    - Every element is a multiple of $xy-1$.
+    - ''
+    - No element is monic in $y$. But here one can choose any $y$.
+    answer:
+    - 0
+    - 2
+    explanation: 'Up to a constant factor. In $(xy-1)$ no element is monic in $y$: over $x=0$ there is no point.'
+    lean:
+      scope: To be written.
+      status: open
+- name: move
+  title: Use it
+  show: 2
+  note: '*Say it as "there is no solution".*'
+  items:
+  - id: ring.comm.weak-nullstellensatz/invert-on-a-set
+    marks:
+      purpose: units-on-a-set
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: A function without a zero is constant.
+    form: choice
+    many: true
+    question: On which solution sets in $\mathbb C^2$ is $\frac1x$ equal to a polynomial in $x$ and $y$?
+    options:
+    - $x^2=1$
+    - $x(x+y)=1$
+    - $y^2=x$
+    - $x^2+y^2=1$
+    notes:
+    - ''
+    - ''
+    - The point $(0,0)$ lies on it.
+    - The points $(0,\pm1)$ lie on it.
+    answer:
+    - 0
+    - 1
+    explanation: This holds exactly if $x$ is $0$ at no point of the set. For $x^2=1$ one has $\frac1x=x$, and for $x(y+x)=1$
+      it is $y+x$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.weak-nullstellensatz/larger-field
+    marks:
+      purpose: no-new-solvable-systems
+      capability: apply
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: algebraic numbers
+      load: 2
+      belief: A larger field makes more systems solvable.
+    form: yesno
+    question: A system of polynomial equations with coefficients in the field of the algebraic numbers has a solution in $\mathbb
+      C$. Must it have one whose coordinates are algebraic numbers?
+    answer: true
+    explanation: Otherwise there would be a reason with algebraic coefficients, and it would hold in $\mathbb C$ too.
+    lean:
+      scope: To be written.
+      status: open
+- name: infinite
+  title: Without an end
+  show: 2
+  note: '*Count the unknowns and the elements of the field.*'
+  items:
+  - id: ring.comm.weak-nullstellensatz/fault-infinite
+    marks:
+      purpose: finite-parts
+      capability: explain
+      about:
+      - ring.comm.weak-nullstellensatz
+      - ring.comm.countable-dimension
+      needs: []
+      world: infinitely many unknowns
+      load: 3
+      belief: If every finite part can be solved, so can the whole.
+    form: fault
+    question: Infinitely many equations in infinitely many unknowns over an algebraically closed field $K$ are given, and
+      there is no solution in $K$. Which is the first line that does not follow?
+    lines:
+    - If $1$ were a combination of the equations, only finitely many of them would occur in it.
+    - So then a finite part would have no solution.
+    - Since there is no solution, $1$ is a combination.
+    answer: 2
+    explanation: The equations $(T-a)Y_a=1$ over the algebraic numbers have no solution, and still $1$ is no combination.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.comm.weak-nullstellensatz/which-infinite-hold
+    marks:
+      purpose: when-does-it-hold
+      capability: state
+      about:
+      - ring.comm.weak-nullstellensatz
+      - ring.comm.countable-dimension
+      needs: []
+      world: several fields
+      load: 3
+      belief: Infinitely many equations always cause trouble.
+    form: choice
+    many: true
+    question: In which cases does every system have a solution or a reason?
+    options:
+    - finitely many unknowns, any number of equations, over the algebraic numbers
+    - unknowns $x_1,x_2,x_3,\dots$ over $\mathbb C$
+    - unknowns $x_1,x_2,x_3,\dots$ over the algebraic numbers
+    notes:
+    - ''
+    - ''
+    - $(T-a)Y_a=1$ for all $a$ is a counterexample, and these unknowns can be put in a list.
+    answer:
+    - 0
+    - 1
+    explanation: In the first case finitely many of the equations suffice. In the second one the field that one makes is spanned
+      by a list, so it is $\mathbb C$.
+    lean:
+      scope: To be written.
+      status: open

@@ -24,3 +24,22 @@ references:
 - grp.permutations.minimal-transposition-length
 - tech.let-the-group-act
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.permutations.sign.proof-identity-is-not-an-odd-product
+  capability: read
+  reason: The comparison contrasts the rewriting proof's rule-based argument and its induction for cancellation with the other proofs.
+- atom: grp.permutations.sign.proof-count-cycles
+  capability: read
+  reason: The comparison describes the cycle-counting proof as using the number of cycles and the merge-or-split theorem.
+- atom: grp.permutations.sign.proof-count-inversions
+  capability: read
+  reason: The comparison describes the inversion-counting proof as using only adjacent transpositions after rewriting a general transposition.
+- atom: grp.permutations.sign.proof-act-on-the-difference-product
+  capability: read
+  reason: The comparison describes the polynomial proof as acting on a difference product with exactly two possible images.
+- atom: tech.track-a-parity-invariant
+  capability: read
+  reason: The comparison says that the cycle-counting and inversion-counting proofs are two counters of the same parity-invariant idea.
+- atom: tech.let-the-group-act
+  capability: read
+  reason: The comparison names the polynomial proof as an instance of letting a group act on an object with two images.

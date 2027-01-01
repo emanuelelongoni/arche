@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The refinement under consideration is assumed to be a subnormal series, so that notion is needed to read the argument.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The ambient series is a composition series, and the conclusion concerns its terms and factors.
+- atom: grp.series.refinement
+  capability: read
+  reason: The argument compares a refinement with the original composition series and asks when a term lies between $C_i$ and $C_{i+1}$.

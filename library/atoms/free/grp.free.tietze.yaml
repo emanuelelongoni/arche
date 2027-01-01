@@ -18,6 +18,19 @@ source:
 references:
 - grp.free.false-infinitely-many-relators-means-not-finitely-presented
 - grp.free.word-problem
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both objects compared are finite presentations $\langle X\mid R\rangle$ and $\langle Y\mid S\rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Statement 1 compares the two presented groups by asking whether they are isomorphic.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Statement 2 concerns a finite sequence of Tietze moves between the presentations.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The exact form of the theorem refers to the isomorphisms attached to the moves and to their composite being $\theta$.
 relations:
 - relation: uses
   target: grp.free.tietze-moves-preserve-the-group

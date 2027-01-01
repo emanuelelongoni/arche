@@ -56,6 +56,31 @@ references:
 - tech.build-normal-subgroups-from-classes
 - tech.catch-elements-of-coprime-order
 - tech.commutate-to-shrink-support
+requires:
+- atom: grp.permutations.a5-simple.proof-force-a-3-cycle
+  capability: apply
+  reason: The first three types in the $A_6$ case are taken over from Cases 2 and 3 of the $A_5$ proof, and its Case 3 is used again for the five-cycle arising from type $3^2$.
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: It makes a nontrivial normal subgroup contain a whole class of at least $40$ elements, so that its order is at least $41$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $|N|$ to divide $360$ in the class-size proof and underlies the divisor count in the element-counting proof.
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: It gives that when a prime $p$ does not divide $d$, $N$ contains every element whose order is a power of $p$, so elements of order $4$ are forced in together with those of order $2$.
+- atom: grp.permutations.normal-subgroup-containing-a-3-cycle
+  capability: apply
+  reason: The lemma for $n = 6$ reduces the $3$-cycle proof to producing a single $3$-cycle in a nontrivial normal subgroup $N$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The products $g x g^{-1}$ in the two new cycle types are computed by applying $g$ to each entry of the cycle.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It explains why relabelling the points makes the two computations serve for every element of either new cycle type.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that $A_6$ is simple is read through the requirement that its only normal subgroups are the trivial subgroup and the whole group.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]], [[tech.catch-elements-of-coprime-order]], [[tech.commutate-to-shrink-support]],

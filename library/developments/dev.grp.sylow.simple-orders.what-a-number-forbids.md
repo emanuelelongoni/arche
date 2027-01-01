@@ -9,6 +9,8 @@ purpose: >-
   this goes: most orders below sixty are settled by the Sylow counts alone, and the six that are not are
   settled by letting the group move its Sylow subgroups or by counting elements. At sixty every such
   argument falls silent, and the reader learns what that silence means.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}
@@ -42,7 +44,7 @@ $$12, \quad 24, \quad 30, \quad 36, \quad 48, \quad 56 .$$
 
 [^largest]: The largest prime is the one to try first. If $p$ is larger than what is left of the number when its powers of $p$ are taken out, then no divisor except $1$ can be $1$ modulo $p$.
 
-One can go through the numbers with the tool above. For each of these six, every prime that divides the order has a second possibility. We shall have to use the Sylow subgroups, and not only their number.
+One can go through the numbers with the tool above. For each of these six, the two conditions leave a second number at every prime that divides the order. We shall have to use the Sylow subgroups, and not only their number.
 
 ## Too few to move
 
@@ -99,6 +101,8 @@ Notice that in $56$ we never counted the elements of the Sylow $2$-subgroups. We
 
 ::drills overlap
 
+::live grp-sylow/own-sylows show=overlap
+
 ## Two sharper tests
 
 We let a simple group move $k$ things and used that there are only $k!$ permutations. One can save a factor $2$.
@@ -127,6 +131,8 @@ A group whose order is twice an odd number has a subgroup of index $2$, and it i
 :::
 
 So $30$ falls once more, and with it $42$, $66$, $70$, $78$ and infinitely many others. The count of elements for $30$ used the elements of order $3$ and $5$. This argument does not need them, and it works for all these numbers at once.
+
+::proofs two-proofs
 
 ::drills sharper
 
@@ -168,6 +174,8 @@ The tests can be put in order, the cheapest first. Let $n$ be the order of a fin
 4. For each such $p$, $n$ divides $\frac{k!}{2}$ for one of these allowed numbers $k > 1$.
 
 If one runs them for all numbers from $2$ to $200$, eight are left: $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$. We have excluded $56$ by counting elements, which is not among the four tests. For $60$ there is a simple group. The other six need work of their own. One of them, $168$, is the order of [a simple group too](/atom/grp.linear.orders-of-simple-psl): the group $PSL_2(\mathbb{F}_7)$, made from the matrices of size $2$ over the field with seven elements.
+
+::live grp-sylow/forbid
 
 :::recall guess
 Where did you expect the method to stop, and why? Apart from the primes, the first number at which all our arguments are silent is $60$. Was it the arguments that failed, or was there nothing to prove?

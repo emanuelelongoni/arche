@@ -21,3 +21,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks for an automorphism of the group $(E,+)$, so that entry gives the notion of an automorphism as a bijective homomorphism of the group with itself.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: In additive notation this definition says $f(a+b)=f(a)+f(b)$, which is what step (5) uses to see that $f$ respects addition.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The field vector space $E=\mathbb{F}_p^n$ is being treated as the additive elementary abelian group described there.
+- atom: ring.residues.classes
+  capability: read
+  reason: Step (1) speaks of the class of an integer $m$, so the residue classes modulo an integer and their arithmetic are used.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The field $\mathbb{F}_p$ in the claim and step (4) is the field of residue classes modulo the prime $p$, which that entry supplies.

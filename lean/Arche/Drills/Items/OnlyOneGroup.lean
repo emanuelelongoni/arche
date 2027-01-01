@@ -25,8 +25,8 @@ theorem cyclic_prod_iff (A B : Type*) [Group A] [Group B] [Finite A] [Finite B] 
   exact ⟨fun h => h.2.2, fun h => ⟨inferInstance, inferInstance, h⟩⟩
 
 /-- `…/products-with-hundred`: for all cyclic groups with the orders named, the four products have `100`
-elements, `C₄ × C₂₅` is cyclic, and the three others are not: there every `x` has `x ^ 50 = e`,
-`x ^ 10 = e` and `x ^ 20 = e`, and no element has order `100`. In general, a product of two finite
+elements, `C₄ × C₂₅` is cyclic, and the three others are not: every `x` has `x ^ 50 = e` in
+`C₂ × C₅₀`, `x ^ 10 = e` in `C₁₀ × C₁₀` and `x ^ 20 = e` in `C₂₀ × C₅`, and no element has order `100`. In general, a product of two finite
 cyclic groups is cyclic exactly if their orders have no common divisor except `1`. -/
 theorem products_with_hundred :
     (∀ (A B : Type*) [Group A] [Group B] [IsCyclic A] [IsCyclic B],
@@ -458,11 +458,12 @@ instance fact_five : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 such that `g M g⁻¹ = M` holds only for `g` in `M` and any two different conjugates have only `e` in common.
 Then `M` has `n / m` conjugates, together they contain `n / m * (m - 1) = n - n / m` elements other than
 `e`, for `m ≥ 2` this is at least half of `n`, and two such families always share an element other than `e`.
-For the four pairs this gives `14`, `8`, `15` and `60`.
+For the four pairs of the drill, `21, 3`, `12, 3`, `20, 4` and `42, 6`, this gives `14`, `8`, `15` and `35`,
+and all four occur.
 
-The first three pairs occur. The pair `72`, `6` does not: no group with `72` elements has such a subgroup
-with `6` elements, since each prime factor of `m` divides `n / m - 1`, and `2` does not divide `11`. The
-pair `42`, `6` occurs, and gives `35`. -/
+Not in the drill: for `72`, `6` the formula would give `60`, but no group with `72` elements has such a
+subgroup with `6` elements, since each prime factor of `m` divides `n / m - 1`, and `2` does not divide
+`11`. -/
 theorem room_for_conjugates :
     (∀ (G : Type*) [Group G] (M : Subgroup G) (n m : ℕ), 0 < n → Nat.card G = n → Nat.card M = m →
       Apart M →
@@ -552,7 +553,9 @@ theorem Supposed.meet (h : Supposed G) {M L : Subgroup G} (hM : IsCoatom M) (hL 
 theorem coatom_conj {M : Subgroup G} (hM : IsCoatom M) (g : G) : IsCoatom (conj g M) :=
   (OrderIso.isCoatom_iff (MulAut.conj g).mapSubgroup M).mpr hM
 
-/-- A maximal subgroup that is not normal satisfies the suppositions of the count. -/
+/-- In a group as supposed, a maximal subgroup that is not normal satisfies the suppositions of the count:
+it is its own normaliser, and different conjugates have only `e` in common, by the lemma on two maximal
+subgroups. Without `Supposed G` the second part can fail. -/
 theorem Supposed.apart (h : Supposed G) {M : Subgroup G} (hM : IsCoatom M) (hn : ¬ M.Normal) :
     Apart M := by
   constructor

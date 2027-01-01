@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Taylor's formula with integral remainder gives $y(t_{k+1})-y(t_k)-hy'(t_k)$ and the bound $h^2M/2$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The inequality $1+x\le e^x$ gives $(1+hL)^k\le e^{khL}$ in Step 2.
 proves: ana.approx.euler-method
 parts:
 - id: idea

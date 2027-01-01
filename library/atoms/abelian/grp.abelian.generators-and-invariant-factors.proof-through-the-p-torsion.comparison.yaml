@@ -18,3 +18,19 @@ source_proof_group:
 - grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion
 references:
 - grp.abelian.false-subgroups-of-n-generated-nonabelian
+requires:
+- atom: grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group
+  capability: reconstruct
+  reason: The comparison uses this proof's quotient $G/G^p$ onto $C_p^r$ and its lower bound $d(G) \ge d(C_p^r) = r$.
+- atom: grp.abelian.generators-and-invariant-factors.proof-through-the-p-torsion
+  capability: reconstruct
+  reason: The comparison uses this proof's subgroup $G[p]$ and its reliance on the theorem that subgroups of an abelian group need no more generators.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: read
+  reason: The comparison says the $p$-torsion proof needs the harder fact that subgroups of an abelian group need no more generators than the group.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The two proofs use the quotient $G/G^p$ and the subgroup $G[p]$, whose definitions are given there.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The lower bounds compare $d(G)$ with $d(C_p^r) = r$, so the meaning of $d(G)$ as the least number of generators is needed.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "can-few-products-show-matrix" of the inquiry "svd" in docs/proposals/levels (issue 1651)
 checks: dev.lin.svd.random.black-box/checks/
 mathematics: dev.lin.svd.random.black-box/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -92,7 +94,7 @@ If $V$ has the first $k$ axes as columns, the first term is the smallest possibl
 
 ## The price on average
 
-How large is the price for random vectors? With the normal distribution one can calculate the average. We quote the result. Its proof uses that the chances do not change if the axes are turned. So one may think that the axes of $A$ are the axes of the coordinates.
+How large is the price for random vectors? With the normal distribution one can calculate the average. The proof uses that the chances do not change if the axes are turned. So one may think that the axes of $A$ are the axes of the coordinates.
 
 :::atom ana.sparse.matrix-mean | A random range is almost the best one
 Let $A$ be a real $m$ by $n$ matrix with the singular values $\sigma_1 \ge \cdots \ge \sigma_p$, where $p = \min(m, n)$. Let $1 \le k \le p$ and $q \ge 2$, and let $\Omega$ be an $n$ by $k + q$ matrix whose entries are independent standard Gaussian variables. Let $P$ be the matrix of the orthogonal projection of $\mathbb{R}^m$ onto the space spanned by the columns of $A\Omega$. Then
@@ -105,6 +107,10 @@ Here $\|M\|_F^2$ is the sum of the squares of the entries of $M$. For $q = k + 1
 The size of the matrix does not occur in the factor. *For a table with a million columns one needs no more questions than for a table with a hundred, if the singular values that are left out have the same sum of squares.*
 
 But we have asked $q$ questions more than $k$, and the random space can have up to $k + q$ dimensions. And the theorem speaks about an average. It does not say that every single choice is good.
+
+So try it many times.
+
+::live lin-svd/own-questions
 
 :::write whole-proof proof | Exactly the image
 Let $A$ be a real matrix of rank $k$, and let $\Omega$ be a matrix for which $A\Omega$ has rank $k$. Prove without looking back that the columns of $A\Omega$ span the image of $A$. Then show: if $Q$ is a matrix whose columns are an orthonormal basis of this space, then $A = Q(Q^{\mathsf T}A)$. How many numbers does one store, if $A$ has $m$ rows and $n$ columns?
@@ -166,5 +172,5 @@ Somebody has multiplied two matrices $A$ and $B$ of size $n$ and gives you the r
 
 (b) $D \ne 0$, so the kernel of $D$ is not the whole space. Its dimension is at most $n - 1$. So it has at most $2^{n-1}$ elements, which is half of all vectors. For all the others $Dx \ne 0$, and the test finds the difference.
 
-(c) Repeat the test ten times with independent vectors. If $C \ne AB$, the probability that no test finds a difference is at most $2^{-10} = \frac1{1024}$. *If $C = AB$, the test never complains. This test was found by Rūsiņš Freivalds.*
+(c) Repeat the test ten times with independent vectors. If $C \ne AB$, the probability that no test finds a difference is at most $2^{-10} = \frac1{1024}$. *If $C = AB$, the test never complains.* The test was found by Rūsiņš Freivalds.
 :::

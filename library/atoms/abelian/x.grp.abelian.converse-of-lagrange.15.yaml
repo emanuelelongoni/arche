@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G$ is given as the direct product $\langle a\rangle\times\langle b\rangle$, so its elements are pairs.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The generators are specified by $|a|=3$ and $|b|=9$, and the answer asks for element orders in the subgroups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks for all subgroups of $G$ of order $9$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The last part asks which of the subgroups of order $9$ are cyclic.

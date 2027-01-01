@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups in (a)–(c) are written as semidirect products, so the pair notation and the role of the action in $N \rtimes H$ are needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_n$ in (b) and $C_2$ in (c) denotes a cyclic group, one of the groups to be determined.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The factor $\mathbb{Z}^2$ in (c) is the direct product of two copies of $\mathbb{Z}$.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The three matrices in (c) act on $\mathbb{Z}^2$, so the reader needs invertible matrices over the ring $\mathbb{Z}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The task is to determine the groups up to isomorphism and to show that the three groups in (c) are pairwise non-isomorphic.

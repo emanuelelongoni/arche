@@ -23,6 +23,25 @@ references:
 - grp.cosets.permutable-subgroups
 - grp.homs.butterfly
 - grp.series.butterfly-grid
+requires:
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: Applied to $A = G$, $A_0 = N$, $B = H$, $B_0 = \lbrace e \rbrace$ it yields the isomorphisms of the wings with the body, and its statement 1 names the map $h(H \cap N) \mapsto hN$.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The six subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$ are computed from their definitions for this choice of $A$, $A_0$, $B$, $B_0$.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: 'Since $N \trianglelefteq G$, the two products are equal: $NH = HN$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses $N \trianglelefteq G$ and that the trivial subgroup is normal in $H$ are checked with the definition of a normal subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The values $K = (N \cap H)\lbrace e \rbrace$, $L = NH$, $L_0 = N\lbrace e \rbrace$ and $R_0 = B_0(A_0 \cap B)$ are set products of subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $NH/N$ and $H/(H \cap N)$ are quotient groups by normal subgroups.
 annotations:
   technique_note:
   - None from the registry. The solution specialises a theorem by choosing its data, and reads off the

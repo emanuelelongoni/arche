@@ -5,6 +5,8 @@ status: draft
 commission: the reading "rules" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.rules.every-number-is-zero/checks/
 mathematics: dev.logic.sentences.rules.every-number-is-zero/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -29,6 +31,10 @@ So one has to keep books. Each line of a proof has two halves: on the left what 
 $$\Gamma \vdash \varphi$$
 
 for "from the assumptions $\Gamma$ one gets $\varphi$". Here $\Gamma$ is a finite set of formulas, which may be empty, and $\Gamma, \psi$ means that $\psi$ is assumed as well.
+
+:::aloud
+$\Gamma\vdash\varphi$ | gamma proves phi
+:::
 
 For each sign there are rules of two kinds. How does one *prove* a statement with this sign? And how does one *use* it, once one has it? You know all the answers, for they are what one says in a proof.
 
@@ -103,6 +109,8 @@ In line 2 the letter $x$ is free on the left side. So the rule forbids this step
 What would happen without the condition? From line 2 one gets $x = 0 \to \forall x \; x = 0$, now without any assumption. Here $x$ really is arbitrary, so this holds for every $x$. Insert $0$ for the free $x$, and as $0 = 0$, every number is zero.
 
 ::drills arbitrary
+
+::live log-sentences/bookkeeping
 
 ## What the rules respect
 

@@ -11,3 +11,10 @@ source:
   first: 417
   last: 425
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis speaks of every proper quotient of the group, so the quotient group construction is needed.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Nilpotency is what the hypothesis grants to proper quotients and what the conclusion asserts of $G$.

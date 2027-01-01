@@ -14,3 +14,10 @@ refutes: grp.series.false-max-implies-min
 references:
 - grp.order.false-acc-implies-dcc
 - grp.series.max-and-min-are-independent
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The descending chain of multiples of powers of two must be recognised as a failure of Min, so the chain-condition definitions are needed.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: The witness takes from the independence theorem that the additive group of integers satisfies Max and does not satisfy Min.

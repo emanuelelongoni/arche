@@ -16,3 +16,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The question classifies finite lists of composition factors $C_{p_1},\dots,C_{p_k}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It asks when exactly one group belongs to the list up to isomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each $C_{p_i}$ is a cyclic group of prime order.
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: The introductory comparison quotes that every group of order $15$ is cyclic.

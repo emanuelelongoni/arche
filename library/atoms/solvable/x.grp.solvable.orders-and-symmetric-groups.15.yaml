@@ -14,3 +14,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question asks for orders $n$ at which a non-solvable group exists.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The permitted theorem is about non-abelian simple groups of order at most $200$ and the existence of simple groups of orders $60$ and $168$.

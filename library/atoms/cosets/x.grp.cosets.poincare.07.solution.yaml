@@ -34,8 +34,8 @@ references:
 - grp.cosets.product-is-subgroup
 annotations:
   related_uses:
-  - '[[grp.cosets.false-product-size-divides-means-subgroup]] and [[grp.cosets.product-is-subgroup]] are about
-    the same gap between a product set and a subgroup.'
+  - '[[grp.cosets.false-product-size-divides-means-subgroup]] and [[grp.cosets.product-is-subgroup]] are about the
+    same gap between a product set and a subgroup.'
 title: An undefined relative index
 gist: The attempted tower through a product fails in line three because that product need not be a subgroup.
 steps:
@@ -71,3 +71,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: Multiply {e, (1 2)} by {e, (1 3)}, where line 3 of the argument fails.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B53.lean
+  declaration: Arche.Lessons.Sol.L1.B53.flawed_divisibility
+  scope: The tower of step 1, the bijection of step 2, steps 3 to 5 for every group when HK is a subgroup, and the
+    counterexample in S3 to line 3 and to the conclusion.

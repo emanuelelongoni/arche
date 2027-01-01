@@ -23,3 +23,16 @@ references:
 - grp.actions.pair-rotations-and-four-group
 - grp.actions.stabilisers-conjugate
 - x.grp.actions.transitive-and-regular.01
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Item 4 gives $4 \times 2 = 8 = |D_4|$, the finite orbit-stabiliser formula for the corner action.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: 'Item 5 uses one orbit representative, corner $1$, and no fixed points to write $4 = [D_4 : G_1]$.'
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Item 3 computes the kernel as $G_1 \cap G_2 = \lbrace e \rbrace$, using that the kernel is the intersection of the stabilisers.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Item 6 checks $r G_1 r^{-1} = G_2$ as required for carrying corner $1$ to corner $2$.

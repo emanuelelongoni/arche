@@ -30,6 +30,25 @@ references:
 - grp.sylow.sylow-intersection-normaliser
 - tech.compare-the-order-with-n-factorial
 - tech.normalise-a-sylow-intersection
+requires:
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: The failure of step (3) is explained by the congruence modulo a higher power of $p$ leaving the intersections unconstrained when $n_2 = 5$.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: apply
+  reason: It is the tool behind steps (4) and (5), and its condition fails at $5 \equiv 1 \pmod 4$.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: It excludes the values $n_3 = 4$ and $n_2 = 3$ in steps (1) and (2), since $60 \nmid 4!$ and $60 \nmid 3!$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'Step (1) uses $n_3 = [G : N_G(P_3)]$, so $|N_G(P_3)| = 6$.'
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: Step (6) is the theorem on groups of order $12$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Step (6) gives that the Sylow $3$-subgroup $R$ is normal in $M$, and the universal property then yields $M \le N_G(R)$.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by checking each congruence against the numbers; the argument

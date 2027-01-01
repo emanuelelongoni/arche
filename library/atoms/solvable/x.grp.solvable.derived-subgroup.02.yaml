@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ in the statement is the derived subgroup whose elements are used as the first factor.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim being proved is that $H$ is normal in $G$, so normality must be understood.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The missing factor has to be a commutator, so the definition of $[a,b]$ is needed to complete $ghg^{-1} = \underline{\qquad} \cdot h$.

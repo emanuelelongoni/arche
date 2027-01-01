@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The problem is set in a semigroup, whose associative operation underlies each proposed line.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Several lines depend on distinguishing a right identity from a left identity, as in $ba=(ba)e$ and $ba=e(ba)$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The closing assertion is that $S$ is a group, so its definition must be available when judging the assembled proof.

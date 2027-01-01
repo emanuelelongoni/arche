@@ -14,6 +14,19 @@ solves: x.grp.abelian.characters.03
 techniques: []
 references:
 - grp.abelian.orthogonality-relations
+requires:
+- atom: grp.abelian.character
+  capability: apply
+  reason: Line D uses that $\chi$ is a homomorphism, which is what allows the sum over $g$ to be rewritten after the reindexing.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The map in line C is a bijection, so it can reindex the sum $S$ as in line D.
+- atom: ring.seq.sizes
+  capability: apply
+  reason: The triangle inequality gives only $|S|\le |G|$, so line F's conclusion about $|S|$ and $|G|$ fails.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: apply
+  reason: The example $i^4=1$ with $i\ne1$ shows that $\chi(h)^{|G|}=1$ does not force the value to be $1$.
 annotations:
   technique_note:
   - None from the registry. The proof reindexes a sum over the group by a translation, a move not yet

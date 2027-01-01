@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: It defines the full direct product $\prod_k G_k$ whose upper series is tested in part (a).
+- atom: grp.products.direct-sum
+  capability: read
+  reason: It defines the restricted product $\bigoplus_k G_k$ appearing in part (b).
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines $Z_c(G_k)$ and what it means for the upper series of each $G_k$ to reach the group.

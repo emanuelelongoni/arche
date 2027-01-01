@@ -29,6 +29,19 @@ references:
 - grp.free.normal-forms-bound-order
 - tech.rewrite-to-a-normal-form
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The assumption that $G$ fits the template is what supplies the relations on $a$ and $b$ used in the proof.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Since $a^{-1} = a$, $b^{-1} = b$ and $ba = ab$, the list $e, a, b, ab$ is a set of normal forms and bounds the order of $G$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The multiplication rule $(a^i b^j)(a^k b^l) = a^{i+k} b^{j+l}$ with exponents modulo $2$ is identified as the table of $V_4$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: In the case $b \in \lbrace e, a \rbrace$ the group is $\langle a \rangle$ of order $2$, hence $G \cong C_2$ by the classification of cyclic groups.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], [[tech.separate-existence-completeness-distinctness]].'

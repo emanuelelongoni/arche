@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question starts with a finite group $G$ and compares counts with the parity of $|G|$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for an element of order $2$, and part (c) counts elements of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Part (c) asks that the count be a multiple of $\varphi(d)$, so Euler's function must be known.

@@ -18,3 +18,19 @@ source:
   first: 160
   last: 171
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The levels $U_{n,k}$ are subgroups of the unitriangular group $U_n(F)$ and are normal in the triangular group $B_n(F)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 2 says that each $U_{n,k}$ is a normal subgroup of $B_n(F)$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: Part 3 generates $U_{n,k}$ by the elementary matrices $E_{ij}(c)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 3 is a statement about which matrices generate the group $U_{n,k}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 4 says that reading off the $k$-th superdiagonal is a surjective homomorphism with kernel $U_{n,k+1}$.

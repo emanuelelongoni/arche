@@ -11,8 +11,9 @@ ITEMS = {"version": 2, "floor": [{"id": "pull", "since": 1}, {"id": "tool", "sin
          "palette": []}
 
 
-def record(*passes, version=2, state="now"):
-    return {"passes": [{"pass": p, "checklist": version, "state": state} for p in passes]}
+def record(*passes, version=2, state="now", learned=()):
+    return {"passes": [{"pass": p, "checklist": version, "state": state} for p in passes],
+            "learned": [{"after": n} for n in learned]}
 
 
 @pytest.fixture
@@ -31,7 +32,10 @@ def library(tmp_path):
     (record("draft", "lift"), "spark"),
     (record("draft", "lift", "spark"), "check"),
     (record("draft", "lift", "spark", "lift"), "spark"),
-    (record("draft", "lift", "spark", "check"), "nothing"),
+    (record("draft", "lift", "spark", "check"), "note what other texts can learn from it (learned)"),
+    (record("draft", "lift", "spark", "check", learned=[4]), "nothing"),
+    (record("lift", "spark", "check", "lift", "spark", "check", learned=[3]),
+     "note what other texts can learn from it (learned)"),
     (record("draft", "lift", "spark", "check", state="before"), "check (the text has changed since)"),
     (record("draft", "lift", "spark", "check", version=1), "look at the new items: tool"),
 ])
@@ -65,6 +69,22 @@ def test_a_verdict_needs_a_place_and_a_remedy():
     for bad in ({"is": "meets"}, {"is": "slip", "at": "here"}, {"is": "nearly", "at": "here"}, {"is": "none"}):
         assert len(quality.wrong_verdicts({"checklist": 2, "verdicts": {**good, "pull": bad}}, floor)) == 1
     assert quality.wrong_verdicts({"checklist": 2, "verdicts": {"pull": good["pull"]}}, floor) == ["no verdict on tool"]
+
+
+def test_a_note_says_what_it_is_about_and_who_saw_it():
+    note = {"kind": "worked", "about": "pull", "seen_by": "reader", "by": "Opus 5.6", "date": "2027-01-01",
+            "checklist": 2, "after": 3, "says": "A game came first."}
+    assert quality.wrong_note(note, {"pull", "new"}) == []
+    assert len(quality.wrong_note({**note, "about": "pul"}, {"pull", "new"})) == 1
+    assert len(quality.wrong_note({**note, "seen_by": None}, {"pull", "new"})) == 1
+    nothing = {k: v for k, v in note.items() if k not in ("about", "seen_by")} | {"kind": "nothing"}
+    assert quality.wrong_note(nothing, {"pull"}) == []
+
+
+def test_only_notes_without_a_decision_are_shown():
+    notes = [{"kind": "worked", "about": "pull"}, {"kind": "nothing"}, {"kind": "failed", "about": "lift"}]
+    found = quality.undecided({"dev.a.b": {"learned": notes}}, {"dev.a.b#1": "3: in the floor"})
+    assert [mark for mark, _ in found["lift"]] == ["dev.a.b#3"] and list(found) == ["lift"]
 
 
 def test_the_checklist_and_the_records_in_the_repository():

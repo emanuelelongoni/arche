@@ -55,9 +55,10 @@ One session leads, and gives each pass to a fresh subagent. It hands over the br
 1. Read the text and ask the last question of the lift: would this be the best page on its question if every sentence were perfect? If not, or if many other texts rest on it, begin with the design. You answer this yourself; the lift may still send you back.
 2. Lift, then look at the page yourself. Commit.
 3. Spark. Commit.
-4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree, and pay for each addition with a cut. Changes of this kind belong to the lift and the spark, so they come before the check.
+4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree. What comes in has to earn its place, and what it makes needless goes. Changes of this kind belong to the lift and the spark, so they come before the check.
 5. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
-6. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
+6. Note what other texts can learn from this one, as the next section but one says. Commit.
+7. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
 Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
 
@@ -82,6 +83,35 @@ An audit ([audit.md](briefs/audit.md)) changes nothing and costs about a fifth o
 1. Audit each text and enter it: `python3 tools/quality.py note <id> audit --by … --says … --verdicts audit.yaml`.
 2. Texts with a `short` get a lift, those with a gap in `pull`, `one-thing` or `why` first. Texts that only have slips get these mended, and then a spark if somebody has a reason to expect one.
 3. Read the audits of one inquiry side by side. What is short in many of them is a fault of our way of writing, and belongs in the brief for the draft.
+
+## What one text teaches the others
+
+What works on one page goes into the next version of the checklist (the owner, 1 January 2027: "a resounding yes"). So a text is not finished before its leading session has written down what it taught. `status` asks for it after the check.
+
+```sh
+python3 tools/quality.py learned <id> worked --about new --seen-by reader --by "Opus 5.6" --says "…"
+python3 tools/quality.py learned <id> failed --about lift --seen-by writer --by "Opus 5.6" --says "…"
+python3 tools/quality.py learned <id> nothing --by "Opus 5.6" --says "why nothing"
+```
+
+- **worked** is an idea that carried the text and could carry another one. **failed** is a rule, a brief or an idea of ours that misled, cost much for little, or let a fault through. The failures are worth as much.
+- `--about` names an item of the checklist, a brief, or `new`.
+- `--seen-by` says who noticed it: the **writer** (anybody who worked on the text), a **reader** who did not know where it came from or who checked it, or the **owner**.
+- One to three notes, each one or two sentences: what it did for the reader, at which place, and when it would not work. Praise teaches nothing. `nothing` is a good answer.
+
+The notes stand in the record of the text, so sessions that work side by side do not touch the same file. **A session that raises texts never changes the checklist or the briefs.** It writes a note.
+
+**Who decides, and when.** One session, which raises no text at the time, makes the next version. It does so when twenty notes are waiting, or before the next large batch begins, whichever comes first. `python3 tools/quality.py lessons origin/<branch> …` shows all notes that wait, also those on branches that are not merged. It opens the place in the text before it believes a note. Then:
+
+| A note becomes | if |
+|---|---|
+| an idea in the **palette** | a reader or the owner saw that it worked, in one text, and it could work in another subject |
+| a change in a **brief** or in `see` | the same fault or the same waste was noted in two texts |
+| an item of the **floor** | its absence hurt at least three texts in two subjects, and a reader or the owner saw it. The owner is told before it binds every text |
+| out of the floor or the palette | it misled in two texts, or ten new notes later nobody has used it |
+| nothing | otherwise. It goes on waiting, or is turned down with a reason |
+
+`python3 tools/quality.py decide <id>#<number> … --became "3: palette, case-zero"` enters each decision in `decisions.yaml`, also "no, because …". What only the writer saw stays a note until somebody else has seen it too.
 
 ## How the checklist changes
 

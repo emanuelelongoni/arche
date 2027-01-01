@@ -3,8 +3,8 @@ kind: example
 cluster: permutations
 status: draft
 title: The cycles of the 24 permutations of four points
-gist: Sorting the 24 permutations of four points by cycle type gives 24, 12, 8 and 6 cycles of lengths
-  1 to 4, which is 50 in all and 25/12 on average.
+gist: Sorting the 24 permutations of four points by cycle type gives 24, 12, 8 and 6 cycles of lengths 1 to 4, which
+  is 50 in all and 25/12 on average.
 body: |-
   *The example*
 
@@ -28,7 +28,7 @@ body: |-
   - cycles of length $4$: $6 = 4!/4$;
   - all cycles: $1 \cdot 4 + 6 \cdot 3 + 3 \cdot 2 + 8 \cdot 2 + 6 \cdot 1 = 50 = 24 + 12 + 8 + 6$.
 
-  These are the values $n!/k$ of [[grp.permutations.average-number-of-cycles]] for $n = 4$. The averages are $1$, $\frac12$, $\frac13$, $\frac14$, and $50/24 = 25/12 = 1 + \frac12 + \frac13 + \frac14$ cycles.
+  The first four totals are the values $n!/k$ of [[grp.permutations.average-number-of-cycles]] for $n = 4$, and the fifth is their sum. The averages are $1$, $\frac12$, $\frac13$, $\frac14$, and $50/24 = 25/12 = 1 + \frac12 + \frac13 + \frac14$ cycles.
 
   *By number of cycles*
 
@@ -61,8 +61,8 @@ parts:
 requires:
 - atom: grp.permutations.average-number-of-cycles
   capability: read
-  reason: The example tabulates the sums of the theorem for n = 4 and compares them with n!/k and with
-    the harmonic number.
+  reason: The example tabulates the sums of the theorem for n = 4 and compares them with n!/k and with the harmonic
+    number.
 - atom: grp.permutations.eg-cycles-s3-and-s4-by-shape
   capability: apply
   reason: Supplies the list of the elements of S_4 by cycle type and the number of each type.
@@ -75,3 +75,9 @@ source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 852
   last: 852
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGrpPermutations3/Statistics.lean
+  declaration: Arche.Lessons.Astra.PermutationsGrpPermutations3.Statistics.example_claims
+  scope: S4 representatives, exhaustive cycle shapes, multiplicities and row counts; length totals and averages,
+    cycle and fixed-point distributions, point counts, the unattained average, the fixed-point obstruction for positive
+    degree, and S1 through S3.

@@ -476,6 +476,16 @@ import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEn
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2.Cube
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2.Entries
 import Arche.Lessons.Astra.ClaimsDevGrpHomsCyclicUnitGroupsWhichModuli1.Criterion
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Average
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Four
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Search
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Team
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Three
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Turns
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Help
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Largest
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Optimal
 import Arche.Lessons.Astra.ClaimsDevGrpProductsHomsFromSumCommutingImagesSwitches1.Switches
 import Arche.Lessons.Astra.ClaimsDevGrpSylowNormaliserSelfNormalisingBackInside1.Factorization
 import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderPqHowManyGroups1.Words
@@ -1143,6 +1153,9 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
+import Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Long
+import Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Rules
+import Arche.Lessons.Astra.GrpLettersBoxesAndNails2.Bundles
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
@@ -1247,6 +1260,10 @@ import Arche.Lessons.Astra.PermutationsAlternatingGroup1.IndexTwo
 import Arche.Lessons.Astra.PermutationsAlternatingGroup1.Pair
 import Arche.Lessons.Astra.PermutationsAlternatingGroup1.Smaller
 import Arche.Lessons.Astra.PermutationsAlternatingGroup1.Spare
+import Arche.Lessons.Astra.PermutationsBoxesAndNails1.Best
+import Arche.Lessons.Astra.PermutationsBoxesAndNails1.Count
+import Arche.Lessons.Astra.PermutationsBoxesAndNails2.Witness
+import Arche.Lessons.Astra.PermutationsBoxesAndNails3.Other
 import Arche.Lessons.Astra.PermutationsCayley1.Translation
 import Arche.Lessons.Astra.PermutationsClassSplitting1.Inverse
 import Arche.Lessons.Astra.PermutationsClassSplitting1.Split
@@ -1268,6 +1285,7 @@ import Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Two
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Prime
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Stabiliser
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Tuples
+import Arche.Lessons.Astra.PermutationsGrpPermutations3.Statistics
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.FillTemplate
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.InTurn
 import Arche.Lessons.Astra.PermutationsS4AndA41.Classes
@@ -1482,6 +1500,10 @@ import Arche.Lessons.Astra.TopCircle3.Five
 import Arche.Lessons.Astra.TopCircle3.Locked
 import Arche.Lessons.Astra.TopCircle3.Names
 import Arche.Lessons.Astra.TopCircle3.Steep
+import Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Borromean
+import Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Cord
+import Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Round
+import Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Space
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
 import Arche.Lessons.Astra.TopSymbols1.Itinerary
@@ -1489,6 +1511,8 @@ import Arche.Lessons.Astra.TopSymbols2.Blocks
 import Arche.Lessons.Astra.TopSymbols2.MissingPair
 import Arche.Lessons.Astra.TopSymbols2.Neighbours
 import Arche.Lessons.Astra.TopSymbols2.Rabbits
+import Arche.Lessons.Astra.TopTurnsBoxesAndNails1.Nails
+import Arche.Lessons.Astra.TopTurnsBoxesAndNails1.Spell
 import Arche.Lessons.Astra.TreatisesHalvesZero.Angles
 import Arche.Lessons.Astra.TreatisesHalvesZero.Both
 import Arche.Lessons.Astra.TreatisesHalvesZero.Byte
@@ -1623,4 +1647,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the criterion for a transposition and an $n$-cycle: relabel, or find blocks.**
 
-  *Idea.* If $\gcd(b - a, n) = 1$, the $(b-a)$-th power of $\rho$ is an $n$-cycle in which $b$ follows $a$; renaming the points along that cycle turns the pair into $(1\,2)$ and $(1\,2\,\cdots\,n)$. If $d = \gcd(b - a, n) > 1$, both generators permute the residue classes modulo $d$, and a subgroup that does so is not all of $S_n$.
+  *Idea.* If $\gcd(b - a, n) = 1$, the $(b-a)$-th power of $\rho$ is an $n$-cycle in which $b$ follows $a$; renaming the points along that cycle turns $(a\,b)$ and $\rho^{b-a}$ into $(1\,2)$ and $(1\,2\,\cdots\,n)$. These generate $S_n$, so $(a\,b)$ and $\rho^{b-a}$ do, and $(a\,b)$ and $\rho$ too. If $d = \gcd(b - a, n) > 1$, both generators permute the residue classes modulo $d$, and a subgroup that does so is not all of $S_n$.
 
   Write $\rho(i) = i + 1$ for $i < n$ and $\rho(n) = 1$; so $\rho^m(i)$ is the number in $\lbrace 1, \dots, n \rbrace$ congruent to $i + m$ modulo $n$. Let $\ell = b - a$, so $1 \le \ell \le n - 1$, and let $d = \gcd(\ell, n)$.
 
@@ -55,8 +55,8 @@ annotations:
     that every generator preserves.'
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: If $\gcd(b-a, n) = 1$, a power of the $n$-cycle sends $a$ to $b$. Renaming the points along this power
-    turns the pair into $(1\,2)$ and $(1\,2\cdots n)$, which generate $S_n$.
+  citation: If $\gcd(b-a, n) = 1$, the power $\rho^{b-a}$ of the $n$-cycle $\rho$ is an $n$-cycle that sends $a$ to $b$.
+    Renaming the points along it turns $(a\,b)$ and $\rho^{b-a}$ into $(1\,2)$ and $(1\,2\cdots n)$, which generate $S_n$.
   distance: 2
   span: whole
 - atom: tech.find-an-invariant-of-the-moves

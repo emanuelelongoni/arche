@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the decomposition: one cycle on each orbit.**
 
-  *Idea.* The orbits of $\sigma$ partition $X$, and on each orbit $\sigma$ is a cycle. Multiplying those cycles gives back $\sigma$. Conversely any disjoint factorisation has to consist of those cycles, because $\sigma$ itself decides its orbits.
+  *Idea.* The orbits of $\sigma$ partition $X$, and on each orbit with at least two points $\sigma$ acts as a cycle. The other points are fixed. Multiplying those cycles gives back $\sigma$. Conversely any disjoint factorisation has to consist of those cycles, because $\sigma$ itself decides its orbits.
 
   Let $O_1, \dots, O_r$ be the orbits of $\sigma$ with at least two points; there are finitely many since $X$ is finite. For each $j$ let $c_j$ be the permutation that agrees with $\sigma$ on $O_j$ and fixes every point outside $O_j$. By Part 3 of [[grp.permutations.orbits-of-a-permutation]], $c_j$ is a cycle of length $|O_j| \ge 2$ with support $O_j$.
 
@@ -35,8 +35,8 @@ annotations:
   - Direct, with an explicit construction; uniqueness by identifying each factor.
 techniques:
 - atom: tech.let-the-group-act
-  citation: The powers of $\sigma$ act on the set $X$ and divide it into orbits. On each orbit $\sigma$ is a single
-    cycle, and the product of these cycles is $\sigma$.
+  citation: The powers of $\sigma$ act on the set $X$ and divide it into orbits. On each orbit with at least
+    two points $\sigma$ acts as a single cycle, and the product of these cycles is $\sigma$.
   distance: 2
   span: whole
 requires:

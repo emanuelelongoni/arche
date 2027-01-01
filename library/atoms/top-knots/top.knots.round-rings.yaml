@@ -1,0 +1,27 @@
+id: top.knots.round-rings
+kind: statement
+cluster: top-knots
+status: draft
+title: Round rings hold together only in pairs
+gist: If no two of finitely many round rings are linked, all of them can be moved apart, so the three rings of the Borromei
+  cannot all be round.
+body: |-
+  A *round ring* is a circle $C$ in $\mathbb R^3$, with a centre $c$ and a radius $r>0$, in a plane $P$. Its *disc* consists of the points of $P$ at a distance of at most $r$ from $c$. Two disjoint round rings are *linked* if their planes meet in a line, each ring has two points on this line, and the four points alternate: between the two points of each ring lies exactly one point of the other. Then each ring passes through the disc of the other exactly once.
+
+  (a) Let two disjoint round rings with the radii $r$ and $r'$ be given. Shrink both at the same time: for $0\le s\le\min(r^2,r'^2)$ let $C(s)$ and $C'(s)$ be the circles with the same centres and in the same planes with the radii $\sqrt{r^2-s}$ and $\sqrt{r'^2-s}$, where a circle of radius $0$ is its centre. If $C(s)$ and $C'(s)$ meet for some $s$, the two rings are linked.
+
+  (b) Let $C_1,\ldots,C_n$ be disjoint round rings of which no two are linked. Then there is a motion of space that carries them to round rings in $n$ disjoint balls.
+
+  (c) There is no homeomorphism of $\mathbb R^3$ that carries the three rings $K_1,K_2,K_3$ of [[top.knots.rings-in-space]] to three round rings.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: top.knots.rings-in-space
+  capability: read
+  reason: The three rings, motions of space, and what cannot be done with them.
+relations:
+- relation: contrasts-with
+  target: top.knots.rings-in-space
+  reason: There the rings are bent, any two are apart, and all three hold together.

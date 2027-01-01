@@ -30,11 +30,10 @@ requires:
   capability: read
   reason: The set of all conjugators is the left coset $\sigma\, C_{S_n}(\tau)$.
 relations:
-- relation: uses
+- relation: specialises
   target: grp.cosets.conjugation-preserves-structure
-  reason: The rule that conjugating a permutation by s applies s to every entry of its cycles is the statement
-    that s x s^{-1} sends s(i) to s(x(i)), seen in the pair of this lesson; the converse direction there
-    builds s from two lists of cycles.
+  reason: Conjugation in any group respects products and orders. In S_n one can say more, since conjugating by s
+    applies s to every entry of the cycles, and so the whole cycle type is kept.
 - relation: uses
   target: grp.permutations.cycle-decomposition
   reason: The uniqueness part of the decomposition is what makes the list of cycle lengths of a permutation
@@ -49,5 +48,5 @@ relations:
     checks it with the same formula.
 - relation: contrasts-with
   target: grp.permutations.class-splitting-in-an
-  reason: In S_n the cycle type decides conjugacy; in A_n it does not, since the conjugator built by aligning
-    cycles may be odd.
+  reason: In S_n the cycle type decides conjugacy; in A_n it does not, since for some pairs every conjugator
+    is odd. The 3-cycles (1 2 3) and (1 3 2) in S_3 are such a pair, because A_3 is abelian.

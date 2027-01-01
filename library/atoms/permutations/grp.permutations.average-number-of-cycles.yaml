@@ -3,7 +3,7 @@ kind: statement
 cluster: permutations
 status: draft
 title: The average number of cycles of a permutation
-gist: Over all permutations of n points there are on average 1/k cycles of length k, and so 1 + 1/2 +
+gist: Over all permutations of n points there are on average 1/k cycles of length k for each k from 1 to n, and so 1 + 1/2 +
   ... + 1/n cycles in all.
 body: |-
   *The result*
@@ -28,7 +28,7 @@ body: |-
 
   The number $n!/k$ is an integer because $k \le n$. The average $1/k$ does not depend on $n$, as long as $n \ge k$: permutations of a million points have on average one fixed point, half a $2$-cycle and a third of a $3$-cycle. The average number of cycles grows very slowly: $H_4 = 25/12$ and $H_{10} = 7381/2520$, which is less than $3$. The table for $n = 4$ is [[grp.permutations.eg-cycle-statistics-of-s4]].
 
-  The statement about fixed points holds for every finite group acting transitively, by [[grp.actions.orbit-counting]]; for $S_n$ with $n \ge 2$ it is worked out in that way in [[grp.actions.eg-symmetric-group-moments]]. The statements about cycles are special to the whole of $S_n$: over $A_n$ the average number of cycles is in general not $H_n$, for instance for $n = 3$ ([[grp.permutations.false-average-number-of-cycles-in-an]]). How the cycles are shared among the points is [[grp.permutations.cycle-of-a-point-has-uniform-length]]: a given point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations, for each $k$.
+  The statement about fixed points holds for every finite group acting transitively, by [[grp.actions.orbit-counting]]; for $S_n$ with $n \ge 2$ it is worked out in that way in [[grp.actions.eg-symmetric-group-moments]]. The statements about cycles are proved for the whole of $S_n$. Over a subgroup the averages need not stay the same, though a single one can: in $A_4$ the three products of two disjoint transpositions have two $2$-cycles each, so the average number of $2$-cycles is $6/12 = \frac12$, as in $S_4$. Over $A_n$ the average number of cycles is in general not $H_n$, for instance for $n = 3$ ([[grp.permutations.false-average-number-of-cycles-in-an]]). How the cycles are shared among the points is [[grp.permutations.cycle-of-a-point-has-uniform-length]]: a given point lies in a cycle of length $k$ in exactly $(n-1)!$ permutations, for each $k$.
 parts:
 - id: the-result
   title: The result

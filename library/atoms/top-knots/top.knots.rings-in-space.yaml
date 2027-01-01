@@ -1,0 +1,34 @@
+id: top.knots.rings-in-space
+kind: statement
+cluster: top-knots
+status: draft
+title: Three rings that no motion of space can part
+gist: Any two of the rings can be moved to different sides of a plane, but none of them can be contracted while the other
+  two stay, and nothing separates one from the others.
+body: |-
+  Let $C_1,C_2,C_3$ be three circles in the plane with the same radius $R$, whose centres are the corners of an equilateral triangle with the side $d$, where $0<d<\sqrt3\,R$. Let $h_i:C_i\to\mathbb R$ be continuous for $i=1,2,3$, and let
+  $$K_i=\{(p,h_i(p)):p\in C_i\}\subset\mathbb R^3.$$
+  So $K_i$ is a ring that lies above the circle $C_i$ at the height $h_i$. At the two common points of $C_1$ and $C_2$ let $h_1>h_2$, at those of $C_2$ and $C_3$ let $h_2>h_3$, and at those of $C_3$ and $C_1$ let $h_3>h_1$. Seen from above these are the rings of [[top.knots.borromean]].
+
+  A *motion of space* is a family of homeomorphisms $g_t:\mathbb R^3\to\mathbb R^3$ for $0\le t\le1$ such that $g_0$ is the identity and $g_t(x)$ is continuous in $(t,x)$.
+
+  (a) For any two of the three rings there is a motion of space after which they lie on different sides of a plane.
+
+  (b) None of the rings can be contracted to a point in the complement of the other two, even if it may pass through itself.
+
+  (c) There is no homeomorphism $g$ of $\mathbb R^3$ for which one of the sets $g(K_1),g(K_2),g(K_3)$ lies on one side of a plane and the other two on the other side. In particular no motion of space parts the rings.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: top.turns.n-nails
+  capability: read
+  reason: Loops in a plane without two points, and their words.
+- atom: top.knots.borromean
+  capability: read
+  reason: The three circles and the order of their crossings.
+relations:
+- relation: illuminates
+  target: grp.letters.nails
+  reason: The third ring runs through the other two like the cord of a picture on two nails.

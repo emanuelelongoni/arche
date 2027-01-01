@@ -257,11 +257,12 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=(), ours=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=(), ours=(), passes=()):
         self.here = tuple(here)  # kinds of atoms, and "claims", that sessions here certify, so that Astra leaves them
         self.enough = tuple(enough)  # folders of Lean files: what is certified there needs no review by Astra
         self.ours = {f"atom:{name}" for name in ours}  # single proofs that sessions here certify
         self.last = last  # pull requests whose certificates let those of the others go first
+        self.passes = tuple(passes)  # beginnings of the units that Astra reads only after the three passes by Opus
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
@@ -284,6 +285,16 @@ class Library:
     def offers(self, unit):
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
         return not about(unit).removeprefix("x.").startswith(self.kept)
+
+    def waits(self, unit, *trees):
+        """Whether this text still lacks one of the three passes by Opus (the owner, 1 January 2027).
+
+        The record belongs to the reading and covers its drills. Without trees, look wherever the text stands now.
+        """
+        if not self.passes or not unit.startswith(self.passes):
+            return False
+        trees = trees or [self.base, self.main, *(t for _, _, t, _ in self.pulls)]
+        return not any(passed(t, about(unit)) for t in trees)
 
     def settled(self, unit, tree):
         """Whether the certificate of this atom is enough: the owner wants no review where sessions here certified it."""
@@ -350,6 +361,21 @@ def uncertified(library, busy, dealt, everything=False):
             out.append(((place, target in sure, kinds.index(kind)), tree, branch, f"atom:{name}",
                         (field("cluster", text), Path(lesson[1]).stem.replace("README", "") if lesson else ""), target, users[target]))
     return out
+
+
+def passed(tree, text):
+    """Whether library/quality/<text>.yaml records a lift and after it a spark.
+
+    tools/quality.py keeps these records and has the same rule (ready_for_astra). The draft need not be on record, since
+    older readings have none, and there is no lift without a text. The rule stands here too because Astra's text is read from a git ref.
+    """
+    import yaml
+
+    path = f"library/quality/{text}.yaml"
+    if path not in tree.files:
+        return False
+    names = [entry.get("pass") for entry in (yaml.safe_load(tree.read(path)) or {}).get("passes") or []][::-1]
+    return {"lift", "spark"} <= set(names) and names.index("spark") < names.index("lift")
 
 
 def about(unit):
@@ -506,7 +532,8 @@ def review_queue(library, claims, records, only=None, without=(), *, inquiry_sou
     first = {}
     for u, t in todo:
         first.setdefault(u, t)
-    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u) and not library.settled(u, t)}
+    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u) and not library.settled(u, t)
+            and not library.waits(u, t)}
     if inquiry_sources is not None:
         # Keep a reading together with its exercises, even for an older claim covering one part.
         only = [u for u in only if busy.isdisjoint(with_drills([u]))]
@@ -580,7 +607,8 @@ def choose(kind, claims, library, todo, records, lane=None):
             return lane == theirs
         return theirs == lane or (lane is None and age(claim) >= STALE)
 
-    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
+    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)
+            and not (c["kind"] == "review" and any(library.waits(u) for u in c["units"]))]
     for c in mine:
         if c["state"] == "done" and c.get("turn") == ASTRA:
             return again(c, round=c.get("round", 1) + 1)
@@ -861,7 +889,8 @@ def next_piece(kind, wait, lane=None, *, selector=None):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
+                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("proofs_here", []),
+                      todo.get("after_passes", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -1251,6 +1280,8 @@ def explain(unit, lane, claims, library, todo, records):
         reason = "reserved or outside lane"
     elif not library.offers(unit):
         reason = "owner review"
+    elif library.waits(unit):
+        reason = "before the three passes"
     else:
         trees = [tree for _, _, tree, units in library.pulls if unit in units]
         if unit in todo.get("inquiry_sources", {}) and lane == DESK_LANE:
@@ -1273,7 +1304,8 @@ def show_board(unit=None, lane=None):
     read, wanted, _ = records
     todo = plan()
     library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
-                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []), ours=todo.get("proofs_here", []))
+                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []), ours=todo.get("proofs_here", []),
+                      passes=todo.get("after_passes", []))
     if unit:
         print(json.dumps({**status(claims), **explain(unit, lane, claims, library, todo, records)}, indent=2))
         return
@@ -1316,7 +1348,7 @@ def show_board(unit=None, lane=None):
                                               (talks, "pieces not settled")) if n]
         lines.append(f"  #{number}: {', '.join(left) or 'nothing left'}")
     merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
-              if library.offers(r[0]) and not library.settled(r[0], r[1])]
+              if library.offers(r[0]) and not library.settled(r[0], r[1]) and not library.waits(r[0], r[1])]
     print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     for lane, units in todo.get("lanes", {}).items():

@@ -9,7 +9,7 @@ Opened on 29 and 30 December 2026. The articles of the encyclopaedias are not or
 | Sentence | Source |
 |---|---|
 | Oskolkov and the train, the three solutions of 1981, Gardner 1983, Knuth's guess $k(k - 1)$ and Igusa's proof of 1985 | [arXiv 2607.17194](https://arxiv.org/abs/2607.17194), section 1, a survey that follows Hopkins (2012) here |
-| 15 metres, 150 metres, 150 million kilometres; 2501 solutions, 1 % with a large eccentricity of Mercury, collisions with Venus or the Sun | [arXiv 1209.5996](https://arxiv.org/abs/1209.5996), Laskar, sections 2.5 and 2.6 |
+| 15 metres, 150 metres, 150 million kilometres; 2501 solutions, 1 % with a large eccentricity of Mercury, collisions with Venus or the Sun | [arXiv 1209.5996](https://arxiv.org/abs/1209.5996), Laskar, section 2.1 for the three distances, sections 2.5 and 2.6 for the solutions, the eccentricities and the collisions |
 | Checked up to $2^{71}$ (Barina 2025); Tao 2019; Conway 1972 on generalisations of the Collatz problem | [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) |
 | Conway's fourteen fractions, the primes as exponents | [FRACTRAN](https://en.wikipedia.org/wiki/FRACTRAN). The first seven powers were calculated in `check.mjs` |
 | It is not proved that half of the binary digits of $\sqrt2$ are ones | [Normal number](https://mathworld.wolfram.com/NormalNumber.html), MathWorld |

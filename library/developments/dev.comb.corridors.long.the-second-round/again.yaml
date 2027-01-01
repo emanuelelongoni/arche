@@ -10,10 +10,13 @@
   say: 'It uses only that there are finitely many rooms. For $N$ towns there may be as many as a power of $2$ with an exponent that grows with $N$. The proof excludes repetitions, but it does not exclude that the walk passes very many of them.'
 - part: A piece that looks like a town
   ask: What must a piece have so that one can put it in the place of a town?
-  say: 'Three roads lead out of it, and between any two of them there is exactly one way through all its towns. Then the round trips correspond, and the walk outside stays the same. Only the visits to the piece become longer, by numbers that depend on the piece alone.'
+  say: 'Three roads lead out of it, and between any two of them there is exactly one way through all its towns. Then the round trips correspond, and the walk outside stays the same. Only the visits to the piece become longer, by numbers that depend on the piece and on the road on which the path comes to it.'
 - part: Nets within nets
   ask: Where does the doubling come from?
-  say: 'A walk that passes the piece with seven towns, where the path comes to it at $A$, passes the inner town $k$ twice, both times in the same way. If $k$ is replaced by a piece, each of the two passages costs as much as a passage of that piece. So with six more towns the number of doors at least doubles.'
+  say: 'A walk that passes the piece with seven towns, where the path comes to it at $A$, passes the inner town $k$ twice, both times in the same way. If $k$ is replaced by a piece, each of the two doors costs as much as the whole way through that piece. So with six more towns the number of doors at least doubles.'
 - part: Certain, and out of reach
   ask: Is the second round trip hard to find in these nets?
   say: 'No. It is only the walk through the doors that is long. Whoever knows how the net was built can write the second trip down piece by piece. For arbitrary nets with three roads in each town no method is known whose number of steps stays below a fixed power of the number of towns.'
+- part: And with four roads?
+  ask: Why does the argument with dead ends say nothing if four roads meet in every town?
+  say: 'Then a room has three doors, or two if its end is a neighbour of $u$. So the round trips are no dead ends any more, and in the other rooms one has to choose. Whether there is always a second round trip over some road or other, if there is one, is an open question of Sheehan.'

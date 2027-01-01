@@ -70,6 +70,13 @@ export function trip(net: Net): Room {
   return go([net.from, net.first])!;
 }
 
+/** A way of the reader's own after the town t is chosen: one town longer if a road leads on to t, cut off at t if t lies on the way. */
+export function stepTo(next: Record<string, string[]>, path: Room, t: string): Room {
+  const i = path.indexOf(t);
+  if (i > 0) return path.slice(0, i < 2 ? 2 : i + 1);
+  return i < 0 && next[path[path.length - 1]].includes(t) ? [...path, t] : path;
+}
+
 /** The towns to which a door leads: the neighbours of the end, without the first town and the one before the end. */
 export const doors = (next: Record<string, string[]>, room: Room) => next[room[room.length - 1]].filter((x) => x !== room[0] && x !== room[room.length - 2]);
 

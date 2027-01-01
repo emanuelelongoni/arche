@@ -70,3 +70,51 @@ with Fig("crossings", 96) as f:
         f.path("M" + "L".join(f"{df.n1(at[v][0])} {df.n1(at[v][1])}" for v in ways[0]), "l", WIDE)
         for v in (a, b):
             f.dot(*at[v], "b")
+
+
+def bent(path, x):
+    i = path.index(x)
+    return path[:i + 1] + path[:i:-1]
+
+
+# The piece in the place of one of four towns: u is joined to A, w to B, z to C. The ten doors between the two round trips over uA.
+NET = JOINED | {frozenset(e) for e in ("uA", "wB", "zC", "uw", "uz", "wz")}
+rooms, came = ["uADCFkEBwz"], [None]
+while True:
+    now = rooms[-1]
+    on = [x for x in "ABCDEFkwz" if frozenset((x, now[-1])) in NET and x not in (now[-2], came[-1] and came[-1][1])]
+    if not on:
+        break
+    assert len(on) == 1
+    rooms.append(bent(now, on[0]))
+    came.append(now[-1] + on[0])
+assert len(rooms) == 11 and rooms[-1] == "uABEFkDCzw"
+# Over a road to k: the second and the third time the end jumps to k, and in between, before it, it stays there.
+assert [i for i, e in enumerate(came) if e and e[1] == "k"] == [5, 9] and [i for i, r in enumerate(rooms) if r[-1] == "k"] == [2]
+assert all(rooms[i - 1][rooms[i - 1].index("k") - 1] == "D" for i in (5, 9))
+
+with Fig("ten", 560, 720) as f:
+    stub = {"A": "u", "B": "w", "C": "z"}
+    for i, room in enumerate(rooms):
+        cx, cy = 90 + 180 * (i % 4), 88 + 186 * (i // 4)
+        at = places(cx, cy, 52, 25)
+        for p, o in stub.items():
+            x, y = at[p]
+            at[o] = (x + (x - cx) * 0.34, y + (y - cy) * 0.34)
+        if came[i] and came[i][1] == "k" or room[-1] == "k":
+            f.raw(f'<circle class="wash" cx="{cx}" cy="{cy}" r="17"/>')
+        drawn = [*EDGES, "uA", "wB", "zC"]
+        for e in drawn:
+            f.line(*at[e[0]], *at[e[1]], "h")
+        used = {frozenset(e) for e in itertools.pairwise(room)}
+        for e in drawn:
+            if frozenset(e) in used and not (came[i] and frozenset(e) == frozenset(came[i])):
+                f.path(f"M{df.n1(at[e[0]][0])} {df.n1(at[e[0]][1])}L{df.n1(at[e[1]][0])} {df.n1(at[e[1]][1])}", "l", WIDE)
+        if came[i]:
+            e = came[i]
+            f.path(f"M{df.n1(at[e[0]][0])} {df.n1(at[e[0]][1])}L{df.n1(at[e[1]][0])} {df.n1(at[e[1]][1])}", "x", WIDE)
+        for v in "ABCDEFk":
+            f.dot(*at[v], r=3)
+        if room[-1] in "ABCDEFk":
+            f.dot(*at[room[-1]], "b", r=6.5)
+        f.text(cx, cy + 78, f"door {i}" if i else "start", size=23)

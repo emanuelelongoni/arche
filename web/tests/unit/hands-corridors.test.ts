@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { corridor, cube, depth, doors, neighbours, nested, through, trip, visits, type Net } from "../../components/study/hands/comb-corridors/nets.ts";
+import { corridor, cube, depth, doors, neighbours, nested, stepTo, through, trip, visits, type Net } from "../../components/study/hands/comb-corridors/nets.ts";
 
 const nets: Net[] = [nested(0), nested(1), nested(2), nested(3), cube];
 const steps = (n: number) => corridor(nested(n)).length - 1;
@@ -67,4 +67,17 @@ test("the visits to the innermost piece are the visits to the middle of the net 
     assert.equal(visits(depths, n).length, met);
     assert.equal(met, [1, 3, 9, 26][n - 1]);
   }
+});
+
+test("a way of the reader's own grows along a road, is cut off where one goes back, and never loses its first road", () => {
+  const net = nested(1);
+  const next = neighbours(net);
+  const given = trip(net);
+  let path = given.slice(0, 2);
+  for (const t of given.slice(2)) path = stepTo(next, path, t);
+  assert.deepEqual(path, given);
+  assert.deepEqual(stepTo(next, path, given[4]), given.slice(0, 5));
+  assert.deepEqual(stepTo(next, path, given[1]), given.slice(0, 2));
+  assert.deepEqual(stepTo(next, path, given[0]), path);
+  assert.deepEqual(stepTo(next, given.slice(0, 2), "k"), given.slice(0, 2));
 });

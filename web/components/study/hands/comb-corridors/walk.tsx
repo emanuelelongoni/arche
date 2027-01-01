@@ -94,8 +94,8 @@ export default function Walk({ show }: { show?: string }) {
             </p>
             <p>
               {closed
-                ? `Without the red road it is a path from the large black town to the red one. ${i ? "It has no door but the one through which you came" : "It has only one door"}, since its end is a neighbour of its beginning.`
-                : "The end of the path is no neighbour of its beginning. So there are two doors. The red ring leads on, the grey one back."}
+                ? `Without the red road it is a path from the large black town to the red one. ${i ? "No door leads on." : "One door is open, at the red ring."}`
+                : "A path through all towns, and no road leads from its end to its beginning. The red ring leads on, the grey one back."}
               {deep && ` On the whole way the end of the path comes into the innermost piece ${blocks.length === 1 ? "once" : `${blocks.length} times`}.`}
             </p>
           </div>

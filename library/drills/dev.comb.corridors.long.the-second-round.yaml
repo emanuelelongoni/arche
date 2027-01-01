@@ -51,9 +51,9 @@ piles:
       scope: "Every vertex of a finite cubic simple graph with exactly three undirected Hamilton cycles has six incidences with those cycles on its three incident edges. Each edge occurs exactly twice by the proved parity theorem and the individual upper bound. This gives 2, 2, 2 in any order."
 - name: price
   title: What a piece costs
-  show: 2
-  place: after "The walk passes the middle of the piece twice"
-  note: '*Count the doors at the town first.* All other doors keep their price. If the piece is put into itself, the price of one level becomes the unit of the next.'
+  show: 1
+  place: after "One door has become ten"
+  note: '*Count the doors at the town first.* If the end of the path is never the town itself, all other doors keep their price.'
   items:
   - id: dev.comb.corridors.long.the-second-round/twelve-doors
     marks: {purpose: replace-a-vertex-by-a-piece, capability: apply, about: [comb.corridors.insert], needs: [], world: graphs, load: 1, belief: All steps become longer.}
@@ -67,6 +67,12 @@ piles:
       path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound2/Doors.lean
       declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound2.Doors.twelveDoors
       scope: "With no stays at k, any list of 12 doors with exactly three passages over the specified roads has nine unchanged doors and expanded total 39."
+- name: levels
+  title: How large must the net be?
+  show: 1
+  place: after "forty thousand million years"
+  note: '*Towns are added, doors are multiplied.* Six more towns make the promise twice as large.'
+  items:
   - id: dev.comb.corridors.long.the-second-round/how-many-levels
     marks: {purpose: exponential-against-linear, capability: apply, about: [comb.corridors.long], needs: [], world: graphs, load: 2, belief: A long walk needs a large net.}
     form: numbers

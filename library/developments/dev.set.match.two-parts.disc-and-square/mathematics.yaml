@@ -31,8 +31,10 @@
     t(s(M)), t(s(t(N))), ... are nested and are called dark, light, dark, light and so on. The sets N, s(M), s(t(N)),
     ... are nested and are called light, dark, light and so on. Give each point the colour of the last set in its
     sequence that contains it, and make it light if all of them contain it. Then the dark part of N is the image
-    under s of the dark part of M, and the light part of M is the image under t of the light part of N. For the shapes
-    of the tool, which all lie around 0, the only point in all the sets is 0, if s or t makes smaller.
+    under s of the dark part of M, and the light part of M is the image under t of the light part of N. The tool
+    takes figures around 0 and for s and t maps that multiply by a number of at most 1. If one of these numbers is below 1,
+    any two steps multiply the diameters by a fixed number below 1, and the only point in all the sets is 0. If
+    both are 1, the two figures are equal, every point lies in all the sets, and both figures are light.
   lean:
     scope: To be written.
     status: open

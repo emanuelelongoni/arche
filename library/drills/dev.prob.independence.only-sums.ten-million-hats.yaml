@@ -48,6 +48,18 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.prob.independence.only-sums.ten-million-hats/collector
+    marks: {purpose: a-wait-is-a-sum, capability: apply, about: [prob.finite.coupons], needs: [], world: pictures in packets, load: 2, belief: With six kinds of pictures six packets or a few more are enough on average.}
+    form: numbers
+    question: 'In every packet there is one of $6$ pictures, each with the same chance, and no packet knows of another. You buy packets one by one until you have all six pictures. How many packets do you buy on average?'
+    rows:
+    - average
+    answer:
+    - 14.7
+    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, and so one waits $\frac6m$ packets on average. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
+    lean:
+      status: open
+      scope: To be written.
 - name: corners
   title: Are the two laws enough?
   show: 2

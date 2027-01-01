@@ -11,9 +11,15 @@
   lean:
     status: open
     scope: To be written.
-- id: collector
-  place: '"A long wait is a sum of waits"'
-  claim: While m of n kinds are missing, the number of independent uniform draws until a new kind comes has the expectation n/m. For n = 6 the sum for m from 1 to 6 is 14.7.
+- id: largest-product
+  place: '"Only sums", after the tool'
+  claim: Let X and Y be uniform on {1, 2, 3} on a common finite probability space. Then 10/3 <= E(XY) <= 14/3. The upper bound is reached exactly if X = Y with the chance 1, and the lower one exactly if X + Y = 4 with the chance 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: wires
+  place: '"A needle and a ring"'
+  claim: Let d > 0, and let the lines y = kd be drawn in the plane for all integers k. A curve is thrown with a uniform direction and, independently, a uniform height in [0, d). The expected number of meetings of a curve made of finitely many straight pieces is cL, where L is its length and c does not depend on the curve. A circle with the diameter d always meets the lines in exactly two points. An inscribed convex polygon meets them in at most two points, except with the chance 0, and a circumscribed one in at least two. Hence c = 2/(pi d), and a needle of length d meets a line with the chance 2/pi. (The statement for all curves of finite length is geo.integral.buffon; here it is the proof that is new.)
   lean:
     status: open
     scope: To be written.
@@ -25,7 +31,7 @@
     scope: To be written.
 - id: noodles
   place: The problem "A hundred noodles"
-  claim: If 2n loose ends of n noodles are knotted together in pairs, each time two uniformly chosen loose ends, the expected number of loops is the sum of 1/(2k - 1) for k from 1 to n. For n = 100 it is about 3.28 and for n = 200 about 3.63.
+  claim: If 2n loose ends of n noodles are knotted together in pairs, each time two uniformly chosen loose ends, the expected number of loops is the sum of 1/(2k - 1) for k from 1 to n. For n = 100 it is about 3.28.
   lean:
     status: open
     scope: To be written.

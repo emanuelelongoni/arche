@@ -11,7 +11,7 @@ assumes: [dev.prob.independence.only-sums.ten-million-hats, dev.prob.independenc
 
 A gambler who goes home after the first win hopes to end ahead. Here is the same trick with children.
 
-In a country each child is a girl or a boy with the same chance, whatever came before. Each couple has children until the first girl, and then no more, but at most ten children. So no family has two girls. And some have nine boys.
+In a country each child is a girl or a boy with the same chance, whatever came before. Each couple has children until the first girl, and then no more, but at most ten children. So no family has two girls. But there are families with nine boys.
 
 :::write guess line | Your guess
 Are there more boys than girls in this country, on average? Or more girls?
@@ -19,7 +19,7 @@ Are there more boys than girls in this country, on average? Or more girls?
 
 ## Count by rounds
 
-The families with many boys catch the eye. But let us not go from family to family. Call all first children of the country to one place, then all second children, and so on.
+Let us not go from family to family. Call all first children of the country to one place, then all second children, and so on.
 
 :::pause
 How many girls are there among the first children, on average? And among the second children? Does it matter that only some families have a second child?
@@ -32,8 +32,6 @@ Half of the first children are girls, on average. A second child is born only if
 [^rounds]: ![rounds]
   A column for each of sixteen families, a row for each round. Filled: a girl, and the family leaves the table. Open: a boy. Half of each row is filled, on average.
 
-One can check it by counting. A family has a girl with the chance $1 - \frac1{2^{10}}$, so this is the average number of girls. The average number of children is $1 + \frac12 + \dots + \frac1{2^9} = 2\left(1 - \frac1{2^{10}}\right)$, which is twice as much.
-
 But now ask each family which *part* of its children are boys, and take the average over the families. With the first girl as child $j$ the part is $\frac{j-1}j$. The average is about $0.31$, and not one half.
 
 :::pause
@@ -42,7 +40,7 @@ Is this a contradiction? Who is counted how often?
 No. Half of all families have one child, a girl, and report $0$. A family with nine boys reports $\frac9{10}$, and counts just as much as a family with one child. In the country, its ten children count ten times as much. [These are two averages with different weights](/read/dev.prob.chance.functional.two-buses), and both are right.
 :::
 
-So a newspaper may write "In the average family less than a third of the children are boys", and another one "There are as many boys as girls", about the same country. *Real families are not like this model, of course. But such pairs of headlines are real.*
+So a newspaper may write "In the average family less than a third of the children are boys", and another one "There are as many boys as girls", about the same country. Real families are not like this model, of course.
 
 ## What the rule may know
 
@@ -53,7 +51,7 @@ Let $X_1, \dots, X_n$ be the results of the rounds, and let $\tau$ be the number
 :::pause
 Which of these are stopping times, for ten tosses of a coin? *Stop at the first heads, or after ten tosses. Stop at the last heads. Stop one toss before the first tails.*
 +++
-Only the first one. Whether a heads is the last one depends on the tosses that are still to come. And whoever stops before the first tails must know that tails is coming. Who could do this would become rich.
+Only the first one. Whether a heads is the last one depends on the tosses that are still to come. And whoever stops before the first tails must know that tails is coming.
 :::
 
 :::atom prob.independence.stopped-sum | The sum up to a stopping time
@@ -78,6 +76,10 @@ Do not believe it at once. Here are all the ways in which four tosses can go. He
 
 You can make it likely to go home with a win. [You pay with a few bad evenings](/read/dev.prob.chance.tail-sum.double-until-you-win), always exactly.
 
+And what would the future be worth? Somebody who knows all four tosses beforehand can go home at the best moment. [This brings $\frac{19}{16}$ of a coin][^future] on average, in the same fair game. *Cleverness is worth nothing here, and only the future is worth money.*
+
+[^future]: The best moment may be before the first toss, with $0$. Among the sixteen rows of tosses the highest win is $4$ once, $3$ once, $2$ four times, $1$ four times and $0$ six times. Together this is $4 + 3 + 8 + 4 = 19$.
+
 ::drills rules
 
 ## A goal, and ruin
@@ -92,11 +94,13 @@ Each round is worth $0$, so by the theorem the average fortune is still $a$, for
 What is left in the limit is $N \cdot P(\text{goal}) + 0 \cdot P(\text{ruin}) = a$.
 :::
 
-So *the chance of reaching the goal is $\frac aN$.* Who wants to make a hundred coins out of ten succeeds in one of ten cases. No walk had to be studied for this, and no equation had to be solved.
+So *the chance of reaching the goal is $\frac aN$.* Who wants to make a hundred coins out of ten succeeds in one of ten cases. It takes patience: [the game lasts $a(N - a)$ rounds on average][^long], here $900$.
 
-And if the game is just a little unfair? At roulette one wins a bet on red with the chance $\frac{18}{37}$. Then the chance of making $100$ out of $10$, one coin at a time, is [about $\frac1{309}$][^ruin]. *A disadvantage that one hardly feels in a single round decides nearly everything in a long game.* If one had to play such a game, one should bet boldly and go home soon.
+[^long]: The [theorem on the gambler's ruin](/atom/prob.finite.ruin) says it, for the fair game. With one coin and the goal $1000$ one plays $999$ rounds on average, although half of these games end after the first round.
 
-[^ruin]: With $r = \frac{1-p}p$ the chance is $\frac{1 - r^a}{1 - r^N}$ for $p \ne \frac12$. Here $r = \frac{19}{18}$. It is again a fair game in disguise: $r$ to the power of one's fortune has the same average after each round.
+And if the game is just a little unfair? At roulette one wins a bet on red with the chance $\frac{18}{37}$. Then the chance of making $100$ out of $10$, one coin at a time, is about $\frac1{309}$. *A disadvantage that one hardly feels in a single round decides nearly everything in a long game.* Whoever puts down all ten coins in each round, until there are $100$ or none, plays a much shorter game. This succeeds [about once in $13$ times][^ruin].
+
+[^ruin]: With $r = \frac{1-p}p$ the chance is $\frac{1 - r^a}{1 - r^N}$ for $p \ne \frac12$. Here $r = \frac{19}{18}$, with $a = 10$ and $N = 100$. With ten coins as the unit one has $a = 1$ and $N = 10$. It is again a fair game in disguise: $r$ to the power of one's fortune keeps its average.
 
 ## Fair, given the past
 
@@ -110,7 +114,7 @@ Let $M_0, \dots, M_n$ be a martingale on a finite probability space, and let $\t
 
 The proof is the old one. The fortune at the end is $M_0$ plus the changes $M_{t+1} - M_t$ in the rounds that are played. Whether a round is played is known before it, and given all that is known, the change is $0$ on average.
 
-A last round is necessary. [Who may double for ever](/read/dev.prob.chance.tail-sum.double-until-you-win) ends with one coin more, out of nothing but fair bets.
+The last round can't simply be left out. [Who may double for ever](/read/dev.prob.chance.tail-sum.double-until-you-win) ends with one coin more, out of nothing but fair bets.
 
 ## Gamblers as a clock
 
@@ -119,7 +123,7 @@ Toss a fair coin until two heads come one after the other. Or toss it until tail
 :::pause
 Make a guess before you go on.
 +++
-Most people say that it takes equally long. It doesn't. Let us ask the gamblers.
+Many people say that it takes equally long. It doesn't. Let us ask the gamblers.
 :::
 
 Before each toss a new gambler comes into the casino with one coin. This gambler bets it on $H$. Who loses goes home with nothing. Who wins has two coins, and bets both on the second letter of the word. Who wins again has four. All bets are fair. So *on average the gamblers together own as many coins as they have brought, and this is the number of tosses.*
@@ -136,14 +140,22 @@ So *one waits six tosses for $HH$ on average, and only four for $HT$.* The gambl
 
 [^cap]: Close after $n$ tosses at the latest. Then the theorem holds. Nobody can own more than $6$ coins together, and the chance that the word has not come after $n$ tosses tends to $0$. So both sides tend to what we said.
 
-Now one also sees the reason. $HH$ can begin inside itself, and the second $H$ is already a new beginning. Such words come in clusters: two of them in $HHH$, three in $HHHH$. What comes in clusters leaves long gaps. If one counts all appearances in a long row, both words are equally frequent.
+Now let two friends watch *the same* row of tosses. One waits for $HH$, the other for $HT$.
+
+:::pause
+Who of them is more likely to be served first?
++++
+Neither. Nothing can happen before the first $H$. Then the next toss decides, and it is fair.
+:::
+
+*So $HT$ does not come first more often, and still it comes sooner on average.* How can this be? The difference arises afterwards. If $HH$ came first, the other friend only waits for the next tails, two tosses on average. But if $HT$ came first, its $T$ is useless for $HH$, and the first friend begins again from nothing, with six tosses to go on average.
 
 A monkey hits the $26$ letters of a typewriter at random, all alike and independently. By the same reasoning it takes $26^{11} + 26^4 + 26$ letters on average until ABRACADABRA is written. *The word ends as it begins, with ABRA and with A, and for this one has to pay.*
 
 ::drills clock
 
 :::recall guess
-There are as many boys as girls, on average. The rule changes the number of children, and the share within a family, but not what a child is worth in the count. You wrote:
+There are as many boys as girls, on average. The rule decides how many children there are, and how they are spread over the families. It does not decide what the next child is. You wrote:
 :::
 
 :::write whole-proof proof | The value of a round
@@ -196,7 +208,7 @@ You may wait until many black cards have gone. Then there are more red ones left
 $$\frac rm \cdot \frac{r-1}{m-1} + \frac{m-r}m \cdot \frac r{m-1} = \frac{r(m-1)}{m(m-1)} = \frac rm .$$
 This holds whatever the cards before were.
 
-(c) If you say "now" after $\tau$ cards, you win with the chance $M_\tau$, given all that you have seen. Whether you say it depends only on the cards that you have seen, so $\tau$ is a stopping time with values from $0$ to $51$. Your chance to win is $E(M_\tau) = M_0 = \frac12$. *All strategies are equally good, and the most careful observer does as well as somebody who is asleep.* If you wait for many black cards to go, you do win more often when this happens. But sometimes it does not happen, and then you are left with a pack that is mostly black.
+(c) If you say "now" after $\tau$ cards, you win with the chance $M_\tau$, given all that you have seen. Whether you say it depends only on the cards that you have seen, so $\tau$ is a stopping time with values from $0$ to $51$. Your chance to win is $E(M_\tau) = M_0 = \frac12$. *All strategies are equally good, and the most careful observer does as well as somebody who is asleep.* Suppose you wait until more red cards than black ones are left. When this happens, you win more often than not. But when it never happens, the last card is black, and you lose for certain.
 
 (d) When you say "now", the cards that are left are in a random order, all orders being equally likely. So the next one and the last one are red with the same chance. Hence every strategy wins as often as if the last card of the pack decided. But that card lies there from the beginning, and is red with the chance $\frac12$, whatever you say and whenever you say it.
 :::

@@ -81,6 +81,25 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/both-ways
+    marks: {purpose: average-of-what-it-becomes, capability: explain, about: [prob.independence.conditioning], needs: [], world: a doctor before a test, load: 2, belief: A test can speak for something without ever speaking against it.}
+    form: choice
+    question: 'A doctor thinks that a patient has a certain disease with the chance $\frac12$, and orders a test. Both results are possible. The doctor says: "If it is positive, the disease is more likely than now. If it is negative, it is as likely as now, for the test can miss it." What is right?'
+    options:
+    - If a positive result makes the disease more likely, a negative one must make it less likely.
+    - The doctor is right, since a test that can miss the disease says nothing when it is negative.
+    - A negative result excludes the disease.
+    - A positive result changes nothing either, since the test can miss the disease.
+    notes:
+    - ''
+    - 'It says less than a perfect test would, but not nothing. A healthy person is more likely to get this result.'
+    - 'Only if the test never misses it.'
+    - 'To miss the disease is an error of negative results. A positive one may still say much.'
+    answer: 0
+    explanation: 'The chance $\frac12$ is the average of the two chances that the disease can have after the test. If one of them is larger, the other one is smaller. Suppose that the test finds the disease in half of the cases and never gives a false alarm. A positive result has the chance $\frac14$ and leaves no doubt. A negative one has the chance $\frac34$, and then the disease has the chance $\frac13$. And $\frac14 \cdot 1 + \frac34 \cdot \frac13 = \frac12$.'
+    lean:
+      status: open
+      scope: To be written.
   - id: dev.prob.independence.conditioning.two-hosts/totals
     marks: {purpose: whose-weights, capability: explain, about: [prob.finite.false-simpson, prob.independence.conditioning], needs: [], world: two airlines, load: 2, belief: A better total means better in at least one part, so the total can be trusted.}
     form: choice

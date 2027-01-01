@@ -9,11 +9,15 @@ mathematics-changed: yes
 assumes: [dev.prob.independence.product.sum-seven, dev.prob.independence.only-sums.ten-million-hats]
 ---
 
-Toss two fair coins. Neither influences the other. A lamp lights if they show the same side.
+Two friends each hold a sheet of small squares, some dark and some light. Each sheet looks like a screen without a signal, for its squares are like tosses of a fair coin. Whoever studies a single sheet for a year learns nothing.
 
-The first coin tells you nothing about the lamp, for the second one may still agree with it or not. The second coin tells you nothing about the lamp either. And the two coins tell you nothing about each other.
+Now they compare the sheets, square by square, and mark the places where the two agree. A picture appears.
 
-Now toss ten fair coins. You may ask questions about the result that are answered by yes or no. Each question should have the chance one half for yes. And no answer should say anything about any other single answer.
+*How can two observations that say nothing say something together?*
+
+Here is the whole secret. Toss two fair coins that do not influence each other. A lamp lights if they show the same side. Each coin alone tells you nothing about the lamp, for the other one may still agree with it or not. And the coins tell you nothing about each other.
+
+How far does this go? Toss ten fair coins, independently of each other. You may ask questions about the result that are answered by yes or no. Each question should have the chance one half for yes. And no answer should say anything about any other single answer.
 
 :::write guess line | Your guess
 How many such questions can you find? Ten are easy: "Does coin $1$ show heads?", "Does coin $2$ show heads?", and so on. Are there more?
@@ -21,17 +25,17 @@ How many such questions can you find? Ten are easy: "Does coin $1$ show heads?",
 
 ## The lamp
 
-No two of the three, coin, coin and lamp, say anything about each other. So one would like to say: none of them says anything.
+No two of the three, coin, coin and lamp, say anything about each other. So one would like to call the three independent.
 
 :::pause
 What do *both* coins together tell you about the lamp?
 +++
-Everything. And more: any two of the three determine the third one. If the lamp is lit and the first coin shows heads, the second shows heads.
+Everything. Any two of the three even determine the third one. If the lamp is lit and the first coin shows heads, the second shows heads.
 :::
 
 So we need a stronger word.
 
-*Random variables $X_1, \dots, X_n$ are independent if $P(X_1 = x_1, \dots, X_n = x_n) = P(X_1 = x_1) \cdots P(X_n = x_n)$ for all values $x_1, \dots, x_n$.* If only any two of them are independent, we say that they are *independent in pairs*.
+*Random variables $X_1, \dots, X_n$ are independent if $P(X_1 = x_1, \dots, X_n = x_n) = P(X_1 = x_1) \cdots P(X_n = x_n)$ for all values $x_1, \dots, x_n$.* If this is known only for any two of them, we say that they are *independent in pairs*.
 
 For the lamp, "heads, heads, dark" has the chance $0$, and not $\frac18$. In the [cube of all eight combinations][^cube] the four that can happen are corners of which no two are joined by an edge.
 
@@ -42,11 +46,17 @@ For the lamp, "heads, heads, dark" has the chance $0$, and not $\frac18$. In the
 *It is false* that three random variables are independent if any two of them are.
 :::
 
-This is not only a curiosity. Write a secret, yes or no, as the lamp. Give one coin to one friend and the other coin to another. *Each of them alone knows nothing at all about the secret, and together they know it.*
+Now the two sheets are easy to make. The first friend tosses a coin for each square. The second sheet copies the first one where the picture is to be light, and shows the opposite where it is to be dark. Draw something, and watch the second sheet.
+
+::live prob-independence/own-sheets
+
+A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
+
+[^pad]: The first sheet is the key, and the second one is the message in cipher. No computer can read the cipher alone, since every picture gives this sheet with the same chance. But use the key only once! Two ciphers with the same key agree exactly where the two pictures agree.
 
 ## A thousand questions
 
-How does one find many questions? The lamp asks whether the number of heads among the two coins is even. So let us ask such questions of other sets of coins, too: *is the number of heads among the coins $2$, $3$ and $7$ odd?*
+How does one find many questions? The lamp asks whether the number of heads among two coins is even. So let us ask such questions of any set of coins: *is the number of heads among the coins $2$, $3$ and $7$ odd?*
 
 :::pause
 Take any two different sets of coins, neither of them empty. Why does the answer for one set say nothing about the answer for the other? Turn over a coin that lies in only one of the two sets.
@@ -62,11 +72,11 @@ Try it with three coins. There are seven sets.
 
 ::live prob-independence/own-questions
 
-That sounds like a miracle, for ten tosses contain very little. They have only $1024$ results. Whoever knows the answers to the ten simple questions knows all others. The miracle is possible because *pairs do not see it*.
+Ten tosses contain very little. Whoever knows the answers to the ten simple questions knows all the others. *But pairs do not see this.*
 
 ## How much room independence needs
 
-Real independence is expensive. Each new variable at least doubles the number of outcomes that are needed.
+Real independence is expensive.
 
 :::atom prob.independence.room | How much room independence needs
 Let $X_1, \dots, X_n$ be random variables on a finite probability space, $n \ge 1$, none of which takes one value with the chance $1$. Let $m$ be the number of outcomes of positive weight.
@@ -81,14 +91,14 @@ Let $X_1, \dots, X_n$ be random variables on a finite probability space, $n \ge 
 Part (c) is our list of questions, and part (b) says that it cannot be made longer. For ten coins the answer is exactly $1023$.
 
 :::pause
-Prove part (a). Choose two values for each variable. How many combinations are there, and why must each have an outcome of its own?
+Prove part (a). Each variable has at least two values of positive chance. How many combinations are there, and why must each have an outcome of its own?
 +++
-Each variable takes at least two values with a positive chance. Choose two such values for each. There are $2^n$ combinations. By independence each has the product of $n$ positive numbers as its chance, so some outcome of positive weight belongs to it. And one outcome can't belong to two combinations.
+Choose two values of positive chance for each variable. There are $2^n$ combinations. By independence the chance of each is a product of $n$ positive numbers, so some outcome of positive weight belongs to it. And one outcome can't belong to two combinations.
 :::
 
-The full independence of $1023$ such questions would need $2^{1023}$ outcomes. Written as a number, that has $308$ digits.
+The full independence of $1023$ such questions would need $2^{1023}$ outcomes, a number with $308$ digits.
 
-Why does (b) hold? Here something unexpected happens. *Independence in pairs becomes a right angle.*
+Why does (b) hold? *Independence in pairs becomes a right angle.*
 
 Regard each variable as a list of numbers, one for each of the $m$ outcomes. For two such lists $Z$ and $Z'$ we use the average of the product, $E(ZZ')$, as a product of vectors. If it is $0$, the lists are at right angles. Here are the four lists for two coins, with $+1$ and $-1$ as answers.
 
@@ -105,15 +115,19 @@ Check that any two rows are at right angles. How many lists of four numbers can 
 Multiply two rows place by place. There are always two $+$ and two $-$, and the average is $0$. In a space of four dimensions there are at most four directions at right angles to each other. So with four outcomes there is no room for a fourth question.
 :::
 
-The general proof is the same. For each $X_i$ choose a value that it takes with a chance $p_i$ strictly between $0$ and $1$. Let $Z_i$ be $1 - p_i$ if $X_i$ takes this value and $-p_i$ if not. Then $E(Z_i) = 0$, so $Z_i$ is at right angles to the constant list $1$. [Independence makes the average of a product the product of the averages](/read/dev.prob.independence.product.sum-seven), so $E(Z_iZ_j) = 0$ for $i \ne j$. And $E(Z_i^2) = p_i(1 - p_i)$ is not zero. Together with the constant list these are $n + 1$ lists of $m$ numbers, any two at right angles and none of length zero. [Such lists are linearly independent][^right], and in $m$ dimensions there is [no room for more than $m$](/read/dev.lin.dimension.size.changing-places) of them. So $n + 1 \le m$.
+In general, for each $X_i$ choose a value that it takes with a chance $p_i$ strictly between $0$ and $1$. Let $Z_i$ be $1 - p_i$ if $X_i$ takes this value and $-p_i$ if not. Then $E(Z_i) = 0$, so $Z_i$ is at right angles to the constant list $1$. [Independence makes the average of a product the product of the averages](/read/dev.prob.independence.product.sum-seven), so $E(Z_iZ_j) = 0$ for $i \ne j$. And $E(Z_i^2) = p_i(1 - p_i)$ is not zero. Together with the constant list these are $n + 1$ lists of $m$ numbers, any two at right angles and none of length zero. [Such lists are linearly independent][^right], and in $m$ dimensions there is [no room for more than $m$](/read/dev.lin.dimension.size.changing-places) of them. So $n + 1 \le m$.
 
-[^right]: If $c_0Z_0 + c_1Z_1 + \dots + c_nZ_n = 0$, multiply by $Z_j$ and take the average. Only $c_jE(Z_j^2) = 0$ is left, so $c_j = 0$. The word *independent* means two things here. Linear independence is about sums of lists, and independence of variables is about products of chances.
+[^right]: If $c_0Z_0 + c_1Z_1 + \dots + c_nZ_n = 0$, multiply by $Z_j$ and take the average. Only $c_jE(Z_j^2) = 0$ is left, so $c_j = 0$. This is the other meaning of *independent*: it speaks of sums of lists, and not of products of chances.
+
+Nothing in this speaks of coins. Draw one of twelve cards, all alike. Are there eleven questions with the chance $\frac12$, any two of them independent? [There are.][^twelve] With six cards there are not even two, for two such questions divide the cards into four equal parts. So let the number of cards be a multiple of four. Is there always a full list, with only one question less than there are cards? Its table of signs is called a *Hadamard matrix*. *The question is old, and nobody knows the answer.*
+
+[^twelve]: Number the cards $0, 1, \dots, 10$, and let the last one be a joker. Question $j$, for $j = 0, \dots, 10$: is the card the joker, or does its number plus $j$ have one of the remainders $1, 3, 4, 5, 9$ for division by $11$? These are the remainders of the squares. Each question gets yes from six cards, and any two of them get yes from three in common.
 
 ::drills sets
 
 ## The safe way
 
-How does one make sure that many variables are really independent, all together? Not by checking pairs. But one can add them one by one.
+How does one make sure that many variables are independent, all together? One adds them one by one.
 
 :::atom prob.independence.blocks | Independence one step at a time
 Let $X_1, \dots, X_n$ be random variables on a countable probability space, $n \ge 2$.
@@ -123,35 +137,35 @@ Let $X_1, \dots, X_n$ be random variables on a countable probability space, $n \
 (b) If they are independent, $1 \le k < n$, and $f$ and $g$ are functions, then $f(X_1, \dots, X_k)$ and $g(X_{k+1}, \dots, X_n)$ are independent. The same holds for any two groups of the variables without a common member.
 :::
 
-The difference to the pairs is small in words and great in effect. *Each new variable must say nothing about all earlier ones together.*
+*Each new variable must be independent of all earlier ones together*, and not only of each.
 
 :::pause
 Ask whether the number of heads is odd among the first coin, then among the first two, the first three, and so on up to ten. Are these ten answers independent?
 +++
-Yes. Question $k + 1$ contains a coin that none of the earlier ones contains. Turning it over changes this answer and no earlier one. So given all earlier answers, yes and no are still equally likely. By the first part of the theorem all ten are independent.
+Yes. Question $k + 1$ contains a coin that none of the earlier ones contains. Turning it over changes this answer and no earlier one. So given all earlier answers, yes and no are equally likely, and part (a) applies.
 :::
 
-Part (b) is what one uses every day, mostly without saying it: what is made from some tosses is independent of what is made from others. [The proof][^blocks] only adds the weights that belong together.
+Part (b) is used every day: what is made from some tosses is independent of what is made from others. [The proof][^blocks] only adds the weights that belong together.
 
 [^blocks]: Let $U$ be the first list and $V$ the second one. They are independent: in the product for all $n$ variables, the first $k$ factors give $P(U = u)$ and the others $P(V = v)$. Now add $P(U = u)P(V = v)$ over all $u$ with $f(u) = a$ and all $v$ with $g(v) = b$.
 
 ## What pairs are good for
 
-Are pairs only a poor substitute, then? No. They are cheap, and for some purposes they do all the work.
+Pairs are cheap, and for some purposes they do all the work.
 
-*Variances.* [For the variance of a sum one needs only products of two variables.](/read/dev.prob.independence.only-sums.ten-million-hats) So for $1023$ questions that are independent in pairs the variance of the number of yes-answers is $1023 \cdot \frac14$, as for $1023$ real tosses.
+*Variances.* [For the variance of a sum one needs only products of two variables.](/read/dev.prob.independence.only-sums.ten-million-hats) So the number of yes-answers to our $1023$ questions has the variance $1023 \cdot \frac14$, as for $1023$ tosses.
 
-*Parties.* There are $1023$ guests, and some of them are friends. They are to be sent into two rooms, so that at least half of all friendships are separated by the wall. They should meet somebody new. Is this always possible?
+*Parties.* There are $1023$ guests, and some of them are friends. Can one always send them into two rooms so that the wall separates at least half of all friendships?
 
 :::pause
 Send the guests into the rooms at random. What is the average number of separated friendships if any two guests are in different rooms with the chance $\frac12$? What follows from this?
 +++
-Each friendship is separated with the chance $\frac12$. So on average half of all friendships are separated, whatever the list of friends looks like. [An average is never larger than all the values that are averaged.](/read/dev.prob.independence.only-sums.ten-million-hats) So some way of sending them separates at least half.
+On average half of all friendships are separated, whatever the list of friends looks like. [An average is never larger than all the values that are averaged.](/read/dev.prob.independence.only-sums.ten-million-hats) So some way of sending them separates at least half.
 :::
 
-This proves that there is a good way, but it does not find one. There are $2^{1023}$ ways to send them. Now use that only pairs of guests were needed! Give each guest one of the $1023$ sets of coins, toss ten coins, and let the answer choose the room. Any two guests are in different rooms with the chance $\frac12$, and the average is the same. But ten coins have only $1024$ results.
+This proves that there is a good way, but it does not find one, and there are $2^{1023}$ ways to try. Now use that only pairs of guests were needed! Give each guest a different one of the $1023$ sets of coins, toss ten coins, and let the answer choose the room. Any two guests are in different rooms with the chance $\frac12$, and the average is the same. But ten coins have only $1024$ results.
 
-*So go through these $1024$ ways. One of them is good enough, for every list of friendships that there can ever be.* A proof by chance has become a short list, and the chance is gone.
+*So go through these $1024$ ways. For every list of friendships, one of them is good enough.* The chance is gone, and a short list is left. This is called *derandomisation*.
 
 :::recall guess
 There are $1023$ questions, and not one more. You wrote:
@@ -177,17 +191,17 @@ All $2^k$ results are equally likely. Pair them by turning over one coin.
 
 [^fewer]: Add the equation for all $n$ variables over all values of those that are to be left out. On the right their factors become $1$.
 
-There is one more question. Ten coins have room for ten independent questions. [Is there a draw with infinitely many?](/read/dev.prob.independence.zeta.small-numbers-first)
+Ten coins have room for ten independent questions. [Is there a draw with room for infinitely many?](/read/dev.prob.independence.zeta.small-numbers-first)
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Variables can be independent in pairs, and still two of them may determine a third.
+- Two observations can each say nothing and say everything together. So variables can be independent in pairs, and still two of them may determine a third.
 - Independence of $n$ variables that are not constant needs at least $2^n$ outcomes. Independence in pairs needs at least $n + 1$, because it means right angles.
-- To prove that many variables are independent, add them one by one. Each new one must say nothing about all earlier ones together.
-- Before you ask for full independence, look whether your argument uses only pairs. Averages of sums need nothing, and variances need the pairs.
+- To prove full independence, add the variables one by one. Each new one must say nothing about all earlier ones together.
+- Look first whether your argument uses only pairs. Averages of sums need no independence at all, and variances need the pairs.
 :::
 
 ## Problems
@@ -205,7 +219,7 @@ Draw $a$ from $0, 1, 2, 3, 4$, all with the same chance and without regard to $s
 
 (c) What goes wrong if one calculates modulo $4$, with $s$ and $a$ from $0, 1, 2, 3$?
 
-(d) For which numbers of people does this work modulo $5$? How would you do it for $100$ people?
+(d) For how many people does this way work modulo $5$? How would you do it for $100$ people?
 +++ hint
 (a) Subtract the two numbers.
 +++ hint
@@ -217,5 +231,5 @@ Draw $a$ from $0, 1, 2, 3, 4$, all with the same chance and without regard to $s
 
 (c) Then $2a$ is $0$ or $2$. The second person gets $s$ or $s + 2$, and knows whether $s$ is even. Also, the first and the third one only learn $2a$ from their difference, and this is not enough to find $a$.
 
-(d) The numbers $s + ja$ with $j = 1, 2, 3, 4$ work, so it goes up to four people. With $j = 5$ one would give away $s$ itself. For $100$ people take a prime number larger than $100$, for example $101$, in place of $5$. *This is how secrets are really shared. Adi Shamir published it in 1979, also for the case that any three or any ten are needed.*
+(d) The numbers $s + ja$ with $j = 1, 2, 3, 4$ work, so this way serves up to four people. With $j = 5$ one would give away $s$ itself. For $100$ people take a prime number larger than $100$, for example $101$, in place of $5$. Adi Shamir published this way of sharing a secret in 1979, also for the case that any three or any ten are needed.
 :::

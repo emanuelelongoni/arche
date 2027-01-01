@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, signed } from "../kit";
 import { gcd } from "../numbers";
-import { Fr, Say } from "../prob-shared/parts";
+import { Fr, Pieces, Say } from "../prob-shared/parts";
 import { fortune, LAST, reached, sums, when } from "./rule";
 import "../prob-chance/chance.css";
 import "./independence.css";
@@ -22,6 +22,7 @@ const X = (w: string) => {
   [...w].forEach((c, i) => (x += (c === "H" ? 1 : -1) * (158 / 2 ** (i + 1))));
   return x;
 };
+const sixteenths = (n: number) => (n ? `${n / gcd(n, 16)}${n % 16 ? `/${16 / gcd(n, 16)}` : ""}` : "0");
 const Part = ({ n }: { n: number }) => (n === 0 ? <>0</> : <Fr n={n / gcd(n, 16)} d={16 / gcd(n, 16)} />);
 
 /** The tree of four tosses, in which the reader says where to go home. Every rule without a look into the future is such a choice. */
@@ -52,8 +53,9 @@ export default function OwnRule() {
             );
           })}
         </svg>
-        <Say tall={12} narrow={18}>
+        <Say tall={15} narrow={21}>
           <p className="big">The average win is {signed(s.win)}.</p>
+          <Pieces full={12} rows={[{ name: "good evenings", parts: [s.won], says: sixteenths(s.won) }, { name: "bad evenings", parts: [0, 0, s.lost], says: `${s.lost ? "−" : ""}${sixteenths(s.lost)}` }]} />
           <p>
             You go home ahead with the chance <Part n={s.ahead} />, after <Part n={s.tosses} /> tosses on average.
           </p>

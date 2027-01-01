@@ -14,12 +14,19 @@ const Part = ({ n, d }: { n: number; d: number }) => (n === 0 ? <>0</> : <Fr n={
 export default function OwnCorners() {
   const [t, lay] = useState(START);
   const [from, pick] = useState<[number, number] | null>(null);
-  const [at, choose] = useState(0);
+  const [at, choose] = useState(1);
+  const [met, note] = useState([START]);
   const g = RULES[at].g;
   const [before, now] = [total(START, g), total(t, g)];
+  const all = met.map((m) => total(m, g));
+  const [low, high] = [Math.min(...all), Math.max(...all)];
   const press = (x: number, y: number) => {
     if (!from) return pick([x, y]);
-    if (can(t, from, [x, y])) lay(move(t, from, [x, y]));
+    if (can(t, from, [x, y])) {
+      const next = move(t, from, [x, y]);
+      lay(next);
+      note([...met, next]);
+    }
     pick(null);
   };
   return (
@@ -49,16 +56,21 @@ export default function OwnCorners() {
             <span>X</span>
           </div>
           <div className="hands__acts">
-            <button type="button" className="btn" onClick={() => { lay(START); pick(null); }}>Begin again</button>
+            <button type="button" className="btn" onClick={() => { lay(START); note([START]); pick(null); }}>Begin again</button>
           </div>
         </div>
-        <Say tall={10} narrow={15}>
+        <Say tall={12.5} narrow={19}>
           <p className="big">
             The average of {RULES[at].name} is <Part n={now} d={18} />.
           </p>
           <p>
-            It began with <Part n={before} d={18} />. {at === 0 ? "No move can change it." : now === before ? "So far it has not noticed anything." : "It has noticed the moves."}
+            It began with <Part n={before} d={18} />. {at === 0 ? "No move can change it." : now === before ? "It is the same now." : "It has noticed the moves."}
           </p>
+          {low < high && (
+            <p>
+              Your smallest so far is <Part n={low} d={18} />, and your largest <Part n={high} d={18} />.
+            </p>
+          )}
           <p>All six sums at the border stay at 6, so the law of X and the law of Y are always the same.</p>
         </Say>
       </div>

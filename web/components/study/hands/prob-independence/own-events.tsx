@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Scrub } from "../kit";
 import { gcd } from "../numbers";
 import { Fr, Say } from "../prob-shared/parts";
-import { count } from "./events";
+import { count, partners } from "./events";
 import "../prob-chance/chance.css";
 import "./independence.css";
 
@@ -48,12 +48,15 @@ export default function OwnEvents() {
           {c.A > 0 && <text className="pc-tick pc-tick--on" x={15 + wide / 2} y={202}>A</text>}
           {c.A < c.n && <text className="pc-tick" x={15 + (wide + 300) / 2} y={202}>not A</text>}
         </svg>
-        <Say tall={11.5} narrow={18}>
+        <Say tall={14} narrow={22}>
           <p className="big">{c.free ? (c.sure ? "Independent, but one of them is no news." : "Independent!") : "Not independent."}</p>
           <p>
             A has the chance <Part n={c.A} d={c.n} />, and B has <Part n={c.B} d={c.n} />. The product is <Part n={c.A * c.B} d={c.n * c.n} />, and both together have <Part n={c.both} d={c.n} />.
           </p>
           <p>{c.sure ? "An event that is impossible or certain is independent of everything. Look for a better pair." : c.free ? "B fills the same part of both columns, and its border runs straight through." : "The dark part is B. It makes a step at the border of A."}</p>
+          <p>
+            There are {2 ** c.n} events on this die, and {partners(c.A, c.n)} of them are independent of your A.
+          </p>
         </Say>
       </div>
     </>

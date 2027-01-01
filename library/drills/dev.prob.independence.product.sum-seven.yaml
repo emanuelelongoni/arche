@@ -96,3 +96,22 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.prob.independence.product.sum-seven/used-twice
+    marks: {purpose: silent-alone-not-together, capability: explain, about: [prob.independence.product], needs: [], world: two messages and one die, load: 2, belief: If each of two pieces of news says nothing then both together say nothing.}
+    form: choice
+    question: 'Two secret numbers from $1$ to $6$ are to be sent. Somebody throws one fair die in secret, adds its number to the first secret and also to the second one, and publishes the two remainders modulo $6$. Each remainder alone says nothing about the secrets, whatever they are. What can a stranger find out from both together?'
+    options:
+    - the remainder of the difference of the two secrets modulo $6$, and nothing else
+    - nothing
+    - both secrets
+    - the number of the die
+    notes:
+    - ''
+    - 'Subtract one remainder from the other. What becomes of the die?'
+    - 'If both secrets are made larger by $1$ modulo $6$ and the die smaller by $1$, the stranger sees the same.'
+    - 'Each of the six numbers of the die fits what the stranger sees, with other secrets.'
+    answer: 0
+    explanation: 'The die cancels in the difference. Everything else stays hidden, because each pair of secrets with this difference fits just one number of the die, and brings what the stranger sees with the chance $\frac16$. So two pieces of news can be silent one by one and speak together. This is why a *one-time* pad is used one time.'
+    lean:
+      status: open
+      scope: To be written.

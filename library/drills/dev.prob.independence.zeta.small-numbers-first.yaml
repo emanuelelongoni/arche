@@ -19,6 +19,20 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.prob.independence.zeta.small-numbers-first/no-freedom
+    marks: {purpose: one-chance-decides, capability: apply, about: [prob.independence.zeta], needs: [], world: a draw with two wishes, load: 2, belief: The chance of one prime says nothing about the chances of the others.}
+    form: numbers
+    question: 'In a draw every positive whole number can come, dividing teaches nothing, and no number is more likely than a smaller one. The number is divisible by $4$ with the chance $\frac1{16}$. How likely is it that it is divisible by $3$? And by $10$?'
+    rows:
+    - by 3
+    - by 10
+    answer:
+    - 1/9
+    - 1/100
+    explanation: 'Dividing teaches nothing, so $f(4) = f(2)^2$ and $f(2) = \frac14 = 2^{-2}$. Hence $s = 2$, and $d$ divides the number with the chance $\frac1{d^2}$. It is tempting to say that nothing is known about the $3$, since the primes ignore each other. But this is about the outcome of a draw. The chances themselves are tied together by the order of the numbers.'
+    lean:
+      status: open
+      scope: To be written.
   - id: dev.prob.independence.zeta.small-numbers-first/learn
     marks: {purpose: learn-a-divisor, capability: apply, about: [prob.independence.zeta], needs: [], world: weights with s = 2, load: 2, belief: If a number is divisible by 6 then it is more likely to be divisible by 12 than any number by 2.}
     form: numbers

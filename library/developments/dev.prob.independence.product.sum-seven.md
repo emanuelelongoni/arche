@@ -29,9 +29,12 @@ For $6$ there are five pairs, with red $1, 2, 3, 4, 5$. All pairs had the same c
 For $7$ there are six pairs, and each red number stands in exactly one of them. So each has $\frac16$, as before.
 :::
 
-The sum $7$ says nothing at all about the red die. That is strange, for the red die has *made* the sum, together with the white one. How can an effect know nothing of its cause?
+The sum $7$ says nothing at all about the red die, which has *made* this sum, together with the white one. How can an effect know nothing of its cause?
 
-Look from the red die. Whatever it shows, exactly one white number completes it to $7$, and this has the chance $\frac16$. So no red number would have brought the news "seven" more readily than another. And [news speaks for a possibility only as strongly as this possibility would have brought it](/read/dev.prob.independence.conditioning.two-hosts). For the sum $6$ the red number $6$ would never have brought the news.
+Look from the red die. Whatever it shows, [exactly one white number completes it to $7$][^sums], and this has the chance $\frac16$. So no red number would have brought the news "seven" more readily than another, and [news speaks for a possibility only as strongly as this possibility would have brought it](/read/dev.prob.independence.conditioning.two-hosts). The sum $6$ is different only because of one red number, the $6$, which can never bring it.
+
+[^sums]: ![sums]
+  A column for each red number, a row for each white one. The sum $7$ has one cell in each column. The sum $6$ leaves out one column, and just there stands the $12$.
 
 :::pause
 Now let the red die be loaded, and the white one still be fair. Does the sum $7$ say something about the red number? And what if the white one is loaded and the red one is fair?
@@ -42,6 +45,16 @@ If the white one is loaded, the red number $i$ brings the sum $7$ with the chanc
 :::
 
 *It is not the red die that keeps the secret. It is the white one, by being fair.*
+
+:::pause
+The sum $6$ tells you something about the red die, and the sum $12$ tells you everything. Now the friend says: "It is $6$ or $12$." What have you learned about the red die?
++++
+Nothing at all. The red numbers $1$ to $5$ each have one white partner for the sum $6$, and the red $6$ has one for the sum $12$. So each red number brings this news with the chance $\frac16$.
+:::
+
+In the same way $2$ or $8$ is silent, $3$ or $9$, $4$ or $10$, $5$ or $11$. So the friend may always tell you the remainder of the sum modulo $6$, and the red die is still a secret, even a loaded one.
+
+This is how one sends a secret. Let the red number be your message, and throw the white die where only your partner sees it. Then shout the remainder across the street. The partner takes away the white number, modulo $6$, and has the message. Everybody else has learned nothing. It is the cipher of [the honest die among the loaded ones](/read/dev.prob.chance.symmetry.nine-or-ten), the *one-time pad*.
 
 ## Columns cut alike
 
@@ -64,9 +77,9 @@ Let $X: \Omega \to S$ and $Y: \Omega \to T$ be random variables on a countable p
 (d) $E(f(X)g(Y)) = E(f(X))\,E(g(Y))$ for all bounded functions $f: S \to \mathbb R$ and $g: T \to \mathbb R$.
 :::
 
-If this holds, $X$ and $Y$ are called *independent*. The four forms belong to four habits. One multiplies weights, one compares columns, one looks at the four corners of a small rectangle, and one takes averages.
+If this holds, $X$ and $Y$ are called *independent*.
 
-The first form does not change if the two variables change places. So *if $X$ says nothing about $Y$, then $Y$ says nothing about $X$.* This was not clear at all when we spoke about news.
+The first form does not change if the two variables change places. So *if $X$ says nothing about $Y$, then $Y$ says nothing about $X$.* That is why the seven puzzled us. Seen from the sum, its silence was strange. Seen from the red die it was plain, because whoever knows the red number has the chance $\frac16$ for a seven, whatever the number is.
 
 From the columns to the product there is only one step: if every column is divided in the proportions $r(t)$, then adding all columns gives $P(Y = t) = r(t)$. The corners are the surprise, for they never speak of columns or rows as a whole.
 
@@ -78,7 +91,7 @@ On the left $W(s,t)$ stands in front, and the sum of all $W(s', t')$ is $1$. So 
 On the right, $\sum_{t'} W(s, t')$ is the whole column $s$, so $P(X = s)$. And $\sum_{s'} W(s', t)$ is the whole row $t$, so $P(Y = t)$. This is (a). The other direction is clear, since both sides are the product of the same four numbers.
 :::
 
-For finitely many values $W$ is a matrix. The corners say that [all its rows are multiples of one row](/read/dev.lin.rank.rows.thousand-rows), and so $X$ and $Y$ are independent exactly if it has the rank one. Independence is as rare among all tables as rank one is among all matrices.
+For finitely many values $W$ is a matrix. The corners say that [all its rows are multiples of one row](/read/dev.lin.rank.rows.thousand-rows), and so $X$ and $Y$ are independent exactly if it has the rank one.
 
 The last form is the one for calculations. Put the values of $X$ and $Y$ themselves in the place of $f$ and $g$: if two independent variables take finitely many numbers as values, *the average of the product is the product of the averages.* For a [sum](/read/dev.prob.independence.only-sums.ten-million-hats) one does not even need independence.
 
@@ -98,13 +111,17 @@ Quite the contrary, as a rule. Toss a coin once. Whoever learns that heads has c
 *It is false* that two events without a common outcome are independent. They are independent only if one of them has the chance $0$.
 :::
 
-The word is to blame, and a picture. We draw sets as circles, and "nothing to do with each other" looks like two circles far apart. In the rectangle, one event is a band from top to bottom and the other a band from left to right. *Independent events cross.*
+The word is to blame, and a picture. We draw sets as circles, and "nothing to do with each other" looks like two circles far apart. In the rectangle, one event is a band from top to bottom and the other a band from left to right. *Independent events cross*, unless one of them has the chance $0$.
 
-Now try to find such events yourself. You have one fair die, and may choose how many sides it has.
+Now try to find such events yourself. You have one fair die, and may choose how many sides it has. First make two independent events on six sides, neither of them impossible or certain. Then do it on seven.
 
 ::live prob-independence/own-events
 
-Did you find a pair for six sides? And for seven? You will not be the first to look for a long time. The last problem tells why.
+:::pause
+Give $A$ some sides, but not all, and change their number. The impossible event and the certain one are always independent of $A$. On which dice are there never any others?
++++
+On those with $2$, $3$, $5$, $7$ or $11$ sides, whatever $A$ is. On six sides $A = \{2, 4, 6\}$ has $20$ partners among the $64$ events, and on seven sides it has only two. *So independence can see whether a number is prime.* The first problem asks for the reason.
+:::
 
 ::drills bands
 
@@ -122,11 +139,11 @@ There are $\frac na$ multiples of $a$ among the numbers, so the chance is $\frac
 The events are independent exactly if $m = ab$. This means that $a$ and $b$ have no common divisor except $1$.
 :::
 
-*So two numbers without a common divisor know nothing of each other, and here this is literally true.* Behind it there is a fact about [remainders](/read/dev.nt.division.linear-congruence.what-remainders-keep): in this case each pair of remainders belongs to equally many numbers.
+Behind this there is a fact about [remainders](/read/dev.nt.division.linear-congruence.what-remainders-keep): if $a$ and $b$ have no common divisor except $1$, each pair of remainders belongs to equally many numbers.
 
 If you know [groups][^group], you see more. The multiples of $a$ form a subgroup of the numbers modulo $n$.
 
-[^group]: A *subgroup* of a group is a subset that is itself a group with the same operation. If you have not met groups, think of the multiples of $a$ and of $b$, with addition modulo $n$. Nothing later on this page needs more.
+[^group]: A *subgroup* of a group is a subset that is itself a group with the same operation. If you have not met groups, think of the multiples of $a$ and of $b$, with addition modulo $n$.
 
 :::atom prob.independence.subgroups | When two subgroups are independent
 Let $G$ be a finite group, and let one of its elements be chosen uniformly. Let $H$ and $K$ be subgroups.
@@ -142,9 +159,9 @@ Part (a) is a count that one reads as a chance. [The set $HK$ has $\frac{|H|\,|K
 
 ## News can tie together what was free
 
-The red and the white die know nothing of each other. But then the friend says "seven". From now on, whoever sees the red die knows the white one. The sum says nothing about red and nothing about white, and it ties the two together completely.
+The red and the white die know nothing of each other. But then the friend says "seven". From now on, whoever sees the red die knows the white one. The seven says nothing about red and nothing about white, and it ties the two together completely. Just this is what your partner across the street makes use of.
 
-So independence does not stay when news comes. This has an everyday form that misleads many people.
+So independence need not survive the news. This has an everyday form that misleads many people.
 
 :::pause
 In a town every second person can sing, and every second person can act, and the one says nothing about the other. The theatre takes everybody who can do at least one of the two. You talk to the people of the theatre. What share of the singers can act? And of those who cannot sing?
@@ -152,9 +169,9 @@ In a town every second person can sing, and every second person can act, and the
 Of four equally frequent kinds of people, three are in the theatre. Among the singers there is one half who can act. But those who cannot sing are only there *because* they can act. So among them it is all.
 :::
 
-Looking round in the theatre, one would swear that singing is bad for acting. Nothing of the kind is true in the town. *The door has done it.* Statisticians call this *Berkson's paradox*. Whenever a group was chosen by two properties, they seem to be enemies inside it, even if they have never heard of each other outside.
+Looking round in the theatre, one would swear that singing is bad for acting. Nothing of the kind is true in the town. *The door has done it.* Statisticians call this *Berkson's paradox*. If one of two properties is enough to be let in, they look like enemies inside, even if they have never heard of each other outside.
 
-Thus both directions are possible. News can destroy independence, as at the theatre. And news can create it. Take a fair coin and a coin with two heads, choose one of them at random and toss it twice. The first toss says something about the second, because it says something about the coin. But whoever learns which coin it is learns nothing more about one toss from the other.
+News can also create independence. Take a fair coin and a coin with two heads, choose one of them at random and toss it twice. The first toss says something about the second, because it says something about the coin. But whoever knows which coin it is learns nothing more about one toss from the other.
 
 ::drills doors
 
@@ -182,9 +199,9 @@ Two observations can know nothing of each other. With three or more, a new quest
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - $X$ says nothing about $Y$ if all columns of the rectangle that carry weight are divided alike. Then each weight is a product, and $Y$ says nothing about $X$ either.
-- Independence is a property of the weights, and not of causes. An effect can be independent of its cause, and two questions about the same number can be independent.
-- Events that exclude each other are independent only if one of them has the chance $0$. Independent events cross.
-- News can tie together what was independent. If a group was chosen by two properties, do not trust what they seem to say about each other inside it.
+- Independence is a property of the weights, and not of causes. An effect can be independent of its cause. If a fair die is added in secret, the remainder modulo $6$ betrays nothing about the other number.
+- Events that exclude each other are independent only if one of them has the chance $0$.
+- News can tie together what was independent. If either of two properties was enough to join a group, do not trust what they seem to say about each other inside it.
 :::
 
 ## Problems
@@ -196,19 +213,17 @@ The random variables $X$ and $Y$ take the values $1, 2, 3$ only. Somebody tells 
 
 (a) If $X$ and $Y$ are independent, how many of the nine weights $W(s,t)$ do you still have to ask for?
 
-(b) If you know nothing about independence, how many of the nine weights must you know in order to calculate the others? Show that four, well chosen, are enough, and that no three are enough.
+(b) If you know nothing about independence, show that four of the nine weights, well chosen, are enough to calculate the others.
 
 (c) You have asked for the four weights in the corner with $s, t \in \{1, 2\}$, and each is the product of the two chances that belong to it. Show that $X$ and $Y$ are independent.
 
-(d) Find two dependent variables of this kind with $E(XY) = E(X)\,E(Y)$. Which function is missing in the fourth form of the theorem, so that it does not help here?
+(d) Find two dependent variables of this kind with $E(XY) = E(X)\,E(Y)$. Why does this not contradict the fourth form of the theorem? Name two functions $f$ and $g$ that show the dependence.
 +++ hint
-(b) Put a small number $\varepsilon$ on two opposite corners of a small rectangle and $-\varepsilon$ on the two others. What happens to the sums of the rows and columns?
-+++ hint
-(d) Change the independent table with all weights $\frac19$ a little, in the way of the first hint. Use two of these changes, and let their effects on $E(XY)$ cancel.
+(d) Begin with the table with all weights $\frac19$. Add a small number $\varepsilon$ on two opposite corners of a small rectangle and $-\varepsilon$ on the two others. What happens to the sums of the rows and columns? Use two of these changes, and let their effects on $E(XY)$ cancel.
 +++
 (a) None. They are the products.
 
-(b) If the four weights with $s, t \in \{1, 2\}$ are known, the sums of the columns $1$ and $2$ give the weights with $t = 3$ in these columns, and then the sums of the rows give the column $3$. So four are enough. Now let only three weights be known. Look at the nine cells as crossings of three columns with three rows. The six unknown cells contain a closed walk that goes in turn along a column and along a row. This is so because $6$ edges between $3$ columns and $3$ rows, which are $6$ points, always contain a circle. Starting from a table with positive weights, such as that of independent variables, add a small $\varepsilon$ and $-\varepsilon$ in turn along this circle. No sum of a row or column changes, and the known weights do not change either. So the other weights are not determined.
+(b) If the four weights with $s, t \in \{1, 2\}$ are known, the sums of the columns $1$ and $2$ give the weights with $t = 3$ in these columns, and then the sums of the rows give the column $3$.
 
 (c) The other five weights are calculated from the four and from the sums, as in (b). The table of the products has the same sums and the same four weights, so the same calculation gives the same five numbers.
 

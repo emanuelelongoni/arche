@@ -13,17 +13,20 @@ export function reached(stop: Set<string>) {
   go("");
   return out;
 }
-/** In sixteenths: the average win, the average number of tosses, the chance to be ahead, and the average win without its sign of those who lose. */
+/** In sixteenths: the average win, the average number of tosses and the chance to be ahead. Then what the good evenings add to the average, and what the bad ones take from it. */
 export function sums(stop: Set<string>) {
   let [win, tosses, ahead] = [0, 0, 0];
+  let [won, lost] = [0, 0];
   for (const { word, end } of reached(stop)) {
     if (!end) continue;
     const w = 2 ** (LAST - word.length);
     win += w * fortune(word);
     tosses += w * word.length;
     if (fortune(word) > 0) ahead += w;
+    won += w * Math.max(0, fortune(word));
+    lost += w * Math.max(0, -fortune(word));
   }
-  return { win, tosses, ahead };
+  return { win, tosses, ahead, won, lost };
 }
 /** Stop as soon as the test holds, looking only at the tosses so far. */
 export function when(test: (w: string) => boolean) {

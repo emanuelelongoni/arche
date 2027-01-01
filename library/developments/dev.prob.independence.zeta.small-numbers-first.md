@@ -13,10 +13,10 @@ Draw one of the numbers from $1$ to $30$, all with the same chance. Is it divisi
 
 Now draw from $1$ to $4$. An even number comes with the chance $\frac12$, and a multiple of $3$ with the chance $\frac14$. But if the number is even, it is not a multiple of $3$. Here the two primes do know of each other.
 
-We want the perfect draw. It is a draw from *all* positive whole numbers, and every number can come. It may prefer some of them. But whether one prime divides the number should never say anything about the other primes, for all of the infinitely many primes together.
+We want the perfect draw, from *all* positive whole numbers. Every number can come, and some may be preferred. But whether one prime divides the number should never say anything about the other primes, for all of the infinitely many primes together.
 
 :::write guess line | Your guess
-Is there such a draw? If so, how likely is an even number?
+Is there such a draw? If so, how likely may an even number be?
 :::
 
 ## From $1$ to $N$
@@ -35,7 +35,7 @@ If $N$ is a multiple of $pq$, all is well, since exactly $\frac N{pq}$ of the nu
 *It is false* that for a uniform draw from $1, \dots, N$ and two different primes $p$ and $q$ the events "$p$ divides the number" and "$q$ divides the number" are always independent.
 :::
 
-Even more is true. For $N \ge 3$ there is always [a prime $q > 2$ in the upper half of the list][^bertrand]. Its only multiple in the list is $q$ itself. So "divisible by $q$" and "even" exclude each other, and [that is the opposite of independence](/read/dev.prob.independence.product.sum-seven). However long the list is, the largest primes have no room.
+Even more is true. For $N \ge 3$ there is always [a prime $q > 2$ in the upper half of the list][^bertrand]. Its only multiple in the list is $q$ itself. So "divisible by $q$" and "even" exclude each other, and [that is the opposite of independence](/read/dev.prob.independence.product.sum-seven). The largest primes have no room, however long the list is.
 
 [^bertrand]: For $N \ge 4$ this is a theorem of Bertrand and Chebyshev: for each whole number $m \ge 2$ there is a prime $q$ with $m < q < 2m$. Take for $m$ the whole part of $\frac N2$. For $N = 3$ take $q = 3$.
 
@@ -55,7 +55,7 @@ What happens to this product if $x$ grows?
 
 It tends to zero. To see this, turn it over and open the brackets. Each factor $\frac1{1 - \frac1p}$ is the geometric series $1 + \frac1p + \frac1{p^2} + \cdots$. If one multiplies these series for all primes up to $m$, one gets $\frac1n$ for each number $n$ that has only such prime factors, among them $1, 2, \dots, m$. So
 $$\prod_{p \le m} \frac1{1 - \frac1p} \;\ge\; 1 + \frac12 + \frac13 + \dots + \frac1m ,$$
-and [the right side passes every bound](/read/dev.ana.series.blocks.over-the-edge). So the number $1$ would have the chance zero. For any other number $n$ one only uses the primes above $n$, and it gets the chance zero, too. *All numbers together would have the chance $0$, and not $1$.*
+and [the right side passes every bound](/read/dev.ana.series.blocks.over-the-edge). So the number $1$ would have the chance zero. Any other number $n$ gets the chance zero, too, if one uses only the primes above $n$. *All numbers together would have the chance $0$, and not $1$.*
 
 The primes have asked for too much. How much may they have?
 
@@ -69,23 +69,46 @@ Let $P$ be a probability on the positive whole numbers, and for each prime $p$ l
 (c) Conversely let numbers $c_p$ with $0 \le c_p < 1$ be given, with $\sum_p c_p$ finite. Then there is a probability on the positive whole numbers for which the exponents $v_p$ of all primes are independent, with $P(v_p = k) = (1 - c_p)\,c_p^{\,k}$ for $k \ge 0$, where $0^0 = 1$. In particular $p$ divides the number with the chance $c_p$.
 :::
 
-So perfect draws exist, and there are very many of them. The large primes must be modest, and that is all. Part (c) builds the number: [each prime tosses a coin of its own][^build] to say how often it wants to be in it.
+So perfect draws exist, and there are very many of them: any chances $c_p$ strictly between $0$ and $1$ will do, if only their sum is finite. Part (c) builds the number: [each prime tosses a coin of its own][^build] to say how often it wants to be in it.
 
-[^build]: The prime $p$ tosses a coin that shows heads with the chance $c_p$, until the first tails. The number of heads is its exponent. No toss influences another one. That $\sum_p c_p$ is finite makes sure that with the chance $1$ only finitely many primes want to be in the number at all.
+[^build]: The prime $p$ tosses a coin that shows heads with the chance $c_p$, until the first tails. The number of heads is its exponent. That $\sum_p c_p$ is finite makes sure that with the chance $1$ only finitely many primes want to be in the number at all.
 
 ## The draw with one rule
 
-Among all these draws one is the most beautiful. Let us find it from a wish.
+A chance to choose for each prime is too much freedom. Let us make two wishes that do not even speak of primes.
 
-*If you learn that the number is divisible by $d$, and you divide it by $d$, then the rest should look as if nothing had happened.* It should be a number drawn by the same rule.
+*Dividing teaches nothing.* If you learn that the number is divisible by $d$, and you divide it by $d$, the rest should look as if nothing had happened. It should be a number drawn by the same rule.
 
 :::pause
-Let $P(n)$ be the weight of $n$. What does this wish say about $P(dm)$ and $P(m)$? Try $P(n) = \frac c{n^s}$.
+Let $P(n) > 0$ be the weight of $n$, and $f(d)$ the chance that $d$ divides the number. What does this wish say about $P(dm)$? And what does it say about $f(6)$?
 +++
-It says that the numbers $d, 2d, 3d, \dots$ have weights in the same proportions as $1, 2, 3, \dots$. So $P(dm) = f(d)\,P(m)$ with a factor $f(d)$ that does not depend on $m$. Powers do this: $\frac c{(dm)^s} = \frac1{d^s} \cdot \frac c{m^s}$.
+If $d$ divides the number, the chance of $dm$ becomes $\frac{P(dm)}{f(d)}$, and this should be $P(m)$. So $P(dm) = f(d)\,P(m)$. With $m = 1$ we get $P(d) = f(d)\,P(1)$ for every $d$. Put this into the first equation, and divide by $P(1)$:
+$$f(dm) = f(d)\,f(m) .$$
+In particular $f(6) = f(2)\,f(3)$.
 :::
 
-For $s > 1$ the sum of all $\frac1{n^s}$ is finite. It is called $\zeta(s)$, so $\zeta(s) = 1 + \frac1{2^s} + \frac1{3^s} + \cdots$, and we can give the number $n$ the weight $\frac1{\zeta(s)\,n^s}$. Small numbers are preferred, and every number can come.
+So the wish says that $f(dm) = f(d)\,f(m)$. *The $2$ and the $3$ ignore each other, and we had not asked for it.* The same holds for all primes together. And every draw in which the primes toss their own coins, with all $c_p > 0$, fulfils this wish.
+
+*Small numbers come first.* No number should be more likely than a smaller one. Since $P(n) = f(n)\,P(1)$, this is a wish for $f$ as well.
+
+This sounds harmless. Suppose that the number is even with the chance $f(2) = \frac14$. Then $f(4) = \frac1{16}$, $f(8) = \frac1{64}$, $f(16) = \frac1{256}$. And what about $3$? It lies between $2$ and $4$, so $f(3)$ must lie between $\frac1{16}$ and $\frac14$. Choose a place there, and then look further.
+
+::live prob-independence/own-primes
+
+The $9$ lies between $8$ and $16$, so $f(3)^2$ lies between $\frac1{256}$ and $\frac1{64}$. *The powers of $2$ are [a fence][^fence], and every power of $3$ has to fit into it.* A gap in the fence is always a factor of $4$. But for $3^b$ this is shared among $b$ equal factors $f(3)$. The larger $b$ is, the less room is left for each.
+
+[^fence]: ![fence]
+  The room that the powers of $3$ leave for $f(3)$, if $f(2) = \frac14$. Each bar holds the number $\frac19$.
+
+:::pause
+Write $f(2) = 2^{-s}$. Show that nothing is left for $f(3)$ except $3^{-s}$.
++++
+For each $b \ge 1$ there is an $a$ with $2^a \le 3^b < 2^{a+1}$. Small numbers come first, so $f(3)^b$ lies between $2^{-s(a+1)}$ and $2^{-sa}$. The number $3^{-sb}$ lies there, too. So the quotient of the two is between $2^{-s}$ and $2^s$, and the quotient of $f(3)$ and $3^{-s}$ is between $2^{-s/b}$ and $2^{s/b}$. This is true for every $b$, and for $b \to \infty$ both ends tend to $1$.
+:::
+
+Nothing in this is special for the $3$. So $f(n) = \frac1{n^s}$ for every $n$, and $P(n) = \frac{P(1)}{n^s}$. *Whoever says how likely an even number is has said everything.*
+
+The weights must have the sum $1$, and the sum of all $\frac1{n^s}$ is finite only for $s > 1$. It is called $\zeta(s)$, so $\zeta(s) = 1 + \frac1{2^s} + \frac1{3^s} + \cdots$, and $P(1) = \frac1{\zeta(s)}$. Two wishes have left us one free number.
 
 :::atom prob.independence.zeta | A random number whose prime factors know nothing of each other
 Let $s > 1$ be a real number, and give each positive whole number $n$ the weight $P(n) = \frac{n^{-s}}{\zeta(s)}$. For a prime $p$ let $v_p(n)$ be the exponent of $p$ in $n$.
@@ -97,9 +120,7 @@ Let $s > 1$ be a real number, and give each positive whole number $n$ the weight
 (c) (Euler) If $p_1 < p_2 < \cdots$ are all primes, then $\displaystyle\prod_{i=1}^r \bigl(1 - p_i^{-s}\bigr) \to \frac1{\zeta(s)}$ for $r \to \infty$.
 :::
 
-The first part is our wish. Add $P(dm) = d^{-s}P(m)$ over all $m$, and the left side is the chance that $d$ divides the number, and the right side is $d^{-s}$.
-
-And now the primes. $2$ divides the number with the chance $\frac1{2^s}$, $3$ with $\frac1{3^s}$, and *both* divide it exactly if $6$ does, with the chance $\frac1{6^s}$. This is the product! Of course it is, for $6^s = 2^s \cdot 3^s$.
+The first part says that these weights do fulfil our wish. We have $P(dm) = d^{-s}P(m)$. Add this over all $m$. On the left is the chance that $d$ divides the number, and on the right is $d^{-s}$.
 
 :::pause
 Prove (b). Let $p_1, \dots, p_r$ be different primes, and let $c$ be the chance that none of them divides the number. How likely is it that their exponents are $k_1, \dots, k_r$?
@@ -114,15 +135,11 @@ Lay the sand [on a rectangle][^grid], with a column for each power of $2$ and a 
 [^grid]: ![grid]
   The draw for $s = \frac32$. Columns: no factor $2$, one, two, and more. Rows: the odd part is $1$, $3$, $5$, and larger. The lines run straight through.
 
-Compare the two kinds of draws. Look at the lines.
-
-::live prob-independence/own-primes
-
 ::drills draws
 
 ## What the number $1$ knows
 
-There remains part (c). Look at the number $1$ once more. Its weight is $\frac1{\zeta(s)}$. On the other hand, it is the only number that no prime divides.
+There remains part (c). The weight of the number $1$ is $\frac1{\zeta(s)}$. And $1$ is the only number that no prime divides.
 
 :::pause
 Let $c_r = \prod_{i=1}^r(1 - p_i^{-s})$ be the chance that none of the first $r$ primes divides the number. Which numbers except $1$ have this property? What does this say about $c_r$?
@@ -133,20 +150,16 @@ They have a prime factor larger than $p_r$, so they are larger than $p_r$ themse
 Written without chance, this is *Euler's product* of 1737:
 $$1 + \frac1{2^s} + \frac1{3^s} + \frac1{4^s} + \cdots \;=\; \frac1{1 - 2^{-s}} \cdot \frac1{1 - 3^{-s}} \cdot \frac1{1 - 5^{-s}} \cdots$$
 
-On the left there are all numbers, and nothing is said about primes. On the right there are only primes. Much of what is known about how the primes are spread begins with this line. For us it says one short thing: *the chance of drawing $1$ is the chance that all primes stay away, and they decide independently.*
+On the left there are all numbers, and on the right only primes. Much of what is known about how the primes are spread begins with this line. For us it says: *the chance of drawing $1$ is the chance that all primes stay away, and they decide independently.*
 
-We used that there are infinitely many primes. Our draws can even prove it.
+We used that there are infinitely many primes. [The product can even prove it.][^endless]
 
-:::pause
-Suppose that there were only finitely many primes. What would the product on the right do if $s$ comes down to $1$? What does the left side do?
-+++
-A product of finitely many numbers $\frac1{1 - p^{-s}}$ tends to the finite number $\prod_p \frac1{1 - \frac1p}$. But the left side grows beyond every bound, for its first $m$ terms alone come as close as we like to $1 + \frac12 + \dots + \frac1m$. This is a contradiction. (With finitely many primes the product formula is clear at once, since $c_r = P(1)$ for the last $r$.)
-:::
+[^endless]: With finitely many primes the formula is clear at once, since $c_r = P(1)$ for the last $r$. If $s$ comes down to $1$, the right side then tends to the finite product of all $\frac1{1 - \frac1p}$. But the left side grows beyond every bound, for its first $m$ terms alone come as close as we like to $1 + \frac12 + \dots + \frac1m$. This is a contradiction.
 
-If $s$ comes close to $1$, the chance of every single number tends to zero, and the chance that $p$ divides the number tends to $\frac1p$. *So the draw with equal chances, which does not exist, stands at the end of a row of draws that do.* For each of them the primes ignore each other. Only at the end there is nothing left to draw from.
+If $s$ comes close to $1$, the chance of every single number tends to zero, and the chance that $p$ divides the number tends to $\frac1p$. *So the draw with equal chances, which does not exist, stands at the end of a row of draws that do.* For each of them the primes ignore each other.
 
 :::recall guess
-There is such a draw, and there are many. An even number may have any chance strictly between $0$ and $1$. What is not possible is $\frac1p$ for all primes $p$ at once. You wrote:
+There is such a draw, and there are many. An even number may have any chance strictly between $0$ and $1$. What is not possible is $\frac1p$ for all primes $p$ at once. And if dividing should teach nothing and small numbers should come first, the chance is $2^{-s}$ with $s > 1$. So it is less than $\frac12$, and it decides everything else. You wrote:
 :::
 
 :::write whole-proof proof | Two primes
@@ -164,9 +177,9 @@ A number is divisible by both $p$ and $q$ exactly if it is divisible by $pq$, be
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a uniform draw from $1$ to $N$ two different primes $p$ and $q$ ignore each other if $pq$ divides $N$. For $N \ge 3$ this never works for all primes up to $N$ at once.
-- There are draws from all positive whole numbers for which divisibility by all primes is independent. The chances $c_p$ of the primes must have a finite sum, and so they cannot all be $\frac1p$.
-- With the weights $\frac{n^{-s}}{\zeta(s)}$, $s > 1$, the number $d$ divides $n$ with the chance $d^{-s}$, and learning this changes nothing for $\frac nd$.
+- For a uniform draw from $1$ to $N \ge 3$ the primes up to $N$ never all ignore each other.
+- For a draw from all positive whole numbers they can. But their chances $c_p$ must have a finite sum, and so they cannot all be $\frac1p$.
+- With the weights $\frac{n^{-s}}{\zeta(s)}$, $s > 1$, the number $d$ divides $n$ with the chance $d^{-s}$, and learning this changes nothing for $\frac nd$. No other draw in which every number can come does this and lets small numbers come first.
 - Euler's product says that the number $1$ is drawn exactly if all primes stay away.
 :::
 
@@ -175,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.prob.independence.coprime
 
 :::write squares proof | Squares, and numbers without a square in them
-Let $s > 1$, and let $n$ be drawn with the weights $\frac{n^{-s}}{\zeta(s)}$. A number is called *square-free* if no square larger than $1$ divides it.
+Draw $n$ with the weights $\frac{n^{-s}}{\zeta(s)}$ for some $s > 1$. A number is called *square-free* if no square larger than $1$ divides it.
 
 (a) Calculate the chance that $n$ is a square, by adding the weights of $1, 4, 9, 16, \dots$
 
@@ -191,13 +204,13 @@ Let $s > 1$, and let $n$ be drawn with the weights $\frac{n^{-s}}{\zeta(s)}$. A 
 +++
 (a) The weight of $k^2$ is $\frac{k^{-2s}}{\zeta(s)}$. The sum over all $k$ is $\frac{\zeta(2s)}{\zeta(s)}$.
 
-(b) All exponents must be even. Write $x = p^{-s}$. For one prime this has the chance $(1 - x)(1 + x^2 + x^4 + \cdots) = \frac{1 - x}{1 - x^2} = \frac1{1 + x}$. The exponents are independent, so for the first $r$ primes one gets the product of the numbers $\frac1{1 + p^{-s}}$. A number that passes this test and is no square has a prime factor above $p_r$, so it is larger than $p_r$, and the chance of this tends to zero. So
+(b) All exponents must be even. With $x = p^{-s}$ this has for one prime the chance $(1 - x)(1 + x^2 + x^4 + \cdots) = \frac{1 - x}{1 - x^2} = \frac1{1 + x}$. The exponents are independent, so for the first $r$ primes one gets the product of the numbers $\frac1{1 + p^{-s}}$. A number that passes this test and is no square has a prime factor above $p_r$, so it is larger than $p_r$, and the chance of this tends to zero. So
 $$\prod_p \frac1{1 + p^{-s}} = \frac{\zeta(2s)}{\zeta(s)} ,$$
 as a limit of finite products.
 
 (c) For one prime $P(v_p \le 1) = 1 - p^{-2s}$, since $p^2$ divides $n$ with the chance $p^{-2s}$. As in (b) the chance is the limit of the products, and by Euler's product for $2s$ it is $\frac1{\zeta(2s)}$.
 
-(d) Write each exponent as $v_p = 2a_p + b_p$ with $b_p \in \{0, 1\}$. There is exactly one way to do this. The square is the product of all $p^{2a_p}$, and the square-free part is the product of all $p^{b_p}$.
+(d) Write each exponent as $v_p = 2a_p + b_p$ with $b_p \in \{0, 1\}$, in the only possible way. The square is the product of all $p^{2a_p}$, and the square-free part is the product of all $p^{b_p}$.
 
-They are independent. Let $k^2$ be a square and $b$ a square-free number. Then $P(n = k^2b) = \frac{k^{-2s}\,b^{-s}}{\zeta(s)}$. This is a number that depends on $k$ times a number that depends on $b$, and so all columns of the table are divided alike. *Add up the table by columns, and you find $\zeta(s) = \zeta(2s) \cdot \sum_b b^{-s}$, where $b$ runs through the square-free numbers.*
+They are independent. Let $k^2$ be a square and $b$ a square-free number. Then $P(n = k^2b) = \frac{k^{-2s}\,b^{-s}}{\zeta(s)}$. This depends on $k$ times something that depends on $b$, so all columns of the table are divided alike. *Add up the table by columns, and you find $\zeta(s) = \zeta(2s) \cdot \sum_b b^{-s}$, where $b$ runs through the square-free numbers.*
 :::

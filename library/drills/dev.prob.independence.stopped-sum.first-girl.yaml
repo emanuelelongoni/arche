@@ -86,3 +86,26 @@ piles:
     lean:
       status: open
       scope: To be written.
+  - id: dev.prob.independence.stopped-sum.first-girl/same-row
+    marks: {purpose: first-is-not-sooner, capability: explain, about: [prob.finite.optional-stopping], needs: [], world: two friends and one coin, load: 2, belief: What takes longer on average comes later more often.}
+    form: choice
+    many: true
+    question: 'Two friends watch the same row of independent tosses of a fair coin. One waits for $HH$, the other for $TH$. What is true?'
+    options:
+    - '$TH$ comes first with the chance $\frac34$.'
+    - 'Each comes first with the chance $\frac12$.'
+    - '$TH$ takes four tosses on average.'
+    - 'If the row begins with $T$, then $TH$ comes first.'
+    notes:
+    - '$HH$ comes first only if the row begins with it.'
+    - 'This holds for $HH$ and $HT$. Here look at the toss before the first $HH$.'
+    - 'At the end only the gambler who began the word has won, and has $4$ coins.'
+    - 'After a tails the next heads completes $TH$, before there can be two heads.'
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If $HH$ does not stand at the very beginning, a tails has come before it, and then $TH$ was complete earlier. So $HH$ wins with the chance $\frac14$. For $HH$ and $HT$ the chances were equal, although $HT$ also takes four tosses on average. The average times do not tell who comes first. One has to look at the same row.'
+    lean:
+      status: open
+      scope: To be written.

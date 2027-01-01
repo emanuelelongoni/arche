@@ -172,11 +172,15 @@ export function sayBall(list) {
   const end = list.at(-1).angle, k = list.length - 1, after = `After ${many(k, "time").replace(/^\d+/, word(k))}`;
   if (list.some((r) => r.nothing)) return "Now nothing is left.";
   if (end < 0.1) return `${after} less than 0.1° is left.`;
-  return `${after} ${showAngle(end)} are left.`;
+  return `${after} about ${showAngle(end, false, places(list))} are left.${alike(list, places(list)) ? " Some of these angles differ by less than the numbers show." : ""}`;
 }
 /** An angle that the reader has set: a rounded value is marked as such. */
 export const showInput = (d) => (d > 0 && d < 0.1 ? "less than 0.1°" : `${+d.toFixed(2) === d ? "" : "about "}${+d.toFixed(2)}°`);
-export const showAngle = (d, nothing) => (nothing ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
+export const showAngle = (d, nothing, digits = 1) => (nothing ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(digits)}°`);
+/** Whether two angles in a row are different but would be shown alike. A difference of 1e-9 or less is taken for an error of the calculation. */
+const alike = (list, digits) => list.some((r, k) => k && r.angle >= 0.1 && Math.abs(r.angle - list[k - 1].angle) > 1e-9 && r.angle.toFixed(digits) === list[k - 1].angle.toFixed(digits));
+/** How many digits after the point the angles of this list need, so that one sees them change: at most four. */
+export const places = (list) => [1, 2, 3].find((d) => !alike(list, d)) ?? 4;
 
 /** What the machine says about what is left. */
 export function sayLeft(p, uses) {

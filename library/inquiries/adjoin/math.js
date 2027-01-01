@@ -35,8 +35,8 @@ const FINE = 160n, R2 = isqrt(2n * 10n ** (2n * FINE)), R3 = isqrt(3n * 10n ** (
     this for the nearest multiple. |p| + |q|√2 is below 2.5 · 10^9, so this multiple is below 3 · 10^9 in size. The difference and its conjugates multiply to a rational number other than 0 with a denominator below 10^106,
     and all of them are below 10^10 in size. The error here is below 10^-150, so the rounding and the comparison with 10^-8 are right. */
 export const gap = ([p, q]) => { const d = (p[0] * q[1] * 10n ** FINE + q[0] * p[1] * R2) / (p[1] * q[1]) - R3; return d < 0n ? -d : d; };
-/** Such a distance in words, with 8 decimals. */
-export const gapWords = (d) => { const u = 10n ** (FINE - 8n), s = `${(d + u / 2n) / u}`.padStart(9, "0"); return d < u ? "less than 0.00000001" : `${s.slice(0, -8)}.${s.slice(-8)}`; };
+/** Such a distance in words, rounded to 8 decimals. */
+export const gapWords = (d) => { const u = 10n ** (FINE - 8n), s = `${(d + u / 2n) / u}`.padStart(9, "0"); return d < u ? "less than 0.00000001" : `about ${s.slice(0, -8)}.${s.slice(-8)}`; };
 const say = ([a, b]) => { const s = `${a < 0n ? -a : a}`; return b === 1n ? s : `\\frac{${s}}{${b}}`; };
 export const exact = ([p, q]) => {
   if (!q[0]) return `${p[0] < 0n ? "-" : ""}${say(p)}`;

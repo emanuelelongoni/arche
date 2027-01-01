@@ -31,8 +31,9 @@ All others: `mathematics.yaml`.
 | Snellius | [Snell's law](https://en.wikipedia.org/wiki/Snell%27s_law) |
 | Noether 1918 | [Noether's theorem](https://en.wikipedia.org/wiki/Noether%27s_theorem) |
 | Kelvin 1887, Weaire and Phelan 1993, nobody has proved it | [Weaire–Phelan structure](https://en.wikipedia.org/wiki/Weaire%E2%80%93Phelan_structure). **This will date** |
-| Roads: two manuscripts | abstracts of [2612.20640](https://arxiv.org/abs/2612.20640) and [2612.29841](https://arxiv.org/abs/2612.29841), read on 28 December 2026. **This will date** |
+| Roads: proofs of December 2026, checked by computer | The records of Ji Zeng (the inequality) and Adam Henriksson (the sharp value) in the Palomar registry, 18 December 2026, opened on 2 January 2027, and the statement that the second one proves, read at commit f177a941 of its repository. We have not built the proofs again. The manuscripts are [2612.20640](https://arxiv.org/abs/2612.20640) and [2612.29841](https://arxiv.org/abs/2612.29841). **This will date** |
 | A gap in the proof of 1990 | search result only (survey 2511.18217 and Wikipedia), not opened |
+| Roads in space: open, and not the simplex | [arXiv 1101.2117](https://arxiv.org/abs/1101.2117) (2011), read in a search result, and a list of open problems. **This will date** |
 | Clairaut; Rademacher; Hales, paper of 2001 | the pages on Clairaut's relation, Rademacher's theorem and the honeycomb theorem |
 
 ## Checked, and not

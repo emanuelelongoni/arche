@@ -1,0 +1,101 @@
+# What the text states in its own words and no atom was found to hold.
+- id: forecast
+  place: 'Try enemy'
+  claim: 'Let $n \ge 1$. For every real polynomial $p$ of degree less than $n$ we have $p(n + 1) = \sum_{i=1}^n(-1)^{n-i}\binom n{i-1}p(i)$, and $\sum_{i=1}^n\binom n{i-1} = 2^n - 1$. The largest value of $\left|\sum_{i=1}^n(-1)^{n-i}\binom n{i-1}x_i\right|$ over all real $x_1, \dots, x_n$ with $|x_i| \le 1$ is $2^n - 1$.'
+  lean: { status: open }
+- id: row-and-column-sums
+  place: 'Try rows'
+  claim: 'Let $(a_{ij})$ be a real table with $m \ge 1$ rows and $n \ge 1$ columns and $T: \mathbb R^n \to \mathbb R^m$, $(Tx)_i = \sum_ja_{ij}x_j$. With the norm $\max|x_j|$ on both spaces the operator norm of $T$ is $\max_i\sum_j|a_{ij}|$. With the norm $\sum|x_j|$ on both spaces it is $\max_j\sum_i|a_{ij}|$.'
+  lean: { status: open }
+- id: echo
+  place: 'The law "The echo", try undone'
+  claim: 'Let $V$ be a Banach space, $R$ a bounded linear map $V \to V$ with $\|R\| < 1$. Then $1 - R$ is bijective, its inverse is bounded with norm at most $\frac1{1 - \|R\|}$, and $(1 - R)^{-1}x = \sum_{k\ge0}R^kx$ for each $x \in V$.'
+  lean: { status: open }
+- id: nearest-singular-map
+  place: 'The law "The nearest rule without a way back", tries near and disaster'
+  claim: 'Let $V \ne 0$ be a real normed space of finite dimension and $A: V \to V$ an invertible linear map. Every linear map $B: V \to V$ that is not invertible satisfies $\|A - B\| \ge \frac1{\|A^{-1}\|}$, and there is one for which equality holds.'
+  lean: { status: open }
+- id: white-wall
+  place: 'Try white'
+  claim: 'Let $F$ be a real $n \times n$ matrix with entries $F_{ij} \ge 0$ and $\sum_jF_{ij} = 1$ for each $i$, let $W$ be a subset of $\{1, \dots, n\}$ with $F_{ij} = 0$ for $i, j \in W$, and $0 \le \rho < 1$. Let $\rho_i = 1$ for $i \in W$, $0 \le \rho_i \le \rho$ for $i \notin W$, and $R_{ij} = \rho_iF_{ij}$. Then all row sums of $R^2$ are at most $\rho$, and $1 - R$ is invertible.'
+  lean: { status: open }
+- id: running-totals
+  place: 'Try factorial'
+  claim: 'On the space of continuous real functions on $[0, 1]$ with the largest value as norm let $(Jf)(t) = \int_0^tf(s)\,ds$. For every $n \ge 0$ the operator norm of $J^n$ is $\frac1{n!}$. For every continuous $g$ and every real $c$ there is exactly one continuous $f$ on $[0, 1]$ with $f = g + cJf$.'
+  lean: { status: open }
+- id: long-rate
+  place: 'The law "The long rate", try fekete'
+  claim: 'Let $T$ be a bounded linear map of a normed space $V$ to itself. Then $\|T^n\|^{1/n}$ converges for $n \to \infty$ to the infimum of the numbers $\|T^m\|^{1/m}$, $m \ge 1$.'
+  lean: { status: open }
+- id: two-machines
+  place: 'Tries switch and worst'
+  claim: 'Let $A = \begin{pmatrix}\frac12&2\\0&\frac12\end{pmatrix}$ and $B = \begin{pmatrix}\frac12&0\\2&\frac12\end{pmatrix}$, with the operator norm for the Euclidean length on $\mathbb R^2$. Then $A^n \to 0$ and $B^n \to 0$. With $q = 1 + \frac{\sqrt5}2$ we have $\|A\| = \|B\| = q$, every product of $n$ factors, each $A$ or $B$, has norm at most $q^n$, and $\|(AB)^n\| = q^{2n}$ for all $n \ge 0$.'
+  lean: { status: open }
+- id: no-tables
+  place: 'Try slope'
+  claim: 'For $n \ge 1$ there are no complex $n \times n$ matrices $P, Q$ with $PQ - QP = 1$. On the real polynomials the maps $Pf = f''$ and $(Qf)(x) = xf(x)$ satisfy $PQ - QP = 1$.'
+  lean: { status: open }
+- id: cut-off-corner
+  place: 'The piece corner'
+  claim: 'Let $n \ge 1$, and let $P$ and $Q$ be the $n \times n$ matrices with indices $0, \dots, n - 1$ with $P_{k-1,k} = k$ and $Q_{k,k-1} = 1$ for $1 \le k \le n - 1$ and all other entries $0$. Then $PQ - QP$ is diagonal with the entries $1$ at the places $0, \dots, n - 2$ and $1 - n$ at the place $n - 1$.'
+  lean: { status: open }
+- id: no-solution-with-norms
+  place: 'The law "No solution with norms (Wintner, Wielandt)", try wielandt'
+  claim: 'Let $V \ne 0$ be a real or complex normed space. There are no bounded linear maps $P, Q: V \to V$ with $PQ - QP = 1$.'
+  lean: { status: open }
+- id: doubt
+  place: 'Try doubt'
+  claim: 'Let $V$ be a real inner product space, $P$ and $Q$ linear maps $V \to V$ with $\langle Qf, g\rangle = \langle f, Qg\rangle$ and $\langle Pf, g\rangle = -\langle f, Pg\rangle$ for all $f, g$. If $PQf - QPf = f$ for some $f \in V$, then $\|f\|^2 \le 2\|Pf\|\|Qf\|$.'
+  lean: { status: open }
+- id: no-room
+  place: 'Try empty'
+  claim: 'Let $V$ be the space of the real sequences $(x_1, x_2, \dots)$ with only finitely many terms different from $0$, with the norm $\max|x_k|$, and $T_nx = nx_n$ for $n \ge 1$. For each $x \in V$ the set of the numbers $|T_nx|$ is bounded, and $\|T_n\| = n$. The space $V$ is not complete.'
+  lean: { status: open }
+- id: values-of-banach-limits
+  place: 'Try half'
+  claim: 'Let $L$ be a linear map from the bounded real sequences $(x_1, x_2, \dots)$ to $\mathbb R$ with $L(1, 1, \dots) = 1$, $L(x) \ge 0$ if all $x_k \ge 0$, and $L(x_1, x_2, \dots) = L(x_2, x_3, \dots)$. Then $L(x) = \lim x_k$ if $x$ converges, $L(1, 0, 1, 0, \dots) = \frac12$, and there are bounded $x, y$ with $L(xy) \ne L(x)L(y)$, where $xy$ is the sequence of the products $x_ky_k$.'
+  lean: { status: open }
+- id: windows
+  place: 'The law "Where all of them agree (Lorentz)", try window'
+  claim: 'Let $x$ be a bounded real sequence and $a$ a real number such that $\frac1n\sum_{i=0}^{n-1}x_{k+i} \to a$ for $n \to \infty$, uniformly in $k \ge 1$. Then $L(x) = a$ for every linear map $L$ from the bounded real sequences to $\mathbb R$ with $L(1, 1, \dots) = 1$, $L(y) \ge 0$ for $y \ge 0$, and $L(y_1, y_2, \dots) = L(y_2, y_3, \dots)$.'
+  lean: { status: open }
+- id: blocks
+  place: 'Try blocks'
+  claim: 'Let $x_k = 1$ if $j^3 \le k \le j^3 + j$ for some whole number $j \ge 1$, and $x_k = 0$ otherwise. Then $\frac1n\sum_{k=1}^nx_k \to 0$. There is a linear map $L$ from the bounded real sequences to $\mathbb R$ with $L(1, 1, \dots) = 1$, $L(y) \ge 0$ for $y \ge 0$, $L(y_1, y_2, \dots) = L(y_2, y_3, \dots)$ and $L(x) = 1$, and there is another one with $L(x) = 0$.'
+  lean: { status: open }
+- id: root-of-five
+  place: 'Try sqrt'
+  claim: 'The maximum of $\left|1 + z - z^2\right|$ over all complex $z$ with $|z| = 1$ is $\sqrt5$.'
+  lean: { status: open }
+- id: house-with-cellars
+  place: 'Tries cellar, waves and finish'
+  claim: 'Let $V$ be a linear map of a complex inner product space $H$ to itself with $\|Vx\| = \|x\|$ for all $x$, and let $p$ be a complex polynomial. Then $\|p(V)x\| \le \max_{|z|=1}|p(z)|\cdot\|x\|$ for all $x \in H$.'
+  lean: { status: open }
+- id: three-machines
+  place: 'Tries three and five'
+  claim: 'There are linear maps $T_1, T_2, T_3$ of $\mathbb C^5$ with the Euclidean norm that commute in pairs, with $\|T_j\| \le 1$, such that for $p = z_1^2 + z_2^2 + z_3^2 - 2z_1z_2 - 2z_1z_3 - 2z_2z_3$ we have $\|p(T_1, T_2, T_3)\| \ge 3\sqrt3$, while $|p(z_1, z_2, z_3)| \le 5$ for all complex $z_1, z_2, z_3$ of absolute value $1$.'
+  lean: { status: open }
+- id: careful-forecast
+  place: 'Try careful'
+  claim: 'Let $n \ge 2$ and let $a_1, \dots, a_n$ be real numbers with $\sum_ia_i(c + di) = c + d(n + 1)$ for all real $c, d$. Then $\sum|a_i| \ge 1 + \frac2{n - 1}$. Equality holds for $a_1 = -\frac1{n-1}$, $a_n = 1 + \frac1{n-1}$ and $a_i = 0$ for $1 < i < n$.'
+  lean: { status: open }
+- id: always-nearly-nothing
+  place: 'Try stay'
+  claim: 'Let $T$ be a bounded linear map of a normed space to itself and $q < 1$ with $\|T^n - 1\| \le q$ for all $n \ge 1$. Then $T = 1$.'
+  lean: { status: open }
+- id: half-speed
+  place: 'Try slowpast'
+  claim: 'There is exactly one differentiable function $f: [0, \infty) \to \mathbb R$ (one-sided at $0$) with $f(0) = 1$ and $f''(t) = f\left(\frac t2\right)$ for all $t \ge 0$. It is $f(t) = \sum_{n\ge0}\frac{t^n}{n!\,2^{n(n-1)/2}}$.'
+  lean: { status: open }
+- id: halfway-to-the-mean
+  place: 'Try back'
+  claim: 'Let $(x_n)_{n\ge1}$ be a real sequence, $a_n = \frac1n\sum_{k=1}^nx_k$ and $y_n = \frac12(x_n + a_n)$. If $y_n \to \ell$, then $x_n \to \ell$.'
+  lean: { status: open }
+- id: two-countries
+  place: 'Try mirror'
+  claim: 'There is no continuous map $\gamma$ from $[0, 1]$ to the real $2 \times 2$ matrices with $\gamma(0) = 1$, $\gamma(1) = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $\gamma(t)$ invertible for all $t$. There is one with $\gamma(0) = 1$, $\gamma(1) = -1$ and $\gamma(t)$ invertible for all $t$.'
+  lean: { status: open }
+- id: shift
+  place: 'Try shift'
+  claim: 'On the space of the bounded real sequences $(x_1, x_2, \dots)$ with the supremum norm let $S(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$. No bounded linear map $B$ of this space to itself with $\|B - S\| < 1$ is bijective.'
+  lean: { status: open }

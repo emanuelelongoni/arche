@@ -534,18 +534,18 @@ The function $f(x, y) = \frac{x^3}{x^2 + y^2}$ with $f(0, 0) = 0$ has the rule. 
 :::try four
 **Roads for four villages.** Four villages lie at the corners of a square with the side $1$. The two diagonals as roads connect them all, with the length $2\sqrt2 = 2.828\dots$ Find a shorter net of roads.
 +++ A hint
-A net may have crossings that are not villages. What must be true at a crossing where three roads meet, if no small shift of it makes the net shorter?
+A net may have junctions that are not villages. What must be true at a junction where three roads meet, if no small shift of it makes the net shorter?
 +++ Ours
-At such a crossing the three roads must make angles of $120$ degrees. So let two villages on the left be joined to a crossing $P$, and two on the right to a crossing $Q$, and join $P$ and $Q$ by a road parallel to the sides, in the middle. The roads from a village to its crossing make $60$ degrees with the direction of $PQ$, so each has the length $\frac{1/2}{\sin60°} = \frac1{\sqrt3}$. Seen in the direction of $PQ$, each of them covers $\frac1{2\sqrt3}$. So
+At such a junction the three roads must make angles of $120$ degrees. So let two villages on the left be joined to a junction $P$, and two on the right to a junction $Q$, and join $P$ and $Q$ by a road parallel to the sides, in the middle. The roads from a village to its junction make $60$ degrees with the direction of $PQ$, so each has the length $\frac{1/2}{\sin60°} = \frac1{\sqrt3}$. Seen in the direction of $PQ$, each of them covers $\frac1{2\sqrt3}$. So
 $$\frac4{\sqrt3} + 1 - \frac1{\sqrt3} = 1 + \sqrt3 = 2.732\dots$$
-At both crossings the angles are right. That no net at all is shorter is another matter, and takes a proof of its own.
+At both junctions all angles are $120$ degrees. That no net at all is shorter is another matter, and takes a proof of its own.
 :::
 
 ## Still open
 
 **Foam.** Cut the plane into rooms of equal area with walls as short as possible. The bees seem to know the answer, rooms with six equal sides, and Thomas Hales proved it in a paper of 2001. In space the question is older. In 1887 Lord Kelvin asked how to cut space into rooms of equal volume with the least area of the walls. Three walls must meet along an edge under angles of $120$ degrees, since a small step of the edge would save something otherwise. Kelvin gave a foam with this property in which all rooms look alike. For about a hundred years nobody knew a better one. In 1993 Denis Weaire and Robert Phelan found one with two kinds of rooms and walls smaller by about a third of a percent. [Nobody has proved that theirs is the best](https://en.wikipedia.org/wiki/Weaire%E2%80%93Phelan_structure). That a small step makes things worse says nothing about a completely different foam.
 
-**Roads.** How much can crossings save? For the three corners of a triangle with equal sides, the best net with a crossing has $\frac{\sqrt3}2 = 0.866\dots$ of the length of the best net without one. In 1968 Edgar Gilbert and Henry Pollak supposed that one can never save more, for any number of villages in the plane. A proof of 1990 had a gap. In December 2026 [two](https://arxiv.org/abs/2612.20640) [manuscripts](https://arxiv.org/abs/2612.29841) appeared that claim to prove it. They are a few days old, and one has to wait for others to read them.
+**Roads.** How much can one save with new junctions, away from the villages? For three villages at the corners of a triangle with the side $1$, the best net without new junctions has two of the sides, and the length $2$. Three roads that meet in the middle have the length $\sqrt3$. This is $0.866\dots$ times as long. In 1968 Edgar Gilbert and Henry Pollak supposed that in the plane one can never save a larger part, for any number of villages. A proof of 1990 had a gap. In December 2026 several proofs appeared, and [two](https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000017-v1.json) [of them](https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000162-v1.json) have been checked by computer, step by step. Gilbert and Pollak were right. People have only begun to read the proofs. For villages in space the same question is open: there the corners of a regular tetrahedron [are not the worst case](https://arxiv.org/abs/1101.2117), and nobody knows how much can be saved.
 
 :::answer 3
 **What is a derivative, if not a slope?** Answer for the last time. Say what goes in and what comes out, what is small compared with what, and what one can learn from it.

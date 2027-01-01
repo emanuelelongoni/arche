@@ -12,3 +12,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis concerns the centre $Z(G)$ and the quotient $G/Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z(G)$ is the quotient group by the centre.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis and conclusion use the notion of a finite $p$-group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion asks whether the derived subgroup $G'$ is a finite $p$-group.

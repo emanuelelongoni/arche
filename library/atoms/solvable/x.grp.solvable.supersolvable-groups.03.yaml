@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The true-or-false items ask whether groups of the stated orders are supersolvable.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (b) and (c) impose conditions on a normal Sylow subgroup, so the definition of a Sylow subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses say that a Sylow subgroup is normal, so normality in the ambient group is in use.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) distinguishes a normal cyclic Sylow subgroup from part (c), so the notion of a cyclic group is used.

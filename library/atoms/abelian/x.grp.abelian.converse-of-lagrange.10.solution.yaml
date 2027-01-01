@@ -24,6 +24,25 @@ references:
 - grp.cosets.index-multiplicative
 - grp.pgroups.maximal-subgroups
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.abelian.intermediate-subgroups
+  capability: apply
+  reason: With $H\le K\le G$ and $p$ dividing $[K:H]$, it supplies the subgroup $L$ with $H\le L\le K$ and $[L:H]=p$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It gives $[K:H]=[K:L][L:H]$, which both forces $[K:L]=n/p>1$ in (a) and reduces (b) to $[L:H]$ being $1$ or the prime $q$.
+- atom: grp.cosets.index
+  capability: read
+  reason: It identifies $[L:H]=1$ with $L=H$ and lets index $p>1$ rule out $L=H$ in (a).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (c) it makes $|L|$ both divisible by $3$, because $H\le L$, and a divisor of $12$, because $L\le A_4$.
+- atom: grp.abelian.eg-a4-not-clt
+  capability: apply
+  reason: It rules out the only possible intermediate order $|L|=6$ in $A_4$, completing part (c).
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It shows that $\langle (1\,2\,3)\rangle$ has order $3$ and that $A_4$ has order $12$, so $[G:H]=12/3=4$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], in the second argument for (a).'

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: The direct product $G=H\times K$ is taken with $H$ and $K$ as the two factors inside it.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The problem asks for a subgroup $S$ with $S\cap H=S\cap K=1$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition $S\ne(S\cap H)(S\cap K)$ uses the product of two subgroups as subsets.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) asks whether the two factors can be $p$-groups for one prime $p$.

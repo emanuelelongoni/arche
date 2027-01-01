@@ -44,6 +44,22 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.rewrite-to-a-normal-form
 - x.grp.free.words-and-relations.19
+requires:
+- atom: grp.free.quaternion-presentation.proof-model-by-matrices
+  capability: apply
+  reason: The reduction of every word to $a^i b^j$ with $0 \le i \le 3$ and $0 \le j \le 1$ uses the induction on the number of letters $b$ from the matrix proof of the quaternion presentation.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Once the eight words are normal forms, the conclusion that every such group has at most $8$ elements uses the normal-form bound.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: The final conclusion $G \cong Q_8$ from the model $A,B,C$ and the eight-element bound is statement 1 of the recognition theorem.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matrices $A$, $B$, $C$ used in part (b) are the displayed matrices defining $Q_8$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The verification $A^2 = B^2 = C^2 = -I$ and $AB = C$, hence $ABC = C^2 = -I$, uses the multiplication rules of $Q_8$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'

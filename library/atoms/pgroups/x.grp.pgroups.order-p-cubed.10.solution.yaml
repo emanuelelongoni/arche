@@ -27,6 +27,25 @@ references:
 - grp.pgroups.order-p-cubed-invariants
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.count-elements-by-order
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes each subgroup of order $p$ consist of $e$ and $p-1$ elements of order $p$, so distinct such subgroups share only $e$.
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: apply
+  reason: It supplies the counts of elements of order $p$ in $H_p$, $C_{p^2}\rtimes C_p$, $D_4$ and $Q_8$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It gives $\Phi(G) = Z(G)$ of order $p$ for a non-abelian group of order $p^3$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It defines the Frattini subgroup $\Phi(G)$ that is equated with $Z(G)$ and used to form $G/\Phi(G)$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It makes the subgroups of order $p^2$ exactly the maximal subgroups because they have index $p$.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It then counts the maximal subgroups of $G$ as the hyperplanes and gives $(p^2 - 1)/(p - 1) = p + 1$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

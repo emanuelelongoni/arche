@@ -27,7 +27,10 @@ body: '*The answer*
 
   *Step 4.* Part (c) holds. By Step 3 $t\in\sqrt J$. Also $ad-bc=\,ta-(a^2+bc)$ lies in $\sqrt J$. Conversely $A^2=tA-\det(A)I$
   shows that all generators of $J$ lie in $(t,\det)$. So $\sqrt J=\sqrt{(t,\det)}=(t,\det)$, because a prime ideal
-  contains with a power also the element. Use [[geo.vanish.strong]]. $\blacksquare$'
+  contains with a power also the element. Now let $f\in K[a,b,c,d]$ vanish at all these matrices over the algebraic closure $\bar K$. By
+  [[geo.vanish.strong]] some power $f^k$ is a combination of the four generators with coefficients in $\bar K[a,b,c,d]$. Take a $K$-linear map
+  $\bar K\to K$ that sends $1$ to $1$, and apply it to all coefficients of these factors. The generators and $f^k$ have coefficients in $K$, so this gives a
+  combination with factors in $K[a,b,c,d]$. Hence $f^k\in J$ and $f\in\sqrt J$. Conversely each element of $\sqrt J$ vanishes at all these matrices. $\blacksquare$'
 source:
   path: docs/proposals/levels/designs/nullstellensatz.yaml
   original: true

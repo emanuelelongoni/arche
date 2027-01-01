@@ -26,6 +26,16 @@ references:
 - grp.abelian.all-abelian-groups-of-order-n-cyclic
 - grp.abelian.number-of-abelian-groups
 - tech.count-by-successive-choices
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The factorization $n = p_1^{a_1} \cdots p_k^{a_k}$ leads to $N(n) = P(a_1) \cdots P(a_k)$ by the count theorem.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identifications $C_4 \times C_9 \cong C_{36}$ and $C_2 \times C_2 \times C_9 \cong C_2 \times C_{18}$ combine coprime cyclic pieces by the Chinese remainder theorem.
+- atom: grp.abelian.order-p-squared
+  capability: apply
+  reason: 'The listed classes use the classification of abelian groups of order $p^2$: the $2$-part is $C_4$ or $C_2 \times C_2$, and the $3$-part is $C_9$ or $C_3 \times C_3$.'
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

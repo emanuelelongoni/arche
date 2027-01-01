@@ -24,6 +24,28 @@ references:
 - grp.pgroups.odd-non-cyclic-has-normal-rank-two
 - grp.pgroups.omega-of-order-p-cubed
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.classification.order-8
+  capability: read
+  reason: The two non-abelian groups of order $8$ are exactly $D_4$ and $Q_8$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the solutions of $g^2=e$ are $e$, the half turn and the four reflections, six elements in all.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: In $Q_8$ the only solutions of $g^2=e$ are the two elements $\pm 1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $6$ does not divide $8$, those six solutions in $D_4$ cannot form a subgroup.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The dihedral example with $G=D_8$ and $w=x^4$, and its subgroup $\langle x^2,y\rangle$, use this description of $D_8$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: It gives $D_8/\langle x^4\rangle \cong D_4$ for the example with $G=D_8$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives $Q_8/Z(Q_8) \cong V_4$ for the example with $G=Q_8$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], misapplied: the set defined without choices is not

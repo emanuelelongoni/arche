@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The definition tells the reader what it means for the groups in all five parts to be divisible.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition introduces the additive groups $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$ that occur in the questions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group construction explains the group $\mathbb{Q}/\mathbb{Z}[1/2]$ in part (c).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The external direct product defines the finite product operation in $\mathbb{Q}\times C_2$ in part (a).
+- atom: grp.zoo.circle
+  capability: read
+  reason: The circle and roots-of-unity proposition says what the complex roots of unity of odd order in part (d) are.

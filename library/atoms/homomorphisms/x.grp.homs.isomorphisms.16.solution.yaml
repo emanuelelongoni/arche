@@ -35,6 +35,31 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It gives coordinatewise powers and products in $G_1$ and $G_2$, which yield $(x,y)$ order dividing $2$ exactly when both coordinates do.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It says the order of $(q,y)$ is the least common multiple of the orders of $q$ and $y$, which gives the counts in $G_2$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It identifies $q=\pm1$ as the elements of $Q_8$ of order dividing $2$ and $\pm i,\pm j,\pm k$ as the elements of order $4$.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: It supplies the addition modulo $4$ in $C_4$ and in $G_3$, where squaring gives $(2i,0)$ or $(0,2)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It says an isomorphism preserves abelianness and carries the set of squares, which separates $G_1$ from the others and $G_2$ from $G_3$.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list of groups of each order up to $15$ shows that only orders $4,6,8,9,10,12,14$ have more than one group to check.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: Its table supplies the counts $1,3,7,5,1$ of elements of order $2$ for $C_8,C_4\times C_2,C_2\times C_2\times C_2,D_4,Q_8$ and the order-$8$ element in $C_8$.
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: apply
+  reason: Its table supplies the counts $1,3,3,7,1$ of elements of order $2$ for the five groups of order $12$ and the orders separating the equal pairs.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]], [[tech.search-the-small-groups-first]].'

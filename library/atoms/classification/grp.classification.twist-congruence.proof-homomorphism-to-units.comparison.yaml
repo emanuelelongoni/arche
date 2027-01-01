@@ -17,3 +17,16 @@ source_proof_group:
 - grp.classification.twist-congruence.proof-conjugate-repeatedly
 - grp.classification.twist-congruence.proof-homomorphism-to-units
 references: []
+requires:
+- atom: grp.classification.twist-congruence.proof-homomorphism-to-units
+  capability: read
+  reason: The comparison describes this proof's assertion that $\rho$ is a homomorphism and its calculation with the unit group.
+- atom: grp.classification.twist-congruence.proof-conjugate-repeatedly
+  capability: read
+  reason: The comparison identifies this proof's repeated conjugation as the same induction done once for all $k$ in the other proof.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The repeated-conjugation proof is said to need only the fact that conjugation is a homomorphism, which is the content used here.
+- atom: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+  capability: read
+  reason: The comparison says the twist is a unit modulo $m$ whose order divides $|b|$, which is the bounded-order statement used here.

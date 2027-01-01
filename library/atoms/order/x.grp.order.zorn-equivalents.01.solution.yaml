@@ -31,6 +31,13 @@ references:
 - grp.order.eg-well-orderings
 - grp.order.every-set-a-group
 - grp.order.false-total-order-with-least-element
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The solution uses that every non-empty subset of the natural numbers has a least element when it handles the natural numbers, their lexicographic square and the orders copied across bijections.
+- atom: grp.order.poset
+  capability: read
+  reason: Parts (b), (c), (e) and (f) are decided by whether the order is total and whether a least element exists, so the definitions of total order and incomparable elements are needed.
 annotations:
   technique_note:
   - None from the registry. Each part checks the two conditions of the definition, totality and least

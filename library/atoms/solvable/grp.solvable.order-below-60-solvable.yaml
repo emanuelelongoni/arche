@@ -8,6 +8,13 @@ source:
   first: 156
   last: 158
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim is that every group in this range is solvable.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis bounds the order of the group by $60$.
 relations:
 - relation: uses
   target: grp.sylow.no-simple-below-60

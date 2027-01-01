@@ -12,6 +12,19 @@ source:
   first: 149
   last: 151
 references: []
+requires:
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The theorem says that the order is an invariant, complete on cyclic groups but not on all groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The invariant in question is the order $|G|$, finite or infinite.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Completeness is claimed on the family of cyclic groups.
+- atom: grp.zoo.cn
+  capability: read
+  reason: '$\mathbb{Z}/n$ is the cyclic group of order $n$ that shows every finite value occurs.'
 relations:
 - relation: equivalent-to
   target: grp.foundations.cyclic-classification

@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) forbids an element of order $6$, and part (c) speaks of more than one element of order $2$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (b) assumes a Sylow $2$-subgroup is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) and the target $C_{12}$ use the notion of a cyclic group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) assumes a normal subgroup of order $3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) assumes that $G$ is not abelian.
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: read
+  reason: The groups $A_4$, $\mathrm{Dic}_3$, $C_{12}$ and $D_6$ in the conclusions are described among the five groups of order $12$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each part asks to prove an isomorphism statement about $G$.

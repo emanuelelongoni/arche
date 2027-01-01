@@ -17,6 +17,22 @@ source:
 references:
 - grp.products.false-conjugate-images-infinite-cyclic
 - grp.products.false-same-image-same-product
+requires:
+- atom: grp.products.equivalent-actions
+  capability: state
+  reason: All three parts are about when $\varphi\sim\psi$, so the exact definition of equivalence of actions is what is being characterised.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part 2 concludes something about the groups $N\rtimes_\varphi H$ and $N\rtimes_\psi H$ and writes down a map between their pairs.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The acting group is $H=\langle x\rangle$, finite or infinite, and the criteria are stated through the value of an action at the generator $x$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 1 and 2 compare $\varphi(H)$ and $\psi(H)$ by asking whether they are conjugate subgroups of $\operatorname{Aut}(N)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 asserts that the two semidirect products are isomorphic and names an isomorphism.
 relations:
 - relation: uses
   target: grp.homs.aut-of-cyclic

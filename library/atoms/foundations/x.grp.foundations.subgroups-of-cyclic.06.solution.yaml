@@ -24,6 +24,22 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.roots-of-identity-among-powers
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The assertion that every element of $H$ satisfies $x^d=e$ is justified because the order of each element of $H$ divides $d$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: In a cyclic group of order $n$ with $d\mid n$, the number of powers solving $x^d=e$ is $\gcd(d,n)=d$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: In the comparison case every element is a power of one generator.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group of order $n$ has a generator of order $n$, which lets the count be applied to powers of that generator.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The counterexample $V_4$ has all four elements satisfying $x^2=e$ and three subgroups of order $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic group

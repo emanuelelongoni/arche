@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks for the subgroups of $S_3 \times C_2$ and $S_3 \times C_3$, where $S_3$ is the symmetric group on three letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$ and $C_3$ are cyclic groups of orders $2$ and $3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question counts subgroups of the direct products $S_3 \times C_2$ and $S_3 \times C_3$ and compares them with products $A \times B$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The objects being counted are subgroups of these direct products.

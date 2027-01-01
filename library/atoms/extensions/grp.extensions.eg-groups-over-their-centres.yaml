@@ -18,3 +18,19 @@ source:
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The first step that the centre of a non-abelian group of order $8$ is non-trivial comes from this theorem.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: 'It is applied twice: to rule out $Z(G)$ of order $4$, and to show that $G/Z(G)$ of order $4$ is not cyclic.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The orders of $Z(G)$, $\lbrace e, r^2 \rbrace$ and $\lbrace \pm 1 \rbrace$ are statements about the centre.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The conclusion says that $G$ is a central extension of $C_2$ by $V_4$, so the notion of central extension is used.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The same conclusion describes the extension through its non-zero commutator pairing.

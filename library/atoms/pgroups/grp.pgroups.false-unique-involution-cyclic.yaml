@@ -11,6 +11,16 @@ source:
   first: 448
   last: 456
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim concerns a $2$-group, so the general notion of a prime-power group is needed.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The hypothesis is that the group has exactly one involution.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The assertion says that having a unique involution forces the group to be cyclic.
 relations:
 - relation: same-idea-as
   target: grp.classification.false-unique-involution-cyclic

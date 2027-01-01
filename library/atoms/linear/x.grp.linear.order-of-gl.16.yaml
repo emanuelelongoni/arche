@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The question names $U_n(\mathbb{F}_q)$, so the upper unitriangular group must be known.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is $GL_n(\mathbb{F}_q)$ and later $GL_2(\mathbb{F}_q)$, so the general linear group is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The task asks when $U_n(\mathbb{F}_q)$ is a Sylow $p$-subgroup and counts Sylow $p$-subgroups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The phrase vectors fixed by all its elements uses the definition of fixed points of a group action.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The assertion that the fixed vectors form a line of $\mathbb{F}_q^2$ uses the span of a vector as a one-dimensional subspace.

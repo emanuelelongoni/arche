@@ -12,6 +12,16 @@ source:
   last: 495
 references:
 - grp.products.unique-nontrivial-action-of-prime
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The claim supposes that $H$ acts on $N$ in two ways, so the notion of a group action is needed.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The products $N \rtimes H$ in the claim are semidirect products built from those actions, so their construction is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion says the two semidirect products are isomorphic, so the meaning of isomorphic groups is needed.
 relations:
 - relation: contrasts-with
   target: grp.products.unique-nontrivial-action-of-prime

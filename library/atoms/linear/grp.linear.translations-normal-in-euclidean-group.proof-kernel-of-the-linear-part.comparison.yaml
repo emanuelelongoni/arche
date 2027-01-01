@@ -23,3 +23,10 @@ source_proof_group:
 - grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part
 references:
 - grp.products.affine-group
+requires:
+- atom: grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula
+  capability: read
+  reason: The direct proof is followed for computing the conjugate and obtaining the formula first.
+- atom: grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part
+  capability: read
+  reason: The kernel proof is followed for subtracting the image of $0$ to make one homomorphism serve both the quotient and normality.

@@ -31,6 +31,22 @@ references:
 - grp.solvable.abelianisation
 - tech.abelianise
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The count $\sigma_a$ is read as the value of a word in $\mathbb{Z}$ when $a$ is sent to $1$ and every other symbol to $0$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: To show $\sigma_a(w) = \sigma_a(\rho(w))$ one checks that deleting a single inverse pair does not change the count.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The word $\rho(w)$ is the unique reduced word obtained from $w$, and part (a) compares $\sigma_a$ on $w$ and on $\rho(w)$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It gives that the values of reduced words under $a \mapsto 1$ define a homomorphism $F(X) \to \mathbb{Z}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Parts (b) and (c) use that $\sigma_a$ takes inverses to negatives and $w^n$ to $n\,\sigma_a(w)$.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]], to get $\sigma_a$ as a homomorphism with nothing to check; [[tech.abelianise]],

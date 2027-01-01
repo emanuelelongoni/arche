@@ -24,6 +24,28 @@ references:
 - grp.classification.order-statistics-complete-up-to-15
 - grp.classification.twist-determines-the-group
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The first group is handled as pairs in $C_2$ times $Q_8$ with componentwise multiplication.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: In $C_2$ times $Q_8$, squaring gives $(e,q^2)$ with $q^2$ equal to $1$ or $-1$, and $Q_8$ is not abelian.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The assertion that the centre of $Q_8$ consists of $1$ and $-1$ comes from the centre computation for $Q_8$.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: The theorem gives the unique normal form $a^i b^j$ with $0 \le i,j < 4$ for the elements of the semidirect product.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Central elements of the semidirect product are found by testing commutation with $a$ and $b$.
+- atom: grp.classification.isomorphism-invariant
+  capability: recognise
+  reason: The number of squares is used as an isomorphism invariant to show that the two groups are not isomorphic.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The count of elements of order $2$ uses the criterion that a non-identity element has order $2$ exactly when its square is $e$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

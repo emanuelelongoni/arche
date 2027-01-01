@@ -25,6 +25,37 @@ references:
 - grp.foundations.exponent-two-abelian
 - lesson.grp.classification.orders-4p-and-p-squared-q
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: As $K$ has index $2$ it is normal and every element outside $K$ is of the form $hb$ with $h \in K$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $b$, an element outside $K$, is an automorphism of the normal subgroup $K$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Expanding $b (xy) b^{-1}$ in two ways uses $(xy)^{-1} = y^{-1} x^{-1}$ to obtain $y^{-1} x^{-1} = x^{-1} y^{-1}$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: From $y^{-1} x^{-1} = x^{-1} y^{-1}$ one takes inverses to get $xy = yx$, and abelianness also makes conjugation by $h \in K$ trivial.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Since $|K| = 9$, no element of $K$ has order $2$, so the property gives exactly $9$ involutions, all outside $K$.
+- atom: grp.classification.order-30
+  capability: apply
+  reason: For order $30$ the theorem gives the cyclic half of order $15$, and the twist $-1$ identifies $D_{15}$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The direct recognition of a dihedral group applies because $K$ is cyclic of order $15$ and an outside element inverts it.
+- atom: grp.classification.order-18
+  capability: apply
+  reason: For order $18$ the property must be checked among the five groups classified by that theorem.
+- atom: grp.classification.order-18-model-invariants
+  capability: apply
+  reason: The involution counts in the table are $1,1,9,3,9$, so exactly $D_9$ and $\mathrm{Dih}(C_3 \times C_3)$ have nine involutions.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The calculation $(hb)^2 = e$ uses that an element outside $K$ has order $2$, so $b^2 = e$.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]].'

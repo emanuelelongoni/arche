@@ -28,6 +28,25 @@ references:
 - grp.order.maximal-and-greatest
 - tech.drop-a-hypothesis
 - x.grp.order.lattice.04
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The characterization uses that a single $b\in B$ above every element of $B$ is a greatest element of $B$.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: A finite non-empty chain has a greatest element via the existence of a maximal element.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: Statement 3 supplies that a maximal element of a chain is its greatest element.
+- atom: grp.order.finite-lattice-is-complete
+  capability: apply
+  reason: For finite non-empty $B$ in a lattice, the join $\bigvee B$ exists and lies above every element of $B$.
+- atom: grp.order.eg-divisibility-complete
+  capability: apply
+  reason: The counterexample uses that $(\mathbb{N},\mid)$ is a complete lattice, hence a lattice.
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: The counterexample uses that $\operatorname{Sub}(S_3)$ is a complete lattice, hence a lattice.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]: the condition is found by asking which property of $B$ the argument for

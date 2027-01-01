@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question assumes that $P$ is a $p$-subgroup of $GL_n(\mathbb{F}_p)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is $GL_n(\mathbb{F}_p)$ and the basis is a basis of $\mathbb{F}_p^n$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The conclusion asks for a basis in which every element of $P$ is upper unitriangular.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The final deduction is that $P$ is nilpotent of class at most $n - 1$.

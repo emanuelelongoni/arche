@@ -30,6 +30,40 @@ references:
 - grp.products.internal-direct-sum
 - tech.do-linear-algebra-over-fp
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Part (a) checks the vector space axioms, the only delicate case being $(1 + 1)a = 0 \cdot a = 0$ against $a + a = 2a = 0$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The basis $B$ spans $A$ and is linearly independent, and the maximality argument enlarges a basis candidate.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: A linear relation involves finitely many elements, and $F \cup \lbrace c \rbrace$ independent forces the coefficient $\lambda$ to vanish.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The conditions that $B$ spans $A$ and that $a$ is not in the span of $B$ are statements about the span of a set.
+- atom: grp.products.independence-is-finitary
+  capability: apply
+  reason: Independence is decided on finite subfamilies, which justifies taking a finite $F \subseteq B$.
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: The span and intersection conditions make $A$ the internal direct sum of the $\langle b \rangle$.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma produces the maximal element $B$ of the set of linearly independent subsets.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The solution records that the axiom of choice enters exactly through Zorn's lemma.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: Part (d) uses that the product is uncountable while a countable direct sum would be countable.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: Part (d) identifies $\prod_k C_2$ with $\bigoplus_{b \in B} C_2$ and counts this direct sum.
+- atom: set.size.same-size
+  capability: apply
+  reason: Part (d) determines the size of $B$ by comparing the sizes of the product and the direct sum.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: the group of exponent $2$ is treated as a vector space over $\mathbb{F}_2$.

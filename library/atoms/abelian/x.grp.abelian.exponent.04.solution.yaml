@@ -22,6 +22,22 @@ solves: x.grp.abelian.exponent.04
 techniques: []
 references:
 - grp.abelian.false-order-of-product-is-lcm
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity is unfolded at the start of (a), where $(ab)^k=a^k b^k$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It reduces $a^6$ to $a^2$ and $b^4$ as written when testing $(ab)^6$ and $(ab)^4$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $(ab)^{12}=e$, $a^2\ne e$ and $b^4\ne e$ into divisibility statements about the orders.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It computes $b^4$ in $C_6$, $g^5$, $g^3$ and $g^8$ in $C_{30}$ as $6/\gcd(6,4)=3$, $30/5=6$, $30/3=10$ and $30/\gcd(30,8)=15$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives the elements of $S_3$ of orders $2$ and $3$ and shows there is none of order $6$.
 annotations:
   technique_note:
   - None from the registry. Part (a) tests $(ab)^d$ at the maximal proper divisors $d$ of $12$; parts

@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (a) asks whether $G$ is solvable.
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: Parts (b) and (c) concern subgroups of index $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether those subgroups are cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (d) asks about a normal Sylow $7$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The word normal in part (d) is the normality of a subgroup.

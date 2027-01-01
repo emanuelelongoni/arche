@@ -19,3 +19,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) to (c) concern homomorphisms, their kernels and their images.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (b), (d) and (e) ask about isomorphic images or quotients.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Parts (a) and (e) use the finite orders $\lvert H\rvert$ and $\lvert G\rvert$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (e) assumes $N\trianglelefteq G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (d) and (e) ask about quotients isomorphic to $C_3$ or to $G$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: '$S_3$ in (d) is the symmetric group on three points.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_3$ in (d) is the cyclic group of order $3$.'

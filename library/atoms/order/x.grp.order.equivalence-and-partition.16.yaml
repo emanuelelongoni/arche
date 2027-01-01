@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question starts with $K \le H \le G$ and asks about cosets formed from these subgroups.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (a) and (b) ask how a left coset of $H$ in $G$ decomposes into left cosets of $K$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (b) and (c) count the number as $[H:K]$ and conclude $[G:K]=[G:H]\,[H:K]$.

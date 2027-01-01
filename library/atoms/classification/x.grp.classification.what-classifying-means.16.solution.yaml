@@ -36,6 +36,37 @@ references:
 - grp.zoo.dic3
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In (a) it gives that $C_n$ has exactly one subgroup of each order dividing $n$, all cyclic, so $c(C_n)$ is the number of divisors of $n$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It supplies that a cyclic subgroup of order $d$ has exactly $\varphi(d)$ generators, which is the grouping behind $N_d/\varphi(d)$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol $\varphi(d)$ in the formula $c(G)=\sum_d N_d/\varphi(d)$ is Euler's function defined there.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives that $\langle x\rangle$ has $|x|$ elements, so the proof can sort elements by the order of the cyclic subgroup they generate.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It supplies that $\langle x\rangle$ is a subgroup, so each element generates exactly one cyclic subgroup.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The counts $N_d$ in the formula are the order statistics, and the conclusion is that two groups with the same order statistics have the same $c$.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: It gives the counts of elements of each order for $C_8$, $C_4\times C_2$, $C_2^3$, $D_4$ and $Q_8$ from which the five values in (b) are computed.
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: apply
+  reason: It gives the element-order counts for $C_{12}$, $C_6\times C_2$, $A_4$ and $D_6$ used in (d).
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The group $\mathrm{Dic}_3$ whose element orders are used in (d) is defined there.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: It gives the counts $1,1,2,6,2$ of elements of orders $1,2,3,4,6$ in $\mathrm{Dic}_3$ that enter the computation of $c$ in (d).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'

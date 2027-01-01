@@ -17,3 +17,19 @@ source_proof_group:
 - grp.zoo.v4-characterisation.proof-fill-the-table
 - grp.zoo.v4-characterisation.proof-internal-direct-product
 references: []
+requires:
+- atom: grp.zoo.v4-characterisation.proof-fill-the-table
+  capability: read
+  reason: The table proof is the one that uses cancellation and Lagrange to force the whole table of a group of order $4$ and exponent $2$.
+- atom: grp.zoo.v4-characterisation.proof-internal-direct-product
+  capability: read
+  reason: The product proof is the one that splits the group and uses heavier results about abelianness and internal direct products.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The comparison says the table proof uses Lagrange's theorem, whose constraint on subgroup orders the table argument relies on.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The product proof uses the result that exponent two implies abelian before it can split the group into subgroups of order $2$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The product proof recognises the split group as an internal direct product of two subgroups.

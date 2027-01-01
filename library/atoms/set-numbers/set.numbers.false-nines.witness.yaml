@@ -16,6 +16,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: set.numbers.reals
+  capability: read
+  reason: The numbers $0.999\ldots$ and $1$ are treated as classes of the sequences $x_n=1-10^{-n}$ and $1$, and null differences make the classes equal.
+- atom: set.numbers.rationals-work
+  capability: apply
+  reason: The estimates with $10^{-n}$ and a rational $\varepsilon>0$ use that the fractions form an ordered field.
 refutes: set.numbers.false-nines
 parts:
 - id: the-computation

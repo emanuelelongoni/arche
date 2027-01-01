@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.extensions.false-fusion-in-the-centraliser
 - grp.extensions.false-power-map-with-abelian-subgroup
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: 'The failure of step 5 rests on the meaning of abelian: elements of $P$ commute with one another, not with $u=(1\,2\,3)$ outside $P$.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser $N_{A_4}(V_4)$ is the set of elements carrying $V_4$ to itself, so $u=(1\,2\,3)$ lies in it and not in $P$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition $P\le Z(N_G(P))$ means every element of $P$ commutes with every element of the normaliser, which $(1\,2)(3\,4)$ and $u=(1\,2\,3)$ fail.
+- atom: grp.extensions.burnside-normal-complement
+  capability: state
+  reason: Burnside's theorem is the result whose hypothesis is exactly $P\le Z(N_G(P))$, the condition step 5 needs and $A_4$ at $p=2$ lacks.
+- atom: grp.extensions.burnside-fusion
+  capability: state
+  reason: The fusion lemma states precisely what step 4 uses, with its requirement that $P$ be an abelian Sylow subgroup.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by checking which group the conjugating element lives in.

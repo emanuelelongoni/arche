@@ -1,6 +1,6 @@
 import { test as check } from "node:test";
 import assert from "node:assert/strict";
-import { cube, cyclesOf, fromTwo, minus, MIRROR, mod, over, plus, quintic, SPLITS, sum3, times, turn, type C } from "../../components/study/hands/fld-radical/radical.ts";
+import { cube, cyclesOf, fromTwo, minus, MIRROR, mod, over, plus, quintic, SPLITS, sum3, times, turn, type C, cubes } from "../../components/study/hands/fld-radical/radical.ts";
 
 const near = (a: C, b: C, e = 1e-6) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < e, `${a} ${b}`);
 
@@ -54,4 +54,15 @@ check("two images settle the map, and it fixes one place, none or all", () => {
 check("x to 1/(1 - x) is a turn by 240 degrees in the variable (x + ω)/(x + ω²)", () => {
   const right = (x: C) => over(plus(x, turn(120)), plus(x, turn(240)));
   for (const x of [[1.2, 1.4], [-2, 0.3], [3, 0]] as C[]) near(right(over([1, 0], minus([1, 0], x))), times(turn(240), right(x)));
+});
+
+check("the two third powers for three roots with the sum 0", () => {
+  const steps = Array.from({ length: 9 }, (_, i) => (i - 4) / 2), say = (z: C) => z.map((t) => t.toFixed(1)).join();
+  let equal = 0;
+  for (const a of steps) for (const b of steps) for (const c of steps) for (const d of steps) {
+    const x: C[] = [[a, b], [c, d], [-a - c, -b - d]], { pair, same } = cubes(x), direct = [cube(sum3(x)), cube(sum3([x[0], x[2], x[1]]))];
+    direct.forEach((z, i) => assert.ok(Math.hypot(z[0] - pair[i][0], z[1] - pair[i][1]) < 1e-9));
+    if (same) equal++, assert.equal(say(pair[0]), say(pair[1]));
+  }
+  assert.equal(equal, 129);
 });

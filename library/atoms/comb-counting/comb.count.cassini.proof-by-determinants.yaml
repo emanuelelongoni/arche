@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.count.fibonacci
+  capability: read
+  reason: The matrix identity is checked using the Fibonacci numbers $F_{n+1},F_n,F_{n-1}$ and the row update $(F_{n+1}+F_n,\,F_{n+1})$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The determinant of the right-hand matrix is read from the entries $F_{n+1},F_n,F_{n-1}$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The determinant of the left side is $(-1)^n$ because determinants multiply under taking the $n$-th power of the matrix.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiplying the right side by the matrix gives the rows $(F_{n+1}+F_n,\,F_{n+1})$ and $(F_n+F_{n-1},\,F_n)$.
 proves: comb.count.cassini
 parts:
 - id: idea

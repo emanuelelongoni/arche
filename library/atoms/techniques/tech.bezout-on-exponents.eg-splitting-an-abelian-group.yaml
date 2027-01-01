@@ -22,3 +22,19 @@ references:
 - grp.abelian.primary-decomposition
 - grp.abelian.primary-decomposition.proof-bezout-idempotents
 - grp.products.internal-direct-product
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: It gives $um+vn=1$ from $gcd(m,n)=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites $x$ as $x^{vn}\cdot x^{um}$ and gives $(x^{vn})^m=(x^{mn})^v=e$ and $(x^{um})^n=(x^{mn})^u=e$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: It gives the subgroups $A[m]$ and $A[n]$ and their meaning, so $A=A[m]A[n]$ uses exactly those subgroups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $A$ is abelian, it makes both subgroups normal.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $A=A[m]A[n]$, trivial intersection and both normal, it makes $A$ their internal direct product.

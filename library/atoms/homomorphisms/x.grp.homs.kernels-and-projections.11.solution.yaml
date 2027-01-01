@@ -27,6 +27,34 @@ references:
 - grp.homs.kernel-normal
 - grp.solvable.commutator
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The proof uses that $f(A)$ is a subgroup of $M$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $M$ is abelian, every subgroup of $M$, in particular $f(A)$, is normal.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It forms the quotient projection $\pi:M\to M/f(A)$ with kernel $f(A)$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It shows that $\varphi=\pi\circ f:G\to M/f(A)$ is a homomorphism once $\pi$ and $f$ are.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It justifies $f(x)f(A)=f(A)$ exactly when $f(x)\in f(A)$ in the computation of $\ker\varphi$.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: It supplies the formula $\ker\varphi=f^{-1}(f(A))=AK=A$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It concludes that $A$, being a kernel on $G$, is normal.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The matrix application uses $\det(XY)=\det X\det Y$ to make $\det:GL_2(\mathbb{R})\to\mathbb{R}^\times$ a homomorphism.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The matrices of positive determinant and of determinant $\pm1$ are preimages of subgroups of $\mathbb{R}^\times$ and hence subgroups containing the kernel.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]].'

@@ -22,6 +22,37 @@ references:
 - grp.series.characteristically-simple-group
 - grp.series.false-minimal-normal-subgroup-is-simple
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Minimality of $M$ is used to rule out a normal subgroup strictly between $\lbrace e\rbrace$ and $M$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The discussion identifies when the only minimal normal subgroup of $M$ is $M$ itself using simplicity.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: A finite non-simple $M$ has a minimal normal subgroup $L\ne M$, which supplies the failing case.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The counterexample takes $G=A_4$ and $M=V_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The class sizes $1,3,4,4$ of $A_4$ and its three double transpositions are used to identify its normal subgroups.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: A normal subgroup of $A_4$ must be a union of whole conjugacy classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The size of a subgroup union containing $e$ is required to divide $12$, leaving only $1$, $4$ or $12$ here.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The subgroup $L$ of order $2$ is minimal normal in $V_4$ because $V_4$ is abelian and every nonidentity element has order $2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $V_4$, including $\langle(1\,2)(3\,4)\rangle$, is normal in $V_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by $(1\,2\,3)$ is seen to move $\langle(1\,2)(3\,4)\rangle$, so $L$ is not normal in $A_4$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

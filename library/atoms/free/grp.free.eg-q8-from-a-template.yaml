@@ -41,3 +41,22 @@ source:
 references:
 - grp.free.metacyclic-by-generators
 - grp.zoo.q8
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The example reads the template $T$, so one must know what it means for a group to fit a template and for a template to define a group.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancelling $c$ on the right of $c\cdot c=ab\cdot c$ shows that $c=ab$ is redundant.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancelling $a$ on the left of $a\cdot a=a\cdot bab$ gives $a=bab$, from which the commutation rule follows.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The relations are used to conclude that $a$, $b$ and $c$ each have order $4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The model showing that some group fits $T$ is the group $Q_8$ of the complex matrices $\pm I,\pm A,\pm B,\pm C$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives the products $A^2=B^2=C^2=-I$ and $AB=C$, which show that $Q_8$ fits $T$.

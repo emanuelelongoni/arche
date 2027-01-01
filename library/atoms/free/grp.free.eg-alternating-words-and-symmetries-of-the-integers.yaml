@@ -21,3 +21,10 @@ source:
   last: 476
 references:
 - grp.free.infinite-dihedral-as-free-product
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The count of exactly two reduced sequences of each length in $C_2 \ast C_2$ uses the reduced sequences of a free product.
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: The table's images $\tau_{-k}$, $\tau_{k}$, $\rho_{-k}$ and $\rho_{k+1}$ come from the isomorphism $s \mapsto \rho_0$, $t \mapsto \rho_1$ proved in that theorem.

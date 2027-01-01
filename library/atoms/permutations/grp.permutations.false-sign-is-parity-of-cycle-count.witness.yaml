@@ -12,3 +12,10 @@ source:
   last: 505
 refutes: grp.permutations.false-sign-is-parity-of-cycle-count
 references: []
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The witness contrasts the value $-1$ with the fact that the identity is even, which is read from the definition of sign given there.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The statement that the identity of $S_3$ has $c = 3$ cycles, all fixed points, uses the convention in the definition of cycle type that fixed points count as cycles.

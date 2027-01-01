@@ -38,3 +38,25 @@ source:
   last: 200
 references:
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The first case concerns $PGL_2(\mathbb{F}_3)$ acting on the projective line.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The second case concerns $SL_2(\mathbb{F}_3)$ acting on the same four points.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Both cases use the four points $\infty,0,1,2$ of $P^1(\mathbb{F}_3)$ and the Möbius maps written out.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted order $24$ of $SL_2(\mathbb{F}_3)$ uses the special-linear order formula.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton gives the quadratic relation for the trace $\tau$ that forces $A$ to be a scalar multiple of the identity.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The answer reads a faithful action of order $24$ as an injective homomorphism into the permutations of four points, hence onto.
+- atom: tech.distinguish-by-an-invariant
+  capability: read
+  reason: The non-isomorphism is decided by the invariant number of elements of order $2$.

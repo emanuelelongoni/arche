@@ -13,6 +13,25 @@ source:
 refutes: grp.linear.false-lifting-without-perfect
 references:
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The counterexample uses $N = SL_2(\mathbb{F}_4)$ as a normal subgroup that is neither in $Z$ nor all of $G$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The witness forms $G/Z = PGL_2(\mathbb{F}_4)$, so the definition of the projective general linear group is needed to read that quotient.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies the stated centre $Z$ of $GL_2(\mathbb{F}_4)$ with the scalar matrices, whose order is $3$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted order $180$ of $G = GL_2(\mathbb{F}_4)$ is used to see that $N$ is not equal to $G$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted order $60$ of $N = SL_2(\mathbb{F}_4)$ is used to see that $N$ is not inside the centre of order $3$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: Statement 4 supplies the simplicity of $G/Z = PGL_2(\mathbb{F}_4)$ because every element of $\mathbb{F}_4^\ast$ is a square.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean
   declaration: Arche.Lessons.Sol.L4.B9.liftingWithoutPerfect

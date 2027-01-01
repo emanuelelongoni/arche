@@ -12,6 +12,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.projective.plane-over-field
+  capability: read
+  reason: The six points and the lines $p_1p_2$, $p_4p_5$ and the other named lines all live in $P^2(K)$, so that projective plane is needed.
+- atom: geo.varieties.projective
+  capability: read
+  reason: The conclusion speaks of a homogeneous polynomial $Q$ in $K[x,y,z]$ vanishing at projective points, which rests on homogeneous equations for projective space.
 relations:
 - relation: equivalent-to
   target: geo.projective.pascal

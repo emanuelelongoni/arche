@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_2(\mathbb{F}_3)$ as the group of invertible matrices named in the question.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The requested $G'$ is the derived subgroup of $G$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The requested $G^{\mathrm{ab}}$ is the abelianisation $G/G'$.

@@ -20,3 +20,25 @@ references:
 - grp.products.false-goursat-quotient-is-a-common-quotient
 - grp.products.subdirect-is-fibre-product
 - grp.zoo.a4
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The example uses simplicity of $A_5$ to restrict its quotients to orders $1$ and $60$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The example uses that the normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$.
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: The example is about subdirect products of $A_5$ and $A_4$ and their projections.
+- atom: grp.products.subdirect-is-fibre-product
+  capability: apply
+  reason: This result forces the only subdirect product of $A_5$ and $A_4$ to be $A_5 \times A_4$.
+- atom: grp.products.goursat
+  capability: read
+  reason: The displayed quintuple $(A_4, 1, A_4, 1, \mathrm{id})$ is Goursat data for the graph subgroup.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The example exhibits $A_4$ as the even permutations of $A_5$ fixing $5$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison of quotient orders of $A_5$ and $A_4$ uses quotient groups by normal subgroups.

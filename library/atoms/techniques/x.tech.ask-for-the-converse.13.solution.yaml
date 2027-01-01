@@ -16,6 +16,25 @@ references:
 - grp.sylow.conjugacy
 - grp.sylow.normal-iff-unique
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It justifies line B, that $Q$ is a conjugate of $P$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $P$ is what makes line C give $g P g^{-1} = P$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: To read the counterexample, the subgroups of order $8$ in $S_4$ are Sylow $2$-subgroups.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The data sheet gives $S_4$ of order $24$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three Sylow $2$-subgroups in $S_4$ that show the conditions in line E allow the value $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Lagrange''s theorem turns the orders $24$ and $8$ into the index $[S_4 : P] = 3$.'
 annotations:
   technique_note:
   - None from the registry. The proof applies the conjugacy of Sylow subgroups ([[grp.sylow.conjugacy]])

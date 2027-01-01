@@ -16,6 +16,22 @@ source:
   last: 308
 references:
 - grp.order.false-distributive-means-cyclic
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The phrase every finitely generated subgroup is cyclic uses finite generation of a subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of locally cyclic and statement 3 are formulated with cyclic subgroups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Statement 1 asserts that a locally cyclic group is abelian.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Conditions 2 and 3 are assertions about $\operatorname{Sub}(G)$.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The property of $\operatorname{Sub}(G)$ being distributive is defined there.
 relations:
 - relation: uses
   target: grp.abelian.finitely-generated-structure

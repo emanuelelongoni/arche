@@ -18,3 +18,22 @@ references:
 - grp.extensions.false-isomorphic-middle-groups-equivalent
 - grp.extensions.h2-of-cyclic
 - grp.extensions.twisted-classes
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: It says what the classes in $H^2$ are, so the three classes $[f_0], [f_1], [f_2]$ are read correctly.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: For $Q=C_3$ with trivial action it gives $H^2\cong A/3A=A$, hence exactly three classes.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: It constructs the middle group from each cocycle by $(a,x)(b,y)=(a+x\cdot b+f(x,y),xy)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The zero class gives the direct product $C_3\times C_3$, so the direct product construction is used for that middle group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $\operatorname{Aut}(C_3)\cong C_2$, so there is no non-trivial homomorphism $C_3\to\operatorname{Aut}(C_3)$ and the action is trivial.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A lift with $u^3=a\ne0$ has order $9$, which shows its middle group is $C_9$.

@@ -31,6 +31,34 @@ references:
 - grp.sylow.eg-order-twenty
 - grp.sylow.false-converse-of-higher-power-congruence
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The factorisation $36 = 2^2 \cdot 9$ makes the Sylow $2$-subgroups have order $4$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The elements $a$ and $b$ are transpositions from the cycle notation and $ab$ is their product.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The elements $a$ and $b$ involve disjoint sets of points, so they commute and $S_{a,b}$ is a subgroup.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set $\lbrace e, a, b, ab \rbrace$ is verified to be a subgroup of order $4$ by closure under products.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count $3 \cdot 3 = 9$ of choices of $a$ and $b$ uses the product counting rule.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting theorem says that $n_2$ divides $9$, so $n_2 \le 9$.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: 'Part 1 gives the orbit size $[S : S\cap R]$, while part 2 gives the hypothesis checked in (c).'
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The list $1, 2, 2, 4$ partitions the nine Sylow $2$-subgroups into orbits under $S$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The argument that conjugation by an element of $S$ fixes $(1\,2)$ and keeps its orbit among the two chosen subgroups uses how conjugation relabels a permutation.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'

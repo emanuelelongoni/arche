@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: Lines C and E quote the Sylow restrictions $n_5\in\{1,21\}$ and $n_7\in\{1,15\}$.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: Line C counts $21\cdot4$ and $15\cdot6$ elements of prime order, relying on the disjointness of distinct prime-order subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: Lines A, B, F and G discuss subgroups whose indices are 5, 35, 3 and 7.
+- atom: grp.actions.smallest-prime-index
+  capability: read
+  reason: Lines A and F turn an index equal to the smallest prime into normality.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion concerns normal subgroups of orders 35 and 7 and normal subgroups of quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line F forms the quotient groups G/S of order 21 or 15.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Line F takes the preimage M of a normal subgroup under the quotient map.

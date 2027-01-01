@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The proof compares elements of $C$ and $D$ using the order axioms and uses antisymmetry to show $C\cap D=\lbrace b\rbrace$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The sets $C$ and $D$ are chains, and the claim is that $C\cup D$ is a chain from $a$ to $c$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: A chain from $a$ to $b$ has $a$ and $b$ as its least and greatest elements, so those order notions are used.

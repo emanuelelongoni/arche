@@ -26,6 +26,22 @@ references:
 - grp.pgroups.unique-subgroup-of-order-p
 - grp.sylow.counting
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: It forces the number of subgroups of order $p$ to be $1$ modulo $p$, which gives (c) and restricts $p$ in (d).
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order $p$ is cyclic and every element other than $e$ generates it, so each subgroup of order $p$ contains $p-1$ elements of order $p$, each generating that subgroup.
+- atom: grp.pgroups.eg-subgroup-counts-of-order-8
+  capability: apply
+  reason: It records that $Q_8$ has one subgroup of order $2$ and that $C_4 \times C_2$ has three subgroups of order $2$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It gives that $V_4$ has three subgroups of order $2$, which supplies the first example in (d).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The componentwise product in $C_p \times C_p$ makes its $p^2-1$ nonidentity elements have order $p$, as used in (a).
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

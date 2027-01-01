@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The maps in $A_m$ have domain and codomain $\mathbb{Z}/m$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The parameter $u$ is required to be a unit modulo $m$.
+- atom: grp.classification.order-8
+  capability: read
+  reason: Part (b) asks which of the five groups of order $8$ is $A_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks for the centre of $A_8$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (d) asks for $\operatorname{Aut}(D_m)$ and its isomorphism type.

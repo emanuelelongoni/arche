@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its convention $[a,b] = a^{-1}b^{-1}ab$, $[a,b,c] = [[a,b],c]$ and $a^b = b^{-1}ab$ fixes the iterated commutators and conjugates to be computed.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The question takes $x = (1\,2)$, $y = (2\,3)$ and $z = (1\,2\,3\,4)$ in $S_4$, whose multiplication and cycle notation are given there.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: It identifies the group of upper unitriangular $3 \times 3$ matrices with integer entries and its multiplication used in part (b).

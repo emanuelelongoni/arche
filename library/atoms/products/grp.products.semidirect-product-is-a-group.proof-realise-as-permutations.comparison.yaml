@@ -19,6 +19,16 @@ references:
 - grp.products.pair-triangle-and-affine-maps
 - grp.products.semidirect-product-is-a-group.proof-check-the-axioms
 - grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+requires:
+- atom: grp.products.semidirect-product-is-a-group.proof-check-the-axioms
+  capability: read
+  reason: The comparison sets the proof by axioms beside the proof by permutations, so the proof checking the axioms must be read.
+- atom: grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+  capability: read
+  reason: The comparison sets the proof by permutations beside the proof by axioms, so the permutation proof must be read.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Both proofs check the twisted multiplication that defines the semidirect product on pairs, so its definition is needed.
 relations:
 - relation: illuminates
   target: grp.products.semidirect-product-is-a-group.proof-check-the-axioms

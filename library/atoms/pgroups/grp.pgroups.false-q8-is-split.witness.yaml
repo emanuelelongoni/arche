@@ -14,6 +14,22 @@ refutes: grp.pgroups.false-q8-is-split
 references:
 - grp.pgroups.order-p-cubed-invariants
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The argument works with the elements and subgroups of $Q_8$, so its definition is needed.
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: apply
+  reason: The uniqueness of the element of order $2$ in $Q_8$ is taken from the cited invariants theorem.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument compares subgroups of orders $2$ and $4$ and the unique element of order $2$, so element order is used throughout.
+- atom: grp.products.complement
+  capability: read
+  reason: Each contradiction tests whether a subgroup is a complement, so the intersection condition in the definition of a complement is used.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The closing conclusion that no two nontrivial subgroups give a semidirect product uses the recognition theorem for an internal semidirect product.
 relations:
 - relation: uses
   target: grp.zoo.q8-subgroup-lattice

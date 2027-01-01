@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-aut-of-p-group-is-p-group
 references:
 - grp.pgroups.aut-of-small-p-groups
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first witness is $C_3$, and the text also speaks of cyclic groups $C_p$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The count that $\operatorname{Aut}(C_p)$ has order $p-1$ gives two automorphisms for $C_3$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The group $\operatorname{Aut}(C_3)$ has two automorphisms.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Since $2$ is not a power of $3$, the automorphism group of the $p$-group $C_3$ is not a $p$-group.

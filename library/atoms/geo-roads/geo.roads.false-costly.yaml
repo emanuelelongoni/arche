@@ -10,6 +10,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.roads.summits
+  capability: read
+  reason: The phrase outer angles and their sum in the claim is the notion made precise in the summits statement.
+- atom: geo.roads.knot
+  capability: state
+  reason: The conclusion requires knowing exactly which map $H$ is ruled out by the word knotted.
 relations:
 - relation: contrasts-with
   target: geo.roads.knot

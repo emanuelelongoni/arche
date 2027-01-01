@@ -12,3 +12,10 @@ source:
   last: 222
 refutes: grp.solvable.false-cyclic-normal-subgroup-inside-normal
 references: []
+requires:
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The list $1$, $V_4$ and $A_4$ shows that the only non-trivial normal subgroup of $A_4$ inside $V_4$ is $V_4$ itself.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ is not cyclic, whereas each subgroup of order $2$ of $V_4$ generates a cyclic subgroup.

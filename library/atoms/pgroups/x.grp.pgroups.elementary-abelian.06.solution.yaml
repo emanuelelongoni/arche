@@ -31,6 +31,31 @@ references:
 - grp.pgroups.frattini-of-p-group
 - grp.products.complement
 - tech.search-the-small-groups-first
+requires:
+- atom: x.grp.pgroups.elementary-abelian.05.solution
+  capability: apply
+  reason: Part (a) refers to Exercise 5(a), which shows why $C_4$ with $2\cdot1\ne0$ prevents the vector-space structure.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The solution uses the definition of an elementary abelian $p$-group as an abelian group in which every $x$ satisfies $x^p=e$.
+- atom: grp.pgroups.eg-c4-times-c2-not-elementary
+  capability: apply
+  reason: It states that all three subgroups of order $4$ in $C_4\times C_2$ contain $(2,0)$, so $\lbrace(0,0),(2,0)\rbrace$ has no complement.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (b) asks for a subgroup with no complement, meaning no subgroup meeting it trivially and generating the whole group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Parts (c) and (d) compute $(xW)^p=x^pW=W$ in a quotient and identify $G/N$ with $C_2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Part (e) uses the componentwise product $(x,y)^p=(x^p,y^p)$ and the fact that a product of abelian groups is abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In part (d), $N$ and $C_4/N$ both have order $2$, hence are copies of $C_2$.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: Part (f) uses that an elementary abelian $p$-group of order $p^n$ is isomorphic to $C_p^n$, and the order determines $p$ and $n$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a), (b) and (d): $C_4$ is the smallest abelian $2$-group

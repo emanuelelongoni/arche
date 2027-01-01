@@ -24,3 +24,10 @@ source:
   last: 383
 references:
 - grp.order.chain-length-bound
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The height, width, chain and antichain values in all three subgroup posets are statements about these notions.
+- atom: grp.order.chain-length-bound
+  capability: apply
+  reason: The bounds $2=\Omega(6)$ in $S_3$, $3=\Omega(8)$ in $D_4$ and $3=\Omega(8)$ in $C_2\times C_2\times C_2$ use this theorem and its $\Omega$ bound.

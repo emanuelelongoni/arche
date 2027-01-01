@@ -18,3 +18,22 @@ references:
 - grp.actions.orbit-stabiliser.proof-coset-bijection
 - grp.actions.transporter-is-coset
 - x.grp.actions.subgroups-and-subsets.05
+requires:
+- atom: grp.actions.conjugates-count-by-normaliser-index
+  capability: read
+  reason: The comparison is about two proofs of the formula for the number of conjugates in terms of normaliser cosets, so that statement is needed.
+- atom: grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly
+  capability: recognise
+  reason: The comparison distinguishes the direct bijection from the cosets of the normaliser and describes its condition $b^{-1}a \in N_G(H)$.
+- atom: grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups
+  capability: recognise
+  reason: The comparison says the orbit–stabiliser proof is shorter and shows where the formula comes from.
+- atom: grp.actions.orbit-stabiliser.proof-coset-bijection
+  capability: recognise
+  reason: The direct proof is identified as the orbit–stabiliser proof by a bijection from cosets, written out for this action.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The direct proof is said to use the lemma that the elements carrying a point to a point form a coset.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The condition $b^{-1}a \in N_G(H)$ and the normaliser cosets use the definition of the normaliser of a subgroup.

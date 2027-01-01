@@ -23,6 +23,22 @@ references:
 - grp.linear.infinite-simple-linear-groups
 - grp.linear.normal-subgroups-of-sl-and-gl
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.linear.infinite-simple-linear-groups
+  capability: apply
+  reason: Its criterion says $SL_n(\mathbb{Q})$ and $SL_2(F_2(x))$ are simple when $1$ is the only scalar $a$ with $a^n=1$ or $a^2=1$.
+- atom: ring.fractions.polynomials
+  capability: apply
+  reason: It supplies the rational function field $F=\mathbb{F}_2(x)$ used as an infinite field in the counterexample to part (b).
+- atom: ring.characteristic
+  capability: apply
+  reason: It defines characteristic and gives $kr=(k1)r$, so from $1+1=0$ we get $2a=0$ and $(a-1)^2=a^2+1$ in $\mathbb{F}_2(x)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre consists of scalar matrices, so in part (c) it is $\lbrace aI:a^2=1\rbrace=\lbrace I,-I\rbrace$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: For $(2,F)$ not exceptional a proper normal subgroup of $SL_2(F)$ lies in the centre, hence has at most two elements.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field of characteristic

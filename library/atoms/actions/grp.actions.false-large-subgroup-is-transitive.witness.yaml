@@ -13,3 +13,16 @@ source:
 refutes: grp.actions.false-large-subgroup-is-transitive
 references:
 - grp.cosets.product-formula
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The witness takes $G = S_4$ acting on four letters and uses that $G$ has order $24$, as recorded for $S_4$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It identifies $G_4 \cong S_3$ of order $6$, which is the stabiliser of $4$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The two sets $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ are the orbits of $H$, so the orbit notion is used.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Seeing that $H$ is not transitive because it has two orbits requires the definition of a transitive action.

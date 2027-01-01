@@ -12,6 +12,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.e-limit
+  capability: read
+  reason: The expression $\coth\frac1s=(e^{2/s}+1)/(e^{2/s}-1)$ uses the number $e$ whose two descriptions are identified there.
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The displayed $[s;3s,5s,7s,\ldots]$ is expressed through the partial quotients $s,3s,5s,7s,\ldots$ of a continued fraction.
+- atom: ring.poly.degree
+  capability: read
+  reason: The closing claim speaks of a root of a quadratic polynomial with integer coefficients.
+- atom: ring.reduction.root
+  capability: read
+  reason: The statement that none of these numbers is a root uses substitution zero for a polynomial.
 relations:
 - relation: contrasts-with
   target: nt.units.periodic

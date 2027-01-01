@@ -16,6 +16,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.trace.box
+  capability: apply
+  reason: The witness takes $X=[0,1]$, which is compact by the compactness of closed bounded real intervals.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: For metric spaces compactness implies completeness, so the compact interval $[0,1]$ is a complete metric space.
+- atom: ana.cont.continuous
+  capability: read
+  reason: The witness must verify that every $f_n$ is a continuous function of $x$.
+- atom: top.built.patching
+  capability: apply
+  reason: The formula for $f_n$ is checked piece by piece on intervals where the absolute value and maximum simplify.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The Archimedean property ensures that for a fixed $x>0$ only finitely many integers $n$ with $n<2/x$ can contribute.
 refutes: top.most.false-one-bound
 parts:
 - id: what-fails

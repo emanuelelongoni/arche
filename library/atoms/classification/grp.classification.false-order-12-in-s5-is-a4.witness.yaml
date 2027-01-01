@@ -12,3 +12,19 @@ source:
   last: 568
 refutes: grp.classification.false-order-12-in-s5-is-a4
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The language of generated subgroups is what turns the three listed permutations into the subgroup $K$ whose order is counted.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of the order of an element is needed to read both the assertion that the product has order $6$ and the assertion about orders in $A_4$.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: The commuting factors have coprime orders, so the theorem on commuting elements of coprime order yields the stated order $6$ for their product.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The description of the elements of $A_4$ shows that it has elements of orders $1$, $2$ and $3$ only, hence none of order $6$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism must preserve element orders, so the element of order $6$ in $K$ rules out an isomorphism with $A_4$.

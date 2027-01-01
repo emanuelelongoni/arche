@@ -24,3 +24,22 @@ source_proof_group:
 references:
 - grp.foundations.isomorphism-preserves-order
 - grp.foundations.transport-of-structure
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom
+  capability: read
+  reason: The comparison's description of checking the axioms by hand and proving the agreement of $a^k$ by induction on the symbols refers to this proof.
+- atom: grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues
+  capability: read
+  reason: The comparison's description of using the bijection $f$ and transporting the residue operations refers to this proof.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The transport proof is said to let this theorem carry the residue operations onto the symbols.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: read
+  reason: The induction on symbols is replaced, as the comparison says, by the induction in part 1 of this theorem.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The residues modulo $n$, including the $k$-th multiple of $[1]$, are the residue classes and addition described there.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The comparison says the axiom-checking proof needs only the definition of powers given there.

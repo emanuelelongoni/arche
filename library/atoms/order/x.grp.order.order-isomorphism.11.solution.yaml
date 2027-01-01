@@ -51,6 +51,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.read-the-hasse-diagram
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list of groups of orders $1$ to $15$ and the claim that no others occur justify checking only the stated orders in the lower bound.
+- atom: grp.pgroups.eg-subgroup-counts-of-order-8
+  capability: apply
+  reason: The row for order $8$ uses the five subgroup numbers listed for those groups.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The cyclic cases in the list, such as $C_4$, $C_6$, $C_9$, $C_{10}$, $C_{12}$ and $C_{14}$, have their subgroup counts read from their divisor lattices.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statements 2 and 3 carry the least element and the elements covering it, and statement 6 carries the number of elements, so the differing subgroup counts and numbers of atoms rule out isomorphic posets.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The final matching of subgroups is asserted to be an order isomorphism, so its defining preserve-and-reflect condition is what the cover argument verifies.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: Once the matching carries covers to covers both ways, this theorem makes it an order isomorphism of the finite subgroup posets.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The subgroups of the two groups of order $16$ are sorted by the orders of the elements $a^k b$, so the order of an element must be available.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: That $C_8 \times C_2$ is abelian while $M_{16}$ is not is used to rule out an isomorphism between them.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.distinguish-by-an-invariant]], [[tech.read-the-hasse-diagram]].'

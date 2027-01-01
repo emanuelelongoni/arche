@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The elements $g$ and $t$ lie in a group, and simplifying $t g^{-1}=g^{-1}t$ uses associativity and the inverse $g^{-1}$.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The assertion that $C$ is closed under inverses requires the notion of a subset closed under an operation.

@@ -29,6 +29,31 @@ references:
 - grp.pgroups.order-p-squared
 - grp.products.internal-direct-product
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: It shows that having an element of order $p^2$ is preserved by isomorphism.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $g$ of order $p^2$ generates a subgroup with $p^2$ elements, which is then all of $G$.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: All cyclic groups of order $p^2$ are isomorphic, so the value yes is taken by one class only.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $p^2$ with no element of order $p^2$ is in particular abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Element orders divide $p^2$, and $\langle a\rangle\cap\langle b\rangle$ has order dividing $p$, so it is trivial.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroups $\langle a\rangle$ and $\langle b\rangle$ are normal because $G$ is abelian.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $p\cdot p/1=p^2$ elements in $\langle a\rangle\langle b\rangle$, so this product is $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Two normal subgroups with trivial intersection and product $G$ give $G\cong\langle a\rangle\times\langle b\rangle$.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]].'

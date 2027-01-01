@@ -23,6 +23,28 @@ references:
 - grp.classification.eg-s3-times-c2-is-d6
 - lesson.grp.classification.order-12-completeness
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The group $S_3 \times C_4$ and its coordinatewise subgroups are formed using the direct product of groups.
+- atom: grp.classification.eg-s3-times-c2-is-d6
+  capability: apply
+  reason: The subgroup $S_3 \times \lbrace 0, 2 \rbrace$ is identified as $S_3 \times C_2$ and hence with $D_6$ by this example.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The subgroup $M$ is defined by pairs with $\operatorname{sgn}(\sigma) = (-1)^k$, so the sign homomorphism is used.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: 'The cycle-type formula gives the orders of the permutation coordinates: $3$ for $(1\,2\,3)$ and $2$ for $(1\,2)$.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The relation $Y X Y^{-1} = X^2$ is checked by conjugating the $3$-cycle, which relabels its entries.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $Y = ((1\,2), 1)$ is $4$ because the orders of its two coordinates combine in the direct product.
+- atom: grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+  capability: apply
+  reason: The fact that $M$ is isomorphic to $\mathrm{Dic}_3$ from $X$ and $Y$ with $Y X Y^{-1} = X^2$ is supplied by this proof and its model in $S_3 \times C_4$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

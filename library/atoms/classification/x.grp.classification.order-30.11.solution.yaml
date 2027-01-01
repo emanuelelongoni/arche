@@ -22,6 +22,31 @@ references:
 - grp.classification.order-2p
 - grp.classification.twice-odd-with-cyclic-half
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_6 \times C_3$ is an external direct product, so the pairs and their multiplication must be understood.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: For $(x, y)$ in $C_6 \times C_3$, the product order formula shows that an involution requires $x$ of order $2$ and $y = e$, and that every element satisfies $x^6 = e$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: A cyclic group of even order has exactly one element of order $2$, $C_3$ has none, and $C_{18}$ has an element of order $18$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The element of order $18$ in $C_{18}$ against the identity $x^6 = e$ for every element of $C_6 \times C_3$ prevents an isomorphism.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: For $m = p$ an odd prime the only groups are $C_{2p}$ and $D_p$, which rules out orders $6$, $10$ and $14$ below $18$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The dihedral group $D_p$ has $p$ involutions, so it and $C_{2p}$ do not agree in the number of involutions.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: At order $2$ there is only one group because every group of prime order is cyclic.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since both groups are abelian, each equals its own centre, so the centre has order $18$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

@@ -102,7 +102,7 @@ $$\omega_1' = \alpha - q\omega_1 = r\omega_1 + x_2\omega_2 + \dots + x_n\omega_n
 is whole as well. Put it in the place of $\omega_1$. This [makes the cell smaller][^smaller] by the factor $r$. By (b) the discriminant is multiplied by $r^2 < 1$, and it is not $0$. So its absolute value is smaller than ours, and this was the least. So there is no such $\alpha$.
 
 [^smaller]: ![smaller]
-  The white cell belongs to $\omega_1$ and $\omega_2$. The green one belongs to $\omega_1'$ and $\omega_2$. It has the same side $\omega_2$, and its height is smaller by the factor $r$.
+  The empty cell belongs to $\omega_1$ and $\omega_2$. The shaded one belongs to $\omega_1'$ and $\omega_2$. It has the same side $\omega_2$, and its height is smaller by the factor $r$.
 
 *Why all have the same discriminant.* Take two integral bases. Each member of one is an integer combination of the other. So there are two integer matrices whose product is the identity. Their determinants are integers with the product $1$, so they are both $1$ or both $-1$. By (b) the discriminant is multiplied by $(\pm1)^2 = 1$.
 

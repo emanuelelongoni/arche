@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines translations $t_a$ and the set $O_2$ appearing in the requested normal form $h=t_a s$ with $s\in O_2$.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: It defines the quarter turn $\mathrm{Rot}(\pi/2)$ and the reflections used to build $h$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The question asks for every fixed point of $h$, so the meaning of a point fixed by a map is needed.

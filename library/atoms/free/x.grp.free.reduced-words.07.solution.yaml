@@ -16,6 +16,13 @@ references:
 - grp.free.eg-sorting-system
 - grp.free.eg-systems-without-unique-forms
 - grp.free.reduced-words.proof-diamond-lemma
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The case $j=i+1$ forces both pairs to be inverse pairs, so deleting either one is a removal step giving $p\, y\, q$.
+- atom: grp.free.word
+  capability: apply
+  reason: The chain $y_{i+1}=y_i^{-1}$ and $y_{i+2}=y_{i+1}^{-1}=y_i$ uses the free-word rule that the inverse of an inverse letter is the original letter.
 annotations:
   technique_note:
   - None from the registry. The case is settled by writing out the three letters involved.

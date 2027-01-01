@@ -25,3 +25,28 @@ source_proof_group:
 - grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth
 references:
 - grp.nilpotent.stability-group-of-two-steps
+requires:
+- atom: grp.nilpotent.stability-group-nilpotent.proof-three-subgroups-in-the-holomorph
+  capability: reconstruct
+  reason: It is the commutator proof using the holomorph and the three subgroups lemma that is contrasted with the filtration proof.
+- atom: grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth
+  capability: reconstruct
+  reason: It is the proof that filters automorphisms by depth and proves the stronger filtration inequality.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: Both proofs share the step that comes from the three subgroups lemma.
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: The commutator proof reaches the three subgroups lemma through the Hall–Witt identity.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison turns on where the assumption that the chain terms are normal is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The filtration proof computes in quotient groups such as $G/G_{m+j}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The comparison treats the lower central series as the case $k=1$ of the wider filtration.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The compared filtrations are written with subgroup commutators such as $[A_j,A_k]\le A_{j+k}$ and $[G_i,A]\le G_{i+1}$.

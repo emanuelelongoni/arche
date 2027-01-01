@@ -18,3 +18,22 @@ references:
 - grp.actions.normal-subgroup-orbits-equal-size
 - grp.linear.normal-subgroup-orbits-in-primitive-actions
 - grp.linear.two-transitive-action-is-primitive
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: All three statements start from a normal subgroup $N$ of $G$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The theorem describes how elements of $G$ move the orbits $N \cdot x$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts 1 and 2 assume or conclude that $G$ or $N$ is transitive on $X$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The orbits of $N$ are claimed to be blocks, and primitivity is what parts 2 and 3 are about.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: '$K$ is the kernel of the action, the elements that fix every point.'
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part 3 assumes that the action is $2$-transitive.

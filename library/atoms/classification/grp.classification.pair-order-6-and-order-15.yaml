@@ -28,3 +28,19 @@ source:
   first: 118
   last: 139
 references: []
+requires:
+- atom: grp.classification.order-6
+  capability: state
+  reason: The comparison is about the two groups of order $6$, taking the cyclic one and $S_3$ as its cases.
+- atom: grp.classification.eg-order-15
+  capability: state
+  reason: The comparison uses that a group of order $15$ is forced to be cyclic in its second case.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The comparison computes $b a b^{-1}$ in $S_3$ by relabelling the entries of the cycle under $b$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The comparison concludes in Case 2 that $ab$ has order $15$ once $b$ commutes with $a$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The summary uses Lagrange's theorem to exclude an element of order $3$ in the multiplicative group modulo $5$.

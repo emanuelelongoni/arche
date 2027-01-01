@@ -25,6 +25,16 @@ techniques: []
 references:
 - grp.cosets.fermat-euler.proof-multiply-all-units
 - grp.cosets.fermat-euler.proof-order-in-the-unit-group
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It supplies the step that a prime dividing the product $p!$ and not the factor $j!$ or $(p - j)!$ must divide $\binom{p}{j}$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The coefficient $\binom{p}{j}$ written with factorials in the lemma is a binomial coefficient, whose counting definition fixes this notation.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion of $(a + 1)^p$ into $a^p + \sum_{j=1}^{p-1} \binom{p}{j} a^j + 1$ is the binomial theorem.
 annotations:
   packaging:
   - Induction on $a$.

@@ -52,7 +52,7 @@ export const samePlan = (a, b) => normal(a).join() === normal(b).join();
 /** The four wheels of the rounds, and what is said. */
 export const four = [2, 3, 2, 2];
 export const roundWords = (k, moves) => {
-  const still = [0, 1, 2, 3].filter((i) => !moves.some((x) => turns(x)[i])).length;
+  const first = [0, 1, 2, 3].findIndex((i) => moves.some((x) => turns(x)[i])), still = first < 0 ? 4 : first; // the wheels above the first one that turns
   if (!k) return "Sixteen moves. No remainder has been formed yet.";
   const n = `After ${k} ${k === 1 ? "round" : "rounds"} ${moves.length === 1 ? "one move is" : `${moves.length} moves are`} left.`;
   return still === 4 ? `${n} No wheel turns any more.` : `${n} ${still === 1 ? "The first wheel stands" : `The first ${still} wheels stand`} still in all of them.`;

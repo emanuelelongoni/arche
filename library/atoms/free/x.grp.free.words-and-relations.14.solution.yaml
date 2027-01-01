@@ -23,6 +23,13 @@ references:
 - grp.free.false-count-of-normal-forms-is-the-order
 - grp.free.false-relation-exponent-is-the-order
 - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The displayed step $(b a b^{-1})^{i k^j}=(a^k)^{i k^j}$ and the quoted identity $g x^N g^{-1}=(g x g^{-1})^N$ use this rule for the integer exponent $N=i k^j$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The passage $(a^k)^{i k^j}=a^{i k^{j+1}}$, the induction step for $b^{j+1}$ and the final multiplication by $a^{-1}$ to get $a^{k^n-1}=e$ all use the laws of integer exponents.
 annotations:
   technique_note:
   - None from the registry. The solution is an induction on the exponent of $b$, with the conjugation

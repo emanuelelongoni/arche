@@ -12,6 +12,22 @@ source:
   first: 193
   last: 195
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The theorem starts with normal series of $G$ and their length, as defined in that entry.
+- atom: grp.series.refinement
+  capability: read
+  reason: The conclusions speak of equivalent refinements of two series and of series without repeated terms.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: The terms $H_{i,j}$ and $K_{j,i}$ referred to in the statement are the terms of the refinement grid.
+- atom: grp.series.perspective-factors
+  capability: read
+  reason: The matching of factors between the two refinements is expressed as factors being projective.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that every grid term is normal in $G$ uses the group-theoretic notion of a normal subgroup.
 relations:
 - relation: uses
   target: grp.order.modular-lattice

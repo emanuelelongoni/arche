@@ -15,6 +15,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: A turn of the plane about a centre is a rotation by an angle, and the angle is classified by the rotation description there.
+- atom: grp.homs.circle-models
+  capability: read
+  reason: The parametrisation by $\theta$ and the identification of turns with the circle use the circle model given there.
+- atom: geo.affine.flat
+  capability: read
+  reason: The set $\ell_{p,q}$ is asserted to be a line, and part (b) speaks of two lines being parallel, both notions defined there.
+- atom: lin.rail.pair
+  capability: read
+  reason: The expressions $|p-r|=|q-s|$ are complex moduli, computed from the complex pairs and conjugation defined there.
 relations:
 - relation: illuminates
   target: comb.incidence.joints

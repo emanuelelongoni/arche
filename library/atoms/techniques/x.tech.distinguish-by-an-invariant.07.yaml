@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: read
+  reason: Step 1 states that an isomorphism preserves the order of each element.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Step 2 counts the $3$-cycles in $S_4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements counted in step 2 are $3$-cycles, so cycle notation and cycle action are needed.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: Steps 3 and 4 work in the matrix group $SL_2(\mathbb{F}_3)$ and with its elements $g$.
+- atom: grp.linear.unipotent-matrix
+  capability: read
+  reason: Step 4 passes from $g - I$ nilpotent to a statement about a unipotent matrix.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: Step 4 lists the upper unitriangular matrices $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$.

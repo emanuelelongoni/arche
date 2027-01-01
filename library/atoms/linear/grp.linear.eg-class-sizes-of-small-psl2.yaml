@@ -23,3 +23,13 @@ references:
 - grp.linear.conjugacy-classes-of-gl2
 - grp.linear.psl-simple
 - grp.zoo.psl2-f7-classes-and-simplicity
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The sizes in each row are sizes of conjugacy classes of $PSL_2(\mathbb{F}_q)$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: A normal subgroup is a union of conjugacy classes containing the identity, so its order is a sum of class sizes including $1$.
+- atom: grp.linear.psl2-two-transitive
+  capability: read
+  reason: The table and the last comparison treat $PSL_2(\mathbb{F}_q)$ as permutations of the $q+1$ points of the line.

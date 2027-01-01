@@ -25,6 +25,31 @@ references:
 - grp.homs.characteristic-subgroup
 - tech.pass-through-a-characteristic-subgroup
 - x.grp.classification.order-30.15
+requires:
+- atom: grp.classification.order-30
+  capability: apply
+  reason: Part (a) starts from the subgroup $K$ of order $15$ and its normality and cyclicity, which are given by the theorem on groups of order $30$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The unique subgroups $P$ of order $3$ and $Q$ of order $5$ in $K$ use that a cyclic group has exactly one subgroup of each order dividing its order.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The subgroups $P$ and $Q$ are characteristic in $K$ because every automorphism of $K$ must carry them to themselves.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: For $g \in G$, conjugation is an automorphism of the normal subgroup $K$, so it maps the characteristic subgroups $P$ and $Q$ to themselves.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $N \trianglelefteq D_{15}$ and of $P$ and $Q$ is read through invariance under conjugation in the definition of a normal subgroup.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: Part (b) excludes a normal subgroup of order $2$ in $D_{15}$ by the theorem that the centre of $D_{15}$ is trivial.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The computations of the reflections and of $r^i s r^{-i} = r^{2i} s$ in $D_{15}$ use the normal form and relations of the dihedral group.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Part (c) obtains an element of order $2$ in $N$ of order $10$ from Cauchy's theorem.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]].'

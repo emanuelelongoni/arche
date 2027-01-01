@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses $H_{i+1}\trianglelefteq H_i$ and $K_j\trianglelefteq K_{j-1}$ are normality conditions, and the conclusion is a normality statement.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The subgroups $P$ and $Q$ are written as products $H_{i+1}(H_i\cap K_j)$ and $H_{i+1}(H_i\cap K_{j-1})$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The sets $H_i\cap K_j$ and $H_i\cap K_{j-1}$ are used as subgroups.

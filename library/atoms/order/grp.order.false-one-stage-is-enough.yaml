@@ -12,3 +12,19 @@ source:
   last: 517
 references:
 - grp.order.generated-from-below
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The claim says that $A \mapsto A \cup A^{-1} \cup AA$ is a closure operator on the subsets of a group, so the reader needs the properties that define a closure operator.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: 'The map uses the inverse $A^{-1} = \lbrace a^{-1} : a \in A \rbrace$ and the product $AA = \lbrace ab : a, b \in A \rbrace$ of subsets, so the reader needs the entry that names these operations.'
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: One relative declared false is that $HK$ is the join of subgroups $H$ and $K$, so the reader needs to know what the join of two subgroups is.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The other relative speaks of the conjugates of a subgroup $H$, so the reader needs the definition of conjugate subgroups.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The other relative says that the union of the conjugates of $H$ is its normal closure, so the reader needs the definition of the normal closure.

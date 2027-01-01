@@ -22,3 +22,16 @@ source_proof_group:
 references:
 - grp.homs.first-isomorphism
 - grp.order.congruence-on-group
+requires:
+- atom: grp.order.equivalence-and-partition
+  capability: read
+  reason: The compared proofs establish this theorem, and statement 4 mentioned here is part of it.
+- atom: grp.order.equivalence-and-partition.proof-classes-are-blocks
+  capability: read
+  reason: This is the block proof whose checking of the axioms by hand is contrasted here.
+- atom: grp.order.equivalence-and-partition.proof-fibres-of-a-surjection
+  capability: read
+  reason: This is the surjection proof contrasted with the block proof.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The comparison turns on the surjection proof's use of the kernel of a map and the block proof's avoidance of it.

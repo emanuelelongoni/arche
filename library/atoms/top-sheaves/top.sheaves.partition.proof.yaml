@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The construction uses the distance to a complement and the fact that an open cover gives room around each point.
+- atom: top.compact.urysohn-metric.proof
+  capability: apply
+  reason: The functions $a_k$ are continuous because the distance from a closed set is continuous.
+- atom: top.weights.normalise
+  capability: apply
+  reason: Dividing the continuous weights by their positive total produces the continuous functions summing to one.
+- atom: top.weights.local-law
+  capability: apply
+  reason: A product supported in $U_k$ is extended by zero and checked to be continuous near points where the weight vanishes.
+- atom: top.weights.sum-law
+  capability: apply
+  reason: The proof uses that the finite sums defining the denominator and the formula for $g$ are continuous.
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The cocycle condition and the alternating formula for the coboundary are the Čech cochains being solved.
 proves: top.sheaves.partition
 parts:
 - id: idea

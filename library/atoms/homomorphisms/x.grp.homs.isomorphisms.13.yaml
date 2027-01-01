@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asks whether every group of four elements is isomorphic to $C_4$ or $V_4$, and why these two are not isomorphic to each other.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: It provides the cyclic group $C_4$ of order $4$ against which a four-element group is compared.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies the Klein four-group $V_4$ against which an arbitrary four-element group is compared.

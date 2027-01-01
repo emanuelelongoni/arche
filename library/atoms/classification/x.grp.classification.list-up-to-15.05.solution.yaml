@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.actions.class-equation
 - grp.classification.eg-table-up-to-15
+requires:
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: An abelian group has one class for each element because every element is central, so its class number equals its order.
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: The eight non-abelian groups and the class equations $1+2+3$, $1+1+2+2+2$, and so on are read from this table.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Counting the terms of each class equation gives the number of conjugacy classes, as the solution does for $S_3$ and the other groups.
 annotations:
   technique_note:
   - None from the registry. The count is read off the class equations in [[grp.classification.eg-table-up-to-15]].

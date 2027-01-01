@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix $A$ and the group $GL_n(F)$ in line G are matrix notions used throughout.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The elementary transvections $E_{ij}(1)$ appearing in line A are defined there.
+- atom: lin.pivot.product
+  capability: read
+  reason: Lines C, D and E compare the entries of $Ae_{ij}$ and $e_{ij}A$, using matrix multiplication.

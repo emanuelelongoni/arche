@@ -14,6 +14,16 @@ techniques: []
 references:
 - grp.free.eg-table-presentations-of-c3-and-v4
 - grp.free.multiplication-table-presentation.proof-table-relations-collapse-words-to-letters
+requires:
+- atom: grp.free.multiplication-table-presentation
+  capability: apply
+  reason: The missing step uses the relator $x_g x_{g^{-1}} x_e^{-1}$ from the pair $(g, g^{-1})$ in the multiplication-table presentation.
+- atom: grp.free.presentation
+  capability: apply
+  reason: The conclusion $\bar x_g \bar x_{g^{-1}} = \bar x_e = e$ reads a relator as an equality between generator images in the presented group.
+- atom: grp.foundations.identity-and-inverse-unique-right-inverse
+  capability: apply
+  reason: From $\bar x_g \bar x_{g^{-1}} = e$ the conclusion $\bar x_{g^{-1}} = \bar x_g^{-1}$ uses the uniqueness of the inverse.
 annotations:
   technique_note:
   - None from the registry. The step reads off one relator and uses uniqueness of inverses.

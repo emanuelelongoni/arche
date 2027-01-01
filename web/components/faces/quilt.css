@@ -1,0 +1,83 @@
+.face[data-face="quilt"] {
+  --ground: #141414;
+  --ink: #efeae0;
+}
+.quilt {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-auto-flow: dense;
+}
+.quilt a {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--g);
+}
+.quilt a:focus-visible {
+  outline: 4px solid var(--a);
+  outline-offset: -8px;
+}
+.quilt [data-side="2"] {
+  grid-area: span 2 / span 2;
+}
+.quilt [data-side="3"] {
+  grid-area: span 3 / span 3;
+}
+.quilt svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.quilt a:hover svg {
+  transform: scale(1.12);
+}
+.quilt :is(.a, .m) {
+  fill: var(--a);
+}
+.quilt .b {
+  fill: var(--b);
+}
+.quilt .c {
+  fill: var(--g);
+  stroke: var(--a);
+  stroke-width: 2.2;
+}
+.quilt .wash {
+  fill: var(--w);
+}
+.quilt .l {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.quilt .h {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 1.3;
+  opacity: 0.5;
+}
+.quilt .x {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 3;
+}
+@media (min-width: 701px) {
+  .quilt .not-many {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .quilt {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .quilt .not-few {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quilt svg {
+    transition: none;
+  }
+}

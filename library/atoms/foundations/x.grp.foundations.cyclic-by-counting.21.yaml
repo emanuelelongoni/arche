@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (a) asks whether the unit group $(\mathbb{Z}/p^k)^\times$ is cyclic, so the reader needs how this group is formed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both parts use what it means for a group to be cyclic, including the assertion that $(\mathbb{Z}/8)^\times$ is not.
+- atom: grp.homs.units-mod-power-of-two
+  capability: read
+  reason: Part (b) quotes that $(\mathbb{Z}/8)^\times$ is not cyclic, which is exactly the power-of-two case stated there.

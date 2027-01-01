@@ -30,6 +30,19 @@ references:
 - grp.order.equivalence-and-partition
 - grp.permutations.conjugacy-is-cycle-type
 - tech.count-by-successive-choices
+requires:
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The solution starts from the correspondence that lets it count partitions instead of equivalence relations.
+- atom: grp.order.partition
+  capability: read
+  reason: The recurrence and the later counting use the blocks of a partition and their sizes.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The recurrence sums the possibilities over $j$, and the counts in (b) and (c) multiply independent choices as in $5 \cdot 3 \cdot 1$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The recurrence counts the choices of $j$ of the remaining $n$ elements by $\binom{n}{j}$, and its count of lists of $k$ different elements gives the $n!$ ways of writing all $n$ elements in a row.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

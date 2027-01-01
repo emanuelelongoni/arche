@@ -11,3 +11,13 @@ source:
   first: 160
   last: 164
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem assumes that $G$ is simple.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is a subgroup $H$ of finite index $n > 1$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusion places a copy of $G$ inside the alternating group $A_n$.

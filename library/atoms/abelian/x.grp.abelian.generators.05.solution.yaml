@@ -21,6 +21,16 @@ references:
 - grp.abelian.smith-normal-form
 - grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
 - tech.project-onto-a-factor
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The computation writes every $(x,y,z) \in H$ as $y(-2,1,0)+z(-3,0,1)$, which proves that these two vectors generate $H$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The subtraction of $z(-3,0,1)$ keeps the vector in $H$ because $H$ is a subgroup closed under sums and inverses.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The contradiction assumes $H=\langle v\rangle$, so every element of $H$ must be an integer multiple of $v$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: the projection onto the last coordinate maps $H$ onto $\mathbb{Z}$,

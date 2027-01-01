@@ -36,6 +36,31 @@ references:
 - grp.zoo.a4-generators-and-presentation
 - tech.compare-sizes-to-force-equality
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.triangle-presentation
+  capability: read
+  reason: The expressions $T(3,3,2)$ and $T(2,4,3)$ use the notation $T(l,m,n)$ for triangle presentations.
+- atom: grp.free.triangle-presentation-symmetry
+  capability: apply
+  reason: It allows the exponents to be rearranged, for example $T(3,3,2)\cong T(2,3,3)$ and $T(2,4,3)\cong T(2,3,4)$.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: It identifies $P_3=T(2,3,3)$ with $A_4$ and $P_4=T(2,3,4)$ with $S_4$.
+- atom: grp.zoo.a4-generators-and-presentation
+  capability: apply
+  reason: Part (a) uses that a subgroup of $A_4$ containing a $3$-cycle and a double transposition is $A_4$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The assignments $a\mapsto(1\,2\,3)$, $b\mapsto(2\,3\,4)$ and the one in part (d) define homomorphisms because the relators hold.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Part (b) identifies $T(2,2,3)$ with the second presentation of $D_3$, and part (c) uses the presentation of $D_4$ by $a^4$, $b^2$ and $baba$.
+- atom: grp.homs.d3-is-s3
+  capability: apply
+  reason: Part (b) uses $D_3\cong S_3$ to name the group of order $6$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Part (d) uses that $(1\,2)$ and $(1\,2\,3\,4)$ generate $S_4$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]]; the

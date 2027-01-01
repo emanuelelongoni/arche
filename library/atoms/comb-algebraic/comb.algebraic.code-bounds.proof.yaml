@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: The proof counts words of length $n-d+1$ and, at a fixed word, the $(q-1)^i$ choices in the $i$ differing positions.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The $i$ positions among $n$ must be chosen, giving the factor $\binom ni$ in the size of a ball.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The disjoint balls have their sizes added, and their total is compared with the whole set $A^n$ of $q^n$ words.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Part (c) adds all distances of the $M(M-1)$ ordered pairs and also adds their contributions place by place.
 proves: comb.algebraic.code-bounds
 parts:
 - id: idea

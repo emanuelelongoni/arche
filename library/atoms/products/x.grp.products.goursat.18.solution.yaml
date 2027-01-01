@@ -35,6 +35,37 @@ references:
 - grp.homs.inner-automorphisms
 - grp.products.eg-count-subgroups-of-s3-squared
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The conjugate quintuple is computed from $(A, A_0, B, B_0, \theta)$, and all class counts use Goursat data.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $(x, y)$ acts on the two coordinates as the automorphisms $c_x$ and $c_y$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The coordinatewise action of $(x, y)$ on $G \times H$ and the products $A \times B$ are operations in the direct product.
+- atom: grp.products.eg-graph-of-a-homomorphism
+  capability: apply
+  reason: The graphs of the automorphisms have quintuple $(S_3, 1, S_3, 1, \alpha)$ and form a conjugacy class.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: Every automorphism of $S_3$ is inner, so conjugation by $(e, z)$ turns the diagonal into the graph of $c_z$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It supplies $A_3$ and the transposition $t$, and the fact that conjugation by $t$ inverts $A_3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives the six subgroups of $S_3$ and the conjugacy of the three order-$2$ subgroups, yielding the eight classes of sections.
+- atom: grp.products.subdirect-product
+  capability: apply
+  reason: 'The answer identifies as subdirect precisely the classes with both projections equal to $S_3$: $S_3 \times S_3$, $E$, and the six graphs.'
+- atom: grp.permutations.sign
+  capability: read
+  reason: The subdirect subgroup $E$ is identified as the subgroup of equal-sign pairs.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The class count multiplies the class choices, as in $4 \times 4 = 16$, and adds $16 + 4 + 1 + 1 = 22$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $(x, y)$ is an automorphism, so

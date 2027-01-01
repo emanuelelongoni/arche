@@ -24,3 +24,19 @@ references:
 - grp.linear.euclidean-group-decomposition
 - grp.linear.translations-normal-in-euclidean-group
 - grp.zoo.euclidean-plane
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: This defines the isometry group $E_2$, its translations $t_a$, the translation subgroup $Trans_2$ and the stabiliser $O_2$ of the origin.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: It supplies the linearity of an origin-fixing isometry, used in $s(s^{-1}(x)+a)=x+s(a)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof checks that $Trans_2$ is normal by showing every conjugate of a translation is a translation.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Since $Trans_2$ is normal, meets $O_2$ only in the identity and fills $E_2$, this recognises $E_2$ as their internal semidirect product.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: The quarter turn gives $\rho t_{e_1}\rho^{-1}=t_{e_2}\ne t_{e_1}$, so the action is not trivial and the product is not direct.

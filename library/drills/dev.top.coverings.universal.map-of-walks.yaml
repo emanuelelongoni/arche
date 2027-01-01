@@ -4,8 +4,9 @@ piles:
   title: On the map
   show: 2
   place: after the section on why no loop is left
-  note: '*A place on the map is a walk, up to deformation.* To compare two walks, go out along the one and back along the
-    other, and ask if this loop can be pulled to a point.'
+  note: '*A place on the map is a walk, up to deformation.* All walks begin at the same fixed place. If two walks end at different
+    places, they are different places on the map. If they end at the same place, go out along the one and back along the other,
+    and ask if this loop can be pulled to a point.'
   items:
   - id: dev.top.coverings.universal.map-of-walks/same-place
     marks:
@@ -37,8 +38,9 @@ piles:
     - 0
     - 2
     - 4
-    explanation: A step followed at once by the same step back can be left out. The pause changes only the timetable. $ba$
-      has the same counts, but another class.
+    explanation: 'A step followed at once by the same step back can be left out. The pause changes only the timetable. $ba$
+      has the same counts, but another class. And $aba$ has two rounds on the first road, but $ab$ has one: press the second
+      road to the crossing, and only the rounds on the first one are left.'
     lean:
       status: open
       scope: To be written.
@@ -54,8 +56,9 @@ piles:
       load: 1
       belief: One must also know the order of the exits.
     form: numbers
-    question: In the game, a walk begins and ends at the same place. It leaves the screen $5$ times on the right, $3$ times
-      on the left, once at the top and never at the bottom. The map is laid out with unit squares.
+    question: In the game, a walk begins and ends at the same place, inside the screen. It meets the border of the screen
+      only finitely often, crosses it each time and never passes a corner. It leaves the screen $5$ times on the right, $3$
+      times on the left, once at the top and never at the bottom. The map is laid out with unit squares.
     rows:
     - How far to the right of its beginning does it end on the map?
     - How far above its beginning?
@@ -64,7 +67,9 @@ piles:
     - '2'
     - '1'
     - '8'
-    explanation: On the torus the group of loops is $\mathbb Z \times \mathbb Z$, so counting with signs is enough.
+    explanation: Follow the walk in the plane. Each step out on the right leads one screen to the right, each one on the left
+      leads back, and in the same way above and below. So the walk ends $5 - 3 = 2$ to the right and $1$ above its beginning,
+      and four times the walk leads $4 \cdot 2 = 8$ to the right.
     lean:
       status: open
       scope: To be written.
@@ -79,7 +84,8 @@ piles:
       load: 1
       belief: The unfolded space is always larger.
     form: yesno
-    question: $X$ is already simply connected and locally path connected. Is the map of its walks a new space?
+    question: $X$ is already simply connected and locally path connected, and $x_0$ is a point of it. The map of the walks
+      from $x_0$ sends each class to the end of its walks. Can it fail to be a homeomorphism onto $X$?
     answer: false
     explanation: Any two walks from $x_0$ with the same end are homotopic. So over each place there is exactly one class.
       The covering has one sheet, and it is a homeomorphism.
@@ -90,8 +96,8 @@ piles:
   title: Can small loops be pulled together?
   show: 2
   place: after the section on rings that shrink
-  note: '*Small loops, large space.* The loop has to be near the place, but the deformation may use the whole space. One bad
-    place is enough to spoil the map.'
+  note: '*Small loops, large space.* The loop has to be near the place, but the deformation may use the whole space. In a
+    path connected space one bad place is enough to spoil the map, for a nonempty covering has points over every place.'
   items:
   - id: dev.top.coverings.universal.map-of-walks/has-universal
     marks:
@@ -106,12 +112,12 @@ piles:
       belief: Every path connected part of the plane has a universal covering.
     form: choice
     many: true
-    question: Which spaces have a simply connected covering?
+    question: Which spaces have a covering by a nonempty simply connected space?
     options:
     - the surface of a ball
     - the plane without two points
     - infinitely many rings that touch at $0$, with radii that tend to $0$, in the plane
-    - a net of finitely many wires in one piece
+    - a net of finitely many wires in one piece, joined only at their ends
     - the plane without the points $0$ and $\frac1n$, $n = 1, 2, 3, \dots$, together with the point $0$ again
     notes:
     - ''
@@ -123,8 +129,12 @@ piles:
     - 0
     - 1
     - 3
-    explanation: In the last space every disc around $0$ contains missing points. A small loop around one of them turns around
-      it, so it cannot be pulled to a point in the space.
+    explanation: 'On the ball and in the plane without two points take small discs. In the net take a short piece of a wire,
+      or a small star around a joint. All their loops can be pulled to a point. The rings fail at $0$. The last space is path
+      connected: from a point off the real line go straight to $0$, and from a point on it first go straight up a little.
+      So a nonempty covering has points over $0$ too. Every disc around $0$ contains a missing point $\frac1n$. A circle around
+      it that is so small that no other missing point lies in it or on it turns once around this point, so it cannot be pulled
+      to a point in the space.'
     lean:
       status: open
       scope: To be written.
@@ -142,8 +152,9 @@ piles:
     question: All points of the shrinking rings are joined with one new point above the plane by segments. Has this tent a
       simply connected covering?
     answer: true
-    explanation: The tent is itself simply connected, for everything can be moved up to the tip. So it covers itself. That
-      small loops near the ground cannot be pulled together near the ground does not matter.
+    explanation: The tent is itself simply connected, for everything can be moved up to the tip. So it covers itself. As near
+      to the common point on the ground as one likes there are whole rings, and a round on such a ring cannot be pulled together
+      in the lower half of the tent. This does not matter, for it can be pulled together over the tip.
     lean:
       status: open
       scope: To be written.

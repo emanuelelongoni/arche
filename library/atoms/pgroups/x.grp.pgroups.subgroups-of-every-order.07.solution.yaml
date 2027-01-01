@@ -16,6 +16,22 @@ references:
 - grp.actions.cauchy
 - grp.classification.order-12
 - grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The final check that step (1) is valid uses Cauchy's theorem for the element $z$ of order $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The displayed conjugate of $z$ is outside $Z$, so normality fails by the definition of a normal subgroup.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: read
+  reason: The trivial centre of $A_4$, the choice of the double transposition $z$, and the computation of its conjugates use the elements and centre of $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The conclusion that the original claim is false uses that $A_4$ has no subgroup of order $6$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The assertion that no subgroup of order $2$ of $A_4$ is normal is the list of normal subgroups of $A_4$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated reason.

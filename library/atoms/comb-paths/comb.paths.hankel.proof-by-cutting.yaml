@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.paths.narayana
+  capability: read
+  reason: It defines a Dyck path as an up-and-down path that never goes below the starting height, the paths that the proof cuts at a fixed time.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The signed-product definition makes transposition preserve the determinant and shows a triangular matrix with diagonal entries $1$ has determinant $1$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The identities $C_{i+j}=\sum_k B_{ik}B_{jk}$ exhibit the Catalan matrices as $BB^{\mathsf T}$ and $B'B'^{\mathsf T}$, whose determinants multiply.
 proves: comb.paths.hankel
 parts:
 - id: idea

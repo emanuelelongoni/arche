@@ -18,3 +18,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The problem computes $\varphi(n)$ for $n = 1, \dots, 12$ and writes it for $n = p$, $p^2$, $pq$ and $p^2 q$.
+- atom: grp.foundations.totient-sum
+  capability: read
+  reason: It starts from the identity $\sum_{d \mid n} \varphi(d) = n$, read backwards to compute $\varphi$.

@@ -46,6 +46,25 @@ references:
 - grp.sylow.order-p2q
 - tech.catch-elements-of-coprime-order
 - tech.count-elements-by-order
+requires:
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: The solution applies the lemma to each divisor $m$ to decide which primes must divide the index and which elements $N$ must contain.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: Part (b) uses that the normal subgroups of $S_4$ and $A_4$ are the identity, $V$, $A_4$ and the whole group, and part (c) reads off the normal subgroups of $A_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Part (b) uses that a normal subgroup of order $2$ has its non-identity element fixed by every conjugate.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The solution says that such an element lies in the centre, so the reader needs the definition of the centre.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The solution uses that the centre of $S_4$ is the identity subgroup.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The direct exclusion of order $2$ uses that a central element of order $2$ times an element of order $3$ has order $6$.
 annotations:
   technique_note:
   - '[[tech.catch-elements-of-coprime-order]], with [[tech.count-elements-by-order]].'

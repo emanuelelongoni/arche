@@ -19,3 +19,13 @@ source:
 references:
 - grp.order.equivalence-and-partition
 - grp.order.equivalence-from-subset
+requires:
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: It makes $x^{-1}y\in H$ an equivalence relation whose classes are the left cosets $xH$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The classes $xH$ and $Hx$ are the left and right cosets of $H$ whose two partitions are compared.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The fact that two different partitions come from different relations is the correspondence between equivalence relations and partitions.

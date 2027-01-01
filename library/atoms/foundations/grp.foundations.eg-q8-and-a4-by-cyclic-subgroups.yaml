@@ -19,3 +19,22 @@ references:
 - grp.foundations.elements-of-order-d-multiple-of-phi
 - grp.zoo.a4
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: It guarantees the blocks of size $\varphi(d)$ into which elements of order $d$ are counted in both groups.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: It defines the quaternion group and labels its eight elements $1,-1,i,-i,j,-j,k,-k$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $i^2=j^2=k^2=-1$ and that $-1$ commutes with everything and squares to $1$, from which the element orders follow.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data sheet supplies the identity, the three products of two disjoint transpositions of order $2$ and the eight $3$-cycles in $A_4$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The counts $6=2\cdot3$, $1=\varphi(2)\cdot1$, $8=2\cdot4$ and $3=1\cdot3$ use $\varphi(4)=2$, $\varphi(2)=1$ and $\varphi(3)=2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Checking that each of the other six elements of $Q_8$ squares to $-1\ne1$ and has fourth power $1$ uses the definition of element order.

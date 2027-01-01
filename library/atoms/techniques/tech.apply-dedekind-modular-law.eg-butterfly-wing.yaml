@@ -25,3 +25,22 @@ references:
 - grp.homs.butterfly
 - grp.homs.butterfly-normality
 - grp.homs.false-butterfly-denominator
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: It makes $W=A^\ast(A\cap B^\ast)$ normal in $A^\ast(A\cap B)$, so the second isomorphism theorem can be applied.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: With $A\cap B$ and $W$ it identifies the first quotient with $(A\cap B)/\big((A\cap B)\cap W\big)$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It shows that $W=A^\ast(A\cap B^\ast)$ is a subgroup because $A^\ast$ is normal in $A$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Inside $W$, with the second factor $A\cap B^\ast$, the modular law gives $W\cap(A\cap B)=(A^\ast\cap W\cap A\cap B)(A\cap B^\ast)$.
+- atom: grp.cosets.product-set-basic-identities
+  capability: apply
+  reason: It reverses products under taking inverses, so $D=D^{-1}=(A\cap B^\ast)(A^\ast\cap B)$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Because $D$ is the intersection of $(A\cap B)$ and $W$, this theorem shows that $D$ is a subgroup.

@@ -13,3 +13,13 @@ source:
 refutes: grp.extensions.false-central-with-abelian-quotient-is-abelian
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first witness is the quaternion group $Q_8$ with the subgroup $\lbrace\pm1\rbrace$ as kernel.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives the centre $\lbrace\pm1\rbrace$, the central quotient $V_4$, and that $Q_8$ is non-abelian.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The kernel $\lbrace\pm1\rbrace$ is central, so this is a central extension with abelian quotient whose middle group is not abelian.

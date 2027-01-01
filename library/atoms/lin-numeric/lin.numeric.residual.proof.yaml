@@ -26,6 +26,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: The bound on the rank-one matrix uses the inequality of Cauchy and Schwarz to compare the inner product of $y$ with a vector by the product of their lengths.
+- atom: lin.svd.norm
+  capability: apply
+  reason: The operator norm is used when the inequality for every vector is turned into the norm bound for $E$.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses the standard inner product on $K^n$ to read $y^*z$ as the inner product of $z$ with $y$, so $y^*y$ equals the squared length.
 proves: lin.numeric.residual
 parts:
 - id: idea

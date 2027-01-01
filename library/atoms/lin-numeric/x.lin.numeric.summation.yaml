@@ -16,6 +16,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: The addition model uses $s_k=(s_{k-1}+x_k)(1+\varepsilon_k)$ with accuracy $u$, as in rounded floating-point calculation.
+- atom: lin.numeric.many-roundings
+  capability: read
+  reason: The required bound $|\theta_i|\le\gamma_{n-1}$ and the factors $x_i(1+\theta_i)$ use the single-factor bound for many roundings.
 exercises:
 - atom: lin.numeric.many-roundings
   capability: apply

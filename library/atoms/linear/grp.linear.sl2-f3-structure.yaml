@@ -19,6 +19,31 @@ references:
 - grp.zoo.gl2-f3-acts-on-four-lines
 - grp.zoo.gl2-f3-not-a-direct-product
 - grp.zoo.sl2-f3-quaternion-subgroup
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_2(\mathbb{F}_3)$, its order $48$ and the element $h$ of order $8$ are part of the statement.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The theorem concerns the elements, order and generated subgroups of $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Statement 3 identifies the quotient of $GL_2(\mathbb{F}_3)$ by $\lbrace I, -I \rbrace$ as $PGL_2(\mathbb{F}_3)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Statement 2 asserts that $SL_2(\mathbb{F}_3)$ is the semidirect product $Q \rtimes \langle r \rangle$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Statement 3 distinguishes $GL_2(\mathbb{F}_3)$ from the direct product $S_4 \times C_2$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_4$ that the theorem compares with $SL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_3)$ is the symmetric group on four points.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claims turn on the unique element of order $2$, the element of order $8$, and the orders of the groups.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The quaternion subgroup $Q$ is described through matrices of determinant $1$ and trace $0$ together with $\pm I$.
 relations:
 - relation: generalises
   target: grp.zoo.sl2-f3-not-s4

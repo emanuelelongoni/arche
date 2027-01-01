@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.classification.order-8
 - grp.permutations.sym-depends-only-on-cardinality
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness uses that the only permutation of the empty set is the empty map and that the singleton has only the identity permutation.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: For finite sets with $|X|=n$ and $|Y|=n'$, the theorem identifies $\operatorname{Sym}(X)$ and $\operatorname{Sym}(Y)$ with symmetric groups depending only on $n$ and $n'$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The true part uses the invariant that isomorphic groups have the same number of elements.
 annotations:
   technique_note:
   - None from the registry. The statement is settled by comparing orders, after checking the smallest

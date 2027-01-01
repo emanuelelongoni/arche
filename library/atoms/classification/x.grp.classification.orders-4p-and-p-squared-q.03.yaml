@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $G_t$ are defined as semidirect products $C_{17} \rtimes C_8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_{17}$ and $C_8$ are cyclic groups with chosen generators.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The three questions ask whether the resulting groups are isomorphic.

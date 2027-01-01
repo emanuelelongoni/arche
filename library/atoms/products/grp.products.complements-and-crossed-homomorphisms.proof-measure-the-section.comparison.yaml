@@ -22,6 +22,25 @@ references:
 - grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset
 - grp.products.crossed-homomorphisms-parametrise-complements
 - grp.products.split-iff-section
+requires:
+- atom: grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset
+  capability: reconstruct
+  reason: The comparison contrasts this coset proof, which treats a complement as a choice of one point in each coset.
+- atom: grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section
+  capability: reconstruct
+  reason: The comparison contrasts this section proof, which measures every section against the given complement.
+- atom: grp.products.complements-and-crossed-homomorphisms
+  capability: read
+  reason: The comparison states that the coset proof proves this longer statement except two cited points.
+- atom: grp.products.crossed-homomorphisms-parametrise-complements
+  capability: read
+  reason: The comparison states that the section proof proves this shorter statement, the first two conclusions of the longer one.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: The comparison says the section proof obtains the bijection between sections and complements from this result.
+- atom: grp.products.crossed-homomorphism
+  capability: read
+  reason: The comparison interprets crossed homomorphisms as what remains of the homomorphism condition after a section is fixed.
 relations:
 - relation: illuminates
   target: grp.products.crossed-homomorphisms-parametrise-complements

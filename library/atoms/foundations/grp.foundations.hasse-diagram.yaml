@@ -18,3 +18,10 @@ source:
 references:
 - grp.foundations.eg-maximal-and-minimal-subgroups-of-z
 - grp.foundations.subgroups-form-a-complete-lattice
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: Covering and the diagram are defined for a partially ordered set $(P, \le)$, using its relations $\le$ and $<$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The subgroup lattice is the set of all subgroups of $G$ ordered by inclusion.

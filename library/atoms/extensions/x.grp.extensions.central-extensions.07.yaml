@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The requested extension must have kernel $C_2$ in the centre of the middle group and quotient $S_3$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The question asks for a central extension that does not split, or for a proof that none exists.

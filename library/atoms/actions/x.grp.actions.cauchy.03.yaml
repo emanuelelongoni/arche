@@ -22,3 +22,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: The step that counts fixed tuples modulo $p$ invokes the fixed-point congruence, so the reader needs its exact statement.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem asks for an element of order $p$ and concludes $|a| = p$, so the reader needs the definition of the order of an element.

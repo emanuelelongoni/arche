@@ -13,3 +13,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks for elements of $S_5$ and a generating pair inside it.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proposed elements are written in cycle notation and the fixed transposition is a cycle.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The required condition is that the chosen element have order $m$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The pair is required to generate $S_5$, so the meaning of generating is needed.

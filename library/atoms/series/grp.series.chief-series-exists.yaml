@@ -17,6 +17,13 @@ source:
 references:
 - grp.series.chief-jordan-holder
 - grp.series.eg-integers-have-no-chief-series
+requires:
+- atom: grp.series.chief-series
+  capability: state
+  reason: The theorem asserts the existence of chief series and speaks of their terms and factors.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part 2 says that every normal series without repeated terms can be refined to a chief series.
 relations:
 - relation: uses
   target: grp.series.minimal-normal-subgroup-exists

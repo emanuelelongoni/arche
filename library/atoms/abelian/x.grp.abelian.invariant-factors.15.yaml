@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: read
+  reason: The symbol $N(n)$ is the number of isomorphism classes of abelian groups of order $n$, so the theorem that defines and counts it is needed.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: Writing $n = p_1^{a_1} \cdots p_k^{a_k}$ and defining $\Omega(n)$ and $\omega(n)$ from those exponents requires unique prime factorisation.

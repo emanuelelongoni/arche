@@ -21,3 +21,25 @@ source:
 references:
 - grp.actions.p-subgroup-normaliser-congruence
 - grp.pgroups.normalisers-grow
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis that $G$ is a $p$-group and $H$ has order $p^m$ places the proof in the prime-power setting.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: When $H \ne G$, the index $[G:H]$ is a positive power of $p$ by Lagrange's theorem.
+- atom: grp.cosets.index
+  capability: read
+  reason: The counts of cosets in the conclusion are the indices $[N_G(H):H]$ and $[G:H]$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The subgroup $H$ acts on its own left cosets by $h \cdot gH=hgH$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The congruence $[N_G(H):H] \equiv [G:H] \pmod p$ is the fixed-point count applied to this action.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: A coset $gH$ is fixed exactly when $g^{-1} H g \le H$, which forces $g \in N_G(H)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The fixed cosets are the cosets lying in the normaliser $N_G(H)$.

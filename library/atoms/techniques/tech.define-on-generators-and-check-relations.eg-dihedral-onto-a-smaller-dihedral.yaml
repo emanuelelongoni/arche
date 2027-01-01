@@ -17,3 +17,25 @@ source:
 references:
 - grp.foundations.order-of-element
 - grp.zoo.dn
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: It writes $D_n$ with standard generators $r,s$ as $\langle r,s\mid r^n,\ s^2,\ s r s r\rangle$, so the three relators can be evaluated at $\rho,\sigma$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $\rho^n=e$ holds exactly when the order $m$ of $\rho$ divides $n$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Checking the three relators gives the homomorphism $D_n\to D_m$ with $r\mapsto\rho$ and $s\mapsto\sigma$, and conversely a homomorphism must pass this check.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the normal forms and orders in $D_n$, hence $|D_n|=2n$ and $|D_m|=2m$, and shows that $\rho,\sigma$ generate $D_m$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: For the surjection onto $D_m$ it makes the kernel have $2n/2m=n/m$ elements.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Since $m\mid n$, the element $r^m$ has order $n/m$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $\langle r^m\rangle$ therefore has $n/m$ elements, the same as the kernel, so it is the kernel.

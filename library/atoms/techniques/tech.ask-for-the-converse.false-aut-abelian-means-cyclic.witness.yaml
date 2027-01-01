@@ -16,6 +16,16 @@ refutes: tech.ask-for-the-converse.false-aut-abelian-means-cyclic
 references:
 - grp.homs.inner-automorphisms
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It supplies the notion of an automorphism of the additive group $\mathbb{Q}$ and the group $Aut(\mathbb{Q})$ whose being abelian is proved.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: For an automorphism $f$ it gives $f(m)=m f(1)$ and $k f(m/k)=f(m)$ when $m$ and $k$ are integers.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It makes $\mathbb{Q}$ non-cyclic mean that no $u$ has every rational equal to an integer multiple of $u$, contradicting $u/2=tu$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B35.lean
   declaration: Arche.Lessons.Sol.L8.B35.aut_abelian_not_cyclic

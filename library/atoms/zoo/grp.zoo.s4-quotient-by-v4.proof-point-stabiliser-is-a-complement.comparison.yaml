@@ -21,3 +21,25 @@ source_proof_group:
 references:
 - grp.zoo.a5
 - grp.zoo.s4-cube
+requires:
+- atom: grp.zoo.s4-quotient-by-v4.proof-act-on-the-three-pairings
+  capability: reconstruct
+  reason: This is the pairing-action proof compared, which needs no list of normal subgroups and finds $V$ as a kernel.
+- atom: grp.zoo.s4-quotient-by-v4.proof-point-stabiliser-is-a-complement
+  capability: reconstruct
+  reason: This is the complement proof compared, which gives a concrete complement to $V$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: read
+  reason: The comparison concerns the two proofs of the theorem on the quotient by $V$ and refers to its part 3.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The contrast asks why $V$ is normal and what normality of a subgroup means.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The complement proof uses that $V$ is fixed-point-free, the condition defining a free action.
+- atom: grp.products.complement
+  capability: read
+  reason: The comparison speaks of a concrete complement and of a subgroup of complementary order meeting the normal subgroup only in $e$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The quotient is interpreted by saying that a coset of $V$ is the set of four permutations that move the three splittings in the same way.

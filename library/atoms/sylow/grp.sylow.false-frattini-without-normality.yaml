@@ -11,3 +11,13 @@ source:
   first: 558
   last: 566
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis makes $P$ a Sylow $p$-subgroup of $H$, so the Sylow notion is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The term $N_G(P)$ in the claimed equality is the normaliser of $P$ in $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The right-hand side $H\,N_G(P)$ uses the product of two subsets, whose definition is needed to read the claim.

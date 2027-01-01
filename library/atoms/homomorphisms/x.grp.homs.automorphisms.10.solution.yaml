@@ -32,6 +32,34 @@ references:
 - grp.zoo.v4
 - tech.distinguish-by-an-invariant
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The conclusion that both inner automorphism groups have order $4$ uses the theorem on $Inn(G)$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The rule $c_g c_h=c_{gh}$ gives $c_g^2=c_{g^2}$, and $c_{g^2}=\mathrm{id}$ because $g^2\in Z(G)$ and the kernel of $g\mapsto c_g$ is $Z(G)$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The facts that $D_4$ has order $8$, centre ${e, r^2}$ and five elements of order $2$ are used for its inner automorphism group and for the distinction from $Q_8$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The centre of $Q_8$ is $\pm1$ of order $2$, as used to compute its inner automorphisms.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The fact that $Q_8$ has one element of order $2$ gives the single involution and, with the centre, the squares $\pm1$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: A group of order $4$ with no element of order $4$ is identified as a copy of $V_4$ by this characterisation.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The different numbers of elements of order $2$ in $D_4$ and $Q_8$ rule out an isomorphism because an isomorphism preserves element orders.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every group of order $2$ is cyclic, so in part (b) $Inn(G)$ would be cyclic.
+- atom: grp.homs.inn-not-cyclic
+  capability: apply
+  reason: The theorem that $Inn(G)$ is never non-trivial cyclic rules out an inner automorphism group of order $2$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] in (b); [[tech.distinguish-by-an-invariant]] in (a).'

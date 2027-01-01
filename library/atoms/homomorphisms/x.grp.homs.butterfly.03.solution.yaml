@@ -34,6 +34,31 @@ references:
 - grp.zoo.dn-subgroups
 - tech.check-on-generators
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The normaliser of $A_0$ is a subgroup containing $r$ and $s$, so it contains the subgroup $\langle r, s \rangle$ that these generate, namely $D_6$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that products of $r^3$, $s$ and $r^3s$ stay in $B$ establish that $B$ is a subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $B$ is abelian of order $4$, its subgroups are normal in $B$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order computation $3 \cdot 4 / 1 = 12$ for $A_0B$ uses the product formula and $A_0 \cap B = {e}$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The cosets $K$ and $r^3K$ used for the body $C/K$ require the notion of a coset.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality $r^3L_0=rL_0$ follows from $r^3=r\cdot r^2$ with $r^2 \in L_0$.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The definitions of $C$, $K$, $L$, $L_0$, $R$ and $R_0$ tell how the listed elements are grouped.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: For $H \le G$ the normaliser $N_G(H)$ is a subgroup and $H$ is normal in $K$ exactly when $K \le N_G(H)$; since $N_G(A_0)$ contains $r$ and $s$, it contains $D_6=\langle r,s\rangle$, and $A_0 \trianglelefteq D_6$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$ is checked

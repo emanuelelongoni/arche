@@ -26,6 +26,13 @@ references:
 - grp.nilpotent.quotient-by-fitting-embeds
 - grp.pgroups.maximal-normal-abelian-self-centralising
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The solution first says a group of order $p^n$ is nilpotent before applying the theorem on maximal abelian normal subgroups.
+- atom: grp.nilpotent.abelian-normal-self-centralising
+  capability: apply
+  reason: The bound between $n$ and $a(a+1)/2$ when $|A| = p^a$ is exactly the inequality supplied by that theorem.
 annotations:
   technique_note:
   - '[[tech.take-a-self-centralising-normal-subgroup]].'

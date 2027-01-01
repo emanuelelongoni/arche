@@ -20,6 +20,19 @@ references:
 - grp.products.order-in-product
 - grp.products.product-of-cyclics-cyclic-iff
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: The theorem decides cyclicity of the products from the common divisors of the factor orders.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the order of $(1,1)$ and the upper bound on element orders as the least common multiple of the factor orders.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: The lemma identifies the least common multiple with the product when no prime is shared, as in the cyclic cases.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The factor orders $2$, $3$, $4$, $5$, $6$, $9$, $10$ and $15$, and the order of the entry $1$, come from the description of $\mathbb{Z}/n$ as cyclic of order $n$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'

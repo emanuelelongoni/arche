@@ -22,6 +22,16 @@ solves: x.grp.permutations.cycles.12
 techniques: []
 references:
 - grp.zoo.f20
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Giving an inverse and finding a collision decide whether each map is a permutation, using that a permutation is a bijection.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The cycle answers $(1\,8)(2\,7)(3\,6)(4\,5)$ and $(1\,2\,4\,8\,7\,5)(3\,6)$ are obtained by following the map around its cycles.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Part (d) uses that an involution has cycles of length $1$ or $2$ and that these disjoint cycles are the decomposition of the permutation.
 annotations:
   technique_note:
   - None from the registry. Each map is first tested for being a bijection, then decomposed by following

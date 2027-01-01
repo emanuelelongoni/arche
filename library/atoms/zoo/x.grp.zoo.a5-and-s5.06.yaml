@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The first question asks for a subgroup isomorphic to $S_3$, so the notion of isomorphic groups must be understood.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The requirement that the subgroup fix none of the five points needs the definition of a fixed point of a permutation.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The second question asks whether the two subgroups are conjugate in $S_5$, which needs the definition of conjugate subgroups.

@@ -14,3 +14,10 @@ source:
   last: 414
 references:
 - grp.permutations.pair-cycles-two-loop-pictures
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation $(1\,2\,4)(3\,6\,5)$ with $0$ and $7$ fixed, and the length $3$ or $1$ of every cycle, are read in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The conclusion that three shuffles restore the deck and no fewer use the fact that the order is the lcm of the cycle lengths, which is $3$ here.

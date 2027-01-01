@@ -32,6 +32,22 @@ references:
 - grp.homs.third-isomorphism
 - tech.check-on-generators
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Statement 3 supplies the homomorphisms $\psi\colon G\to G_S$ and $\chi\colon G_S\to G/N$ from the images of the generators.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Because a normal subgroup containing every $\bar s$ contains the normal closure $N$, this lets the proof conclude $\ker\psi\supseteq N$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The proof uses that $\ker\psi$ is a normal subgroup before it can compare it with the normal closure $N$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The containment $N\subseteq\ker\psi$ induces the quotient homomorphism $\bar\psi\colon G/N\to G_S$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The composite homomorphisms agree with the identity on a generating set, so they equal the identity on the whole group.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]], to obtain $\bar\psi$; [[tech.check-on-generators]], to see

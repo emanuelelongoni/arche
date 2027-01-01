@@ -21,6 +21,16 @@ references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.generators-of-sn
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The explanation rejects line H because the product there is odd while the hypothesis only covers even permutations.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It makes the product of the even permutation with a transposition odd, so the induction hypothesis cannot be applied.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The explanation uses the transposition $(m\,n)$ and states that the product $\rho\sigma$ still fixes $n$, both read in cycle notation.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]]: the proof multiplies by one generator to fix one more

@@ -44,6 +44,34 @@ references:
 - grp.homs.units-mod-odd-prime-power
 - grp.homs.units-mod-power-of-two
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof works in the group of units $(\mathbb{Z}/p^k)^\times$ and uses that its elements are the invertible classes modulo $p^k$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: It gives the group order $\varphi(p^k)=p^{k-1}(p-1)$ used at the start.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It supplies a primitive root $g_0$ modulo $p$, from which $g_0$ or $g_0+p$ is chosen.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It gives the expansion of $(g_0+p)^{p-1}$ modulo $p^2$ and the expansion of $u^p$ in the lemma on $p$-th powers.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: It gives the divisibility by $p$ of every $\binom{p}{i}$ with $2\le i\le p-1$ in the expansion of $u^p$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $g^t \equiv 1 \pmod p$ into the statement that $p-1$ divides $t$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes the order $t$ of $g$ a divisor of the group order $p^{k-1}(p-1)$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Once $t=p^{k-1}(p-1)$ equals the group order, it shows that $g$ generates the whole group.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It justifies reading a divisor of $p^{k-1}$ as a power $p^m$ when writing $t=(p-1)p^m$.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of $p$ sharper

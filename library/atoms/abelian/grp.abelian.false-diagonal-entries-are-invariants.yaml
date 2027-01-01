@@ -12,3 +12,13 @@ source:
   last: 657
 references:
 - grp.abelian.quotient-from-the-diagonal
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The definition introduces the relation matrix $A$ and the subgroup $R(A)$ whose quotient is formed in the claim.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The definition tells which elements of the quotient are its torsion elements, which is the subgroup the claim refers to.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The theorem fixes the meaning of invariant factors, which the diagonal entries greater than $1$ are claimed to be.

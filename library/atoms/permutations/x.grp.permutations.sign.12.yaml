@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question assumes that $H$ is a subgroup of $S_n$ and asks for a subgroup of $H$, so the notion of a subgroup is part of what is to be shown.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The claim speaks of the odd permutation $t$ and of the even elements of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion asks that the even elements have index $2$ in $H$.

@@ -24,6 +24,28 @@ references:
 - grp.permutations.finitary-alternating-group-simple
 - grp.zoo.infinite-dihedral
 - grp.zoo.z
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: The proof uses the notation $\operatorname{supp}(\sigma)$ and $\operatorname{FSym}(X)$ for supports and the group of finitary permutations.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (a) checks the identity, products and inverses in order to apply the subgroup test to $\operatorname{FSym}(X)$.
+- atom: set.choice.list-inside
+  capability: apply
+  reason: Part (b) begins with distinct points $x_0,x_1,x_2,\dots$ in the infinite set $X$.
+- atom: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+  capability: apply
+  reason: The restriction argument uses the pointwise lemma from this proof that a permutation maps its support into itself.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: On the finite support $S$, the restriction $\sigma|_S$ is written as a product of pairwise disjoint cycles, and the uniqueness statement is used for the uniqueness of the extended factorisation.
+- atom: grp.permutations.cycle-decomposition.proof-induction-on-support
+  capability: apply
+  reason: For uniqueness the solution invokes the pointwise evaluation from this cycle-peeling proof, and the closing paragraph checks how that proof applies when only the support is finite.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: read
+  reason: In part (d) the orbits of the constructed permutation $t$ are observed to have sizes $2$ or $1$.
 annotations:
   technique_note:
   - None from the registry. Part (c) restricts to a finite set where the theorem applies, and extends

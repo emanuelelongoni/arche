@@ -16,6 +16,13 @@ references:
 - grp.cosets.coset
 - grp.cosets.lagrange
 - grp.homs.correspondence
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The answer writes the left cosets $gZ$ and $hZ$ of $Z$ and uses that each coset contains its representative.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It uses that $h \in gZ$ implies $hZ = gZ$ when rewriting $N$ as a union of cosets.
 annotations:
   technique_note:
   - None from the registry. The step counts a union of disjoint cosets, the same count as in Lagrange's

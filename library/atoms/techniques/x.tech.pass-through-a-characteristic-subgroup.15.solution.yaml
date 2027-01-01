@@ -33,6 +33,70 @@ references:
 - grp.sylow.p-core
 - tech.pass-through-a-characteristic-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The witnesses take $N=A_4$ inside $G=S_4$, and $A_4$ is normal of index $2$ in $S_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The order $12$ of $A_4$, its eight $3$-cycles and its class of $4$ such elements supply the counts in the witnesses.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The list of subgroups of $A_4$ supplies the four subgroups of order $3$ and excludes an intermediate subgroup for the maximality witness.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by $(3\,4)$ sends $(1\,2\,3)$ to $(1\,2\,4)$, showing the displayed subgroups are not normal in $S_4$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The subgroup $\langle(1\,2\,3)\rangle$ of order $3$ is recognised as a Sylow $3$-subgroup of $A_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the possible orders of a subgroup of $A_4$ containing $\langle(1\,2\,3)\rangle$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (d) asserts that $\langle(1\,2\,3)\rangle$ is maximal in $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The absence of a subgroup of order $6$ in $A_4$ rules out the only possible proper intermediate subgroup.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The class of $(1\,2\,3)$ has size $4$, so its centraliser in $A_4$ has order $12/4=3$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of $(1\,2\,3)$ in $A_4$ is the subgroup requested in part (g).
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: The four conjugate subgroups of order $3$ make the normaliser have index $4$ and order $3$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The four order-$3$ subgroups of $A_4$ are conjugate because they are its Sylow $3$-subgroups.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The definition says that $N_{A_4}(H)$ consists of the elements $g\in A_4$ with $gHg^{-1}=H$; this identifies the subgroup of order $3$ and shows that it contains $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is tested by checking that a conjugate of each displayed subgroup escapes it.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proposed rule concludes that $\Sigma(N)$ is characteristic in $N$, meaning invariant under every automorphism of $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: A subgroup characteristic in the normal subgroup $N$ is normal in $G$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the descriptions by central elements, Sylow subgroups, maximal subgroups and elements of order $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first case of the rule uses the preservation of central elements under an isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The rule and item (f) work with the order of an element being $2$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Carrying the elements of order $2$ onto themselves carries the subgroup they generate onto itself.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: The example $c_g(C_N(x))=C_N(gxg^{-1})$ shows how a chosen element moves the centraliser under conjugation.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] for (a), (c), (e), (f) and the rule; [[tech.search-the-small-groups-first]]

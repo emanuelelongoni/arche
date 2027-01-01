@@ -22,3 +22,28 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.maximal-subgroups
 - tech.induct-through-the-centre
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Maximality of $M$ gives $MZ=G$ when $z$ is not in $M$ and justifies the case split.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: For $|G|>p$ it shows that the centre $Z(G)$ is not trivial, so a central element can be chosen.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: It supplies the element $z$ in $Z(G)$ of order $p$ that the proof chooses.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives the subgroup $Z$ order $p$, so the final index computation and the quotient $G/Z$ use a subgroup of $p$ elements.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: When $|G|=p$ it forces $M$ to be the identity subgroup, which has index $p$ and is normal.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $Z$ is normal, the product $MZ$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes the index $[G:M]$ from the sizes of $MZ$ and its intersection with $Z$, giving $p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It identifies subgroups between $M/Z$ and $G/Z$ with subgroups between $M$ and $G$, and carries normality and index back from the quotient.

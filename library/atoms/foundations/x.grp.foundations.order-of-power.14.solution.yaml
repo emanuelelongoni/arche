@@ -25,6 +25,22 @@ references:
 - grp.foundations.false-order-of-product-divides-lcm
 - grp.zoo.false-order-of-a-product-divides-lcm.witness
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Moving every $a$ past the $b$'s to rewrite $(ab)^k$ as $a^k b^k$ needs $ab = ba$, as this theorem says.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness takes $a = (1\,2)$ and $b = (1\,2\,3)$ in $S_3$ and computes $ab = (2\,3)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The check of step (4) uses that $z = a^k$ has order dividing $m$ and that $z = (b^{-1})^k$ is a power of $b^{-1}$ of order $n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For step (6), the criterion for a power being the identity is what produces the displayed $k = mq$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $n \mid mq$ to $n \mid q$ is Euclid's lemma for the coprime integers $m$ and $n$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], for the witness.'

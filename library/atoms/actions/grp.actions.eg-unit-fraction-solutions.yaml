@@ -24,3 +24,16 @@ source:
   last: 478
 references:
 - grp.actions.few-classes
+requires:
+- atom: grp.actions.eg-conjugation-in-s3
+  capability: apply
+  reason: The quoted centraliser orders $2, 3, 6$ for the three classes of $S_3$ are computed in this example.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: For $C_3$ the three centralisers all have order $3$ because a cyclic group is abelian, so this theorem justifies those values.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison is between triples of centraliser orders, so the reader must know what the centraliser of an element is.
+- atom: grp.actions.few-classes
+  capability: apply
+  reason: The theorem leaves only $C_3$ and $S_3$ with three classes, whose centraliser orders are $(3,3,3)$ and $(6,3,2)$, so $(2,4,4)$ cannot occur.

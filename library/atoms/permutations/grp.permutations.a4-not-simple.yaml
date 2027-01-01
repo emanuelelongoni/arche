@@ -14,6 +14,16 @@ references:
 - grp.homs.simple-group
 - grp.permutations.a5-simple
 - grp.permutations.an-simple
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim that $A_4$ is not simple uses the definition of a simple group.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The entry discusses the alternating groups $A_n$, including $A_4$ and $A_3$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The witness $V$ is the normal four-group whose definition and normality are supplied there.
 relations:
 - relation: contrasts-with
   target: grp.permutations.a5-simple

@@ -16,3 +16,10 @@ source_proof_group:
 - grp.zoo.d4-subgroup-lattice.proof-list-by-order
 - grp.zoo.d4-subgroup-lattice.proof-specialise-the-dihedral-list
 references: []
+requires:
+- atom: grp.zoo.d4-subgroup-lattice.proof-list-by-order
+  capability: read
+  reason: The comparison calls it the listing proof, which uses Lagrange's theorem and the classification of groups of order $4$ and finds the subgroups by their shape.
+- atom: grp.zoo.d4-subgroup-lattice.proof-specialise-the-dihedral-list
+  capability: read
+  reason: The comparison calls it the rotation proof, which uses the cyclic subgroup of rotations and its cosets and generalises to every $D_n$.

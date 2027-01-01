@@ -23,6 +23,13 @@ references:
 - grp.sylow.sylow-count-factorial
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The refutation using the abelian group $C_{21}$ and the possibility of a non-abelian group of order $21$ comes from the classification of groups of order the product of two primes.
+- atom: grp.sylow.simple-168-first-facts
+  capability: apply
+  reason: The value $n_7=8$ used in the proof is taken from the first facts about a simple group of order $168$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'

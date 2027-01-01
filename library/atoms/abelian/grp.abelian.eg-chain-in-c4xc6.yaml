@@ -18,3 +18,19 @@ source:
   last: 266
 references:
 - grp.homs.third-isomorphism
+requires:
+- atom: grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+  capability: read
+  reason: The first computation runs the prime-order quotient proof by hand, so that proof and its choice of prime-index steps must be followed.
+- atom: grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+  capability: read
+  reason: The second computation runs the prime-by-prime proof by hand, so its construction from the prime parts must be followed.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Cauchy's theorem supplies the subgroup of order $2$ chosen as $N_1$ from the elements of order $2$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The quotient by $N_1$ and then by $N_2/N_1$ is identified with $G/N_2$ by the third isomorphism theorem.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The prime-by-prime computation uses the notation $G_2[2]$ for elements killed by $2$ and $G_2^2$ for the squares.

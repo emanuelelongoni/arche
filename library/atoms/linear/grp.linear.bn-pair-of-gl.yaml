@@ -16,3 +16,25 @@ source:
   first: 273
   last: 282
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroups $B$ and $T$ used in the inclusions and in the fourth assertion are the upper triangular and diagonal groups defined there.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The notation $P_w$ and the condition comparing $\ell(sw)$ with $\ell(w)$ use permutation matrices and inversion length.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The cells $C(w)$ are the double cosets $BP_wB$ of the Bruhat decomposition, so the products and inclusions are statements about those cells.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Expressions such as $P_sBP_w$ and $C(s)C(w)$ are products of subsets, so the reader must know how such products are formed.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The element $E_{i\,i+1}(1)$ occurring in the second assertion is an elementary transvection.
+- atom: grp.linear.monomial-group
+  capability: read
+  reason: The subgroup $N$, its intersection $B\cap N=T$ and the identification $N/T\cong S_n$ in the fourth assertion are supplied by the monomial group theorem.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The fourth assertion states that the images of the adjacent transpositions have order $2$, so the order of an element is required.

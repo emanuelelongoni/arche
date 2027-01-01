@@ -44,6 +44,31 @@ references:
 - tech.show-normal-by-uniqueness
 - tech.squeeze-by-coprime-divisibility
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.permutations.order-twice-odd
+  capability: apply
+  reason: 'The theorem gives that $K=\lbrace x : \lambda(x) \text{ is even} \rbrace$ is a normal subgroup of index $2$.'
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Since $G/K$ has order $2$, the coset product gives $(gK)^2=K$ and hence $g^2\in K$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map $G\to G/K$ has kernel $K$, so a trivial image of $L$ forces $L\le K$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $g^2$ has order $2^a/\gcd(2^a,2)=2^{a-1}$, so $K$ meets the induction hypothesis with $a-1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of $L$ under the quotient map has order dividing $|L|=m$ by the first isomorphism theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The same image is a subgroup of $G/K$, and Lagrange's theorem says its order also divides $|G/K|=2$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: For $x\in G$, the set $xMx^{-1}$ is a subgroup of $G$ of order $m$, so it must equal $M$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Equality $xMx^{-1}=M$ for every $x$ shows that $M$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]] (uniqueness is added to the statement); [[tech.squeeze-by-coprime-divisibility]]

@@ -25,6 +25,31 @@ references:
 - grp.order.kernel-of-a-map
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The computations identify the class of each element using that $y$ is conjugate to $x$ when $y=gxg^{-1}$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The $D_4$ computations use the relations $sr s^{-1}=r^{-1}$ and the normal forms of elements written as $r$ and $s$ products.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The $Q_8$ computations use the multiplication table of the quaternion generators and their negatives, such as $jij^{-1}=-i$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The proof that conjugacy is an equivalence relation uses $(hg)^{-1}=g^{-1}h^{-1}$.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The check that conjugacy is an equivalence relation is turned into a partition of $D_4$, and statement 4 turns inclusion into refinement in (c).
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: That conjugates have the same order is used both to separate the $D_4$ sets and to prove in (c) that conjugacy is contained in equality of order.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: The relation of having the same order is an equivalence relation because it is the kernel of the map $x\mapsto|x|$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) reads off the orders of elements such as $r$, $r^2$, $s$ and $-1$.
 annotations:
   technique_note:
   - None from the registry. The classes are computed from the definition, and part (c) applies statement

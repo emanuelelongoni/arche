@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The acting group $P$ and the subgroups of $GL_d(F_p)$ are finite $p$-groups.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Part (b) asks for a basis of $V$ with a prescribed matrix shape.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The deduction is about $p$-subgroups of $GL_d(F_p)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The conclusion uses the group of upper triangular matrices with $1$ on the diagonal.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) asks that every $p$-subgroup be conjugate to a subgroup of that group.

@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Because $(k+1)^2>n$, two of the pairs $(i,j)$ have the same remainder modulo $n$ by the pigeonhole principle.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of available pairs $(i,j)$ is counted as $(k+1)^2$ from the $k+1$ choices in each coordinate.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The congruence $i-aj\equiv i'-aj'\pmod n$ is rearranged to $x\equiv ay\pmod n$ for $x=i-i'$ and $y=j-j'$.
 proves: nt.squares.thue
 parts:
 - id: idea

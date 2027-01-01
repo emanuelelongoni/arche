@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Parts (a) and (c) speak of $G'$, so the derived subgroup must be defined.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part (a) says every element of $G'$ is a commutator, so commutators must be defined.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (b) and (c) use $Z(G)$, so the centre must be defined.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (b) asks whether every element of $Z(G)$ is a $p$-th power, so integer powers are needed.

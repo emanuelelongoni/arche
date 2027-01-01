@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question assumes that $K$ is a complement of $A$ and later counts complements of $A$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks for the normaliser $N_G(K)$ of the complement.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part (b) asks how many conjugates the subgroup $K$ has under conjugation by $G$.

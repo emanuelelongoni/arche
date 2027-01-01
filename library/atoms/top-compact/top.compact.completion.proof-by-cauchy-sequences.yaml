@@ -20,6 +20,28 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: cat.quotients.classes
+  capability: read
+  reason: The space $Y$ is built from the classes of Cauchy sequences under the equivalence $d(x_n,y_n)\to0$.
+- atom: top.base.metric
+  capability: read
+  reason: The metric axioms are checked for the distance $\lim d(x_n,y_n)$ on $Y$, using the triangle inequality of the metric on $X$.
+- atom: top.baire.sequences
+  capability: read
+  reason: The construction uses Cauchy sequences in $X$ and the relation between convergence and being Cauchy.
+- atom: ana.near.limits
+  capability: apply
+  reason: The limit property is needed to pass $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ to the limit and to check that equivalent sequences give the same distances.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: The sequence $d(x_n,y_n)$ is Cauchy in $\mathbb R$, and Cauchy's criterion supplies its limit.
+- atom: top.baire.complete
+  capability: read
+  reason: The target property of $Y$ is completeness, namely that every Cauchy sequence such as $\xi_1,\xi_2,\ldots$ has a limit.
+- atom: top.base.dense
+  capability: read
+  reason: The proof chooses $x_k\in X$ with $d(\xi_k,i(x_k))<\frac1k$, which uses the density of $i(X)$.
 proves: top.compact.completion
 parts:
 - id: idea

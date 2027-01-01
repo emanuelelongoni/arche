@@ -28,3 +28,28 @@ source_proof_group:
 - grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
 references:
 - grp.linear.transvections-generate
+requires:
+- atom: grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an
+  capability: read
+  reason: The comparison compares the derived-series proof with the others, so its use of the derived series must be known.
+- atom: grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
+  capability: read
+  reason: The comparison explains what the proof through quotients that keep the $3$-cycles needs and avoids, so that proof must be known.
+- atom: grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor
+  capability: read
+  reason: The comparison contrasts the simplicity proof and its use of the simplicity of $A_n$, so that proof must be known.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: The comparison says a subgroup of $S_n$ containing every $3$-cycle contains $A_n$ because the $3$-cycles generate it.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The comparison uses that $A_n$ has index $2$, so a subgroup of $S_n$ containing it is $A_n$ or $S_n$.
+- atom: grp.permutations.an-simple
+  capability: read
+  reason: The simplicity proof is said to use the simplicity of $A_n$, so that theorem is required.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The phrase composition factors is used for the factors of $S_n$, so their definition is needed.
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: read
+  reason: The comparison states that the composition factors of $S_n$ are $C_2$ and $A_n$, a fact supplied by the theorem on those groups.

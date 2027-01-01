@@ -22,7 +22,7 @@ The game with the heap of coins, the numbers on the board and the coins on a lin
 | Theorem | Entry |
 |---|---|
 | Jordan and Hölder | `grp.series.jordan-holder` |
-| A table for two | `grp.series.schreier-refinement` states the refinement; that the pieces are the $Q_{ij}$ is `grp.homs.butterfly` |
+| A table for two | `grp.series.schreier-refinement` states the refinement for two series with at least one step each; that the pieces are the $Q_{ij}$ is `grp.homs.butterfly` |
 | Prime factors | `grp.series.arithmetic-from-jordan-holder` |
 
 ## Neighbours
@@ -35,4 +35,4 @@ In the main line these facts of the library are used by link: the theorem on hom
 
 ## Checked, and not
 
-`check.mjs` tests: all plays of the heap up to eleven coins for three rules; the three tables of signs; 200 random plays for each heap of sand; the groups below the motions of the hexagon, that the steps in the picture are all steps, and the four ways; the table of two ways for all sixteen pairs; the moves of five cards; the table for numbers below 40; the carry for all digits, and for two and three digits that every table which fits gives a group; all tables for two digits from 0 to 2; random plays for the rows of letters and the coins on a line. It proves none of the general statements.
+`check.mjs` tests: all results of the heap that can be reached, for the product with ten coins, for the sum with four and for the triples with one to eleven; the three tables of signs; 200 random plays for each heap of sand; the groups below the motions of the hexagon, that the steps in the picture are all steps, and the four ways; the table of two ways for all sixteen pairs; the moves of five cards; the table for numbers below 40; the carry for all digits, and for two and three digits that every table which fits gives a group; all tables for two digits from 0 to 2; random plays for the rows of letters and the coins on a line. It proves none of the general statements.

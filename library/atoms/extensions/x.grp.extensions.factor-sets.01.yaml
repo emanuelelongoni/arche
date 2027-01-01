@@ -21,3 +21,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The question asks for factor sets of sections of an extension, so the definition and basic properties of factor sets are needed.
+- atom: grp.extensions.section
+  capability: read
+  reason: The choices $s$ and $s'$ are sections of the quotient $Q=G/A$, whose definition is required.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Part (c) uses the notation $C^1(Q,A)$ and the coboundary $dc$ of a normalised one-cochain, which are defined there.

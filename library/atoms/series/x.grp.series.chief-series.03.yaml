@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The problem asks for all chief series of both direct products.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It also asks for all normal subgroups of the two groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups considered are $A_4 \times C_2$ and $S_3 \times C_3$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The first factor in one product is $A_4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The first factor in the other product is $S_3$.

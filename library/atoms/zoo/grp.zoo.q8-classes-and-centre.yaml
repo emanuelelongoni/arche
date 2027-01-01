@@ -14,3 +14,22 @@ source:
   first: 174
   last: 181
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The statements are about the matrices $\pm I$, $\pm A$, $\pm B$, $\pm C$ that form $Q_8$ and their products.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 1 lists the conjugacy classes of $Q_8$ and their sizes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 determines the centre $Z(Q_8)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 3 computes the commutators of $Q_8$ and concludes what the derived subgroup is.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 4 is about the quotient $Q_8/Z(Q_8)$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The central quotient is claimed to be a Klein four-group.

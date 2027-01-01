@@ -31,6 +31,40 @@ references:
 - grp.products.cardinality-of-products
 - grp.products.false-product-of-torsion-is-torsion
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: Part (a) computes $(fg)(i)=f(i)g(i)$ in the product, and parts (c) and (d) use its coordinate elements and coordinate subgroups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) concludes $(fg)(i)=(gf)(i)$ because each coordinate satisfies $f(i)g(i)=g(i)f(i)$.
+- atom: grp.foundations.countable-generation
+  capability: apply
+  reason: Part (b) uses that a finitely generated group is countable, with its elements finite words in the generators.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: The product in part (b) is uncountable by the size theorem, while part 2 explains why the direct sum in the last remark is countable when the index is countable.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (c) excludes finite order by showing that $mf=0$ for some $m \ge 1$ forces $f=0$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: 'Part (d) uses the definition: a simple group is non-trivial and has no proper non-trivial normal subgroup, so the coordinate subgroup shows that the product is not simple.'
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Part (d) notes that the coordinate subgroup $\iota_j(G_j)$ is the kernel of the map forgetting place $j$, and a kernel is normal.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: Part (e) uses coordinate elements of the direct sum, and the last remark says the direct sum of countably many countable groups is countable.
+- atom: set.size.same-size
+  capability: read
+  reason: Part (e) concludes that the direct sum is uncountable from an injection of $\mathbb{R}$ into it, so it uses the comparison of set sizes.
+- atom: set.size.algebraic
+  capability: apply
+  reason: The index set $I=\mathbb{R}$ is uncountable, which follows from the theorem that there are more real numbers than a countable list can contain.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (e) takes every $G_r=C_2$ and uses the element $\iota_r(1)$, so the cyclic group of order $2$ is needed.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]], in (d): the coordinate subgroup is normal as the kernel of the

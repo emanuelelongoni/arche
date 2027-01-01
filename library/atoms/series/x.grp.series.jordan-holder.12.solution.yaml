@@ -20,6 +20,22 @@ references:
 - grp.series.false-unrefinable-series-are-equivalent
 - grp.series.false-unrefinable-series-is-a-composition-series
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Part 1 identifies the consecutive terms and factors of $S^\circ$, and parts 2 and 3 decide equivalence by length.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: It turns the absence of repeated terms and of a proper subnormal refinement into a composition series.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: It identifies the factors of $S^\circ$ with the composition factors of $G$, with multiplicity.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The proof uses the composition factors and the length $l(G)$ in parts (b) and (c).
+- atom: grp.series.refinement
+  capability: read
+  reason: The proof compares proper subnormal refinements and equivalent series throughout.
 annotations:
   technique_note:
   - None from the registry. The solution transfers a refinement from $S^\circ$ to $S$ and then uses the

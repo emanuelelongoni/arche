@@ -31,6 +31,25 @@ references:
 - grp.sylow.order-pq
 - tech.pin-down-a-map-by-generator-images
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It says a homomorphism from the cyclic group modulo $12$ is fixed by $f(1)$ and that sending $k$ to $kx$ is well defined precisely when $18$ divides $12x$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the image of a homomorphism from the cyclic source of order $12$ into the target of order $35$ with a quotient of the source, so the image order divides $12$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applied to the image inside the target of order $35$, it makes the image order divide $35$, which meets $12$ only in $1$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of the source of order $12$ in part (b) has order equal to the index, so that order divides $12$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It makes the three groups in the question cyclic of orders $12$, $18$ and $35$, with $1$ a generator of the source.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It gives that $3$ dividing $2x$ forces $3$ dividing $x$, reducing the candidates modulo $18$ to the six multiples of $3$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (b).'

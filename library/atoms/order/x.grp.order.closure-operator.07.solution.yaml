@@ -36,6 +36,13 @@ references:
 - grp.order.intersection-structure
 - x.grp.order.lattice.16
 - x.grp.order.poset.10
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The count starts by replacing closure operators with intersection-closed families using the characterization in that entry.
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: For a finite set, a family containing $X$ and closed under intersections of two members is exactly what must be counted, as stated there.
 annotations:
   technique_note:
   - None from the registry. The count is moved from operators to families by the bijection, and the families

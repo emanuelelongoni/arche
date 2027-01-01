@@ -12,3 +12,16 @@ source:
   last: 380
 references:
 - grp.actions.rotation-group-orders
+requires:
+- atom: grp.actions.rotation-group-orders
+  capability: read
+  reason: It supplies the order $60$ and the counts $6$, $10$, $15$ of axes with rotation orders $5$, $3$, $2$ used in the enumeration.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The average $\tfrac{1}{60}(k^{12} + 15k^6 + 44k^4)$ counts the orbits of colourings once the fixed colourings of each rotation are known.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: It turns cycle counts into fixed-colouring terms, producing $\tfrac{1}{60}(k^{12} + 15k^6 + 44k^4)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It justifies the step from prime order $5$, $3$ or $2$ to cycles of length $1$ or that prime, giving counts such as $2 + 10/5 = 4$.

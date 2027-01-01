@@ -13,3 +13,13 @@ source:
 references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.normal-sylow-index
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concerns a normal $p$-subgroup, so the definition of a normal subgroup is needed.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The words $p$-subgroup and $p$-element are defined there.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim speaks of the index of that subgroup, so the definition of index is needed.

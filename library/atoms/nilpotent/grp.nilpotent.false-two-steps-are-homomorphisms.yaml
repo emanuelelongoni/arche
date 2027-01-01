@@ -11,3 +11,19 @@ source:
   first: 477
   last: 485
 references: []
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The expression 'stability group of $G \ge N \ge 1$' refers to the automorphisms that act trivially on each step of that finite chain.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim ranges over every normal subgroup $N$ before testing the central hypothesis.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group $G/N$ occurs as the domain in $\mathrm{Hom}(G/N, Z(N))$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The target $Z(N)$ in the displayed Hom is the centre of $N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The expression $\mathrm{Hom}(G/N, Z(N))$ collects homomorphisms from $G/N$ to $Z(N)$.

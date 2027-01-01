@@ -23,6 +23,22 @@ references:
 - grp.sylow.conjugacy
 - grp.sylow.normaliser-self-normalising
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In (a) normality of $U$ in $B=N_G(U)$ forces $bUb^{-1}=U$, and in (c) normality of $P$ in $M$ makes it the only Sylow $p$-subgroup of $M$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The solution writes $B=N_G(U)$ and $M=N_\Gamma(P)$ and concludes $g\in N_G(U)$ from $gUg^{-1}=U$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $S\le B$ of order $|U|$ is identified as a Sylow $p$-subgroup of $B$ from the maximal $p$-power condition.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Two Sylow $p$-subgroups of $B$ are conjugate in $B$, giving $S=bUb^{-1}$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The element $g$ normalising $M$ sends $P$ to a subgroup of $M$ of the same order, so the conjugate has the same order.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever normalises

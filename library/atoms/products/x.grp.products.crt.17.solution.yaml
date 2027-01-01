@@ -27,6 +27,34 @@ references:
 - grp.products.eg-units-15-and-21
 - grp.products.false-aut-of-product
 - grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The theorem identifies the automorphism group of $C_{15}$ and of $C_4$ with the corresponding unit groups.
+- atom: grp.products.eg-units-15-and-21
+  capability: apply
+  reason: The example supplies the isomorphism of $U(15)$ with $C_2 \times C_4$ and the small unit groups used in the product computation.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The computations of $U(15)$ and $U(4) = {1, 3}$ need the description of invertible residue classes forming the unit group.
+- atom: grp.products.aut-of-coprime-product
+  capability: apply
+  reason: The theorem splits the automorphism group of a product of coprime-order groups, first for $C_2$ and $C_3 \times C_5$ and then for $C_3 \times C_5$.
+- atom: grp.products.false-aut-of-product.witness
+  capability: apply
+  reason: The construction gives the six automorphisms of $C_2 \times C_2$ that the counting argument uses to prove there are exactly six.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that the images of $(1, 0)$ and $(0, 1)$ determine an automorphism, giving the upper bound of six.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The theorem lets an automorphism permute the three elements of order $2$ and lets distinct images of $(1, 0)$ and $(0, 1)$ be counted.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The final identification of the six permutations with $S_3$ uses what the symmetric group on three points is.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The upper bound of six counts ordered pairs of distinct images among three elements, which is a product count.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.homs.aut-of-cyclic]] and [[grp.products.aut-of-coprime-product]]

@@ -55,7 +55,7 @@ can be $2$ only if $ab=0$, since $\sqrt3$ is not rational. Then $a^2=2$ or $3b^2
 Let us bring the products back, one element at a time. Fix an $a$ in $L$, and multiply everything by it. The map $v\mapsto av$ respects sums, and $a(cv)=c(av)$ for every rational $c$. So it is linear. Seen from $\mathbb{Q}$, each element of $L$ has become [a linear map][^turn].
 
 [^turn]: ![turn]
-  Multiplication by $1+i$ in the plane of complex numbers. It sends $1$ and $i$ (hollow) to $1+i$ and $-1+i$. Every corner of the pale grid goes to a corner of the dark one.
+  Multiplication by $1+i$ in the plane of complex numbers. It sends $1$ and $i$ (hollow) to $1+i$ and $-1+i$. Every corner of the upright grid goes to a corner of the slanted one.
 
 To find an inverse of $a$ is to solve $av=1$. So the question is whether this map reaches the vector $1$. It is hard to say something about one particular vector. It is easier to ask what the map reaches *at all*.
 

@@ -27,6 +27,34 @@ references:
 - grp.nilpotent.stability-group
 - grp.nilpotent.stability-group-coprime
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: apply
+  reason: Part (a) uses that $\mathrm{St}(\mathcal{G})$ is contained in the group $B$ of automorphisms mapping every term onto itself.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The computation $x^{-1}(bab^{-1})(x)\in G_{i+1}$ is exactly the check that conjugating a stability element by $b\in B$ keeps it in the stability group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: In part (b) the map $x\mapsto x^3$ is an automorphism of $C_{11}$ with the order computed from powers of $3$ modulo $11$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $3^5 = 243 = 22\cdot 11 + 1$ and $3\not\equiv 1$, the criterion shows that the automorphism has order $5$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Part (b) uses that an abelian group equals its own centre, and part (c) uses the centre in the chain.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) works in $G/Z(G)$, which is trivial for $G=C_{11}$, and part (c) uses the quotient $G/Z(G)$.
+- atom: grp.nilpotent.stability-group-coprime
+  capability: apply
+  reason: Part (c) applies the cited theorem to the chain $G\ge Z(G)\ge1$ and the automorphism of order $5$.
+- atom: grp.nilpotent.central-automorphisms
+  capability: apply
+  reason: Part (d) uses that in the abelian group $C_2\times C_2$ every automorphism is central.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Part (d) uses $\operatorname{Aut}(C_2\times C_2)\cong S_3$, which is not abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]. The witnesses for (b) and (d) are the first abelian groups

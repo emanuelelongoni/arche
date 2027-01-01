@@ -13,6 +13,13 @@ source:
 references:
 - grp.order.one-maximal-subgroup
 - x.grp.order.zorn.09
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis is that the group has exactly one maximal subgroup, so the reader needs the definition of a maximal subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion says that the group is cyclic, so the reader needs the definition of a cyclic group.
 relations:
 - relation: contrasts-with
   target: grp.order.one-maximal-subgroup

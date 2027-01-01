@@ -19,3 +19,31 @@ source:
   first: 567
   last: 579
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators $r_1,s_1$ and the centre element $z=r_1^2$ in the glued groups come from the definition of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The generators $i,j$ of $Q_8$ with $z=i^2=j^2$ supply the second central product.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: Gluing the centres through $z=r_1^2=r_2^2$ and writing $D_4 \circ D_4$ or $D_4 \circ Q_8$ uses the central-product construction.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The space $V=\mathbb{F}_2^4$ and the commutator pairing $f$ used to test commuting involutions come from the commutator-form theorem.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: read
+  reason: The function $q$ on $V$ whose zeros are counted is the square map on $G/Z$ for an extraspecial $2$-group.
+- atom: grp.pgroups.extraspecial-normal-form
+  capability: read
+  reason: The description of $r_1,s_1,r_2,s_2$ and of $r_1,s_1,i,j$ as symplectic families with data $(1,0),(1,0)$ and $(1,0),(1,1)$ uses the normal-form theorem.
+- atom: grp.pgroups.extraspecial-class-count
+  capability: apply
+  reason: The value $16+2-1=17$ for the number of conjugacy classes is obtained from the theorem counting the classes of an extraspecial group.
+- atom: grp.pgroups.extraspecial-order-and-maximal-abelian-size
+  capability: apply
+  reason: The value $2^3=8$ for the order of a maximal abelian subgroup comes from the theorem on maximal abelian subgroups of extraspecial groups.
+- atom: grp.pgroups.abelian-order-p-cubed
+  capability: apply
+  reason: The statement that a maximal abelian subgroup that is not elementary abelian must be $C_4 \times C_2$ uses the classification of abelian groups of order $8$.

@@ -21,6 +21,31 @@ techniques: []
 references:
 - grp.extensions.eg-transfer-from-s4-to-d4
 - grp.extensions.transfer-into-central-subgroup
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Part (a) reads each factor from the transfer convention and part (b) applies the resulting formula.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $H$ makes every conjugate $t_i^{-1} h t_i$ lie in $H$, which lets the proof read off the factor at each index.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: In part (b) the derived subgroup of the abelian group $V_4$ is trivial, so the transfer takes values in $V_4$ itself.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The solution verifies that the six permutations fixing $4$ form a transversal, so the meaning of a left transversal is required.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two permutations fixing $4$ lie in the same coset only when their quotient lies in $V_4$ and fixes $4$, which uses the equality test for cosets.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: As $t$ runs over the six permutations, the conjugates $t^{-1} h t$ are read by relabelling the entries of $h$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The assertion that $V_4$ has index $6$ follows from Lagrange's theorem applied to the finite group and its subgroup.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: The count that each non-identity element of $V_4$ appears twice uses the bijection between cosets of the stabiliser and the conjugates in its orbit.
 annotations:
   technique_note:
   - None from the registry. Part (a) reads the factors off the definition, using normality; part (b) counts

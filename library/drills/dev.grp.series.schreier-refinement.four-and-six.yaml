@@ -72,17 +72,17 @@ piles:
       load: 2
       belief: Refined routes that are equivalent pass through the same groups.
     form: choice
-    question: Two routes have been refined by one another. What is the same for both?
+    question: Two routes have been refined by one another. What is certainly the same for both, whatever the routes were?
     options:
     - the groups they pass through
-    - the order of the pieces
+    - which piece comes first, which second, and so on
     - the list of the pieces, up to order
     answer: 2
     notes:
-    - In the group of the rectangle nothing is inserted, and the routes remain different.
-    - For $4$ and $6$ the orders are different.
+    - In the group of the rectangle only repetitions are inserted, and the two routes still pass through different subgroups.
+    - For $4$ and $6$ the second piece has two elements in the one route and three in the other.
     - ''
-    explanation: The table is read by rows in one case and by columns in the other.
+    explanation: The table is read by rows in one case and by columns in the other. The groups and the order can agree too, but they need not.
     lean:
       status: open
       scope: To be written.
@@ -127,16 +127,16 @@ piles:
       load: 2
       belief: A group that is not commutative has no such number.
     form: numbers
-    question: Find the number of infinite cyclic pieces.
+    question: Find $h(G)$ for each of these groups $G$. This is the number of infinite pieces in a route in which all pieces are cyclic.
     rows:
     - $\mathbb Z^3 \times S_4$
-    - the motions of the plane that carry the lattice of the points with whole coordinates to itself
+    - all motions of the plane, mirror images included, that carry the lattice of the points with both coordinates in $\mathbb Z$ to itself
     - $2\mathbb Z/6\mathbb Z$
     answer:
     - 3
     - 2
     - 0
-    explanation: $S_4$ is finite and has a series with cyclic factors. In the second group the shifts form a normal subgroup $\mathbb Z^2$, and the quotient is the group of the square, which has eight elements.
+    explanation: '$S_4 > A_4 > V > C_2 > \lbrace e \rbrace$ has finite cyclic pieces. Multiply each of these groups by $\mathbb Z^3$, and go on with $\mathbb Z^3 > \mathbb Z^2 \times 0 > \mathbb Z \times 0 \times 0 > 0$. This gives three infinite pieces. Each motion of the plane has exactly one form $f(v) = Av + b$ with an orthogonal matrix $A$, by the theorem on the decomposition of plane isometries. If $f$ carries the lattice to itself, then $b = f(0)$ is in the lattice, so $A$ carries the lattice to itself too. In the second group carry $f$ to $A$. This is a homomorphism, and its kernel consists of the shifts, a copy of $\mathbb Z^2$. The matrix permutes the four lattice points at distance $1$ from the origin, $(\pm1, 0)$ and $(0, \pm1)$. Its columns are two perpendicular vectors among these, so in each row and column it has one entry $\pm1$ and otherwise $0$. All eight such matrices carry the lattice to itself. So the image is the group $D$ of the square, with the turns $R$ in it. The route goes through all motions, those with $A$ in $R$, the shifts, the shifts by $(k, 0)$ with $k$ in $\mathbb Z$, and the identity. Its pieces are $C_2$, $C_4$, $\mathbb Z$ and $\mathbb Z$. The second coordinate of a shift gives the first $\mathbb Z$, and the shifts by $(k, 0)$ are the second. And $2\mathbb Z/6\mathbb Z$ has three elements.'
     lean:
       status: open
       scope: To be written.

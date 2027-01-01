@@ -24,6 +24,22 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.sylow-of-dihedral
 - x.grp.sylow.normalisers-and-inheritance.04
+requires:
+- atom: grp.sylow.sylow-of-dihedral
+  capability: apply
+  reason: It gives $n_2 = k$, the three Sylow $2$-subgroups of $D_{12}$, and the position of the odd-prime Sylow subgroups inside the rotations.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It turns the recognition of three Sylow $2$-subgroups into non-normality and uniqueness of a Sylow subgroup into normality.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: It shows that a Sylow $p$-subgroup lying in the cyclic group of rotations is itself cyclic for odd $p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It fixes the notion of an element of order $2$ used for the half turn and reflection.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It shows that a cyclic group cannot contain both the half turn $r^{n/2}$ and a reflection, since these are two different elements of order $2$.
 annotations:
   technique_note:
   - None from the registry. Each part is read off [[grp.sylow.sylow-of-dihedral]].

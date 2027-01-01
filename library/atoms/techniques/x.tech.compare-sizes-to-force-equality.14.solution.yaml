@@ -25,6 +25,22 @@ references:
 - grp.products.direct-sum
 - tech.compare-sizes-to-force-equality.false-injective-endomorphism-is-onto
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The objection to step (4) rests on $\varphi(g^k) = \varphi(g)^k$ landing in $\langle \varphi(g) \rangle$ rather than in $\langle g \rangle$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The shift on finite-support sequences is checked to be a homomorphism and not an isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every element of the witness has order $1$ or $2$, so the hypothesis that every element has finite order holds.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The witness group is the restricted direct sum of copies of $\mathbb{Z}/2$ with termwise addition.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: For finite $G$ an injective self-map has the same finite set as domain and codomain, so it is surjective.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

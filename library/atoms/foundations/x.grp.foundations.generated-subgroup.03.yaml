@@ -19,3 +19,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The elements of the group are $2\times 2$ matrices, and their products are taken modulo $2$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Membership in $GL_2(\mathbb{F}_2)$ is determined by determinant $1$ modulo $2$.
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: Part (b) asks to write every element as a word in $U$ and $L$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Parts (b) and (c) ask for $\langle U\rangle$ and for the equality $GL_2(\mathbb{F}_2)=\langle P,U\rangle$.

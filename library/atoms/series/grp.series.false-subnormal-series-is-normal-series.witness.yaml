@@ -14,3 +14,10 @@ refutes: grp.series.false-subnormal-series-is-normal-series
 references:
 - grp.classification.order-up-to-7
 - grp.series.subnormal-subgroup
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The witness presents a subnormal series and picks a term of it, so the definition of a subnormal series is required.
+- atom: grp.series.eg-normal-and-subnormal-series-of-d4
+  capability: read
+  reason: This example supplies the subnormal series in $D_4$ whose term $\langle s \rangle$ is not normal in $D_4$.

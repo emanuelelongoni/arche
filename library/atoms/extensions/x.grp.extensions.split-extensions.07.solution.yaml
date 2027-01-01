@@ -21,6 +21,25 @@ references:
 - grp.extensions.free-quotient-splits
 - grp.free.universal-property
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The calculations use $i^2=-1$ and $\pi(k)=\pi(ij)$, so that the proposed $s$ sends $ab$ to $k$ while $s(a)^2=-1$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The argument uses $Z(Q_8)=\{1,-1\}$ and that the central quotient $Q_8/Z$ is the Klein four-group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient multiplication $\pi(i)\pi(j)=ab$ is taken in the quotient group $Q_8/Z$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The relations $a^2=b^2=e$ and $ab=ba$ are the relations of the Klein four-group that the map $s$ would have to respect.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The test of the claimed map uses that a homomorphism would satisfy $s(a)s(a)=s(a^2)$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A homomorphic section is equivalent to a complement of the kernel, which is what the concluding splitting claim and the no-complement conclusion use.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

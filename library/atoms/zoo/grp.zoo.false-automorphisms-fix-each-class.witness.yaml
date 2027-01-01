@@ -13,3 +13,19 @@ source:
 refutes: grp.zoo.false-automorphisms-fix-each-class
 references:
 - grp.zoo.a5-automorphisms
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It defines $A_5$ as the even permutations on five points, the group on which the conjugation acts.
+- atom: grp.zoo.a5-automorphisms
+  capability: apply
+  reason: It states that conjugation by $(1\,2)$ is an automorphism of $A_5$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The witness speaks of the class of $x$ and of $x^2$, so conjugacy classes must be understood.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It turns the relabelling of $x = (1\,2\,3\,4\,5)$ into $(2\,1\,3\,4\,5) = (1\,3\,4\,5\,2)$.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: It states that the two classes of $5$-cycles in $A_5$ are the classes of $x$ and of $x^2$.

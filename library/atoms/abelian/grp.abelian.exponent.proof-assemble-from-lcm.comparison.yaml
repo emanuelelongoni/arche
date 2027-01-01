@@ -32,3 +32,28 @@ source_proof_group:
 references:
 - grp.abelian.invariant-factors
 - grp.abelian.maximal-order-and-exponent
+requires:
+- atom: grp.abelian.exponent.proof-larger-element
+  capability: read
+  reason: This is the extremal proof whose largest-order argument is described and compared.
+- atom: grp.abelian.exponent.proof-assemble-from-lcm
+  capability: read
+  reason: This is the step-by-step proof that builds the element and is compared with the largest-order proof.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The comparison uses the exponent and element orders, and states that the exponent of $\langle a,b\rangle$ is $\operatorname{lcm}(m,n)$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: read
+  reason: Both proofs rest on the fact that commuting elements of coprime orders multiply their orders.
+- atom: grp.abelian.element-of-lcm-order
+  capability: apply
+  reason: The lemma produces the element $a^{m/m'}b^{n/n'}$ in the step-by-step proof.
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: Statement 1 is used to conclude that the exponent of $\langle a,b\rangle$ divides $\operatorname{lcm}(m,n)$ and hence equals it.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The third proof reads the exponent as $d_r$ from $G\cong C_{d_1}\times\dots\times C_{d_r}$ with each $d_i$ dividing the next.
+- atom: grp.abelian.exponent.proof-from-invariant-factors
+  capability: read
+  reason: The comparison also describes this third proof, which for finite $G$ reads the exponent from the invariant-factor decomposition.

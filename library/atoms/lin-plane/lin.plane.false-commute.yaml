@@ -1,0 +1,16 @@
+id: lin.plane.false-commute
+kind: refuted-claim
+cluster: lin-plane
+status: draft
+title: Does the order of two tables matter?
+gist: Numbers may be multiplied in any order, and tables are multiplied by adding products of numbers.
+body: |-
+  For any two tables $A$ and $B$ of real numbers with two rows and two columns we have $AB=BA$.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: lin.plane.product
+  capability: read
+  reason: Know the product of two tables.

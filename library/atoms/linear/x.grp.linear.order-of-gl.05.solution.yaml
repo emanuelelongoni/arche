@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.linear.false-all-matrices-form-a-group
 - grp.linear.order-of-gl
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The $2 \times 2$ determinant formula confirms that the witness matrix has determinant $0$.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: The relation between determinant zero and non-invertibility underlies the comparison of singular matrices with $GL_2(\mathbb{F}_q)$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The false step (2) is exposed by two rows that are linearly dependent without either row being zero.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the true count $q^4 - (q^2 - 1)(q^2 - q) = q^3 + q^2 - q$ and the value $6$ for $GL_2(\mathbb{F}_2)$.
 annotations:
   technique_note:
   - None from the registry. A single witness refutes step (2).

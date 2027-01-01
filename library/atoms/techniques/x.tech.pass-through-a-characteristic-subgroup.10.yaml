@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis makes $N$ a normal subgroup of $G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The hypothesis identifies $N$ with $S_3$ up to isomorphism.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ appearing in the hypothesis must be known.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second factor in the asserted direct product is the centraliser $C_G(N)$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion says that $G$ is the internal direct product of $N$ and $C_G(N)$.

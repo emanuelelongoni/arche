@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The argument is about an extension $(G, \iota, \pi)$ of $N$ by $Q$, so the three maps and their exactness conditions are needed.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: The automorphisms $\kappa_g$ are defined by $\iota(\kappa_g(n)) = g\,\iota(n)\,g^{-1}$, which is the outer action of the extension.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The final claim is equality of images in $\operatorname{Out}(N)$, so the outer automorphism group must be known.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The map $c_m$ in the quoted conclusion is conjugation $x \mapsto m x m^{-1}$, as defined there.

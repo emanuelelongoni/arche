@@ -20,6 +20,19 @@ references:
 - grp.free.cayley-graph.proof-walks-spell-words
 - grp.free.free-group-acts-freely-on-its-tree
 - tech.induct-on-word-length
+requires:
+- atom: grp.free.cayley-graph
+  capability: apply
+  reason: Every step uses that an edge labelled $s$ runs from a vertex $v$ to the vertex $vs$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions $(1\,2)$ and $(2\,3)$ and the $3$-cycle $(1\,2\,3)$ are read in cycle notation when their neighbours and conjugates are computed.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation $g^{-1}(1\,2)g=(3\,1)$ uses that conjugating a permutation renames the points in its cycles.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: From $g(1\,3)=gs$ the solution cancels $g$ on the left to conclude that $(1\,3)\in S$.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]].'

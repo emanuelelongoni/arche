@@ -17,6 +17,31 @@ references:
 - grp.zoo.d4-recognition
 - grp.zoo.false-normal-in-normal-is-normal
 - grp.zoo.q8-automorphisms
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first part shows that $\varphi(z)$ is central using the definition of the centre and the surjectivity of $\varphi$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The argument uses that an automorphism $\varphi$ is onto and preserves the group operations.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: It is used that $\varphi$ maps elements of order $4$ to elements of order $4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The only elements of order $4$ are $r$ and $r^3$, and the products $r^2 \cdot rs = r^3 s$ use the multiplication of $D_4$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The conclusion $\varphi(\langle r \rangle) = \langle \varphi(r) \rangle = \langle r \rangle$ uses that the powers of an element form the cyclic subgroup it generates.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: The existence of the automorphism with $\alpha(r) = r$ and $\alpha(s) = rs$ uses the recognition lemma, since $rs \notin \langle r \rangle$, $(rs)^2 = e$ and it inverts $r$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both subgroups are normal because they have index $2$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The conclusion that $K_1$ and $K_2$ are not characteristic uses the definition of a characteristic subgroup as one mapped onto itself by every automorphism.
 annotations:
   technique_note:
   - None from the registry. The solution reads off which properties an automorphism preserves (being central, the

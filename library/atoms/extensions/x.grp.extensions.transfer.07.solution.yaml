@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.extensions.eg-transfer-from-the-integers
 - grp.extensions.false-transfer-restricts-to-projection
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The proof writes $V$ as a map from $G$ to $H/H'$ and tests its injectivity.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The middle inequality uses that $H/H'$ has the size of the quotient of $H$ by its subgroup.
+- atom: grp.extensions.eg-transfer-from-the-integers
+  capability: apply
+  reason: For part (b) the proof uses the stated transfer from the integers to the multiples of $2$, where each integer is sent to twice itself, to obtain injectivity.
 annotations:
   technique_note:
   - None from the registry. Part (a) compares orders; part (b) reads off an example.

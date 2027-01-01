@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question asks to reorder a proof about a finite abelian group, so this fixes the commutative law used throughout.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Lines A, D and F speak of subgroups $N$, $L$ and of their orders, so the question needs that notion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines E, G and H use $G/N$, the subgroup $Q$ of the quotient and its order, so the quotient-group notion is required.

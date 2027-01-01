@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-at-most-one-subgroup-of-index-two
 references:
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness takes the Klein four-group $V_4$ with its three subgroups of order $2$.
+- atom: grp.cosets.index-two-subgroup
+  capability: recognise
+  reason: The subgroups $\lbrace e,a\rbrace$, $\lbrace e,b\rbrace$ and $\lbrace e,c\rbrace$ each have index $2$.

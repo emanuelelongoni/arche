@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: cat.limits.colimit
+  capability: apply
+  reason: The classes $[i,y]$ are shown to satisfy the universal property of a colimit, and the natural map under study is between colimits and limits.
+- atom: cat.complete.standard
+  capability: apply
+  reason: The description of limits in $\mathbf{Set}$ as compatible families is used when the elements $(x_j)$ and $(z_j)$ are compared.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation defined by $Y(u)y=Y(u')y'$ is proved to be an equivalence relation, so its defining properties must be checked.
+- atom: cat.quotients.classes
+  capability: read
+  reason: The proof passes from the equivalence relation to the set of its classes, which is the quotient set used to construct the filtered colimit.
 proves: cat.adjunction.filtered
 parts:
 - id: idea

@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Both assertions concern elements of $PGL_2(\mathbb{F}_q)$ acting on the $q+1$ points of $P^1(\mathbb{F}_q)$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The assertions are about the number of points fixed by an element, zero, one, or exactly one.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) prescribes order $p$, and part (b) prescribes an order dividing $q+1$ and greater than $1$.

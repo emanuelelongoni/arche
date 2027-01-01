@@ -16,3 +16,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: The spaces $X$ and $Y$ are real normed spaces, and the norms and unit balls in the definition come from that entry.
+- atom: lin.spaces.maps
+  capability: read
+  reason: The definition ranges over linear bijections $T:X\to Y$, so the notion of a linear map and its inverse is needed.
+- atom: top.dyadic.infimum
+  capability: read
+  reason: The quantity $d(X,Y)$ is defined as an infimum over all linear bijections, so greatest lower bounds in the real numbers are required.

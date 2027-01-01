@@ -32,6 +32,37 @@ references:
 - tech.count-two-ways
 - tech.tabulate-and-guess
 - x.grp.sylow.existence.19
+requires:
+- atom: grp.sylow.eg-subsets-of-s4
+  capability: apply
+  reason: It is the worked-out $S_4$ count with $p=3$ used in part (a).
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: Its parts 2 and 3 control the stabiliser order $p^j$ with $j\le n$ and identify the case $j=n$ as a right coset of a subgroup of order $p^n$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives the orbit size $p^{n-j}m$ from a stabiliser of order $p^j$ in part (c).
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: It gives the unique subgroups of $C_6=\langle a\rangle$ of orders $p^n$ in the cases $p=2$ and $p=3$, including $\langle a^2\rangle$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It governs the subgroup counts $3$ and $1$ for $S_3$ under $p=2$ and $p=3$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the eight $3$-cycles of $A_4$, which give the four subgroups of order $3$ used in the $A_4$ count with $p=3$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: It makes the total count of subsets of size $3$ available, so the four orbits of size $4$ leave $17$ orbits of size $12$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: It makes different orbits disjoint and allows their sizes to be added in part (d).
+- atom: grp.sylow.binomial-congruence
+  capability: apply
+  reason: It supplies the congruence that turns the orbit sum into $s m\equiv m\pmod p$ in part (d).
+- atom: nt.division.cancel
+  capability: apply
+  reason: It cancels the factor $m$ from $s m\equiv m\pmod p$ because $p\nmid m$, yielding $s\equiv1\pmod p$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-two-ways]].'

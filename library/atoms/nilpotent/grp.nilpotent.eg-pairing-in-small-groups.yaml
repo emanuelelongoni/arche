@@ -21,3 +21,28 @@ references:
 - grp.nilpotent.eg-heisenberg-over-rings
 - grp.nilpotent.eg-order-p-cubed
 - grp.nilpotent.power-map-in-class-two
+requires:
+- atom: grp.nilpotent.eg-order-p-cubed
+  capability: apply
+  reason: It gives $Z=G'$ of prime order and $G/Z$ of order $p^2$ in all four groups.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It shows that $G/Z$ is not cyclic.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It turns non-cyclic $G/Z$ of order $p^2$ into $C_p\times C_p$.
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: state
+  reason: Part 4 makes the values of the pairing powers of one commutator, and part 5 shows that $G/Z$ and $G'$ have the same exponent, here $p$.
+- atom: grp.nilpotent.power-map-in-class-two
+  capability: apply
+  reason: It decides when squaring and cubing are homomorphisms in the four examples.
+- atom: grp.nilpotent.eg-heisenberg-over-rings
+  capability: apply
+  reason: It gives the exponent $3$ of $H(\mathbb{F}_3)$, so that cubing is trivial there.
+- atom: grp.pgroups.eg-cubing-maps-of-order-27
+  capability: apply
+  reason: It supplies the cubing map of $M_{27}$, whose image is $Z$ and whose kernel has order $9$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It rules out a subgroup of $D_4$ with the six solutions of $x^2=e$, since $6$ does not divide $8$.

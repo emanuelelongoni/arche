@@ -42,3 +42,16 @@ references:
 - grp.foundations.finite-subgroup-test
 - grp.foundations.subgroup-tests
 - grp.zoo.d4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second case uses the symmetries of a square written as permutations with generators $r$ and $s$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The prompt asks in which cases a subset is a group under the operation of the big group.
+- atom: grp.foundations.subgroup-tests
+  capability: recognise
+  reason: The summary says the three observations about the four subsets are the subgroup tests.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The summary applies the finite subgroup test to the finite set of rotations closed under products.

@@ -16,6 +16,28 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The sets on which the two maps agree up to a multiple are subspaces of the vector spaces introduced there.
+- atom: lin.maps.linear
+  capability: read
+  reason: The maps $a$ and $b$ and their composites are linear maps, whose definition is needed throughout.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Parts (b) and (c) speak of eigenvalues and eigenvectors, defined there.
+- atom: lin.exchange.isomorphic
+  capability: read
+  reason: Part (b) asserts that the two eigenspaces together with zero are isomorphic, so the meaning of isomorphic vector spaces is needed.
+- atom: lin.bases.matrix
+  capability: read
+  reason: Part (c) asks for an example using a row and a column as linear maps, which is how matrices are read here.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Part (c) asks for an example using differentiation, whose definition is given there.
+- atom: ana.integral.antiderivative
+  capability: read
+  reason: Part (c) pairs differentiation with integration, so the antiderivative operation named here is needed.
 exercises:
 - atom: ring.noncomm.unit-one-minus
   capability: explain

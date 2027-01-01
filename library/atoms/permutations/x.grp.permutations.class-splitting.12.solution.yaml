@@ -21,6 +21,31 @@ references:
 - grp.permutations.eg-order-census-s4-s5
 - grp.permutations.outer-automorphism-of-s6
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Part (a) finds the possible order-$3$ types by requiring the least common multiple of the cycle lengths to be $3$, giving $3, 1, 1, 1$ and $3, 3$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The counts $720/(3 \cdot 3!)$ and $720/(3^2 \cdot 2!)$ for the two types use the counting formula.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Both types and the two $3$-cycles in part (b) are even because odd cycles have even sign.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The swap $(1\,4)(2\,5)(3\,6)$ is odd, and products of its signs decide the even part of the second centraliser.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Part (a) concludes that neither type splits because the parts $1$ and $3$ are repeated.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: Part (b) computes the two centralisers in $S_6$ of orders $3 \cdot 3! = 18$ and $3^2 \cdot 2! = 18$ and their generators by this theorem.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: The final count $360/9 = 40$ uses that the centraliser in $A_6$ has half the order for a class that does not split.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The value $360$ used in $360/9 = 40$ is the order of $A_6$ supplied by that theorem.
 annotations:
   technique_note:
   - None from the registry. The centralisers are read from the formula and the criterion; the even part

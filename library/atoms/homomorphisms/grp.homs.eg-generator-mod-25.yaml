@@ -15,3 +15,25 @@ source:
 references:
 - grp.homs.order-of-one-plus-p
 - grp.homs.units-mod-odd-prime-power
+requires:
+- atom: grp.homs.primitive-root
+  capability: read
+  reason: Showing that $7$ is not a primitive root modulo $25$ uses the definition of a primitive root modulo $n$.
+- atom: grp.homs.primitive-root-odd-prime-power-coprime-orders
+  capability: apply
+  reason: The coprime-orders route takes $k=0$ and combines the orders of $7$ and $6$ to see that $7 \cdot 6$ has order $20$.
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: The class of $1+5=6$ has order $5$ by this theorem.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: Part 3 is used to conclude that $12$ is primitive modulo $5^e$ for every $e$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The calculations compare orders such as the order $4$ of $7$ modulo $25$ with the order of the unit group.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The unit group modulo $25$ has order $20$, so this corollary gives that the order of $12$ divides $20$; since it divides neither $4$ nor $10$, it must be $20$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The value $\varphi(25) = 20$ quoted in the example is read with Euler's function.

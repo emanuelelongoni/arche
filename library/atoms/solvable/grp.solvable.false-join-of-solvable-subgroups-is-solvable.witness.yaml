@@ -15,3 +15,19 @@ references:
 - grp.cosets.product-formula
 - grp.permutations.a5-simple
 - grp.solvable.nonsolvable-section-criterion
+requires:
+- atom: grp.zoo.eg-a5-generated-by-orders-three-and-five
+  capability: apply
+  reason: The chosen element of order $3$ and element of order $5$ generate the whole group $A_5$.
+- atom: grp.permutations.a5-simple
+  capability: read
+  reason: The group $A_5$ of order $60$ is simple and therefore has no proper non-trivial normal subgroup.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: The criterion with $H = A_5$ and $K = 1$ shows that the simple non-abelian group $A_5$ is not solvable.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroups $H$ and $K$ are cyclic, hence abelian, so they are solvable from an abelian series.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The example contrasts solvability of the cyclic subgroups with non-solvability of the generated group.

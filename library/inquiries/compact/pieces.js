@@ -174,7 +174,7 @@ export const pieces = {
     const grid = S("g", {}, svg), one = S("path", { class: "cells__form cells__form--one" }, svg), two = S("path", { class: "cells__form cells__form--two" }, svg);
     const big = (form) => join(form.map((p) => p.map((v) => v * K)), "Z");
     one.setAttribute("d", big(fixed));
-    const hand = grip(svg, { label: () => "Second form", cls: "cells__hand", step: 6, at: () => at.map((v) => v * K), to: ([x, y]) => ((at = [Math.max(0.33, Math.min(0.67, x / K)), Math.max(0.27, Math.min(0.73, y / K))]), draw()) });
+    const hand = grip(svg, { label: () => "Second form", cls: "cells__hand", step: 6, at: () => at.map((v) => v * K), to: ([x, y]) => ((at = [Math.max(0.335, Math.min(0.665, x / K)), Math.max(0.27, Math.min(0.73, y / K))]), draw()) });
     const draw = () => {
       const second = X.moved(X.egg, at, size), a = X.table(fixed, n), b = X.table(second, n), h = K / n;
       grid.replaceChildren();

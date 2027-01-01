@@ -33,6 +33,22 @@ references:
 - tech.count-orbits-by-averaging
 - tech.restrict-the-action-to-a-subgroup
 - x.grp.actions.fixed-point-congruence.03
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It identifies the average in part (a) with $N$ and gives the average formula applied to $H$ and to $G$ in part (d).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexamples in parts (b) and (c) use the cyclic groups $C_4$ and $C_2$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The rotation action of $C_4$ on the four corners has one orbit, which disproves part (b).
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity means that the average fixed-point count for $G$ is $1$, which is used in the inequality of part (d).
+- atom: grp.cosets.index
+  capability: read
+  reason: The index $2$ of $H$ gives $|G|/|H|=2$ in the final estimate.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'

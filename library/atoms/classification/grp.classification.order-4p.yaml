@@ -19,6 +19,22 @@ references:
 - grp.classification.eg-order-12-as-4p
 - grp.classification.order-12
 - grp.classification.order-4p-distinct
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 says that the subgroup of order $p$ is normal.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_{2p} \times C_2$ in the list is a direct product.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The list contains the dihedral group $D_{2p}$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The list contains the dicyclic group $\mathrm{Dic}_p$.
+- atom: grp.classification.f4p
+  capability: read
+  reason: When $p \equiv 1 \pmod 4$ the list also contains $F_{4p}$.
 relations:
 - relation: specialises
   target: grp.classification.order-p-squared-q-scheme

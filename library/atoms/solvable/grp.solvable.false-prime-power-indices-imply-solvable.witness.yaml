@@ -21,3 +21,22 @@ source:
 refutes: grp.solvable.false-prime-power-indices-imply-solvable
 references:
 - grp.zoo.psl2-f7
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness is $GL_3(\mathbb{F}_2)$, acting on the non-zero vectors of $\mathbb{F}_2^3$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: All maximal subgroups are listed, and their indices are $7$ or $8$.
+- atom: grp.sylow.eg-gl3-f2
+  capability: apply
+  reason: It shows that this group of order $168$ is simple.
+- atom: grp.solvable.simple-solvable-iff-cyclic-prime-order
+  capability: apply
+  reason: A simple group whose order is not a prime is not solvable.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives the stabilisers of vectors and of planes the order $168/7 = 24$.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: Eight subgroups of order $7$ give each normaliser the order $168/8 = 21$.

@@ -16,3 +16,13 @@ source:
   last: 437
 references:
 - grp.zoo.elementary-abelian-subgroup-count
+requires:
+- atom: grp.zoo.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It gives $\binom{3}{1}_2=7/1$ and $\binom{3}{2}_2=(7\times6)/(3\times2)$ for the two orders counted.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The additive group $E=\mathbb{F}_2^3$ is the elementary abelian $2$-group to which the count applies.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Each subgroup of order $4$ is identified as a copy of $V_4$ with elements $\lbrace 0,x,y,x+y\rbrace$.

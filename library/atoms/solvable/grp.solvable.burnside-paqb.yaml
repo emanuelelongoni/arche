@@ -18,6 +18,10 @@ references:
 - grp.extensions.prime-power-class
 - grp.solvable.false-three-primes-always-solvable
 - grp.solvable.solvable-orders-reduce-to-simple
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem asserts that every group of order $p^a q^b$ is solvable.
 relations:
 - relation: uses
   target: grp.extensions.prime-power-class

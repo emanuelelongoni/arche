@@ -41,6 +41,28 @@ references:
 - grp.series.series-on-subgroups-and-quotients
 - tech.apply-dedekind-modular-law
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The given series has simple factors, and the series found for $N$ and $G/N$ are checked against the same definition.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity of $G_i/G_{i+1}$ forces the image of $A_i$, and any quotient of it, to be trivial or everything.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: It gives that the $A_i$ and the $B_i/N$ form subnormal series of $N$ and of $G/N$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It identifies the image of $A_i$ in $G_i/G_{i+1}$ with $A_i/A_{i+1}$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The map $g \mapsto g B_{i+1}$ kills $G_{i+1}$, so it makes $B_i/B_{i+1}$ a quotient of $G_i/G_{i+1}$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It shows that $A_i \le G_{i+1}$ and $B_i = B_{i+1}$ together would force $G_i = G_{i+1}$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives $B_i/B_{i+1} \cong (B_i/N)/(B_{i+1}/N)$, so the factors carry over to $G/N$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]], [[tech.apply-dedekind-modular-law]].'

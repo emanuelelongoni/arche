@@ -13,3 +13,7 @@ source:
 references:
 - grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
 - grp.sylow.false-intersection-with-subgroup-is-sylow
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The hypothesis and conclusion both place Hall $\pi$-subgroups in different ambient groups, so the Hall order condition must be applied to $H$ and to its intersection with $K$.

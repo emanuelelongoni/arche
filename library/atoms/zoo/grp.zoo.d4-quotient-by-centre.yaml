@@ -13,3 +13,22 @@ source:
   first: 197
   last: 203
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: All three claims concern the group $D_4$ with its elements written through $r$ and $s$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ is the centre of $D_4$, and the derived subgroup is claimed to equal it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem identifies $D_4/Z$ and the other quotients of $D_4$ by normal subgroups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second part asserts that the commutators of $D_4$ generate exactly $Z$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The central quotient $D_4/Z$ is claimed to be a Klein four-group.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The third part refers to the six normal subgroups of $D_4$, among them $C$, $K_1$ and $K_2$ as named there.

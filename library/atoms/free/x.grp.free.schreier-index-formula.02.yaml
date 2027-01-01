@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: Part (a) asks whether a subgroup of infinite index in $F_2$ has infinite rank.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) asks about infinite index, part (b) about index $7$, and part (c) about having the same index.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether a subgroup isomorphic to $H$ has the same index as $H$.

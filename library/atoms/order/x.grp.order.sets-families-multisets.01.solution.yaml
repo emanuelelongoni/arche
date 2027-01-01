@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.homs.first-isomorphism
 - grp.order.eg-images-under-squaring-and-sign
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The images, fibres and preimages computed throughout are read from the definitions of image and preimage of a subset.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: The values $0,3,6,9$ and the congruences modulo $12$ come from addition in $\mathbb{Z}/12$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It identifies the odd permutations of $S_3$ as $(1\,2)$, $(1\,3)$ and $(2\,3)$.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: The images of $A_3$ and $\lbrace e,(1\,2) \rbrace$ use which elements are even and which are odd.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It says that every element of $A_3$ is even, so its image under the sign map is $\lbrace 1 \rbrace$.
 annotations:
   technique_note:
   - None from the registry. Each set is read off from the definition of image or preimage and a list of

@@ -34,9 +34,9 @@ export default function Strip() {
   const home = now === last;
   return (
     <>
-      <p>Walk along the rim of the band. After how many rounds are you back?</p>
+      <p>Walk along the rim of the band. After how many rounds about the middle are you back?</p>
       <Choose names={names} at={twists} on={(t) => (setTwists(t), setAt(12))} label="How the band is twisted" />
-      <svg ref={svg} viewBox="0 0 640 385" className="art strip" role="group" aria-label="A closed band, and a walk along its rim">
+      <svg ref={svg} viewBox="0 -16 640 401" className="art strip" role="group" aria-label="A closed band, and a walk along its rim">
         {quads.map((q) => (
           <g key={q.k}>
             <path className={q.side ? "face" : "face back"} d={q.d} />

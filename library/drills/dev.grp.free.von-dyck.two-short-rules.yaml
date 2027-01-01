@@ -4,8 +4,8 @@ piles:
   title: What follows from the rules?
   show: 2
   place: after the definition
-  note: '*Two kinds of evidence.* A calculation shows that something follows. Only a group in which the rules hold shows that
-    something does not.'
+  note: '*Two kinds of evidence.* A calculation shows that something follows. To show that an equation does not follow, one
+    can look for a group in which the rules hold and in which its two sides have different values.'
   items:
   - id: dev.grp.free.von-dyck.two-short-rules/hidden-order
     marks:
@@ -25,9 +25,10 @@ piles:
     answer:
     - '8'
     - '16'
-    explanation: Conjugating twice gives $a = a^9$, so $a^8 = e$. The products $a^ib^j$ with $i < 8$ and $j < 2$ are all,
-      so there are at most $16$. On the remainders modulo $8$ the maps $x \mapsto x + 1$ and $x \mapsto 3x$ obey the rules,
-      and there $a$ has the order $8$ and all $16$ products are different.
+    explanation: Conjugating twice gives $a = a^9$, so $a^8 = e$. By $ba = a^3b$, $a^8 = e$ and $b^2 = e$ every word becomes
+      one of the products $a^ib^j$ with $0 \le i < 8$ and $0 \le j < 2$. So there are at most $16$ elements. On the remainders
+      modulo $8$ the maps $x \mapsto x + 1$ and $x \mapsto 3x$ obey the rules, and there $a$ has the order $8$ and all $16$
+      products are different.
     lean:
       status: open
       scope: To be written.

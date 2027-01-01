@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The matrix group $G = GL_4(\mathbb{F}_q)$ acts on the points and lines of $P^3(\mathbb{F}_q)$, so the projective-space action is in use.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The group $G_\ell$ is defined as the stabiliser of the line $\ell$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Parts (a), (b) and (c) ask for orbits of $G_\ell$ and $G$ on lines and pairs of lines.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part (c) asks whether the action on $\Lambda$ is $2$-transitive, which is the notion of transitivity on ordered pairs of distinct points.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Part (d) asks whether the action of $G$ on $\Lambda$ is primitive, so blocks and primitivity are needed.

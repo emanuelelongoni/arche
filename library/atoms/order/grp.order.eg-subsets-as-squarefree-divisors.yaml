@@ -15,3 +15,19 @@ references:
 - grp.order.eg-divisors-as-exponent-vectors
 - grp.order.isomorphism-invariants
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation of the integers says that every $d \in D(n)$ is the product of the primes in its set and that divisibility is decided by which primes occur.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The meaning of $D(n) \cong \mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$ is that the displayed map is an order isomorphism between the two posets.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statements 2, 3 and 6 show that an order isomorphism preserves least elements and covering, hence the number of atoms, and that isomorphic posets have the same number of elements; together these rule out other exponent patterns.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: The example of divisors as exponent vectors gives that $D(n)$ has $k$ atoms and $(a_1 + 1) \cdots (a_k + 1)$ elements when $n = p_1^{a_1} \cdots p_k^{a_k}$.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The definition of covering identifies the atoms as the elements covering the least element, as used for $\mathcal{P}(X)$ and for $D(n)$.

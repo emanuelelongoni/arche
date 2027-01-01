@@ -15,6 +15,13 @@ source:
   last: 180
 references:
 - grp.abelian.false-quotient-type-determined
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The theorem compares the elementary divisors $p^{\lambda_i}$ of $G$ with those of its subgroups and quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both parts speak of quotient groups such as $G/H$ and of their elementary divisors.
 relations:
 - relation: illuminates
   target: grp.abelian.subgroups-and-quotients-match

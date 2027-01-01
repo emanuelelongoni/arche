@@ -17,6 +17,25 @@ techniques:
 references:
 - grp.solvable.maximal-subgroup-complements-minimal-normal
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The correct proof uses maximality to get $MG_{i-1}=G$, and the counterexample to line B uses a maximal subgroup of $S_3$.
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: Line C, accepted as the starting line, is justified by the hypothesis that $G$ is supersolvable.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula underlies line F's computation and therefore the placement of A after F.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line A's conclusion that the intersection equals $G_i$ rests on Lagrange's theorem.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Line D produces the subgroup $MG_{i-1}$ from the normality of $G_{i-1}$, which is what the product theorem for a normal subgroup supplies.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroup lattice of $S_3$ gives $A_3$ as normal and each subgroup of order $2$, in particular $\langle (1\,2)\rangle$, as maximal and not normal, supporting the counterexamples.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]].'

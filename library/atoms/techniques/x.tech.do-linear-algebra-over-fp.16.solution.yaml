@@ -31,6 +31,22 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-minimal-normal-irreducible
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: '$N$ is the kernel of the homomorphism sending $x\mapsto A^kx+v$ to $A^k$, so $N$ is normal in $G$.'
+- atom: lin.invariant.subspace
+  capability: apply
+  reason: Conjugation gives $a t_v a^{-1}=t_{Av}$, so normal subgroups inside $N$ correspond to subspaces $W$ with $AW=W$, and invariant lines to eigenvectors.
+- atom: tech.do-linear-algebra-over-fp.eg-minimal-normal-irreducible
+  capability: apply
+  reason: It reduces minimality of $N$ to absence of any nonzero proper $A$-invariant subspace, which in dimension $2$ means absence of an invariant line.
+- atom: lin.turn.det
+  capability: apply
+  reason: It supplies the characteristic polynomial $x^2-(\operatorname{tr} A)x+\det A$ whose roots decide the existence of an eigenvector.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: It states that $\lambda$ is a root exactly when $A-\lambda I$ is singular, equivalent here to $Av=\lambda v$ for some $v\ne0$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'

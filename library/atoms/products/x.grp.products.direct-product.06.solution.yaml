@@ -21,6 +21,16 @@ references:
 - grp.cosets.conjugate
 - grp.products.centre-of-product
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The eight elements of $D_4$ are written as $r^k$ and $r^ks$, and the conjugations use the dihedral relation $srs^{-1}=r^{-1}$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The class equation uses conjugacy classes and the fact that conjugacy is an equivalence relation, so the listed classes partition $D_4\times C_2$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre and conjugacy classes of $D_4\times C_2$ are obtained as products of the classes and centres of the two factors.
 annotations:
   technique_note:
   - None from the registry. The classes of $D_4$ are computed from the relation $s r s^{-1} = r^{-1}$,

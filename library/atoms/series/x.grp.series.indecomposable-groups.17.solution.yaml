@@ -28,6 +28,28 @@ references:
 - grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
 - grp.series.endomorphisms-under-chain-conditions
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The projection $\pi$ and the inclusion $\iota$ are the coordinate maps of the external direct product $G \times H$.
+- atom: grp.series.endomorphisms-under-chain-conditions
+  capability: apply
+  reason: A surjective endomorphism of $G$ is injective under Max-n, and an injective endomorphism is surjective under Min.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The composites $\pi \circ \theta$ and $\theta^{-1} \circ \iota$ are homomorphisms, so their injectivity and surjectivity can be used.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The expressions involving $\theta^{-1}$ and the map $\theta^{-1} \circ \iota$ use that the inverse of an isomorphism is again a homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once $\pi$ is shown injective, its kernel $1 \times H$ must be trivial.
+- atom: grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+  capability: apply
+  reason: The counterexample takes the countable direct sum $E$ of copies of $C_2$ and uses the shift $E \times C_2 \to E$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The bijective homomorphisms given by the shift show $E \cong E \times C_2$, and $\theta$ is itself an isomorphism.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem on endomorphisms under a chain condition

@@ -13,6 +13,13 @@ source:
 references:
 - grp.free.finitely-generated-group
 - grp.series.false-finitely-generated-implies-max
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: One side of the equivalence is that $G$ satisfies Max, the ascending condition on its subgroups.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The other side is that every subgroup of $G$ is finitely generated.
 relations:
 - relation: uses
   target: grp.order.union-of-chain-of-subgroups

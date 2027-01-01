@@ -44,6 +44,28 @@ references:
 - tech.look-at-the-smallest-case
 - tech.split-with-a-section
 - tech.split-with-a-section.eg-cube-rotations-over-the-axes
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: The formula $(D P_\sigma)(E P_\tau)=D E^\sigma P_{\sigma\tau}$ and the homomorphism $\sigma \mapsto P_\sigma$ use the product law for permutation matrices.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The computations $1=\det s(\sigma)=\det D(\sigma)\,\operatorname{sgn}(\sigma)$ and $\operatorname{sgn}(\sigma)^n\operatorname{sgn}(\sigma)=1$ use multiplicativity of the determinant.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The construction $s(\sigma)=\operatorname{sgn}(\sigma)P_\sigma$ uses that the sign is a homomorphism and that a transposition has sign $-1$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: In the even case the transposition t=(1\,2) commutes with every disjoint transposition u=(k\,l), which permits comparing s(u)s(t) and s(t)s(u).
+- atom: grp.extensions.split-extension
+  capability: apply
+  reason: The proof supposes a homomorphic section s in the even case and exhibits one in the odd case.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The matrices $\pm I$ are central, so for odd $n$ the factors $\operatorname{sgn}(\sigma)$ can be moved past the permutation matrices and $s$ is a homomorphism.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The action of $E^\sigma$ and the entries $d_1,\dots,d_n$ are read off from diagonal matrices and their conjugation by permutation matrices.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]] for odd $n$, by correcting the lifts $P_\sigma$; for even $n$, the

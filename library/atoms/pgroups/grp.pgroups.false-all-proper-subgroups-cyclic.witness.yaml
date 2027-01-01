@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-all-proper-subgroups-cyclic
 references:
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the proper subgroups of $Q_8$ to the orders $1$, $2$ and $4$ named in the argument.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: For order $4$, the only non-cyclic possibility is $V_4$, which has three involutions.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It gives the eight elements of the quaternion group on which the subgroup and involution count is made.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication in $Q_8$ shows that every square is $1$ or $-1$, so the central element $-1$ is the only involution.

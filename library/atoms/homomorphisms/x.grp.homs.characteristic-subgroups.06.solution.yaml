@@ -19,6 +19,25 @@ references:
 - grp.homs.n-over-c
 - grp.pgroups.normal-meets-centre
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality gives $gng^{-1}\in N$ for every $g\in G$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The conclusion $n\in Z(G)$ is read from the definition of the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second argument concludes $C_G(N)=G$, so the centraliser notation must be understood.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The sentence about $G/C_G(N)$ embedding in $Aut(N)$ is the N/C theorem.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim that a group of order $2$ has only the identity automorphism uses the notion of $Aut(N)$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An automorphism of the two-element group fixes $e$, so it must also fix the other element $n$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]].'

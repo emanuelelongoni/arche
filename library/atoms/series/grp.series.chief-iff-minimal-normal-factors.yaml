@@ -20,6 +20,19 @@ source:
 references:
 - grp.series.minimal-normal-subgroup
 - grp.series.operator-composition-series
+requires:
+- atom: grp.series.chief-series
+  capability: state
+  reason: The theorem gives conditions equivalent to being a chief factor and a chief series, so their definitions are one side of each equivalence.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The criteria look at $H/K$ and $G_i/G_{i+1}$ inside the quotient groups $G/K$ and $G/G_{i+1}$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: A chief factor is characterised as a minimal normal subgroup of a quotient.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: Condition (iv) says that the series is a $W$-composition series for $G$ acting on itself by conjugation.
 relations:
 - relation: uses
   target: grp.series.minimal-normal-subgroup

@@ -42,6 +42,19 @@ references:
 - grp.extensions.derivation
 - grp.extensions.equivalence-is-isomorphism
 - tech.check-well-definedness
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The proof identifies self-equivalences with maps satisfying $\theta\iota=\iota$ and $\pi\theta=\pi$, which are the defining conditions for extension morphisms.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: The computations use that $x\cdot a$ is defined by conjugation by any lift of $x$ and that each such map is an automorphism of $N$.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: The constructed map $\theta_d$ is shown to be a morphism of the extension to itself and then an automorphism of $G$ by the short five lemma.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Pointwise addition and the calculation of $\theta_d(\theta_{d'}(g))$ use commutativity of $N$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]] ($\theta(g) g^{-1}$ depends only on $\pi(g)$).'

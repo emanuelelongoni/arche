@@ -11,6 +11,16 @@ source:
   first: 180
   last: 182
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis is that the group of order $60$ is simple.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the group is isomorphic to $A_5$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: '$A_5$ is the alternating group on five points.'
 relations:
 - relation: specialises
   target: grp.sylow.simple-embeds-in-alternating

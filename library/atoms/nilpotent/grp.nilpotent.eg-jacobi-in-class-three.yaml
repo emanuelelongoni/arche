@@ -22,3 +22,22 @@ source:
   last: 496
 references:
 - grp.nilpotent.lower-factors-from-generators
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The assumptions $c\in\gamma_2$ and $t\in\gamma_3$ and the conclusion $\gamma_3\le Z(G)$ use the terms $\gamma_i$ of the lower central series.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof repeatedly uses that the elements of $\gamma_3$ are central.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The computations of $[ct,z]$, $[c^{-1},z]$ and $[x,y^{-1}]$ use identities (C2), (C6) and (C4).
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: The identity is substituted into the Hall-Witt identity to obtain the product $[x,y,z][y,z,x][z,x,y]=e$.
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: It makes the commutator additive in each variable on $\gamma_1/\gamma_2$ and on $\gamma_3$, turning the identity into the Jacobi relation.
+- atom: grp.nilpotent.pair-d8-and-unitriangular-five
+  capability: apply
+  reason: It supplies the $D_8$ commutator formulas giving $[r,s,s]=r^4$, $[s,s,r]=e$ and $[s,r,s]=r^{-4}=r^4$ in the instance.

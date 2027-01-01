@@ -73,7 +73,7 @@ So two loops that lead from $m$ to the same point also shuffle the roots in the 
 
 ## Lists as points
 
-Let $p$ be a covering of $X$ by $E$ with $n$ sheets. We take as a new point **a list of all $n$ points over one place**, in some order. Over each place there are $n!$ such lists. If the place moves, each entry of the list moves along.
+From here on let $X$ be path connected and locally path connected, and let $p$ be a covering of $X$ by a path connected $E$ with $n$ sheets, $n \ge 1$ finite. We take as a new point **a list of all $n$ points over one place**, in some order. Over each place there are $n!$ such lists. If the place moves, each entry of the list moves along.
 
 :::pause
 Let a loop bring one list back. What has it done with the points over $x$? And what does it do with another list?
@@ -83,12 +83,12 @@ It has brought each entry back, so *it has moved no point at all*. So it brings 
 
 This is the whole trick. The loops that bring a list back are those that move no point over $x$. They are [the kernel](/read/dev.grp.actions.coset-spaces.kernel-is-the-core) of the map from loops to shuffles, and a kernel is normal.
 
-The space of all lists may fall into pieces. *Then one takes one piece.* For the shuffles $a = (1\,2)$ and $b = (2\,3)$ of three sheets all six lists hang together. [They form a hexagon][^hexagon]. For $a = b = (1\,2\,3)$ there are two pieces with three lists each.
+The space of all lists may fall into pieces. *Then one takes one piece.* Take two rings that touch at $x$, with the loops $a$ and $b$. If $a$ shuffles three sheets by $(1\,2)$ and $b$ by $(2\,3)$, all six lists over $x$ lie in one piece. [They are the knots of a hexagon][^hexagon]. If $a$ and $b$ both shuffle by $(1\,2\,3)$, there are two pieces, and each contains three lists over $x$.
 
 [^hexagon]: ![hexagon]
   Above the three knots in a row lie six knots, the lists $123$, $213$ and so on. All knots of the hexagon are alike.
 
-:::atom top.sheets.closure | Every finite covering lies under one whose sheets are alike
+:::atom top.sheets.closure | Every such covering lies under one whose sheets are alike
 Let $X$ be path connected and locally path connected, and let $p$ be a covering of $X$ by a path connected $E$ with $n$ sheets, $n \ge 1$ finite. Let $P$ be the group of the shuffles of the points over $x$ that come from loops at $x$.
 
 (a) There is a normal covering $q$ of $X$ by a path connected space $\widehat E$ with $|P|$ sheets, and it lies over $E$: there is a covering $r$ of $E$ by $\widehat E$ with $p \circ r = q$.
@@ -103,18 +103,20 @@ So the number of sheets of $q$ is a multiple of $n$ and a divisor of $n!$.
 :::pause
 Why is the number of sheets $|P|$? Why is it a multiple of $n$?
 +++
-The lists in one piece are those that one gets from one list by loops. Two loops give the same list exactly if they shuffle in the same way. So there are $|P|$ lists.
+Take a list over $x$ in the chosen piece. The other lists over $x$ in this piece are those that one gets from it by loops at $x$. Two loops give the same list exactly if they shuffle in the same way. So there are $|P|$ lists over $x$ in this piece.
 
 The group $P$ leads from each of the $n$ points to each other. So [its order is the number of points times](/read/dev.grp.actions.orbit-map.fibres-are-cosets) the number of shuffles that leave one point in its place.
 :::
 
-For (c) use the remark from before: a loop that brings back one point of a normal covering over $E$ moves none of the $n$ points. So it also brings back the lists, and the criterion for lifting maps gives the map to $\widehat E$. [Here is this in detail](/atom/top.sheets.closure).
+For (c) use the remark from before: a loop that brings back one point of a normal covering over $E$ moves none of the $n$ points. So it also brings back the lists, and the criterion for lifting maps gives a continuous map $s$ to $\widehat E$ that keeps the place in $X$. [Here is this in detail](/atom/top.sheets.closure).
+
+Is $s$ a covering too? Take a path connected open set $U$ in $X$ that is evenly covered from both spaces. Each sheet of the first space over $U$ is path connected, so $s$ carries it into one sheet of $\widehat E$. Both sheets are carried to $U$ by homeomorphisms, so $s$ carries the one onto the other by a homeomorphism. So over each sheet of $\widehat E$ lie only whole sheets, and $s$ is a covering. The first space is not empty, and so $s$ reaches every point of $\widehat E$: join it to a point that is reached, and lift the path. *So there are at least as many sheets as in $q$.*
 
 ::drills how-many-lists
 
 ## The same thing with roots
 
-The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.embeddings.factorial). The first root costs at most the degree $n$, the next one at most $n - 1$, and so on. If the roots are all different, the degree is the number of shuffles of the roots that come from the field, just as the number of sheets is the number of shuffles that come from loops. The new field is called the *splitting field*. [Is this more than a likeness?](/read/dev.top.coverings.equivalence.two-lists)
+The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.embeddings.factorial). The first root costs at most the degree $n$, the next one at most $n - 1$, and so on. The new field $L$ is called the *splitting field* over the old field $K$. If the roots are all different, [there are exactly as many symmetries of $L$ that fix each element of $K$ as the degree says](/atom/fld.galois.equivalent). They shuffle the roots, and two different ones do it differently, because the roots generate $L$ over $K$. So the degree is the number of these shuffles, just as the number of sheets is the number of shuffles that come from loops. [Is this more than a likeness?](/read/dev.top.coverings.equivalence.two-lists)
 
 :::recall guess
 This was your calculation. Six values of $u$: each stands for one list of the three roots, $r(u), r(\omega u), r(\omega^2 u)$ in this order.
@@ -127,11 +129,11 @@ This was your calculation. Six values of $u$: each stands for one list of the th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If the sheets are not alike, take as new points the lists of all points over one place. Take one piece of the space of lists.
+- Let a covering have finitely many sheets, at least one, and a path connected space above, and let the space below be path connected and locally path connected. If the sheets are not alike, take as new points the lists of all points over one place. Take one piece of the space of lists.
 - A loop that brings one list back has moved nothing. So all sheets above are alike.
 - The number of sheets above is the number of shuffles that the loops make. It is a multiple of $n$ and a divisor of $n!$.
 - It cannot be done with less. Every normal covering in one piece that lies over the old one lies over this one too.
-- For the cubic $z^3 - 3z = w$ the new points are the numbers $u$ with $z = u + \frac1u$, and there are six for each $w$.
+- For the cubic $z^3 - 3z = w$ the new points are the numbers $u$ with $z = u + \frac1u$. For each $w$ except $2$ and $-2$ there are six, one for each order of the three roots.
 :::
 
 ## Problems
@@ -141,7 +143,7 @@ Let $X$ be path connected and locally path connected, $p$ a covering of $X$ by a
 
 (a) Show that $q$ has $n$ sheets exactly if $p$ is normal. Conclude that $p$ is normal if $n = 2$.
 
-(b) Let $X$ be two rings that touch, with the loops $a$ and $b$. Let $a$ exchange the sheets $1$ and $2$, and $b$ the sheets $2$ and $3$. Draw $\widehat E$. How many independent loops has it?
+(b) Let $X$ be two rings that touch, with the loops $a$ and $b$, and let $n = 3$. Let $a$ exchange the sheets $1$ and $2$ and leave $3$ in its place, and let $b$ exchange $2$ and $3$ and leave $1$ in its place. Draw $\widehat E$. How many independent loops has it?
 
 (c) Show that for each $n \ge 1$ the two rings have a covering in one piece with $n$ sheets for which $q$ has $n!$ sheets.
 +++ hint
@@ -153,7 +155,7 @@ For (c), which two shuffles generate all shuffles of $n$ things?
 
 (b) The six lists are the knots. The loop $a$ exchanges the entries $1$ and $2$ of a list, and $b$ exchanges $2$ and $3$. So from each list a wire $a$ goes to another list, and from there a wire $a$ comes back. These are two wires between the same two knots. The same holds for $b$. If one follows $a$ and $b$ in turn, one comes back only after six steps. So $\widehat E$ is a hexagon whose sides are doubled, in turn by two wires $a$ and by two wires $b$. It has $6$ knots and $12$ wires, and *$12 - 6 + 1 = 7$ independent loops*.
 
-(c) For $n = 1$ take the identity of $X$. For $n \ge 2$ let $a$ exchange $1$ and $2$, and let $b$ lead from $1$ to $2$, from $2$ to $3$, and so on, and from $n$ to $1$. Any two shuffles may be chosen, because the group of loops is free on $a$ and $b$. The space above is in one piece because of $b$. If one does $b$ some times, then $a$, and then $b$ backwards as many times, one exchanges two neighbours, and all pairs of neighbours $i, i + 1$ occur. Every shuffle can be put together from exchanges of neighbours. So $P$ contains all $n!$ shuffles.
+(c) For $n = 1$ take the identity of $X$. For $n \ge 2$ let $a$ exchange $1$ and $2$ and leave all others in their places, and let $b$ lead from $1$ to $2$, from $2$ to $3$, and so on, and from $n$ to $1$. Any two shuffles may be chosen. Take $n$ knots over the point where the rings touch. From each knot $i$ let a wire lead to $a(i)$ that runs once around the first ring, and one to $b(i)$ that runs once around the second. At each knot one wire of each kind begins and one ends. So over a small star around the point below lie $n$ copies of it, and over a short piece of a ring lie $n$ copies too. The space above is in one piece because of $b$. If one does $b$ some times, then $a$, and then $b$ backwards as many times, one exchanges two neighbours, and all pairs of neighbours $i, i + 1$ occur. Every shuffle can be put together from exchanges of neighbours. So $P$ contains all $n!$ shuffles.
 :::
 
 :::write four-sheets proof | Which numbers occur for four sheets?
@@ -161,7 +163,7 @@ Let $p$ be a covering in one piece with four sheets of two touching rings, and $
 +++ hint
 First use only that the number is a multiple of $4$ and a divisor of $4!$.
 +++ hint
-For the example with twelve look at the rotations of a tetrahedron, and for that with eight at the symmetries of a square.
+For the example with twelve look at the rotations of a regular tetrahedron, and for that with eight at the symmetries of a square.
 +++
 The number is a multiple of $4$ and a divisor of $24$, so it is $4$, $8$, $12$ or $24$. *All four occur.* In each example $a$ and $b$ lead from each sheet to each other.
 
@@ -169,7 +171,7 @@ The number is a multiple of $4$ and a divisor of $24$, so it is $4$, $8$, $12$ o
 
 *Eight*: $a = (1\,2\,3\,4)$ and $b = (1\,3)$. If one writes $1, 2, 3, 4$ at the corners of a square, $a$ is a quarter of a turn and $b$ is a reflection in a diagonal. They generate the eight symmetries of the square.
 
-*Twelve*: $a = (1\,2\,3)$ and $b = (1\,2)(3\,4)$. If one writes the numbers at the corners of a tetrahedron, both are rotations. There are twelve rotations. The number of shuffles generated by $a$ and $b$ is at most $12$, it is a multiple of $4$, and it is a multiple of $3$, because it contains the powers of $a$. So it is $12$.
+*Twelve*: $a = (1\,2\,3)$ and $b = (1\,2)(3\,4)$. If one writes the numbers at the corners of a regular tetrahedron, both are rotations. There are twelve rotations. The number of shuffles generated by $a$ and $b$ is at most $12$, it is a multiple of $4$, and it is a multiple of $3$, because it contains the powers of $a$. So it is $12$.
 
 *Twenty-four*: $a = (1\,2)$ and $b = (1\,2\,3\,4)$. They generate all shuffles.
 :::

@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The question uses $a^2$, $a^m$ and $b^n$ as powers in a group.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part (b) asks for the size of the subgroup $\langle a,b\rangle$.

@@ -18,6 +18,16 @@ references:
 - grp.classification.orders-16-to-31.proof-assemble
 - grp.classification.twist-determines-the-group
 - grp.extensions.extension
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The computation writes $x\, \varphi^i(y)\, x^{-1}$ as $\varphi^{i+1}(y)$, which uses that conjugation is an automorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step applies $\varphi^{i+1}$ to $y$ and needs $\varphi^i(y) \in M$, which is the closure of a normal subgroup under conjugation.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The induction multiplies $x$ by $x^i$ and gets $x^{i+1}$, so the exponent law for powers of one element is used.
 annotations:
   technique_note:
   - None from the registry. The step is the definition of $\varphi$, applied $i$ times by induction.

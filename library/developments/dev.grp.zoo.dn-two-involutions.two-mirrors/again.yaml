@@ -1,19 +1,19 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Only one thing can be done
   ask: How can every product of two elements $x$ and $y$ of order two be written, and what does $x$ do with $r = xy$?
-  say: As $r^k$ or $r^kx$, because equal neighbours cancel and only alternating words are left. And $xrx = r^{-1}$.
+  say: As $r^k$ or $r^kx$, because equal neighbours cancel and only alternating words are left. One of even length is a power $r^k$. If $w$ has odd length, then $wx = r^k$ and $w = r^kx$. And $xrx = r^{-1}$.
 - part: How many are there?
   ask: Why do two elements of order two whose product has the order $n$ generate exactly $2n$ elements?
   say: There are $n$ powers of $r$ and $n$ elements $r^kx$. If $x$ were a power of $r$, it would commute with $r$ and also reverse it. Then $x = e$ or $y = e$.
 - part: The polygon
-  ask: Which two mirrors of a polygon generate its group, and why has it $2n$ elements?
-  say: Two neighbouring mirrors. Their product is the turn by one step. A motion is known from the images of one corner and one neighbour, so there are $n \cdot 2$.
+  ask: Name two mirrors that generate the group of a regular polygon with $n$ corners, whatever $n \ge 3$ is. Why has the group $2n$ elements?
+  say: Two neighbouring mirrors, for example. Their product is the turn by one step, so they generate $2n$ motions. There are no more, since a motion is known from the images of one corner and one neighbour, and there are at most $n \cdot 2$ choices for these.
 - part: Any two mirrors?
-  ask: When do the mirrors $i$ and $j$ of a polygon with $n$ corners generate the whole group?
-  say: Exactly if $j - i$ and $n$ have no common divisor except $1$. Otherwise they generate the group of a smaller polygon.
+  ask: When do the mirrors $i$ and $j$ of a regular polygon with $n$ corners generate the whole group?
+  say: Exactly if the greatest common divisor $d$ of $j - i$ and $n$ is $1$. In general they generate a group with $\frac{2n}{d}$ elements, a copy of $D_{n/d}$.
 - part: Two kinds of mirrors
-  ask: For which $n$ are there two kinds of mirrors, and how does the group say so?
-  say: For even $n$. A turn by one step changes the number of a mirror by two. So for even $n$ even and odd numbers stay apart, and there are two classes of reflections.
+  ask: For which $n$ has the regular polygon with $n$ corners two kinds of mirrors, and how does the group say so?
+  say: For even $n$. A turn by one step changes the number of a mirror by two, and the reflection in the mirror $0$ carries the mirror $k$ to the mirror $-k$, counted modulo $n$. So for even $n$ even and odd numbers stay apart, and there are two classes of reflections.
 - part: If it never closes
   ask: What do two mirrors make if their product has infinite order?
-  say: The group of the maps $k \mapsto \pm k + b$ of the whole numbers, as between two parallel mirrors.
+  say: The group of the maps $k \mapsto \pm k + b$ of the integers, with $b$ an integer, as between two parallel mirrors.

@@ -38,6 +38,34 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.search-the-small-groups-first
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.pgroups.minimal-normal-order-p
+  capability: apply
+  reason: Its statements provide the unique minimal normal subgroup of order $p$ used in (a) and the unique subgroup of order $p$ in $Z(G)$ used in (b).
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It writes the non-trivial finite abelian $p$-group $Z(G)$ as a product $C_{p^{a_1}}\times\dots\times C_{p^{a_t}}$ with $t\ge1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives a subgroup of order $p$ inside each cyclic factor, so the first two factors produce two different subgroups of order $p$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It lists the normal subgroups of $S_4$, showing that every non-trivial one contains $V_4$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_4)=1$, so $S_4$ refutes part (c).
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the normal subgroup $N$ of order $q$ cyclic, as needed when its automorphisms are counted.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: It embeds $G/C_G(N)$ in $\mathrm{Aut}(N)$ in the proof of part (d).
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\mathrm{Aut}(N)|=q-1$ for the cyclic subgroup $N$ of order $q$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|G/C_G(N)|$ divide both $|G|$ and $q-1$, forcing $|G/C_G(N)|=1$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (c); [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]

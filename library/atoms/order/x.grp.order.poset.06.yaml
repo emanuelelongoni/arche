@@ -24,3 +24,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The proposed proof works with a poset, the induced order on a subset, and comparisons such as $x \le y$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The claim and its proof concern a maximal element and the greatest element of $P$.

@@ -22,6 +22,25 @@ references:
 - grp.order.tukey-finite-character
 - grp.order.well-ordering-theorem
 - grp.order.zorn
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: state
+  reason: (AC) is the first of the five statements declared equivalent in ZF.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Zorn's lemma and Hausdorff's principle speak of chains in a poset.
+- atom: grp.order.supremum
+  capability: read
+  reason: Zorn's lemma assumes that every chain has an upper bound.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Zorn's lemma and Tukey's lemma conclude that a maximal element or member exists.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Statement (W) asserts that every set has a well-ordering.
+- atom: grp.order.finite-character
+  capability: read
+  reason: Tukey's lemma (T) applies to sets of subsets of finite character.
 relations:
 - relation: uses
   target: grp.order.bourbaki-witt

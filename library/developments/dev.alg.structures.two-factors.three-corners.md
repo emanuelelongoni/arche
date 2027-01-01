@@ -71,7 +71,7 @@ No. Let there be $n$ elements and $n$ places. If no place holds two elements, th
 Where did the $9$ and the $4$ come from? Look into [the first table][^corner]. The hour $9$ stands in row $1$ and column $0$. The hour $4$ stands in row $0$ and column $1$. So $9a$ stands in row $a$ and column $0$, and $4c$ in row $0$ and column $c$. The sum of both stands in row $a$ and column $c$.
 
 [^corner]: ![corner]
-  Whoever knows the two dark hours, $9$ and $4$, can fill the whole table.
+  Whoever knows the two framed hours, $9$ and $4$, can fill the whole table.
 
 Two places were enough for the whole table, because one can add and multiply in it. In a ring with $1$ it is always like this: as soon as the places $(1, 0)$ and $(0, 1)$ are taken, [all of them are](/read/dev.ring.crt.pair.which-remainders-occur).
 

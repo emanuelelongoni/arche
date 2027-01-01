@@ -11,3 +11,16 @@ source:
   first: 733
   last: 741
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The false statement names $SL_2(\mathbb{F}_3)$, so its definition as determinant-one matrices is needed to know the group being compared with $S_4$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The sentence that both groups have order $24$ uses the order of $SL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion that $SL_2(\mathbb{F}_3)$ is isomorphic to $S_4$ cannot be judged without the notion of a group isomorphism.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The phrase that both have $A_4$ in them uses the alternating group $A_4$ as one of the objects in the claim.

@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion is that every group of order $2m$ is solvable, so the definition of solvability must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis concerns a group of order $2m$, so the order of a finite group must be understood.

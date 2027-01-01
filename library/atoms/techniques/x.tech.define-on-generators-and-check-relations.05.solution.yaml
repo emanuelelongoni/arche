@@ -23,6 +23,19 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.define-on-generators-and-check-relations
 - tech.define-on-generators-and-check-relations.false-some-relations-are-enough
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation of $ab = (2\,4\,3)$ uses composition of cycles, so the cycle notation must be understood.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The contradiction uses that a homomorphism sends $(ab)^3 = e$ to $(xy)^3$, so a homomorphism must preserve products and powers.
+- atom: grp.zoo.a4-generators-and-presentation
+  capability: apply
+  reason: The solution uses the presentation $A_4 = \langle a, b \mid a^2,\ b^3,\ (ab)^3 \rangle$ to check all possible images of the generators.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's criterion is used to say that a pair $(x, y)$ gives a homomorphism exactly when $x^2 = 1$, $y^3 = 1$ and $(xy)^3 = 1$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]]: the repair checks all three relators of a presentation,

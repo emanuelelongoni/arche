@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis is that $G$ is non-abelian and the proof must also exclude an abelian case.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group $G$ has order $p^3$ and the subgroups under consideration have order $p^2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion is that every subgroup of order $p^2$ contains $Z(G)$.

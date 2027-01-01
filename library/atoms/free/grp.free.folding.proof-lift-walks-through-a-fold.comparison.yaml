@@ -17,3 +17,10 @@ source_proof_group:
 - grp.free.folding.proof-map-to-the-coset-graph
 - grp.free.folding.proof-lift-walks-through-a-fold
 references: []
+requires:
+- atom: grp.free.folding.proof-map-to-the-coset-graph
+  capability: read
+  reason: The comparison sets the proof by a morphism to the coset graph of $H$ against the walk-lifting proof.
+- atom: grp.free.folding.proof-lift-walks-through-a-fold
+  capability: read
+  reason: The comparison sets this proof's detour $x^{-1}x$ in a lifted closed walk against the coset-graph proof.

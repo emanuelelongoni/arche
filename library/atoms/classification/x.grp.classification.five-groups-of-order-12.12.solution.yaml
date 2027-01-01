@@ -30,6 +30,40 @@ references:
 - grp.classification.order-12-normal-sylow
 - grp.cosets.core
 - tech.act-on-cosets
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of $x = (1\,2\,3)$ and $y = (1\,2)(4\,5\,6\,7)$ are $3$ and $\operatorname{lcm}(2, 4) = 4$, read from their cycle types.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $y x y^{-1} = (2\,1\,3) = x^2$ is obtained by relabelling the entries of the $3$-cycle.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: The presentation $\mathrm{Dic}_3 = \langle x, y \mid x^3 = y^4 = e,\ y x y^{-1} = x^2 \rangle$ used to build the homomorphism is the second presentation of $\mathrm{Dic}_3$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: A homomorphism out of this presented group is obtained from the images of $x$ and $y$ by von Dyck's theorem.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of this homomorphism is a normal subgroup, so the list of normal subgroups of $\mathrm{Dic}_3$ can be applied to it.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The inference from $\langle a^2 \rangle$ being normal to membership in every conjugate of $H'$ uses the definition of a normal subgroup.
+- atom: grp.classification.eg-dic3-data
+  capability: apply
+  reason: The list of normal subgroups of $\mathrm{Dic}_3$ and the subgroups of odd order, with $a^3 = y^2$ and $a^2 = x$, is taken from this worked example.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once the kernel is shown to be trivial, injectivity follows and $\langle x, y \rangle$ is isomorphic to $\mathrm{Dic}_3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Each orbit $O$ has size $12 / |H|$, where $H$ is the stabiliser of a point, by the finite orbit-stabiliser formula.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The elements fixing every point of an orbit $O$ form the core of $H$, the intersection of its conjugates, which controls when $z$ fixes all of $O$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $H$ had even order it would contain an involution, and the only involution in $\mathrm{Dic}_3$ is $z = a^3$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]]: each orbit is the action on the cosets of a stabiliser, with the core as

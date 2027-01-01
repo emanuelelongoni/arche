@@ -24,3 +24,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: Each part asks whether a rule is a binary, unary or nullary operation on the given set, so the definition of operations is the criterion.
+- atom: lin.singular.dots
+  capability: read
+  reason: Part (f) uses the dot product on vectors of three real coordinates and its value as a real number.

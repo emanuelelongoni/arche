@@ -13,6 +13,19 @@ source:
   first: 164
   last: 170
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_p^n$ is made of $n$ cyclic groups of order $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: '$C_p^n$ is the direct product of the $n$ factors, with componentwise operation.'
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem computes the group $\mathrm{Aut}(C_p^n)$ and its order.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The automorphisms are identified with the invertible matrices in $GL_n(\mathbb{F}_p)$.
 relations:
 - relation: equivalent-to
   target: grp.pgroups.elementary-abelian-automorphisms

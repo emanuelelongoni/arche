@@ -14,3 +14,25 @@ source:
   first: 149
   last: 156
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: All four sources assert that some subgroup is normal, so the meaning of a normal subgroup is required.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 1 speaks of the kernel of a homomorphism out of $G$.
+- atom: grp.actions.action
+  capability: read
+  reason: Part 1 also considers a group acting on a set and the elements that fix every point.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part 2 states a condition on $n_p(G) = 1$ for the Sylow $p$-subgroup.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The phrase $|G|$ is forced at $p$ in part 2 uses exactly the notion of an order forced at a prime.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Parts 3 and 4 use subgroups of index $p$ or $k$ and the notation $[G : H]$.'
+- atom: grp.cosets.core
+  capability: read
+  reason: The fourth source uses the core $\bigcap_{g} g H g^{-1}$, so its definition is needed to read the assertion.

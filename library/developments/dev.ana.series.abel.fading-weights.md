@@ -51,7 +51,7 @@ If $R$ is neither $0$ nor infinite, the points with $|z| = R$ form a circle arou
 $$\sum_{n \ge 1} z^n, \qquad \sum_{n \ge 1} \frac{z^n}n, \qquad \sum_{n \ge 1} \frac{z^n}{n^2} .$$
 
 [^circles]: ![circles]
-  The borders of the three series, with their $c_n$ written underneath. A dark border: the series has a value there. A light border or a hole: it has none.
+  The borders of the three series, with their $c_n$ written underneath. A thick border: the series has a value there. A thin border or a hole: it has none.
 
 :::pause
 What do they do for $|z| = 1$? Begin with $z = 1$ and $z = -1$.
@@ -140,7 +140,7 @@ The number $s_n$ has the weight $(1 - x)x^n$. No weight is negative. They add up
 :::
 
 [^weights]: ![weights]
-  Weights for the numbers $s_0, s_1, s_2, \dots$ from left to right. In light green equal weights for the first ten. The lines are the weights $(1 - x)x^n$ for three values of $x$. The closer $x$ is to $1$, the lower and the wider they are.
+  Weights for the numbers $s_0, s_1, s_2, \dots$ from left to right. Shaded, equal weights for the first ten. The lines are the weights $(1 - x)x^n$ for three values of $x$. The closer $x$ is to $1$, the lower and the wider they are.
 
 So for $0 \le x < 1$ [the value of the power series is an average of all the partial sums][^weights]. The proof is already done.
 

@@ -22,6 +22,10 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - tech.classify-actions-up-to-equivalence
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The manipulation uses matrix products in $GL_2(\mathbb{F}_3)$ to pass between $M'^j A$ and $A M^j$, as in $M' A = A M A^{-1} A = A M$.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]], [[tech.transport-structure-along-an-isomorphism]].'

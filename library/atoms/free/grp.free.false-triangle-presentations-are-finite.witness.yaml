@@ -14,3 +14,22 @@ refutes: grp.free.false-triangle-presentations-are-finite
 references:
 - grp.free.polyhedral-presentations
 - grp.free.von-dyck
+requires:
+- atom: grp.free.triangle-presentation
+  capability: read
+  reason: The witness sets $l=m=n=3$ and uses $T(3,3,3)$, whose defining relators then hold.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: After showing the relators hold, the witness invokes von Dyck's theorem to obtain a homomorphism from $T(3,3,3)$ to the bijections of the plane.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The codomain of that homomorphism is the group of bijections of the plane, whose group structure is the symmetric group on the plane.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness compares elements of order $3$ with an element of infinite order.
+- atom: grp.linear.eg-rotation-about-another-point
+  capability: apply
+  reason: The maps are rotations of the complex plane, and the witness computes the orders of $\alpha(z)=\omega z$, of $\beta(z)=\omega z+1$ and of their products.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: 'The step from infinite order of $\alpha\beta^{-1}$ to infinite order of $a b^{-1}$ uses that a homomorphism carries inverses and powers across: if $(a b^{-1})^n=e$, then $(\alpha\beta^{-1})^n=e$.'

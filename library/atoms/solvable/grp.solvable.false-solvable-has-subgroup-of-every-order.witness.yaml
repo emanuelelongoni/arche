@@ -16,3 +16,10 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.pgroups.subgroups-of-every-order
 - grp.solvable.supersolvable-subgroups-of-every-order
+requires:
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The first object $A_4$ has no subgroup of order $6$, which directly refutes the claim.
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: apply
+  reason: The solvability of $A_4$ is read from the series $A_4 > V_4 > 1$ with abelian factors.

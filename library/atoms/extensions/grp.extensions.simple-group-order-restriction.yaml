@@ -12,6 +12,16 @@ source:
   last: 197
 references:
 - grp.solvable.feit-thompson
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis that $G$ is simple is fixed by the normal-subgroup condition in this definition.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The whole conclusion is a divisibility condition on the order $|G|$ of a finite group as defined there.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The word non-abelian in the hypothesis excludes groups whose elements all commute, as defined there.
 relations:
 - relation: uses
   target: grp.extensions.cyclic-sylow-smallest-prime

@@ -46,6 +46,22 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.zoo.f20
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: ring.poly.grid
+  capability: apply
+  reason: It justifies concluding that the polynomial difference in part (a), which vanishes at every real point, has all coefficients zero.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: It supplies the associative identity whose two expanded sides are equated in part (a).
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: It supplies the two-sided neutral-element condition used to identify the neutral elements in parts (b) and (d).
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: It supplies the meaning of invertible used for the operation and for ordinary multiplication in part (c).
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: It gives the meaning of saying that the real numbers other than $-q/s$ are closed under the operation.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by the factorisation,

@@ -12,3 +12,16 @@ source:
   last: 333
 refutes: grp.series.false-subnormal-prime-power-index-normal
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The witness asserts that $\langle s \rangle$ is subnormal of defect $2$, so the definition of a subnormal subgroup and its defect is required.
+- atom: grp.cosets.index
+  capability: read
+  reason: The counterexample needs the index $4 = 2^2$ of $\langle s \rangle$, so the definition of index is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quoted value $4 = 2^2$ is obtained from Lagrange's theorem using the orders of $D_4$ and $\langle s \rangle$.
+- atom: grp.series.eg-normal-and-subnormal-series-of-d4
+  capability: read
+  reason: This example supplies the subnormal series in $D_4$ that shows $\langle s \rangle$ has defect $2$.

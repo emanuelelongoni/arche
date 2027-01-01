@@ -12,6 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.projective.pascal
+  capability: read
+  reason: Both proofs compared establish Pascal's theorem, so the statement whose proofs are compared must be known.
+- atom: geo.varieties.projective
+  capability: read
+  reason: The comparison speaks of forms of low degree and of a conic and a line together as a cubic form, so homogeneous forms in projective space must be understood.
 compares:
 - geo.projective.pascal.proof
 - geo.projective.pascal.proof-by-cubics

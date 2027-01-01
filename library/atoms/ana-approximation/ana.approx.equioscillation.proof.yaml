@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: Step 1 uses that the closed bounded set of polynomials with $\|p\|\le2\|f\|$ behaves compactly in finite dimension.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Extreme values and separation of the compact sets $A$ and $B$ are used in Step 3.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Continuity of $f$ and of the error $e=f-p$ underlies the compactness and sign arguments.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: In Step 2 the $n+1$ sign changes of $q-p$ give $n+1$ distinct zeros.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: A nonzero polynomial of degree at most $n$ cannot have $n+1$ or $n+2$ distinct zeros.
 proves: ana.approx.equioscillation
 parts:
 - id: idea

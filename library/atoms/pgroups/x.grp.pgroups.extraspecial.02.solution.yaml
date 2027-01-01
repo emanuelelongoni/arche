@@ -31,6 +31,28 @@ references:
 - grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
 - tech.compute-with-central-commutators
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: Elements with different indices commute and $[r_i,s_i]=z$, as the central product glues the two centres.
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: It supplies the commutators and squares in the two $D_4$ factors.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: Bilinearity of $f$ gives every entry in part (b), and its definition of a symplectic basis shows the second basis is not symplectic.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The determinants in (a) and (b), including expansion along a row and multiplication for blocks, are computed with the determinant.
+- atom: lin.nearest.gram
+  capability: apply
+  reason: An invertible Gram matrix forces the four vectors to be linearly independent, because a relation would give a relation among its rows.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Four independent vectors in the $4$-dimensional space $V$ form a basis.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Since $-1=1$ in $\mathbb{F}_2$, symmetry and the determinant values are read in that field.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]] (commutators of products are products of commutators);

@@ -20,6 +20,19 @@ references:
 - grp.pgroups.frattini-of-p-group
 - grp.sylow.normal-iff-unique
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The definition of maximality of $M$ is used when $\alpha^{-1}(K)$ is forced to be $M$ or $G$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The first assertion uses that $\alpha(M)$ is a subgroup because it is the image of a subgroup under a homomorphism.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The proof needs that $\alpha^{-1}(K)$ is a subgroup whenever $K$ is a subgroup containing $\alpha(M)$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: It uses that $\alpha$ and $\alpha^{-1}$ are bijective homomorphisms, so $\alpha^{-1}(G)=G$ and preimages of subgroups can be taken.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: maximality is defined from the subgroup relation

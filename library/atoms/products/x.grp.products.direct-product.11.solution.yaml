@@ -25,6 +25,19 @@ references:
 - grp.free.free-group
 - grp.products.coproduct-of-abelian-groups
 - grp.products.product-universal-property
+requires:
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The map $\theta(x)=(q_1(x),q_2(x))$ is a homomorphism by the universal property of the direct product.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The set $N$ of elements killed by both $q_1$ and $q_2$ is the kernel of $\theta$, hence a subgroup to which the universal property can be applied.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: After showing $N=\{e\}$, injectivity of $\theta$ follows from the criterion in terms of its kernel.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The maps $k\mapsto g^k$ and $k\mapsto h^k$ from $\mathbb{Z}$ to $G$ and $H$ are homomorphisms by the laws of exponents.
 annotations:
   technique_note:
   - 'None from the registry. The solution tests the defining property on two chosen groups: a subgroup,

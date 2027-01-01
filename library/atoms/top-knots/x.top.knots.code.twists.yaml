@@ -16,6 +16,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: The two-strand picture is interpreted as a link diagram with crossings and upper strands.
+- atom: top.knots.code
+  capability: read
+  reason: Part (a) asks for the code obtained by numbering the four ends at every crossing.
+- atom: top.knots.code.faces
+  capability: state
+  reason: Part (b) compares the number of face walks with the formula $n+2$ for a connected drawing.
 exercises:
 - atom: top.knots.code
   capability: apply

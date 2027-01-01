@@ -17,6 +17,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The variables live on a probability space and any two are independent, so probability spaces and independence of random variables are needed.
+- atom: ana.measure.space
+  capability: read
+  reason: The assumptions speak of the expectation $m$ and variances at most $v$, whose meaning comes from the integral of a measurable function.
+- atom: prob.averages.bounded.proof
+  capability: explain
+  reason: Part (b) asks why the proof for bounded variables fails, so the argument using the squares and the change of $S_n$ between them must be examined.
+- atom: ana.line.supremum
+  capability: read
+  reason: The conclusions $\frac{S_{k^2}}{k^2}\to m$ and $\frac{S_n}n\to m$ use the convergence of a sequence of real numbers.
 exercises:
 - atom: prob.averages.bounded
   capability: apply

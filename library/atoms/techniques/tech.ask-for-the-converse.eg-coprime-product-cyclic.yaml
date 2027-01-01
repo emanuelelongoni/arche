@@ -19,3 +19,22 @@ source:
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.products.crt
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines $C_m\times C_n$ and its coordinatewise product, in which $(a,b)$ represents the product of elements from the two factors.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It shows that commuting elements of coprime orders $m$ and $n$ have product of order $mn$, making $C_m\times C_n$ cyclic.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes $m$ and $n$ kill every element of $C_m$ and $C_n$, so $(x,y)^L=(x^L,y^L)=(e,e)$ for $L=lcm(m,n)$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Since $(x,y)^L=(e,e)$, it gives that the order of every element divides $L$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A generator of $C_m\times C_n$ would have order equal to the group order $mn$, as the converse proof uses.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It lets divisibility be read from prime exponents, from which the displayed formula $L=mn/gcd(m,n)$ is obtained.

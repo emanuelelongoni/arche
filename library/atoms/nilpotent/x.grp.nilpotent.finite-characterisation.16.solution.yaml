@@ -52,6 +52,40 @@ references:
 - grp.zoo.sl2-f3-data-sheet
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: It makes every subgroup whose order is a power of a prime nilpotent, as used to test the table entries.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It turns normality of all Sylow subgroups into nilpotency and is the criterion applied to the groups and in part (d).
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: It gives that subgroups and products of nilpotent groups are nilpotent, used in the maximal-subgroup test and in $G = A \times B$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It gives the eight elements of order $3$ in $A_4$ that enter the exclusion of a subgroup of order $6$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: It makes a subgroup of index $2$ contain all squares, as used in the $A_4$ check.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: read
+  reason: It states that every proper subgroup of $SL_2(\mathbb{F}_3)$ is cyclic or $Q_8$, which is the check used for that group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives that a subgroup not containing $R$ is isomorphic to a subgroup of the quotient, as used for $\mathrm{Dic}_3$, $\mathrm{Dic}_5$ and $C_3 \rtimes C_8$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It identifies subgroups of the quotient by $R$ with subgroups above $R$, used when a proper subgroup contains $R$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The checks for $\mathrm{Dic}_3$, $\mathrm{Dic}_5$ and $C_3 \rtimes C_8$ form and read the quotient by the normal subgroup $R$.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: It identifies $A \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times B$ as proper subgroups in part (d).
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: It places every proper subgroup in a maximal one, which is why checking maximal subgroups suffices.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.tabulate-and-guess]].'

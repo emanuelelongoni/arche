@@ -26,6 +26,22 @@ references:
 - tech.expand-one-plus-nilpotent-binomially
 - x.grp.linear.gl-and-sl.15
 - x.grp.linear.transvections.17
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Part 1 gives the rank-and-square characterisation in (a), and part 4 gives $t_{u,f}^{\,k}=I+u(kf)$ in (d).
+- atom: grp.linear.transvection
+  capability: read
+  reason: The definition says a transvection fixes a non-zero vector, which is used to compare the eigenvalue $1$ with $-1$ in (c).
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: For $N=g-I$ in dimension $2$, rank-nullity turns a non-zero image lying in a proper kernel into rank $1$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Its Cayley–Hamilton identity, together with the rank-and-square characterisation, shows that a transvection of $SL_2(F)$ has trace $2$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Showing $t_{u,f}^{\,k}\ne I$ for every $k\ge 1$ gives the infinite order claimed in (d).
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]] in (d), where the power of $I + N$ with $N^2 = 0$ is

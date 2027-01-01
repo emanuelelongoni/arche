@@ -17,3 +17,13 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.linear.primitive-iff-maximal-stabiliser
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data sheet supplies the orders of $A_4$ and of its element generating $H$, which give the stated index $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange converts the index $4$ and a possible index $2$ into the subgroup order $6$ that the claim would require.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It says $A_4$ has no subgroup of order $6$, so no subgroup of index $2$ can contain $H$.

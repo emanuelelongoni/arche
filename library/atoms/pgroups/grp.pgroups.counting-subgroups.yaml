@@ -14,6 +14,10 @@ source:
   last: 146
 references:
 - grp.pgroups.eg-orders-that-are-not-prime-powers
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The number $s_k(G)$ counts the subgroups of $G$ of order $p^k$.
 relations:
 - relation: generalises
   target: grp.pgroups.elementary-abelian-subgroup-count

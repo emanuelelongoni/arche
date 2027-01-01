@@ -35,6 +35,37 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - tech.argue-one-prime-at-a-time
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof speaks of the order of an element and of the elements of order $1,p,p^2,\dots,p^k$, so it uses the definition of the order of an element.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns the equation $x^{p^k}=e$ into the condition that the order of $x$ divides $p^k$, which makes $N_{p^k}(G)$ the sum of the counts of orders $1,p,\dots,p^k$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In a factor $C_{p^a}$ the solutions of $x^{p^k}=e$ are identified with the unique subgroup of order $p^{\min(a,k)}$, as the cited theorem gives.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It gives primary cyclic decompositions of $G$ and $H$ and shows that the multiset of the orders of the factors is determined, so the matching order counts yield that $G$ and $H$ are isomorphic.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counting uses that in a direct product $x^{p^k}=e$ holds exactly when it holds in each coordinate, and the witness groups $C_4\times C_4$ and $C_2\times Q_8$ are such products.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It shows that in a cyclic group of order $q^b$ every element has order dividing $q^b$, and it gives the counts of elements of order $2$ and $4$ in $C_4$ and $C_2$ used in the witness.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the order of a pair as the lcm of the two orders, which yields the counts three of order $2$ and twelve of order $4$ in the two witness groups.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: It shows that $C_4\times C_4$ is abelian while $C_2\times Q_8$ is not, so only the first of the two witness groups is abelian.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Abelianness is carried by isomorphism, so the witness pair having only one abelian group gives two non-isomorphic groups.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It records $A^2=B^2=C^2=-I$ and $AB=C\ne BA=-C$, which gives one element of order $2$, six of order $4$, and shows that $Q_8$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.count-elements-by-order]].'

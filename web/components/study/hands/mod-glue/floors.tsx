@@ -40,10 +40,10 @@ export default function Floors() {
         <p>
           Over <i>k</i> = <Scrub value={k} min={0} max={m - 1} label="The place k" on={setK} />: the heights <Frac n={mod(v[0] * k, m)} d={m} /> and <Frac n={mod(v[1] * k, m)} d={m} /> have the sum <Frac n={mod(v[0] * k, m) + mod(v[1] * k, m)} d={m} />.
         </p>
-        <p>The groups: {groupName(common(v[0], m))} and {groupName(common(v[1], m))}. Their sum:</p>
+        <p>The groups in the middle: {groupName(common(v[0], m))} and {groupName(common(v[1], m))}. The group in the middle of the sum of the two extensions:</p>
         <p className="big">{groupName(common(rules[2], m))}</p>
       </div>
-      <p>A full dot stands at the height 0. These are the elements of finite order.</p>
+      <p>A full dot stands at the height 0. The elements of finite order are exactly those at the height 0, because {m} times an element is {m} times its height.</p>
     </>
   );
 }

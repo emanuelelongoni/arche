@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation $(a,b)\sim(c,d)$ when $ad=bc$ and the use of its classes require equivalence relations and their classes.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: A fraction $a/b$ is a class of pairs, so the construction of a set of classes is needed.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Each part asks whether a rule on fraction names determines a map on the classes.

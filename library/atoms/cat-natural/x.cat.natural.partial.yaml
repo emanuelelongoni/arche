@@ -14,6 +14,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.examples.partial-functions
+  capability: read
+  reason: The category $\mathbf{Pfn}$ and its composition, defined where both partial functions are defined, are supplied by partial functions.
+- atom: cat.adjunction.equivalence
+  capability: read
+  reason: Part (a) asks for the extension of $P$ to an equivalence $\mathbf{Pfn}\to\mathbf{Set}_\star$, so the criterion for an equivalence of categories is used.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Part (b) asks for initial and terminal objects of $\mathbf{Pfn}$, whose definitions are both given with initial objects.
+- atom: cat.forget.functor
+  capability: read
+  reason: To extend $P$ to an equivalence one must define its action on arrows preserving identities and composites, which is the definition of a functor.
 exercises:
 - atom: cat.adjunction.equivalence
   capability: apply

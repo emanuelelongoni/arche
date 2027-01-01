@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The question uses the notation $C_5 \rtimes K$ and asks for the structure of groups of order $20$ as such products.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase exactly five groups up to isomorphism requires the definition of isomorphic groups.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The request to tell the groups apart by an invariant uses the notion of an isomorphism invariant.

@@ -25,6 +25,13 @@ references:
 - grp.homs.first-isomorphism
 - tech.measure-the-failure-with-a-subgroup
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Ordering the lines uses the kernel of a homomorphism together with its product rule and the notation $f(a)^{-1}$, all supplied there.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Lines B and G rely on preserving the identity and inverses, so this result is applied when deciding that they are the first and middle computational steps.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]], in lines G and A: the equality $f(a) = f(b)$ becomes

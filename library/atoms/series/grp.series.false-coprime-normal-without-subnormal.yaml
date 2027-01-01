@@ -12,3 +12,10 @@ source:
   last: 324
 references:
 - grp.series.subnormal-coprime-index-normal
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim speaks of the index of a subgroup of a finite group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concludes that a subgroup whose order is coprime to its index is normal.

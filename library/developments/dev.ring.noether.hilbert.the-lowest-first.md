@@ -13,11 +13,11 @@ Let $x, y, z, w$ be rational numbers with
 
 $$x + y = z + w , \qquad x^2 + y^2 = z^2 + w^2 .$$
 
-Then also $x^3 + y^3 = z^3 + w^3$, and $x^n + y^n = z^n + w^n$ for every $n \ge 1$. Two equations contain infinitely many. The first one alone does not, for $1 + 4 = 2 + 3$ and $1 + 16 \ne 4 + 9$.
+Then also $x^3 + y^3 = z^3 + w^3$, and $x^n + y^n = z^n + w^n$ for every $n \ge 1$. Two equations contain infinitely many. The first one alone does not even give the second, for $1 + 4 = 2 + 3$ and $1 + 16 \ne 4 + 9$.
 
-Here [a trick helps][^trick]. Now let dice write infinitely many polynomial equations in three unknowns, one after the other, for ever. Are there again finitely many among them that have the same solutions as all?
+Here [a trick helps][^trick]. Now let dice write infinitely many polynomial equations with integer coefficients in three unknowns, one after the other, for ever. Are there again finitely many among them that have the same solutions as all?
 
-[^trick]: The two equations determine the sum and the product of $x$ and $y$, and those of $z$ and $w$ are the same. So both pairs are the roots of the same polynomial of degree two.
+[^trick]: The sums are equal, and the products too, since $2xy = (x + y)^2 - (x^2 + y^2) = 2zw$. So $x, y$ and $z, w$ are the roots of the same polynomial $t^2 - (x + y)t + xy$, and the two pairs are equal up to the order.
 
 :::write guess line
 What do you expect? And if there are finitely many, could one say how many?
@@ -45,12 +45,14 @@ Does $X^2$ generate $J$?
 No. $2$ lies in $J$, and it is no multiple of $X^2$. With $X^2$ one can remove all terms from $X^2$ on. What remains is $2a + 2bX$, and there $X^2$ is of no use.
 :::
 
-A polynomial can be moved *up* in degree, by multiplying with $X$. It cannot be moved down. So [the low degrees come first][^floors]. On the floors $0$ and $1$ of $J$ the leading coefficients are the even numbers, from floor $2$ on they are all numbers. The list $2, X^2$ is enough.
+A polynomial can be moved *up* in degree, by multiplying with $X$. To move it down one would have to multiply with $X^{-1}$, and this is no polynomial. So [the low degrees come first][^floors]. On *floor* $d$ we put the leading coefficients of all polynomials of degree $d$ in $J$, and also $0$. On the floors $0$ and $1$ of $J$ stand the even numbers, from floor $2$ on all integers. The list $2, X^2$ is enough.
 
 [^floors]: ![floors]
-  The leading coefficients of $J$, degree by degree, as multiples of one number. Multiplying by $X$ carries them one floor up, so going up they can only become more.
+  The floors of $J$: the leading coefficients of each degree, and $0$. They are the multiples of one number. Multiplying by $X$ carries them one floor up, so going up they can only become more.
 
-Write some polynomials yourself, and see which leading coefficients their ideal has on each floor.
+Write some polynomials yourself, and see what stands on each floor of their ideal. [Four floors are enough.][^four-floors]
+
+[^four-floors]: Let $W$ be the smallest set with these properties. It contains your polynomials, sums and integer multiples of its members, and with each $w$ of degree less than $3$ also $Xw$. All members have a degree of at most $3$, and they lie in the ideal. Every element of the ideal is a sum $w_0 + Xw_1 + \cdots + X^mw_m$ with $w_i$ in $W$. If its degree is less than $m + 3$ and $m > 0$, then $w_m$ has a degree less than $3$. So $Xw_m$ lies in $W$ and can be added to $w_{m-1}$, and one needs only $m - 1$. In the end $m = 0$, or the leading coefficient is that of $w_m$ and stands on floor $3$.
 
 ::live ring-noether/floors
 
@@ -62,7 +64,7 @@ This is the idea of a proof. Let $R$ be Noetherian, and let $J$ be an ideal of $
 
 Suppose that this never ends. Then $d_1 \le d_2 \le \cdots$, since [what is missing later was missing before][^later]. The leading coefficients are elements of $R$. And in $R$ no climb goes on for ever! So the ideals $(a_1) \subseteq (a_1, a_2) \subseteq \cdots$ stop growing, and there is an $m$ with
 
-[^later]: If $f_2$ had a smaller degree than $f_1$, we would have had to take $f_2$ first.
+[^later]: $f_2$ was missing already when we took $f_1$. As $f_1$ had the least degree, the degree of $f_2$ is not smaller.
 
 $$a_{m+1} = r_1a_1 + \cdots + r_ma_m .$$
 
@@ -84,7 +86,7 @@ Let $R$ be a Noetherian ring. Then the polynomial ring $R[X]$ is Noetherian.
 
 This is [Hilbert's basis theorem][^hilbert] of 1890. A game among polynomials was turned into a game among coefficients, which must end. [An older proof](/atom/ring.chains.hilbert.proof) collects generators for the leading coefficients of all degrees up to a certain one.
 
-[^hilbert]: *Finite without a list.* Mathematicians before Hilbert had calculated finite lists of invariants with great labour, case by case. His theorem showed at one stroke that such lists exist, and did not show them. Some found this hard to accept.
+[^hilbert]: *Finite without a list.* Mathematicians before Hilbert had calculated finite lists of invariants with great labour, case by case. From his theorem, with one more idea about invariants, Hilbert proved for the classical cases at one stroke that such lists exist, and did not show them. Some found this hard to accept.
 
 ::drills lowest
 
@@ -96,7 +98,7 @@ A polynomial in $X$ and $Y$ is a polynomial in $Y$ whose coefficients are polyno
 Let $R$ be a Noetherian ring and $n \ge 0$. Then $R[X_1, \dots, X_n]$ is Noetherian.
 :::
 
-With infinitely many variables it is false, for there $(X_1) \subset (X_1, X_2) \subset \cdots$ never stops. Each single polynomial contains only finitely many variables, but an ideal can use them all.
+With infinitely many variables it is false for every $R$ in which $1 \ne 0$, for there $(X_1) \subset (X_1, X_2) \subset \cdots$ never stops. (Put $0$ for the old variables and $1$ for the next one. Then the old ideal becomes $0$, and the next variable does not.) Each single polynomial contains only finitely many variables, but an ideal can use them all.
 
 ## Finitely many equations say everything
 
@@ -114,9 +116,11 @@ Let $R$ be a Noetherian ring, and let $S$ be any set of polynomials in $R[x_1, \
 
 [^larger]: The finitely many equations do not depend on where one looks for solutions. Integer equations that the dice write have the same finite part for solutions in the integers, in the real and in the complex numbers.
 
-So after finitely many throws of the dice nothing new is said. But [nobody can tell when][^when]. The proof finds no bound, and there is none that holds for all games. The dice may write $x^{100} = 0$, then $x^{99} = 0$, and so on. [The equations may also come from something that does not look like numbers at all](/read/dev.ring.noether.words.two-codes).
+So after finitely many throws of the dice nothing new is said. But in general [the equations so far do not tell whether this point is reached][^when]. The dice may write $0 = 0$ a thousand times, and then $x = 0$. The proof finds no bound, and [there is none that holds for all games][^many-needed]. The ideal can also grow very often: the dice may write $x^{100} = 0$, then $x^{99} = 0$, and so on. [The equations may also come from something that does not look like numbers at all](/read/dev.ring.noether.words.two-codes).
 
-[^when]: *Solutions and ideals.* The equations $x^{100} = 0$ and $x = 0$ have the same solutions in the numbers. But they generate different ideals, and in some larger ring $x^{100}$ is $0$ and $x$ is not.
+[^when]: *Solutions and ideals.* The equations $x^{100} = 0$ and $x = 0$ have the same solutions in the numbers. But they generate different ideals, and there are rings in which $x^{100}$ is $0$ and $x$ is not. Such an $x$ is the class of $t$ among the integer polynomials in $t$ modulo $t^2$.
+
+[^many-needed]: Let $m \ge 1$, and for $i = 1, \dots, m$ let $f_i$ be the product of all $x - j$ with $1 \le j \le m$ and $j \ne i$. The equations $f_1 = 0, \dots, f_m = 0$ have no common integer solution. But if one leaves out $f_i = 0$, then $x = i$ is a solution of the others. So all $m$ are needed.
 
 ::drills equations
 
@@ -140,7 +144,7 @@ Then $g$ lies in $J$. It does not lie in $(f_1, \dots, f_m)$, because the sum do
 This was your guess about the dice:
 :::
 
-Finitely many of the equations are always enough. How many, nobody can say before the dice have been thrown. *There is a last one that matters, and one does not notice when it has come.*
+Finitely many of the equations are always enough. But there is no number that is enough for all dice. *Only finitely many throws bring something new, and in general one does not notice when the last of them has come.*
 
 ## What to take with you
 
@@ -150,8 +154,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The common zeros of polynomials depend only on the ideal that they generate.
 - If every ideal of $R$ has a finite list, so has every ideal of $R[X]$, and of the polynomials in finitely many variables.
 - For the proof name what is missing, and always take the least degree. The leading coefficients play a game in $R$, and that game ends.
-- Polynomials can be moved up in degree and not down. So low degrees come first.
-- Of infinitely many equations finitely many say everything. The proof does not tell which.
+- Multiplying by powers of $X$ moves polynomials up in degree and not down. So low degrees come first.
+- Of infinitely many polynomial equations in finitely many unknowns, over a Noetherian ring, finitely many say everything. The proof does not tell which.
 :::
 
 ## Problems
@@ -159,7 +163,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.ring.climb.two-of-infinitely-many
 
 :::write series proof | Series without end
-Let $K$ be a field. A *power series* is an expression $a_0 + a_1X + a_2X^2 + \cdots$ that may go on for ever, and one adds and multiplies as with polynomials. Show that every ideal of the ring $K[[X]]$ of these series is $0$ or generated by a power of $X$. So this ring is Noetherian, although its elements have no leading coefficient. You may use that a series with $a_0 \ne 0$ has an inverse.
+Let $K$ be a field. A *power series* is an expression $a_0 + a_1X + a_2X^2 + \cdots$ that may go on for ever, and one adds and multiplies as with polynomials. Show that every ideal of the ring $K[[X]]$ of these series is $0$ or generated by a power of $X$. So this ring is Noetherian, although a series need not have a highest term. You may use that a series with $a_0 \ne 0$ has an inverse.
 +++ hint
 Look at the lowest term instead of the highest one.
 +++
@@ -175,5 +179,5 @@ Which terms of degree $n$ can a combination of $k$ elements of $J$ have?
 +++
 Every element of $J$ has only terms of degree at least $n$. For $f$ in $J$ let $f^*$ be the sum of its terms of degree exactly $n$. If $g$ is a polynomial with the constant term $c$, then $(gf)^* = cf^*$, because all other terms of $g$ raise the degree.
 
-Let $f_1, \dots, f_k$ generate $J$. Then every element $f = \sum g_if_i$ of $J$ has $f^* = \sum c_if_i^*$ with $c_i$ in $K$. So $f_1^*, \dots, f_k^*$ span the vector space of all $f^*$. It has the $n + 1$ products $x^iy^j$ with $i + j = n$ as a basis. So $k \ge n + 1$.
+Let $f_1, \dots, f_k$ generate $J$. Then every element $f = \sum g_if_i$ of $J$ has $f^* = \sum c_if_i^*$ with $c_i$ in $K$. So $f_1^*, \dots, f_k^*$ span the vector space of all $f^*$. It has the $n + 1$ products $x^iy^j$ with $i + j = n$ as a basis. [A list that spans a space is at least as long as an independent list in it.](/atom/lin.exchange.steinitz) So $k \ge n + 1$.
 :::

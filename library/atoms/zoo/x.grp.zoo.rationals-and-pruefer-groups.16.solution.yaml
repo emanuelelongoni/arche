@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.abelian.divisible-group
 - grp.zoo.q-no-minimal-or-maximal-subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: 'Both the assumed proper subgroup $H$ and the constructed set $K = \lbrace h/p : h \in H \rbrace$ are treated as subgroups, so the subgroup condition is needed.'
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: It ensures every $n \ge 1$ is built from primes, allowing the induction that makes $nH = H$ for every $n$ from $pH = H$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map $x \mapsto x/p$ is called an automorphism of the additive group, so the meaning of automorphism is needed.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: 'It is what shows that the image $K = \lbrace h/p : h \in H \rbrace$ of $H$ under $x \mapsto x/p$ is a subgroup.'
 annotations:
   technique_note:
   - None from the registry. The solution moves $H$ by an automorphism of $\mathbb{Q}$ and compares the image with

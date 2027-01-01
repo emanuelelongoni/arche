@@ -17,3 +17,16 @@ source:
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.primitive-root-mod-p
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: A primitive root is defined through its class in the group $(\mathbb{Z}/n)^\times$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The class of $g$ has to generate that group, which is then cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'The condition is restated as: the order of $g$ modulo $n$ is $\varphi(n)$.'
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number $\varphi(n)$ counts the invertible classes modulo $n$, the order that $g$ must reach.

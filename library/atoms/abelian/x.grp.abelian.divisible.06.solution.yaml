@@ -31,6 +31,31 @@ references:
 - grp.zoo.q-subgroup-classification
 - tech.do-linear-algebra-over-fp
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The definition gives the test by a single integer that rules out divisibility in (a) and forces $x=3y$ in (d).
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part 2 shows that $\mathbb{Z}(2^\infty)^3$ is divisible in (b).
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The $n$-th power and $n$-torsion entry explains the notation $G[2]$ and the multiples of subgroups used in (a).
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition fixes $\mathbb{Z}(2^\infty)$ and the elements $\lbrace 0, \overline{1/2} \rbrace$ killed by $2$ used in (b).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $\mathbb{Z}(2^\infty)^3$ multiplies coordinatewise, which lets the triples killed by $2$ be counted in (b).
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Since every element of $G[2]$ is killed by $2$, the theorem makes $G[2]$ a vector space over $\mathbb{F}_2$.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: A finite elementary abelian $2$-group has $2^r$ elements, so the number of non-zero elements of order $2$ can only be one of $2^r-1$ in (c).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrases elements of order $2$ and elements of order $3$ are interpreted by the definition of order in (b) and (d).
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] in (c); [[tech.test-against-infinite-groups]] in (a) and (b),

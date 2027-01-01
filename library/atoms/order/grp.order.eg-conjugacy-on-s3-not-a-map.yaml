@@ -13,3 +13,16 @@ source:
   last: 383
 references:
 - grp.order.equivalence-relation
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The notions of a total relation, being single-valued and failing to be the graph of a map come from this description of relations and maps as sets of pairs.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The relation $y=gxg^{-1}$ and its classes are the conjugates and conjugacy classes defined there.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The conclusion that reflexivity, symmetry and transitivity make $R$ an equivalence relation uses this definition.
+- atom: grp.order.eg-conjugation-in-s3
+  capability: apply
+  reason: That $(1 2)$ is related to $(1 3)$ and $(2 3)$ uses the conjugation action on the three order-$2$ subgroups shown in this example.

@@ -12,3 +12,16 @@ source:
   last: 462
 references:
 - grp.products.direct-factor-quotient
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $H \trianglelefteq G$ says that $H$ is a normal subgroup of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group $G/H$ appears in the hypothesis.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion compares $G$ with the direct product $H \times K$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim asserts $G/H \cong K$ and $G \cong H \times K$.

@@ -26,6 +26,34 @@ references:
 - lesson.grp.extensions.transfer
 - tech.bezout-on-exponents
 - tech.use-the-transfer
+requires:
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: The explicit theorem gives $V(z)=z^n P'$ for $z\in Z(G)\cap P$ without assuming $P$ central.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The transfer $V\colon G\to P/P'$ is a homomorphism, so it can be evaluated on commutators.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The target $P/P'$ of $V$ is a quotient group formed with the normal subgroup $P'$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since $P/P'$ is abelian, $V$ kills commutators and hence $G'$; in (b) it also gives $P'=\{e\}$ for abelian $P$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: As $z\in P$, the order of $z$ divides the order of the $p$-group $P$, hence is $p^k$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Coprimality $\gcd(n,p^k)=1$ is converted into $bn+cp^k=1$, and then $z=(z^n)^b$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The subgroup $\lbrace e,z\rbrace$ has order $2$, so the Sylow theorem puts it inside some Sylow $2$-subgroup $P$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The example borrows the centre, the normal Sylow $2$-subgroup and the derived subgroup of $SL_2(\mathbb{F}_3)$ from this data sheet.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The theorem gives $|P|=p^n$ for the Sylow subgroup, so $[G:P]$ is prime to $p$.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.bezout-on-exponents]].'

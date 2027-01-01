@@ -22,3 +22,13 @@ source_proof_group:
 - grp.linear.psl2-f7-is-gl3-f2.proof-act-linearly-on-a-space-built-from-the-line
 references:
 - grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+requires:
+- atom: grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+  capability: read
+  reason: The zoo proof is followed as the presentation-based verification by three matrices satisfying the six relations.
+- atom: grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups
+  capability: read
+  reason: The Sylow 7-subgroup proof is followed for explaining where the line inside $GL_3(\mathbb{F}_2)$ comes from.
+- atom: grp.linear.psl2-f7-is-gl3-f2.proof-act-linearly-on-a-space-built-from-the-line
+  capability: read
+  reason: The subset-space proof is followed for explaining where the three-dimensional space inside $PSL_2(\mathbb{F}_7)$ comes from.

@@ -17,6 +17,19 @@ source:
 references:
 - grp.nilpotent.false-one-normal-sylow
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis gives a normal Sylow $p_i$-subgroup $P_i$ for every prime divisor of $\lvert G \rvert$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each $P_i$ is assumed to be normal in $G$, and all three conclusions depend on this.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map $\mu$ is defined on the direct product $P_1 \times \cdots \times P_k$.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The third conclusion says that $G$ is the internal direct product of $P_1, \dots, P_k$.
 relations:
 - relation: equivalent-to
   target: grp.sylow.all-sylow-normal

@@ -28,6 +28,34 @@ references:
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The numbers of subgroups of order $7$ and order $3$ are restricted by divisibility and congruence modulo the prime, leaving the listed possibilities.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: When there is only one Sylow subgroup it is normal, which contradicts the simplicity of $G$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The exclusion of a unique subgroup of order $7$ or $3$, and of a nontrivial kernel in the action on four subgroups, uses that $G$ has no proper nontrivial normal subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Two distinct subgroups of order $7$ meet trivially because their intersection has order dividing $7$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Each element of order $7$ generates a subgroup of order $7$, so each subgroup accounts for six of the elements of order $7$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: If there were four Sylow $3$-subgroups, conjugation gives a transitive action of $G$ on them and hence a homomorphism to $S_4$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Transitivity on the four Sylow $3$-subgroups makes a point stabiliser have index $4$, which is needed for the homomorphism into $S_4$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The action on four Sylow $3$-subgroups would force an embedding of the simple group of order $168$ into $S_4$, which has only $24$ elements.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: For $PSL_2(\mathbb{F}_7)$ the count uses the $56$ elements of order $3$, giving two per subgroup of order $3$ and hence $n_3 = 28$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'

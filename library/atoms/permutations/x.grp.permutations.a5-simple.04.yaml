@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The argument works inside $A_5$, so the reader needs the definition of the alternating group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument starts with a normal subgroup $N$ of $A_5$, so the reader needs the definition of a normal subgroup.
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: The displayed step computes $y = g x g^{-1}$ by applying $g$ to the entries of $x$, so the reader needs the relabelling rule for conjugating a permutation.

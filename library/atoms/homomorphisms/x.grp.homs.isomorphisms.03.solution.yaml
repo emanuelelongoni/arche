@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.homs.false-monotone-bijection-inverse-monotone
 - grp.homs.inverse-of-isomorphism
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The calculation uses that $f$ preserves products and is injective, and that its inverse map $g$ exists because $f$ is bijective.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The obtained equation $g(x)g(y)=g(xy)$ is the condition that $g$ be a homomorphism from $H$ to $G$.
 annotations:
   technique_note:
   - None from the registry. The step compares two elements by their images under an injective map.

@@ -15,6 +15,16 @@ references:
 - grp.abelian.false-exponent-attained-without-commuting
 - grp.classification.order-up-to-7
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness is the group $S_3$, whose elements are named and multiplied in the data sheet.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $1$, $2$ and $3$ of the elements of $S_3$ are read from their cycle lengths.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase that the elements have orders $1$, $2$ and $3$ needs the definition of the order of an element.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B37.lean
   declaration: Arche.Lessons.Sol.L8.B37.largest_order

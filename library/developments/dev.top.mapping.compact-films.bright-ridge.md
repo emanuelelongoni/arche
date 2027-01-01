@@ -20,7 +20,7 @@ and at the time $0$ the whole strip is dark. Run the clip back to $0$ and watch 
 But at each time $t$ between $0$ and $1$ the pixel $x = t$ is fully bright. The bright spot runs to the left edge, and it never fades. Let us call this a *flash*. Does the picture go dark?
 
 :::write guess line | A form for each pixel
-Somebody else has a clip that is dark at the time $0$. You want to know whether, from some time back to $0$, the *whole* strip is darker than $\frac12$. Each pixel fills in a form, and you may read only finitely many of the forms. What must the form ask?
+Somebody else has a clip that is dark at the time $0$. You want to know whether, from some time back to $0$, the *whole* strip is darker than $\frac12$. Each pixel fills in a form, and you may read only finitely many of the forms. What could the form ask?
 :::
 
 ## Each pixel by itself
@@ -28,23 +28,23 @@ Somebody else has a clip that is dark at the time $0$. You want to know whether,
 The picture at the time $t$ is a map $f_t$, from the places to the brightnesses. The clip gives such a map for each $t$, and we want to say when these maps [change continuously][^map]. So a whole map has to move, and not a point.
 
 [^map]: ![square]
-  Places to the right, times upwards. Each horizontal line is one picture, each vertical line is the life of one pixel. In the three shaded wedges, from the outer to the inner one, the brightness is more than $0.35$, $0.6$ and $0.85$. The bright ridge $x = t$ inside them runs into the corner.
+  Places to the right, times upwards. Each horizontal line is one picture, each vertical line is the life of one pixel. In the three shaded wedges, from the outer to the inner one, the brightness is more than $0.35$, $0.6$ and $0.85$. The ridge $x = t$ inside them runs into the corner.
 
 The first idea is to ask each pixel for its own life.
 
 :::atom top.family.test | Place by place
-Let $X$, $Y$, $Z$ be topological spaces. On the set $C(X, Y)$ of all continuous maps from $X$ to $Y$ take the topology of the product: a map is near $f$ if its values at finitely many chosen places are near the values of $f$ there. Then a family $z \mapsto f_z$ is continuous if and only if for each fixed $x$ the function $z \mapsto f_z(x)$ is continuous.
+Let $X$, $Y$, $Z$ be topological spaces. The set $C(X, Y)$ of all continuous maps from $X$ to $Y$ is a part of the product $Y^X$ of copies of $Y$, one for each place. Give it the topology of this part. A basic neighbourhood of $f$ asks only that the values at finitely many chosen places lie near the values of $f$ there. Then a family $z \mapsto f_z$ is continuous if and only if for each fixed $x$ the function $z \mapsto f_z(x)$ is continuous.
 :::
 
-So "each pixel changes continuously" is a respectable meaning, with a [topology of its own](/read/dev.top.built.product-map.all-coordinates). This is *convergence place by place*, or pointwise convergence. By this meaning our clip goes dark. *It does not see the flash*. It looks at finitely many places. The bright spot has soon passed all of them except the place $0$, which is always dark.
+So "each pixel changes continuously" is a respectable meaning, with a [topology of its own](/read/dev.top.built.product-map.all-coordinates). This is *convergence place by place*, or pointwise convergence. By this meaning our clip goes dark. *It does not see the flash*. Each basic neighbourhood looks at finitely many places. At each of them the brightness tends to $0$, and at the place $0$ it is always $0$. So for all small enough times the picture passes the test.
 
-Now let us try to do better with the forms. Ask each pixel: "Up to which time are you darker than $\frac12$?" The pixel $x > 0$ answers: for all $t < (2 - \sqrt3) \, x$, which is about $0.27 \, x$. The pixel $0$ answers: for ever. Each answer is a good one. But there is no time that serves for all pixels, for [the answers come as near to $0$ as one likes][^compact].
+Now let us try to do better with the forms. Ask each pixel: "Up to which time are you darker than $\frac12$?" The pixel $x > 0$ is darker than $\frac12$ if $t^2 - 4tx + x^2 > 0$, that is, if $(t - 2x)^2 > 3x^2$. So it is dark for $t < (2 - \sqrt3) \, x$ and again for $t > (2 + \sqrt3) \, x$. It answers with the first of these, the one that reaches back to the time $0$: for all $t < (2 - \sqrt3) \, x$, which is about $0.27 \, x$. The pixel $0$ answers: for ever. Each answer is a good one. But there is no time that serves for all pixels, for [the answers come as near to $0$ as one likes][^compact].
 
 [^compact]: The strip is a compact space. This alone does not help, because the forms contain nothing to which it could be applied.
 
 ## Ask for the neighbours too
 
-We may read only finitely many forms, and there are infinitely many pixels. So a form has to speak for other pixels as well. *Up to which time are you and your neighbours darker than $\frac12$, and how far do these neighbours reach?* The answer of the pixel $x$ is an open set $V$ of places around $x$, and an open set $W$ of times around $0$, such that all of $V$ is darker than $\frac12$ during $W$. If the strip is compact and every pixel has an answer, then finitely many of the sets $V$ cover the strip. The smallest of the [finitely many times belonging to them][^tube] serves for all pixels.
+We may read only finitely many forms, and there are infinitely many pixels. So a form has to speak for other pixels as well. *Up to which time are you and your neighbours darker than $\frac12$, and how far do these neighbours reach?* The answer of the pixel $x$ is an open set $V$ of places around $x$, and an open set $W$ of times around $0$, such that all of $V$ is darker than $\frac12$ during $W$. If the strip is compact and every pixel has an answer, then finitely many of the sets $V$ cover the strip. The common part of the [finitely many sets $W$ belonging to them][^tube] is open and contains $0$. So it contains all times from $0$ up to some $\delta > 0$, and these serve for all pixels.
 
 [^tube]: ![tube]
   Rectangles along the lower edge. Finitely many of them cover it, and the lowest one gives the height of a strip that goes through.
@@ -56,10 +56,10 @@ This is [the tube lemma](/read/dev.top.tube.projection.light-from-above).
 In our clip the pixel $0$ has no answer. Whatever neighbours and whatever time it writes down, the bright spot will pass through these neighbours during this time.
 
 :::recall guess
-The form has to ask for a rectangle: a time *together with* the neighbours for whom it also serves. A time for the pixel alone says nothing about any other pixel, so finitely many such forms say nothing about the rest.
+One way is to ask for a rectangle: a time *together with* the neighbours for whom it also serves. If these neighbours form an open set around the pixel, compactness finds the finitely many forms. A time for the pixel alone says nothing about any other pixel, so finitely many such forms say nothing about the rest.
 :::
 
-What does it mean that each pixel has an answer, for each brightness in the place of $\frac12$? It means that the brightness $f_t(x)$ is continuous at the points $(x, 0)$ *as a function of both variables together*. This is the condition that we have been looking for.
+What does it mean that each pixel has an answer, for each *positive* brightness in the place of $\frac12$? It means that the brightness $f_t(x)$ is continuous at the points $(x, 0)$ *as a function of both variables together*. This is the condition that we have been looking for.
 
 Let $K$ be the space of places and $Z$ a space of *parameters*, for example of times. We call a map from $K \times Z$ to $Y$ that is continuous a *film*, and $f_z$ with $f_z(x) = f(x, z)$ its *picture* at $z$. One also says that the family is *jointly continuous*, in contrast to *separately continuous*, which means continuous in each of the two variables alone. *From now on we use the word film only in this sense.* The pictures of our clip are a family, but no film.
 
@@ -90,10 +90,10 @@ To show that a family is *not* a film, one need not know the greatest difference
 :::pause yes
 Now let the pixel $x$ have the brightness $\sqrt x \cdot \frac{2tx}{t^2 + x^2}$ for $t > 0$, and let the strip be dark at the time $0$. Again a spot runs to the left edge. Is this family a film?
 +++
-Yes. The spot $x = t$ has now the brightness $\sqrt t$, and it fades. The brightness at $(x, t)$ is at most $\sqrt x$, and for a fixed $x > 0$ it is small if $t$ is small. So near $(0, 0)$ it is small because of the first factor, and near the other points $(x, 0)$ because of the second. *A spot that runs is not yet a flash.* It has to keep its height.
+Yes. At the place $x = t$ the brightness is now $\sqrt t$, and it fades. (The brightest place need no longer be $x = t$. For a fixed $t > 0$ the derivative with respect to $x > 0$ is $\frac{t \sqrt x \, (3t^2 - x^2)}{(t^2 + x^2)^2}$. Let $p$ be the smaller of $\sqrt3 \, t$ and $1$. On the strip the brightness grows up to $x = p$, and if $p < 1$, it falls after it. So $p$ is the brightest place. For $0 < t < 1$ it lies to the right of $t$, and for $t = 1$ both are the right edge. The brightness there is at most the square root of this number, so it fades too.) The brightness at $(x, t)$ is at most $\sqrt x$, so near $(0, 0)$ it is small because of the first factor. Near a point $(a, 0)$ with $a > 0$ we have $x > \frac a2$, and the second factor is at most $\frac{2t}x \le \frac{4t}a$. So there it is small because of the second. At the points with $t > 0$ the formula is continuous. *A spot that runs is not yet a flash.* It is one if its height does not tend to $0$.
 :::
 
-*Parameters need not be times.* Let $Z$ consist of the numbers $1, 2, 3, \dots$ and one new point $\infty$, and let the open sets around $\infty$ be those that contain $\infty$ and all but finitely many of the numbers. A family over $Z$ is a sequence $f_1, f_2, \dots$ with one more map $f_\infty$. It is continuous for $D$ if and only if the greatest difference between $f_n$ and $f_\infty$ tends to $0$. This is [uniform convergence](/read/dev.ana.exchange.limits.syrup-and-water). So uniform convergence of continuous functions on a compact space is not a new idea beside continuity. *It is the continuity of a film at a last picture.*
+*Parameters need not be times.* Let $Z$ consist of the numbers $1, 2, 3, \dots$ and one new point $\infty$. Let each number be open by itself. Let the open sets around $\infty$ be all sets that contain $\infty$ and all but finitely many of the numbers. A family over $Z$ is a sequence $f_1, f_2, \dots$ with one more map $f_\infty$. It is continuous for $D$ if and only if the greatest difference between $f_n$ and $f_\infty$ tends to $0$. This is [uniform convergence](/read/dev.ana.exchange.limits.syrup-and-water). So uniform convergence of continuous functions on a compact space is not a new idea beside continuity. *It is the continuity of a film at a last picture.*
 
 ## A limit without any calculation
 
@@ -106,7 +106,7 @@ $$\frac{\arctan t}{t} \to 1 \quad \text{for } t \to 0,$$
 and we did not have to look at the quotient at all.
 
 :::pause
-Pictures on the whole line instead of the strip, with the brightness $\frac{t}{1 + t^2 x^2}$ for $t > 0$ and $0$ for $t = 0$. Each picture has the integral $\pi$ over the line for $t > 0$. Is the family a film? Why is there no contradiction?
+Pictures on the whole line instead of the strip, with the brightness $\frac{t}{1 + t^2 x^2}$ for $t > 0$ and $0$ for $t = 0$. For $t > 0$ the integral from $-A$ to $B$ is $\arctan(tB) + \arctan(tA)$, and it tends to $\pi$ when $A$ and $B$ grow without bound. So each of these pictures has the integral $\pi$ over the line. Is the family a film? Why is there no contradiction?
 +++
 It is a film. Its brightness is at most $t$, so near the time $0$ it is small everywhere. Even the greatest difference tends to $0$. But the line is infinitely long, and the integral of a small function over it can be as large as one likes. The estimate above used that the strip has the length $1$.
 :::
@@ -119,9 +119,9 @@ It is a film. Its brightness is at most $t$, so near the time $0$ it is small ev
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Each place may change continuously while a bright spot runs through the picture. So one asks more of a film: the value is continuous in the place and the parameter together.
-- Over a compact space of places, with a distance on the values, a family is a film exactly if it moves continuously for the greatest difference.
+- Let the space of places be compact and not empty, with a distance on the values. Then a family of *continuous* pictures is a film exactly if it moves continuously for the greatest difference.
 - The proof asks each place for a time that also serves for its neighbours. Then finitely many answers suffice.
-- A moving place at which the value jumps shows that a family is not a film.
+- If places $x_n$ tend to $x_0$ and parameters $z_n$ to $z_0$, but the values there do not tend to the value at $x_0$ and $z_0$, the family is not a film.
 - Over a compact interval, the integral of a film depends continuously on the parameter.
 :::
 
@@ -167,7 +167,7 @@ Think of $t \mapsto g_t$ as a path in the space of functions. A path on $[0, 1]$
 +++ hint
 Keep the pictures at finitely many times, and go in straight lines from each to the next.
 +++
-By the theorem $t \mapsto g_t$ is a continuous map from $[0, 1]$ to $C([0, 1], \mathbb R)$ with the distance $D$. The interval is compact, so the map is uniformly continuous. Choose $m$ such that $D(g_t, g_s) \le \varepsilon$ whenever $|t - s| \le \frac1m$. Let $t_i = \frac im$ for $i = 0, \dots, m$, and let $a_i = g_{t_i}$.
+By the theorem $t \mapsto g_t$ is a continuous map from $[0, 1]$ to $C([0, 1], \mathbb R)$ with the distance $D$. The interval is compact, and by [the theorem of Heine and Cantor](/atom/top.compact.heine-cantor) a continuous map from a compact metric space to a metric space is uniformly continuous. Choose $m$ such that $D(g_t, g_s) \le \varepsilon$ whenever $|t - s| \le \frac1m$. Let $t_i = \frac im$ for $i = 0, \dots, m$, and let $a_i = g_{t_i}$.
 
 Let $b_i$ be the function that is $1$ at $t_i$, is $0$ at all times whose distance from $t_i$ is at least $\frac1m$, and is linear between. At each time $t$ the numbers $b_i(t)$ are not negative and have the sum $1$, and only those with $|t - t_i| < \frac1m$ are not $0$. Hence
 $$\begin{aligned} \Bigl| g_t(x) - \sum_i b_i(t) \, a_i(x) \Bigr| &= \Bigl| \sum_i b_i(t) \, \bigl( g_t(x) - g_{t_i}(x) \bigr) \Bigr| \\ &\le \sum_i b_i(t) \, \varepsilon = \varepsilon. \end{aligned}$$

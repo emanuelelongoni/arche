@@ -18,3 +18,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Part (a) asks the reader to verify that $g\cdot(y,z)=(g\cdot y,g\cdot z)$ defines an action on the ordered pairs.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (b) asks when the induced action on ordered pairs is transitive.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) uses the stabiliser $G_x$ acting on the remaining points.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part (d) asks for which of the three groups the action on ordered pairs is regular.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (d) asks about the natural action of $S_4$ on four points.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (d) asks about the action of $A_4$ on four points.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) asks about the action of $D_4$ on four corners.

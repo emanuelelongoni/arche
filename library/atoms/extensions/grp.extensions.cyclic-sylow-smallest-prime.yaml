@@ -13,6 +13,22 @@ source:
 references:
 - grp.extensions.false-abelian-sylow-suffices
 - grp.extensions.false-smallest-prime-abelian-sylow
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis is that the Sylow $p$-subgroups of $G$ are cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem needs the Sylow subgroup $P$ to be cyclic, not merely abelian.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion compares the normaliser $N_G(P)$ with the centraliser of $P$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The equality $N_G(P) = C_G(P)$ says that whatever normalises $P$ commutes with each of its elements.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The theorem concludes that $G$ has a normal $p$-complement.
 relations:
 - relation: uses
   target: grp.extensions.burnside-normal-complement

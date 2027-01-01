@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Condition (i) is that every subgroup is subnormal in $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Conditions (ii) and (iii) are about Sylow $p$-subgroups for the primes dividing the group order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (ii) asks that a Sylow subgroup be normal in $G$.
+- atom: grp.products.independent-family
+  capability: read
+  reason: Condition (iii) asks for an internal direct product of the Sylow subgroups, so the meaning of a product of a family of subgroups being direct is needed.

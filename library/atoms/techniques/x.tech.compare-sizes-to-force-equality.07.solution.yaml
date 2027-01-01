@@ -24,6 +24,10 @@ references:
 - grp.sylow.order-12
 - tech.compare-sizes-to-force-equality
 - tech.count-elements-until-no-room
+requires:
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once step (5) shows every Sylow $2$-subgroup equals $R$, the uniqueness criterion turns the single Sylow $2$-subgroup into a normal one.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] for step (5).'

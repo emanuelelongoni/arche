@@ -15,3 +15,7 @@ references:
 - grp.abelian.finite-structure
 - grp.abelian.invariant-factors
 - grp.products.crt
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem provides the isomorphism of $C_2$ and $C_3$ with $C_6$, so the two different lists give the same group.

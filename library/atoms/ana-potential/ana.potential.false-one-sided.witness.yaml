@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: The witness computes the two displayed second partial derivatives to verify that $u$ is harmonic.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The displayed derivatives of $u$ are obtained by differentiating the logarithmic expression.
+- atom: ana.near.maps
+  capability: read
+  reason: The fact that $u(x)$ tends to infinity as $x$ tends to $0$ shows that no continuous extension exists.
 refutes: ana.potential.false-one-sided
 lean:
   path: lean/Arche/Lessons/Potential/FalseOneSided.lean

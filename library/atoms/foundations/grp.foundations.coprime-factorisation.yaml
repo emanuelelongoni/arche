@@ -20,3 +20,13 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.false-factorisation-unique-without-commuting
 - grp.foundations.false-factorisation-without-coprimality
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis and the conclusion are about the orders $|g| = mn$, $|x| = m$ and $|y| = n$ of elements.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formulas $x = g^{vn}$ and $y = g^{um}$ for $um + vn = 1$ are read with the laws of exponents.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The integers $u, v$ with $um + vn = 1$ are supplied by Bézout's identity.

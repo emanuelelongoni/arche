@@ -49,6 +49,25 @@ references:
 - tech.build-a-semidirect-product
 - tech.narrow-the-sylow-count
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: By Cauchy's theorem there are subgroups $P$ of order $p$ and $Q$ of order $q$ in $G$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Since $p<q$, the subgroup $Q$ has index $p$, the smallest prime, and is therefore normal.
+- atom: tech.multiply-by-a-normal-subgroup
+  capability: apply
+  reason: Because $Q$ is normal, the product $QP$ is a subgroup, and with $Q\cap P=\{e\}$ its order gives $G=QP$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups $P$ and $Q$ have coprime orders $p$ and $q$, so $Q\cap P=\{e\}$.
+- atom: grp.products.order-pq-semidirect-nonabelian-criterion
+  capability: apply
+  reason: This criterion says that a group of order $p$ has a non-trivial action on one of order $q$ exactly when $p$ divides $q-1$, and that such an action gives a non-abelian semidirect product.
+- atom: tech.build-a-semidirect-product
+  capability: apply
+  reason: When $p\mid q-1$, the construction $\mathbb{Z}/q\rtimes_t\mathbb{Z}/p$ with $t$ of order $p$ modulo $q$ supplies the non-abelian group.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for the normality

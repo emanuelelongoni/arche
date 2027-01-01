@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The exercise asks for all subnormal series of the groups and for marking which are normal series.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup lattice and abelian structure of $V_4$ are needed to list its series.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements and subgroups of $S_3$ are needed to list its series.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ and its eight elements are needed to list its series; the reflection $(2\,4)$ used in the problem is $r^3s$ in the notation of that entry.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The convention $r = (1 2 3 4)$ and $s = (2 4)$ uses cycle notation for permutations.

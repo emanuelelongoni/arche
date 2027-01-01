@@ -18,3 +18,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.eg-standard-representation-of-s3
+  capability: read
+  reason: The plane $S$ of coordinate-sum-zero vectors on which $S_3$ permutes coordinates is the representation discussed in this example.
+- atom: grp.extensions.character
+  capability: read
+  reason: The quoted argument uses a character, a class function and the inner product $\langle\chi,\chi\rangle$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The quoted steps speak of the three classes of $e$, $(1\,2)$ and $(1\,2\,3)$, so conjugacy classes must be known.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The conclusion that $S$ is or is not irreducible depends on the definition of an irreducible representation.

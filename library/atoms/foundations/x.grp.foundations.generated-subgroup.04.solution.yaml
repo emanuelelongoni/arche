@@ -37,6 +37,25 @@ references:
 - grp.zoo.false-product-of-subgroups-is-a-subgroup.witness
 - tech.search-the-small-groups-first
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notation $\langle S\rangle$, $\langle T\rangle$ and $\langle S\cup T\rangle$ fixes the subgroups that have to be compared.
+- atom: grp.foundations.false-join-is-product-set.witness
+  capability: apply
+  reason: The witness in $S_3$ with $S=\lbrace (1\,2)\rbrace$ and $T=\lbrace (1\,3)\rbrace$ gives four elements in $\langle S\rangle\langle T\rangle$ and six in $\langle S\cup T\rangle$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Checking on generators turns $S\cap T\subseteq S$ and the containment of $S$ and $T$ in $\langle S\cup T\rangle$ into inequalities between the generated subgroups.
+- atom: grp.foundations.false-irredundant-sets-same-size.witness
+  capability: apply
+  reason: The witness in $\mathbb{Z}/6$ gives $\langle 1\rangle=\langle 2,3\rangle$ with generating sets of different sizes.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Part (e) uses that $\langle S\rangle\vee\langle T\rangle$ is the smallest subgroup containing both generated subgroups.
+- atom: grp.foundations.eg-orders-four-and-three-generate-infinite
+  capability: apply
+  reason: The matrices $A$ and $C$ of that example have orders $4$ and $3$ and generate an infinite group, refuting part (f).
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.test-against-infinite-groups]] for (b) and (f).'

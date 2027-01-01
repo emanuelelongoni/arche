@@ -12,3 +12,7 @@ source:
   last: 395
 refutes: grp.order.false-residues-any-moduli
 references: []
+requires:
+- atom: grp.cosets.eg-residue-classes
+  capability: read
+  reason: The counterexample reads $[0]_2 = [2]_2$ but $[0]_3 \ne [2]_3$, so the reader needs residue classes modulo $2$ and modulo $3$.

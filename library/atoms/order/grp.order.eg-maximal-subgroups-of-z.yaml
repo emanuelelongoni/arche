@@ -13,3 +13,16 @@ source:
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The containment $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$ comes from this theorem and turns maximality into a condition on the divisors of $n$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Whether $n\mathbb{Z}$ is maximal among proper subgroups is judged by the subgroup notion supplied there.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The phrases greatest proper subgroup and no greatest proper subgroup use the ordered-set meaning of greatest given there.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: Statement 3 makes the maximal subgroup $\langle b^2 \rangle$ of the chain of proper subgroups the greatest proper subgroup of $C_8$.

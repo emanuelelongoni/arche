@@ -37,6 +37,25 @@ references:
 - grp.products.hom-counts-determine-group
 - grp.products.homs-out-of-product
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Homomorphisms from $C_n$ are counted by choices of $x$ with $x^n=e$, and injectivity is equivalent to $|x|=n$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: 'The counts into $D_4$ use its element orders: one element of order $1$, five of order $2$, and two of order $4$.'
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The counts into $Q_8$ use the relations showing that $1$, $-1$, and the six elements $\pm i,\pm j,\pm k$ have orders $1,2,4$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Homomorphisms from $V_4=C_2\times C_2$ are pairs $(x,y)$ with $x^2=y^2=e$ and $xy=yx$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Each copy of $V_4$ in $D_4$ is the image of $|\operatorname{Aut}(V_4)|=6$ injective homomorphisms.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The injective count uses that $D_4$ has exactly two subgroups isomorphic to $V_4$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved

@@ -23,3 +23,31 @@ references:
 - grp.sylow.existence
 - grp.sylow.normal-iff-unique
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: This defines the group $G=SL_2(\mathbb{F}_3)$ and records its order $24$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The counts by element order and the fact that the six elements of order $4$ are conjugate in $G$ are used in the final argument for $G'=P$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Existence gives a subgroup $P$ of order $8$, the full power of $2$ dividing $|G|=24$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once $P$ is seen to be the only subgroup of order $8$, it is normal as the unique Sylow $2$-subgroup.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 3 gives $\operatorname{dl}(G)\le\operatorname{dl}(Q_8)+\operatorname{dl}(C_3)=2+1=3$ from the normal subgroup and quotient.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The conclusion $G'=P$, $G''=\lbrace\pm I\rbrace$ and $G'''=1$ is read with the derived-series and derived-length notation.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $G/P$ has order $3$ and is abelian, the criterion gives the quoted inclusion $G'\le P$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The group $Q_8/\lbrace\pm I\rbrace$ has order $4$, so it is abelian and hence $Q_8$ has derived length $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/P$ and $Q_8/\lbrace\pm I\rbrace$ are used as groups in the derived-series computation.

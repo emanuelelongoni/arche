@@ -14,3 +14,13 @@ source:
   last: 324
 references:
 - grp.linear.psl-inside-pgl
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: The isomorphism $PGL_n(F)/\pi(SL_n(F))\cong F^\ast/(F^\ast)^n$ decides when a coset lies in $\pi(SL_n(F))$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre calculation gives $Z(SL_2(\mathbb{R}))=\lbrace I,-I\rbrace$, the order $n$ of $Z(SL_n(\mathbb{C}))$, and triviality of $Z(SL_3(\mathbb{R}))$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_n$ and $PSL_n$ and the map $\pi$ are the objects whose quotients and coincidences are being found.

@@ -21,6 +21,16 @@ references:
 - grp.actions.cube-colourings
 - grp.actions.necklace-count
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The reflection in a diagonal fixes the two corners on that diagonal and swaps the other two.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: A colouring is fixed by that reflection exactly when the two swapped corners receive the same colour.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The corrected total $48$ is divided by $8$ to obtain the $6$ orbits.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

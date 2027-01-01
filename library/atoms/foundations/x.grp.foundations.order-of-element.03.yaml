@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question asks about each unit modulo $16$ and modulo $20$ under multiplication and calls the collection a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The task is to find the order of each unit, so the order of a group element is the central notion.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The final question asks whether the powers of one element make up the whole group, so integer powers are used.

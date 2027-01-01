@@ -39,6 +39,49 @@ references:
 - grp.zoo.dn-two-involutions
 - tech.define-on-generators-and-check-relations
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: The preliminary facts that $r$ has infinite order, that $\langle r \rangle$ has index $2$, and that $s r^k s^{-1}=r^{-k}$ come from this theorem.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The verification that $H_n$ is closed under products and contains inverses uses the subgroup criterion.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality $r^j H_n = r^{j'} H_n$ exactly when $r^{j-j'} \in H_n$, and the resulting count of $n$ cosets, use the coset equality test.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The maps $s \mapsto u$ and $t \mapsto v$ induce $f \colon P \to H_n$ by the universal property of the free product $P$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The proof that $f$ has trivial kernel and is therefore injective uses the kernel test for injectivity.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Once $f$ is shown to be an injective and surjective homomorphism, it is an isomorphism $P \to H_n$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since $N$ is normal, the element $r z r^{-1}$ displayed in the proof again lies in $N$.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Normality of $\langle r^m \rangle$ is checked from the actions of the generators $r$ and $s$ of $P$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index of $\langle r^m \rangle$ in $P$ is obtained by multiplying its index $m$ in $\langle r \rangle$ by the index $2$ of $\langle r \rangle$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $P/\langle r^m \rangle$ has the stated relations and order $2m$ as a quotient group.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem produces a homomorphism from the group presented by $r^m$, $s^2$ and $srsr$ onto $P/\langle r^m \rangle$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Statement 1 identifies that presented group as $D_m$ of order $2m$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An onto map from the $2m$ elements of $D_m$ to the $2m$ elements of $P/\langle r^m \rangle$ is a bijection.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Since $\langle r^m \rangle \le N$, the third isomorphism theorem writes $P/N$ as a quotient of $P/\langle r^m \rangle$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] (the forms $r^k s^\epsilon$); [[tech.define-on-generators-and-check-relations]]

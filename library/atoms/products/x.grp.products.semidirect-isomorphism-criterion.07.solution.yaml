@@ -33,6 +33,31 @@ references:
 - grp.products.semidirect-isomorphism-converse
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.pair-c7-by-c3-and-c8-by-c2
+  capability: apply
+  reason: The counterexample in part (a) is Case 2 of this comparison, where the two groups have $5$ and $3$ involutions.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Different numbers of involutions or of elements of another order prevent an isomorphism in parts (a) and (c).
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Part (b) is exactly part 2 of the theorem for a finite cyclic acting group.
+- atom: grp.products.false-same-image-same-product.witness
+  capability: apply
+  reason: The counterexample in part (c) is supplied by this witness, whose two groups have $3$ and $7$ involutions.
+- atom: grp.extensions.eg-s3-times-c2
+  capability: apply
+  reason: Part (d) uses that both the conjugation action by a transposition and the trivial action give $S_3 \times C_2$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The kernel orders $1$ and $2$ in part (d) are read from the definition of the kernel of a homomorphism.
+- atom: grp.products.semidirect-isomorphism-converse
+  capability: apply
+  reason: Parts 3 and 4 of the converse theorem turn the hypotheses of part (e) into equivalence of the two actions.
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: Equivalent actions give an automorphism $\beta$ of $H$ carrying one kernel to the other, which makes their orders equal.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.drop-a-hypothesis]]: (d) is (e)

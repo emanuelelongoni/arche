@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The word complement for the normal subgroup $N$ is the notion needed to read the hypothesis and its defining conditions on $N$ and $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $L/N$ in the conclusion is a group quotient formed by cosets of the normal subgroup $N$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase is isomorphic to in the question concerns an isomorphism of groups, not merely a bijection of their underlying sets.

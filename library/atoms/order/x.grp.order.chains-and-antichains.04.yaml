@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question asks about $C$ and $D$ as chains from one end to another and about a maximal chain of $P$.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The question also refers to the poset $[a, b]$, so the reader needs to know which elements form the interval $[a, b]$.

@@ -15,3 +15,10 @@ source:
   first: 282
   last: 290
 references: []
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: Being unforced is defined by saying that $n$ is forced at no prime dividing it, so this definition is the test applied to the listed orders.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: For every order not in the list, being forced at a prime is what produces a normal Sylow subgroup from the arithmetic alone.

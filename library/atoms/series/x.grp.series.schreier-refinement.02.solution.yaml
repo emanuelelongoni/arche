@@ -25,6 +25,22 @@ techniques: []
 references:
 - grp.series.eg-grid-in-d4
 - x.grp.series.schreier-refinement.01
+requires:
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: All cells $H_{i,j}$ and $K_{j,i}$, their ordering, and the matching of non-trivial cells come from the grid theorem.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It shows that $A_4$ and $V_4$ are normal in $S_4$ and that $\langle a\rangle$ and $\langle b\rangle$ are not normal in $S_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle a\rangle$ and $\langle b\rangle$ have index $2$ in $V_4$ and are therefore normal there, making the displayed series subnormal.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It gives $V_4$ containing $a$ and $b$, hence $\langle a\rangle\cap\langle b\rangle=1$ and $\langle a\rangle\langle b\rangle=V_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The non-trivial factors shown are $C_2$ and $C_3$.
 annotations:
   technique_note:
   - None from the registry. The grid formulas are applied directly; each product is read off from inclusions

@@ -2,9 +2,11 @@
 
 Astra has two jobs, by the owner's word of 25 December 2026: it writes the Lean certificates that are missing, old and new, and it reviews the mathematics at length. Both are done in batches in Codex, which the owner starts with one unchanging prompt. **Reviews on pull requests, `/astra` and `@codex review` alike, are off** until the owner says that the API credits work.
 
-Nobody keeps a list. `tools/astra_work.py` works out what is missing from the repository itself, gives each session a piece that no other session has, and keeps the claims on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686). What was reviewed is recorded on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left; `python3 tools/astra.py queue` lists the texts to review.
+`tools/astra_work.py` works out what is missing from the repository and gives each session a piece that no other session has. New claims go to [issue 3191](https://github.com/emanuelelongoni/arche/issues/3191). The dispatcher also reads every claim on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686), which reached GitHub’s comment limit. The record on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) includes a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left. `python3 tools/astra.py queue` lists the texts to review.
 
-The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names under `asked`, and the texts it wants read soon, under `first`; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts: those under `pulls_first` in its order, then those with the label `astra-first`, then the oldest first. A pull request that proves what our texts take on trust, or that a release waits for, gets the label from its writer: `gh api repos/emanuelelongoni/arche/issues/<number>/labels -f "labels[]=astra-first"`. A merged text that an open pull request changes is read only there, in its newer form. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
+When a board fills, append the new issue number to `BOARDS` in `tools/astra_work.py` and keep the earlier issues open. Existing claims retain their original comment IDs. Refresh the controller from main before resuming, keep your current piece and check for a posted report before retrying an interrupted handoff.
+
+The order, after the answers that wait for Astra: first the texts that the [plan](astra-batch/plan.json) wants read soon, under `first` (`pull:<number>` there stands for all texts of an open pull request); what an earlier session left behind; the pieces that no program can find, under `asked`; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts: those under `pulls_first` in its order, then those with the label `astra-first`, then the oldest first. A pull request that proves what our texts take on trust, or that a release waits for, gets the label from its writer: `gh api repos/emanuelelongoni/arche/issues/<number>/labels -f "labels[]=astra-first"`. A merged text that an open pull request changes is read only there, in its newer form. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
 
 ## The prompt
 
@@ -24,11 +26,22 @@ The fourth paragraph is there for Codex's [automatic approval review](https://le
 
 The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. Persistent mode can use more tokens for the same work; resting uses none. On one computer take three at most. They can start at the same moment: if two claim the same piece, the earlier claim wins and the other takes the next one. Among the 1,326 pieces handed in by 28 December no proof was given out twice.
 
-### A session that only reads one list
+### Dedicated mathematical reading of the 276 titles
 
-The plan can keep a list of texts for one session, under `lanes`. That session asks with `--lane <name>` and gets the texts of the list, in their order, and the answers to its reports; no certificates. The other sessions get neither, except an answer that has waited three hours. Take a lane out of the plan when its session has ended: what is left goes to the others. One session for each lane is enough, but two do not disturb each other.
+Run `python3 tools/astra_work.py next --lane desk-276` in a clean checkout of the latest `origin/main`. Several readers can use this same command, each in a separate checkout. The board decides ownership. Take only the piece the tool assigns. Never use ordinary `next` or `next review` for this assignment.
 
-The lane `courses` (28 December 2026) holds the 146 readings of the first courses in groups, analysis in one variable and rings that Astra has not read, or whose mathematics changed since, each in its newest form. Its prompt, in a new chat with the same environment:
+This list follows the 276 unfinished titles in the Project view of Desk on 29 December 2026. There are 173 readings, 60 inquiries, 37 full pages, two treatises, two arcs, one subject and one atlas. A reading or page can include exercises. The plan reserves the titles and their drills, retains current reviews and sends an older conversation back to its original lane. New replies have priority within the shared reader pool. A title whose source changes can need a new review. The board counts available titles separately from individual review units.
+
+- Follow **A review** and **An answer to your report** below. Read every printed file in full at its own commit. Check the underlying mathematics, proofs, examples, diagrams, computational pieces and exercises independently. When only exercises have changed, also read the parent text for context. A review of a plan alone does not clear an inquiry. Only Opus 5.6 writes or rewrites the library text. Diagnose problems and give evidence and the correction needed, leaving the prose to the writer.
+- For an inquiry the printed assignment may come from a different commit than the chapter. Read the named YAML file there and the chapter, scripts and styles at the chapter commit. Check both as one work. The tool records the two commits and the combined file fingerprint. In `inquiry_sources`, the first number is the chapter PR and the second is the assignment PR or `working` for the working branch. If a necessary file is absent, do not claim a partial reading.
+- Record your place locally under `build/astra/`. Resume any live claim in this checkout first. Use `python3 tools/astra_work.py renew NAME` before expiry, at least hourly on a first read and every 20 minutes in later rounds. A review needs no certificate branch. Do not start a second piece or wait on a live claim.
+- Use `python3 tools/astra_work.py post NAME --report build/astra/NAME.md`, adding `--settled` only if no finding remains. Verify the review record, report and turn. After an interrupted operation reconcile all three before retrying. Fetch fresh main between pieces. When empty, retry every 30 minutes for up to six continuously empty hours. A still-open discussion or claim is distinct from a settled review.
+
+Writers use the ordinary `answer` command on current main. For an inquiry with two sources, pass the corrected chapter under `--sha` and the corrected assignment under `--assignment-sha` if it changed. Each unchanged side keeps its prior revision. For readings and drills, the supplied commit must contain all the assigned units. Coordinate any correction with the owner of the source PR.
+
+### The course reader
+
+The `courses` lane retains 113 titles after nine overlapping readings moved to `desk-276`. A course discussion that was already open stays with the course reader. The standing course prompt follows.
 
 > You run on GPT-6.3 Astra; I chose the model for this session. Your goal: the mathematics of the readings from which I am about to study real analysis, rings and group theory is reviewed, each reading as carefully as if it were the only one. This session writes no Lean. Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`, with one difference: ask for work only with `python3 tools/astra_work.py next --lane courses`. Other sessions do the rest; the tool keeps your pieces apart, so do only what it gives you.
 >
@@ -98,11 +111,53 @@ A piece that comes back has the same name and a higher round. Opus 5.6 has answe
 
 ## Whose turn it is
 
-Every report and every answer is a comment on the pull request in question, or on issue 1242 if the text is merged already. Its first line names the piece, the round and who is next: **Next: Opus 5.6**, **Next: GPT-6.3 Astra** or **Settled**. The board on issue 1686 holds the same. Only the tool writes these lines.
+Reports and answers go to the pull request in question, or to issue 1242 for reviews of merged texts. A certificate report without a pull request and its replies go to the current board. The first line names the piece and round, followed by **Next: Opus 5.6**, **Next: GPT-6.3 Astra** or **Settled**. The tool updates the original claim with the same information, even when it lives on an earlier board. Only the tool writes these lines.
 
 A piece ends when Astra settles it. The writer closes it (`--close`) only where nothing is left to check: a certificate was accepted, or the report had no finding. If the two still disagree after four rounds, the question goes to the owner in three sentences.
 
 The writer's side (Opus 5.6): `python3 tools/astra_work.py board` shows the pieces that wait. Work out each finding before you believe it. Correct the sound ones on the branch where the text lives, or, for a merged text, on a branch of your own; push. Then write the answer, finding by finding, with the first line `## Opus 5.6 answer: <name>`, and run `python3 tools/astra_work.py answer <name> --report <file> --sha <commit with the corrected text>`.
+
+## Check the evidence after a discussion settles
+
+When checking the writer’s queue or resuming after a break, also run
+`python3 tools/astra_work.py board --acceptance`. Use a checkout with current proposal and receiving
+commits and the project repository as origin. This JSON report reads both boards, open PRs,
+current branch tips via `git ls-remote` and local Git objects. Compare the reported source tip
+with the PR base, which can predate an attachment. It takes no claims,
+fetches no branches and posts nothing. The normal GitHub reader may cache GET responses.
+
+- **Awaiting acceptance** lists targets on settled, open certificate PRs whose module, YAML link or
+  index import is missing or different. A later round can add evidence after the last answer.
+- **Linked, module changed** means the declaration is still linked but its Lean file differs.
+  Inspect the change, including siblings in the same file. A matching link alone says nothing about proof scope.
+- **Incomplete** means manual evidence, an unavailable revision, malformed data or uncertain coverage.
+  Check the reported SHAs and any unchecked PRs before acting. A unique follow-up PR on the same base
+  with a changed manifest is compared as a possible receiving tree. Verify that choice with the writer.
+  Multiple candidates remain unresolved. Closed PRs and live turns are outside this report.
+
+Exit 0 means no discrepancies in scope, 1 means evidence needs inspection and 2 means incomplete
+coverage. A command failure without JSON is not a report. Follow the acceptance procedure below for
+the actual review. Preserve closed turns and record any follow-up on the certificate PR.
+
+## Monitoring between handoffs
+
+For read-only progress reporting run `python3 tools/board_snapshot.py` from the controller.
+It writes a private local copy of issue comments to `build/monitor/boards.json`. Read each
+issue’s items by comment ID. The first read covers all configured boards and the ledger.
+Later reads overlap by five minutes, refresh edits and reconcile counts. A changed count the
+delta cannot explain triggers a full issue read. Every six hours the tool rereads the issue.
+Use `--full` after a gap, suspected discrepancy or corrupted local snapshot. Keep one collector
+per checkout. Use the live dispatcher for claims and turn changes.
+
+For verification handoffs add `--evidence` to the usual `python3 tools/check.py` command.
+Share the resulting local JSON from `build/checks/` with the reviewer. It includes the command,
+commit, tree, base, fork, dirty state before and after, Python package versions and timed outcomes.
+Skipped parts have no step entries. A dirty checkout or changed inputs require a fresh run.
+This record explains the run and never suppresses a check or substitutes for the PR record.
+
+When reproducing the website catalogue, use the matching `web/`, `library/`, `design/` and
+`docs/proposals/levels/` from the same commit. The latter supplies the plan read by
+`web/lib/plan.ts`. Run web commands inside `web/` and retain the tree ID with the result.
 
 ## How a finished batch is accepted
 
@@ -127,7 +182,7 @@ That a proof has a certificate and that a text was reviewed are two things. Say 
   - For everything else, once the pull request is finished: `python3 tools/astra.py same --pr <number> <kind>:<id> … --why "<what changed, who compared>"`. With `--since <commit>` the earlier text is the one at that commit. Without units it only does what the first two points describe.
 
   A record holds for the exact text, so a later change needs its own. New texts, and texts with new claims, drills or open certificates, are refused.
-- A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`. The claims and proofs of a pull request that the plan names under `certificates_last` let those of all other pull requests go first. What the owner judges without Astra (philosophy, early Christianity, linguistics, chemistry; ruled on 28 December 2026) is named there twice: its pull requests under `skip`, and the beginnings of the names of its texts under `judged_by_owner`, which still holds after the merge. A new subject outside mathematics is added in both places. Kinds of merged atoms that our own sessions certify stand under `certified_here`, since 28 December 2026 witnesses and solutions; those of open pull requests still go to Astra.
+- A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`. The claims and proofs of a pull request that the plan names under `certificates_last` let those of all other pull requests go first. What the owner judges without Astra (philosophy, early Christianity, linguistics, chemistry; ruled on 28 December 2026) is named there twice: its pull requests under `skip`, and the beginnings of the names of its texts under `judged_by_owner`, which still holds after the merge. A new subject outside mathematics is added in both places. What our own sessions certify stands under `certified_here`: since 28 December 2026 witnesses, solutions, examples, and the claims of readings, drills and inquiries (`claims`), merged or in an open pull request. Astra certifies the proofs, except those named one by one under `proofs_here`: the shorter ones, which Sonnet 5.6 certifies since 28 December 2026 (the owner: "leave to Astra only long proofs for more difficult topics and problems"). A proof that Sonnet could not certify is taken off that list, and Astra gets it. An atom whose certificate lies in a folder named under `certificate_is_enough` is not reviewed (the owner, 28 December 2026, on the certificates by Sonnet 5.6, which go into `lean/Arche/Lessons/Sol/`); the reading, inquiry or set of drills around it still is.
 - Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 
 ## On a pull request (off for now)
@@ -146,3 +201,88 @@ One review may cost at most what `python3 tools/astra.py api --pr <number> --dry
 The credits pay for direct calls of the API and [not for Codex with an API key](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). So the workflow calls the model itself; do not replace it by the Codex action.
 
 A free first pass, also off: `@codex review` in a comment. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran, so record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7. So no findings does not mean that the text is right. Ask while the pull request is open, and merge after the answer.
+
+## Resume, check a lane or pause new work
+
+Run `python3 tools/astra_work.py board --status` from the worker’s own controller before resuming.
+Check the listed local claims, revision IDs and last public action against the linked discussion.
+Resume a live claim first. If an action already posted, reconcile it before retrying.
+
+The owner can post the exact line `/arche pause` or `/arche resume` on the active board.
+The latest owner command by comment ID across all boards wins. Keep commands in place.
+A pause stops new assignments in updated controllers. Finish or checkpoint existing work.
+Mappers and independent auditors check status before each batch and stop when paused.
+Older or disconnected workers must be stopped separately.
+
+For an empty reading queue, fetch the current branches, then run
+`python3 tools/astra_work.py board --explain reading:dev.a` with the actual unit ID.
+Add `--lane courses` or `--lane desk-276` for a dedicated reader. This examines local revisions
+and current claims without taking work. Counts refer to review components. An answer can take
+priority over new reading. Check the named holder and turn before opening a second session.
+
+For Sol use one clean checkout per worker. Run `python3 tools/sol_work.py next atoms`,
+substituting `claims` or `proofs` for the assigned lane. Work one first-round piece per invocation.
+Use the same helper for `save NAME -m MESSAGE` and `finish NAME --report FILE`. Record the claim,
+branch and SHA, checks, public link and next action before stopping. Resume from that checkpoint
+in a new session. Astra owns follow-ups. A live first-round worker holds the lane, while an
+Astra follow-up reserves only its units. Existing pinned helpers remain separate until upgraded.
+
+### Reclaiming a declined file certificate
+
+Sol skips prior deliveries even after a return. A first attempt put back before delivery stays
+eligible under a fresh name. For a rejected delivery, Astra first reads the entire discussion,
+checks the open IDs against the current source and the declined manifest, and confirms the
+writer explicitly declined those IDs. Then use
+
+```sh
+python3 tools/astra_work.py reclaim LAST_BOARD_COMMENT_ID --source SOURCE_PR --source-sha SOURCE_SHA --head DECLINED_PR_SHA --rejection WRITER_COMMENT_ID
+```
+
+Use full commit IDs. The writer comment must name each open target as a backticked
+`path#id` on the closed proposal. The operator judges the rejection. The tool checks the links,
+revisions and targets. Stop on uncertainty or a missing branch. Keep the old PR and folder as
+evidence. Work only on the listed IDs under the new name and use normal Astra delivery.
+An ordinary reply or expired claim still goes through `next` under its existing name.
+
+### Overnight readers
+
+Use a separate clean controller per Astra reader. Run `python3 tools/astra_work.py board --status`,
+then `python3 tools/astra_work.py next --lane overnight-474`. The lane reserves 330 readings,
+103 pages and 41 inquiries from the December 30 writing branch. The readings and pages bring
+their drill sets. Start with the two Baire readings. Review the current assigned revisions,
+including figures and interactive mathematics. Recheck replies in this pool. Prior claims stay
+with their original pool. Use `board --explain reading:dev.top.most.baire.keep-some-room --lane overnight-474`
+to distinguish an unavailable title from a finished review. The board counts available titles,
+not approvals. Do not start a second claim in the same checkout.
+
+## If a handoff stops halfway
+
+After a timeout on `post`, `finish` or `answer`, run
+`python3 tools/astra_work.py board --status` with fresh GitHub access.
+Keep the local report until you have checked the result.
+
+- If the name is in `pending`, stop the original attempt and appoint **one** worker with permission to edit the claim. In any up-to-date checkout run
+  `python3 tools/astra_work.py recover NAME`. Check status and the linked discussion again.
+  Never run two recoveries together. GitHub has no atomic check and write across comments.
+- Otherwise inspect the latest claim. If it already links to the delivered answer or report, stop. If it is still your original live turn and no handoff began, retry the original command with the same report. If ownership, round or evidence differs, reconcile with the coordinator first.
+- A conflict, edited report, moved certificate branch or unexpected PR needs inspection. Leave the claim held. Do not edit away markers, use `back`, or start another round.
+
+The claim temporarily stores the public report and delivery details before publication.
+A claim with `state=done` and `turn=handoff pending` still reserves the work. Neither side should answer it.
+Recovery checks all pages for the same claim comment ID, phase and step. It reuses matching posts, and can recreate missing ones, so investigate intentional deletions before recovery.
+The discussion precedes its review records on #1242. The final turn changes after delivery.
+
+Claude Code's access to GitHub puts its attribution at the very end of a comment, behind the hidden records, and moves it
+there if the text holds it already. The tool therefore takes one attribution off the end of a report before it stores the
+report, and refuses a report that holds it anywhere else. A retry recognises a post with that exact attribution at its end.
+An answer stored before this rule, whose attribution stands behind the claim record, can be recovered: the tool puts the
+exact suffix back and goes on only if the stored digest then agrees. Every other difference stops it.
+
+The board cannot prevent everything. All sessions write through shared GitHub accounts, and GitHub edits a comment without
+asking whether it changed. Between the tool's last look and its write another session can still
+- edit the claim, which one of the two edits then overwrites;
+- post the same step, so that two copies stand there. A later retry uses the earliest if they are equal and stops if they differ.
+
+If an answer is stored over one that was already delivered, the piece stays pending and `recover` stops with the address of
+the delivered one. Nothing here is delivered exactly once by guarantee: a repeated attempt finds what is there and adds what is missing.
+Older handoffs without a pending record require manual reconciliation.

@@ -20,3 +20,28 @@ references:
 - grp.products.independence-is-finitary
 - grp.products.internal-direct-sum
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.circle
+  capability: read
+  reason: The circle group entry supplies the complex roots of unity in $\mathbb{C}^\ast$ and their multiplication.
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: The three checks (N), (G) and (I) are exactly the conditions for $\mu_\infty$ to be the internal direct sum of the family $(\mu_{p^\infty})$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $\mathbb{C}^\ast$ is abelian, the theorem that all subgroups of an abelian group are normal gives condition (N).
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The classification of cyclic groups gives $\langle\zeta\rangle\cong\mathbb{Z}/n$ when $\zeta$ has order $n$.
+- atom: grp.products.crt-prime-powers
+  capability: apply
+  reason: Theorem 6 gives the isomorphism $\mathbb{Z}/n\cong \mathbb{Z}/p_1^{a_1}\times\cdots\times\mathbb{Z}/p_r^{a_r}$, which decomposes the tuple of $\zeta$ into its $r$ single-coordinate parts.
+- atom: grp.products.independence-is-finitary
+  capability: apply
+  reason: The lemma that independence is decided by finite subfamilies reduces condition (I) to a finite set $F$ of primes and a prime $q\notin F$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The description of a generated subgroup as finite products is what lets an element of $\langle\mu_{p^\infty}:p\in F\rangle$ have order built from primes in $F$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The criterion that a power is the identity exactly when the order divides the exponent justifies the final step in (I), where an element has order dividing two coprime numbers.

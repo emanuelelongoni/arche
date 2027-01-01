@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for the only subgroup of index $2$ in $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It identifies $A_4$ as the alternating group on four letters.

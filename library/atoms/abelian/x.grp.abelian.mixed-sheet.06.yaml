@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The statement asks when $G$ is cyclic and uses $C_p$, so cyclic groups must be understood.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The hypothesis says every subgroup other than $G$ is cyclic, so subgroup must be defined.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The exceptional groups are $C_p \times C_p$, so the direct product is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion says $G \cong C_p \times C_p$, so isomorphism must be understood.

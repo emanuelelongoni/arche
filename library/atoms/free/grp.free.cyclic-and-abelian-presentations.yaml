@@ -14,3 +14,16 @@ source:
   first: 194
   last: 201
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Each of the four isomorphisms has a presented group such as $\langle a\mid a^n\rangle$ on its left side, with $\bar a$ the image of the generator.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The presentations are claimed to give the cyclic groups $C_n$ and $C_m$, their product, and $\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The generators $x$ and $y$ are fixed by the orders $\lvert x\rvert=n$ and $\lvert y\rvert=m$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Statements 3 and 4 identify the presented groups with $C_m\times C_n$ and $\mathbb{Z}\times\mathbb{Z}$, naming pairs as images of the generators.

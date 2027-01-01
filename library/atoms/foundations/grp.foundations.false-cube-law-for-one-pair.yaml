@@ -15,3 +15,10 @@ source:
 references:
 - grp.foundations.cube-law
 - grp.foundations.square-law-abelian
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The hypothesis uses the cube identity for a pair, so integer powers are needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first condition says that $G$ has no element of order $3$, which uses the order of an element.

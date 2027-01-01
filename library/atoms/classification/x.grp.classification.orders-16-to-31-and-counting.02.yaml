@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: One of the three groups is $S_4$, the symmetric group on four points.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One of the three groups is $C_2$ times the alternating group $A_4$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: One of the groups is the special linear group over the field with three elements.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2$ times $A_4$ is an external direct product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The task is to show that no two of the three groups are isomorphic.

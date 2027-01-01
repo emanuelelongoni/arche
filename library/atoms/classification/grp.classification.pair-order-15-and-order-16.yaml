@@ -41,3 +41,43 @@ references:
 - grp.classification.twist-congruence
 - grp.homs.aut-of-cyclic
 - grp.sylow.counting
+requires:
+- atom: grp.classification.eg-order-15
+  capability: read
+  reason: The first case begins with an arbitrary group of order $15$ and reaches $G \cong C_{15}$, which is this example's conclusion.
+- atom: grp.classification.eg-table-16-to-31
+  capability: state
+  reason: The comparison contrasts order $15$ with order $16$, where the search tabulated with this table finds $14$ groups.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The comparison computes the number of subgroups of order $5$ from its divisor of $3$ and congruence to $1$ modulo $5$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: The comparison uses the twist congruence to find $t=1$ for an element of order $3$ acting on one of order $5$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The comparison takes an element of order $3$ in a group of order $15$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The comparison says that once $b$ commutes with $a$, the product $ab$ has order $15$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The comparison explains that the units modulo $5$ have no element of order $3$ because $3$ does not divide $4$.
+- atom: grp.abelian.finite-structure
+  capability: state
+  reason: The comparison uses the structure theorem to list the five abelian groups of order $16$ by the partitions of $4$.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: The comparison says that when $p^2$ divides the order, the product $C_p\times C_{n/p}$ is abelian and not cyclic.
+- atom: grp.zoo.dn-involutions
+  capability: state
+  reason: The comparison states that $D_8$ has nine involutions, eight reflections and the half turn.
+- atom: grp.zoo.dicn-element-orders
+  capability: state
+  reason: The comparison states that the dicyclic group written $Q_{16}$ has one involution, $a^4$.
+- atom: grp.homs.aut-of-cyclic
+  capability: state
+  reason: The comparison says an element of prime order can act non-trivially on $C_m$ only if the prime divides the order of the automorphism group of $C_m$.
+- atom: grp.classification.cyclic-orders
+  capability: state
+  reason: The comparison uses the theorem that $\gcd(n,\varphi(n))=1$ is exactly the condition for $C_n$ to be the only group of order $n$.

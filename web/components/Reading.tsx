@@ -59,6 +59,11 @@ function ProofMap({ view }: { view: ProofMapView }) {
 }
 
 const HEADING = /(?=<h2 id=)/;
+/** Whether what follows `html` stands under the heading "Problems", given whether what preceded it did. */
+function underProblems(html: string, before: boolean): boolean {
+  const last = html.match(/<h2 id=[\s\S]*?<\/h2>/g)?.at(-1);
+  return last ? last.replace(/<[^>]*>/g, "").trim() === "Problems" : before;
+}
 /** The blocks of a reading in its parts: what stands before the first heading, and each heading with what follows it. */
 function partsOf(blocks: Block[]): { heading: string; blocks: Block[] }[] {
   const parts: { heading: string; blocks: Block[] }[] = [{ heading: "", blocks: [] }];
@@ -88,7 +93,7 @@ export function Reading({ blocks, id, page, again, sections = [] }: { blocks: Bl
     <article>
       <ComeBack>
         {partsOf(blocks).map((p, i) => {
-          const inside = <Blocks blocks={p.blocks} all={blocks} id={id} page={page} />;
+          const inside = <Blocks blocks={p.blocks} all={blocks} id={id} page={page} under={underProblems(p.heading, false)} />;
           const a = again.get(sections[i - 1]?.html ?? "");
           return a ? (
             <Part key={i} heading={p.heading} ask={a.ask} say={a.say}>
@@ -106,13 +111,16 @@ export function Reading({ blocks, id, page, again, sections = [] }: { blocks: Bl
   );
 }
 
-/** `all`: every block of the page, since one part may ask about what was written in another. */
-function Blocks({ blocks, all, id, page }: { blocks: Block[]; all: Block[]; id?: string; page?: PageView }) {
+/** `all`: every block of the page, since one part may ask about what was written in another.
+ *  `under`: these blocks stand under the heading "Problems", which is not among them. */
+function Blocks({ blocks, all, id, page, under = false }: { blocks: Block[]; all: Block[]; id?: string; page?: PageView; under?: boolean }) {
+  let problems = under;
   return (
     <>
       {blocks.map((b, i) => {
         switch (b.type) {
           case "prose":
+            problems = underProblems(b.html, problems);
             return <Html key={i} className="prose" html={b.html} />;
           case "told":
             return <Told key={i} {...b} reading={id} />;
@@ -155,9 +163,17 @@ function Blocks({ blocks, all, id, page }: { blocks: Block[]; all: Block[]; id?:
             return <Recall key={i} id={b.id} title={all.flatMap((x) => (x.type === "write" && x.id === b.id ? [x.plain] : []))[0] ?? ""} html={b.html} />;
           case "write":
             return (
-              <section key={i} className="write" id={b.name}>
-                {b.title && <h3 dangerouslySetInnerHTML={{ __html: b.title }} />}
-                <Html html={b.html} />
+              // Among the problems it is framed as one of them.
+              <section key={i} className={problems ? "write atom" : "write"} id={b.name} data-kind={problems ? "problem" : undefined}>
+                {problems ? (
+                  <div className="atom__head">
+                    <span className="atom__kind">{kindName("problem")}</span>
+                    {b.title && <h3 className="atom__title" dangerouslySetInnerHTML={{ __html: b.title }} />}
+                  </div>
+                ) : (
+                  b.title && <h3 dangerouslySetInnerHTML={{ __html: b.title }} />
+                )}
+                <Html className={problems ? "atom__body" : undefined} html={b.html} />
                 <Answer id={b.id} title={b.plain} size={b.size} signs={signsIn(b.signs)} name={b.size !== "line" ? "answer" : b.plain === "Your question" ? "question" : "guess"} />
                 {b.hints.map((h, j) => (
                   <details key={j}>
@@ -174,12 +190,12 @@ function Blocks({ blocks, all, id, page }: { blocks: Block[]; all: Block[]; id?:
               </section>
             );
           case "live":
-            return <Live key={i} name={b.name} state={b.state} />;
+            return <Live key={i} name={b.name} said={b.said} state={b.state} />;
           case "said":
             return <LiveText key={i} name={b.name} html={b.html} />;
           case "figure":
             return (
-              <figure key={i} className="plate plate--still">
+              <figure key={i} className="plate plate--still" data-said={/data-said="([^"]*)"/.exec(b.svg)?.[1]}>
                 <div dangerouslySetInnerHTML={{ __html: b.svg }} />
                 {b.html && <figcaption dangerouslySetInnerHTML={{ __html: b.html }} />}
               </figure>

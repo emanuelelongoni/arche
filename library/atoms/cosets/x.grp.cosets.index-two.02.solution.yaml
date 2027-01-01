@@ -19,6 +19,19 @@ references:
 - grp.cosets.index-two-normal.proof-chase-a-conjugate
 - grp.cosets.index-two-parity.proof-only-two-cosets
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Step (4) rewrites $a^2\in G\setminus H=aH$ as $a^2=ah$ for some $h\in H$, using the definition of the left coset $aH$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancelling $a$ on the left in $a^2=ah$ gives $a=h$, which contradicts $a\notin H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step (3), which the solution uses to identify $aH$ with the complement of $H$, rests on $H$ having exactly two left cosets, as Lagrange's theorem gives.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: Step (3) also uses that the left cosets of $H$ partition $G$, so a coset different from $H$ is exactly the complement of $H$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]]: the condition $a^2 \in aH$ is turned into $a^{-1} a^2 = a \in

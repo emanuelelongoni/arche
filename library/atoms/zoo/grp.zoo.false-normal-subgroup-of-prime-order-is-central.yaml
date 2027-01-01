@@ -12,6 +12,13 @@ source:
   last: 513
 references:
 - grp.actions.normal-of-smallest-prime-order-is-central
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim supposes a normal subgroup, so the defining condition for normality is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that the subgroup is central refers to the centre of the group, so that definition is needed.
 relations:
 - relation: contrasts-with
   target: grp.actions.normal-of-smallest-prime-order-is-central

@@ -19,6 +19,16 @@ references:
 - grp.permutations.cycle-type-of-a-translation
 - grp.permutations.order-twice-odd
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The missing condition is checked by unwinding $\lambda(a)(x)=x$ as $ax=x$ and cancelling $x$ on the right.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The contradiction uses that an element $a$ of order $2$ is not the identity.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The explanation says that every one of the $4k+2$ points must lie in a $2$-cycle rather than a cycle of length $1$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

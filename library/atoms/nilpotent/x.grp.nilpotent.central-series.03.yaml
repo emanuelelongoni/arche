@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statements use $Z(G)$, the centre of a group, as defined there.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The symbols $Z_1(G)$ and $Z_i(G)$ in the statements are the terms of the upper central series defined there.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The symbols $\gamma_i(G)$ in the statements are the terms of the lower central series defined there.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The notation $G'$ in the statements denotes the derived subgroup as defined there.

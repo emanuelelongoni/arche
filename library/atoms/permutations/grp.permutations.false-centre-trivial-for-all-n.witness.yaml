@@ -12,3 +12,10 @@ source:
   last: 458
 refutes: grp.permutations.false-centre-trivial-for-all-n
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The witness concludes that the centre of $S_2$ is all of $S_2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It uses that $S_2$ is abelian to determine its centre.

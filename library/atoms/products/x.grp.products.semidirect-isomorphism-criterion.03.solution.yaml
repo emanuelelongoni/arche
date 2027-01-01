@@ -29,6 +29,28 @@ references:
 - grp.zoo.dn-involutions
 - tech.change-the-generator
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Parts (a) and (d) produce isomorphisms of semidirect products by checking the change of generator allowed by the criterion.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Automorphisms of the cyclic groups act as power maps, so congruences such as $7 \equiv 4^2 \pmod 9$ and the exponent $5$ in $j \mapsto 5j$ determine the isomorphisms.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: Part (b) distinguishes the groups by the centre formula in the theorem on the centre of a semidirect product.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The number of solutions of congruences such as $tx \equiv x$ and $(1 + t)x \equiv 0$ enters the centre and involution counts.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (c) counts the involutions of the two groups of order $32$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Different numbers of involutions, or different centre orders in part (b), show that the groups are not isomorphic.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The calculation $(x, 1)^2 = ((1 + t)x, 0)$ in part (c) uses the multiplication rule of a semidirect product.
 annotations:
   technique_note:
   - '[[tech.change-the-generator]] in (a) and (d); [[tech.distinguish-by-an-invariant]] in (b) and (c).'

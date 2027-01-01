@@ -12,3 +12,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_n$ in the statement is the symmetric group on $n$ letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ in the direct product is a cyclic group of order $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question asks for the composition series of the direct product $S_n \times C_2$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The number four to be proved is a number of composition series.

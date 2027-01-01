@@ -15,6 +15,22 @@ source:
   last: 217
 references:
 - grp.series.special-cases-of-operators
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: read
+  reason: Part 6 specifies the scalars from $K$ as operators that make $V$ a $K$-group.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The statement uses the notions of a $K$-composition series and of its length $l_K(V)$.
+- atom: grp.series.operator-jordan-holder
+  capability: read
+  reason: The conclusion that every basis gives the same length uses uniqueness of the composition length of a $K$-group.
+- atom: lin.coords.basis
+  capability: read
+  reason: The theorem's hypothesis speaks of a basis $v_1,\dots,v_n$ of $V$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Each subgroup $V_i$ is defined as the span of $v_{i+1},\dots,v_n$.
 relations:
 - relation: illuminates
   target: grp.abelian.rank-well-defined

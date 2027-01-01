@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The first claim concerns a solvable group $G$ with $G' = G$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The second part asks about a non-trivial perfect group, defined by $G' = G$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The last part asks for the proof that $A_5$ is not solvable, so $A_5$ must be understood.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition $G' = G$ uses the derived subgroup $G'$.

@@ -16,3 +16,13 @@ source:
   last: 378
 references:
 - grp.solvable.sn-not-solvable
+requires:
+- atom: grp.zoo.a5-subgroups
+  capability: read
+  reason: The list of the $59$ subgroups of $A_5$, their orders, and their conjugacy classes supplies the three families of maximal subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The example selects the maximal subgroups among the subgroups of $A_5$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: One of the three families consists of the normalisers of the subgroups of order $5$.

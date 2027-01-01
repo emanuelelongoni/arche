@@ -25,3 +25,25 @@ source:
   first: 326
   last: 344
 references: []
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The column 'Elements by order' records the order statistics of the nine groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The column 'Centre' says whether the centre is the whole group or trivial.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The entry argues that a unit group $(\mathbb{Z}/n\mathbb{Z})^\times$ is abelian, so it can never be $S_3$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The column 'As units modulo $n$' and the paragraph about $\varphi(n)$ concern the group of invertible residues modulo $n$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The order of that unit group is $\varphi(n)$, and the argument uses when this number is $1$ or even.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The table writes permutations such as $(1\,2)(3\,4\,5)$ in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The last paragraph determines the order of $(1\,2)(3\,4\,5)$ and the possible cycle lengths of an order $6$ element from the least common multiple of cycle lengths.

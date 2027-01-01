@@ -26,3 +26,28 @@ references:
 - grp.sylow.order-pqr
 - tech.show-normal-by-uniqueness
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: It guarantees that Sylow $\ell$-subgroups exist, so that the numbers $n_\ell$ and the element count mean something.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruences for $n_r$, $n_q$ and $n_p$, and later the counts in $G/S$ and in $H$, come from this theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that distinct subgroups of prime order meet only in the identity, that $G/S$ has order $\ell r$, and that the preimage $H$ has order $sr$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A Sylow subgroup is normal exactly when it is unique, which is used both to exclude the non-normal counts and to make the unique Sylow subgroup of $G/S$ normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/S$ is a group of order $\ell r$, so Sylow counting can be applied there.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It identifies the preimage $H$ of the normal Sylow $r$-subgroup of $G/S$ as a normal subgroup of $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The subgroup $R$ is the only subgroup of $H$ of order $r$, which is what makes it characteristic in $H$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $H$ is normal in $G$ and $R$ is characteristic in $H$, this implication makes $R$ normal in $G$.

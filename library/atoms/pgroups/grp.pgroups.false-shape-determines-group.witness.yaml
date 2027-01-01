@@ -15,3 +15,13 @@ references:
 - grp.pgroups.false-same-order-same-centre-quotient
 - grp.pgroups.order-p-cubed
 - grp.pgroups.pair-d4-and-q8-commutators-and-squares
+requires:
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: The linked comparison supplies the counts five versus one of elements of order $2$ for $D_4$ and $Q_8$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Elements of order $2$, the involutions, are what the witness counts to separate the groups.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would carry elements of order $2$ to elements of order $2$, so five against one makes the groups non-isomorphic.

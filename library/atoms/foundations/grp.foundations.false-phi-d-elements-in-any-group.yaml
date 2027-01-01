@@ -12,3 +12,10 @@ source:
   last: 409
 references:
 - grp.foundations.elements-of-order-d-in-cyclic
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim counts elements of order $d$ for each divisor $d$ of $n$, so the reader needs the definition of the order of an element.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The claimed count is $\varphi(d)$, so the reader needs Euler's function.

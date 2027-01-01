@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: The questions ask for a supremum and an infimum in $\operatorname{Sub}(\mathbb{Z})$ and in $(\mathbb{N}, \mid)$, so their defining properties are needed.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The notation $\operatorname{Sub}(\mathbb{Z})$ and its inclusion order are what the word supremum is taken in.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups $a\mathbb{Z}$ and $b\mathbb{Z}$ that occur in every part are the multiples of $a$ and $b$ described by that entry.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: Part (b) works in the order $(\mathbb{N}, \mid)$, which is not the usual numerical order and is stated there.

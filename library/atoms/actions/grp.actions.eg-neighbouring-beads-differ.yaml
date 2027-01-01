@@ -23,3 +23,10 @@ source:
 references:
 - grp.actions.colouring-count
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The rotations carry the allowed colourings to themselves, so the final average $(18 + 0 + 6 + 0)/4 = 6$ counts their orbits.
+- atom: grp.actions.colouring-count
+  capability: state
+  reason: The example contrasts its formula $3^{c(g)}$ with the actual fixed counts $18, 0, 6, 0$ on this restricted set.

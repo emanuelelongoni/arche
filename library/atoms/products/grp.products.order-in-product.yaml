@@ -13,6 +13,13 @@ source:
   first: 183
   last: 189
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The elements $(g, h)$ are multiplied componentwise, so their powers are taken in each coordinate.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem expresses the order of $(g, h)$ through the orders of $g$ and $h$.
 relations:
 - relation: same-idea-as
   target: grp.foundations.order-of-commuting-product

@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $N$ is normal in $G$, and the displayed candidates include the claim that $P$ is normal in $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expression $N_G(P)$ is the normaliser whose relationship with an element $y$ and the equality $G=N\,N_G(P)$ must be checked.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The candidates speak of a Sylow $p$-subgroup of $N$ and of conjugacy of Sylow subgroups in $G$.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Both conjugacy-theorem candidates assert that $gPg^{-1}$ is conjugate to $P$ by an element $x$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The candidate raises $gPg^{-1}$ as a subgroup of the same order as $P$ inside $N$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The target equality $G=N\,N_G(P)$ and the product $xy$ refer to products of subgroups as sets of group elements.

@@ -22,6 +22,28 @@ references:
 - grp.sylow.false-every-allowed-count-occurs
 - grp.sylow.normaliser-inside-normaliser
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The Sylow theorems give the existence and the allowed values of $n_3$, $n_5$ and $n_7$ used at the start.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns $n_3 = 7$ into $|N_G(P)| = 315/7 = 45$ and gives the order of the quotient used in the prime-power test.
+- atom: grp.sylow.normaliser-inside-normaliser
+  capability: apply
+  reason: The lemma gives that $n_5(G)$ divides $n_3(G) = 7$, forcing $n_5(G) = 1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion that $n_3 = 1$ or $n_5 = 1$ gives a normal Sylow subgroup uses the equivalence between uniqueness and normality.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The figures $90$ elements of order $7$ and $84$ of order $5$ are obtained by this count.
+- atom: grp.sylow.prime-power-factorial-test
+  capability: apply
+  reason: The observation that $9$ divides $34!$, $5$ divides $62!$ and $7$ divides $44!$ says the prime-power test is silent at the three primes.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: For the allowed values $k=7,15,21$, $315$ divides $k!/2$, so the alternating-group factorial test does not exclude a non-abelian simple group of order $315$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]. The decisive move, putting one Sylow normaliser inside another,

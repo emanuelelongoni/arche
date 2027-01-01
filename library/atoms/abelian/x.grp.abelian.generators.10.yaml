@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement is about a finite abelian group, so the reader needs what an abelian group is.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The prime divides $|G|$, so the order of a finite group must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion asks for an element of order $p$, so the definition of element order is required.

@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (a), (b), (c) and (d) refer to elements outside $Z(G)$ and to the order of $Z(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (a), (c) and (d) ask for the order of the centraliser of an element compared with $Z(G)$ or the group order.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (b) asks for the number of elements in a conjugacy class of an element outside the centre.

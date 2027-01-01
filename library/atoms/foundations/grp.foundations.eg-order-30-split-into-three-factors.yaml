@@ -16,3 +16,16 @@ source:
   last: 468
 references:
 - grp.foundations.primary-factorisation-of-element
+requires:
+- atom: grp.foundations.primary-factorisation-of-element
+  capability: apply
+  reason: With $q_1,q_2,q_3=2,3,5$ the corollary gives the required exponents and the factors of orders $2$, $3$ and $5$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Since the exponents add to $31\equiv1\pmod{30}$, the laws of exponents give $g=g^{15}\cdot g^{10}\cdot g^{6}$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the group $(\mathbb{Z}/31)^{\times}$ in which the unit $3$ and its listed powers are multiplied.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements that $3$ has order $30$ and that $|g^{15}|=2$, $|g^{10}|=3$, $|g^{6}|=5$ use the definition of order.

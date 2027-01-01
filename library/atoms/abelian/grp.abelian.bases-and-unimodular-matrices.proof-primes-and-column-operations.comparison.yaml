@@ -21,3 +21,16 @@ source_proof_group:
 references:
 - grp.abelian.index-is-determinant
 - grp.abelian.smith-normal-form
+requires:
+- atom: grp.abelian.bases-and-unimodular-matrices.proof-integer-inverse
+  capability: read
+  reason: The integer-inverse proof is the first proof compared, and the comparison describes its use of the adjugate and of units.
+- atom: grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
+  capability: read
+  reason: The prime-by-prime proof is the second proof compared, and the comparison describes its column operations and its algorithmic direction.
+- atom: lin.exterior.adjugate
+  capability: read
+  reason: The integer-inverse proof is described as short once the adjugate formula is known.
+- atom: lin.volume.invertible
+  capability: read
+  reason: The comparison uses the criterion that a square matrix is invertible exactly when its determinant is a unit.

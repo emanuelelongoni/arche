@@ -66,7 +66,11 @@
 - id: odd-groups-are-real
   place: 'Try odd'
   claim: 'Let $L \subseteq \mathbb{C}$ be a finite Galois extension of $\mathbb{Q}$ of odd degree. Then $L \subseteq \mathbb{R}$.'
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/EasyPieces/OddGroupsAreReal.lean
+    declaration: Arche.Lessons.EasyPieces.OddGroupsAreReal.main
+    scope: "For every subfield of the complex numbers that is Galois over the rationals and of odd degree: all its elements are real."
 - id: count-the-classes
   place: 'Try counting'
   claim: 'Let $K$ be a field and $h \in K[x]$ of degree $n$ with $n$ different roots in $K$. Then $e^2 = e$ has exactly $2^n$ solutions in $K[x]/(h)$.'

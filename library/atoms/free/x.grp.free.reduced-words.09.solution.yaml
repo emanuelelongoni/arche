@@ -23,6 +23,13 @@ references:
 - grp.free.reduced-words.proof-diamond-lemma
 - grp.solvable.hall-existence
 - tech.take-a-minimal-counterexample
+requires:
+- atom: grp.free.rewriting-system
+  capability: apply
+  reason: The ordering $E,B,G,D,F,A$ rests on termination forbidding an infinite chain, local confluence joining $u_1$ and $u_2$, and irreducible forms being unique for elements outside $N$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The removal system on $a\,a^{-1} b\,b^{-1}$ supplies the two different one-step rewrites $b\,b^{-1}$ and $a\,a^{-1}$ that show line C is false.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-counterexample]]: line B chooses a counterexample all of whose one-step rewrites

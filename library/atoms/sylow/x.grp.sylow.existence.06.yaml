@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The notation $\binom{12}{4}=495$ uses a binomial coefficient, so the reader needs that definition.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The acting group is $A_4$, the alternating group of even permutations, so the reader needs its definition.
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The question specifies left translation on subsets, so the reader needs the action of a group on its subsets.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The question asks how many orbits of each size occur, so the reader needs the definition of an orbit.

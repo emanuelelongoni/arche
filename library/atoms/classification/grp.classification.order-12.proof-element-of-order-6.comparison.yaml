@@ -20,3 +20,19 @@ source_proof_group:
 references:
 - grp.classification.order-4p
 - grp.zoo.f20
+requires:
+- atom: grp.classification.order-12.proof-normal-sylow-3
+  capability: read
+  reason: The comparison calls this the sign proof and describes how it cuts the four groups by the shape of $P$ and the kernel of the sign.
+- atom: grp.classification.order-12.proof-element-of-order-6
+  capability: read
+  reason: The comparison describes this proof's split into a part of order $6$ and one more element, and its pairing by the value of $b^2$.
+- atom: grp.classification.order-12-normal-sylow
+  capability: state
+  reason: The comparison says both proofs start from the theorem on the normal Sylow subgroup.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The comparison says the order-6 proof pairs the dihedral group of order $12$ with the dicyclic group of order $12$, distinguished by whether $b^2=e$ or $b^2=c^3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: state
+  reason: The comparison says the order-6 proof depends on the automorphism group of $C_3$ having order $2$.

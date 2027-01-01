@@ -4,8 +4,9 @@ piles:
   title: What cannot jump stands still
   show: 2
   place: after the pause on the rotations of the plane
-  note: '*Two halves.* That $gng^{-1}$ moves gradually comes from the group. That it cannot move at all comes from the set
-    in which it has to stay. Name both before you conclude.'
+  note: '*What gives what?* That $gng^{-1}$ moves gradually comes from the group. That it stays in $N$ comes from the word
+    *normal*. That it cannot move at all needs two things: the group is in one piece, and the points of $N$ stand apart. Name
+    them all before you conclude.'
   items:
   - id: dev.top.connected.group.small-steps/axis-carried
     marks:
@@ -24,7 +25,8 @@ piles:
       $n$, then $g$) a rotation about $M$?
     answer: true
     explanation: A point of $M$ is $gx$ with $x$ on $L$. First $g^{-1}$ carries it to $x$, then $n$ leaves $x$ in place, and
-      then $g$ carries it back to $gx$. So the points of $M$ stay in place. The angle is $90$ degrees again.
+      then $g$ carries it back to $gx$. So the points of $M$ stay in place. The angle is $90$ degrees again, because $g n
+      g^{-1}$ has the same trace as $n$, and a rotation through the angle $t$ has the trace $1 + 2 \cos t$.
     lean:
       status: open
       scope: To be written.
@@ -51,8 +53,8 @@ piles:
     - '0'
     - '1'
     explanation: In space only the rotation that does nothing commutes with all others. In the plane the rotations through
-      multiples of $\frac{360}k$ degrees form a normal subgroup with $k$ elements, for every $k$. A finite subgroup of the
-      real numbers contains only $0$, since the multiples of any other number are infinitely many.
+      multiples of $\frac{360}k$ degrees form a normal subgroup with $k$ elements, for every positive integer $k$. A finite
+      subgroup of the real numbers contains only $0$, since the multiples of any other number are infinitely many.
     lean:
       status: open
       scope: To be written.
@@ -68,7 +70,7 @@ piles:
       belief: A function with infinitely many permitted values can change.
     form: yesno
     question: 'Let $X$ be a connected space and $f : X \to \mathbb R$ continuous, and let all values of $f$ be of the form
-      $\frac{k}{7}$ with whole numbers $k$. Must $f$ be constant?'
+      $\frac{k}{7}$ with integers $k$. Must $f$ be constant?'
     answer: true
     explanation: The image is a connected part of the line. With two different values it would contain all numbers between
       them. The set of all $\frac k7$ contains no such stretch.
@@ -86,12 +88,12 @@ piles:
       load: 3
       belief: The proof needs that the points stand apart.
     form: yesno
-    question: Let $N$ be a normal subgroup of a connected topological group $G$, and let $N$ be countable. The space $G$ has
-      a distance. Must every element of $N$ commute with all of $G$?
+    question: Let $N$ be a normal subgroup of a connected topological group $G$, and let $N$ be countable. The topology of
+      $G$ comes from a distance. Must every element of $N$ commute with all of $G$?
     answer: true
-    explanation: The elements $g n g^{-1}$ form a connected part of $N$. It is countable and has a distance. A connected space
-      with a distance and at least two points is not countable. So there is only one element, $n$. The points of $N$ need
-      not even stand apart.
+    explanation: The elements $g n g^{-1}$ form a connected part of $N$. Suppose that it contains some $y \ne n$. The distance
+      from $n$ is a continuous function, so on this part it takes all values between $0$ and the distance of $y$. These are
+      uncountably many, but $N$ is countable. So there is only one element, $n$. The points of $N$ need not even stand apart.
     lean:
       status: open
       scope: To be written.
@@ -120,7 +122,7 @@ piles:
     - $x$ commutes with a fixed element $a$.
     - $f(x) = 1$, where $f$ is a homomorphism from $G$ to some group.
     - $x$ is a square, $x = y^2$ for some $y$ in $G$.
-    - $x$ leaves a point $p$ in place, where $G$ acts on a set that contains $p$.
+    - $xp = p$, where $G$ acts on a set and $p$ is one chosen point of it, the same for all $x$.
     - $d(x, 1) < 5$, where $d$ is a distance that belongs to the topology.
     notes:
     - ''
@@ -132,11 +134,14 @@ piles:
     - 0
     - 1
     - 3
-    explanation: In these three cases the elements with the property form a subgroup. If it contains a neighbourhood of $1$,
+    explanation: 'In these three cases the elements with the property form a subgroup. If it contains a neighbourhood of $1$,
       it is open, and so it is all of $G$. The squares need not form a subgroup. In the connected group of real $2 \times
       2$ matrices with determinant $1$ all matrices near $1$ are squares, but the diagonal matrix with the entries $-2$ and
-      $-\frac12$ is none. For a square $B^2$ in this group has the trace $(\operatorname{tr} B)^2 - 2 \ge -2$. For the last
-      statement take the real numbers with addition and their usual distance.
+      $-\frac12$ is none. For a square $B^2$ in this group has the trace $(\operatorname{tr} B)^2 - 2 \ge -2$. But if $\operatorname{tr}
+      A > -2$, then $A$ is the square of $\frac{1}{\sqrt{\operatorname{tr} A + 2}} (A + I)$, because $A^2 + I = (\operatorname{tr}
+      A) A$. This matrix has the determinant $1$, since $\det(A + I) = \operatorname{tr} A + 2$. And the group is connected:
+      turn $A$ gradually until its first column is $(a, 0)$ with $a > 0$. Then the second column is $(b, \frac1a)$, and one
+      lets $b$ go to $0$ and $a$ to $1$. For the last statement take the real numbers with addition and their usual distance.'
     lean:
       status: open
       scope: To be written.
@@ -179,8 +184,11 @@ piles:
     question: The positive real numbers form a subgroup of the real numbers without $0$, with multiplication. It is open.
       Is it a contradiction that it is not the whole group?
     answer: false
-    explanation: The real numbers without $0$ are in two pieces, the positive and the negative ones. An open subgroup has
-      to be everything only if the group is connected.
+    explanation: The real numbers without $0$ are in two pieces, the positive and the negative ones. In a connected group
+      an open subgroup has to be everything, but this group is not connected. (There are also groups that are not connected
+      and have no other open subgroup than the whole. The fractions with addition are one. An open subgroup contains all fractions
+      between $-\frac1k$ and $\frac1k$ for some positive integer $k$. A fraction $q$ is the sum of $m$ copies of $\frac qm$,
+      and for $m > k|q|$ these copies lie there.)
     lean:
       status: open
       scope: To be written.
@@ -204,9 +212,13 @@ piles:
     - So $H = G$, since $G$ is connected.
     - Hence there is a number $k$ such that every element is a product of at most $k$ such factors.
     answer: 4
-    explanation: Each element needs finitely many factors, but the number may grow without a bound. In the real numbers with
-      $|x| < 1$ for $V$ the number $1000$ needs more than $1000$ of them. For the rotations of space around a point one number
-      does serve for all.
+    explanation: Each element needs finitely many factors, but the number may grow without a bound. Take the real numbers
+      with addition, and let $V$ consist of all $x$ with $|x| < 1$. For every positive integer $k$ a sum of at most $k$ numbers
+      from $V$ has an absolute value less than $k$. So it is not $k$, and no number $k$ of factors is enough for all. For
+      the rotations of space around a point one number does serve for all. If $A$ turns through the angle $t$, the squares
+      of the entries of $A - I$ have the sum $6 - 2 \operatorname{tr} A = 8 \sin^2 \frac t2$. So $V$ contains all rotations
+      through sufficiently small angles, about every axis. Choose $m$ so that $\frac{180}m$ degrees are small enough. Then
+      every rotation is a product of $m$ equal steps in $V$.
     lean:
       status: open
       scope: To be written.
@@ -230,8 +242,8 @@ piles:
       belief: A finite normal subgroup always commutes with everything.
     form: choice
     question: In the group of all rotations and reflections of the plane that leave one point in place, the rotations through
-      $0$, $120$ and $240$ degrees form a normal subgroup $N$. They do not commute with the reflections. Which condition of
-      the theorem on normal subgroups of connected groups is missing?
+      $0$, $120$ and $240$ degrees form a normal subgroup $N$. The two of them that do something commute with no reflection.
+      Which condition of the theorem on normal subgroups of connected groups is missing?
     options:
     - The group is not connected.
     - The points of $N$ do not stand apart.
@@ -243,8 +255,10 @@ piles:
     - What is $s r s^{-1}$ for a reflection $s$?
     - The entries of the matrices are polynomials.
     answer: 0
-    explanation: The determinant is a continuous function with the values $1$ and $-1$ only. So the group is in two pieces.
-      On each piece $g r g^{-1}$ is constant, once $r$ and once $r^{-1}$.
+    explanation: The determinant is a continuous function with the values $1$ and $-1$ only, and it takes both. So the group
+      is not connected. Let $r$ be one of the two. Then $g r g^{-1}$ is $r$ for each rotation $g$ and $r^{-1}$ for each reflection
+      $g$. For a reflection in the line at the angle $a$ sends the direction $t$ to $2a - t$. If $r$ turns through $b$, then
+      $g r g^{-1}$ sends $t$ to $2a - (2a - t + b) = t - b$.
     lean:
       status: open
       scope: To be written.

@@ -19,6 +19,25 @@ references:
 - grp.solvable.closure-properties
 - x.grp.pgroups.centre.05
 - x.grp.pgroups.centre.08
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Throughout, the element-wise definition of a $p$-group means that the orders $|y|$ and $|g|$ must be prime powers.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The identities $y^{p^k}=f(g^{p^k})=f(e)=e$ and $f(g^{p^k})=f(g)^{p^k}=e$ use that a homomorphism preserves powers and $e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The statements that $|y|$ divides $p^k$ and that $|g|$ divides $p^{k+j}$ use the order-divisibility criterion for the exponents that occur.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: In part (b) $\ker f$ is a subgroup of $G$, and $g^{p^k}\in\ker f$ is read from $f(g^{p^k})=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The calculation $g^{p^{k+j}}=(g^{p^k})^{p^j}=e$ uses the law for powers of a power.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The example uses $C_2=\lbrace e,(1\,2)\rbrace$ inside $S_3$ and the element $(1\,2\,3)$ of order $3$ to show $H$ need not be a $p$-group.
 annotations:
   technique_note:
   - None from the registry. Each part follows an element through the homomorphism and uses that $g^m =

@@ -33,6 +33,25 @@ references:
 - grp.foundations.order-of-power
 - grp.permutations.order-from-cycle-type
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the residue group modulo $20$ and the generator $1$ to which the order formula is applied.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the formula $|g^k| = n/\gcd(n,k)$, which is applied to the generator of $\mathbb{Z}/20$ to obtain the order $20/\gcd(20,k)$ of $k$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the unit group modulo $13$, whose $12$ elements and power computations determine the orders.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It forces every order computed in the unit group modulo $13$ to divide $12$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It certifies the exact orders computed modulo $13$, since every order must divide an exponent that returns the element to $1$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It explains why in parts (a) and (d) the coprime orders force the product to have order $mn$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located between $L /

@@ -17,6 +17,19 @@ references:
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.transvection-properties
 - x.grp.linear.transvections.02
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Part 1 is the characterisation by rank and square used in lines E and F.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: It gives the Cayley–Hamilton equation behind line A and the determinant and trace values in the counterexample $\mathrm{diag}(2,2^{-1})$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: It justifies line D's conclusion that $N$ has rank $1$ when $N^2=0$ and $N\ne0$ in dimension $2$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines $E_{12}(1)$ and states that a transvection $g$ has $g-I$ of rank $1$ with $(g-I)^2=0$, so $E_{12}(1)-I$ is a non-zero matrix whose square is $0$.
 annotations:
   technique_note:
   - None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation

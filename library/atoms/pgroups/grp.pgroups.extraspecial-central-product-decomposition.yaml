@@ -23,6 +23,19 @@ source:
   last: 220
 references:
 - grp.pgroups.central-product
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The group being decomposed is extraspecial, so its centre $Z$ has order $p$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: A symplectic family is defined by the values of the commutators $[x_i, y_j]$, $[x_i, x_j]$ and $[y_i, y_j]$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: state
+  reason: It says what a symplectic basis of $G/Z$ is, which the cosets of a symplectic family are claimed to form.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The conclusion is that $G$ is a central product of $n$ groups of order $p^3$ with their centres identified.
 relations:
 - relation: uses
   target: grp.pgroups.non-abelian-order-p-cubed-shape

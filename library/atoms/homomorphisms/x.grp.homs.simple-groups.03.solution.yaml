@@ -19,6 +19,22 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.products.aut-of-power
 - grp.solvable.solvable-simple-is-prime-order
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The definition of the centre gives $g z g^{-1} = z$ for $z \in Z(G)$, which proves that the centre is a normal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The computation $g z g^{-1} = z$ verifies the conjugacy condition for a normal subgroup.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity and $Z(G) \ne \lbrace e \rbrace$ force the normal subgroup $Z(G)$ to be all of $G$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Once $G$ is abelian and simple, the theorem gives that $G$ is cyclic of prime order.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Part (b) uses that a finite non-trivial $p$-group has a non-trivial centre.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies the definition of simplicity to one named normal subgroup,

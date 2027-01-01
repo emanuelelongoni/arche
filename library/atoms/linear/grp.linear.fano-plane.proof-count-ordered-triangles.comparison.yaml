@@ -22,3 +22,16 @@ references:
 - grp.linear.aut-of-elementary-abelian
 - grp.linear.projective-frames
 - grp.linear.psl2-f7-is-gl3-f2
+requires:
+- atom: grp.linear.fano-plane.proof-a-collineation-is-additive
+  capability: read
+  reason: The comparison contrasts the additivity proof's idea that a collineation is a matrix with the triangle-counting proof.
+- atom: grp.linear.fano-plane.proof-count-ordered-triangles
+  capability: read
+  reason: This is the other proof whose order-of-the-group argument is contrasted with the additivity argument.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: read
+  reason: The text identifies $GL_3(\mathbb{F}_2)$ with the automorphism group of $C_2^3$ through its subgroups of order $4$.
+- atom: grp.linear.projective-frames
+  capability: read
+  reason: It explains that pinning a collineation down by a triangle is the triviality of the stabiliser of a frame.

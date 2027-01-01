@@ -58,6 +58,31 @@ references:
 - tech.compute-with-central-commutators
 - tech.distinguish-by-an-invariant
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: It gives $(gh)^p = g^p h^p [h, g]^{p(p-1)/2}$ when the commutator is central, the key computation of $P$ in (a).
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It gives $u_2^{x_2} u_1^{y_1} = \iota(x_2 y_1 \gamma)\, u_1^{y_1} u_2^{x_2}$, which produces the bilinear term in $f_s$.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The proof checks that the formula for $f_s(x, y)$ is a normalised cocycle and needs the cocycle identity for that notion.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: The computation of the section cocycle $f_s(x, y)$ and the conclusion that the class is determined by $(c_E, P)$ rest on the factor-set description of extension classes.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: The carry term $\kappa(x_1, y_1)$ used in $f_s$ is identified with the carry cocycle of the cyclic quotient, which proves that every pair occurs.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: The converse construction of the group from a normalised cocycle for arbitrary $\gamma, \alpha, \beta \in \mathbb{F}_p$ uses this theorem.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: It supplies $c_E$ as an invariant, gives $c_E(e_1, e_2) = -\gamma$, and identifies $c_E = 0$ with the abelian case.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: The table naming the middle group by $c_E$ and $P$ uses the classification of groups of order $p^3$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]], [[tech.do-linear-algebra-over-fp]],

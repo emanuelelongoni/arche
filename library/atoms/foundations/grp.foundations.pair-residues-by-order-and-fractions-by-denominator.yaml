@@ -46,3 +46,16 @@ source:
 references:
 - grp.foundations.eg-orders-of-residues-mod-12
 - grp.foundations.totient-sum
+requires:
+- atom: grp.foundations.totient-sum.proof-sort-elements-by-order
+  capability: recognise
+  reason: The first table is the order-sorting proof of the totient identity specialised to the residues modulo $12$.
+- atom: grp.foundations.totient-sum.proof-fractions-in-lowest-terms
+  capability: recognise
+  reason: The second table is the fraction-reduction proof specialised to the fractions $k/12$.
+- atom: grp.foundations.eg-orders-of-residues-mod-12
+  capability: read
+  reason: The first table uses the orders of the residues modulo $12$ under addition from this example.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The second table's counts by denominator are the values of Euler's function, whose definition is given there.

@@ -21,6 +21,25 @@ references:
 - grp.sylow.normal-sylow-index
 - tech.work-in-a-quotient
 - x.grp.sylow.sylow-subgroups.07
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: It defines the $p$-element $g$ of order $p^k$ and the $p$-subgroups whose Sylow sets are compared.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof works in $G/N$, whose order is $[G:N]$, so the quotient-group construction is used.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It says the order of $gN$ divides the order of $g$ and that order $1$ means $g\in N$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem in $G/N$ makes the order of $gN$ divide $|G/N|=[G:N]$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Parts (a) and (d) move a Sylow subgroup contained in $N$ between $G$ and $N$ and place an arbitrary $p$-subgroup inside a Sylow subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The comparison of $\mathrm{Syl}_p(N)$ and $\mathrm{Syl}_p(G)$ uses the maximality definition of a Sylow $p$-subgroup.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], for the first step.'

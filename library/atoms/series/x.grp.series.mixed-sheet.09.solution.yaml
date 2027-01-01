@@ -19,6 +19,22 @@ references:
 - grp.series.false-normal-series-with-simple-factors-exists
 - grp.series.unique-composition-series
 - grp.zoo.false-normal-in-normal-is-normal
+requires:
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Part 2 shows that every normal subgroup is a term of some chief series, so Step 1 is right.
+- atom: grp.series.unique-composition-series
+  capability: apply
+  reason: It gives the criterion quoted in Step 4 and the fact that one composition series forces the subnormal subgroups to form a chain.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It shows that the only chief series of $A_4$ is $A_4>V_4>1$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It shows that $G_1=V_4$ has five normal subgroups, three of them maximal.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The conclusion that $A_4$ has three composition series uses the definition of a composition series.
 annotations:
   technique_note:
   - None from the registry. The check is to ask of each subgroup in which group it is normal.

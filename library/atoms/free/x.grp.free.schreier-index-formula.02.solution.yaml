@@ -23,6 +23,31 @@ references:
 - grp.free.rank
 - grp.free.schreier-index-formula
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: Together with the rank theorem it makes the subgroup $\langle a\rangle$ have rank $1$.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: The proof that $b^n b^{-m}=b^{n-m}$ is not a power of $a$ uses the uniqueness of reduced words.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Cosets $\langle a\rangle b^n$ are shown to be different by testing that $b^n b^{-m}$ is not in $\langle a\rangle$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The infinitely many distinct cosets $\langle a\rangle b^n$ give infinite index.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: Part (b) computes $7\cdot2+1=15$ by the Schreier index formula.
+- atom: grp.free.rank
+  capability: apply
+  reason: Free groups of the same rank are isomorphic and isomorphic free groups have the same rank, which is used in parts (b) and (c).
+- atom: grp.free.eg-index-two-subgroups-of-f2
+  capability: apply
+  reason: Part (c) needs a subgroup $H$ of index $2$ in $F_2$ to serve as the finite-index example.
+- atom: grp.free.false-finitely-generated-subgroups-have-finite-index.witness
+  capability: apply
+  reason: The subgroup $K=\langle a, bab^{-1}, b^2ab^{-2}\rangle$ is stated there to be free of rank $3$ and of infinite index.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]] in (a) and (c): the formula without "finite index".'

@@ -26,6 +26,43 @@ references:
 - grp.zoo.q8-automorphisms
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It identifies $N$ as a normal Hall subgroup and gives the coprimality of $|N|$ with $m=[G:N]$ used in the bounds.
+- atom: grp.products.complement
+  capability: apply
+  reason: It makes the complement $H$ have order $m$ and gives the framework for testing normality.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes groups of prime order cyclic, hence not the required non-abelian $N$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes those prime-order groups abelian.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes groups of order $p^2$, in particular order $9$, abelian.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: It shows that a non-abelian $N$ has order at least $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It links $|G|$, $|N|$ and $m$, and limits possible subgroup orders in the exclusion of smaller groups.
+- atom: grp.classification.nonabelian-order-8
+  capability: apply
+  reason: At order $8$, a non-abelian $N$ must be $D_4$ or $Q_8$.
+- atom: grp.products.normal-complement-criteria
+  capability: apply
+  reason: It says that a complement of $N$ is normal exactly when it centralises $N$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: It gives that the automorphism group of $D_4$ has order $8$, so no element of order $3$ can occur there.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image of a complement of order $3$ in the automorphism group of order $8$ has order dividing $3$ and $8$, hence is trivial.
+- atom: grp.solvable.eg-sl2-f3-complement-of-q8
+  capability: apply
+  reason: It supplies $G=SL_2(\mathbb{F}_3)$ with $N=Q_8$ and its complements of order $3$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.act-on-normal-subgroup-by-automorphisms]].'

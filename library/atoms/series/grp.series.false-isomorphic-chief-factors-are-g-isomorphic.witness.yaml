@@ -19,3 +19,25 @@ references:
 - grp.series.chief-jordan-holder
 - grp.series.order-from-factors
 - grp.zoo.cn-automorphisms
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The notions of chief factor and $G$-isomorphism, including the action $w\cdot x$, are those defined for chief factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G=S_3\times C_3$ and the factors $M_1=A_3\times1$ and $M_2=1\times C_3$ use the direct product.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The contrast between $M_1$ not central and $M_2\le Z(G)$ uses the centre $Z(G)$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ the elements $x=(1\,2\,3)$ and $w=(1\,2)$ satisfy $w x w^{-1}=x^{-1}$ and generate the relevant cyclic subgroups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroups $M_1$ and $M_2$ have order $3$, so their only nontrivial subgroup is themselves and they are minimal normal.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_3$ is cyclic and hence abelian, which makes $M_2$ central in $G$.'
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: '$A_3$ has index $2$ in $S_3$, so $M_1=A_3\times1$ is normal in $G$.'

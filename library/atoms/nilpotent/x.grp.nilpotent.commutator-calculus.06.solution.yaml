@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.nilpotent.eg-jacobi-in-class-three
 - grp.nilpotent.hall-witt
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its conventions fix the meaning of the iterated commutators and conjugates appearing in lines E, B, I, D, H and A.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse-of-product rule lets one invert the conjugate of $[x, y]$ and recognize it as $[x, y^{-1}]$, so line G is false.
+- atom: grp.nilpotent.eg-hall-witt-in-s4
+  capability: read
+  reason: In the $S_4$ example it gives $u = (1\,4\,2\,3)$ and $v = (1\,2\,3\,4)$, which do not commute, so line C is false in general.
 annotations:
   technique_note:
   - None from the registry. The proof is a computation with words, organised by a cyclic substitution.

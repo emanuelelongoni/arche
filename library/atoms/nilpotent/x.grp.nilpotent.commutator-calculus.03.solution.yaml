@@ -27,6 +27,13 @@ techniques: []
 references:
 - grp.nilpotent.hall-witt
 - grp.solvable.commutator
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: Applying Hall–Witt to $x^{-1}, y^{-1}, z^{-1}$ gives $[x^{-1}, y, z^{-1}]^{y^{-1}}[y^{-1}, z, x^{-1}]^{z^{-1}}[z^{-1}, x, y^{-1}]^{x^{-1}} = e$, which is then translated.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It justifies passing from the commutator $c$ to $c^{-1} = (y^{-1}, x)$ in translating the first factor.
 annotations:
   technique_note:
   - None from the registry. The known identity is applied to the inverses of the three elements and the

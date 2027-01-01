@@ -18,6 +18,16 @@ source:
   last: 244
 references:
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: Every part is about the subgroups $n\mathbb{Z}$ of the integers, the multiples of $n$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Part 3 computes the join $m\mathbb{Z} \vee n\mathbb{Z}$ of two subgroups.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: Part 5 says that $n \mapsto n\mathbb{Z}$ is an order isomorphism from divisibility to reverse inclusion.
 relations:
 - relation: uses
   target: grp.foundations.order-isomorphism-preserves-bounds

@@ -18,6 +18,13 @@ references:
 - grp.linear.kernel-on-lines
 - grp.zoo.q8-automorphisms
 - tech.act-on-lines
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The supplied step concerns the columns of an element $g$ of $GL_2(\mathbb{F}_3)$ and their action on $e_1$ and $e_2$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The condition $gL_3 = L_3$ is read as saying that $g$ sends $(1, 1)$ to some multiple of $(1, 1)$.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]].'

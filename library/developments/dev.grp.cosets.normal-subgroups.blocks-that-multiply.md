@@ -27,10 +27,10 @@ To multiply two blocks, pick a member of each, multiply them, and see in which b
 [Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ there are four squares, and [each has one colour][^good].
 
 [^bad]: ![bad]
-  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column: dark for $H$, light for $(1\,3)H$, empty for $(2\,3)H$.
+  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column. Cells filled like the top left square are $H$, cells filled like the square below it are $(1\,3)H$, and empty cells are $(2\,3)H$.
 
 [^good]: ![good]
-  The same six elements in two blocks: the three even permutations, dark, then the three swaps, empty.
+  The same six elements in two blocks: the three even permutations, filled, then the three swaps, empty.
 
 :::pause
 Look at the first table once more, inside one of the nine squares. In which direction does the colour change, and in which does it not?
@@ -166,7 +166,7 @@ And the cosets of every normal subgroup are blocks that multiply.
 :::
 
 [^turned]: ![turned]
-  The residues modulo $9$. The dark block is $N = \lbrace 0, 3, 6 \rbrace$. Adding $1$ to its members gives the light block, and adding $2$ the hollow one.
+  The residues modulo $9$. The block of $0$ is $N = \lbrace 0, 3, 6 \rbrace$. Adding $1$ to its members gives the block of $1$, and adding $2$ the hollow one.
 
 So one block knows all the others. If you want to cut a group into blocks that multiply, you only have to say what lies together with $e$.
 

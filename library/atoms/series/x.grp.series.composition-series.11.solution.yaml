@@ -22,6 +22,28 @@ references:
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.counting-composition-series
 - grp.zoo.elementary-abelian-subgroups-are-subspaces
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: Part (a) uses the theorem for cyclic groups, which gives $(a+b)!/(a!\,b!)$ composition series for $C_{p^a q^b}$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The equality $(a+b)!/(a!\,b!) = \binom{a+b}{a}$ counts the choices of the $a$ places holding $p$ among $a+b$, which is a binomial coefficient.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: By the theorem on abelian groups every composition series of $C_p \times C_p$ has length $2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $L$ of order $p$ is normal because $C_p \times C_p$ is abelian.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The factor above $L$ in $C_p \times C_p > L > 1$ has order $p$ by the order of a quotient group.
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: The $p+1$ subgroups of order $p$ in $C_p \times C_p$ are counted by the proposition on subgroups of $C_p \times C_p$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Both factors have order $p$, so they are simple by the theorem on simple abelian groups.
 annotations:
   technique_note:
   - None from the registry. (a) reads off the theorem on cyclic groups; (b) identifies the series with

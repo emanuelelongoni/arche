@@ -23,6 +23,22 @@ references:
 - grp.permutations.even-and-odd
 - grp.permutations.minimal-transposition-length
 - grp.permutations.sign-formulas
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Part (a) counts the $13$ inversions by counting, for each position, the later entries smaller than the entry there.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Following the points produces the cycles $(1\,5\,4)$, $(3\,8\,6\,7)$ and the fixed point $2$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The conclusions that $13$ is odd, that exactly one even cycle makes $\sigma$ odd, and that $n - c(\sigma) = 5$ give the sign use the sign formulas.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Part (c) rewrites $(1\,5\,4)$ and $(3\,8\,6\,7)$ as products of transpositions.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: The value $\operatorname{sgn}(\sigma) = -1$ is the sign attached to an odd permutation.
 annotations:
   technique_note:
   - None from the registry. Each part reads the sign off one of the formulas of [[grp.permutations.sign-formulas]]

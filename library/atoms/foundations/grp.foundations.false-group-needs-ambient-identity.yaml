@@ -12,6 +12,16 @@ source:
   last: 499
 references:
 - grp.foundations.subgroup-identity
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The claim concerns a subset of a monoid and the identity of that monoid, so the monoid definition with its neutral element is needed.
+- atom: grp.foundations.group
+  capability: read
+  reason: The hypothesis says the subset is a group under the restricted operation, so the reader needs the definition of a group.
+- atom: ring.residues.classes
+  capability: read
+  reason: The particular false claim concerns a set of residues modulo $n$ that is a group under multiplication modulo $n$, so multiplication of residue classes is in use.
 relations:
 - relation: contrasts-with
   target: grp.foundations.subgroup-identity

@@ -24,6 +24,28 @@ references:
 - grp.products.internal-direct-product
 - grp.sylow.order-pq
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The normal subgroups $N$ and $P$ of orders $3$ and $4$ have coprime orders, so their intersection is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The subgroup product formula shows that $NP$ has $12$ elements once the intersection is trivial.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Two normal subgroups with trivial intersection and product $G$ make $G$ their internal direct product.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group $N$ of order $3$ is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since cyclic groups are abelian, the cyclic group $N$ is abelian.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The subgroup $P$ has order $2^2$, so it is abelian.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: A direct product of abelian groups is abelian, so the product $N \times P$ is abelian.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]: two normal subgroups with trivial intersection whose product

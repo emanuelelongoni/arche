@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The generators $a$ and $b$ are specified by their orders $2$ and $4$, and the subgroups sought are grouped by order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is the direct product $\langle a \rangle \times \langle b \rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Question (b) asks which subgroups are direct factors and counts decompositions $G = H \times K$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $\langle a \rangle$, $\langle b \rangle$, $C_p$ and $C_{p^2}$ are cyclic groups.

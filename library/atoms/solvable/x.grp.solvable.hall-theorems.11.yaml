@@ -22,3 +22,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim to be tested is about a finite solvable group $G$, so the reader must know what a solvable group is.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The two subgroups $H$ and $K$ in the claim are Hall $\pi$-subgroups, so the definition of a Hall subgroup is needed.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The proof writes $g(HM)g^{-1}$ and $(gHg^{-1})M$, so conjugation of subgroups must be understood.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The proof chooses a minimal normal subgroup $M$ of $G$, so the reader must know what a minimal normal subgroup is.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The proof says that $M$ is an elementary abelian $p$-group, so that kind of abelian group must be known.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof passes to $G/M$ and forms $H/M$ and $K/M$, so the quotient group construction is needed.

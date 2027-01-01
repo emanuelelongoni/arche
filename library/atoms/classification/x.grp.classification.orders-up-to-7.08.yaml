@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for all groups of order $6$ up to isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition mentions the largest order of an element.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition mentions a subgroup of index $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition mentions a subgroup being normal.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: The excluded fact is that a subgroup of index $2$ is normal.

@@ -37,6 +37,16 @@ references:
 - grp.nilpotent.hall-witt
 - grp.solvable.derived-series
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: The identity turns the three computed inverses into $[x,y,z]^{-1}[y,z,x]^{-1}[z,x,y]^{-1}=e$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $y$ is an automorphism, so $[x,y^{-1},z]^y=[c^{-1},z^y]$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Every commutator $[x,y]$ lies in $G'$, so $c$ and its conjugates are elements of the abelian subgroup $G'$.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]].'

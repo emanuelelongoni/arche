@@ -15,3 +15,13 @@ source:
   first: 509
   last: 517
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The products and inclusions such as $(g, e)$ and $(e, h)$ are read in the external direct product with its two factor maps.
+- atom: grp.free.free-product
+  capability: read
+  reason: The condition a pair of homomorphisms must satisfy to factor through the direct product is tested against the definition and factor maps of a free product.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: The claim that $[g, h] \ne [h, g]$ for nonidentity elements of two factors uses unique reduced forms in a free product.

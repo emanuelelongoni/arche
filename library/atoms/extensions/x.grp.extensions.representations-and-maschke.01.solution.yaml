@@ -28,6 +28,16 @@ references:
 - grp.extensions.eg-regular-representation-of-c3-over-three-fields
 - grp.extensions.false-maschke-in-any-characteristic
 - grp.extensions.maschke
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The relations $J^4=I$ make $c^k\mapsto J^k$ well defined on the cyclic group $C_4$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The computation $J^2=-I$ shows $J$ is invertible and lets the powers $J^k$ act on $F^2$.
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Invariant lines are the one-dimensional invariant subspaces, and absence of one means the two-dimensional representation is irreducible.
 annotations:
   technique_note:
   - None from the registry. The invariant lines are read off from the eigenvectors of one matrix.

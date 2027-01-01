@@ -21,3 +21,28 @@ references:
 - grp.zoo.d4-automorphisms
 - grp.zoo.dn-automorphisms
 - grp.zoo.q8-automorphisms
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The holomorph definition supplies the pairs whose number gives $|\operatorname{Hol}(D_4)|=64$, $|\operatorname{Hol}(Q_8)|=192$ and the other orders.
+- atom: grp.homs.aut-of-s3
+  capability: state
+  reason: Every automorphism of $S_3$ is inner and $\sigma\mapsto c_\sigma$ is an isomorphism $S_3\to\operatorname{Aut}(S_3)$, whose injectivity gives $Z(S_3)=\{e\}$ and hence completeness.
+- atom: grp.products.holomorph-of-complete-group
+  capability: apply
+  reason: The theorem for a complete group produces $\operatorname{Hol}(S_3)\cong S_3\times S_3$ from the completeness of $S_3$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The listed eight automorphisms of $D_4$, four of them inner, give $|\operatorname{Hol}(D_4)|=64$ and the subgroup of $32$ maps.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: The count of $24$ automorphisms of $Q_8$ gives $|\operatorname{Hol}(Q_8)|=192$.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The description of $\operatorname{Aut}(D_n)$ gives $|\operatorname{Hol}(D_n)|=2n\cdot n\varphi(n)$ and the values $36$, $64$ and $144$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: Euler's function gives the values of $\varphi(n)$ used in $|\operatorname{Hol}(D_n)|=2n\cdot n\varphi(n)$ for $D_3$, $D_4$ and $D_6$.
+- atom: grp.products.holomorph-of-elementary-abelian
+  capability: apply
+  reason: The theorem on elementary abelian groups identifies $\operatorname{Hol}(C_2^3)$ with $AGL_3(\mathbb{F}_2)$ and gives the count $8\cdot7\cdot6\cdot4=1344$.

@@ -1,20 +1,24 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: They notice nothing
-  ask: Why has every continuous function on the changed line the limit $f(0)$ along the points $\frac1n$?
+  ask: Why has every continuous real function $f$ on the changed line the limit $f(0)$ along the points $\frac1n$?
   say: Near each point $\frac1n$ there are points that were not taken out. If $\frac1n$ is small, $f$ is near to $f(0)$ there,
     and $f$ is continuous at $\frac1n$.
 - part: Points and closed sets
-  ask: What does one need so that the list of values gives the topology back, and where is it used?
-  say: Functions must tell each point from each closed set that does not contain it. For single points this makes the map
-    one to one. For the outside of an open set it keeps the points with near values inside the open set.
+  ask: The points of a space are closed. What is enough so that the list of values gives the topology back, and where is it
+    used?
+  say: It is enough that the functions tell each point from each closed set that does not contain it. Since single points
+    are closed sets, this makes the map one to one. For the outside of an open set it keeps the points with near values inside
+    the open set.
 - part: If the space is compact
   ask: Why is it enough on a compact space to tell points from points?
-  say: The list of values is then a continuous bijection from a compact space to a Hausdorff space, and such a map is a homeomorphism.
+  say: The list of values is then a continuous bijection from the compact space to its image in the cube. The image is a Hausdorff
+    space, and such a map is a homeomorphism.
 - part: The spaces that live in cubes
   ask: Which spaces are parts of cubes?
   say: Exactly the completely regular ones. A cube is a compact Hausdorff space, so it has enough functions, and functions
     can be restricted to parts.
 - part: The largest compact space around $X$
-  ask: Why does every map to a compact Hausdorff space extend to the closure of $X$ in its cube?
-  say: Put the target into its own cube. Each coordinate of the map is a function on $X$, so it is a coordinate of the cube
-    of $X$ and defined on the closure. The image stays in the target, because the target is closed.
+  ask: Let $X$ be completely regular. Why does every continuous map from $X$ to a compact Hausdorff space extend to the closure
+    of $X$ in its cube?
+  say: Put the target into its own cube. Each coordinate of the map is a continuous function from $X$ to $[0, 1]$, so it is
+    a coordinate of the cube of $X$ and defined on the closure. The image stays in the target, because the target is closed.

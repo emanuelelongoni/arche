@@ -39,3 +39,13 @@ source:
   first: 90
   last: 122
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The factorisations and their products are read and simplified in the cycle and transposition notation defined there.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The closing step multiplies a factorisation of $\sigma$ by the reverse of another factorisation of $\sigma$, using that the reverse is the inverse of the product, to get a factorisation of $e$ of the summed length.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The totals $3 + 9 + 27 + 81 + 243 = 363$ and $6 + 36 + 216 + 1296 + 7776 = 9330$ are the counts of words of length one to five over three and over six transpositions.

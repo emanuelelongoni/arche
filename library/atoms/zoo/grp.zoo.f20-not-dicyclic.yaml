@@ -14,6 +14,28 @@ source:
 references:
 - grp.zoo.dicn
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The theorem takes $\mathrm{Dic}_5$ to be the dicyclic group of order $20$.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: It quotes that $\mathrm{Dic}_5=\langle\gamma\rangle\rtimes\langle\beta\rangle$ with $\gamma$ of order $5$, $\beta$ of order $4$ and $\beta\gamma\beta^{-1}=\gamma^{-1}$.
+- atom: grp.zoo.f20
+  capability: read
+  reason: The second group $F_{20}$ and its decomposition involve the elements $T$ and $m$ of the affine group.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Both groups are presented as semidirect products, written $\langle\gamma\rangle\rtimes\langle\beta\rangle$ and $T\rtimes\langle m\rangle$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first distinguishing invariant compares $Z(F_{20})$ with $Z(\mathrm{Dic}_5)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem speaks of elements of order $2$ and gives the orders $5$, $4$ and $2$ of individual elements.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that the two groups are not isomorphic uses the notion of an isomorphism between groups.
 relations:
 - relation: contrasts-with
   target: grp.products.semidirect-cyclic-acting-group

@@ -29,6 +29,25 @@ references:
 - grp.free.reduced-product-length
 - grp.free.reduced-words
 - grp.free.word-monoid
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: It supplies the notions of reduced word, inverse pair and removal step used throughout the checks.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: It supports the rewrite $(y^{-1})^{-1}=y$ and the inverse of $w=p\, y\, y^{-1} q$ in part (b).
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Uniqueness of the reduced form turns the reduction of $w^{-1}$ into the equality $\rho(w^{-1})=\rho(w)^{-1}$.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Part (c) uses $0 = \ell(u) + \ell(v) - 2\ell(c)$ with $\ell(c) \le \ell(u)$ and $\ell(c) \le \ell(v)$.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: Part (d) uses that every removal or insertion step changes the length by $2$.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: Part (e) concludes $w \not\sim w'$ because the reduced forms are $w$ and $\epsilon$.
 annotations:
   technique_note:
   - None from the registry. Each part applies the definitions or [[grp.free.reduced-product-length]] directly,

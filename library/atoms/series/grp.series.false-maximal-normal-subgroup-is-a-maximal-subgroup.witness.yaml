@@ -17,3 +17,13 @@ references:
 - grp.homs.simple-abelian
 - grp.permutations.an-simple
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Because $A_5$ is simple, the quotient $A_5/1 \cong A_5$ has no normal subgroup strictly between $1$ and itself.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: The criterion equating maximal normal subgroups with those having a simple quotient makes $1$ a maximal normal subgroup of $A_5$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The strict chain $1<\langle (1\,2)(3\,4)\rangle<A_5$ shows that $1$ is not a maximal subgroup of $A_5$.

@@ -33,8 +33,9 @@ export default function FollowMinusOne() {
             const [u, v] = spot(times(g, q));
             const l = Math.hypot(u - x, v - y);
             const [dx, dy] = [(u - x) / l, (v - y) / l];
-            // bend to the left, so that there and back are two lines
-            const [cx, cy] = [(x + u) / 2 + dy * 16, (y + v) / 2 - dx * 16];
+            // the arrows for −1 bend to the left, so that there and back are two lines; the others stay straight and pass no other element
+            const bend = g[1] === 0 ? 16 : 0;
+            const [cx, cy] = [(x + u) / 2 + dy * bend, (y + v) / 2 - dx * bend];
             const e = Math.hypot(u - cx, v - cy);
             const [ex, ey] = [(u - cx) / e, (v - cy) / e];
             const [tx, ty] = [u - ex * 22, v - ey * 22];

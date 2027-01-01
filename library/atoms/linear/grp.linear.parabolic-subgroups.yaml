@@ -23,6 +23,25 @@ source:
   first: 290
   last: 306
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ that every $P_J$ is said to contain is the invertible upper triangular subgroup.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The subspaces $V_k$ whose stabilizers define $P_J$ are the members of the standard complete flag.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The permutation matrices $P_w$ and the inversion length $\ell(w)$ enter the Bruhat cells and the order formula.
+- atom: grp.permutations.generators-of-sn
+  capability: read
+  reason: The elements $s_i$ that generate $W_J$ are the standard adjacent transpositions in $S_n$.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The decomposition into the double cosets $BP_wB$ is what gives $P_J=\bigcup_{w\in W_J}BP_wB$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The fourth assertion concerns when $B$ is maximal and which subgroups containing $B$ are maximal in $G$.
 relations:
 - relation: generalises
   target: grp.linear.point-stabiliser-structure

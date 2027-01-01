@@ -32,6 +32,31 @@ references:
 - grp.series.chief-series
 - grp.series.jordan-holder
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The characterization of a chief series as a maximal chain with no normal subgroup between consecutive terms turns part (a) into a question about maximal chains in $\operatorname{NSub}(G)$.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The theorem on modular lattices shows that $\operatorname{NSub}(G)$ is modular and that $\operatorname{Sub}(P)$ is modular when $P$ is abelian.
+- atom: grp.order.modular-chain-lengths
+  capability: apply
+  reason: Statement 1 gives equal chief-series lengths, and statement 3 gives the length identity that is read for $H$ and $K$ in part (b).
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The correspondence theorem identifies the subgroups of $H/K$ with the subgroups between $K$ and $H$, leaving only two in the case of a cover.
+- atom: grp.foundations.no-proper-subgroups
+  capability: apply
+  reason: The theorem on groups with only two obvious subgroups turns the quotient $H/K$ into a cyclic group of prime order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces the order of the cyclic quotient to divide the $p$-power $|P|$, so its prime must be $p$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The theorem on the subgroup lattice sets up the meet and join of $\operatorname{Sub}(P)$ and states that the meet of two subgroups is their intersection.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Because $P$ is abelian the two subgroups permute, so the product $HK$ is a subgroup and hence equals the join used in the formula.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$, whose

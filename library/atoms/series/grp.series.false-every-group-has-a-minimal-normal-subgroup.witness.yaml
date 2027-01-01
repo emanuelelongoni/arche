@@ -14,3 +14,10 @@ refutes: grp.series.false-every-group-has-a-minimal-normal-subgroup
 references:
 - grp.series.eg-groups-without-minimal-normal-subgroups
 - grp.series.minimal-normal-subgroup-exists
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Every non-zero subgroup of $\mathbb{Z}$ is $n\mathbb{Z}$, so the subgroup $n\mathbb{Z}$ contains the smaller $2n\mathbb{Z}$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $\mathbb{Z}$ is abelian, the subgroups $n\mathbb{Z}$ and $2n\mathbb{Z}$ are normal, so they are legitimate smaller normal subgroups.

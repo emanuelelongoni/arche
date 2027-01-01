@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The question takes place in the Fano plane and names the point $100$ and the line $\lbrace 100, 010, 110 \rbrace$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (b) asks for the points and lines fixed by every element of $D$, that is, common fixed points.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for a familiar group to which $D$ is isomorphic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (c) asks for the number of Sylow $2$-subgroups of $G$.

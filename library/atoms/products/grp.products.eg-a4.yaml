@@ -15,3 +15,22 @@ references:
 - grp.homs.homs-from-cyclic
 - grp.products.semidirect-universal-property
 - grp.zoo.a4
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It supplies the alternating group $A_4$ on which $V$ and $c=(1\,2\,3)$ act and its order $12$ used for the final isomorphism.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It defines $V\rtimes_{\varphi} C_3$ and its pairs, on which $\theta(x,\gamma^j)=x\,c^j$ is tested.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It justifies computing $c u c^{-1}$ by replacing every entry of $u$ by its image under $c$, giving the cycle $u\to w\to v\to u$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It makes $\gamma^j\mapsto c^j$ a well-defined homomorphism $C_3\to A_4$ because $c^3=e$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It shows that conjugation by $c^j$ is an automorphism of $A_4$, so its restriction to the invariant subgroup $V$ gives $\varphi_{\gamma^j}$.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: The condition $(\ast)$ supplies the homomorphism $\theta(x,\gamma^j)=x\,c^j$ from $V\rtimes_{\varphi} C_3$ to $A_4$.

@@ -12,3 +12,16 @@ source:
   last: 723
 refutes: grp.order.false-normal-l-suffices
 references: []
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The witness uses the subgroup $K_1$ of $D_4$ and its index $2$, so the reader needs the subgroup lattice of $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The witness concludes that $L = K_1$ is normal because it has index $2$, which is the theorem that a subgroup of index two is normal.
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: The law whose failure is claimed is read in the lattice of subgroups of $D_4$, so the reader needs the meet and the join of two subgroups there.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The witness says the law fails for this triple, so the reader needs the modular law to see the failure.

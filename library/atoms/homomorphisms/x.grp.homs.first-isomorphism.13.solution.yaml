@@ -25,6 +25,40 @@ references:
 - grp.products.subdirect-product
 - tech.identify-a-quotient-by-a-surjection
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The two projections onto $G/M$ and $G/N$ used in $\Delta$ are homomorphisms by that entry.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The computation of $\Delta$ and the identification of $\ker\Delta$ use the definition of a homomorphism and its kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The normality of $M\cap N$ is deduced from the equality $\ker\Delta=M\cap N$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient $G/(M\cap N)$ is identified with $\operatorname{im}\Delta$ by the first isomorphism theorem.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The target $(G/M)\times(G/N)$ and its componentwise product are used to define and check $\Delta$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The hypothesis $MN=G$ is used to write $a^{-1}b=mn$ with $m\in M$ and $n\in N$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The cosets $aM$ and $bN$, their identity cosets, and absorption by $M$ or $N$ depend on the quotient-group multiplication.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In part (c) the subgroups $M=m\mathbb{Z}$ and $N=n\mathbb{Z}$ of the abelian group $G=\mathbb{Z}$ are normal.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Part (c) identifies $M\cap N$ and $M+N$ inside $\mathbb{Z}$ for the subgroups $m\mathbb{Z}$ and $n\mathbb{Z}$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step that an integer divisible by both coprime $m$ and $n$ is divisible by $mn$ uses Euclid's lemma.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The coprime integers $m$ and $n$ produce $u$ and $v$ with $um+vn=1$, whose existence is Bézout's identity.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'

@@ -11,7 +11,7 @@ assumes: []
 
 Turn the line $y = tx$ slowly into the horizontal, $t \to 0$. Nobody would call this a jump. The value $tx$ is continuous in the place $x$ and the time $t$ together, so this is [a film](/read/dev.top.mapping.compact-films.bright-ridge).
 
-And yet, for $t \ne s$ the difference between $tx$ and $sx$ is somewhere on the line as large as one likes. *Measured by the greatest difference, the turning line would jump at every moment.* To look at each place alone was too generous, because it overlooks a flash. Here the greatest difference is too strict.
+And yet, for $t \ne s$ the difference between $tx$ and $sx$ is somewhere on the line as large as one likes. Let us measure the distance of two functions on the line by the least upper bound of the numbers $\min(1, |f(x) - g(x)|)$ for all $x$. Then any two different pictures have the distance $1$. *Measured everywhere at once, the turning line would jump at every moment.* To look at each place alone was too generous, because it overlooks a flash. Here the difference over the whole line is too strict.
 
 :::write guess line | Near the horizontal
 You have to say which functions on the line are near the function $0$, so that the turning line gets near it, but a flash does not. What would you prescribe?
@@ -29,7 +29,7 @@ A topology on $C(X, Y)$ decides which families $z \mapsto f_z$ are continuous. T
 We call a topology *right* if it does both. One might think that with many open sets one is on the safe side. But call *every* set of maps open. Then the set that contains only the function $0$ is open, and the turning line belongs to it at one single time. So this film does not pass. With few open sets, on the other hand, too much passes. The two demands pull [in opposite directions][^row].
 
 [^row]: ![row]
-  Four topologies for the real functions on the line, each with more open sets than the one before. The first lets a flash pass. The last two stop the turning line.
+  Four topologies for the real functions on the line, each with more open sets than the one before. The first lets a flash pass. The last two stop the turning line. The third belongs to the distance $\sup_x \min(1, |f(x) - g(x)|)$. The fourth has still more open sets, for the constants $1, \frac12, \frac13, \dots$ tend to $0$ in the third and not in the fourth.
 
 :::pause
 Which of the two demands does a topology keep if one takes some of its open sets away? Which if one adds some?
@@ -41,9 +41,9 @@ A map *into* a space is continuous if the preimages of the open sets are open. W
 
 If two people each find a right topology, have they found the same? To compare the two topologies we may use any space of parameters.
 
-*Not every space of parameters is good enough.* Suppose that we allow only times from $0$ to $1$. Let $X$ be a single point and $Y$ the space of the fractions. A map from $X$ to $Y$ is just a fraction. A film over $[0, 1]$ is a continuous motion on the fractions, and it has to stand still. So for its usual topology the space of the fractions is right for times, and it is also right if we call every set of fractions open. Time does not see the difference.
+*Not every space of parameters is good enough.* Suppose that we allow only times from $0$ to $1$. Let $X$ be a single point and $Y$ the space of the fractions. A map from $X$ to $Y$ is just a fraction. A film over $[0, 1]$ is a continuous motion on the fractions, and it has to stand still. For if it took two different values, it would take every number between them, by the intermediate value theorem on the line, and some of these are not fractions. So for its usual topology the space of the fractions is right for times, and it is also right if we call every set of fractions open. Time does not see the difference.
 
-Which space of parameters knows most about $C(X, Y)$? *It is $C(X, Y)$ itself.* As the parameter take the map $f$, and as the picture at the parameter $f$ take $f$. The value of this universal film at the place $x$ and the parameter $f$ is $f(x)$. It is called the *evaluation*.
+Which space of parameters knows most about $C(X, Y)$? *It is $C(X, Y)$ itself.* As the parameter take the map $f$, and as the picture at the parameter $f$ take $f$. The value of this universal family at the place $x$ and the parameter $f$ is $f(x)$. The map $(x, f) \mapsto f(x)$ is called the *evaluation*. Whether it is continuous, and so a film, depends on the topology that we give to $C(X, Y)$.
 
 :::atom top.mapping.one-topology | At most one topology is right
 Let $X$ and $Y$ be topological spaces.
@@ -75,7 +75,7 @@ We do not yet know whether there is a right topology on the functions on the lin
 
 If $K$ is compact, *a yes stays a yes for a while*. For let $f_{z_0}(K) \subseteq U$. The set of all $(x, z)$ with $f_z(x) \in U$ is open and contains $K \times \lbrace z_0 \rbrace$. By [the tube lemma](/read/dev.top.tube.projection.light-from-above) it contains $K \times W$ for an open set $W$ around $z_0$. So the parameters whose pictures grant the wish form an open set. For the wish that the whole line goes to $(-1, 1)$ this fails: the turning line grants it only at the time $0$.
 
-Apply this to the universal film, the evaluation. *In every topology that lets only films pass, the set of all $f$ with $f(K) \subseteq U$ is open*, for all compact $K$ and all open $U$. So we have no choice. These sets have to be open. Let us take them, and no more than they force. The open sets are then [the unions of finite intersections](/read/dev.top.nearness.base-criterion.a-few-sets) of such sets. This is the *compact-open topology*.
+Now take a topology that lets only films pass. For it the evaluation is a film, so we may apply this to the evaluation. *In every topology that lets only films pass, the set of all $f$ with $f(K) \subseteq U$ is open*, for all compact $K$ and all open $U$. So we have no choice. These sets have to be open. Let us take them, and no more than they force. The open sets are then [the unions of finite intersections](/read/dev.top.nearness.base-criterion.a-few-sets) of such sets. This is the *compact-open topology*.
 
 :::atom top.mapping.wishes | The topology of the wishes
 Let $X$ and $Y$ be topological spaces.
@@ -90,7 +90,7 @@ Let $X$ and $Y$ be topological spaces.
 We have just proved (a) and (b). For (a), the preimage of each of the generating sets is open, and for a continuous map this is enough.
 
 :::recall guess
-Near the function $0$ are the functions that grant finitely many wishes which $0$ also grants, for example that $[-5, 5]$ goes to $(-\frac1{10}, \frac1{10})$. The turning line grants it for $|t| < \frac1{50}$. A flash that runs to a place $x_0$ is seen in each compact neighbourhood of $x_0$ at times as late as one likes. So there is no moment from which on it grants the wish that this neighbourhood stays low.
+First fix finitely many wishes with compact sets of places, all granted by $0$. The functions that grant all of them form a neighbourhood of $0$, and each neighbourhood of $0$ contains one of this kind. An example is the single wish that $[-5, 5]$ goes to $(-\frac1{10}, \frac1{10})$. The turning line grants it for $|t| < \frac1{50}$. A flash that runs to a place $x_0$ is seen in each compact neighbourhood of $x_0$ at times as late as one likes. So there is no moment from which on it grants the wish that this neighbourhood stays low.
 :::
 
 ## Are the wishes enough?
@@ -130,12 +130,12 @@ Let $X$ be a topological space, and let $Y$ be a metric space.
 (c) If $X$ is compact and not empty, the topology is that of the greatest distance.
 :::
 
-*One wish contains an error.* If $f(K) \subseteq U$, the compact set $f(K)$ has a positive distance $\varepsilon$ from everything outside of $U$. So a map that differs from $f$ by less than $\varepsilon$ on $K$ grants the wish too. If nothing lies outside of $U$, or if $K$ is empty, every $\varepsilon$ will do. For finitely many wishes take the union of the sets $K$ and the smallest $\varepsilon$.
+*One wish contains an error.* Let $f(K) \subseteq U$. If nothing lies outside of $U$, or if $K$ is empty, every $\varepsilon$ will do. Otherwise the distance from the closed set outside of $U$ is a continuous function, and it is positive on the compact set $f(K)$. So it has a least value $\varepsilon > 0$ there. A map that differs from $f$ by less than $\varepsilon$ on $K$ grants the wish too. For finitely many wishes, but at least one, take the union of the sets $K$ and the smallest $\varepsilon$. If there is no wish at all, take the empty set and any $\varepsilon$.
 
 :::pause
 Conversely, an error contains finitely many wishes. Let $K$ and $\varepsilon$ be given. How do you find wishes that $f$ grants, and that force $g$ to stay within the error $\varepsilon$ on all of $K$?
 +++
-Cut $K$ into finitely many compact pieces $K_1, \dots, K_m$ on each of which $f$ hardly moves, such that $f(K_i)$ lies in the closed ball with the radius $\frac\varepsilon4$ around some $f(p_i)$. This is possible since $K$ is compact. Wish that $K_i$ goes into the open ball $U_i$ with the radius $\frac\varepsilon2$ around $f(p_i)$. The map $f$ grants these wishes. If $g$ grants them and $x$ is in $K_i$, then $g(x)$ and $f(x)$ are less than $\frac\varepsilon2$ and at most $\frac\varepsilon4$ away from $f(p_i)$. So their distance is less than $\varepsilon$.
+Cover $K$ by finitely many compact sets on each of which $f$ hardly moves. They may overlap. The set $f(K)$ is compact, so finitely many open balls with the radius $\frac\varepsilon4$ around points $f(p_1), \dots, f(p_m)$ with $p_i \in K$ cover it. Let $K_i$ consist of the points of $K$ that $f$ sends to the *closed* ball with the radius $\frac\varepsilon4$ around $f(p_i)$. It is closed in $K$, so it is compact. Wish that $K_i$ goes into the open ball $U_i$ with the radius $\frac\varepsilon2$ around $f(p_i)$. The map $f$ grants these wishes. If $g$ grants them and $x$ is in $K_i$, then $g(x)$ and $f(x)$ are less than $\frac\varepsilon2$ and at most $\frac\varepsilon4$ away from $f(p_i)$. So their distance is less than $\varepsilon$.
 :::
 
 For the turning line and $K = [-r, r]$ the greatest difference between $tx$ and $sx$ is $|t - s| \, r$. So it passes at each moment, as it should.
@@ -144,9 +144,9 @@ For the turning line and $K = [-r, r]$ the greatest difference between $tx$ and 
 
 ## Continuous without a single compact set
 
-Move the graph of a function $f$ on the line to the left by $s$. The result is the function $x \mapsto f(x + s)$. Does it depend continuously on $f$ and $s$ together? One could now choose compact sets and errors. *But one need not look inside the topology at all.* As the parameter take the pair $(f, s)$. The value at the place $x$ is $f(x + s)$. This is the evaluation of $f$ at $x + s$, and it is continuous in $x$, $f$ and $s$ together, since the evaluation is continuous on a locally compact space. So we have a film, and the right topology lets each film pass. This is the proof.
+Move the graph of a function $f$ on the line to the left by $s$. The result is the function $x \mapsto f(x + s)$. Does it depend continuously on $f$ and $s$ together? One could now choose compact sets and errors. *But one need not look inside the topology at all.* As the parameter take the pair $(f, s)$. The value at the place $x$ is $f(x + s)$. This is the evaluation of $f$ at $x + s$, and it is continuous in $x$, $f$ and $s$ together, since the evaluation is continuous for the locally compact Hausdorff space $\mathbb R$. So we have a film, and the right topology lets each film pass. This is the proof.
 
-*A map into a space of maps is continuous if it is the family of a film.* This is what a right topology is good for. The correspondence between films on $X \times Z$ and continuous maps from $Z$ to $C(X, Y)$ is called the *exponential law*, because of $y^{xz} = (y^x)^z$. With it one can [pass a film to a glued space](/read/dev.top.mapping.glue-and-move.one-nail).
+*For the compact-open topology, a map into a space of maps is continuous if it is the family of a film.* The same holds for every topology that lets every film pass. With all sets open it can fail, as the turning line shows. The converse needs a topology that lets only films pass. If the topology is right, for example the compact-open topology for a locally compact Hausdorff space $X$, the films on $X \times Z$ and the continuous maps from $Z$ to $C(X, Y)$ correspond to each other one to one. This is called the *exponential law*, because of $y^{xz} = (y^x)^z$. With it one can [pass a film to a glued space](/read/dev.top.mapping.glue-and-move.one-nail).
 
 ## What to take with you
 
@@ -154,10 +154,10 @@ Move the graph of a function $f$ on the line to the left by $s$. The result is t
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A topology on a set of maps is right if the continuous families are exactly the films, for all spaces of parameters.
-- At most one topology is right. To see this, take the set of maps as its own space of parameters. The film is then the evaluation.
+- At most one topology is right. To see this, take the set of maps as its own space of parameters. If only films pass, the evaluation is a film.
 - A film grants the wish "this compact set goes into this open set" for an open set of parameters. The compact-open topology is generated by these wishes.
 - On a locally compact Hausdorff space it is right. For values in a metric space it means uniform convergence on each compact set.
-- To prove that a map into a space of maps is continuous, look for a film.
+- To prove that a map into a space of maps with the compact-open topology is continuous, look for a film.
 :::
 
 ## Problems

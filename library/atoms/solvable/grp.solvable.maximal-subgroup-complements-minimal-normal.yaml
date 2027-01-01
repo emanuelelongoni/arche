@@ -12,3 +12,19 @@ source:
   last: 175
 references:
 - grp.solvable.false-complement-theorem-without-abelian
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed to be a minimal normal subgroup of $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroup $M$ is assumed to be a maximal subgroup of $G$ that does not contain $N$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem requires $N$ to be abelian.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion $G = MN$ with $M \cap N = 1$ says that $M$ is a complement of $N$.
+- atom: grp.cosets.index
+  capability: read
+  reason: For finite $G$ the theorem computes the index $[G:M]$.

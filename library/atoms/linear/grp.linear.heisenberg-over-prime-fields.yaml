@@ -20,6 +20,22 @@ source:
   first: 194
   last: 207
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $H(R)$ and its elements $(a, b, c)$ with the product rule are those of this definition.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Part 3 says that $H(\mathbb{F}_p)$ has exponent $p$ for odd $p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'Parts 3 and 4 speak of element orders: every element of order $p$, five of order $2$ and two of order $4$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 says that the centre of $H(\mathbb{F}_p)$ has order $p$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part 4 identifies $H(\mathbb{F}_2)$ with the dihedral group $D_4$.
 relations:
 - relation: illuminates
   target: grp.zoo.heisenberg-p

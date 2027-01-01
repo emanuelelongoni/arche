@@ -47,6 +47,67 @@ references:
 - grp.products.semidirect-product
 - grp.zoo.heisenberg-p
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Part (a) takes the centre and the classes of $D_4$, giving $8=1+1+2+2+2$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: Part (a) likewise takes the centre and classes of $Q_8$, giving the same equation.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: For a group of order $p^3$ it rules out a trivial centre.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the orders of $Z(G)$ and of the centralisers to divisors of $p^3$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Because $G$ is not abelian, its centre is not the whole group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotient $G/Z(G)$ when testing whether the centre can have order $p^2$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If $|Z(G)|=p^2$, then $G/Z(G)$ would be cyclic and would force $G$ to be abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient of order $p$ in that argument is cyclic.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (c) and the product construction use the centraliser $C_G(a)$ and the centralisers of elements of a product.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: For $a\notin Z(G)$ the centraliser contains $Z(G)$ and $a$, so its order is strictly larger than $p$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The order $|C_G(a)|=p^2$ gives the class size $p^3/p^2=p$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Each of the $p$ central elements is a singleton class when the non-central classes are counted.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: For $G=H\times C_p$ it computes $Z(G)=Z(H)\times C_p$ and $C_G((h,c))=C_H(h)\times C_p$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The Heisenberg group supplies the non-abelian group $H$ of order $p^3$ used in the product construction.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_8$ it gives the centre $\lbrace e,r^4\rbrace$ and the class sizes in $16=1+1+2+2+2+4+4$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The odd-$p$ construction is identified as the semidirect product $\mathbb{F}_p^3\rtimes C_p$.
+- atom: tech.expand-one-plus-nilpotent-binomially
+  capability: apply
+  reason: The computation of $J^t$ expands $I+M$ with nilpotent $M$ by the binomial theorem.
+- atom: comb.count.binomial
+  capability: read
+  reason: The formulas contain the coefficients $\binom{t}{2}$ and $\binom{p}{2}$, which are binomial coefficients.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The equations for $J^t$, for its action on the column vectors and for $M$ use matrix multiplication and powers.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Since $p$ is prime, $\mathbb{Z}/p$ is a field, so the odd-$p$ construction takes its vectors and scalars over $\mathbb{F}_p$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the class-size

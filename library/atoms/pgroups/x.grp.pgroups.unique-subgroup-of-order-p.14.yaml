@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The requested conclusion is that $G$ is cyclic, so the definition of a cyclic group must be available.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis $|G|=p^n$ and the subgroup order $p^k$ are read with the definition of the order of a group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The phrase 'exactly one subgroup of order $p^k$' uses the definition of a subgroup of $G$.

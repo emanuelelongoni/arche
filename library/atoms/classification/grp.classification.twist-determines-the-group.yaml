@@ -18,3 +18,16 @@ source:
   first: 152
   last: 163
 references: []
+requires:
+- atom: grp.classification.twist-congruence
+  capability: read
+  reason: The number $t$ is the twist of $b$ on $a$, that is, $b a b^{-1} = a^t$, a notion introduced there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses fix the orders $m$ of $a$ and $n$ of $b$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $\langle a \rangle$ is assumed to be normal in $G$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 3 says that the map $a^i b^j \mapsto a'^i b'^j$ is an isomorphism from $G$ to $G'$.

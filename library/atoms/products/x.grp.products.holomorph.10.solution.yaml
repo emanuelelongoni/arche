@@ -25,6 +25,13 @@ references:
 - grp.products.semidirect-centre
 - grp.zoo.dn-centre
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: The group of maps $x\mapsto ax+b$ with $a$ a unit is identified with the holomorph of $\mathbb{Z}/n$.
+- atom: grp.products.centre-of-holomorph
+  capability: apply
+  reason: The centre is described as the translations $t_g$ for which $ag=g$ for every unit $a$ modulo $n$.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]]: central in the holomorph means fixed by every automorphism.'

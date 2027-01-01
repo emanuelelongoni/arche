@@ -22,3 +22,31 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group is of order $p^n$ and the induction ranges over $p$-groups of smaller order, so the notion of a $p$-group is used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line A introduces $Z = Z(G)$ and line C works with $H/Z$, so the centre is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines B, C and E use the quotient $G/Z$ and its subgroup $H/Z$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line H speaks of $H/Z$ being normal in $G/Z$, so normality must be understood.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Lines C and E speak of $N_G(H)$ and $N_{G/Z}(H/Z)$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Line D uses the product $HZ$, and line G uses its elements $h'z$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Line F speaks of the coset $aH$, so the definition of a left coset is needed.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: Line C calls $H$ the full preimage of $H/Z$, so preimages of subgroups are part of the statement.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Line F speaks of a coset fixed by left multiplication by every element of $H$.

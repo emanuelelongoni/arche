@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-cycles-commute
 references:
 - grp.permutations.disjoint-permutations-commute
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness computes products of the cycles $(1 2)$ and $(2 3)$ in $S_3$, so cycle notation is needed.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The two different products $(1 2 3)$ and $(1 3 2)$ show that the cycles do not satisfy the condition for commuting.

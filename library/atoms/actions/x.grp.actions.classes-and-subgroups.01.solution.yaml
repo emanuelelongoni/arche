@@ -16,6 +16,25 @@ references:
 - grp.actions.class-in-normal-subgroup-of-prime-index
 - grp.actions.complement-of-index-two-is-one-class
 - grp.permutations.class-splitting-in-an
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The answer distinguishes a class of $D_4$ from the classes of $R$ and $K$ into which it may split.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The statement that $R$ and $K$ are normal follows from their index $2$, which is needed to see that they are unions of classes of $D_4$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Because $R$ and $K$ are normal, every class of $D_4$ lies inside one of them or misses it.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $R$ is cyclic, it is abelian, which is the first reason its classes have one element.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The remark that $r^2$ is central is the known centre of $D_4$, and it makes $s$ and $r^2$ commute in $K$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: In the abelian subgroups $R$ and $K$ every element is central, so every class of either subgroup has one element.
 annotations:
   technique_note:
   - None from the registry. The subgroups are abelian, so their classes are read off at once, and the

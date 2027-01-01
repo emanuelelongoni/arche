@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $H$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The symbol $G/H$ denotes the quotient group and $\mathcal{S}$ is a subgroup of it.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The candidate lines discuss cosets such as $xH$ and $hH$ and their union.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The problem speaks of subgroups $K$ and of a subgroup test for $K$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: read
+  reason: Line D explicitly invokes the one-step subgroup test.
+- atom: grp.cosets.left-cosets-partition
+  capability: read
+  reason: Line B states that every element lies in exactly one coset of $H$.

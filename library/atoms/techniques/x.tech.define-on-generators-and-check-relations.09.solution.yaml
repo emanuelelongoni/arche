@@ -36,6 +36,25 @@ references:
 - grp.zoo.q8
 - grp.zoo.sl2-f3
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The matrices $A$ and $B$ are checked to have determinant $1$ in order to belong to $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.q8-generators
+  capability: read
+  reason: The solution uses the relators $a^4$, $a^2 = b^2$ and $b a b^{-1} = a^{-1}$ of the presentation of $Q_8$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: After checking the three relators, von Dyck provides $\varphi \colon Q_8 \to SL_2(\mathbb{F}_3)$ with $\varphi(i) = A$ and $\varphi(j) = B$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The injectivity argument uses that every element of $Q_8$ other than $\pm 1$ has square $-1$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel of $\varphi$ is a subgroup, so a kernel containing no element other than $1$ must be $\lbrace 1 \rbrace$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The trivial kernel gives the injectivity of $\varphi$ that the question asks for.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

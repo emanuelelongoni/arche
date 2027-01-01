@@ -20,6 +20,25 @@ references:
 - grp.products.quotient-of-internal-product
 - grp.products.semidirect-intermediate-subgroups
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Checking that $\varphi$ is a homomorphism uses the componentwise multiplication in $G_1\times G_2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The products $g_1H_1$ and the target $G_1/H_1\times G_2/H_2$ are quotient groups with their coset multiplication.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equality $\varphi((g_1,g_2)(g'_1,g'_2))=\varphi(g_1,g_2)\varphi(g'_1,g'_2)$ is exactly the condition for $\varphi$ to be a homomorphism.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The two components of $\varphi$, such as $(g_1,g_2)\mapsto g_1\mapsto g_1H_1$, are projections followed by quotient maps and so are homomorphisms.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The calculation identifies the kernel as $H_1\times H_2$, and kernels are normal subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $\varphi$ is surjective with kernel $H_1\times H_2$, the first isomorphism theorem gives $(G_1\times G_2)/(H_1\times H_2)\cong G_1/H_1\times G_2/H_2$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]].'

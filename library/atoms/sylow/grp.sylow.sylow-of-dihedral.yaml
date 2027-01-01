@@ -14,6 +14,31 @@ source:
   last: 178
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral group $D_n$ with its rotations $r^i$ and reflections $sr^i$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem lists all the Sylow $p$-subgroups of $D_n$ and their number.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups are written as generated subgroups such as $H_j = \langle r^k, sr^j \rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 says that every element whose order is a power of $p$ lies in the Sylow $p$-subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem says which Sylow subgroups of $D_n$ are cyclic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: For an odd prime the Sylow $p$-subgroup is claimed to be normal.
+- atom: grp.zoo.v4
+  capability: read
+  reason: When $a = 1$ the subgroup $H_j$ is a Klein four-group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: When $a \ge 2$ the subgroup $H_j$ is isomorphic to $D_{2^a}$.
 relations:
 - relation: uses
   target: grp.zoo.dn-subgroups

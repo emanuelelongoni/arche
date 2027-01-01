@@ -32,6 +32,22 @@ references:
 - grp.solvable.solvable-equivalent-definitions
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The construction of $K=\iota(N)$, of the preimages $M_k=\pi^{-1}(Q_k)$, and the claim that the chain is a composition series all use the defining properties of an extension.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The argument builds composition series of $N$, $Q$ and finally of $G$, so the defining chain and its simple factors must be known.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: The opening step needs that the finite groups $N$ and $Q$ actually possess composition series.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The identification $M_k/M_{k-1}\cong Q_k/Q_{k-1}$ is obtained from the first isomorphism theorem.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: The final passage from the exhibited series to all composition series uses that composition factors agree in multiplicity and isomorphism type.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]] (the series of $Q$ pulled back to $G$) and [[tech.assemble-from-normal-subgroup-and-quotient]].'

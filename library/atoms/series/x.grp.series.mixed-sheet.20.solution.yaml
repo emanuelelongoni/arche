@@ -30,6 +30,31 @@ references:
 - grp.series.false-length-two-means-a-product
 - tech.apply-dedekind-modular-law
 - tech.induct-along-a-series
+requires:
+- atom: grp.series.completely-reducible-groups
+  capability: apply
+  reason: 'It allows the whole proof to use description (ii): every normal subgroup is a direct factor.'
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Part 3 makes a normal subgroup of a direct factor normal in the whole group, in parts (a) and (c).
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It gives $N = N \cap L L' = L\,(N \cap L')$ in part (a).
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Part 1 identifies the quotient $G/N$ with the complementary factor $K$ in part (a).
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Part 2 combines direct-product decompositions of $H$ and $K$ into one decomposition of $H \times K$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Because $A_5$ is simple, it is completely reducible, and in part (d) its subgroup $A_4$ gives the required non-completely-reducible subgroup.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroup $V_4$ of $A_4$ has no normal complement because the normal subgroups listed contain no subgroup of order $3$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic group $C_4$ has a unique subgroup of order $2$, so it is not the direct product of two groups of order $2$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]] in (a); [[tech.induct-along-a-series]] in (c).'

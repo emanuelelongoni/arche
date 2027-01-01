@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Parts (a), (b), (c) and (e) ask whether a lattice or sublattice is modular, so the modular identity must be known.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Parts (c) and (d) concern distributive lattices and the failure of the distributive law.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Part (a) is about a sublattice of a modular lattice, so the definition of a sublattice is needed.
+- atom: grp.order.eg-pentagon-and-diamond
+  capability: read
+  reason: Parts (b) and (e) name $M_3$ and $N_5$, and that entry gives the elements and order of both lattices.

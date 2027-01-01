@@ -20,3 +20,16 @@ source_proof_group:
 - grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
 - grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity
 references: []
+requires:
+- atom: grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
+  capability: reconstruct
+  reason: This is the double-inverse proof that applies the left-inverse hypothesis to $b$ and evaluates $(cb)(ab)$.
+- atom: grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity
+  capability: reconstruct
+  reason: This is the idempotent proof that applies the hypothesis to $ab$ and uses the lemma that $e$ is the only element equal to its own square.
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The comparison states the idempotent lemma in a semigroup with a left identity and left inverses.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The comparison contrasts that lemma with a monoid in general, where $0\cdot0=0$ gives an element equal to its own square.

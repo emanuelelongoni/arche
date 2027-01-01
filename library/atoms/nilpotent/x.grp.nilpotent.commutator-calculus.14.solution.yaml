@@ -34,6 +34,37 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.induct-on-nilpotency-class
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The induction is on the class $c$ of the nilpotent group $G$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The proof uses the terms $\gamma_c$, $\gamma_{c-1}$ and $\gamma_{c+1}$ and the centrality of $\gamma_c$.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: It gives that the image of $\gamma_i(G)$ in $\bar G$ is $\gamma_i(\bar G)$, so $\gamma_c(\bar G)=1$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives $\bar G/\bar G'\cong G/G'$ when $\bar G=G/\gamma_c$.
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: The map $\beta_{c-1}$ has finite domain and its image generates $\gamma_c$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives $g^n\in G'$ for every $g$ and the bound for the order of $\gamma_c$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjection $(\mathbb{Z}/n)^m\to\gamma_c$ shows that $|\gamma_c|$ divides $n^m$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: In part (b) the argument identifies $G'=\langle a^2\rangle$ and then reads off the quotient by $G'$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $\langle a^2\rangle$ is shown to be normal by checking that its conjugate under $s$ is again $\langle a^2\rangle$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient of order $4$ is abelian, which is used to prove $G'\le\langle a^2\rangle$.
 annotations:
   technique_note:
   - '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear map;

@@ -14,3 +14,16 @@ source_proof_group:
 - grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product
 - grp.products.semidirect-abelian-iff.proof-from-the-centre
 references: []
+requires:
+- atom: grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product
+  capability: read
+  reason: The comparison contrasts the direct-product proof of the abelian criterion with the central-element proof, so the direct-product proof must be read.
+- atom: grp.products.semidirect-abelian-iff.proof-from-the-centre
+  capability: read
+  reason: The comparison contrasts the central-element proof of the abelian criterion with the direct-product proof, so the central-element proof must be read.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The central-element proof works through the centre and asks when an element is central, so the definition of the centre is used.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: read
+  reason: The direct-product proof is said to rest on the theorem comparing a semidirect product with a direct product and on commuting subgroups, so that criterion is used.

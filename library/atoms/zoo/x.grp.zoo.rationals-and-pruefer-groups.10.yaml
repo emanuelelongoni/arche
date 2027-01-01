@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question asks about the direct product $\mathbb{Q} \times \mathbb{Q}$, so the construction and componentwise operation must be known.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $\mathbb{Q}$ is isomorphic to $\mathbb{Q} \times \mathbb{Q}$, so the meaning of an isomorphism is needed.

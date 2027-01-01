@@ -32,6 +32,34 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.compare-sizes-to-force-equality
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The definition of order gives that $n\ge 2$, that $(st)^2=e$ with $n\ge 2$ forces $n=2$, and why $s\ne e$ follows from the order of $s$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The theorem that an element of order $n$ generates a subgroup with $n$ elements gives the size of $C=\langle st\rangle$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the fact that $s\notin C$ gives two distinct cosets of the $n$-element subgroup $C$ into the lower bound of $2n$ elements for $G$.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The theorem on the order of the dihedral group is what supplies the displayed value $|D_n|=2n$ against which the surjection is counted.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The presentation $\langle u, v \mid u^2, v^2, (uv)^n \rangle$ of $D_n$ is the source of a homomorphism into $G$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem turns the relator values $s^2=e$, $t^2=e$ and $(st)^n=e$ into the homomorphism $\varphi\colon D_n\to G$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Commuting generators show that every element is $s^i t^j$ with $i, j \in \lbrace 0, 1 \rbrace$ when $st=ts$ and both generators have order $2$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The relators $x^2$, $y^2$, $x y x^{-1} y^{-1}$ for $C_2\times C_2$ let von Dyck produce the homomorphism onto $G$ in the case $n=2$.
+- atom: grp.homs.isomorphic-groups
+  capability: recognise
+  reason: A surjective homomorphism that is a bijection between two sets of $2n$ elements is exactly what makes $G$ isomorphic to $D_n$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]] for the homomorphism from the named group onto

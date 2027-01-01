@@ -24,6 +24,19 @@ references:
 - grp.classification.order-statistics
 - grp.products.generalised-dihedral
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: For $A = C_3 \times C_3$, this theorem gives the orders of elements outside $A$, the centre criterion, inversion by outside elements, and the class formula for elements outside $A$.
+- atom: grp.products.dihedral-as-semidirect
+  capability: read
+  reason: In $D_9$ it supplies the rotation-reflection normal forms $r^i$ and $r^i s$ used to count the elements of each order.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: Applied with $n = 9$ odd, it gives the trivial centre and the four pairs $\lbrace r^i, r^{-i} \rbrace$ plus the nine reflections in part (b).
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Since $D_9$ has elements of order $9$ while $G$ has none, isomorphism invariance of element orders proves that the two groups are not isomorphic.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

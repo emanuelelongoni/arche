@@ -31,6 +31,22 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.cross-ratio
 - grp.linear.stabilisers-on-the-line
+requires:
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: The value $\operatorname{cr}(0,1,2,3)=4/3=6$ is computed from the cross-ratio formula, and part (c) uses that equal cross-ratios give a Möbius map between the quadruples.
+- atom: grp.linear.eg-six-values-of-the-cross-ratio
+  capability: apply
+  reason: The six functions and their action on $F\setminus\{0,1\}$ are used to form the orbits of $\lambda$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit has fewer than six values exactly when a non-identity function fixes $\lambda$, and later $24$ divided by the number of values gives the set-stabiliser order.
+- atom: ring.characteristic
+  capability: apply
+  reason: The coincidences $-1=2=1/2$ in characteristic $3$ and the exclusions $2=0$ and nonexistence of $1/2$ in characteristic $2$ depend on the characteristic of $F$.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: A Möbius map fixing three of the four points is the identity, which makes the set-stabiliser map injectively into $S_4$.
 annotations:
   technique_note:
   - None from the registry. The solution solves the five equations $f(\lambda) = \lambda$ and reads off orbits of

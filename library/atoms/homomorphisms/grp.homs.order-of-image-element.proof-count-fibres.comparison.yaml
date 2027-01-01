@@ -16,3 +16,19 @@ source_proof_group:
 - grp.homs.order-of-image-element.proof-powers
 - grp.homs.order-of-image-element.proof-count-fibres
 references: []
+requires:
+- atom: grp.homs.order-of-image-element.proof-powers
+  capability: read
+  reason: The comparison calls this the equation-pushing proof and says it uses only the criterion for when a power equals the identity.
+- atom: grp.homs.order-of-image-element.proof-count-fibres
+  capability: read
+  reason: The comparison describes this proof as counting the powers of $a$ killed by $f$ and as reaching the finite case by counting fibres.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The comparison quotes the criterion that $g^k=e$ exactly when the order of $g$ divides $k$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The comparison says that the fibre-counting proof needs the theorem that the fibres of a homomorphism are the cosets of its kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison uses the order of an element throughout when it speaks of the order of $g$ dividing $k$.

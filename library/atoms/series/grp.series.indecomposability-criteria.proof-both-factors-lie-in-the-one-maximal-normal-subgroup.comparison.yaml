@@ -19,3 +19,19 @@ source_proof_group:
 - grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup
 references:
 - grp.order.maximal-normal-subgroup-exists
+requires:
+- atom: grp.series.indecomposability-criteria.proof-factors-meet-trivially
+  capability: read
+  reason: The trivial-meeting proof is one of the two proofs the comparison sets side by side.
+- atom: grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup
+  capability: read
+  reason: The comparison explains what the unique-maximal-subgroup proof does and does not inspect.
+- atom: grp.series.indecomposability-criteria
+  capability: state
+  reason: The comparison is about part 3 of this theorem, so its statement is needed to know the claim being proved.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The comparison speaks of a decomposition of $G$ and of a product of two proper normal subgroups, so the definition of decomposable group is needed.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Both proofs need maximal normal subgroups, so the reader needs the definition of a maximal normal subgroup.

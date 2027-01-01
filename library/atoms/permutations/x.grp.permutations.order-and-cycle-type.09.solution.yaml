@@ -21,6 +21,25 @@ references:
 - grp.permutations.centraliser-of-n-cycle
 - grp.permutations.power-of-a-cycle
 - tech.bezout-on-exponents
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Part 2 gives $d=\gcd(k,m)$ disjoint cycles of length $k/d$ for $\sigma^m$, and part 1 gives the order $k$ used in (b).
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It makes precise the $k$-cycles and disjoint cycles among which $\sigma^m$ is counted.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The solution evaluates $\sigma^0$ and negative powers such as $(\sigma^m)^u$ using the definition of integer powers.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity produces integers $u,v$ with $um+vk=1$ from $\gcd(k,m)=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws turn $(\sigma^m)^u$ into $\sigma^{um}=\sigma^{1-vk}=\sigma\cdot(\sigma^k)^{-v}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It says that the order $k$ of $\sigma$ makes its powers for $0\le m\le k-1$ all distinct.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] in (c).'

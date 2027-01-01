@@ -23,3 +23,28 @@ source:
 references:
 - grp.solvable.abelian-quotient-criterion
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The elements $r^k$ and $r^k s$ of $D_n$ are what the whole computation works with.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim identifies the derived subgroup $D_n'$ with $\langle r^2 \rangle$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The computation $[r,s] = r^2$ shows that $r^2$ lies in $D_n'$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The elements $g$ with $gRg^{-1} = R$ form a subgroup, so it is enough to check $r$ and $s$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_n/\langle r^2 \rangle$ is computed with the cosets of $r$ and $s$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: The two generators of the quotient commute, so the quotient is abelian.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: An abelian quotient by $\langle r^2 \rangle$ gives $D_n' \le \langle r^2 \rangle$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It gives the order $n/\gcd(n,2)$ of $r^2$, and with it the two cases for $n$ odd and even.

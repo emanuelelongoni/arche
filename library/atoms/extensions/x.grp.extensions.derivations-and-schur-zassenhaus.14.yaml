@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G = A \rtimes Q$ is formed by the semidirect product construction, whose pairs and multiplication must be understood before counting complements.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (a) and (b) ask for complements of the normal subgroup $A$, so the definition of a complement is required.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks for conjugacy classes of subgroups, namely the complements of $A$, under conjugation by $G$.

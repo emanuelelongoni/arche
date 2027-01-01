@@ -37,6 +37,31 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.count-fixed-points-mod-p
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The opening line $|P|=p^n$ uses that a Sylow $p$-subgroup has the full power of $p$ in $|G|=p^n m$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The formulas $|G| = |X| \cdot |G_x| = p^k\,|G_x|$ and $|P \cdot x| = |P|/|P \cap G_x|$ are instances of orbit-stabiliser.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: In (b) the number of points fixed by $P$ is congruent to $|X|$ modulo $p$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The equality $G_x = gG_yg^{-1}$ moves stabilisers along the orbit.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity gives $G\cdot x=X$, hence $|G|=|X|\,|G_x|$ by orbit-stabiliser, and gives $g$ with $x=g\cdot y$ in (b).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem bounds the order of the subgroup $P \cap G_x$ by its containing groups $P$ and $G_x$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The stabiliser $P \cap G_x$ is used as a subgroup whose order may be compared with $|P|$ and $|G_x|$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $gPg^{-1}$ has the same order as $P$ and hence is again a Sylow $p$-subgroup.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]

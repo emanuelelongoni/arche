@@ -21,3 +21,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: Step 2 is an application of Dedekind's law, so the statement of that law must be known to judge the step.
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: Step 3 makes a claim about the join of two subgroups, so the description of joins from the inside is needed.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The argument uses the product set $HK$ of two subgroups in steps 2 and 3.

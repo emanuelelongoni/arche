@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The question asks for the rank of $\ker f$ and for $F_n$ and $F_2$ or $F_3$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question uses a surjective homomorphism $f\colon F_n\to Q$ and its kernel.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The finite group $Q$ is given of order $q$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: One of the target groups is $S_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Two of the target groups are $A_4$ and $A_5$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the target groups is the quaternion group $Q_8$.

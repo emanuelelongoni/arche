@@ -20,6 +20,43 @@ references:
 - grp.linear.two-transitive-action-is-primitive
 - grp.solvable.maximal-subgroup-prime-power-index
 - grp.solvable.sn-not-solvable
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity and $|X| \ge 2$ force some element to move a fixed $x$, so its stabiliser is proper.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The argument fixes $x \in X$ and compares the point stabiliser $G_x$ with $G$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: It turns primitivity of the action into maximality of the stabiliser $G_x$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'It gives $|X| = [G : G_x]$ for the chosen point $x$.'
+- atom: grp.solvable.maximal-subgroup-prime-power-index
+  capability: apply
+  reason: 'It shows $[G : G_x]$ is a prime power once $G_x$ is maximal in the finite solvable group $G$.'
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The argument proves that $S_6$ and $A_6$ act $2$-transitively on $\lbrace 1, \dots, 6 \rbrace$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign homomorphism shows that composing an odd $\sigma \in S_6$ with a transposition $(a\,b)$ gives an even permutation.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies $S_6$ and its action and permutations $\sigma$ on the ordered pairs.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_6$ as the even permutations in $S_6$ and makes the parity adjustment land in $A_6$.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: It yields primitivity from the $2$-transitivity of $S_6$ and $A_6$.
+- atom: grp.solvable.eg-affine-group-f20
+  capability: apply
+  reason: It gives the solvable affine group $x \mapsto ax + b$ of $\mathbb{F}_5$ of order $20$.
+- atom: grp.linear.affine-general-linear-two-transitive
+  capability: apply
+  reason: It makes the full affine group of $\mathbb{F}_5$ two-transitive, hence primitive on the five points.
 annotations:
   technique_note:
   - 'None from the registry. Part (a) combines two statements directly: primitive means stabilisers are

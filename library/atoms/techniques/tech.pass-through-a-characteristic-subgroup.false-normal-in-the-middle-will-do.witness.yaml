@@ -18,3 +18,16 @@ references:
 - grp.cosets.subgroup-of-normal-cyclic
 - grp.homs.false-normal-in-characteristic
 - grp.zoo.d4-normality-not-transitive
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the dihedral group $D_4$ and its generators $r$ and $s$, so the listed subgroup $N$ and the computation $r s r^{-1}=r^2 s$ can be checked.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N$ of order $4$ has index $2$ in $D_4$, hence is normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $N$ is abelian, every subgroup of it, in particular $K=\langle e,s\rangle$, is normal in $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Conjugation by $r$ sends $s$ to $r^2s$ outside $K$, showing that $K$ is not normal in $D_4$.

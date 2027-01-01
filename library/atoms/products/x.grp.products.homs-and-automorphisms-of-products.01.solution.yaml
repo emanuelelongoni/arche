@@ -23,6 +23,22 @@ references:
 - grp.products.crt
 - grp.products.internal-direct-product
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula $|GL_n(\mathbb{F}_p)|=(p^n-1)(p^n-p)\cdots(p^n-p^{n-1})$ gives $6$, $48$, $168$ and $480$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The argument uses matrix multiplication and the action $(MN)v=M(Nv)$ of invertible matrices on vectors.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The permutations of the three elements of $X$ form a copy of $S_3$, the codomain of $\rho$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: A bijective homomorphism $\rho$ from $GL_2(\mathbb{F}_2)$ onto the permutation group of $X$ is an isomorphism.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Since both groups have $6$ elements, the injective map $\rho$ is bijective.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: only injectivity of $\rho$ was proved, and the equal orders

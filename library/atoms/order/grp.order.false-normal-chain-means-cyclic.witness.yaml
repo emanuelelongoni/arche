@@ -14,3 +14,13 @@ refutes: grp.order.false-normal-chain-means-cyclic
 references:
 - grp.classification.order-up-to-7
 - grp.order.eg-normal-subgroup-lattices
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The witness lists the normal subgroups of $S_3$ as $\lbrace e \rbrace < A_3 < S_3$, so the reader needs the subgroups of $S_3$ and which of them are normal.
+- atom: grp.order.chains-and-antichains
+  capability: recognise
+  reason: The witness observes that $\lbrace e \rbrace < A_3 < S_3$ is a chain, so the reader must see this list as a case of the definition of a chain.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The witness ends by noting that $S_3$ is not cyclic, so the reader needs the definition of a cyclic group to check that no single element generates $S_3$.

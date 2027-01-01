@@ -25,6 +25,28 @@ references:
 - grp.homs.hom-preserves-structure
 - grp.homs.inner-automorphisms
 - grp.order.well-defined-map
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The checks that the maps respect products and the stated kernels and images are all read from the definition and vocabulary of homomorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (b) rejects the translation because a homomorphism sends the identity to the identity.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The kernel and image computations in parts (a), (b) and (e) use arithmetic in the residue groups modulo 12 and modulo 6.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The products of permutations in parts (c) and (d), and the bijectivity assertion there, are read in the group $S_3$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The calculations in parts (c) and (d) use cycle notation and composition of permutations.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (e) uses the rule that powers of the same element add their exponents to verify the product rule.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part (e) uses that the cube of the displayed 3-cycle is the identity, so the value depends only on the exponent modulo 3 and is the identity exactly when 3 divides the exponent.
 annotations:
   technique_note:
   - None from the registry. Each map is tested against the definition, and (b) against the necessary condition

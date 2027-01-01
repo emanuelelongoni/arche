@@ -106,7 +106,7 @@ Sometimes one can be clever. If a determinant has the wrong signs for counting, 
 Here is a famous case. How many ways are there to cover a board with dominoes, each of which covers two neighbouring squares? Such a covering is called a *tiling*. A board with two rows and three columns has [three tilings][^three].
 
 [^three]: ![tilings]
-  The three tilings. The green squares are the black ones of the text.
+  The three tilings. The shaded squares are the black ones of the text.
 
 Colour the squares black and white like a chessboard. Each domino covers one black and one white square. So a tiling is a perfect matching between the black squares and the white ones. If there are as many black squares as white ones, the number of tilings is a permanent. If not, there is no tiling.
 

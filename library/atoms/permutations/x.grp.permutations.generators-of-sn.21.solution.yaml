@@ -24,6 +24,19 @@ references:
 - grp.permutations.minimal-transposition-length
 - x.grp.permutations.cycles.23
 - x.grp.permutations.generators-of-sn.04
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Following points such as $1\mapsto6\mapsto1$ decomposes the rows into disjoint cycles in the sense of the cycle definition.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: The first formula converts $(1\,5\,8\,3)$ into $(1\,3)(1\,8)(1\,5)$ and similarly decomposes the second $4$-cycle.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: The theorem gives the least number as $8-c$, yielding $3$ for $\alpha$ and $6$ for $\beta$, as attained by the displayed products.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: Counting the smaller entries to the right of each row entry gives the inversion counts $15$ and $16$ used as the least numbers of adjacent transpositions.
 annotations:
   technique_note:
   - None from the registry. The solution finds the cycles by following points, splits each cycle by a

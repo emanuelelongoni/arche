@@ -27,6 +27,19 @@ references:
 - grp.abelian.surjection-onto-free-splits
 - tech.extend-from-a-free-basis
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image and kernel of a homomorphism are subgroups, so the image containing $(1,0)$ and $(0,1)$ is all of $\mathbb{Z}^2$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Uniqueness of the coordinates read off as $x_2$ and $x_3$ is what shows $k_1,k_2$ form a basis of $\ker f$.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The splitting theorem supplies the section $s(1,0)=e_4$, $s(0,1)=e_1-e_4$ and the decomposition $\mathbb{Z}^4=\ker f\oplus s(\mathbb{Z}^2)$.
+- atom: grp.abelian.subgroups-of-free-abelian.proof-project-and-split
+  capability: apply
+  reason: The last-coordinate proof of the subgroup theorem is invoked for the fact that a basis of $\ker f$ together with a basis of $s(\mathbb{Z}^2)$ forms a basis of the direct sum.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]]; [[tech.extend-from-a-free-basis]] (the section is defined by the images

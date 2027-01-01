@@ -26,6 +26,16 @@ references:
 - grp.zoo.cn-quotients.proof-reduce-modulo-the-index
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 - tech.check-well-definedness
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The counterexample computes $2+2=r_3(4)=1$ in $\mathbb{Z}/3$ and $\psi(2)+\psi(2)=0+0=0$ in $\mathbb{Z}/2$.
+- atom: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+  capability: apply
+  reason: Step 4 is justified by the compatibility of taking remainders with addition, which is the cited reduction-from-the-integers step.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The homomorphism law forces $0=\psi(0)=n\cdot\psi(1)$; with $\psi(1)=1$ and $n\cdot1=0$ in $\mathbb{Z}/n$, this requires $r_m(n)=0$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$, and the

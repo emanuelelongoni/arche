@@ -31,6 +31,37 @@ references:
 - grp.zoo.q8
 - tech.count-by-successive-choices
 - x.grp.products.goursat.08
+requires:
+- atom: grp.products.subdirect-product
+  capability: apply
+  reason: A subdirect product has full projections, so its Goursat quintuple starts with $D_4$ and $Q_8$.
+- atom: grp.products.goursat
+  capability: apply
+  reason: It gives the quintuple $(D_4, A_0, Q_8, B_0, \theta)$ and the order formula $|L| = 8\,|B_0|$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It lists the subgroups $1$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$ of order $4$ or $8$, together with the unique central element of order $2$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: Every subgroup of $Q_8$ is normal, so all the listed subgroups can serve as $B_0$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the normal candidates $1$, $\langle r^2 \rangle$, the three subgroups $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, and $D_4$, and identifies the non-normal order-$2$ subgroups.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof compares the quotient groups $D_4/A_0$ and $Q_8/B_0$ and uses their orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts $|B_0| = 4$ in $Q_8$ and the matching quotient of order $2$ into the requirement that $A_0$ have index $2$ in $D_4$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: It identifies both central quotients $Q_8/Z$ and $D_4/\langle r^2 \rangle$ with the Klein four-group and records that $D_4$ and $Q_8$ are not isomorphic.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The six automorphisms of $V_4$ give the six subgroups of order $16$ arising when $B_0 = Z$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count multiplies the numbers of normal subgroups in the cases and adds the separate contributions to the total $16$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the axis part in $Q_8$, then a matching axis part in $D_4$,

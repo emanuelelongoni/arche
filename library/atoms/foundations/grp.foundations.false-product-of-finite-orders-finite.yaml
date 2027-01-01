@@ -33,6 +33,16 @@ source:
 references:
 - grp.foundations.eg-quarter-turn-and-shear
 - grp.foundations.finite-group-is-torsion
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The claim speaks of finite order, and the witness uses that $A$ has order $4$, $C$ has order $3$, and $AC$ has infinite order, so the reader needs the definition of element order.
+- atom: grp.foundations.eg-quarter-turn-and-shear
+  capability: apply
+  reason: The witness takes that $A$ has order $4$ and that the displayed product $AC$ is the shear with infinite order from the example of a rotation and a shear.
+- atom: lin.pivot.product
+  capability: read
+  reason: The entries of $C^2$, $C^3$ and $AC$ are computed by matrix multiplication, so the reader needs the rule for the entries of a matrix product.
 relations:
 - relation: contrasts-with
   target: grp.foundations.order-of-commuting-product

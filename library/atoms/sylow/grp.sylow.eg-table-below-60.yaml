@@ -72,3 +72,37 @@ source:
   first: 370
   last: 435
 references: []
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The rows marked prime and cyclic use the corollary that a group of prime order is cyclic and has no proper non-trivial normal subgroup.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The rows marked $p$-group with centre use the theorem that a finite $p$-group has non-trivial centre, which supplies a normal subgroup.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: The rows marked forced at a prime use the theorem that a forced order has a normal Sylow subgroup.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The factorial entries use the theorem that an allowed Sylow number which fails the factorial divisibility prevents simplicity.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: apply
+  reason: The rows marked intersection use the lemma on the normaliser of an intersection of two Sylow subgroups to exclude the listed Sylow numbers.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: The row for order $30$ marked counting uses the counting proof that the Sylow subgroups of orders $3$ and $5$ are normal.
+- atom: grp.sylow.mersenne-order
+  capability: apply
+  reason: The row for order $56$ uses the theorem on Mersenne orders, which forces one of the Sylow $2$-subgroup or $7$-subgroup to be normal.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: Rows in the family column labelled $pq$ use the structure theorem for groups of order $pq$.
+- atom: grp.sylow.order-p2q
+  capability: apply
+  reason: Rows labelled $p^2q$ use the theorem for orders $p^2q$.
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: Rows labelled $pqr$ use the theorem on groups of order $pqr$.
+- atom: grp.sylow.twice-odd-order
+  capability: apply
+  reason: Rows labelled twice odd use the theorem that a group of order twice an odd number has a normal subgroup of index $2$.

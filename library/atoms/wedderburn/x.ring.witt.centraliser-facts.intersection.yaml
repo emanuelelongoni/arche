@@ -10,5 +10,12 @@ source:
 references:
 - A.xIII.2.10
 - x.ring.witt.centraliser-facts
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: That entry defines the sets $Z(x)$ whose intersection is to be identified.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: That entry gives the definition of the centre with which the intersection is to be matched.
 task:
   context: x.ring.witt.centraliser-facts

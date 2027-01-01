@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: It sets up the counting of colourings of $n$ beads up to rotation, which is the necklace notion used with a prescribed number of black beads.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The formula is written with Euler's function, and this definition fixes which integer the symbol denotes.
+- atom: comb.count.binomial
+  capability: read
+  reason: The displayed binomial coefficient is the number of ways to choose $m/d$ elements from a set of $n/d$ elements.

@@ -18,6 +18,25 @@ references:
 - grp.extensions.derivation
 - grp.extensions.false-complements-are-conjugate
 - grp.linear.order-of-gl
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: Once two order-$p$ subgroups meet trivially and their product is $G$, they are complements of one another.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces the intersection of two distinct subgroups of order $p$ to have order dividing $p$ and less than $p$, hence to be trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersection it gives $|AB|=p^2$, so the product is $G$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: It supplies that every element of $C_p\times C_p$ other than $e$ has order $p$.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: It lets the $p^2-1$ nonidentity elements be shared out, $p-1$ to each subgroup, giving $(p^2-1)/(p-1)=p+1$ subgroups and $p$ complements.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $G$ is abelian, every subgroup is fixed by conjugation, so no two complements are conjugate.
 annotations:
   technique_note:
   - None from the registry. The solution counts subgroups of order $p$ and reads off the action.

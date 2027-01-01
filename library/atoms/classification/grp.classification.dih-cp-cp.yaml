@@ -15,3 +15,19 @@ source:
 references:
 - grp.classification.dihedral-from-inverting-involution
 - grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group is defined as the semidirect product $(C_p\times C_p)\rtimes C_2$ coming from the inversion homomorphism, and its pair multiplication is the one of that construction.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroup $V=C_p\times C_p$ is the direct product of two cyclic groups, and its commutativity is used for the inversion map.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_p$ and $C_2=\langle b\rangle$ are cyclic groups, whose orders and additive notation enter the definition.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Inversion $v\mapsto -v$ is an automorphism because $V$ is abelian, so commutativity is part of the construction.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The construction uses $\mathrm{Aut}(V)$ and the fact that inversion is an automorphism of order dividing $2$.

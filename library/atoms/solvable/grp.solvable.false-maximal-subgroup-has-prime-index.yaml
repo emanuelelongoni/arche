@@ -12,3 +12,13 @@ source:
   last: 405
 references:
 - grp.solvable.maximal-normal-prime-index
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroup in the assertion is maximal, so the condition that nothing lies strictly between it and the whole group is used.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim concerns the index of a maximal subgroup, so the definition of the index in terms of cosets is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The ambient group is assumed finite and solvable, so the definition of a solvable group is part of the hypothesis.

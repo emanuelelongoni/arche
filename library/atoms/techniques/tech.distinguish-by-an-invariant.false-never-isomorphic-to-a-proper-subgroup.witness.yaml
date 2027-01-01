@@ -13,6 +13,16 @@ source:
 refutes: tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup
 references:
 - grp.zoo.false-proper-quotient-is-never-isomorphic-to-the-group
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The subgroup theorem for $\mathbb{Z}$ identifies $2\mathbb{Z}$ as the even integers and hence as a proper subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of homomorphism is used to check that $n\mapsto2n$ respects addition from $\mathbb{Z}$ to $2\mathbb{Z}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: An injective and surjective homomorphism is an isomorphism, which is the conclusion $2\mathbb{Z}\cong\mathbb{Z}$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B40.lean
   declaration: Arche.Lessons.Sol.L8.B40.proper_subgroup_isomorphic

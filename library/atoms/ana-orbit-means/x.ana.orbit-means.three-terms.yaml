@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The coins $c(i,0)$ are independent and fair, and part (c) asks for the chance that four chosen cells are all equal to $0$.
+- atom: ana.orbit-means.triangle-of-coins.proof
+  capability: read
+  reason: Part (a) asks which polynomial belongs to the cell $(i,j)$, using the polynomial description of the cells in the binary coin construction.
 exercises:
 - atom: ana.orbit-means.triangle-of-coins.proof
   capability: reconstruct

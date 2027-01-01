@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.extensions.factor-set
 - grp.extensions.transfer
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The reason uses $\pi(g\, s(x)^{-1}) = \pi(g)\, \pi(s(x))^{-1}$ and that an element mapped to $e$ lies in the kernel $N$.
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: It uses $\pi(s(x)) = x$ because $s$ is a section, and distinguishes what changes when $s$ is a homomorphism.
 annotations:
   technique_note:
   - None from the registry. The step applies the homomorphism property of $\pi$ and the definition of

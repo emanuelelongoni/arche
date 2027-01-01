@@ -20,3 +20,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lines use $Z=Z(G)$, the set of elements commuting with every element of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines (C), (D) and (F) form the quotients $G/Z$ and $G/\Phi(G)$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line (E) invokes Lagrange's theorem to restrict $|Z|$ to $p$ or $p^2$ inside a group of order $p^3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line (D) concludes that $G/Z$ of order $p$ is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line (C) speaks of the order of every element of $G$ dividing $p$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Line (F) uses the Frattini subgroup $\Phi(G)$ and the quotient $G/\Phi(G)$.
+- atom: lin.systems.rank
+  capability: read
+  reason: Lines (C) and (F) speak of the dimension over $\mathbb{F}_p$ of quotient vector spaces, which that entry defines.

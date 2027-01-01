@@ -22,6 +22,25 @@ references:
 - grp.extensions.finite-derived-finitely-generated
 - grp.extensions.schur-centre-finite-index
 - tech.bound-the-index-of-an-intersection
+requires:
+- atom: grp.extensions.schur-centre-finite-index
+  capability: apply
+  reason: Line G applies Schur's theorem to the subgroup $H$ once $Z(H)$ has finite index in $H$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line D is false because elements of $Z(H)$ commute with $H$, whereas elements of $Z(G)$ commute with all of $G$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality test for cosets of $D$ and of $Z$ is what lets the chain of equivalences in C supply well-definedness and injectivity in B.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line F compares the indices of $D$ and of $Z(H)$ in $H$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The counterexample to line D uses $H=A_3$ inside $S_3$, where $D=\lbrace e\rbrace$ because the centre of $S_3$ is trivial.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In the example $H=A_3$ is cyclic of order three, hence abelian, so $Z(H)=A_3$ while $D=\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]] (lines C and B send a coset of $H \cap Z$ to the coset

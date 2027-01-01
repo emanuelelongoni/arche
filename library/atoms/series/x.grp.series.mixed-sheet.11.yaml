@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The set $\mathcal{C}$ consists of the composition series of $G$.
+- atom: grp.actions.action
+  capability: read
+  reason: Part (a) asks one to verify that the formula defines an action of $G$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (a) asks for the stabiliser of a composition series.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expected stabiliser is an intersection of normalisers $N_G(G_i)$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) asks which composition series are fixed points of the action.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The fixed points are asserted to be exactly the composition series that are chief series.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (c) asks for the orbits of the action.

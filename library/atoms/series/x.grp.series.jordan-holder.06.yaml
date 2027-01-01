@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim concerns two composition series $G=G_0>\cdots>G_n=1$ and $G=H_0>\cdots>H_m=1$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claimed equality compares $G_i/G_{i+1}$ and $H_i/H_{i+1}$ by the relation $\cong$.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: read
+  reason: Step 3 quotes the diamond lemma for $M=G_1$ and $N=H_1$, including the two isomorphisms and maximality.

@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lines speak of Sylow $p$-subgroups of $G$ and of a Sylow subgroup being maximal among $p$-subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Lines B, C, G and H use the normaliser $N_G(R)$ or $N_G(S)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line F asserts that $S$ is normal in $G$, so normality must be understood.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Line E defines the action $s\cdot R=sRs^{-1}$ on the set of Sylow subgroups by conjugation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Lines C, D and G refer to the fixed points of this action.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Line D states the fixed-point congruence for a group of $p$-power order acting on a finite set.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: state
+  reason: Line B invokes the orbit-stabiliser relation to say that the orbit of $S$ has $[G:N_G(S)]$ elements.

@@ -16,3 +16,16 @@ source_proof_group:
 - grp.free.conjugates-free-of-infinite-rank.proof-ping-pong-on-reduced-words
 - grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form
 references: []
+requires:
+- atom: grp.free.conjugates-free-of-infinite-rank.proof-ping-pong-on-reduced-words
+  capability: apply
+  reason: The comparison identifies this as the ping-pong proof, which uses the non-empty block left by $b^{-n} b^{m}$ as the hypothesis of the ping-pong lemma.
+- atom: grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form
+  capability: apply
+  reason: The comparison identifies this as the reduced-form proof, which obtains the reduced form of every element of $C$ and its length.
+- atom: grp.free.ping-pong
+  capability: read
+  reason: The ping-pong proof is said to use the computation as the hypothesis of the ping-pong lemma and to need only an action.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The reduced-form proof is available because the normal form in the ambient free group is known, which is the uniqueness theorem for reduced words.

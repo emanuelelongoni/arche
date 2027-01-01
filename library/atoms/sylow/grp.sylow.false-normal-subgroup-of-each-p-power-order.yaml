@@ -13,3 +13,7 @@ source:
 references:
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.prime-power-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asserts a normal subgroup of order $p^k$, so the definition of a normal subgroup is needed.

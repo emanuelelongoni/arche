@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: 'The question asks for the numbers of sections, normalised sections and homomorphic sections of $\pi : G \to G/N$.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The map $\pi : G \to G/N$ has the quotient group $G/N$ as its target.'
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The case $N = A_3$ uses the alternating group inside the symmetric group.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The case $G = S_3$ requires the elements and orders in $S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Case (c) works in the direct product $C_4 \times C_2$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The groups $C_4$ and $C_2$ in cases (a) and (c) are the cyclic groups of orders $4$ and $2$ and are described concretely there.

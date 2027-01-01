@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The question asks for the groups fitting the template $[a,b\mid a^4=e,\ b^4=e,\ ab=ba]$, so the definition of a fitting template is used.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The classification is required up to isomorphism, so the definition of isomorphic groups is in use.

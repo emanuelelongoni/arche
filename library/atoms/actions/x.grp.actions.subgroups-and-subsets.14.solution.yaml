@@ -34,6 +34,31 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.realise-inside-a-concrete-group
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Part 1 gives $|gHg^{-1}| = |H|$ in (a), and the action law identifies $g(g^j H g^{-j})g^{-1}$ with $g^{j+1} H g^{-(j+1)}$ in the chain in (b).
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'For $gHg^{-1} \le H \le G$, the tower law gives $[G : gHg^{-1}] = [G : H]\,[H : gHg^{-1}]$, forcing the second factor to be $1$.'
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $g$ is an automorphism of $G$, so it carries the left cosets of $H$ bijectively to the left cosets of $gHg^{-1}$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The map $aH \mapsto gaHg^{-1} = (gag^{-1})(gHg^{-1})$ is a bijection between left cosets, so the notion of a left coset is required.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The argument compares $[G : H]$ with $[G : gHg^{-1}]$ and concludes from $[H : gHg^{-1}] = 1$ that the subgroups are equal.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: In (b) the assumption that $g$ has finite order gives $g^m = e$ with $m \ge 1$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness uses invertible $2 \times 2$ rational matrices and multiplies by the diagonal matrix with entries $2, 1$, giving rows $(1, 2m)$ and $(0, 1)$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The distinctness of the cosets $aH$ for diagonal entries $q, 1$ follows from the test for equality of two cosets.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'

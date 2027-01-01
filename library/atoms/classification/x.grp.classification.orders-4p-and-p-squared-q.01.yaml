@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for an element of order $4$ and an element $a$ of order $11$ or $13$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The subgroup $V_4$ appearing in the question is the four-group classified among the groups of order $4$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The phrase how an element or $V_4$ acts on $a$ refers to conjugation of $a$.

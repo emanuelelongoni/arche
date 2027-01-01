@@ -33,6 +33,28 @@ references:
 - tech.act-by-conjugation-on-elements
 - tech.count-orbits-by-averaging
 - x.grp.actions.orbit-stabiliser.16
+requires:
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: The solution begins from the fact that the number of commuting pairs is the group order times the number of conjugacy classes, and then only counts classes.
+- atom: grp.actions.eg-conjugation-in-s3
+  capability: apply
+  reason: Part (a) uses the three classes of $S_3$ counted in this example to get eighteen commuting pairs.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) uses the generators $r$ and $s$ of $D_4$ and the rule that conjugation by $s$ inverts rotations.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (b) and (d) bound class sizes by counting the elements that commute with $s$, $rs$ and $i$, which are centralisers.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: In (b) and (d) the class size times the centraliser order is the group order eight, forcing both sizes.
+- atom: grp.actions.eg-class-equation-of-a4
+  capability: apply
+  reason: Part (c) takes the four classes of $A_4$ from this example to get forty-eight commuting pairs.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) uses the elements of $Q_8$ in their matrix form, from which $j i j^{-1}=-i$ and the centrality of $\pm 1$ are checked.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.count-orbits-by-averaging]].'

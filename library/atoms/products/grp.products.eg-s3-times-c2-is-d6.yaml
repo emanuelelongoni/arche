@@ -21,3 +21,19 @@ references:
 - grp.products.product-universal-property
 - grp.zoo.dn
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The symmetries of the hexagon and the fact that a symmetry is determined by what it does to the vertices come from the definition of $D_n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $S_3\times C_2$ of $\varphi$ is an external direct product, and its coordinatewise multiplication gives the group of $12$ elements.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The two coordinate entries of $\varphi$ are homomorphisms, so the universal property makes $\varphi$ a homomorphism into $S_3\times C_2$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $Z(S_3\times C_2)=Z(S_3)\times C_2$ and the class sizes obtained from the class sizes of the two factors.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data sheet gives the order $6$, the trivial centre and the class sizes $1,2,3$ of $S_3$.

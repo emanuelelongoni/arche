@@ -26,6 +26,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Expanding powers such as $(x+y)^2=x+xy+yx+y$ uses associativity, distributivity and the additive group of the ring.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: The proof singles out elements that commute with every element and then combines them, so it uses the centre as the subring of central elements.
+- atom: ring.commutative
+  capability: read
+  reason: Part (b) ends by showing that every $x$ is central, which is the condition that the ring is commutative.
 proves: ring.noncomm.small-powers
 parts:
 - id: idea

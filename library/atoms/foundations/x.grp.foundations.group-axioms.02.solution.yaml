@@ -26,6 +26,19 @@ references:
 - grp.foundations.units-mod-n-form-a-group
 - grp.zoo.units-mod-n
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It identifies the invertible classes modulo $12$ as the classes $[a]$ with $\gcd(a,12)=1$ and says that they form a group under multiplication.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The list $[1],[5],[7],[11]$ and the reductions $25=2\cdot 12+1$, $49=4\cdot 12+1$ use residue classes modulo $12$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The statement that $5\cdot 5=25=2\cdot 12+1$ shows each element is its own inverse uses the meaning of an inverse relative to $[1]$.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The answer is written as the multiplication table with rows and columns labelled by $1,5,7,11$, so the layout of a group table is needed.
 annotations:
   technique_note:
   - None from the registry. The theorem on units mod $n$ gives the set, and the table is computed by division with

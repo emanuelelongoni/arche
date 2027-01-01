@@ -18,3 +18,22 @@ source_proof_group:
 - grp.classification.order-12-normal-sylow.proof-v4-by-c3
 references:
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups
+  capability: read
+  reason: The comparison calls this the four-subgroups proof, which lets $G$ permute its four subgroups of order $3$.
+- atom: grp.classification.order-12-normal-sylow.proof-v4-by-c3
+  capability: read
+  reason: The comparison calls this the semidirect proof, which works from inside $V_4$ and an element of order $3$.
+- atom: grp.sylow.conjugacy
+  capability: state
+  reason: The comparison says the four-subgroups proof needs the conjugacy of Sylow subgroups.
+- atom: grp.classification.s4-index-two-is-a4
+  capability: state
+  reason: The comparison names the lemma on $S_4$ as a prerequisite of the four-subgroups proof.
+- atom: grp.homs.aut-of-cyclic
+  capability: state
+  reason: The comparison says the semidirect proof uses that $C_4$ has no automorphism of order $3$.
+- atom: grp.homs.aut-of-v4
+  capability: state
+  reason: The comparison says the semidirect proof uses that $V_4$ has, up to renaming its elements, only one automorphism of order $3$.

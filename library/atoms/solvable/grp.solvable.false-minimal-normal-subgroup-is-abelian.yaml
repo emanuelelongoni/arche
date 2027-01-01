@@ -12,3 +12,10 @@ source:
   last: 396
 references:
 - grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The premise is that a normal subgroup is minimal among nontrivial normal subgroups, so that defining condition is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim concludes that such a minimal normal subgroup is abelian, so the commuting condition for an abelian group is directly what is asserted.

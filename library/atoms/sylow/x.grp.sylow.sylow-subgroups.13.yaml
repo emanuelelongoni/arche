@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The problem has $P\in\mathrm{Syl}_p(G)$ and its step 4 uses the maximality of $P$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Steps 2 to 4 speak of $p$-subgroups and of orders that are powers of $p$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $P/N$ and $G/N$ require the quotient-group construction.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step 3 quotes the correspondence theorem to write $\bar Q=Q/N$ for a subgroup $Q$ containing $N$.

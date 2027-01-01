@@ -17,3 +17,22 @@ references:
 - grp.free.trefoil-two-presentations
 - grp.free.von-dyck
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: It supplies the meaning of $G=\langle x, y\mid xyx=yxy\rangle$ and of the relator $xyxy^{-1}x^{-1}y^{-1}$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: It turns $x\mapsto(1\,2)$ and $y\mapsto(2\,3)$ into a homomorphism $G\to S_3$ once the relation is checked.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The computation of $G^{\mathrm{ab}}\cong\mathbb Z$ explains why abelian targets see only the common image of the two generators.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It is what makes every homomorphism from $G$ to an abelian group factor through $G^{\mathrm{ab}}\cong\mathbb Z$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: The image $1$ of $x$ under the homomorphism $G\to\mathbb Z$ is of infinite order, hence so is $x$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The products $(1\,2)(2\,3)(1\,2)$ and $(2\,3)(1\,2)(2\,3)$ are evaluated as permutations in $S_3$.

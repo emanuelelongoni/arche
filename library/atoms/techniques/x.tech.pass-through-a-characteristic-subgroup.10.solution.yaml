@@ -31,6 +31,37 @@ references:
 - grp.products.internal-direct-product
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: The centraliser $C=C_G(N)$ is normal in its normaliser, and here that normaliser is all of $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The equality $N_G(N)=G$ uses the definition of the normaliser of $N$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Membership in $C_G(N)$ is what lets $gcg^{-1}$ commute with the conjugate $g^{-1}xg$ and what defines $C$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: An element of $N\cap C$ commutes with all of $N$, so it belongs to the centre $Z(N)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The isomorphism between $N$ and $S_3$ transfers the triviality of the centre from $S_3$ to $N$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The centre of $S_3$ is trivial, which rules out a nonidentity element in $N\cap C$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restriction of conjugation by $g$ to the normal subgroup $N$ is an automorphism of $N$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: Every automorphism of $S_3$ is inner, which gives $n\in N$ with $gxg^{-1}=nxn^{-1}$ for all $x\in N$.
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: The step $g=n\cdot n^{-1}g\in NC$ uses the product of the subsets $N$ and $C$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Normality of $N$ and $C$, together with $NC=G$ and $N\cap C=\lbrace e\rbrace$, gives the internal direct product.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] and [[tech.recognise-a-product-from-inside]].'

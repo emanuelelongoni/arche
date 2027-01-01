@@ -39,6 +39,25 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.normal-subgroups-of-sn
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The notation in examples such as $(1\,2\,3\,4)$ and $(1\,2)(3\,4)$ is read through the cycle definition, the latter as a product of two disjoint transpositions.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The final check that the sum is $5!$ uses that each permutation has exactly one shape by uniqueness of the disjoint cycle decomposition.
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: The table's shapes are cycle types, with fixed points counted as $1$ so that the cycle lengths add up to $5$.
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: apply
+  reason: Counting the $4$-cycles from their least point and the $5$-cycles from $1$ uses that a cycle has no distinguished starting point, so each is counted once.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The entries such as the choice of $2$ points from $5$, which is $10$, and choosing the $3$ points ($10$ ways) are binomial-coefficient counts.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Getting $30$ from the choice of the fixed point ($5$ ways) and the $4$-cycles on the other four ($3! = 6$), and the other products, uses the product and fibre rules of counting.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

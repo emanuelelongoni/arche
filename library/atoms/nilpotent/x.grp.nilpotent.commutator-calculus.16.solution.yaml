@@ -50,6 +50,34 @@ references:
 - tech.rotate-with-three-subgroups-lemma
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
+requires:
+- atom: grp.order.eg-s3-and-c3xc3
+  capability: read
+  reason: It supplies the six subgroups $1,T_1,T_2,T_3,A_3,S_3$ of $S_3$ used in part (a).
+- atom: grp.cosets.eg-centralisers-in-s3-d4-q8
+  capability: read
+  reason: It gives that the centraliser of a transposition is the subgroup it generates and that the centraliser of a $3$-cycle is $A_3$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_3'=A_3$, so every $[H,K]$ is $1$ or $A_3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $A_3$ has prime order, its only subgroups are $1$ and $A_3$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Part 4 makes $[H,K]=1$ equivalent to every element of $H$ commuting with every element of $K$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: For normal $H,K,L$ it yields $[H,K,L]\le[K,L,H][L,H,K]$.
+- atom: grp.nilpotent.commutator-of-normal-products
+  capability: apply
+  reason: It ensures that the commutator terms and their product are normal in $G$, so $N$ may be used in the three subgroups lemma.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It lists the normal subgroups of $S_4$ that are tested and identifies $S_4'=A_4$.
+- atom: grp.solvable.eg-commutator-subgroups-in-s4
+  capability: apply
+  reason: It computes $[S_4,A_4]=A_4$, $[S_4,V_4]=[A_4,V_4]=V_4$ and $[V_4,V_4]=1$, the commutator values used in the test.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);

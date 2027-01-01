@@ -38,6 +38,34 @@ references:
 - grp.products.semidirect-product
 - tech.rotate-with-three-subgroups-lemma
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The proof places $G$ and $A$ in $\Gamma=G\rtimes A$, where conjugation by $\alpha$ is $\alpha(g)$ and $[g,\alpha]=g^{-1}\alpha^{-1}(g)$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Part 6 yields $[G,A,A]\le[N,A]=1$ and the symmetry part identifies $[A,G,A]$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: It is applied in $\Gamma$ to $A,G,A$ in part (a) and to $G,A,G$ with normal subgroup $M$ in part (b).
+- atom: grp.nilpotent.commutator-of-normal-products
+  capability: apply
+  reason: This shows that $M=[N,G]$ is normal in $G$, and the same normality is then transferred to $\Gamma$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: If $N$ is central, the condition gives $[N,G]=1$, which is then used to fix $G'$.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It lists the proper normal subgroups of $S_4$, including those occurring in part (c), and gives $S_4'=A_4$.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The map $\alpha(g)=v g v^{-1}$ is conjugation by $v=(1\,2)(3\,4)$, hence an automorphism of $S_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The check that $g^{-1}\alpha(g)$ lies in $V_4$ uses that a normal subgroup contains all conjugates of its elements.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The conclusion $A'=1$ in part (a) uses the derived subgroup of $A$.
 annotations:
   technique_note:
   - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first

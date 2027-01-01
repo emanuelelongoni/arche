@@ -25,3 +25,10 @@ references:
 - grp.free.coset-enumeration
 - grp.free.word-problem
 - tech.act-on-normal-forms
+requires:
+- atom: grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group
+  capability: read
+  reason: The comparison describes this as the coset-counting proof, needing only one computation and never describing an element of $G_n$.
+- atom: grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator
+  capability: read
+  reason: The comparison describes this as the rewriting proof, which gives a list of normal forms and a procedure to compare words.

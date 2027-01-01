@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question assumes that $K$ is a complement of $N$, so the reader needs the conditions $N\cap K=\{e\}$ and $NK=G$ that the candidate proof tests.
+- atom: grp.cosets.dedekind-law
+  capability: state
+  reason: The formulated proof uses Dedekind's law to obtain $N(K\cap H)=NK\cap H$ when $N\le H$, so its exact statement must be examined.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Several candidate lines assert normality in $G$ or in $H$, and deciding whether they belong requires the notion of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The candidate line asserting $K\cong G/N$ uses the quotient group by a normal subgroup, whose meaning must be understood.

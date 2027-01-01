@@ -20,6 +20,22 @@ source:
   last: 260
 references:
 - grp.permutations.regular-representations-centralise
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The groups $L = \lambda(G)$ and $R = \rho(G)$ of translations are the objects of the theorem.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 1 says that $L$ and $R$ are each other's centraliser in $\mathrm{Sym}(G)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 identifies $L \cap R$ with the translations by elements of $Z(G)$.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Part 3 expresses $\rho(g)$ and $\lambda(g)$ through the conjugation $c_g$.
+- atom: grp.products.holomorph
+  capability: read
+  reason: Part 3 says that $R$ lies in the holomorph of $G$ and describes its preimage there.
 relations:
 - relation: equivalent-to
   target: grp.permutations.regular-representations-centralise

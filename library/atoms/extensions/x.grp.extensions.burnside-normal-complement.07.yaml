@@ -21,3 +21,31 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The argument takes $P = V_4$ to be abelian, so the Klein four-group and its order $4$ are used in $V(x) = x^3 = x$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The claim at the end is that the kernel is a normal $2$-complement of $A_4$.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The letter $V$ denotes the transfer from $A_4$ to $P$, so its definition is needed.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: read
+  reason: The displayed formula $V(x) = \prod_j x_j^{-1} x^{n_j} x_j$ with $n_1 + \dots + n_r = 3$ is the cycle formula.
+- atom: grp.extensions.burnside-fusion
+  capability: read
+  reason: The assertion that a conjugate in $A_4$ of an element of $P$ is conjugate by an element of $N_{A_4}(P)$ is the fusion lemma.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_{A_4}(P)$ in the argument is the normaliser of $P$ in $A_4$, which is defined there.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The last step uses that $\ker V$ is normal in $A_4$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The order $12/4 = 3$ of the kernel follows from the image having order $4$ and $A_4$ having order $12$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The premise calls $P$ a Sylow $2$-subgroup of $A_4$, so the definition of a Sylow subgroup is used.

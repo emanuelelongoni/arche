@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Each part speaks of an extension, its kernel and its middle group, which are defined there.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Parts (a) and (c) ask about central extensions.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The question asks whether an extension splits, a notion defined there.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks whether the middle group is abelian.

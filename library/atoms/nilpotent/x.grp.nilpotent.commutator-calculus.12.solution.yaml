@@ -29,6 +29,34 @@ references:
 - grp.nilpotent.maximal-class
 - tech.check-on-generators
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The recurrence in the lower central series leads to $\gamma_i=\langle r^{2^{i-1}}\rangle$ and its stated orders.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $\langle r^2\rangle$ is normal in $G$ uses the conjugation criterion for normal subgroups.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Because $\langle r^2\rangle$ has an abelian quotient of order $4$, the criterion gives the inclusion needed for $\gamma_2=\langle r^2\rangle$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives the quotient orders, such as $2^{k+1}/2^{k-1}=4$ and the factor orders $2$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient of order $4$ is abelian because every group of order $p^2$ is abelian.
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: Part 2 says that the cosets of commutators of length $i$ in $r$ and $s$ generate $\gamma_i/\gamma_{i+1}$.
+- atom: grp.linear.heisenberg-over-the-integers
+  capability: apply
+  reason: Its class-$2$ presentation and normal form $x^a y^b z^c=(a,b,c+ab)$ with $z=[x,y]$ give the multiplication and centrality used for $H$ and $w=1+e_{13}$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $H\to\mathbb{Z}^2$ has kernel $\gamma_2$, so the first isomorphism theorem gives $H/\gamma_2\cong\mathbb{Z}^2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factor groups $\gamma_i/\gamma_{i+1}$ and $H/\gamma_2$ are quotient groups.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], [[tech.expand-a-commutator-of-products]].'

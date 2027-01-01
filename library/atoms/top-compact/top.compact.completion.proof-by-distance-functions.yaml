@@ -22,6 +22,31 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The proof uses the distance on $X$ and forms a new distance from $\sup_y|f(y)-g(y)|$ on bounded functions.
+- atom: top.baire.sequences
+  capability: read
+  reason: The completeness argument starts with a Cauchy sequence $(f_n)$ and concludes that $f_n\to f$ in $B(X)$.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: For each $y$ the real numbers $f_n(y)$ form a Cauchy sequence, so Cauchy's criterion gives the limit $f(y)$.
+- atom: ana.near.limits
+  capability: apply
+  reason: Letting $m\to\infty$ in $|f_n(y)-f_m(y)|\le\varepsilon$ yields $|f_n(y)-f(y)|\le\varepsilon$ for all $y$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The distance $\sup_y|f(y)-g(y)|$ and boundedness are expressed with least upper bounds.
+- atom: top.baire.complete
+  capability: read
+  reason: The argument proves $B(X)$ is complete and keeps completeness in a closed subset.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset $Y$ of the complete space $B(X)$ is complete.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The space $Y$ is taken to be the closure of $i(X)$ in $B(X)$, and this closure is what makes $i(X)$ dense in $Y$.
 proves: top.compact.completion
 parts:
 - id: idea

@@ -24,6 +24,22 @@ references:
 - grp.solvable.power-of-product-with-central-commutator
 - grp.zoo.false-exponent-p-means-abelian
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: In part (a), cancelling $x$ on the left of $xyxy=xxyy$ is the first reduction.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancelling $y$ on the right then leaves $yx=xy$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion that a group is abelian, or not, is read from the commutativity of every pair in both parts.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: For $U_3(\mathbb F_3)$ it gives $(xy)^3 = x^3 y^3 [y,x]^3$, which equals $x^3 y^3$ because the commutator has cube $e$.
+- atom: grp.linear.eg-heisenberg-over-f3
+  capability: read
+  reason: It identifies $U_3(\mathbb F_3)$ as the non-abelian group of exponent $3$ in which the coordinate product and commutator are computed.
 annotations:
   technique_note:
   - None from the registry for (a), which cancels; [[tech.compute-with-central-commutators]] for (b).

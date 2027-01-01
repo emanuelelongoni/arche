@@ -12,3 +12,16 @@ source:
   last: 491
 refutes: grp.order.false-zorn-with-sequences
 references: []
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The witness shows that countable subsets of $\mathbb{R}$ have no maximal element under inclusion, so the definition of maximal element is needed.
+- atom: grp.order.supremum
+  capability: read
+  reason: The union of the increasing sequence is asserted to be an upper bound in the poset, which uses the definition of upper bound.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The witness uses that a countable union of countable sets is countable to show that the union of an increasing sequence stays in the poset.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: The witness uses that $\mathbb{R}$ is uncountable to find $r\notin A$ and enlarge a countable subset.

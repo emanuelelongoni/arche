@@ -13,3 +13,10 @@ source:
   first: 428
   last: 434
 references: []
+requires:
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: 'The check that several subgroups of order $2$ rule these groups out uses the converse direction of the theorem: a cyclic group or a generalised quaternion group has exactly one subgroup of order $p$.'
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup $\langle x^2, xy \rangle \cong Q_8$ is used for its single involution, as recorded in the subgroup list for $Q_8$.

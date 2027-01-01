@@ -29,6 +29,25 @@ references:
 - grp.free.free-product-contains-free-group
 - grp.free.reduced-words
 - tech.induct-on-word-length
+requires:
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Uniqueness of the reduced form shows that the word after all merges is the value of the substituted word and is not $e$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The basis criterion then shows that the $w_n$ are pairwise different and form a free basis of the subgroup they generate.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The argument checks that the final block list is reduced and uses the meaning of a word in block form.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It gives $w_n^{-1}=b^{-n}a^{-n}$ when the inverse of $w_n=a^n b^n$ is substituted.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws combine the meeting blocks $b^{n_r}$ and $b^{-n_{r+1}}$ into the single block $b^{\,n_r-n_{r+1}}$, and similarly the $a$-blocks.
+- atom: grp.free.word
+  capability: apply
+  reason: The substitution of $w_n=a^n b^n$ and $w_n^{-1}=b^{-n}a^{-n}$ evaluates a word in the symbols $z_n$ at these elements of $F$.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]]: the proof studies what happens at each junction when one more letter

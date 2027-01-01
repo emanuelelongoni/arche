@@ -146,7 +146,7 @@ To exchange twice is to do nothing, and this is the identity $e$. So $a^2 = b^2 
 :::
 
 [^letters]: ![letters]
-  Read from top to bottom. At the left $(ab)^2 = abab$, at the right $a^2b^2 = aabb$, each time beginning with the last letter. The dark line follows the first of the three things.
+  Read from top to bottom. At the left $(ab)^2 = abab$, at the right $a^2b^2 = aabb$, each time beginning with the last letter. The thick line follows the first of the three things.
 
 :::atom grp.foundations.false-square-of-product | The square of a product
 *"In every group $(ab)^2 = a^2b^2$."*

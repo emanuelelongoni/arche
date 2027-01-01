@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that no element other than $0$ has finite order.
+- atom: grp.order.poset
+  capability: read
+  reason: The question asks for a total order on $G$, and that entry defines a total order as a partial order in which every two elements are comparable.

@@ -26,3 +26,22 @@ references:
 - x.grp.pgroups.normal-meets-centre.05
 - x.grp.pgroups.order-p-squared.12
 - x.grp.pgroups.order-p-squared.17
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: read
+  reason: The comparison concerns two proofs of part $4$ for a non-abelian group of order $p^3$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-from-centraliser-orders
+  capability: read
+  reason: This is the centraliser proof that sorts the elements into classes and gives the class sizes.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs
+  capability: read
+  reason: This is the commuting-pairs proof that counts pairs $(g, x)$ and divides by $|G|$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Both proofs need the orders of centralisers, and the formula uses $C_G(g)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The class counts and class sizes compared are those of conjugacy classes.
+- atom: grp.actions.commuting-pairs
+  capability: state
+  reason: The quoted formula for $k(G)$ in terms of centraliser orders is the general commuting-pairs count.

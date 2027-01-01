@@ -72,6 +72,16 @@ references:
 - tech.go-through-a-third-point
 - tech.keep-a-sequence-in-one-function
 - tech.pair-off-with-an-involution
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Step (e) concerns a sum with no end, so the definition of an infinite sum through its finite beginnings is used.
+- atom: ana.series.telescoping
+  capability: apply
+  reason: The infinite case appeals to that entry for what a telescoping sum leaves when one looks at the far end.
+- atom: ana.line.supremum
+  capability: read
+  reason: The condition that the numbers $b_n$ have a limit is the convergence of a sequence, which is defined there.
 grain: tactic
 parts:
 - id: cue

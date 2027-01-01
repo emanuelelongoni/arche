@@ -17,6 +17,19 @@ references:
 - grp.cosets.centraliser
 - grp.cosets.index-two-normal
 - grp.sylow.counting
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Since the class has two elements, the class-size formula gives $[G:C_G(a)]=2$ without any finiteness assumption.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $[G:C_G(a)]=2$ is an index, and that notion is used to invoke the index-two theorem.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument works with the centraliser $C_G(a)$ and its index.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, so $C_G(a)$ is the required normal subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution applies the class-size theorem to turn the class into a subgroup

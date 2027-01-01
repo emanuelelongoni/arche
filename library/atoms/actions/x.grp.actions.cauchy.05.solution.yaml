@@ -36,6 +36,28 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.sylow.counting
 - tech.count-elements-by-order
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The classification by prime order uses that a permutation's order is the least common multiple of its cycle lengths.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The solution writes every permutation as disjoint cycles before reading its order, so it uses the disjoint cycle decomposition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counting uses transpositions, $3$-cycles and $5$-cycles, so the reader needs the notion of a cycle.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The counts use binomial coefficients to choose the moved points in $S_4$ and $S_5$.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: The number of subgroups is read off by dividing the number of elements of order $p$ by $p - 1$.
+- atom: grp.actions.solutions-of-x-to-the-p
+  capability: apply
+  reason: The final check verifies the two congruences for the counts just found.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution speaks throughout of elements of order $p$, $2$, $3$ and $5$, so it uses the meaning of the order of an element.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

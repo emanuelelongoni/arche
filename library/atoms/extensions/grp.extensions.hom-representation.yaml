@@ -22,3 +22,16 @@ source:
   last: 265
 references:
 - grp.extensions.fixed-space-dimension
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The lemma concerns representations $(V,\rho)$ and $(W,\sigma)$ of $G$ and the action $g\cdot T=\sigma(g)\,T\,\rho(g)^{-1}$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The space $\operatorname{Hom}(V,W)$ consists of all linear maps $V\to W$.
+- atom: grp.extensions.character
+  capability: read
+  reason: The character formula uses $\chi_V$ and $\chi_W$ and the inner product $\langle\chi_W,\chi_V\rangle$.
+- atom: grp.extensions.fixed-space-dimension
+  capability: apply
+  reason: The consequent $\dim\operatorname{Hom}_G(V,W)=\frac{1}{|G|}\sum_{g\in G}\chi_W(g)\,\overline{\chi_V(g)}$ applies the average formula for the fixed-space dimension.

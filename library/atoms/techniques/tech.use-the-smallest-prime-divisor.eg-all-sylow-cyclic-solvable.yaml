@@ -19,3 +19,22 @@ references:
 - grp.extensions.z-group-is-solvable
 - grp.solvable.closure-properties
 - tech.induct-on-the-order
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim is about every Sylow subgroup of $G$ being cyclic, and the proof picks a Sylow $p$-subgroup $P$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion to be proved is that $G$ is solvable.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The group $K$ is a normal $p$-complement and its quotient $G/K$ is used in the induction.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: With $p$ the smallest prime and $P$ cyclic, this theorem gives the normal $p$-complement $K$ with $G/K\cong P$.
+- atom: grp.sylow.sylow-of-subgroup
+  capability: apply
+  reason: It shows that a Sylow subgroup of $K$ is also a Sylow subgroup of $G$, so the hypothesis makes it cyclic.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The induction closes with the fact that an extension of a solvable group by a cyclic group is solvable.

@@ -12,3 +12,16 @@ source:
   last: 431
 refutes: grp.solvable.false-complement-theorem-without-abelian
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: You must check that $N = A_5$ is a minimal normal subgroup of $S_5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: Since $A_5$ is simple, no smaller non-trivial normal subgroup of $S_5$ can lie inside it.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The point stabiliser $M = S_4$ has to be a maximal subgroup of $S_5$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: '$M$ has index $5$, a prime, so it is maximal.'

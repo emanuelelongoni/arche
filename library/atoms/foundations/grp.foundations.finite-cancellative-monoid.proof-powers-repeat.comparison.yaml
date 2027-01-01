@@ -16,3 +16,16 @@ source_proof_group:
 references:
 - grp.foundations.false-one-sided-cancellation-suffices
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: read
+  reason: The comparison concerns the statement of that theorem, including its right-cancellation hypothesis and the role of the identity.
+- atom: grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+  capability: read
+  reason: This is the translation proof whose way of finding the inverse and whose use of the identity are compared.
+- atom: grp.foundations.finite-cancellative-monoid.proof-powers-repeat
+  capability: read
+  reason: This is the repeating-powers proof whose naming of the inverse as a power is compared.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison refers to this definition for the order of an element, the least positive exponent at which a power equals the identity.

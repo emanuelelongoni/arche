@@ -4,11 +4,12 @@
 // approve it or comment on it. Nothing here runs on Vercel, and nothing that is written at the desk leaves this computer
 // by itself.
 import { execFile, execFileSync, spawn } from "node:child_process";
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { blamed, build, count, gather, made, open as pullRequests, python, ready, run } from "./prepare.mjs";
+import { dated, KINDS, numbers, register } from "./gaps.mjs";
 import { again, checks, offered, waits, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
@@ -16,7 +17,7 @@ const own = Number(process.env.DESK_PORT ?? 4600);
 // Beside the main checkout, whichever worktree the desk is started from, so that what was written outlives a worktree.
 const GIT = resolve(REPO, execFileSync("git", ["-C", REPO, "rev-parse", "--git-common-dir"], { encoding: "utf8" }).trim());
 const FOLDER = process.env.DESK_FOLDER ?? join(dirname(GIT), ".desk");
-const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand"), PULLS = join(FOLDER, "pulls.json");
+const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), VERIFY = join(FOLDER, "verify.json"), DAYS = join(FOLDER, "verify-days.json"), BY_HAND = join(FOLDER, "by-hand"), PULLS = join(FOLDER, "pulls.json");
 // Two copies of the site: one is read while the other is built. Each has two ports, for today and for nine days ahead.
 const COPIES = [join(FOLDER, "site"), join(FOLDER, "site-2")];
 const NOW = 0, LATER = 1;
@@ -37,7 +38,11 @@ const store = new Store(join(FOLDER, "data"));
 
 let list = null;
 const empty = { at: null, texts: [], beside: [], batches: [], names: {}, levels: [], atoms: null, online: null, astra: null, pulls: [] };
-const load = () => { list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : empty; };
+let online = null; // what is online and still to verify, as verify.py found it
+const load = () => {
+  list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : empty;
+  try { online = JSON.parse(readFileSync(VERIFY, "utf8")); } catch { online = null; } // it is counted again after the next fetching
+};
 load();
 const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
 
@@ -45,14 +50,16 @@ const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
 function page(path) {
   const kept = store.read(), here = trim(path), some = all(kept);
   const text = some.find((t) => t.path === here) ?? some.find((t) => t.kind === "inquiry" && here.startsWith(`${t.path}/`)) ?? null; // a chapter
+  const still = online && register({ texts: online.texts.filter((t) => t.path === here || t.path?.startsWith("/inquiry/") && here.startsWith(`${t.path}/`)) }, kept).texts[0];
+  const verify = still?.gaps.length ? still : null;
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
-  if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
+  if (!text) return { made: live.made, verify, text: null, comments: loose, next: first(kept) };
   const order = text.beyond ? list.beyond.find((f) => f.field === text.beyond).parts.flatMap((p) => p.texts) : []; // as the section shows them
   const line = text.beyond ? order.map((id) => some.find((t) => t.id === id)).filter(Boolean) : some.filter((t) => !t.beyond && t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
-    made: live.made, text: { ...text, standing: standing(text, kept), checks: checks(text) }, comments: comments(text.id, kept),
+    made: live.made, verify, text: { ...text, standing: standing(text, kept), checks: checks(text) }, comments: comments(text.id, kept),
     next: short([...line.slice(at + 1), ...line.slice(0, at)].find(open)), before: short(line.slice(0, at).findLast(open)),
     left: line.filter((t) => t === text || open(t)).length,
   };
@@ -68,7 +75,7 @@ const job = { step: null, detail: null, failed: null, limited: false }; // limit
 const servers = new Map(); // port: {child, up, ready}
 const listeners = new Set();
 const tell = (what) => { for (const res of listeners) res.write(`event: ${what}\ndata: ${JSON.stringify(what === "job" ? shown() : {})}\n\n`); };
-const shown = () => ({ ...job, up: !!servers.get(port(live.copy, NOW))?.up, at: live.at, out: live.out, auto: !existsSync(BY_HAND) });
+const shown = () => ({ ...job, verifying, up: !!servers.get(port(live.copy, NOW))?.up, at: live.at, out: live.out, less: live.less ?? [], unverified, auto: !existsSync(BY_HAND) });
 
 const answers = (at) => new Promise((done) => http.get({ host: "127.0.0.1", port: at, path: "/robots.txt" }, (r) => { r.resume(); done(true); }).on("error", () => done(false)));
 
@@ -100,6 +107,7 @@ const stop = (copy) => Promise.all([...servers].filter(([at]) => copy === undefi
   setTimeout(() => { child.kill("SIGKILL"); done(); }, 4000).unref();
 })));
 
+let fresher = null; // a newer desk, once one is merged
 let counted = 0, tried = null; // when the last fetch or count began, and what the last fetch was made from
 
 /** Fetches what is new and builds it in the copy that nobody reads. Only when that one answers does it take the other's place. */
@@ -125,21 +133,25 @@ async function refresh() {
     tried = sign;
     await stop(copy);
     for (let round = 1; ; round++) {
-      await gather(REPO, site, pulls, say);
+      const less = await gather(REPO, site, pulls, say);
       const now = await made(site);
       if (now === live.made && built()) {
         await count(TOOLS, site, `${LIST}.new`, say);
-        live = { ...live, sign, out, at: new Date().toISOString() };
+        live = { ...live, sign, out, less, at: new Date().toISOString() };
         break;
       }
+      // The model that reads each text for the search by meaning takes minutes. What it read for the other copy is taken over.
+      const read = (c) => join(web(c), ".next", "cache", "meaning");
+      if (existsSync(join(read(1 - copy), "points.bin"))) cpSync(read(1 - copy), read(copy), { recursive: true });
       // Counting works beside the building, and says nothing of its own. A site that did not get finished must not look so.
       rmSync(join(web(copy), ".next", "BUILD_ID"), { force: true });
-      const [counting, building] = await Promise.allSettled([count(TOOLS, site, `${LIST}.new`, () => {}), build(site, say)]);
+      const vain = new AbortController(); // a site that does not build is put together anew, so nobody waits for its numbers
+      const [counting, building] = await Promise.allSettled([count(TOOLS, site, `${LIST}.new`, () => {}, vain.signal), build(site, say).catch((e) => { vain.abort(); throw e; })]);
       const failed = [building, counting].find((r) => r.status === "rejected")?.reason;
       if (!failed) {
         say("Opening the new site");
         if (!(await start(copy, NOW))) throw new Error("The new site was built, but did not start.");
-        live = { copy, sign, made: now, out, at: new Date().toISOString() };
+        live = { copy, sign, made: now, out, less, at: new Date().toISOString() };
         break;
       }
       // Work that is half done may not build. It waits outside, so that it does not hold up the rest.
@@ -154,6 +166,8 @@ async function refresh() {
     load();
     tell("data");
     if (live.copy === copy && built(1 - copy)) await stop(1 - copy);
+    fresher = await newer();
+    verify();
   } catch (e) {
     console.error(e);
     job.failed = e.message;
@@ -161,6 +175,37 @@ async function refresh() {
   }
   Object.assign(job, { step: null, detail: null });
   tell("job");
+}
+
+let verifying = false, unverified = null; // why the last count of what is still to verify failed
+
+/** Looks through what is online for what is still to verify. It works beside everything else, after the texts are there. */
+async function verify() {
+  if (verifying) return;
+  verifying = true;
+  unverified = null;
+  tell("job");
+  try {
+    await run("nice", [await python(FOLDER), join(TOOLS, "verify.py"), VERIFY], { cwd: REPO, env: { ...process.env, ARCHE_GITHUB_STALE: "1" } });
+    load();
+    const today = new Date().toLocaleDateString("en-CA");
+    writeFileSync(DAYS, JSON.stringify(dated(days(), numbers(register(online, store.read())), today)));
+  } catch (e) {
+    console.error(`Could not count what is still to verify: ${e.message}`);
+    unverified = String(e.stderr || e.message).trim().split("\n").at(-1).slice(0, 300);
+  }
+  verifying = false;
+  tell("job");
+  tell("data");
+}
+const days = () => (existsSync(DAYS) ? JSON.parse(readFileSync(DAYS, "utf8")) : []);
+
+/** How many changes to the desk itself are merged and not in this copy, and how to get them. */
+async function newer() {
+  const git = (...args) => run("git", ["-C", REPO, ...args]), base = "claude/inquiry-uniform-fibres";
+  const missing = Number(await git("rev-list", "--count", "--no-merges", `HEAD..origin/${base}`, "--", "tools/desk", "tools/astra.py", "tools/astra_work.py").catch(() => 0));
+  const branch = await git("branch", "--show-current").catch(() => "");
+  return missing ? { missing, how: branch === base ? "git pull" : `git pull origin ${base}` } : null;
 }
 
 const PAUSE = 10 * 60e3; // a build keeps the computer busy for minutes, and the threads push all the time
@@ -179,6 +224,7 @@ async function look() {
     renameSync(`${LIST}.new`, LIST);
     load();
     tell("data");
+    if (Date.now() - Date.parse(online?.at ?? 0) > 60 * 60e3) verify();
   } catch (e) {
     console.error(`Could not look for what is new: ${e.message}`); // no network, most likely; the next minute tries again
   }
@@ -189,6 +235,8 @@ async function look() {
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".wasm": "application/wasm", ".png": "image/png", ".map": "application/json" };
 const give = (res, status, type, body) => res.writeHead(status, { "content-type": type, "cache-control": "no-store" }).end(body);
+/** How many texts online lack something, and in how many a fault is known. */
+const lacks = (texts) => ({ left: texts.filter((t) => t.state !== "clear").length, known: texts.filter((t) => t.state === "known").length });
 const json = (res, value, status = 200) => give(res, status, "application/json", JSON.stringify(value));
 
 /** The desk's own files, and those it borrows from the site: formulas and the typeface. */
@@ -277,21 +325,26 @@ const deeds = {
     if (id && store.all("verdicts")[id]?.verdict === "approve") store.drop("verdicts", id);
   },
   uncomment({ name }) { store.drop("notes", name); store.drop("replies", name); },
+  /** What is still to verify: these texts first, or this matter is settled. `wish: null` takes it back. */
+  wish({ items, wish, words = "" }) {
+    if (![null, "first", "settled"].includes(wish)) throw new Refused("There is no such wish.");
+    for (const { id, title } of items) wish === null && !store.all("wishes")[id]?.handed ? store.drop("wishes", id) : store.put("wishes", id, { wish: wish ?? "dropped", ...(id.startsWith("matter.") && { about: store.all("matters")[id.slice(7)]?.say }), title: String(title), words: String(words).trim(), at: stamp() });
+  },
   answer({ id, words = "", choice = null, done = false }) {
     if (!store.all("tasks")[id]) throw new Refused("This assignment is not at the desk any more.");
     store.put("answers", id, { words, choice, done, at: stamp() });
   },
   handed({ names }) {
     const at = stamp();
-    for (const kind of ["notes", "verdicts", "answers", "releases"]) {
+    for (const kind of ["notes", "verdicts", "answers", "releases", "wishes"]) {
       const kept = store.all(kind);
       for (const id of names[kind] ?? []) if (kept[id]) store.put(kind, id, { ...kept[id], handed: at });
     }
   },
-  /** A file from Claude: assignments and replies, by kind and name. A null takes one away. */
+  /** A file from Claude: assignments, replies, and matters still to verify, by kind and name. A null takes one away. */
   bring(sent) {
-    const some = ["tasks", "replies", "board"].flatMap((kind) => Object.entries(sent[kind] ?? {}).map(([id, value]) => [kind, id, value]));
-    if (!some.length) throw new Refused("There are no assignments, replies or dates in this file.");
+    const some = ["tasks", "replies", "board", "matters"].flatMap((kind) => Object.entries(sent[kind] ?? {}).map(([id, value]) => [kind, id, value]));
+    if (!some.length) throw new Refused("There are no assignments, replies, dates or matters in this file.");
     if (!some.every(([kind, id]) => sane(kind, id))) throw new Refused("This file holds names the desk cannot keep.");
     for (const [kind, id, value] of some) value === null ? store.drop(kind, id) : store.put(kind, id, value);
     return { brought: some.length };
@@ -319,7 +372,19 @@ async function api(req, res, url) {
     if (name === "groups") return json(res, list.groups?.find((g) => g.id === url.searchParams.get("id"))?.entries ?? []);
     if (name === "state") {
       const next = release(kept, all(kept), list.beside), groups = offered(kept, list.groups).map(({ entries, ...g }) => g);
-      return json(res, { ...list, texts: all(kept).map((t, _, some) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+      // The heavy parts are asked for when they are shown: what changed in each text, the plan, and the names of everything.
+      const { levels, names, beside, made, ...light } = list;
+      return json(res, { ...light, planned: levels.length > 0, register: online && { at: online.at, texts: online.texts.length, ...lacks(register(online, kept).texts) }, texts: all(kept).map(({ changes, needs, ...t }, _, some) => ({ ...t, ...(changes && { changed: changes.length }), checks: checks(t), standing: standing(t, kept), passes: passes({ ...t, needs }, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), fresher, job: shown() });
+    }
+    if (name === "changes") return json(res, Object.fromEntries((url.searchParams.get("of") ?? "").split(",").map((id) => [id, list.texts.find((t) => t.id === id)?.changes ?? []])));
+    if (name === "levels") return json(res, list.levels);
+    if (name === "names") return json(res, list.names);
+    if (name === "verify") {
+      if (!online) return json(res, null);
+      const part = url.searchParams.get("part");
+      if (part) return json(res, ["entries", "sentences", "narrow"].includes(part) ? online[part] : []);
+      const { entries, sentences, narrow, ...found } = register(online, kept);
+      return json(res, { ...found, kinds: Object.fromEntries(Object.entries(KINDS).map(([k, [title, says]]) => [k, { title, says }])), entries: entries.length, sentences: sentences.length, narrow: narrow.length, days: days() });
     }
     if (name === "page") return json(res, page(url.searchParams.get("path") ?? "/"));
     if (name === "log") return json(res, published());
@@ -419,9 +484,13 @@ desk.listen(own, "127.0.0.1", () => {
   show();
   // Claude may write assignments and replies straight into the folder.
   let soon;
-  for (const kind of ["tasks", "replies", "board"]) watch(join(store.folder, kind), () => { clearTimeout(soon); soon = setTimeout(() => tell("data"), 150); });
+  for (const kind of ["tasks", "replies", "board", "matters"]) watch(join(store.folder, kind), () => { clearTimeout(soon); soon = setTimeout(() => tell("data"), 150); });
   if (!list.at || !built()) refresh();
-  else start(live.copy, NOW);
+  else {
+    start(live.copy, NOW);
+    if (!online) verify();
+  }
+  newer().then((f) => { fresher = f; });
   setInterval(look, 60e3);
 });
 const close = async () => { await stop(); process.exit(); };

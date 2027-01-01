@@ -26,6 +26,28 @@ references:
 - grp.sylow.simple-of-order-60
 - grp.sylow.simple-of-order-60.proof-index-five-subgroup
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.sylow.order-60-sylow-numbers
+  capability: apply
+  reason: The existence of a subgroup of order $12$ in part (a) and the exclusions in parts (b) and (c) are read from the normaliser order and forbidden indices in this theorem.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: The identification $G\cong A_5$ in parts (d) and (e) comes from this theorem for a simple group of order $60$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The statements that order $6$ needs cycles of lengths $3$ and $2$ and order $4$ needs a $4$-cycle use the rule that the order is the least common multiple of the cycle lengths.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The fact that the permutations $(a\,b\,c)(d\,e)$ and $(a\,b\,c\,d)$ are odd follows from the sign rule for cycles.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusion that neither odd permutation lies in $A_5$ uses the definition of $A_5$ as the even permutations.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (b) and (c) speak of subgroups of index $4$ or $3$, so the index of a subgroup is used.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) obtains a subgroup of order $12$ as a normaliser of a Sylow $2$-subgroup, so the normaliser notion is used.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]].'

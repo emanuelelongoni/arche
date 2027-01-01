@@ -19,3 +19,28 @@ source_proof_group:
 - grp.sylow.order-12.proof-act-on-cosets
 references:
 - grp.sylow.false-four-sylow-3-means-s4
+requires:
+- atom: grp.sylow.order-12.proof-act-on-cosets
+  capability: read
+  reason: The comparison contrasts the coset-action proof with the four-Sylow proof, so the reader must know what it checks.
+- atom: grp.sylow.order-12.proof-act-on-four-sylows
+  capability: read
+  reason: The comparison says this proof uses $n_3$ equal to the index and hence that normalisers are subgroups themselves.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Both proofs use the Sylow count $n_3$ as the index of the normaliser.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The equality $N_G(P) = P$ and the cosets of $P$ are written with the normaliser notation.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The map from cosets to Sylow $3$-subgroups uses the fact that those subgroups are the conjugates of $P$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The coset-action proof checks faithfulness by showing that the core is trivial.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The step from trivial core to faithfulness is the statement that the kernel of the coset action is the core.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison mentions an image of index $2$ in $S_4$ and the cosets of $P$, so the index notion is required.

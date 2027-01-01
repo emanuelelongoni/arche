@@ -16,6 +16,19 @@ references:
 - grp.actions.prime-power-order-by-elements
 - grp.foundations.exponent-two-abelian
 - grp.zoo.elementary-abelian
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The first proof starts from an odd prime divisor of $|G|$ and invokes Cauchy's theorem to get an element $x$ of order $q$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $x$ has order $q$ and $x^2 = e$, the criterion forces $q$ to divide $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof speaks of an element of order $q$ and elements of order $1$ or $2$, so it needs the definition of the order of an element.
+- atom: grp.actions.prime-power-order-by-elements
+  capability: apply
+  reason: The final equivalent argument uses the criterion that having element orders powers of $2$ forces the group order to be a power of $2$.
 annotations:
   technique_note:
   - None from the registry. The solution applies Cauchy's theorem to a prime that is to be ruled out.

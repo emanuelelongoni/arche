@@ -24,6 +24,31 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
 - x.grp.solvable.mixed-sheet.05
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They supply the Sylow count and the conjugacy used to order lines d, g and e.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: It gives the homomorphism to a symmetric group that line b invokes.
+- atom: grp.homs.order-of-image-finite-codomain
+  capability: apply
+  reason: It restricts the image order by the target order and so explains why line h rules out injectivity.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It makes the transitivity stated in line e force the orbit size to divide the image order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It links $K$ with the image and justifies the computation of $|K|$ used in line e.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It converts the non-injectivity in line h into $K\ne1$, which the answer uses against line f.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: It justifies the solvability conclusion drawn in line a from the kernel and the image.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It provides the solvability of the small groups invoked in the argument.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

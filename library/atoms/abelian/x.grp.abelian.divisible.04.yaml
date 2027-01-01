@@ -18,3 +18,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The definition is needed to understand the divisible groups mentioned as sources in part (d).
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition introduces the group $\mathbb{Q}/\mathbb{Z}$ in which the required subgroups are sought.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The phrases isomorphic to a subgroup and isomorphic to a quotient are the content of all four parts.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (a), (b) and (c) ask for subgroups of $\mathbb{Q}/\mathbb{Z}$ or of its finite powers.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (d) asks whether $C_2$ can be a quotient of a divisible group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $(\mathbb{Q}/\mathbb{Z})^k$ in part (c) is formed using the external direct product.

@@ -19,3 +19,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Step 1 quotes Cauchy's theorem to obtain subgroups P of order 3 and Q of order 7.
+- atom: grp.actions.smallest-prime-index
+  capability: read
+  reason: Step 2 applies the theorem on a subgroup whose index is the smallest prime dividing the order.
+- atom: grp.cosets.index
+  capability: read
+  reason: Steps 2 and 3 turn the indices 3 and 7 of Q and P into statements about normality.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The steps assert normality of Q and P and use normal subgroups in the final step.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step 4 says $|P\cap Q|$ divides both $3$ and $7$, so Lagrange gives $P\cap Q=\{e\}$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: The groups of prime orders $3$ and $7$ are written as $C_3$ and $C_7$ in the final line.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: Step 5 passes from normal subgroups meeting only in $e$ and commuting to $G=PQ\cong P\times Q$.
+- atom: grp.products.crt
+  capability: read
+  reason: The final identification $C_3\times C_7\cong C_{21}$ is the product theorem for cyclic groups of coprime order.

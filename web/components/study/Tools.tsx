@@ -11,6 +11,7 @@ const DRAW: Record<string, ReactNode> = {
   marker: <path d="M9 14.5l-2.5 2.6V20H11l1-1.5M9 14.5l6.4-9.3a1.6 1.6 0 0 1 2.3-.4l1.7 1.3a1.6 1.6 0 0 1 .3 2.3L12 18.5 9 14.5z" />,
   eraser: <path d="M8.5 19.5H20M13 5.5l5.5 5.5-7 7.5H8L4.5 15a1.5 1.5 0 0 1 0-2.1L13 5.5zM8.7 9.5l5.7 5.7" />,
   hand: <path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />,
+  comment: <path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 4V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5zM8 9h8M8 12h5" />,
   text: <path d="M5 7V5h14v2M12 5v14M9 19h6" />,
   board: <path d="M4 5.5h16v11H4zM12 16.5V20M8.5 20h7M8 12.5c1.5-4 3 1 4.5-1.5S15 10 16 9" />,
   link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" />,
@@ -26,6 +27,7 @@ const NAME: Record<Tool, string> = {
   marker: "Highlighter",
   eraser: "Eraser, for ink and for things",
   hand: "Move about",
+  comment: "Comment, on words or anywhere. It is private",
   text: "Type a note",
   board: "Place a whiteboard",
   link: "Place a link",
@@ -37,13 +39,19 @@ const Icon = ({ name }: { name: string }) => (
   </svg>
 );
 
+/** The words the reader had selected before opening the case. */
+function selected(): Range | null {
+  const s = getSelection();
+  return s?.rangeCount && !s.isCollapsed ? s.getRangeAt(0).cloneRange() : null;
+}
+
 /** The pencil case. Closed it is one button in the corner. */
 export function Tools({ board, undo, redo, clear, written, ink }: { board?: boolean; clear: () => void; undo?: () => void; redo?: () => void; written: boolean; ink: Ink }) {
   const { on, tool } = useTools();
   if (!on && !board)
     return (
       <div className="case case--shut" data-study="">
-        <button type="button" onClick={() => tools.set({ on: true, tool: "pen" })} aria-label="Write on this page" title="Write on this page">
+        <button type="button" onClick={() => tools.set({ on: true, tool: "pen", chosen: selected() })} aria-label="Write on this page" title="Write on this page">
           <Icon name="pen" />
         </button>
       </div>
@@ -58,12 +66,12 @@ export function Tools({ board, undo, redo, clear, written, ink }: { board?: bool
       <span>{(board ? (["hand", "pen", "marker", "eraser"] as const) : (["pen", "marker", "eraser"] as const)).map(pick)}</span>
       <span className="case__inks">
         {(Object.keys(INK) as Ink[]).map((i) => (
-          <button key={i} type="button" aria-pressed={ink === i} aria-label={{ ink: "Black ink", canopy: "Green ink", clay: "Red ink" }[i]} onClick={() => tools.set({ ink: i, tool: tool === "marker" ? "marker" : "pen" })}>
+          <button key={i} type="button" aria-pressed={ink === i} aria-label={{ ink: "Black ink", canopy: "Green ink", clay: "Red ink" }[i]} onClick={() => tools.set({ ink: i, tool: tool === "marker" || tool === "comment" ? tool : "pen" })}>
             <i style={{ background: INK[i] }} />
           </button>
         ))}
       </span>
-      <span>{(["text", "board", "link", "object"] as const).map(pick)}</span>
+      <span>{(board ? (["text", "board", "link", "object"] as const) : (["comment", "text", "board", "link", "object"] as const)).map(pick)}</span>
       <span>
         <button type="button" disabled={!undo} onClick={undo} aria-label="Undo" title="Undo">
           <Icon name="undo" />

@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
+import { groundOnSite } from "./subjectKeys.ts";
 import type { Plan, PlanInquiry, PlanReading } from "./plan";
 
 export interface Asked {
@@ -134,11 +135,12 @@ export interface Course {
 export function courses(root: string, readings: { id: string }[]): { backgrounds: Record<string, string>; paths: Course[] } {
   const f = path.join(root, "library", "paths", "ideas.yaml");
   if (!existsSync(f)) return { backgrounds: {}, paths: [] };
+  const shown = (of: Record<string, string>) => Object.fromEntries(Object.entries(of).filter(([k]) => groundOnSite(k)));
   const { backgrounds, paths } = parse(readFileSync(f, "utf8")) as { backgrounds: Record<string, string>; paths: (Omit<Course, "stations"> & { stations: { title: string; why: string; read: string[] }[] })[] };
   const at = (id: string) => {
     const i = readings.findIndex((r) => r.id === id);
     if (i < 0) throw new Error(`library/paths: ${id} is not placed`);
     return i;
   };
-  return { backgrounds, paths: paths.map((p) => ({ ...p, for: p.for ?? {}, stations: p.stations.map((s) => ({ ...s, read: s.read.map(at) })) })) };
+  return { backgrounds: shown(backgrounds), paths: paths.map((p) => ({ ...p, for: shown(p.for ?? {}), stations: p.stations.map((s) => ({ ...s, read: s.read.map(at) })) })) };
 }

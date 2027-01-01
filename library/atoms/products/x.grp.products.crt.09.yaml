@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks when the product of the groups $G_i$ is cyclic and whether each factor is cyclic, so the notion of cyclic group is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the question is the direct product of the finitely many groups $G_i$, so the construction is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The condition refers to the orders $|G_i|$ of the finite groups $G_i$, so the order of a finite group must be understood.

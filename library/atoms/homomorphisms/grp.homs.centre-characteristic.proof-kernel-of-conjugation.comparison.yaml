@@ -26,3 +26,19 @@ source_proof_group:
 - grp.homs.centre-characteristic.proof-kernel-of-conjugation
 references:
 - grp.homs.false-characteristic-is-fully-invariant
+requires:
+- atom: grp.homs.centre-characteristic.proof-push-the-property
+  capability: read
+  reason: The comparison calls this the direct proof and contrasts its element-by-element argument with the kernel proof.
+- atom: grp.homs.centre-characteristic.proof-kernel-of-conjugation
+  capability: read
+  reason: The comparison follows the kernel proof's use of the centre as a kernel of conjugation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison's kernel proof reads $Z(G)$ as the elements whose conjugation is the identity.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The identity comparing $f\, c_z$ with $c_{f(z)}\, f$ uses that conjugation by an element is an automorphism.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The comparison concludes that the described sets are characteristic, so the meaning of characteristic subgroup is required.

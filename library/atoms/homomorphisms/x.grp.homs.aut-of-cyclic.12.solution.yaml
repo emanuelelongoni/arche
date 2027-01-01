@@ -26,6 +26,28 @@ references:
 - grp.homs.units-mod-odd-prime-power
 - grp.sylow.order-pq
 - tech.count-elements-by-order
+requires:
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: It gives that $(\mathbb{Z}/p^e)^\times$ is cyclic of order $N = p^{e-1}(p - 1)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: It supports the assertion that a solution $x$ of $x^2\equiv -1$ is coprime to $p$ and hence a unit.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof speaks of the order of $-1$ and of $x$, with $x^4\equiv 1$ and $x^2\not\equiv 1$ forcing order $4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It says a cyclic group has only one subgroup of order $2$, so $-1$ is its only element of order $2$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $x^4\equiv 1$ and $x^2\not\equiv 1$ into the order of $x$ dividing $4$ but not $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $4$ divides $N = p^{e-1}(p - 1)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives order $4$ to $x = c^{N/4}$ when $c$ generates $G$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

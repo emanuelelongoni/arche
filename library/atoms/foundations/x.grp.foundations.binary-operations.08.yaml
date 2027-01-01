@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The setting is a monoid with neutral element $e$, and the proof uses both its associative law and the identities $b a^0=b e=b=e b=a^0 b$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis is $ab=ba$, and one of the listed statements speaks of $b$ commuting with every element of $M$.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The steps use $a^0$, $a^n$ and the recursive relation $a^{n+1}=a^n a$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: One of the listed statements assumes that $a^n$ is invertible, although the hypotheses give only $ab=ba$ in a monoid.

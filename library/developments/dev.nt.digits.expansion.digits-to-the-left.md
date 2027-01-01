@@ -107,7 +107,7 @@ Nothing is wrong. But among these numbers a product can be $0$ although no facto
 There is a good reason. A remainder modulo $10^n$ is the same as [a pair of remainders][^pair], one modulo $2^n$ and one modulo $5^n$. So a $10$-adic integer is a pair of a $2$-adic and a $5$-adic integer, and one calculates with the two entries separately. The number $e$ is the pair $(1, 0)$, and $1 - e$ is the pair $(0, 1)$. Their product is $(0, 0)$.
 
 [^pair]: ![pair]
-  The last digits, sorted by their remainders modulo $2$ (rows) and modulo $5$ (columns). The dark digits $5$ and $6$ are the last digits of $e$ and of $1 - e$.
+  The last digits, sorted by their remainders modulo $2$ (rows) and modulo $5$ (columns). The digits $5$ and $6$ in the shaded cells are the last digits of $e$ and of $1 - e$.
 
 ::drills ten
 

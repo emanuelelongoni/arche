@@ -9,6 +9,19 @@ source:
   first: 142
   last: 144
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the two groups of order $4$ is the cyclic group $C_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The other group is the Klein four-group $V_4$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem concludes that every group of order $4$ is abelian.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Each group of order $4$ is claimed to be isomorphic to exactly one of the two.
 relations:
 - relation: specialises
   target: grp.pgroups.order-p-squared

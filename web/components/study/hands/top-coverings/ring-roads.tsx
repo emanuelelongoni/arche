@@ -33,7 +33,7 @@ export default function RingRoads() {
   const home = at.length === 0;
   return (
     <>
-      <p>Walk on two ring roads that touch at the crossing. One round is a or b, forwards or backwards. The picture is the map: every way to the crossing has its own place.</p>
+      <p>Walk on two ring roads that touch at the crossing. One round is a or b, forwards or backwards. The picture is a part of the map, up to five rounds from the beginning. Every word in which nothing can be cancelled has its own crossing. At the edge of the picture you can only go back.</p>
       <div className="choose" role="group" aria-label="Walk one round">
         {STEPS.map((l) => (
           <button key={l} type="button" disabled={at.length >= MOST && at[at.length - 1] !== -l} onClick={() => setWalk([...walk, l])}>
@@ -56,7 +56,7 @@ export default function RingRoads() {
         <p className="big">
           {walk.length === 0 ? "You are at the beginning." : `Rounds on a: ${dec(p, 0)}, on b: ${dec(q, 0)}. The place is ${home ? "the beginning" : at.map((l) => NAME[l]).join(" ")}.`}
         </p>
-        <p>{walk.length === 0 ? "Try a, b, a⁻¹, b⁻¹." : home ? "The whole walk can be pulled together." : counts ? "The counts say that you are back. The map says that you are not." : "Counts alone would not tell which way you came."}</p>
+        <p>{walk.length === 0 ? "Try a, b, a⁻¹, b⁻¹." : home ? "The whole walk can be pulled together." : counts ? "The counts say that you are back. The map says that you are not." : "On the full map different crossings can have the same counts."}</p>
       </div>
     </>
   );

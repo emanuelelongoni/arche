@@ -19,6 +19,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The argument checks that the product of two transpositions is even and that $\Delta$ changes sign under each transposition.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Transpositions generate all permutations, so invariance under every transposition is the same as being symmetric, as used for $b$ and $\Delta^2$.
+- atom: ring.free.roots
+  capability: apply
+  reason: Putting $x_i=x_j$ gives $h=-h$, hence $h=0$, so $x_i-x_j$ is a factor of $h$.
+- atom: ring.content.prime-polynomial
+  capability: apply
+  reason: It makes the irreducible linear factors $x_i-x_j$ prime in the polynomial ring.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Since the factors $x_i-x_j$ are prime and none is a multiple of another, their product $\Delta$ divides $h$.
 proves: ring.invariants.alternating
 parts:
 - id: idea

@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Take three layers with two elements each. A layer is what one sees of a group between two of its subgroups, so it is a quotient. Stick the lower two together, so that they become a clock with four hours. Stick the upper two together in the same way. What stands there is a clock with eight hours: the multiples of $4$ are the lowest layer, the multiples of $2$ are the lower two layers, and [modulo $4$ one sees the upper two][^tower].
+Take three layers with two elements each. All groups on this page are commutative. If $H\subseteq G$ are two subgroups, the *layer* between them is the quotient $G/H$. Stick the lower two together, so that they become a clock with four hours. Stick the upper two together in the same way. What stands there is a clock with eight hours: the multiples of $4$ are the lowest layer, the multiples of $2$ are the lower two layers, and [modulo $4$ one sees the upper two][^tower].
 
 [^tower]: ![tower]
   Three layers of $\mathbb Z/8$. In the top layer all odd numbers together are one element, and in the middle layer $2$ and $6$ are one. The other element of these layers is $0$. The lower bracket is the submodule $\{0,2,4,6\}$. The upper bracket is what one sees modulo $\{0,4\}$.
@@ -71,12 +71,12 @@ This is a surprise. The question on three layers has become a question on one ma
 *What stands in the way of a tower is an extension of the relations of $C$ by the lowest layer.*
 
 :::pause
-Work over the ring $\mathbb Z/4$, with $C=\mathbb Z/2$ and $X=Y=\mathbb Z/4$. What are $P$, $K$ and $u$? Why can $u$ not be lifted?
+Work over the ring $\mathbb Z/4$, with $C=\mathbb Z/2$ and $X=Y=\mathbb Z/4$. Describe $C$ by its one generator $1$, and lift it to $1\in Y$. What are $P$, $K$ and $u$? Why can $u$ not be lifted?
 +++
-$P=\mathbb Z/4$, and $K=\{0,2\}$. Lift $1\in C$ to $1\in Y$. Its double is $2\in Y$, the element of $B$ that is not $0$. So $u$ sends the relation $2$ to $1\in B=\mathbb Z/2$. Twice the relation $2$ is $0$. So a lift would have to send $2$ to an element of $X=\mathbb Z/4$ that is odd and whose double is $0$. There is none.
+$P=\mathbb Z/4$, and $K=\{0,2\}$. The generator goes to $1\in Y$. Its double is $2\in Y$, the element of $B$ that is not $0$. So $u$ sends the relation $2$ to $1\in B=\mathbb Z/2$. Twice the relation $2$ is $0$. So a lift would have to send $2$ to an element of $X=\mathbb Z/4$ that is odd and whose double is $0$. There is none.
 :::
 
-And over $\mathbb Z$? There $K=2\mathbb Z$, and this has a basis. The relation $2$ obeys no further relation, so one may send it to any odd element of $X$. *It is a relation between the relations that forbids the tower.*
+And over $\mathbb Z$? There the same generator gives $K=2\mathbb Z$, and this has a basis. The relation $2$ obeys no further relation, so one may send it to any odd element of $X$. *It is a relation between the relations that forbids the tower.*
 
 :::atom mod.glue.towers | When can three layers be built?
 Let $A\subseteq X$ with $X/A=B$, let $Y$ be an extension of $C$ by $B$, and let $C=P/K$, where $P$ has a basis. Let $Y$ be described by $u:K\to B$.
@@ -113,7 +113,7 @@ The image of $P_1\to P_0$ is $K$, and $P_1$ modulo the image of $P_2$ is $K$ as 
 
 That another resolution gives the same groups, up to isomorphism, is [a theorem on resolutions](/atom/mod.homological.lifting). Its proof is not told here.
 
-Over $\mathbb Z/4$ something remarkable happens. The relations of $C=\mathbb Z/2$ are $\{0,2\}$, and this is again a copy of $\mathbb Z/2$. So its relations are the same once more, and [the list never ends][^ladder]:
+Over $\mathbb Z/4$ something remarkable happens. For the generator $1$ the relations of $C=\mathbb Z/2$ are $\{0,2\}$, and this is again a copy of $\mathbb Z/2$. So for its generator $2$ the relations are the same once more, and [the list never ends][^ladder]:
 
 $$\cdots\xrightarrow{2}\mathbb Z/4\xrightarrow{2}\mathbb Z/4\xrightarrow{2}\mathbb Z/4\to\mathbb Z/2\to0 .$$
 
@@ -134,7 +134,7 @@ A linear map $\mathbb Z/4\to\mathbb Z/4$ is a multiplication by some $a$, and co
 No. If there were a resolution that ends, with $P_n=0$ from some place on, then $\operatorname{Ext}^n(\mathbb Z/2,\mathbb Z/2)$ would be $0$ from there on. But it has two elements for every $n$, and it does not depend on the resolution. *A finite thing may need an endless description.*
 :::
 
-Over $\mathbb Z$ it ends after one step if $C$ is finitely generated, since then the relations have a basis. There $\operatorname{Ext}^2=0$, and this is once more the reason why such towers can be built.
+Over $\mathbb Z$ one can end after one step if $C$ is finitely generated. For then the relations have a basis, and one may choose this basis as the generators of $K$. So there $\operatorname{Ext}^2(C,A)=0$, and this is once more the reason why such towers can be built.
 
 ## One long sequence
 
@@ -173,8 +173,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the lower two layers and the upper two are given, there need not be a building with all three.
 - It exists exactly if the map that describes the upper joint can be lifted from the relations of the top to the lower two layers.
-- What stands in the way are relations between relations. If the top is a finitely generated module over $\mathbb Z$, there are none, and the tower exists.
-- $\operatorname{Ext}^2$ of $C$ is $\operatorname{Ext}$ of the relations of $C$. Over $\mathbb Z/4$ the relations of $\mathbb Z/2$ are $\mathbb Z/2$ again, and the list never ends.
+- What stands in the way are relations between relations. If the top is a finitely generated module over $\mathbb Z$, one can choose generators of the relations that have none, and the tower exists.
+- $\operatorname{Ext}^2$ of $C$ is $\operatorname{Ext}$ of the relations of $C$. Over $\mathbb Z/4$ the relations of $\mathbb Z/2$, for one generator, are $\mathbb Z/2$ again, and no resolution ends.
 :::
 
 ## Problems
@@ -219,7 +219,7 @@ For the first part take the numbers $\frac mp$, one for each prime $p\mid m$. Wh
 +++ hint
 For the second part begin with $m=p^2$ and repeat the example $X=Y=\mathbb Z/4$ with $p$ in place of $2$.
 +++
-1. The numbers $\frac mp$ have no common prime factor, for $p$ does not divide $\frac mp$. So $1=\sum_pc_p\frac mp$ with whole numbers $c_p$. Let $E$ be a module over $\mathbb Z/m$, and let $E_p$ consist of the elements that $p$ kills. Each $e\in E$ is the sum of the $c_p\frac mpe$, and this summand lies in $E_p$, since $me=0$.
+1. The numbers $\frac mp$ have no common prime factor, for $p$ does not divide $\frac mp$. So $1=\sum_pc_p\frac mp$ with some $c_p\in\mathbb Z$, which may be negative. Let $E$ be a module over $\mathbb Z/m$, and let $E_p$ consist of the elements that $p$ kills. Each $e\in E$ is the sum of the $c_p\frac mpe$, and this summand lies in $E_p$, since $me=0$.
 
    There is only one way to write $e$ as a sum of elements $e_p\in E_p$. For let $\sum_pe_p=0$. Multiply by $\frac mq$. This kills all $e_p$ with $p\ne q$, so $\frac mqe_q=0$. Also $qe_q=0$. As $q$ and $\frac mq$ are coprime, $e_q=0$.
 

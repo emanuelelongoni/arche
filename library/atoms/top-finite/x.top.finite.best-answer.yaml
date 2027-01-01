@@ -21,6 +21,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The problem speaks of a topological space and of continuous maps $f$ and $g$.
+- atom: top.family.compact
+  capability: read
+  reason: The space $Y$ is assumed nonempty compact, so compactness is used throughout.
+- atom: top.built.product
+  capability: read
+  reason: The domain $X\times Y$ of $f$ is the product of the two spaces.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Part (c) asks whether the set of best-answer pairs is a closed subset of $X\times Y$.
 exercises:
 - atom: top.family.tube
   capability: apply

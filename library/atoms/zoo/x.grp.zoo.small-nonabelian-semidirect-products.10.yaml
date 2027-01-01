@@ -21,3 +21,25 @@ task:
   form: find-flaw
 references:
 - grp.zoo.dicn-small-and-odd-cases
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: Step (3) uses the description of $F_{20}$ with normal translations and multiplications acting on them, which comes from the definition there.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The group $\mathrm{Dic}_5$ in the displayed claim is the dicyclic group defined there.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: state
+  reason: Step (2) cites it for $\mathrm{Dic}_5\cong\mathbb{Z}/5\rtimes_\varphi C_4$ with $\varphi$ sending the generator to $\alpha^2:x\mapsto -x$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Steps (2), (3) and (5) use the twisted semidirect products $\mathbb{Z}/5\rtimes_\varphi C_4$ and $\mathbb{Z}/5\rtimes_\psi C_4$, whose definition is given there.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: Step (1) describes the automorphisms of $\mathbb{Z}/5$ as the maps $x\mapsto cx$ with $c\ne0$, the automorphisms of a cyclic group studied there.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: state
+  reason: The disputed second half of step (5) concerns which pairs of actions give isomorphic semidirect products, exactly the criterion stated there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (3) says that the translations are normal, so the definition of a normal subgroup is needed to follow that claim.

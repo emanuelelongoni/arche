@@ -49,6 +49,61 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.tabulate-and-guess
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: The proof uses the left and right regular subgroups $L=\lambda(G)$ and $R=\rho(G)$ inside $\operatorname{Sym}(G)$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The computations decide when an element normalises a subgroup, and $M$ is by definition the normaliser of $N$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Part (c) identifies the number of qualifying subgroups with $[M:N]$, and later evaluates that index as $1$ or $2$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: It identifies the holomorph inside $\operatorname{Sym}(G)$ with $N=L\operatorname{Aut}(G)$ and also as the normaliser of the right translations.
+- atom: grp.products.eg-holomorphs-of-small-cyclic-groups
+  capability: apply
+  reason: For $G=C_4$ it gives that $N$ is a dihedral group of order $8$ in $S_4$, of index $3$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Because $N$ has prime index $3$, any subgroup properly containing $N$ must be the whole of $S_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normal subgroups of $S_4$ have orders $1,4,12,24$, so the order $8$ group $N$ is not normal and hence $M=N$.
+- atom: grp.products.eg-holomorph-is-everything
+  capability: apply
+  reason: For $G=V_4$ the holomorph is all of $\operatorname{Sym}(V_4)$, so $N=\operatorname{Sym}(V_4)$ and $|M|=24$.
+- atom: grp.products.holomorph-of-complete-group
+  capability: apply
+  reason: For the complete group $S_3$ the holomorph is $L\times R$, which has order $36$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: It shows that $S_3$ has only inner automorphisms and trivial centre, which makes $S_3$ complete and also gives $L\cap R=\{e\}$ here.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The characterization in part (c) counts subgroups $T$ of $N$ that are regular on $G$.
+- atom: grp.products.normaliser-of-regular-subgroup
+  capability: apply
+  reason: Its part 3 conjugates any regular subgroup isomorphic to $L$ to $L$, giving $T=\sigma L\sigma^{-1}$ for some $\sigma$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: For the action of $M$ on the set of qualifying regular subgroups, the stabiliser of $L$ is $N$, so the number of members is $[M:N]$.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: A subgroup that centralises $L$ must lie in $R$, which gives $T\le R$ when $T\cap L$ is trivial.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: A normal subgroup of $T\cong S_3$ that is neither trivial nor all of $T$ must have order $3$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Intersections of the normal subgroups $T$ and $L$, or of $T$ and $R$, are again normal in $N$.
+- atom: x.grp.products.holomorph.12.solution
+  capability: apply
+  reason: Exercise 12 gives that the only regular four-group in $S_4$ is $L$, ruling out another member of the set for $V_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: For $C_4$, the dihedral group $N$ contains only one cyclic subgroup of order $4$, so no second conjugate subgroup contributes.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]] for the claim; [[tech.tabulate-and-guess]] to arrive at

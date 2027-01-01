@@ -1,6 +1,8 @@
 // An exercise by its id, as the reviewer is given it: from the library and never from the browser.
 import { parse } from "yaml";
 import { blocks } from "../../inquiry/parse.js";
+import { formOf, wordsOf, type Form, type Item } from "../form.ts";
+import { onSite } from "../subjectKeys.ts";
 import { incoming, listDir, loadAtom, readText } from "../repo.ts";
 
 /** What library/rubrics says of an exercise. */
@@ -14,6 +16,8 @@ export interface Exercise {
   /** Both in Markdown with LaTeX. The answer may be empty. */
   question: string;
   answer: string;
+  /** What the page offers to whoever is stuck, one after the other. The reviewer is not given them. */
+  hints?: string[];
   rubric?: Rubric;
   /** What stands before the exercise on its page or in its reading, without pictures, drills and other exercises. */
   before?: string;
@@ -36,28 +40,24 @@ const plain = (s: string) =>
     .trim();
 
 /** The text that a reader has met before the exercise: it holds the words and the results that the question takes for granted. */
-const readBefore = (lines: string[]) =>
+const readBefore = (items: Item[], notes: Form["notes"]) =>
   plain(
-    lines
-      .join("\n")
-      .replace(/^---\n[\s\S]*?\n---\n/, "")
-      .replace(/^:::(?:write|recall)\b[\s\S]*?^:::[ \t]*$/gm, "")
-      .replace(/^\[\^[^\]]+\]: !\[[^\]]*\](?:\([^)]*\))?[ \t]*$/gm, "")
-      .replace(/^::(?!:).*$/gm, "")
-      .replace(/^:::(?:atom|claim) \S+(?: \| (.*))?$/gm, (_, title?: string) => (title ? `**${title}**` : ""))
-      .replace(/^(?::::.*|\+\+\+.*)$/gm, ""),
+    items
+      .filter((i) => i.type !== "write" && i.type !== "recall")
+      .map((i) => `${(i.type === "told" || i.type === "claim") && i.title ? `**${i.title}**\n` : ""}${wordsOf(i, notes)}`)
+      .join("\n\n"),
   ).replace(/\n{3,}/g, "\n\n");
 
 /** What stands in `:::write <name> …` on a page or in a reading: the question, hints, and one good answer. */
 function written(page: string, name: string): Omit<Exercise, "id"> | null {
+  if (!onSite(page)) return null;
   for (const folder of ["pages", "developments"]) {
     if (!listDir("library", folder).includes(`${page}.md`)) continue;
-    const lines = readText("library", folder, `${page}.md`).split("\n");
-    const from = lines.findIndex((l) => l.startsWith(":::write ") && l.split(/[\s|]+/)[1] === name);
-    if (from < 0) continue;
-    const text = lines.slice(from + 1, lines.findIndex((l, i) => i > from && l.trim() === ":::")).join("\n");
-    const [question, ...rest] = text.split(/^(?=\+\+\+)/m);
-    return { before: readBefore(lines.slice(0, from)), question: plain(question), answer: plain(rest.filter((t) => !t.startsWith("+++ hint")).map((t) => t.slice(3)).join("\n")) };
+    const { items, notes } = formOf(readText("library", folder, `${page}.md`).replace(/^---\n[\s\S]*?\n---\n/, ""));
+    const at = items.findIndex((i) => i.type === "write" && i.name === name);
+    const x = items[at];
+    if (x?.type !== "write") continue;
+    return { before: readBefore(items.slice(0, at), notes), question: plain(x.text), answer: plain(x.answers.join("")), hints: x.hints.map(plain) };
   }
   return null;
 }
@@ -95,12 +95,19 @@ export function fromMemory(atom: string): Omit<Exercise, "id"> | null {
   };
 }
 
+/** What a page asks in its own box under the name `from-memory`, where the general question of `fromMemory` stands before it. */
+export function ownFromMemory(id: string): Omit<Exercise, "id"> | null {
+  const [page, name, more] = id.split("/");
+  return name === "from-memory" && more === undefined && fromMemory(page) ? written(page, name) : null;
+}
+
 export function exercise(id: string): Exercise | null {
   const [page, name, more] = id.split("/");
   if (more !== undefined) return null;
   if (name && /^from-memory(~\d+)?$/.test(name)) {
     const found = fromMemory(page);
-    return found && { id, ...found };
+    // A page may also have an exercise of that name.
+    if (found) return { id, ...found };
   }
   const problem = name === undefined ? loadAtom(id) : null;
   const found =

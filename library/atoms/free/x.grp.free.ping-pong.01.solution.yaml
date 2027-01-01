@@ -22,6 +22,19 @@ references:
 - grp.free.eg-the-game-played-by-hand
 - grp.free.ping-pong
 - tech.play-ping-pong
+requires:
+- atom: grp.free.sanov-subgroup
+  capability: read
+  reason: It provides the matrices of the shears $a$ and $b$ whose powers and products are computed.
+- atom: grp.free.sanov-subgroup.proof-two-regions-of-the-plane
+  capability: apply
+  reason: It supplies the formulas $b^n(x,y)$ and $a^n(x,y)$, the tests for membership in $A$ and $B$, and the inclusions used to see that $(1,0)$ moves to a point of $B$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The products $a^{-1}b^2$ and $g$ are evaluated using the multiplication of the given matrices.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: It identifies the first column of the matrix of $g$ with the image of $(1,0)$ and explains the order of the factors in the computation.
 annotations:
   technique_note:
   - '[[tech.play-ping-pong]].'

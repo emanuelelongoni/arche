@@ -18,3 +18,19 @@ source:
   last: 482
 references:
 - grp.order.maps-induced-on-subgroups
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: read
+  reason: Both assertions concern the image and preimage maps that a homomorphism induces on subgroups, whose definitions are supplied there.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The second assertion speaks of preserving joins of subgroups, whose definition is needed to understand what the preimage map is claimed to preserve.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first witness uses the Klein four-group, including its elements and the fact that $\langle a \rangle$ and $\langle b \rangle$ are disjoint subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness talks about $V_4/\langle ab \rangle$ as a group of order $2$, so the construction and order of a quotient group are used.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The map $\pi$ is the projection to the quotient, and its identification $\pi(a)=\pi(b)$ from $a^{-1}b=ab\in\langle ab \rangle$ is read from the canonical projection.

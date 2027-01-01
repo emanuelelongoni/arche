@@ -22,3 +22,16 @@ source_proof_group:
 references:
 - grp.nilpotent.false-extension-closed
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series
+  capability: read
+  reason: The comparison contrasts this pull-back proof's construction of a central series with the proof that follows the lower series.
+- atom: grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n
+  capability: read
+  reason: The comparison follows this proof's step in which $\gamma_{c+1}(G)$ lands in $N$.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The comparison uses the defining condition $[G_{i+1}, G] \le G_i$ of a central series for its chain with $[N_{k+1}, G] \le N_k$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The comparison identifies the canonical series whose term $\gamma_{c+1}(G)$ is forced into $N$.

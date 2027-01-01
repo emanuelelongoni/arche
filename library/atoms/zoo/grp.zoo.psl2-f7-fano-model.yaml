@@ -13,6 +13,25 @@ source:
   first: 278
   last: 284
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The theorem concerns $GL_3(\mathbb{F}_2)$ and its action on the seven non-zero vectors of $\mathbb{F}_2^3$.
+- atom: grp.zoo.psl2-f7
+  capability: read
+  reason: The source group $PSL_2(\mathbb{F}_7)$ and its elements $t$, $m$ and $w$ are those fixed in that definition.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The central assertion is that there is exactly one isomorphism $PSL_2(\mathbb{F}_7)\to GL_3(\mathbb{F}_2)$ carrying $t,m,w$ to $T,M,W$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It states that $GL_3(\mathbb{F}_2)$ acts faithfully on the seven non-zero vectors.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The consequence that $GL_3(\mathbb{F}_2)$ is simple uses the definition of a simple group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The numbers $1,21,56,42,48$ count elements of order $1,2,3,4,7$.
 relations:
 - relation: equivalent-to
   target: grp.linear.psl2-f7-is-gl3-f2

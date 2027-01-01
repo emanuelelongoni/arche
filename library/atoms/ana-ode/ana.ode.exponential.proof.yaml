@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proof works with products and powers of complex matrices such as $A^k$ and with an invertible matrix $S$.
+- atom: ana.operators.space
+  capability: apply
+  reason: The estimate uses a matrix norm for which the norm of $AB$ is at most the product of the norms of $A$ and $B$.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: The factorial bound on the terms of the exponential series gives convergence by the ratio test.
+- atom: ana.complex.power-series
+  capability: apply
+  reason: The proof differentiates the everywhere convergent power series of $tA$ term by term.
+- atom: ana.linearise.product
+  capability: apply
+  reason: The derivatives of the products $F(t)$ and $z(t)$ are computed with the product rule.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: The proof concludes that $F(t)$ and $z(t)$ are constant because their derivatives vanish.
 proves: ana.ode.exponential
 parts:
 - id: idea

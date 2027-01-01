@@ -14,6 +14,13 @@ source:
   last: 360
 references:
 - grp.order.distributive-lattice
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: The example finds the upper and lower bounds of a family of subsets and picks out the least and greatest of them.
+- atom: grp.order.complete-lattice
+  capability: recognise
+  reason: Its first conclusion is that $\mathcal{P}(X)$ is a complete lattice because every family of subsets has a supremum and an infimum.
 relations:
 - relation: specialises
   target: grp.order.distributive-lattice

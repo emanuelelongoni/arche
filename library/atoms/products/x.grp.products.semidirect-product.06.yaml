@@ -19,3 +19,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms into several automorphism groups.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The targets are automorphism groups of cyclic groups, of the four-group and of the direct product of two copies of $C_3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_2$, $C_3$, $C_4$, $C_5$, $C_7$ and $C_8$ denote cyclic groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (d) needs the four-group $V_4$ whose automorphisms are being counted.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (e) uses the direct product of two copies of $C_3$ as the group whose automorphisms are counted.

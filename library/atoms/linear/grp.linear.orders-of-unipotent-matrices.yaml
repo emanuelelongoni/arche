@@ -16,6 +16,22 @@ source:
   last: 225
 references:
 - x.grp.linear.gl-and-sl.15
+requires:
+- atom: grp.linear.unipotent-matrix
+  capability: read
+  reason: The whole theorem is about a unipotent matrix with $N=g-I$ nilpotent, as defined there.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The group $U_n(F)$ appearing in statement 2 is the upper unitriangular subgroup defined there.
+- atom: ring.characteristic
+  capability: read
+  reason: The cases $F$ of characteristic $p$ and of characteristic $0$ are distinguished using the characteristic of a ring.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements about the order of $g$ and about $g\ne I$ having infinite order use the order of an element.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The assertions about the exponent of $U_n(F)$ require the definition of the exponent of a group.
 relations:
 - relation: generalises
   target: x.grp.linear.gl-and-sl.15

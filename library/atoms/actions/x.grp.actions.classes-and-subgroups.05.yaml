@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Both claims speak of unions of conjugacy classes of the finite group $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks whether a subgroup formed from conjugacy classes is a normal subgroup, so normality must be understood.

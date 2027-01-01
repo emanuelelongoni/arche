@@ -16,6 +16,22 @@ references:
 - grp.solvable.an-perfect
 - grp.solvable.false-nonsolvable-contains-a5
 - grp.solvable.solvable-residual
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis is stated as equality of the group with its derived subgroup, which is also the operation used at each step of the induction.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The iterated derived subgroups $G^{(k)}$ and the condition that one of them is trivial come from the derived series.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Solvability is applied through the fact that some member of the derived series is trivial.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: A group satisfying $G'=G$ is exactly what the definition calls perfect, so the contrapositive can be stated for non-trivial perfect groups.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: It states that $A_5$ is perfect, which together with its non-triviality makes it non-solvable by the proved implication.
 annotations:
   technique_note:
   - None from the registry. The proof applies definition (a) of a solvable group to a derived series that

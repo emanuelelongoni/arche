@@ -17,3 +17,16 @@ source:
   first: 543
   last: 553
 references: []
+requires:
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: The set $\lbrace\epsilon,a,a^2\rbrace$ is closed under prefixes and meets each coset of $K$ once, so it is a Schreier transversal.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: It defines the elements $\gamma(t,x)$ in the table and shows that those different from $e$ are a free basis of $K$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: '$K$ is the kernel of the homomorphism $F(a,b)\to C_3$ that sends both $a$ and $b$ to $1$.'
+- atom: grp.free.rank
+  capability: read
+  reason: The conclusion is that $K$ is free of rank $4$.

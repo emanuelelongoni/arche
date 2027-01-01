@@ -18,6 +18,22 @@ source:
   path: docs/proposals/levels/designs/nullstellensatz.yaml
   original: true
 references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: In Step 1, $x^d=0$ forces $x=0$ in any field because a field has no zero divisors.
+- atom: ring.fractions.polynomials
+  capability: read
+  reason: The substitution takes place in $K(t)$, so the proof uses the fraction field of the polynomial ring in one variable in which $t^{-(d-1)}$ exists.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluation is the ring homomorphism that lets $g_1f_1+g_2f_2=1$ be substituted with $x=t^{-(d-1)}$ and $y=t$.
+- atom: ring.seq.variables
+  capability: read
+  reason: A monomial $x^iy^j$ is read in the polynomial ring in two variables and becomes $t^{j-(d-1)i}$ under the substitution.
+- atom: ring.poly.degree
+  capability: apply
+  reason: After clearing the negative powers in $g_1(t^{-(d-1)},t)=t^{d(d-1)}$, the highest exponent forces a monomial with $j-(d-1)i\ge d(d-1)$, hence $j\ge d(d-1)$.
 proves: ring.zeros.steep
 steps:
 - id: s1

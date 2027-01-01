@@ -22,6 +22,25 @@ references:
 - grp.free.presentation
 - grp.zoo.dic3
 - lesson.grp.classification.orders-2p-pq-and-p-squared
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups $G_1$ and $G_2$ are given by generators and relations.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: 'Part 1 asserts an isomorphism $\varphi : G_2 \to G_1$ with inverse $\psi$.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 gives the orders of the generators $a$ and $b$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 says that $G_1$ is not abelian.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part 3 says that $a^3$ is the only involution of $G_1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 3 determines the centre of $G_1$ to be $\lbrace e, a^3 \rbrace$.
 relations:
 - relation: illuminates
   target: grp.zoo.dicn

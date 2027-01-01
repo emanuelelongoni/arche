@@ -38,6 +38,34 @@ references:
 - grp.zoo.dn
 - tech.rewrite-to-a-normal-form
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The calculation uses the standard pair $a,b$ of $\mathrm{Dic}_n$ and verifies the dicyclic relations for $(x,y)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The power $x=a^d$ has order $2n/d$ by the theorem on the order of a power, since $|a|=2n$ and $d$ divides $n$.
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Parts 1 to 3 give the index-$2$ subgroup $A$, the $4n/d$ different elements and their product rules.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The finite non-empty set $T$ closed under multiplication is a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: '$T$ contains $x$ and $y$ and consists of products of their powers, so $T=H_{d,i}$.'
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The intersection $H\cap A$ is $\langle a^d\rangle$ in the cyclic group $A$ of order $2n$, and the subgroups of $A$ are the $\tau(2n)$ cyclic subgroups.
+- atom: grp.cosets.index-two-binary-parity
+  capability: apply
+  reason: Two elements outside the index-$2$ subgroup $A$ have their product in $A$.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Conjugation by $a$ sends $a^ib$ to $a^{i+2}b$, which decides when $H_{d,i}$ is normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: For $d=2$ the subgroups $H_{2,0}$ and $H_{2,1}$ have index $2$ and are therefore normal.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting an arbitrary

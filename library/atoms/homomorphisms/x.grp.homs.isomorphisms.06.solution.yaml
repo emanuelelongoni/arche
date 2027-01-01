@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.homs.d3-is-s3.proof-normal-form-and-relation
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Step 1 rewrites $sr s^{-1}=r^{-1}$ as $rs=sr^2$, and Step 2 evaluates $\varphi$ on the normal form $sr^2$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The correction to Step 4 uses the right-to-left evaluation of $(1\,2\,3)(2\,3)$ and compares it with $(2\,3)(1\,2\,3)$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Since the corrected computation gives $\varphi(rs)=\varphi(r)\varphi(s)$, the definition shows that the argument supplies no evidence against $\varphi$ being a homomorphism.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by recomputing one product with the stated convention.

@@ -37,6 +37,25 @@ references:
 - tech.squeeze-by-coprime-divisibility
 - tech.use-the-smallest-prime-divisor
 - x.grp.extensions.transfer.17
+requires:
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: It gives the normal $p$-complement $K$ from the cyclic Sylow $p$-subgroups and the smallest-prime hypothesis.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: It identifies $G/K$ with a Sylow $p$-subgroup $P$ and describes $K$ as the elements of order prime to $p$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It provides the subgroup of order $p^{a-i}$ and the uniqueness of the subgroup of each order in a cyclic group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It lifts that normal subgroup to the preimage $M_i$ and later identifies $M/K$ with $M_i/K$, preserving normality and index.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It shows that the order of the coset $xM$ divides the order of $x$, so an element $x \in K$ must lie in $M$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It supplies that every subgroup of the abelian quotient $G/K$ is normal, so the subgroup whose preimage is $M_i$ is normal.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], through the cited theorem; [[tech.lift-from-a-quotient]];

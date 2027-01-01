@@ -43,6 +43,28 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - tech.search-the-small-groups-first
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: In part (a) it turns $G/N$ and $G/M$ abelian into $G' \le N$ and $G' \le M$, and then into $G/(N \cap M)$ abelian.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It supplies that $N \cap M$ is normal, which lets the criterion be applied to $G/(N \cap M)$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexample in part (b) uses $S_3$ and $N = A_3$, where $A_3$ is cyclic of order $3$ and $S_3$ is not abelian.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives that $S_3 / A_3$ is a quotient group of order $2$ and hence abelian.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is the notion needed when part (c) concludes from $gcg^{-1} = c$ that $c$ is central.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: For part (d) it is the cited theorem stating that $N'$ is characteristic in $N$, so conjugation by $g \in G$ carries $N'$ onto itself.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It is the definition of normality used in part (d) to see that conjugation by $g$ maps $N$ onto $N$, and in part (c) to get $gcg^{-1}\in G'$ from the normality of $G'$.
 annotations:
   technique_note:
   - '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]

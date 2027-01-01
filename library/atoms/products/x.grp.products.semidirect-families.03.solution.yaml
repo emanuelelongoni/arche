@@ -30,6 +30,40 @@ references:
 - grp.products.semidirect-universal-property
 - grp.zoo.dn
 - grp.zoo.dn-order
+requires:
+- atom: grp.products.euclidean-group
+  capability: apply
+  reason: Every isometry used is written $x\mapsto Ax+b$ with $A\in O(2)$ by this theorem.
+- atom: lin.maps.linear
+  capability: apply
+  reason: The average-of-corners argument uses the linearity of the linear part of an isometry.
+- atom: lin.bases.free
+  capability: apply
+  reason: A linear map is determined by its values on two independent vectors such as $(p,q)$ and $(p,-q)$.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: Part (d) uses that an orthogonal map sends a unit perpendicular vector to one of the two unit perpendicular vectors.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The four-element symmetry groups in parts (a) and (b) are identified as Klein four-groups.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: apply
+  reason: The answer calls these Klein four-groups $D_2$, which is the convention for the group $D_2$.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Part (c) uses the generators $r,s$ of $D_6$ and their action on the six labels.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: The homomorphism $C_3 \rtimes_{-1} C_2\to H$ is built from compatible maps on the two factors.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: It identifies $C_3 \rtimes_{-1} C_2$ with the dihedral group $D_3$.
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: The first coordinate in part (d) gives an element $x\mapsto \varepsilon x+m$ of $D_\infty$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The final symmetry group is recognised as $D_\infty \times C_2$ from its two independent coordinates.
 annotations:
   technique_note:
   - None from the registry. Each group is found by bounding the number of symmetries from the distances

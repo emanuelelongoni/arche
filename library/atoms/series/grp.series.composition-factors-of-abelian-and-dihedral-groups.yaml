@@ -17,6 +17,19 @@ source:
 references:
 - grp.series.abelian-composition-series
 - grp.series.eg-composition-factors-of-standard-groups
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The theorem determines which simple groups occur as composition factors of $G$, and how often each occurs.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 2 assumes a subnormal series of $G$ with abelian factors, so you must know what such a series and its factors are.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part 3 is about the composition factors of the dihedral group $D_n$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part 3 also describes the composition factors of every semidirect product $C_a \rtimes C_b$.
 relations:
 - relation: illuminates
   target: grp.solvable.solvable-group

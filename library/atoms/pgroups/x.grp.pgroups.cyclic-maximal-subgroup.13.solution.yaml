@@ -39,6 +39,46 @@ references:
 - grp.zoo.gl2-f3
 - grp.zoo.sl2-f3
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $\lvert GL_2(\mathbb{F}_3)\rvert=(9-1)(9-3)=48=16\cdot3$, fixing the possible Sylow order.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It turns the order $48$ into the statement that a Sylow $2$-subgroup has order $16$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It gives the surjective determinant map onto $\lbrace 1,2\rbrace$ and hence $\lvert SL_2(\mathbb{F}_3)\rvert=24$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity gives $\det(g^a y^b)=(-1)^{a+b}$ from $\det g=\det y=-1$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row rule for matrix products is used for the calculations $g^2$, $g^3$, $ygy^{-1}$ and $gy$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^4\ne I$ and $g^8=I$ it forces the order of $g$ to divide $8$ but not $4$, hence to be $8$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It identifies the only involution in $\langle g\rangle$ as $g^4=-I$ and gives that $u=g^2$ has order $4$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $y$ normalises $\langle g\rangle$, it makes $P=\langle g\rangle\langle y\rangle$ a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Together with $y\notin\langle g\rangle$ it gives $\lvert P\rvert=8\cdot2=16$.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: It gives the meaning of the pair data $(3,0)$ for $(g,y)$ and $(-1,2)$ for $(u,v)$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: The pairs with data $(3,0)=(-1+2^2,0)$ modulo $8$ and $(-1,2)$ modulo $4$ are respectively $SD_{16}$ and $Q_8$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It makes every Sylow $2$-subgroup of $GL_2(\mathbb{F}_3)$ conjugate to the exhibited $P$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation carries $P$ isomorphically to each conjugate Sylow subgroup, so all have the type $SD_{16}$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: the Sylow subgroup is recognised from an

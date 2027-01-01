@@ -25,6 +25,34 @@ references:
 - grp.homs.homs-between-cyclic
 - tech.pass-to-the-character-group
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) and (b) check that the pointwise product and $\varphi\mapsto\varphi(a)$ respect products of homomorphisms.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) swaps $\varphi(y)$ and $\psi(x)$ and identifies the pointwise product as the operation of a commutative group because $H$ is abelian.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse $x\mapsto\varphi(x)^{-1}$ is shown to be a homomorphism using $(\varphi(x)\varphi(y))^{-1}=\varphi(y)^{-1}\varphi(x)^{-1}=\varphi(x)^{-1}\varphi(y)^{-1}$.
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: The map $\mathrm{ev}\colon\varphi\mapsto\varphi(a)$ is the quoted bijection onto the solutions of $x^m=e$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Since $T$ is a subgroup of the cyclic group $C_n$, the theorem makes $T$ cyclic.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The order $\gcd(m,n)$ of $T$ is quoted from the theorem on homomorphisms between cyclic groups.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Once $T$ is shown closed under products inside the finite group $C_n$, the finite subgroup test gives that $T$ is a subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The bijection $\mathrm{ev}$ carries products to products, so the definition of an isomorphism allows the conclusion that $\operatorname{Hom}(C_m,C_n)$ is isomorphic to $T$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (c) uses $S_3$ and the product $(1\,2)(1\,3)=(1\,3\,2)$ of order $3$ to see that the pointwise product is not a homomorphism.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in part (b): the group of homomorphisms is identified

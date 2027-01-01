@@ -17,6 +17,13 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.sylow.normal-subgroup-toolkit
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim speaks of a subgroup of prime index, so the definition of index is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that the subgroup is normal requires the definition of a normal subgroup.
 title: Prime index without the word smallest
 gist: The source of normal subgroups that asks for the smallest prime index fails for a prime index in
   general.

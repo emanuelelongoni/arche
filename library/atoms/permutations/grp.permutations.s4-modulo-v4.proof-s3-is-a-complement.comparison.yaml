@@ -20,3 +20,10 @@ source_proof_group:
 - grp.permutations.s4-modulo-v4.proof-s3-is-a-complement
 references:
 - grp.zoo.s4-quotient-by-v4
+requires:
+- atom: grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings
+  capability: read
+  reason: The comparison calls this the pairing-action proof, which builds a homomorphism from outside and gets the normality of $V$ free as a kernel.
+- atom: grp.permutations.s4-modulo-v4.proof-s3-is-a-complement
+  capability: read
+  reason: The comparison calls this the complement proof, which works inside $S_4$ and shows that $S$ meets every coset of $V$ exactly once.

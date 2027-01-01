@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for a Sylow $p$-subgroup $P$, so the notion of a maximal $p$-subgroup is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(P)$ is the normaliser whose conjugation is compared with conjugation in $G$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks for two elements of $P$ that are conjugate in $G$, which is the relation defined there.

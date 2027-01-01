@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: apply
+  reason: The argument works with probabilities of independent random variables on one probability space and with events such as $S\ne Y$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The inequality $e^{-p}\ge1-p$ shows that the probability $e^{-p}-(1-p)$ in the coupling of Step 1 is not negative.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The binomial theorem gives $\sum_{j=0}^ke^{-\lambda_1}\frac{\lambda_1^j}{j!}e^{-\lambda_2}\frac{\lambda_2^{k-j}}{(k-j)!}=e^{-\lambda_1-\lambda_2}\frac{(\lambda_1+\lambda_2)^k}{k!}$ in Step 2.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Continuity of the function $\mu\mapsto e^{-\mu}\frac{\mu^k}{k!}$ lets the estimate pass to the limit in Step 4.
 proves: prob.limits.poisson
 parts:
 - id: idea

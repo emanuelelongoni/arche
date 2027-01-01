@@ -19,7 +19,7 @@ export function Finder({ onPick, onClose }: { onPick: (p: Place) => void; onClos
         {places.map((p) => (
           <li key={p.href}>
             <button type="button" onClick={() => pick(p)}>
-              <span dangerouslySetInnerHTML={{ __html: p.name }} />
+              <span>{p.lead && <><i>{p.lead}</i> </>}<span dangerouslySetInnerHTML={{ __html: p.name }} /></span>
               <small>{p.kind}</small>
             </button>
           </li>

@@ -11,6 +11,16 @@ source:
   first: 147
   last: 151
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim is about the index $[K:H]$ of a subgroup of a subgroup, so the reader must know what that number counts.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement identifies $[K:H]$ with $|K|/|H|$, so the finite order formula of Lagrange's theorem is needed to read the hypothesis on $d$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem is about a finite group $G$ that is abelian, that is, any two of its elements commute.
 relations:
 - relation: generalises
   target: grp.abelian.converse-of-lagrange

@@ -26,6 +26,22 @@ references:
 - grp.zoo.sl2-f3
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument counts the elements of order $2$ in $S_4$ and in $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.sl2-f3
+  capability: apply
+  reason: It supplies the condition $\det A=1$ for $A \in SL_2(\mathbb{F}_3)$, which is substituted into the Cayley-Hamilton identity.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It gives the $9$ elements of order $2$ in $S_4$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: It gives $A^2-\mathrm{tr}(A)A+\det(A)I=0$, which with $A^2=I$ and $\det A=1$ yields $\mathrm{tr}(A)A=2I$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism maps elements of order $2$ bijectively to elements of order $2$, so the count $9 \ne 1$ rules out an isomorphism.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of involutions; [[tech.count-elements-by-order]].'

@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis makes $H$ a normal subgroup of $G$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question concerns the conjugacy class of $x$ in $G$ and the classes of $H$ inside it.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The formula uses $C_G(x)$ in the subgroup product $H\,C_G(x)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The required number $[G : H\,C_G(x)]$ and the divisibility by $[G : H]$ are indices of subgroups.'

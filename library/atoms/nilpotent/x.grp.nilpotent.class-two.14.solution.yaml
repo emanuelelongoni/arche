@@ -37,6 +37,34 @@ references:
 - tech.compute-with-central-commutators
 - tech.drop-a-hypothesis
 - tech.tabulate-and-guess
+requires:
+- atom: grp.nilpotent.eg-pairing-in-small-groups
+  capability: read
+  reason: It records that $D_4$, $Q_8$, $H(\mathbb{F}_3)$ and $M_{27}$ have derived subgroups of prime order $2$ or $3$ and gives the power-map data behind the lists.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conjecture is about groups of nilpotency class at most $2$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition on $G'$ in the conjecture uses the derived subgroup of $G$.
+- atom: grp.nilpotent.power-map-in-class-two
+  capability: apply
+  reason: It states that the power map is a homomorphism exactly when every element of $G'$ is killed by $n(n-1)/2$, which is the conjecture proved.
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: Identity 3 gives $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$, the formula from which multiplicativity is checked.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The products of transpositions and $3$-cycles in $S_3$ are the computations that rule out $n = 2, 3, 4, 5$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: It gives $S_3' = A_3$ and the fact that these commutators are not central, so identity 3 is unavailable.
+- atom: grp.zoo.s3-exponent
+  capability: read
+  reason: It gives the exponent $6$ of $S_3$ and hence the surviving condition that $n$ is $0$ or $1$ modulo the exponent.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It gives $(ab)^{-1}=b^{-1}a^{-1}$, so the inversion map $x\mapsto x^{-1}$ is a homomorphism only when $a^{-1}b^{-1}=b^{-1}a^{-1}$ for all $a,b$, which fails in $S_3$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'

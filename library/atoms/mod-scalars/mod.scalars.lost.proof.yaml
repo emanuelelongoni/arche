@@ -23,6 +23,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: mod.balance.linear
+  capability: apply
+  reason: The sets $A$, $B$, $C=B/A$ and the maps between the quotients are handled as submodules and linear maps throughout.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The proof forms $L=(A\cap rB)/rA$ and quotients such as $C[r]/D$, so it uses the quotient module construction.
+- atom: nt.division.cancel
+  capability: apply
+  reason: The last step needs that, with $d=\gcd(m,n)$, the condition that $m$ divides $nk$ is equivalent to $\frac md$ dividing $k$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The classes in $\mathbb Z/m$ and the description of $(\mathbb Z/m)[n]$ by divisibility use congruence of integers modulo $m$.
 proves: mod.scalars.lost
 parts:
 - id: idea

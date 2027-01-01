@@ -17,3 +17,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G$ is defined as the quotient $\mathbb Q/A$ and the questions use classes modulo $A$.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: The additive group $\mathbb Q$ is abelian, so every subgroup $A$ is normal and the quotient $\mathbb Q/A$ is defined.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) ask for elements killed by $60$ and elements of prime order.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: Part (b) asks for a direct sum of Prüfer groups.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (b) uses the direct sum of Prüfer groups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (c) compares $G$ with the subgroup structure of $\mathbb Q/\mathbb Z$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether $G$ is isomorphic to a subgroup and to $\mathbb Q/\mathbb Z$.

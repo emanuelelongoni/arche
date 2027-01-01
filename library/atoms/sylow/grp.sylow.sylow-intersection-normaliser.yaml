@@ -16,6 +16,28 @@ source:
   last: 184
 references:
 - grp.sylow.false-sylow-intersection-is-normal
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lemma assumes that $P$ and $Q$ are Sylow $p$-subgroups and speaks of Sylow $p$-subgroups of $M$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The subgroup $D=P\cap Q$ and the intersection of two Sylow subgroups are central to the lemma.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypotheses and conclusions use indices such as $[G:M]$, $[M:P]$ and the index $p$ of $D$ in $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $M$ is defined as the normaliser $N_G(D)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 asserts that $D$ is normal in $P$ and in $Q$, and the final paragraph discusses normality in $G$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The conclusions use $n_p(G)$ and $n_p(M)$ together with the relation between the count and the normaliser index.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final consequence assumes that $G$ is simple in order to make $M$ a proper subgroup.
 relations:
 - relation: uses
   target: grp.sylow.counting-mod-higher-power

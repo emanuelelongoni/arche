@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: The proof extends $v$ by $w(f)=\min_iv(a_i)$ and uses the valuation inequalities $w(f+g)\ge\min(w(f),w(g))$ and the product rule.
+- atom: ring.fractions.polynomials
+  capability: read
+  reason: The formula $w(f/g)=w(f)-w(g)$ defines $w$ on the field $K(X)$ of fractions of polynomials.
+- atom: ring.poly.degree
+  capability: read
+  reason: The factors are monic, so their highest coefficient $1$ gives $w(f)=0$ and $w(g),w(h)\le0$.
 proves: ring.valuations.gauss-extension
 parts:
 - id: idea

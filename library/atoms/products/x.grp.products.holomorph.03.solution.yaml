@@ -22,6 +22,19 @@ references:
 - grp.products.eg-holomorph-is-everything
 - grp.products.holomorph-of-elementary-abelian
 - lesson.grp.products.semidirect-families
+requires:
+- atom: grp.products.holomorph-of-elementary-abelian
+  capability: apply
+  reason: Part (a) evaluates the order formula $p^n(p^n-1)(p^n-p)\cdots(p^n-p^{n-1})$ given by that theorem.
+- atom: grp.products.eg-holomorph-is-everything
+  capability: apply
+  reason: Part (b) uses the list of groups whose holomorph is the whole symmetric group, namely the trivial group, $C_2$, $C_3$ and $V_4$.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: The group $V_4$ in that list must be recognised as $C_2^2$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The comparisons $2\cdot 1=2!$, $3\cdot 2=3!$, $4\cdot 3\cdot 2=4!$ and the count $8!=40320$ use the order of a symmetric group.
 annotations:
   technique_note:
   - None from the registry. The orders are read off the theorem, and (b) quotes the example.

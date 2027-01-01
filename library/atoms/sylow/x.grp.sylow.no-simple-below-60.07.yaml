@@ -21,3 +21,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The numbers $n_3$, $n_2$ and $n_2(M)$ and the normaliser orders in the quoted argument come from the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: The statements that simplicity excludes $1$ for $n_3$ and for $n_2$ rest on unique Sylow subgroups being normal.
+- atom: grp.sylow.sylow-count-factorial
+  capability: read
+  reason: The exclusions $60 \nmid 4!$ and $60 \nmid 3!$ are the Sylow factorial test.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: state
+  reason: Steps (3) and (4), with intersections $D$ of order $2$, use the Sylow-intersection lemma.
+- atom: grp.cosets.normality-at-index-two
+  capability: read
+  reason: Step (4) says $D$ has index $2$ in $P$ and in $Q$, which is why $M$ contains both.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Step (5) gets the map from $G$ to $S_3$ from the subgroup $M$ of index $3$ by the coset action.
+- atom: grp.sylow.order-12
+  capability: read
+  reason: Step (6) invokes the result on a group of order $12$ with three Sylow $2$-subgroups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis that $G$ is simple of order $60$ is what excludes the kernel values in the quoted steps.

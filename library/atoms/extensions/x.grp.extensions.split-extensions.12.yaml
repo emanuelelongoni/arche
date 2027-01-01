@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The problem concerns the dihedral group $D_n=\langle r,s\rangle$ of order $2n$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ is the centre of $D_n$, and the question asks whether that centre has a complement.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (a) and (b) ask whether the centre has a complement in $D_n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) asks for a description of $D_n$ as a direct product when a complement exists.

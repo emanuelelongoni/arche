@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: It identifies $|\Omega|=\binom{p^n m}{p^n}$ as the number of subsets of size $p^n$ in the group.
+- atom: grp.sylow.binomial-congruence
+  capability: state
+  reason: Its case corresponding to subsets of size $p^n$ supports the assertion in step (1) that the binomial count is not divisible by $p$.
+- atom: grp.actions.subset-actions-preserve-size
+  capability: read
+  reason: It gives the left-translation action $gS$ on subsets of fixed size that the quoted argument uses throughout, especially in $hS=S$.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: It makes the orbit sizes add to $|\Omega|$, so a number not divisible by $p$ forces some orbit size not divisible by $p$ in step (2).
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It defines the stabiliser $H$ of $S$ as the elements satisfying $hS=S$, the object examined in step (3) and step (4).
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|G|=|G\cdot S|\cdot|H|$ in step (3), from which the quoted argument claims that $p^n$ divides $|H|$.

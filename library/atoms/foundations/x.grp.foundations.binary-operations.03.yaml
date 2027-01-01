@@ -37,3 +37,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The question asks of each table whether the defining associativity condition holds for its operation.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The question asks of each table whether the defining symmetry condition for a commutative operation holds.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The question asks for left neutral and right neutral elements, so the defining one-sided identities are needed.

@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The groups $G_3$ and $G_5$ are defined by presentations in the generators $a,b$ and $c,d$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for homomorphisms sending $c$ to $a$ and $d$ to $b^k$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: For each such homomorphism the question asks whether it is an isomorphism between $G_5$ and $G_3$.

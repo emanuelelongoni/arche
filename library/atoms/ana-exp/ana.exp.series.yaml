@@ -1,0 +1,32 @@
+id: ana.exp.series
+kind: statement
+cluster: ana-exp
+status: draft
+title: The exponential series turns sums into products
+gist: The infinite sum with the factorials obeys the law of growth for all complex numbers, and it is its own slope.
+body: |-
+  For every complex number $z$ the series
+  $$E(z)=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots=\sum_{k=0}^\infty\frac{z^k}{k!}$$
+  converges absolutely, and the following hold.
+
+  (a) $E(z+w)=E(z)\,E(w)$ for all complex $z,w$. So $E(z)\ne0$ and $E(-z)=\frac1{E(z)}$.
+
+  (b) For real $x$ the value $E(x)$ is the power $e^x$ of the number $e=E(1)$.
+
+  (c) $E$ is its own derivative, also in the plane: for complex $h\ne0$ with $h\to0$ we have $\frac{E(z+h)-E(z)}h\to E(z)$.
+
+  One writes $e^z$ for $E(z)$, for complex $z$ too.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know what the value of an infinite sum is.
+- atom: set.complex.modulus
+  capability: read
+  reason: Absolute convergence and limits of complex numbers use the absolute value.
+- atom: ana.exp.powers
+  capability: read
+  reason: The power $e^x$ with a real exponent is meant.

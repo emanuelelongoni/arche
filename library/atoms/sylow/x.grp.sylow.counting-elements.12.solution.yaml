@@ -27,6 +27,34 @@ references:
 - lesson.grp.sylow.forcing-a-normal-sylow
 - tech.count-elements-until-no-room
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The values of $n_{13}$ and the Sylow counts in the constructed groups use the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The number $27 \times 12=324$ of elements of order $13$ comes from the theorem on elements of prime order.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: After $351-324=27$ elements are left, the lemma on room for only one Sylow subgroup gives $n_3=1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The step from $n_3=1$ to a normal Sylow $3$-subgroup in (c) uses the uniqueness criterion.
+- atom: ring.reduction.cubic
+  capability: apply
+  reason: The cubic $t^3-t+1$ has no root modulo $3$, so it is irreducible over the field with three elements by the root test for cubics.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Modulo the irreducible $t^3-t+1$, the quotient is a field, giving the field with $27$ elements used for the maps.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of the field with $27$ elements is cyclic; its order is $26$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The cyclic group of order $26$ has a subgroup $A$ of order $13$ because divisors give subgroups.
+- atom: grp.sylow.sylow-of-direct-product
+  capability: apply
+  reason: In $F_{39} \times C_9$ the Sylow $3$-subgroups are the products $S \times C_9$ by the theorem on Sylow subgroups of a direct product, so $n_3=13$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]], [[tech.realise-inside-a-concrete-group]].'

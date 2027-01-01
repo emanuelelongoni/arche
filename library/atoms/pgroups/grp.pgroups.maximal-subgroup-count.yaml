@@ -13,6 +13,22 @@ source:
   first: 197
   last: 203
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The theorem counts the maximal subgroups of $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Each maximal subgroup $M$ is sent to $M/\Phi(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The count is expressed through $d = d(G)$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: It makes $V = G/\Phi(G)$ a vector space over $\mathbb{F}_p$, so that one can speak of its hyperplanes.
+- atom: lin.dual.hyperplane
+  capability: read
+  reason: The maximal subgroups correspond to the hyperplanes of $V$.
 relations:
 - relation: specialises
   target: grp.pgroups.counting-subgroups

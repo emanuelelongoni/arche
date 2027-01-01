@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Step 1 identifies $\sum_{x,y}c(x,y)$ as the number of triples $(x,z,y)$ in which $z$ is a neighbour of both $x$ and $y$.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The handshake lemma identifies the sum of degrees with $2m$, and $p=\frac{2m}{n^2}$ gives the term $\frac{(pn^2)^2}n$.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Step 1 and Step 2 both use Cauchy–Schwarz, first for $\sum_zd(z)^2$ and then for $\sum_{x,y}c(x,y)^2\ge\frac1{n^2}\bigl(\sum_{x,y}c(x,y)\bigr)^2$.
 proves: comb.extremal.sidorenko
 parts:
 - id: idea

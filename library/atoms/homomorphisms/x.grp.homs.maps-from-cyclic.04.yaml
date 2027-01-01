@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The domain is the cyclic group $C_4$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The codomain is $S_4$, the group of permutations of four points.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms, injective homomorphisms and their image subgroups.

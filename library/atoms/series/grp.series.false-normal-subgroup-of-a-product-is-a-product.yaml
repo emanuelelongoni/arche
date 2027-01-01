@@ -11,6 +11,13 @@ source:
   first: 638
   last: 646
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim is set in $G=H\times K$ and uses the two coordinate subgroups produced by the direct product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ whose equality with $(N\cap H)\times(N\cap K)$ is asserted is assumed normal in $G$.
 relations:
 - relation: same-idea-as
   target: grp.products.false-normal-subgroups-are-products

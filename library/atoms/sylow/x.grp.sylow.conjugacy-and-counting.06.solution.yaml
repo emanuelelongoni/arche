@@ -26,6 +26,31 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Line A uses that $S$ is contained in no larger $p$-subgroup, which is the definition of a Sylow subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Criterion C writes fixedness as $S\le N_G(R)$, and G checks $S\le N_G(S)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement that line F is false because $S$ need not be normal in $G$ uses the definition of a normal subgroup.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Line E sets up the action $s\cdot R=sRs^{-1}$ on the set of all Sylow $p$-subgroups.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: D turns exactly one fixed point into $1\equiv n_p\pmod p$ by the fixed-point congruence.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: Line H uses that a $p$-subgroup inside $N_G(R)$ for a Sylow $p$-subgroup $R$ is contained in $R$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Line B is true because the orbit of $S$ under $G$ has $[G:N_G(S)]$ elements.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Line B gives $n_p=[G:N_G(S)]$ only after the conjugacy theorem says that all Sylow $p$-subgroups form this orbit.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]].'

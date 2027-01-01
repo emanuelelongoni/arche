@@ -19,3 +19,16 @@ source:
   last: 476
 references:
 - grp.products.eg-d4-two-ways
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The pair calculation in $V_4\rtimes C_2$ uses the twisted multiplication of a semidirect product to compute $r^2=((1,1),0)$ and $s r s^{-1}=r^{-1}$.
+- atom: grp.products.eg-d4-two-ways
+  capability: read
+  reason: The opening identification of $D_4$ as both $C_4\rtimes_{-1}C_2$ and $V_4\rtimes C_2$ is the fact supplied by the two-complement example.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Assigning the generator of $C_4$ to $r$ and that of $C_2$ to $s$ gives the homomorphism only through the description of homomorphisms out of a semidirect product, and the displayed relation makes it an isomorphism.
+- atom: grp.products.count-semidirect-products
+  capability: state
+  reason: The final claim that distinct orbits rule out isomorphism only under the hypotheses of part 2, while different pairs $(N,H)$ may give the same group, is read from the counting theorem.

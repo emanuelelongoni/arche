@@ -31,3 +31,13 @@ references:
 - grp.foundations.false-square-of-product
 - grp.foundations.false-two-consecutive-powers
 - grp.foundations.order-of-element
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The example works in $S_3$ with $t=(1\,2)$, $u=(1\,3)$ and their product of order $3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Every element of $S_3$ has order $1$, $2$ or $3$, so the criterion for the order gives $x^6=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Writing $n=6q+r$ uses $x^n=(x^6)^q x^r=x^r$ to reduce the law at $n$ to the law at $r$.

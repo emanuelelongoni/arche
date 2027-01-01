@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The problem asks for a bijection between isomorphism classes, so the reader must know what an isomorphism and an isomorphism class of groups are.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map considered is $G \mapsto G \times C_2$, so the direct product must be understood to follow what is being sent.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: Part (b) asks for the invariant factors of $G \times C_2$, so the meaning of the list $d_1, \dots, d_r$ must be known.

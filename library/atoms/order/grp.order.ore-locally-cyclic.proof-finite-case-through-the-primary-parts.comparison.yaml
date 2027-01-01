@@ -19,3 +19,25 @@ source_proof_group:
 - grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient
 - grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts
 references: []
+requires:
+- atom: grp.order.ore-locally-cyclic.proof-reduce-to-a-cyclic-subgroup
+  capability: read
+  reason: This is the reduction proof mentioned as the only proof of the implication from locally cyclic to distributive.
+- atom: grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient
+  capability: read
+  reason: The commuting-first proof is the one that uses finitely generated abelian structure to produce the quotient obstruction.
+- atom: grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts
+  capability: read
+  reason: The prime-by-prime proof uses primary decomposition and maximal subgroups of $p$-groups of index $p$.
+- atom: grp.order.ore-locally-cyclic
+  capability: read
+  reason: The comparison concerns the parts of Ore's theorem on locally cyclic groups and distributive subgroup lattices.
+- atom: grp.abelian.finitely-generated-structure
+  capability: read
+  reason: The commuting-first proof needs the structure theorem for finitely generated abelian groups.
+- atom: grp.abelian.primary-decomposition
+  capability: read
+  reason: The prime-by-prime proof takes the finite abelian group apart by primary components.
+- atom: grp.pgroups.maximal-subgroups
+  capability: read
+  reason: The prime-by-prime proof uses the fact that maximal subgroups of finite $p$-groups have index $p$.

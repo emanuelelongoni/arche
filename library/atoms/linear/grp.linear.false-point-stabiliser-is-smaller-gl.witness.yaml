@@ -13,6 +13,16 @@ source:
 refutes: grp.linear.false-point-stabiliser-is-smaller-gl
 references:
 - grp.linear.point-stabiliser-structure
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The witness speaks of the point $10$ of $P^{1}(\mathbb{F}_2)$ and of its stabiliser under the action of $GL_2(\mathbb{F}_2)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The two groups $GL_2(\mathbb{F}_2)$ and $GL_1(\mathbb{F}_2)$ compared in the witness are general linear groups of invertible matrices.
+- atom: grp.linear.transvection
+  capability: read
+  reason: This defines the elementary transvection $E_{12}(1)$ used in the displayed stabiliser.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B11.lean
   declaration: Arche.Lessons.Sol.L4.B11.point_stabiliser_not_smaller_gl

@@ -16,7 +16,7 @@ Mark two points $p$ and $q$ on a table. Lay a sheet of paper over them, and make
 3. forwards by a third about $q$,
 4. forwards by a third about $p$.
 
-The marks stay where they are on the table. Only the sheet moves. Every turn has been undone by another, so the sheet is straight again.
+The marks stay where they are on the table. Only the sheet moves. The four angles add up to zero, so the sheet is straight again.
 
 :::write guess line
 Is it back in its place? If not, how far away is it?
@@ -41,7 +41,7 @@ Since $AB = BA$, the difference is
 $$\begin{aligned} v &= AB(p - q) - A(p - q) - B(p - q) + (p - q) \\ &= (1 - A)(1 - B)(p - q) . \end{aligned}$$
 :::
 
-$v = (1 - A)(1 - B)(p - q)$. What does this say? If $A$ is a turn by $\alpha$, the map $1 - A$ carries an arrow to the difference of the arrow and the turned arrow. So it multiplies all lengths by $2\sin\frac\alpha2$, and only $0$ goes to $0$, if $\alpha$ is not a whole number of full turns.
+$v = (1 - A)(1 - B)(p - q)$. What does this say? If $A$ is a turn by $\alpha$, the map $1 - A$ carries an arrow to the difference of the arrow and the turned arrow. So it multiplies all lengths by $2\,\bigl|\sin\frac\alpha2\bigr|$, and only $0$ goes to $0$, if $\alpha$ is not a whole number of full turns.
 
 :::pause
 How far has the sheet moved in our case, with thirds of a turn?
@@ -52,7 +52,7 @@ $2\sin 60° = \sqrt3$. So the factor is $\sqrt3 \cdot \sqrt3 = 3$. [The sheet ha
 [^flags]: ![flags]
   A flag on the sheet before the first move and after each of the four. At last it is upright again, three times as far away as the marks are from each other.
 
-*The turning cancels and the moving does not.* The shift is $0$ only if the centres are the same point.
+*The turning cancels and the moving does not.* The shift is $0$ exactly if the centres are the same point or one of the two turns is the identity. From now on the centres are different, and neither turn is the identity.
 
 ::live grp-centres/four-moves
 
@@ -87,14 +87,16 @@ The two new words come at once. First the exception.
 :::pause
 What do two *half* turns about $p$ and $q$ produce? Which shifts do you find in the group that they generate?
 +++
-$gh$ is already a shift, because two half turns make a full one. $gh(x) = 2p - (2q - x) = x + 2(p - q)$. All elements are shifts by multiples of $2(p - q)$ and half turns about points on the line through $p$ and $q$. So all shifts go in the same direction. The pattern may be a ribbon, such as $\ldots$ S S S S S $\ldots$
+$gh$ is already a shift, because two half turns make a full one. $gh(x) = 2p - (2q - x) = x + 2(p - q)$. Write $t = gh$. Then $h = gt$, since $g^2 = 1$, and $gtg = hg = t^{-1}$. So every product of $g$ and $h$ can be brought into the form $t^n$ or $t^ng$ with a whole number $n$, and all these occur. $t^n$ is the shift by $2n(p - q)$, and $t^ng$ is the half turn about the point $p + n(p - q)$. So all shifts go in the same direction. The pattern may be a ribbon, such as $\ldots$ S S S S S $\ldots$
 :::
 
 ::drills second
 
 ## Few motions near each point
 
-What does (c) mean? Choose for $g$ a third of a turn and for $h$ a turn by $1°$. The group contains shifts in two directions, but there are so many that they carry a point arbitrarily close to every other. A picture with this symmetry would be a uniform grey. One excludes such groups by a condition.
+What does (c) mean? Choose for $g$ a third of a turn and for $h$ a turn by $1°$. The group contains shifts in two directions, but there are so many that they carry each point arbitrarily close to every other. For let $B$ be the linear part of $h$. Take a shift by a vector $u \ne 0$, for example the one from (a). With it the group contains the shift by $Bu$, and so also the one by $Bu - u$. This vector is shorter than $u$ by the factor $2\sin 0.5° \approx 0.017$, and it is not $0$. Go on in this way until you have a vector $w$ as short as you like. Now $w$ and $Aw$ are independent. Any arrow is $sw + tAw$ with real $s$ and $t$. If one rounds $s$ and $t$ to whole numbers, one gets the vector of a shift in the group that differs from the arrow by at most $|w|$.
+
+If the colours of a picture with this symmetry change only gradually from place to place, the whole picture has one colour. One excludes such groups by a condition.
 
 :::atom grp.crystal.group | Discrete, crystallographic
 A group $\Gamma$ of motions is *discrete* if for each distance $r$ only finitely many of its motions carry the point $0$ to a point at a distance of at most $r$.
@@ -107,18 +109,20 @@ So the first condition says "not too many motions", the second "not too few". Th
 Now a hope that sounds plausible.
 
 :::pause no
-"A discrete group with infinitely many elements must contain a shift. For there are only few motions near each point, so sooner or later the motions must repeat." Is this right in the plane? In space?
+"A discrete group with infinitely many elements must contain a shift by a vector other than $0$. For there are only few motions near each point, so sooner or later the motions must repeat." Is this right in the plane? In space?
 +++
-In the plane it is right, but in space it is not. Take a *screw*: turn about an axis by $1$ radian and move along the axis by $1$ at the same time. Its powers are different from each other, and only finitely many move $0$ by at most $r$. So the group is discrete. But its $n$-th power turns by $n$ radians, and this is never a whole number of full turns, unless $n = 0$. So the group contains no shift except the identity.
+In the plane the conclusion is right, but not the reason. The motions need not repeat: the shifts by $(n, 0)$ with whole $n$ are all different, and they form a discrete group. Here is a proof. If some element turns the plane over, multiplication by it pairs the elements that do so with those that do not. If none does, there is nothing to pair. In both cases infinitely many elements do not turn the plane over. Suppose that none of them is a shift, except the identity. Then all others are turns, and two different centres would give a shift. So all are turns about one point $c$. But these move $0$ by at most $2|c|$, and there are only finitely many such elements. This is a contradiction.
+
+In space it is not right. Take a *screw*: turn about an axis by $1$ radian and move along the axis by $1$ at the same time. Let $0$ lie on the axis. The $n$-th power moves $0$ by $n$ along the axis, so only finitely many powers move $0$ by at most $r$. So the group is discrete. But the $n$-th power turns by $n$ radians. For $n \ne 0$ this is never a whole number of full turns, because $\pi$ is no fraction. So the group contains no shift except the identity.
 :::
 
-The screw does not satisfy the second condition. It leaves most of space empty. With both conditions the hope is true, in every dimension.
+The screw does not satisfy the second condition. All images of $0$ lie on the axis, and there are points as far from it as you like. With both conditions the hope is true, in every dimension.
 
 :::atom grp.crystal.bieberbach | Bieberbach's theorem
 In a crystallographic group of dimension $n$ the vectors of the shifts form a lattice with a basis of $n$ vectors, and the linear parts of all elements form a finite group.
 :::
 
-We quote this theorem for all dimensions. In the plane, *with two centres, one of them not only for half turns*, one can see it directly. We have two independent shifts already. First we show that few shifts suffice to make all of them.
+We quote this theorem for all dimensions. In the plane, *with two centres, one of them not only for half turns*, one can see it directly. We have two independent shifts already, by $v$ and by $Av$, where $A$ is the linear part of the turn that is no half turn. So the group satisfies the second condition: write a point as $sv + tAv$ and round $s$ and $t$. This gives an image of $0$ at a distance of at most $|v|$, so $R = |v|$ will do for *all* points. Now to the lattice. First we show that few shifts suffice to make all of them.
 
 :::write basis proof | A shortest shift and a next one
 Let $L$ be the set of all vectors of shifts in a discrete group of motions of the plane, and let $L$ contain two linearly independent vectors. Choose $a$ in $L$ as short as possible, but not $0$. Then choose $b$ in $L$ as short as possible, but not on the line of $a$. Show that $L$ consists of all $ma + nb$ with whole numbers $m$ and $n$.
@@ -138,7 +142,7 @@ So $y' = 0$, and $|w'| \le \frac12|a|$. By the choice of $a$ this means $w' = 0$
 
 If $\Gamma$ contains a motion with the linear part $A$, then $A$ carries $L$ to itself, because $g\tau_vg^{-1} = \tau_{Av}$. So $A$ carries $a$ and $b$ to vectors of $L$ of the same lengths. There are only finitely many of these, and $A$ is known from the images of $a$ and $b$. So there are only finitely many linear parts. And [the rotations of a lattice](/read/dev.grp.reflections.crystal.five-arrows) come in. Only the orders $1, 2, 3, 4, 6$ remain.
 
-Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and only four kinds of turns are possible.* Nobody has asked for the repetition. It comes by itself.
+Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and every turn other than the identity has one of the four orders $2$, $3$, $4$ and $6$.* Nobody has asked for the repetition. It comes by itself.
 
 ::drills discrete
 
@@ -149,9 +153,9 @@ It is straight, but not in its place. It has moved by three times the distance o
 ## What to take with you
 
 - $ghg^{-1}h^{-1}$ measures how much two motions fail to commute. For two turns about different centres it is a shift, by $(1 - A)(1 - B)(p - q)$.
-- $g\tau_vg^{-1} = \tau_{Av}$. A turn makes a second shift out of the first, if it is not a half turn.
+- $g\tau_vg^{-1} = \tau_{Av}$. If $v \ne 0$ and $g$ is a turn, but neither the identity nor a half turn, then $v$ and $Av$ are two independent directions.
 - Discrete means: not too many motions near a point. Crystallographic means in addition: not too few.
-- In space there are discrete groups without any shift. The screw is one.
+- In space there are infinite discrete groups in which only the identity is a shift. The powers of a screw can form one.
 
 ## Problems
 
@@ -174,7 +178,7 @@ For (b): $1 - B$ with $B = A^{-1}$. Multiply out $(1 - A)(1 - A^{-1})$.
 
 (b) At the beginning $m = 1$. After the four moves the car stands at $ghg^{-1}h^{-1}$. Later moves stand further to the right here, because the centres move with the car. By the theorem this is the shift by $(1 - A)(1 - A^{-1})(l - r)$, since the linear part of $h$ is $A^{-1}$. Now
 $$(1 - A)(1 - A^{-1}) = 2 - A - A^{-1} = 2 - 2\cos\alpha .$$
-This is a number and no longer a turn. And $l - r$ is the arrow of length $2R$ to the left. So the car has moved to the left by $(2 - 2\cos\alpha) \cdot 2R = 4R(1 - \cos\alpha)$, and it looks in the old direction.
+This multiplies every arrow by the number $2 - 2\cos\alpha$. And $l - r$ is the arrow of length $2R$ to the left. So the car has moved to the left by $(2 - 2\cos\alpha) \cdot 2R = 4R(1 - \cos\alpha)$, and it looks in the old direction.
 
 (c) $\cos 20° \approx 0.940$. So it is about $20 \cdot 0.060 = 1.2$ metres.
 :::

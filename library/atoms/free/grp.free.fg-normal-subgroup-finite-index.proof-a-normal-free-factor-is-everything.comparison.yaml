@@ -17,3 +17,13 @@ source_proof_group:
 - grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph
 - grp.free.fg-normal-subgroup-finite-index.proof-a-normal-free-factor-is-everything
 references: []
+requires:
+- atom: grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph
+  capability: read
+  reason: The comparison calls one proof the circuit proof and says it examines the coset graph of $N$ itself, so the reader needs that proof's standpoint.
+- atom: grp.free.fg-normal-subgroup-finite-index.proof-a-normal-free-factor-is-everything
+  capability: read
+  reason: The comparison contrasts the free-factor proof, which works inside a free group with a basis split into two parts, with the circuit proof.
+- atom: grp.free.finite-index-completion
+  capability: read
+  reason: The comparison says the free-factor proof uses the completion theorem as a black box, so the reader needs the statement of that theorem.

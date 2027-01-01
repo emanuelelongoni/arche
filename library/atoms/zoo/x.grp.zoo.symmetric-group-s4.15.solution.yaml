@@ -31,6 +31,31 @@ references:
 - grp.zoo.s4-quotient-by-v4
 - tech.build-a-set-to-act-on
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It turns the action into a homomorphism $S_n\to\mathrm{Sym}(X)\cong S_m$ whose kernel is $K$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $K$ normal in $S_n$, so the list of normal subgroups can be applied.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: For $n\ge5$ it leaves only $K=1$, $A_n$ or $S_n$ in part (a), and it gives the same three candidates for $S_6$ in part (c).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_n/K$ has order equal to the index of $K$, so for $K=A_n$ or $K=S_n$ its order is $2$ or $1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the image in part (a) with $S_n/K$, so the image has order $1$ or $2$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: It gives the extra normal subgroup $V$ and $S_4/V\cong S_3$ acting faithfully on three objects, the failure of the argument for $n=4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It records that the normal subgroups of $S_3$ are $1$, $A_3$, $S_3$, so the argument still works for $n=3$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It shows that the $3$-cycle $(1\,2\,3)$ lies in $A_6$, so the fact that it moves both splittings excludes $A_6$ and $S_6$ as kernels.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'

@@ -21,3 +21,7 @@ references:
 - grp.extensions.extension
 - grp.homs.false-extension-determined-by-ends
 - grp.products.complement
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Exactness is defined by $im \iota = ker \pi$, so homomorphisms and their kernels and images are used.

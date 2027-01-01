@@ -13,3 +13,13 @@ source:
 refutes: grp.products.false-d2n-is-dn-times-c2
 references:
 - grp.products.centre-of-product
+requires:
+- atom: grp.zoo.dihedral-presentation-and-images
+  capability: read
+  reason: The witness compares $D_4$ with $D_2 \times C_2$, so the definition of these dihedral groups by the presentation applies.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $D_2 \times C_2$ is a product and is claimed to be a product of three groups of order $2$, so the direct product definition is used.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The distinction between $D_4$ not abelian and $D_2 \times C_2$ abelian uses the definition of an abelian group.

@@ -12,3 +12,28 @@ source:
   last: 557
 refutes: grp.sylow.false-frattini-for-any-p-subgroup
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness works with the alternating group $A_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: This theorem shows that the double transposition $(1\,2)(3\,4)$ and the $3$-cycle $(1\,2\,3)$ used in the computation lie in $A_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness uses the Klein four-group $V_4$ and its abelianness, which are supplied by that definition.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: This theorem shows that $V_4$ is normal in $A_4$, as required for $N = V_4$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $Q = \langle (1\,2)(3\,4) \rangle$ is formed by generation from the displayed double transposition.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation that conjugation by $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$ uses this rule for conjugating a permutation.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_{A_4}(Q)$ and the conclusion that it equals $V_4$ require the definition of the normaliser.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: Since $V_4$ has index $3$ in $A_4$, the tower law leaves only $V_4$ and $A_4$ as subgroups between them.

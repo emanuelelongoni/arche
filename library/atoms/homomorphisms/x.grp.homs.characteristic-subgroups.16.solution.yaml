@@ -40,6 +40,37 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.pin-down-a-map-by-generator-images
 - tech.test-against-infinite-groups
+requires:
+- atom: x.grp.homs.characteristic-subgroups.02.solution
+  capability: apply
+  reason: The case of cyclic groups is referred to as Exercise 2(b), which supplies the claim that every subgroup of a cyclic group is characteristic.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The proof begins with the decomposition of a finite abelian group into cyclic subgroups of prime-power orders.
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem is used to say that pairwise coprime factor orders would make $G$ cyclic.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The decomposition supplies the coordinates in $G=\langle u\rangle\times\langle v\rangle\times R$ and the trivial intersection $\langle u\rangle\cap\langle v\rangle=\lbrace e\rbrace$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identity $w^{p^b}=e$ and the rearrangement of powers testing $w=v^k$ use the laws of exponents in the abelian group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $u^{p^{a-b}}$ is not $e$ because its order is $p^b$, obtained from the order $p^a$ of $u$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The constructed formula for $f$ is checked to satisfy multiplicativity, so the definition of a homomorphism is used.
+- atom: grp.homs.automorphism-group
+  capability: recognise
+  reason: The inverse map together with multiplicativity shows that $f$ is an automorphism in the sense of this definition.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Once $f$ is an automorphism with $f(\langle v\rangle)=\langle w\rangle$ and $\langle w\rangle\ne\langle v\rangle$, the definition shows that $\langle v\rangle$ is not characteristic.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The theorem's chain of cyclic layers shows that the Prüfer group is abelian, not finitely generated and has exactly one proper subgroup of each order $p^n$, so every subgroup is the unique one of its order and is characteristic.
 annotations:
   packaging:
   - 'Contrapositive: a non-cyclic group gets an explicit automorphism that moves a subgroup.'

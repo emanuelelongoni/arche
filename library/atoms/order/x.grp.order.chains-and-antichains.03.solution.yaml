@@ -20,6 +20,16 @@ solves: x.grp.order.chains-and-antichains.03
 techniques: []
 references:
 - grp.order.covering-and-hasse
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claim that $C \cup D$ is a chain from $a$ to $c$ uses the definition of a chain and of the least and greatest ends of a chain.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The proof uses that $a$ and $b$ are the least and greatest elements of $C$, and later that $a$ and $c$ are least and greatest in $C \cup D$.
+- atom: grp.order.poset
+  capability: read
+  reason: The proof uses transitivity to pass from $x \le b \le y$ to $x \le y$, and antisymmetry to turn $x \le b$ and $b \le x$ into $x = b$.
 annotations:
   technique_note:
   - None from the registry. The proof splits the pairs of elements into cases and applies transitivity

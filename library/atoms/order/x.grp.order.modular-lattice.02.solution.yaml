@@ -27,6 +27,22 @@ references:
 - grp.order.m3-n5-criterion
 - grp.order.modular-lattice
 - x.grp.order.lattice.16
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: Part (a) uses the statement that sublattices of modular lattices are modular, and the other parts test the modular identity.
+- atom: grp.order.eg-pentagon-and-diamond
+  capability: apply
+  reason: Part (b) reads the possible comparable pairs $x\le z$ in $M_3$ from the explicit pentagon and diamond table.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Part (c) disproves distributivity by displaying a triple for which the distributive law fails.
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: Part (d) uses that a non-distributive lattice contains a sublattice isomorphic to $N_5$ or $M_3$, hence has at least five elements.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: Part (e) reads from the exponent vectors that $1<2<4<12$ and $1<3<12$ in $D(12)$, with $3$ incomparable to $2$ and $4$, so the five elements are ordered like $N_5$.
 annotations:
   technique_note:
   - None from the registry. Each part reads off a statement or a witness of this lesson; (d) counts the

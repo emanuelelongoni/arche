@@ -42,6 +42,10 @@ test("the ends of a piece are exact up to the last toss, and a dart without an a
   assert.deepEqual(m, { yes: 3, tosses: 3 });
 });
 
+test("no end of a piece lies between a mark of the slider and the rounded number for it", () => {
+  for (let k = 1; k < 200; k++) assert.equal(BigInt(Math.floor((k / 200) * 2 ** LIMIT)), (BigInt(k) << BigInt(LIMIT)) / 200n);
+});
+
 test("the orbits on 36 pairs of dice", () => {
   assert.equal(count({}), 36);
   assert.equal(count({ red: true }), 6);

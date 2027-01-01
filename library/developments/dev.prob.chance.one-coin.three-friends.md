@@ -45,7 +45,7 @@ How long does it take? The first round takes place for certain, the second one w
 
 Now somebody asks for more. You are to say yes with the chance $p$ and no otherwise, where $p$ is any number from $0$ to $1$, say $p = \frac1\pi$. You have only the coin. The way of the three friends doesn't help here. They chose some of several equally likely results, and this only gives fractions, which $\frac1\pi$ is not.
 
-Here is a thought from another side. If you could throw a dart at the stick from $0$ to $1$, with the same chance for all pieces of the same length, you would say yes if it lands to the left of $p$. Let the coin throw the dart. [The first toss says in which half it lands, the second in which half of this half, and so on.][^halves]
+Here is a thought from another side. If you could throw a dart at the stick from $0$ to $1$, with the same chance for all pieces of the same length, you would say yes if it lands to the left of $p$. Let the coin throw the dart. [The first toss says in which half it lands, the second in which half of this half, and so on.][^halves] (A dart exactly on the border of two pieces might be counted to either of them. This has the chance $0$, as we shall see, and we leave it aside.)
 
 [^halves]: ![halves]
   The stick and the mark at $p = \frac13$. Heads takes the right half of what is left, tails the left one. As soon as $p$ is not in the piece, one can stop.
@@ -76,7 +76,7 @@ Then you say yes with the chance $p$, and you need two tosses on average, whatev
 But if at most $n$ tosses are allowed, the chance of yes is always a fraction $\frac a{2^n}$ with a whole number $a$.
 :::
 
-This is the dart again. Let it lie at $\frac{c_1}2 + \frac{c_2}4 + \cdots$, where $c_k$ is the toss number $k$, written as $1$ or $0$. If the first difference is a digit $1$ and a toss $0$, the dart does not lie to the right of $p$, and the answer is yes. If it is a digit $0$ and a toss $1$, the dart does not lie to the left of $p$, and the answer is no. (That it lies exactly at $p$ has the chance $0$, since at most two rows of tosses lead there.)
+This is the dart again. Let it lie at $\frac{c_1}2 + \frac{c_2}4 + \cdots$, where $c_k$ is the toss number $k$, written as $1$ or $0$. If the first difference is a digit $1$ and a toss $0$, the dart does not lie to the right of $p$, and the answer is yes. If it is a digit $0$ and a toss $1$, the dart does not lie to the left of $p$, and the answer is no. (That it lies exactly at $p$ has the chance $0$. For if two different rows of tosses lead to the same place, then after the first difference the smaller one has only heads and the larger one only tails. So at most two rows lead to $p$. And a single row has at most the chance $\frac1{2^n}$ for every $n$, so it has the chance $0$.)
 
 :::pause
 Prove it by counting words. For how many words of $k$ tosses does one stop exactly at toss $k$? What is the sum of the chances of all words that end with yes?

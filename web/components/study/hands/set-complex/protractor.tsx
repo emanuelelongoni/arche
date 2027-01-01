@@ -89,7 +89,7 @@ export default function Protractor() {
             : m.close
               ? `The protractor shows ${dec(m.sum, 2)}°. The product is known exactly, and it does not ${m.near % 90 ? "lie on a diagonal" : m.near % 180 ? "point straight up or down" : "lie on the line"}.`
               : low
-                ? "Keep the arrows at the height 1, and pull them to exactly half a right angle. There are two ways on this paper."
+                ? "Keep the arrows at the height 1, and pull them to exactly half a right angle. If the order of the arrows does not count, there are two ways on this paper."
                 : "Pull until the sum is a multiple of 45°, and see how the product tells you."}
         </p>
       </Said>

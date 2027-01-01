@@ -8,7 +8,7 @@ piles:
   - id: dev.prob.chance.tail-sum.double-until-you-win/five
     marks: {purpose: bets-with-an-end, capability: apply, about: [prob.chance.false-infinite-sum.witness], needs: [], world: a doubling player, load: 1}
     form: numbers
-    question: 'You have $100$ coins and borrow nothing. You bet on heads with a fair coin, $1$ coin first, and double the stake after each loss. How many bets in a row can you pay for? And how large is the chance that you lose them all?'
+    question: 'You have $100$ coins and borrow nothing. You bet on heads with a fair coin, whose tosses are independent, $1$ coin first, and double the stake after each loss. How many bets in a row can you pay for? And how large is the chance that you lose them all?'
     rows:
     - bets
     - chance
@@ -22,7 +22,7 @@ piles:
   - id: dev.prob.chance.tail-sum.double-until-you-win/which-step
     marks: {purpose: the-condition, capability: recognise, about: [prob.chance.false-infinite-sum], needs: [], world: a wrong proof, load: 1}
     form: fault
-    question: 'A player tosses a fair coin and doubles the stake until heads comes. $X_n$ is the win in toss $n$, or $0$ if the player has stopped before, and $S$ is the total win. Which is the first line that does not follow?'
+    question: 'A player tosses a fair coin, each time independently of the others, bets one coin on heads at first, and doubles the stake after each loss until heads comes. $X_n$ is the win in toss $n$, or $0$ if the player has stopped before, and $S$ is the total win. Which is the first line that does not follow?'
     lines:
     - The averages $E(X_1), E(X_2), E(X_3), \dots$ are all $0$.
     - For each $k$ the average of $X_1 + \dots + X_k$ is $0$.
@@ -41,14 +41,14 @@ piles:
   - id: dev.prob.chance.tail-sum.double-until-you-win/keys
     marks: {purpose: add-the-tails, capability: apply, about: [prob.chance.tail-sum], needs: [], world: a bunch of keys, load: 2}
     form: numbers
-    question: 'You have $5$ keys, and one of them fits. In the dark you try them in a random order, all orders being equally likely, and you never try a key twice. You stop when the door opens, also if only one key is left to try. What is the chance that you need at least $3$ tries, and how many do you need on average?'
+    question: 'You have $5$ keys, and one of them fits. In the dark you try them in a random order, all orders being equally likely, and you never try a key twice. You stop when the door opens. The try that opens it counts too, also with the last key. What is the chance that you need at least $3$ tries, and how many do you need on average?'
     rows:
     - at least 3
     - average
     answer:
     - 3/5
     - 3
-    explanation: 'The right key is in each of the five places with the chance $\frac15$. You need at least $n$ tries if it is not among the first $n - 1$, so with the chance $\frac{6 - n}5$. The sum is $\frac55 + \frac45 + \frac35 + \frac25 + \frac15 = 3$. If you forgot which keys you had tried and took one of the five anew each time, it would be $5$ on average.'
+    explanation: 'The right key is in each of the five places with the chance $\frac15$. You need at least $n$ tries if it is not among the first $n - 1$, so with the chance $\frac{6 - n}5$ for $n = 1, \dots, 5$, and never more than $5$. The sum is $\frac55 + \frac45 + \frac35 + \frac25 + \frac15 = 3$. If you forgot which keys you had tried and each time took one of the five uniformly and independently of the tries before, it would be $5$ on average.'
     lean:
       status: open
       scope: To be written.

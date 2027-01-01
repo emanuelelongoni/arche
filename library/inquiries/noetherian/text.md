@@ -95,7 +95,7 @@ $$p_{k+2} = a_0' p_1 + a_1' p_2 + \dots + a_k' p_{k+1} ,$$
 where $a_i'$ is the polynomial $a_i$ with $f$ and $g$ put in. So $p_{k+2}$ is in the ideal of $p_1, \dots, p_{k+1}$. And $p_{k+1}$ itself is in the ideal of $p_0, \dots, p_k$. So $p_{k+2}$ is there too.
 :::
 
-So one need not look at an infinite list. One forms $p_1, p_2, \dots$ until one of them is not new. If $p_N$ is the first of this kind, then $N$ looks suffice. The point need not even be there. (Perhaps fewer would do. That a condition is new only means that it is not a sum of multiples of the earlier ones.)
+So as soon as one condition is not new, one may stop, and need not look at an infinite list. That this always happens has still to be shown. One forms $p_0, p_1, p_2, \dots$ If $p_N$ is the first that is not new, then $N$ looks suffice. (If $p_0$ is $0$, it says nothing, and $N = 0$.) The point need not even be there. (Perhaps fewer would do. That a condition is new only means that it is not a sum of multiples of the earlier ones.)
 
 :::try both
 Two rules from the beginning are still waiting. Settle them by one look each: $(x, y) \mapsto (y, x + y)$ with the curve $(y^2 - xy - x^2)^2 = 1$, and $(x, y) \mapsto \bigl(\tfrac{3x - 4y}5, \tfrac{4x + 3y}5\bigr)$ with the circle $x^2 + y^2 = 1$.
@@ -286,7 +286,7 @@ Something that does not look like polynomials at all, and yet it ends for the sa
 # Without a bound
 @ How long can it take?
 
-The proof says that $N$ exists. It does not say how large $N$ is. For a given rule one can find it by going on until nothing is new. But before that? The curve with a hundred factors needed $101$ looks. So the number of unknowns alone gives no bound.
+The proof says that $N$ exists. It does not say how large $N$ is. If the rule and the condition are given, and if one can calculate exactly with the coefficients and see whether one of them is $0$, one finds such an $N$ by going on until a condition is not new. But before that? The curve with a hundred factors needed $101$ looks. So the number of unknowns alone gives no bound.
 
 What if one knows how fast things grow? Let us put a limit on the game with crossings. Let $m$ be one of the numbers $0, 1, 2, \dots$ The first point may have a sum of coordinates of at most $m$, the second of at most $m + 1$, the third of at most $m + 2$, and so on.
 
@@ -309,25 +309,25 @@ Suppose there are games of every length. For the first move there are only finit
 Without a limit there are infinitely many first moves, and infinitely many bounds need not have a largest one. On one line one sees it at once. After the first move $a$ one can make at most $a$ further moves, $a - 1, \dots, 0$. Each first move has its bound, but there is no bound for all. In the plane some first moves, such as $(1, 1)$, do not even have one.
 :::
 
-For the limits $m, m + 1, m + 2, \dots$ with a whole number $m \ge 0$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
+For the limits $m, m + 1, m + 2, \dots$ with a whole number $m \ge 0$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays, for $m \ge 1$, to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
 
 :::try plane
-Show that $L_2(m) \ge 2^{m+2} - m - 3$. Begin with $(0, m)$, and then play in the row $y = m - 1$, as long as possible.
+Show that $L_2(m) \ge 2^{m+2} - m - 3$. Begin with $(0, m)$. If $m \ge 1$, then play in the row $y = m - 1$, as long as possible, and go on downwards.
 +++ A hint
 How far to the right may you go in the row $y = m - 1$ at the second move? How many moves does this row give?
 +++ Another hint
 Suppose $k$ moves have been made, and you enter the row $y = j$. Then the sum may be $m + k$, so $x = m + k - j$ is allowed.
 +++ Ours
-After $(0, m)$ one move has been made. So the next sum may be $m + 1$. In the row $y = m - 1$ that allows $x = 2$, and then come $x = 1$ and $x = 0$. These are $3$ moves.
+After $(0, m)$ one move has been made. For $m = 0$ the game is over, and $2^2 - 0 - 3 = 1$. Now let $m \ge 1$. The next sum may be $m + 1$. In the row $y = m - 1$ that allows $x = 2$, and then come $x = 1$ and $x = 0$. These are $3$ moves.
 
-In general let the rows down to $y = m - i$ have given $1, 3, \dots, 2^{i+1} - 1$ moves. Together that is $k = 2^{i+2} - i - 3$. In the row $y = m - i - 1$ the first move may have $x = m + k - (m - i - 1) = k + i + 1 = 2^{i+2} - 2$. Then one goes down to $x = 0$, and that gives $2^{i+2} - 1$ moves. So the rule goes on.
+In general let $i < m$, and let the rows down to $y = m - i$ have given $1, 3, \dots, 2^{i+1} - 1$ moves. Together that is $k = 2^{i+2} - i - 3$. In the row $y = m - i - 1$ the first move may have $x = m + k - (m - i - 1) = k + i + 1 = 2^{i+2} - 2$. Then one goes down to $x = 0$, and that gives $2^{i+2} - 1$ moves. So the rule goes on.
 
 The rows $y = m, m - 1, \dots, 0$ give together $\sum_{i=0}^m (2^{i+1} - 1) = 2^{m+2} - 2 - (m + 1)$ moves.
 :::
 
 For $m = 1, 2, 3, 4$ that is $4$, $11$, $26$ and $57$, and nothing longer is possible there: a computer has searched all cases that matter. That may still seem harmless. But add one more coordinate.
 
-Begin with $(0, 0, m)$. Then play the whole plane at height $m - 1$, and after that the plane at height $m - 2$, where a much larger sum is allowed now. For $m = 1$ one gets $12$ moves. For $m = 2$ one gets $65\,531$. And for $m = 3$ the last plane alone gives more than
+Let $m \ge 1$ and begin with $(0, 0, m)$. Then play the whole plane at height $m - 1$, and after that, if $m \ge 2$, the plane at height $m - 2$, where a much larger sum is allowed now, and so on down to height $0$. For $m = 1$ one gets $12$ moves. For $m = 2$ one gets $65\,531$. And for $m = 3$ the last plane alone gives more than
 
 $$2^{65\,000}$$
 
@@ -637,7 +637,7 @@ With $r$ unknowns take $(x_1, \dots, x_r) \mapsto (x_2, \dots, x_r, x_1)$ and th
 :::
 
 :::ours
-**Our answer.** Lists in which each entry must be new, if "new" means: not obtained from the earlier ones by multiplying and adding, and if there are finitely many unknowns. Behind it stands something simpler. Whole numbers from $0$ on cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
+**Our answer.** Lists of polynomials in finitely many unknowns, with coefficients in a field, in which each entry must be new. Here "new" means: not a sum of earlier entries, each multiplied by any polynomial. Behind it stands something simpler. Whole numbers from $0$ on cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
 
 From the ending alone a great deal follows. Infinitely many conditions say no more than finitely many. For each rule and each curve there is a number $N$ such that a point that is on the curve at the first $N$ looks stays there for ever. A set of solutions falls into finitely many pieces. And what holds for all sets of solutions can be proved by looking at a smallest one for which it fails.
 

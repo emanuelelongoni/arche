@@ -162,8 +162,9 @@ piles:
     answer: 3
     explanation: >-
       The number $z$ is different from all fractions on the list. But is it a fraction? It lies between
-      $0$ and $1$, and the list contains all fractions between $0$ and $1$. So $z$ is certainly none, and its digits
-      never become periodic. Here the diagonal produces a new number.
+      $0$ and $1$, and the list contains all fractions between $0$ and $1$. So $z$ is certainly none. And its digits
+      never become periodic: if they repeated after $m$ places with the period $p$, then $10^{m+p}z$ and $10^mz$ would have
+      the same digits behind the point, their difference would be a whole number, and $z$ would be a fraction. Here the diagonal produces a new number.
       One has to check that it is one of the things that were to be listed.
     lean:
       status: open
@@ -336,7 +337,7 @@ piles:
       If $t$ runs through all real numbers, the numbers $t$ with $t$ algebraic and those with $t+\sqrt2$ algebraic
       are only countably many together, so some $t$ avoids both. The last sentence is false. Take
       any transcendental $t$. Then $-t$ is transcendental too, for if $-t$ were a root of a polynomial with integer
-      coefficients, one could change the signs of the coefficients of the odd powers and get a polynomial with the
+      coefficients that are not all zero, one could change the signs of the coefficients of the odd powers and get another such polynomial with the
       root $t$. And the sum of $t$ and $-t$ is $0$.
     lean:
       status: open

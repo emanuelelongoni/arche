@@ -1,0 +1,22 @@
+id: ana.exp.slow
+kind: statement
+cluster: ana-exp
+status: draft
+title: Logarithms are slower than powers, and powers slower than exponentials
+gist: However small the exponent of a power is, it overtakes the logarithm in the end.
+body: |-
+  Let $c>0$ and $a>1$ be real numbers.
+
+  (a) $\dfrac{\log x}{x^c}\to0$ for $x\to\infty$.
+
+  (b) $\dfrac{x^c}{a^x}\to0$ for $x\to\infty$.
+
+  (c) $x^c\log x\to0$ for $x\to0$, $x>0$.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.logarithm
+  capability: read
+  reason: Know the natural logarithm and powers with real exponents.

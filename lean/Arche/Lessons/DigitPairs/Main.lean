@@ -13,9 +13,9 @@ namespace Arche.Lessons.DigitPairs.Main
 
 open Arche.Lessons.DigitPairs.Defs Set Filter Topology
 
-/-- **The hexagon.** If `S b` contains from each class modulo `b` an element for which
-`x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the pairs without
-a carry tend to `7/12`. -/
+/-- **The hexagon.** If `S b` consists of exactly one element of each class modulo `b`,
+one for which `x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the
+pairs without a carry tend to `7/12`. -/
 theorem hexagon (S : ℕ → Set (ℤ × ℤ)) (hS : ∀ b, 1 ≤ b → IsHexagonal b (S b)) :
     Tendsto (fun b => share (S b)) atTop (𝓝 (7 / 12)) := by
   rw [← Volume.volume_pairs]

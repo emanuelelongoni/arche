@@ -90,7 +90,7 @@ theorem closed_of_min {b : ℕ} (hb : 1 ≤ b) {p : ℤ × ℤ}
   refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> simp only <;> linarith
 
 /-- The inequality behind the uniqueness: a linear form that is small on the six shortest vectors
-is smaller than the quadratic form on every other vector of the lattice. -/
+is smaller than the quadratic form on every vector of the lattice except `0`. -/
 theorem form_pos {b u v m n : ℤ} (hu : |u| < b) (hv : |v| < b) (huv : |u - v| < b)
     (hmn : ¬ (m = 0 ∧ n = 0)) : 0 < m * u + n * v + b * (m ^ 2 + m * n + n ^ 2) := by
   rw [abs_lt] at hu hv huv

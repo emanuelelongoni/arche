@@ -10,7 +10,7 @@ one sixth of them being enough. The proof here departs from it in the order of i
 `a = 2x + y` and `c = 3y / 2` (again of determinant `3`) the hexagon is `|a| ≤ 1`,
 `|c| ≤ 1 - |a| / 2`. For two points `(a₁, c₁)`, `(a₂, c₂)` and their sum, fix `a₁, a₂` first. What
 remains for `(c₁, c₂)` is `|c₁| ≤ r`, `|c₂| ≤ s`, `|c₁ + c₂| ≤ t`, where `r, s, t` are
-`1 - |a| / 2` for `a = a₁, a₂, a₁ + a₂`. This is a hexagon of area
+`1 - |a| / 2` for `a = a₁, a₂, a₁ + a₂`. This is a hexagon, possibly with sides of length `0`, of area
 `2 (rs + st + rt) - r² - s² - t²`, by one formula without cases. Its integral over `a₂` is
 `4 - 2|a₁| - 2|a₁|² + 7|a₁|³ / 6`, the integral of that over `|a₁| ≤ 1` is `21 / 4`, and
 `21 / 4 / 9 = 7 / 12`.
@@ -48,7 +48,7 @@ lemma lintegral_Icc {a b : ℝ} (hab : a ≤ b) {f : ℝ → ℝ} (hf : Continuo
   · exact hf.continuousOn.integrableOn_Icc
   · exact (ae_restrict_iff' measurableSet_Icc).2 (.of_forall h0)
 
-/-- The area of a hexagon with three pairs of parallel sides. -/
+/-- The area of a hexagon with three pairs of parallel sides, some of which may have length `0`. -/
 lemma area {r s t : ℝ} (h1 : r ≤ s + t) (h2 : s ≤ r + t) (h3 : t ≤ r + s) :
     volume {c : Fin 2 → ℝ | |c 0| ≤ r ∧ |c 1| ≤ s ∧ |c 0 + c 1| ≤ t} =
       ENNReal.ofReal (2 * (r * s + s * t + r * t) - r ^ 2 - s ^ 2 - t ^ 2) := by
@@ -104,7 +104,7 @@ lemma area {r s t : ℝ} (h1 : r ≤ s + t) (h2 : s ≤ r + t) (h3 : t ≤ r + s
     have hx' : ¬ |x| ≤ r := fun h => hx (abs_le.1 h)
     simp [hx']
 
-/-- The area for fixed `a₁ = x`, `a₂ = y`. -/
+/-- The area for fixed `a₁ = x`, `a₂ = y`, if `|x|`, `|y|` and `|x + y|` are at most `1`. -/
 noncomputable def g (x y : ℝ) : ℝ :=
   2 * ((1 - |x| / 2) * (1 - |y| / 2) + (1 - |y| / 2) * (1 - |x + y| / 2) +
     (1 - |x| / 2) * (1 - |x + y| / 2)) -
@@ -156,7 +156,7 @@ lemma g_nonneg {x y : ℝ} (h : |x| ≤ 1 ∧ |y| ≤ 1 ∧ |x + y| ≤ 1) : 0 �
     mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h3), mul_nonneg hx (sub_nonneg.2 h1),
     mul_nonneg hy (sub_nonneg.2 h2), mul_nonneg hz (sub_nonneg.2 h3)]
 
-/-- The volume for fixed `a₁ = x`. -/
+/-- The volume for fixed `a₁ = x`, if `|x| ≤ 1`. -/
 noncomputable def G (x : ℝ) : ℝ := 4 - 2 * |x| - 2 * |x| ^ 2 + 7 / 6 * |x| ^ 3
 
 lemma integral_quad (a b c d e : ℝ) :

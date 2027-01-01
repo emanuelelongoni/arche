@@ -299,7 +299,8 @@ theorem noCarry_add {G : Type*} [AddGroup G] [DecidableEq G] (X : Finset G) :
     Finset.card_product, sq]
 
 /-- For one digit in base `b` the fewest carries are `⌊b² / 4⌋`, so the best share of pairs without
-a carry is `1 - ⌊b² / 4⌋ / b²`. The division in the statement is that of natural numbers. -/
+a carry is `1 - ⌊b² / 4⌋ / b²`. The inner division `b ^ 2 / 4` is that of natural numbers, the
+outer one that of real numbers. -/
 theorem best_one (b : ℕ) (hb : 1 ≤ b) :
     best (multiples b) = 1 - ((b ^ 2 / 4 : ℕ) : ℝ) / (b : ℝ) ^ 2 := by
   have hpos : (0 : ℝ) < (b : ℝ) ^ 2 := by positivity

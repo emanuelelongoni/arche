@@ -50,7 +50,7 @@ export default function OwnBuses() {
             <p className="big">Nobody is on a bus, so there is nobody to ask.</p>
           ) : (
             <>
-              <p className="big">{variance < 1e-9 ? "Both say the same." : `The children report ${about(inside - mean, 1)} more.`}</p>
+              <p className="big">{variance < 1e-9 ? "Both say the same." : inside - mean < 0.05 ? "The children report a little more, by less than 0.05." : `The children report ${about(inside - mean, 1)} more.`}</p>
               <p>
                 {variance < 1e-9
                   ? `Each bus carries ${mean} children, so it does not matter who is asked.`

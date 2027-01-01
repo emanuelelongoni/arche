@@ -104,7 +104,7 @@ The median is $0$ each time. But the sum of the three functions is $(1, 1, 1)$, 
 
 The children say $82$ and the company says $50$. Is it always the children who report more? And by how much?
 
-Let $N(\omega)$ be the number of children on the bus $\omega$. If the company counts all buses alike and every child is asked once, the bus $\omega$ gets a weight in proportion to $N(\omega)$. But the company may also give other weights $P(\omega)$ to the buses, as long as $E(N) > 0$. Then the answer of each child has to count with the weight $P(\omega)$ of their bus. So in both cases the bus $\omega$ gets a weight in proportion to $N(\omega)\,P(\omega)$. These products have the sum $E(N)$. So the weights of the children are
+Let $N(\omega)$ be the number of children on the bus $\omega$. If the company counts all buses alike and every child is asked once, the bus $\omega$ gets a weight in proportion to $N(\omega)$. But the company may also give other weights $P(\omega)$ to the buses, as long as $E(N) > 0$. Then the answer of each child has to count with the weight $P(\omega)$ of their bus. So in both cases the bus $\omega$ gets a weight in proportion to $N(\omega)\,P(\omega)$. These products have the sum $E(N)$. So, if the children report, all those on the bus $\omega$ together have the weight
 
 $$P'(\omega) = \frac{N(\omega)\,P(\omega)}{E(N)} .$$
 
@@ -144,14 +144,14 @@ Now the company is gone. It counted all its buses alike, and you can ask every c
 +++
 Each child on a bus with $n$ children gets the weight $\frac1n$. Then every bus that carries somebody counts once in all. So do not average the answers, but the numbers $\frac1n$:
 $$\frac{10 \cdot \frac1{10} + 90 \cdot \frac1{90}}{100} = \frac2{100} = \frac1{50} .$$
-This is one divided by the company's average. The same holds for other weights $P$, if the children are counted with the weights $P'$ from above. If $N > 0$, then $E'\bigl(\frac1N\bigr) = \sum_\omega \frac1{N(\omega)} \cdot \frac{N(\omega)\,P(\omega)}{E(N)} = \frac1{E(N)}$.
+This is one divided by the company's average. The same holds for other weights $P$, if all children on the bus $\omega$ together count with the weight $P'(\omega)$ from above, so each of them with $\frac{P(\omega)}{E(N)}$. If $N > 0$, then $E'\bigl(\frac1N\bigr) = \sum_\omega \frac1{N(\omega)} \cdot \frac{N(\omega)\,P(\omega)}{E(N)} = \frac1{E(N)}$.
 
 But a child cannot tell you about a bus that was empty. If there were such buses, their number is lost.
 :::
 
 ## You are always inside
 
-The children's average is not a trick with buses. Whoever asks every member of every group once weighs the groups by size. It has got the name *size bias*, and it is everywhere.
+The children's average is not a trick with buses. Whoever asks every member of every group weighs the groups by size. (Somebody who belongs to two groups answers twice, once for each.) It has got the name *size bias*, and it is everywhere.
 
 *Seminars.* A university can say that its classes are small on average, while most of its students sit in crowded ones. Both can be true at once.
 
@@ -188,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - An average belongs to weights. If two honest people report different averages, write both as sums over the same outcomes and compare the weights.
 - A rule that respects sums, multiples, order and constants on a finite set is an average with weights. Ask it about one outcome at a time, and it tells you the weights.
-- If all groups are counted alike and one asks every member once, large groups answer more often. The average grows by the variance divided by the old average.
+- Let all groups be counted alike, and let not all be empty. If every member answers once for each of their groups, large groups answer more often. The average grows by the variance divided by the old average, and it stays the same only if all groups are equally large.
 - The two averages together tell how unequal the groups are. If there are only two groups, counted alike, they tell both sizes.
 :::
 

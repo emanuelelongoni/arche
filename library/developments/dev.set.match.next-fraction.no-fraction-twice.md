@@ -14,7 +14,7 @@ $$\frac1{2\lfloor x\rfloor+1-x},$$
 where $\lfloor x\rfloor$ is the largest integer that is not greater than $x$. From $1$ you come to $\frac1{2+1-1}=\frac12$, from $\frac12$ to $\frac1{0+1-\frac12}=2$, from $2$ to $\frac1{4+1-2}=\frac13$. Always [calculate with fractions][^calculator]. The walk begins with
 $$\begin{gathered}1,\ \frac12,\ 2,\ \frac13,\ \frac32,\ \frac23,\ 3,\ \frac14,\\[6pt]\frac43,\ \frac35,\ \frac52,\ \frac25,\ \frac53,\ \frac34,\ 4,\ \dots\end{gathered}$$
 
-[^calculator]: *Not with decimals.* A computer that keeps about $16$ digits finds a number a hair below $3$ in the seventh place. Its whole part is $2$ and not $3$, and so the next number comes out as $0.4999\dots$ and not as $\frac14$. The walk is lost after seven steps.
+[^calculator]: *Not with decimals.* Most computers calculate with $53$ binary digits and round after each step (this is called *double precision*). Then the seventh number comes out as $2.9999999999999987$. Its whole part is $2$ and not $3$, and so the eighth is about $0.49999999999999967$ and not $\frac14$.
 
 :::write guess line | For ever and ever
 If you go on for ever, will every positive fraction come? Will one of them come twice? Write down what you believe.
@@ -75,7 +75,7 @@ This is a way down from the top, read backwards. So $\frac{22}7$ does stand in t
 
 It works for every fraction. Let $\frac ab$ be in lowest terms and different from $\frac11$. Subtract the smaller of the two numbers [from the larger one][^euclid]. They stay positive and have no common divisor except $1$, and their sum becomes smaller. That cannot go on for ever. It stops only when the two numbers are equal, and without a common divisor they are then both $1$. So we have arrived at the top.
 
-[^euclid]: This is Euclid's algorithm, one subtraction at a time. A [division with remainder](/read/dev.nt.division.linear-equation.reached-from-two) does several of these steps at once.
+[^euclid]: This is Euclid's algorithm, one subtraction at a time. A [division with remainder](/read/dev.nt.division.linear-equation.reached-from-two) does in one go as many of these steps as it can. If it leaves the remainder $0$, one has to stop one subtraction earlier, where the two numbers are equal. No subtraction changes the common divisors of the two numbers. So at the end both are equal to the greatest common divisor of the first two.
 
 And nobody stands in the tree twice. The way back never forks: the fraction itself says whether it is a left or a right child, and which fraction is its parent. If the same fraction stood at two places, then their parents, too, would be one and the same fraction. And they would stand at two places, because the two children of one parent are different: one is smaller than $1$, and the other is larger. Going on, we should find $\frac11$ at two places. But only at the top is the sum of the two numbers $2$. For a child it is always larger.
 
@@ -144,7 +144,7 @@ Try a fraction of your own. Then look for the one that comes last, among all tho
 
 ::live set-size/own-fraction
 
-The word of $\frac1{21}$ consists of twenty zeros. So its place is $2^{20}=1\,048\,576$, and a million steps were not quite enough. And the last one of your fractions is $40$. Its word consists of $39$ ones, which is the longest possible, and it comes at place $2^{40}-1$. At one step in each second this takes more than thirty thousand years.
+The word of $\frac1{21}$ consists of twenty zeros. So its place is $2^{20}=1\,048\,576$, and a million steps were not quite enough. And the last one of your fractions is $40$. On the way back, each subtraction makes the larger of the two numbers smaller, since both new numbers are smaller than the old larger one. From at most $40$ down to $1$ this takes at most $39$ steps. So no word among your fractions is longer than $39$. The word of $40$ consists of $39$ ones, and no other word with at most $39$ signs has so large a number. It comes at place $2^{40}-1$. At one step in each second this takes more than thirty thousand years.
 
 :::pause
 What in this calculation speaks of fractions?
@@ -162,9 +162,9 @@ Take any finite alphabet with at least two letters. The set of all finite words 
 
 ::live set-size/own-text
 
-*So every book has its number already, also the one that nobody has written yet.* Nearly all the other numbers belong to nonsense, but this does no harm.
+*So every book has its number already, also the one that nobody has written yet.* Many numbers belong to no text at all. In base two, the number of signs after the first $1$ must be divisible by five. But this does no harm.
 
-And this is the quickest way to see that a set is countable. One need not walk through anything. It is enough to say how one would *write down* an element.
+And this is the quickest way to see that a set is countable. One need not walk through anything. It is enough to say how one would *write down* an element with the signs of one finite alphabet, which is the same for all elements.
 
 - A finite sequence of natural numbers: write its members one after the other, with commas.
 - A finite set of natural numbers: write its members in their natural order.
@@ -190,7 +190,7 @@ The union of countably many countable sets is countable.
 :::pause
 "Write a list of $X_0$, a list of $X_1$, and so on." Is this harmless?
 +++
-Each $X_m$ *has* a list. It has a great many, and we need one of them for each $m$. These are [infinitely many choices](/read/dev.set.maps.choice.hats-in-a-line), and if no rule makes them, one needs the axiom of choice, here for a sequence of sets. This is no pedantry. Without the axiom one cannot even prove that the line of all real numbers is *not* a union of countably many countable sets, if the other axioms are free of contradictions. We quote this.
+Each $X_m$ *has* a list, and if $X_m$ is empty, it is the empty list. But most sets have many lists, and we need one for each $m$. These may be [infinitely many choices](/read/dev.set.maps.choice.hats-in-a-line). If no rule makes them, one uses the axiom of choice, here for a sequence of sets. This is no pedantry. Without the axiom one cannot even prove that the line of all real numbers is *not* a union of countably many countable sets, if the other axioms are free of contradictions. We quote this.
 
 For the fractions there was a rule. The list of the row $q$ is $\frac1q,\frac2q,\frac3q,\dots$ If somebody gives you the lists themselves and not only the promise that there are some, nothing has to be chosen.
 :::
@@ -203,7 +203,7 @@ For the fractions there was a rule. The list of the row $q$ is $\frac1q,\frac2q,
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a list everybody has a place with a finite number. "First all of these, then all of those" is no list if the first ones have no end.
-- To show that a set is countable, say how its elements can be written down with finitely many signs.
+- To show that a set is countable, give its elements finite words as names, all in one fixed finite alphabet, and different elements different names.
 - Repetitions do no harm. One can strike them out.
 - To see that an endless list is complete, start with any one element and let it find its way back to the beginning.
 - With countably many countable sets, ask who writes the lists.
@@ -232,7 +232,7 @@ Write $x=m+r$ as in the hint. Then $\frac1y=2m+1-(m+r)=m+1-r$, and this number i
 $$x=m+r=2\Bigl\lceil\frac1y\Bigr\rceil-1-\frac1y .$$
 For $y=\frac35$ we have $\frac1y=\frac53$, so $x=4-1-\frac53=\frac43$. This is right. For $y=1$ the formula gives $0$, and indeed nothing comes before $1$.
 
-*The same rule in a mirror.* If $\frac1y$ is not an integer, then $\lceil\frac1y\rceil=\lfloor\frac1y\rfloor+1$, and the formula says that $x$ is $1$ divided by the number that comes after $\frac1y$. The tree shows why. In every row $\frac1y$ stands as far from the right end as $y$ from the left end. So a step back from $y$ is a step forward from $\frac1y$, seen in the mirror.
+*The same rule in a mirror.* If $\frac1y$ is not an integer, then $\lceil\frac1y\rceil=\lfloor\frac1y\rfloor+1$, and the formula says that $x$ is $1$ divided by the number that comes after $\frac1y$. The tree shows why. The top is its own reciprocal. And if two parents are reciprocal to each other, say $\frac ab$ and $\frac ba$, then the left child $\frac a{a+b}$ of the one is reciprocal to the right child $\frac{a+b}a$ of the other, and the same holds with left and right exchanged. So, row after row, $\frac1y$ stands as far from the right end as $y$ from the left end. Inside a row, a step back from $y$ is therefore a step forward from $\frac1y$, seen in the mirror. Only at the beginning of a row is $\frac1y$ an integer, and there the step back leads into the row before.
 :::
 
 :::write coins proof | What the row counts

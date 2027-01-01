@@ -23,9 +23,9 @@ I do not guess. After each look I know which set I want to see next. Watch a rou
 
 It matters that I may look at one number before I name the next set. If I had to say beforehand which sets I want to see, [I should need all eight][^eight].
 
-[^eight]: For each single set one can write numbers beside the seven others in such a way that no two of these seven do what I claim. If only the whole set is missing, for instance, write beside each of the others a number that does not lie in it. Then no number lies in its own set, as it should in the larger one.
+[^eight]: For each single set one can write numbers beside the seven others in such a way that no two of these seven do what I claim. Let $S$ be the one set that I do not see. Write beside each other set $T$ the smallest number that lies in exactly one of $S$ and $T$. If two sets $A\subsetneq B$ did what I claim, their number $x$ would lie in $B$ and not in $A$. Beside $B$ this means that $x$ does not lie in $S$, and beside $A$ that it does.
 
-  Three looks are not enough either, however cleverly one asks. A computer that tries all ways of asking finds this at once.
+  Three looks are not enough either, however cleverly one asks. You only have to answer each new question with a number that you have not named yet. For three looks there are enough numbers. Then no two of the sets that I have seen have the same one.
 
 ## The next set is the old one and its number
 
@@ -107,7 +107,7 @@ The first is one, in the order $0,2,4$, and the third is one too, with $1$ at th
 The second is none. In it $1$ would have to stand after *all* even numbers, for only then does the rule name $1$. The climbs with this rule are exactly the beginnings of the row $0,2,4,\dots,1,3,5,\dots$
 :::
 
-Suppose that two people climb by the same rule, each for themselves. Both begin with $f(\varnothing)$. As long as they have collected the same things in the same order, the rule tells both of them the same. They could part only at a first place, since the orders are well-orderings, and at a first place they cannot part. So [one of the two climbs is the beginning of the other][^parallel].
+Suppose that two people climb by the same rule, each for themselves. If one of them has not taken any step, there is nothing to compare. Otherwise both begin with $f(\varnothing)$. As long as they have collected the same things in the same order, the rule tells both of them the same. They could part only at a first place, since the orders are well-orderings, and at a first place they cannot part. So [one of the two climbs is the beginning of the other][^parallel].
 
 [^parallel]: ![parallel]
   Two climbs with the same rule. What they have in common is a beginning $C$ of both. If both went on after $C$, both would go on with $f(C)$, and then this element too would be common to both.
@@ -177,13 +177,13 @@ Let $X$ be a non-empty set, and let $c$ be a choice function on its non-empty su
 With the axiom of choice there is such a function $c$ for every non-empty set. So every set can be well-ordered.
 :::
 
-This is Ernst Zermelo's [theorem of 1904][^zermelo], the *well-ordering theorem*. Think of what it says about the real numbers. They can be put in a row in which every non-empty part has a first element. Not in the usual order, of course, for there even the numbers larger than $0$ have no first one. It is some other order, and nobody has ever seen it. [There is no rule for it][^norule] of which one could prove that it gives such an order. But with one choice function for the sets of real numbers it is there.
+This is Ernst Zermelo's [theorem of 1904][^zermelo], the *well-ordering theorem*. Think of what it says about the real numbers. They can be put in a row in which every non-empty part has a first element. Not in the usual order, of course, for there even the numbers larger than $0$ have no first one. It is some other order. [Without any axiom of choice one cannot prove that there is one][^norule]. But one choice function for the non-empty sets of real numbers is enough, and the climb builds the order from it.
 
 See how little of the axiom has been used. It speaks *once*, before the first step, and gives the function $c$. From then on everything follows a rule, and nobody decides anything on the way, however long the way is.
 
 [^zermelo]: This proof is in essence the one that Zermelo gave in 1904, on three pages. It was attacked at once, because of the choice function, and in 1908 he answered with a second proof and with axioms for the theory of sets.
 
-[^norule]: This is quoted, and it holds if the usual axioms are free of contradictions.
+[^norule]: This is quoted: if the usual axioms without choice are free of contradictions, one cannot prove from them that the real numbers can be well-ordered.
 
 :::recall guess
 The next set was the old one together with the number beside it. The same sentence, read for *every* set that has been collected, and not only for the last step, leads past every limit.
@@ -191,7 +191,7 @@ The next set was the old one together with the number beside it. The same senten
 
 ::drills left
 
-Here the rule took anything that was left. It may also be more demanding and take only something *larger*. Then the climb ends at another place, and this gives [a second great theorem](/read/dev.set.choice.one-function.two-heaps).
+Here the rule took anything that was left. It may also be more demanding and take only something *larger*. Then it may have to stop although something is left, and this gives [a second great theorem](/read/dev.set.choice.one-function.two-heaps).
 
 ## What to take with you
 
@@ -199,7 +199,7 @@ Here the rule took anything that was left. It may also be more demanding and tak
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To go on after infinitely many steps, do not ask for the last step. Ask what the rule says to the set of all that has been collected.
-- A set is well-ordered if it has a total order in which every non-empty part has a least element.
+- A total order is a well-ordering if every non-empty part has a least element in it.
 - Two people who climb by the same rule never part. So all climbs together are one climb, and it ends only where the rule names something that is there already.
 - If every subset of $X$ has a name in $X$, two sets, one inside the other, have the same name.
 - A choice function for the non-empty subsets of $X$ gives a well-ordering of $X$. So with the axiom of choice every set can be well-ordered.
@@ -219,6 +219,6 @@ $C$ is an initial part of $A$ and of $B$. For let $x\in C$, and let $y$ come bef
 Suppose that $C\ne A$ and $C\ne B$. Let $a$ be the least element of $A$ outside $C$, and $b$ the least element of $B$ outside $C$. Then $C=A_{<a}=B_{<b}$, and the orders agree on $C$. As $A$ and $B$ are climbs, $a=f(C)=b$. So this element lies in both, with the same predecessors in the same order, and so in $C$. This is a contradiction. So $C=A$ or $C=B$.
 :::
 
-In the last problem one climbs among the real numbers, and always upwards. The steps may become as small as they like. The answer may surprise you.
+In the last problem one climbs among the real numbers, and upwards as long as what has been collected is bounded above. The steps may become as small as they like. The answer may surprise you.
 
 ::problem x.set.choice.small-steps

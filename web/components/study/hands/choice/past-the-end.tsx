@@ -19,9 +19,9 @@ export default function PastTheEnd() {
 
   const full = all ? [0, 1, 2] : rows <= 3 ? Array.from({ length: rows }, (_, k) => k) : [0, -1, rows - 1];
   const places = more <= 5 ? Array.from({ length: more }, (_, m) => m) : [0, 1, -1, more - 2, more - 1];
-  const chip = (v: number, kind?: string) => (
+  const chip = (v: bigint, kind?: string) => (
     <b key={`${v}${kind}`} data-kind={kind}>
-      {v}
+      {String(v)}
     </b>
   );
   return (
@@ -45,7 +45,7 @@ export default function PastTheEnd() {
               <div key="gap">⋮</div>
             ) : (
               <div key={k}>
-                {[0, 1, 2, 3].map((m) => chip(rule.at(k, m), known && rule.at(k, m) === 0 ? "found" : undefined))}
+                {[0, 1, 2, 3].map((m) => chip(rule.at(k, m), known && rule.at(k, m) === 0n ? "found" : undefined))}
                 <i>…</i>
               </div>
             ),
@@ -53,14 +53,14 @@ export default function PastTheEnd() {
           {all && <div>⋮</div>}
           {(inRow || all) && (
             <div>
-              {inRow ? places.map((m) => (m < 0 ? <i key="gap">…</i> : chip(rule.at(rows, m)))) : more > 0 && chip(0, "found")}
+              {inRow ? places.map((m) => (m < 0 ? <i key="gap">…</i> : chip(rule.at(rows, m)))) : more > 0 && chip(0n, "found")}
               {!known && chip(x, "next")}
             </div>
           )}
         </div>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "9.5em" } as React.CSSProperties}>
-            <p className="big">The rule names {x}.</p>
+            <p className="big">The rule names {String(x)}.</p>
             <p>
               {known
                 ? "It is there already. So the climb is over."

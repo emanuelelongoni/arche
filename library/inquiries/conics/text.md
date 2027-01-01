@@ -635,7 +635,7 @@ The second point has the constant $\kappa L$ in place of $L$.
 +++ Ours
 The pull points to the Sun. So $r^2\theta' = L$ is constant, and $r'' - r\theta'^2 = -\frac\mu{r^2} - \frac\nu{r^3}$. With $r\theta'^2 = \frac{L^2}{r^3}$ this is the claim.
 
-For the second point $r^2(\kappa\theta)' = \kappa L$ is constant as well. It is an ordinary planet if $r'' - \frac{\kappa^2L^2}{r^3} = -\frac\mu{r^2}$. This means $\kappa^2L^2 = L^2 - \nu$, so $\kappa = \pm\sqrt{1 - \frac\nu{L^2}}$. Both signs are right, and the two points are mirror images of each other. We take the positive root. Then both points go round in the same sense. This $\kappa$ is less than $1$, and only a little less if $\nu$ is small compared with $L^2$.
+For the second point $r^2(\kappa\theta)' = \kappa L$ is constant as well. It is an ordinary planet if $r'' - \frac{\kappa^2L^2}{r^3} = -\frac\mu{r^2}$. This means $\kappa^2L^2 = L^2 - \nu$, so $\kappa = \pm\sqrt{1 - \frac\nu{L^2}}$. Both signs are right: they give two possible second points, which are mirror images of each other. We take the positive root. Then the second point goes round in the same sense as the first. This $\kappa$ is less than $1$, and only a little less if $\nu$ is small compared with $L^2$.
 
 So the second point runs on a conic with a focus at the Sun, $r = q + \langle e, \cdot\rangle$, which means
 $$r = \frac q{1 - |e|\cos(\kappa\theta)} ,$$
@@ -655,7 +655,7 @@ The ladder, the shadow and the spring show a circle through a *linear map*. Two 
 
 The Sun, the fountain, the folded disc and the cone all say that *a distance is equal to a constant plus a linear function*. The distance from one place, drawn as a height, is a cone, which has a circle at each level above the tip. A constant plus a linear function is a flat board, and the curve lies where they meet. Here the special place becomes a focus.
 
-And $z \mapsto z^2$ leads from the first picture to the second. The centre becomes the focus and the spring becomes the Sun. That the same curve comes back is not an accident. The square works for the whole of these two laws and not only for single orbits. Other pulls can also have single orbits that are circles or ellipses. But if the pull depends smoothly on the distance alone and allows stable circles, then by Bertrand's theorem only the spring and the Sun make *every* orbit close that stays within bounds and away from the centre.
+And $z \mapsto z^2$ leads from the first picture to the second. The centre becomes the focus and the spring becomes the Sun. That the same curve comes back is not an accident. The square carries every orbit of the spring that is not on a line through the centre to an orbit of the Sun, and every orbit of the Sun with $E < 0$ that is not on a line through the Sun comes from a spring in this way. So it joins the two laws and not only single orbits. Other pulls can also have single orbits that are circles or ellipses. But if the pull depends smoothly on the distance alone and allows stable circles, then by Bertrand's theorem only the spring and the Sun make *every* orbit close that stays within bounds and away from the centre.
 :::
 
 :::found

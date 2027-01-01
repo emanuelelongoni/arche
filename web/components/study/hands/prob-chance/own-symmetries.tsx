@@ -56,8 +56,8 @@ export default function OwnSymmetries() {
               <text x={20} y={246 - 43 * (i - 1)}>{i}</text>
             </g>
           ))}
-          <text className="pc-name" x={294} y={297} textAnchor="end">red</text>
-          <text className="pc-name" x={4} y={14} textAnchor="start">green</text>
+          <text className="pc-name pc-name--end" x={294} y={297}>red</text>
+          <text className="pc-name" x={-4} y={10}>green</text>
         </svg>
         <Say tall={11.5} narrow={17}>
           <p>

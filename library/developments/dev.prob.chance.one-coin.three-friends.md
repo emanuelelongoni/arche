@@ -113,7 +113,7 @@ $HT$ has the chance $pq$, and $TH$ has the chance $qp$. These are equal.
 So toss twice. If $HT$ comes, call it heads, and if $TH$ comes, call it tails. If both tosses agree, forget them and [begin again][^tree]. John von Neumann published this trick in 1951. *One does not have to know how unfair the coin is. It is enough to know a symmetry of its words, the exchange of the two tosses.*
 
 [^tree]: ![rounds]
-  A round with $p = \frac7{10}$, as a square. The two shaded pieces $HT$ and $TH$ have the same area. In the white squares one begins again.
+  A round with $p = \frac7{10}$, as a square. The two shaded pieces $HT$ and $TH$ have the same area. After one of the other two one begins again.
 
 :::atom prob.chance.fair-from-unfair | Fair tosses from a bent coin
 A coin shows heads with an unknown chance $p$, where $0 < p < 1$, and its tosses are independent. Let $q = 1 - p$. Toss in rounds of two, and stop after the first round with two different results. Then $HT$ and $TH$ are this round with the chance $\frac12$ each, and one needs $\frac1{pq}$ tosses on average.

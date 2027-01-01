@@ -43,16 +43,21 @@
 .art .pc-dot {
   fill: var(--canopy-deep);
 }
-.art .pc-axis text,
-.art .pc-name {
+/* These drawings are as wide as their box on a phone, so their words keep their size. */
+svg.art .pc-axis text,
+svg.art text.pc-name {
   font-size: 15px;
   fill: var(--ink-3);
 }
 .art .pc-axis text {
   text-anchor: middle;
 }
-.art .pc-name {
+.art text.pc-name {
   font-style: italic;
+  text-anchor: start;
+}
+.art text.pc-name--end {
+  text-anchor: end;
 }
 .pc-table {
   max-width: 34em;
@@ -92,7 +97,7 @@
   stroke-width: 2.2;
   stroke-dasharray: 5 5;
 }
-.art .pc-tick {
+svg.art text.pc-tick {
   font-size: 14px;
   text-anchor: middle;
   fill: var(--ink-3);
@@ -116,7 +121,7 @@
 }
 .pc-bets > div {
   display: grid;
-  grid-template-columns: 4em 3.2em 3.4em 3.2em minmax(0, 1fr);
+  grid-template-columns: 68px 54px 58px 54px minmax(0, 1fr);
   align-items: center;
   min-height: 34px;
 }
@@ -142,6 +147,9 @@
 }
 @media (max-width: 720px) {
   .pc-bets > div {
-    grid-template-columns: 3.4em 2.8em 2.9em 2.9em minmax(0, 1fr);
+    grid-template-columns: 58px 46px 50px 48px minmax(0, 1fr);
+  }
+  .pc-bets > div.pc-quiet {
+    font-size: 13.5px;
   }
 }

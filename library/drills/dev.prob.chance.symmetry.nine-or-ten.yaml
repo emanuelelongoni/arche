@@ -1,0 +1,133 @@
+owner: dev.prob.chance.symmetry.nine-or-ten
+piles:
+- name: grains
+  title: Count grains, not lines
+  show: 2
+  note: '*Paint first, then count.* If the outcomes are equally likely, ask how many of them lie behind a line, and you cannot go wrong. The danger is a list that looks complete.'
+  items:
+  - id: dev.prob.chance.symmetry.nine-or-ten/product
+    marks: {purpose: count-outcomes, capability: apply, about: [prob.chance.symmetry], needs: [], world: two dice, load: 1, belief: Each way to write a result has the same chance.}
+    form: numbers
+    question: 'Throw two fair dice, independently of each other, and multiply the two numbers. The product $12$ can be written in two ways, $2 \cdot 6$ and $3 \cdot 4$, and so can the product $4$: $1 \cdot 4$ and $2 \cdot 2$. How many of the $36$ outcomes give the product $12$, and how many give $4$?'
+    rows:
+    - product 12
+    - product 4
+    answer:
+    - 4
+    - 3
+    explanation: 'Paint the dice red and green. The product $12$ comes from $(2, 6)$, $(6, 2)$, $(3, 4)$ and $(4, 3)$. The product $4$ comes from $(1, 4)$, $(4, 1)$ and $(2, 2)$. A pair of equal numbers is only one outcome, since exchanging the two dice gives nothing new. So the chances are $\frac4{36}$ and $\frac3{36}$. Whenever a list of ways holds a repeated number, look there first.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.symmetry.nine-or-ten/upside-down
+    marks: {purpose: use-a-symmetry, capability: apply, about: [prob.chance.symmetry], needs: [], world: three dice, load: 2}
+    form: numbers
+    question: 'On a die opposite sides have the sum $7$. Of the $216$ outcomes of three fair dice, $25$ give the sum $9$ and $27$ give the sum $10$. Turn all three dice upside down. How many outcomes give the sum $11$, and how many give the sum $12$?'
+    rows:
+    - sum 11
+    - sum 12
+    answer:
+    - 27
+    - 25
+    explanation: 'Upside down each number $x$ becomes $7 - x$. So a throw with the sum $s$ becomes one with the sum $21 - s$, and this matches the outcomes one to one. The sum $10$ goes with $11$, and $9$ goes with $12$. A symmetry can save a count, because it carries one event onto another as a whole.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.symmetry.nine-or-ten/first-wrong-line
+    marks: {purpose: find-the-gap, capability: recognise, about: [prob.chance.false-equal-cases], needs: [], world: three tosses of a coin, load: 1, belief: Each way to write a result has the same chance.}
+    form: fault
+    question: 'Toss a fair coin three times, each time independently of the others. Somebody argues as follows. Which is the first line that does not follow from what stands before it?'
+    lines:
+    - The number of heads is $0$, $1$, $2$ or $3$.
+    - These four cases exclude one another, and one of them must happen.
+    - So each of them has the chance $\frac14$.
+    - So the chance that all three tosses agree is $\frac14 + \frac14 = \frac12$.
+    answer: 2
+    explanation: 'Cases that exclude one another and leave nothing out have chances with the sum $1$. That these are equal needs a reason of its own, and there is none. The eight words of heads and tails are equally likely, and $0$, $1$, $2$, $3$ heads stand for $1$, $3$, $3$, $1$ of them. All tosses agree with the chance $\frac28 = \frac14$. The first two lines sound so thorough that one hardly notices the word "so" in the third.'
+    lean:
+      status: open
+      scope: To be written.
+- name: orbits
+  title: What the symmetries fix
+  show: 2
+  note: '*First the orbits, then the sharing.* It is easy to believe too much here. Within an orbit nothing is free, and between orbits everything is.'
+  items:
+  - id: dev.prob.chance.symmetry.nine-or-ten/prism
+    marks: {purpose: share-within-orbits, capability: apply, about: [prob.chance.symmetry], needs: [], world: a bar with three long sides, load: 2, belief: One divides by the number of all sides.}
+    form: numbers
+    question: 'A bar has two equal ends, which are triangles with three equal sides, and three equal rectangles between them. It is thrown, and one notes the side on which it comes to rest. Turning the bar before the throw, so that it fills the same place as before, changes no chance. Suppose that the chance of one particular end is $\frac1{20}$. What is the chance of the other end, and what is the chance of one particular rectangle?'
+    rows:
+    - other end
+    - one rectangle
+    answer:
+    - 1/20
+    - 3/10
+    explanation: 'The turns carry each end to the other one, and each rectangle to every other. No turn carries an end to a rectangle. So there are two orbits. Both ends together have the chance $\frac2{20}$, and the three rectangles share what is left, $\frac{18}{20}$, equally. That is $\frac6{20} = \frac3{10}$ for each. The symmetry could not tell us the number $\frac1{20}$. It had to be given. With a real bar one would estimate it from many throws.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.symmetry.nine-or-ten/only-one
+    marks: {purpose: share-within-orbits, capability: explain, about: [prob.chance.symmetry], needs: [], world: a set with symmetries, load: 1}
+    form: choice
+    question: 'A group of symmetries acts on the $12$ outcomes of an experiment. Its orbits have $6$, $4$ and $2$ elements. What can you say about the invariant probabilities?'
+    options:
+    - Each outcome of the orbit with $6$ elements has the weight $\frac1{12}$.
+    - The orbit with $6$ elements has the chance $\frac12$.
+    - Every outcome in the orbit with $2$ elements may have the weight $\frac12$.
+    - An outcome in the orbit with $6$ elements may have the weight $\frac15$.
+    notes:
+    - This is one possibility, if each orbit gets a chance proportional to its size. The symmetries do not ask for it.
+    - The orbit has half of the outcomes, but the symmetries do not say how much weight an orbit gets.
+    - ''
+    - Then all six would have this weight, and the sum would be larger than $1$.
+    answer: 2
+    explanation: 'The orbits may get any chances $w_1, w_2, w_3 \ge 0$ with the sum $1$, and each shares its own equally. One may give everything to the orbit with $2$ elements, and then each of them has $\frac12$. An outcome of the first orbit has $\frac{w_1}6$, which is at most $\frac16$. To conclude that all twelve outcomes have the same weight is tempting, but for this one would need a symmetry between the orbits, or another reason.'
+    lean:
+      status: open
+      scope: To be written.
+- name: quarrel
+  title: Settle a quarrel
+  show: 2
+  note: '*Ask for the change that makes no difference.* It is a good question outside of mathematics, too. A result may look special to us, and a change that we trust can still lead from it to one that looks ordinary.'
+  items:
+  - id: dev.prob.chance.symmetry.nine-or-ten/lottery
+    marks: {purpose: name-the-symmetry, capability: explain, about: [prob.chance.symmetry], needs: [], world: a lottery, load: 1, belief: A result that looks special is less likely.}
+    form: choice
+    question: 'In a lottery six of $49$ balls are drawn. One person says that $1, 2, 3, 4, 5, 6$ is less likely than $5, 14, 22, 31, 38, 44$. Which thought settles the quarrel?'
+    options:
+    - Nobody has ever seen $1, 2, 3, 4, 5, 6$ come up.
+    - Suppose that it changes no chance if the numbers on the balls are exchanged in any way. Every six numbers can be carried to every other six.
+    - Mixed results are far more frequent than runs, so a mixed one is more likely.
+    - In the long run all numbers come up equally often.
+    notes:
+    - Perhaps the other six numbers have never come up either. And what has come up so far does not change the next draw, if the draws are independent.
+    - ''
+    - All mixed results together are more likely than all runs together. But the question is about one mixed result and one run.
+    - This says something about single numbers, and not yet about six numbers that come together.
+    answer: 1
+    explanation: 'The symmetry is a new numbering of the balls. For this the balls must be equally good: a lighter ball might come more often, whatever is painted on it. If a new numbering changes no chance, all sets of six numbers lie in one orbit, and there are $13\,983\,816$ of them, all equally likely. We feel that the run is special, since it belongs to a small class of results that we notice. The second draw belongs to a large class that all look alike to us. The class is more likely, but not this member of it.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.symmetry.nine-or-ten/fixed-events
+    marks: {purpose: name-the-symmetry, capability: apply, about: [prob.chance.symmetry], needs: [], world: a fair die and a loaded one, load: 2, belief: 'If one die is loaded, no chance is known.'}
+    form: choice
+    many: true
+    question: 'A red and a green die are thrown. You trust only that every turn of the red die changes no chance, whatever green shows. The green die may be loaded. Of which events do you know the chance?'
+    options:
+    - Both dice show the same number.
+    - The sum is even.
+    - Green shows a six.
+    - Red shows a larger number than green.
+    notes:
+    - 'For each green number exactly one of the six red numbers fits.'
+    - 'For each green number three of the six red numbers fit.'
+    - ''
+    - 'If green shows $1$, five red numbers are larger. If green shows $6$, none is.'
+    answer:
+    - 0
+    - 1
+    explanation: 'There is one orbit for each number on the green die, and it has six outcomes. An event has a known chance exactly if it takes the same share of each orbit. "Equal numbers" takes one of six everywhere, and "even sum" takes three of six everywhere. So the chances are $\frac16$ and $\frac12$. For the other two the share depends on the green number, and nobody knows how likely this one is.'
+    lean:
+      status: open
+      scope: To be written.

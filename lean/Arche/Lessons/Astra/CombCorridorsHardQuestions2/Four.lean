@@ -34,9 +34,11 @@ private theorem valid : ∀ i, (word i).Nodup ∧ (∀ x, x ∈ word i) ∧
     ∃ x y, (word i).head? = some x ∧ (word i).getLast? = some y ∧
       (old triangle).Adj y x := by decide +kernel
 
+theorem tour (i : Port) : Tour (old triangle) (word i) :=
+  ⟨(valid i).1, (valid i).2.1, (valid i).2.2.1⟩
+
 def cycle (i : Port) : Cycles (old triangle) :=
-  ⟨around (word i), word i, ⟨⟨(valid i).1, (valid i).2.1, (valid i).2.2.1⟩,
-    (valid i).2.2.2⟩, rfl⟩
+  ⟨around (word i), word i, ⟨tour i, (valid i).2.2.2⟩, rfl⟩
 
 local instance decAround (L : List U) (x y : U) : Decidable (around L x y) := by
   unfold around used pair

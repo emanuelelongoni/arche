@@ -22,8 +22,13 @@ export default function LeftSock() {
         <Choose label="The number x" names={NUMBERS.map((m) => `x = ${m.name}`)} at={i} on={setI} />
       </div>
       <p>
-        The steps are 1 divided by <Scrub label="The number n" min={1} max={N} value={n} on={setN} />.
+        The steps are 1 divided by <Scrub label="The number n" min={1} max={N} value={n} on={setN} />. Drag the number, or halve the steps.
       </p>
+      <div className="hands__acts">
+        <button type="button" className="drill__link" onClick={() => setN(2 * n > N ? 1 : 2 * n)}>
+          {2 * n > N ? "Back to whole steps" : "Halve the steps"}
+        </button>
+      </div>
       <svg viewBox="0 0 640 128" className="art socks" role="img" aria-label={`From 0 to 1, the numbers of both sets for steps of 1 divided by ${n}`}>
         <path className="weave__mark" d="M20 52H620M20 42V62M620 42V62" stroke="var(--ink-3)" />
         {marks(r).map((v, k) => (

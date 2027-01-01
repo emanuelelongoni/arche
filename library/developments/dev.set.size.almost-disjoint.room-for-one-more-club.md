@@ -51,14 +51,15 @@ But the law gives no bound. It says that the common members of any two clubs are
 
 Here is a way to found clubs. Every club begins with the member $1$. After the member $n$ comes $2n$ or $2n+1$, and the club may decide each time anew. Two examples are
 $$1,2,4,8,16,\dots\quad\text{and}\quad1,3,6,13,26,\dots$$
+Press a number in the tree, and the club that is switched on is led through it.
 
 ::live set-size/two-clubs
 
 The members are the places where a branch of this tree passes. Every number stands in the tree exactly once, since every number except $1$ has only one possible predecessor: [half of it, rounded down][^before]. So if two clubs had a common member $m$, they would also have the same predecessor of $m$, and the same one before that, back to $1$. Hence *two clubs agree at the beginning, and once they have parted, they never meet again.*
 
-[^before]: For $13$ this is $6$, then $3$, then $1$. In base two one takes away the last digit: $1101$, $110$, $11$, $1$. So the members of a club are the beginnings of one endless row of digits.
+[^before]: For $13$ this is $6$, then $3$, then $1$. If one writes the numbers with the digits $0$ and $1$ only, in base two, one takes away the last digit: $13$ is $1101$, and then come $110$, $11$, $1$. So the members of a club are the beginnings of one endless row of digits.
 
-So all these clubs obey the law. And how many are there? Each is an endless row of decisions between two possibilities, and different rows give different clubs. These are the endless rows of zeros and ones. *There are as many clubs as [real numbers](/read/dev.set.size.continuum.weaving-two-decimals).*
+So all these clubs obey the law. And how many are there? Each is an endless row of decisions between two possibilities, and different rows give different clubs. These are the endless rows of zeros and ones, and we have seen that [there are as many of these as real numbers](/read/dev.set.size.continuum.weaving-two-decimals). *So there are as many clubs as real numbers.*
 
 :::atom set.size.almost-disjoint | Many sets of numbers that hardly meet
 There is a set $\mathcal A$ of infinite subsets of $\mathbb N$ that has the size of $\mathbb R$, such that $A\cap B$ is finite for any two different $A,B\in\mathcal A$.
@@ -84,6 +85,8 @@ Here is quite another proof. Which countably infinite set the members are taken 
 
 Found a club for *every real number* $x$. Its members are [endlessly many fractions that approach $x$][^approach]: choose one fraction after the other, always a new one, the $n$-th one closer to $x$ than $\frac1n$. If two clubs, for $x$ and for $y$, had infinitely many common members, these would approach $x$ and also approach $y$. But [a sequence has only one limit](/read/dev.ana.near.limits.distances-alone). So $x=y$.
 
+In other words, the clubs of two different numbers have only finitely many common members. In particular they are two different clubs. So again there are as many clubs as real numbers.
+
 [^approach]: ![approach]
   Two real numbers and some members of their clubs. Around $x$ and around $y$ there are intervals that do not meet. All members of the first club except finitely many lie in the one, and all of the second club except finitely many in the other.
 
@@ -102,7 +105,7 @@ Now a law of the opposite kind. *Of any two clubs, one must contain the other.* 
 :::pause no
 Is this proof correct?
 +++
-No. It speaks of the *next* club, and there need not be one. Between a club and any larger one there may always be a further one. Where every club except the last has a next one, the proof is correct.
+No. It speaks of the *next* club, and there need not be one. Between a club and any larger one there may always be a further one, as there is always a fraction between two others. Such a chain follows at once. Where every club except the last has a next one, the proof is correct.
 :::
 
 And the assertion is wrong too. Let again the members be fractions. For every real number $x$ let [all fractions below $x$][^cut] form a club. If $x<y$, the club of $x$ lies inside the club of $y$, and it is a different one, since there is a fraction between $x$ and $y$. (These are the sets by which [a number is known from answers](/read/dev.set.size.continuum.weaving-two-decimals): its members are the fractions $q$ for which "Is $q<x$?" is answered with yes.) So there is a chain with as many clubs as real numbers.
@@ -141,7 +144,7 @@ A bijection from $W$ to $\mathbb N$ carries the sets $A_s$ to infinite subsets o
 
 :::note
 ![strips]
-For the next problem: the points with integer coordinates near two lines, each in its own colour. The large dots are near both.
+For the problem on the streets in a town: the points with integer coordinates near two lines, each in its own colour. The largest dots, where the two strips cross, are near both.
 :::
 
 :::write strips proof | Streets in a town
@@ -158,6 +161,6 @@ Let $m\neq m'$. The points at a distance of less than $1$ from the first line fo
 There is one club for each real number, and different numbers have different clubs, since two equal clubs would have infinitely many common members.
 :::
 
-For the last part of the next problem you may use a fact without proof: every set of clubs that obey the law is contained in one to which no club can be added. It follows from *Zorn's lemma*, a form of the axiom of choice.
+In the last part of the next problem ask first whether $\mathcal C$ can be countable. For this part you may use a fact without proof: every set of clubs that obey the law is contained in one to which no club can be added. It follows from *Zorn's lemma*, a form of the axiom of choice.
 
 ::problem x.set.match.one-more-club

@@ -54,7 +54,7 @@ For example $x_n=\frac n2$, if you begin at $0$. The rule is "add $\frac12$".
 There is a rule for *every* town whose squares are the fractions, whatever its streets are. The fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). On every square take, among the squares to which a street leads, the one that comes first in the list.
 :::
 
-So no axiom is needed if the squares fit into a list. And what if the squares are any set at all, with any streets? Then there may be no rule at hand. That one can walk all the same is a demand on the world of sets, an axiom of its own.
+So no axiom is needed if the squares fit into a list. One goes each time to the first square in the list to which a street leads. And what if the squares are any set at all, with any streets? Then there may be no rule at hand. That one can walk all the same is a demand on the world of sets, an axiom of its own.
 
 :::atom set.choice.dependent | Countable choice and dependent choice
 *Countable choice* says: every sequence $X_0,X_1,X_2,\ldots$ of non-empty sets has a choice function, that is, there is a sequence $x_0,x_1,x_2,\ldots$ with $x_n\in X_n$ for all $n$.
@@ -63,6 +63,8 @@ So no axiom is needed if the squares fit into a list. And what if the squares ar
 
 One may think of $X$ as the squares of a town and of $x\mathrel Ry$ as a street that leads from $x$ to $y$. No square is a dead end. Then the axiom says that somebody can walk for ever.
 :::
+
+And where does the walk begin? Dependent choice does not say it. If you want to begin on your own square $a$, take as the town only those squares that can be reached from $a$. The walk begins on one of them, and a finite walk leads there from $a$. Put it in front.
 
 The two axioms differ in one point. In the first, infinitely many people choose *at the same moment*, each from a set of their own, and nobody has to know what the others do. In the second, one person chooses after another, and the set from which they may choose is known only when the one before has chosen.
 
@@ -92,7 +94,7 @@ An endless walk may begin in the middle, with some list. From there on each list
 :::
 
 [^town]: ![town]
-  The lists for $X_0=\lbrace a,b\rbrace$, $X_1=\lbrace c\rbrace$ and $X_2=\lbrace d,e\rbrace$. One walk is drawn darker. The last square that it reaches knows all choices before it.
+  The lists for $X_0=\lbrace a,b\rbrace$, $X_1=\lbrace c\rbrace$ and $X_2=\lbrace d,e\rbrace$. One walk is drawn darker. The last square that is drawn on it knows all choices before it.
 
 :::atom set.choice.between | Two weaker axioms of choice
 The following is proved without the axiom of choice.
@@ -114,7 +116,7 @@ That there is always a next street does not say which one is taken. So signposts
 
 A cheaper axiom is a better one, if it does the work. Here is a piece of work at which one can see how to save.
 
-*In every infinite set $X$ there is a list $x_0,x_1,x_2,\dots$ of infinitely many different elements.* The usual proof takes an element $x_0$, then another one $x_1$, then one that is neither of the two, and so on. Each choice has to know all the earlier ones. This is dependent choice.
+*With dependent choice there is in every infinite set $X$ a list $x_0,x_1,x_2,\dots$ of infinitely many different elements.* The usual proof takes an element $x_0$, then another one $x_1$, then one that is neither of the two, and so on. Each choice has to know all the earlier ones. This is dependent choice.
 
 But it can be done with choices that know nothing of each other. Let many people choose at the same moment. The first chooses *one* element of $X$. The second chooses a list of *two* different elements, the third a list of *three*, and so on. Nobody asks what the others have taken. Then write all the lists one behind the other, and strike out everything that has occurred before.
 
@@ -183,6 +185,6 @@ Let $x\mathrel Ry$ mean that $x<y$. No $x$ is maximal, so for every $x$ there is
 If the elements of $X$ fit into a list, fix such a list. Let $x_0$ be its first element, and let $x_{n+1}$ be the first element in the list that is larger than $x_n$. This is a rule, and no axiom of choice is used.
 :::
 
-In the last problem the squares are the real numbers. They fit into no list, and still there is often a rule. Use that a closed and bounded set of real numbers that is not empty has a least element. For it has [a greatest lower bound](/read/dev.ana.line.equivalent-forms.six-promises), and as it is closed, this bound belongs to it.
+In the last problem the squares are the real numbers. A set of real numbers is *open* if around each of its points a whole interval lies in it, and *closed* if the numbers outside it form an open set. The real numbers fit into no list, and still there is often a rule. Use that a closed and bounded set of real numbers that is not empty has a least element. For it has [a greatest lower bound](/read/dev.ana.line.equivalent-forms.six-promises), and as it is closed, this bound belongs to it.
 
 ::problem x.set.choice.streets

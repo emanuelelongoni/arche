@@ -1,0 +1,121 @@
+owner: dev.prob.independence.conditioning.two-hosts
+piles:
+- name: news
+  title: What exactly was the news?
+  show: 2
+  note: '*How did you come to know it?* List the outcomes together with everything that decided what you would see. Then cross out.'
+  items:
+  - id: dev.prob.independence.conditioning.two-hosts/three-cards
+    marks: {purpose: list-what-was-seen, capability: apply, about: [prob.independence.conditioning], needs: [], world: three cards, load: 2, belief: Two cards are left, so each has the chance one half.}
+    form: numbers
+    question: 'One card is red on both sides, one is white on both sides, and one is red on one side and white on the other. You draw a card at random and lay it on the table with a random side up, all six sides being equally likely. You see red. How likely is it that the other side is red, too?'
+    rows:
+    - chance
+    answer:
+    - 2/3
+    explanation: 'The outcomes are the six sides, and three of them are red. Two of these three belong to the card that is red on both sides. Two cards are left, that is true, but the red one would have shown red in any case, and the mixed one only in half of the cases.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/die
+    marks: {purpose: cross-out-and-enlarge, capability: apply, about: [prob.independence.conditioning], needs: [], world: one die, load: 1}
+    form: numbers
+    question: 'A fair die is thrown out of your sight. Somebody sees it and answers your question truthfully with yes or no, whatever came. You ask "Is it more than $3$?" and hear yes. How likely is now an even number? How likely is a six?'
+    rows:
+    - even
+    - six
+    answer:
+    - 2/3
+    - 1/3
+    explanation: 'The outcomes $4$, $5$ and $6$ are left. They were equally likely, so they still are, each with $\frac13$. Two of them are even.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/lazy
+    marks: {purpose: only-the-proportion, capability: explain, about: [prob.independence.conditioning], needs: [], world: a host with a habit, load: 2, belief: With a host who knows where the prize is the other door always has the chance two thirds.}
+    form: choice
+    question: 'You have chosen door $1$ of three. This host knows where the prize is, opens one of the two other doors and never shows the prize. And the host is lazy: door $3$ is nearer, and it is always opened if it is empty. Today the host opens door $3$. How likely is it that the prize is behind door $2$?'
+    options:
+    - '$\frac12$'
+    - '$\frac23$'
+    - '$1$'
+    - '$\frac13$'
+    notes:
+    - ''
+    - 'This is right if the host tosses a fair coin between two empty doors. This one does not.'
+    - 'This would be right for door $3$ if the host had gone to door $2$. Then something must have been in the way.'
+    - 'The chance before the news was $\frac13$. Now door $3$ is out.'
+    answer: 0
+    explanation: 'If the prize is behind door $1$ or behind door $2$, this host opens door $3$ in any case. So the news speaks for both alike. Before one sees which door is opened, the plan to change wins with the chance $\frac23$, as with every host who never shows the prize. It wins exactly if the first choice was wrong.'
+    lean:
+      status: open
+      scope: To be written.
+- name: causes
+  title: Which cause?
+  show: 2
+  note: '*Two numbers, and only their proportion.* How likely was the news for one cause, and how likely for the other? And do not forget how the chances stood before.'
+  items:
+  - id: dev.prob.independence.conditioning.two-hosts/two-coins
+    marks: {purpose: multiply-the-proportions, capability: apply, about: [prob.finite.bayes], needs: [], world: a coin with two heads, load: 2}
+    form: numbers
+    question: 'In a bag there are $32$ coins. One of them has heads on both sides, and the others are fair. You draw one of them, each with the same chance, and toss it five times. Whichever coin you have drawn, its tosses are independent of each other. It shows heads each time. How likely is it that you have the coin with two heads?'
+    rows:
+    - chance
+    answer:
+    - 32/63
+    explanation: 'Before the tosses the chances are as $1$ to $31$. The news is certain for the one coin, and has the chance $\frac1{32}$ for a fair one. So it multiplies the proportion by $32$, and the chances are as $32$ to $31$. It takes five heads to make up for the thirty-one fair coins.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/turned
+    marks: {purpose: do-not-turn-round, capability: recognise, about: [prob.finite.bayes], needs: [], world: a wrong conclusion, load: 2, belief: The chance of the news given the cause is the chance of the cause given the news.}
+    form: fault
+    question: 'A burglar alarm rings with the chance $\frac{99}{100}$ if there is a burglar. It rings with the chance $\frac1{100}$ on a night without one. Burglars come on one night in a thousand. The first line says what is observed. Which is the first line after it that does not follow?'
+    lines:
+    - Tonight the alarm rings.
+    - For a burglar this was $99$ times as likely as for no burglar.
+    - So a burglar is now $99$ times as likely as no burglar.
+    - I should call the police at once.
+    answer: 2
+    explanation: 'The factor is $99$, but it multiplies the proportion from before, and this was $1$ to $999$. Now the chances are as $99$ to $999$, or $11$ to $111$, and the chance of a burglar is $\frac{11}{122}$, about $9$ per cent. Whether one should call the police is another question. A chance of nine per cent may be quite enough for it.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/both-ways
+    marks: {purpose: average-of-what-it-becomes, capability: explain, about: [prob.independence.conditioning], needs: [], world: a doctor before a test, load: 2, belief: A test can speak for something without ever speaking against it.}
+    form: choice
+    question: 'A doctor thinks that a patient has a certain disease with the chance $\frac12$, and orders a test. Both results are possible. The doctor says: "If it is positive, the disease is more likely than now. If it is negative, it is as likely as now, for the test can miss it." What is right?'
+    options:
+    - If a positive result makes the disease more likely, a negative one must make it less likely.
+    - The doctor is right, since a test that can miss the disease says nothing when it is negative.
+    - A negative result excludes the disease.
+    - A positive result changes nothing either, since the test can miss the disease.
+    notes:
+    - ''
+    - 'It says less than a perfect test would, but not nothing. A healthy person is more likely to get this result.'
+    - 'Only if the test never misses it.'
+    - 'To miss the disease is an error of negative results. A positive one may still say much.'
+    answer: 0
+    explanation: 'The chance $\frac12$ is the average of the two chances that the disease can have after the test. If one of them is larger, the other one is smaller. Suppose that the test finds the disease in half of the cases and never gives a false alarm. A positive result has the chance $\frac14$ and leaves no doubt. A negative one has the chance $\frac34$, and then the disease has the chance $\frac13$. And $\frac14 \cdot 1 + \frac34 \cdot \frac13 = \frac12$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.conditioning.two-hosts/totals
+    marks: {purpose: whose-weights, capability: explain, about: [prob.finite.false-simpson, prob.independence.conditioning], needs: [], world: two airlines, load: 2, belief: A better total means better in at least one part, so the total can be trusted.}
+    form: choice
+    question: 'Airline $S$ has a larger share of late flights than airline $T$ at each single airport. Over all airports together it has a smaller share of late flights. Which explanation is possible?'
+    options:
+    - $S$ flies mostly to airports where few flights are late, and $T$ mostly to airports with bad weather.
+    - $S$ has many more flights than $T$ at every airport, by the same factor.
+    - There are only two airports, and both airlines fly equally often to each of them.
+    - This cannot happen. An average lies between the numbers that are averaged.
+    notes:
+    - ''
+    - 'Then both airlines have the same mixture of airports, and $S$ has the larger total share, too.'
+    - 'Then both totals are averages with the weights $\frac12$ and $\frac12$, and $S$ has the larger one.'
+    - 'This is true of each total by itself. But the two totals are averages with different weights.'
+    answer: 0
+    explanation: 'The total share is an average over the airports, weighted by where the airline flies. Only different weights can turn the comparison round. So one first looks for a difference in the mixtures.'
+    lean:
+      status: open
+      scope: To be written.

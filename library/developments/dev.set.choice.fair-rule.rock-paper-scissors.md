@@ -33,7 +33,7 @@ Paper beats rock, and then scissors beat paper. So scissors are taken. If rock a
 
 So in this case the knockout decides nothing. It only hands the question back: who stays out of the first match? For a single set of three somebody says it, and all is well. For infinitely many sets it has to be said infinitely often. This is a choice from every set of three, and that is exactly what we do not have.
 
-Be careful with the names, too. "Take the rock" is no rule for all sets of three things, because in the other sets there is no rock. A rule may use everything that is there. It may not use names that somebody would first have to give.
+Be careful with the names, too. "Take the rock" is no rule for all sets of three things, because there are sets without this rock, for example paper, scissors and a spoon. A rule may use everything that is there. It may not use names that somebody would first have to give.
 
 ## Six votes for four things
 

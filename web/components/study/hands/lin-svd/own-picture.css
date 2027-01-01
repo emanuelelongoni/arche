@@ -1,0 +1,64 @@
+.pics {
+  max-width: 560px;
+}
+.pic {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 1px;
+  padding: 1px;
+  background: var(--air-3, #d5e0cf);
+}
+.pic > * {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.pic--own {
+  cursor: crosshair;
+  touch-action: none;
+}
+.pic--own > [aria-pressed="true"] {
+  background: var(--ink);
+}
+.pic--own > :focus-visible {
+  outline: 3px solid var(--other);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.svals {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  max-width: 560px;
+  margin-top: 16px;
+}
+.svals span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 98px;
+  text-align: center;
+}
+.svals i {
+  background: var(--ink-5);
+  border-radius: 3px 3px 0 0;
+}
+.svals [data-kept] i {
+  background: var(--moss);
+}
+.svals [data-next] i {
+  background: var(--other);
+}
+.svals b {
+  font-weight: 500;
+  font-size: 0.78em;
+  font-feature-settings: "lnum", "tnum";
+}
+.pics__say {
+  min-height: 7.5em;
+}
+.svals + .pics__say {
+  margin-top: 14px;
+}

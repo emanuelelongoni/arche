@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-has-symmetric-matrix-orthonormal" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.symmetric.tilted-ellipse/checks/
 mathematics: dev.lin.spectral.symmetric.tilted-ellipse/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -64,6 +66,10 @@ $T\sin kx = k^2\sin kx$. So $T$ maps $V$ into itself, and the two functions are 
 The functions $\sin kx$ are the pure tones of a string that is held at both ends. For a string of length $\pi$ they show its shape at one moment.
 
 ::drills eigen
+
+Now look for the axes of a curve of your own.
+
+::live lin-spectral/own-ellipse show=turn
 
 ## One is enough
 
@@ -128,6 +134,10 @@ For a real self-adjoint operator (a) can be checked on an orthonormal basis of e
 *To calculate with $T$, calculate with its eigenvalues.* In the example $P = \frac18(A - I)$ and $Q = \frac18(9I - A)$: the polynomial $\frac18(t - 1)$ has the value $1$ at $9$ and $0$ at $1$.
 
 ::drills sums
+
+Calculate with your own matrix through its two shadows.
+
+::live lin-spectral/own-ellipse show=sum
 
 ## Symmetric matrices over the complex numbers
 

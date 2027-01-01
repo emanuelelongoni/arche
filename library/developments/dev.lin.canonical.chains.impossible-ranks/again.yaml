@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What a power loses
+  ask: 'A nilpotent operator $N$ of size seven has rank $5$. Why can $N^2$ not have rank $2$?'
+  say: 'The first step loses the dimension of $\ker N$, here $2$. The second loses only the dimension of the part of $\ker N$ that lies in the image of
+    $N$. So it cannot lose more. In general the losses from one power to the next never grow.'
+- part: Rows that are pushed
+  ask: 'An operator pushes the vectors of a basis along rows, and the last of each row goes to $0$. What do the ranks of its powers count?'
+  say: 'Each push takes away the first dot of every row that is left. So the rank of $N^k$ is the number of dots with at least $k$ dots before them in their
+    row. The first loss is the number of rows, and the $k$-th is the number of rows with at least $k$ dots.'
+- part: From which end?
+  ask: 'You want a basis of chains for a nilpotent operator. Why is it a mistake to begin with any basis of the kernel?'
+  say: 'The vectors of the kernel need not lie in the image, and then nothing is sent to them. The image knows the ends of the long chains. It is smaller
+    than the space and has a basis of chains by induction. Make each of them longer by one vector at the front, and complete the ends to a basis of the
+    kernel.'
+- part: No choice in the lengths
+  ask: 'A basis of chains can be chosen in many ways. Why are the lengths always the same?'
+  say: 'For $k \ge 1$ the number of chains of length at least $k$ is $\operatorname{rank}N^{k-1} - \operatorname{rank}N^k$, and ranks do not depend on a
+    choice. So two nilpotent operators on spaces of the same finite dimension whose powers have the same ranks differ only by a change of coordinates.'
+- part: Which chain has a complement?
+  ask: 'Why can a longest chain of a nilpotent operator always be split off, while a short one may have no complement that is kept?'
+  say: 'Take a linear function that is $1$ on the last vector of the chain, and all vectors whose whole path it sends to $0$. They form a kept subspace
+    that meets the span of the chain only in $0$. If the chain has the length $m$ and $N^m = 0$, only $m$ conditions count, and the dimensions fit. For
+    a shorter chain more conditions may count.'

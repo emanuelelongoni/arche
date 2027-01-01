@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Put the right side into a column
+  ask: 'How does one get from $Ax = b$ to the single unknowns without dividing?'
+  say: 'Put $b$ into the place of the column $a_i$ and take the determinant. As $b$ is the sum of all $x_ja_j$, and a determinant with two equal columns
+    is $0$, only $x_i \det A$ is left. This says what a solution must satisfy. Whether there is one is another question, if $\det A$ has no inverse.'
+- part: All right sides at once
+  ask: 'What is missing to a square matrix over a commutative ring, if it has no inverse?'
+  say: 'Only the inverse of one element of the ring. The adjugate $\operatorname{adj}(A)$ always exists, and $\operatorname{adj}(A)\,A = A\operatorname{adj}(A)
+    = (\det A)\,1$. So $A$ has an inverse exactly if $\det A$ has one.'
+- part: What is sent to zero?
+  ask: 'Over a commutative ring, what does the determinant of a square matrix tell about injective and surjective, and which case cannot occur over a field?'
+  say: 'If $\det A$ has an inverse, the map is bijective. If $r\det A = 0$ for some $r \ne 0$, it sends some nonzero column to $0$. In the third case it
+    is injective but not surjective, as for $\det A = 5$ over the integers. Over a field each element other than $0$ has an inverse, so the third case is
+    empty. In every case surjective implies injective.'
+- part: When vectors form a basis
+  ask: 'How does one recognise with one volume whether $n$ vectors of a module with a basis of $n$ elements are a basis? What is an orientation?'
+  say: 'Take the volume that is $1$ at the given basis. The vectors form a basis exactly if its value at them is invertible in the ring. Over the real numbers
+    the invertible elements are the positive and the negative ones, and so the bases in a fixed order fall into two classes. These are the two orientations,
+    and mathematics alone prefers neither.'

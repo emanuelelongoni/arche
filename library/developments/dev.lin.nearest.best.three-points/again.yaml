@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One vector instead of three points
+  ask: 'Three points do not lie on a line. What does the best line have to do with a right angle?'
+  say: 'Write the heights as one vector $b$, and the heights of a line as $Ax$, where $x$ holds its two numbers. All $Ax$ form a plane in $\mathbb{R}^3$.
+    The sum of the squares of the errors is $\|b - Ax\|^2$, so $Ax$ must be the nearest point of this plane. Then the errors are perpendicular to both columns
+    of $A$, and this gives two equations. The best line may miss every point.'
+- part: Equations that always have a solution
+  ask: '$Ax = b$ has no solution, for a real or complex matrix $A$. Why does $A^*Ax = A^*b$ always have one, and what does it say?'
+  say: 'It says that $b - Ax$ is perpendicular to all columns of $A$, that is, that $Ax$ is the nearest point to $b$ in the image of $A$. In finite dimension
+    there is always such a point. That one adds up squares is a choice: it makes the errors a vector with a length. With the errors themselves, taken without
+    signs, another line can be better.'
+- part: When many are best
+  ask: 'The best point $Ax$ is unique. When are there many best $x$, and which one does the pseudo-inverse take?'
+  say: 'If the columns of $A$ are dependent. Then with $x$ also $x + h$ is best, for each $h$ in the kernel. The pseudo-inverse $A^+$ gives the shortest
+    one, which is perpendicular to the kernel. It takes the shadow of $b$ on the image, and then goes back to the space perpendicular to the kernel, where
+    $A$ is injective.'

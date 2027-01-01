@@ -529,6 +529,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks1.Ranks
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Complement
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Possible
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks2.Rows
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks3.Ranks
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf1.Classes
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf1.Orders
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf1.Real
@@ -537,6 +538,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Common
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Lists
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Small
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf2.Split
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalCyclicSixOf3.Counts
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.Companion
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.RealPencil
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne1.Turn
@@ -544,6 +546,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Area
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Descent
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Mirrors
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne2.Pieces
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalFieldsARealOne3.Discriminant
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry1.Cone
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry1.Four
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry1.Perturb
@@ -553,6 +556,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Blocks
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Classes
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Decides
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry2.Similar
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalJordanOneTinyEntry3.Entry
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Equation
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Fourth
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives1.Hours
@@ -562,6 +566,7 @@ import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Dimensio
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.FieldsFour
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.Pairs
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives2.ProductsFour
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalPrimaryFourDerivatives3.Initial
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Binomial
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Opening
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros1.Pairing
@@ -574,7 +579,13 @@ import Arche.Lessons.Astra.ClaimsDevLinDimensionEqualTwoForOne1.Fewer
 import Arche.Lessons.Astra.ClaimsDevLinDimensionMeetingForcedToShare1.Pair
 import Arche.Lessons.Astra.ClaimsDevLinDimensionMeetingForcedToShare1.Three
 import Arche.Lessons.Astra.ClaimsDevLinDualBasisThreeHeights1.Places
+import Arche.Lessons.Astra.ClaimsDevLinCanonicalSquaresAFewZeros3.Zeros
+import Arche.Lessons.Astra.ClaimsDevLinDetDivisionOneInFive1.FiniteRing
+import Arche.Lessons.Astra.ClaimsDevLinDetDivisionOneInFive1.Lattice
 import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus1.Hollow
+import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus2.Board
+import Arche.Lessons.Astra.ClaimsDevLinDetPermanentAllSignsPlus3.Signs
+import Arche.Lessons.Astra.ClaimsDevLinDetSignTwoSquares1.Area
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Dyadic
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Gap
 import Arche.Lessons.Astra.ClaimsDevLinDimensionChainsTheTrail1.Linear
@@ -594,6 +605,7 @@ import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Rational
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Maps
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Rational
 import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares2.Squares
+import Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares3.Form
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock1.Counts
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock1.Lines
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock1.Primes
@@ -601,6 +613,7 @@ import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Counts
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Kinds
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Seven
 import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock2.Zero
+import Arche.Lessons.Astra.ClaimsDevLinFormsFiniteCircleOnAClock3.Overlap
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Corners
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Inertia
 import Arche.Lessons.Astra.ClaimsDevLinFormsInertiaNoMorePlus1.Paths
@@ -618,8 +631,16 @@ import Arche.Lessons.Astra.ClaimsDevLinSpacesLawsAddingAndScaling1.Blocks
 import Arche.Lessons.Astra.ClaimsDevLinSpacesSolutionsOneAndAll1.Translate
 import Arche.Lessons.Astra.ClaimsDevLinSpacesSpanWhatIsReached1.Dials
 import Arche.Lessons.Astra.ClaimsDevLinInvariantFlagPointLinePlane1.Walk
+import Arche.Lessons.Astra.ClaimsDevLinNearestBestThreePoints1.Fit
+import Arche.Lessons.Astra.ClaimsDevLinNearestLengthAtMostThree1.Plane
 import Arche.Lessons.Astra.ClaimsDevLinRankProductsFallingRanks1.Rank
 import Arche.Lessons.Astra.ClaimsDevLinRankRowsThousandRows1.Shift
+import Arche.Lessons.Astra.ClaimsDevLinSpectralInfiniteOneEntryForEachNumber1.Moments
+import Arche.Lessons.Astra.ClaimsDevLinSpectralNormalRowAndColumn1.Normal
+import Arche.Lessons.Astra.ClaimsDevLinSpectralNormalRowAndColumn1.Turn
+import Arche.Lessons.Astra.ClaimsDevLinSpectralOrthogonalTwoTurns1.Angles
+import Arche.Lessons.Astra.ClaimsDevLinSpectralRootThePreferredRoot1.Classification
+import Arche.Lessons.Astra.ClaimsDevLinSpectralSymmetricTiltedEllipse1.Circle
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber1.Bounds
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber1.Cross
 import Arche.Lessons.Astra.ClaimsDevLinSvdAxesCrossOnRubber1.Together
@@ -636,6 +657,7 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Best
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Distances
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Signs
 import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms2.Singular
+import Arche.Lessons.Astra.ClaimsDevLinSvdCompressFiftyTerms3.Tie
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Nearest
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Order
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn1.Paths
@@ -644,6 +666,7 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Distance
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Nearest
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Stretch
 import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn2.Unique
+import Arche.Lessons.Astra.ClaimsDevLinSvdPolarHiddenTurn3.NearestSigns
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Angle
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Binary
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Sampling
@@ -651,6 +674,10 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Span
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Projection
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Questions
 import Arche.Lessons.Astra.ClaimsDevLinSystemsObstructionNoSolution1.Corner
+import Arche.Lessons.Astra.ClaimsDevLinTensorsMapsInAndOut1.RankOne
+import Arche.Lessons.Astra.ClaimsDevLinTensorsRingsCubeAndTetrahedron1.Cyclic
+import Arche.Lessons.Astra.ClaimsDevLinTensorsRingsCubeAndTetrahedron1.Prism
+import Arche.Lessons.Astra.ClaimsDevLinTensorsSideRootsThatAdd1.Pairs
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards1.Tables
 import Arche.Lessons.Astra.ClaimsDevModFirstActionWhatARingDoes1.Index
 import Arche.Lessons.Astra.ClaimsDevModSequencesSectionsTwoSmallClocks1.Count

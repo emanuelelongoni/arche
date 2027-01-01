@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Triangles without losing a right angle
+  ask: 'How does one find an orthonormal basis in which a complex operator is triangular?'
+  say: 'Take a unit eigenvector $u$ of the adjoint, and put it last. The operator maps the space perpendicular to $u$ into itself, and there one goes on.
+    This works for every operator on a complex inner product space of finite dimension.'
+- part: A row as long as its column
+  ask: 'What does $T^*T = TT^*$ mean for lengths, and for a matrix of $T$ in an orthonormal basis?'
+  say: 'In finite dimension it is the same as $\|Tv\| = \|T^*v\|$ for every $v$. For $v = e_k$ it says that the row $k$ is as long as the column $k$. The
+    proof needs that a self-adjoint $S$ with $\langle Sv, v \rangle = 0$ for all $v$ is $0$. Over $\mathbb{R}$ this is false for other operators, such as
+    a quarter turn.'
+- part: Nothing is left beside the diagonal
+  ask: 'Why is a triangular matrix of a normal operator in an orthonormal basis diagonal?'
+  say: 'The first column has only its entry on the diagonal. The first row has the same entry and is as long, so its other entries are $0$. Then the second
+    column has only its entry on the diagonal, and so on. So a complex operator in finite dimension has an orthonormal basis of eigenvectors exactly if
+    it is normal.'
+- part: Several at once
+  ask: 'When have several normal operators one orthonormal basis of eigenvectors in common?'
+  say: 'On a complex space of finite dimension exactly if any two of them commute. If $S$ commutes with $T$, it maps each eigenspace of $T$ into itself,
+    and so does $S^*$, because $T^*$ is a polynomial in $T$. So one can look for eigenvectors of $S$ inside these spaces.'

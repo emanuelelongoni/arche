@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Other numbers for a pair
+  ask: 'A bilinear map such as the area is not linear in the pair $(u, v)$. How can it become linear?'
+  say: 'One gives the pair another place. For two vectors of the plane take the four products of their coordinates, a point of $\mathbb{R}^4$. Every bilinear
+    map $f$ on such pairs is exactly one linear map of this point, and the four coefficients are the values $f(e_i, e_j)$.'
+- part: A space made for one purpose
+  ask: 'What does one ask of a space $X$ that shall turn bilinear maps on $U \times V$ into linear ones?'
+  say: 'A bilinear map $s$ gives each pair its place in $X$. For every space $W$ and every bilinear $f : U \times V \to W$ there must be exactly one linear
+    $\sigma : X \to W$ with $\sigma(s(u, v)) = f(u, v)$. What the elements of $X$ are is not said.'
+- part: Build it
+  ask: 'How does one build a space of this kind without a basis of $U$ or $V$?'
+  say: 'Take a space that has all pairs $(u, v)$ as a basis. Then make zero the differences that a bilinear map sends to $0$, that is, pass to the quotient.
+    The class of $(u, v)$ is $u \otimes v$. The products span the space, but in general not every tensor is one product.'
+- part: Every bilinear map becomes linear
+  ask: 'You want to define a linear map on $U \otimes V$ by saying what it does to $u \otimes v$. What do you have to check, and why?'
+  say: 'Only that the expression is bilinear in $u$ and $v$. The same tensor can be written in many ways, and bilinearity makes the values agree. Then there
+    is exactly one such linear map. If the expression is not bilinear, there is none.'
+- part: Forget how it was built
+  ask: 'Two spaces have the universal property for the same $U$ and $V$. Why are they the same for all purposes?'
+  say: 'Each property gives a linear map to the other space that respects the places of the pairs. Going there and back respects them too, and so does the
+    identity. There is only one such map, so the two are inverse to each other. In this way one also finds that the products $u_i \otimes v_j$ of two bases
+    are a basis.'
+- part: One pattern, seen before
+  ask: 'What have a basis, a quotient and a tensor product in common?'
+  say: 'Each is described by its linear maps to any other space. For a basis one may choose any values on it. For $V / S$ one needs a linear map that is
+    $0$ on $S$, and for $U \otimes V$ a bilinear map on $U \times V$. Then there is exactly one linear map.'

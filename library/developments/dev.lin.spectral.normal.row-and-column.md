@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-complex-operators-have-orthonormal" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.normal.row-and-column/checks/
 mathematics: dev.lin.spectral.normal.row-and-column/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ There is a second way to see it. Take any basis in which $T$ is triangular, and 
 
 [^gram]: With the procedure of Gram and Schmidt. See [What does the procedure of Gram and Schmidt give?](/read/dev.lin.nearest.steps.parabola-and-lines)
 
+::proofs two-ways
+
 :::pause
 The matrix $A = \begin{pmatrix} 3 & -1 \\ 1 & 1 \end{pmatrix}$ has only the eigenvalue $2$, and its eigenvectors are the multiples of $(1, 1)$ other than $0$. Find its matrix in the orthonormal basis $\frac{1}{\sqrt2}(1, 1), \frac{1}{\sqrt2}(1, -1)$.
 +++
@@ -57,6 +61,10 @@ $A(1, 1) = 2(1, 1)$ and $A(1, -1) = (4, 0) = 2(1, 1) + 2(1, -1)$. So the matrix 
 So a triangle can always be had. When is it a diagonal?
 
 ::drills triangles
+
+Turn a basis of your own until a triangle appears.
+
+::live lin-spectral/turn-basis
 
 ## A row as long as its column
 
@@ -132,6 +140,10 @@ So one can decide without solving an equation: multiply two matrices, in both or
 *The operators with $T^* = T$ and those with $T^*T = 1$ stand among the normal ones like the real numbers and the numbers of length $1$ among the complex ones.* Read it off the diagonal matrix: a normal $T$ is self-adjoint exactly if all its eigenvalues are real, and it satisfies $T^*T = 1$ exactly if they all have the absolute value $1$.
 
 ::drills normal
+
+Look at the two lengths for an operator of your own.
+
+::live lin-spectral/other-side show=lengths
 
 ## Several at once
 

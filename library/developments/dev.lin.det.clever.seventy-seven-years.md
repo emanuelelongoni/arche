@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-determinant-computed-cleverly" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.clever.seventy-seven-years/checks/
 mathematics: dev.lin.det.clever.seventy-seven-years/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -80,6 +82,8 @@ $$\det V = \prod_{i<j} (x_j - x_i) .$$
 The same steps prove it for every $n$. You will write them down below. This is the *determinant of Vandermonde*. Over a field it is $0$ only if two of the $x_i$ are equal. So for $n$ different points the matrix can be inverted, and this means:
 
 *Over a field, for $n$ different points and any $n$ values, there is [exactly one polynomial][^curve] of degree less than $n$ that has these values at these points.* (The polynomial $0$ is counted among them.)
+
+::live lin-det/own-points
 
 [^curve]: ![curve]
   Three points, and the only polynomial of degree less than $3$ through them.

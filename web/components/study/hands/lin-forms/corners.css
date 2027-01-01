@@ -1,0 +1,35 @@
+.corner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 30px;
+}
+.corner__m {
+  display: grid;
+  grid-template-columns: repeat(3, 2.7em);
+  gap: 6px;
+  padding: 4px 8px;
+  text-align: center;
+  border-inline: 1.3px solid currentColor;
+  border-radius: 8px;
+}
+.corner__m .scrub,
+.corner__same {
+  padding-block: 7px;
+}
+.corner__same {
+  color: var(--ink-3);
+  font-feature-settings: "lnum";
+}
+.page .plate .corner__d p {
+  margin: 4px 0;
+  padding: 2px 10px;
+  font-feature-settings: "lnum", "tnum";
+  border-left: 5px solid var(--moss);
+}
+.page .plate .corner__d [data-sign="-1"] {
+  border-color: var(--other);
+}
+.page .plate .corner__d [data-sign="0"] {
+  border-color: var(--ink-5);
+}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "can-larger-field-make-similar" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.fields.a-real-one/checks/
 mathematics: dev.lin.canonical.fields.a-real-one/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -32,6 +34,10 @@ The determinant is made from the entries by adding and multiplying. So $f$ is a 
 
 So two real matrices that are similar over $\mathbb{C}$ are similar over $\mathbb{R}$. We have not found $r$, but nearly every real number will do.
 
+Choose $X$ and $Y$ yourself, and look for bad numbers $r$.
+
+::live lin-canonical/own-mix
+
 ## Not enough numbers
 
 Does this work for every field $K$ and a larger field $L$? The proof needs a number in $K$ that is not one of finitely many roots. If $K$ is finite, there may be none.
@@ -52,7 +58,7 @@ So the proof fails for small fields. Is the theorem false there, or do we only n
 
 ## Ranks do not see the field
 
-We know such numbers. [Over every field an operator is a sum of cyclic pieces][^list] whose polynomials $f_1, \dots, f_k$ divide each other. The list of these polynomials is its name. We want to read this list from ranks. Take an irreducible polynomial $p$, and look at the powers $p(T)^e$.
+We know such numbers. [Over every field an operator on a space of finite dimension is a sum of cyclic pieces][^list] whose polynomials $f_1, \dots, f_k$ divide each other. The list of these polynomials is its name. We want to read this list from ranks. Take an irreducible polynomial $p$, and look at the powers $p(T)^e$.
 
 [^list]: A cyclic piece is spanned by $u, Tu, T^2u, \dots$ Its polynomial $f$ is the monic one of least degree with $f(T)u = 0$, and its dimension is the degree of $f$: [Is there a normal form when the eigenvalues are missing?](/read/dev.lin.canonical.cyclic.six-of-168)
 
@@ -82,7 +88,7 @@ Let $A$ and $B$ be $n$ by $n$ matrices over a field $K$, with $n \ge 1$. The fol
 (c) $\operatorname{rank}p(A)^e = \operatorname{rank}p(B)^e$ for every irreducible factor $p \in K[t]$ of $\chi_A$ and $1 \le e \le n$.
 :::
 
-Condition (c) is a test with finitely many ranks. Why are the factors of $\chi_A$ enough? The ranks give for each of them the exponents in the list of $A$ and in the list of $B$, and these are the same. For $A$ the degrees of all these powers together are $n$. So they are $n$ for $B$ too, and there is no place left for another factor. Condition (b) is better for proofs, because it does not mention factors. A polynomial may be irreducible over $K$ and have factors over $L$. But a polynomial over $K$ is also a polynomial over $L$.
+Condition (c) is a test with finitely many ranks. Why are the factors of $\chi_A$ enough? Take one monic polynomial for each of them. The ranks give its exponents in the list of $A$ and in the list of $B$, and these are the same. For $A$ the degrees of all these powers together are $n$. So they are $n$ for $B$ too, and there is no place left for another factor. Condition (b) is better for proofs, because it does not mention factors. A polynomial may be irreducible over $K$ and have factors over $L$. But a polynomial over $K$ is also a polynomial over $L$.
 
 :::pause
 Let $A$ and $B$ have entries in $K$, and let them be similar over the larger field $L$. Show that they are similar over $K$. (What do you know about the rank of a matrix with entries in $K$, calculated in $L$?)
@@ -98,10 +104,10 @@ Let $h$ be a polynomial over $K$. The matrices $h(A)$ and $h(B)$ are similar ove
 
 ## A gift: the transpose
 
-The same condition (b) gives an answer to another old question. What have $A$ and its transpose $A^{\mathsf T}$ in common?
+The same condition (b) gives an answer to another old question. What have a square matrix $A$ and its transpose $A^{\mathsf T}$ in common?
 
 :::pause
-Show that every matrix $A$ over a field is similar to $A^{\mathsf T}$.
+Show that every square matrix $A$ over a field is similar to $A^{\mathsf T}$.
 +++
 $h(A^{\mathsf T}) = h(A)^{\mathsf T}$ for every polynomial $h$, and a matrix has the same rank as its transpose. So all ranks agree.
 :::
@@ -112,7 +118,7 @@ $$S = \begin{pmatrix} 0 & 1 \\ 1 & -b \end{pmatrix}, \qquad SA = \begin{pmatrix}
 
 Both $S$ and $SA$ are symmetric. So $SA = (SA)^{\mathsf T} = A^{\mathsf T}S$, and $S$ is invertible. For larger pieces [something similar works][^larger].
 
-[^larger]: Think of the piece as the polynomials modulo $f$, with $T$ as multiplication by $t$. Let $\lambda(g)$ be the coefficient of $t^{d-1}$ in the remainder of $g$, where $d$ is the degree of $f$. The entries of $S$ are the numbers $\lambda(t^it^j)$. It does not matter which factor is multiplied by $t$, and this is the equation $SA = A^{\mathsf T}S$. Moreover, the entry is $0$ for $i + j < d - 1$ and $1$ for $i + j = d - 1$. So $S$ with its columns in reverse order is triangular with $1$ on the diagonal, and $S$ is invertible.
+[^larger]: Think of the piece as the polynomials modulo $f$, with $T$ as multiplication by $t$. Let $\lambda(g)$ be the coefficient of $t^{d-1}$ in the remainder of $g$, where $d$ is the degree of $f$. The entries of $S$ are the numbers $\lambda(t^it^j)$. It does not matter which factor is multiplied by $t$, and this is the equation $SA = A^{\mathsf T}S$. Moreover, the entry is $0$ for $i + j < d - 1$ and $1$ for $i + j = d - 1$. So $S$ with its columns in reverse order is triangular with $1$ on the diagonal, and $S$ is invertible. If $A = PCP^{-1}$, where $C$ has such pieces on the diagonal and $S_0$ the matrices that belong to them, then $(P^{-1})^{\mathsf T}S_0P^{-1}$ is a matrix $S$ for $A$.
 
 :::atom lin.second.transpose | A matrix as a product of two symmetric ones
 (Frobenius) Let $K$ be a field and $A$ an $n \times n$ matrix over $K$ with $n \ge 1$.
@@ -122,7 +128,9 @@ Both $S$ and $SA$ are symmetric. So $SA = (SA)^{\mathsf T} = A^{\mathsf T}S$, an
 (b) $A = S_1S_2$ with symmetric matrices $S_1, S_2$ over $K$, of which $S_1$ is invertible.
 :::
 
-Part (a) says that every operator is [self-adjoint][^self-adjoint] for some symmetric form, although this form may give the value $0$ to a vector that is not $0$.
+::proofs transpose
+
+Part (a) says that every operator on a space of finite dimension is [self-adjoint][^self-adjoint] for some symmetric form, although this form may give the value $0$ to a vector that is not $0$.
 
 [^self-adjoint]: For the form $b(x, y) = x^{\mathsf T}Sy$ we have $b(Ax, y) = b(x, Ay)$. On such forms: [What does a form say without lengths?](/read/dev.lin.nearest.form.perpendicular-to-itself)
 
@@ -157,6 +165,10 @@ With $A$ the vector $(1, 0)$ gives the area $1$. But $2x^2 + 2xy + 3y^2 = x^2 + 
 
 ::drills integers
 
+Test whole matrices of your own.
+
+::live lin-canonical/own-areas
+
 :::write whole-proof proof | A real one
 Let $A$ and $B$ be real $n$ by $n$ matrices, and let $AP = PB$ with an invertible complex matrix $P$. Prove without looking back that $AR = RB$ for an invertible real matrix $R$.
 +++ hint
@@ -179,7 +191,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - From a complex change of basis one gets a real one. A polynomial that is not zero misses $0$ at nearly every real number. Over a finite field this argument can fail.
 - Two matrices over a field are similar exactly if every polynomial has the same rank at both.
 - A rank is the same in a larger field. So a larger field does not make more matrices similar.
-- For the same reason every matrix over a field is similar to its transpose.
+- For the same reason every square matrix over a field is similar to its transpose.
 - Over the integers this is different. Two integer matrices can be similar over the rational numbers and not over the integers.
 :::
 

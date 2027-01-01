@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One vector instead of two
+  ask: 'Why does a quadratic form $q(v) = b(v, v)$ know the symmetric product $b$, although it was asked only about equal vectors? What must the field allow?'
+  say: 'Expand $q(v + w) = q(v) + 2b(v, w) + q(w)$. So $2b(v, w)$ is known from three values of $q$. If $1 + 1 \ne 0$, one can divide by $2$. So a bijective
+    linear map that keeps $q$ keeps $b$ too.'
+- part: Where two is nothing
+  ask: 'What goes wrong with $xy$ over the field with two elements?'
+  say: 'If $q(v) = b(v, v)$ with a symmetric $b$ and $2 = 0$, then $q(v + w) = q(v) + q(w)$. But $xy$ is $0$ at $(1, 0)$ and at $(0, 1)$, and $1$ at their
+    sum. So no symmetric bilinear form belongs to it, and it is no sum of squares with coefficients in any coordinates.'
+- part: One good vector is enough
+  ask: 'Let $1 + 1 \ne 0$, and let the space have finite dimension. Why can every quadratic form be made diagonal, even if there is no square in it to begin
+    with?'
+  say: 'If the form is not zero, some vector $e$ has $q(e) \ne 0$: if all values were $0$, all products would be $0$ too. From every vector one can take
+    away a multiple of $e$, so that the rest is perpendicular to $e$. So the space is the sum of the line of $e$ and of $e^\perp$, and one goes on in $e^\perp$,
+    which has one dimension less.'
+- part: What the coefficients do not say
+  ask: 'Two people make the same form diagonal and find different coefficients. What must agree?'
+  say: 'The products of all coefficients, up to the square of a number that is not $0$. For a new basis changes the matrix $A$ into $P^{\mathsf T}AP$, and
+    its determinant by the factor $(\det P)^2$. Over the rational numbers this is not enough to recognise a form: $x^2 + y^2$ and $3x^2 + 3y^2$ pass this
+    test, and they are not the same in different coordinates.'

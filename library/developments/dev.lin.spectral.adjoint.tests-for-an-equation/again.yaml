@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: To measure with a vector
+  ask: 'Which linear maps from a space to its numbers are products with a fixed vector?'
+  say: 'In an inner product space $V$ of finite dimension over $\mathbb{R}$ or $\mathbb{C}$ all of them are. For each linear $f$ there is exactly one $w$
+    with $f(v) = \langle v, w \rangle$ for all $v$. In an orthonormal basis its coordinates are the conjugates of the numbers $f(e_i)$.'
+- part: To the other side
+  ask: 'What is the adjoint of an operator $T$, and why does it exist?'
+  say: 'It is the operator $T^*$ with $\langle Tv, w \rangle = \langle v, T^*w \rangle$ for all $v$ and $w$. For a fixed $w$ the left side is a linear map
+    in $v$. So in finite dimension it is the product with exactly one vector, and this vector is $T^*w$. In an orthonormal basis one transposes the matrix
+    and conjugates its entries.'
+- part: The tests
+  ask: 'How does one find out whether $Tv = b$ has a solution, without solving it?'
+  say: 'Find all $w$ with $T^*w = 0$. These are exactly the vectors perpendicular to every $Tv$. In finite dimension there is a solution if and only if
+    $b$ is perpendicular to all of them. A basis of these $w$ is enough, and it has as many members as a basis of the solutions of $Tv = 0$.'
+- part: Without an adjoint
+  ask: 'What can go wrong with the adjoint in infinite dimension?'
+  say: 'It may not exist. On the lists with only finitely many entries other than $0$, "add up all entries" is a linear measurement, but the vector that
+    would give it has only ones, and it is not in the space. So the operator that writes this sum in the first place has no adjoint.'

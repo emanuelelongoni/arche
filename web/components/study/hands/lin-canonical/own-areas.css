@@ -1,0 +1,25 @@
+.areas__own {
+  text-align: center;
+}
+.areas {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 54px));
+  gap: 3px;
+  justify-content: center;
+  font-feature-settings: "lnum";
+}
+.areas span {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  background: #fff;
+  border-radius: 4px;
+}
+.areas span[data-least] {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--moss) 50%, #fff);
+}
+.areas span[data-origin] {
+  color: var(--ink-5);
+  background: none;
+}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-adjoint-operator" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.adjoint.tests-for-an-equation/checks/
 mathematics: dev.lin.spectral.adjoint.tests-for-an-equation/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -72,6 +74,10 @@ Integrate by parts: $\int_0^{2\pi} f'g\,dx = f(2\pi)g(2\pi) - f(0)g(0) - \int_0^
 
 ::drills adjoints
 
+Take an operator and two vectors of your own.
+
+::live lin-spectral/other-side show=move
+
 ## The tests
 
 When does $Tv = b$ have a solution? A *test* is a vector $w$ that is perpendicular to all $Tv$. If $b$ is some $Tv$, it must be perpendicular to $w$.
@@ -110,6 +116,10 @@ The second one sends exactly the multiples of $(1, 1, -1)$ to $0$. So there is o
 And the derivative: $Df = b$ has a solution in our space of functions exactly if $b$ is perpendicular to the kernel of $D^* = -D$. This kernel consists of the constants. So the test is $\int_0^{2\pi} b(x)\,dx = 0$. *In finite dimension, what an operator forgets and what it misses have the same size:* $T$ and $T^*$ have the same rank, so their kernels have the same dimension. The ten equations of your guess have three independent tests.
 
 ::drills tests
+
+Now three equations of your own, with all their tests.
+
+::live lin-spectral/own-test
 
 ## Without an adjoint
 

@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A product that is positive
+  ask: 'Why does one conjugate one of the two vectors in an inner product over the complex numbers?'
+  say: 'If the product were linear in both places, then $b(ix, ix) = -b(x, x)$, and the products of vectors with themselves could not all be positive. If
+    a number leaves the second place conjugated, the factor is $i \cdot \overline{i} = 1$. So $\langle x, x \rangle > 0$ for $x \ne 0$ is possible, and
+    $x$ has a length.'
+- part: What is left has a length too
+  ask: 'Why is $|\langle v, w \rangle| \le \|v\|\,\|w\|$ in every inner product space, and what has been thrown away?'
+  say: 'For $w \ne 0$ split $v = aw + r$ with $r$ perpendicular to $w$. By Pythagoras $\|aw\| \le \|v\|$, and this is the inequality. Only $\|r\|^2$ was
+    thrown away, so equality holds exactly for dependent vectors. For $w = 0$ both sides are $0$.'
+- part: Do the lengths know the product?
+  ask: 'Somebody can measure only lengths in an inner product space. How do they find the product of two vectors?'
+  say: 'From the two diagonals $v + w$ and $v - w$: over $\mathbb{R}$ the difference of the squares of their lengths is $4\langle v, w \rangle$. Over $\mathbb{C}$
+    this gives the real part, and $v \pm iw$ give the imaginary part. So a linear map that keeps all lengths keeps all products.'
+- part: Does every length come from a product?
+  ask: 'How can one refute that a way to measure lengths comes from an inner product?'
+  say: 'With one parallelogram. If a product is behind it, the squares of the two diagonals add up to the squares of all four sides. For the larger coordinate
+    and the sides $(1, 0)$ and $(0, 1)$ one gets $2$ and $4$. One parallelogram that obeys the rule proves nothing.'

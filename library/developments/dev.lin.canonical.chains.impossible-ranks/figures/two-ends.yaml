@@ -1,0 +1,48 @@
+# The two proofs that a nilpotent operator has a basis of chains. Every strut is a true dependence: what stands lower
+# is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: N is nilpotent on V, which is not the zero space, and in
+  smaller dimension there is always a basis of chains. Left stem, all chains at once: the image N(V) is smaller, so it has a
+  basis of chains; from this, each chain grows by one in front, and the ends are completed to a basis of the kernel.
+  Right stem, one chain after another: a longest chain has a complement W that N keeps; from this, W is smaller, so it has a basis of
+  chains. At the top both arrive at: V has a basis of chains.
+caption: 'Both proofs go from smaller spaces to larger ones. On the left all chains of the image grow by one, and some of length one may be added. On the right a whole chain is put beside those of $W$.'
+height: {wide: 590, narrow: 660}
+ground: {wide: 434, narrow: 492}
+rooms:
+  goal:
+    text: '$V$ has a basis of chains'
+    wide: [50, 46, 46, 64]
+    narrow: [50, 44, 74, 64]
+    tone: goal
+  grow:
+    text: 'All chains grow.<br>Complete the ends<br>to a basis of $\ker N$'
+    wide: [22, 200, 36, 104]
+    narrow: [21, 200, 39, 112]
+  image:
+    text: 'The image $N(V)$<br>is smaller: it has<br>a basis of chains'
+    wide: [22, 354, 36, 104]
+    narrow: [21, 376, 39, 112]
+  rest:
+    text: '$W$ is smaller:<br>it has a basis<br>of chains'
+    wide: [78, 200, 36, 104]
+    narrow: [79, 200, 39, 112]
+  beside:
+    text: 'A longest chain has<br>a complement $W$<br>that $N$ keeps'
+    wide: [78, 354, 36, 104]
+    narrow: [79, 376, 39, 112]
+  root:
+    text: '$N$ is nilpotent on $V \ne \{0\}$, and in<br>smaller dimension there is always<br>a basis of chains'
+    wide: [50, 516, 54, 108]
+    narrow: [50, 580, 90, 112]
+    tone: ground
+struts:
+  - [grow, goal, 15, -30]
+  - [rest, goal, 15, 30]
+  - [image, grow, 14, 0]
+  - [beside, rest, 14, 0]
+  - [root, image, 17, -60]
+  - [root, beside, 17, 60]
+routes:
+  - {text: all<br> at once, wide: [8, 440], narrow: [13, 470]}
+  - {text: one<br> by one, wide: [93, 440], narrow: [87, 470]}

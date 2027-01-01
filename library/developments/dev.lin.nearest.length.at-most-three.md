@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-does-positivity-add" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.length.at-most-three/checks/
 mathematics: dev.lin.nearest.length.at-most-three/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -93,6 +95,8 @@ Let $V$ be an inner product space over $\mathbb{R}$ or $\mathbb{C}$, of any dime
 
 (For (b) expand $\|v + w\|^2$ and use (a). For (c) use (b) with $u - v$ and $v - w$. You will write out the proof below, with the case $w = 0$.)
 
+::live lin-nearest/own-rest
+
 Now the question at the beginning takes one line. Read the sum as a product of two vectors:
 
 $$\begin{aligned} x + 2y + 2z &= \langle (x, y, z), (1, 2, 2) \rangle \\ &\le 1 \cdot \sqrt{1 + 4 + 4} = 3 . \end{aligned}$$
@@ -158,6 +162,8 @@ No. Take $v = (1, 0)$ and $w = (0, 1)$. Then $N(v + w) = N(1, 1) = 1$ and $N(v -
 So the claim is false. *One parallelogram is enough to refute a product.* And if all parallelograms obey the rule? Then there is a product. Jordan and von Neumann [proved this in 1935](https://doi.org/10.2307/1968653). It is harder, and we do not need it here.
 
 ::drills other-lengths
+
+::live lin-nearest/own-rule
 
 :::write whole-proof proof | The inequality and its equality
 Let $V$ be an inner product space over $\mathbb{R}$ or $\mathbb{C}$. Prove without looking back:

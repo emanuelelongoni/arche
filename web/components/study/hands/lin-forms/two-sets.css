@@ -1,0 +1,36 @@
+.twosets {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+  max-width: 620px;
+  margin-block: 14px;
+}
+.twosets span {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.twosets b {
+  padding-block: 4px;
+  font-weight: 500;
+  font-size: 0.86em;
+  font-feature-settings: "lnum", "tnum";
+}
+.twosets i {
+  height: 26px;
+  background: var(--air-2);
+  border-radius: 3px;
+}
+.twosets [data-left] i:first-child {
+  background: var(--moss);
+}
+.twosets [data-right] i:last-child {
+  background: var(--canopy);
+}
+.twosets [data-left][data-right] b {
+  background: #f3cf9f;
+  border-radius: 3px;
+}
+.twosets__say {
+  min-height: 8em;
+}

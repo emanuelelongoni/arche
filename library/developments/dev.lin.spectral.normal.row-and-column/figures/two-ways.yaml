@@ -1,0 +1,49 @@
+# The two proofs of Schur's triangular form. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: over the complex numbers every operator on a space of
+  finite dimension other than the zero space has an eigenvector. Left stem, from the last vector: the adjoint has an
+  eigenvector u, which is put last; from this, T keeps the space perpendicular to u, and one goes on there. Right stem,
+  from any triangle: there is a basis in which T is triangular; from this, the procedure of Gram and Schmidt makes the
+  basis orthonormal and keeps the span of the first k vectors. At the top both arrive at: T is triangular in an
+  orthonormal basis.
+caption: 'On the left the right angles are there from the beginning, and the triangle grows. On the right the triangle is there first, and then the angles are made right.'
+height: {wide: 590, narrow: 660}
+ground: {wide: 434, narrow: 496}
+rooms:
+  goal:
+    text: '$T$ is triangular in<br>an orthonormal basis'
+    wide: [50, 48, 46, 76]
+    narrow: [50, 46, 74, 76]
+    tone: goal
+  on:
+    text: '$T$ keeps the space<br>perpendicular to $u$:<br>go on there'
+    wide: [22, 204, 36, 104]
+    narrow: [21, 204, 39, 112]
+  last:
+    text: '$T^*$ has an<br>eigenvector $u$.<br>Put it last'
+    wide: [22, 356, 36, 104]
+    narrow: [21, 380, 39, 112]
+  gram:
+    text: 'Gram and Schmidt:<br>the first $k$ vectors<br>span the same'
+    wide: [78, 204, 36, 104]
+    narrow: [79, 204, 39, 112]
+  some:
+    text: 'In some basis<br>$T$ is triangular'
+    wide: [78, 356, 36, 104]
+    narrow: [79, 380, 39, 112]
+  root:
+    text: 'Over $\mathbb{C}$ every operator has an<br>eigenvector, if $V \ne \{0\}$'
+    wide: [50, 518, 52, 88]
+    narrow: [50, 582, 88, 100]
+    tone: ground
+struts:
+  - [on, goal, 15, -30]
+  - [gram, goal, 15, 30]
+  - [last, on, 14, 0]
+  - [some, gram, 14, 0]
+  - [root, last, 17, -60]
+  - [root, some, 17, 60]
+routes:
+  - {text: angles<br> first, wide: [9, 442], narrow: [13, 474]}
+  - {text: triangle<br> first, wide: [92, 442], narrow: [87, 474]}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-form-made-diagonal" of the inquiry "quadratic" in docs/proposals/levels (issue 1651)
 checks: dev.lin.forms.diagonal.table-of-squares/checks/
 mathematics: dev.lin.forms.diagonal.table-of-squares/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -16,12 +18,12 @@ $$47 \cdot 53 = 50^2 - 3^2 = 2500 - 9 = 2491 .$$
 
 $$4xy = (x + y)^2 - (x - y)^2 .$$
 
-So one looks up two squares, subtracts, and divides by $4$. Before there were calculating machines, [people used printed tables of this kind][^tables]. A table of all products of two numbers up to $1000$ is a thick book. A table of the squares up to $2000$ is a booklet.
+So one looks up two squares, subtracts, and divides by $4$. When calculating machines were scarce, [people used printed tables of this kind][^tables]. A table of all products of two numbers up to $1000$ is a thick book. A table of the squares up to $2000$ is a booklet.
 
 *The squares know all products.* This is not only a trick for merchants. It is the key to all quadratic forms, as long as one can divide by $2$.
 
 [^rectangle]: ![rectangle]
-  A strip is cut off the rectangle and laid on the other side. What is missing in the large square is the small one.
+  A strip is cut off the rectangle and laid on the other side. What is missing in the large square is the small one. The strip is drawn wider than it is.
 
 [^tables]: They listed the whole part of $\frac{n^2}4$, so that nothing had to be divided. The numbers $x + y$ and $x - y$ are both even or both odd, so the two parts that were left out are equal and cancel. Antoine Voisin published such a table in 1817, up to $n = 20000$. It is described in [Denis Roegel's collection of old tables](https://locomat.loria.fr/voisin1817/voisin1817doc.pdf).
 
@@ -147,6 +149,8 @@ So this product is known *up to squares*. How much this says depends on the fiel
 
 ::drills squares
 
+::live lin-forms/own-form
+
 :::write whole-proof proof | A basis of perpendicular vectors
 Let $q(v) = b(v, v)$ be a quadratic form on a space of finite dimension over a field with $1 + 1 \ne 0$. Prove without looking back that there is a basis of vectors that are perpendicular to each other for $b$.
 +++ hint
@@ -166,7 +170,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If $1 + 1 \ne 0$, a quadratic form knows its product: $2b(v, w) = q(v + w) - q(v) - q(w)$.
 - One vector $e$ with $q(e) \ne 0$ splits the space into its line and $e^\perp$. Then one goes on in $e^\perp$.
-- If the form is not zero, there is such a vector, even if no square is in sight. Take the sum of two vectors.
+- If the form is not zero, there is such a vector, even if no square is in sight. Try the vectors of a basis. If all have the value $0$, add two of them whose product $b(v, w)$ is not $0$.
 - The coefficients depend on the way. Their product changes only by the square of a number that is not $0$.
 - Over the field with two elements $xy$ is no sum of squares with coefficients in any coordinates.
 :::

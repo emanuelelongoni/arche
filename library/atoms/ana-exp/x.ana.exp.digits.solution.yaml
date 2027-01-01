@@ -1,0 +1,47 @@
+id: x.ana.exp.digits.solution
+kind: solution
+cluster: ana-exp
+status: draft
+title: Cut the logarithm at the point
+gist: The part before the point counts the digits, and the part after it gives the first ones.
+body: |-
+  *The answer*
+
+  (a) $302$. (b) $107$. (c) No, so $\log_{10}2$ is no fraction.
+
+  *The argument*
+
+  *Step 1.* The number has $302$ digits. We have $\log_{10}2^{1000}=1000\log_{10}2=301.0299957$, up to an error of less than $10^{-7}$. So $10^{301}<2^{1000}<10^{302}$.
+
+  *Step 2.* It begins with $107$. We have $2^{1000}=10^{301}\cdot10^{0.0299957}$. Here $10^{0.0299957}=e^{0.0299957\,\log10}$, and $0.0299957\cdot2.302585=0.069068$. The series gives $1+0.069068+0.002385+0.000055+\cdots=1.0715$, rounded. The error in the logarithm does not change these digits.
+
+  *Step 3.* No power of $2$ is a power of $10$. If $2^m=10^k$ with $m\ge1$, then $k\ge1$, and $5$ would divide $2^m$. If $\log_{10}2$ were a fraction $\frac km$ with $m\ge1$, we would have $2^m=10^k$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+solves: x.ana.exp.digits
+requires:
+- atom: ana.exp.logarithm
+  capability: apply
+  reason: The logarithm of a power is the exponent times the logarithm.
+- atom: ana.exp.series
+  capability: apply
+  reason: Calculate a power of $e$ from the series.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The length
+  output: The number has $302$ digits.
+- id: s2
+  title: The first digits
+  output: It begins with $107$.
+  after:
+  - s1
+- id: s3
+  title: Never a power of ten
+  output: No power of $2$ is a power of $10$.

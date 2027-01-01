@@ -30,7 +30,7 @@ def library(tmp_path):
     (None, "lift"),
     (record("draft"), "lift"),
     (record("draft", "lift"), "spark"),
-    (record("draft", "lift", "spark"), "check"),
+    (record("draft", "lift", "spark"), "compare"),
     (record("draft", "lift", "spark", "lift"), "spark"),
     (record("draft", "lift", "spark", "check"), "note what other texts can learn from it (learned)"),
     (record("draft", "lift", "spark", "check", learned=[4]), "nothing"),
@@ -69,6 +69,17 @@ def test_a_verdict_needs_a_place_and_a_remedy():
     for bad in ({"is": "meets"}, {"is": "slip", "at": "here"}, {"is": "nearly", "at": "here"}, {"is": "none"}):
         assert len(quality.wrong_verdicts({"checklist": 2, "verdicts": {**good, "pull": bad}}, floor)) == 1
     assert quality.wrong_verdicts({"checklist": 2, "verdicts": {"pull": good["pull"]}}, floor) == ["no verdict on tool"]
+
+
+@pytest.mark.parametrize("rounds, won, sure, after", [
+    (1, "new", 84, "check"), (1, "new", 60, "a second round"), (1, "old", 90, "a second round"),
+    (2, "tie", 50, "set it aside"), (2, "new", 70, "check"),
+])
+def test_the_gate_before_the_check(rounds, won, sure, after):
+    done = record(*["lift", "spark", "compare"] * rounds)
+    for entry in done["passes"][2::3]:
+        entry |= {"won": won, "sure": sure}
+    assert quality.situation(done, "now", ITEMS)[1].startswith(after)
 
 
 def test_a_note_says_what_it_is_about_and_who_saw_it():

@@ -15,12 +15,12 @@
 .hinge {
   --size: clamp(15px, 2.05vw, 36px);
   --row: calc(var(--size) * 1.52);
-  --axis: 44%;
   font: 500 var(--size) / var(--row) var(--font-mono);
   font-variant-ligatures: none;
   letter-spacing: 0;
 }
 .hinge__sheet {
+  --axis: 44%;
   position: relative;
   height: calc(var(--row) * var(--rows) + 2 * var(--edge));
   overflow: hidden;
@@ -34,11 +34,13 @@
   width: calc(var(--long) * 1ch + 0.5ch);
   margin-left: -0.25ch;
   background: var(--strip);
-  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+  transition:
+    width 0.5s cubic-bezier(0.2, 0.7, 0.1, 1),
+    left 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 .hinge__probe {
   position: absolute;
-  left: var(--axis);
+  left: 0;
   visibility: hidden;
 }
 .hinge ul {
@@ -53,13 +55,20 @@
   font-size: calc(var(--size) * var(--small));
   white-space: pre;
   transform: translate(calc(var(--before) * -1ch), calc(var(--y) * var(--row)));
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+    left 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
   animation: hinge-come 0.5s;
 }
 @keyframes hinge-come {
   from {
     opacity: 0;
   }
+}
+/* The whole height of a row can be pressed, not only the letters. */
+.hinge :is([data-at], li a) {
+  padding-block: 0.5em;
+  background-clip: content-box;
 }
 .hinge [data-at] {
   cursor: pointer;
@@ -106,6 +115,7 @@
 }
 @media (max-width: 700px) {
   .hinge {
+    --size: clamp(12.5px, 3.85vw, 15px);
     --row: 38px;
   }
 }

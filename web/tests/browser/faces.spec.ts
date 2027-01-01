@@ -303,3 +303,36 @@ test("titles turn on a word, by hand and by keyboard, and the word leads to the 
   await expect(turned).not.toHaveText("without");
   expect((await page.request.get((await turned.getAttribute("href"))!)).status()).toBe(200);
 });
+
+test("on a phone the title that was pressed stays and can be read, whatever word it was", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome" });
+  const page = await context.newPage();
+  const face = await open(page, "hinge");
+  const words = face.locator(".hinge [data-at]");
+  await expect(words.first()).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    const word = words.nth((i * 7) % (await words.count()));
+    const id = await word.evaluate((e) => (e.closest("[data-id]") as HTMLElement).dataset.id!);
+    await word.evaluate((e) => (e as HTMLElement).click());
+    const title = face.locator(`[data-id="${id}"]`);
+    await expect(async () => {
+      const box = (await title.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(391);
+    }).toPass();
+    expect(await title.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(11.9);
+  }
+  await context.close();
+});
+
+test("where the library has no titles for the hinge, the page is whole", async ({ page }) => {
+  await page.route("**/faces/hinge.json", (r) => r.fulfill({ json: { words: [], titles: [] } }));
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, FACE_PLAN.indexOf("hinge"))}T12:00:00+01:00`));
+  const answer = page.waitForResponse("**/faces/hinge.json");
+  await page.goto("/");
+  await page.locator(".face").scrollIntoViewIfNeeded();
+  await answer;
+  await page.waitForTimeout(300);
+  await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
+  await expect(page.locator(".hinge")).toHaveCount(0);
+});

@@ -10,10 +10,11 @@ const chosen = (await import("../../lib/faces/make/formulas.json")).default as s
 const { MAKERS } = await import("../../lib/faces/make/all.ts");
 const { CLAIMS } = await import("../../lib/faces/make/claims.ts");
 const { says, words } = await import("../../lib/faces/make/numbers.ts");
+const { plainText } = await import("../../lib/render.ts");
 const { TOPS, under } = await import("../../lib/faces/make/descent.ts");
 const counted = (await import("../../lib/faces/make/numbers.json")).default as [number, string[]][];
 const { listed } = await import("../../lib/subjectKeys.ts");
-const { hasAtom, hasReading } = await import("../../lib/repo.ts");
+const { hasAtom, hasReading, loadAtom } = await import("../../lib/repo.ts");
 const made = <T>(id: keyof typeof MAKERS) => MAKERS[id]() as T;
 
 test("each day has a face, neighbours differ, and after the last they come round", () => {
@@ -98,6 +99,15 @@ test("the titles of the hinge are short and plain, and each word that is offered
   assert.equal(hinge.words.length, 12);
   assert.ok(hinge.titles.length > 3000);
   assert.equal(new Set(hinge.titles.map(([id]) => id)).size, hinge.titles.length);
-  for (const [id, title] of hinge.titles) assert.ok(hasAtom(id) && title.length <= 44 && !/[$\\<>_^]/.test(title), id);
+  for (const [id, title] of hinge.titles) {
+    assert.ok(hasAtom(id) && title.length <= 44 && !/[$\\<>_^]/.test(title), id);
+    // Word for word as in the library: no star of a C*-algebra is lost.
+    assert.equal(title, loadAtom(id)!.title!.replace(/\s+/g, " ").trim().replace(/--/g, "–"), id);
+  }
   for (const w of hinge.words) assert.ok(hinge.titles.filter(([, t]) => ` ${t.toLowerCase()} `.includes(` ${w} `)).length > 5, w);
+});
+test("plain text loses the stars of Markdown and keeps those of mathematics", () => {
+  assert.equal(plainText("Every C*-algebra is an *algebra* of **operators**"), "Every C*-algebra is an algebra of operators");
+  assert.equal(plainText("*Step 1.* The matrix $A^*A$ and the product $f*g$"), "Step 1. The matrix A^*A and the product f*g");
+  assert.equal(plainText("* one\n* two"), "one\ntwo");
 });

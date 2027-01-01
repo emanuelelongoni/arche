@@ -8,6 +8,11 @@ import "./hinge.css";
 
 /** A word is a hinge if at least so many titles turn on it. */
 const LEAST = 6;
+/** Where the word stands, as a part of the width, if nothing moves it. */
+const AXIS = 0.44;
+const EDGE = 8;
+/** No title is set smaller than this part of the others. */
+const SMALLEST = 0.8;
 const WORD = /[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu;
 
 interface Place {
@@ -53,20 +58,18 @@ export default function Hinge() {
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const [turn, set] = useState<Turn | null>(null);
-  /** Letters that have room before the axis and from it on, and how many rows there are. */
-  const [room, measure] = useState<[number, number, number] | null>(null);
+  /** The width of a letter, how many of them a row has room for, and how many rows there are. */
+  const [room, measure] = useState<{ letter: number; wide: number; many: number } | null>(null);
   const focus = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!all) return;
+    if (!all?.size || !got?.words.length) return;
     let here = true;
     const look = () => {
       if (!here) return;
       const sheet = box.current!;
       const letter = probe.current!.getBoundingClientRect().width / 10;
-      const axis = probe.current!.offsetLeft;
-      const edge = 8;
-      measure([Math.floor((axis - edge) / letter), Math.floor((sheet.clientWidth - axis - edge) / letter), innerWidth < 700 ? 17 : 19]);
+      measure({ letter, wide: (sheet.clientWidth - 2 * EDGE) / letter, many: innerWidth < 700 ? 17 : 19 });
     };
     look();
     void document.fonts.ready.then(look);
@@ -75,21 +78,25 @@ export default function Hinge() {
       here = false;
       leave();
     };
-  }, [all]);
+  }, [all, got]);
 
   const word = turn?.word ?? got?.words[0] ?? "";
   const from = turn?.from;
-  const rows = useMemo(() => {
-    if (!all || !room) return [];
-    const [left, right, many] = room;
+  const { rows, axis } = useMemo(() => {
+    if (!all || !room) return { rows: [], axis: 0 };
+    const { wide, many } = room;
     const own = from && all.get(word)?.find((r) => r.id === from.id);
-    const fits = (r: Row) => r.place.at <= left && r.title.length - r.place.at <= right;
-    const others = (all.get(word) ?? []).filter((r) => r.id !== own?.id && fits(r));
-    others.sort((a, b) => mixed(word + a.id) - mixed(word + b.id));
+    // The axis moves as far as the title needs it from which the word was taken.
+    const axis = Math.max(SMALLEST * (from && own ? from.at : 0), Math.min(AXIS * wide, wide - SMALLEST * (from && own ? own.title.length - from.at : 0)));
+    const size = (r: Row) => Math.min(1, axis / Math.max(1, r.place.at), (wide - axis) / (r.title.length - r.place.at));
+    const others = (all.get(word) ?? []).filter((r) => r.id !== own?.id && size(r) >= SMALLEST);
+    // First those that need no smaller letters.
+    others.sort((a, b) => Number(size(b) === 1) - Number(size(a) === 1) || mixed(word + a.id) - mixed(word + b.id));
     const shown = others.slice(0, many - (own ? 1 : 0));
     // The one that it was taken from keeps the very word that was pressed, and is set smaller if it has no room.
     if (own) shown.push({ ...own, place: { word, at: from.at } });
-    return shown.sort((a, b) => after(a).localeCompare(after(b), "en"));
+    shown.sort((a, b) => after(a).localeCompare(after(b), "en"));
+    return { rows: shown.map((r) => ({ ...r, size: size(r) })), axis };
   }, [all, room, word, from]);
 
   useEffect(() => {
@@ -101,6 +108,7 @@ export default function Hinge() {
   if (!got?.words.length || !all) return null;
   const hinges = (w: string) => (all.get(w)?.length ?? 0) >= LEAST;
   const press = (e: MouseEvent) => {
+    if (e.detail > 1) return;
     const w = (e.target as Element).closest<HTMLElement>("[data-at]");
     const id = w?.closest<HTMLElement>("[data-id]")?.dataset.id;
     if (w && id) set({ word: w.dataset.word!, from: { id, at: Number(w.dataset.at) } });
@@ -137,20 +145,19 @@ export default function Hinge() {
   };
   return (
     <div className="hinge" style={{ "--long": word.length } as CSSProperties}>
-      <div ref={box} className="hinge__sheet" style={{ "--rows": room?.[2] ?? 1 } as CSSProperties} onClick={press}>
+      <div ref={box} className="hinge__sheet" style={{ "--rows": room?.many ?? 1, "--axis": room ? `${EDGE + axis * room.letter}px` : undefined } as CSSProperties} onClick={press}>
         <i className="hinge__axis" aria-hidden="true" />
         <span ref={probe} className="hinge__probe" aria-hidden="true">
           0000000000
         </span>
-        <ul aria-label={`Titles with the word ${word}. The left and right arrow keys turn them to another word.`}>
+        <ul aria-label={`Titles with the word ${word}`}>
           {rows.map((r, i) => {
             const { at } = r.place;
             const end = at + word.length;
-            const small = room ? Math.min(1, room[0] / Math.max(1, at), room[1] / (r.title.length - at)) : 1;
             return (
-              <li key={r.id} data-id={r.id} style={{ "--before": at, "--y": i, "--small": small } as CSSProperties}>
+              <li key={r.id} data-id={r.id} style={{ "--before": at, "--y": i, "--small": r.size } as CSSProperties}>
                 <span aria-hidden="true">{words(r, 0, at)}</span>
-                <Link href={`/atom/${r.id}`} prefetch={false} aria-label={r.title} onKeyDown={(e) => key(e, i)}>
+                <Link href={`/atom/${r.id}`} prefetch={false} aria-label={r.title} onClick={(e) => e.detail > 1 && e.preventDefault()} onKeyDown={(e) => key(e, i)}>
                   {r.title.slice(at, end)}
                 </Link>
                 <span aria-hidden="true">{words(r, end, r.title.length)}</span>

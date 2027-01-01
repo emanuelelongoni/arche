@@ -3,7 +3,7 @@ kind: solution
 cluster: ana-exp
 status: draft
 title: Cut the logarithm at the point
-gist: The part before the point counts the digits, and the part after it gives the first ones.
+gist: For a positive integer, one more than the part before the point is the number of digits, and the part after the point gives the first ones.
 body: |-
   *The answer*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The number has $302$ digits. We have $\log_{10}2^{1000}=1000\log_{10}2=301.0299957$, up to an error of less than $10^{-7}$. So $10^{301}<2^{1000}<10^{302}$.
 
-  *Step 2.* It begins with $107$. Put $r=1000\log_{10}2-301$. Then $2^{1000}=10^{301}\cdot10^r=10^{301}\cdot e^u$ with $u=r\log10$, and by Step 1 $0.029995<r<0.029996$. The series for $e^t$ gives $e^{2.302}<10<e^{2.303}$: the sums up to $\frac{t^{12}}{12!}$ are $9.99414\ldots$ and $10.00414\ldots$, and the rest is less than $0.00001$. So $2.302<\log10<2.303$ and $0.069<u<0.07$. Hence $e^u>1+u+\frac{u^2}2>1.071$, and $e^u=\frac1{e^{-u}}\le\frac1{1-u}<1.076$. So $1.07<e^u<1.08$.
+  *Step 2.* It begins with $107$. Put $r=1000\log_{10}2-301$. Then $2^{1000}=10^{301}\cdot10^r=10^{301}\cdot e^u$ with $u=r\log10$, and by Step 1 $0.029995<r<0.029996$. The series for $e^t$ gives $e^{2.302}<10<e^{2.303}$: the sums up to $\frac{t^{12}}{12!}$ are $9.99414\ldots$ and $10.00414\ldots$, and the rest is less than $0.00001$. For from the term $\frac{t^{13}}{13!}$ on, each term is at most $\frac t{14}$ times the one before. So for both values of $t$ the rest is at most $\frac{t^{13}}{13!\,(1-t/14)}<0.00001$. So $2.302<\log10<2.303$ and $0.069<u<0.07$. Hence $e^u>1+u+\frac{u^2}2>1.071$, and $e^u=\frac1{e^{-u}}\le\frac1{1-u}<1.076$. So $1.07<e^u<1.08$.
 
   *Step 3.* No power $2^m$ with an integer $m\ge1$ is a power of $10$ with an integer exponent. If $2^m=10^k$ with $m\ge1$, then $k\ge1$, and $5$ would divide $2^m$. If $\log_{10}2$ were a fraction $\frac km$ with $m\ge1$, we would have $2^m=10^k$. $\blacksquare$
 source:

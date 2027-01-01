@@ -57,7 +57,7 @@ Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with
 
 The sign $\int_1^x\frac{dt}t$ stands for the area under the curve $\frac1t$ from $1$ to $x$. For $x<1$ one goes to the left, and the area counts as negative. Below we look at it closely.
 
-[So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Another base makes the strips longer or shorter, and the marks keep their proportions. (For $a<1$ the strips also change their direction, and the larger numbers stand to the left.)
+[So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Going from the natural logarithm to the base $a$ multiplies all lengths on the strips by $\frac1{|\log a|}$, and the marks keep their proportions. For $a<1$ the strips also change their direction, and the larger numbers stand to the left. (For $a=\frac1e$ this is all that changes.)
 
 [^ln]: On this page $\log$ is the natural logarithm. Many books and most calculators write $\ln$ for it, and $\log$ for $\log_{10}$. Napier published the first table of this kind in 1614.
 

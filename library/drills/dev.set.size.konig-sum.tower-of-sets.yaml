@@ -1,0 +1,229 @@
+owner: dev.set.size.konig-sum.tower-of-sets
+piles:
+- name: columns
+  title: One glance at each family
+  show: 2
+  place: after the pause on families of one element
+  note: >-
+    *Only its own column.* For each family ask which values its members take in the column of this family. What
+    the others write there, and what the family writes elsewhere, does not matter.
+  items:
+  - id: dev.set.size.konig-sum.tower-of-sets/find-the-word
+    marks:
+      purpose: missed-choice
+      capability: apply
+      about:
+      - set.size.konig-sum
+      needs: []
+      world: words
+      load: 2
+      belief: The missing value must be written by nobody at all.
+    form: numbers
+    question: >-
+      Persons $1$ and $2$ form the first family, and persons $3$, $4$ and $5$ the second. Everybody writes two numbers.
+      The first is one of $1,2,3$, and the second one of $1,2,3,4$. They write, in this order: $(1,4)$, $(3,2)$,
+      $(2,1)$, $(1,3)$, $(3,4)$. Which pair does König's proof find?
+    rows:
+    - first number
+    - second number
+    answer:
+    - 2
+    - 2
+    explanation: >-
+      In the first column look at the persons $1$ and $2$ only. They write $1$ and $3$, so $2$ is left out. It does
+      not matter that person $3$ writes it. In the second column look at the persons $3,4,5$. They write $1,3,4$,
+      so $2$ is left out. Indeed nobody has written $(2,2)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.konig-sum.tower-of-sets/when-it-works
+    marks:
+      purpose: missed-choice
+      capability: recognise
+      about:
+      - set.size.konig-sum
+      needs: []
+      world: sizes
+      load: 2
+      belief: It is enough that the sum is smaller in some columns.
+    form: choice
+    many: true
+    question: >-
+      For which families, with $n=1,2,3,\dots$, are the assumptions of König's inequality fulfilled?
+    options:
+    - $X_n$ has $n$ elements and $Y_n$ has $n+1$.
+    - $X_n$ has $1$ element and $Y_n$ has $n$.
+    - $X_n=\mathbb N$ and $Y_n=\mathbb R$.
+    - $X_n=\mathbb N$ and $Y_n$ is the set of fractions.
+    notes:
+    - ''
+    - Look at $n=1$.
+    - ''
+    - Compare the sizes.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      One needs $|X_n|<|Y_n|$ for *every* $n$. In the second family this fails for $n=1$, since $1<1$ is false. (The sum is smaller than the product all the same. One sees it by leaving out $n=1$.) In the last family all sizes are equal. In the third each $X_n$ is countable and each $Y_n$ is not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.konig-sum.tower-of-sets/not-strict
+    marks:
+      purpose: missed-choice
+      capability: explain
+      about:
+      - set.size.konig-sum
+      needs: []
+      world: sizes
+      load: 3
+      belief: The inequality survives with 'not larger' in place of 'smaller'.
+    form: fault
+    question: >-
+      Somebody wants a stronger theorem. Let $|X_i|\le|Y_i|$ for all $i$, and let all $Y_i$ have at least two elements.
+      Which is the first line of the proof that does not follow?
+    lines:
+    - Let $F$ be a map from the sum of the $X_i$ to the product of the $Y_i$.
+    - >-
+      For each $i$ there is an element $y_i$ of $Y_i$ that no member of $X_i$ takes in the column $i$.
+    - The choice of all $y_i$ is an element of the product.
+    - It differs from $F(x)$ for each $x\in X_i$ in the column $i$, so $F$ is not surjective.
+    answer: 1
+    explanation: >-
+      If $X_i$ is as large as $Y_i$, its members may take all values in the column $i$. Then there is no $y_i$.
+      With $X_i=Y_i=\mathbb R$ for $i=0,1,2,\dots$ the sum is as large as the line, and the product too.
+    lean:
+      status: open
+      scope: To be written.
+- name: line
+  title: Parts of the line
+  show: 2
+  place: after the part on what the line is not made of
+  note: >-
+    *One part must be large.* If the line is the union of countably many sets, at least one of them is as large
+    as the line.
+    The theorem does not say which one.
+  items:
+  - id: dev.set.size.konig-sum.tower-of-sets/cover-plane
+    marks:
+      purpose: one-large-part
+      capability: recognise
+      about:
+      - set.size.konig-sum
+      needs: []
+      world: parts of the plane
+      load: 2
+      belief: Each part of a large set is large.
+    form: choice
+    many: true
+    question: The plane is the union of countably many sets $A_0,A_1,A_2,\dots$ What is certain?
+    options:
+    - Some $A_n$ has the size of the line.
+    - Every $A_n$ has the size of the line.
+    - Some $A_n$ is uncountable.
+    - Some $A_n$ contains a disc.
+    notes:
+    - ''
+    - May one of the sets be empty?
+    - ''
+    - Divide the points by the question whether their first coordinate is rational.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      The plane is as large as the line. So one of the sets has the size of the line, by König's inequality. The
+      others may be small, even empty. None of the sets needs to contain a disc: take the points with rational first
+      coordinate and the others.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.konig-sum.tower-of-sets/growing-parts
+    marks:
+      purpose: one-large-part
+      capability: apply
+      about:
+      - set.size.konig-sum
+      needs: []
+      world: parts of the line
+      load: 3
+      belief: A growing chain of smaller sets can reach any size in the end.
+    form: yesno
+    question: >-
+      Let $A_0\subseteq A_1\subseteq A_2\subseteq\dots$ be sets of real numbers, each inside the next, and let every
+      real number lie in one of them. Can all the sets $A_n$ be smaller than $\mathbb R$?
+    answer: false
+    explanation: >-
+      One thinks that they may creep up on the line, each a little larger than the one before, and reach it only in
+      the end. Some sets can be reached like this, but not the line. Countably many sets cover it here, so one of them
+      is as large as the line, and so are all that follow. For example, the numbers between $-1$ and $1$ are already
+      as many as all real numbers.
+    lean:
+      status: open
+      scope: To be written.
+- name: tower
+  title: More sequences than elements?
+  show: 2
+  place: after the pause on the converse
+  note: >-
+    *Is it a union of few small sets?* If an infinite set is a union of countably many sets that are all smaller
+    than it, sequences enlarge it. If the set consists of *all* sequences in some infinite set, they do not.
+  items:
+  - id: dev.set.size.konig-sum.tower-of-sets/which-enlarge
+    marks:
+      purpose: few-small-parts
+      capability: recognise
+      about:
+      - set.match.eg-tower
+      - set.size.konig-sum
+      needs: []
+      world: sets of sets
+      load: 3
+      belief: Large sets have room for their sequences.
+    form: choice
+    many: true
+    question: Which of these sets have more sequences than elements?
+    options:
+    - the set of fractions
+    - the plane
+    - $\mathcal P(\mathbb R)$
+    - the union of $\mathbb R,\mathcal P(\mathbb R),\mathcal P(\mathcal P(\mathbb R)),\dots$
+    notes:
+    - ''
+    - The plane has the size of the line.
+    - Can a list of subsets be coded by one subset?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: >-
+      The fractions are countable, like $\mathbb N$. The tower is a union of countably many smaller sets. A sequence
+      of subsets of the line is known if one knows all pairs $(n,x)$ such that $x$ belongs to the $n$-th subset.
+      All pairs $(n,x)$ of a natural number and a real number are as many as the points of the line. Fix a bijection
+      between the two sets. It turns each set of pairs into a subset of the line. So a sequence of subsets is coded
+      by one subset, and $\mathcal
+      P(\mathbb R)$ has as many sequences as elements.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.konig-sum.tower-of-sets/two-storeys
+    marks:
+      purpose: few-small-parts
+      capability: explain
+      about:
+      - set.match.eg-tower
+      needs: []
+      world: towers
+      load: 2
+      belief: Any union of growing sets has more sequences than elements.
+    form: yesno
+    question: >-
+      Somebody stops the tower after four storeys: $T=X_0\cup X_1\cup X_2\cup X_3$ with $X_0=\mathbb N$ and $X_{n+1}=\mathcal
+      P(X_n)$. Does the proof of the tower show that $T$ has more sequences than elements?
+    answer: false
+    explanation: >-
+      The proof needs for each storey a larger set inside $T$. For the top storey $X_3$ there is none, and $X_3$
+      is as large as the whole of $T$. So $T$ is not presented as a union of smaller sets. In fact it has as many
+      sequences as elements, like $X_3$, the set of all subsets of $X_2$.
+    lean:
+      status: open
+      scope: To be written.

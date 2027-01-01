@@ -29,18 +29,18 @@
   claim: 'The polynomial $X^3 - X^2 + 2X - 1$ has exactly one real root $r$, and $0.569 < r < 0.570$. The three rectangles $[0, r] \times [0, 1]$, $[r, 1] \times [0, r(1 - r)]$ and $[r, 1] \times [r(1 - r), 1]$ cover the unit square, their interiors do not meet, each has two sides with the quotient $r$, and no two of them have the same area.'
   lean:
     status: open
-- id: no-square-of-sheets
-  place: 'Try sheets, try sides'
-  claim: 'Let a square be the union of finitely many rectangles with sides parallel to its sides and pairwise disjoint interiors. If each of the rectangles has positive sides whose quotient, longer by shorter, is $\sqrt2$, this is impossible.'
+- id: companions-that-forbid
+  place: 'The law "Companions that forbid", try sheets, try sides'
+  claim: 'Let $r > 0$ be a real number that is algebraic over $\mathbb Q$, and suppose that its minimal polynomial over $\mathbb Q$ has a complex root with real part $\le 0$. Then no square is the union of finitely many rectangles with sides parallel to its own and pairwise disjoint interiors, each having the sides $a$ and $ra$ for some $a > 0$, in one of the two directions.'
   lean:
     status: open
-- id: no-golden-square
+- id: rho-and-its-square
   place: 'Try golden'
-  claim: 'Let $r \in \{\frac{1 + \sqrt5}2, 1 + \sqrt2\}$. A square is not a union of finitely many rectangles with parallel sides, with pairwise disjoint interiors, and with sides of the ratio $1 : r$. For $r = \frac{3 + \sqrt5}2$ it is a union of six such rectangles.'
+  claim: 'Let $\rho$ be the real number with $\rho^3 = \rho + 1$, and $u = \rho^2$. Then $u^3 - 2u^2 + u - 1 = 0$, and $r = \frac1u$ satisfies $r^3 - r^2 + 2r - 1 = 0$. No square is a union of finitely many rectangles with parallel sides, with pairwise disjoint interiors and with sides of the ratio $1 : \rho$. Every square is a union of three such rectangles with sides of the ratio $1 : u$.'
   lean:
     status: open
 - id: squares-of-one-shape
-  place: 'The law "Squares made of one shape", try complexroot, try noequation, try peel'
+  place: 'The law "Squares made of one shape", try noequation, try peel'
   claim: 'Let $r > 0$ be a real number. A square is a union of finitely many rectangles with sides parallel to its own, with pairwise disjoint interiors, each having the sides $a$ and $ra$ for some $a > 0$, in one of the two directions, if and only if $r$ is algebraic over $\mathbb Q$ and all complex roots of its minimal polynomial over $\mathbb Q$ have positive real part.'
   lean:
     status: open

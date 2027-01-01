@@ -109,17 +109,27 @@ export const recoverSays = (u, v) => {
   return `$b = ${poly([u, v], ["a", "a^2"])}$. The way back: $a = ${D === 1 ? up : many ? `\\tfrac1{${D}}(${up})` : `\\tfrac{${up}}{${D}}`}$.`;
 };
 
-// marks on a ring -----------------------------------------------------------------
-export const RINGS = [[7, 3], [13, 4], [21, 5], [31, 6]];
-/** How often each distance 1 to n - 1 occurs. */
-export const distances = (n, marks) => {
-  const c = Array(n).fill(0);
-  for (const i of marks) for (const j of marks) if (i !== j) c[(((j - i) % n) + n) % n]++;
-  return c.slice(1);
+// coins in a bag --------------------------------------------------------------------
+export const TOP = 30;
+/** The lightest possible heaviest coin, for 3, 4, 5 kinds and three coins in the bag (check.mjs searches). */
+export const LIGHTEST = { 3: 5, 4: 12, 5: 24 };
+/** All bags of h coins, as lists of weights. */
+export const bags = (weights, h = 3) => {
+  const w = [...weights].sort((a, b) => a - b), out = [];
+  const go = (i, bag) => { if (bag.length === h) { out.push(bag); return; } for (let j = i; j < w.length; j++) go(j, [...bag, w[j]]); };
+  go(0, []);
+  return out;
 };
-export const marksSay = (n, k, marks) => {
-  const c = distances(n, marks), twice = c.filter((x) => x > 1).length, none = c.filter((x) => !x).length;
-  if (!marks.length) return `Set $${k}$ marks.`;
-  if (!twice && !none) return `Every distance from $1$ to $${n - 1}$ occurs exactly once.`;
-  return `$${marks.length}$ of $${k}$ marks. ${none} distances do not occur, ${twice} occur more than once.`;
+/** For each total the bags that have it. */
+export const totals = (weights, h = 3) => {
+  const t = new Map();
+  for (const b of bags(weights, h)) { const s = b.reduce((x, y) => x + y, 0); t.set(s, [...(t.get(s) ?? []), b]); }
+  return t;
+};
+export const bagSay = (k, weights) => {
+  if (weights.length < k) return `Choose ${["", "one more weight", "two more weights"][k - weights.length] ?? `$${k - weights.length}$ more weights`}.`;
+  const t = totals(weights), all = bags(weights).length, top = Math.max(...weights);
+  const clash = [...t.entries()].filter(([, b]) => b.length > 1).sort(([a], [b]) => a - b)[0];
+  if (clash) return `$${all}$ bags, but only $${t.size}$ different totals. For example $${clash[1][0].join(" + ")} = ${clash[1][1].join(" + ")}$.`;
+  return `All $${all}$ bags have different totals. The heaviest coin weighs $${top}$ grams. ${top === LIGHTEST[k] ? "No choice does better." : "It can be lighter."}`;
 };

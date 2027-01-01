@@ -144,16 +144,12 @@ No. If all real numbers went to real numbers, $\varphi$ would be an embedding of
 - Which root is meant can be said by size, and sometimes by further roots, never by an equation with fractions alone
 :::
 
-# A square made of paper sheets
-@ Can the other root forbid something that one can see?
+# Three rectangles of one shape
+@ Can the other roots forbid something that one can see?
 
-A sheet of paper of the usual European kind has sides in the ratio $1 : \sqrt2$. Fold it in the middle, and each half has the same shape again. So there is one sheet for posters, one for letters, one for notes, all of one shape.
+It is easy to cut a square into three rectangles of the same shape: three equal strips. It can also be done with two equal ones and a larger one. Can it be done with *three different sizes*, all of one shape?
 
-*Can one lay a square with such sheets?* The sheets may have any sizes whatever, also sizes that no shop sells. They may lie upright or on their sides. They must not overlap, and nothing may stay uncovered. Finitely many are allowed.
-
-Take some paper and try. It nearly works in many ways.
-
-Let us first see how one could lay a square with rectangles of *some* common shape. The shape is given by a number $r$: the sides have the ratio $1 : r$. Cut $k_1$ upright strips from the square, each as high as the square, with the width $r$ times the height. From the rest cut $k_2$ rectangles lying across it, with the height $r$ times the width. From what is left again $k_3$ upright ones, and so on. The last lot must fill the rest exactly.
+The shape is given by a number $r$: the sides have the ratio $1 : r$. Cut $k_1$ upright strips from the square, each as high as the square, with the width $r$ times the height. From the rest cut $k_2$ rectangles lying across it, with the height $r$ times the width. From what is left again $k_3$ upright ones, and so on. The last lot must fill the rest exactly.
 
 :::piece strips
 :::
@@ -172,75 +168,69 @@ The only real solution is $r = 0.5698\dots$ The three widths and heights are all
 
 Play with the numbers, and watch the small picture. For two lots one gets two real shapes, or one of them twice, or two complex numbers. For three lots there may be one real shape with two complex companions. All of them, real and complex, lie to the right of the vertical axis. Never on it or to the left. Why should the complex solutions care? Nobody can cut a rectangle with a complex side.
 
+So let us take a shape whose companions lie on the left. For $r = \sqrt[3]2$ the shortest equation is $t^3 = 2$, and the two other roots are $r\omega$ and $r\overline\omega$, where $\omega = -\frac12 + \frac{\sqrt3}2i$. Their real part is $-\frac12\sqrt[3]2 = -0.62\ldots$ *Can one lay a square with finitely many rectangles of the shape $1 : \sqrt[3]2$?* They may have any sizes, and they may lie upright or across.
+
 :::try sheets
-Now the paper. Let $r = \sqrt2$. Suppose that a square with the side $1$ is laid with finitely many sheets, and suppose for the moment that all their sides are numbers $a + b\sqrt2$ with fractions $a$ and $b$. Show that this is impossible.
+Suppose for the moment that all sides are numbers of $\mathbb Q(\sqrt[3]2)$, and that the square has the side $1$. Show that it is impossible. Use the embedding $\varphi$ with $\varphi(r) = s$, where $s = r\omega$.
 +++ A hint
-Write down that the areas of the sheets add up to $1$. It is an equation in $\mathbb Q(\sqrt2)$. This field has another embedding.
+The areas $w \cdot h$ add up to $1$. So do the products $\varphi(w)\varphi(h)$. But these are of no use: the square of a complex number can point in any direction. What can one multiply to get something with a known sign?
 +++ Another hint
-A sheet with the short side $s$ has the area $\sqrt2\,s^2$. What does this become?
+Give a rectangle with the width $w$ and the height $h$ the new area $\varphi(w)\,\overline{\varphi(h)}$. When a rectangle is cut into smaller ones, do these new areas add up?
 +++ Ours
-Let $s_1, \dots, s_m$ be the short sides. Then
-$$\sqrt2\,s_1^2 + \sqrt2\,s_2^2 + \dots + \sqrt2\,s_m^2 = 1 .$$
-Let $\varphi$ be the embedding with $\varphi(\sqrt2) = -\sqrt2$, and apply it to both sides:
-$$-\sqrt2\,\varphi(s_1)^2 - \sqrt2\,\varphi(s_2)^2 - \dots - \sqrt2\,\varphi(s_m)^2 = 1 .$$
-All $\varphi(s_j)$ are real. So the left side is not positive, and the right side is $1$.
+The new area is $[w, h] = \varphi(w)\,\overline{\varphi(h)}$. It is additive in the width and in the height: $[w + w', h] = [w, h] + [w', h]$, and the same for $h$. So if one lengthens all edges of the pattern right across the square, the square is cut into a grid, and the new area of the square is the sum over all cells of the grid. The new area of each rectangle is the sum over the cells in it. So the new areas of the rectangles add up to that of the square, which is $1 \cdot 1 = 1$.
+
+A rectangle with $w = rh$ has the new area $s\,\varphi(h)\overline{\varphi(h)} = s\,|\varphi(h)|^2$, and one with $h = rw$ has $\overline s\,|\varphi(w)|^2$. In both cases the real part is negative. So the sum cannot be $1$.
 :::
 
-That is the whole reason. The other root has told us something about paper. In the other place, each sheet has a *negative* area. Nobody can lay such sheets on a table, but one can add them up, and the sum must be the area of the square, which is $1$ in both places.
+That is the whole reason. A root that no ruler can show has told us something about rectangles. In the other place each of them has an area that points to the *left*. Nobody can lay such rectangles on a table, but one can add them up, and the sum must be the area of the square, which is $1$ in every place.
 
 ## Sides that are other numbers
 
-There is a gap. Perhaps the sides are not in $\mathbb Q(\sqrt2)$. Somebody may have used a sheet with the short side $\frac1\pi$.
+There is a gap. Perhaps the sides are not in $\mathbb Q(r)$. Somebody may have used a rectangle with the short side $\frac1\pi$. Let $r$ now be any positive number.
 
 :::try sides
-Show that then there would also be a way of laying the square in which all sides are numbers $a + b\sqrt2$ with fractions $a$ and $b$.
+Show that then there would also be a way of laying the square in which all sides are numbers of the field $\mathbb Q(r)$.
 +++ A hint
 Write down the places of all edges as unknowns: $x_1 < x_2 < \dots$ for the upright ones and $y_1 < y_2 < \dots$ for the others. Which *linear* equations say that every rectangle has the right shape?
 +++ Another hint
 A system of linear equations with coefficients in a field is solved by elimination. Some unknowns can be chosen freely, and the others are calculated from them. Everything stays in the field. How near can one come to the solution that somebody has found?
 +++ Ours
-Let $x_1 < \dots < x_k$ be all the places where an upright edge lies, and $y_1 < \dots < y_l$ the heights of the others. Each sheet reaches from some $x_i$ to some $x_j$ and from some $y_u$ to some $y_v$. That it has the right shape is an equation $x_j - x_i = \sqrt2\,(y_v - y_u)$, or the same with the sides exchanged. Also $x_1 = y_1 = 0$ and $x_k = y_l = 1$. All these equations are linear, with coefficients in $\mathbb Q(\sqrt2)$.
+Let $x_1 < \dots < x_k$ be all the places where an upright edge lies, and $y_1 < \dots < y_l$ the heights of the others. Each rectangle reaches from some $x_i$ to some $x_j$ and from some $y_u$ to some $y_v$. That it has the right shape is an equation $x_j - x_i = r\,(y_v - y_u)$, or the same with the sides exchanged. Also $x_1 = y_1 = 0$ and $x_k = y_l = 1$. All these equations are linear, with coefficients in $\mathbb Q(r)$.
 
-Elimination gives all solutions: some unknowns are free, and the others are expressions $c_0 + c_1t_1 + \dots$ in the free ones, with coefficients in $\mathbb Q(\sqrt2)$. Now replace the values of the free unknowns by fractions that are very near to them. Then all unknowns change very little, and they are in $\mathbb Q(\sqrt2)$. If the change is small enough, the order of the $x_i$ and of the $y_u$ stays the same. Then the picture has the same pattern as before, so the sheets still cover the square and do not overlap. And all shapes are right, because the equations hold.
+Elimination gives all solutions: some unknowns are free, and the others are expressions $c_0 + c_1t_1 + \dots$ in the free ones, with coefficients in $\mathbb Q(r)$. Now replace the values of the free unknowns by fractions that are very near to them. Then all unknowns change very little, and they are in $\mathbb Q(r)$. If the change is small enough, the order of the $x_i$ and of the $y_u$ stays the same. Then the picture has the same pattern as before, so the rectangles still cover the square and do not overlap. And all shapes are right, because the equations hold.
 :::
 
-So a square cannot be laid with sheets of the usual shape, however small and however many.
+The same calculation works for every shape that has some companion on the left or on the axis.
+
+:::law Companions that forbid
+Let $r > 0$ satisfy an equation with fractions as coefficients. If some root of the shortest equation of $r$ has a real part that is not positive, then a square cannot be cut into finitely many rectangles whose sides have the ratio $1 : r$.
+:::
+
+For the real companion $s = -\sqrt2$ of the shape $\sqrt2$, that of an ordinary sheet of paper, one needs no bar over the second factor. In the other place every sheet has simply a negative area.
 
 :::try golden
-Try other shapes. A square shall be laid with rectangles of the shape $r$. What about the golden ratio $\frac{1 + \sqrt5}2$? What about $\frac{3 + \sqrt5}2$? And $\sqrt2 + 1$?
+Let $\rho = 1.3247\ldots$ be the real solution of $\rho^3 = \rho + 1$. Its companions have the real part $-0.66\ldots$ So the shape $\rho$ is forbidden. What about the shape $\rho^2$?
 +++ A hint
-Only one of the three has a companion that does not forbid it.
-+++ Ours
-The companion of $\frac{1 + \sqrt5}2 = 1.618\dots$ is $\frac{1 - \sqrt5}2 = -0.618\dots$, so it is impossible. The companion of $1 + \sqrt2$ is $1 - \sqrt2 < 0$, and it is impossible too. The companion of $\frac{3 + \sqrt5}2 = 2.618\dots$ is $\frac{3 - \sqrt5}2 = 0.381\dots$ It does not forbid anything. That is no proof that it can be done. But with $r^2 = 3r - 1$ one finds $\frac r3 + \frac1{3r} = \frac{r^2 + 1}{3r} = 1$. So cut the square into a strip of the width $\frac r3$ and one of the width $\frac1{3r}$. The first is a pile of three sheets with the height $\frac13$ and the width $r \cdot \frac13$. The second is a pile of three with the width $\frac1{3r}$ and the height $\frac13$. Six sheets, all of the same shape.
-:::
-
-## Complex companions, and none at all
-
-The numbers $\sqrt2$ and $\frac{1+\sqrt5}2$ have one companion each, a real one. Let $r$ be a positive number that satisfies an equation of any degree with fractions as coefficients. Its shortest equation may have complex roots.
-
-:::try complexroot
-Let $s$ be a complex root of the shortest equation of $r$, with a real part that is not positive. Show that a square cannot be laid with rectangles of the shape $r$. By the argument with the edges you may suppose that all sides lie in $\mathbb Q(r)$.
-+++ A hint
-Let $\varphi$ be the embedding with $\varphi(r) = s$. The area $\varphi(w)\varphi(h)$ is of no use: a square of a complex number can point in any direction. What can one multiply to get something with a known sign?
+Find the equation of $u = \rho^2$. It follows from $\rho(\rho^2 - 1) = 1$.
 +++ Another hint
-Give a rectangle with the width $w$ and the height $h$ the new area $\varphi(w)\,\overline{\varphi(h)}$. When a rectangle is cut into smaller ones, do these new areas add up?
+Compare it with the equation of the three rectangles, for $\frac1u$.
 +++ Ours
-The new area is $[w, h] = \varphi(w)\,\overline{\varphi(h)}$. It is additive in the width and in the height: $[w + w', h] = [w, h] + [w', h]$, and the same for $h$. So if one lengthens all edges of the pattern right across the square, the square is cut into a grid, and the new area of the square is the sum over all cells of the grid. The new area of each sheet is the sum over the cells in it. So the new areas of the sheets add up to that of the square, which is $1 \cdot 1 = 1$.
-
-A sheet with $w = rh$ has the new area $s\,\varphi(h)\overline{\varphi(h)} = s\,|\varphi(h)|^2$, and one with $h = rw$ has $\overline s\,|\varphi(w)|^2$. In both cases the real part is not positive. So the sum cannot be $1$.
+Squaring $\rho(\rho^2 - 1) = 1$ gives $u(u - 1)^2 = 1$, so $u^3 - 2u^2 + u - 1 = 0$. Put $u = \frac1r$ and multiply by $-r^3$: $r^3 - r^2 + 2r - 1 = 0$. This is the shape of our three rectangles of different sizes. The ratio $1 : r$ is the same shape as $1 : \frac1r$. So with $\rho^2$ three rectangles are enough, and with $\rho$ no number is enough. The companions of $u$ have the real part $\frac{2 - u}2 = 0.12\ldots$
 :::
+
+## No companions, or too many
 
 :::try noequation
 And if $r$ satisfies no equation at all?
 +++ Ours
-Then $r$ can go to every number without an equation, for example to $-r$. The embedding $\varphi$ of $\mathbb Q(r)$ into $\mathbb R$ with $\varphi(r) = -r$ gives each sheet the area $\varphi(w)\varphi(h) = -r\,\varphi(\cdot)^2 \leq 0$. So it is impossible. No square can be laid with rectangles of the shape $1 : \pi$.
+Then $r$ can go to every number without an equation, for example to $-r$. The embedding $\varphi$ of $\mathbb Q(r)$ into $\mathbb R$ with $\varphi(r) = -r$ gives each rectangle the area $\varphi(w)\varphi(h) = -r\,\varphi(\cdot)^2 \leq 0$. So it is impossible. No square can be laid with rectangles of the shape $1 : \pi$.
 :::
 
 The freedom of a number is what forbids the figure. The more places a field has, the more tests a figure must pass.
 
 :::found
 - An equation that holds in one place holds in every place, also if it speaks of areas
-- Sheets of the shape $1 : \sqrt2$ never fill a square
+- Finitely many rectangles of the shape $1 : \sqrt[3]2$ never fill a square
 - If a square can be laid with rectangles of the shape $r$, then $r$ satisfies an equation, and all roots of its shortest equation have positive real part
 :::
 
@@ -324,7 +314,7 @@ So the method finds the cuts as well. For the shape $2 + \sqrt2$, with $P = z^2 
 :::try cuberoot
 Which of these shapes can fill a square: $\sqrt[3]2$, or $1 + \sqrt[3]2$? Find the formula for the one that can.
 +++ A hint
-The roots of $z^3 = 2$ are $\sqrt[3]2$ and two complex numbers with the real part $-\frac12\sqrt[3]2 = -0.62\dots$
+You know the companions of $\sqrt[3]2$. What happens to them if one adds $1$?
 +++ Ours
 $\sqrt[3]2$ cannot. $1 + \sqrt[3]2$ can, for its companions have the real part $0.37\dots$ Its equation is $(z - 1)^3 = 2$, that is $P = z^3 - 3z^2 + 3z - 3$, and $Q = z^3 + 3z^2 + 3z + 3$. So
 $$G = \frac{z^3 + 3z}{3z^2 + 3} = \frac z3 + \frac{2z}{3z^2 + 3}, \qquad \frac{3z^2 + 3}{2z} = \frac{3z}2 + \frac3{2z} .$$
@@ -391,7 +381,7 @@ $$c = \left(\frac{c + 1}2\right)^2 - \left(\frac{c - 1}2\right)^2 = \left(\frac{
 So every number is a sum of three squares.
 :::
 
-Among the paper sheets, a companion with the wrong sign forbade a square, and if none did, there was one. Here a place with the wrong sign forbids a sum of squares, and if none does, there is one. In both cases one has to look at the number from every place where it can stand.
+Among the rectangles, a companion with the wrong sign forbade a square, and if none did, there was one. Here a place with the wrong sign forbids a sum of squares, and if none does, there is one. In both cases one has to look at the number from every place where it can stand.
 
 :::found
 - "Positive" makes sense only in a real place, and a field may have several of them, or none
@@ -454,7 +444,7 @@ Follow the walk in the other place only. It adds $1 - \sqrt2$, or $2 - \sqrt2$ i
 On a circle of length $1$ both steps are the same, a turn by $1 - \sqrt2$, because the two differ by $1$. So the walk in the other place turns by an irrational part of the circle, again and again. It visits every arc [as often as its length says](A:nt.approx.equidistribution). A gap is long when the walk is in the arc from $0$ to $\sqrt2 - 1$. So the part is $\sqrt2 - 1 = 41.4\dots$ per cent. It is not a fraction, and this proves once more that the pattern does not repeat.
 :::
 
-In the plane and in space one can do the same, and get patterns with an order that no wallpaper can have. In 1982 Dan Shechtman saw that a rapidly cooled alloy of aluminium and manganese throws electrons into sharp points, as a crystal does, but with a [symmetry of order ten](https://en.wikipedia.org/wiki/Quasicrystal), which no repeating pattern has. A band cut from a grid is a model for such solids. The atoms stand in our place, and the reason why they stand there is in another one.
+In the plane and in space one can do the same, and get patterns with an order that no wallpaper can have. There are [solids](https://en.wikipedia.org/wiki/Quasicrystal) whose atoms are in order without repeating, and a band cut from a grid is a model for them. The atoms stand in our place, and the reason why they stand there is in another one.
 
 :::answer 2
 You have seen a field forbid a figure, and you have seen one arrange a pattern. **How does a field fit into a larger one?** What do its places know together that none of them knows alone?
@@ -547,7 +537,7 @@ Three ways to see it, and why two normal steps, one after the other, need not ma
 ## Four problems
 
 :::try letters
-**A long letter.** Which rectangles can be laid with sheets of the shape $1 : \sqrt2$? Show that exactly those can whose sides have a ratio $1 : f\sqrt2$ with a fraction $f > 0$.
+**Sheets of paper.** An ordinary sheet of paper has sides in the ratio $1 : \sqrt2$. Which rectangles can be laid with finitely many sheets of this shape, of any sizes? Show that exactly those can whose sides have a ratio $1 : f\sqrt2$ with a fraction $f > 0$.
 +++ A hint
 Measure widths in centimetres and heights in units of $\sqrt2$ centimetres. What shapes do the sheets have now?
 +++ Another hint
@@ -600,7 +590,7 @@ Again, without looking at what you wrote before. **How does a field fit into a l
 :::ours
 By sending roots to roots. A number that satisfies an equation over the small field can go to every root of its shortest equation, and to nothing else. A number without an equation can go to every other number without one. Once the places of the generators are chosen, all the rest follows, and no two numbers ever fall together. If the degree is $n$, there are at most $n$ embeddings over the small field. There are fewer if a root is missing in the larger field or if roots coincide.
 
-Sums and products cannot tell the places apart. So an equation that is true in one place is true in all, and that is how the invisible root of $t^2 = 2$ forbids us to lay a square with sheets of paper, and how a place with a negative value forbids a sum of squares. In both cases it turned out that nothing else forbids it. Size is different: it belongs to one place. Two sizes together, one in each place, can arrange an order that neither of them shows alone, as in the fence that never repeats.
+Sums and products cannot tell the places apart. So an equation that is true in one place is true in all, and that is how the complex roots of $t^3 = 2$ forbid us to lay a square with rectangles of the shape $1 : \sqrt[3]2$, and how a place with a negative value forbids a sum of squares. In both cases it turned out that nothing else forbids it. Size is different: it belongs to one place. Two sizes together, one in each place, can arrange an order that neither of them shows alone, as in the fence that never repeats.
 
 And where several places are equally good, there is no right one. One has to choose, and to say that one has chosen.
 :::

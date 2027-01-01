@@ -1,7 +1,7 @@
 title: Only so much room
 question: What is a larger field, seen from a smaller one?
 design: seen-from-below
-needs: calculating with roots and fractions; independence, basis and dimension of a space (dev.lin.bases.basis.one-name, dev.lin.dimension.equal.two-for-one); that a linear map of a finite-dimensional space to itself reaches everything if it loses nothing; polynomials and their roots; fields; in the sixth chapter calculating with remainders and finite fields; the readings of this design go further
+needs: calculating with roots and fractions; independence, basis and dimension of a space (dev.lin.bases.basis.one-name, dev.lin.dimension.equal.two-for-one); that a linear map of a finite-dimensional space to itself reaches everything if it loses nothing; polynomials and their roots; fields; in the sixth chapter calculating modulo $5$ and finite fields; the readings of this design go further
 colour: #2b4f81
 form: chapters
 
@@ -406,86 +406,88 @@ You have seen when nothing lies between two fields. **What is a larger field, se
 - A finite field over which another has the size $n$ gives it a number of elements that is an $n$th power
 :::
 
-# Every distance once
-@ Can one place marks so that no distance comes twice?
+# One total tells all
+@ Can a scale see which coins are in a bag?
 
-Here is a ring with seven places. Put marks on three of them, so that every distance from $1$ to $6$ occurs between two marks *exactly once*. The distance from one place to another is counted in one fixed direction. So two marks give two distances, for example $2$ and $5$.
+In a strange country there are four kinds of coins. Somebody puts three coins into a bag, perhaps all of one kind, and closes it. You may put the bag on a scale, and the scale shows the total in grams. *How heavy should the coins be, in whole grams, so that the total always tells you which three are inside?*
 
-:::piece marks
+With the weights $1$, $2$, $3$, $4$ it does not work, for $1 + 1 + 4 = 2 + 2 + 2$. And nobody wants to carry heavy coins.
+
+:::piece bag
 :::
 
-*Press a place to set a mark or to take it away.* Begin with seven places and three marks. Then try thirteen places with four marks, and twenty-one with five.
+*Choose the weights.* If you press one more than there are kinds, your oldest choice leaves. Below, each bag is a small block that stands above its total. Blocks on top of each other are bags that the scale cannot tell apart. Try to get them all onto the ground, and then to make the heaviest coin lighter.
 
-:::try count
-Why do these numbers belong together? How many places must a ring have, if $k$ marks are to give every distance exactly once?
-+++ Ours
-From $k$ marks one can go to another in $k(k - 1)$ ways. Each gives a distance from $1$ to $n - 1$, where $n$ is the number of places. So $n = k(k - 1) + 1$. For $k = 3, 4, 5, 6$ this gives $7, 13, 21, 31$.
-:::
-
-With seven marks the ring would need $43$ places. We let a program try all possibilities, and there is no solution. With eight marks and $57$ places there are solutions again. So there is no simple rule of the kind "more marks, more trouble". Where do the solutions come from?
-
-## The ring is made of numbers
-
-Take a field $L$ with $8$ numbers. It is a room of size $3$ over $\mathbb F_2$, and one can describe it by a number $z$ with $z^3 = z + 1$, where $1 + 1 = 0$. The powers of $z$ are
-$$1,\quad z,\quad z^2,\quad z^3 = z + 1,\quad z^4 = z^2 + z,\quad z^5 = z^2 + z + 1,\quad z^6 = z^2 + 1,$$
-and $z^7 = 1$ again. These are all seven numbers other than $0$. They stand on a ring, and to multiply by $z$ is to go one place further.
-
-:::try plane
-Mark those powers in which no $z^2$ occurs. Which places are they? Do they solve the puzzle?
-+++ Ours
-$1$, $z$ and $z^3 = z + 1$, so the places $0$, $1$ and $3$. The distances are $1$, $2$ and $3$, and in the other direction $6$, $5$ and $4$. Each occurs once.
-:::
-
-This is no accident. The numbers without $z^2$ are a *plane* in our room of size $3$: a part of size $2$. Turning the ring is a multiplication, and a multiplication sends planes to planes. And in a room of size $3$ two different planes have exactly one line in common.
-
-Now let $q$ be a power of a prime. There is a field $K$ with $q$ numbers, and a field $L$ with $q^3$ numbers that contains it. The numbers of $L$ other than $0$ are again the powers of a single one, $z$ (this is so [in every finite field](A:grp.abelian.finite-subgroup-of-field-cyclic)). There are $q^3 - 1 = (q - 1)(q^2 + q + 1)$ of them. We let $n = q^2 + q + 1$, and regard two numbers of $L$ as the same place if one is a multiple of the other by a number of $K$. So the places are the *lines* through $0$ in the room $L$.
-
-:::law Every distance once
-Let $q$ be a power of a prime and $n = q^2 + q + 1$. On a ring with $n$ places one can set $q + 1$ marks so that every distance from $1$ to $n - 1$ occurs exactly once.
-:::
-
-:::try ringplaces
-Show first that the places really form a ring with $n$ places: $z^i$ and $z^j$ belong to the same place exactly if $i - j$ is a multiple of $n$.
+:::try powers
+Here is a choice that always works: $1, 4, 16, 64$ grams, and so on, each weight four times the one before. Why does it work? And why would nobody want it for a hundred kinds?
 +++ A hint
-Which powers of $z$ lie in $K$? The numbers of $K$ other than $0$ satisfy $c^{q - 1} = 1$.
+How often can each weight occur in a bag? How do we write numbers with the digits $0, 1, 2, 3$?
 +++ Ours
-The numbers $c \neq 0$ in $K$ satisfy $c^{q-1} = 1$. A power $z^i$ has $(z^i)^{q-1} = 1$ exactly if $q^3 - 1$ divides $i(q - 1)$, that is, if $n$ divides $i$. There are $q - 1$ such powers, and $q - 1$ numbers other than $0$ in $K$. So the powers $z^i$ in $K$ are exactly those for which $n$ divides $i$. Two numbers $z^i$ and $z^j$ belong to one place if $z^{i - j}$ is in $K$.
+Each weight occurs $0$, $1$, $2$ or $3$ times. So these numbers are the digits of the total, if it is written with base $4$. And a number has only one way of being written in base $4$. But the weight of the hundredth coin is $4^{99}$ grams, which is a number with $60$ digits. The whole earth weighs less.
 :::
 
-:::try singer
-Now take a plane $P$ in $L$, a part of size $2$ over $K$, and mark all places that lie in $P$. How many are they? Show that every distance $s$ from $1$ to $n - 1$ occurs exactly once.
+How light can the coins possibly be? For $q$ kinds of coins there are at least $\frac{q^3}6$ different bags, because each bag can be laid out in at most $6$ orders, and there are $q^3$ rows of three coins. If the heaviest coin weighs $W$ grams, then no total is above $3W$. All totals are to be different, so $3W \geq \frac{q^3}6$. For $q = 101$ this gives $W > 57{,}000$. So some coin weighs more than $57$ kilograms. That is a strange currency, but it is very far from $4^{99}$. Is there anything in between?
+
+## A product that knows its factors
+
+Totals forget a lot. *Products* remember: a product of three polynomials $(x + a)(x + b)(x + c)$ tells us its factors, for a polynomial has only one set of roots. And there is a bridge between the two. In the powers of one number, to multiply is to add:
+$$z^u \cdot z^v \cdot z^w = z^{u + v + w} .$$
+So we look for a world in which the numbers $z + a$ are powers of one single number.
+
+Let $K$ be a field with $q$ numbers, and let $L$ be a larger one which has the size $3$ over $K$. So it has $q^3$ numbers. All of them except $0$ are the powers of a single one, which we call $z$ (this is so [in every finite field](A:grp.abelian.finite-subgroup-of-field-cyclic)). For each $a$ in $K$ the number $z + a$ is not $0$, so it is a power of $z$:
+$$z + a = z^{w(a)}, \qquad 1 \leq w(a) \leq q^3 - 1 .$$
+Let there be one kind of coin for each number $a$ of $K$, and let it weigh $w(a)$ grams.
+
+:::try bags
+Show that two different bags of three coins never have the same total.
 +++ A hint
-Marks at the places $i$ and $i + s$ mean: the place $i + s$ lies in $P$ and also in the turned plane $z^sP$.
+If the totals of the bags $a, b, c$ and $a', b', c'$ are equal, which two products are equal?
 +++ Another hint
-You need that $z^sP$ is not $P$. Which numbers $c$ of $L$ have the property that $cP$ lies in $P$? What do they form?
+Multiply out both products. The two $z^3$ cancel. In a room of size $3$, what do you know about $1$, $z$ and $z^2$?
 +++ Ours
-$P$ has $q^2 - 1$ numbers other than $0$, and each place has $q - 1$ of them. So there are $q + 1$ marks.
+If the totals are equal, then
+$$(z + a)(z + b)(z + c) = (z + a')(z + b')(z + c') .$$
+Multiply out and subtract. The two $z^3$ cancel, and $c_2z^2 + c_1z + c_0 = 0$ remains, with coefficients in $K$. Now $z$ is not in $K$, since its powers are all of $L$ except $0$. The field $K(z)$ is all of $L$. So the shortest equation of $z$ over $K$ has the degree $3$, and $1, z, z^2$ are independent. Hence $c_2 = c_1 = c_0 = 0$.
 
-Let $M$ be the set of all $c$ in $L$ with $cP \subseteq P$. Sums and products of such numbers have the same property, and $K$ belongs to $M$. So $M$ is a finite room over $K$, and so a field between $K$ and $L$. But $L$ has the size $3$ over $K$, and $3$ is a prime. So $M = K$ or $M = L$. If $M$ were $L$, then for some $u \neq 0$ in $P$ all of $Lu = L$ would lie in $P$, which is too small. So $M = K$. For $s$ from $1$ to $n - 1$ the number $z^s$ is not in $K$, and therefore $z^sP \neq P$.
-
-Two different planes in a room of size $3$ meet in [a part of size](A:lin.dimension.grassmann) $2 + 2 - 3 = 1$, that is, in exactly one place. So exactly one place $i + s$ lies in $z^sP$ and in $P$. This means that exactly one mark $i$ has another mark $s$ places further on.
+So the two *polynomials* $(x + a)(x + b)(x + c)$ and $(x + a')(x + b')(x + c')$ are the same, and then they have the same roots, each equally often. The two bags are the same.
 :::
 
-That nothing lies between the two fields was the decisive point. A turned plane could only fall on itself if some number between them had turned it. James Singer [found this](https://www.ams.org/tran/1938-043-03/S0002-9947-1938-1501951-4/) in 1938.
+What happened there? Three factors make a polynomial of degree $3$. The room has only three directions, so there is no place for $z^3$ as a direction of its own. But the leading term is the same for both bags, and it drops out. *What remains fits into the room exactly.* With a room of size $2$ it would be too narrow.
 
-## A game of cards
+Nothing in this depends on the number three.
 
-In a well-known game there are cards with eight pictures each, and any two cards have *exactly one* picture in common. Whoever sees it first wins. How does one design such cards?
+:::law One total tells all
+Let $q$ be a power of a prime and $h \geq 2$. There are $q$ whole numbers from $1$ to $q^h - 1$ with this property: if one adds $h$ of them, where a number may be taken several times, then the total determines which ones were taken, and how often.
+:::
 
-:::try cards
-Use marks on a ring. How many cards and how many pictures do you get?
+For $q = 101$ and $h = 3$ no coin weighs more than $101^3 - 1 = 1{,}030{,}300$ grams. That is about a tonne. We had seen that $57$ kilograms are not enough. So the field does not find the best weights, but it is wrong only by a factor that stays the same, however many kinds there are. Raj Chandra Bose and Sarvadaman Chowla [published this construction](https://arxiv.org/abs/math/0407117) in 1962.
+
+:::try counting
+Show that the factor never gets worse, if the number $h$ of coins in a bag stays the same: for $q$ kinds of coins the heaviest one weighs at least $\frac{q^h}{h \cdot h!}$ grams.
++++ Ours
+There are $q^h$ rows of $h$ coins, and each bag belongs to at most $h!$ rows. So there are at least $\frac{q^h}{h!}$ bags. Their totals are different whole numbers from $1$ to $hW$, where $W$ is the largest weight. So $hW \geq \frac{q^h}{h!}$.
+:::
+
+## Reading the scale
+
+Take the field $K$ with the numbers $0, 1, 2, 3, 4$, in which one calculates modulo $5$, and let $z$ satisfy $z^3 = z + 2$. In the field $L$ with $125$ numbers the powers of this $z$ reach everything except $0$, and one finds
+$$z = z^1, \quad z + 1 = z^{105}, \quad z + 2 = z^3, \quad z + 3 = z^8, \quad z + 4 = z^{49} .$$
+So the coins of the five kinds $0, 1, 2, 3, 4$ weigh $1$, $105$, $3$, $8$ and $49$ grams.
+
+:::try thebag
+The scale shows $53$ grams. One calculates $z^{53} = z^2 + 4z + 2$. Find the three coins *without trying*, by solving an equation.
 +++ A hint
-Pictures are places. A card is the set of marks. Now turn the ring.
+The product $(x + a)(x + b)(x + c)$ has the value $z^2 + 4z + 2$ at $x = z$. But it has the degree $3$. What is $z^3 - z - 2$?
 +++ Ours
-Take $q = 7$, so $57$ places and $8$ marks. Give each place a picture. The marks are the first card, and by turning the ring one place at a time one gets $57$ cards. Two cards that differ by a turn of $s$ have in common exactly the pictures at places $i + s$ where both $i$ and $i + s$ are marks of the first card. There is exactly one. So $57$ cards with $57$ pictures are possible.
-
-The game that is sold as Dobble has [$55$ cards](https://en.wikipedia.org/wiki/Dobble). Two are missing.
+The polynomial $x^3 - x - 2$ has the value $0$ at $z$. So $x^3 - x - 2 + x^2 + 4x + 2 = x^3 + x^2 + 3x$ has the right value and begins with $x^3$. By what we have proved there is only one such polynomial, and it is the product. It is $x(x^2 + x + 3)$, and modulo $5$ we have $x^2 + x + 3 = x^2 + 6x + 8 = (x + 2)(x + 4)$. So the coins are of the kinds $0$, $2$ and $4$. Indeed $1 + 3 + 49 = 53$.
 :::
+
+So whoever knows the field reads the bag by looking for the roots of a polynomial. Whoever knows only the list of weights has to try. In 1984 Benny Chor and Ronald Rivest [built a secret writing](https://people.csail.mit.edu/rivest/pubs/CR84.pdf) on this difference. The weights were mixed and published, and how they had been made was kept secret. It held for some years. Then Serge Vaudenay [showed](https://infoscience.epfl.ch/entities/publication/21409feb-d421-4d89-a375-b986c710e695/articledetails) how to break it for the sizes that had been proposed.
 
 :::found
-- A field of prime size over a smaller one has nothing between, so a multiplication moves every plane
-- That solves a puzzle about marks on a ring whenever the number of marks is one more than a power of a prime
-- For seven marks there is no solution, and $6$ is not a power of a prime
+- In a room of size $h$ the numbers $1, z, \dots, z^{h-1}$ are independent, if $z$ generates the room, and so a product of $h$ factors $z + a$ knows its factors
+- Written as powers of one number, products become totals, and weights come out that no two bags can confuse
+- Such weights are as light as possible, up to a factor that does not depend on the number of kinds
 :::
 
 # A number that satisfies nothing
@@ -598,18 +600,16 @@ The room of the $k$ primes has the size $2^k$, so there is an equation of degree
 For each set of primes there is a chain $t$ of turns that turns exactly these primes. These are $2^k$ chains. If the set is not empty, let $p$ be in it. Then $\sqrt p$ occurs in $s$ with a positive coefficient, and its sign turns. No other sign becomes better, because all coefficients of $s$ are positive or $0$. So $t(s) < s$. Now let $t(s) = t'(s)$ for two chains. Apply $t'$ to both sides. Doing $t'$ twice changes nothing, so $t'(t(s)) = s$. By what we have just seen, $t'$ followed by $t$ turns nothing, and so $t = t'$. So $s$ has $2^k$ different relatives, and every equation for $s$ is true for all of them. Its degree is at least $2^k$.
 :::
 
-:::try bose
-**Marks with gaps.** Let $K$ be a field with $q$ numbers and $L$ a field with $q^2$ numbers that contains it. The numbers of $L$ other than $0$ are the powers of some $z$. They form a ring with $q^2 - 1$ places. Choose $a$ in $L$ but not in $K$, and mark the places of the $q$ numbers $a + c$ with $c$ in $K$. Show that no distance occurs twice. Which distances do not occur?
+:::try uncounted
+**Nobody counted.** There are $q$ kinds of coins, and $q$ is a power of a prime. This time somebody puts *at most* three coins into the bag, and you are not told how many, perhaps none. Find weights below $q^4$ grams with which the total still tells everything. Why would the weights from the field with $q^3$ numbers not be a safe choice?
 +++ A hint
-If the same distance occurs twice, then $(a + c)(a + d') = (a + d)(a + c')$ for certain numbers of $K$. Multiply out. What happens to $a^2$?
+Products of different length have different leading terms. They do not cancel any more.
 +++ Another hint
-For the second question: when is $\frac{a + c}{a + d}$ in $K$?
+Give the room one direction more.
 +++ Ours
-Let the distance from $a + d$ to $a + c$ be the same as from $a + d'$ to $a + c'$, with $c \neq d$. Then $\frac{a + c}{a + d} = \frac{a + c'}{a + d'}$, and so $(a + c)(a + d') = (a + c')(a + d)$. The squares $a^2$ cancel, and we get
-$$(c + d' - c' - d)\,a = c'd - cd' .$$
-As $a$ is not in $K$, the bracket is $0$, and so is the right side. So $c - d = c' - d'$, and with $h = c - d$ the right side is $(d' + h)d - (d + h)d' = h(d - d')$. As $h \neq 0$, we get $d = d'$ and $c = c'$.
+Take a field $L$ of size $4$ over the field $K$ with $q$ numbers, let $z$ be a number whose powers are all of $L$ except $0$, and let $z + a = z^{w(a)}$ with $1 \leq w(a) \leq q^4 - 1$. If two bags have the same total, the two products of at most three factors $z + a$ are equal (for the empty bag the product is $1$). Both are polynomials in $z$ of degree at most $3$. As $1, z, z^2, z^3$ are independent over $K$, the two polynomials are the same. So they have the same degree and the same roots, and the bags are equal.
 
-The distance $s$ occurs if $\frac{a + c}{a + d} = z^s$. If this were a number $k$ of $K$, then $a + c = k(a + d)$. As $a$ is not in $K$, it follows that $k = 1$ and $c = d$. So the distances $s$ with $z^s$ in $K$ do not occur. These are the multiples of $q + 1$. There are $q - 2$ of them from $1$ to $q^2 - 2$, and there remain $q^2 - 2 - (q - 2) = q(q - 1)$ others. That is as many as there are pairs of marks. So each of the others occurs exactly once.
+In the field of size $3$ the power $z^3$ is no direction of its own. There $z^3 = z + 2$ held for $q = 5$. So three coins of the kind $0$ weigh $1 + 1 + 1 = 3$ grams, and a single coin of the kind $2$ weighs $3$ grams as well.
 :::
 
 :::try fourth
@@ -626,7 +626,7 @@ Let $a$ not be in $M = \mathbb Q(b)$. The size of $M$ divides $4$ and is not $4$
 
 ## Still open
 
-- **Marks on a ring.** Is there a ring with $q + 1$ marks on which every distance occurs exactly once, where $q$ is *not* a power of a prime? For all $q$ up to two thousand million the answer is [no](https://arxiv.org/abs/2003.04929). Nobody has a proof for all $q$. Paul Erdős asked something else, for more than twenty years: if one has set some marks on a line, and all distances between them are different, can one always add more marks and bend the line to a ring on which every distance occurs exactly once? In 2025 it was noticed that the answer is no. The marks $1, 2, 4, 8, 13$ [cannot be completed](https://www.pnas.org/doi/10.1073/pnas.2531760123), and Marshall Hall had published another example in 1947, long before the question.
+- **Coins, again.** Let there be two coins in the bag, and let no coin weigh more than $N$ grams. How many kinds can there be, if the total is to tell everything? The fields give about $\sqrt N$, and this is right up to a smaller term. Paul Erdős asked whether it is right up to a *constant*. In December 2026 the best bound had [$\sqrt N$ and a little less than $\sqrt[4]N$](https://arxiv.org/abs/2612.41028) in addition. For three coins one does not even know [with which factor](https://arxiv.org/abs/2105.03706) the number grows.
 - **Shorter ways.** Can a computer always decide *quickly* which of two sums of square roots is larger? This is Problem 33 in a [list of open problems](https://topp.openproblem.net/p33) in geometry.
 
 :::answer 3
@@ -634,7 +634,7 @@ Again, without looking at what you wrote before. **What is a larger field, seen 
 :::
 
 :::ours
-A space. Its points are numbers, and the coordinates come from the small field. If finitely many coordinates are enough, very much follows from that alone. One can divide, because a multiplication that loses nothing has no room to miss anything. Every number has an equation, because its powers have no room to stay independent. Sizes of rooms in rooms multiply, so there is often nothing in between, and then every new number contains all others. This decided a puzzle about marks on a ring, in which no field seemed to occur.
+A space. Its points are numbers, and the coordinates come from the small field. If finitely many coordinates are enough, very much follows from that alone. One can divide, because a multiplication that loses nothing has no room to miss anything. Every number has an equation, because its powers have no room to stay independent. Sizes of rooms in rooms multiply, so there is often nothing in between, and then every new number contains all others. And because $1, z, z^2$ keep apart, a single total could tell which coins are in a bag, in a puzzle where no field seemed to occur.
 
 From below one does not see everything. The space alone does not know how its points are multiplied, and the coordinates do not know which of two numbers is larger. $\sqrt2$ and $-\sqrt2$ look alike. We made use of that: what is true for a number is true for all its relatives, and so a nonzero sum of roots cannot be too close to $0$, and a nested root shows whether it comes apart.
 

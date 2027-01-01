@@ -74,24 +74,34 @@
   claim: 'The polynomial $X^5 - X - 1$ is irreducible over $\mathbb Q$ and over $\mathbb Q(\sqrt[3]2)$.'
   lean:
     status: open
-- id: count-of-places
-  place: 'Try count'
-  claim: 'Let $n \ge 2$ and let $D \subseteq \mathbb Z/n$ have $k$ elements, such that every nonzero element of $\mathbb Z/n$ is $d - d''$ for exactly one pair $(d, d'')$ in $D \times D$. Then $n = k(k - 1) + 1$.'
+- id: powers-of-four
+  place: 'Try powers'
+  claim: 'Let $k \ge 1$ and $W = \{4^i : 0 \le i < k\}$. If two multisets of three elements of $W$ have the same sum, they are equal.'
   lean:
     status: open
-- id: forty-three
-  place: 'Before the heading "The ring is made of numbers"'
-  claim: 'There is no subset of $\mathbb Z/43$ with seven elements whose differences $d - d''$, $d \ne d''$, give every nonzero element of $\mathbb Z/43$ exactly once.'
+- id: lightest-coins
+  place: 'The piece with the bag'
+  claim: 'For a set $W$ of positive integers say that $W$ is good if any two different multisets of three elements of $W$ have different sums. The least possible maximum of a good set with $3$, $4$, $5$ elements is $5$, $12$, $24$.'
   lean:
     status: open
-- id: every-distance-once
-  place: 'The law "Every distance once" and try singer'
-  claim: 'Let $q$ be a power of a prime and $n = q^2 + q + 1$. There is a subset $D$ of $\mathbb Z/n$ with $q + 1$ elements such that every nonzero element of $\mathbb Z/n$ is $d - d''$ for exactly one pair $(d, d'') \in D \times D$. Such a set is $\{i \bmod n : z^i \in P\}$, where $L$ is a field with $q^3$ elements that contains the field $K$ with $q$ elements, $z$ generates the group $L^\times$, and $P$ is a subspace of dimension $2$ of $L$ over $K$.'
+- id: one-total
+  place: 'The law "One total tells all", try bags'
+  claim: 'Let $h \ge 2$, let $L$ be a field with $q^h$ elements that contains a field $K$ with $q$ elements, and let $z$ generate $L^\times$. For $a \in K$ let $w(a)$ be the integer with $1 \le w(a) \le q^h - 1$ and $z^{w(a)} = z + a$. If two multisets of $h$ elements $a$ of $K$ have the same sum of the $w(a)$, they are equal.'
   lean:
     status: open
-- id: cards
-  place: 'Try cards'
-  claim: 'There are $57$ subsets of a set with $57$ elements, each with $8$ elements, such that any two different ones of them have exactly one element in common.'
+- id: heavy-coins
+  place: 'Try counting'
+  claim: 'Let $q, h \ge 1$ and let $W$ be a set of $q$ positive integers such that different multisets of $h$ elements of $W$ have different sums. Then $\max W \ge \frac{q^h}{h \cdot h!}$.'
+  lean:
+    status: open
+- id: five-kinds
+  place: 'Try thebag'
+  claim: 'The polynomial $X^3 - X - 2$ is irreducible over $\mathbb F_5$, and a root $z$ of it generates the multiplicative group of $\mathbb F_5(z)$. One has $z^{105} = z + 1$, $z^3 = z + 2$, $z^8 = z + 3$, $z^{49} = z + 4$ and $z^{53} = z^2 + 4z + 2$.'
+  lean:
+    status: open
+- id: nobody-counted
+  place: 'Try uncounted'
+  claim: 'Let $L$ be a field with $q^4$ elements that contains a field $K$ with $q$ elements, and let $z$ generate $L^\times$. For $a \in K$ let $w(a)$ be the integer with $1 \le w(a) \le q^4 - 1$ and $z^{w(a)} = z + a$. If two multisets of at most three elements $a$ of $K$ have the same sum of the $w(a)$, they are equal.'
   lean:
     status: open
 - id: one-value
@@ -127,10 +137,5 @@
 - id: long-sum
   place: 'Try manyroots'
   claim: 'Let $n \ge 2$, and let $k$ be the number of primes up to $n$. The minimal polynomial of $\sqrt1 + \sqrt2 + \cdots + \sqrt n$ over $\mathbb Q$ has the degree $2^k$.'
-  lean:
-    status: open
-- id: marks-with-gaps
-  place: 'Try bose'
-  claim: 'Let $L$ be a field with $q^2$ elements that contains a field $K$ with $q$ elements, let $z$ generate $L^\times$, and let $a \in L$, $a \notin K$. Let $D = \{i \in \mathbb Z/(q^2 - 1) : z^i - a \in K\}$. Then $D$ has $q$ elements. A nonzero $s \in \mathbb Z/(q^2 - 1)$ is $d - d''$ for exactly one pair in $D \times D$ if $q + 1$ does not divide $s$, and for no pair if $q + 1$ divides $s$.'
   lean:
     status: open

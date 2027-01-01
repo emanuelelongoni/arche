@@ -2,7 +2,7 @@
 
 Written by Opus 5.6, 29 December 2026. Design `places-for-a-field`.
 
-The readings of this design show what an embedding is, when an extension is normal, how many embeddings there are, and when roots coincide. The text recalls only the theorem on one root and the count. It asks what the *other* embeddings are good for: they forbid figures (a square of paper sheets), they decide what is a sum of squares, and they arrange a pattern without a period.
+The readings of this design show what an embedding is, when an extension is normal, how many embeddings there are, and when roots coincide. The text recalls only the theorem on one root and the count. It asks what the *other* embeddings are good for: they forbid figures (a square cut into rectangles of one shape), they decide what is a sum of squares, and they arrange a pattern without a period.
 
 ## Sources
 

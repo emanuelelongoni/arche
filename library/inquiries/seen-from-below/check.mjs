@@ -65,39 +65,31 @@ for (let u = -5; u <= 5; u++) for (let v = -5; v <= 5; v++) {
 }
 same(X.back(1, 1), [[-4, -1, 1], 1]);
 
-// marks: the rings of the piece have solutions, 43 has none, 57 has
-const find = (n, k) => {
-  const go = (s, used, from) => {
-    if (s.length === k) return s;
-    for (let x = from; x < n; x++) {
-      const d = [];
-      let fine = true;
-      for (const y of s) for (const e of [x - y, n - x + y]) (used.has(e) || d.includes(e)) ? (fine = false) : d.push(e);
-      if (fine) { const t = go([...s, x], new Set([...used, ...d]), x + 1); if (t) return t; }
-    }
-    return null;
-  };
-  return go([0, 1], new Set([1, n - 1]), 2);
+// coins in a bag: the lightest heaviest coin, by trying all choices
+const apart = (w, h) => [...X.totals(w, h).values()].every((b) => b.length === 1);
+const exists = (k, h, top) => { const go = (s, from) => (s.length === k - 1 ? apart([...s, top], h) : Array.from({ length: top - from }, (_, i) => from + i).some((x) => apart([...s, x], h) && go([...s, x], x + 1))); return go([], 1); };
+for (const k of [3, 4, 5]) { for (let top = k; top < X.LIGHTEST[k]; top++) ok(!exists(k, 3, top)); ok(exists(k, 3, X.LIGHTEST[k])); }
+ok(apart([1, 4, 16, 64, 256], 3)); ok(!apart([1, 2, 3, 4], 3));
+same(X.bags([1, 2, 3, 4]).length, 20); same(X.bags([1, 2, 3, 4, 5]).length, 35);
+ok(101 ** 3 / 18 > 57000); same((4n ** 99n).toString().length, 60);
+// the weights from fields: z^h = c[0] + c[1] z + ..., for prime q
+const field = (q, c) => {
+  const h = c.length, pow = [[1, ...Array(h - 1).fill(0)]];
+  for (;;) { const v = pow.at(-1), top = v[h - 1], w = c.map((x, i) => ((i ? v[i - 1] : 0) + top * x) % q); if (w.every((x, i) => x === (i ? 0 : 1)) || pow.length >= q ** h) break; pow.push(w); }
+  return pow.length === q ** h - 1 ? pow : null;
 };
-for (const [n, k] of [...X.RINGS, [57, 8]]) { ok(n === k * (k - 1) + 1); const s = find(n, k); ok(s && X.distances(n, s).every((x) => x === 1)); }
-same(find(43, 7), null);
-ok(X.distances(7, [0, 1, 3]).every((x) => x === 1));
-{ const z = [1]; for (let i = 1; i < 7; i++) { let v = z.at(-1) << 1; if (v & 8) v ^= 11; z.push(v); } same(z.flatMap((v, i) => (v & 4 ? [] : [i])), [0, 1, 3]); }
-// q = 7: the cards
-{ const s = find(57, 8); for (let i = 0; i < 57; i++) for (let j = 0; j < i; j++) { const A = new Set(s.map((x) => (x + i) % 57)); same(s.filter((x) => A.has((x + j) % 57)).length, 1); } }
-// marks with gaps, for prime q: F_q² = F_q[t]/(t² = s t + r)
-for (const q of [3, 5, 7, 11]) {
-  let done = false;
-  for (let s = 0; s < q && !done; s++) for (let r = 1; r < q && !done; r++) {
-    const pow = [[1, 0]], mul = ([a, b]) => [(b * r) % q, (a + b * s) % q];
-    while (pow.length < q * q - 1) { const w = mul(pow.at(-1)); if (w[0] === 1 && w[1] === 0) break; pow.push(w); }
-    if (pow.length !== q * q - 1) continue;
-    done = true;
-    const at = pow.flatMap(([, b], i) => (b === 1 ? [i] : []));
-    same(at.length, q);
-    X.distances(q * q - 1, at).forEach((x, i) => same(x, (i + 1) % (q + 1) ? 1 : 0));
-  }
-  ok(done);
+const weights = (q, pow) => Array.from({ length: q }, (_, a) => pow.findIndex((v) => v[0] === a && v[1] === 1 && v.slice(2).every((x) => !x)));
+{ const pow = field(5, [2, 1, 0]), w = weights(5, pow); same(w, [1, 105, 3, 8, 49]); ok(apart(w, 3)); same(pow[53], [2, 4, 1]); same(w[0] + w[2] + w[4], 53); ok(X.totals(w, 3).has(3)); }
+const lists = (q, h) => (h ? lists(q, h - 1).flatMap((l) => Array.from({ length: q }, (_, a) => [...l, a])) : [[]]);
+for (const [q, h] of [[3, 2], [5, 2], [7, 2], [3, 3], [5, 3], [7, 3], [3, 4], [5, 4]]) {
+  const pow = lists(q, h).filter((c) => c[0]).map((c) => field(q, c)).find(Boolean), w = weights(q, pow), N = q ** h - 1, seen = new Set();
+  const all = X.bags(w, h);
+  for (const b of all) seen.add(b.reduce((x, y) => x + y, 0) % N);
+  same(seen.size, all.length);
+  // with at most h - 1 coins, also nobody knowing how many
+  const few = new Set(); let n = 0;
+  for (let j = 0; j < h; j++) for (const b of X.bags(w, j)) { few.add(b.reduce((x, y) => x + y, 0)); n++; }
+  same(few.size, n);
 }
 // two that come from one
 for (const t of [2, 3, 0.5, -1.7]) near((t ** 3 - t) ** 2, (t * t + 1 - 1) * (t * t + 1 - 2) ** 2, 1e-9);

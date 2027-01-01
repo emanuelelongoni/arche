@@ -109,27 +109,27 @@ export const pieces = {
     draw();
   },
 
-  marks(box) {
-    let r = 0, on = [[0, 2], [0], [0], [0]];
-    const says = line(), art = picture(box, "0 0 640 640", "The ring with its places"), row = el('<div class="marks__row"></div>');
+  bag(box) {
+    let k = 4;
+    const kept = { 3: [1, 2, 3], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4, 5] }, W = 640 / 91;
+    const says = line(), art = picture(box, "0 0 480 400", "Weights from 1 to 30 grams"), pile = picture(box, "0 0 640 130", "The bags above their totals");
+    pile.classList.add("bag__pile");
     const draw = () => {
-      const [n, k] = m.RINGS[r], spot = focused(art)?.getAttribute?.("data-place");
-      art.replaceChildren();
-      const at = (i, R = 270) => [320 + R * Math.sin((2 * Math.PI * i) / n), 320 - R * Math.cos((2 * Math.PI * i) / n)];
-      S("circle", { cx: 320, cy: 320, r: 270, class: "marks__ring" }, art);
-      on[r].forEach((i, a) => on[r].slice(a + 1).forEach((j) => { const [p, q] = [at(i), at(j)]; S("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: "marks__chord" }, art); }));
-      for (let i = 0; i < n; i++) {
-        const [x, y] = at(i), set = on[r].includes(i), g = S("g", { class: `marks__place${set ? " marks__place--on" : ""}`, "data-place": i, "aria-pressed": set }, art);
-        S("circle", { cx: x, cy: y, r: Math.min(34, 800 / n), class: "marks__dot" }, g), note({ x, y: y + 6, class: "marks__name" }, i, g);
-        press(g, `Place ${i}${set ? ", marked" : ""}`, () => { on[r] = set ? on[r].filter((j) => j !== i) : on[r].length < k ? [...on[r], i] : on[r]; draw(); });
-        if (spot === `${i}`) g.focus();
+      const on = kept[k], spot = focused(art)?.getAttribute?.("data-weight");
+      art.replaceChildren(); pile.replaceChildren();
+      for (let w = 1; w <= m.TOP; w++) {
+        const x = 40 + 80 * ((w - 1) % 6), y = 40 + 80 * Math.floor((w - 1) / 6), set = on.includes(w);
+        const g = S("g", { class: `bag__coin${set ? " bag__coin--on" : ""}`, "data-weight": w, "aria-pressed": set }, art);
+        S("circle", { cx: x, cy: y, r: 33, class: "bag__disc" }, g); note({ x, y: y + 9, class: "bag__name" }, w, g);
+        press(g, `${w} grams${set ? ", chosen" : ""}`, () => { kept[k] = set ? on.filter((v) => v !== w) : [...(on.length < k ? on : on.slice(1)), w]; draw(); });
+        if (spot === `${w}`) g.focus();
       }
-      row.replaceChildren(...m.distances(n, on[r]).map((c, i) => { const b = el(`<span class="marks__cell marks__cell--${Math.min(c, 2)}"></span>`); b.textContent = i + 1; return b; }));
-      say(says, m.marksSay(n, k, on[r]));
+      S("line", { x1: 0, y1: 100, x2: 640, y2: 100, class: "bag__ground" }, pile);
+      for (const [t, list] of m.totals(on)) list.forEach((_, i) => S("rect", { x: t * W - W / 2 + 0.6, y: 88 - 12 * i, width: W - 1.2, height: 11, class: list.length > 1 ? "bag__block bag__block--twice" : "bag__block" }, pile));
+      for (const t of [3, 15, 30, 45, 60, 75, 90]) note({ x: Math.min(t * W, 626), y: 122, class: "bag__total" }, t, pile);
+      say(says, m.bagSay(k, on));
     };
-    const clear = buttons([["Take all marks away", () => ((on[r] = []), draw())]]);
-    box.prepend(choice(m.RINGS.map(([n], i) => [i, `$${n}$ places`]), r, (v) => ((r = v), draw())), clear, says);
-    box.append(label("The distances. Filled: once. Gold: more than once."), row);
+    box.prepend(choice([3, 4, 5].map((n) => [n, `$${n}$ kinds`]), k, (v) => ((k = +v), draw())), says);
     draw();
   },
 };

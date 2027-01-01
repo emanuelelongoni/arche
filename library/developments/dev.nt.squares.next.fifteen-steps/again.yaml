@@ -1,20 +1,26 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: To spoil many neighbours
-  ask: How does one make sure that a prime $q$ divides a number exactly once?
-  say: Ask for the remainder $q$ modulo $q^2$. Then the number is a multiple of $q$ and not of $q^2$.
-- part: As many as one likes
-  ask: Why are there arbitrarily long gaps?
-  say: Take $k$ different primes $q_i \equiv 3$ modulo $4$, one for each neighbour. There are enough, since there are infinitely many. Ask for $n + i \equiv q_i$
-    modulo $q_i^2$. No two of the squares have a common factor, so there is such an $n$.
-- part: A promise in three lines
-  ask: How does one build a sum of two squares near a positive integer $n$, and why is the error so small?
-  say: Take the largest square $x^2 \le n$ and then the first square $y^2 \ge n - x^2$. The second square repairs the error of the first. This error is at most
-    $2\sqrt n$, and squares of that size lie only about $2\sqrt{2\sqrt n}$ apart. So the sum is less than $2\sqrt2\sqrt[4]n + 1$ larger than $n$.
-- part: Large and thin
-  ask: An empty ring may cover a million squares. Why can it not be a tenth of a square wide far out?
-  say: The step from $s$ to the next sum $t$ is at most of the size of $\sqrt[4]s$. The ring is $\frac{t - s}{\sqrt t + \sqrt s}$ wide, and below stands a number of the size of
-    $\sqrt s$. So the width tends to $0$.
+- part: You against the paper
+  ask: Around a crossing stands a circle whose diameter $m$ is an odd number of squares. By how much must the square of the diameter grow before the circle can meet a crossing?
+  say: By $3$, $7$, $11$, $15$ and so on. At a crossing $(a, b)$ it is $4(a^2 + b^2)$, a multiple of $4$, and $m^2$ leaves the remainder $1$ modulo $4$.
+- part: Luck or design
+  ask: A diameter lets many chances pass. How can one find out which of them it owes to its factors?
+  say: Keep the factors and multiply by other odd numbers. What comes from the factors happens each time. This shows where to look for a reason, and it is no proof.
+- part: Why some chances always pass
+  ask: Why does the circle with the odd diameter $m$ meet no crossing at the chance $t$, if $t$ divides $m$?
+  say: With $m = tc$ one has $m^2 + t = t\,(tc^2 + 1)$. So each prime of $t$ occurs in $m^2 + t$ as often as in $t$, just as it would with $m = 0$. And $t$ is $3$ modulo $4$, so a prime that is $3$ modulo $4$
+    occurs in it an odd number of times.
+- part: The trap at 27
+  ask: Why is $27$ not safe if the diameter contains only one factor $3$?
+  say: In $m^2$ the $3$ then occurs twice, and in $27$ three times. So it occurs in $m^2 + 27$ exactly twice, and a pair spoils nothing. With a second factor $3$ in $m$ it occurs three times.
+- part: What a chance costs
+  ask: How large must a diameter be for the first $k$ chances to pass for certain?
+  say: The least common multiple of $3, 7, \dots, 4k - 1$ is enough. For large $k$ it has at most two digits for each chance. So infinitely often a step is longer than a quarter of the number of digits
+    of the sum at which it begins.
+- part: The paper strikes back
+  ask: In which column does one surely find a crossing just outside a circle, and why there?
+  say: In the last column that begins inside. There one leaves the circle at the smallest height, and a low step makes the distance grow only a little. A circle with an odd diameter $m$ lets at most
+    $\sqrt{2m}$ chances pass. For each $n \ge 1$ there is a sum of two squares from $n$ up to less than $n + 2\sqrt2\sqrt[4]n + 1$.
 - part: What nobody knows
-  ask: What is not known about the steps?
-  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough. From below one knows only that infinitely many steps are longer than a fixed positive
-    constant times $\log n$.
+  ask: What is not known about the longest steps?
+  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough, and even whether the steps become small compared with it. From below one knows that infinitely many are longer than a fixed positive constant
+    times $\log n$.

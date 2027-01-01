@@ -5,7 +5,7 @@ status: draft
 commission: the reading "how-far-to-next" of the inquiry "sums-squares" in docs/proposals/levels/designs/sums-squares.yaml
 mathematics: dev.nt.squares.next.fifteen-steps/mathematics.yaml
 assumes: []
-raised: 2026-12-30
+raised: 2027-01-01
 mathematics-changed: yes
 ---
 
@@ -16,157 +16,241 @@ The ring between these two circles covers as much as $47$ squares of the paper. 
 [^ring]: ![ring]
   A part of the ring. The dark crossing, $32$ to the right of the centre and $22$ above it, lies on the outer circle. The area is $1508\pi - 1493\pi = 15\pi \approx 47.1$.
 
-::live nt-squares/ring
+The crossing $a$ to the right and $b$ above the centre has the distance $\sqrt{a^2 + b^2}$ from it. So the circle with the radius $\sqrt s$ meets a crossing exactly if $s$ is a sum of two squares of integers, where $0$ is allowed. Here $1493 = 38^2 + 7^2$ and $1508 = 38^2 + 8^2$, and none of the $14$ numbers in between is such a sum. *An empty ring, made as wide as possible, is a step from one sum of two squares to the next.*
 
-The crossing $a$ to the right and $b$ above the centre has the distance $\sqrt{a^2 + b^2}$ from it. So the circle with the radius $\sqrt s$ meets a crossing exactly if $s$ is a sum of two squares. Here $1493 = 38^2 + 7^2$ and $1508 = 38^2 + 8^2$, and none of the $14$ numbers in between is such a sum. *An empty ring, made as wide as possible, is a step from one sum of two squares to the next.* A step of the length $\ell$ gives a ring with the area $\pi\ell$.
+Somebody found this ring by looking through the numbers. Can one also make such a ring?
 
 :::write guess line
-Let the sheet go on for ever. Is there an empty ring that covers a million squares? And are there empty rings a tenth of a square wide as far out as one likes?
+Let the sheet go on for ever. Is there an empty ring that covers a million squares? If you think so, how could one find it without searching?
 :::
 
-## To spoil many neighbours
+## You against the paper
 
-Let $n$ always be a positive integer, and let squares be squares of integers, where $0$ is allowed. For a large empty ring we need many neighbours $n + 1, n + 2, \dots$ that are not sums of two squares. [A positive integer is a sum of two squares exactly if each prime that is $3$ modulo $4$ occurs in it an even number of times](/read/dev.nt.squares.which.three-comes-twice). So to spoil a number it is enough that *one* such prime divides it exactly once.
+Here is a game. You draw a circle around a crossing, and its diameter $m$ is an odd number of squares. To the right of the centre it passes [exactly in the middle between two crossings][^middle]. Then you open the compass. As soon as the circle meets a crossing, you have lost. How long can you hold out?
 
-After $1493$ this happens by luck: $23$ spoils $1495$, $11$ spoils $1496$, and [so it goes on up to $1507$][^luck]. We want to bring it about on purpose, and give each neighbour a prime of its own. With $3$ and $7$ we look for an $n$ such that $n + 1$ is a multiple of $3$ and $n + 2$ a multiple of $7$.
+[^middle]: ![middle]
+  The diameter $9$. The circle can be opened until its diameter is $10$. There it meets the dark crossings, $5$ to the right, and $4$ to the right and $3$ above.
 
-[^luck]: From $1494$ to $1507$ one can take the primes $83$, $23$, $11$, $3$, $7$, $1499$, $3$, $19$, $751$, $167$, $47$, $7$, $3$, $11$. Each of them divides its number exactly once.
+When can the paper hit? A circle with the diameter $D$ passes through the crossing $(a, b)$ if $D^2 = 4(a^2 + b^2)$. This is a multiple of $4$. But $m$ is odd, and so $m^2$ leaves the remainder $1$ [when it is divided by $4$][^odd]. So your first circle meets no crossing. And when you open it, $D^2$ has to grow by $3$, by $7$, by $11$, by $15$ and so on, before the circle can meet one. These numbers
+
+$$3,\ 7,\ 11,\ 15,\ 19,\ 23,\ 27,\ \dots$$
+
+are the *chances* of the paper. At the chance $t$ it hits if $\frac{m^2 + t}4$ is a sum of two squares. Otherwise the chance passes, and up to the next one the ring grows by the area $\pi$.
+
+[^odd]: With $m = 2h + 1$ one has $m^2 = 4(h^2 + h) + 1$. The area of a disc is $\frac\pi4 D^2$. So it grows by $\pi$ when $D^2$ grows by $4$.
+
+You build the diameter from factors. Try to get past $27$.
+
+::live nt-squares/game
 
 :::pause
-$n = 5$, $n = 26$ and $n = 89$ have this property. Are both neighbours spoiled each time? What must one ask for?
+Begin with the diameter $3$. Each time you lose, multiply the diameter by the number at which you have lost. How far does this take you? Which chances pass?
 +++
-For $n = 5$ the neighbours are $6$ and $7$, and both are spoiled. For $n = 26$ they are $27$ and $28$. In $27$ the prime $3$ occurs three times, and in $28$ the prime $7$ occurs once. So both are spoiled here too.
-
-For $n = 89$ one gets $90$ and $91$. Here $90 = 9^2 + 3^2$ is not spoiled: $3$ occurs twice, and no other prime does harm. But $91 = 7 \cdot 13$ is spoiled by the $7$. For $3$ to spoil $n + 1$, it must occur in it an odd number of times. The simplest way to make sure of this is to ask that $3$ divides $n + 1$, but $9$ does not.
+$3$ loses at $7$, $21$ at $11$, and $231$ at $19$. The next diameter is $4389 = 3 \cdot 7 \cdot 11 \cdot 19$, and it loses at $27$. Once a number is built in, the chance with this number passes. And $231$ also got past $15$, which nobody had built in.
 :::
 
-So for the $i$-th neighbour $n + i$ it is not enough to ask for a *multiple* of $q$. We ask for a remainder modulo $q^2$:
+## Luck or design
 
-$$n + i \equiv q \pmod{q^2} .$$
+The diameter $207 = 3^2 \cdot 23$ is much better than $231$. It lets fifteen chances pass and loses only at $63$. Does this come from its factors, or is it luck?
 
-Then $n + i$ is a multiple of $q$ and not of $q^2$. The prime $q$ occurs exactly once.
+To find out, keep the factors and change the rest. Multiply the diameter by $3$, $5$, $7$, $9$ and so on. What comes from the factors happens again in each row.
+
+::live nt-squares/rows
 
 :::pause
-Which numbers $n$ satisfy $n + 1 \equiv 3$ modulo $9$ and $n + 2 \equiv 7$ modulo $49$? Find the smallest positive one. How do the others follow?
+Which of the fifteen chances does $207$ owe to its factors? Look at $21$ too. Can you say from the factors which chances will pass in each row?
 +++
-$n \equiv 2$ modulo $9$ and $n \equiv 5$ modulo $49$. The numbers $5, 54, 103, 152, 201, 250, 299$ leave the remainder $5$ modulo $49$. Modulo $9$ they are $5, 0, 4, 8, 3, 7, 2$. So $n = 299$, with $300 = 2^2 \cdot 3 \cdot 5^2$ and $301 = 7 \cdot 43$. The others follow in steps of $9 \cdot 49 = 441$.
+For $207$ only $3, 15, 23, 27, 39$ and $51$ pass in each row. The other nine were luck. For $21$ these are $3, 7, 15, 35, 39, 51$ and $63$.
+
+They all have a factor in common with the diameter: $15 = 3 \cdot 5$, $35 = 5 \cdot 7$, $39 = 3 \cdot 13$. But this is not the whole rule, for with $21$ the chance $27$ does not pass in each row. And twelve rows, or a thousand, are no proof.
 :::
 
-## As many as one likes
+*Luck changes from row to row. What stays must have a reason*, and we look for it.
 
-[Remainders for several moduli may be prescribed at will, if no two of the moduli have a common factor](/read/dev.ring.crt.family.many-ideals). This is the Chinese remainder theorem. The squares $q_1^2, q_2^2, \dots, q_k^2$ of different primes have no common factors.
+## Why some chances always pass
 
-:::atom nt.counting-squares.gaps | Arbitrarily long steps
+[A positive integer is a sum of two squares exactly if each prime that is $3$ modulo $4$ occurs in it an even number of times](/read/dev.nt.squares.which.three-comes-twice). Call these primes, $3, 7, 11, 19, 23, 31, \dots$, the *bad* primes. So a chance passes as soon as one bad prime occurs in $m^2 + t$ an odd number of times. The division by $4$ changes nothing in this.
+
+:::pause
+With the diameter $21$, the numbers $m^2 + t$ for $t = 3, 7, 15$ are $444$, $448$ and $456$. Which bad primes spoil them? Would these primes do the same for each odd multiple of $21$?
++++
+$444 = 2^2 \cdot 3 \cdot 37$, $448 = 2^6 \cdot 7$ and $456 = 2^3 \cdot 3 \cdot 19$. At $3$ it is the prime $3$, and at $7$ the prime $7$. At $15$ both $3$ and $19$ do it.
+
+For $m = 21c$ one has
+$$\begin{aligned}m^2 + 3 &= 3\,(147c^2 + 1), \\ m^2 + 7 &= 7\,(63c^2 + 1), \\ m^2 + 15 &= 3\,(147c^2 + 5).\end{aligned}$$
+No bracket is divisible by the prime in front of it. So this prime occurs exactly once, for each $c$. The $19$ was luck.
+:::
+
+Now build a chance $t$ into the diameter: $m = tc$. Then
+
+$$m^2 + t = t\,(tc^2 + 1) .$$
+
+The bracket leaves the remainder $1$ when it is divided by a prime factor of $t$. So each prime of $t$ occurs in $m^2 + t$ exactly as often as in $t$ itself. *The number $t$ hands on its primes, and nothing is added to them.* So the chance passes if $t$ contains a bad prime an odd number of times. Which of the chances $3, 7, 11, 15, \dots$ do?
+
+:::pause
+Look at $t = 3, 7, 11, 15, 19, 23, 27, 35$. Then decide it for all of them.
++++
+All do. A chance $t$ is odd and leaves the remainder $3$ modulo $4$. Suppose that each bad prime occurred in it an even number of times. Then $t$ would be a product of squares of odd numbers and of primes that are $1$ modulo $4$. All these factors leave the remainder $1$, and so would $t$.
+:::
+
+So none of the numbers $3, 7, 11, 15, \dots$, at which the paper may hit, is itself a sum of two squares. *Each chance of the paper carries in itself the prime that spoils it.* You only have to build the number into the diameter.
+
+So take a diameter that is divisible by $3, 7, 11, \dots, 4k - 1$. Then the first $k$ chances pass, and this is no luck. In the list of the integers these chances stand side by side: with $n = \frac{m^2 - 1}4$ the number $\frac{m^2 + 3}4$ is $n + 1$, $\frac{m^2 + 7}4$ is $n + 2$, and so on.
+
+:::atom nt.counting-squares.gaps | Gaps as long as one likes
 For each $k \ge 1$ there are infinitely many positive integers $n$ such that none of the numbers $n + 1, \dots, n + k$ is a sum of two squares.
 :::
 
-:::pause
-Prove this. What does one need to know about the primes that are $3$ modulo $4$?
-+++
-One needs $k$ different ones, for each $k$. So there have to be infinitely many. Then take $q_1, \dots, q_k$ and ask for $n + i \equiv q_i$ modulo $q_i^2$ for $i = 1, \dots, k$. There is such an $n$, and one may add any multiple of $q_1^2 \cdots q_k^2$. So there are infinitely many positive ones. In $n + i$ the prime $q_i$ occurs exactly once.
+There are infinitely many, since each odd multiple of such a diameter will do as well. The step across this gap, from one sum of two squares [to the next][^every], has at least the length $k + 1$.
+
+[^every]: Each length $1, 2, 3, \dots$ occurs exactly, and even infinitely often. [Jörg Brüdern and Rainer Dietmann](https://doi.org/10.1017/S0013091509000285) proved this in $2011$, with much stronger tools.
+
+:::recall guess
+This was your guess:
 :::
 
-[There are infinitely many such primes][^inf]. So *the steps become as long as one likes.* For take the last sum of two squares up to $n$ and the first one from $n + k + 1$ on. (Both exist, since squares are such sums.) They are neighbours, and the step between them has at least the length $k + 1$. With $k = 318309$ the empty ring covers more than a million squares.
-
-[^inf]: Let $q_1, \dots, q_k$ be some of them. The number $4q_1 \cdots q_k - 1$ is $3$ modulo $4$. It is larger than $1$ and odd. If all its prime factors were $1$ modulo $4$, so would be their product. So one of them is $3$ modulo $4$, and it is none of the $q_i$, for these leave the remainder $-1$.
-
-But this construction goes very far out. Already for $14$ neighbours, with the first $14$ primes that are $3$ modulo $4$, in their order, the smallest positive $n$ has $42$ digits. And yet a gap with $14$ numbers begins at $1494$. The construction shows that there are gaps, and not where the first one is.
-
-::drills spoil
-
-## A promise in three lines
-
-Now stand at some number $n$. How far can it be, at worst, to the next sum of two squares?
+An odd diameter that is divisible by the numbers $3, 7, 11, \dots, 1273235$ lets $318309$ chances pass. The empty ring around it covers more than a million squares, and nobody has to search for it.
 
 :::pause
-Stand at $n = 10050$. The next square is $101^2 = 10201$, and this is $151$ further. Now you may add two squares. Build a sum that is much nearer, without trying one number after the other.
+In the table you multiplied the diameter by $3$, by $5$, by $7$. Write one more row under it, for the factor $0$. What are the numbers $m^2 + t$ there, and which of them are sums of two squares?
 +++
-$100^2 = 10000$ still fits, and $50$ is left. For this rest one takes a square again. $7^2 = 49$ is too small by $1$, and $8^2 = 64$ is enough. So $100^2 + 8^2 = 10064$ is a sum of two squares, and it is only $14$ further.
+They are the chances $3, 7, 11, 15, \dots$ themselves, and we have just seen that none of them is a sum of two squares. In this row there is no dot, however far one goes to the right.
+
+It is a row without a circle, for $0$ is not odd. But it is the only row whose number is divisible by *all* the chances.
 :::
 
-So take the largest square that fits, $x^2 \le n < (x + 1)^2$. It misses $n$ by the rest $r = n - x^2$, and this is at most $2x$. Then take [the first square $y^2$ that is at least $r$][^repair].
+This row is the pattern for your diameters. You cannot build in all chances, but you can build in the first $k$. Then the bad primes that spoil $3, 7, \dots, 4k - 1$ also spoil $m^2 + 3, m^2 + 7, \dots, m^2 + 4k - 1$, as if $m^2$ were not there. *To these primes a well-built diameter looks like $0$.* So the beginning of the empty row stands once more far out, as long as you like.
 
-*The second square repairs the error of the first, and only its own error remains.* Near $n$ the squares lie about $2\sqrt n$ apart. For large $n$ the rest $r$ is a much smaller number, and near $r$ the squares lie only about $2\sqrt r$ apart. So the error is now at most of the size of a root of a root.
+## The trap at 27
 
-[^repair]: ![repair]
-  Above, the squares near $10050$. Below, the shaded piece enlarged, measured from $100^2$ on. There the marks are squares again. The rest $50$ lies between $7^2$ and $8^2$.
+Build in all bad primes up to $23$. The diameter is $3 \cdot 7 \cdot 11 \cdot 19 \cdot 23 = 100947$, and it is divisible by $3, 7, 11, 19$ and $23$. At $15$ the $3$ helps. So all chances up to $23$ pass. Then it loses at $27$.
 
 :::pause
-Make this exact. Show that $y^2 < r + 2\sqrt r + 1$. How much larger than $n$ can $x^2 + y^2$ be?
+$27$ consists of nothing but threes, and $3$ is built in. Why can the paper hit here? What is the smallest factor with which you get past $27$ for certain?
 +++
-If $r > 0$, then $y - 1 < \sqrt r$, since $y^2$ is the *first* square that is large enough. So $y^2 < (\sqrt r + 1)^2 = r + 2\sqrt r + 1$. For $r = 0$ one has $y = 0$, and this is true too. So $x^2 + y^2 < n + 2\sqrt r + 1$. And $r \le 2x \le 2\sqrt n$. So the excess is less than $2\sqrt{2\sqrt n} + 1 = 2\sqrt2\,\sqrt[4]n + 1$.
+We have $m = 3u$, and $u$ is not divisible by $3$. So $m^2 + 27 = 9\,(u^2 + 3)$, and the $3$ occurs in it exactly twice. In pairs a bad prime spoils nothing. The number $27$ brings three threes, but $m^2$ has only two.
+
+One more factor $3$ is enough. With $m = 9v$ one gets $m^2 + 27 = 27\,(3v^2 + 1)$, and now the $3$ occurs exactly three times. The diameter $3 \cdot 100947 = 302841$ gets past $27$. It loses at $31$, a prime that is not built in.
 :::
+
+So one need not build in the whole number $t$. *A chance passes for certain, if a bad prime occurs in it an odd number of times, and in $m^2$ more often than that.* For then it occurs in $m^2 + t$ exactly as often as in $t$. [Seen from this prime, $m^2$ is nearer to $0$ than $t$ is][^near], and adding it changes nothing. This is the rule behind the rows: one factor $3$ in the diameter serves the chances $3, 15, 39, 51$, and two serve $27$ as well.
+
+The diameter $302841$ is safe up to $27$. But the small diameter $73$ also gets past $27$, by luck. Among small diameters luck beats design. Design wins where nobody can search any more.
+
+[^near]: The more often a prime $q$ divides a number, the nearer the number is to $0$ for $q$, and $0$ itself is divisible by $q$ as often as one likes. This way of measuring is called *$q$-adic*.
+
+::drills guard
+
+## What a chance costs
+
+Design has its price, for the diameters become large. The product of the first fourteen chances, $3 \cdot 7 \cdot 11 \cdots 55$, has $19$ digits. Does one really need so much?
+
+:::pause
+The diameter has to be divisible by $3, 7, 11, \dots, 4k - 1$. Which number, much smaller than their product, is surely divisible by all of them?
++++
+Their least common multiple. It is a divisor of the least common multiple of all numbers $1, 2, 3, \dots, 4k - 1$. In the product the $3$ of $15$, of $39$ and of $51$ is paid again each time. In the least common multiple it is paid only once.
+:::
+
+[The least common multiple of $1, 2, \dots, N$ is at most $3.1^N$, if $N$ is large](/atom/nt.irrational.lcm-upper). So for large $k$ there is a diameter that lets the first $k$ chances pass and is smaller than $3.1^{4k}$. Now $3.1^4 < 100$. So it is smaller than $100^k$: *each chance costs at most two digits of the diameter.*
+
+We only wanted to know that there are long gaps. The same circle also says where they are. The numbers on the circle and inside it are at most $\frac{m^2}4$, and this has at most $4k$ digits. So infinitely often the step from a sum of two squares $s$ to the next one is [longer than a quarter of the number of digits of $s$][^digits]. The number of digits is, up to rounding, the logarithm of $s$ to the base $10$.
+
+[^digits]: If one takes only what the rule of the trap asks for, it is cheaper still. For fourteen chances $3^2 \cdot 7 \cdot 11 \cdot 19 \cdot 23 \cdot 31 \cdot 43 \cdot 47 = 18973291491$ is enough, with $11$ digits.
+
+## The paper strikes back
+
+Now change sides. Somebody draws a circle with an odd diameter and knows all that we know. You are the paper, and you want to hit soon. But you may look at one column of crossings only.
+
+::live nt-squares/column
+
+:::pause
+Suppose you have to name your column before you see the diameter, for instance “the one through the centre”. Which do you take? Why does no circle escape you for long there?
++++
+Take the last column that begins inside the circle. In a column, the step from the height $y - 1$ to the height $y$ makes $a^2 + b^2$ larger by $y^2 - (y - 1)^2 = 2y - 1$, and it does not matter which column it is. The crossing below the step is still inside. So the step leads at most this far beyond the circle, and this is less, the lower the step is. And in the last column one leaves the circle at the smallest height.
+:::
+
+How soon does this column hit? Let $m = 2h + 1$. The circle has the radius $h + \frac12$, and the last column is the one with the number $h$. Its crossing at the height $y$ lies outside exactly if $h^2 + y^2 > (h + \frac12)^2$, that is, if $y^2 > h$.
+
+:::pause
+Let $y$ be the smallest such height. How many chances come before this crossing? How many can they be at most, if you know only $h$?
++++
+$4(h^2 + y^2) - m^2 = 4(y^2 - h) - 1$. In the list $3, 7, 11, \dots$ this stands at the place $y^2 - h$, so $y^2 - h - 1$ chances come before it. The crossing below is not outside, so $(y - 1)^2 \le h$, and $y \le \sqrt h + 1$. So
+$$\begin{aligned}y^2 - h - 1 &\le \left(\sqrt h + 1\right)^2 - h - 1 \\ &= 2\sqrt h .\end{aligned}$$
+:::
+
+Since $2\sqrt h = \sqrt{2m - 2}$, *no circle with an odd diameter $m$ lets more than $\sqrt{2m}$ chances pass*, whatever factors it has. With the diameter $9$ the column keeps its promise only just: $2\sqrt4 = 4$, and the four chances $3, 7, 11, 15$ do pass.
+
+The same column works for [every circle around a crossing][^column], and not only for ours.
+
+[^column]: ![column]
+  The ring of the beginning, to the right of the centre. In the column $38$ the crossing at the height $7$ lies on the inner circle, and the next one on the outer circle. One step of the column leads across the whole ring.
 
 :::atom nt.counting-squares.next | The next one is near
 For each integer $n \ge 1$ there are integers $x, y \ge 0$ with
 $$n \le x^2 + y^2 < n + 2\sqrt2\,\sqrt[4]n + 1 .$$
 :::
 
+:::pause
+Prove this. Now the circle has the radius $\sqrt n$. How high does one have to climb in its last column?
++++
+Let $x$ be the largest integer with $x^2 \le n$, and $r = n - x^2$. From $n < (x + 1)^2$ follows $r \le 2x \le 2\sqrt n$. Let $y \ge 0$ be the smallest height with $y^2 \ge r$.
+
+If $r > 0$, then $y - 1 < \sqrt r$. So $y^2 < r + 2\sqrt r + 1$, and this also holds for $r = 0$, where $y = 0$. Add $x^2$:
+$$\begin{aligned}x^2 + y^2 &< n + 2\sqrt r + 1 \\ &\le n + 2\sqrt{2\sqrt n} + 1 ,\end{aligned}$$
+and $2\sqrt{2\sqrt n} = 2\sqrt2\,\sqrt[4]n$.
+:::
+
 ::drills promise
 
-## Large and thin
+## Both on one circle
 
-The steps can become longer and longer, but at most about as fast as $\sqrt[4]n$. Back to the sheet. A step from $s$ to the next sum $t$ is a ring from the radius $\sqrt s$ to the radius $\sqrt t$.
+So each of the two players has a promise. If you may choose a diameter with a hundred digits, you can make fifty chances pass. And the paper promises that no diameter $m$ with a hundred digits lets more than $\sqrt{2m}$ pass. But this number has about fifty digits itself.
 
-:::pause
-How wide can this ring be, if $s$ is large? Use $(\sqrt t - \sqrt s)(\sqrt t + \sqrt s) = t - s$.
-+++
-Let $r = \sqrt s$ be the inner radius, and $s \ge 1$. The theorem for $n = s + 1$ gives $t - s < 2\sqrt2\,\sqrt[4]{s + 1} + 2$. So the width is
-$$\begin{aligned}\sqrt t - \sqrt s &= \frac{t - s}{\sqrt t + \sqrt s} < \frac{t - s}{2r} \\ &< \frac{\sqrt2\,\sqrt[4]{r^2 + 1} + 1}r .\end{aligned}$$
-For large $r$ the right side is about $\frac{\sqrt2}{\sqrt r}$. It tends to $0$.
-:::
-
-The area of an empty ring with the inner radius $r$ is at most of the size of $\sqrt r$, and it has to be spread along a circle whose length grows like $r$. So far out the ring is at most about $\frac{\sqrt2}{\sqrt r}$ wide. *Empty rings can be as large as one likes, but the wide ones all lie near the centre.*
-
-:::recall guess
-This was your guess:
-:::
-
-So a million squares are possible. [That the crossings are about as many as the squares][^rule] is a rule for large discs, and not for thin rings. And from the radius $220$ on no empty ring is a tenth of a square wide. Up to there [a computer can look at all of them][^last]. The last one that is at least a tenth of a square wide is the ring from $\sqrt{5165}$ to $\sqrt{5184} = 72$. It lies on the small sheet at the beginning.
-
-[^rule]: In a large disc the error is small compared with the area of the disc. But it can be as large as the area of a thin ring. The disc up to the inner circle of the beginning, with its edge, has $4709$ crossings, about $18.6$ more than its area. Up to the outer circle, without its edge, there are still $4709$, about $28.5$ fewer than the area.
-
-[^last]: At $r = 220$ the bound in the answer above is less than $0.0999$, and it falls when $r$ grows. So only the sums of two squares up to $220^2 = 48400$ are left. Write them down in order, and for each two neighbours $s < t$ look whether $\sqrt t - \sqrt s \ge 0.1$. The last such pair is $5165, 5184$, with the width $0.132$.
-
-Now let the squares of the paper be one centimetre wide, and let the circle be as large as the way of the earth around the sun, with a radius of about $1.5 \cdot 10^{13}$ squares. A ring there with the width of four millionths of a millimetre is thinner than any virus. It covers more than $37$ million squares. And *it must contain a crossing*, wherever one draws it at this distance or further out.
+Draw a circle as large as the way of the earth around the sun, on paper with squares of one centimetre. Take the diameter
+$$\begin{aligned}&30224453345163 \\ &\ = 3^5 \cdot 7 \cdot 11 \cdot 19 \cdot 23 \cdot 31 \cdot 43 \cdot 47 \cdot 59 .\end{aligned}$$
+By its factors the first $16$ chances pass, up to $63$. The chance at $67$ is not safe any more. And the last column lets $1955443$ pass before it hits.
 
 :::pause
-The circle is about $940$ million kilometres long. Where on it would you begin to look for the crossing? Find a distance, much shorter than the circle, that is always enough.
+How many chances does this circle really let pass? Guess a number from $16$ to $1955443$.
 +++
-Do as the proof does, and take $x$ as large as possible. So begin exactly to the right of the centre, in the last column of crossings that begins inside the circle or on it. [Go up this column][^column]. Its crossings come nearer to the circle one after the other, and the first one outside is the one you look for.
+It lets $26$ pass. After the $16$ safe ones come ten by luck, and at $107$ the paper hits.
 
-Let $r$ be the inner radius, $x$ the number of the column and $y$ the height of this crossing. The crossing below it is not outside. So
-$$\begin{aligned}(y - 1)^2 &\le r^2 - x^2 \\ &< (x + 1)^2 - x^2 = 2x + 1 .\end{aligned}$$
-So $y < \sqrt{2r + 1} + 1$, and this is about $5.5$ million. So you never have to go further than about $55$ kilometres.
-
-And the last step does not lead too far. In it the square of the distance grows by $y^2 - (y - 1)^2 = 2y - 1$. So the new distance is larger than $r$ by less than $\frac{2y - 1}{2r}$, and this is less than $4 \cdot 10^{-7}$ squares, the width of the ring.
-
-Exactly to the right of the centre the circle runs nearly along a column of crossings. So the step with which the column leaves the disc, a whole square long, changes the distance from the centre only very little. It cannot jump over the ring.
+Until then the radius has grown by less than $10^{-12}$ centimetres. This is about the width of the nucleus of an atom. If one had to rely on the column alone, the radius would grow by $6.5 \cdot 10^{-8}$ centimetres, still less than a millionth of a millimetre.
 :::
 
-[^column]: ![column]
-  The ring of the beginning, to the right of the centre. In the column $38$ the crossing at the height $7$ lies on the inner circle, and the next one lies on the outer circle. Here one step of the column leads across the whole ring.
+*The empty rings may be as large as one likes, but far out they are thin.* A ring that begins at the diameter $m$ has at most an area of the size of $\sqrt m$. And this small area has to go all the way around a circle whose length is $\pi m$.
 
 ## What nobody knows
 
-Up to two million [the longest step][^count] has the length $48$, from $1853866$ to $1853914$. The theorem promises only that this step is shorter than $107$. Is the truth much smaller?
+Which of the two promises is nearer to the truth?
 
-[^count]: A computer finds it like this. Mark $a^2 + b^2$ for all integers $0 \le b \le a \le 1414$ with $a^2 + b^2 \le 2000000$. This reaches every sum of two squares up to two million, since signs and order do not matter. Then go through the marked numbers in order and look at the differences.
+:::figure both
+To the right the diameter, and upwards the chance at which the paper hits, the first, the second and so on, both on scales on which each power of ten takes the same room. The light dots are $126$ diameters at equal distances on this scale. Above the curve the last column lets nothing pass. Below the stairs are the chances that one can make safe with a well-built diameter of this size. Most of the light dots are not built at all, so many of them lie lower. The dark dot is the way of the earth.
+:::
 
-The bound with the fourth root is in [a paper of R. P. Bambah and Sarvadaman Chowla][^bambah] from $1947$. On the great circle above, our proof looks only at a piece of about $55$ kilometres. One would expect that the rest of the circle helps. But nobody has found a smaller power of $n$. [It is not even known whether the longest steps become small compared with $\sqrt[4]n$](https://arxiv.org/abs/1706.07380).
+The dots stay low, and the paper seems to hit much sooner than its column. But a dot says something about one circle, and not about all.
+
+Nobody has proved a bound with a smaller power of $n$ than this one column gives, although there are so many other columns. The bound with the fourth root is in [a paper of R. P. Bambah and Sarvadaman Chowla][^bambah] from $1947$. [It is not even known whether the longest steps become small compared with $\sqrt[4]n$](https://arxiv.org/abs/1706.07380). Ben Green has the question in [his list of a hundred open problems](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf), in a form that leaves no way out: *is there always a sum of two squares between $X - \frac1{10}\sqrt[4]X$ and $X$?* (For small $X$ there is not. One has to ask it for all large $X$.)
 
 [^bambah]: *On numbers which can be expressed as a sum of two squares*, Proceedings of the National Institute of Sciences of India 13 (1947), 101–103.
 
-From the other side, [Ian Richards showed in $1982$](https://doi.org/10.1016/0001-8708%2882%2990051-2), on two pages, that there is a fixed number $c > 0$ such that infinitely many steps, from $n$ to the next sum, are longer than $c \log n$, with the natural logarithm. Here $c$ can be any number below $\frac14$, and [since then also any number below $\frac{390}{449} \approx 0.87$](https://arxiv.org/abs/1906.09100). Between the logarithm and the fourth root everything is open.
+On your side, Ian Richards showed in $1982$ that infinitely many steps are longer than $c \log n$, with the natural logarithm and any number $c < \frac14$. [His proof, as Rainer Dietmann and Christian Elsholtz retell it](https://arxiv.org/abs/1810.03203), has the same heart as ours: the numbers $3, 7, 11, \dots$ hand on their primes. [Since then one may take any number $c$ below $\frac{390}{449} \approx 0.87$](https://arxiv.org/abs/1906.09100). That every number $c$ is allowed [has been claimed, but not yet checked][^chen].
+
+[^chen]: On 13 December $2026$ [Wenxuan Chen](https://hexagonmath.org/2612.01536) posted a text which claims this, and more. It was written mostly by an AI, and it says itself that no human has checked it. (This note is from 1 January $2027$.)
+
+And the ring of the beginning? In the $1960$s S. Uchiyama compared the length of each step with $\sqrt[4]n$, where $n$ is the sum at which it begins. He supposed that no step is longer, in this measure, than the one from $20$ to $25$, where the quotient is $2.364$. But from $1493$ to $1508$ it is $\frac{15}{\sqrt[4]{1493}} \approx 2.413$. [Tim Trudgian noticed this][^wine], and he found nothing worse up to a hundred million. So by this measure it is still this small ring, with a radius of not quite $39$ squares, that has kept the paper waiting longest.
+
+[^wine]: [*Uchiyama's conjecture on sums of squares*](https://arxiv.org/abs/1712.07243), $2017$. There he also offers a bottle of wine for any number below $2\sqrt2 \approx 2.828$ that can stand in its place in the theorem for all large $n$.
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To spoil many neighbours, give each a prime of its own that is $3$ modulo $4$. Do not ask for a multiple of $q$, but for the remainder $q$ modulo $q^2$. The Chinese remainder theorem does the rest.
-- To come near a number, take the largest square that fits, and let the next square repair the error.
-- Measure a thing against its place. The steps become as long as one likes, and still each empty ring far out is thin.
+- If something happens, change what does not seem to matter and look again. Luck changes, and a reason stays.
+- None of the numbers $3, 7, 11, \dots$ is a sum of two squares. If $t$ divides $m$, then $m^2 + t$ has the primes of $t$ as often as $t$ itself, as if $m$ were $0$. Each number that is $3$ modulo $4$ has a bad prime to hand on. So just outside a circle with an odd diameter divisible by $3, 7, \dots, 4k - 1$ there are $k$ chances without a crossing.
+- It is not enough that a prime is there. Count how often it occurs on both sides.
+- To find a crossing soon, climb where the circle runs nearly along a column. There one step leads hardly beyond it.
 :::
 
 *What comes next?* [How many ways does a number have, if it has one?](/read/dev.nt.squares.ways.twenty-four-points)
@@ -176,13 +260,15 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write both-sides proof | Lonely numbers
 Show that for each $k \ge 1$ there is a sum of two squares $s$ such that none of the $k$ numbers after $s$ and none of the $k$ numbers before $s$ is a sum of two squares.
 +++ hint
-Use $2k$ different primes that are $3$ modulo $4$, one for each neighbour. Why can $s$ not be a square? Which other numbers are surely sums of two squares?
+Here the diameter does not help. Inside the circle its square has to shrink by $1, 5, 9, 13, 17, 21, \dots$ until a crossing can lie on the circle, and $21 = 3 \cdot 7$ is the first of these numbers in which a bad prime occurs an odd number of times. So give each of the $2k$ neighbours a bad prime of its own, which divides it exactly once. [Remainders for several moduli may be prescribed at will, if no two of the moduli have a common factor](/read/dev.ring.crt.family.many-ideals). Which remainder modulo $q^2$ makes sure that $q$ occurs exactly once? And which numbers are surely sums of two squares, without being squares?
 +++ hint
 Let $s$ be a prime that is $1$ modulo $4$. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo a number $M$, if this remainder and $M$ have no common factor. Which $M$ do you need?
 +++
-Choose $2k$ different primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them $3$ modulo $4$ and larger than $k$. By the Chinese remainder theorem there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
+Choose $2k$ different bad primes $q_i$, one for each $i$ with $1 \le |i| \le k$, all of them larger than $k$. There are enough, since [by Dirichlet's theorem](/atom/nt.analytic.dirichlet) infinitely many primes are $3$ modulo $4$. By the Chinese remainder theorem there is a number $s_0$ with $s_0 + i \equiv q_i$ modulo $q_i^2$ for all these $i$, and $s_0 \equiv 1$ modulo $4$. Let $M$ be $4$ times the product of the $q_i^2$.
 
-The number $s_0$ has no common factor with $M$: it is odd, and modulo $q_i$ it is $-i$, which is not $0$, since $1 \le |i| \le k < q_i$. So by [Dirichlet's theorem](/atom/nt.analytic.dirichlet) there is a prime $s$ with $s \equiv s_0$ modulo $M$ and $s > k$. It is $1$ modulo $4$, so it is a sum of two squares. And each $s + i$ with $1 \le |i| \le k$ is positive and contains $q_i$ exactly once. So it is not one. (The hint asked why $s$ cannot be a square. If $s = t^2$, then $s + 1 = t^2 + 1^2$ is a sum of two squares.)
+The number $s_0$ has no common factor with $M$: it is odd, and modulo $q_i$ it is $-i$, which is not $0$, since $1 \le |i| \le k < q_i$. So by Dirichlet's theorem there is a prime $s$ with $s \equiv s_0$ modulo $M$ and $s > k$. It is $1$ modulo $4$, so it is a sum of two squares. And each $s + i$ with $1 \le |i| \le k$ is positive and contains $q_i$ exactly once. So it is not one.
+
+(Why can $s$ not be a square? If $s = t^2$, then $s + 1 = t^2 + 1^2$ is a sum of two squares.)
 :::
 
 ::problem x.nt.counting-squares.three-neighbours

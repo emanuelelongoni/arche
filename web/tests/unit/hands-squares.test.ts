@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { along, alternating, crossings, factors, neighbours, partner, reach, remainders, solutions, step, twoSquares, way, type Multiple, type Point } from "../../components/study/hands/nt-squares/squares.ts";
+import { along, alternating, climb, crossing, crossings, factors, lost, meets, partner, reach, remainders, solutions, step, twoSquares, way, type Multiple, type Point } from "../../components/study/hands/nt-squares/squares.ts";
 
 const down = (v: Multiple) => {
   const all = [v];
@@ -22,13 +22,29 @@ test("comes down from a multiple to the prime", () => {
 test("stays where it is, if the number is not a prime", () => {
   assert.ok(down({ m: 4, p: 12, x: [6, 2, 2, 2] }).every((v) => v.m === 4 && right(v)));
 });
-test("finds the empty rings", () => {
-  const rings = neighbours(75 * 75);
-  assert.deepEqual(rings.slice(0, 4), [[0, 1], [1, 2], [2, 4], [4, 5]].map(([from, to]) => ({ from, to })));
-  const records = rings.filter(({ from, to }, i) => rings.slice(0, i).every((g) => g.to - g.from < to - from));
-  assert.deepEqual(records.slice(-2), [{ from: 1493, to: 1508 }, { from: 5165, to: 5184 }]);
-  assert.equal(rings.findLast(({ from, to }) => Math.sqrt(to) - Math.sqrt(from) >= 0.1)?.from, 5165);
+test("finds the crossing that a circle meets", () => {
+  for (let s = 0; s <= 2000; s++) {
+    const c = crossing(s);
+    assert.equal(!!c, twoSquares(s));
+    if (c) assert.ok(c[0] >= c[1] && c[0] ** 2 + c[1] ** 2 === s);
+  }
+  assert.deepEqual([3, 9, 21, 73, 207, 231, 4389, 100947, 302841].map(lost), [7, 19, 11, 35, 63, 19, 27, 27, 31]);
   assert.deepEqual(factors(300), [[2, 2], [3, 1], [5, 2]]);
+});
+test("a diameter that is divisible by a chance lets it pass", () => {
+  for (let m = 1; m < 1200; m += 2) for (let t = 3; t < 200; t += 4) if (m % t === 0) assert.equal(meets(m, t), null);
+});
+test("in twelve rows only the chances stay that the factors make safe", () => {
+  const stay = (m: number) => Array.from({ length: 16 }, (_, i) => 4 * i + 3).filter((t) => Array.from({ length: 12 }, (_, i) => 2 * i + 1).every((c) => !meets(m * c, t)));
+  assert.deepEqual(stay(207), [3, 15, 23, 27, 39, 51]);
+  assert.deepEqual(stay(21), [3, 7, 15, 35, 39, 51, 63]);
+});
+test("the last column hits at the latest at the chance that the proof names", () => {
+  for (let m = 1; m < 4000; m += 2) {
+    const { t } = climb(m, (m - 1) / 2);
+    assert.ok((t + 1) / 4 <= Math.sqrt(2 * m - 2) + 1 + 1e-9 && lost(m) <= t);
+  }
+  assert.deepEqual(climb(207, 103), { y: 11, t: 71 });
 });
 test("reaches all points of a circle", () => {
   const primes = [{ p: 5, of: [2, 1] as [number, number], often: 2 }, { p: 13, of: [3, 2] as [number, number], often: 1 }];

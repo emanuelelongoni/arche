@@ -21,14 +21,40 @@ test("the primes that are 3 modulo 4 explain the empty numbers", async ({ page }
   await expect(plate).toContainText("Every empty number is struck, and no filled one.");
 });
 
-test("the compass finds a larger empty ring", async ({ page }) => {
+test("the paper hits, and a built-in number helps", async ({ page }) => {
   const plate = await at(page, "next.fifteen-steps");
-  await expect(plate).toContainText("covers as much as 47.1 squares");
-  await plate.getByRole("slider", { name: "Opening of the compass" }).focus();
+  const until = plate.getByRole("button", { name: "until the paper hits" });
+  await until.click();
+  await expect(plate).toContainText("Lost at 7. The crossing 2 to the right and 0 above lies on the circle.");
+  await plate.getByRole("button", { name: "7", exact: true }).click();
+  await expect(plate).toContainText("Nothing is opened yet.");
+  await plate.getByRole("button", { name: "to the next chance" }).click();
+  await expect(plate).toContainText("At 3 the circle meets no crossing.");
+  await until.click();
+  await expect(plate).toContainText("Lost at 11.");
+  await expect(plate).toContainText("21 lost at 11, 3 lost at 7.");
+});
+
+test("twelve rows show what luck was, also for the reader's own diameter", async ({ page }) => {
+  const game = await at(page, "next.fifteen-steps");
+  const rows = page.locator(".plate").nth(1);
+  await expect(rows).toContainText("In all 12 rows these chances pass: 3, 15, 23, 27, 39, 51.");
+  await rows.getByRole("button", { name: "24 more rows" }).click();
+  await expect(rows).toContainText("In all 36 rows these chances pass: 3, 15, 23, 27, 39, 51.");
+  await game.getByRole("button", { name: "13", exact: true }).click();
+  await game.getByRole("button", { name: "until the paper hits" }).click();
+  await rows.getByRole("button", { name: "39, yours" }).click();
+  await expect(rows).toContainText("these chances pass: 3, 15, 39, 51.");
+});
+
+test("the paper finds the last columns", async ({ page }) => {
+  await at(page, "next.fifteen-steps");
+  const plate = page.locator(".plate").nth(2);
+  await plate.getByRole("slider", { name: "Column" }).focus();
   await page.keyboard.press("End");
-  await expect(plate).toContainText("The largest of them covers 59.7 squares.");
+  await expect(plate).toContainText("In the column 103 the first crossing outside has the height 11. There the paper hits at 71, after 17 chances.");
   await plate.getByRole("button", { name: "go there" }).click();
-  await expect(plate).toContainText("Between the radii √5165 and √5184");
+  await expect(plate).toContainText("hits at 63, after 15 chances.");
 });
 
 test("the switches reach new points of the circle", async ({ page }) => {

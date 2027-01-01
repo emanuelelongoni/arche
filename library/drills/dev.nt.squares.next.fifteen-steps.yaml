@@ -1,91 +1,94 @@
 owner: dev.nt.squares.next.fifteen-steps
 piles:
-- name: spoil
-  title: Spoiling neighbours
+- name: guard
+  title: Safe chances
   show: 2
-  place: before "A promise in three lines"
-  note: '*Exactly once* is the simplest thing to ask for. Any odd number of times would do.'
+  place: before "What a chance costs"
+  note: '*Count on both sides.* Look which prime a number brings with it and how often, and then how often the square of the diameter has it.'
   items:
-  - id: dev.nt.squares.next.fifteen-steps/spoil-two
+  - id: dev.nt.squares.next.fifteen-steps/which-are-safe
     marks:
-      purpose: prescribe-remainders
+      purpose: find-the-safe-chances
       capability: apply
       about:
       - nt.counting-squares.gaps
       needs: []
-      world: the primes 3 and 7
+      world: a circle with the diameter 33c
       load: 2
-      belief: It is enough that the neighbours are multiples of the primes.
-    form: numbers
-    question: Look for the smallest $n \ge 1$ with $n + 1 \equiv 7$ modulo $49$ and $n + 2 \equiv 3$ modulo $9$.
-    rows:
-    - the remainder of $n$ modulo $49$
-    - the remainder of $n$ modulo $9$
-    - the smallest $n$
-    answer:
-    - 6
-    - 1
-    - 55
-    explanation: $n \equiv 6$ modulo $49$ and $n \equiv 1$ modulo $9$. The numbers $6$ and $55$ are $6$ and $1$ modulo $9$. So $n = 55$, with $56 = 2^3
-      \cdot 7$ and $57 = 3 \cdot 19$. If the order of the primes is changed, the numbers change completely.
-    lean:
-      status: open
-  - id: dev.nt.squares.next.fifteen-steps/why-square
-    marks:
-      purpose: why-modulo-the-square
-      capability: explain
-      about:
-      - nt.counting-squares.gaps
-      needs: []
-      world: any prime that is 3 modulo 4
-      load: 2
-      belief: A multiple of a bad prime is spoiled.
+      belief: A common factor with the diameter is enough.
     form: choice
-    question: Let $q$ be a prime that is $3$ modulo $4$. It shall spoil $n + i$. Why does one ask for $n + i \equiv q$ modulo $q^2$ and not only for $n
-      + i \equiv 0$ modulo $q$?
+    many: true
+    question: The diameter of a circle around a crossing of squared paper is $m = 33c$, and $c$ is any odd number. The circle is opened until the square of its diameter has grown by $t$.
+      For which of these $t$ does it meet no crossing, whatever $c$ is?
     options:
-    - Because $q$ spoils a number only if it occurs an odd number of times, and a multiple of $q$ may contain it twice.
-    - Because the Chinese remainder theorem needs squares as moduli.
-    - Because this fixes which multiple of $q$ one gets. A multiple of $q$ would be spoiled in any case.
-    - Because $q$ and $q^2$ have a common factor.
+    - $t = 15$
+    - $t = 27$
+    - $t = 55$
+    - $t = 7$
     notes:
     - ''
-    - The squares stand in our congruences, and so this is tempting. But the theorem needs only moduli without common factors, and the primes themselves have none.
-    - One believes this after $6$, $21$ and $33$. But $9$ and $18 = 3^2 + 3^2$ are multiples of $3$ too. Look at the multiples of $q^2$.
-    - This is true for every prime. A reason has to say what goes wrong if one asks only for a multiple of $q$.
-    answer: 0
-    explanation: $45$ is a multiple of $3$, and $45 = 6^2 + 3^2$. With the remainder $q$ modulo $q^2$ the prime $q$ occurs exactly once. The remainder $2q$
-      modulo $q^2$ would do as well, or $q^3$ modulo $q^4$, where $q$ occurs three times. (Another prime can also spoil the number, as $7$ does with $63 = 3^2 \cdot
-      7$. But one does not want to rely on this.)
+    - $27$ and $33$ have the factor $3$ in common. But $27$ contains it three times and $33^2$ only twice. For $c = 1$ one gets $33^2 + 27 = 1116 = 4 \cdot 279$, and there
+      $31$ spoils. For $c = 5$ it is $165^2 + 27 = 4 \cdot 6813$, and $6813 = 3^2 \cdot 757 = 78^2 + 27^2$.
+    - ''
+    - $7$ does not divide $33$. For $c = 1$ one gets $33^2 + 7 = 4 \cdot 274$, and $274 = 15^2 + 7^2$.
+    answer:
+    - 0
+    - 2
+    explanation: $15 = 3 \cdot 5$ contains the $3$ once, and $m^2$ contains it at least twice. So $m^2 + 15$ contains it exactly once. With $55 = 5 \cdot 11$ the prime $11$ does the same. Ask of each $t$
+      which prime that is $3$ modulo $4$ it contains an odd number of times, and then whether $m^2$ has it more often.
     lean:
       status: open
-  - id: dev.nt.squares.next.fifteen-steps/five-primes
+  - id: dev.nt.squares.next.fifteen-steps/five-hands-on
     marks:
-      purpose: choose-the-primes
+      purpose: only-bad-primes-spoil
       capability: explain
       about:
       - nt.counting-squares.gaps
       needs: []
-      world: gaps
+      world: a circle with the diameter 5c
       load: 2
-      belief: Any primes will do.
+      belief: Any prime that occurs exactly once spoils a sum of two squares.
     form: fault
-    question: Somebody wants $n$ such that $n + 1$ and $n + 2$ are not sums of two squares. Which is the first line that does not follow?
+    question: Let $m = 5c$ with an odd number $c$. Somebody claims that $\frac{m^2 + 15}4$ is never a sum of two squares. Which is the first line that does not follow?
     lines:
-    - Take the primes $3$ and $13$. Their squares $9$ and $169$ have no common factor.
-    - So there is an $n$ with $n + 1 \equiv 3$ modulo $9$ and $n + 2 \equiv 13$ modulo $169$.
-    - So $n + 1$ contains the prime $3$ exactly once, and $n + 2$ contains $13$ exactly once.
-    - So neither of them is a sum of two squares.
+    - $m^2 + 15 = 5\,(5c^2 + 3)$.
+    - $5c^2 + 3$ is not divisible by $5$.
+    - So $5$ occurs in $m^2 + 15$ exactly once, and also in $\frac{m^2 + 15}4$.
+    - So $\frac{m^2 + 15}4$ is not a sum of two squares.
     answer: 3
-    explanation: $13$ is $1$ modulo $4$, and such a prime does no harm. For $n = 11$ one has $12$ and $13 = 3^2 + 2^2$. Only primes that are $3$ modulo
-      $4$ can spoil a number.
+    explanation: The $5$ is handed on, but it does no harm, since it is $1$ modulo $4$. For $m = 5$ one gets $\frac{40}4 = 10 = 3^2 + 1^2$. Of $15 = 3 \cdot 5$ the $3$ would have to be built in.
+    lean:
+      status: open
+  - id: dev.nt.squares.next.fifteen-steps/next-trap
+    marks:
+      purpose: count-the-exponents
+      capability: apply
+      about:
+      - nt.counting-squares.gaps
+      needs: []
+      world: powers of bad primes
+      load: 3
+      belief: To be safe at t the diameter must be divisible by t.
+    form: numbers
+    question: Let a prime $q$ that is $3$ modulo $4$ occur in $t$ an odd number of times. If it occurs in $m^2$ more often, then $\frac{m^2 + t}4$ is not a sum of two squares. Here $m$ is odd and $t$ is $3$ modulo $4$.
+      How many factors does $m$ need at least for this?
+    rows:
+    - factors $3$ in $m$, for $t = 243 = 3^5$
+    - factors $7$ in $m$, for $t = 343 = 7^3$
+    - factors $3$ in $m$, for $t = 75 = 3 \cdot 5^2$
+    answer:
+    - 3
+    - 2
+    - 1
+    explanation: A factor in $m$ counts twice in $m^2$. Three factors $3$ give six in $m^2$, and this is more than five. Two factors $7$ give four, more than three. For $75$ one factor $3$ gives two, more than one.
+      So $m = 27$ is enough for $243$, and one need not take a multiple of $243$.
     lean:
       status: open
 - name: promise
-  title: Building one nearby
+  title: Climbing in the last column
   show: 2
-  place: before "What nobody knows"
-  note: '*First the largest square that fits,* then the first one that is large enough for the rest.'
+  place: before "Both on one circle"
+  note: '*First as far to the right as possible,* then up until one is outside. This is quick, and it asks nothing about primes.'
   items:
   - id: dev.nt.squares.next.fifteen-steps/build-near
     marks:
@@ -96,9 +99,10 @@ piles:
       needs: []
       world: the number 1000
       load: 2
-      belief: The construction finds the next sum of two squares.
+      belief: The last column finds the next sum of two squares.
     form: numbers
-    question: Do the construction for $n = 1000$.
+    question: Draw the circle with the radius $\sqrt{1000}$ around a crossing. Take the last column of crossings that begins inside it, and in it the first crossing that is not inside.
+      With $n = 1000$ this is the following calculation.
     rows:
     - the largest $x$ with $x^2 \le 1000$
     - the rest $r$
@@ -110,37 +114,8 @@ piles:
     - 49
     - 1010
     explanation: $31^2 = 961$, the rest is $39$, and $49$ is the first square that is large enough. $961 + 49 = 1010$. But $1000 = 30^2 + 10^2$ is a sum
-      of two squares itself. And $1009 = 28^2 + 15^2$ is the next one after it. The construction promises
+      of two squares itself. And $1009 = 28^2 + 15^2$ is the next one after it. The last column promises
       a near one, and not the nearest one.
-    lean:
-      status: open
-  - id: dev.nt.squares.next.fifteen-steps/third-square
-    marks:
-      purpose: repair-once-more
-      capability: apply
-      about:
-      - nt.counting-squares.next
-      needs: []
-      world: sums of three squares
-      load: 2
-      belief: Each further square takes the same amount off the error.
-    form: choice
-    question: Now three squares are allowed. Take the largest square that fits, then the largest one that fits into the rest, and then the first one that is
-      large enough for what is still left. Which is the smallest of these sizes that the excess never exceeds by more than a constant factor?
-    options:
-    - of the size of $\sqrt[8]n$
-    - of the size of $\sqrt[6]n$
-    - of the size of $\sqrt[4]n$
-    - of the size of $\sqrt[3]n$
-    notes:
-    - ''
-    - Two and four look like the beginning of $2, 4, 6$. But each square leaves about the *root* of the error before it. Do the third step alone.
-    - The second square leaves an error of this size. The third one repairs that.
-    - Three squares do not mean a third root. Follow the error from step to step.
-    answer: 0
-    explanation: The first rest is at most $2\sqrt n$, and the second one at most $2\sqrt{2\sqrt n}$, of the size of $\sqrt[4]n$. Near such a number the squares lie only
-      about twice its root apart, and this is of the size of $\sqrt[8]n$. The construction does not see how good three squares really are. For every $n \ge 1$ one of the
-      three numbers $n$, $n + 1$, $n + 2$ is a sum of three squares. This follows from [the list of the numbers that need a fourth square](/read/dev.nt.squares.three.a-line-through-a-sphere).
     lean:
       status: open
   - id: dev.nt.squares.next.fifteen-steps/two-kinds
@@ -155,7 +130,8 @@ piles:
       load: 2
       belief: Arbitrarily long steps contradict a bound.
     form: choice
-    question: What follows from the two theorems of the page?
+    question: A step leads from one sum of two squares to the next. There are arbitrarily long gaps between sums of two squares. And for each $n \ge 1$ there is a sum of two squares from $n$ up to less than $n + 2\sqrt2\,\sqrt[4]n + 1$. What follows from
+      these two theorems?
     many: true
     options:
     - Somewhere there is a step longer than a million.
@@ -164,7 +140,7 @@ piles:
     - From some $n$ on all steps are longer than a million.
     notes:
     - ''
-    - By the first theorem there are steps longer than a million.
+    - There are steps longer than a million.
     - ''
     - $k^2$ and $k^2 + 1$ are both sums of two squares.
     answer:

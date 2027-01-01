@@ -47,16 +47,20 @@
     Suppose that |integral of (T f) conj(h)| <= C sqrt(|E|) ||f|| for every E of finite measure and every measurable h with |h| <= 1 on E and h = 0 outside of E.
     Then for every lambda > 0 the set where |T f| > lambda has at most the measure C^2 ||f||^2 / lambda^2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Moving.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Moving.weak_cut
+    scope: "For complex L² on the line and every measurable selector of finite range, a cut is the inverse Fourier transform of the transform restricted to frequencies strictly below the chosen height. The stated test bound on measurable finite sets yields the full strict superlevel measure bound for every positive threshold. Includes finiteness of the set, the supported phase test and the zero-measure case."
 - id: m6
   place: 'The problem "Few places to cut"'
   claim: >-
     Let g_0, ..., g_{M-1} be pairwise orthogonal square integrable functions with the sum f, s_N the sum of the g_n with n < N, k >= 0, r = 2^k and 0 < N_1 < ... < N_r = M.
     Then the integral of the maximum of |s_{N_i}|^2 over 1 <= i <= r is at most (k+1)^2 times the integral of |f|^2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/FewPlaces.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.FewPlaces.few_places
+    scope: "For arbitrary measure and complex square-integrable orthogonal g₀,…,g_{M−1}, the maximum over the given 2^k positive stops ending at M is integrable after squaring, with integral at most (k+1)^2 times the integrated square of the full sum. Groups by consecutive stops and uses the certified dyadic all-cuts proof. Includes k=0."
 - id: m7
   place: 'The tool in the section "Tops"'
   claim: >-

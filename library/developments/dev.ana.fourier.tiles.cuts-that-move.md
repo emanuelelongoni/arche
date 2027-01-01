@@ -200,7 +200,7 @@ Let $Tf(x)$ be the cut of $f$ at the height $\xi(x)$, where $\xi$ has finitely m
 
 $$\begin{aligned}\lambda|E| &\le \int_E|Tf| = \int Tf \cdot \bar h\\ &\le C\sqrt{|E|}\,\Bigl(\int|f|^2\Bigr)^{1/2} .\end{aligned}$$
 
-Divide by $\lambda\sqrt{|E|}$ and take squares:
+If $|E| = 0$, there is nothing to show. Otherwise divide by $\lambda\sqrt{|E|}$ and take squares:
 
 $$|E| \le \frac{C^2}{\lambda^2}\int|f|^2 .$$
 

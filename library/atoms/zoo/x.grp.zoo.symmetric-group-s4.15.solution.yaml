@@ -35,8 +35,8 @@ annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.build-a-set-to-act-on]] in (c).'
   related_uses:
-  - '[[grp.zoo.s4-quotient-by-v4]]; [[grp.actions.n-factorial]]; [[grp.zoo.a5]], whose action on five
-    inscribed cubes is faithful for the same reason.'
+  - '[[grp.zoo.s4-quotient-by-v4]]; [[grp.actions.n-factorial]]; [[grp.zoo.a5]], whose action on five inscribed
+    cubes is faithful for the same reason.'
 steps:
 - id: kernel-list
   inputs:
@@ -51,15 +51,14 @@ steps:
   after:
   - kernel-list
 - id: exception
-  output: The list of normal subgroups is different only for n = 4, where V is normal and S₄/V ≅ S₃ acts
-    faithfully on three objects.
+  output: The list of normal subgroups is different only for n = 4, where V is normal and S₄/V ≅ S₃ acts faithfully
+    on three objects.
   after:
   - kernel-list
 - id: splittings
   inputs:
   - the six points 1, …, 6
-  output: S₆ acts on the 15 splittings of the six points into three pairs and on the 10 splittings into
-    two triples.
+  output: S₆ acts on the 15 splittings of the six points into three pairs and on the 10 splittings into two triples.
   technique: tech.build-a-set-to-act-on
 - id: faithful
   inputs:
@@ -69,3 +68,10 @@ steps:
   after:
   - splittings
   technique: tech.list-the-possible-kernels
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B34.lean
+  declaration: Arche.Lessons.Sol.L8.B34.s415
+  scope: 'Parts (a), (b) and (c) in full, with the two-coset action, n = 4 as the only exception, the surjection
+    characterisation of S4, the counts 15 and 10, the two images under (123) and both trivial kernels. Left out:
+    the closing remarks under what else a reader might find (double factorial count, tetrahedron and cube, outer
+    automorphism of S6).'

@@ -24,8 +24,8 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.01
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into
-    the shape $s^a r^i$, which shows closure.'
+  citation: '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the shape
+    $s^a r^i$, which shows closure.'
 references:
 - grp.free.von-dyck
 - grp.zoo.dn
@@ -33,8 +33,13 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the
-    shape $s^a r^i$, which shows closure.'
+  - '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the shape $s^a
+    r^i$, which shows closure.'
   related_uses:
-  - The same rewriting gives the normal form of every $D_n$ ([[grp.zoo.dn]]) and of $Q_8$ ([[grp.zoo.q8]]);
-    the bound it gives on the order of a group given by a presentation is used in [[grp.free.von-dyck]].
+  - The same rewriting gives the normal form of every $D_n$ ([[grp.zoo.dn]]) and of $Q_8$ ([[grp.zoo.q8]]); the
+    bound it gives on the order of a group given by a presentation is used in [[grp.free.von-dyck]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.symmetries_of_square
+  scope: For the real 2 by 2 matrices of the quarter turn and the reflection, the eight listed maps are distinct
+    and form a group of order 8, s has order 2, r has order 4 and rs = s r^3.

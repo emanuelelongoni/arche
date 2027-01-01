@@ -44,3 +44,13 @@ lean:
   scope: All three parts for a continuous gradient in finite-dimensional real inner product spaces. Segment integration,
     directional slopes and cancellation, subtraction of the quadratic, boundedness of the initial sublevel and completion
     of the square give the stated bounds and unique minimum.
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: It bounds the inner product under the integral.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: It writes the difference of two values as an integral of the derivative along the segment.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: It gives the minimum, since the function tends to infinity.

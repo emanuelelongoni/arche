@@ -22,6 +22,10 @@ const SHOWS: Record<PostId, ComponentType<PostProps>> = {
   solid: dynamic(() => import("./Solid")),
   midnight: dynamic(() => import("./Midnight")),
   names: dynamic(() => import("./Names")),
+  chomp: dynamic(() => import("./Chomp")),
+  boxes: dynamic(() => import("./Boxes")),
+  fifths: dynamic(() => import("./Fifths")),
+  nails: dynamic(() => import("./Nails")),
 };
 const STORY = "#story";
 /** Goes to the place of the story as soon as it is there. The text is fetched only then. */
@@ -29,11 +33,21 @@ const goTo = (story: HTMLElement | null) => {
   story?.scrollIntoView({ block: "start" });
   story?.focus({ preventScroll: true });
 };
-/** The special readings. A day may do without one. */
+/** The special readings. A day may do without one, and then its page leads to a reading. One line for each: tools/release_tree.py takes out the line of a story that waits. */
 const STORIES: Partial<Record<PostId, ComponentType>> = {
   whole: dynamic(() => import("./stories/Whole")),
   isle: dynamic(() => import("./stories/Isle")),
   lamps: dynamic(() => import("./stories/Lamps")),
+  seventh: dynamic(() => import("./stories/Seventh")),
+  wager: dynamic(() => import("./stories/Wager")),
+  pair: dynamic(() => import("./stories/Pair")),
+  solid: dynamic(() => import("./stories/Solid")),
+  midnight: dynamic(() => import("./stories/Midnight")),
+  names: dynamic(() => import("./stories/Names")),
+  chomp: dynamic(() => import("./stories/Chomp")),
+  boxes: dynamic(() => import("./stories/Boxes")),
+  fifths: dynamic(() => import("./stories/Fifths")),
+  nails: dynamic(() => import("./stories/Nails")),
 };
 const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 
@@ -49,6 +63,11 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   const [today, setToday] = useState(date);
   const [turned, setTurned] = useState<string | null>(null);
   const [door, choose] = useDoor();
+  // The story is closed until somebody asks for it: by the button, or by an address that ends in #story. The way back closes it.
+  const [told, tell] = useState(false);
+  // Somebody may press the button before the page has woken up. Then the address says so now, and the router is about to tidy it.
+  const early = useRef(typeof location !== "undefined" && location.hash === STORY);
+  const shows = useRef(date);
   const touched = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -60,7 +79,12 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
       clearTimeout(wait);
       const now = new Date();
       const local = dateAt(now.getTime());
-      if (first || !touched.current || !home) setToday(local);
+      if (first || !touched.current || !home) {
+        setToday(local);
+        // A page that turns closes its story. The first look only corrects the server's date.
+        if (!first && home && local !== shows.current) tell(false);
+        shows.current = local;
+      }
       else setTurned(local);
       first = false;
       const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
@@ -73,14 +97,18 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   }, [home]);
 
   const at = home ? today : date;
-  // The story is closed until somebody asks for it: by the button, or by an address that ends in #story. The way back closes it.
-  const [told, tell] = useState(false);
   useEffect(() => {
     const look = () => tell(location.hash === STORY);
-    look();
+    if (early.current || location.hash === STORY) tell(true);
     window.addEventListener("popstate", look);
     return () => window.removeEventListener("popstate", look);
-  }, [at]);
+  }, []);
+  // From one day to another without a new page.
+  const from = useRef(date);
+  useEffect(() => {
+    if (from.current !== date) tell(location.hash === STORY);
+    from.current = date;
+  }, [date]);
   const close = () => {
     tell(false);
     history.replaceState(history.state, "", location.pathname);
@@ -100,13 +128,14 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
     );
   const Show = SHOWS[shown.post.id];
   const Tells = STORIES[shown.post.id];
+  const post = Tells || shown.post.read.href !== STORY ? shown.post : { ...shown.post, read: { href: shown.post.ways[0].href, text: "Go one step further" } };
   const [before, after] = [plus(at, -1), plus(at, 1)];
   return (
     <main className="front">
       {home && (
         <div className="front__mine">
-          {(door === null || mine) && <Mine />}
           {mine && <Yours were={false} />}
+          {(door === null || mine) && <Mine />}
           {mine && door === "work" && (
             <Link href={`/day/${at}`} className="today">
               <img src={`/days/${shown.post.id}.jpg`} alt="" width={480} height={320} />
@@ -137,7 +166,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
               tell(true);
             }}
           >
-            <Show key={at} post={shown.post} />
+            <Show key={at} post={post} />
           </div>
           <div className="dateline">
             <nav aria-label="Days">
@@ -175,6 +204,8 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
                   touched.current = false;
                   setTurned(null);
                   setToday(turned);
+                  shows.current = turned;
+                  tell(false);
                   scrollTo(0, 0);
                 }}
               >

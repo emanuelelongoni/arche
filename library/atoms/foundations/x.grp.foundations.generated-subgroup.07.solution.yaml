@@ -13,11 +13,11 @@ source:
 solves: x.grp.foundations.generated-subgroup.07
 techniques:
 - atom: tech.define-the-smallest-such-object
-  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
-    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing $S$
+    and then described from inside. [[tech.induct-on-word-length]] in line H.'
 - atom: tech.induct-on-word-length
-  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
-    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing $S$
+    and then described from inside. [[tech.induct-on-word-length]] in line H.'
 references:
 - grp.cosets.core
 - grp.cosets.normal-closure
@@ -26,8 +26,16 @@ references:
 - tech.induct-on-word-length
 annotations:
   technique_note:
-  - '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
-    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+  - '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing $S$ and then
+    described from inside. [[tech.induct-on-word-length]] in line H.'
   related_uses:
   - '[[grp.cosets.normal-closure]], described both as an intersection and by products of conjugates; [[grp.order.generated-from-below]];
     [[grp.cosets.core]], the largest normal subgroup inside a given one.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.gen07
+  scope: The intersection of the subgroups containing S equals the set of values of words, with each line G, C,
+    E, H, A, F proved from the lines it uses, and line D fails for S equal to the single element 1 of the integers.
+    Among the orders of G, C, E, H, A (B first, F last) with G and C before E and H before A there are 20, including
+    GCEHA, CGEHA, HAGCE and GHACE; A comes directly after H in 8; also with E directly after G and C they are exactly
+    GCEHA, CGEHA, HAGCE and HACGE. That these constraints on the order are necessary is not formalised.

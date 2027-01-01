@@ -26,7 +26,11 @@ const all = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries));
 const inquiries = all.map((q) => `/inquiry/${q.id}`);
 const parts = all.flatMap((q) => q.chapters.map((_, i) => `/inquiry/${q.id}/${i + 1}`));
 const trees = plan.trees.map((t) => `/plan/${t.id}`);
+const guides = readdirSync(path.join(root, "library/guides")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => `/guide/${f.slice(0, -3)}`);
 const treatises = readdirSync(path.join(root, "library/treatises")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/treatise/${f.slice(0, -3)}`);
+const subjects = readdirSync(path.join(root, "library/subjects")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/subject/${f.slice(0, -3)}`);
+const arcs = readdirSync(path.join(root, "library/arcs")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/arc/${f.slice(0, -3)}`);
+const turns = readdirSync(path.join(root, "library/atlas")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/atlas/${f.slice(0, -3)}`);
 const shelved = garden.shelves;
 // Entry by entry, what each chapter must show.
 const chapters = new Map(
@@ -62,7 +66,8 @@ const wrong = {
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", "/plan", ...trees, ...treatises, ...Object.keys(garden.moved), ...families, ...inquiries, ...parts, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
+const views = ["rests-on", "throws-light-on", "is-a-case-of", "is-made-of", "is-proved-by"].flatMap((v) => [`/views/${v}`, `/views/data/${v}`]);
+const queue = ["/", "/library", "/plan", ...views, ...trees, ...treatises, ...guides, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...parts, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();
@@ -79,7 +84,9 @@ await Promise.all(
       if (r.status !== 200) bad.push(`${url}: status ${r.status}`);
       // What is shown, without the scripts and without the TeX kept for screen readers.
       const seen = text.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<annotation[\s\S]*?<\/annotation>/g, "");
-      if (!/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
+      // Treatises, subjects, arcs and turns of the atlas carry no notice of their own (the owner, 27 December 2026).
+      // The data of a view is no page.
+      if (!/^\/(treatise|subject|arc|atlas|views\/data)\//.test(url) && !/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
       if (url === "/library") for (const f of families) if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
       if (taught.includes(url) && !(seen.includes('class="pile"') && seen.includes('class="kin"'))) bad.push(`${url}: does not show its drills and neighbours`);
       if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);

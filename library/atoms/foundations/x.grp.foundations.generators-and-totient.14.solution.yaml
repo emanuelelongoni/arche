@@ -21,16 +21,20 @@ source:
 solves: x.grp.foundations.generators-and-totient.14
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value
-    of $\gcd(k, n)$.'
+  citation: '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
+    n)$.'
 references:
 - grp.actions.orbit-counting
 - grp.foundations.totient-sum
 - tech.count-two-ways
 annotations:
   technique_note:
-  - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
-    n)$.'
+  - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k, n)$.'
   related_uses:
   - The fraction proof of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
     number of orbits of the rotations of a necklace is computed by a sum of the same shape.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.gcd_sum
+  scope: For all n at least 1 the class sizes phi(n/d), the gcd sum identity and the totient identity; both sides
+    are 40 for n=12.

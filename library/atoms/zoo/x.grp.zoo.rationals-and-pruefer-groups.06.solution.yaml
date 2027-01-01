@@ -27,12 +27,12 @@ source:
 solves: x.grp.zoo.rationals-and-pruefer-groups.06
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The
-    condition is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
+  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition
+    is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
     is not tagged.)'
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The
-    condition is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
+  citation: '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition
+    is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
     is not tagged.)'
 references:
 - grp.zoo.cn
@@ -41,10 +41,15 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition
-    is then read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]]
-    is not tagged.)'
+  - '[[tech.check-on-generators]]: the inclusion is tested on the generators $z/d$ of $S$. (The condition is then
+    read one prime at a time, but nothing is split into primary parts, so [[tech.argue-one-prime-at-a-time]] is
+    not tagged.)'
   related_uses:
-  - For subgroups of [[grp.zoo.z]] the criterion is "$n\mathbb{Z} \subseteq n'\mathbb{Z}$ exactly when
-    $n'$ divides $n$", the case $M = M' = 0$; the subgroup lattice of [[grp.zoo.cn]] is the lattice of
-    divisors for the same reason.
+  - For subgroups of [[grp.zoo.z]] the criterion is "$n\mathbb{Z} \subseteq n'\mathbb{Z}$ exactly when $n'$ divides
+    $n$", the case $M = M' = 0$; the subgroup lattice of [[grp.zoo.cn]] is the lattice of divisors for the same
+    reason.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B27.lean
+  declaration: Arche.Lessons.Sol.L8.B27.inclusion_criterion
+  scope: 'Parts (a), (b), the prime by prime criterion (c) for all admissible pairs (sum in extended naturals) and
+    both directions of the test. Left out: the closing remark on the numbers h_p, the intersection and the sum.'

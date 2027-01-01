@@ -30,3 +30,13 @@ relations:
   target: grp.nilpotent.maximal-subgroups-normal
   reason: A maximal subgroup of a nilpotent group is normal of prime index; for a group of order p^n the
     prime is p.
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: It defines the subgroups that the theorem describes.
+- atom: grp.cosets.index
+  capability: read
+  reason: The second part describes them by their index.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third part is about the quotient by a maximal subgroup.

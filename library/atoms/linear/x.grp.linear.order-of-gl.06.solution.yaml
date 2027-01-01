@@ -30,7 +30,12 @@ annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - The case $r = n$ is [[grp.linear.order-of-gl]]. Exercise 5 is the wrong way to count the singular
-    $2 \times 2$ matrices. The matrices of rank $r$ form a single orbit of $GL_n \times GL_n$ acting by
-    $(g, h) \cdot M = g M h^{-1}$, which is the method of [[grp.actions.orbit-stabiliser-finite-count]] applied to
-    rank.
+  - The case $r = n$ is [[grp.linear.order-of-gl]]. Exercise 5 is the wrong way to count the singular $2 \times
+    2$ matrices. The matrices of rank $r$ form a single orbit of $GL_n \times GL_n$ acting by $(g, h) \cdot M =
+    g M h^{-1}$, which is the method of [[grp.actions.orbit-stabiliser-finite-count]] applied to rank.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex06
+  scope: The general count of rank r matrices as the number of r-dimensional subspaces times N_q(n,r) for every
+    finite field and r at most n, all ranks for n = 2 over every finite field, and 1, 49, 294, 168 for 3 by 3 matrices
+    over F_2.

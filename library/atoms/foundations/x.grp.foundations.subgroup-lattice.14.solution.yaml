@@ -21,11 +21,9 @@ source:
 solves: x.grp.foundations.subgroup-lattice.14
 techniques:
 - atom: tech.apply-dedekind-modular-law
-  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]]
-    for (b).'
+  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]] for (b).'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]]
-    for (b).'
+  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]] for (b).'
 references:
 - grp.cosets.dedekind-law
 - grp.foundations.false-join-is-product-set
@@ -40,3 +38,10 @@ annotations:
   related_uses:
   - (c) is [[grp.cosets.dedekind-law]]; the modular lattice of normal subgroups is [[grp.order.modular-lattice]];
     the join of two subgroups being larger than the product set is [[grp.foundations.false-join-is-product-set]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.lattice_14
+  scope: Parts (a), (c) and (d) for all groups, and in (b) the witnesses H = <s>, K = <rs> and L = {e, r^2, s, r^2
+    s} in D4, the strict inclusion, the pentagon relations, H v K of order 8, the product set HK = {e, rs, s, r^3}
+    and HK meet L = H. The closing remarks (the inclusion in every lattice, Dedekind's pentagon criterion, modularity
+    of normal subgroups, non-distributivity of V4) are left out.

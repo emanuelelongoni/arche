@@ -24,3 +24,10 @@ relations:
   reason: For unitriangular matrices the inclusion says that a product of a matrix supported from the
     i-th superdiagonal upward with one supported from the j-th upward is supported from the (i + j)-th
     upward; the general theorem is the same additivity of indices without matrices.
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The theorem is about the terms of this series.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: It introduces the commutator subgroup of two subgroups.

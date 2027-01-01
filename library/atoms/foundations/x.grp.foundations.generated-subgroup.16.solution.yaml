@@ -13,8 +13,8 @@ source:
 solves: x.grp.foundations.generated-subgroup.16
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
-  citation: '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at
-    least doubling, must stop inside a finite group.'
+  citation: '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at least doubling,
+    must stop inside a finite group.'
 references:
 - grp.cosets.lagrange
 - grp.foundations.check-on-generators
@@ -24,8 +24,13 @@ references:
 - tech.iterate-until-the-chain-stabilises
 annotations:
   technique_note:
-  - '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at least doubling,
-    must stop inside a finite group.'
+  - '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at least doubling, must
+    stop inside a finite group.'
   related_uses:
-  - '[[grp.series.chain-conditions]]; [[grp.series.composition-series]], whose existence for finite groups
-    is the same kind of argument; [[grp.order.chains-and-antichains]].'
+  - '[[grp.series.chain-conditions]]; [[grp.series.composition-series]], whose existence for finite groups is the
+    same kind of argument; [[grp.order.chains-and-antichains]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.logGenerators
+  scope: Every finite group has a generating set of size at most the base 2 logarithm of its order, and the groups
+    of m-tuples mod 2 have order 2^m and rank m.

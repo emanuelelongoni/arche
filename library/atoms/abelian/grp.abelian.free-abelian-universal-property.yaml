@@ -19,3 +19,10 @@ source:
   last: 149
 references:
 - grp.abelian.false-zn-is-a-free-group
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: It defines a basis of an abelian group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map on the basis extends to a homomorphism.

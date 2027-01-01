@@ -49,6 +49,13 @@ export function subjects(): Subject[] {
   }));
 }
 
+let home: Map<string, Subject> | undefined;
+/** The subject a cluster belongs to. */
+export function subjectOfFamily(cluster: string): Subject {
+  home ??= new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, s])));
+  return home.get(cluster)!;
+}
+
 const MAIN = new Set(["definition", "object", "construction", "representation", "statement", "technique"]);
 
 /** What a family holds, each part in an order in which nothing stands before what it needs from the same family. */

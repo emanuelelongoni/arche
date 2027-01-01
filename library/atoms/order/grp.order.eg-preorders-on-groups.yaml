@@ -14,3 +14,13 @@ source:
   last: 407
 references:
 - grp.order.preorder-quotient
+requires:
+- atom: grp.order.preorder-quotient
+  capability: apply
+  reason: It turns both preorders into partial orders on classes.
+- atom: grp.foundations.cyclic-group
+  capability: recognise
+  reason: The classes of the second preorder are the sets of generators of cyclic subgroups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The quotient of the first preorder is compared with the subgroups of the integers.

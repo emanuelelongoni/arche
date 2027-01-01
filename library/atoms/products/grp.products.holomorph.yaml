@@ -31,3 +31,10 @@ relations:
   target: grp.sylow.order-pq
   reason: Exercise 16 shows that the automorphism group of the non-abelian group of order pq is the group
     of all affine maps of Z/q, which is the holomorph of C_q.
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The holomorph is a semidirect product.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The second factor is the group of all automorphisms.

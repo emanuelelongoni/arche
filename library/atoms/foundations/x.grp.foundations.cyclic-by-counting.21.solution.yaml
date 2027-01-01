@@ -33,9 +33,9 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.21
 techniques:
 - atom: tech.strengthen-the-statement-to-induct
-  citation: '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one
-    power of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
-    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+  citation: '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of
+    $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes from $m$ to $m
+    + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.primitive-root-mod-p
@@ -46,10 +46,17 @@ references:
 - tech.strengthen-the-statement-to-induct
 annotations:
   technique_note:
-  - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power
-    of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes
-    from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.'
+  - '[[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of $p$ sharper
+    than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes from $m$ to $m + 1$. The
+    reduction mod $p$ in step 4 is the move of Exercise 20.'
   related_uses:
-  - '[[grp.homs.units-mod-odd-prime-power]], which is this statement, proved there with the language of
-    homomorphisms; [[grp.homs.powers-near-one]], the lemma of step 2 in general form; [[grp.homs.units-mod-power-of-two]],
-    the case $p = 2$.'
+  - '[[grp.homs.units-mod-odd-prime-power]], which is this statement, proved there with the language of homomorphisms;
+    [[grp.homs.powers-near-one]], the lemma of step 2 in general form; [[grp.homs.units-mod-power-of-two]], the
+    case $p = 2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.unitsModOddPrimePower
+  scope: Cyclicity and order of the units mod p^k for every odd prime, one integer that is a primitive root for
+    every k with the congruences of steps 2 and 3, and for p = 2 the failure of the lemma at j = 1, its truth for
+    j at least 2, and the orders for 5 and the other units mod 2^k. The remarks that step 4 would still be valid
+    and which inequality is needed are left out.

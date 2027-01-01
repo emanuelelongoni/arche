@@ -5,17 +5,19 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { moved } from "../data/garden.json";
 import { CrownEngine } from "../lib/crown/engine";
-import { LEVELS, nameOf, samePick, tiesOf, type CrownIn, type Level, type Pick } from "../lib/crown/types";
+import { DISTANCES, LISTS, nameOf, samePick, tiesOf, type CrownIn, type Distance, type List, type PageIn, type Pick } from "../lib/crown/types";
 import { Header } from "./Mark";
+import { BAR, BAR_BENEATH, ViewBar } from "./views/ViewBar";
 
-const LEVEL_NAMES: Record<Level, string> = { questions: "Questions", ideas: "Ideas", subjects: "Subjects", treatises: "Treatises", inquiries: "Inquiries", readings: "Readings" };
+const LEVEL_NAMES: Record<List | Distance, string> = { atlas: "Atlas", arcs: "Arcs", treatises: "Treatises", subjects: "Subjects", inquiries: "Inquiries", readings: "Readings" };
 const NARROW = "(max-width: 720px)";
-/** The panel: something chosen, or the list of what goes through all subjects. */
-type Panel = Pick | "questions" | "ideas" | null;
+/** The panel: something chosen, or a list of the pages of one level. */
+type Panel = Pick | List | null;
+const isList = (p: Panel): p is List => typeof p === "string";
 
 const old = (name: string) => (moved as Record<string, string>)[`/inquiry/${name}`]?.slice("/inquiry/".length) ?? name;
 
-/** What the address asks for. `in`: a subject, treatise or inquiry. `at`: a reading. */
+/** What the address asks for. `in`: a subject, part of one or inquiry. `at`: a reading. */
 function asked(data: CrownIn, search: string): { panel: Panel; middle: number | null; at: string | null } {
   const q = new URLSearchParams(search);
   const find = (type: Pick["type"], list: { id: string }[], id: string | null): Pick | null => {
@@ -31,7 +33,7 @@ function asked(data: CrownIn, search: string): { panel: Panel; middle: number | 
     (home >= 0 ? ({ type: "inquiry", index: home } as const) : null) ??
     find("subject", data.subjects, name) ??
     find("inquiry", data.inquiries, name) ??
-    find("treatise", data.treatises, name);
+    find("part", data.parts, name);
   const middle = panel?.type === "question" ? data.questions[panel.index].steps[0].at : (find("inquiry", data.inquiries, q.get("middle"))?.index ?? null);
   return { panel, middle, at: q.get("view") };
 }
@@ -40,7 +42,7 @@ function address(data: CrownIn, panel: Panel, middle: number | null, at: string 
   const q = new URLSearchParams();
   if (panel && typeof panel === "object") {
     const { type, index } = panel;
-    const list = { subject: data.subjects, treatise: data.treatises, inquiry: data.inquiries, idea: data.ideas, question: data.questions }[type];
+    const list = { subject: data.subjects, part: data.parts, inquiry: data.inquiries, idea: data.ideas, question: data.questions }[type];
     q.set(type === "idea" ? "idea" : type === "question" ? "ask" : "in", list[index].id);
   }
   if (middle !== null && !(typeof panel === "object" && panel?.type === "question")) q.set("middle", data.inquiries[middle].id);
@@ -54,7 +56,7 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
   const side = useRef<HTMLElement>(null);
   const router = useRouter();
   const [panel, setPanel] = useState<Panel>(null);
-  const [level, setLevel] = useState<Level>("subjects");
+  const [level, setLevel] = useState<Distance>("subjects");
   const [middle, setMiddle] = useState<number | null>(null);
   const [listed, setListed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -172,24 +174,22 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
     ev.preventDefault();
   };
 
-  const toLevel = (l: Level) => {
-    if (l === "questions" || l === "ideas") show(panel === l ? null : l);
+  const toLevel = (l: List | Distance) => {
+    if ((LISTS as readonly string[]).includes(l)) show(panel === l ? null : (l as List));
     else {
-      if (l === "subjects" || panel === "questions" || panel === "ideas") show(null, false);
-      engine.current?.toLevel(l);
+      if (l === "subjects" || isList(panel)) show(null, false);
+      engine.current?.toLevel(l as Distance);
     }
   };
   const chosen = panel && typeof panel === "object" ? panel : null;
-  const through = panel === "questions" || chosen?.type === "question" ? "questions" : panel === "ideas" || chosen?.type === "idea" ? "ideas" : null;
+  const through: List | null = isList(panel) ? panel : chosen?.type === "question" ? "atlas" : chosen?.type === "idea" ? "arcs" : null;
   const turned = middle !== null && chosen?.type !== "question";
 
   return (
     <div className="crown">
       <Header>
+        <ViewBar here="/map" />
         <div className="top__side">
-          <Link className="btn btn--quiet top__all" href="/library" prefetch={false}>
-            Everything by name
-          </Link>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
             {listed ? "As a crown" : "As a list"}
           </button>
@@ -221,8 +221,8 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
           </p>
         )}
         <nav className="levels" aria-label="How near">
-          {LEVELS.map((l) => (
-            <button key={l} type="button" aria-pressed={through ? l === through : l === level} data-through={l === "questions" || l === "ideas" || undefined} onClick={() => toLevel(l)}>
+          {[...LISTS, ...DISTANCES].map((l) => (
+            <button key={l} type="button" aria-pressed={through ? l === through : l === level} data-through={(LISTS as readonly string[]).includes(l) || undefined} onClick={() => toLevel(l)}>
               {LEVEL_NAMES[l]}
             </button>
           ))}
@@ -238,8 +238,10 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
 
 /** What covers the crown at its edges. */
 function insets(open: boolean) {
-  if (window.matchMedia(NARROW).matches) return { left: 6, right: 6, top: 60, bottom: open ? Math.round(window.innerHeight * 0.46) : 70 };
-  return { left: open ? 416 : 24, right: 24, top: 64, bottom: 68 };
+  // The bar with the views has a line of its own there (viewbar.css).
+  const bar = window.matchMedia(BAR_BENEATH).matches ? BAR : 0;
+  if (window.matchMedia(NARROW).matches) return { left: 6, right: 6, top: 60 + bar, bottom: open ? Math.round(window.innerHeight * 0.46) : 70 };
+  return { left: open ? 416 : 24, right: 24, top: 64 + bar, bottom: 68 };
 }
 
 interface SaidProps {
@@ -253,14 +255,30 @@ interface SaidProps {
 }
 
 function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
-  if (panel === "questions" || panel === "ideas") {
-    const type = panel === "questions" ? "question" : "idea";
+  if (panel === "treatises")
     return (
       <>
-        <h2>{panel === "questions" ? "Seven questions to ask of everything" : "One idea through several subjects"}</h2>
-        <p className="side__about">{panel === "questions" ? "Each one turns the crown: another inquiry comes to the middle, and everything else finds its place around it." : "Each one is a thread through the crown."}</p>
+        <h2>Treatises</h2>
+        <p className="side__about">Each is one argument, told beside a picture that moves with it.</p>
         <ul className="side__list">
-          {data[panel].map((t, i) => (
+          {data.parts.map((t, i) => t.page && <PageRow key={t.id} page={t.page} onShow={() => show({ type: "part", index: i })} />)}
+        </ul>
+      </>
+    );
+  if (isList(panel)) {
+    const type = panel === "atlas" ? "question" : "idea";
+    const all = (panel === "atlas" ? data.questions : data.ideas).map((t, i) => ({ t, i }));
+    const others = all.filter(({ t }) => !t.page);
+    return (
+      <>
+        <h2>{LEVEL_NAMES[panel]}</h2>
+        <p className="side__about">{panel === "atlas" ? "One question put to every subject. Another inquiry comes to the middle, and everything else finds its place around it." : "One idea carried through several subjects, as a thread through the crown."}</p>
+        <ul className="side__list">
+          {all.map(({ t, i }) => t.page && <PageRow key={t.id} page={t.page} onShow={() => show({ type, index: i })} />)}
+        </ul>
+        {others.length > 0 && <h3>To come</h3>}
+        <ul className="side__list">
+          {others.map(({ t, i }) => (
             <li key={t.id}>
               <button type="button" onClick={() => show({ type, index: i })}>
                 {type === "question" ? t.about : t.title}
@@ -287,11 +305,12 @@ function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
     return (
       <>
         <p className="side__kind">
-          <button type="button" onClick={() => show(type === "idea" ? "ideas" : "questions")}>
-            {type === "idea" ? "All ideas" : "All questions"}
+          <button type="button" onClick={() => show(type === "idea" ? "arcs" : "atlas")}>
+            {type === "idea" ? "Arcs" : "Atlas"}
           </button>
         </p>
         <h2>{type === "idea" ? t.title : t.about}</h2>
+        {t.page && <Read page={t.page} />}
         {type === "idea" ? (
           <>
             <p className="side__about">{t.about}</p>
@@ -330,7 +349,7 @@ function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
 
   if (type === "subject") {
     const s = data.subjects[index];
-    const own = [...new Set(data.inquiries.filter((q) => q.subject === index).map((q) => q.treatise))];
+    const own = [...new Set(data.inquiries.filter((q) => q.subject === index).map((q) => q.part))];
     const share = (into: boolean) => {
       const count = new Map<number, number>();
       for (const t of tiesOf(data)) {
@@ -350,14 +369,23 @@ function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
         </p>
         <h2>{s.title}</h2>
         <p className="side__about">{s.about}</p>
-        <h3>Its treatises</h3>
+        {s.page && <Read page={s.page} />}
+        {own.some((t) => data.parts[t].page) && (
+          <>
+            <h3>Treatises</h3>
+            <ul className="side__list">
+              {own.map((t) => data.parts[t].page && <PageRow key={t} page={data.parts[t].page} onShow={() => show({ type: "part", index: t })} />)}
+            </ul>
+          </>
+        )}
+        <h3>Its parts</h3>
         <ul className="side__list">
           {own.map((t) => (
             <li key={t}>
-              <button type="button" onClick={() => show({ type: "treatise", index: t })}>
-                {data.treatises[t].title}
+              <button type="button" onClick={() => show({ type: "part", index: t })}>
+                {data.parts[t].title}
               </button>
-              <p>{data.treatises[t].about}</p>
+              <p>{data.parts[t].about}</p>
             </li>
           ))}
         </ul>
@@ -387,9 +415,9 @@ function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
     );
   }
 
-  if (type === "treatise") {
-    const t = data.treatises[index];
-    const own = data.inquiries.flatMap((q, i) => (q.treatise === index ? [i] : []));
+  if (type === "part") {
+    const t = data.parts[index];
+    const own = data.inquiries.flatMap((q, i) => (q.part === index ? [i] : []));
     const subject = data.inquiries[own[0]]?.subject;
     return (
       <>
@@ -402,6 +430,7 @@ function Said({ data, panel, middle, why, show, around, home }: SaidProps) {
         )}
         <h2>{t.title}</h2>
         <p className="side__about">{t.about}</p>
+        {t.page && <Read page={t.page} />}
         <h3>Its inquiries</h3>
         <ul className="side__list">
           {own.map((i) => (
@@ -433,8 +462,8 @@ function SaidOfInquiry({ data, index, middle, why, show, around, Inquiry }: Chos
           {data.subjects[q.subject].title}
         </button>
         <i aria-hidden="true" />
-        <button type="button" onClick={() => show({ type: "treatise", index: q.treatise })}>
-          {data.treatises[q.treatise].title}
+        <button type="button" onClick={() => show({ type: "part", index: q.part })}>
+          {data.parts[q.part].title}
         </button>
       </p>
       <h2>{nameOf(q)}</h2>
@@ -467,7 +496,7 @@ function SaidOfInquiry({ data, index, middle, why, show, around, Inquiry }: Chos
       </p>
       {ideas.length > 0 && (
         <>
-          <h3>Ideas that pass through</h3>
+          <h3>Arcs that pass through</h3>
           <p className="side__row">
             {ideas.map((i) => (
               <button key={i} type="button" data-sun onClick={() => show({ type: "idea", index: i })}>
@@ -501,6 +530,30 @@ function Some({ title, list, Inquiry }: { title: string; list: { i: number; says
     </>
   );
 }
+
+/** The way to a page of its own. */
+const Read = ({ page }: { page: PageIn }) => (
+  <p className="side__go">
+    <Link className="btn" href={page.href} prefetch={false}>
+      Read: {page.question}
+    </Link>
+  </p>
+);
+
+/** A page in a list: its question leads to it, and beside its name one can see where it stands. */
+const PageRow = ({ page, onShow }: { page: PageIn; onShow(): void }) => (
+  <li>
+    <Link href={page.href} prefetch={false}>
+      {page.question}
+    </Link>
+    <p>
+      {page.title}.{" "}
+      <button type="button" className="side__where" onClick={onShow}>
+        On the map
+      </button>
+    </p>
+  </li>
+);
 
 const Leaf = () => (
   <svg viewBox="-9 -28 18 28" width="10" height="16" aria-hidden="true">

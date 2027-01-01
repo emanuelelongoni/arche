@@ -13,8 +13,8 @@ source:
 solves: x.grp.foundations.group-axioms.09
 techniques:
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is
-    $4$, and it breaks step (3).'
+  citation: '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is $4$, and it
+    breaks step (3).'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.units-mod-n-form-a-group
@@ -22,9 +22,14 @@ references:
 - tech.look-at-the-smallest-case
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is $4$, and
-    it breaks step (3).'
+  - '[[tech.look-at-the-smallest-case]]: the first $n$ to try after the primes $2$ and $3$ is $4$, and it breaks
+    step (3).'
   related_uses:
-  - Step (6) is the move of [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]].
-    The group of non-zero residues mod a prime is shown to be cyclic in lesson 11 (`grp.foundations.units-mod-p-cyclic`),
+  - Step (6) is the move of [[grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication]]. The group
+    of non-zero residues mod a prime is shown to be cyclic in lesson 11 (`grp.foundations.units-mod-p-cyclic`),
     as a case of [[grp.foundations.cyclic-by-counting]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.groupAxioms09
+  scope: The failure at n=4 and at every composite n, the other steps for every n at least 2 assuming step (3),
+    and the group property for primes.

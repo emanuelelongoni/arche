@@ -38,3 +38,10 @@ lean:
   declaration: Arche.Lessons.ModulesPid.SubmoduleFree.submoduleBasis
   scope: Induction on the last coordinate gives a basis of size at most the ambient dimension. The kernel basis
     is extended by a lift of a nonzero image generator, with the zero image handled separately.
+requires:
+- atom: ring.ideals.pid
+  capability: apply
+  reason: The last coordinates form an ideal, and this ideal has one generator.
+- atom: mod.free.basis
+  capability: recognise
+  reason: The chosen element and a basis of the kernel are shown to be a basis.

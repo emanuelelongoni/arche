@@ -15,10 +15,17 @@ body: |-
 
   Each row and each column lists every symbol once, and $e$ is a two-sided identity. Every element is its own inverse. But $(a \ast a) \ast b = e \ast b = b$, while $a \ast (a \ast b) = a \ast c = d$. So the operation is not associative.
 
-  *Where the argument fails.* The row-and-column property is equivalent to the solvability and uniqueness of the equations $ax = b$ and $ya = b$, and with an identity it gives everything in the definition of a group except associativity, which it does not touch. The derivation for $n \le 4$ found only group tables because there were so few squares, not because of a general reason.
+  *Where the argument fails.* The row-and-column property is equivalent to the solvability and uniqueness of the equations $ax = b$ and $ya = b$, and with an identity it gives each element a left inverse and a right inverse. It gives neither associativity nor that the two inverses agree. The derivation for $n \le 4$ found only group tables because there were so few squares, not because of a general reason.
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 539
   last: 557
 refutes: grp.foundations.false-latin-square-is-a-group-table
 references: []
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.latin_square_not_group
+  scope: The table is a Latin square with identity, every element is its own inverse, the two stated products differ,
+    and no group on five elements has this multiplication; the row and column property is equivalent to unique solvability
+    (inverses are the case of the identity on the right side). A second loop of order 5 shows that left and right
+    inverses may differ. The remark on squares of order at most four is left out.

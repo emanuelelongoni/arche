@@ -1,6 +1,6 @@
 # Lane techniques
 
-Text by Opus 5.6 and Opus 5.6 subagents, 25 December 2026. No independent review and no Lean certificate exists for any of it. Branch claude/project-thread-qf44qw, merged into claude/inquiry-uniform-fibres.
+Text by Opus 5.6 and Opus 5.6 subagents, 25 December 2026. No independent review and no Lean certificate exists for any of it. Pull request 1721, merged into claude/inquiry-uniform-fibres.
 
 ## Independent review wanted
 1. The 62 technique pages, library/atoms/techniques/tech.<name>.yaml, all names in library/techniques/situations.yaml (tech.move-a-pair-that-never-meets is older). Look first at "Where it fails": each example must break the step it names. Then the tables: each cell must say what the linked proof does. The writer of the lane read about 20 of the pages in full and the part "Where it fails" of nearly all the others; the rest was read only by the subagent that wrote it.

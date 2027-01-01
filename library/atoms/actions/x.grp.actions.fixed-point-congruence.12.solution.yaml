@@ -42,5 +42,11 @@ annotations:
   - '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
   related_uses:
   - The number of $p$-cycles and their centraliser in $S_p$ are found from cycle types in [[grp.permutations.conjugacy-is-cycle-type]];
-    the count of elements of order $p$ in a group whose order $p$ divides is taken modulo $p$ in the lesson
-    on Cauchy's theorem ([[grp.actions.cauchy]]); [[x.grp.actions.fixed-point-congruence.06]].
+    the count of elements of order $p$ in a group whose order $p$ divides is taken modulo $p$ in the lesson on Cauchy's
+    theorem ([[grp.actions.cauchy]]); [[x.grp.actions.fixed-point-congruence.06]].
+lean:
+  path: lean/Arche/Lessons/Sol/First/B04.lean
+  declaration: Arche.Lessons.Sol.First.B04.wilson_solution
+  scope: 'For every prime p: there are (p-1)! p-cycles, the rotation of order p acts on them by conjugation, the
+    fixed ones are its p-1 non-identity powers, so (p-1)! is -1 mod p; and the counts 24 = 4 + 20 in 4 orbits of
+    5 for p = 5. p-cycles are described by cycle type.'

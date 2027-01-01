@@ -1,6 +1,7 @@
 // What a drill needs in the browser: its words with the mathematics set, and its key. The files are
 // described in library/drills/README.md.
 import type { CheckView } from "./check";
+import type { Signs } from "./study/signs";
 
 export interface DrillView {
   id: string;
@@ -21,6 +22,8 @@ export interface DrillView {
   make?: string;
   /** Yes is 0 and no is 1; places are counted from 0. */
   answer: number[];
+  /** Which wrong answers show a mistake that comes back. */
+  signs?: Signs[];
 }
 
 export type PileItem = { type: "drill"; drill: DrillView } | { type: "check"; check: CheckView } | { type: "family"; name: string };

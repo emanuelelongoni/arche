@@ -9,13 +9,15 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/` | The page of the day, with what Archē is for a visitor, and with the next step and the way for somebody who studies here; or the reader's own work alone, as they like. |
 | `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
 | `/day/<date>` | The page of a day that has been. |
-| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
+| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the atlas down to a single reading. |
+| `/views/<view>` | The whole catalogue in one order, five times: what rests on what, what throws light on what, what is a case of what, what is made of what, and what is proved by what. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/inquiry/<name>/<number>` | One chapter of an inquiry that is written out: text, tasks with hints, things to work with, and its question, which is asked again as the reader knows more. Then `/inquiry/<name>` lists the chapters in place of the answer. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
+| `/subject/<tree>` | A subject that has a text of its own: its history beside one scene, then its neighbours, then its parts. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
 | `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
@@ -38,7 +40,9 @@ One thing to do, large, that opens a reading. A new one comes at midnight where 
 - **Families say what the reader does**, not what subject it is: something to move, a game, a proof to look at, a wager, a trick, something to build, a riddle, something from the world. Neighbouring days are of different families, and the subjects take turns. A family for each subject would ask of every idea to which subject it belongs, and would give each subject one kind of post for ever.
 - **The subject shows in the look.** A post sets the roles by its `data-style` (`--ground`, `--paper`, `--ink`, `--quiet`, `--line`, `--accent`, `--on-accent`, `--display`, `--text`), may add a few rules, and names the real things that its look comes from. What stays the same everywhere: the way home, the date line, where the words stand, how a button behaves, the way to the reading.
 - **It must work before it is explained.** One thing to do in the first five seconds, a true picture, a title that states or asks something, and then the reading. Every sentence in it is mathematics and is checked as such.
-- **A special reading** (`components/days/stories/`), under the picture and in the colours of the day. It opens when somebody asks for it, so that the page stays short, and has the address `/day/<date>#story`. It is for everybody: no knowledge is asked for, and it is not trivial. It has one idea, told through people, places and things that really happened, with the thought itself made plain once, and it ends where the picture began. Something to try may stand in the middle. Every fact has a source that was opened, named at the end. So it can be linked from readings and found again. The owner's word for the tone: like an article in Quanta Magazine.
+- **A special reading** (`components/days/stories/`), under the picture and in the colours of the day. It opens when somebody asks for it, so that the page stays short, and has the address `/day/<date>#story`. It is for everybody: no knowledge is asked for, and it is not trivial. It has one idea, told through people, places and things that really happened, with the thought itself made plain once, and it ends where the picture began. Something to try may stand in the middle. Every fact has a source that was opened, named at the end. What a story says without a proof, and without a link to one, it names there too (`trust`). So it can be linked from readings and found again. The owner's word for the tone: like an article in Quanta Magazine.
+- **Pictures in every story** (the owner, 27 December 2026). A story has several, spread over its length, one wherever a sentence asks the reader to see something: a board, a graph, a solid, a calendar leaf. They stand in `components/days/pictures/`, one file for each story, drawn with `Plate` in the colours of the day, and wherever they can they are computed from the same numbers as the text. A caption says what one sees, and `says` tells it to somebody who can't. They are mathematics and are checked as such. Look at each at 390 pixels too.
+- **What a story does not do.** It doesn't speak about itself. An argument that it quotes stands in its author's words, and then the story says what they mean and where they fall short. It tells what people believed, theology above all, as they meant it and no larger than the source has it, and never so that they look foolish.
 - **Three things from the library**, chosen by hand with a reason in words: one step further, what it stands on, alike somewhere else. They exist already and are not made for the day. Their pictures are figures of those readings in the colours of the day (`node scripts/day-art.mjs`, from `lib/days/cards.ts`). A past day keeps its three.
 - **Chosen in advance**: `PLAN` has one post for each day from `FIRST`. A day that is over is never changed. After the last planned day the posts come round again, and the page says when they were first shown. Days to come are not offered anywhere and have no page, though the pictures and texts of planned days lie on the server from the moment they are merged.
 - A new post needs an entry in `POSTS`, a component, its story, its rules in `app/days.css`, its pictures (`node scripts/day-art.mjs`, then `node scripts/day-posters.mjs <site> <id>`) and a line in `PLAN`. `tests/unit/days.test.ts` checks its links, titles and pictures.
@@ -73,17 +77,19 @@ So there is **one plant, seen from above**. It grows from a seed in the middle, 
 
 An outline for which no need is traced gets the median height of its subject: in the middle it would claim to rest on nothing.
 
-**The levels** stand in one line at the foot, from the widest to the nearest: *Questions, Ideas, Subjects, Treatises, Inquiries, Readings*. The last four are distances: pressing one goes there, and zooming moves the mark along. The first two go through all subjects, are set in italic, and open a list.
+**The levels** stand in one line at the foot, from the widest to the nearest: *Atlas, Arcs, Treatises, Subjects, Inquiries, Readings*. The last three are distances: pressing one goes there, and zooming moves the mark along. The first three are set in italic and open a list of pages: first those one can read, then what is to come.
 
-- **An idea** (an arc of the plan) is a thread in `--sun` through the inquiries it visits, with its steps numbered on the crown and told in the panel.
-- **A question** (a turn of the plan) turns the crown: the inquiry at its root comes to the middle, and everything else finds its place by how long the way to it is along the links. Any inquiry can be put in the middle in the same way.
+The plan divides each subject into groups of inquiries and calls these treatises. On the map they are *parts*, because since December 2026 a treatise is a text of its own, one argument beside one moving picture. A part that has such a text leads to it, and its name is larger and darker. Subjects, arcs and pages of the atlas lead to their texts in the same way.
+
+- **An arc** is a thread in `--sun` through the inquiries it visits, with its steps numbered on the crown and told in the panel.
+- **A page of the atlas** (a question, or turn, of the plan) turns the crown: the inquiry at its root comes to the middle, and everything else finds its place by how long the way to it is along the links. Any inquiry can be put in the middle in the same way.
 - `--sun` is used for these two only.
 
-**The panel** says what is chosen and leads on from there: a subject to its treatises and to the subjects it takes most from and gives most to; a treatise to its inquiries; an inquiry to its readings, the ideas that pass through it, what it rests on, what goes on from it and what to compare it with, with the plan's reason where somebody wrote one. This is what the roots were for. Threads are drawn on the crown at the same time, but nobody has to hit one with the pointer. On a phone the panel is a sheet over the lower half.
+**The panel** says what is chosen and leads on from there: a subject to its page, its treatises, its parts and to the subjects it takes most from and gives most to; a part to its treatise and its inquiries; an inquiry to its readings, the arcs that pass through it, what it rests on, what goes on from it and what to compare it with, with the plan's reason where somebody wrote one. This is what the roots were for. Threads are drawn on the crown at the same time, but nobody has to hit one with the pointer. On a phone the panel is a sheet over the lower half.
 
-**Words.** A subject has its name at every distance; treatises, inquiries and readings get theirs when there is room (`TREATISES`, `INQUIRIES`, `READINGS` in `lib/crown/engine.ts` say from how many pixels an inquiry has). Words are never smaller than 13 px and never lie across one another: one without room waits. What is pointed at or chosen always has its name. Leaves grow more slowly than the picture, which makes room for words near by.
+**Words.** A subject has its name at every distance; parts, inquiries and readings get theirs when there is room (`PARTS`, `INQUIRIES`, `READINGS` in `lib/crown/engine.ts` say from how many pixels an inquiry has). Words are never smaller than 13 px and never lie across one another: one without room waits. What is pointed at or chosen always has its name. Leaves grow more slowly than the picture, which makes room for words near by.
 
-**Moving about.** Wheel or pinch zooms to the pointer, dragging pans. A click on a name or a shoot chooses it; near by, a click on a leaf opens its reading. Arrow keys go from inquiry to inquiry, Enter to the panel, plus and minus zoom, Escape closes, turns back and goes out, in this order. The address holds what is chosen and the view (`?in=<subject, treatise or inquiry>`, `?idea=`, `?ask=`, `?at=<reading>`, `?middle=`, `?view=`), so Back returns to the same place.
+**Moving about.** Wheel or pinch zooms to the pointer, dragging pans. A click on a name or a shoot chooses it; near by, a click on a leaf opens its reading. Arrow keys go from inquiry to inquiry, Enter to the panel, plus and minus zoom, Escape closes, turns back and goes out, in this order. The address holds what is chosen and the view (`?in=<subject, part or inquiry>`, `?idea=`, `?ask=`, `?at=<reading>`, `?middle=`, `?view=`), so Back returns to the same place.
 
 **Growth.** On a first visit the crown grows from the seed in 1.7 seconds. After that nothing moves by itself, and nothing is drawn while nothing moves. Under `prefers-reduced-motion` there is no growth, no inertia and no flight.
 
@@ -92,6 +98,30 @@ An outline for which no need is traced gets the median height of its subject: in
 **Growing further.** A new subject is a new file in the plan and needs nothing here. Other disciplines can grow in the same crown or in one beside it; that is not decided.
 
 **The list.** The designed inquiries and their readings as nested lists of links, one press away ("As a list"), and always present for a screen reader.
+
+## The views
+
+The crown answers one question, where something stands. Whoever comes with another one had only the list by name. So since December 2026 there are five more pictures of the same catalogue. Each shows one relation that the library records, and nothing else. One bar joins them with the map and the list by name, on all seven pages (`components/views/ViewBar.tsx`).
+
+| View | The relation | The picture |
+|---|---|---|
+| `rests-on` | `needs` of the plan, between written readings, also through readings that are not written yet. A need that others already give is left out. | A mountain of paper. A sheet is a step: a reading stands one higher than the highest that it needs. The subjects lie round it. |
+| `throws-light-on` | `illuminates` between atoms, with the reason. | A town at night. A family stands together, and what helps to see others hangs above it as a lamp, brighter the more it helps. |
+| `is-a-case-of` | `generalises` and `specialises` between atoms. | Mobiles. A statement hangs from the least general one that covers it; a dashed wire leads to the others. Thirty-four hang at a time: the largest, those of one subject, or any that is looked for. |
+| `is-made-of` | What an atlas page, an arc, a subject, a treatise and an inquiry go through or link to. | Six storeys of glass. |
+| `is-proved-by` | `techniques` on proofs, for ideas that prove at least four statements. | A cloth: a thread for an idea, a column for a subject, a knot for the theorems. It is a table, and stays one for a screen reader. |
+
+`helps` and `leads` of the plan have no view, because together they run in large circles and give no order. History has none either, until dates with their sources are in the library.
+
+**A colour world for each.** As for a treatise, the matter chooses paper and ink: green paper, night, the colours of Calder on white, ochre, madder red. They are set in `app/views/views.css` under the names of the tokens, so that the line at the top follows.
+
+**The panel says the same in words.** Everything one can find in a picture is in the panel too, as lists of buttons: a search among the titles, what is chosen, and what is directly below and above it. Beside it stands the reason where somebody wrote one. The canvas needs no pointer: arrow keys turn it, plus and minus zoom, Escape lets go.
+
+**A way on the mountain.** One marks where one wants to get and what one knows; the panel lists what lies between, from the bottom up, and the mountain shows it. This says only what rests on what. How sure the site is that somebody knows something, and what to do today, is for `/next/path`.
+
+**The address** holds what is chosen (`?at=`), the goals (`?to=`), what is known (`?know=`) and the subject (`?in=`), so Back returns to the same place and a way can be sent to somebody.
+
+**How it is made.** The server writes one file for each view when the site is built (`lib/views/data.ts`), and only its own page fetches it. `lib/views/space.ts` is the camera, the hand and the words; `lib/views/scenes/` has one file for each picture. There is no library for three dimensions: the pictures are points, lines and sheets, drawn from the back to the front on a flat canvas, and only when something changes. A picture comes in with one short turn, and not under `prefers-reduced-motion`.
 
 ## The mark
 
@@ -206,7 +236,7 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the cuts of Newsreader in `public/fonts/` (README.md, "How fast it is") and at the code letters that `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
 New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading; `--sun` and `--sun-soft` for ideas and questions; `--leaf-warm` and `--leaf-cool`, the ends of the green of the crown.
 

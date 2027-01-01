@@ -14,6 +14,8 @@ export interface Question {
   form: number;
   /** The last version it has read. */
   since: number;
+  /** Which life of the account that was in. It has a new one when a nightly copy was brought back. */
+  life?: number;
   send: Sent[];
 }
 export interface Reply {

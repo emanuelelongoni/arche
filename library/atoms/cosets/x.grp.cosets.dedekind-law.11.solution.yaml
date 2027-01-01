@@ -24,16 +24,16 @@ solves: x.grp.cosets.dedekind-law.11
 techniques:
 - atom: tech.apply-dedekind-modular-law
   citation: '[[tech.squeeze-by-coprime-divisibility]], for $N \cap HK = \lbrace e \rbrace$; [[tech.apply-dedekind-modular-law]],
-    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]],
-    in (b) and (c).'
+    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]], in (b) and
+    (c).'
 - atom: tech.drop-a-hypothesis
   citation: '[[tech.squeeze-by-coprime-divisibility]], for $N \cap HK = \lbrace e \rbrace$; [[tech.apply-dedekind-modular-law]],
-    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]],
-    in (b) and (c).'
+    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]], in (b) and
+    (c).'
 - atom: tech.squeeze-by-coprime-divisibility
   citation: '[[tech.squeeze-by-coprime-divisibility]], for $N \cap HK = \lbrace e \rbrace$; [[tech.apply-dedekind-modular-law]],
-    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]],
-    in (b) and (c).'
+    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]], in (b) and
+    (c).'
 references:
 - grp.solvable.schur-zassenhaus
 - grp.sylow.order-pq
@@ -43,8 +43,8 @@ references:
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], for $N \cap HK = \lbrace e \rbrace$; [[tech.apply-dedekind-modular-law]],
-    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]],
-    in (b) and (c).'
+    to intersect the product $KN$ with the subgroup $HK$ that contains $K$; [[tech.drop-a-hypothesis]], in (b) and
+    (c).'
   related_uses:
   - '[[grp.solvable.schur-zassenhaus]], where coprimality and Dedekind''s law meet again; [[grp.sylow.order-pq]];
     Exercise 10.'
@@ -64,3 +64,9 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness for (b) is in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B38.lean
+  declaration: Arche.Lessons.Sol.L1.B38.dedekind_law_11
+  scope: Part (a) for finite H, K, N in any group, the S3 witness for (b) including the failing intersection, and
+    the order 2 witness for (c). The remarks on which hypotheses the proof used and the report of the script search
+    are left out.

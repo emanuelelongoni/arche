@@ -17,3 +17,13 @@ source:
   first: 148
   last: 158
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The complement of the normal subgroup is a Sylow subgroup.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The group splits in this way.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient by the complement is a p-group.

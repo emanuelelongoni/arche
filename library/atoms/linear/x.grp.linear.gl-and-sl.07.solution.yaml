@@ -11,7 +11,7 @@ body: |-
 
   *It is true in some cases.* For $n = 1$, $SL_1(F) = \lbrace 1 \rbrace$ and $Z = GL_1(F)$. For $F = \mathbb{R}$ and $n = 3$: $\det(cI) = c^3$, which is $1$ only for $c = 1$, so the intersection is trivial; and for $A \in GL_3(\mathbb{R})$ let $c$ be the real cube root of $\det A$; then $c^{-1}A$ has determinant $c^{-3}\det A = 1$ and $A = (c^{-1}A)(cI)$.
 
-  So the answer depends on whether every element of $F^\ast$ is an $n$-th power and whether $1$ is the only $n$-th root of $1$ in $F$. Contrast [[grp.linear.sl-normal-in-gl]], where the complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ always works but is not normal.
+  So the answer depends on whether every element of $F^\ast$ is an $n$-th power and whether $1$ is the only $n$-th root of $1$ in $F$. Contrast [[grp.linear.sl-normal-in-gl]], where the complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ always works, but is not normal when $n \ge 2$ and $F$ has more than two elements.
 source:
   path: lessons/groups/linear/01-gl-and-sl.md
   first: 565
@@ -30,7 +30,12 @@ annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'
   related_uses:
-  - The exact condition, phrased with the centre of $SL_n(F)$, is part of [[grp.linear.centre-of-gl]]
-    and [[grp.linear.projective-groups]], where the quotient $GL_n(F)/(SL_n(F) Z)$ is identified with
-    $F^\ast$ modulo $n$-th powers. The same test, both normal, trivial intersection, product the whole
-    group, is applied in [[grp.products.internal-direct-product]].
+  - The exact condition, phrased with the centre of $SL_n(F)$, is part of [[grp.linear.centre-of-gl]] and [[grp.linear.projective-groups]],
+    where the quotient $GL_n(F)/(SL_n(F) Z)$ is identified with $F^\ast$ modulo $n$-th powers. The same test, both
+    normal, trivial intersection, product the whole group, is applied in [[grp.products.internal-direct-product]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution07
+  scope: The claim is false (witness F_3, n=2), with both subgroups normal for every field and n, the two failures
+    over F_3 and over R for n=2, the true cases n=1 and R with n=3, and for every field and n at least 1 the criterion
+    by n-th roots of 1 and n-th powers. The closing contrast with the non-normal complement is left out.

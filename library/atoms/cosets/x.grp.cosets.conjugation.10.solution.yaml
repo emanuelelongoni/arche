@@ -23,10 +23,16 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - 'The same false step is the subject of [[grp.cosets.false-conjugate-into-is-equal]]. It matters for
-    the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]): the condition "$g N g^{-1} \subseteq
-    N$ for every $g$" does give equality, because it is applied to $g^{-1}$ as well.'
+  - 'The same false step is the subject of [[grp.cosets.false-conjugate-into-is-equal]]. It matters for the definition
+    of a normal subgroup ([[grp.cosets.normal-subgroup]]): the condition "$g N g^{-1} \subseteq N$ for every $g$"
+    does give equality, because it is applied to $g^{-1}$ as well.'
 requires:
 - atom: grp.cosets.eg-affine-group-of-q
   capability: apply
   reason: The affine group gives a conjugate that is a proper subset of H.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.conjugation10
+  scope: Steps (1) to (3) hold for every group, the argument's conclusion holds for finite H, the integers match
+    the even integers properly, and in the affine maps of Q the conjugate of the integer translations is the even
+    translations, a proper subset.

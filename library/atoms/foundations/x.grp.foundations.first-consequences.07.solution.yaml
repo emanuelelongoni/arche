@@ -19,9 +19,14 @@ references:
 - grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
 annotations:
   technique_note:
-  - None from the registry. Each step is checked against the hypotheses, and the false conclusion is confirmed
-    by a witness.
+  - None from the registry. Each step is checked against the hypotheses, and the false conclusion is confirmed by
+    a witness.
   related_uses:
   - The same slip, using an identity or an inverse on the side where it was not given, is what [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]]
-    avoids by bringing in the left inverse $c$ of $b$. Exercise 8 puts in order the correct proof for
-    a right identity with right inverses, where this same first step, $ba = (ba)e$, is legitimate.
+    avoids by bringing in the left inverse $c$ of $b$. Exercise 8 puts in order the correct proof for a right identity
+    with right inverses, where this same first step, $ba = (ba)e$, is legitimate.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.firstConsequences07
+  scope: Steps (2) to (6) are valid in any semigroup with a left identity, given what each uses, and on the two-element
+    semigroup x*y=y step (1) fails and there is no identity.

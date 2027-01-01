@@ -35,11 +35,11 @@ references:
 - grp.products.complement
 annotations:
   related_uses:
-  - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of
-    this kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$ is not
-    normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n - 1$. For $n
-    = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect product; for $n \ge
-    4$ neither factor is normal.
+  - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of this
+    kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$ is not normal when
+    $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n - 1$. For $n = 3$ the factor
+    $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect product; for $n \ge 4$ neither factor
+    is normal.
 title: A cycle and a point stabiliser
 gist: The point stabiliser and the cyclic group give a unique factorisation in either order.
 steps:
@@ -74,3 +74,8 @@ requires:
 - atom: grp.cosets.factorisation-reverses
   capability: apply
   reason: Turns $SC=S_n$ into $CS=S_n$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.cycleAndStabiliser
+  scope: 'For every n at least 2: the trivial intersection, sizes, SC and CS equal to S_n, the unique factorisation
+    and how the exponent is determined. Annotations are left out.'

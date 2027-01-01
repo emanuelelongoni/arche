@@ -13,3 +13,13 @@ source:
   first: 141
   last: 147
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: It gives the rotations and reflections that are multiplied.
+- atom: grp.cosets.index
+  capability: read
+  reason: The rotations form a subgroup of index two.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The determinant is a homomorphism with the rotations as its kernel.

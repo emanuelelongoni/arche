@@ -19,15 +19,14 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.left-right-bijection.proof-check-representatives
 title: Two names of one left coset, two right cosets
-gist: In the symmetric group on three letters a left coset of a subgroup of order two is sent to two different
-  right cosets by its two names.
+gist: In the symmetric group on three letters a left coset of a subgroup of order two is sent to two different right
+  cosets by its two names.
 parts:
 - id: witness
   title: The witness
 - id: failure
   title: Where the argument fails
-  reason: The tests for equality of left cosets and of right cosets are different conditions on the same
-    two elements.
+  reason: The tests for equality of left cosets and of right cosets are different conditions on the same two elements.
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
@@ -35,3 +34,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: Compute the right cosets of (1 3) and (1 2 3), which share a left coset.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B31.lean
+  declaration: Arche.Lessons.Sol.L1.B31.ghToHgWellDefined
+  scope: In S3 the two names of one left coset give different right cosets, with both membership tests, so no map
+    sends every gH to Hg. The remark on the corrected rule with the inverse is left out.

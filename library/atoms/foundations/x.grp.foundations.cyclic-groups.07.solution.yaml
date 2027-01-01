@@ -17,8 +17,8 @@ source:
 solves: x.grp.foundations.cyclic-groups.07
 techniques:
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.pair-off-with-an-involution]]: inversion pairs the generators, and the fixed points
-    are the generators of order at most $2$.'
+  citation: '[[tech.pair-off-with-an-involution]]: inversion pairs the generators, and the fixed points are the
+    generators of order at most $2$.'
 references:
 - grp.foundations.eg-generators-of-c5-and-c4
 - grp.foundations.even-order-has-involution
@@ -29,8 +29,14 @@ references:
 - tech.pair-off-with-an-involution
 annotations:
   technique_note:
-  - '[[tech.pair-off-with-an-involution]]: inversion pairs the generators, and the fixed points are the
-    generators of order at most $2$.'
+  - '[[tech.pair-off-with-an-involution]]: inversion pairs the generators, and the fixed points are the generators
+    of order at most $2$.'
   related_uses:
   - '[[grp.foundations.even-order-has-involution]]; the count of generators in [[grp.foundations.generators-of-cyclic]];
     [[grp.foundations.false-cyclic-unique-generator]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B15.lean
+  declaration: Arche.Lessons.Sol.L1.B15.solution07
+  scope: C1 and C2 have one generator; Z, C3, C4, C6 have two; no cyclic group of any size has exactly three; C5,
+    C8, C10, C12 have four (C_n is taken as the additive group of residues mod n). The general remark that groups
+    of order at least 3 have an even number of generators is not stated separately.

@@ -46,10 +46,10 @@ references:
 - x.grp.cosets.cosets.07.solution
 annotations:
   related_uses:
-  - The classes $HgH$ are double cosets, studied for their own sake later in this cluster; each is the union
-    of one orbit of $H$ acting by left multiplication on $G/H$ ([[grp.actions.coset-action]]). [[x.grp.cosets.cosets.06]]
-    part (b) and [[x.grp.cosets.cosets.07.solution]] part (b) found common transversals that are subgroups; that need
-    not happen in general ([[grp.products.complement]]).
+  - The classes $HgH$ are double cosets, studied for their own sake later in this cluster; each is the union of
+    one orbit of $H$ acting by left multiplication on $G/H$ ([[grp.actions.coset-action]]). [[x.grp.cosets.cosets.06]]
+    part (b) and [[x.grp.cosets.cosets.07.solution]] part (b) found common transversals that are subgroups; that
+    need not happen in general ([[grp.products.complement]]).
 title: Pairing cosets inside double cosets
 gist: Every subgroup of a finite group has a common left and right transversal.
 steps:
@@ -99,7 +99,14 @@ requires:
 relations:
 - relation: illuminates
   target: x.grp.cosets.cosets.07.solution
-  reason: For $H=\lbrace e,(1\,2)\rbrace$ in $S_3$ the construction produces exactly the four two-sided transversals counted in part (d) there.
+  reason: For $H=\lbrace e,(1\,2)\rbrace$ in $S_3$ the construction produces exactly the four two-sided transversals
+    counted in part (d) there.
 - relation: contrasts-with
   target: x.grp.cosets.cosets.06.solution
   reason: There a common transversal can be taken to be a subgroup, which the construction here does not provide.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.cosets19
+  scope: Common transversals for finite groups and for finite subgroups of any group, the facts on double cosets
+    used (partition, cosets meet, equal counts), and the S_3 example. The remarks on Hall's theorem and the open
+    infinite-index question are not formalised.

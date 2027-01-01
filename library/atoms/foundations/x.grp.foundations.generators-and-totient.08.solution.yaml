@@ -17,8 +17,8 @@ source:
 solves: x.grp.foundations.generators-and-totient.08
 techniques:
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed
-    points are excluded. In (b) the same involution evaluates one sum in two orders.'
+  citation: '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed points
+    are excluded. In (b) the same involution evaluates one sum in two orders.'
 references:
 - grp.foundations.even-order-has-involution
 - grp.foundations.wilson-theorem
@@ -26,9 +26,14 @@ references:
 - x.grp.foundations.cyclic-groups.07
 annotations:
   technique_note:
-  - '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed points
-    are excluded. In (b) the same involution evaluates one sum in two orders.'
+  - '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed points are excluded.
+    In (b) the same involution evaluates one sum in two orders.'
   related_uses:
-  - '[[x.grp.foundations.cyclic-groups.07]], where the generators of a cyclic group are paired with their
-    inverses, which is (a) in the language of groups; [[grp.foundations.even-order-has-involution]]; the
-    product of all the units mod $p$ in [[grp.foundations.wilson-theorem]].'
+  - '[[x.grp.foundations.cyclic-groups.07]], where the generators of a cyclic group are paired with their inverses,
+    which is (a) in the language of groups; [[grp.foundations.even-order-has-involution]]; the product of all the
+    units mod $p$ in [[grp.foundations.wilson-theorem]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_even_and_sum
+  scope: phi(n) is even for n at least 3, twice the sum of the coprime a from 1 to n is n phi(n) for n at least
+    2, and at n=1 the formula fails with 1 in U and 1-1 outside U.

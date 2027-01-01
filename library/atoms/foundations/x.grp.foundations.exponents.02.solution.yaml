@@ -7,7 +7,7 @@ body: |-
 
   (a) and (b) translate the power $a^k$ as the multiple $ka$ ([[grp.foundations.integer-powers]]); $(a^m)^n$ is the $n$-th multiple of $ma$. (c) The inverse of $a + b$ is $-(a+b)$, and the reversal rule reads $(-b) + (-a)$; in an abelian group the order does not matter, so this is $-a - b$. (d) Conjugation $b a b^{-1}$ reads $b + a + (-b)$, which in an abelian group is $a$. So the relation reads $a = 2a$, and adding $-a$ to both sides gives $0 = a$. (e) By (d), the relation forces $a = 0$, and for $a = 0$ any $b$ will do. In $\mathbb{Z}/12$ one can also see it directly: $2a \equiv a$ means $a \equiv 0$.
 
-  A relation such as $b a b^{-1} = a^2$ carries information only in a group that is not abelian, as in [[grp.foundations.eg-relation-forces-b-to-the-31]]. That is one reason additive notation is kept for abelian groups ([[grp.foundations.additive-and-multiplicative-notation]]).
+  In an abelian group a relation such as $b a b^{-1} = a^2$ says no more than $a = e$. In a group that is not abelian it can hold with $a \ne e$, as in [[grp.foundations.eg-relation-forces-b-to-the-31]]. That is one reason additive notation is kept for abelian groups ([[grp.foundations.additive-and-multiplicative-notation]]).
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 506
@@ -24,3 +24,9 @@ annotations:
   - None from the registry. The solution is a translation between notations followed by cancellation.
   related_uses:
   - '[[grp.foundations.additive-and-multiplicative-notation]]; [[grp.foundations.eg-multiples-in-z12]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.additive_notation
+  scope: The rewritten identities (a) to (d) in every additive commutative group with integer exponents, the reduction
+    of the relation (d) to a=0, and in Z/12 that a suitable b exists exactly when a=0. The closing remark on why
+    additive notation is used for abelian groups is left out.

@@ -12,4 +12,6 @@ Decide as a reader and as a teacher, and not with a checklist.
 5. Which single thing would the weaker one have to take over from the better one?
 6. Name each sentence that you can refute, with the counterexample.
 
-At most 300 words.
+7. Be severe with the better one. What keeps it from being the best exposition of its question that you know, in a book, a lecture or a paper? Name at most six things, the ones that matter most first.
+
+At most 450 words.

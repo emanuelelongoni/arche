@@ -1,0 +1,49 @@
+id: set.complex.field.proof
+kind: proof
+cluster: set-complex
+status: draft
+title: Numbers as instructions
+gist: Carrying out instructions one after another needs no brackets, and all instructions are made from one quarter
+  turn.
+body: |-
+  *The idea*
+
+  A complex number is an instruction for arrows. To multiply is to carry out one instruction after another, and for this the brackets do not matter.
+
+  *The argument*
+
+  *Step 1.* The laws in (a) hold. For $w=(a,b)$ let $M_w$ be the map $z\mapsto az+bJz$, so that $wz=M_w(z)$. The quarter turn $J$ respects sums and multiples of arrows, and $J(Jz)=-z$. For $v=(c,d)$ we get
+  $$M_w(M_v(z))=a(cz+dJz)+bJ(cz+dJz)=(ac-bd)z+(ad+bc)Jz=M_{wv}(z).$$
+  This says $w(vz)=(wv)z$. The coordinates $ac-bd$ and $ad+bc$ of $wv$ do not change if $w$ and $v$ are exchanged, so $wv=vw$. As $M_w$ respects sums, $w(z+z')=wz+wz'$. The laws for sums hold in each coordinate, and $1\cdot z=z$.
+
+  *Step 2.* Every number other than $0$ has exactly one inverse. If $w=a+bi\ne0$, then $a^2+b^2>0$ and $(a+bi)(a-bi)=a^2+b^2$. So the number in (b) is an inverse. If $u$ and $u'$ are inverses of $w$, then $u=u(wu')=(uw)u'=u'$.
+
+  *Step 3.* No order fits the calculation. Suppose there were one. For $z\ne0$ one of $z$ and $-z$ is positive, and $z^2=(-z)^2$ is its square. So $z^2$ is positive. Hence $1=1^2$ and $-1=i^2$ are both positive. But only one of $1$ and $-1$ may be. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+proves: set.complex.field
+requires:
+- atom: set.complex.numbers
+  capability: apply
+  reason: Multiply by using the quarter turn.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The laws
+  output: The laws in (a) hold.
+- id: s2
+  title: Dividing
+  output: Every number other than $0$ has exactly one inverse.
+  after:
+  - s1
+- id: s3
+  title: No order
+  output: No order fits the calculation.
+  after:
+  - s1

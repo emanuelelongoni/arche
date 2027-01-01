@@ -1,0 +1,29 @@
+id: lin.plane.product
+kind: statement
+cluster: lin-plane
+status: draft
+title: One table after another
+gist: The product of two tables is made so that it does what the two do one after the other.
+body: |-
+  A table $A$ of real numbers with $m$ rows and $n$ columns and the entry $a_{ij}$ in row $i$ and column $j$ carries a list $x=(x_1,\ldots,x_n)$, written as a column, to the list $Ax$ with the $m$ entries $a_{i1}x_1+\cdots+a_{in}x_n$. Let $B$ be a table with $n$ rows and $k$ columns. The *product* $AB$ is the table with $m$ rows and $k$ columns and the entries
+  $$a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}.$$
+  Its $j$-th column is $A$ applied to the $j$-th column of $B$.
+
+  (a) $(AB)x=A(Bx)$ for every list $x$ of $k$ numbers, and $AB$ is the only table with this property. So $AB$ means: first $B$, then $A$.
+
+  (b) $(AB)C=A(BC)$, $A(B+B')=AB+AB'$ and $(A+A')B=AB+A'B$, whenever the sizes fit. Tables of the same size are added entry by entry.
+
+  (c) If $A$ and $B$ have as many rows as columns, the same number for both, and can be undone by $A^{-1}$ and $B^{-1}$, then $AB$ can be undone, and $(AB)^{-1}=B^{-1}A^{-1}$.
+
+  (d) For tables with two rows and two columns the determinant $ad-bc$ of $AB$ is the product of the determinants of $A$ and of $B$.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: lin.plane.tables
+  capability: read
+  reason: The smallest case is a table that moves the plane.
+- atom: lin.plane.area
+  capability: read
+  reason: Know the determinant of a table with two rows and two columns.

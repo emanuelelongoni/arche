@@ -283,11 +283,11 @@ Repeat an experiment independently, always with the same chances, and draw the a
 ### Why does the bell curve appear?
 
 1. **What does convergence of laws mean?** 3 atoms.
-   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [When can a function be undone?](analysis.md#continuity) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [What is missing between the fractions?](analysis.md#line-gaps) · [What is length for a complicated set?](analysis.md#measure) · [What is always larger?](logic.md#sizes) · [What fits into a list?](logic.md#sizes)
 2. **How many proofs has the central limit theorem?** 4 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral)
 3. **How large is the error, and when does it fail?** 4 atoms.
-   - *Needs, traced:* [How many proofs has the central limit theorem?](#bell) · [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [How many proofs has the central limit theorem?](#bell) · [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
 
 <a id="rare"></a>
 
@@ -661,9 +661,9 @@ Order from large numbers.
    - *Needs, traced:* [What does a variance promise?](#averages-settle)
 2. **When does water get through?** 6 atoms.
 3. **How is the critical point found?** 3 atoms.
-   - *Needs, traced:* [Must a fair game settle?](#fair-games) · [How few sets decide a measure?](analysis.md#measure)
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [What is left when objects cancel in pairs?](combinatorics.md#count-first) · [Must a fair game settle?](#fair-games) · [When can one get from every point to every other?](combinatorics.md#graph-means) · [Is it enough to look at pairs?](#independence) · [How few sets decide a measure?](analysis.md#measure)
 4. **How regular is a random graph?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [Can a fair game be beaten?](#fair-games)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [Can a fair game be beaten?](#fair-games) · [Why may expectations always be added?](#independence) · [What is $e$?](analysis.md#series)
 
 <a id="spins"></a>
 
@@ -675,6 +675,7 @@ Order from large numbers.
    - *Needs, traced:* [Which inequalities order the spins?](#spins) · [When does water get through?](#thresholds)
 3. **Which inequalities order the spins?** 3 atoms.
 4. **Where are the zeros of the partition function?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
 
 ## Information and evidence
 
@@ -704,6 +705,7 @@ Give every possible message a word of zeros and ones. A word of length $l$ takes
    - *Afterwards the reader can* calculate an entropy, and bound it by the number of results
    - *Afterwards the reader can* say when a code reaches the entropy exactly
    - *Afterwards the reader can* bound from below the average number of questions of every possible plan
+   - *Needs* [What turns products into sums?](analysis.md#growing): Logarithms turn products into sums, and hardly anything else does.
    - *Needs* [Can every message be made shorter?](#entropy): Word lengths are possible exactly if the rooms fit into one unit.
    - *Needs* [Whose average is it?](#chance-means): The mean of a number that depends on chance.
    - *Leads to* [Can one fair coin imitate every chance?](#chance-means): There a fair coin produces a wanted chance. If finitely many words of tosses fill the whole room and each of them stands for its own result, the mean number of tosses is the entropy of the results, by part (a) of [[prob.codes.excess]].
@@ -792,9 +794,11 @@ Give every possible message a word of zeros and ones. A word of length $l$ takes
 ### How can a message survive errors?
 
 1. **What limits a code?** 6 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does equal dimension buy?](linear.md#dimension)
 2. **What does Shannon promise?** 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How is uncertainty measured?](#entropy) · [What limits a code?](#noisy)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [In how many ways can one choose?](combinatorics.md#counting-means) · [How is uncertainty measured?](#entropy) · [What limits a code?](#noisy)
 3. **When is a secret perfect?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [Why does each element stand once in every row of a group table?](groups.md#group-laws)
 
 <a id="statistics"></a>
 

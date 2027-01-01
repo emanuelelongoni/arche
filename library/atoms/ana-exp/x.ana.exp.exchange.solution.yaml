@@ -1,0 +1,51 @@
+id: x.ana.exp.exchange.solution
+kind: solution
+cluster: ana-exp
+status: draft
+title: One inequality and one falling function
+gist: The inequality between a number and its exponential decides the first part, and the slope of one function
+  the others.
+body: |-
+  *The answer*
+
+  (a) $e^\pi$ is larger. (b) $99^{100}$ is larger. (c) Only $2^4=4^2$.
+
+  *The argument*
+
+  *Step 1.* The number $e$ wins as a base. By [[ana.ineq.exponential-tangent]] $e^t>1+t$ for $t\ne0$. Take $t=\frac xe-1$. Then $e^{x/e-1}>\frac xe$, so $e^{x/e}>x$. Both sides are positive. Raise them to the power $e$, and get $e^x>x^e$.
+
+  *Step 2.* The function $g(x)=\frac{\log x}x$ rises up to $e$ and falls from there. Its derivative is $\frac{1-\log x}{x^2}$.
+
+  *Step 3.* The other parts follow. For $x,y>0$ we have $x^y>y^x$ exactly if $y\log x>x\log y$, that is, if $g(x)>g(y)$. As $e<99<100$, we get $g(99)>g(100)$. In (c) we need $g(m)=g(n)$ with $m<n$. By Step 2 this is possible only if $m<e<n$. So $m$ is $1$ or $2$. Since $g(1)=0$ and $g(n)>0$ for $n>1$, it is $m=2$. We know $g(2)=g(4)$ from $2^4=4^2$, and $g$ takes this value only once to the right of $e$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+solves: x.ana.exp.exchange
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Compare a number with its exponential.
+- atom: ana.exp.logarithm
+  capability: apply
+  reason: Take logarithms, and use the slope of the logarithm.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: See from the derivative where a function rises and falls.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The base e
+  output: The number $e$ wins as a base.
+- id: s2
+  title: A function with one summit
+  output: The function $g(x)=\frac{\log x}x$ rises up to $e$ and falls from there.
+- id: s3
+  title: Compare places
+  output: The other parts follow.
+  after:
+  - s2

@@ -1,0 +1,57 @@
+id: lin.plane.area.proof
+kind: proof
+cluster: lin-plane
+status: draft
+title: Slide a parallelogram until it is a rectangle
+gist: Slides change neither the area nor the number formed from the entries.
+body: |-
+  *The idea*
+
+  A parallelogram keeps its area if one side is slid along itself. The number $ad-bc$ does not change either. So it is enough to know both for rectangles.
+
+  *The argument*
+
+  For two arrows $p=(p_1,p_2)$ and $q=(q_1,q_2)$ write $[p,q]=p_1q_2-q_1p_2$.
+
+  *Step 1.* The parallelogram with the sides $p$ and $q$ has the area $|[p,q]|$. Put $q+tp$ for $q$. The parallelogram keeps its side $p$ and its height over this side, so it keeps its area. And $p_1(q_2+tp_2)-(q_1+tp_1)p_2=[p,q]$. The same is true for $p+tq$ in the place of $p$. If $p_1\ne0$, slide $q$ until its first coordinate is $0$. Now $q=(0,h)$ with $p_1h=[p,q]$. If $h\ne0$, slide $p$ until its second coordinate is $0$. We have a rectangle with the sides $|p_1|$ and $|h|$. If $h=0$, the parallelogram is flat and both numbers are $0$. If $p_1=0$ and $p_2\ne0$, slide $q$ until its second coordinate is $0$. Then $q=(k,0)$, the rectangle has the sides $|p_2|$ and $|k|$, and $[p,q]=-kp_2$. If $p=0$, both numbers are $0$.
+
+  *Step 2.* Part (b) holds. For $ad-bc\ne0$ one checks that $T$ and the map of the second table, one after the other in either order, carry $(1,0)$ and $(0,1)$ to themselves. By [[lin.plane.tables]] they carry every arrow to itself. Let $ad-bc=0$. The arrows $(d,-c)$ and $(-b,a)$ go to $(ad-bc,0)$ and $(0,ad-bc)$, which are $0$. If one of them is not $0$, an arrow other than $0$ goes to the same place as $0$. Otherwise the table consists of zeros and everything goes to $0$. Moreover $[T(1,0),T(0,1)]=0$ says that the two columns lie on one line through $0$, and with them all their combinations.
+
+  *Step 3.* All polygons are enlarged by the same factor. Multiplying out gives $[T(p),T(q)]=(ad-bc)\,[p,q]$. A triangle with the sides $p$ and $q$ at one corner has half the area of the parallelogram, and its image has the sides $T(p)$ and $T(q)$ at one corner. So its area is multiplied by $|ad-bc|$. Every polygon can be cut into triangles. If $ad-bc\ne0$, different points have different images by Step 2, so the images of the triangles do not overlap, and the areas can be added. If $ad-bc=0$, all the images are flat.
+
+  *Step 4.* Part (c) holds. Regard the columns as complex numbers $p=a+ci$ and $q=b+di$. Then $\bar p\,q=(ab+cd)+(ad-bc)i$. Its angle is the angle of $q$ minus the angle of $p$. The turn from $p$ to $q$ to the left is less than half a turn exactly if this number lies above the real line, that is, if $ad-bc>0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+proves: lin.plane.area
+requires:
+- atom: lin.plane.tables
+  capability: apply
+  reason: A linear map is known from the images of $(1,0)$ and $(0,1)$.
+- atom: set.complex.turn
+  capability: apply
+  reason: The angle of a product is the sum of the angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One parallelogram
+  output: The parallelogram with the sides $p$ and $q$ has the area $|[p,q]|$.
+- id: s2
+  title: Undoing
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: All polygons
+  output: All polygons are enlarged by the same factor.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Left or right
+  output: Part (c) holds.

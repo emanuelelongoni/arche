@@ -1,0 +1,45 @@
+# The two ways to see that ab has order mn. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground and meet at the top. The ground: a and b commute, and their orders m and n are coprime. Left stem: raising to the power n makes b
+  disappear, and raising to the power m makes a disappear; so m and n divide every k for which the power of ab is e. Right stem: only e is a power of a and also a
+  power of b; so different places of the table hold different elements. At the top: ab has order mn.
+caption: 'Both ways need that $a$ and $b$ commute and that $m$ and $n$ are coprime. On the left one of the two elements disappears. On the right both stay, each in its own direction.'
+height: {wide: 580, narrow: 650}
+ground: {wide: 424, narrow: 480}
+rooms:
+  goal:
+    text: '$ab$ has order $mn$'
+    wide: [50, 44, 36, 60]
+    narrow: [50, 42, 60, 60]
+    tone: goal
+  divide:
+    text: 'If $(ab)^k = e$, then<br>$m$ and $n$ divide $k$'
+    wide: [23, 194, 36, 96]
+    narrow: [22.5, 196, 43, 108]
+  raise:
+    text: 'The power $n$<br>removes $b$, the power<br>$m$ removes $a$'
+    wide: [23, 344, 36, 96]
+    narrow: [22.5, 364, 43, 108]
+  places:
+    text: 'Different places<br>of the table hold<br>different elements'
+    wide: [77, 194, 36, 96]
+    narrow: [77.5, 196, 43, 108]
+  common:
+    text: 'Only $e$ is a power<br>of $a$ and also<br>a power of $b$'
+    wide: [77, 344, 36, 96]
+    narrow: [77.5, 364, 43, 108]
+  root:
+    text: '$ab = ba$, and the orders<br>$m$ and $n$ are coprime'
+    wide: [50, 508, 50, 84]
+    narrow: [50, 576, 80, 88]
+    tone: ground
+struts:
+  - [divide, goal, 15, -30]
+  - [places, goal, 15, 30]
+  - [raise, divide, 14, 0]
+  - [common, places, 14, 0]
+  - [root, raise, 17, -60]
+  - [root, common, 17, 60]
+routes:
+  - {text: by<br> powers, wide: [7, 430], narrow: [12, 452]}
+  - {text: in the<br> table, wide: [93, 430], narrow: [88, 452]}

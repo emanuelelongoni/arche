@@ -6,6 +6,8 @@ commission: less in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who knows the laws of a group and cancelling: which shorter lists of laws give the same thing, what
   finiteness can replace, and which lists that look just as good do not suffice.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.cancellation-left, capability: apply}
@@ -79,6 +81,8 @@ Compare your choices with the four fields. The two choices that are missing ther
 
 Two halves of the same kind do not help either. The positive integers with multiplication have an identity from both sides, but $2$ has no inverse. And on a set with two elements let all products be the same element $e$. The operation is associative, and $ab = e = ba$ for all $a$ and $b$. But $e$ is not an identity.
 
+::live grp-foundations/own-table
+
 ::drills one-half-each
 
 ## No identity mentioned
@@ -146,6 +150,8 @@ The example from the beginning refutes this too. There $ax = ay$ says $x = y$. T
 
 [^two]: ![two]
   The example $xy = y$. The left picture shows $x \mapsto px$, the right one $x \mapsto xp$. The hollow point is not reached.
+
+::live grp-foundations/own-table show=cancel
 
 But if a finite semigroup has an identity, one side suffices again. A semigroup with an identity is called a *monoid*.
 

@@ -1,0 +1,25 @@
+.lamps {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+.lamps .chips {
+  margin: 0;
+}
+.lamps__sum {
+  font-style: italic;
+  text-align: center;
+}
+.page .plate .lamps .strip__s {
+  margin: 0;
+}
+.lamps .strip__s[data-off] {
+  opacity: 0.35;
+}
+@media (max-width: 720px) {
+  .lamps {
+    gap: 4px 8px;
+  }
+}

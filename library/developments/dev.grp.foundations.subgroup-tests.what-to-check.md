@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows the laws of a group and the order of an element: what has to be checked before a subset may be
   called a subgroup, why one condition can replace three, why products are enough in a finite set, and what happens to
   two subgroups when one takes what they have in common, or takes them together.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.inverse-of-product, capability: apply}
@@ -90,6 +92,8 @@ Take $a$ and $b^{-1}$, which we have now: then $a(b^{-1})^{-1} = ab$ is in $H$.
 
 The order matters: each step uses the one before it. With addition the test asks for $a - b$. For example, the multiples of $6$ form a subgroup of the integers, since $0$ is a multiple of $6$, and the difference of two multiples of $6$ is again a multiple of $6$.
 
+::live grp-foundations/own-set
+
 ::drills one-condition
 
 ## When products are enough
@@ -107,6 +111,8 @@ Here is a different proof. Multiply all elements of $H$ by $a$ from the left. Th
 +++
 $H$ is finite, so a map from $H$ to $H$ that keeps different elements different reaches every element. In particular it reaches $a$: there is an $x$ in $H$ with $ax = a$, and so $x = e$. Then it also reaches $e$: there is a $y$ in $H$ with $ay = e$, and $y = a^{-1}$.
 :::
+
+::proofs two-ways-back
 
 The first proof looks at one element and its powers. It works also for an infinite set, if each of its elements has finite order. The second proof looks at the whole set at once, and it does not mention orders. But it needs that the set is finite.
 
@@ -171,6 +177,8 @@ The union of two subgroups $H$ and $K$ is a subgroup only if $H \subseteq K$ or 
 :::
 
 For if one contained the other, the larger one would be the whole group, and so not proper.
+
+::live grp-foundations/two-subgroups
 
 :::pause yes
 Can a group be the union of *three* proper subgroups?

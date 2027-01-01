@@ -1,0 +1,39 @@
+# The two proofs that a group is abelian if all squares are e. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways from one ground to the top. The ground: every square is e. Left: abab = e is multiplied by a on the left and by b on the right. Right: the rule for
+  squares holds, abab = aabb, since both sides are e; the outer letters are cancelled. At the top: ab = ba.
+caption: 'On the left all three squares are used at one stroke. On the right they are used only for the rule for squares, and the last step holds in every group.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 388, narrow: 440}
+rooms:
+  goal:
+    text: '$ab = ba$ for all $a$ and $b$'
+    wide: [50, 42, 42, 60]
+    narrow: [50, 42, 72, 60]
+    tone: goal
+  stroke:
+    text: 'Multiply $abab = e$<br>by $a$ on the left and<br>by $b$ on the right'
+    wide: [23, 236, 36, 96]
+    narrow: [22.5, 254, 43, 108]
+  cancel:
+    text: 'In $abab = aabb$<br>cancel the first and<br>the last letter'
+    wide: [77, 170, 36, 96]
+    narrow: [77.5, 176, 43, 108]
+  rule:
+    text: '$(ab)^2 = a^2b^2$, for<br>both sides are $e$'
+    wide: [77, 312, 36, 96]
+    narrow: [77.5, 336, 43, 108]
+  root:
+    text: 'Every square is $e$:<br>$aa = e$, $bb = e$, $abab = e$'
+    wide: [50, 456, 48, 84]
+    narrow: [50, 516, 80, 88]
+    tone: ground
+struts:
+  - [stroke, goal, 15, -30]
+  - [cancel, goal, 15, 30]
+  - [rule, cancel, 14, 0]
+  - [root, stroke, 17, -50]
+  - [root, rule, 17, 50]
+routes:
+  - {text: at once, wide: [8, 350], narrow: [13, 400]}
+  - {text: by the rule<br> for squares, wide: [92, 392], narrow: [87, 434]}

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Too many solutions'
+  ask: 'Why has $x^2 = 1$ only the solutions $1$ and $-1$ modulo a prime, and more modulo $8$?'
+  say: 'It says that $(x - 1)(x + 1)$ is $0$. If a prime divides a product, it divides a factor. But $8$ divides $2 \cdot 4$ and neither of the factors. So $3$ is a further solution modulo $8$.'
+- part: 'Few roots'
+  ask: 'Why has a polynomial of degree $d$, whose leading coefficient is not divisible by the prime $p$, at most $d$ roots modulo $p$? What follows for the units?'
+  say: 'If $r$ is a root, then $f(x) = f(x) - f(r) = (x - r)q(x)$ with $q$ of degree $d - 1$, and modulo a prime every other root must be a root of $q$. For $X^d - 1$ this says that $x^d = 1$ has at most $d$ solutions. So the units modulo $p$ form a cyclic group.'
+- part: 'Other number systems'
+  ask: 'In which number systems is every finite group of nonzero elements, under multiplication, cyclic?'
+  say: 'In every field. The bound on the number of roots uses only that one can calculate as usual, that the order of the factors does not matter, and that a product is $0$ only if a factor is. The eight nonzero elements of a field with nine elements are an example.'
+- part: 'Where the proof breaks'
+  ask: 'Which two properties of the number system does the proof use, and what happens without each of them?'
+  say: 'A product is $0$ only if a factor is: this fails modulo $8$, where the units are not cyclic. But where it fails, the units may still be cyclic, as modulo $4$ and $6$. And factors commute: among the quaternions every nonzero element has an inverse, but $X^2 + 1$ has more than two roots, and the group of $\pm 1, \pm i, \pm j, \pm k$ is not cyclic.'

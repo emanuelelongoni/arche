@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A monoid is easy'
+  ask: 'How can one make every set that is not empty a monoid by one rule, and why is this no group if there is more than one element?'
+  say: 'Choose an element $e$, and let the product be the first factor that is not $e$, or $e$ if there is none. Brackets do not matter for this. But a product with a factor other than $e$ is never $e$, so only $e$ has an inverse.'
+- part: 'A group made of finite subsets'
+  ask: 'Every infinite set can be made a group, if one assumes the axiom of choice. How?'
+  say: 'The finite subsets of $X$ form a group, if $A \triangle B$ consists of what lies in exactly one of the two. With the axiom of choice an infinite $X$ has as many finite subsets as elements. So there is a bijection, and it carries the group over to $X$.'
+- part: 'Why choice cannot be avoided'
+  ask: 'Suppose that every set that is not empty can be made a group. How does one get a well-ordering of a given set $X$ from this?'
+  say: 'Take a well-ordered set $W$ without an injective map into $X$, with no element in common with $X$, and make $X \cup W$ a group. For $x$ in $X$ the products $xw$ cannot all lie in $X$. Let $w_x$ be the least $w$ with $xw$ in $W$. The pair $(w_x, xw_x)$ determines $x$, and pairs from $W$ are well-ordered.'

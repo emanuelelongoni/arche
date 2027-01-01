@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows what it means that a set generates a group: how to enlarge a subgroup until nothing fits between
   it and the whole group, why this works if finitely many elements generate, why it fails for the rational numbers, and
   what a single maximal subgroup says about a finite group.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.generated-subgroup, capability: apply}
   - {atom: grp.foundations.generating-set, capability: apply}
@@ -113,6 +115,8 @@ The subgroups $\tfrac{1}{n!}\mathbb{Z}$ of $\mathbb{Q}$, for $n \ge 1$, form a c
 :::
 
 It is a chain because $\tfrac{1}{n!}$ is a multiple of $\tfrac{1}{(n+1)!}$. A fraction $\tfrac{a}{b}$ with $b \ge 1$ lies in the member with $n = b$, since $b$ divides $b!$. And $\tfrac{1}{2 \cdot n!}$ does not lie in the member number $n$.
+
+::live grp-foundations/climb
 
 :::pause
 What does this say about generators of $\mathbb{Q}$?

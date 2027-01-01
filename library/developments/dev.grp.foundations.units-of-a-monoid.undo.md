@@ -6,6 +6,8 @@ commission: doing-and-undoing in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who begins with groups: what the three laws of a group say and where they come from, why the things that
   can be undone form a group, and how to find them among maps, matrices and residues.
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -49,6 +51,8 @@ Let $a$ exchange the cards in the places $1$ and $2$, and let $b$ exchange those
 First $b$ gives $A, C, B$, and then $a$ gives $C, A, B$. In the other order, $a$ gives $B, A, C$, and then $b$ gives [$B, C, A$][^cards].
 :::
 
+::live grp-foundations/own-steps
+
 [^cards]: ![cards]
   Read from top to bottom. At the left $b$ is done first, at the right $a$. The thick line follows the card $A$.
 
@@ -64,6 +68,8 @@ If two elements have [the same image][^three], nobody can tell from the image wh
 
 [^three]: ![three]
   Two maps from $\lbrace 1, 2, 3 \rbrace$ to itself. The first can be undone by turning the arrows round. The second cannot.
+
+::live grp-foundations/own-steps show=undo
 
 ::drills undo-a-map
 
@@ -137,6 +143,8 @@ For $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e$, and in the same way i
 
 Take the exchanges $a$ and $b$ of the cards. Each is its own inverse. So $a^{-1}b^{-1} = ab$. But $(ab)^{-1} = b^{-1}a^{-1} = ba$, and we have seen that $ab \neq ba$. The rule holds for $a$ and $b$ exactly when $ab = ba$, for $a^{-1}b^{-1}$ is the inverse of $ba$.
 :::
+
+::live grp-foundations/own-steps show=back
 
 With numbers one does not notice this, since for them $ab = ba$.
 
@@ -222,6 +230,8 @@ Conversely, let $ab$ have the residue $1$. Then $ab - 1 = qn$ for some integer $
 
 That the residues with an inverse form a group is true in every monoid. It is abelian, since $ab = ba$ for integers.
 :::
+
+::live grp-foundations/inverses
 
 :::pause
 Find the inverse of $7$ modulo $30$.

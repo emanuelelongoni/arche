@@ -6,6 +6,8 @@ commission: units-general in docs/proposals/levels/designs/cyclic.yaml
 purpose: >-
   For a reader who knows that the units modulo a prime are cyclic: how the units modulo n split into factors, what
   happens at powers of a prime, and which moduli have a primitive root.
+raised: 2026-12-28
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.primitive-root-mod-p, capability: apply}
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
@@ -106,6 +108,8 @@ For $1 + p$ we have $j = 1$. Let $e \ge 2$; for $e = 1$ there is nothing to show
 
 ::drills close-to-one
 
+::live grp-homs/own-digits
+
 ## Powers of an odd prime
 
 A unit $g$ modulo $n$ is called a *primitive root* modulo $n$ if every unit modulo $n$ is a power of $g$.
@@ -189,6 +193,8 @@ The factors are cyclic with $4$ and $6$ elements, so the largest order is $\oper
 :::
 
 ::drills answer
+
+::live grp-homs/own-modulus
 
 ## What to take with you
 

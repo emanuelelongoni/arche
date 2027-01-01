@@ -6,6 +6,8 @@ commission: generate in docs/proposals/levels/designs/subgroups.yaml
 purpose: >-
   For a reader who can recognise a subgroup: the smallest subgroup that contains given elements, seen from inside and
   from outside, how to prove a statement for a whole group by looking at a few elements, and when this is not allowed.
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.foundations.subgroup-tests, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
@@ -97,6 +99,8 @@ How many exchanges does this take? At most $9$ for the first book, $8$ for the s
 Compare your guess about the ten books with this proof. We did not count the arrangements. What did we do instead?
 :::
 
+::live grp-foundations/own-shelf
+
 ## To check a few and know all
 
 :::pause
@@ -159,6 +163,8 @@ Take $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$ for the three boo
 :::atom grp.foundations.join-is-products-from-the-union | The join
 The join of two subgroups $H$ and $K$ consists of all products $h_1 k_1 \cdots h_m k_m$ with $m \ge 0$, $h_i \in H$ and $k_i \in K$. If every element of $H$ commutes with every element of $K$, the products $hk$ are enough.
 :::
+
+::live grp-foundations/two-subgroups show=join
 
 ::drills two-together
 

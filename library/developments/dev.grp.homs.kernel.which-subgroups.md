@@ -7,6 +7,8 @@ checks: dev.grp.homs.kernel.which-subgroups/checks/
 purpose: >-
   For a reader who knows what a homomorphism and a quotient group are: the kernel, how it determines every other
   fibre, why it is normal, and why every normal subgroup is a kernel.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.homomorphism, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
@@ -76,6 +78,8 @@ The kernel is only one of the fibres. But it knows all the others, for they are 
 [^fibres]: ![fibres]
   The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the left column.
 
+::live grp-homs/own-map
+
 ::drills one-fibre
 
 To see whether an arbitrary map is injective, one has to show that $f(a) = f(b)$ forces $a = b$, whatever the common value is. For a homomorphism it is enough to look at the elements that go to $e$. If there is only one, every other fibre has only one element too. And if $f$ is injective, only $e$ can go to $e$.
@@ -124,6 +128,8 @@ A subgroup of $G$ is normal exactly when it is the kernel of a homomorphism from
 :::recall guess
 Compare your list with this one: a subgroup, and normal. Was something missing, or was something on it that follows from the rest?
 :::
+
+::live grp-homs/wish
 
 Normal subgroups are usually met when one tries to multiply cosets. Here they have turned up from a different question. When several questions lead to the same condition, it is a good sign that the condition deserves a name.
 

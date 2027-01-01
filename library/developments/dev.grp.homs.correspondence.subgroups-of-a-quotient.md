@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows quotient groups and the fibres of a homomorphism: subgroups going down to a quotient and coming
   back up, the correspondence theorem with its indices and normal subgroups, and what a quotient shows of a subgroup
   that does not contain N.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -61,6 +63,8 @@ Let $f \colon G \to Q$ be a homomorphism with kernel $K$.
 - For a subgroup $A$ of $G$, or any other subset, down and up gives $f^{-1}(f(A)) = AK$. If $A$ is a subgroup, this is $A$ itself exactly when $A$ contains $K$.
 - For a subgroup $B$ of $Q$, up and down gives $f(f^{-1}(B)) = B \cap \operatorname{im} f$. This is $B$ itself if $f$ reaches everything.
 :::
+
+::live grp-homs/own-map show=travel
 
 ::drills there-and-back
 
@@ -120,6 +124,8 @@ In $D_4$ with $N = \lbrace e, r^2 \rbrace$, the subgroups $\lbrace e, s \rbrace$
 :::
 
 Of a subgroup $H$ the quotient shows only $HN$. This is what comes up again when $H$ has gone down, and it is the smallest subgroup that contains $H$ and $N$. So all subgroups with the same $HN$ look alike from below.
+
+::live grp-homs/quotient-drawing
 
 :::recall guess
 The subgroups above $N$ are met again, each exactly once and in the same arrangement. Of the others only $HN$ is left. Did you expect that something would be left?

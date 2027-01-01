@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows orders and subgroups: how a rule about the powers of all elements can force them to commute,
   why this works for squares and not for cubes, and how large a finite group is in which every element is its own
   inverse.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.laws-of-exponents, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -55,6 +57,8 @@ If $abab = aabb$, cancel $a$ on the left and $b$ on the right. Then $ba = ab$. C
 If all squares are $e$, then $(ab)^2 = e$ and $a^2b^2 = e$. So the rule for squares holds for all $a$ and $b$, and the group is abelian.
 :::
 
+::proofs twice
+
 ## The third power
 
 Now let $x^3 = e$ for every $x$. This says $x^{-1} = x^2$. From $(ab)^{-1} = b^{-1}a^{-1}$ it follows that $(ab)^2 = b^2a^2$. Here the letters stand in the wrong order for our rule. So this argument does not give $ab = ba$. Is there a better one? No.
@@ -78,6 +82,8 @@ $(x, y, z)^2 = (2x, 2y, 2z + xy)$. Multiply by $(x, y, z)$ once more. The third 
 It is a group. For the law of brackets, both ways to multiply three triples give the third entry $z + z' + z'' + xy' + xy'' + x'y''$. The inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$.
 
 The first two entries are only added, so they commute. All the disorder is in the third entry. There the first coordinate of the left factor meets the second one of the right factor.
+
+::live grp-foundations/own-triples
 
 ::drills where-it-breaks
 
@@ -110,6 +116,8 @@ Why does the rule hold for $n = 6$ and for $n = 7$ in $S_3$?
 +++
 The elements of $S_3$ have the orders $1$, $2$ and $3$. So $x^6 = e$ and $x^7 = x$ for every $x$. For $n = 6$ both sides of the rule are $e$. For $n = 7$ both sides are $ab$.
 :::
+
+::live grp-foundations/power-of-product n=6
 
 ::drills safe-exponents
 
@@ -201,6 +209,8 @@ If $|G| = |G'| = 2^k$, choose such elements $a_1, \ldots, a_k$ in $G$ and $a'_1,
 :::
 
 So there is no such group with six elements, and for each $k$ there is essentially one with $2^k$. It consists of the sequences of $k$ zeros and ones, added place by place modulo $2$.
+
+::live grp-foundations/doubling
 
 ::drills sizes
 

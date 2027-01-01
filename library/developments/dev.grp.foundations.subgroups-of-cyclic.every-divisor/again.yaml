@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'One group for each order'
+  ask: 'Why are two cyclic groups with the same number of elements isomorphic?'
+  say: 'Let $g$ generate the group. Then $k \mapsto g^k$ turns sums into products and reaches everything. If $g$ has infinite order, this is an isomorphism from $\mathbb{Z}$. If $g$ has order $n$, two powers agree exactly when the exponents agree modulo $n$, so it is one from the residues modulo $n$.'
+- part: 'Back to the integers'
+  ask: 'Let $G$ be cyclic with $n$ elements, and let $d$ divide $n$. Why is there exactly one subgroup with $d$ elements?'
+  say: 'The exponents $k$ with $g^k$ in the subgroup form a subgroup of $\mathbb{Z}$ that contains $n$. So they are the multiples of a divisor $m$ of $n$, and the subgroup is $\langle g^m \rangle$ with $\frac nm$ elements. Or count: all its elements satisfy $x^d = e$, and in $G$ this has exactly $d$ solutions.'
+- part: 'Where the count fails'
+  ask: 'A finite abelian group may have several subgroups of the same size. Which step of the proof for cyclic groups breaks?'
+  say: 'That $x^d = e$ has only $d$ solutions. In $V_4$ the equation $x^2 = e$ has four, and there are three subgroups with two elements. In an infinite cyclic group the size says nothing at all: $2\mathbb{Z}$ and $3\mathbb{Z}$ are both infinite.'
+- part: 'How they lie in one another'
+  ask: 'In a finite cyclic group, how does one read from the numbers of elements whether one subgroup lies in another, and what they have in common?'
+  say: '$A$ lies in $B$ exactly when $|A|$ divides $|B|$. The intersection has $\gcd(|A|, |B|)$ elements, and together they generate a subgroup with $\operatorname{lcm}(|A|, |B|)$ elements. For exponents that divide the order it is the other way round: the larger exponent belongs to the smaller subgroup.'

@@ -49,6 +49,37 @@ references:
 - tech.count-elements-until-no-room
 - tech.normalise-a-sylow-intersection
 - tech.tabulate-and-guess
+requires:
+- atom: grp.sylow.mersenne-order
+  capability: apply
+  reason: For $56 = 2^3 \cdot 7$ the theorem forces a normal Sylow $2$- or $7$-subgroup.
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: For $105 = 3 \cdot 5 \cdot 7$ the theorem forces the Sylow $7$-subgroup to be normal.
+- atom: grp.classification.eg-order-144
+  capability: apply
+  reason: The example shows that no group of order $144$ is simple, settling the survivor $144$.
+- atom: grp.classification.no-simple-of-order-180
+  capability: apply
+  reason: The theorem states that no group of order $180$ is simple, which settles the survivor $180$.
+- atom: grp.classification.no-simple-of-order-120
+  capability: apply
+  reason: The theorem states that no group of order $120$ is simple, settling the survivor $120$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The statement that $A_5$ is simple supplies a simple group of order $60$ for the survivor $60$.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: The theorem gives that the projective special linear group over the field with two elements is simple, and the text identifies it with the general linear group there.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: The order $168$ is the order of that projective special linear group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The notation $GL_3$ in the text denotes the general linear group of invertible matrices.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: The theorem rules out every non-abelian simple group of order below $60$, so no such group order below $60$ can remain in part (c).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],

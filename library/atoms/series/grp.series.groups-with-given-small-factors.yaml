@@ -16,6 +16,16 @@ source:
 references:
 - grp.series.eg-three-groups-with-factors-c2-and-a5
 - x.grp.series.jordan-holder.05
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The theorem classifies groups by their composition factors, so the reader needs the definition of the composition factors of a finite group.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part 1 names a non-abelian semidirect product of $C_q$ by $C_p$, so the construction of a semidirect product must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors and the listed groups are written $C_p$, $C_q$, $C_{pq}$ and $C_{12}$, so the cyclic-group notation must be understood.
 relations:
 - relation: illuminates
   target: grp.classification.order-12

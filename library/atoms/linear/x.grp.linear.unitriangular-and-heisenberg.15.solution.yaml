@@ -27,6 +27,34 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.distinguish-by-an-invariant
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: The count of $p^3 - 1$ elements of order $p$ in $U_3(\mathbb{F}_p)$ and the orders in the cases $p=3$ and $p=2$ come from this theorem.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Every non-identity element of the cyclic factor $C_p$ has order $p$ by the definition of a cyclic group.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a non-identity triple in $C_p^3$ is $p$ by the rule for orders in a product.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: For the subgroup $S$ of order $p^2$, the centre and derived subgroup $Z = Z(H) = H'$ of order $p$ come from the Heisenberg group laws.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ is recognized as $Z=Z(H)$, the centre of $H$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The identification $Z=H'$ and the step that every commutator of $H$ lies in $H'$ use the derived subgroup definition.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: When $Z\not\le S$, the order $|SZ| = |S|\,|Z| / |S \cap Z| = p^3$ is computed with the subgroup product formula.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The identities for commutators such as $[sz, s'z'] = [s, s']$ use the definition of the commutator.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is checked by $gsg^{-1} = [g, s]\, s \in Z S = S$ using the definition of a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.translate-into-commutator-language]].'

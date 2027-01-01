@@ -25,6 +25,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses the probabilities of sequences with independent entries and their products when the entries have distribution $p$ or $q$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: Part (a) bounds the number of tables by noting that each of the $s$ numbers $np_x(a)$ has at most $n+1$ values, giving $|\mathcal P_n|\le(n+1)^s$.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: The number of sequences with the table $p$ is $\frac{n!}{\prod l_a!}$, which gives the ratio $\frac{P(p_Y=p)}{P(p_Y=p')}$.
+- atom: prob.codes.divergence
+  capability: apply
+  reason: The last step turns $\prod_{a:\,p(a)>0}\bigl(\frac{q(a)}{p(a)}\bigr)^{np(a)}$ into $e^{-nD(p\|q)}$.
 proves: prob.entropy.types
 parts:
 - id: idea

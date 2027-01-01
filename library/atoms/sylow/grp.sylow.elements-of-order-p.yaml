@@ -15,6 +15,19 @@ source:
   first: 164
   last: 172
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem counts the elements of $G$ of order $p$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Each element of order $p$ lies in exactly one subgroup of order $p$, the one that it generates.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: When $p$ divides $|G|$ exactly once, the subgroups of order $p$ are the Sylow $p$-subgroups.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Part 3 counts $n_p(p-1)$ elements, where $n_p$ is the number of Sylow $p$-subgroups.
 relations:
 - relation: specialises
   target: grp.foundations.elements-of-order-d-multiple-of-phi

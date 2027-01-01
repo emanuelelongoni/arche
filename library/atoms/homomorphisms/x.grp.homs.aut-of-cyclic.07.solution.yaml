@@ -28,6 +28,34 @@ references:
 - grp.products.crt
 - grp.products.order-in-product
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: Part (a) uses the decomposition theorem to write $(\mathbb{Z}/360)^\times$ as the product of the unit groups modulo $8$, $9$ and $5$.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The factor $(\mathbb{Z}/8)^\times$ is identified as $C_2\times C_2$ by the theorem on units modulo a power of $2$.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: The factors $(\mathbb{Z}/9)^\times$ and $(\mathbb{Z}/5)^\times$ are cyclic of orders $6$ and $4$ by the theorem on units modulo odd prime powers.
+- atom: grp.products.crt
+  capability: apply
+  reason: Splitting $C_6$ as $C_2\times C_3$ uses the Chinese remainder theorem for cyclic groups.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The observation that a solution is a unit modulo $360$ from $x\cdot x\equiv 1$ uses the definition of the unit group.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The statement that an element of a direct product squares to the identity exactly when each coordinate does comes from the direct product operation.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The count of exactly two solutions in $C_6$ and in $C_4$ uses the unique subgroup of order $2$ of a cyclic group.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: For the coordinates in $(\mathbb{Z}/9)^\times$ and $(\mathbb{Z}/5)^\times$, the orders of the elements divide the group orders $6$ and $4$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Part (c) uses that the order of a product element is the least common multiple of the coordinate orders, giving $\operatorname{lcm}(2,6,4)=12$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'

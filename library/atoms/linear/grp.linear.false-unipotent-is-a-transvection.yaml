@@ -14,3 +14,10 @@ source:
   last: 441
 references:
 - grp.linear.unipotent-matrix
+requires:
+- atom: grp.linear.unipotent-matrix
+  capability: read
+  reason: The claim uses the word unipotent in the sense that a positive power of $g-I$ vanishes.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The claim compares every unipotent matrix with a transvection or the identity, so the meaning of transvection is required.

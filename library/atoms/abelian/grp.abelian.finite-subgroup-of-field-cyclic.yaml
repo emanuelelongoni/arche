@@ -11,6 +11,16 @@ source:
   first: 134
   last: 138
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The theorem concerns the non-zero elements $F^\times$ of a field under multiplication.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that every finite subgroup of $F^\times$ is cyclic.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The special case speaks of the group $(\mathbb{Z}/p)^\times$ of invertible classes modulo $p$.
 relations:
 - relation: uses
   target: grp.abelian.exponent

@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a), (b) and (d) assume normal subgroups of $G$, so the notion and defining condition of a normal subgroup must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/N$, $G/M$ and $G/(N \cap M)$ in the statements are quotient groups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroups $G'$ and $N'$ in parts (c) and (d) are derived subgroups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks whether $G' \le Z(G)$, so the centre $Z(G)$ must be understood.

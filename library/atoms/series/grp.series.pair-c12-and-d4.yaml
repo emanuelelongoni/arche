@@ -38,3 +38,28 @@ references:
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.eg-groups-of-order-8
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: read
+  reason: This theorem gives exactly the three composition series of $C_{12}$ and their factor orders.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It shows that $D_4$ is not simple because a group of order $4$ is abelian but not of prime order.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison lists and counts composition series, whose definition requires subnormal series with simple factors.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The three subgroups of index $2$ and the order-$2$ subgroups of $D_4$ are read from the subgroup lattice of $D_4$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The subgroups of order $4$ in the $D_4$ case are abelian, so their order-$2$ subgroups are normal in them.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: The shared conclusion that all series have length $3$ and the same factors up to order is Jordan–Hölder.
+- atom: grp.series.eg-groups-of-order-8
+  capability: read
+  reason: The example shows that groups other than $D_4$, including $C_8$ and $Q_8$, have the same list of composition factors.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both the construction of a composition series and the failure of simplicity use the definition of a simple group.

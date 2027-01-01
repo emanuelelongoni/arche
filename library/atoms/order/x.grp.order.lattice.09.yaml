@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The hypotheses that $L$ is a complete lattice and that $m$ is the meet of a subset use the definition of a complete lattice.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map $f$ is assumed order-preserving, so the definition of preserving order is needed.

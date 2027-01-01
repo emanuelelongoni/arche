@@ -28,6 +28,40 @@ references:
 - grp.solvable.nonsolvable-section-criterion
 - grp.solvable.products-of-solvable-groups
 - tech.project-onto-a-factor
+requires:
+- atom: grp.solvable.solvable-radical
+  capability: apply
+  reason: The identifications $R(S_5)=1$ and $R(S_4 \times A_5)=S_4 \times 1$ use that the solvable radical contains every solvable normal subgroup.
+- atom: grp.solvable.solvable-residual
+  capability: apply
+  reason: The answers $S_5^{(\infty)}=A_5$ and $(S_4 \times A_5)^{(\infty)}=1 \times A_5$ use the solvable residual as the stable term of the derived series.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The normal subgroups of $S_5$ are taken to be $1$, $A_5$ and $S_5$ from the theorem on normal subgroups of $S_n$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The simplicity of $A_5$ restricts its normal subgroups and therefore restricts its derived subgroup to $1$ or $A_5$.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: The conclusion that neither $A_5$ nor $S_5$ is solvable is the criterion on non-abelian simple sections.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The deduction $S_5' \le A_5$ from the normality of $A_5$ is the abelian quotient criterion, which also gives normality of $S_5'$.
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: apply
+  reason: The solvability of $S_4$ and the fact that its derived series reaches $1$ at $i=3$ are supplied by the example on $S_4$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The image of a solvable normal subgroup under the projection onto $A_5$ is solvable by part 2 of the closure theorem.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The image under the projection onto $A_5$ is normal in $A_5$ because images of normal subgroups under an onto homomorphism are normal.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The subgroup $S_4 \times 1$ is normal because it is the kernel of the projection onto $A_5$.
+- atom: grp.solvable.products-of-solvable-groups.proof-componentwise-commutators
+  capability: apply
+  reason: The coordinate identity $G^{(i)} = S_4^{(i)} \times A_5^{(i)} = S_4^{(i)} \times A_5$ is taken from the coordinate proof of the product theorem.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'

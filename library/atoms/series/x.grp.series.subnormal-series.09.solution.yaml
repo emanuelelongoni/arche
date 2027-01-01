@@ -28,6 +28,28 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - tech.show-normal-by-uniqueness
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The step in the ordered proof that identifies $KH/H$ with a quotient of $K$ comes from the second isomorphism theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the image is divided into the order of the subgroup $K$ and into the order of the quotient, which requires Lagrange's theorem for subgroups of finite groups.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index calculation in the ordered proof uses the tower law to compare the index in $L$ with the index in $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: recognise
+  reason: Drawing from uniqueness of the subgroup of order $|H|$ that $H$ is characteristic in $L$ uses the definition of a characteristic subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The step moving from $L$ to the next subgroup uses that a characteristic subgroup of a normal subgroup is normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement that $|H|$ need not be a prime power explains why the Sylow line does not belong, so the definition of a Sylow subgroup is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The ordered proof starts with a chain of subgroups from $H$ up to $G$ and works with its length, so the subnormal chain notion is needed.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], [[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]].'

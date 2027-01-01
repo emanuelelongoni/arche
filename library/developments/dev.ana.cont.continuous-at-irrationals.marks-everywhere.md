@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-bad-can-function" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.continuous-at-irrationals.marks-everywhere/checks/
 mathematics: dev.ana.cont.continuous-at-irrationals.marks-everywhere/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -60,6 +62,8 @@ What is the oscillation of the height of the marks at $\frac12$? At $\frac pq$? 
 +++
 In a small window around $\frac12$ there is the mark of height $\frac12$, all others are as low as we like, and there are places with height $0$. So the spread is $\frac12$. In general $\omega\!\left(\frac pq\right) = \frac1q$: marks at least as high as this one stand at finitely many places nearby, so a small window contains no other. And $\omega(\sqrt2) = 0$. So for this function the oscillation *is* the height, at every place. The ruler shows how bad it is.
 :::
+
+::live ana-cont/closer
 
 ## Catching a calm point
 
@@ -129,6 +133,8 @@ is a point of the graph. With arbitrary numbers $r$ and $s$ the combinations wou
 [^dust]: ![dust]
   Some points of one such graph, with $f(1) = 1$ and $f(\sqrt2) = 0$, and the line that a calm function with $f(1) = 1$ would have.
 
+::live ana-cont/wild
+
 Is there such a function? We need prices for all real numbers at once that fit together. Give the amount $1$ the price $1$ and the amount $\sqrt2$ the price $0$. These choices do not disturb each other, since no fraction times $1$ is $\sqrt2$. Then all numbers $r + s\sqrt2$ with fractions $r$ and $s$ have a price, $r$. Take a number that has none yet, give it any price, and go on. That one can come to an end with this is [a theorem][^choice], and it uses the axiom of choice. Its proof tells us that there is such a function, and it does not tell us how to find the price of a given number.
 
 [^choice]: Over the fractions the real numbers form a vector space, and $1$ and $\sqrt2$ [belong to a basis of it](/read/dev.lin.bases.existence.always-a-basis). The prices of the basis can be chosen freely, and then the law decides all the others. For example, let the price of $x$ be the coefficient of $1$ when $x$ is written in the basis.
@@ -143,7 +149,7 @@ A black screen, if every point of the graph is drawn as a small dot: in every li
 
 ## Calm is not smooth
 
-Can a function be bad if it is calm *everywhere*? For a long time it was common to think of a continuous function as a curve that has a direction at most points. But there are continuous functions that have no slope at any point. And they are not rare: [as close as one likes to every continuous function][^most] on $[0, 1]$ there is one. We do not prove it here.
+Can a function be bad if it is calm *everywhere*? For a long time it was common to think of a continuous function as a curve that has a direction at most points. But there are continuous functions that have no slope at any point. And they are not rare: [as close as one likes to every continuous function][^most] on $[0, 1]$ there is one.
 
 [^most]: [The statement and a proof](/atom/ana.second-proofs.nowhere). The distance of two functions $f$ and $g$ is the largest value of $|f(x) - g(x)|$. The proof uses a nest once more, this time of balls in the space of all continuous functions.
 

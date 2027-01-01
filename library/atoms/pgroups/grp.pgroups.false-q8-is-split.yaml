@@ -11,3 +11,13 @@ source:
   first: 506
   last: 514
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The claim names $Q_8$ as the group to be decomposed, so its definition is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors are written $C_4$ and $C_2$, which are cyclic groups.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The assertion that $Q_8$ is a semidirect product with factors $C_4$ and $C_2$ uses the internal semidirect product definition.

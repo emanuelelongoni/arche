@@ -14,6 +14,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: The letters are written with words $w_i$ of lengths $l_1,\ldots,l_n$ forming a prefix code, and part (b) asks about another code, so the notion of a prefix code and its average length is needed.
+- atom: prob.independence.definition
+  capability: read
+  reason: The letters are drawn independently and part (a) asks whether the resulting digits are independent, so the definition of independent variables is needed.
 exercises:
 - atom: prob.codes.excess
   capability: recognise

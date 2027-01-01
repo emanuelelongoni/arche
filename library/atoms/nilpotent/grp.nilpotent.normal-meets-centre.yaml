@@ -16,6 +16,13 @@ source:
 references:
 - grp.nilpotent.false-every-subgroup-meets-centre
 - grp.nilpotent.false-normal-meets-centre-converse
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem is about a nilpotent group $G$, finite or infinite.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion is that a non-trivial normal subgroup $N$ has $N \cap Z(G) \ne \lbrace e \rbrace$, where $Z(G)$ is the centre.
 relations:
 - relation: generalises
   target: grp.pgroups.normal-meets-centre

@@ -50,6 +50,46 @@ references:
 - tech.mutually-inverse-homs
 - tech.tabulate-and-guess
 - x.grp.free.presentations-of-standard-groups.18
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Part (a) identifies the presentation with $D_n$ using $r=b$ and $s=a$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The reduction $\langle X\mid R\cup\lbrace w\rbrace\rangle\cong P/M$ uses von Dyck in both directions to obtain the two homomorphisms.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The proof uses that the kernel of the homomorphism from $P$ is normal, so it contains the normal closure $M$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: When the kernel contains the normal closure $M$, the map from $P$ factors through the quotient $P/M$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The two homomorphisms are inverse to each other on generators, so being determined by generators makes them inverse everywhere.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The four cases use the models $P_2=S_3$, $P_3=A_4$, $P_4=S_4$ and $P_5=A_5$ with their generators written as permutations.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The proof uses that $A_4$ is normal in $S_4$ and that commutators are even permutations.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating the given permutations relabels their entries, as in $bab^{-1}=(1\,3)$ and in passing between all $3$-cycles.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of the commutators $\gamma$ are read as $3,2,3,5$ from their cycle types.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: For $n=4$, once the normal closure contains one $3$-cycle and all its conjugates, the $3$-cycles generate $A_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: For $n=3$, the conjugates of the double transposition $\gamma$ fill $V_4$, giving $M_k=V_4$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: For $n=5$, a nontrivial normal subgroup of the simple group $A_5$ is all of $A_5$, so the normal closure is $A_5$.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: The final description of the largest abelian image uses the quotient by the commutator subgroup, which is the abelianisation.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.mutually-inverse-homs]], [[tech.detect-in-a-concrete-model]],

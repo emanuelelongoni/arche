@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) asks for the normalisers of all subgroups of the quaternion group $Q_8$, so the reader needs its elements and multiplication.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (b) is set in $A_4$ and names a double transposition and a $3$-cycle, so the reader needs this alternating group on four points.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expressions $N_{Q_8}(H)$ and tower of normalisers require the elements that conjugate a subgroup onto itself.
+- atom: grp.cosets.tower
+  capability: read
+  reason: The phrase tower of normalisers in part (b) uses the notion of a chain of subgroups leading up to the whole group.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (b) asks whether a subgroup is subnormal, so the reader needs the definition through successive normal inclusions and the defect.

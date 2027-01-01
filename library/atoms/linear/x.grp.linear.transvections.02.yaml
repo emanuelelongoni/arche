@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: It defines the transvections whose characterisation, subgroup closure, products and orders are examined in the four parts.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_2(F)$, $SL_2(\mathbb F_q)$ and $SL_2(\mathbb F_3)$, the groups in which the statements are made.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) asks whether a transvection of $\mathbb R^n$ has infinite order.

@@ -22,3 +22,13 @@ references:
 - grp.cosets.lagrange
 - grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
 - grp.foundations.finite-cancellative-monoid.proof-powers-repeat
+requires:
+- atom: grp.foundations.finite-subgroup-test
+  capability: read
+  reason: The comparison is about two proofs of this finite subgroup test and of its general form.
+- atom: grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset
+  capability: read
+  reason: This is the translation proof whose use of the size of $H$ is described.
+- atom: grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+  capability: read
+  reason: This is the positive-power proof whose dependence only on finite order is described.

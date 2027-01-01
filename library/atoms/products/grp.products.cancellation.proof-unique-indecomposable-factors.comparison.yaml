@@ -30,3 +30,16 @@ source_proof_group:
 references:
 - grp.products.false-cancellation-for-infinite-groups
 - grp.series.cancellation-and-roots
+requires:
+- atom: grp.products.cancellation.proof-divide-the-hom-counts
+  capability: reconstruct
+  reason: The comparison identifies this as the proof that uses only the universal property of the product and a count by kernels.
+- atom: grp.products.cancellation.proof-unique-indecomposable-factors
+  capability: reconstruct
+  reason: The comparison identifies this as the proof that rests on the Krull–Remak–Schmidt theorem and recovers the factors themselves.
+- atom: grp.series.krull-remak-schmidt
+  capability: read
+  reason: The comparison states that the indecomposable-factor proof depends on the Krull–Remak–Schmidt theorem.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The comparison describes the wider range of that proof by the ascending and descending chain conditions on normal subgroups.

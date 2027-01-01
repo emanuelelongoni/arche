@@ -21,17 +21,17 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.10
 techniques:
 - atom: tech.extend-to-a-basis
-  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
-    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
-    for the last sentence.'
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to
+    a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]] for the
+    last sentence.'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
-    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
-    for the last sentence.'
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to
+    a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]] for the
+    last sentence.'
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
-    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
-    for the last sentence.'
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to
+    a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]] for the
+    last sentence.'
 references:
 - grp.linear.eg-a-subgroup-of-index-seven
 - grp.linear.eg-two-classes-of-s4-in-gl3-f2
@@ -41,12 +41,56 @@ references:
 - tech.extend-to-a-basis
 - tech.interpret-the-fixed-points
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: '$PSL_2(\mathbb F_7)$ acts as a group of permutations of the eight points of $P^1(\mathbb F_7)$.'
+- atom: grp.permutations.subgroup-half-even
+  capability: apply
+  reason: The even elements of the permutation group form a subgroup of index $1$ or $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ would be normal, which is impossible in the simple group $G$.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: '$PSL_2(\mathbb F_7)$ is simple with more than two elements, so the even subgroup must have index $1$.'
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The even permutations form the alternating group, so the index argument puts the group in $A_8$ and in $A_7$.
+- atom: grp.linear.psl2-f7-is-gl3-f2
+  capability: apply
+  reason: It identifies $PSL_2(\mathbb F_7)$ with $GL_3(\mathbb F_2)$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: '$GL_3(\mathbb F_2)$ acts faithfully on the seven non-zero vectors of $\mathbb F_2^3$ and hence lies in $S_7$.'
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: In $P^2(\mathbb F_2)$ the points are the non-zero vectors and a line consists of the three non-zero vectors of a two-dimensional subspace.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: The instruction to extend each independent pair $e_1,v$ and $e_1,v'$ to a basis uses that a finite independent family can be extended to a basis.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Prescribing images of bases constructs the invertible matrices $g$ used in part (b).
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The group $D$ is the stabiliser of the point $e_1$, and $E$ is the stabiliser of the line $\ell_0$.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Transitivity on the seven points and the seven lines makes $D$ and $E$ subgroups of index $7$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 5 gives that an isomorphism sends subgroups to subgroups of the same index, so the images of $D$ and $E$ have index $7$ in $PSL_2(\mathbb F_7)$.
 annotations:
   technique_note:
-  - '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to
-    a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
-    for the last sentence.'
+  - '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to a point
+    stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]] for the last sentence.'
   related_uses:
-  - '[[grp.linear.points-and-hyperplanes]], statement 3, of which (b) and (c) are the case $n = 3$, $F
-    = \mathbb{F}_2$; [[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]; [[grp.linear.eg-a-subgroup-of-index-seven]],
-    which finds one of these subgroups from the other side.'
+  - '[[grp.linear.points-and-hyperplanes]], statement 3, of which (b) and (c) are the case $n = 3$, $F = \mathbb{F}_2$;
+    [[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]; [[grp.linear.eg-a-subgroup-of-index-seven]], which finds one
+    of these subgroups from the other side.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B20.lean
+  declaration: Arche.Lessons.Sol.L4.B20.ex10
+  scope: All of (a), (b) and (c). The embedding into A7 goes through the earlier certificate that a simple group
+    of order 168 is GL3(F2), and the two subgroups in (c) are the point stabiliser and its image under inverse transpose.

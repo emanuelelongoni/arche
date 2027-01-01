@@ -183,7 +183,7 @@ So a function and the list of its shares are two pictures of the same thing, wit
 One can also use it to add up series. Take a [roof][^roof]: $f(x) = |x|$ for $|x| \le \frac12$, continued with period $1$. Its shares are $\hat f(0) = \frac14$ and $\hat f(n) = -\frac1{\pi^2n^2}$ for odd $n$, and $0$ for the other even $n$.
 
 [^roof]: ![roof]
-  The function (dark) and the partial sum $S_1f(x) = \frac14 - \frac2{\pi^2}\cos2\pi x$ (red).
+  The function (with corners) and the partial sum $S_1f(x) = \frac14 - \frac2{\pi^2}\cos2\pi x$ (red).
 
 :::write odds proof | Fourth powers
 Prove the formula for the shares. Then find $1 + \frac1{3^4} + \frac1{5^4} + \cdots$

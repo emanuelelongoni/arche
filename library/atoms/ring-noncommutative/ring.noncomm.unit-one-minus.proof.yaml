@@ -26,6 +26,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Both calculations of $(1-ba)(1+bua)$ and $(1+bua)(1-ba)$ use $1$, associativity and distributivity in the ring.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Showing that both products equal $1$ verifies the two-sided inverse condition for $1+bua$.
 proves: ring.noncomm.unit-one-minus
 parts:
 - id: idea

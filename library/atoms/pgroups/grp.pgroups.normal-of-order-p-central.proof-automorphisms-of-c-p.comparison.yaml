@@ -18,3 +18,13 @@ source_proof_group:
 - grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p
 references:
 - grp.pgroups.false-normal-meets-centre-in-general
+requires:
+- atom: grp.pgroups.normal-of-order-p-central.proof-intersection-is-everything
+  capability: read
+  reason: The comparison describes this proof as a one-line consequence once the theorem on normal subgroups meeting the centre is known.
+- atom: grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p
+  capability: read
+  reason: The comparison describes this proof's use of the absence of prime factors of $|G|$ in $p-1$.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The intersection proof compared here applies this theorem to $N$ to conclude that $N\cap Z(G)$ is non-trivial.

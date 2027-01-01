@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The group $A$ is given as the internal direct product $\langle u_1\rangle\times\cdots\times\langle u_m\rangle$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $A$ is assumed to be a finite abelian $p$-group.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The quantity $A[p]$ in both parts is the $p$-torsion subgroup defined for an abelian group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each factor $\langle u_i\rangle$ is cyclic and part (b) asks when $A$ is cyclic.

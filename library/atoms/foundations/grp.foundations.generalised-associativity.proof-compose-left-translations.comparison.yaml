@@ -29,3 +29,19 @@ source_proof_group:
 - grp.foundations.generalised-associativity.proof-induction-on-the-last-product
 - grp.foundations.generalised-associativity.proof-compose-left-translations
 references: []
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: read
+  reason: The comparison is about two proofs of this theorem on bracketed products in a semigroup.
+- atom: grp.foundations.generalised-associativity.proof-induction-on-the-last-product
+  capability: read
+  reason: This is the left-normed proof whose fixed bracketing and bracket-moving lemma are described.
+- atom: grp.foundations.generalised-associativity.proof-compose-left-translations
+  capability: read
+  reason: This is the acting proof whose list of bracket-free steps is described.
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The comparison contrasts the proof that works in the semigroup as given with one that needs a neutral element.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The acting proof needs and adjoins a neutral element, whose definition is given there.

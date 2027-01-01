@@ -12,7 +12,7 @@ mathematics-changed: no
 
 Push down the corner of a parked car and let go. Tap a boat, a branch, a ruler that sticks out over the edge of the table. Each goes to and fro, for a while. Push a little, then twice as hard, and as long as the swings stay small, it swings about twice as far, but takes about as long as before. What do a car, a boat and a branch have in common?
 
-There is a second riddle. The [time of a small swing of keys on a thread](/read/dev.phys.observers.one-constant.keys-on-a-string) is a constant times $\sqrt{l/g}$, and in that reading we took about $6.28$ for the constant, on trust. That looks like $2\pi$. But $2\pi$ belongs to a circle, and the keys only go to and fro.
+There is a second riddle. The [time of a small swing of keys on a thread](/read/dev.phys.observers.one-constant.keys-on-a-string) is a constant times $\sqrt{l/g}$, and the constant is about $6.28$. That looks like $2\pi$. But $2\pi$ belongs to a circle, and the keys only go to and fro.
 
 :::write guess line
 Where could the circle be? Guess. A picture is enough.

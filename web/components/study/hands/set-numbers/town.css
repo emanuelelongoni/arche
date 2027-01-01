@@ -1,0 +1,39 @@
+.art.town .edge {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.art.town .cot[role] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.art.town .cot:focus {
+  outline: none;
+}
+.art.town .cot:focus-visible .wall {
+  stroke-width: 3.5;
+}
+.art.town .wall {
+  fill: var(--air-2);
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.art.town .cot[data-off] .wall {
+  fill: none;
+  stroke-dasharray: 4 4;
+}
+.art.town .cot[data-quarrel] .wall {
+  stroke: var(--miss);
+  stroke-width: 3.5;
+}
+.art.town .chalk {
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--canopy-deep);
+}
+.plate .duo__say ul {
+  margin: 0 0 0.6em;
+  padding-left: 1.1em;
+}

@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The argument compares probabilities of outcomes with $k$ successes for the two choices of the coin on the finite space of $n$ trials.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: Independence of the trials makes the probability of an outcome depend on its number of successes exactly through the product of the single-trial chances, giving the quotient displayed in the entry.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The quotient of the chances for $j+1$ and $j$ successes uses the ratio of binomial counts, namely the factor $\frac{n-j}{j+1}$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: It supplies the inequality $\ln x<x-1$ for $x\ne1$ used to prove $-D(a)<0$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Continuity of the expression defining $D$ is used for $D\bigl(\frac kn\bigr)\to D(a)$ in the final limit.
 proves: prob.limits.large-deviations
 parts:
 - id: idea

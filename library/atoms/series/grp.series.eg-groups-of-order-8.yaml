@@ -15,3 +15,16 @@ source:
 references:
 - grp.classification.order-8
 - x.grp.series.composition-series.12
+requires:
+- atom: grp.classification.order-8
+  capability: read
+  reason: The example starts from the list of the five groups of order $8$ up to isomorphism and then treats $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$ separately.
+- atom: x.grp.series.composition-series.12
+  capability: apply
+  reason: The count $2^3$ and the conclusion that every one of the five groups has composition factors $C_2, C_2, C_2$ use the stated result for a group of order $p^n$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The assertion that all five groups have the composition factors $C_2, C_2, C_2$ uses the notion of a composition factor.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Telling the groups apart here uses element orders, from an element of order $8$ in $C_8$ to the five elements of order $2$ in $D_4$ and the one in $Q_8$.

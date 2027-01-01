@@ -31,6 +31,28 @@ references:
 - grp.pgroups.unique-subgroup-of-order-p
 - tech.act-on-itself-by-translation
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: A faithful action on $n$ points is read as an embedding into $S_n$, and the resulting divisibility of the group order by $n!$ forces $n\ge 4$ for $V_4$ and $D_4$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Since $C_6$ is cyclic, a faithful image of $C_6$ in $S_n$ must contain an element of order $6$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders available in small symmetric groups are found from cycle lengths, and $(1\,2\,3)(4\,5)$ is checked to have order $6$.
+- atom: grp.actions.eg-dihedral-on-vertices
+  capability: apply
+  reason: The four-point faithful action of $D_4$ is supplied by its action on the corners of a square.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: For the faithful action of $Q_8$ the kernel is the intersection of all point stabilisers, so some stabiliser omits $-1$.
+- atom: grp.actions.eg-left-regular-action
+  capability: apply
+  reason: The bound for $Q_8$ is attained by the faithful left-multiplication action on its own eight elements.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: The four permutations $\{e,(1\,2),(3\,4),(1\,2)(3\,4)\}$ are seen to form a copy of $V_4$ inside $S_4$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-itself-by-translation]].'

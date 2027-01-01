@@ -21,3 +21,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: It defines $PSL_2(\mathbb{F}_7)$ and its copy in $PGL_2(\mathbb{F}_7)$ as $G=\pi(SL_2(\mathbb{F}_7))$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It defines the Möbius action on $P^1(\mathbb{F}_7)$ in which fixed points and conjugacy are studied.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The task is to prove that $G$ is simple.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) concern the elements of order $7$ and of order $3$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The possible route speaks of elements that fix no point and of elements with one or two fixed points.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) asks for the $56$ elements of order $3$ to be all conjugate in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b), (c) and (d) concern normal subgroups $N$ of $G$.

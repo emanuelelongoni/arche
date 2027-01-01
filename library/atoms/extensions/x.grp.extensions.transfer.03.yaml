@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The problem works with $D_4=\langle r,s\rangle$ and the elements of $K=\{e,r^2,s,r^2s\}$, whose products use the normal form of $D_4$.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question asks for $V(r)$, $V(s)$ and $V(rs)$ in the transfer $D_4\to K/K'$.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The kernel asked for is that of the transfer, which must be known to be a homomorphism.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The quotient $K/K'$ uses the derived subgroup $K'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The codomain $K/K'$ is a quotient group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the kernel of the transfer homomorphism.

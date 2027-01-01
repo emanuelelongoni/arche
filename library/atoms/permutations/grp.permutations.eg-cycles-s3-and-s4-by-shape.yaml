@@ -25,3 +25,13 @@ source:
 references:
 - grp.permutations.cycle-decomposition
 - lesson.grp.permutations.order-and-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The elements are listed and counted as cycles and products of disjoint cycles, including the different spellings of one cycle.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Its uniqueness part shows that the permutations listed with different shapes are different, so the list has no repeats.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The counts $6 = 3!$ and $24 = 4!$ show that the lists of $S_3$ and $S_4$ are complete.

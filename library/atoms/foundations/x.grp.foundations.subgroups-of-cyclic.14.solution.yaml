@@ -24,9 +24,35 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.q-and-q-mod-z
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It gives the meaning of $H=\langle x_1,\dots,x_k\rangle$ and the fact that it is the smallest subgroup containing the generators, used throughout (a) and (b).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It identifies the cyclic groups $\langle 1/b\rangle$ and $\langle x\rangle$ appearing in (a) and (b).
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It says a subgroup of the cyclic group $\langle 1/b\rangle$ is cyclic, which concludes (a).
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: It gives $f$ as a homomorphism, so $f(m,n)=m f(1,0)+n f(0,1)$ expresses the images of the two generators as generators of $K$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It says an isomorphic copy of a cyclic group is cyclic, giving that $\mathbb{Z}\times\mathbb{Z}$ would be cyclic.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: It implies that two non-zero subgroups of an infinite cyclic group meet non-trivially, contradicting $\mathbb{Z}\times\lbrace0\rbrace$ and $\lbrace0\rbrace\times\mathbb{Z}$ meeting only in $(0,0)$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It ensures a generator of the infinite cyclic group $\mathbb{Z}\times\mathbb{Z}$ would have infinite order, so the fact about infinite cyclic groups applies.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (c): being cyclic is kept by isomorphisms.'
   related_uses:
-  - '[[grp.foundations.q-not-finitely-generated.proof-common-denominator]], where the common denominator
-    first appears; [[grp.foundations.false-subgroups-of-q-are-multiples]]; [[grp.zoo.q-and-q-mod-z]].'
+  - '[[grp.foundations.q-not-finitely-generated.proof-common-denominator]], where the common denominator first appears;
+    [[grp.foundations.false-subgroups-of-q-are-multiples]]; [[grp.zoo.q-and-q-mod-z]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.subgroupsOfCyclic14
+  scope: All three parts are proved as stated.

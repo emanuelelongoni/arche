@@ -24,6 +24,28 @@ references:
 - grp.sylow.order-p2q
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Part (a) obtains a subgroup of order $q$ from Cauchy's theorem.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: That subgroup of order $q$ is treated as a Sylow $q$-subgroup, so the Sylow terminology is needed.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The proof uses that the number of subgroups of order $q$ divides $p$ and is congruent to $1$ modulo $q$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Every conjugate of the subgroup of order $q$ is again a subgroup of order $q$, so uniqueness forces it to be the same subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is concluded from uniqueness of the conjugate subgroup, so the defining condition for a normal subgroup is used.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: Part (b) uses the three subgroups of order $2$ of $S_3$ and the action of conjugation on them.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation $(0\,1\,2)\lbrace e,(0\,1)\rbrace(0\,1\,2)^{-1}=\lbrace e,(1\,2)\rbrace$ follows by relabelling the entries of the transposition under conjugation.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (a). Parts (b) and (c) are settled by a witness.'

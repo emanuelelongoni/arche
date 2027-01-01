@@ -35,6 +35,28 @@ references:
 - grp.extensions.false-invariant-complement-is-unique
 - grp.extensions.irreducibles-of-abelian-groups
 - tech.pass-to-the-character-group
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The proof identifies invariant lines and decomposes each space into irreducible invariant summands, as defined there.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: It makes left multiplication by $c$ send $c^j$ to $c^{j+1}$, so with the basis $e_{c^j}$ we have $\rho(c)e_{c^j}=e_{c^{j+1}}$ and the displayed computation of $\rho(c)v_k$ is valid.
+- atom: grp.extensions.eg-standard-representation-of-s3
+  capability: apply
+  reason: It states that $S$ is irreducible, and the proof recalls the invariant-line check with $(1\,2)$ and $(2\,3)$ from it.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: Because $C_4$ is abelian, it tells us that an irreducible complex representation is a line, so the four summands are lines.
+- atom: lin.turn.independent
+  capability: apply
+  reason: The vectors $v_0,v_1,v_2,v_3$ are eigenvectors of $\rho(c)$ for different eigenvalues, and this result makes them linearly independent.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: The four independent vectors $v_0,v_1,v_2,v_3$ in the four-dimensional space $\mathbb{C}[C_4]$ therefore form a basis of it.
+- atom: lin.maps.direct
+  capability: apply
+  reason: It identifies the equality $\mathbb{C}[C_4] = \mathbb{C}v_0 \oplus \mathbb{C}v_1 \oplus \mathbb{C}v_2 \oplus \mathbb{C}v_3$ as a direct sum of subspaces.
 annotations:
   technique_note:
   - 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]:

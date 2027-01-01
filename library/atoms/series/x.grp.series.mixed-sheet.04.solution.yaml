@@ -26,6 +26,19 @@ references:
 - grp.series.butterfly-grid
 - grp.series.schreier-refinement
 - x.grp.series.chief-series.03
+requires:
+- atom: grp.series.pair-s4-and-c2-times-a4
+  capability: apply
+  reason: It supplies the orders of $G$, $A$, $V$ and $Z$ and the intersections such as $A \cap ZV = V$ and $A \cap Z = 1$ used in every row.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: It defines all $H_{i,j}$ and $K_{j,i}$ and matches the factor at $(i,j)$ of the first grid with the factor at $(j,i)$ of the second.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The non-trivial factors are read as quotients such as $G/A$ and $A/V$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It provides the isomorphisms between matched factors, for instance $V \longrightarrow ZV/Z$ given by $v \mapsto vZ$.
 annotations:
   technique_note:
   - None from the registry beyond computing intersections and products; the grid itself is the method

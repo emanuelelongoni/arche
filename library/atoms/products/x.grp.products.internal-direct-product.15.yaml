@@ -15,3 +15,16 @@ task:
   form: prove
 references:
 - grp.products.direct-factor-quotient
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) is about an internal direct product and about direct factors of direct factors.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The group $BK$ in part (a) is a product set of two subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) uses the normality statements $T\trianglelefteq V\trianglelefteq D_4$ and $T$ not normal in $D_4$.
+- atom: grp.products.direct-factor-quotient
+  capability: read
+  reason: Part (b) explicitly asks why the example does not contradict this proposition.

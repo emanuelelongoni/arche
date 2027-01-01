@@ -1,0 +1,31 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of the theorem on regular polygons, drawn as two stems on one ground. The left one treats a prime and its square and puts coprime polygons together. The right one uses the degree of all roots of unity at once. Both rest on the criterion with
+  the field of all roots.
+caption: 'The left way needs a degree only for primes and their squares, and it builds the other polygons by hand. The right way needs the degree for every $n$, and then it has only to factor a number.'
+height: {wide: 560, narrow: 660}
+ground: {wide: 416, narrow: 500}
+rooms:
+  goal:
+    text: '$n$ is a power of $2$ times<br>different primes $2^{2^k}+1$'
+    wide: [50, 62, 50, 100]
+    narrow: [50, 60, 88, 100]
+    tone: goal
+  primes:
+    text: '**One prime at a time**<br>degrees for $p$ and $p^2$,<br>then halve angles and<br>put polygons together'
+    wide: [24, 246, 38, 140]
+    narrow: [23, 270, 44, 170]
+  euler:
+    text: '**All at once**<br>the $n$th roots of unity<br>have the degree $\varphi(n)$,<br>then factor $\varphi(n)$'
+    wide: [76, 246, 38, 140]
+    narrow: [77, 270, 44, 170]
+  ground:
+    text: 'A real algebraic number can be drawn exactly if the field<br>of all its conjugates has a power of $2$ as its degree'
+    wide: [50, 490, 64, 100]
+    narrow: [50, 582, 92, 130]
+    tone: ground
+struts:
+  - [primes, goal, 14, -20]
+  - [euler, goal, 14, 20]
+  - [ground, primes, 14, -20]
+  - [ground, euler, 14, 20]

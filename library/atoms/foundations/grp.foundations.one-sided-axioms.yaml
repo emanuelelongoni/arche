@@ -14,3 +14,10 @@ source:
   last: 158
 references:
 - grp.foundations.false-left-identity-with-right-inverses
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The theorem starts with a semigroup and uses its associative multiplication to prove the group laws.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that $S$ is a group requires the definition of a group and its two-sided identity and inverses.

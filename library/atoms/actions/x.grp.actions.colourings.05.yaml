@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The argument counts colourings of the six faces and speaks of the cycles $c(g)$ of each rotation.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: Step (6) uses that a rotation with $c$ cycles fixes $2^c$ two-colourings.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The displayed average $\frac{1}{24}(2^6+6\cdot 2^3+3\cdot 2^4+8\cdot 2^2+6\cdot 2^4)$ is an orbit count over the $24$ rotations.
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: The argument lists the $24$ rotations of the cube in their five axis types, and this example supplies the cube rotation action.

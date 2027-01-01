@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-sum-compared-with-integral" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.series.stirling.pack-of-cards/checks/
 mathematics: dev.ana.series.stirling.pack-of-cards/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -50,6 +52,8 @@ This is not an approximation. It is exactly true for every $f$ with a continuous
 
 ::drills saw
 
+::live ana-series/half-ends
+
 ## Up to one number
 
 Take $f = \ln$. The function $x\ln x - x$ has the slope $\ln x$. So
@@ -79,6 +83,8 @@ $$\frac{n!}{\sqrt n\,\bigl(\frac ne\bigr)^n} \to C ,$$
 and for every $n$ the quotient is larger than $C$, but [at most by the factor $e^{1/(8n)}$][^error]. For the cards the quotient is larger than $C$ by less than three in a thousand. How large factorials are, in proportion, is now known *up to one single number*. It lies between $2.39$ and $2.72$.
 
 [^error]: Let $L \le 0$ be the limit of the integral. Then $\ln C = 1 + L$. The logarithm of the quotient is $1$ plus the integral up to $n$, and so it is larger than $\ln C$ by at most $\frac1{8n}$. With $n = 1$ the quotient is $e$, and this gives the bounds for $C$.
+
+::live ana-series/squeeze
 
 With a large $n$ one can calculate $C$ as exactly as one likes. But the method does not tell us which number this is, or that a circle is hidden in it.
 
@@ -175,6 +181,8 @@ For $x, x^2, x^3, \dots$ nothing is left over once one has made enough correctio
 
 ::drills corrections
 
+::live ana-series/too-many
+
 ## What to take with you
 
 :::pause
@@ -211,3 +219,5 @@ All terms with $k > 10$ together are
 $$\frac1{10} - \frac1{200} + \frac1{6000} + (\text{the correction with } f''' \text{ and the rest}).$$
 The correction with $f'''$ is $-\frac1{720} \cdot \frac{24}{10^5}$. In the rest $-\int b_4f''''$ the number $-\frac1{720}$ gives $+\frac1{720}\int_{10}^\infty f'''' = \frac1{720} \cdot \frac{24}{10^5}$. The two cancel. What remains is $-\int\frac{u^2(1 - u)^2}{24}f''''(x)\,dx$, where $u$ is the part of $x$ after the point. Since $f'''' > 0$ and $0 \le u(1 - u) \le \frac14$, this lies between $-\frac1{384} \cdot \frac{24}{10^5}$ and $0$, and this is less than one millionth. So the sum lies between $1.549767 + 0.095166 - 0.000001 = 1.644932$ and $1.549768 + 0.095167 = 1.644935$. The digits are $1.64493$. (The sum is $\frac{\pi^2}6$. That is another story.)
 :::
+
+The number under the root can also be seen at once, as the area under a bell. This needs another idea: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

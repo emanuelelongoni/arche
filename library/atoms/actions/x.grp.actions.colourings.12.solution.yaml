@@ -26,6 +26,28 @@ references:
 - grp.actions.polya-enumeration
 - grp.foundations.elements-of-order-d-in-cyclic
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The number of rotational classes in $Y$ is the average number of fixed colourings of the rotations.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The set $Y$ carries the rotations of the colourings, and fixed colourings are those constant on the cycles of the rotation.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: A colouring fixed by a rotation is constant on each cycle, so its black beads form a union of cycles.
+- atom: comb.count.binomial
+  capability: apply
+  reason: Choosing $m/d$ of the $n/d$ cycles as black gives the binomial factor in the formula.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The number of rotations of order $d$ is Euler's function at $d$, so grouping by $d$ yields the coefficient in the displayed sum.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The grouped coefficient is a value of Euler's function of the rotation order, so this definition fixes the symbol in the formula being proved.
+- atom: grp.actions.necklace-count.proof-cycles-of-a-rotation
+  capability: apply
+  reason: The rotation-cycle proof shows that a rotation of order $d$ has $n/d$ cycles, each of length $d$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], applied to a set of colourings carried to itself by the group.'

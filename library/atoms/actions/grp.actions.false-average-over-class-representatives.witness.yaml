@@ -13,3 +13,22 @@ source:
 refutes: grp.actions.false-average-over-class-representatives
 references:
 - grp.actions.fixed-points-constant-on-classes
+requires:
+- atom: grp.actions.natural-action-s3
+  capability: read
+  reason: The counterexample is the natural action of $S_3$ on three letters.
+- atom: grp.actions.natural-action-s3.transitive
+  capability: apply
+  reason: The statement that this action is transitive identifies the set as having just one orbit.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The counts $3$, $1$ and $0$ are the numbers of points fixed by the identity, a transposition and a $3$-cycle.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The witness compares the number of orbits with the erroneous average.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The division of the elements into the identity, the transpositions and the $3$-cycles uses conjugacy classes.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The quoted three classes of $S_3$ and their sizes $1$, $3$ and $2$ are what give the naive average $4/3$ and the weighted sum $1$.

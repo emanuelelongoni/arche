@@ -28,3 +28,22 @@ references:
 - grp.abelian.finite-structure
 - grp.zoo.units-mod-n
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The definition of the units modulo $n$ gives the five abelian groups and the residue condition for their elements.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A group isomorphism preserves the equation $x^2=e$, so the number of its solutions is an invariant.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The parenthetical count says the number of solutions of $x^2=e$ is one plus the number of involutions.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The structure theorem restricts an abelian group of order $8$ to $C_8$, $C_4\times C_2$ or $C_2\times C_2\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups $C_8$, $C_4$ and $C_2$ named in the three cases are where the quoted counts of solutions are computed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product notation $C_4\times C_2$ in the conclusion is the direct product of the two cyclic groups.

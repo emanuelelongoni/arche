@@ -26,9 +26,25 @@ references:
 - grp.zoo.elementary-abelian-automorphisms
 - grp.zoo.psl2-f7
 - tech.count-by-successive-choices
+requires:
+- atom: grp.zoo.elementary-abelian-automorphisms
+  capability: apply
+  reason: The answer starts from this theorem that the automorphisms of $\mathbb{F}_p^n$ are the invertible matrices over $\mathbb{F}_p$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The condition that each column $c_{i+1}$ is outside the span of the earlier ones uses the span of a set of vectors, whose size here is $p^i$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The characterisation of an invertible matrix by columns outside the span of earlier columns uses that its columns form a basis of $\mathbb{F}_p^n$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - '[[grp.linear.order-of-gl]]; the Sylow subgroups of $GL_n(\mathbb{F}_p)$ in [[grp.sylow.sylow-of-gl]];
-    the group of order $168$ reappears as [[grp.zoo.psl2-f7]].'
+  - '[[grp.linear.order-of-gl]]; the Sylow subgroups of $GL_n(\mathbb{F}_p)$ in [[grp.sylow.sylow-of-gl]]; the group
+    of order $168$ reappears as [[grp.zoo.psl2-f7]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B22.lean
+  declaration: Arche.Lessons.Sol.L8.B22.ex09
+  scope: The three automorphism counts 48, 168 and 480 (additive notation), and for F_2^3 an injection into the
+    permutations of the 7 non-zero vectors with 168-element image that preserves sums, among 5040 permutations.
+    The column-by-column count of invertible matrices is taken from Mathlib.

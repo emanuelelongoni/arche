@@ -14,3 +14,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question is set in the dihedral group $D_n=\langle r,s\rangle$, so the reader needs the definition of its rotations, reflections and reflection subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question states that $\langle s\rangle$ is not normal, so the normality condition on a subgroup must be understood.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks whether $\langle s\rangle$ can be a term of a composition series, which requires the definition of such a series.

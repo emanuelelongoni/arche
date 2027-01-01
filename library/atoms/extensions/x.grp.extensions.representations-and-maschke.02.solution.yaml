@@ -20,6 +20,13 @@ references:
 - grp.extensions.maschke
 - grp.extensions.maschke.proof-average-an-inner-product
 - grp.linear.orthogonal-group
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The invariance of $W$ is used to place $\rho(h^{-1})w$ in $W$, and $\rho(h^{-1})\rho(h)=\mathrm{id}$ comes from the representation.
+- atom: grp.linear.positive-definite-inner-product
+  capability: apply
+  reason: Preservation of the inner product allows the first equality, and $u\perp W$ gives the second.
 annotations:
   technique_note:
   - None from the registry. One step of a proof is supplied from the hypothesis that the inner product

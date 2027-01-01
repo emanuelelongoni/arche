@@ -31,3 +31,28 @@ source_proof_group:
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.sylow.false-six-sylow-5-in-order-120
+requires:
+- atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
+  capability: read
+  reason: This is the index-$5$ proof whose use of the prime $2$, Sylow numbers and factorial bound is compared.
+- atom: grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+  capability: read
+  reason: This is the six-subgroups proof that uses $n_5 = 6$ and the simplicity of $A_6$.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: read
+  reason: The general principle embeds a simple group of index $n$ into $A_n$ because the image has no odd permutations.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The general principle and both dropped hypotheses concern simple groups, so the definition of simple is required.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The six-subgroups proof pays for its economy with the simplicity of $A_6$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The counterexample without simplicity uses that $A_4$ has no subgroup of index $2$, since it has no subgroup of order $6$.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: The statement that a subgroup of index $2$ is normal explains why the index-$2$ condition can be checked by normality.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The faithfulness of the coset action is decided by whether the core, the kernel, is trivial.

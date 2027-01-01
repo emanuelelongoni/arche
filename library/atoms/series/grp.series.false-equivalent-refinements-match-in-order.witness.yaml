@@ -12,3 +12,16 @@ source:
   last: 457
 refutes: grp.series.false-equivalent-refinements-match-in-order
 references: []
+requires:
+- atom: grp.series.refinement
+  capability: read
+  reason: The argument turns on a refinement only repeating terms and on the factors of the two series, so the definition of refinement and its factors is used.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: In $\mathbb{Z}/6$ the divisor description shows that the only subgroups are $0$, $\langle 3\rangle$, $\langle 2\rangle$ and $\mathbb{Z}/6$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotients defining the factors are cyclic, giving $C_3,C_2$ for the first series and $C_2,C_3$ for the second.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $\mathbb{Z}/6$ is abelian, its subgroups are normal, so the displayed chains are subnormal series.

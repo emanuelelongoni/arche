@@ -20,3 +20,10 @@ source_proof_group:
 - grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field
 references:
 - grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
+requires:
+- atom: grp.linear.projective-frames.proof-rescale-the-basis-vectors
+  capability: read
+  reason: The basis-rescaling proof is the construction showing how $n$ free scalars are tied down by the last point.
+- atom: grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field
+  capability: read
+  reason: The counting proof is followed for obtaining transitivity by counting the stabiliser of one frame over a finite field.

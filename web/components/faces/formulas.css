@@ -1,0 +1,55 @@
+.face[data-face="formulas"] {
+  --ground: #ffd60a;
+  --ink: #0b0b0b;
+}
+.formulas {
+  position: relative;
+  margin: 0 max(1.6vw, 12px);
+  padding-top: max(3vw, 24px);
+}
+.formulas .katex {
+  font-size: 1em;
+  line-height: 1.1;
+}
+.formulas__probe {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.formulas__probe span {
+  white-space: nowrap;
+}
+.formulas__probe > span {
+  display: block;
+  width: max-content;
+  font-size: 100px;
+}
+.formulas__row {
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-bottom: 14px;
+  border-top: 3px solid;
+}
+.formulas__row a {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.formulas__row a > span {
+  display: block;
+  padding: 0.34em 0 0.2em;
+  white-space: nowrap;
+}
+.formulas__row small {
+  font: 500 clamp(15px, 1.25vw, 19px) / 1.25 var(--serif);
+}
+.formulas__row a:is(:hover, :focus-visible) {
+  color: #b00026;
+}
+.formulas__row a:focus-visible {
+  outline-offset: -3px;
+}

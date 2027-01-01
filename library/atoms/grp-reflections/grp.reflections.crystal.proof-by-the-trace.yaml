@@ -16,6 +16,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.bilinear.trace
+  capability: apply
+  reason: The proof uses that the trace does not depend on the choice of basis and can be computed in the lattice basis, so the basis-free trace is used.
+- atom: lin.bases.matrix
+  capability: read
+  reason: It says that in the basis $a,b$ of the lattice the rotation has integer entries, which uses the matrix of a linear map in a basis.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The proof identifies the trace with $2\cos\varphi$ when $\varphi$ is the angle of the rotation, which is the plane-rotation formula.
 proves: grp.reflections.crystal
 parts:
 - id: idea

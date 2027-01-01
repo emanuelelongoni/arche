@@ -28,3 +28,13 @@ relations:
 - relation: generalises
   target: grp.free.cayley-graph
   reason: The coset graph of the trivial subgroup is the Cayley graph of F(X) on its letters.
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The coset graph is such a graph, and its walks read words.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The vertices are cosets of the subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of vertices is the index.

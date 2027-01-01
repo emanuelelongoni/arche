@@ -9,3 +9,13 @@ cluster: linear
 status: draft
 references:
 - grp.linear.general-linear-group
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The matrices in the statement have entries in a field, with the field arithmetic under which matrix products are formed.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The product and inverse used in the claim are those of the ring of square matrices described there.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Invertible matrices are the units of the matrix monoid, and this theorem says that the units of a monoid form a group.

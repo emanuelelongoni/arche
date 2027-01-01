@@ -20,3 +20,7 @@ refutes: grp.sylow.false-binomial-congruence-for-any-modulus
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.sylow.false-prime-power-in-place-of-prime
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: To evaluate the value $\binom{12}{6}=924$ that refutes the congruence, the witness uses the meaning of a binomial coefficient.

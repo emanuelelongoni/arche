@@ -1,0 +1,272 @@
+owner: dev.top.most.baire.keep-some-room
+piles:
+- name: room
+  title: What the proof needs
+  show: 2
+  place: after the map of the three arguments
+  note: '*Where is the room?* Each set in these questions is small in one way or another. Ask of a set whether it is closed, and whether a ball fits into
+    it. Ask of a proof what it keeps from step to step.'
+  items:
+  - id: dev.top.most.baire.keep-some-room/closed-without-disc
+    marks:
+      purpose: recognise-thin
+      capability: recognise
+      about:
+      - top.most.baire
+      needs: []
+      world: plane
+      load: 2
+      belief: A set without a disc is closed.
+    form: choice
+    question: Which of these sets of points $(x, y)$ of the plane are closed and contain no disc?
+    many: true
+    options:
+    - all points with $x^2 + y^2 = 1$ or $x = y$
+    - all points for which $x$ and $y$ are fractions
+    - all points with $xy \le 0$
+    - all points for which $x$ is a whole number
+    notes:
+    - ''
+    - Is there a disc off this set around $(\sqrt2, 0)$?
+    - Where do both signs differ?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The line and the circle are closed and have no room in them. In the last set all $x$ are whole numbers: it consists of vertical lines,
+      and a point off them has a positive distance from the nearest one. The second set touches every point of the plane, and the third contains discs.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/two-thin
+    marks:
+      purpose: thin-sets-together
+      capability: explain
+      about:
+      - top.most.baire
+      - top.most.meagre
+      needs: []
+      world: plane
+      load: 1
+      belief: Many thin sets, or two, can fill up a disc between them.
+    form: yesno
+    question: Two closed sets in the plane each contain no disc. Can they contain one together?
+    answer: false
+    explanation: 'In any disc there is a point off the first set, and around it a smaller disc off the first set. In this disc there is a point off the
+      second. So every disc contains a point off both. Without the word *closed* the answer would be yes: take the points whose coordinates are both fractions,
+      and all others.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/points-only
+    marks:
+      purpose: keep-room
+      capability: explain
+      about:
+      - top.most.baire.proof
+      needs: []
+      world: plane
+      load: 2
+      belief: A limit of points off a closed set is off it.
+    form: fault
+    question: 'Someone “proves”: *if $F_1, F_2, \dots$ are closed sets of the plane without a disc, there is a point on none of them.* Which is the first
+      line that does not follow from what was done before?'
+    lines:
+    - There is a point $p_1$ off $F_1$. If $p_n$ is off $F_1, \dots, F_n$, then some disc around $p_n$ is off these sets.
+    - So there is a point $p_{n+1}$ in this disc that is off $F_{n+1}$ too and closer than $2^{-n}$ to $p_n$.
+    - So the $p_n$ form a Cauchy sequence, and they have a limit $p$.
+    - All $p_n$ with $n \ge k$ are off $F_k$, so $p$ is off $F_k$.
+    answer: 3
+    explanation: A limit of points off $F_1$ may lie on $F_1$, as the limit of $(0, \frac1{2^n})$ lies on the $x$-axis. The theorem is true all the same.
+      The proof is repaired if one chooses closed discs and not points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/filling
+    marks:
+      purpose: read-it-backwards
+      capability: recognise
+      about:
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 2
+      belief: If closed sets cover, each point lies well inside one of them.
+    form: choice
+    question: The interval $[0, 1]$ is the union of closed sets $F_1, F_2, F_3, \dots$ What follows in every case?
+    many: true
+    options:
+    - Finitely many of the $F_n$ have the union $[0, 1]$.
+    - Some $F_n$ contains an interval of positive length.
+    - Each point has an interval around it, in $[0, 1]$, that lies in one of the $F_n$.
+    - Every interval of positive length in $[0, 1]$ contains a point that has an interval around it inside one of the $F_n$.
+    notes:
+    - Try $\{0\}$ and the intervals $[\frac1n, \frac1{n-1}]$.
+    - ''
+    - Try $\{0\}$ and the intervals $[\frac1n, \frac1{n-1}]$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: Take $F_1 = \{0\}$ and $F_n = [\frac1n, \frac1{n-1}]$ for $n \ge 2$. No finitely many of them suffice, and no interval around $0$ lies
+      in one of them. But one of the sets contains an interval, by the theorem. The theorem holds inside every interval of positive length in $[0, 1]$ too,
+      so each of these contains a point as in the last answer.
+    lean:
+      status: open
+      scope: To be written.
+- name: fractions
+  title: Which worlds are complete enough?
+  show: 2
+  place: after the argument with the list
+  note: '*Change the world, keep the sets.* The theorem needs a space where nothing is missing. The second statement needs in addition that no point stands
+    alone. Try both on small and strange spaces.'
+  items:
+  - id: dev.top.most.baire.keep-some-room/whole-numbers
+    marks:
+      purpose: what-the-space-gives
+      capability: recognise
+      about:
+      - top.most.baire
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: A single point never contains a ball.
+    form: choice
+    question: Let the space consist of the whole numbers only, with the usual distance. It is the union of the closed sets $\{n\}$. What does Baire’s theorem
+      say here?
+    options:
+    - Nothing, since this space is not complete.
+    - One of the sets contains a ball, and this is true.
+    - One of the sets contains a ball, and this is false, so the space cannot be complete.
+    - The whole numbers do not fit on a list.
+    notes:
+    - Which Cauchy sequences of whole numbers are there?
+    - ''
+    - What is the ball around $5$ with radius $\frac12$?
+    - For this the space must have no isolated points.
+    answer: 1
+    explanation: 'All points closer than $\frac12$ to $n$: that is only $n$ itself. So $\{n\}$ is a ball. The space is complete, for a Cauchy sequence of
+      whole numbers stands still from some place on. The theorem promises that one of the sets contains a ball, and here all of them do.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/no-isolated
+    marks:
+      purpose: what-the-space-gives
+      capability: explain
+      about:
+      - top.most.baire
+      - top.most.countable-complete
+      needs: []
+      world: metric spaces
+      load: 2
+      belief: Countable complete spaces do not exist.
+    form: choice
+    question: A complete metric space that is not empty has only countably many points. What must be true of it?
+    options:
+    - It is finite.
+    - All its points are isolated.
+    - At least one of its points is isolated.
+    - There is no such space.
+    notes:
+    - The whole numbers are complete.
+    - Take $0$ and all $\frac1n$.
+    - ''
+    - The whole numbers are complete.
+    answer: 2
+    explanation: 'The points are countably many closed sets that fill the space. So one of them contains a ball, and this point is isolated. The other answers
+      can fail: the whole numbers are infinite, and in the space of $0$ and the numbers $1, \frac12, \frac13, \dots$ the point $0$ is not isolated.'
+    lean:
+      status: open
+      scope: To be written.
+- name: words
+  title: Small, in which sense?
+  show: 2
+  place: after the warning about the word
+  note: '*Close it first, then look for a ball.* Whether a set is nowhere dense is decided by its closure. Whether it is meagre is decided by how it can
+    be cut into countably many pieces.'
+  items:
+  - id: dev.top.most.baire.keep-some-room/sort-sets
+    marks:
+      purpose: nowhere-dense-or-meagre
+      capability: recognise
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 2
+      belief: A set without an interval is nowhere dense.
+    form: choice
+    question: Which of these sets of real numbers are nowhere dense?
+    many: true
+    options:
+    - the numbers $1, \frac12, \frac13, \dots$
+    - the numbers with a finite decimal expansion
+    - the numbers from $0$ to $1$ that can be written without the digit $7$
+    - the numbers from $0$ to $1$ except $\frac12$
+    notes:
+    - ''
+    - Which numbers do they touch?
+    - ''
+    - Close it. What do you get?
+    answer:
+    - 0
+    - 2
+    explanation: 'The numbers $\frac1n$ touch only one more number, $0$, and what they have then still contains no interval. The numbers with a finite decimal
+      expansion touch everything. The numbers without a $7$ form a closed set: around a number that needs a $7$ there is a small interval of such numbers.
+      It contains no interval, since near every number there is one whose expansion must have a $7$. The last set is an interval without one point, and
+      its closure is the interval.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/complement
+    marks:
+      purpose: what-most-promises
+      capability: explain
+      about:
+      - top.most.meagre
+      - top.most.baire
+      needs: []
+      world: real line
+      load: 1
+      belief: Small and large sets can both be small in the new sense.
+    form: yesno
+    question: Let $A$ be a meagre set of real numbers. Can its complement be meagre too?
+    answer: false
+    explanation: Then the line would be a union of countably many nowhere dense sets. Their closures are closed sets without an interval, and by Baire’s
+      theorem they do not fill the line. Among the fractions, where the theorem fails, the answer would be yes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.baire.keep-some-room/most-and-most
+    marks:
+      purpose: what-most-promises
+      capability: apply
+      about:
+      - top.most.meagre
+      needs: []
+      world: real line
+      load: 2
+      belief: Most points means all but finitely many, or all but a small share.
+    form: choice
+    question: For each fraction $q$, most real numbers $x$ have a certain property $E_q$. Which of these can you conclude?
+    many: true
+    options:
+    - Most $x$ have all the properties $E_q$ at once.
+    - Every interval of positive length contains an $x$ with all the properties $E_q$.
+    - Every $x$ has at least one of the properties $E_q$.
+    - Some fraction has all the properties $E_q$.
+    notes:
+    - ''
+    - ''
+    - Let $E_q$ be the same property for all $q$, *$x \ne 0$*.
+    - Let $E_q$ be the property *$x \ne q$*.
+    answer:
+    - 0
+    - 1
+    explanation: 'The numbers without $E_q$ form a meagre set $A_q$, and there are countably many fractions, so the union of all $A_q$ is meagre. That gives
+      the first answer. By Baire’s theorem a meagre set does not contain an interval, which gives the second. For $E_q$: *$x \ne q$* no fraction has all
+      the properties, and most numbers are not all numbers.'
+    lean:
+      status: open
+      scope: To be written.

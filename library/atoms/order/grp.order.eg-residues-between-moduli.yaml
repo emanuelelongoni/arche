@@ -15,3 +15,16 @@ source:
   first: 339
   last: 341
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The classes $[x]_6$ and $[x]_3$ and their additive structure are the residue classes on which the three rules are tested.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Each of the three displayed rules from a class modulo one integer to a class modulo another is judged as a map on classes by whether all representatives give the same value.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The last rule is asserted to be a homomorphism of additive groups, so preservation of sums is in use.
+- atom: grp.homs.induced-homomorphism
+  capability: apply
+  reason: The map $[x]_3 \mapsto [2x]_6$ is a homomorphism because it is induced by the homomorphism $x \mapsto 2x$ of $\mathbb{Z}$.

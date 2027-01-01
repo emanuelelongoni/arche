@@ -17,3 +17,10 @@ source:
 references:
 - grp.abelian.false-every-cyclic-subgroup-is-a-factor
 - grp.abelian.false-maximal-order-factor-nonabelian
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lemma starts with an element of the largest order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second part is about the order of a coset in the quotient.

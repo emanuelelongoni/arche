@@ -17,13 +17,11 @@ source:
 solves: x.grp.cosets.index-two.11
 techniques:
 - atom: tech.partition-and-compare-sizes
-  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even
-    half onto the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to
-    have the same size.'
+  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even half onto
+    the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to have the same size.'
 - atom: tech.translate-by-an-element
-  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even
-    half onto the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to
-    have the same size.'
+  citation: '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even half onto
+    the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to have the same size.'
 references:
 - grp.cosets.cosets-same-size
 - grp.cosets.index-two-parity
@@ -32,9 +30,8 @@ references:
 - tech.translate-by-an-element
 annotations:
   technique_note:
-  - '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even half onto
-    the odd half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to have the
-    same size.'
+  - '[[tech.translate-by-an-element]]: multiplying by the fixed element $s_0$ carries the even half onto the odd
+    half. [[tech.partition-and-compare-sizes]]: $S$ is split into two pieces shown to have the same size.'
   related_uses:
   - The same translation proves that all cosets of a subgroup have the same size ([[grp.cosets.cosets-same-size]]),
     and the count of even and odd permutations in $S_n$ is the case $S = S_n$.
@@ -45,3 +42,7 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: A_n has index 2 in S_n.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex11
+  scope: Both parts, for every group and finite subgroup, and for subgroups of the permutation group on any n letters.

@@ -14,3 +14,16 @@ refutes: grp.classification.false-unforced-means-simple
 references:
 - grp.classification.order-12-normal-sylow
 - grp.classification.simple-order-filters
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For $n = 12$, the counting theorem makes $n_2$ one of $1$ and $3$ and $n_3$ one of $1$ and $4$.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The step that neither prime is forced uses the definition of an order forced at a prime.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: This theorem says that every group of order $12$ has a normal Sylow subgroup, so no group of order $12$ is simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that a normal Sylow subgroup prevents simplicity uses the definition of a simple group.

@@ -20,6 +20,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The prefix and length relations are used to deduce $x=uz$ from $xy=uv$ and the assumption that $x$ is at least as long as $u$.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Cancellation of a common beginning or end in the equality of words is used to pass from $uzy=uv$ to $v=zy$ and to compare the remaining words.
 proves: ring.climb.powers-of-two-letters
 parts:
 - id: argument

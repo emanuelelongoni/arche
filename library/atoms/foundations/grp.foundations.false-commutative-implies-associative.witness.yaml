@@ -13,3 +13,16 @@ source:
 refutes: grp.foundations.false-commutative-implies-associative
 references:
 - grp.foundations.eg-maps-of-a-set-under-composition
+requires:
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The mean is checked to be commutative before associativity is tested, so the defining condition for commutativity is used.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The two calculations with different brackets show that the operation is not associative, so the bracketing condition is used directly.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.commutative_not_associative
+  scope: The mean on the rationals and the absolute difference on the integers are commutative and not associative,
+    commutativity only permutes factors without moving brackets, and composition of maps on a two-element set is
+    associative and not commutative.

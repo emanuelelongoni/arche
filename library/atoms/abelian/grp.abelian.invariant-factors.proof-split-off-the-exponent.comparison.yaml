@@ -35,3 +35,19 @@ references:
 - grp.products.crt
 - lesson.grp.abelian.exponent
 - x.grp.abelian.p-groups.14
+requires:
+- atom: grp.abelian.invariant-factors.proof-collect-prime-powers
+  capability: reconstruct
+  reason: The comparison uses this proof's bookkeeping on top of the structure theorem and its collection of elementary divisors prime by prime.
+- atom: grp.abelian.invariant-factors.proof-split-off-the-exponent
+  capability: reconstruct
+  reason: The comparison uses this proof's prime-free construction, where the last invariant factor is the exponent from the start.
+- atom: grp.abelian.exponent
+  capability: read
+  reason: The comparison locates the hidden primes in the exponent theorem, whose proofs cut element orders into coprime pieces.
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: The comparison says the exponent-splitting proof proves the existence half of this structure theorem again.
+- atom: grp.products.crt
+  capability: apply
+  reason: The re-proof of the existence half splits each $C_{d_i}$ using this Chinese remainder theorem.

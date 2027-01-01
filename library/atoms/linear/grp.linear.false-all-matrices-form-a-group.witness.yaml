@@ -12,3 +12,20 @@ source:
   last: 370
 refutes: grp.linear.false-all-matrices-form-a-group
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The zero matrix and the non-zero matrix $e_{11}$ both fail the inverse law required of a group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $e_{11}$ and the identity $I$ are read with the matrix multiplication and identity described there.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The quoted determinant $0$ of $e_{11}$ rules out an inverse once multiplicativity of the determinant is applied.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B6.lean
+  declaration: Arche.Lessons.Sol.L4.B6.matrices_not_group
+  scope: 'Over any field: for n at least 1 the zero matrix has no inverse and all n by n matrices are not a group;
+    for n at least 2 the matrix units e11 (determinant 0, not invertible) and e12 (square 0) show the non-zero matrices
+    are not closed under multiplication; for n = 1 non-zero matrices are invertible, and invertible means non-zero
+    determinant.'

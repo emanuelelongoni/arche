@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The statement concerns a free group of infinite rank and a subgroup whose rank is to be shown infinite.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis says that $H$ is a subgroup of finite index in $F$.

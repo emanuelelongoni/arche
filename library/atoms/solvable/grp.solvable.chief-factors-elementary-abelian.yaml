@@ -16,6 +16,16 @@ source:
   last: 162
 references:
 - grp.series.chief-series
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem gives conditions on chief factors that are equivalent to $G$ being solvable.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Conditions 2 and 3 are about chief series of $G$ and the factors of such a series.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Condition 2 says that every chief factor is an elementary abelian $p$-group.
 relations:
 - relation: specialises
   target: grp.series.chief-factor-structure

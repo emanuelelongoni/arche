@@ -19,3 +19,19 @@ task:
   form: fill-step
 references:
 - grp.solvable.hall-subgroup
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The hypotheses on $H$ and $K$ are the order and index conditions that define Hall $\pi$- and $\pi'$-subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition of a Hall subgroup is stated through the index, and step 4 computes an index as $|L|/|K\cap L|$.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: read
+  reason: Step 1 uses that the coprime orders of $H$ and $K$ force $H\cap K=\lbrace e\rbrace$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Steps 1 and 3 invoke the product formula for the size of a product such as $HK$ and for $|L|$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Step 4 uses that the order of the subgroup $K\cap L$ divides the order of its ambient group $K$.

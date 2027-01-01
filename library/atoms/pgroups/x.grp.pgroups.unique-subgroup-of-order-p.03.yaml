@@ -8,7 +8,7 @@ body: |-
   - (a) A $2$-group in which every abelian subgroup is cyclic is cyclic.
   - (b) A group of order $p^n$, $n \ge 1$, with exactly one subgroup of index $p$ is cyclic.
   - (c) A non-trivial $p$-group whose centre is cyclic has exactly one subgroup of order $p$.
-  - (d) A non-trivial $p$-group has exactly one subgroup of order $p$ if and only if its centre is cyclic and contains every element of order $p$.
+  - (d) A non-trivial finite $p$-group has exactly one subgroup of order $p$ if and only if its centre is cyclic and contains every element of order $p$.
   - (e) If a $p$-group $G$ has exactly one subgroup of order $p$, then so does every subgroup of $G$ other than $\lbrace e \rbrace$, and so does every quotient of $G$ other than the trivial one.
 source:
   path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: All five statements concern finite $p$-groups, with $2$-groups as the case $p = 2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claims repeatedly ask whether $G$ or its centre is cyclic and whether subgroups are cyclic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (c) and (d) impose conditions on the centre of $G$ and on the elements of order $p$ lying in it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (e) asks about every quotient of $G$ other than the trivial one.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) assumes exactly one subgroup of index $p$.

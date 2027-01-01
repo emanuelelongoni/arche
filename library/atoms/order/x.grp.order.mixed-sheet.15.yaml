@@ -21,3 +21,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The hypothesis of the theorem says that $G$ is finitely generated.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement and several lines concern proper normal subgroups of $G$ containing $N$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The required homomorphism is onto a simple group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines D and B form the quotient $G/M$ and discuss its normal subgroups.
+- atom: grp.order.zorn
+  capability: read
+  reason: Line E invokes Zorn's lemma to obtain a maximal element $M$ of $\mathcal{N}$.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Line D uses the correspondence between normal subgroups of $G/M$ and normal subgroups of $G$ between $M$ and $G$.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: read
+  reason: Line C asserts that the union of a chain in $\mathcal{N}$ is a normal subgroup containing $N$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Line F distinguishes maximal among normal subgroups from being a maximal subgroup of $G$.
+- atom: grp.free.fg-subgroup-not-fg
+  capability: read
+  reason: Line G relies on the question whether every subgroup of a finitely generated group is finitely generated.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion speaks of the kernel of a homomorphism, which that entry defines.

@@ -27,6 +27,31 @@ references:
 - grp.products.complement
 - tech.compute-order-as-lcm
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Componentwise powers of the products $x^a y^b$ are used throughout the calculations.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders of $x^a y^b$ and of its factors decide when it has order $8$ or $2$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $|x^a| = 8 / \gcd(8, a)$ is used for the order.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The proof distinguishes cyclic subgroups of order $4$ from subgroups of order $4$ that are not cyclic.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroups $\langle xy \rangle$ and $\langle x^2 \rangle$ are tested through their elements.
+- atom: grp.products.complement
+  capability: apply
+  reason: The complements of $\langle xy \rangle$ and of $\langle x^2 \rangle$ are determined by the order and intersection conditions.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The complement order $16 / 8 = 2$ is read from the size formula for a subgroup product.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: A subgroup of order $4$ that is not cyclic has every element of square $e$ by the divisibility of element orders in its finite group.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], in (a); [[tech.rule-out-a-complement-by-element-orders]], in (c).'

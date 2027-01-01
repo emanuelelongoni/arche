@@ -22,3 +22,16 @@ source_proof_group:
 - grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
 references:
 - grp.order.axiom-of-choice
+requires:
+- atom: grp.order.multiset-as-orbit.proof-match-the-fibres
+  capability: read
+  reason: The fibre-matching proof builds a reordering value by value and counts through multiplicity functions.
+- atom: grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
+  capability: read
+  reason: The sorting proof carries both tuples to one sorted representative and counts sorted tuples.
+- atom: grp.order.multiset-as-orbit
+  capability: read
+  reason: The comparison concerns the two proofs of the theorem identifying tuples up to reordering with multisets.
+- atom: comb.count.stars-and-bars
+  capability: read
+  reason: The fibre-matching proof's count is described as going through stars and bars, so that counting fact must be known.

@@ -11,3 +11,13 @@ source:
   first: 451
   last: 459
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The statement compares the groups $\langle X \mid R \rangle$ and $\langle X \mid S \rangle$, so the definition of a presented group is needed.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The conclusion asks whether $R$ and $S$ have the same normal closure, so the notion of normal closure must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The hypothesis says that the two presented groups are isomorphic, so the definition of an isomorphism between groups is needed.

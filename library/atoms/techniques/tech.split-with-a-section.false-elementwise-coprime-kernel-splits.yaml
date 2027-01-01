@@ -5,10 +5,27 @@ status: draft
 body: |-
   **False: "if $G/N$ is cyclic of order $m$ and no element of $N$ other than $e$ has order dividing $m$, then $N$ has a complement."**
 
-  *Why it is tempting.* For finite $N$ it is true, and it is Problem 3 in other words: if a prime $p$ divided both $|N|$ and $m$, then $N$ would contain an element of order $p$ by Cauchy's theorem ([[grp.actions.cauchy]]), which divides $m$; so the hypothesis says $\gcd(|N|, m) = 1$. Stated through elements, it no longer mentions $|N|$ and looks as though it should hold for every $N$.
+  *Why it is tempting.* For finite $N$ it is true, and it is a case of [[grp.solvable.schur-zassenhaus]] in other words: if a prime $p$ divided both $|N|$ and $m$, then $N$ would contain an element of order $p$ by Cauchy's theorem ([[grp.actions.cauchy]]), which divides $m$; so the hypothesis says $\gcd(|N|, m) = 1$. Stated through elements, it no longer mentions $|N|$ and looks as though it should hold for every $N$.
 source:
   path: lessons/techniques/split-with-a-section.md
   first: 177
   last: 187
 references:
 - grp.actions.cauchy
+- grp.solvable.schur-zassenhaus
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim begins with the quotient group $G/N$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $G/N$ is assumed cyclic, so the notion of a cyclic group is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The number $m$ is the order of the cyclic quotient group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that no element of $N$ other than $e$ has order dividing $m$.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion asserts that $N$ has a complement in $G$.

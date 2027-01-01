@@ -18,3 +18,19 @@ task:
   marking: judged
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The question asks for a proof that $SL_2(F)$ is perfect, so the definition by equality of the derived subgroup with the group is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Step 1 speaks of the derived subgroup and reduces the claim to showing that every $E_{12}(c)$ and $E_{21}(c)$ is a commutator.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The commutator $[D,E_{12}(x)]$ in steps 3 and 4 is defined there.
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: Step 1 uses that the elementary transvections generate $SL_2(F)$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: read
+  reason: The formula $E_{12}(a^2 x)E_{12}(-x)=E_{12}((a^2-1)x)$ in step 3 is an instance of the addition relation for elementary transvections.

@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The definition of a bottom subgroup speaks of subnormal subgroups $S \ne 1$ and $H$ of $G$, so the reader needs subnormal subgroups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (a) asks to show that a bottom subgroup is simple, so the reader needs the definition of a simple group.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (b) speaks of the last non-trivial terms $G_{n-1}$ of a composition series, so the reader needs that definition.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (c) asks for the bottom subgroups of $S_4$, so the reader needs the group $S_4$ and its subgroups.

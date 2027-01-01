@@ -14,3 +14,16 @@ refutes: grp.nilpotent.false-solvable-implies-nilpotent
 references:
 - grp.nilpotent.pair-q8-and-s3
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The displayed chain $S_3>A_3>\lbrace e\rbrace$ with abelian factors is checked against the definition of a solvable group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that $S_3$ is not nilpotent uses the central-series definition of nilpotency.
+- atom: grp.nilpotent.finite-characterisation
+  capability: recognise
+  reason: The criterion on Sylow subgroups shows that $S_3$ fails to be nilpotent.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The middle term $A_3$ in $S_3>A_3>\lbrace e\rbrace$ is the alternating subgroup of $S_3$.

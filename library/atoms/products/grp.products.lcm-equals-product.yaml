@@ -9,3 +9,10 @@ source:
   first: 164
   last: 166
 references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: The condition on the right is that the integers are pairwise coprime, which concerns common divisors.
+- atom: grp.foundations.lattice-of-z
+  capability: read
+  reason: The left-hand side $\operatorname{lcm}(n_1,\dots,n_m)$ uses least common multiples of positive integers.

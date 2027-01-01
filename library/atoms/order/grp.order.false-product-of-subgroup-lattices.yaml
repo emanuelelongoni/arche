@@ -12,6 +12,19 @@ source:
   last: 535
 references:
 - grp.order.product-of-coprime-lattices
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim speaks of subgroups of $G \times H$ and of products $A \times B$, so the reader needs how the direct product is formed.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The displayed $Sub(G \times H)$ is the subgroup lattice, so the reader needs that the subgroups of a group form a poset under inclusion.
+- atom: grp.order.product-order
+  capability: read
+  reason: The expression $Sub(G) \times Sub(H)$ orders pairs of subgroups coordinatewise, so the reader needs the product order.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The claim asserts $Sub(G \times H) \cong Sub(G) \times Sub(H)$, so the reader needs what an order isomorphism between subgroup posets is.
 relations:
 - relation: contrasts-with
   target: grp.order.product-of-coprime-lattices

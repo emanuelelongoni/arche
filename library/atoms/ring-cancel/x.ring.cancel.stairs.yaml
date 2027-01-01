@@ -18,6 +18,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Part (a) forms $1-N-N^2$ and its inverse in the ring of square matrices, whose operations are described there.
+- atom: ring.seq.series
+  capability: read
+  reason: Part (b) uses formal power series and their convolution, which are defined there.
+- atom: ring.seq.series.ring
+  capability: read
+  reason: The expression $1/(1-x-x^2)$ is taken in the ring of formal series with its identity described there.
+- atom: ring.seq.series.unit
+  capability: read
+  reason: The quotient $1/(1-x-x^2)$ makes sense because the constant coefficient is a unit, as this criterion explains.
 exercises:
 - atom: ring.cancel.paths
   capability: apply

@@ -23,3 +23,7 @@ relations:
   target: grp.solvable.closure-properties
   reason: Both intersect a series with a subgroup, or push it through a surjective homomorphism, term
     by term, and check that each new term is normal in the one before.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: It defines subnormal subgroups and their defect.

@@ -16,3 +16,25 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.products.affine-group-classes
 - grp.products.holomorph-of-cyclic
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The example replaces the field in the affine group of the line by the ring $\mathbb{Z}/n$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Every automorphism of $\mathbb{Z}/n$ is multiplication by a unit, so the acting multipliers are the units.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: The resulting group $\mathbb{Z}/n \rtimes (\mathbb{Z}/n)^\times$ is identified as the holomorph of $C_n$.
+- atom: grp.products.affine-group-classes
+  capability: read
+  reason: The example compares the maps $x \mapsto 3x + 1$ and $x \mapsto 3x$ with part 1 of the field theorem and says it does not survive.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The notation $(\mathbb{Z}/n)^\times$ and the multiplier choice use the group of units modulo $n$.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The example identifies the maps with the matrix group of matrices with $a$ a unit over $\mathbb{Z}/n$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: For $n = 4$ the eight maps $x \mapsto \pm x + b$ are identified as $D_4$, the symmetries of a square.

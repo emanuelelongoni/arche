@@ -29,6 +29,34 @@ references:
 - grp.series.chain-conditions
 - grp.series.false-every-group-has-a-composition-series
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: The classes of $1/k$, $k \ge 1$, in $\mathbb{Q}/\mathbb{Z}$ are all different, so the group is infinite; the definition also says it is abelian.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: An abelian group has a composition series exactly when it is finite, which settles (a) and (c).
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: '$\mathrm{FAlt}(\mathbb{N})$ is simple, so $\mathrm{FAlt}(\mathbb{N}) > 1$ is a composition series.'
+- atom: grp.series.composition-series
+  capability: read
+  reason: The chain $\mathrm{FAlt}(\mathbb{N}) > 1$ is a composition series because its factor is simple.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: '$N$ is the kernel of the projection onto $S_3$, so it is normal.'
+- atom: grp.series.length-additive
+  capability: apply
+  reason: By Exercise 13 a composition series of $\mathbb{Z} \times S_3$ would give one of $N \cong \mathbb{Z}$.
+- atom: grp.series.eg-integers-no-composition-series
+  capability: apply
+  reason: '$\mathbb{Z}$ has none, as the non-example on the integers states.'
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: The translations $x \mapsto x + k$ form a subgroup $T \cong \mathbb{Z}$ of $D_\infty$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $T$ has index $2$ in $D_\infty$, hence is normal.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

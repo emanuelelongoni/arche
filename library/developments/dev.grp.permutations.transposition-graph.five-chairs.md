@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-generates-symmetric-group" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.transposition-graph.five-chairs/checks/
 mathematics: dev.grp.permutations.transposition-graph.five-chairs/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -16,6 +18,8 @@ Five chairs stand round a table, numbered from $1$ to $5$. On each sits a person
 There are $5! = 120$ ways to seat the five. Can all of them be reached?
 
 They can, and we shall see how. But first take one chair away, and let the persons on the chairs $1$ and $3$ exchange instead. Four people can sit in $24$ ways. Begin with $A, B, C, D$ on the chairs $1, 2, 3, 4$ and try. You will find $8$ seatings and no more.
+
+::live grp-permutations/chairs
 
 :::write guess line
 Four chairs, and the moves "chairs $1$ and $3$ exchange" and "all move on by one". What do the eight seatings have in common? Guess in one line.
@@ -110,6 +114,8 @@ But from $n = 4$ on, [not every list of $n - 1$ exchanges][^any] is enough. A li
 
 ::drills drawing
 
+::live grp-permutations/lines
+
 ## Back to the four chairs
 
 Back to the round table with four chairs. The persons on the chairs $1$ and $3$ exchange, or all move on. Why only eight seatings?
@@ -169,6 +175,8 @@ So with a prime number of chairs [one cannot choose badly][^prime].
 [^prime]: This is used far away from tables. For some equations of degree $5$ with rational coefficients one looks at the permutations of the five solutions that respect all rational relations between them. If there are among them one exchange and one cycle through all five, then all permutations are among them, and from this it follows that no formula with the four operations and roots gives the solutions.
 
 ::drills table
+
+::live grp-permutations/chairs show=all
 
 ## Rounds of three
 

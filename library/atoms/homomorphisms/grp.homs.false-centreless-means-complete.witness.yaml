@@ -12,3 +12,22 @@ source:
   last: 552
 refutes: grp.homs.false-centreless-means-complete
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness works in $D_5$, so this definition supplies the dihedral group and its elements $r$ and $s$.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The stated order $10$ of $D_5$ is the case $n=5$ of the theorem counting the symmetries of a regular polygon.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The assertion that $D_5$ has trivial centre is an instance of the centre theorem for dihedral groups.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The value $|\operatorname{Aut}(D_5)|=20$ and the map $r\mapsto r^2$, $s\mapsto s$ come from the theorem describing all automorphisms of a dihedral group.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Trivial centre gives $|\operatorname{Inn}(D_5)|=10$ through the theorem on the inner automorphism group.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Calling the displayed map an outer automorphism uses the distinction between inner and outer automorphisms defined there.

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question fixes groups of order $49$ and subgroups of order $7$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Counting groups of order $49$ up to isomorphism uses the notion of isomorphic groups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The second question asks for subgroups of order $7$.

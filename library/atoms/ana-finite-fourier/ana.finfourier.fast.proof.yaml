@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: The formulas for $\hat f(k)$ come from splitting the defining sum of the finite Fourier transform into even and odd places.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: apply
+  reason: The identities $\zeta^2=e^{2\pi i/m}$ and $\zeta^m=-1$ follow from the powers of the displayed $n$-th root of unity.
 proves: ana.finfourier.fast
 parts:
 - id: idea

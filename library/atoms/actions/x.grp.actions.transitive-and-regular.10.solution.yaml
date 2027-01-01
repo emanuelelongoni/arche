@@ -29,6 +29,34 @@ references:
 - grp.permutations.cayley
 - tech.act-on-itself-by-translation
 - x.grp.actions.orbit-stabiliser.08
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (a) checks $e\cdot g=g$ and $(hh')\cdot g=h\cdot(h'\cdot g)$ to show that the rule is an action.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Part (a) derives $h=e$ from $hg=g$ and concludes that every stabiliser is trivial, so the action is free.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Part (b) identifies the orbit of $g$ as the set of all $hg$ with $h$ in $H$.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Part (b) recognizes that orbit as the right coset $Hg$ of $H$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Part (c) tests transitivity by asking when a single right coset $Hg$ equals $G$.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: Part (c) uses that right multiplication by $g^{-1}$ is a bijection of $G$ to turn $Hg=G$ into $H=G$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Part (d) makes each free orbit have the index $[H:\lbrace e\rbrace]$, which is $|H|$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Part (d) also uses the finite orbit-stabiliser formula to see that each orbit has $|H|$ points.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Part (d) uses that the orbits partition $G$, so $|G|$ is the number of orbits times $|H|$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

@@ -32,7 +32,7 @@ export default function TechniquesPage() {
     <>
       <Header>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href="/library">All subjects</Link>
+          <Link href="/library">Reference</Link>
         </nav>
       </Header>
       <main className="page page--techniques">

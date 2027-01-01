@@ -22,6 +22,25 @@ references:
 - grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser
 - grp.actions.stabilisers-under-equivariant-maps
 - grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: It makes the trivial actions on $X=\lbrace1,2\rbrace$ and $Y=\lbrace1\rbrace$ legal, with every group element acting as the identity.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Its defining relation lets the collapsing map in (a) be equivariant and gives $f(x)=f(g\cdot x)=g\cdot f(x)$ in (b).
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: It makes $G_x$ and $G_{f(x)}$ the fixing sets, so in (a) both equal $G$ and in (b) equality forces $g\in G_x$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity on $X$ supplies $y=g\cdot x$ in (b), and transitivity on $Y$ gives $G\cdot f(x)=Y$ in (c).
+- atom: grp.actions.orbit
+  capability: read
+  reason: The notation $G\cdot x$ and $G\cdot f(x)$ in (c) denotes the orbits whose image is computed.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Part 3 gives $f(G\cdot x)=G\cdot f(x)$, which is exactly the surjectivity step in (c).
 annotations:
   technique_note:
   - None from the registry. Each part applies the definition of an equivariant map, together with transitivity.

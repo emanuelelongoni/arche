@@ -35,6 +35,31 @@ references:
 - tech.build-a-semidirect-product
 - tech.classify-actions-up-to-equivalence
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The proof computes $b a b^{-1}$ and $a^j b^k a (a^j b^k)^{-1}$ by conjugation, so the definition of conjugate elements is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders $13$ and $3$ of $a$ and $b$ and the computation of $3^3$ modulo $13$ use the definition of the order of an element.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The solution uses that $\lbrace 1, 3, 9 \rbrace$ is a subgroup of the units modulo $13$, which is the group of invertible residues.
+- atom: grp.actions.order-pq-normal-subgroup
+  capability: apply
+  reason: The theorem invoked as Exercise 3(a) supplies the normal subgroup of order $13$ in this group of order $39$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups $\langle a \rangle$ and $\langle b \rangle$ of orders $13$ and $3$ meet only in $e$ because their orders are coprime.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Part 1 of the theorem that the twist determines the group gives the unique form $a^j b^k$ with $0 \le j < 13$ and $0 \le k < 3$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: The conjugating computation $a^j (b^k a b^{-k}) a^{-j} = a^{3^k}$ is part 1 of the theorem on the twist congruence.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The constructed maps $x \mapsto ux + c$ are permutations of the $13$ points, and the group of all such permutations is the symmetric group.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], [[tech.realise-inside-a-concrete-group]], [[tech.classify-actions-up-to-equivalence]].'

@@ -15,3 +15,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.union-of-chain
+  capability: read
+  reason: The question asks about unions of chains of subgroups, and that entry defines a chain of subgroups and its union.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The first property to be tested is abelian, so the meaning of an abelian subgroup must be understood.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The property $p$-group appears in the list to be tested, and its definition is given there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The property cyclic is one of those to be tested, so its definition by a single generator is needed.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The property finitely generated is among the tested properties, and generating sets and finite generation are defined there.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The tested property simple needs the definition by absence of a proper non-trivial normal subgroup.
+- atom: grp.free.free-group
+  capability: read
+  reason: The tested property free refers to free groups, whose definition by a free basis is given there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final test asks whether the property normal in $G$ passes, so the definition of a normal subgroup is needed.

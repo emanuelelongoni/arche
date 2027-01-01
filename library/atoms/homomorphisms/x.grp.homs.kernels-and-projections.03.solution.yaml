@@ -27,6 +27,31 @@ references:
 - grp.homs.preimage-of-subgroup
 - grp.pgroups.centre-nontrivial
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It gives that the central subgroup $Z$ is normal, so that the quotient $Q_8/Z$ exists.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It forms $Q_8/Z$ and gives $(xZ)^2 = x^2 Z$ and the coset count.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts subgroup orders in groups of order $4$ and $8$ to divisors of the group order.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes every subgroup of the abelian quotient $Q_8/Z$ normal.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: It says that the preimage of a normal subgroup under the projection is normal.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: A subgroup of even order has an element of order $2$, forcing $-1 \in A$.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: It gives that $A$ is the preimage of $\pi(A)$ once $Z \subseteq A$ is known.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $A^2=B^2=C^2=-I$ and $(-X)^2=X^2$, so every square in $Q_8$ lies in the set with $I$ and $-I$, and only $-I$ has order $2$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

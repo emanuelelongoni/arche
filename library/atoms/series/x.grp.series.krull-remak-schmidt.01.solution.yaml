@@ -27,6 +27,22 @@ references:
 - grp.series.eg-decomposable-in-more-than-one-way
 - grp.series.eg-remak-decompositions-of-small-groups
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: The theorem says every Remak decomposition of one of these groups has the same number and isomorphism types of factors as the known one.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The tests that $U\cap W=1$ gives $|UW|=8$ and that $V\cap\langle c^2\rangle=1$ gives the decomposition use the subgroup product formula.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The lists of elements of order $4$ and order $2$ in $C_2\times C_4$ and of order $3$ in $C_6\times C_2$ use element orders in a direct product.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: read
+  reason: The three subgroups of order $2$ of $V_4$ are those in its subgroup lattice, and any two give a decomposition.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: 'The definition says what a Remak decomposition is: a finite collection of indecomposable normal subgroups whose internal direct product is $G$.'
 annotations:
   technique_note:
   - None from the registry. The solution reads off the possible factors from the element orders, after

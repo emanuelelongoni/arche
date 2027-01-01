@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The question asks for the centraliser of $g$ in $G \ast H$ and for the elements commuting with every element of $G$.
+- atom: grp.free.free-product
+  capability: read
+  reason: The ambient group $G \ast H$ and its reduced sequences are needed to decide which elements commute with $g$.

@@ -17,3 +17,13 @@ source_proof_group:
 - grp.classification.faithful-c4-on-cp-unique.proof-isomorphism-criterion
 references:
 - grp.classification.twist-determines-the-group
+requires:
+- atom: grp.classification.twist-determines-the-group
+  capability: read
+  reason: The comparison says that the cube proof needs only the normal form from this theorem.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The second proof's operation is an automorphism of $C_4$ and generalises to an automorphism of the group $H$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The contrast between $C_4$ and a non-cyclic $H$ relies on what it means for a group to be cyclic and to have a generator.

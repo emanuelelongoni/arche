@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: All the requested subgroup counts refer to $D_{12}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One part asks how many of the subgroups of order $4$ are cyclic, so the notion of cyclic group is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The questions about subgroups of order $4$ and the total number of normal subgroups require the definition of a normal subgroup.

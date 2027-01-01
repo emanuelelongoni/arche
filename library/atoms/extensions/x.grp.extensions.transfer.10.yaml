@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The steps compute the factors in the definition of $V(a)$, so the reader needs the transfer's factor convention.
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: Steps (3) and (4) rewrite conjugates such as $t a t^{-1}$ by relabelling the points, so the rule for conjugating a permutation is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (1) uses that an element of a normal subgroup fixes every left coset, so the meaning of normality is required to check that step.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: read
+  reason: The claim in step (1) that $H$ is normal in $A_4$ must be checked, so the normal subgroups of this group are needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Step (5) sets the derived subgroup of $H$ to the identity from abelianness and then identifies $V(a)$ in $H$.

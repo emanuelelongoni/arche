@@ -21,6 +21,28 @@ references:
 - grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
 - grp.pgroups.elementary-abelian-complements
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: In the ordered proof, the deduction that a non-identity element with $a^p=e$ has order $p$ uses the criterion that the order divides every exponent.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The intersection of the prime-order subgroup with $HK$ is only $e$ once its generator lies outside $HK$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The products $HK$ and $K'$ are treated as subgroups whose sizes are compared.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $|K'|$ and the order $|H||K|$ of $HK$ use the product size formula when the intersection is $\lbrace e \rbrace$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $\langle a \rangle$ enters through its intersection with $HK$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The conclusion gives $H$ a complement in the finite abelian group $A$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The final conclusion says that $A$ is the direct product of $H$ and $K$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]].'

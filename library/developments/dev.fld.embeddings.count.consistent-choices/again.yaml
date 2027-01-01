@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A tree of choices
+  ask: 'How does one count the embeddings of a finite extension that extend a given one, and why are there never more than the degree?'
+  say: 'Place the generators one after the other. At each step the choices are the roots, in the target, of a minimal polynomial whose coefficients
+    have been carried along. There are at most as many as its degree, which is the degree of the step, and in a tower the degrees multiply.'
+- part: When roots fall together
+  ask: 'A minimal polynomial of degree $n$ has fewer than $n$ different roots, however large the field is made. How can this be?'
+  say: 'In characteristic $p$ one has $X^p-b^p=(X-b)^p$. If $t=b^p$ has no $p$th root in $K$, then $X^p-t$ is irreducible over $K$ and still has the
+    single root $b$, taken $p$ times. So $K(b)$ has degree $p$ and only one embedding over $K$ into a field that contains it.'
+- part: The full number
+  ask: 'The generators of a finite extension are separable. Why are all its elements separable, although nobody has looked at their equations?'
+  say: 'With separable generators, and a target in which their polynomials split, no branch of the tree is lost, and the number of embeddings is the
+    full degree. The number is a product of the counts for $K(a)$ and for the rest, neither of which can exceed its degree. If the product is full,
+    both are. So $a$ has as many values as its degree.'
+- part: One number and its values
+  ask: 'An extension of degree $n$ has the full number of embeddings into $\Omega$. What can one read off from the $n$ values of a single element
+    $a$?'
+  say: 'The values are the roots of the minimal polynomial of $a$, and each is taken equally often, $[L:K(a)]$ times. So the number of different
+    values is the degree of $a$. The sum and the product of all values lie in $K$.'

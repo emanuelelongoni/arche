@@ -26,9 +26,46 @@ references:
 - grp.linear.false-psl2-z-simple
 - grp.linear.sl2-over-the-integers
 - tech.show-normal-as-a-kernel
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: It gives the ring map $\mathbb{Z}\to\mathbb{F}_p$ reducing entries modulo $p$.
+- atom: grp.linear.sl2-over-the-integers
+  capability: apply
+  reason: It gives $SL_2(\mathbb{Z})$ and states that the reduction map $\rho_p:SL_2(\mathbb{Z})\to SL_2(\mathbb{F}_p)$ is surjective.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Since $\Gamma(p)$ is the kernel of $\rho_p$, it is a normal subgroup of $SL_2(\mathbb{Z})$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies the index of $\Gamma(p)$ with $|\rho_p(SL_2(\mathbb{Z}))|=|SL_2(\mathbb{F}_p)|$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It gives $|SL_2(\mathbb{F}_p)|=p(p^2-1)$, so the index of $\Gamma(p)$ is $p(p^2-1)$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: An integer entry of $A-I$ divisible by every prime must be $0$, because there are infinitely many primes.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law turns the index $p(p^2-1)$ and the two cosets of $\Gamma(p)$ inside $\Gamma(p)\lbrace I,-I\rbrace$ into the index $p(p^2-1)/2$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The product $\Gamma(p)\lbrace I,-I\rbrace$ is a normal subgroup because it is a product of normal subgroups, and it contains $\lbrace I,-I\rbrace$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem turns the distinct normal subgroups containing $\lbrace I,-I\rbrace$ into infinitely many distinct normal subgroups of $PSL_2(\mathbb{Z})$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: It defines the product of square matrices over any ring entry by entry, so a ring map applied to entries carries a product of matrices to the product of their images.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]].'
   related_uses:
-  - '[[grp.linear.false-psl2-z-simple]] uses $p = 2$; [[grp.linear.sl2-over-the-integers]] supplies the
-    surjectivity.'
+  - '[[grp.linear.false-psl2-z-simple]] uses $p = 2$; [[grp.linear.sl2-over-the-integers]] supplies the surjectivity.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl16
+  scope: Gamma(p) is normal of index p(p^2-1) and these meet in the identity, the centre of SL_2(Z) is plus or minus
+    I, Gamma(p) with -I has index p(p^2-1)/2 for odd p, PSL_2(Z) has infinitely many normal subgroups, every A other
+    than I avoids a normal subgroup of finite index, and PSL_2(Q) is simple. The closing comparison in words is
+    not formalised.

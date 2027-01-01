@@ -16,3 +16,16 @@ references:
 - grp.pgroups.unique-subgroup-of-order-p
 - grp.sylow.existence
 - grp.zoo.dicn-element-orders
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The witness is about $\mathrm{Dic}_3$, the group of order $12$ that is not abelian, so its definition is needed.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: It gives that a dicyclic group has exactly one element of order $2$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B7.lean
+  declaration: Arche.Lessons.Sol.L8.B7.unique_involution
+  scope: Uses Mathlib's QuaternionGroup n as Dic_n. Proves the Dic3 and general Dic_n witnesses, that powers of
+    2 give 2-groups, centrality of the unique involution and the Sylow 2-subgroup dichotomy for all finite groups
+    in Type, the Sylow subgroups of Dic3 and Dic6, the splitting M x P as an isomorphism, and falsity of the claim.

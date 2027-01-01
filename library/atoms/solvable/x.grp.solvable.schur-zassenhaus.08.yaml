@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim to prove is that every group of order $255=3\cdot 5\cdot 17$ is cyclic.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: One of the two requested arguments must write the group as a semidirect product.

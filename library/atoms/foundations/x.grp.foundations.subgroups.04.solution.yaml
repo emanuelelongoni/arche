@@ -17,10 +17,20 @@ techniques: []
 references:
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroup-tests
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It shows $n\mathbb{Z}$ is a subgroup from $0=n\cdot0$ and closure under differences $nk-nl=n(k-l)$ in (a).
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma says that if $2$ and $3$ both divide $x$ and are coprime then $6$ divides $x$, the step in (c).
 annotations:
   technique_note:
-  - None from the registry. Part (a) is the one-step test, and (b) evaluates the inclusion at the element
-    $m$.
+  - None from the registry. Part (a) is the one-step test, and (b) evaluates the inclusion at the element $m$.
   related_uses:
-  - Part (b) says that containment of subgroups of $\mathbb{Z}$ is divisibility turned round, the subject
-    of [[grp.foundations.lattice-of-z]]. Exercise 5 does (c) for any two integers.
+  - Part (b) says that containment of subgroups of $\mathbb{Z}$ is divisibility turned round, the subject of [[grp.foundations.lattice-of-z]].
+    Exercise 5 does (c) for any two integers.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.multiples_subgroups
+  scope: Proved in full for all integers n and m.

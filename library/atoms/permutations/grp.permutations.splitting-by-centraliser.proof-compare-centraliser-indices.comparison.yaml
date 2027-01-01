@@ -25,3 +25,10 @@ source_proof_group:
 - grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices
 references:
 - grp.permutations.at-most-two-classes
+requires:
+- atom: grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element
+  capability: read
+  reason: The comparison contrasts the conjugator-repairing proof, which repairs a conjugator by multiplying by an odd centralising element, with the index comparison.
+- atom: grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices
+  capability: read
+  reason: The comparison describes the index-comparison proof as restricting the action to $A_n$ and comparing orbit and centraliser sizes.

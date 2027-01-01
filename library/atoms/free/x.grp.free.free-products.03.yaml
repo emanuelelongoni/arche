@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The composite $C_2 \ast C_2$ in the question is a free product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors $C_2$ are cyclic groups of order two.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question speaks of the image of a homomorphism, so the notion of a group homomorphism and its image is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: A group of order $10$ or $9$ is a group of that finite size.

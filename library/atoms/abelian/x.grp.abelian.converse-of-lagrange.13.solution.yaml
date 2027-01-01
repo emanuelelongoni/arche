@@ -28,6 +28,31 @@ references:
 - grp.linear.order-of-gl
 - grp.zoo.sl2-f3
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts $|H|=12$ into $[G:H]=2$ at the start of (a).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H$ has index $2$, it makes $H$ normal and gives $G/H$ of order $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: In the group $G/H$ of order $2$, every coset squares to the identity, so $g^2\in H$ for every $g\in G$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It changes an element $y$ of order $4$ into $y^2$ of order $2$, hence $y^2=-I$ and $-I\in H$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Because $-I$ is central of order $2$ and $x$ has order $3$, the product $(-I)x$ has order $6$ and the powers meet trivially.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: It ensures that distinct $x$ of order $3$ give distinct products $(-I)x$, so the eight products are indeed eight new elements of $H$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: From the order $3$ of $x$ it yields $x=x^4=(x^2)^2$, so every element of order $3$ lies in $H$.
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: By its definition, finding no subgroup of order $12$ in a group of order $24$ makes $G$ fail to be CLT and gives the counterexample at $[G:Z(G)]=12$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], for the order of $(-I)x$.'

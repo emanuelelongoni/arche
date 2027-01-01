@@ -13,3 +13,25 @@ source:
 references:
 - grp.extensions.simple-group-order-restriction
 - grp.sylow.eg-gl3-f2
+requires:
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: It supplies the Sylow $2$-subgroup $P = V_4$ of $A_5$ and the orders used to identify its normaliser and centraliser.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser $N_{A_5}(P)$ is identified as the copy of $A_4$ fixing $5$ of order $12$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: 'The equality $C_{A_5}(P) = P$ and the index $[N : C] = 3 = p + 1$ use the centraliser defined there.'
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both $A_5$ and the group of order $168$ are considered as simple groups, so the definition of simplicity is needed.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The three involutions of $P$ and their cyclic permutation by $(1\,2\,3)$ use the notion of an involution.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The final claim that neither group has a normal $p$-complement for any prime dividing its order uses this notion.
+- atom: grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2
+  capability: apply
+  reason: 'This proof supplies the case analysis the example follows: $A_5$ goes through the final case $a=2$, and $G_{168}$ reaches the bound at $a=3$.'

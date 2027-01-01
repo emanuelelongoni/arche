@@ -16,3 +16,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Part (a) speaks of a table in which one element is a two-sided identity.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Part (b) asks whether the operation satisfying the condition on $T$ is associative.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: Part (a) asks whether the given three-element table is the table of a group.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion of part (a) is that the operation defines a group, so the defining laws of a group are under examination.

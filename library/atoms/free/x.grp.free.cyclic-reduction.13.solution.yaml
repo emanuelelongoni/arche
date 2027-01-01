@@ -21,6 +21,25 @@ references:
 - grp.free.free-group-small-rank
 - grp.free.reduced-words-form-a-group
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Both proofs start from $w \ne e$ being central, which means commuting with every element, so the definition of the centre is applied.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: The first proof uses that $C_F(w)$ is cyclic, and the alternative wording uses consequence 2 to make $x$ commute with $y$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Once $C_F(w) = F$ is known cyclic, this theorem gives that $F$ is abelian.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Statement 2 shows that the distinct reduced words $xy$ and $yx$ are different elements of $F$ and that the longer reduced word $x w x^{-1}$ differs from $w$.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The second proof writes $w = u c u^{-1}$ with $c$ its cyclic reduction and checks that $w$ is cyclically reduced, so the entry's cyclic reduction rule is used.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The second proof verifies that $x w x^{-1}$ has no inverse pair at its junctions and hence is reduced, which uses the definition of reduced words.
 annotations:
   technique_note:
   - None from the registry. The first proof notes that a central element other than $e$ would have all

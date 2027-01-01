@@ -1,0 +1,127 @@
+.renames .arc {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.renames .arc--gone {
+  opacity: 0.3;
+}
+.renames .pick {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.renames .pick:focus {
+  outline: none;
+}
+.renames .pick:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.renames .place {
+  fill: var(--air);
+  stroke: var(--ink-4);
+}
+.renames .place--left {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.renames .picked {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.5;
+}
+.renames text {
+  font-size: 17px;
+}
+.renames .swap {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.notes__table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.notes__table > div {
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--canopy) 6%, transparent);
+}
+.notes__table > div[data-in] {
+  background: color-mix(in srgb, var(--canopy) 22%, transparent);
+}
+.notes__table button {
+  min-height: 32px;
+  padding: 2px 4px;
+  font: inherit;
+  font-size: 15.5px;
+  color: var(--ink);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.notes__table button[data-c] {
+  background: var(--air);
+}
+.notes__table button[data-b] {
+  border-color: var(--other);
+}
+.notes__table button[data-a] {
+  border-color: var(--canopy);
+}
+.notes__table button[data-a][data-b] {
+  border-color: var(--canopy) var(--other);
+}
+.notes__a {
+  color: var(--canopy-deep);
+}
+.notes__b {
+  color: var(--other);
+}
+.page .plate .renames text {
+  font-size: 17px;
+}
+.renames .tip {
+  fill: var(--canopy);
+}
+.formula__f {
+  font-size: 1.1em;
+}
+.formula__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 4px;
+  min-height: 150px;
+  align-content: start;
+}
+.formula__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.formula__row span {
+  min-width: 30px;
+  padding: 2px 6px;
+  text-align: center;
+  color: var(--ink-3);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+}
+.formula__row span[data-met] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--canopy) 20%, transparent);
+}
+.formula__row span[data-now] {
+  border-color: var(--canopy);
+}
+.hotel svg {
+  width: 100%;
+}

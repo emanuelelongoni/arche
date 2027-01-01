@@ -16,3 +16,10 @@ source_proof_group:
 - grp.free.free-group-needs-rank-generators.proof-map-onto-an-elementary-abelian-2-group
 - grp.free.free-group-needs-rank-generators.proof-homs-determined-by-generators
 references: []
+requires:
+- atom: grp.free.free-group-needs-rank-generators.proof-map-onto-an-elementary-abelian-2-group
+  capability: read
+  reason: The mapping proof works with the quotient $C_2^n$ of $F_n$, which is one of the two proofs compared.
+- atom: grp.free.free-group-needs-rank-generators.proof-homs-determined-by-generators
+  capability: read
+  reason: The homomorphism-counting proof counts the homomorphisms $F_n \to C_2$, and is the other proof compared.

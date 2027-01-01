@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-recurrence-knows" of the inquiry "series-memory" in docs/proposals/levels
 checks: dev.comb.genfun.solutions.recurrence-knows/checks/
 mathematics: dev.comb.genfun.solutions.recurrence-knows/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -70,6 +72,8 @@ $$F_n = \frac{\varphi^n - \psi^n}{\sqrt5} .$$
 
 This solves the riddle. The number $\psi$ lies between $-1$ and $0$, so its powers are at most $1$ in size and become small. And $\sqrt5 > 2$. So the distance of $\frac{\psi^n}{\sqrt5}$ from $0$ is always less than $\frac12$. The whole number $F_n$ is the one nearest to $\frac{\varphi^n}{\sqrt5}$.
 
+::live comb-genfun/plane
+
 :::recall guess
 This was your guess. Which solutions let one see the hundredth term at once?
 :::
@@ -123,6 +127,8 @@ There is none, for $p = p + 1$ is impossible. But the solutions are easy to see:
 
 ::drills push
 
+::live comb-genfun/push
+
 ## When two roots become one
 
 Take $a_n = 2a_{n-1} - a_{n-2}$. The rule says $a_n - a_{n-1} = a_{n-1} - a_{n-2}$: all steps are equal. So the solutions are $a_n = u + v\,n$. But the characteristic polynomial is $T^2 - 2T + 1 = (T - 1)^2$. It has only one root, and that gives only the constant sequences. Where does the $n$ come from?
@@ -132,6 +138,8 @@ Let us change the rule a little, so that its roots are $1$ and $1 + h$ with a sm
 $$\frac{(1 + h)^n - 1}h = n + \binom n2h + \dots$$
 
 Now let $h$ go to $0$. The roots come together again, and [what remains is $n$][^derivative]. While the two geometric sequences become one, their difference, seen through a stronger and stronger glass, does not vanish.
+
+::live comb-genfun/meet
 
 [^derivative]: This is the derivative of $x^n$ at $x = 1$. In the same way $n\lambda^{n-1}$ joins $\lambda^n$ if $\lambda$ is a double root.
 

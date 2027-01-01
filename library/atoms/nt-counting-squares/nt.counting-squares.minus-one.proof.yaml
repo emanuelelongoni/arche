@@ -14,6 +14,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: The proof works with the congruence $a^2\equiv-1-b^2\pmod p$ and compares the remainders of $a^2$ modulo $p$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma would force a prime that divides the difference of two squares to divide one of the two integers, contradicted here because $p$ divides neither $a'-a$ nor $a'+a$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Two lists each with $\frac{p+1}2$ different remainders among only $p$ classes must share a remainder.
 proves: nt.counting-squares.minus-one
 parts:
 - id: argument

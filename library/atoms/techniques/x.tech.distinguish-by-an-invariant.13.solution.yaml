@@ -41,6 +41,34 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
 - x.grp.linear.centres-and-projective-groups.15
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: It supplies $GL_2(\mathbb{F}_3)$ as the group of $48$ invertible matrices over $\mathbb{F}_3$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $S_4\times C_2$ the square of $(\sigma,c)$ is coordinatewise, so $(\sigma,c)^2=e$ exactly when $\sigma^2=e$ and $c^2=e$.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: It gives the $6$ transpositions and $3$ double transpositions of $S_4$, hence the $10$ solutions of $\sigma^2=e$.
+- atom: lin.annihilate.equation
+  capability: apply
+  reason: Because $g^2=I$, the equation $t^2-1=0$ annihilates $g$ and makes its eigenvalues lie among the distinct roots of $t^2-1=(t-1)(t+1)$.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Since $t^2-1=(t-1)(t+1)$ splits with distinct roots in $\mathbb{F}_3$, an involution $g\ne I$ is diagonalisable with eigenvalues in $\lbrace 1,-1\rbrace$.
+- atom: lin.bases.change
+  capability: apply
+  reason: With eigenvalues $1$ and $-1$, a change of basis shows that a non-scalar involution $g$ is conjugate to $d$.
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: The conjugacy class of $d$ is the orbit of $d$ under conjugation, whose size is computed from its centraliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives the class size $48/4=12$ from $|GL_2(\mathbb{F}_3)|=48$ and the four matrices commuting with $d$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the counts $13$ and $19$ of involutions cannot differ.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count the involutions

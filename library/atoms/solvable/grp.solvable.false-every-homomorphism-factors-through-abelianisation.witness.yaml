@@ -12,3 +12,10 @@ source:
   last: 374
 refutes: grp.solvable.false-every-homomorphism-factors-through-abelianisation
 references: []
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: A factorisation through $G^{\mathrm{ab}}$ means $\bar f \circ \pi$ with $\pi$ the projection $G \to G/G'$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_3' = A_3$, so $\pi$ sends $(1\,2\,3)$ to the identity.

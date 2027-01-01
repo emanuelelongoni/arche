@@ -3,7 +3,7 @@ kind: problem
 cluster: zoo
 status: draft
 body: |-
-  The following argument claims to show that a group in which every subgroup is normal is abelian. Exactly one step is wrong. Which, and why?
+  The following argument claims to show that a finite group $G$ in which every subgroup is normal is abelian. Exactly one step is wrong. Which, and why?
 
   > Let $x, y \in G$.
   > (1) The cyclic subgroup $\langle x \rangle$ is normal in $G$, by hypothesis.
@@ -21,3 +21,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (1) calls $\langle x\rangle$ normal, so the definition of a normal subgroup is needed to follow the quoted argument.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quoted argument works with the cyclic subgroup $\langle x\rangle$ and its generators, so the definition of a cyclic group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step (3) speaks of the order of $x$ and of $yxy^{-1}$, so the definition of element order is required.
+- atom: grp.foundations.order-of-conjugate
+  capability: read
+  reason: The implication in step (3) that $yxy^{-1}$ has the same order as $x$ is supplied by the result that conjugates have the same order.
+- atom: grp.foundations.generators-of-cyclic
+  capability: read
+  reason: Steps (4) and (5) turn on which elements generate $\langle x\rangle$, so the theorem on generators of a cyclic group is needed to judge them.

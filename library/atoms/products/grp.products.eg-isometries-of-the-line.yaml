@@ -12,3 +12,16 @@ source:
   last: 610
 references:
 - grp.products.euclidean-group
+requires:
+- atom: grp.products.euclidean-group
+  capability: apply
+  reason: The theorem gives $O(1)=\{1,-1\}$ and $E(1)\cong\mathbb{R}\rtimes\{\pm1\}$ with the negative element acting by $b\mapsto-b$.
+- atom: grp.products.generalised-dihedral
+  capability: recognise
+  reason: The maps $x\mapsto\pm x+b$ on the line are then recognised as the generalised dihedral group $\operatorname{Dih}(\mathbb{R})$.
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: Restricted to $\mathbb{Z}$, the maps with $b\in\mathbb{Z}$ are the group $D_\infty$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The definition of $D_n$ as the symmetries of a regular $n$-gon explains why it sits in $E(2)$ and, after fixing the centre, in $O(2)$.

@@ -23,8 +23,8 @@ source:
 solves: x.grp.linear.projective-space.05
 techniques:
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group
-    breaks up under a subgroup.'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group breaks up
+    under a subgroup.'
 references:
 - grp.linear.collinear-triples
 - grp.linear.point-stabiliser-structure
@@ -35,12 +35,46 @@ references:
 - grp.permutations.k-transitive-by-stabilisers
 - grp.linear.normal-subgroup-orbits-in-primitive-actions
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: The reduction to $x=\\langle e_1\\rangle$, $P_x=P$ and $Q_x=Q$ uses this description of the stabiliser and of its transvections.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The sentence that all point stabilisers are conjugate allows the choice of $x=\\langle e_1\\rangle$.
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: Part (a) uses that $GL_n(F)$ is $2$-transitive on points to send $y$ to $z$ while fixing $x$.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: Part (b) uses that a line through $x$ and $y$ is carried to the line through $g\\cdot x=x$ and $g\\cdot y=z$, and part (d) uses that collinear triples stay collinear.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Since $e_1$ is not in $W$, adding it to the independent pair $w_2,w_3$ keeps the set independent.
+- atom: lin.coords.between
+  capability: apply
+  reason: The independent vectors $e_1,w_2,w_3$ can be extended to a basis $e_1,w_2,w_3,\\dots,w_n$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: The matrix carrying the first basis to the second fixes $e_1$ and carries $W$ to $W'$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part (d) refutes $2$-transitivity by exhibiting a pair of points that no element of $P_x$ can send to the given pair.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (e) shows that $Q$ has more than one orbit on the points other than $x$, so its action is not transitive.
 annotations:
   technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group breaks
-    up under a subgroup.'
+  - '[[tech.restrict-the-action-to-a-subgroup]]: each part asks how an orbit of the whole group breaks up under
+    a subgroup.'
   related_uses:
   - Parts (a) and (d) say that $P_x$ has two orbits on pairs of other points, which is the theorem [[grp.linear.collinear-triples]]
-    seen from the stabiliser ([[grp.permutations.k-transitive-by-stabilisers]]); part (e) for $n = 2$
-    is the group of translations in [[grp.linear.stabilisers-on-the-line]]; orbits of a normal subgroup
-    forming a system of blocks, as the orbits of $Q_x$ do here, is [[grp.linear.normal-subgroup-orbits-in-primitive-actions]].
+    seen from the stabiliser ([[grp.permutations.k-transitive-by-stabilisers]]); part (e) for $n = 2$ is the group
+    of translations in [[grp.linear.stabilisers-on-the-line]]; orbits of a normal subgroup forming a system of blocks,
+    as the orbits of $Q_x$ do here, is [[grp.linear.normal-subgroup-orbits-in-primitive-actions]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B34.lean
+  declaration: Arche.Lessons.Sol.L4.B34.s05
+  scope: 'Over any field and every n at least 3: verdicts (a) to (e), the orbit of a point under Q_x as the other
+    points of its line through x, and that Q_x is transitive on the other points when n = 2. Q_x is taken as the
+    set of maps v to v + f(v)e with f(e) = 0, and the examples in the Fano plane are not stated separately.'

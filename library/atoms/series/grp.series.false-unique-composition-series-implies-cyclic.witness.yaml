@@ -16,3 +16,13 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.unique-composition-series
 - x.grp.series.composition-series.07
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: To make sense of the assertion that $S_3$ has only one composition series, the reader needs the definition of a composition series.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: This example supplies the fact that the only composition series of $S_3$ is $S_3>A_3>1$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness must show that $S_3$ is not cyclic, so the reader needs the meaning of a cyclic group.

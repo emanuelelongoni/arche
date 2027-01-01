@@ -31,6 +31,16 @@ references:
 - grp.pgroups.omega-of-order-p-cubed
 - tech.distinguish-by-an-invariant
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.nilpotent.eg-heisenberg-over-rings
+  capability: apply
+  reason: Its power formula gives $(a, b, c)^p=(pa, pb, pc+\frac{p(p-1)}{2} ab)=(0, 0, 0)$ in $H(\mathbb{F}_p)$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The congruence $u^i \equiv 1+ikp$ modulo $p^2$ from $u=1+kp$ comes from expanding the power by the binomial theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The verification that commuting with all maps characterizes the image uses the definition of the centre.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.distinguish-by-an-invariant]].'

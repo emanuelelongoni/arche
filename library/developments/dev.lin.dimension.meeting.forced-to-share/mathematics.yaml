@@ -105,3 +105,27 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: >-
+    What the tool "room" says
+  claim: >-
+    Let K be a field, V = K^n, and let u, w <= n and d be natural numbers. There are subspaces U and W of V with dim U = u, dim W = w and dim (U ∩ W) = d
+    if and only if d <= u, d <= w and u + w <= n + d. In this case dim (U + W) = u + w - d.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionMeetingForcedToShare1/Pair.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionMeetingForcedToShare1.Pair.certificate
+    scope: "Over every field gives necessary and sufficient inequalities for the three dimensions, constructing overlapping spans, and the sum dimension of every qualifying pair. The inequalities already imply u and w are at most n."
+- id: m9
+  place: >-
+    What the tool "three-flats" says
+  claim: >-
+    In K^3, K a field, let r be the number that inclusion and exclusion gives for three subspaces U, V, W, that is, dim U + dim V + dim W - dim (U ∩ V) -
+    dim (U ∩ W) - dim (V ∩ W) + dim (U ∩ V ∩ W). For three subspaces of dimension 1, r = dim (U + V + W) unless the three are different and lie in one
+    subspace of dimension 2; then r = 3 and the sum has dimension 2. For three subspaces of dimension 2, r = dim (U + V + W) unless the three are
+    different and contain one subspace of dimension 1; then r = 4 and the sum has dimension 3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinDimensionMeetingForcedToShare1/Three.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinDimensionMeetingForcedToShare1.Three.certificate
+    scope: "Over every field in dimension three, computes the integer inclusion-exclusion expression in both exceptional cases and proves equality with the sum dimension in every other case, including repeated subspaces."

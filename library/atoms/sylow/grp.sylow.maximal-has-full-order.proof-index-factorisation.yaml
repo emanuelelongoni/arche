@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $[G : S] = [G : N_G(S)] \cdot [N_G(S) : S]$. The first factor is the number of conjugates of $S$, which is $1$ modulo $p$. The second is prime to $p$ by the lemma. So $p$ does not divide $[G:S]$, and all of $p^n$ must sit in $|S|$.
 
-  Let $S$ be a Sylow $p$-subgroup of $G$ and write $N = N_G(S)$. Let $\Omega$ be the set of conjugates of $S$. The group $G$ acts on $\Omega$ by conjugation, with a single orbit by the definition of $\Omega$, and the stabiliser of $S$ is $N$. So $|\Omega| = [G : N]$ by [[grp.actions.orbit-stabiliser-index]]. Now let $S$ act on $\Omega$. If $S$ fixes $R\in\Omega$, then $S\le N_G(R)$, and [[grp.sylow.normaliser-p-elements]] gives $S\le R$. Maximality gives $S=R$, and $S$ itself is fixed. By [[grp.actions.fixed-point-congruence]], $|\Omega| \equiv 1 \pmod p$. So $p \nmid [G : N]$. By part 3 of the lemma [[grp.sylow.normaliser-p-elements]], $p \nmid [N : S]$. Since $p$ is prime and divides neither factor, it does not divide the product
+  Let $S$ be a Sylow $p$-subgroup of $G$ and write $N = N_G(S)$. Let $\Omega$ be the set of conjugates of $S$. The group $G$ acts on $\Omega$ by conjugation, with a single orbit by the definition of $\Omega$, and the stabiliser of $S$ is $N$. So $|\Omega| = [G : N]$ by [[grp.actions.orbit-stabiliser-index]]. Now let $S$ act on $\Omega$. Every $R\in\Omega$ is a Sylow $p$-subgroup, because conjugation preserves maximality among $p$-subgroups ([[grp.sylow.first-facts]] (b)). If $S$ fixes $R$, then $S\le N_G(R)$, and part 1 of [[grp.sylow.normaliser-p-elements]], applied to $R$, gives $S\le R$. Maximality gives $S=R$, and $S$ itself is fixed. By [[grp.actions.fixed-point-congruence]], $|\Omega| \equiv 1 \pmod p$. So $p \nmid [G : N]$. By part 3 of the lemma [[grp.sylow.normaliser-p-elements]], $p \nmid [N : S]$. Since $p$ is prime and divides neither factor, it does not divide the product
 
   $$[G : S] = [G : N] \cdot [N : S]$$
 
@@ -19,43 +19,44 @@ source:
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 - atom: grp.actions.orbit-stabiliser-index
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 - atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 - atom: grp.sylow.existence
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]]
-    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2),
-    and [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
+    (which uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b),
+    and [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
 proves: grp.sylow.maximal-has-full-order
 scope_review: reconciled
 references:
+- grp.sylow.first-facts
 - grp.actions.fixed-point-congruence
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.index-multiplicative
@@ -66,8 +67,8 @@ references:
 annotations:
   uses_note:
   - '[[grp.sylow.normaliser-p-elements]], step 4 of [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] (which
-    uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by (F2), and
-    [[grp.actions.fixed-point-congruence]]), (F2), [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].
+    uses the lemma, applied through step 2 to the members of $\Omega$, which are Sylow $p$-subgroups by [[grp.sylow.first-facts]] (b), and
+    [[grp.actions.fixed-point-congruence]]), [[grp.sylow.first-facts]] (b), [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]].
     Not [[grp.sylow.existence]], and not the conjugacy theorem itself: only the conjugates of the one subgroup $S$
     appear.'
   packaging:
@@ -84,6 +85,9 @@ techniques:
   distance: 1
   span: whole
 requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The conjugates of a maximal p-subgroup are maximal p-subgroups, so the lemma on the normaliser applies to each.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: The normaliser index counts the conjugates of a chosen maximal p-subgroup.
@@ -92,7 +96,7 @@ requires:
   reason: The subgroup fixes only itself among its conjugates, and its index in the normaliser is prime to p.
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: The number of conjugates is congruent to the unique fixed point modulo p.
+  reason: The number of conjugates is congruent modulo p to the number of fixed points, which is one.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The two indices prime to p multiply to the index in G, so the Sylow subgroup has the full p-power order.

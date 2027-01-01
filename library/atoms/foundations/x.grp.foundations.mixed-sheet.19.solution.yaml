@@ -21,8 +21,8 @@ source:
 solves: x.grp.foundations.mixed-sheet.19
 techniques:
 - atom: tech.evaluate-a-product-two-ways
-  citation: '[[tech.evaluate-a-product-two-ways]]: $(p-1)!$ is computed once by Wilson''s theorem and
-    once by folding its second half onto its first.'
+  citation: '[[tech.evaluate-a-product-two-ways]]: $(p-1)!$ is computed once by Wilson''s theorem and once by folding
+    its second half onto its first.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-divides-group-order.proof-product-of-all-elements
@@ -30,11 +30,26 @@ references:
 - tech.evaluate-a-product-two-ways
 - x.grp.foundations.cyclic-by-counting.11
 - x.grp.foundations.order-of-element.15
+requires:
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: The proof replaces the left side $(p-1)!$ by the congruence $\equiv -1$ supplied by Wilson's theorem.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The calculation replaces each $p-j$ by $-j$ modulo $p$ and multiplies congruences to obtain $(p-1)!\equiv(-1)^h(h!)^2\pmod p$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: When $p$ divides $(h!-1)(h!+1)$ and $p$ is prime, Euclid's lemma gives $h!\equiv\pm1$.
 annotations:
   technique_note:
-  - '[[tech.evaluate-a-product-two-ways]]: $(p-1)!$ is computed once by Wilson''s theorem and once by
-    folding its second half onto its first.'
+  - '[[tech.evaluate-a-product-two-ways]]: $(p-1)!$ is computed once by Wilson''s theorem and once by folding its
+    second half onto its first.'
   related_uses:
-  - '[[x.grp.foundations.cyclic-by-counting.11]], which finds when $-1$ is a square by counting in a cyclic
-    group, without producing a square root; [[grp.foundations.order-divides-group-order.proof-product-of-all-elements]];
+  - '[[x.grp.foundations.cyclic-by-counting.11]], which finds when $-1$ is a square by counting in a cyclic group,
+    without producing a square root; [[grp.foundations.order-divides-group-order.proof-product-of-all-elements]];
     [[x.grp.foundations.order-of-element.15]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.mixed19
+  scope: The congruence for every odd prime, both consequences, the absence of a square root of -1 when p is 3 mod
+    4, and the four values.

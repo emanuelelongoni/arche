@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The bracket $[s, t, s]$, concatenation and reduced sequences in $C_2 \ast C_2$ come from the free-product definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors $C_2$ are cyclic groups of order two containing $s$ and $t$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks whether $w = [s, t, s]$ has infinite order, so the order of an element is the notion at issue.

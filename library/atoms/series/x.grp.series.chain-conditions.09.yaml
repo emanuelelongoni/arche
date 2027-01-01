@@ -19,3 +19,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max, Min, Max-n and Min-n in the five questions are defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) forbids an isomorphism to a direct product of an abelian group and a finite group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The words endomorphism, injective endomorphism and identity map in parts (c) and (e) are read with this definition.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) uses the notion of an isomorphism to say the group must not be of that product form.

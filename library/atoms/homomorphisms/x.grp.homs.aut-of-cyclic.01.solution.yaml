@@ -17,6 +17,16 @@ references:
 - grp.homs.aut-of-v4
 - grp.homs.eg-units-table
 - grp.zoo.cn-automorphisms
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The solution invokes the theorem to list the automorphisms as the power maps $p_k$ with $k$ coprime to $12$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusion that $p_5$, $p_7$ and $p_{11}$ have order $2$ is drawn from $5^2=25$, $7^2=49$ and $11^2=121$, so the meaning of the order of an element is used.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The identification of a group of order $4$ with no element of order $4$ as a copy of $V_4$ uses the classification of groups of order $4$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.homs.aut-of-cyclic]] and squares three numbers

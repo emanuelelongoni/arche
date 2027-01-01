@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The object is a finite $p$-group of order $p^n$, so the meaning of a $p$-group is part of the question.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The quotient $P/\Phi(P)$ uses the Frattini subgroup $\Phi(P)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $P/\Phi(P)$ and their orders $p^d$ are quotient-group constructions.
+- atom: grp.nilpotent.action-on-frattini-quotient
+  capability: read
+  reason: The question asks for the number $2^{d(n-d)} \lvert GL_d(\mathbb{F}_2) \rvert$ and for the order of $K$, exactly the subgroup and bound treated here.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The image of $\mathrm{Aut}(P)$ is taken in $GL_d(\mathbb{F}_2)$.

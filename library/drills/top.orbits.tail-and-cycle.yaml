@@ -1,0 +1,134 @@
+owner: top.orbits.tail-and-cycle
+piles:
+- name: far-ahead
+  title: Far ahead
+  show: 2
+  place: after the table of states
+  note: '*Find the tail and the cycle first.* Then shorten the time, but not below the tail.'
+  items:
+  - id: top.orbits.tail-and-cycle/last-digits
+    marks:
+      purpose: reducing-the-time
+      capability: apply
+      about:
+      - top.orbits.tail-and-cycle
+      needs: []
+      world: digits
+      load: 1
+      belief: One may always go back to a time below the length of the cycle.
+    form: numbers
+    question: The last two digits of the powers of $2$ have a tail of $2$ and a cycle of $20$, and $2^7 = 128$. What are the last two digits of $2^{2027}$?
+      And of $2^{202}$?
+    rows:
+    - of $2^{2027}$
+    - of $2^{202}$
+    answer:
+    - 28
+    - 4
+    explanation: $2027 - 7 = 2020$ is a multiple of $20$, so $2^{2027}$ ends like $2^7$, in $28$. And $202 - 2 = 200$, so $2^{202}$ ends like $2^2$, in
+      $04$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.tail-and-cycle/same-point
+    marks:
+      purpose: next-and-first-time
+      capability: apply
+      about:
+      - top.orbits.tail-and-cycle
+      needs: []
+      world: abstract
+      load: 2
+      belief: Take the rest of the division by the period.
+    form: numbers
+    question: An orbit has a tail of $5$ points and a cycle of $6$. At which time is the point of the time $7$ shown for the second time? And at which time
+      was the point of the time $100$ shown for the first time?
+    rows:
+    - second time
+    - first time
+    answer:
+    - 13
+    - 10
+    explanation: 'The time $7$ is on the cycle, so its point comes again after $6$ steps. For the time $100$ take away multiples of $6$, but do not go below
+      $5$: $100 - 90 = 10$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.tail-and-cycle/how-many-points
+    marks:
+      purpose: points-of-an-orbit
+      capability: apply
+      about:
+      - top.orbits.tail-and-cycle
+      needs: []
+      world: abstract
+      load: 3
+      belief: Two times with the same point give the period.
+    form: numbers
+    question: The times $4$ and $16$ show the same point, and so do the times $6$ and $14$. The times $3$ and $15$ show different points, and so do the
+      times $4$ and $6$. How long are the tail and the cycle?
+    rows:
+    - tail
+    - cycle
+    answer:
+    - 4
+    - 4
+    explanation: The length $p$ of the cycle divides $12$ and $8$, so it divides $4$. The time $4$ is not in the tail, so $t \le 4$. The times $4$ and $6$
+      are then both on the cycle and show different points. So $p$ does not divide $2$, and $p = 4$. The times $3$ and $15$ differ by a multiple of $4$
+      and show different points, so the time $3$ is in the tail. Hence $t = 4$.
+    lean:
+      status: open
+      scope: To be written.
+- name: right-state
+  title: What is the state?
+  show: 2
+  place: after the remark on a rule that does not change
+  note: '*What must one know to take the next step?* All this belongs to the state, and nothing else.'
+  items:
+  - id: top.orbits.tail-and-cycle/three-term
+    marks:
+      purpose: number-of-states
+      capability: apply
+      about:
+      - top.orbits.tail-and-cycle
+      needs: []
+      world: digits
+      load: 1
+      belief: There are ten digits, so ten steps are enough.
+    form: choice
+    question: The last digit of each number of a sequence is the last digit of the sum of the *three* numbers before it. After how many steps at the latest
+      must the digits repeat, if one argues with states?
+    options:
+    - $10$
+    - $30$
+    - $1000$
+    - They need not repeat.
+    notes:
+    - Does one digit decide the next?
+    - How many triples are there?
+    - ''
+    - There are finitely many triples.
+    answer: 2
+    explanation: The next step needs the last three digits. There are $10^3$ such triples, so a triple comes again after at most $1000$ steps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.tail-and-cycle/traffic-light
+    marks:
+      purpose: hidden-state
+      capability: explain
+      about:
+      - top.orbits.tail-and-cycle
+      needs: []
+      world: lamp
+      load: 1
+      belief: What one sees is the state.
+    form: yesno
+    question: A lamp with three colours shows red, red, green, red, red, green, and so on, following a fixed rule inside. After the first red comes red,
+      after the second comes green. Does this contradict the theorem?
+    answer: false
+    explanation: The colour is not the state. Inside, the lamp must know more, for instance how many times red was shown. With three states, *red one*,
+      *red two* and *green*, the step is a map, and the orbit is a cycle of three points.
+    lean:
+      status: open
+      scope: To be written.

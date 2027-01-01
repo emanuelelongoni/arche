@@ -25,6 +25,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: The equations $x_1+\cdots+x_n=0$ and $\sum_{i\in A_k}x_i=0$ are read as a homogeneous linear system in $n$ unknowns.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The solutions of the homogeneous system are the kernel of the linear map given by these $m+1$ equations.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Because $n>m+1$, rank-nullity shows that this kernel contains a nonzero vector $x$.
 proves: comb.algebraic.graham-pollak
 parts:
 - id: idea

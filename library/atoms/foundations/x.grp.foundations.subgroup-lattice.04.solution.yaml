@@ -27,9 +27,23 @@ references:
 - grp.foundations.false-subgroups-of-q-are-multiples
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The join in (a) is computed as $2\mathbb{Z}$ from the gcd formula, and the intersection in (b) as $12\mathbb{Z}$ from the least common multiple formula.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The description of the subgroups as $n\mathbb{Z}$ supplies every non-trivial subgroup used in the arguments for (c) through (f).
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: Showing that $2\mathbb{Z}$ covers $6\mathbb{Z}$ means showing that no subgroup lies strictly between them, as the definition of covering requires.
 annotations:
   technique_note:
   - None from the registry. Each part reads a containment as a divisibility.
   related_uses:
-  - '[[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]; the residues modulo $n$ in Exercise 1;
-    the subgroups of the rationals in [[grp.foundations.false-subgroups-of-q-are-multiples]].'
+  - '[[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]; the residues modulo $n$ in Exercise 1; the subgroups
+    of the rationals in [[grp.foundations.false-subgroups-of-q-are-multiples]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.lat04
+  scope: All six verdicts for subgroups of the integers.

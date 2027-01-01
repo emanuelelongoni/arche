@@ -12,3 +12,10 @@ source:
   last: 522
 references:
 - grp.foundations.commuting-coprime-orders
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion is about $|a| = m$, $|b| = n$ and $|ab|$, so the order of an element is needed.
+- atom: nt.division.divides
+  capability: read
+  reason: The hypothesis says that $m$ and $n$ are coprime, so the definition of coprime integers is needed.

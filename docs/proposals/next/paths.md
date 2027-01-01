@@ -10,6 +10,24 @@ First version, 25 December 2026, by Opus 5.6. It can be tried at `/next/path`. T
 4. **Every day begins there.** The first reading that `/next` proposes is the next one on the path. What comes back, checks and steps aside stay as they were.
 5. **It changes with the reader.** Who says "I know this", answers well, puts something off or chooses another goal sees another path at once. Nothing is closed, and nothing is counted as a success or a failure.
 
+## Any entry of the library as a goal
+
+The owner, 28 December 2026: "I'd like to pick something and say, 'I want to get here', which becomes a learning path to that point. My user account then presents me a journey (a poset) to get there." So a goal may also be `atom:<entry>`, for every theorem, definition, example, technique and problem.
+
+- **The way** consists of the readings that lead there, and then of the entries that no reading shows, each after what it needs, up to the entry itself. What an entry needs is taken from the prerequisites of its statement and of the first proof on its page. If a reading shows the entry, the way ends with that reading.
+- **The last stretch** is never estimated: an entry counts as read when the reader says so. While it lasts, `/next` proposes its next entry, and no other goal of some weeks comes between.
+- **Where something is missing** the goal says so: which entries on the way have prerequisites that nobody has written down yet, and whether no reading leads there at all.
+- **The journey as an order** is given by `journey()` in `web/lib/study/path.ts` for every kind of goal: the steps with their state, and what stands directly on what, with the reason.
+
+`/next/to/<entry>` gives the end of the way to one entry. It is worked out when somebody asks, so nothing about the 20,000 other entries is fetched. On 28 December 2026 the numbers were these:
+
+| | A reading shows it | Readings, then entries | The same, with gaps | Entries only | The same, with gaps |
+|---|---:|---:|---:|---:|---:|
+| Statements | 1,558 | 1,901 | 3,652 | 17 | 697 |
+| Definitions | 306 | 428 | 105 | 19 | 268 |
+
+Half of the last stretches have at most 2 entries, nine in ten at most 18, and the longest has 150. These counts include all kinds of entries.
+
 ## Where the words come from
 
 All of them were written beforehand, in this repository, most of them by Opus 5.6. No model runs when a path is made.
@@ -52,4 +70,5 @@ The one trial of paths made for a goal that was found (Pxplore, [arXiv 2510.1321
 - Whether a path really motivates. Only readers can tell.
 - Which of the three ways is worth keeping.
 - The ten ideas were not reviewed independently.
-- Goals outside the 310 readings, such as the equation of degree five, have no path yet. The search says so and offers the subject.
+- The page `/next/path` does not offer entries of the library as goals yet, nor does it draw the last stretch or the journey. That belongs to the new navigation.
+- Entries whose prerequisites were never written down: most statements still have one of them below them.

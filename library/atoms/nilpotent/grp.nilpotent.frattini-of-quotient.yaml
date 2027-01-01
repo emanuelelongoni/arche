@@ -16,3 +16,13 @@ source:
   last: 224
 references:
 - grp.nilpotent.false-frattini-of-quotient-equality
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The three assertions concern $\Phi(G)$ and $\Phi(G/N)$ for the subgroup $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $\Phi(G/N)$, $\Phi(G)/N$ and $\Phi(G)N/N$ all use the quotient group and coset notation.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The term $\Phi(G)N/N$ is the image in the quotient of the product of the subgroup $\Phi(G)$ with the normal subgroup $N$.

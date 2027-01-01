@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question is whether the derived subgroup of $G$ is abelian, so that subgroup must be defined.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The hypothesis is that $G$ is a finite supersolvable group, so that notion must be understood.

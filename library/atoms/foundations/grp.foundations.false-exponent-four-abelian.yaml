@@ -11,3 +11,10 @@ source:
   first: 352
   last: 362
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The statement uses the value $x^4$ and the identity $e$, so the definition of integer powers of an element is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion says that the group is abelian, so the definition of an abelian group is needed.

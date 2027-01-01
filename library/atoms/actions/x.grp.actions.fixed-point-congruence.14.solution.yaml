@@ -34,6 +34,22 @@ references:
 - grp.sylow.existence
 - tech.act-on-subsets-of-fixed-size
 - x.grp.actions.fixed-point-congruence.13
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: It identifies $|X|$ with $\binom{p^a m}{p^a}$, the number of subsets of $G$ of size $p^a$.
+- atom: grp.actions.lucas-congruence
+  capability: apply
+  reason: It gives $|X| = \binom{p^a m}{p^a} \equiv m \pmod p$, so $|X|$ is not a multiple of $p$.
+- atom: grp.actions.action
+  capability: read
+  reason: The rule $g\cdot A=gA=\lbrace gs:s\in A\rbrace$ is checked against the axioms, with $eA=A$ and $g(hA)=(gh)A$.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The map $x\mapsto gx$ is a bijection of $G$, so $gA$ again has $p^a$ elements.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The proof shows that no subset is fixed by all of $G$, so the number of fixed points is $0$.
 annotations:
   technique_note:
   - '[[tech.act-on-subsets-of-fixed-size]]: the group acts on its own subsets of size $p^a$, and their

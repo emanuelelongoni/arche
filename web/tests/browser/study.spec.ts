@@ -85,6 +85,10 @@ test("a finger scrolls and does not write, also after a pencil", async ({ page }
   await swipe();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(150);
   await expect(drawn(page)).toHaveCount(0);
+  // The page coasts on, and an exercise may come under the pencil, where it does not write. So back to the text at the top.
+  let at = -1;
+  await expect.poll(async () => at === (at = await page.evaluate(() => scrollY)), { intervals: [200] }).toBe(true);
+  await page.evaluate(() => scrollTo(0, 0));
   await line(cdp, 300, 500);
   await expect(drawn(page)).toHaveCount(1);
   await page.waitForTimeout(600); // a touch just after the pencil passes for a palm
@@ -172,7 +176,7 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   // The caret goes back into the formula: it opens, and closes again.
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowLeft");
   await expect(formulas).toHaveCount(0);
-  await page.keyboard.press("Control+End");
+  await page.keyboard.press("ControlOrMeta+End");
   await expect(formulas).toHaveCount(1);
   await page.keyboard.type("k \\in H, and ");
   await expect(formulas).toHaveCount(2);
@@ -184,8 +188,8 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   await page.keyboard.press("Tab");
   await page.getByRole("group", { name: "Sets" }).getByRole("button", { name: "∩" }).click();
   const source = "If $h^{-1}k \\in H$ then k ∈ H, and $\\frac{m}{n}$∩";
-  await page.keyboard.press("Control+z");
-  await page.keyboard.press("Control+y");
+  await page.keyboard.press("ControlOrMeta+z");
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+Shift+z" : "Control+y");
   await page.getByRole("button", { name: "By hand" }).click();
   const pad = (await page.locator(".pad svg").boundingBox())!;
   await page.mouse.move(pad.x + 40, pad.y + 60);

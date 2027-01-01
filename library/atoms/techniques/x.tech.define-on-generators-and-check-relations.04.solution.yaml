@@ -25,6 +25,19 @@ references:
 - grp.permutations.generators-of-sn
 - grp.solvable.derived-subgroup
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The solution uses that any two transpositions in $S_4$ are conjugate, which is the cycle-type criterion for conjugacy in a symmetric group.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate $S_4$, so once all transpositions have the same image $c$, the whole image lies in the powers of $c$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The equality $\varphi(g \tau g^{-1}) = \varphi(\tau)$ uses that $C_4$ is abelian, and a cyclic group is abelian by this theorem.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The computation $\varphi(g \tau g^{-1}) = \varphi(g)\varphi(\tau)\varphi(g)^{-1}$ and $c^2 = \varphi(\tau^2) = e$ uses the multiplicativity of a homomorphism.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: the homomorphism is determined by the images of a generating

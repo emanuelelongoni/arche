@@ -32,6 +32,25 @@ references:
 - grp.sylow.order-p2q
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: In (a) and (d) the congruence and divisibility conditions on $n_5$ force the Sylow $5$-subgroup to be normal.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: The Sylow subgroup of order $25$ or $125$ and the quotients of order $4$ or $8$ are solvable as $p$-groups.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part (a) concludes solvability from the normal Sylow subgroup and its quotient by closure under extensions, and part (c) uses closure under subgroups.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: It supplies the non-solvability of $S_5$ in (b) and of $A_5$ in (c).
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) forms $A_5 \times C_3$ and its subgroup $A_5 \times 1$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives $A_5$ of order $60$, so $A_5 \times C_3$ has order $180$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (a) and (d); [[tech.assemble-from-normal-subgroup-and-quotient]]

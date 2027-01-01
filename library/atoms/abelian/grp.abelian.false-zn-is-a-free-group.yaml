@@ -15,6 +15,10 @@ source:
 references:
 - grp.abelian.free-abelian-universal-property
 - grp.free.free-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The false statement uses 'free group on a set' in the sense fixed here, namely that every map from the free set to an arbitrary group extends to exactly one homomorphism.
 relations:
 - relation: contrasts-with
   target: grp.free.free-group

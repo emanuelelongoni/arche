@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It defines homomorphism, kernel and image, which are exactly what is to be found for each of $f$, $h$ and $d$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The isomorphism between the kernel quotient and the image that the question asks to write down is the one supplied by the first isomorphism theorem.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: read
+  reason: It identifies $\mathbb{Z}/12\mathbb{Z}$, $\mathbb{Z}/4\mathbb{Z}$ and $\mathbb{Z}/6\mathbb{Z}$ as cyclic quotient groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The targets in (b) and (c) use the products $\mathbb{Z}/4\mathbb{Z}\times\mathbb{Z}/6\mathbb{Z}$ and $\mathbb{Z}/4\mathbb{Z}\times\mathbb{Z}/4\mathbb{Z}$.

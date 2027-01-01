@@ -19,10 +19,34 @@ references:
 - grp.abelian.isomorphism-criterion
 - grp.abelian.number-of-abelian-groups
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The product theorem writes an abelian group of order $p^3$ as $C_{p^{e_1}}\times\cdots\times C_{p^{e_m}}$ with $e_1+\cdots+e_m=3$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements are written as tuples $(g_1,\dots,g_m)$ and their powers are read componentwise in the direct product.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Each element $g_i$ of the cyclic factor $C_{p^{e_i}}$ has order dividing $p^{e_i}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solution uses the criterion $(g_1,\dots,g_m)^{p^{e_1}}=e$ from the orders of the coordinates.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the order of every element, so it preserves the largest element order.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A generator of the first cyclic factor of order $p^{e_1}$ gives an element of order $p^{e_1}$ in the product.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'
   related_uses:
-  - 'For order $p^4$ the largest order no longer separates the five groups ($C_{p^2} \times C_{p^2}$ and
-    $C_{p^2} \times C_p \times C_p$ share it), and a finer invariant is needed: [[grp.abelian.isomorphism-criterion]],
-    with the count of all groups in [[grp.abelian.number-of-abelian-groups]] and the case $16$ in [[grp.abelian.eg-order-16]].'
+  - 'For order $p^4$ the largest order no longer separates the five groups ($C_{p^2} \times C_{p^2}$ and $C_{p^2}
+    \times C_p \times C_p$ share it), and a finer invariant is needed: [[grp.abelian.isomorphism-criterion]], with
+    the count of all groups in [[grp.abelian.number-of-abelian-groups]] and the case $16$ in [[grp.abelian.eg-order-16]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B1.lean
+  declaration: Arche.Lessons.Sol.L4.B1.ex13
+  scope: Every abelian group of order p^3 is isomorphic to one of the three groups, and the three are pairwise non-isomorphic
+    (distinguished by their exponents).

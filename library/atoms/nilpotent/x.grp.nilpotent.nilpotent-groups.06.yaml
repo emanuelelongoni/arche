@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The question asks which of the groups of order at most $12$ are not nilpotent.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question also asks for the order of the centre of each group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The groups are to be found up to isomorphism, so the meaning of isomorphic groups is needed.

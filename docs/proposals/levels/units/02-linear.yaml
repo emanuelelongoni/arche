@@ -7,6 +7,7 @@ treatises:
     title: Spaces and maps
     about: What a basis allows one to say, and what it hides.
     inquiries:
+      - id: tables
       - id: adding-scaling
       - id: basis
       - id: dimension
@@ -95,20 +96,6 @@ treatises:
               - lin.witt.decomposition
               - lin.witt.ring-laws
       - id: symplectic
-        question: How does an alternating form pair off the vectors?
-        readings:
-          - id: why-there-only-even-dimensions
-            question: Why are there only even dimensions?
-            role: spine
-            atoms:
-              - lin.forms.alternating
-              - lin.exterior.odd-alternating
-          - id: what-symplectic-matrices-preserve
-            question: What do symplectic matrices preserve?
-            role: bridge
-            atoms:
-              - geo.mechanics.eigenvalues
-              - geo.mechanics.symplectic-determinant
       - id: form-symmetries
         question: What are the symmetries of a form made of?
         readings:
@@ -138,22 +125,6 @@ treatises:
     inquiries:
       - id: tensors
       - id: grassmann
-        question: How can a whole subspace be written as one vector?
-        readings:
-          - id: what-product-vectors-remember
-            question: What does a product of vectors remember?
-            role: spine
-            atoms:
-              - lin.exterior.decomposable
-              - lin.exterior.power
-              - geo.varieties.grassmannian
-          - id: how-many-lines-meet-four
-            question: How many lines meet four lines?
-            role: bridge
-            joins:
-              - varieties-dict
-            atoms:
-              - geo.classical-varieties.four-lines
       - id: tensor-symmetry
         question: How do the symmetries of a space act on its tensors?
         readings:
@@ -207,42 +178,3 @@ treatises:
               - ana.duality.separation
               - comb.cooperation.core
       - id: positive-matrices
-        question: What does a matrix with positive entries do in the long run?
-        readings:
-          - id: why-there-one-dominant-direction
-            question: Why is there one dominant direction?
-            role: spine
-            atoms:
-              - lin.positive.perron
-              - lin.positive.perron-dominant
-              - top.loops.perron
-          - id: when-chain-settle
-            question: When does a chain settle?
-            role: spine
-            atoms:
-              - lin.positive.convergence
-              - lin.positive.detailed-balance
-              - lin.positive.graph-walk
-              - lin.positive.stationary
-              - geo.convex.birkhoff
-          - id: what-becomes-this-when-plus
-            question: What becomes of this when plus is maximum?
-            role: tangent
-            atoms:
-              - geo.tropical.eigenvalue
-              - geo.tropical.determinant
-          - id: what-chain-chances-know-as
-            question: What does a chain of chances know as a matrix?
-            role: bridge
-            joins:
-              - exponential
-              - chains
-              - spectra
-            atoms:
-              - lin.positive.stationary
-              - lin.positive.convergence
-              - lin.positive.detailed-balance
-              - lin.positive.powers-vanish
-              - prob.chains.aperiodic
-              - comb.spectra.walks
-              - top.loops.perron

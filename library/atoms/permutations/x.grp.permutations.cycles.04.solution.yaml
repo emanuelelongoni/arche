@@ -20,6 +20,16 @@ solves: x.grp.permutations.cycles.04
 techniques: []
 references:
 - grp.permutations.count-by-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The support of a $k$-cycle with $k \ge 2$ has exactly $k$ points, which settles part (d).
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: apply
+  reason: The counterexample $(1\,3\,2\,4) = (2\,4\,1\,3)$ in part (a) uses two different spellings of one cycle.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) uses $S_2$, where $(1) = (2)$ are the identity, so the reader needs the symmetric group on two points.
 annotations:
   technique_note:
   - None from the registry. Each part compares what the two sides do to the points, using the definition

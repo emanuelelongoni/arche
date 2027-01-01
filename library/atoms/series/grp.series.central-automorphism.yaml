@@ -27,6 +27,31 @@ references:
 - grp.series.normal-endomorphism
 - grp.solvable.derived-subgroup
 - x.grp.series.fitting-lemma.04
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The objects are endomorphisms and automorphisms of $G$, and part 3 places $\operatorname{Aut}_c(G)$ inside $\operatorname{Aut}(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 1 builds $\mathrm{id}+z$ from a homomorphism $z:G\to Z(G)$, and part 4 computes its kernel.
+- atom: grp.cosets.centre
+  capability: read
+  reason: An endomorphism $f$ is central when $x^{-1}f(x)$ always lies in the centre $Z(G)$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Parts 1 and 2 assert that central endomorphisms are normal endomorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: Parts 2 and 3 relate central automorphisms to the group $\operatorname{Inn}(G)$ of inner automorphisms.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 3 identifies $\operatorname{Aut}_c(G)$ with the centraliser of $\operatorname{Inn}(G)$ in $\operatorname{Aut}(G)$.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Part 4 assumes the conditions Max-n and Min-n on the group $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 5 rephrases having no non-trivial abelian quotient as $G$ being equal to its derived subgroup.
 relations:
 - relation: specialises
   target: grp.series.normal-endomorphism

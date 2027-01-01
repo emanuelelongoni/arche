@@ -1,0 +1,116 @@
+owner: top.orbits.one-orbit-everywhere
+piles:
+- name: get-there
+  title: Can one get there?
+  show: 2
+  place: after the table of spaces
+  note: '*One pair of regions at a time.* Look for a point of $U$ that ends in $V$, or for a reason why there is none.'
+  items:
+  - id: top.orbits.one-orbit-everywhere/digits-ten
+    marks:
+      purpose: an-interval-for-a-block
+      capability: apply
+      about:
+      - top.orbits.one-orbit-everywhere
+      needs: []
+      world: digits
+      load: 1
+      belief: After $n$ steps one sees the digit $n$.
+    form: numbers
+    question: A number visits the interval from $0.271$ to $0.272$ under $x \mapsto 10x$ on the circle, for the first time after $40$ steps. At which decimal
+      places of the number does the block $271$ stand then? Give the first and the last of them.
+    rows:
+    - first place
+    - last place
+    answer:
+    - 41
+    - 43
+    explanation: After $40$ steps the first $40$ digits are gone. So the digits $41$, $42$ and $43$ are the first three.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.one-orbit-everywhere/regions-or-not
+    marks:
+      purpose: obstacles
+      capability: recognise
+      about:
+      - top.orbits.one-orbit-everywhere
+      needs: []
+      world: line
+      load: 2
+      belief: A step that moves every point gets everywhere.
+    form: choice
+    question: For which of these steps can one get from everywhere to everywhere?
+    many: true
+    options:
+    - $x \mapsto x + \sqrt2$ on the line
+    - $x \mapsto -2x$ on the line
+    - $x \mapsto x^3$ on the line
+    - $x \mapsto x + \sqrt2$ on the circle
+    notes:
+    - Can a number get smaller?
+    - What happens to the distance from $0$?
+    - Can a positive number become negative?
+    - ''
+    answer:
+    - 3
+    explanation: Under $x + \sqrt2$ numbers only grow. Under $-2x$ all distances from $0$ grow, so one never gets from near $5$ to near $1$. Under $x^3$
+      positive numbers stay positive. Turning the circle by an irrational part brings each point near every place, and so from each arc to every other.
+    lean:
+      status: open
+      scope: To be written.
+- name: what-follows
+  title: What follows, and what does not?
+  show: 2
+  place: after the list of what is not said
+  note: '*One orbit, or all?* And is a point isolated?'
+  items:
+  - id: top.orbits.one-orbit-everywhere/subsets
+    marks:
+      purpose: what-a-dense-orbit-gives
+      capability: recognise
+      about:
+      - top.orbits.one-orbit-everywhere
+      needs: []
+      world: circle
+      load: 2
+      belief: One dense orbit makes the whole motion mixed up.
+    form: choice
+    question: A continuous map of the circle has a dense orbit. What follows?
+    many: true
+    options:
+    - One can get from every arc to every other.
+    - Every orbit is dense.
+    - Some point lies on a cycle.
+    - Every arc contains a point with a dense orbit.
+    notes:
+    - ''
+    - What does $0$ do under doubling?
+    - What about turning?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The circle has no isolated point, so (b) gives the first, and then (a) the last. Under doubling $0$ is fixed, so not every orbit is dense.
+      Under an irrational turn there is no cycle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.orbits.one-orbit-everywhere/two-invariant-arcs
+    marks:
+      purpose: an-invariant-region
+      capability: explain
+      about:
+      - top.orbits.one-orbit-everywhere
+      needs: []
+      world: interval
+      load: 2
+      belief: The dense orbit could begin on the right and end on the left.
+    form: yesno
+    question: A continuous map of the interval $[0, 1]$ sends the left half into itself. Can it have a dense orbit?
+    answer: false
+    explanation: If it had one, then by (b) one could get from the inside of the left half to the inside of the right half, since the interval has no isolated
+      point. But points of the left half never leave it.
+    lean:
+      status: open
+      scope: To be written.

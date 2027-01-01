@@ -20,8 +20,8 @@ references:
 - grp.cosets.eg-quotients-by-centre-d4-q8
 - grp.products.complement
 title: The quaternion group modulo its centre
-gist: The quotient of $Q_8$ by $\lbrace 1, -1 \rbrace$ is a four-group, and $Q_8$ has too few elements
-  of order $2$ to contain one.
+gist: The quotient of $Q_8$ by $\lbrace 1, -1 \rbrace$ is a four-group, and $Q_8$ has too few elements of order
+  $2$ to contain one.
 parts:
 - id: witness
   title: The witness
@@ -38,10 +38,12 @@ requires:
   reason: That example computes $Q_8/\lbrace 1, -1 \rbrace$ and finds a four-group.
 - atom: grp.classification.order-up-to-7
   capability: read
-  reason: The list of the nine groups of order at most $7$ is what is checked to see that no smaller group is a witness.
+  reason: The list of the nine groups of order at most $7$ is what is checked to see that no smaller group is a
+    witness.
 - atom: grp.products.complement
   capability: read
-  reason: A complement of $N$ is the subgroup one hopes to find, and the second part says that one would be isomorphic to $G/N$, and that its absence does not exclude another copy of $G/N$.
+  reason: A complement of $N$ is the subgroup one hopes to find, and the second part says that one would be isomorphic
+    to $G/N$, and that its absence does not exclude another copy of $G/N$.
 - atom: grp.zoo.q8
   capability: read
   reason: Its only element of order 2 is -1, so it cannot contain the quotient.
@@ -54,5 +56,9 @@ requires:
 relations:
 - relation: uses
   target: tech.distinguish-by-an-invariant
-  reason: 'A four-group is excluded from the subgroups of Q_8 by counting elements of order 2: three against
-    one.'
+  reason: 'A four-group is excluded from the subgroups of Q_8 by counting elements of order 2: three against one.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.quotientNotSubgroup
+  scope: Proves the Q8 witness, that no group of order below 8 is a witness (by a direct argument, not group by
+    group), the infinite witness Z, the complement remark and the Z/4 example.

@@ -32,6 +32,22 @@ references:
 - grp.series.false-grid-refinements-have-no-repetitions
 - grp.series.order-from-factors
 - tech.tabulate-and-guess
+requires:
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: The cell formula and the fact that matched factors are isomorphic come from the grid theorem, and step (b) uses $H_{i,j}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The theorem gives that every subgroup of $C_N$ is the unique $U_d$ of its order, which is what the grid calculations and the chain in $C_{p^k}$ rest on.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quoted cell-factor orders are quotient orders, obtained from Lagrange's theorem together with the orders of the cyclic subgroups.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Part (c) uses that the orders of the factors of a series multiply to $|G|$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The conclusion that four non-trivial factors force at least four prime factors, and the bound involving $\Omega(|G|)$, use unique prime factorisation of integers.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

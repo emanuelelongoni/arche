@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The task is to show that $PSL_2(\mathbb{F}_8)$ is simple, so only the trivial subgroup and the whole group may be normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks which orders a normal subgroup other than the trivial subgroup and the whole group would have.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The displayed numbers $1,63,72,72,72,56,56,56,56$ are conjugacy-class sizes in the group.

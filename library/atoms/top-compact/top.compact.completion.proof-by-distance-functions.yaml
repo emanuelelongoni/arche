@@ -3,17 +3,17 @@ kind: proof
 cluster: top-compact
 status: draft
 title: Replace each point by its distances
-gist: A point is known by its distances from all others, and functions form a complete space.
+gist: A point is known by its distances from all points, and with the least upper bound of the gaps as distance the bounded real functions form a complete space.
 body: |-
   *The idea*
 
-  Send $x$ to the function $y\mapsto d(x,y)$. The bounded functions form a complete space, so the limits exist there. The function need not be bounded, but it becomes bounded when one subtracts a fixed one. This proof is due to Kuratowski.
+  Send $x$ to the function $y\mapsto d(x,y)$. The bounded functions with real values form a complete space, if their distance is the least upper bound of the gaps between the values. So every Cauchy sequence of them has a limit there. The function need not be bounded, but it becomes bounded when one subtracts the function $y\mapsto d(a,y)$ of one fixed point $a$. This proof is due to Kuratowski.
 
   *The argument*
 
-  If $X$ is empty, take $Y=X$. Let $a\in X$.
+  If $X$ is empty, it is complete, and $Y=X$ with the identity is a completion. Otherwise choose $a\in X$.
 
-  *Step 1.* The space $B(X)$ of all bounded functions $f:X\to\mathbb R$ with the distance $\sup_y|f(y)-g(y)|$ is complete. If $(f_n)$ is a Cauchy sequence, the numbers $f_n(y)$ form a Cauchy sequence for each $y$, with a limit $f(y)$. For $\varepsilon>0$ and large $n$ and $m$ we have $|f_n(y)-f_m(y)|\le\varepsilon$ for all $y$. Let $m\to\infty$. So $|f_n(y)-f(y)|\le\varepsilon$ for all $y$. Hence $f$ is bounded, and $f_n\to f$ in $B(X)$.
+  *Step 1.* The space $B(X)$ of all bounded functions $f:X\to\mathbb R$ with the distance $\sup_y|f(y)-g(y)|$ is complete. The gaps $|f(y)-g(y)|$ are bounded, so the supremum is a number. The triangle inequality holds at each $y$, and so for the suprema. If $(f_n)$ is a Cauchy sequence, the numbers $f_n(y)$ form a Cauchy sequence for each $y$, with a limit $f(y)$. For $\varepsilon>0$ and large $n$ and $m$ we have $|f_n(y)-f_m(y)|\le\varepsilon$ for all $y$. Let $m\to\infty$. So $|f_n(y)-f(y)|\le\varepsilon$ for all $y$ and all large $n$. Hence $f$ is bounded, since $|f(y)|\le\sup|f_n|+\varepsilon$ for one such $n$. And the distance of $f_n$ and $f$ is at most $\varepsilon$ for all large $n$, so $f_n\to f$ in $B(X)$.
 
   *Step 2.* The map $i:X\to B(X)$ with $i(x)(y)=d(x,y)-d(a,y)$ preserves distances. The function $i(x)$ is bounded by $d(x,a)$. For $x,x'\in X$ we have $|i(x)(y)-i(x')(y)|=|d(x,y)-d(x',y)|\le d(x,x')$, with equality for $y=x'$.
 
@@ -22,6 +22,31 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The proof uses the distance on $X$ and forms a new distance from $\sup_y|f(y)-g(y)|$ on bounded functions.
+- atom: top.baire.sequences
+  capability: read
+  reason: The completeness argument starts with a Cauchy sequence $(f_n)$ and concludes that $f_n\to f$ in $B(X)$.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: For each $y$ the real numbers $f_n(y)$ form a Cauchy sequence, so Cauchy's criterion gives the limit $f(y)$.
+- atom: ana.near.limits
+  capability: apply
+  reason: Letting $m\to\infty$ in $|f_n(y)-f_m(y)|\le\varepsilon$ yields $|f_n(y)-f(y)|\le\varepsilon$ for all $y$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The distance $\sup_y|f(y)-g(y)|$ and boundedness are expressed with least upper bounds.
+- atom: top.baire.complete
+  capability: read
+  reason: The argument proves $B(X)$ is complete and keeps completeness in a closed subset.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset $Y$ of the complete space $B(X)$ is complete.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The space $Y$ is taken to be the closure of $i(X)$ in $B(X)$, and this closure is what makes $i(X)$ dense in $Y$.
 proves: top.compact.completion
 parts:
 - id: idea
@@ -43,8 +68,7 @@ steps:
   - s2
 techniques:
 - atom: tech.replace-a-thing-by-what-it-does
-  citation: A point $x$ is replaced by the function $y\mapsto d(x,y)-d(a,y)$, that is, by its distances to all points.
-    These functions lie in a complete space, and there the limits exist.
+  citation: A point $x$ is replaced by the function $y\mapsto d(x,y)-d(a,y)$, that is, by its distances to all points, less those of one fixed point $a$. These bounded real functions lie in a space that is complete for the supremum of the gaps, and there Cauchy sequences have limits.
   distance: 1
   span: whole
 lean:

@@ -9,6 +9,19 @@ source:
   first: 300
   last: 308
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The hypothesis speaks of every finitely generated subgroup of $G$, a notion formulated through generating sets.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that finitely generated subgroups are cyclic and the consequence for every cyclic group use this definition.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The symbol $\operatorname{Sub}(G)$ and the fact that it is a lattice are needed for the assertion that it is distributive.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The conclusion that $\operatorname{Sub}(G)$ is distributive uses the definition of a distributive lattice.
 relations:
 - relation: specialises
   target: grp.order.ore-locally-cyclic

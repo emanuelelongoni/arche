@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question ranges over dihedral groups and asks when one has a subgroup of the required kind.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The required subgroup must be normal, so normality has to be understood.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The question asks for a subgroup isomorphic to the Klein four-group $V_4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase isomorphic to $V_4$ uses the definition of isomorphic groups.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: read
+  reason: The range of indices starts at one, so the conventions for the degenerate dihedral groups must be available.

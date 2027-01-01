@@ -16,3 +16,19 @@ source_proof_group:
 - grp.products.crt-congruences.proof-induction-on-moduli
 - grp.products.crt-congruences.proof-euler-idempotents
 references: []
+requires:
+- atom: grp.products.crt-congruences.proof-induction-on-moduli
+  capability: reconstruct
+  reason: The comparison calls this the inductive proof, which reduces to two moduli and inherits a proof of Theorem 1.
+- atom: grp.products.crt-congruences.proof-euler-idempotents
+  capability: reconstruct
+  reason: The comparison calls this the Euler proof, whose numbers $y_i$ are idempotents produced without mentioning two moduli.
+- atom: grp.cosets.fermat-euler
+  capability: read
+  reason: The comparison says the Euler proof finds its idempotents by Euler's theorem instead of by Bézout's identity.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The comparison refers to the exponents $\varphi(m_i)$ needed by the Euler proof.
+- atom: nt.division.euclid
+  capability: read
+  reason: The comparison says Bézout's identity and Euclid's algorithm supply an inverse for each modulus in the alternative method.

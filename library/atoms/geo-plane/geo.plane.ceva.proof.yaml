@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.affine.coordinates
+  capability: read
+  reason: The expressions $D=(1-x)B+xC$ and $P=\alpha A+\beta B+\gamma C$ with $\alpha+\beta+\gamma=1$ are read as affine coordinates in the plane.
+- atom: geo.affine.independent
+  capability: read
+  reason: Because $A,B,C$ are the vertices of a triangle, their affine independence makes the coordinate descriptions of points and directions unique.
+- atom: geo.affine.flat
+  capability: read
+  reason: Membership in the lines $AD$, $BE$, $CF$ and the condition that a vector is a multiple of $D-A$ are affine conditions in the plane.
 proves: geo.plane.ceva
 parts:
 - id: idea

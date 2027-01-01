@@ -35,6 +35,46 @@ references:
 - tech.multiply-by-a-normal-subgroup
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.solvable.supersolvable-sylow-tower
+  capability: apply
+  reason: In the first implication, the Sylow tower puts the Sylow $3$-subgroup in a normal position because $3$ is the largest prime dividing $12$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element $t$ of order $2$, and later an order-$2$ subgroup of the quotient $G/P$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Because $P$ is normal, the product $P\langle t\rangle$ is a subgroup of $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that $P\cap\langle t\rangle=1$ for subgroups of orders $3$ and $2$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The subgroup product formula then gives $|P\langle t\rangle|=3\cdot2=6$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup $H$ of order $6$ has index $2$ in $G$, and the index-two theorem makes $H$ normal.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $3$-subgroups of $H$ is congruent to $1$ modulo $3$ and divides $2$, so it must be $1$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: A subgroup is characteristic exactly when every automorphism keeps it, which makes the unique order-$3$ subgroup $P$ characteristic in $H$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $P$ is characteristic in $H$ and $H$ is normal in $G$, it follows that $P$ is normal in $G$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient $G/P$ has order $4$, so the theorem on groups of order $p^2$ makes it abelian.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of an abelian group is normal, so the subgroup coming from an order-$2$ subgroup of $G/P$ is normal.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies such an order-$2$ subgroup of $G/P$ as $X/P$ and preserves normality.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The chain $G>X>P>1$ with factors of orders $2,2,3$ is a normal series with cyclic factors in the sense of the definition.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.multiply-by-a-normal-subgroup]].'

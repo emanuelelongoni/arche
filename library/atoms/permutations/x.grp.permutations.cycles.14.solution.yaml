@@ -21,6 +21,19 @@ references:
 - grp.permutations.centre-of-sn
 - grp.permutations.sym-depends-only-on-cardinality
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The argument identifies transpositions by their support and treats $(1\,2)$ and $(2\,3)$ as cycles of length $2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To rewrite commuting with $(1\,2)$ as $\tau(1\,2)\tau^{-1}=(1\,2)$ the solution uses the defining condition for commuting elements.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Renaming the points by $\tau$ gives $\tau(1\,2)\tau^{-1}=(\tau(1)\,\tau(2))$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The counts $2(n-2)!$ and $(n-3)!$ come from choosing the images of $1,2,3$ and then arranging the remaining points.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

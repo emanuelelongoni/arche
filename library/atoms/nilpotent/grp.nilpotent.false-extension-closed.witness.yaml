@@ -14,3 +14,13 @@ refutes: grp.nilpotent.false-extension-closed
 references:
 - grp.nilpotent.central-quotient-criterion
 - grp.nilpotent.pair-q8-and-s3
+requires:
+- atom: grp.nilpotent.pair-q8-and-s3
+  capability: apply
+  reason: The witness uses $S_3$ and its subgroup $A_3$, and needs that $S_3$ is not nilpotent, which this comparison records.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N\cong C_2$ in the witness is read through the quotient group construction.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: To call $N$ and $G/N$ of class $1$ nilpotent, the definition of nilpotent group and class is needed.

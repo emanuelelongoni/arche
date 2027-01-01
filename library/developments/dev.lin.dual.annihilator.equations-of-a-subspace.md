@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-subspace-become-among-measurements" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.annihilator.equations-of-a-subspace/checks/
 mathematics: dev.lin.dual.annihilator.equations-of-a-subspace/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -34,6 +36,8 @@ The equations of a set of vectors can be added and scaled. So $X^0$ is always a 
 
 In the opening, two vectors span a plane $U$ in the space $\mathbb{R}^3$, and $U^0$ is a line in the dual space.
 
+::live lin-dual/own-equations
+
 ::drills equations
 
 ## One measurement finds out a stranger
@@ -58,6 +62,8 @@ The second part follows at once, since every vector outside of $W$ is found out.
 So nothing is lost. From its equations a subspace comes back complete, and no stranger slips in. This holds in every dimension.
 
 To prove that $v$ is *not* in a span one might fear that one has to try all combinations. One measurement is enough. For example $(1, 0, 0)$ is not a combination of $(1, 1, 0)$ and $(0, 1, 1)$, because $x - y + z$ is $0$ at both and $1$ at $(1, 0, 0)$. Anybody can check this in a moment.
+
+::live lin-dual/own-equations show=stranger
 
 ## A single equation
 
@@ -101,6 +107,8 @@ Let $V$ be a vector space over a field $K$, of any dimension, and let $f_1, \dot
 We have met this in another dress. Collect the measurements into one map $T(v) = (f_1(v), \dots, f_k(v))$, from $V$ to $K^k$. The first condition says that $f$ is $0$ wherever $T$ is $0$. [So $f$ can be computed from $T$](/read/dev.lin.rank.factor.from-what-you-know): there is a linear $g : K^k \to K$ with $f(v) = g(f_1(v), \dots, f_k(v))$. And a linear map on $K^k$ has the form $g(t_1, \dots, t_k) = c_1t_1 + \dots + c_kt_k$.
 
 So "follows from" and "is a combination of" are the same for such equations. The first speaks of all solutions, perhaps infinitely many. The second is a short calculation.
+
+::live lin-dual/own-equations show=follows
 
 ::drills follows
 

@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The maps $x \mapsto cx + d$ with $c \ne 0$ act on the field $\mathbb{Z}/q$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks about subgroups of $A$ of order $pq$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second request is that the unique subgroup of order $pq$ be normal in $A$.

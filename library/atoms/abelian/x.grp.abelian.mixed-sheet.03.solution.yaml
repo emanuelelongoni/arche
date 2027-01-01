@@ -23,6 +23,19 @@ references:
 - grp.abelian.subgroups-of-prufer
 - grp.cosets.lagrange
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applying Lagrange's theorem to $H$ of order $n$ gives the step from $x \in H$ to $nx=0$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The explanation that line B is false uses that $nx=0$ says only that the order of $x$ divides $n$, not that it equals $n$.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The fact that $\mathbb{Q}/\mathbb{Z}$ is infinite and that the classes $\overline{1/n}$ have different orders for different $n$ is read from the orders of elements in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The count in line D that $\langle \overline{1/n} \rangle$ has exactly $n$ elements uses the theorem on the order of a cyclic group.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in line E.'

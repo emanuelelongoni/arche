@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The sets $\operatorname{Hom}(G, \mathbb{Q}/\mathbb{Z})$ and $\widehat{G}$ consist of homomorphisms from $G$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition introduces the additive group $\mathbb{Q}/\mathbb{Z}$ appearing in both parts.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for an isomorphism between the two groups of homomorphisms.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for exactly $[G:H]$ extensions, so the index of a subgroup must be understood.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The circle entry defines $e^{2\pi i t}$ and shows that on $\mathbb{Q}/\mathbb{Z}$ it takes exactly the roots of unity as values.

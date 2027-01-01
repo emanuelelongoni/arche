@@ -17,3 +17,10 @@ source:
   first: 335
   last: 337
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The verification of reflexivity, symmetry and transitivity is exactly the test that $x\sim y$ when $y=x$ or $y=x^{-1}$ defines an equivalence relation.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: The final count of the group order as solutions of $x^2=e$ plus twice the two-element classes uses the proposition that adds the class sizes.

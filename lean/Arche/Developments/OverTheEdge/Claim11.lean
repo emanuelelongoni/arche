@@ -20,7 +20,7 @@ open Set
 /-- What a book with the left end `x` covers. -/
 def book (x : ℝ) : Set ℝ := Icc x (x + 1)
 
-/-- The centre of a book with the left end `x`. -/
+/-- The middle of a book with the left end `x`. The claim assumes that its centre of gravity lies there. -/
 noncomputable def centre (x : ℝ) : ℝ := x + 1 / 2
 
 /-- The left ends of the three books: first the one on the table, then the two that lie on it. -/
@@ -37,7 +37,7 @@ theorem certificate :
     centre (left 1) = left 0 ∧ centre (left 2) = left 0 + 1 ∧
     -- the common centre of all three lies at the edge of the table
     (∑ i, centre (left i)) / 3 = 0 ∧
-    -- the last book lies wholly beyond the edge and reaches 1
+    -- no place of the last book is to the left of the edge, where it begins, and it reaches 1
     (∀ x ∈ book (left 2), 0 ≤ x) ∧ IsGreatest (book (left 2)) 1 := by
   have b0 : book (left 0) = Icc (-1 / 2) (1 / 2) := by
     simp only [book, left, Matrix.cons_val]

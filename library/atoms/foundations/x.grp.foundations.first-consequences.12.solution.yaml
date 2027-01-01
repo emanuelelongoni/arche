@@ -30,16 +30,16 @@ solves: x.grp.foundations.first-consequences.12
 techniques:
 - atom: tech.search-the-small-groups-first
   citation: '[[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation:
-    $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers
-    (Exercise 5(a)), and the relation is carried across it. That $\varphi$ respects all products, and
-    so is an isomorphism, is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the
-    first non-abelian group on the standard list, $S_3$.'
+    $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers (Exercise
+    5(a)), and the relation is carried across it. That $\varphi$ respects all products, and so is an isomorphism,
+    is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the first non-abelian group on the
+    standard list, $S_3$.'
 - atom: tech.transport-structure-along-an-isomorphism
   citation: '[[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation:
-    $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers
-    (Exercise 5(a)), and the relation is carried across it. That $\varphi$ respects all products, and
-    so is an isomorphism, is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the
-    first non-abelian group on the standard list, $S_3$.'
+    $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers (Exercise
+    5(a)), and the relation is carried across it. That $\varphi$ respects all products, and so is an isomorphism,
+    is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the first non-abelian group on the
+    standard list, $S_3$.'
 references:
 - grp.foundations.eg-relation-forces-a-fifth-power
 - grp.foundations.laws-of-exponents
@@ -49,14 +49,42 @@ references:
 - grp.zoo.dn
 - tech.search-the-small-groups-first
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: x.grp.foundations.first-consequences.05
+  capability: apply
+  reason: The identities $\varphi(x^k)=\varphi(x)^k$ and $ab^ma=b^{-m}$ come from the conjugation formulas in the cited exercise.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The evaluation of $\varphi(b^{mn})$ rewrites $(b^m)^n$ and $(b^n)^m$ by the power-of-power law.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The calculations use zero and negative integer powers such as $b^0=e$ and $b^{-m^2}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $a=(1\,2)$ and $b=(1\,2\,3)$ are written and multiplied in cycle notation in the witness for $b^3=e$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The rotation and reflection examples, where $a^2=e$, $aba=b^{-1}$ and $b^5=e$, use the symmetry structure of regular polygons.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The construction in part (d) uses the residues $0,1,\dots,k-1$ modulo $k$ and their arithmetic modulo $k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions that $b$ has order $k$ on the residues and infinite order on the integers use the definition of order.
 annotations:
   technique_note:
-  - '[[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation:
-    $\varphi(x) = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers
-    (Exercise 5(a)), and the relation is carried across it. That $\varphi$ respects all products, and
-    so is an isomorphism, is not used. [[tech.search-the-small-groups-first]]: the witness in (b) is the
-    first non-abelian group on the standard list, $S_3$.'
+  - '[[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation: $\varphi(x)
+    = axa$ is conjugation by $a$, a bijection that is its own inverse and respects powers (Exercise 5(a)), and the
+    relation is carried across it. That $\varphi$ respects all products, and so is an isomorphism, is not used.
+    [[tech.search-the-small-groups-first]]: the witness in (b) is the first non-abelian group on the standard list,
+    $S_3$.'
   related_uses:
   - Relations of the form $aba^{-1} = b^n$ define the metacyclic groups ([[grp.free.metacyclic-by-generators]])
-    and the semidirect products of cyclic groups ([[grp.products.semidirect-product]]), where the same
-    calculation decides which values of $n$ are allowed.
+    and the semidirect products of cyclic groups ([[grp.products.semidirect-product]]), where the same calculation
+    decides which values of $n$ are allowed.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.first12
+  scope: The exponent formula is proved in every group, with witnesses in S3 and in the dihedral group of order
+    ten, and dihedral groups give every finite order and infinite order when n is minus m. The closing remark about
+    orders and congruences is left out.

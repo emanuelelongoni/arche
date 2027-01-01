@@ -14,3 +14,13 @@ refutes: grp.free.false-subgroups-of-equal-index-are-conjugate
 references:
 - grp.cosets.index-two-normal
 - grp.free.eg-index-three-not-normal
+requires:
+- atom: grp.free.eg-index-two-subgroups-of-f2
+  capability: apply
+  reason: The witness starts from the three different subgroups of index $2$ supplied there.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each of those subgroups has index $2$, so this theorem shows that it is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A normal subgroup is conjugate only to itself, so the definition of normality distinguishes the three subgroups under conjugacy.

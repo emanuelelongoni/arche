@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.feit-thompson
+  capability: read
+  reason: The question assumes the odd order theorem and uses it in all three parts.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (a) quantifies over every composition factor of a finite group.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts (b) and (c) ask whether a group is solvable.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (c) refer to having an element of order $2$.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: read
+  reason: It defines a section $H/K$ of a group, the notion used for the non-abelian simple section in part (c).
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The composition factors and the sections in parts (a) and (c) are described as simple groups.

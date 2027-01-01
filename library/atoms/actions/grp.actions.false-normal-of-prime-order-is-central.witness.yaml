@@ -12,3 +12,13 @@ source:
   last: 426
 refutes: grp.actions.false-normal-of-prime-order-is-central
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group entry gives that $A_3$ is a normal subgroup of $S_3$ of order $3$, which is the subgroup the witness tests.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre is defined by commuting with every element, so moving $(1\,2\,3)$ by $(1\,2)$ shows it is not in $Z(S_3)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It defines conjugation of elements, which is needed to read that $(1\,2)$ carries $(1\,2\,3)$ to $(1\,3\,2)$.

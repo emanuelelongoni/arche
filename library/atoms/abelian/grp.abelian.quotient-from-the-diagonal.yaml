@@ -19,3 +19,13 @@ source:
   last: 203
 references:
 - grp.abelian.aligned-bases
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: It defines the subgroup of the rows and the invertible integer matrices.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The rows of a matrix give a basis.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map to a product of cyclic groups is a homomorphism.

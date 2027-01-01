@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The bracket $[\, a, b \mid \lvert a \rvert = 2,\ b^2 = e,\ ab = ba \,]$ is a template whose fitting groups are to be found.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The groups that fit the template are to be found up to isomorphism.

@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks whether a group $G$ of order $p^n$ is cyclic.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The quoted principle concerns a $p$-group with exactly one subgroup of order $p$.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: read
+  reason: This is the permitted result that a $p$-group with exactly one subgroup of order $p$ is cyclic or generalised quaternion.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: read
+  reason: The question quotes its statement about the cyclic subgroup of order $2^{m-1}$ and the element of order $4$ outside it.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The term generalised quaternion group in that quoted fact must be understood.

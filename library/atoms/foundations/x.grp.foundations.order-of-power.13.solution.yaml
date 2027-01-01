@@ -22,9 +22,21 @@ references:
 - grp.cosets.lagrange
 - tech.act-on-itself-by-translation
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiplying $g^i x = g^j y$ by $g^{-j}$ gives $y = g^{i-j} x$, and then $g^l y = g^{l+i-j} x$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The missing step uses negative powers $g^{-j}$ and $g^{j-i}$ of $g$.
 annotations:
   technique_note:
   - '[[tech.partition-and-compare-sizes]]; [[tech.act-on-itself-by-translation]].'
   related_uses:
-  - '[[grp.cosets.lagrange]]; [[grp.cosets.coset]], where the same step shows that two cosets are equal
-    or disjoint; [[grp.actions.orbit]].'
+  - '[[grp.cosets.lagrange]]; [[grp.cosets.coset]], where the same step shows that two cosets are equal or disjoint;
+    [[grp.actions.orbit]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.missing_step
+  scope: Two of the sets C(x) with a common element are equal; each contains x and has as many elements as the order
+    of g; the order of g divides the order of the finite group. The marking rule is left out.

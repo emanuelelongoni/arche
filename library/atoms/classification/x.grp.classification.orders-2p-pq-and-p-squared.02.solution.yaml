@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.classification.twist-congruence
 - grp.products.semidirect-product
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The missing expression $(b a b^{-1})^{t^k}$ is written with the conjugate of $a$ by $b$, so the notion of conjugate element is being used.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The equality $b a^{t^k} b^{-1} = (b a b^{-1})^{t^k}$ holds because conjugation by $b$ respects products.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The last equality $(a^t)^{t^k} = a^{t^{k+1}}$ is the power law for integer exponents.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: For a negative exponent, the step $(b a b^{-1})^{-1} = b a^{-1} b^{-1}$ uses the rule for the inverse of a product.
 annotations:
   technique_note:
   - None from the registry. The step is that conjugation by a fixed element is a homomorphism, applied

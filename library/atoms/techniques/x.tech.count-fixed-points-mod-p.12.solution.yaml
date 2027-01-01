@@ -16,15 +16,39 @@ solves: x.tech.count-fixed-points-mod-p.12
 techniques:
 - atom: tech.rule-out-cyclic-central-quotient
   citation: '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]],
-    whose proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+    which is itself proved by counting modulo $p$; here it is used, not proved.'
 references:
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Line E is the known fact that a non-trivial $p$-group has a non-trivial centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument works with the centre and asks why it cannot have order $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The placement of line B uses Lagrange's theorem to restrict the order of the centre.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Line A uses that a quotient of order $p$ is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Line F supplies the contradiction from a cyclic quotient by the centre.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The counterexample $C_{p^2}$ is cyclic of order $p^2$, so it has elements of order $p^2$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic group $C_{p^2}$ has only one subgroup of order $p$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Line G says that $G$ is a direct product of two subgroups of order $p$.
 annotations:
   technique_note:
-  - '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], whose
-    proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+  - '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], which is itself proved by counting modulo $p$; here it is used, not proved.'
   related_uses:
   - '[[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]]; [[grp.pgroups.centre-index-at-least-p-squared]].'

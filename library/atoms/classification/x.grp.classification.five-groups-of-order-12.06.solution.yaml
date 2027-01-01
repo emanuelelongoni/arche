@@ -22,6 +22,37 @@ references:
 - grp.classification.order-12
 - grp.sylow.conjugacy
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The proof uses that the non-identity elements of $A_4$ are $3$-cycles and products of two disjoint transpositions.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a $3$-cycle by a product of two transpositions relabels its entries, so the two do not commute.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The equality $y^2 x y^{-2} = y x^2 y^{-1} = (y x y^{-1})^2$ uses that conjugation carries powers to powers.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof repeatedly speaks of the centre of $A_4$, of $T$ and of $D_6$, so what it means for an element to be central is needed.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Since $y^2$ commutes with $x$ and with $y$, and those generate $T$, it is central by the test on generators.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In $D_6$ the centrality of $r^3$ uses $s r^3 s^{-1} = r^{-3} = r^3$, and the set $P$ uses the normal form.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: An isomorphism carries the centre onto the centre, which separates $A_4$ from $T$ and $D_6$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The subgroup $P$ has order $4$ and three non-identity elements squaring to $e$, so it is isomorphic to $V_4$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow $2$-subgroups of a finite group are conjugate, hence all Sylow $2$-subgroups of $T$ are cyclic and those of $D_6$ are isomorphic to $V_4$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It shows that every Sylow 2-subgroup of a group of order 12 has order 4, so the Sylow 2-subgroups of T and of D6 do.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

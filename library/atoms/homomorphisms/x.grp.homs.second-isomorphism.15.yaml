@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is $N\trianglelefteq G$, and each $H_i$ is taken as a subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The conditions $H_iN=G$ use the product of a subgroup with $N$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The first task asks to prove $H_1\cong H_2$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks whether $H_1$ and $H_2$ must be conjugate in $G$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The requested examples are to be settled in $S_3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The requested examples are also to be settled in $V_4$.

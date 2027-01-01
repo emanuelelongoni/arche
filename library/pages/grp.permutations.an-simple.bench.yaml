@@ -1,0 +1,48 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$N$ is normal in $A_n$'
+- id: B
+  says: '$N$ contains some $x \ne e$'
+- id: C
+  says: '$n \ge 5$'
+lines:
+- says: 'Some point $a$ is moved by $x$. Let $b = x(a)$.'
+  uses: [B]
+- says: 'There is a point $c$ different from $a$, $b$ and $x(b)$.'
+  uses: [1, C]
+- says: 'Let $g = (a\,b\,c)$. Then $w = (gxg^{-1})\,x^{-1}$ lies in $N$.'
+  uses: [2, A]
+- says: 'Also $w = g\,(xgx^{-1})^{-1}$. These are two cycles of length three that share the point $b$, so $w$ moves at most five points.'
+  uses: [2]
+- says: '$w \ne e$, since $g$ sends $b$ to $c$, and $xgx^{-1}$ sends $b$ to $x(b)$.'
+  uses: [2]
+- says: 'So $w$ is a cycle of length three, or $(p\,q)(r\,s)$, or a cycle of length five.'
+  uses: [4, 5]
+- says: 'In the last two cases there is a cycle $h$ of length three such that $hwh^{-1}w^{-1}$ is a cycle of length three.'
+  uses: [6, C]
+- says: '$N$ contains a cycle of length three.'
+  uses: [3, 7, A]
+- says: 'Any two cycles of length three are conjugate in $A_n$.'
+  uses: [C]
+- says: 'So $N$ contains all of them, and they generate $A_n$.'
+  uses: [8, 9, A]
+without:
+  A:
+    instead: '$N$ is any subgroup of $A_n$'
+    stands: [1, 2, 4, 5, 6, 7, 9]
+    why: 'Line 3 falls. The element $w$ still exists, but nothing says that $gxg^{-1}$ lies in $N$.'
+    still: The other lines speak of permutations and not of $N$. They stand.
+    example: 'Let $n = 5$ and let $N$ consist of $e$ and $(1\,2)(3\,4)$. This is a subgroup of $A_5$ with two elements.'
+  B:
+    instead: '$N$ may consist of $e$ alone'
+    stands: [9]
+    why: The very first line falls. Nothing is moved.
+    still: Line 9 stands. It says nothing about $N$.
+    example: '$N = \lbrace e \rbrace$ is a normal subgroup, and it is not $A_n$.'
+  C:
+    instead: '$n = 4$'
+    stands: [1, 2, 3, 4, 5, 6]
+    why: 'Line 7 falls. For $w = (p\,q)(r\,s)$ the cycle $h$ has to use a fifth point.'
+    still: 'Line 2 needs only four points, so everything up to line 6 stands.'
+    example: 'In $A_4$ the four elements $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ form a normal subgroup.'

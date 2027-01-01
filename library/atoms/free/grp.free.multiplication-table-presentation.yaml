@@ -13,6 +13,13 @@ source:
   first: 195
   last: 201
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem presents $G$ as $\langle X_G \mid R_G \rangle$ and concludes that every finite group is finitely presented.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim is that $\bar x_g \mapsto g$ is an isomorphism from the presented group to $G$.
 relations:
 - relation: illuminates
   target: grp.free.every-group-a-quotient.proof-free-on-the-underlying-set

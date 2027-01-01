@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: All questions concern elements and equality in the quotient group $\mathbb{R}/\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) ask about finite order and the equation $n x=0$ in $\mathbb{R}/\mathbb{Z}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether $\mathbb{R}/\mathbb{Z}$ is isomorphic to $(\mathbb{R},+)$ or to $(\mathbb{R}^{\times},\times)$.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The last question counts matrices $A\in SO_2(\mathbb{R})$ satisfying $A^n=I$, so the group $SO_2(\mathbb{R})$ must be known.

@@ -15,3 +15,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The group in the problem is the free product $P=\mathbb{Z}\ast C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors are written as the cyclic groups $\mathbb{Z}=\lbrace x^n:n\in\mathbb{Z}\rbrace$ and $C_2=\lbrace e,c\rbrace$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis mentions elements of infinite order and elements of order $2$ in the factors.
+- atom: grp.free.free-group
+  capability: read
+  reason: The problem asks for two elements of $P$ that form a free basis.

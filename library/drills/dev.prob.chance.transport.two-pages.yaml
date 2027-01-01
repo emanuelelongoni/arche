@@ -1,0 +1,109 @@
+owner: dev.prob.chance.transport.two-pages
+piles:
+- name: heaps
+  title: From one law to the next
+  show: 2
+  note: '*You never need to go back.* Let the sand slide from the old values to the new ones, and watch for places where two slides meet.'
+  items:
+  - id: dev.prob.chance.transport.two-pages/square
+    marks: {purpose: push-a-law, capability: apply, about: [prob.chance.transport], needs: [], world: a variable with three values, load: 1, belief: A new value inherits the weight of one old value.}
+    form: numbers
+    question: 'A random variable $X$ takes the values $-2$, $1$, $2$ with the chances $\frac14$, $\frac12$, $\frac14$. What is the chance that $X^2 = 4$, and what is the average of $X^2$?'
+    rows:
+    - chance
+    - average
+    answer:
+    - 1/2
+    - 5/2
+    explanation: 'Both $-2$ and $2$ slide to $4$, so their weights are added: $\frac14 + \frac14 = \frac12$. The value $1$ slides to $1$. So the average is $4 \cdot \frac12 + 1 \cdot \frac12 = \frac52$. One gets the same from the old law, $4 \cdot \frac14 + 1 \cdot \frac12 + 4 \cdot \frac14$. Which outcomes lie behind $X$ was never needed. But the average of $X$ is $\frac12$, and its square is only $\frac14$: do not square the average.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.transport.two-pages/larger
+    marks: {purpose: push-a-law, capability: apply, about: [prob.chance.law], needs: [], world: two dice, load: 2}
+    form: numbers
+    question: 'Two fair dice are thrown, all $36$ pairs being equally likely, and $M$ is the larger of the two numbers. If both are equal, $M$ is this number. How many of the $36$ pairs does $M$ send to $4$? And how many does it send to $6$?'
+    rows:
+    - to 4
+    - to 6
+    answer:
+    - 7
+    - 11
+    explanation: 'The larger number is at most $4$ for $4 \cdot 4 = 16$ pairs, and at most $3$ for $3 \cdot 3 = 9$. So it is exactly $4$ for $16 - 9 = 7$ pairs. In the same way $36 - 25 = 11$ pairs have the value $6$. In the square of all pairs the fibres of $M$ are hooks, one around the other. To count "exactly" by way of "at most" is a habit worth having.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.transport.two-pages/what-was-used
+    marks: {purpose: sort-by-values, capability: explain, about: [prob.chance.transport.proof], needs: [], world: any finite probability space, load: 1}
+    form: choice
+    question: 'To show that the average of $g(X)$ can be calculated from the law of $X$, one sorts the outcomes by the value of $X$. Which fact makes this sorting possible?'
+    options:
+    - Every outcome has exactly one value under $X$.
+    - Every value is taken by exactly one outcome.
+    - All outcomes have the same weight.
+    - Different values of $X$ have different values under $g$.
+    notes:
+    - ''
+    - If this were so, there would be nothing to sort. It is false for the number of heads in two tosses.
+    - Weights may be as unequal as they like. One adds the weights of a fibre, and does not count its outcomes.
+    - Two values may well get the same number under $g$. The formula has a term for each value of $X$, and equal numbers in two terms do no harm.
+    answer: 0
+    explanation: 'That $X$ is a map means that each outcome has one value and only one. So the fibres do not overlap, and none of the outcomes is left out. Nothing else is needed, neither equal weights nor different values.'
+    lean:
+      status: open
+      scope: To be written.
+- name: together
+  title: One law, two laws, one joint law
+  show: 2
+  note: '*Keep both lists of numbers, but forget which of them stand side by side.* Could the same numbers be paired in another way, with another answer? Then two separate laws are not enough.'
+  items:
+  - id: dev.prob.chance.transport.two-pages/which-questions
+    marks: {purpose: what-two-laws-know, capability: recognise, about: [prob.chance.false-same-law], needs: [], world: two variables on one space, load: 2, belief: Two laws determine everything about two variables.}
+    form: choice
+    many: true
+    question: 'You know the law of $X$ and the law of $Y$. Both variables have finitely many real values and live on the same finite set of outcomes, but you do not know how they lie together. Which of these are determined all the same, whatever the two laws are?'
+    options:
+    - The average of $X + Y$.
+    - The chance that $X = Y$.
+    - The chance that $X^2 > 3$.
+    - The largest value that $X + Y$ takes with a positive chance.
+    notes:
+    - 'Add outcome by outcome: the average of the sum is the sum of the averages.'
+    - 'For the top $X$ and the bottom $Y$ of a die it is $0$. For $X$ and $X$ it is $1$.'
+    - 'This is a question about $X$ alone.'
+    - 'For the die, $X + X$ goes up to $12$, and $X + Y$ is always $7$.'
+    answer:
+    - 0
+    - 2
+    explanation: 'The chance that $X$ has a certain property is always known from its law. Of the questions about both, the average of the sum is a rare exception. For the others the die shows two pairs of variables with the same two laws and different answers. This is how one proves that something is *not* determined: not by failing to calculate it, but by two examples.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.transport.two-pages/difference
+    marks: {purpose: find-the-gap, capability: recognise, about: [prob.chance.false-same-law], needs: [], world: a wrong proof, load: 1, belief: The same law means equal.}
+    form: fault
+    question: 'Two people each toss their own fair coin and note $1$ for heads and $0$ for tails, $X$ and $Y$. Somebody argues as follows. Which is the first line that does not follow?'
+    lines:
+    - $X$ and $Y$ both take the values $0$ and $1$ with the chance $\frac12$, so they have the same law.
+    - So $X^2$ and $Y^2$ have the same law.
+    - So $X - X$ and $Y - X$ have the same law.
+    - $X - X$ is always $0$, so $Y - X$ is $0$ with the chance $1$, and the two coins agree with the chance $1$.
+    answer: 2
+    explanation: '$X^2$ and $Y^2$ are the same function of one variable each, so the second line is fine. In the third line the variable $X$ occurs a second time, beside the one that was replaced. So it speaks about the pairs $(X, X)$ and $(Y, X)$, and the laws of these pairs need not be the same. If the coins are independent, they disagree with the chance $\frac12$, and $X$ never disagrees with itself. The last line would follow from the third. Two fair coins can agree with the chance $1$, for instance if the second one is a copy of the first. But that both are fair does not force them to.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.transport.two-pages/bounds
+    marks: {purpose: what-two-laws-know, capability: apply, about: [prob.chance.law], needs: [], world: two coins, load: 2}
+    form: numbers
+    question: 'Two coins may be connected in any way you like, by a hidden wire, for example. The first shows heads with the chance $\frac34$, and the second one with the chance $\frac12$. What is the smallest chance that both show heads, and what is the largest one?'
+    rows:
+    - smallest
+    - largest
+    answer:
+    - 1/4
+    - 1/2
+    explanation: 'Both heads is part of "second shows heads", so the chance is at most $\frac12$. This is reached if the second one shows heads only when the first does. On the other hand, the first one shows tails with the chance only $\frac14$. So of the half in which the second shows heads, at least $\frac12 - \frac14 = \frac14$ remains for both, and this is reached if the second shows heads whenever the first shows tails. If the two results were independent, it would be $\frac34 \cdot \frac12 = \frac38$, which lies between.'
+    lean:
+      status: open
+      scope: To be written.

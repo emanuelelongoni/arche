@@ -1,0 +1,46 @@
+id: lin.plane.scalar.proof
+kind: proof
+cluster: lin-plane
+status: draft
+title: Compare distances
+gist: The theorem of Pythagoras is applied twice, to the lengths and to the foot of a perpendicular.
+body: |-
+  *The argument*
+
+  *Step 1.* The rules in (a) and (b) hold. Those in (a) are seen in each term of the sum. By (a) $|p-q|^2=(p-q)\cdot(p-q)=p\cdot p-2\,p\cdot q+q\cdot q$.
+
+  *Step 2.* The perpendicular meets the line at $tp$ with the $t$ in (c). Let $n$ be $2$ or $3$, and let the foot of the perpendicular be $f=sp$. If $q$ lies on the line, then $q=f$ and $p\cdot q=s|p|^2$. Otherwise the triangle $p,f,q$ has a right angle at $f$, or $f=p$. In both cases $|p-q|^2=|p-f|^2+|f-q|^2$ by the theorem of Pythagoras. In the same way, with $0$ in the place of $p$, $|q|^2=|f|^2+|f-q|^2$. Subtract the second equation from the first and use (b) on both sides. Then $|p|^2-2\,p\cdot q=|p|^2-2\,p\cdot f$. So $p\cdot q=p\cdot f=s|p|^2$, and $s=t$.
+
+  *Step 3.* The other claims in (c) hold. The shadow is $tp$. Its length, with a minus sign for $t<0$, is $t|p|$, and $|p|\cdot t|p|=p\cdot q$. Let $q\ne0$. If $q$ lies on the line, then $f=q$, the angle is $0$ or $\pi$, and the signed length is $|q|$ or $-|q|$. If $f=0$, the angle is a right angle, and the length is $0$. Otherwise $0,f,q$ is a triangle with a right angle at $f$. For $t>0$ its angle at $0$ is $\theta$, and $|f|=|q|\cos\theta$. For $t<0$ it is $\pi-\theta$, and $-|f|=-|q|\cos(\pi-\theta)=|q|\cos\theta$. So the signed length is $|q|\cos\theta$ in all cases. And $\cos\theta=0$ means a right angle.
+
+  *Step 4.* Part (d) holds. If $p=0$, both sides are $0$ and $p=0\cdot q$. Let $p\ne0$ and $t=\frac{p\cdot q}{|p|^2}$. By (a)
+  $$0\le|q-tp|^2=|q|^2-2t\,p\cdot q+t^2|p|^2=|q|^2-\frac{(p\cdot q)^2}{|p|^2}.$$
+  So $(p\cdot q)^2\le|p|^2|q|^2$, and equality holds exactly if $q=tp$. If $q$ is any multiple $sp$, then $t=s$, so equality holds. If $p$ is a multiple of $q$, then $q$ is a multiple of $p$, because $p\ne0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+proves: lin.plane.scalar
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiply out
+  output: The rules in (a) and (b) hold.
+- id: s2
+  title: The foot of the perpendicular
+  output: The perpendicular meets the line at $tp$ with the $t$ in (c).
+  after:
+  - s1
+- id: s3
+  title: Shadow and angle
+  output: The other claims in (c) hold.
+  after:
+  - s2
+- id: s4
+  title: Never more than the lengths
+  output: Part (d) holds.
+  after:
+  - s1

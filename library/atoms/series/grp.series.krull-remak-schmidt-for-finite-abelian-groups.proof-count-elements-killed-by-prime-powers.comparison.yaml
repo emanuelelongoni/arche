@@ -19,3 +19,10 @@ source_proof_group:
 - grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers
 references:
 - grp.abelian.type-of-p-group-unique
+requires:
+- atom: grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-specialise-the-general-theorem
+  capability: read
+  reason: The general-theorem proof is the short proof that the comparison says is a consequence of a deep theorem.
+- atom: grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers
+  capability: read
+  reason: The solution-counting proof is the elementary proof whose ability to compute the list of orders the comparison describes.

@@ -14,3 +14,7 @@ refutes: grp.abelian.false-extension-without-divisible-target
 references:
 - grp.abelian.extend-by-one-element
 - grp.abelian.false-homomorphisms-into-any-group-extend
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: An extension $g$ would be additive, so $g(2) = 2g(1)$, which no integer value of $g(1)$ can make equal to $1$.

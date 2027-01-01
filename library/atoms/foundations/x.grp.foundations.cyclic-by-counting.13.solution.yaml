@@ -30,9 +30,34 @@ references:
 - grp.foundations.no-proper-subgroups
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-cyclic-group
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The reductions $2\omega=0$ and $2t=0$ in the calculations use addition in the residue classes $\mathbb{Z}/2$.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The calculations of $\omega^3$ and $t^3,\dots,t^7$, and the inverses $\omega^{3-s}$ and $t^{7-s}$, use the power laws in a monoid.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It shows that in a cyclic group of prime order $q$ every element other than $e$ has order $q$, hence is a generator.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: In part (c) it makes the order of each element of the group of $31$ elements divide $31$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since the group has $31$ elements, the theorem turns an element of order $31$ into a generator of the whole group.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The numbers of generators are $\varphi(3)=2$ and $\varphi(7)=6$.
 annotations:
   technique_note:
-  - None from the registry. The solution computes powers and then uses that an element order divides the
-    order of the group.
+  - None from the registry. The solution computes powers and then uses that an element order divides the order of
+    the group.
   related_uses:
   - '[[grp.foundations.no-proper-subgroups]]; [[grp.abelian.finite-subgroup-of-field-cyclic]]; [[grp.foundations.eg-generators-of-c5-and-c4]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.small_fields_units
+  scope: The powers, inverses, element orders and numbers of generators in explicit models of F4 and F8, every element
+    other than 1 generates in any field with 32 elements, and a group of order 8 need not be cyclic. The existence
+    of a field with 32 elements is taken as given by the exercise.

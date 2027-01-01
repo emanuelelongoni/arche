@@ -1,0 +1,33 @@
+# Two proofs that the third journey brings nothing new. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: f of the preimage of f(A) is f(A). The ground: what image and preimage mean. Left stem, with points: what was brought along has the same values as points of A. Right stem, without points: f(A) lies in B exactly if A lies in the preimage of B.
+caption: 'The left stem looks at the points that were brought along. The right stem uses only that the two directions answer each other. So it holds, word for word, for every Galois connection.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: '$f\bigl(f^{-1}(f(A))\bigr) = f(A)$'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 88, 82]
+    tone: goal
+  left:
+    text: 'What was brought along<br>has the same values<br>as points of $A$'
+    wide: [24, 240, 40, 112]
+    narrow: [24, 250, 45, 134]
+  right:
+    text: 'They answer each other:<br>$f(A) \subseteq B$ exactly if<br>$A \subseteq f^{-1}(B)$'
+    wide: [76, 240, 40, 112]
+    narrow: [76, 250, 45, 134]
+  ground:
+    text: 'What image and preimage mean:<br>$x \in f^{-1}(B)$ exactly if<br>$f(x) \in B$'
+    wide: [50, 482, 60, 112]
+    narrow: [50, 542, 88, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]
+routes:
+  - {text: with points, wide: [16, 136], narrow: [14, 142]}
+  - {text: without points, wide: [84, 136], narrow: [86, 142]}

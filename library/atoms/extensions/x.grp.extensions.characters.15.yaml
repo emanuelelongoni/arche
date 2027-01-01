@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The sum runs over irreducible characters and uses their values at $g$ and $h$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The right-hand side is $|C_G(g)|$ when $g$ and $h$ are conjugate.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The two cases depend on whether $g$ and $h$ lie in the same conjugacy class.
+- atom: grp.extensions.character-table-facts
+  capability: read
+  reason: Its identification of the number of irreducible characters with the number of conjugacy classes is the fact quoted as taking $r$ classes.

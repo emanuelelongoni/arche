@@ -1,0 +1,35 @@
+id: lin.plane.tables
+kind: statement
+cluster: lin-plane
+status: draft
+title: A table moves the plane
+gist: A map that respects sums and multiples of arrows is known from the places of $(1,0)$ and $(0,1)$, and the table
+  lists them.
+body: |-
+  A table of four real numbers, also called a *matrix* with two rows and two columns, moves the points of the plane by the rule
+  $$\begin{aligned}\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}&=x\begin{pmatrix}a\\c\end{pmatrix}+y\begin{pmatrix}b\\d\end{pmatrix}\\&=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}.\end{aligned}$$
+  So its first column is the image of the arrow $(1,0)$, and its second column is the image of $(0,1)$. Let $T$ be the map that belongs to a table.
+
+  (a) $T(p+q)=T(p)+T(q)$ and $T(tp)=t\,T(p)$ for all arrows $p,q$ and all real numbers $t$. A map with these two properties is called *linear*.
+
+  (b) Every linear map of the plane into itself belongs to exactly one table.
+
+  (c) $T$ carries every straight line to a straight line or to a point. If the images of $(1,0)$ and $(0,1)$ do not lie on one line through $0$, it carries the squares of the usual grid to equal parallelograms that cover the plane.
+
+  *Some tables*
+
+  | the map | the table |
+  |---|---|
+  | turn by the angle $\varphi$ to the left | $\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}$ |
+  | mirror that exchanges left and right | $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ |
+  | stretching by $s$ to the side and by $t$ upwards | $\begin{pmatrix}s&0\\0&t\end{pmatrix}$ |
+  | slide to the side, by $t$ times the height | $\begin{pmatrix}1&t\\0&1\end{pmatrix}$ |
+  | multiplying the complex number $x+iy$ by $a+bi$ | $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ |
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.numbers
+  capability: read
+  reason: The last table describes a product of complex numbers.

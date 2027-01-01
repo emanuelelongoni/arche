@@ -22,12 +22,26 @@ references:
 - grp.foundations.powers-of-a-power.proof-bezout
 - grp.foundations.subgroups-of-z
 - grp.foundations.units-mod-n-form-a-group.proof-bezout
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The sum $m\mathbb{Z}+n\mathbb{Z}$ contains $0$ and is closed under differences, so the subgroup test makes it a subgroup.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It says each subgroup of $\mathbb{Z}$ is $d\mathbb{Z}$ for its least positive element $d$, applied to the sum and the intersection.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It says $m\mathbb{Z}\cap n\mathbb{Z}$ is again a subgroup, allowing it to be written as $l\mathbb{Z}$.
 annotations:
   technique_note:
-  - None from the registry. The solution makes two sets into subgroups and reads off their generators
-    from [[grp.foundations.subgroups-of-z]], whose proof is where the least-element move happens.
+  - None from the registry. The solution makes two sets into subgroups and reads off their generators from [[grp.foundations.subgroups-of-z]],
+    whose proof is where the least-element move happens.
   related_uses:
-  - 'The equality $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ contains Bézout''s identity: $\gcd(m,
-    n) = mk + nl$ for some integers $k, l$; it is the step used in [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]
-    and in [[grp.foundations.powers-of-a-power.proof-bezout]]. The sum $m\mathbb{Z} + n\mathbb{Z}$ is
-    the join of the two subgroups, [[grp.foundations.join-of-subgroups]].'
+  - 'The equality $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ contains Bézout''s identity: $\gcd(m, n) =
+    mk + nl$ for some integers $k, l$; it is the step used in [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]
+    and in [[grp.foundations.powers-of-a-power.proof-bezout]]. The sum $m\mathbb{Z} + n\mathbb{Z}$ is the join of
+    the two subgroups, [[grp.foundations.join-of-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.sum_and_meet
+  scope: 'Proved in full: d = 6 and l = 36, and the gcd and lcm formulas for all positive m and n.'

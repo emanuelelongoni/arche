@@ -15,6 +15,19 @@ source:
   first: 149
   last: 157
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Both sides of $\rho$ are built from the groups $(\mathbb{Z}/m)^\times$ of invertible classes.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target of $\rho$ is the product $(\mathbb{Z}/m_1)^\times \times \dots \times (\mathbb{Z}/m_r)^\times$ with componentwise multiplication.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem asserts that $\rho$ is an isomorphism of groups.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The consequence $\varphi(n) = \varphi(m_1) \cdots \varphi(m_r)$ is about Euler's function.
 relations:
 - relation: generalises
   target: grp.products.crt-units

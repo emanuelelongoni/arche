@@ -34,6 +34,31 @@ references:
 - grp.products.order-in-product
 - tech.compute-order-as-lcm
 - tech.count-two-ways
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The solution computes the order of a pair in the direct product as the least common multiple of the orders of its entries, first for $(x, y)$ and later for $(x^a, y^b)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (b) uses the formula for the order of $x^a$ as $n$ divided by the greatest common divisor of $a$ and $n$, and the analogous formula for $y^b$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (a) uses that a cyclic group of order $n m$ has an element of order $n m$, and part (b) uses that the powers of $x$ and $y$ run through their cyclic groups once.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The solution counts the generators of the cyclic product as Euler's function at $n m$ using the count of generators of a finite cyclic group.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The count of pairs whose exponents are coprime to $n$ and $m$ uses the definition of Euler's function as the number of coprime residues.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: Orders dividing the coprime numbers $n$ and $m$ are coprime, so their least common multiple is their product.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The computation of powers of $(x^i, y^j)$ takes powers entry by entry, so the componentwise operation of the direct product is used.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of choices of a generator of each factor is multiplied to give the number of pairs, using the product rule of counting.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] in both parts; [[tech.count-two-ways]] in (b), where the generators

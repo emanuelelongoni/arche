@@ -32,6 +32,34 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.order.congruence-on-group
 - tech.check-well-definedness
+requires:
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: Part (a) uses that the relation of being in the same coset of $N$ is a congruence, so $x\sim x'$ gives $x^k\sim x'^k$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The inverse of the class in $G/N$ is $[x^{-1}]$, and in the group $Q=G/N$ the map is $gN\mapsto(gN)^k$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Part (d) tests the power map on $Q=G/N$ for the homomorphism condition $(xy)^k=x^ky^k$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) uses that every element of $S_3$ has order $1$, $2$ or $3$, and part (d) uses $Q=S_3$ with its product $(1\,2)(1\,3)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The table writes left cosets such as $(1\,3)H$, and part (c) writes the left coset $(g,c)^k(H\times\lbrace0\rbrace)$ of $H\times\lbrace0\rbrace$, which equals $(g^kH)\times\lbrace kc\rbrace$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) multiplies in $S_3\times C_5$ componentwise, as $(g,c)^6=(g^6,6c)=(e,c)$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (c) uses $C_5$ additively, where $6c$ and $kc$ are computed modulo $5$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) separates the case where $Q$ is abelian, where every power map is a homomorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The reduction of $k$ modulo $6$ uses the element orders $1$, $2$ and $3$ and $g^6=e$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

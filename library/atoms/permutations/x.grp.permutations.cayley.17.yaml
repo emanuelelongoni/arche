@@ -17,3 +17,16 @@ task:
   form: compute
 references:
 - grp.permutations.eg-cayley-klein-four-in-s4
+requires:
+- atom: grp.permutations.eg-cayley-klein-four-in-s4
+  capability: read
+  reason: The problem refers to the embedding $f$ constructed in the example, so its definition and values are needed before finding a labelling with $f=\lambda$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The notation $\lambda$, and the subgroup $\lambda(C_2\times C_2)$, belong to the left regular representation, so its definition is needed to interpret $f=\lambda$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question classifies the subgroups of $S_4$ that are isomorphic to $C_2\times C_2$, so the definition of an isomorphism of groups is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks which subgroups of $S_4$ can be the image under $\lambda$, so the notion of a subgroup is needed.

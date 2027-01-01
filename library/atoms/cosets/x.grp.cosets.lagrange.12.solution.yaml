@@ -32,10 +32,9 @@ annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - Writing $1 = uk + vn$ and raising to both sides is also how [[grp.foundations.commuting-coprime-orders]]
-    splits an element, and how [[grp.products.crt]] is proved. In an abelian group the map $x \mapsto
-    x^k$ is a homomorphism, and the exercise says its kernel is trivial when $k$ is coprime to the order;
-    this is used in [[grp.abelian.primary-decomposition]].
+  - Writing $1 = uk + vn$ and raising to both sides is also how [[grp.foundations.commuting-coprime-orders]] splits
+    an element, and how [[grp.products.crt]] is proved. In an abelian group the map $x \mapsto x^k$ is a homomorphism,
+    and the exercise says its kernel is trivial when $k$ is coprime to the order; this is used in [[grp.abelian.primary-decomposition]].
 requires:
 - atom: grp.cosets.order-of-element-divides
   capability: apply
@@ -43,3 +42,8 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: The exponent uk + vn is split using the laws of exponents.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.coprime_roots
+  scope: The bijection and unique k-th roots for every finite group and integer k coprime to the order, the S_3
+    check for k = 5 including that it is not a homomorphism, and the failure for k = 2.

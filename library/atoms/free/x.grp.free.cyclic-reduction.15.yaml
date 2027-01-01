@@ -14,3 +14,19 @@ task:
   form: prove
 references:
 - grp.free.eg-z2-and-klein-bottle-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question asks about subgroups of a free group $F$, so the notion of a free group is part of its setting.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claims speak of subgroups isomorphic to the listed groups, so the meaning of a group isomorphism is needed.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (a) uses the additive group $\mathbb{Q}$ as the group whose subgroups are forbidden in a free group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) uses $\mathbb{Z} \times \mathbb{Z}$ with the direct product group structure.
+- atom: grp.free.eg-z2-and-klein-bottle-group
+  capability: read
+  reason: Part (c) names the Klein bottle group $K$ through this example, so its presentation is needed to state the question.

@@ -16,3 +16,19 @@ refutes: grp.series.false-minimal-normal-subgroup-is-simple
 references:
 - grp.pgroups.minimal-normal-order-p
 - grp.series.minimal-normal-subgroup
+requires:
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroups of $A_4$ are only the trivial subgroup, $V_4$ and $A_4$, so $V_4$ is minimal normal in $A_4$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimality means that no proper nontrivial subgroup normal in $A_4$ lies strictly inside $V_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $\langle a\rangle$ of $V_4$ is normal there because $V_4$ is abelian, so the conjugation condition for normality is automatic.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The four-group $V_4$ contains the subgroup $\langle a\rangle$ of order $2$, and it is abelian.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Since a simple group has no proper nontrivial normal subgroup, $\langle a\rangle$ shows that $V_4$ is not simple.

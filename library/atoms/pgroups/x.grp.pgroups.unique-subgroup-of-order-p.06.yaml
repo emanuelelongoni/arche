@@ -3,7 +3,7 @@ kind: problem
 cluster: pgroups
 status: draft
 body: (a) Find all groups of order $16$ with exactly one involution. (b) Find five groups of order $16$,
-  no two of them isomorphic, each with exactly three involutions. (c) Show that in any $2$-group with
+  no two of them isomorphic, each with exactly three involutions. (c) Show that in any finite $2$-group with
   exactly three involutions, the involutions and $e$ form a normal Klein subgroup.
 source:
   path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
@@ -14,3 +14,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: Parts (a) and (b) count involutions and part (c) uses exactly three involutions.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for five groups of order $16$ with no two isomorphic.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (c) names a Klein subgroup, which is a subgroup isomorphic to the four-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks that the Klein subgroup formed by the involutions and $e$ be normal.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (c) is set in an arbitrary finite $2$-group.

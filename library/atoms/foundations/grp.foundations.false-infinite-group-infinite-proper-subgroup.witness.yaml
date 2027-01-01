@@ -14,3 +14,20 @@ refutes: grp.foundations.false-infinite-group-infinite-proper-subgroup
 references:
 - grp.foundations.eg-chain-of-roots-of-unity
 - x.grp.foundations.subgroup-lattice.16
+requires:
+- atom: grp.foundations.eg-chain-of-roots-of-unity
+  capability: read
+  reason: The witness takes the infinite group $\mu_{2^\infty}$ and its finite subgroups $\mu_{2^k}$ from the chain of roots of unity.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The example shows there is no infinite proper subgroup, so the convention that proper means not the whole group is used.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The theorem identifies the subgroups of the Prüfer 2-group in its model $\mu_{2^\infty}$ as the layers $\mu_{2^k}$ and the whole group, so every proper subgroup is finite.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B05.lean
+  declaration: Arche.Lessons.Sol.L1.B05.infinite_group_without_infinite_proper_subgroup
+  scope: The group of complex roots of unity of 2-power order is infinite, its proper subgroups are exactly the
+    finite sets of roots of z^(2^k)=1, every element has finite order a power of 2 and generates a finite subgroup,
+    and hence the claim that every infinite group has an infinite proper subgroup is false. The bounded and unbounded
+    order dichotomy is used inside the proof rather than stated separately.

@@ -26,6 +26,22 @@ references:
 - grp.products.semidirect-intermediate-subgroups
 - grp.products.semidirect-unique-factorisation
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: In part (a) it identifies every complement of $N$ in $G = N \rtimes H$ with $G/N$, and $H$ itself is one such complement.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: For the witness in $D_4$ in part (b), the subgroup list shows that every subgroup of order $4$ contains $r^2$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: In part (c), with $H \le K$, it turns $(N \cap K)H$ and $NH \cap K$ both into $K$.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: 'Part (d) uses the projection $\pi : G \to H$, $\pi(nh) = h$, supplied for a semidirect product.'
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The restriction of $\pi$ to $K$ has kernel $K \cap N = \lbrace e \rbrace$, so part (d) concludes that it is injective onto its image.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]] in (c).'

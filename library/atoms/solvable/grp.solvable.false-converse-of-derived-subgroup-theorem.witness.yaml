@@ -15,3 +15,31 @@ references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
 - grp.solvable.minimal-normal-irreducible-action
+requires:
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: The witness starts from $A_4$ and identifies its derived subgroup as $V_4$ and the quotient $A_4/V_4$ as cyclic of order $3$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The inclusion $A_4' \le V_4$ follows from the abelian quotient criterion because $A_4/V_4$ is abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The quotient $A_4/V_4$ is cyclic and therefore abelian, which allows the abelian quotient criterion to be used.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The list $1$, $V_4$, $A_4$ shows that $g \in V_4$ keeps $[g, h]$ in $V_4$, and forces the only chief series to be $A_4 > V_4 > 1$.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The witness reads $A_4 > V_4 > 1$ as a chief series and labels its factors $A_4/V_4$ and $V_4/1$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: To conclude that $V_4$ centralises both chief factors one tests the commutators $[g, h]$ against the lower terms of $A_4/V_4$ and $V_4/1$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The computations of $[g, h]$ with $g \in V_4$ and of $[g, h] = e$ use the defining formula for a commutator.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Since $V_4$ is abelian, $[g, h] = e$ for $g, h \in V_4$, which handles the factor $V_4/1$.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The final claim that $A_4$ is not supersolvable is supplied for this group.

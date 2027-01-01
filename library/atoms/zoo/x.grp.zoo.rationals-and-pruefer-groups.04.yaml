@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: It defines $\mathbb{Z}(3^\infty)$ as a subgroup of $\mathbb{Q}/\mathbb{Z}$, where the questions about orders and $27x=0$ are posed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a), (b) and (e) ask for elements of prescribed order or counts of them.
+- atom: grp.zoo.circle-exponential-isomorphism
+  capability: read
+  reason: Part (d) asks which complex numbers correspond under $e$, so the exponential correspondence with roots of unity is required.

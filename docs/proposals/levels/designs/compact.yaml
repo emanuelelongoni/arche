@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it uses the finite choice from a covering, or asks where a point goes that leaves every compact set. That limits of ultrafilters describe compact spaces is told in *Convergence without counting*. Compact sets of functions belong to the maps between two spaces, and the extension of functions from closed subsets belongs to the question whether there are enough functions.
 readings:
   - id: how-local-facts-become-finite
+    exists: dev.top.finite.induction.one-margin-for-all
     question: Is there one margin for all points?
     role: spine
     answer: >-
@@ -41,6 +42,7 @@ readings:
       The margin of a point is the radius of the largest ball around it that lies in the chosen set. Begin by saying the word compact again in one sentence, that every covering by open sets has a finite part that covers, and keep filters out of the main text. Two wrong turns. The first is to take the least of all margins. They are infinitely many, and here their greatest lower bound is $0$. The second is better and still wrong. Choose finitely many of the sets that cover $[0,1]$, namely $U_0$ and $U_1$, and take the smaller of the margins $\frac1{10}$ and $1$ of the points $0$ and $1$. The number $\frac1{10}$ fails at $\frac1{20}$. A point near the end of a set is covered and has little room. The repair is to halve each ball, and this is Step 2 of the proof. Then take $0$ away with its interval. The set $U_1$ is now the whole space, so a common margin is still there. Take smaller sets instead, for $x$ the numbers between $\frac x2$ and $2x$. For $y<\delta$ the ball of radius $\delta$ around $y$ contains all numbers from $0$ to $y$, and no single set does. With $0$ and its interval put back, a common margin exists again. Say that the family of good sets is called an ideal of subsets. In the ring of all subsets of a set, with symmetric difference as sum and intersection as product, these are the ideals. Recall that a subset is compact as a space of its own. Separation of a point from a compact set in a Hausdorff space, known from *Open sets*, is a good second use, and the reader can write it again as an induction. The theorem on uniform continuity takes two lines after the theorem on margins. Picture, the unit interval with the triangle of the sets $U_x$ drawn above it, and a ribbon of width $\frac1{20}$ to each side. The problem x.top.finite.crowded closes the page, and part (b) of it is used again on the page about distances.
 
   - id: when-limit-solvable
+    exists: dev.top.tube.projection.light-from-above
     question: Is a limit of solvable problems solvable?
     role: spine
     answer: >-
@@ -73,6 +75,7 @@ readings:
       Drills. For which $a$ is there a real $x$ with $x^2=a$, with $ax^2=1$, with $ax^2+x+1=0$? The first and the third set are closed although the unknown is not bounded, so the converse holds only for all conditions together. End with a table. "For some $x$" always keeps an open condition open, and "for all $x$" always keeps a closed one closed. If the unknown is compact, "for some" keeps closed conditions closed, and "for all" keeps open ones open. Picture, the hyperbola with light from above and the same curve cut off at the heights $10$ and $-10$. The problem x.top.finite.best-answer closes the page. Its last part says that a best answer varies continuously if it is always the only one.
 
   - id: what-compactness-mean-for-distance
+    exists: dev.top.compact.three-forms.one-more-axis
     question: What does compactness mean for a distance?
     role: spine
     answer: >-
@@ -105,6 +108,7 @@ readings:
       The wrong turn is the rule from school that closed and bounded is enough. Try to choose a convergent subsequence from the centres of the opening. Each coordinate converges to $0$, and the centres keep their distance $2$ from each other. A second try is to demand that the directions become thinner. This is not enough either, as the box with edges $\frac1{\sqrt n}$ shows, while the box with edges $\frac1n$ is compact. The main proof is Step 3 of the first theorem, in which bad balls shrink to a point. The proof that teaches most is part (c) of the theorem on the unit ball. A finite net of the unit ball for the radius $\frac12$ gives one for every radius. Scale it and put it into itself again and again. Part (b) follows at once from ana.near.finite-dimension and ana.near.closed. For part (a) add that a box in $\mathbb R^n$ is a union of finitely many small boxes, so that bounded sets are totally bounded. That the space of sequences is complete is quoted. The volume of a ball of radius $r$ in space is $r^3$ times that of a ball of radius $1$. Picture, the large ball with small balls on three axes and a row of dots, and the box as bars of falling height. The problem x.top.compact.isometry closes the page, and x.top.compact.distance is a drill, with the hyperbola of an earlier page.
 
   - id: why-products-compact-spaces-compact
+    exists: dev.top.compact.tychonoff.shoes-and-socks
     question: What does it cost that every product of compact spaces is compact?
     role: spine
     answer: >-
@@ -140,6 +144,7 @@ readings:
       Tell the price first, since the opening asks for it. The reader knows the theorem from the last problem of the page on ultrafilters. Kelley's proof uses only the theorem and closed sets with common points. The enlarged set gets four open sets, the empty one, the additional point, the old set and the whole. So it is compact however large the old set is, and the old set is closed. Any new point with a name will do, for instance the set itself. Then ask where a proof of the theorem hides the choice, and give the proof without limits. The wrong turn there is to replace every open set of a covering by one of the sets that look at one coordinate and contain it. These are larger, and a finite part of the new covering says nothing about the old one. Alexander's lemma repairs this with a covering that is as large as it can be without a finite part. The whole space counts as the intersection of no sets of the subbase. Zorn's lemma is recalled in the margin. After the lemma the proof for products has four lines. Both uses of the axiom are marked. Say without proof, or leave out, that for factors that are Hausdorff spaces less than the full axiom suffices. That the theorem fails with all products of open sets is known from the page on ultrafilters. Picture, a row of columns, each with the old set as a cloud and the additional point above it, and a path along the upper points that dips into finitely many clouds. The page closes with top.finite.order as a proof that the reader writes. In an ordered set, coverings by rays are enough, and two rays suffice. The compactness of $[a,b]$ comes out once more, and for the rational numbers between $0$ and $1$ one sees a least upper bound that is missing.
 
   - id: can-all-wishes-be-granted
+    exists: dev.top.finite.plane-colouring.seven-points
     question: If any finitely many wishes can be granted, can all?
     role: spine
     answer: >-
@@ -169,6 +174,7 @@ readings:
       The wrong turn is to colour point after point, each time with a colour that is still allowed. An early choice can be wrong and show it only much later, and a good colouring of one finite set need not continue to a larger one. The smaller wrong turn is to forget compactness. Any finitely many of the wishes "larger than $n$" can be granted by a natural number, and all together cannot. The opening needs seven points and eleven segments, drawn as two pairs of triangles with a common corner. The proof that every finite set decides is the colouring theorem, and the finiteness of the number of colours is used at one place only, the compactness of the factors. The history has moved since 2018. In autumn 2026 a proof was announced that five colours are not enough either, so that only six and seven would remain, without a finite set that shows it. If this is confirmed, it suits the page better than the $1581$ points, because the theorem of the page says that such a finite set exists. Look up the state before writing and say only what is confirmed. Hall's theorem for finite sets is quoted from comb.order.hall in one sentence, that finitely many people with lists of candidates can all get different ones if any $m$ of them have at least $m$ candidates together. König's lemma, comb.ramsey.konig, is the case of a list and fits in the margin. That no procedure decides about tiles is quoted (Berger 1966). Picture, the seven points with their eleven segments, right beside the opening, and later a box of all colourings from which each edge cuts a piece. The problem x.top.finite.tiles closes the page.
 
   - id: what-can-added-space-make
+    exists: dev.top.finite.new-point.over-the-top
     question: Where do the points go that run away?
     role: spine
     answer: >-
@@ -227,6 +233,7 @@ readings:
       Find the definition before giving it. Suppose that the line lies in a compact Hausdorff space with one more point, and ask what an open set around this point must look like. Its complement is closed in a compact space, so it is compact. This is part (d) of the theorem, read as a discovery, and it teaches most. The first wrong turn is to add one point to the rational numbers. The space is compact, and the new point cannot be separated from any old one, since no interval of rational numbers lies in a compact set of rational numbers. The proof breaks where a compact neighbourhood of an old point is needed. The second wrong turn is that a sequence without a limit must tend to the new point. The sequence $0,1,0,3,0,5,\dots$ does not. The theorem on bijections is known from a problem on the page about the separation of points, and it is recalled with its proof in three lines. The reader may try $u=\frac1x$ in the opening and find the missing solution $u=0$. Ask then what to do in a space without such a formula. Say how the line is bent, by the projection of a circle from its top. Of the theorem on the sphere show parts (a) and (b), with the distance of the image of $1000$ from the pole, about $0.002$. Quote that the formula and its inverse are continuous. Picture, the line rolled up to a circle, with the second solution for $\varepsilon=\pm0.01$ on both sides of the top. The problem x.top.finite.what-becomes closes the page.
 
   - id: what-if-every-function-extends
+    exists: dev.top.finite.standing-still.every-question-answered
     question: How many new points does it take until every bounded sequence extends?
     role: tangent
     answer: >-
@@ -255,6 +262,7 @@ readings:
       The wrong turn is to add for each bounded sequence the points that it needs, one sequence after the other. The points added for one sequence may have to be split for the next, and no list of sequences takes care of all bounded ones. Ask then what a new point is after all splitting has been done. It is a decision about every set of places, and the reader has met such decisions. In the opening, that the places are counted from $1$ matters for the words odd and even. With three digits there are a thousand remainders, and each occurs infinitely often. Proof that teaches most, Steps 3 and 4 of the extension theorem. A map carries an ultrafilter to an ultrafilter, and compactness and separation give it exactly one limit. In top.finite.standing-still the new points are allowed as terms, and the pattern is to unite every second set. The number of new points needed can be shown without ultrafilters, for every compact Hausdorff space in which the numbers are dense, each of them open by itself. For each set $A$ of the family in x.top.finite.how-many extend the sequence that is $1$ on $A$ and $0$ elsewhere. Some new point has the value $1$, because the infinite set $A$ accumulates somewhere, and not at a number. New points at which different sequences of this kind have the value $1$ are different, since the product of two of them is $0$ at all but finitely many places. The exact number of ultrafilters is quoted, if it is said at all (Pospíšil 1937). Picture, three stages, the numbers with one point behind them, with two, with four, and arrows back from each stage to the one before. The problem x.top.finite.how-many closes the page.
 
   - id: what-yes-no-questions-reach
+    exists: dev.top.compact.peano-curve.yes-and-no
     question: How does one name every point with yes and no?
     role: tangent
     answer: >-

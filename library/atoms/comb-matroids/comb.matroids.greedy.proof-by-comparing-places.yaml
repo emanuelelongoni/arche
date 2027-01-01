@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: apply
+  reason: The proof applies the exchange rule to $\{a_1,\ldots,a_{i-1}\}$ and $\{c_1,\ldots,c_i\}$ to find a $c_j$ that could have been added before $a_i$.
 proves: comb.matroids.greedy
 parts:
 - id: idea

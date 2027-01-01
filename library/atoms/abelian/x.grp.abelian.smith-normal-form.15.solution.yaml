@@ -34,11 +34,45 @@ references:
 - tech.change-the-presentation
 - tech.identify-a-quotient-by-a-surjection
 - tech.tabulate-and-guess
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The proof reduces relation matrices in (a) and (b) and identifies the relation matrix $I + aS$ in (d).
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The diagonal forms used in (a) and (b) determine the groups $G_{n,a}$ through this theorem.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: It guarantees a Smith normal form exists before part (d) reads its diagonal as $1, \dots, 1, \lvert 1 - (-a)^n \rvert$.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: It identifies the diagonal via $\Delta_{n-1} = 1$ and forces it to be $1, \dots, 1, \lvert N \rvert$.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: Part (d) uses it to relate the finiteness and order $\lvert N \rvert$ to $\det$.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: It justifies defining $\psi$ from $\mathbb{Z}^n$ by prescribing the images $e_i \mapsto (-a)^{n-i}$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: It factors $\psi$ through $G_{n,a}$ because $\psi$ kills the relations.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: It identifies a cyclic group of order at most $\lvert N \rvert$ mapping onto $C_{\lvert N \rvert}$ with that group, and a cyclic group mapping onto $\mathbb{Z}$ with $\mathbb{Z}$.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: It defines the determinant used to compute $N = 1 - (-a)^n$ for the relation matrix $I + aS$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.change-the-presentation]], [[tech.identify-a-quotient-by-a-surjection]].'
   related_uses:
-  - Eliminating generators one at a time is how presentations are simplified in general ([[grp.free.tietze]]);
-    the bound from above and the surjection from below are the pattern of [[grp.abelian.torsion-generators-finite]]
-    (an upper bound by normal forms) and of [[grp.abelian.eg-two-relations-c2-x-c10]] (a surjection that
-    identifies the quotient).
+  - Eliminating generators one at a time is how presentations are simplified in general ([[grp.free.tietze]]); the
+    bound from above and the surjection from below are the pattern of [[grp.abelian.torsion-generators-finite]]
+    (an upper bound by normal forms) and of [[grp.abelian.eg-two-relations-c2-x-c10]] (a surjection that identifies
+    the quotient).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B5.lean
+  declaration: Arche.Lessons.Sol.L4.B5.exercise15
+  scope: 'For all n >= 2 and a: G is cyclic on x_n, isomorphic to Z/|1-(-a)^n|, the listed values of (a) and (b),
+    the determinant, finiteness and order, the minor equal to 1 and unimodular P, Q giving the Smith diagonal. The
+    remark on three-term relations is left out.'

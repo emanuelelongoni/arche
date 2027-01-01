@@ -15,3 +15,13 @@ source:
   last: 155
 references:
 - grp.solvable.false-reduction-without-divisor-closure
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The first condition is that every group with order in $S$ is solvable.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The second condition concerns the simple groups that are not abelian.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both conditions are about the orders of groups lying in the set $S$.

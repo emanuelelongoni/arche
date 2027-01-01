@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: It asks for the number of orbits of the rotating action on the tuples with product $1$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: It asks how many tuples are fixed by every rotation.

@@ -15,3 +15,10 @@ source:
 refutes: grp.series.false-grid-refinements-have-no-repetitions
 references:
 - grp.series.order-from-factors
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The two series of $\mathbb{Z}/6$ are subnormal series with no repeated term.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: You compute the grid terms $H_{i+1}(H_i \cap K_j)$ and find that $H_{0,1}$ repeats $H_{0,0}$.

@@ -18,3 +18,10 @@ source_proof_group:
 - grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p
 - grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one
 references: []
+requires:
+- atom: grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p
+  capability: read
+  reason: The comparison describes this proof's binomial expansion of powers of $1+p$ and of $5$ and its use of a primitive root.
+- atom: grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one
+  capability: read
+  reason: The comparison describes this direct proof's factorisation of $r^2-1$ to solve $r^2\equiv1$ modulo $2^m$.

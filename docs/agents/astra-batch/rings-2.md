@@ -1,105 +1,210 @@
-# Rings, second lane (issue 1597): what waits for the Astra batch
+# Rings, second lane (issue 1597): hints for the Astra batch
 
-Written by Opus 5.6. The readings below are on an open pull request from `claude/project-thread-3dqd8x` into `claude/inquiry-uniform-fibres` and are NOT merged. They have no Lean certificate, and no other agent has read them. Each `lean:` entry says `status: open`.
-
-For each reading: write the certificates (claims: `lean/Arche/Developments/<Name>/Claim<i>.lean`, drills: `lean/Arche/Drills/Items/<Name>.lean`), then review the page. Rules: AGENTS.md, `library/drills/README.md`. A drill certificate has to settle every option.
+The readings below are on pull request 1695 into `claude/inquiry-uniform-fibres`, not merged, written by Opus 5.6. Nobody else has read them. Open claims are in `library/developments/<id>/mathematics.yaml`, open drills in `library/drills/<id>.yaml`.
 
 ## dev.ring.factoring.one-edge.a-tilted-line
 
-"What if a prime divides almost all coefficients?"
-
-To look at first:
+Look first at:
 
 - The boxes state the atoms ring.factoring.weights and one-edge only for the exponent of a prime in the rational numbers.
 - Publication years of Eisenstein (1850) and Schönemann (1846) come from memory.
 - The solution of x.ring.factoring.exponential has a formula that is cut on a phone (an atom, not changed here).
 
-Claims to certify:
+Hints for the proofs:
 
-- **m1** (The opening and "In particular"). X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2), and X^n + 4 is irreducible in Q[X] for every odd n at least 1. *Hint:* Certificates of ring.factoring.one-edge exist in lean/Arche/Lessons/Next/N1Factoring; specialise the valuation to p = 2.
-- **m2** ("When the prime divides the last coefficient once"). If p is prime, f = a_n X^n + ... + a_0 has integer coefficients, n at least 1, p divides a_0, ..., a_{n-1}, not a_n, and p^2 does not divide a_0, then f is irreducible in Q[X]. *Hint:* Case m = 1 of one-edge, or Mathlib's Polynomial.irreducible_of_eisenstein_criterion with Gauss's lemma.
-- **m3** ("Gauss's lemma on a slope"). For a prime p, a real number s and f = sum a_i X^i, not 0, in Q[X] let w(f) be the minimum of v_p(a_i) + s i over the i with a_i not 0. Then w(gh) = w(g) + w(h) for all g, h not 0 in Q[X]. *Hint:* ring.factoring.weights with padicValRat.
-- **m4** ("One straight edge"). Let f = a_n X^n + ... + a_0 be in Q[X], n at least 1, a_0 and a_n not 0, p prime, m = v_p(a_0) - v_p(a_n), and v_p(a_i) at least v_p(a_n) + m(n-i)/n for all i with a_i not 0. If f = gh with deg g = k, then n divides mk. So if m and n are coprime, f is irreducible in Q[X]. *Hint:* Step 2 and 3 of ring.factoring.one-edge.proof give n | mk.
-- **m5** ("A whole point only leaves room"). X^6 - 4 = (X^3 - 2)(X^3 + 2), and X^6 + 4 is irreducible in Q[X]. *Hint:* X^6+4: m4 with p = 2 leaves degrees 0, 3, 6; a real cubic has a root.
-- **m6** ("When the picture says nothing"). For f in Q[X], f(X+1) is irreducible if and only if f is. For a prime p the polynomial 1 + X + ... + X^(p-1) is irreducible in Z[X]. For p = 5, f(X+1) = X^4 + 5X^3 + 10X^2 + 10X + 5. 1 + X + X^2 + X^3 = (1+X)(1+X^2). *Hint:* Polynomial.cyclotomic_prime, cyclotomic.irreducible; taylor equivalence for the shift.
-- **m7** (The problem "Curves that cannot be split"). For a field K and m, n at least 1 the polynomial X^n - Y^m is irreducible in K[X,Y] if and only if m and n are coprime. *Hint:* Part (c) of ring.factoring.one-edge.
+- Claim m1: Certificates of ring.factoring.one-edge exist in lean/Arche/Lessons/Next/N1Factoring; specialise the valuation to p = 2.
+- Claim m2: Case m = 1 of one-edge, or Mathlib's Polynomial.irreducible_of_eisenstein_criterion with Gauss's lemma.
+- Claim m3: ring.factoring.weights with padicValRat.
+- Claim m4: Step 2 and 3 of ring.factoring.one-edge.proof give n | mk.
+- Claim m5: X^6+4: m4 with p = 2 leaves degrees 0, 3, 6; a real cubic has a root.
+- Claim m6: Polynomial.cyclotomic_prime, cyclotomic.irreducible; taylor equivalence for the shift.
+- Claim m7: Part (c) of ring.factoring.one-edge.
 
-Drills to certify (texts and explanations in `library/drills/dev.ring.factoring.one-edge.a-tilted-line.yaml`): `find-the-heights`, `push-the-line`, `height-of-a-sum`, `proved-by-two`, `find-a-prime`, `degrees-left`, `true-about-pictures`.
-
-Once these are certified, enter in `library/placement/rings.yaml` the two questions for polynomials/slopes: proved-by-two, degrees-left.
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/slopes: proved-by-two, degrees-left.
 
 ## dev.ring.circle.ideals.three-points
 
-"What stands in the place of a missing divisor?"
-
-To look at first:
+Look first at:
 
 - The atom ring.circle.ideals is adapted in two boxes on the same page.
 - Zeros of functions in T are complex numbers u other than 0, angles stand for points of the circle.
 
-Claims to certify:
+Hints for the proofs:
 
-General hint: Certificates of ring.circle.ideals, ring.circle.zeros and ring.circle.primes exist in lean/Arche/Lessons/Next/N1Circle; lean/Arche/Drills/Items/OddNumber.lean has the lists of zeros of f and g.
+- All claims: Certificates of ring.circle.ideals, ring.circle.zeros and ring.circle.primes exist in lean/Arche/Lessons/Next/N1Circle; lean/Arche/Drills/Items/OddNumber.lean has the lists of zeros of f and g.
+- Claim m6: sin^2 + (1 - cos)^2 = 2(1 - cos). For the derivative write z = x sin + y (1 - cos).
 
-- **m1** (The opening and "A collection in the place of a function"). In the ring T generated by the real constants, cos and sin, let f = sin t cos t and g = sin t (cos t + sin t - 1). A function z in T is of the form xf + yg with x, y in T if and only if z is 0 at 0, pi/2 and pi. sin t (1 - sin t) = f - g.
-- **m2** ("Up to the complex functions"). Let A = T + iT. For an ideal I of T the set J of all x + iy with x, y in I is an ideal of A, J is closed under complex conjugation of the values, and J intersected with T is I.
-- **m3** ("Ideals are lists of points"). For finite lists D of nonzero complex numbers in which a and 1/conj(a) occur equally often, let I_D be the set of the functions in T that are 0 or have each a in D as a zero at least as often. These are exactly the ideals of T other than 0, D is determined by I_D, I_D I_E = I_(D+E), I_D + I_E = I_min(D,E), and (f) = I_D if D is the list of zeros of f, not 0.
-- **m4** ("Factors again"). sin t cos t = (1/2)(cos t + sin t - 1)(cos t + sin t + 1) = -(1/2)(cos t - sin t - 1)(cos t - sin t + 1), and the zeros of the six factors on the circle are the ones listed there.
-- **m5** ("Unique factorisation of ideals"). The prime ideals of T other than 0 are the I_D where D is one point of the circle or one pair a, 1/conj(a) with |a| not 1. Every ideal other than 0 is a product of these in only one way up to order. I_D has one generator if and only if the number of points of D on the circle is even. If I and J, not 0, have no single generator, IJ has one.
-- **m6** (The problem "A square with one generator"). Let P be the ideal of the functions in T that are 0 at 0. Then P = (sin t, 1 - cos t), P^2 = (1 - cos t), and P^2 consists of the z in T with z(0) = 0 and z'(0) = 0. *Hint:* sin^2 + (1 - cos)^2 = 2(1 - cos). For the derivative write z = x sin + y (1 - cos).
-
-Drills to certify (texts and explanations in `library/drills/dev.ring.circle.ideals.three-points.yaml`): `ideal-of-two`, `in-the-ideal`, `whole-ring`, `single-generator`, `how-many-pairings`, `product-of-ideals`.
-
-Once these are certified, enter in `library/placement/rings.yaml` the two questions for unique-factorisation/what-stands-for-missing-divisor: ideal-of-two, single-generator.
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/what-stands-for-missing-divisor: ideal-of-two, single-generator.
 
 ## dev.ring.euclid.nineteen-principal.double-the-quotient
 
-"Must one be able to divide in order to have one generator?"
-
-To look at first:
+Look first at:
 
 - Both boxes add or drop the condition s(a) <= s(ab); compare them with the atoms ring.euclid.norm and ring.euclid.almost.
 - The claim that 0.39^2 < 3/19 and the bound 0.48.
 
-Claims to certify:
+Hints for the proofs:
 
-General hint: Certificates of ring.euclid.nineteen, nineteen-obstruction, nineteen-principal and almost-iff-principal exist; reuse the ring defined there.
+- All claims: Certificates of ring.euclid.nineteen, nineteen-obstruction, nineteen-principal and almost-iff-principal exist; reuse the ring defined there.
+- Claim m3: Take a nonunit of smallest value; it divides 2, 1 or 3 and one of theta, theta - 1, theta + 1; compare norms 4, 9 with 5, 5, 7.
+- Claim m6: In a principal ideal domain irreducible is prime; p divides neither factor since its multiples have both coordinates divisible by p.
 
-- **m1** (The opening). Let theta = (1 + sqrt(-19))/2 and R = Z + Z theta. Then theta^2 = theta - 5, (1 - theta) theta - 4 = 1, and |theta - 2q| > 2 for every q in R.
-- **m2** ("What division is good for"). N(a + b theta) = a^2 + ab + 5b^2 is the square of the absolute value. The norms less than 5 are 0, 1, 4, the units of R are 1 and -1, and 2 and 3 are irreducible in R.
-- **m3** ("Perhaps the size was badly chosen"). There is no function s from the nonzero elements of R to the natural numbers such that for all b and all a not 0 in R there is q in R with b - qa = 0 or s(b - qa) < s(a). No further condition on s is assumed. *Hint:* Take a nonunit of smallest value; it divides 2, 1 or 3 and one of theta, theta - 1, theta + 1; compare norms 4, 9 with 5, 5, 7.
-- **m4** ("Combinations instead of remainders"). In an integral domain every ideal is principal if and only if there is a function s from the nonzero elements to the natural numbers such that, whenever a is not 0 and does not divide b, some ax + by is not 0 and s(ax + by) < s(a). If every ideal is principal, the number of irreducible factors is such a function, and it satisfies s(a) at most s(ab).
-- **m5** ("Double the quotient"). If a, not 0, and b are in R and a does not divide b, there are x, y in R with ax + by not 0 and N(ax + by) < N(a). More exactly, for every complex z there is q in R with |z - q| < 1 or |2z - q|^2 < 0.48. So every ideal of R is principal. (1 + sqrt(-5))^2 is a multiple of 2 in Z[sqrt(-5)].
-- **m6** (The problem "Four primes from one formula"). n^2 + n + 5 = (n + theta)(n + 1 - theta). If a prime number p divides n^2 + n + 5 for an integer n, then p = a^2 + ab + 5b^2 with integers a, b. So 2 and 3 divide no such number. *Hint:* In a principal ideal domain irreducible is prime; p divides neither factor since its multiples have both coordinates divisible by p.
-
-Drills to certify (texts and explanations in `library/drills/dev.ring.euclid.nineteen-principal.double-the-quotient.yaml`): `generator-of-the-ideal`, `smallest-nonunit`, `norms-in-the-ring`, `which-condition-is-enough`, `disc-or-gap`, `inverse-modulo-two`, `true-about-the-ring`.
-
-Once these are certified, enter in `library/placement/rings.yaml` the two questions for unique-factorisation/how-division-with-remainder-make: which-condition-is-enough, true-about-the-ring.
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/how-division-with-remainder-make: which-condition-is-enough, true-about-the-ring.
 
 ## dev.ring.roots.resultant.nobody-finds-them
 
-"Do two polynomials share a root, if nobody can find the roots?"
-
-To look at first:
+Look first at:
 
 - The resultant is the determinant for bases in falling order; compare the displayed matrix.
 - The sentence that nobody can tell the roots apart: only for equations with coefficients in K.
 
-Claims to certify:
+Hints for the proofs:
 
-General hint: Certificates of ring.roots.resultant and ring.factoring.meeting-primes exist.
+- All claims: Certificates of ring.roots.resultant and ring.factoring.meeting-primes exist.
+- Claim m3: EuclideanDomain/IsCoprime over K; minimal polynomial of a common root.
+- Claim m4: Matrix.det by decide or norm_num; the combination is a ring identity.
+- Claim m6: Reduce X^2 to 2; then A = B a, and the norm of A - B X modulo X^2 - 2.
 
-- **m1** (The opening). X^3 = X + 1 has exactly one real solution r, and r^5 = r^4 + 1. X^5 - X^4 - 1 = (X^2 - X + 1)(X^3 - X - 1). X^3 - X - 1 is irreducible in Q[X] and has two complex roots that are not real.
-- **m2** ("Divide instead of solving"). If g = qf + r over a commutative ring, the common roots of f and g are the common roots of f and r. The greatest common divisor of X^4 - 1 and X^6 - 1 in Q[X] is X^2 - 1, and that of X^2 + 1 and X^3 - X - 1 is 1.
-- **m3** ("All roots or none"). Let f be irreducible over a field K and g in K[X]. If f and g have a common root in an extension of K, f divides g, so every root of f in any extension is a root of g. *Hint:* EuclideanDomain/IsCoprime over K; minimal polynomial of a common root.
-- **m4** ("All primes at once"). (-2X^2 + X + 4)(X^2 + 1) + (2X - 1)(X^3 - X - 1) = 5 in Z[X]. The displayed 5 x 5 matrix is the matrix of (u,v) -> uf + vg for f = X^2 + 1 and g = X^3 - X - 1 and has the determinant 5. The two polynomials have a common root in some field of characteristic p, p prime, if and only if p = 5. *Hint:* Matrix.det by decide or norm_num; the combination is a ring identity.
-- **m5** ("The resultant"). For f, g over a field of the degrees m, n at least 1, the linear map (u,v) -> uf + vg from pairs with deg u < n, deg v < m to polynomials of degree less than m + n has determinant 0 if and only if f and g have a common factor of positive degree.
-- **m6** (The problem "An equation for a sum"). Let b be a complex root of X^3 - X - 1, a^2 = 2 and c = a + b. The remainder of (c - X)^3 - (c - X) - 1 on division by X^2 - 2 is (c^3 + 5c - 1) - (3c^2 + 1) X, and (c^3 + 5c - 1)^2 = 2 (3c^2 + 1)^2. For any number c this equation holds if and only if X^2 - 2 and (c - X)^3 - (c - X) - 1 have a common root. *Hint:* Reduce X^2 to 2; then A = B a, and the norm of A - B X modulo X^2 - 2.
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/when-two-polynomials-share-root: in-a-larger-field, how-many-common-roots.
 
-Drills to certify (texts and explanations in `library/drills/dev.ring.roots.resultant.nobody-finds-them.yaml`): `common-divisor`, `how-many-common-roots`, `one-root-in-common`, `in-a-larger-field`, `meet-modulo`, `size-of-the-matrix`, `what-the-resultant-says`.
+## dev.ring.multiple.remove.nobody-looked
 
-Once these are certified, enter in `library/placement/rings.yaml` the two questions for polynomials/when-two-polynomials-share-root: in-a-larger-field, how-many-common-roots.
+Look first at:
 
-## Merged with certificates, still to be reviewed
+- The box ring.multiple.remove assumes f not 0; compare it with the atom.
+- The claim that no equally fast method is known for squares dividing whole numbers is from memory.
 
-The seventeen readings of the lane in the common branch (PRs 1603, 1608, 1613, 1628, 1642, 1668) have certificates for all claims and drills. Their prose was read by Opus 5.6 sceptics and beginners only. Look first at the last corrections, which nobody read again, and at one sentence without certificate: `dev.ring.factoring.degree-patterns.two-witnesses` says without proof that no single prime shows that X^4 + 8X + 12 is irreducible (its discriminant is 576^2, a square).
+Hints for the proofs:
+
+- All claims: Certificates of ring.multiple.remove, coprime, double and ring.factoring.zero-derivative exist.
+- Claim m2: Multiplicity with Polynomial.derivative_mul; degree of the derivative in characteristic 0.
+- Claim m4: Finite fields are perfect: Polynomial.expand and frobenius surjective.
+- Claim m6: Irreducible.separable for perfect fields; for X^2 - t compare degrees in t.
+- Claim m7: Intermediate value theorem and Real.cos_three_mul.
+
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/how-repeated-factors-removed: what-remains, what-disappears.
+
+## dev.ring.factoring.x-itself.two-sheets
+
+Look first at:
+
+- Irreducible means here: not a product of two nonunits; X itself is no unit because 1 is not 0.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.factoring.x-itself and ring.poly.involution exist.
+- Claim m2: Compare coefficients 0 and 1; if ab' = 1 then b = 0, so X divides g.
+- Claim m5: ZMod.chineseRemainder and coprimality of e and e - 1.
+- Claim m6: Idempotents of C(S) are indicator functions of clopen sets; isPreconnected_iff_ordConnected for subsets of the reals.
+
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/x-itself: x-irreducible-modulo, statements-modulo-four.
+
+## dev.ring.gcd.prime-criterion.worst-exception
+
+Look first at:
+
+- The converse half of Kaplansky's criterion is shown in the text with units allowed in S.
+- In the figure the product ss' lies in both larger ideals and not in M.
+
+Hints for the proofs:
+
+- All claims: Mathlib: IsPrincipalIdealRing.of_prime, Ideal.exists_le_prime_disjoint, UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime; nilpotent_iff_mem_prime.
+
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/enough-to-look-at-prime-ideals: survives-union, prime-elements-in-primes.
+
+## dev.ring.poly.grid.put-in-numbers
+
+Look first at:
+
+- That no fast method without chance is known (polynomial identity testing) is from memory.
+
+Hints for the proofs:
+
+- All claims: Mathlib: MvPolynomial.schwartz_zippel_totalDegree, MvPolynomial.funext, funext_set. Certificates of the atoms exist.
+- Claim m5: Map both polynomials with MvPolynomial.funext over Z, then eval₂.
+- Claim m6: Coefficient of the monomial prod x_(i,pi(i)) in Matrix.det_apply is the sign of pi.
+
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/which-values-determine-polynomial: enough-zeros, what-the-test-shows.
+
+## dev.ring.circle.cut.one-point-removed
+
+Look first at:
+
+- The text proves (a) to (b), links (b) to (c), and quotes that a denominator without zero on the circle does not help.
+- The bound 0.538 and the bound 0.38 for |y|.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.circle.cut and ring.factors.five-half exist; reuse the lists of zeros of dev.ring.circle.ideals.three-points.
+- Claim m2: IsLocalization.map_comap and Ideal.eq_top_of_isUnit_mem.
+- Claim m5: Smallest norm in I; the covering statement is nlinarith after rounding both coordinates.
+
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/what-denominators-repair: helpful-denominators, split-with-the-half.
+
+## dev.ring.factors.carlitz.black-beads
+
+Look first at:
+
+- Quoted without proof on the page: ideals in the rings named factor uniquely, the classes form a group, every class of the numbers a + b sqrt(-14) contains a prime ideal, the class numbers 2 for sqrt(-5) and 4 for sqrt(-14).
+- The count of factorisations when a zero is multiple.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.circle.lengths and ring.factors.carlitz exist.
+- Claim m4: 3 = P P', norm 3 and 9 are no norms of elements outside Z; 5 + 2w has norm 81 and is not divisible by 3.
+- Claim m5: Pigeonhole on partial sums; then count prime ideals.
+
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/how-many-factors: is-it-irreducible, what-norms-say.
+
+## dev.ring.circle.sphere.one-minus-height
+
+Look first at:
+
+- That degrees add on the sphere is only sketched; the full proof is in ring.circle.sphere.proof.
+- The box ring.factors.nagata states the atom for the powers of one prime element.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.factors.nagata and ring.circle.sphere exist.
+- Claim m6: Same degree argument as for the sphere, with x^2 + y^2 - z^2 irreducible over the reals.
+
+Once certified, two questions for `library/placement/rings.yaml`, unique-factorisation/circle-and-sphere: use-the-theorem, more-coefficients.
+
+## dev.ring.factoring.capelli.minus-four
+
+Look first at:
+
+- The induction is given in words; the conditions pass to the larger field also for primes r other than q.
+- The footnote with (-4)^q for odd q.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.factoring.capelli exist; Mathlib has X_pow_sub_C_irreducible_iff_of_prime_pow and related lemmas for odd exponents, and Algebra.norm.
+- Claim m7: Eisenstein at 2, then linear independence of powers below the degree of the minimal polynomial.
+
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/power-minus-number: factors-over-q, root-is-a-square.
+
+## dev.ring.factoring.count.five-equations
+
+Look first at:
+
+- The degrees in the theorem on X^n - 1 are quoted from the atom, only the number is proved on the page.
+- The numbers of candidates for degree 50 is an estimate.
+
+Hints for the proofs:
+
+- All claims: Certificates of ring.factoring.count and ring.factoring.roots-of-unity exist.
+- Claim m1: decide over ZMod 2, or no divisor of degree 1 and 2.
+- Claim m6: decide for the permutation of ZMod 51; then ring.factoring.roots-of-unity.
+
+Once certified, two questions for `library/placement/rings.yaml`, polynomials/count-without-finding: factors-from-solutions, count-the-cycles.
+
+## Claims in the assignments
+
+- `library/inquiries/unique-factorisation.yaml`, search-for-two: for w^2 = -n the ring Z[w] has unique factorisation only for n = 1 and n = 2 (n >= 1). Hint: 2 is irreducible and not prime for n >= 3; it divides w^2 or (1+w)(1-w).
+- `library/inquiries/polynomials.yaml`, your-own-method: of X^4+X+1, X^5-5X+5, X^4-10X^2+1, X^6+4X^3+8, X^8+X^4+1 the first three are irreducible over Q and the last two factor.
+- `library/inquiries/polynomials.yaml`, how-many-stay-whole: 2, 1, 2, 3, 6, 9 irreducible polynomials over F_2 of degree 1 to 6, and 3, 3, 8, 18 monic ones over F_3 of degree 1 to 4 (counted by a program).
+
+## Merged with certificates
+
+The prose of the seventeen merged readings of this lane (pull requests 1603, 1608, 1613, 1628, 1642, 1668) was read by Opus 5.6 subagents only, and the last corrections by nobody. `dev.ring.factoring.degree-patterns.two-witnesses` says without certificate that no single prime shows that X^4 + 8X + 12 is irreducible over Q (its discriminant is 576^2).

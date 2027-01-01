@@ -23,6 +23,25 @@ references:
 - grp.pgroups.order-p-squared-classification
 - tech.compute-with-central-commutators.eg-power-map-into-the-centre
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $x^p \in Z(G)$ and the estimate of the size of $Z(G)$ both work with the centre as the set of elements commuting with every element.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms $G/Z(G)$ and raises the coset $xZ(G)$ to the $p$-th power, so it needs the product of cosets in the quotient.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives that the centre of a group of order $p^3$ is not trivial, which starts the size count for $Z(G)$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It rules out $Z(G)$ having index $p$, because a cyclic quotient $G/Z(G)$ would force $G$ to be abelian.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It identifies the non-cyclic quotient of order $p^2$ as $C_p \times C_p$, so every $p$-th power in $G/Z(G)$ is trivial and $(xZ(G))^p = Z(G)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange restricts $|Z(G)|$ to $p$ or $p^2$, and the prior exclusion of index $p$ removes $p^2$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]].'

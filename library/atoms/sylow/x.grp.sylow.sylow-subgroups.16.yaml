@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question starts with a Sylow $p$-subgroup $P$ of $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The letter $M$ is the normaliser $N_G(P)$, and part (b) asks for $N_G(M)$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (a) speaks of the $p$-elements of $M$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) asks whether $p$ divides the index $[M:P]$.

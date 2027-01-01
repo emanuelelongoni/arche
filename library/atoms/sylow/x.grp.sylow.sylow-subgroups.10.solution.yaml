@@ -20,6 +20,31 @@ references:
 - grp.sylow.first-facts
 - grp.sylow.no-simple-below-60
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (c) shows that every subgroup of order $p$ is Sylow because $p$ is the full power dividing $|G|$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof uses the maximality in the definition of a Sylow $p$-subgroup when it rules out $|P|=1$ and identifies intersections.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: It fixes the meaning of $p$-subgroup used for $\langle g\rangle$ and for $P$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It defines the subgroup $\langle g\rangle$ that is shown to be a $p$-subgroup of order $p$ and that is used in counting.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts $|P|$ to $1$ or $p$ and later restricts the order of $P\cap Q$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives the element $g$ of order $p$ that shows that the trivial subgroup is not maximal.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives the order of $\langle g\rangle$ from the order of $g$, used when $g$ has order $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The final count uses that a group of order $p$ is cyclic and its $p-1$ non-identity elements all have order $p$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

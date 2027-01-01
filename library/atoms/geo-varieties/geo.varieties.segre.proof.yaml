@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Step 2 treats closed subsets of the projective spaces through homogeneous forms, so the definition of projective space and its closed sets is needed there.
+- atom: lin.rank.minors
+  capability: apply
+  reason: Step 1 uses the criterion that a nonzero matrix has rank $1$ exactly when all its minors of size $2$ are $0$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Step 1 passes from rank $1$ to the statement that all columns are multiples of one column, which uses equality of row and column rank.
 proves: geo.varieties.segre
 parts:
 - id: idea

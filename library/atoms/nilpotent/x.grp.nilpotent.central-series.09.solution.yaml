@@ -25,6 +25,28 @@ references:
 - grp.nilpotent.series-terms-characteristic
 - grp.products.goursat
 - tech.project-onto-a-factor
+requires:
+- atom: grp.nilpotent.dihedral-nilpotence-and-class
+  capability: apply
+  reason: It tells us that $D_{2^k}$ has upper series reaching the group at step $k$, which supplies the family of counterexamples.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the order of $r$ and the relation yielding $[r^m, s] = r^{-2m}$ in $D_{2^k}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: It defines the terms $\gamma_i$ in which the induction places $r^{(-2)^{i-1}}$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It ensures that $[r^m, s] = r^{-2m}$ lies in the next lower-central term, the inductive step used to show $\gamma_k(D_{2^k}) \ne 1$.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: Part 1 gives $\pi(\gamma_{c+1}(P)) = \gamma_{c+1}(D_{2^{c+1}}) \ne 1$ for the projection $\pi$.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: Statement 2 converts $\gamma_{c+1}(P) \ne 1$ into $Z_c(P) \ne P$ for every $c$.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: It gives $Z_c(\prod_k G_k) = \prod_k Z_c(G_k)$ in part (c).
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'

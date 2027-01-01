@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.existence
+  capability: state
+  reason: The quoted argument claims to prove the existence theorem, so the reader needs the statement that a finite group has a subgroup of the full $p$-power order.
+- atom: grp.actions.cauchy
+  capability: state
+  reason: The argument invokes Cauchy's theorem to obtain an element $x$ of order $p$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The notation $X=\langle x\rangle$ uses the subgroup formed by the powers of $x$.
+- atom: grp.cosets.quotient-group
+  capability: state
+  reason: The step that the cosets of $X$ form a group $G/X$ must be read against the condition for a quotient group to exist.
+- atom: grp.homs.correspondence
+  capability: state
+  reason: The passage from a subgroup of $G/X$ to a subgroup of $G$ containing $X$ uses the correspondence theorem.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: The last step's formula $|Q|=|\bar Q|\cdot |X|$ is the coset count of $X$ in $Q$, namely Lagrange's theorem.

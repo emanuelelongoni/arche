@@ -22,6 +22,22 @@ references:
 - grp.permutations.sign.proof-count-inversions
 - grp.permutations.transposition-merges-or-splits
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.permutations.transposition-merges-or-splits
+  capability: apply
+  reason: The ordering uses line F first because it is the theorem that a right multiplication by a transposition changes the cycle count by one.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: The rejection of line D uses the equivalence of the forms of the parity theorem, since D appeals to the result that the allowed lines are meant to establish.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: The rejection of line H uses the theorem on the least number of transpositions, because H claims $m = n - c(\sigma)$ while only $m \ge n - c(\sigma)$ holds.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Line D is judged by its appeal to $sgn$ as a well-defined homomorphism, which belongs to the parity theorem rather than to an allowed line.
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: The observation that the identity $\pi_0 = e$ has $n$ cycles uses the convention that fixed points count as cycles.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]].'

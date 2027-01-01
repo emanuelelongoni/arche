@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The proof uses that the nonzero classes modulo $p$ have inverses and that a product such as $(x-1)(x+1)=0$ forces one factor to vanish.
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: The final assertion $\bigl(\frac{-1}p\bigr)=(-1)^{(p-1)/2}$ and the notion of a square modulo $p$ use the Legendre symbol.
 proves: nt.reciprocity.minus-one
 parts:
 - id: idea

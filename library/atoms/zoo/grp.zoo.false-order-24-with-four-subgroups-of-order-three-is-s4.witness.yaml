@@ -14,3 +14,16 @@ refutes: grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4
 references:
 - grp.zoo.sl2-f3-data-sheet
 - grp.zoo.sl2-f3-not-s4
+requires:
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The data sheet gives $SL_2$ over the field with three elements order $24$ and exactly four subgroups of order $3$, which are the conditions of the false claim.
+- atom: grp.zoo.sl2-f3-not-s4
+  capability: apply
+  reason: That theorem states that $SL_2$ over the field with three elements is not isomorphic to $S_4$, so the witness has the required conditions without being the claimed group.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B5.lean
+  declaration: Arche.Lessons.Sol.L8.B5.fourSylowWitness
+  scope: SL2(F3) has order 24, exactly four subgroups of order 3 and is not S4; the normaliser of <u>, the kernel
+    {I,-I} of the action on the four subgroups and the image A4 are as stated, the normalisers in S4 are point stabilisers
+    isomorphic to S3 with trivial intersection, and the claim is false.

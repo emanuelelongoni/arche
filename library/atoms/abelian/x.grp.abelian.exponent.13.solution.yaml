@@ -34,6 +34,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Parts (a) and (d) use the unit groups $(\mathbb{Z}/p)^\times$ and $(\mathbb{Z}/8)^\times$ and their elements.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Part (c) begins by applying the theorem to get that $(\mathbb{Z}/p)^\times$ is cyclic of order $N = p - 1$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Writing every class as $g^k$ for exactly one $k$ with $0 \le k < N$ uses the list of distinct powers in a finite cyclic group of order $N$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The equivalence $(g^k)^n = g^{kn} = 1$ if and only if $N$ divides $kn$ uses the criterion that a power is trivial exactly when the order divides the exponent.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reduction of $(g^k)^n$ to $g^{kn}$ is an exponent law in the cyclic group.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From the divisibility of $kn$ by $N$ the solution cancels the coprime factor $n/d$ to deduce that $N/d$ divides $k$, using Euclid's lemma.
+- atom: grp.abelian.false-finite-unit-group-of-ring-cyclic.witness
+  capability: apply
+  reason: Part (d) needs that $(\mathbb{Z}/8)^\times$ is not cyclic, which is what the first witness to the false cyclic-units claim shows.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'

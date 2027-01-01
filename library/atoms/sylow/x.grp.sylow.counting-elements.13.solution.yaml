@@ -27,6 +27,22 @@ references:
 - grp.sylow.order-p2q
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity rules out a normal Sylow subgroup, and a normal Sylow subgroup at the end contradicts simplicity.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The candidates for $n_{11}$ and $n_3$ come from the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The counts $12 \times 10=120$ and $44$ elements of order $11$ and $3$ use the theorem on elements of prime order.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: The leftover $128=132-4$ elements whose order is not a power of $2$ force $n_2=1$ by the lemma on room for only one Sylow subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The assumption no $n_p$ equals $1$ and the final conflict between $n_2=1$ and simplicity use the criterion that a Sylow subgroup is normal exactly when it is unique.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'

@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The problem concerns a representation of $G$ and an invariant subspace $W$.
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: The given preserved inner product and the perpendicular space $W^\perp$ require the definition of an inner product.

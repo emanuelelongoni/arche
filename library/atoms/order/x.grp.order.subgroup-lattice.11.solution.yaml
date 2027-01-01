@@ -6,8 +6,7 @@ body: '**Answer.** Step 4. $HK$ consists of the products $hk$ with the factor fr
   of the products $kh$ with the factor from $K$ first; in a non-abelian group these sets can differ. In
   $S_3$, $T_{12} T_{13} = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$ and $T_{13} T_{12} = \lbrace e,
   (1\,2), (1\,3), (1\,2\,3) \rbrace$ ([[grp.order.pair-joins-in-v4-and-s3]]). Everything else is correct
-  given step 4; with "$HK = KH$" as a hypothesis in place of step 4, the argument proves statement 3 of
-  [[grp.order.join-of-subgroups]]. Step 6 does not count as a separate error: it uses only what step 4
+  given step 4; with "$HK = KH$" as a hypothesis in place of step 4, the argument proves one direction of statement 3 of [[grp.order.join-of-subgroups]]: if $HK = KH$, then $H \vee K = HK$. Step 6 does not count as a separate error: it uses only what step 4
   asserted.'
 source:
   path: lessons/groups/order/11-subgroup-lattice.md
@@ -21,6 +20,16 @@ references:
 - grp.order.join-of-subgroups
 - grp.order.pair-joins-in-v4-and-s3
 - grp.zoo.false-product-of-subgroups-is-a-subgroup
+requires:
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: 'It is the difference between $HK$ and $KH$: the products $hk$ with the factor from $H$ first, and the products $kh$ with the factor from $K$ first.'
+- atom: grp.order.pair-joins-in-v4-and-s3
+  capability: apply
+  reason: It gives the two products in $S_3$, $T_{12}T_{13}$ containing $(1\,3\,2)$ and $T_{13}T_{12}$ containing $(1\,2\,3)$, which are different.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Statement 3 turns $HK=KH$ into $H\vee K=HK$, which is what the argument proves once step 4 is replaced by that hypothesis.
 annotations:
   technique_note:
   - None from the registry. The solution finds the step that silently reorders factors, and checks it

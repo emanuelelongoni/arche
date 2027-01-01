@@ -17,3 +17,16 @@ source_proof_group:
 - grp.pgroups.frattini-of-subgroups-and-quotients.proof-exponent-two-quotient-is-abelian
 references:
 - grp.pgroups.false-frattini-is-p-th-powers
+requires:
+- atom: grp.pgroups.frattini-of-subgroups-and-quotients.proof-commutator-as-product-of-squares
+  capability: read
+  reason: The comparison describes how this generating-set proof writes the commutator $[x,y]$ as a product of three squares.
+- atom: grp.pgroups.frattini-of-subgroups-and-quotients.proof-exponent-two-quotient-is-abelian
+  capability: read
+  reason: This is the exponent-two proof whose use of the identity is compared with the generating-set proof.
+- atom: grp.foundations.exponent-two-abelian
+  capability: state
+  reason: The comparison turns on the fact that a group of exponent $2$ is abelian.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The product of three squares is a product for the commutator $[x,y]$ named in the comparison.

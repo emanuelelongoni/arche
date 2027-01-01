@@ -20,11 +20,31 @@ references:
 - grp.abelian.finite-structure
 - grp.pgroups.unique-subgroup-of-order-p
 - grp.zoo.eg-subgroups-of-c2-cubed
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The calculations $2(x, y) = (0, 2y)$ and the coordinatewise condition on $y$ in $\lbrace 0, 2 \rbrace$ use componentwise addition in a direct product.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The opening assertion that a subgroup isomorphic to $V_4$ consists of four elements satisfying $x+x=0$ uses that $V_4$ has four elements and every element other than the identity has order $2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The closure argument for elements with $x+x=0$ takes place in an abelian group, where sums can be rearranged to obtain $2(x+y)=0$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: A four-element subgroup in which every element satisfies $x+x=0$ is called a copy of $V_4$ by the characterisation of $V_4$ as order $4$ with exponent $2$.
+- atom: grp.zoo.eg-subgroups-of-c2-cubed
+  capability: apply
+  reason: Part (b) takes the number $7$ of subgroups of order $4$ in $C_2^3$ from this example.
 annotations:
   technique_note:
-  - None from the registry. The count uses that the elements of order dividing $2$ in an abelian group
-    form a subgroup.
+  - None from the registry. The count uses that the elements of order dividing $2$ in an abelian group form a subgroup.
   related_uses:
-  - That subgroup of elements of order dividing $p$ is how the number of factors of a finite abelian $p$-group
-    is read off in [[grp.abelian.finite-structure]]; [[grp.pgroups.unique-subgroup-of-order-p]] uses the
-    case where it has order $p$.
+  - That subgroup of elements of order dividing $p$ is how the number of factors of a finite abelian $p$-group is
+    read off in [[grp.abelian.finite-structure]]; [[grp.pgroups.unique-subgroup-of-order-p]] uses the case where
+    it has order $p$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B22.lean
+  declaration: Arche.Lessons.Sol.L8.B22.ex10
+  scope: The numbers of subgroups isomorphic to the Klein four-group in C2 x C4, C2^3 and C4 x C4 (additive notation)
+    are 1, 7 and 1.

@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: '$G=D_4\circ D_4$ and its generators with the shared element $z=r_1^2=r_2^2$ are specified by the central product.'
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The entries are $f(u,v)$ for the commutator form on $V=G/Z$, and the last question uses the notion of a symplectic basis.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Parts (a) and (b) ask for the determinant of a $4\times4$ matrix over $\mathbb{F}_2$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: All entries of the Gram matrices and their determinants are read in the field $\mathbb{F}_2$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The question asks whether the four cosets form a basis of $V$ and whether that basis is symplectic.

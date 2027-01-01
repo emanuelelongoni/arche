@@ -19,3 +19,25 @@ source_proof_group:
 - grp.order.subgroups-of-cyclic-as-divisors.proof-pull-back-from-the-integers
 references:
 - grp.foundations.cyclic-iff-unique-subgroups
+requires:
+- atom: grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order
+  capability: reconstruct
+  reason: This is the order-counting proof that stays inside $C_n$ and uses Lagrange's theorem.
+- atom: grp.order.subgroups-of-cyclic-as-divisors.proof-pull-back-from-the-integers
+  capability: reconstruct
+  reason: This is the pull-back proof that moves the question to the integers and carries the answer down.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The comparison names Lagrange's theorem as what the order-counting proof needs for the reverse implication.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The pull-back proof is described as carrying the answer down by the correspondence theorem.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The pull-back proof works in the integers, where containment of subgroups is divisibility.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The generalisation to a quotient uses the interval above $N$ in the subgroup lattice.
+- atom: grp.foundations.cyclic-iff-unique-subgroups
+  capability: read
+  reason: The final sentence uses the theorem that a finite group with at most one subgroup of each order is cyclic to say nothing new is gained.

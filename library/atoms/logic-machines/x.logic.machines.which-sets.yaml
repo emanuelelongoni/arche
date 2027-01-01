@@ -16,6 +16,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Each question asks whether a register machine with one register stops on input $x$ exactly for the numbers $x$ in one of the listed sets.
 exercises:
 - atom: logic.machines.one-register
   capability: apply

@@ -14,6 +14,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The space $X$ is a metric space and the condition is written as $d(T^n(x),x)<\varepsilon$.
+- atom: ana.near.maps
+  capability: read
+  reason: The map $T:X\to X$ is assumed continuous.
+- atom: top.orbits.system
+  capability: read
+  reason: The proof looks at iterates $T^{k_i}(x)$ dense toward $x$ and at times $n$ built as sums.
 exercises:
 - atom: top.dynamics.recurrent
   capability: apply

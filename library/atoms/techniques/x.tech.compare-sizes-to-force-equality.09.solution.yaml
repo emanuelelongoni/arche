@@ -34,6 +34,22 @@ references:
 - grp.products.internal-semidirect-product
 - tech.compare-sizes-to-force-equality
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definitions of kernel and image are used both to show $K \cap I = {e}$ and to factor $g$ as an element of $K$ times an element of $I$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: '$K$ is a kernel, hence normal, which is the hypothesis for $KI$ to be a subgroup.'
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Because the kernel $K$ is normal, the product $KI$ is a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With $K \cap I = {e}$ it gives $|KI| = |K||I|$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives $|I| = |G|/|K|$, so combining with the product formula yields $|KI| = |G|$ and therefore $KI = G$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]; the direct route is [[tech.split-with-a-section]], since

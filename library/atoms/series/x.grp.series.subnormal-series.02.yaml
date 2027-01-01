@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument uses $H\trianglelefteq K$ and $K\trianglelefteq G$ and draws a conclusion about $H\trianglelefteq G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The contested step speaks of every automorphism of $K$ carrying $H$ onto $H$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The map $c(x)=gxg^{-1}$ on $K$ is an automorphism with inverse $x\mapsto g^{-1}xg$.

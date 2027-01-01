@@ -53,6 +53,34 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.map-into-a-product-by-components
 - tech.tabulate-and-guess
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Each identification of $G/N_{a,b}$ with the displayed target is obtained by applying the first isomorphism theorem to $f$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The linear maps such as $f(x,y)=3x-2y$ are checked to be homomorphisms and their kernels are computed.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The domain and the product targets are handled componentwise in the computations with pairs.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The sentence that both components are homomorphisms and therefore $f$ is one uses the map into a direct product.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The second coordinates in $\mathbb{Z}/d\mathbb{Z}$ and zero in that quotient are read in the cyclic quotient of the integers.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The integers $u,v$ with $u a'+v b'=1$ exist by Bézout's identity from Euclid's algorithm.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $3x=2y$ the deductions about divisibility by $2$ and by $3$ use Euclid's lemma for coprime integers.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Part (c) uses that the finite-order elements of $\mathbb{Z}\times\mathbb{Z}/d\mathbb{Z}$ have first entry $0$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The finite-order elements are transferred from the product back to $G/N_{a,b}$ because isomorphisms preserve element orders.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.map-into-a-product-by-components]].'

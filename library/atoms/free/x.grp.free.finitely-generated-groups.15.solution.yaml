@@ -27,6 +27,16 @@ references:
 - grp.free.cardinality-of-free-group.proof-count-words-by-length
 - grp.zoo.infinite-dihedral
 - tech.tabulate-and-guess
+requires:
+- atom: grp.free.cayley-graph
+  capability: apply
+  reason: The word length used throughout, such as $\lvert m\rvert$ in part (a) and the grid distances in part (b), is the word length of the Cayley graph entry.
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: The upper bound counts words of length $r$ in which no letter stands next to its inverse, so the definition of letters and words with inverses is needed.
+- atom: tech.count-by-successive-choices
+  capability: apply
+  reason: The count of words of length $r$ with no letter next to its inverse uses four choices for the first letter and three at each later step, giving $4\cdot 3^{r-1}$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

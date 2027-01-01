@@ -23,3 +23,13 @@ source:
 references:
 - grp.foundations.order-of-conjugate
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The induction rewrites $a\,b^{k^i}a^{-1}$ as $(a b a^{-1})^{k^i}$ using part 1 of the proposition on conjugates.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The computation uses the law of exponents in $(b^k)^{k^i}=b^{k^{i+1}}$ and in passing to $b^{k^p-1}=e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Taking $i=p$ gives $b=b^{k^p}$, and the criterion for the order of an element yields $q\mid k^p-1$.

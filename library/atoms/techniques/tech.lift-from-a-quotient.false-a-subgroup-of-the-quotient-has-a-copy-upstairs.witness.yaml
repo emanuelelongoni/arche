@@ -13,3 +13,16 @@ source:
 refutes: tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs
 references:
 - grp.products.complement
+requires:
+- atom: grp.cosets.pair-d4-and-q8-central-quotients
+  capability: apply
+  reason: With $N$ the two-element centre, it identifies $Q_8/N$ with $V_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It records that $Q_8$ has only one element of order $2$, namely $-1$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It gives $V_4$ three elements of order $2$, unlike $Q_8$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so no subgroup of $Q_8$ can be isomorphic to $V_4$.

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question asks for a $p$-subgroup $P$ and for elements whose order is a power of $p$, so the definition of a $p$-subgroup is used in both parts.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conditions in part (a) concern the elements of $N_G(P)$ and the index $[N_G(P):P]$, so the normaliser of a subgroup must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The requirement that $p$ does not divide $[N_G(P):P]$ uses the index as the number of cosets of $P$ in $N_G(P)$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (b) specialises to $G=S_4$ and $p=3$, so the permutations of four points that make up this group are the objects to be searched.

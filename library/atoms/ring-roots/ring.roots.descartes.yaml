@@ -12,3 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The sign changes are read from the nonzero coefficients of $f$ in order of the powers.
+- atom: ring.multiple.simple
+  capability: read
+  reason: The number $p(f)$ counts positive roots with multiplicity, so simple and multiple roots must be distinguished.
+- atom: ring.reduction.root
+  capability: read
+  reason: The statement counts the positive roots of the real polynomial $f$.

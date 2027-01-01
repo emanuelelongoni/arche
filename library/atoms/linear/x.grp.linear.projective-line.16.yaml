@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The group $PGL_2(\mathbb{F}_7)$ acts on the eight points of $P^1(\mathbb{F}_7)$ whose cycle types are to be sorted.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) sorts elements by order, and part (b) speaks of the lengths of the cycles of a single element.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Part (a) asks to sort the elements by their cycle type on the eight points, which that entry defines.

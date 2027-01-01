@@ -28,6 +28,31 @@ references:
 - grp.products.goursat
 - tech.count-by-successive-choices
 - x.grp.products.goursat.03
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The count proceeds by choosing a section of each factor with isomorphic quotients and then an isomorphism between those quotients.
+- atom: grp.products.eg-count-subgroups-of-s3-squared
+  capability: apply
+  reason: The counts $6$, $4$, $1$ and $1$ of sections of $S_3$, sorted by their quotients, are taken from this example.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the sections of $C_2$ and $C_3$, since those cyclic groups have only the trivial subgroup and the whole group.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the order-$3$ subgroup $A_3$ a copy of $C_3$, so that isomorphisms $A_3 \to C_3$ can be counted.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the two automorphisms of $C_3$, and hence the two isomorphisms from $A_3$ to $C_3$.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The fourth subgroup in the quotient-of-order-$2$ case is identified as the graph of the sign map, so its naming uses the sign homomorphism.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The totals multiply the numbers of sections and add the separate contributions to obtain $16$ and $14$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It defines cycle notation and transpositions, including the 3-cycle used in the subgroups.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: a section of the first factor, then a matching section of the

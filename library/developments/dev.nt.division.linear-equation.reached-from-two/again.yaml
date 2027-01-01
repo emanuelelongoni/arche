@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Smaller numbers, the same question
+  ask: 'Two numbers are too large to see what can be reached from them. By which pair may one replace them, and why is nothing gained or lost?'
+  say: 'Take the smaller number $b > 0$ away from the larger one $a \ge 0$ as often as it fits, $a = qb + r$. The pair $b, r$ reaches the same
+    numbers as $a, b$: a step of $r$ is a step of $a$ and $q$ steps of $b$ back, and a step of $a$ is $q$ steps of $b$ and one of $r$.'
+- part: What else stays the same
+  ask: 'Two sets stay the same in every division. Which ones, and why do they meet in one positive number at the end?'
+  say: 'The numbers that are reached, and the common divisors. At the end the pair is $d, 0$. From it one reaches the multiples of $d$, and its
+    common divisors are the divisors of $d$. The number $d$ itself belongs to both. This holds for $a \ge 0$ and $b \ge 1$.'
+- part: Keeping the books
+  ask: 'Why is it worth while to keep the last line, the one that reaches $0$?'
+  say: 'It is a way back to $0$. One can add it to any solution of $ax + by = c$ and gets another solution. The line before it reaches $\gcd(a,
+    b)$, and so it proves that this number is the greatest common divisor.'
+- part: One way, and all the others
+  ask: 'Somebody has one solution of $ax + by = c$ in integers. How do they get all of them, and what do they need for the proof?'
+  say: 'Add all the ways back to $0$. For $a, b \ne 0$ and $d = \gcd(a, b)$ these are the multiples of $\left(\frac bd, -\frac ad\right)$. That
+    there are no others needs Euclid''s lemma: if $c$ divides $ab$ and is coprime to $a$, it divides $b$.'
+- part: Without change
+  ask: 'With coins of coprime values, why is exactly half of the amounts from $0$ to the last bad one impossible?'
+  say: 'Among all ways to reach $n$ in integers there is exactly one with $0 \le x < b$, and $n$ can be paid exactly if its $y$ is not negative.
+    The half turn $(x, y) \mapsto (b - 1 - x, -1 - y)$ exchanges good and bad. So of $n$ and $ab - a - b - n$ exactly one can be paid.'

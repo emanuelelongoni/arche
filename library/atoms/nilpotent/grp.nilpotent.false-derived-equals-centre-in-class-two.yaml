@@ -12,3 +12,13 @@ source:
   last: 432
 references:
 - grp.nilpotent.eg-extraspecial-from-a-dot-product
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis says that $G$ has class $2$, so the definition of nilpotent group and its class is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim compares $G'$ with the centre, so the definition of the derived subgroup is used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim compares $G'$ with $Z(G)$, so the definition of the centre is needed.

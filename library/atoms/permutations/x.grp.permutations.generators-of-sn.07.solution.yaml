@@ -19,6 +19,13 @@ techniques: []
 references:
 - grp.permutations.transposition-graph
 - x.grp.permutations.generators-of-sn.20
+requires:
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: It turns the generation question for each set of transpositions into the connectedness of its graph on the $n$ points.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The count $20$ of three-element subsets of transpositions uses the binomial coefficient.
 annotations:
   technique_note:
   - None from the registry. The count subtracts the bad cases from all cases, after the graph criterion

@@ -24,3 +24,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The hypothesis on $G$ is that $G$ is perfect, and part (b) uses the consequence for abelian groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It supplies the subgroup $Z$ of $Z(G)$ and the centre $Z(G)$ studied in part (b).
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The quotient $G/Z$ is assumed simple, so its only normal subgroups are trivial and whole.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/Z$ and $NZ/Z$ are formed in the supplied proof.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Since $N$ and $Z$ are normal subgroups, their product $NZ$ is a normal subgroup containing $Z$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Correspondence shows that $NZ/Z$ is a normal subgroup of $G/Z$, so in the simple quotient it is $Z/Z$ or $G/Z$.

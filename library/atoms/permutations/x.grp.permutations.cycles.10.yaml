@@ -26,3 +26,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The line concerns the support $D$ of $d_1$ and the action of a cycle on its support, so the cycle definition is needed.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: read
+  reason: Step (3) names the orbit of $z$ under $\sigma$, so the notion of an orbit of a permutation is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Step (2) uses $\sigma^k(z) = d_1^k(z)$ for every $k \ge 0$, so integer powers of a permutation are needed.

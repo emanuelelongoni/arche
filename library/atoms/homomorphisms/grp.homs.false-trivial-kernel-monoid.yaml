@@ -16,6 +16,13 @@ source:
   last: 376
 references:
 - grp.homs.injective-iff-trivial-kernel
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The assertion is about monoids and their identity element, so the definition of a monoid and its neutral element is required.
+- atom: cat.group.monoids
+  capability: read
+  reason: The assertion speaks of a homomorphism of monoids, whose definition is given with monoids as a category.
 title: The kernel test for monoids
 gist: Without inverses in the source, sending only the identity to the identity does not make a homomorphism
   injective.

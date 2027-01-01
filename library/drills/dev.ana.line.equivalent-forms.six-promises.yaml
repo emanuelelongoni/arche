@@ -28,26 +28,23 @@ piles:
     - 0
     - 1
     explanation: All these numbers are fractions. They never fall, since a further decimal adds something or is $0$, and
-      they are less than $2$. Those with at least $n$ decimals differ by less than $\tfrac1{10^n}$. Whatever they or infinitely
-      many of them converge to has the square $2$, so it is not a fraction. And their least upper bound would have the square
-      $2$ as well.
+      they are less than $2$. Those with at least $n$ decimals differ by less than $\tfrac1{10^n}$. Think of all real numbers for a moment. A number cut off after $n$ places is at most $\sqrt2$ and less than $\tfrac1{10^n}$ away from it. So all of them, and any infinitely many of them, converge to $\sqrt2$ and to nothing else, and this is not a fraction. By the same reason they have no least upper bound among the fractions. A fraction that is an upper bound is larger than $\sqrt2$, and there is a smaller fraction between it and $\sqrt2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
       declaration: Arche.Drills.Items.SixPromises.decimals_of_a_root
       scope: 'The key is right and the two other options are wrong. The decimals of the root of 2, cut off after n places,
-        are fractions, rise and are less than 2, and from the nth place on they differ by less than 1/10^n; neither they
+        are fractions, rise and are less than 2, and those with at least n places differ by less than 1/10^n; neither they
         nor any selected part of them converges to a fraction. Any limit of a selected part, and their least upper bound
         among the real numbers, has the square 2, which no fraction has. To rise is meant with equal neighbours allowed:
-        the 12th and the 13th of these numbers are equal.'
+        the numbers with 12 and with 13 places are equal.'
   - id: dev.ana.line.equivalent-forms.six-promises/passed-to-a-half
     marks: {purpose: find-what-is-inherited, capability: recognise, about: [ana.line.bolzano-weierstrass.proof-by-bisection,
         ana.line.heine-borel.proof-by-bisection], needs: [], world: real line, load: 2, belief: Each property of an interval
         is passed on to one of its halves.}
     form: choice
     many: true
-    question: A closed interval of positive length is cut in the middle into two closed halves. Which properties must at
-      least one of the halves have if the whole interval has them?
+    question: A closed interval of positive length is cut in the middle into two closed halves. Look at each property by itself, and suppose that the whole interval has it. For which properties can one be sure, in every case, that at least one of the halves has it too?
     options:
     - It contains infinitely many terms of a given sequence.
     - It contains two different points of a given set $S$.
@@ -62,16 +59,19 @@ piles:
     - 0
     - 2
     - 3
-    explanation: 'If each half contained only finitely many terms, or were covered by finitely many of the sets, then so
-      would be the whole. For the last property look at the middle: if it is an upper bound of $S$, take the left half,
-      and otherwise the right one. But of two points of $S$ one may lie in each half, away from the middle.'
+    explanation: >-
+      If $x_n$ were in each half for only finitely many $n$, it would be in the whole interval for only finitely many
+      $n$. If finitely many of the sets covered the left half, and finitely many the right half, all these together
+      would cover the whole. For the last property look at the middle. If it is an upper bound of $S$, take the left
+      half, and otherwise the right one. But if $S$ consists of two points, one may lie in each half, away from the
+      middle. Then no half contains both. (The half may be another one for each property.)
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
       declaration: Arche.Drills.Items.SixPromises.passed_to_a_half
-      scope: The key is right and the other option is wrong, for every closed interval of positive length, every sequence,
-        every family of sets and every set S of real numbers. In the last case the half is the one that the explanation
-        names. In every such interval there are two points, one in each half and away from the middle, so that no half contains
+      scope: The three implications hold for every closed interval of positive length, every sequence,
+        every family of sets and every set S of real numbers. In the last of them the half is the one that the explanation
+        names. The other option fails for some sets only. In every such interval there are two points, one in each half and away from the middle, so that no half contains
         both.
   - id: dev.ana.line.equivalent-forms.six-promises/every-tenth-term
     marks: {purpose: some-draw-all, capability: apply, about: [ana.line.cauchy], needs: [], world: real line, load: 3, belief: 'If
@@ -94,10 +94,14 @@ piles:
     - 1
     - 2
     - 3
-    explanation: 'Rising: each term from $x_{10}$ on lies between two of the selected terms. Settling: the others are close
-      to the selected ones. Neighbours: each term is at most nine steps away from a selected one, and these steps become
-      short. But if all terms lie between two bounds, the others may still do what they like between them: let $x_{10},
-      x_{20}, \dots$ be $7$ and all others $0$.'
+    explanation: >-
+      Rising: each term from $x_{10}$ on lies between $x_{10k}$ and $x_{10k + 10}$ for some $k$, and these two both tend
+      to $7$. Settling: from some place on all terms are closer than $\tfrac\varepsilon2$ to each other, and a late
+      selected term is closer than $\tfrac\varepsilon2$ to $7$. Neighbours: among any ten neighbouring terms there is a
+      selected one. So from each term it is at most nine steps to a selected one (and none, if the term is selected itself). If each step is shorter than $\tfrac\varepsilon{20}$, and the selected term is closer than
+      $\tfrac\varepsilon2$ to $7$, the term is closer than $\varepsilon$ to $7$. But if all terms lie between two bounds,
+      the others may still do what they like between them. Let $x_{10}, x_{20}, \dots$ be $7$ and all others $0$. Then
+      one part tends to $7$ and another to $0$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
@@ -109,7 +113,7 @@ piles:
   title: Finitely many are enough
   show: 2
   place: after "much more was missing than was there"
-  note: '*Open, closed, bounded.* The theorem needs all three. And if you add up lengths, ask whether you may first pass
+  note: '*Open, closed, bounded.* The sets must be open, and the interval that they cover must be closed and bounded. If one of these is missing, finitely many may fail to be enough. And if you add up lengths, ask whether you may first pass
     to finitely many intervals.'
   items:
   - id: dev.ana.line.equivalent-forms.six-promises/when-finitely-many
@@ -132,17 +136,15 @@ piles:
     answer:
     - 0
     - 1
-    explanation: In the first two cases all sets are open, and the theorem on closed intervals applies. In the second already
-      the set round $0$ and one of the others are enough, for example the one with $n = 101$. In the third the set $\{0\}$
-      is not open. Finitely many of the others leave out a piece next to $0$. In the last each set covers one point only.
+    explanation: In the first two cases all sets are open, and the theorem on closed intervals applies. In the second already the set round $0$ and one of the others are enough, for example the one with $n = 101$, because $\tfrac1{101} < \tfrac1{100}$. In the third the set $\{0\}$
+      is not open. If $N$ is the largest number among finitely many of the others, they leave out all $y$ with $0 < y \le \tfrac1N$. In the last each set covers one point only.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
       declaration: Arche.Drills.Items.SixPromises.when_finitely_many
       scope: 'The key is right and the two other options are wrong. All four families cover the numbers from 0 to 1. The sets of the first two are open, and the
-        theorem on closed intervals is proved for every family of open sets; in the second the set round 0 and the interval with n = 101 are enough. The set {0}
-        is not open, finitely many of the intervals leave out a piece next to 0, and finitely many single points are not enough. For the note of the pile, that
-        the theorem needs open sets, a closed and a bounded interval: the open intervals from 1/n to 2 cover the numbers 0 < y <= 1, and the open intervals from
+        theorem on closed intervals is proved for every family of open sets that covers the numbers from 0 to 1; in the second the set round 0 and the interval with n = 101 are enough. The set {0}
+        is not open, finitely many of the intervals leave out a piece next to 0, and finitely many single points are not enough. For the note of the pile, that without a closed or without a bounded interval finitely many may fail: the open intervals from 1/n to 2 cover the numbers 0 < y <= 1, and the open intervals from
         -n to n cover the line, and in both cases no finitely many of them do.'
   - id: dev.ana.line.equivalent-forms.six-promises/cover-the-others
     marks: {purpose: length-of-a-cover, capability: explain, about: [ana.line.length-cover, top.trace.interval-uncountable],
@@ -152,10 +154,7 @@ piles:
     question: The *irrational* numbers between $0$ and $1$ are covered by a list of open intervals. Can the sum of their
       lengths be less than $1$?
     answer: false
-    explanation: Suppose that the sum is $1 - 2d$ with $d > 0$. The fractions from $0$ to $1$ fit into a list, so they can
-      be covered by open intervals of the total length $d$. Both lists together cover all numbers from $0$ to $1$, and their
-      total length is $1 - d$. This is less than $1$, and it is impossible. So the fractions need no room, and the irrational
-      numbers need all of it, although both lie everywhere.
+    explanation: Suppose that the sum is $1 - 2d$ with $d > 0$. The fractions from $0$ to $1$ fit into a list. Put an open interval of the length $\tfrac d2$ round the first, one of the length $\tfrac d4$ round the second, and so on. These lengths have the sum $d$. Both lists together cover all numbers from $0$ to $1$, and their total length is $1 - d$. This is less than $1$, and it is impossible. So the fractions can be covered with a sum of lengths as small as one likes, though never $0$, and the irrational numbers only with a sum of at least $1$, although both lie everywhere.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean
@@ -168,8 +167,7 @@ piles:
   title: Between the fractions
   show: 1
   place: after "keep the promise"
-  note: '*Known by the fractions.* If a map keeps the order and you know it at all fractions, how much freedom is left between
-    them?'
+  note: '*Known by the fractions.* If a map keeps the order and respects sums, and you know it at all fractions, how much freedom is left between them?'
   items:
   - id: dev.ana.line.equivalent-forms.six-promises/forced-by-the-order
     marks: {purpose: forced-by-fractions, capability: apply, about: [ana.line.unique, ana.line.dense], needs: [], world: real
@@ -183,9 +181,7 @@ piles:
     answer:
     - 15
     - 1
-    explanation: From $4f(1) = f(4)$ we get $f(1) = \tfrac52$, and then $f(r) = \tfrac52r$ for each fraction $r$. For a
-      real $x$ take fractions $r < x < s$ as close to $x$ as you like. Then $\tfrac52r \le f(x) \le \tfrac52s$. So $f(x)
-      = \tfrac52x$, and there is one such map.
+    explanation: From $4f(1) = f(4)$ we get $f(1) = \tfrac52$. Sums give $f(0) = 0$, $f(-x) = -f(x)$ and $n\,f\left(\tfrac mn\right) = m\,f(1)$. So $f(r) = \tfrac52r$ for each fraction $r$. For a real $x$ take fractions $r < x < s$ as close to $x$ as you like. Then $\tfrac52r \le f(x) \le \tfrac52s$. So $f(x) = \tfrac52x$ is the only possibility. And this map respects sums and the order, and it takes $4$ to $10$. So there is exactly one.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixPromises.lean

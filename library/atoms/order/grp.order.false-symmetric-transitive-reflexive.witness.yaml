@@ -16,6 +16,10 @@ source:
   last: 369
 references:
 - grp.order.equivalence-from-subset
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The witness tests the relation $xy > 0$ for symmetry and transitivity and checks that $0 \cdot 0 = 0$ breaks reflexivity, so the three properties must be known.
 refutes: grp.order.false-symmetric-transitive-reflexive
 lean:
   path: lean/Arche/Lessons/First/W1Maps/InheritedQuotients.lean

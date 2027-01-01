@@ -1,0 +1,53 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: shorten-the-thread
+  title: The pendulum on a shrinking thread
+  question: |-
+    Hang a small weight on a thread, and lead the thread through a ring at the top. Let the weight swing a little, and pull the thread up slowly, until only a quarter of its length is left.
+
+    1. Guess: does the *angle* of the swing grow or shrink? Does the *width*, measured in centimetres?
+    2. For small angles the motion satisfies $(\ell^2x')' + \gamma\,\ell\,x = 0$, where $x$ is the angle, $\ell(t)$ the length and $\gamma$ the acceleration of fall. Bring this to the form with an uneven clock, as for the string. Which power of $\ell$ does the angle follow? And the width?
+    3. Try it, with a film from the side. Do your numbers fit the power? Pull at different speeds and with a rest in between.
+    4. Your pendulum also loses energy to the air. Measure how fast it does so without pulling, and correct for it.
+    5. What happens if you pull quickly, in the middle of a swing or at its end? Predict first.
+  good:
+    - "The power is derived and compared with a measurement, and the comparison says how large the errors of the measurement are."
+    - "The loss by friction is measured, and not only mentioned."
+    - "One run is described in which the hand was too fast, and what it shows."
+  note: |-
+    Two people make it easier: one pulls, one films. A nut on a sewing thread and a curtain ring are enough.
+  why: |-
+    *Mathematics and physics.* In 1911 physicists asked at a congress what happens to such a pendulum if light and energy come in portions. For a small swing without friction, if the thread is shortened slowly enough, energy divided by frequency stays nearly the same. This was the answer that saved the picture.
+- id: ring-in-the-pond
+  title: Crests that run through the ring
+  question: |-
+    Throw a stone into a pond on a calm day and film the rings.
+
+    1. Follow one crest of the longer waves in the film. Where is it born, and where does it end?
+    2. Follow the ring as a whole. How fast does it move, compared with one crest in it?
+    3. In deep water waves longer than a few centimetres, with $k$ radians per metre, have about the frequency $\omega = \sqrt{\gamma k}$. At the distance $x > 0$ after the time $t > 0$, for which $k$ does the phase $kx - \omega t$ stand still? Suppose that the stone has made waves with a strength that depends smoothly on $k$, and that this $k$ is among them. Then this is the wave to expect if $t$ is large and $\frac xt$ stays the same, as long as it is longer than a few centimetres. Compare this with the distance between crests in the film.
+    4. For shorter waves the skin of the water counts too: $\omega^2 = \gamma k + s\,k^3$ with a constant $s$. Show that the group velocity has a smallest value. What does this mean for the water round the place where the stone fell? And for which $k$ do the crests move more slowly than their group?
+    5. At the $k$ of this smallest value two places of standstill meet. Which function describes the waves there?
+  good:
+    - "The film is used for numbers, with a scale in the picture."
+    - "The smallest group velocity is calculated, and it is explained why no group arrives in a disc in the middle of the rings, so that only weak waves are left well inside it."
+    - "It is said for which waves the pond counts as deep."
+  note: |-
+    For clean water $s$ is about $7.3 \cdot 10^{-5}$ in metres and seconds. A pond is deep for a wave if it is deeper than half of the distance between two crests.
+  why: |-
+    *Mathematics and looking.* Everybody has seen these rings. Hardly anybody has noticed that the crests do not move with them.
+- id: more-than-the-best-stop
+  title: More than the best stop
+  question: |-
+    The sums of $\frac1\lambda - \frac1{\lambda^2} + \frac{2!}{\lambda^3} - \frac{3!}{\lambda^4} + \cdots$ come near to $F(\lambda) = \int_0^\infty\frac{e^{-\lambda t}}{1 + t}\,dt$ and then run away. For a whole number $\lambda = N \ge 1$ add the first $N$ terms. Half of the next term, added to this, already helps. How far can one go?
+
+    1. Let $S_j$ be the sum of the first $j$ terms, with $S_0 = 0$. Put $B_{0,j} = S_j$, and form the means of neighbours again and again: $B_{r+1,j} = \frac12(B_{r,j} + B_{r,j+1})$. How near do $B_{1,1}, B_{2,1}, B_{3,1}, \dots$ come to $F(5)$ for $\lambda = 5$? What do they do for $\lambda = 1$? Then compare different $B_{r,j}$ with the same $r + j$. They use the same terms.
+    2. Explain one step of taking means by the integral: which function stands in the place of $\frac{(-t)^N}{1 + t}$?
+    3. The error at the best stop is an integral with a large number in it. For $\lambda = N$ let $S_N$ be the sum of the first $N$ terms, and $A_N$ the next one. Write $F(N) = S_N + w_NA_N$. Use Laplace's method with one more term, and find how $w_N$ differs from $\frac12$ for large $N$, up to a term with $\frac1N$.
+    4. Find another way to use the same coefficients, for example fractions instead of sums, and compare.
+    5. Can any method find $F$ from its coefficients alone? What do your methods assume, without saying it?
+  good:
+    - "The methods are compared for the same number of coefficients."
+    - "For one method there is a proof of how fast its error falls."
+    - "The last question is answered with a function that has the same coefficients."
+  why: |-
+    *Mathematics and calculating.* Many numbers in physics are known only through the first few terms of a series that diverges.

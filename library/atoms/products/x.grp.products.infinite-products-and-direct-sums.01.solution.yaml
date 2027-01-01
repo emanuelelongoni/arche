@@ -22,6 +22,13 @@ solves: x.grp.products.infinite-products-and-direct-sums.01
 techniques: []
 references:
 - grp.products.direct-sum
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The checks of associativity, of the zero sequence $0=(0,0,\dots)$ and of the negatives $-x=(-x_1,-x_2,\dots)$ use the group laws of each $G_n$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity in each place is verified by $x_n + y_n = y_n + x_n$, which is the condition that every $G_n$ is abelian.
 annotations:
   technique_note:
   - None from the registry. The axioms are checked place by place, and closure compares the points beyond

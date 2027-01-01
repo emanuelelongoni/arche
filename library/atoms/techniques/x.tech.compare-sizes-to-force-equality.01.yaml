@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (b) compares the finite indices $[G : H]$ and $[G : K]$, so the meaning of the index as the number of left cosets must be available.'
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Part (a) writes the conjugate set $gHg^{-1}$ and assumes containment in $H$, so the notation for conjugates of a subset is needed.

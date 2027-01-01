@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: Splitting a word into blocks of length $q$ uses the floor of $n/q$.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: The averages $f(0,n)$ are shown to form a Cauchy sequence, whose real limit is the frequency.
 proves: top.symbolic.toeplitz
 parts:
 - id: idea

@@ -20,6 +20,25 @@ references:
 - grp.nilpotent.eg-central-automorphisms-of-small-groups
 - grp.nilpotent.eg-unitriangular-small
 - grp.nilpotent.stability-group-of-two-steps
+requires:
+- atom: grp.nilpotent.stability-group-of-two-steps
+  capability: apply
+  reason: The automorphisms inducing the identity on both steps form the stability group, identified with $\mathrm{Hom}(H/H',H')$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: The count of $\mathrm{Hom}(C_3\times C_3,C_3)$ uses the images of the two direct factors.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: A homomorphism from each cyclic factor $C_3$ is fixed by the image of a generator, giving three choices for each.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The check that an inner automorphism is in the stability group uses $x^{-1}c_g(x)=[x,g^{-1}]\in H'=Z(H)$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The last count uses $|\operatorname{Inn}(G)|=|G/Z(G)|$, here $9$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The proof uses that $H'=Z(H)$ has order $3$ and that $H/H'=H/Z(H)\cong C_3\times C_3$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.nilpotent.stability-group-of-two-steps]] and counts

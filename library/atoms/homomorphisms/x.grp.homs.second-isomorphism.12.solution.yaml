@@ -32,6 +32,28 @@ references:
 - tech.lift-from-a-quotient
 - tech.slide-across-the-diamond
 - x.grp.homs.second-isomorphism.08
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The group $G/N$ has prime order $p$, so its only subgroups are $\lbrace N\rbrace$ and $G/N$.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: The set $HN/N$ is recognized as the image of the homomorphism $\rho:H\to G/N$, $\rho(h)=hN$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: This makes $HN/N$ a subgroup of $G/N$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The cosets of $H\cap N$ in $H$ are matched with the elements of $HN/N=G/N$, giving $[H:H\cap N]=p$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The deduction uses that $A_n$ is the kernel of the sign and has index $2$ in $S_n$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$ is a group of order $[G:N]=p$ and supplies the cosets used in the argument.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: From $[H:H\cap A_n]=2$ the solution gets $|H\cap A_n|=|H|/2$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: the size of $H$ modulo $H \cap N$ is read off from its image in

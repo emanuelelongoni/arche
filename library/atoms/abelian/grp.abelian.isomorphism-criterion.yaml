@@ -19,6 +19,19 @@ source:
 references:
 - grp.abelian.false-killed-subgroups-determine-infinite
 - grp.abelian.false-order-statistics-determine-nonabelian
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem lists conditions equivalent to $G \cong H$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Condition (b) compares the elementary divisors of the two groups.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Conditions (c) and (d) count the elements of the subgroups $G[n]$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Condition (e) counts the elements of each order $d$.
 relations:
 - relation: contrasts-with
   target: grp.abelian.false-order-statistics-determine-nonabelian

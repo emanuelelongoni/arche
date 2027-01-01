@@ -18,3 +18,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Part (a) forms the group $G=(\mathbb{Z}/65)^\times$ from the invertible residue classes modulo $65$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Part (a) asks for the elementary divisors of $G$, so the definition of its primary cyclic decomposition is needed.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: Part (a) asks for the invariant factors, whose existence and divisibility chain are the content of this theorem.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: Part (b) refers to the $3$-primary and $2$-primary components of $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (b) asks to write the $2$-primary component as an internal direct product of two cyclic subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (c) and (d) ask for the largest order of an element and for the number of elements of given orders.

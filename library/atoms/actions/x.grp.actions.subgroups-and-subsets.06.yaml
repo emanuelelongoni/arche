@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Claims (a) and (c) assert or assume normality of $H$ and $K$ in different ambient groups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Claim (b) compares subgroups of $K$ that are conjugate first in $G$ and then in $K$.

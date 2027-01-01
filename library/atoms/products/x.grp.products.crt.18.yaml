@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: To read $\mathbb{Z}/12$, $\mathbb{Z}/18$, $\mathbb{Z}/36$ and $\mathbb{Z}/24$ as additive residue groups, the reader needs the group structure of $\mathbb{Z}/n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The domain $\mathbb{Z}/12 \times \mathbb{Z}/18$ is a direct product of two additive groups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for a surjective homomorphism between these groups, so the notion of homomorphism is needed.

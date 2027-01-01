@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The setup uses the free product $A\ast B$ and the unique alternating expression of its non-identity elements.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The vertices of $\Gamma$ are the left cosets $gA$ and $gB$.
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: Part (a) asks that the graph with vertices $gA$ and $gB$, and an edge between $gA$ and $gB$ for every $g$, be a tree.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) imposes a condition on every conjugate of $A$ and every conjugate of $B$.
+- atom: grp.free.free-group
+  capability: read
+  reason: Part (b) concludes that $H$ is a free group, and part (c) asks when subgroups are free.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) excludes subgroups with elements of finite order other than $e$.
+- atom: grp.free.psl2z-is-free-product
+  capability: read
+  reason: The last clause asks about $PSL_2(\mathbb{Z})$, which this theorem identifies with $C_2\ast C_3$.

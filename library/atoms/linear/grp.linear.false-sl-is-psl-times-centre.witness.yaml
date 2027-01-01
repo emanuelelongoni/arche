@@ -12,3 +12,28 @@ source:
   last: 361
 refutes: grp.linear.false-sl-is-psl-times-centre
 references: []
+requires:
+- atom: grp.linear.linear-over-f3-different-from-symmetric-models
+  capability: apply
+  reason: It states that $SL_2(\mathbb{F}_3)$ has exactly one element of order $2$, namely $-I$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: From $y^2=1$ with $y\ne1$ the witness concludes that $y$ has order $2$, and similarly for the elements involving $c$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The witness takes the image $y$ of a determinant-one matrix in $PSL_2(\mathbb{F}_3)$ and uses that $-I$ is the identity there.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrix with rows $(0,2)$ and $(1,0)$ lies in $SL_2(\mathbb{F}_3)$ because its determinant is $1$, so it has an image in $PSL_2(\mathbb{F}_3)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The elements $(y,1)$, $(1,c)$ and $(y,c)$ and their squares are computed in the direct product $PSL_2(\mathbb{F}_3)\times C_2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so the differing numbers of elements of order $2$ rule out an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.sl_not_psl_times_center
+  scope: SL_2(F_3) has order 24 and one element of order 2; the images y, c give three elements of order 2 and PSL_2(F_3)
+    x C_2 has seven, so the groups are not isomorphic, also with the centre as second factor; no subgroup of order
+    12 meets the centre trivially and the centre has no complement.

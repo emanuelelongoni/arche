@@ -18,10 +18,26 @@ references:
 - grp.linear.fano-plane
 - grp.linear.isometry-determined-by-three-points
 - grp.linear.projective-frames
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The incidence facts that two lines meet in one point and that a collineation fixing three non-collinear points fixes all seven come from the Fano plane description.
+- atom: lin.maps.linear
+  capability: read
+  reason: Line C is rejected because assuming $\\rho$ is linear is assuming what the argument is proving.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The final comparison uses the $168$ invertible matrices in $GL_3(\\mathbb{F}_2)$ against the bound of $168$ collineations.
 annotations:
   technique_note:
   - None from the registry. The order is read off from which line uses what an earlier line established.
   related_uses:
-  - This is the triangle-counting proof of [[grp.linear.fano-plane]]. The step in A, "two maps that agree on a rigid configuration
-    are equal because their quotient fixes it", is the uniqueness half of [[grp.linear.projective-frames]]
+  - This is the triangle-counting proof of [[grp.linear.fano-plane]]. The step in A, "two maps that agree on a rigid
+    configuration are equal because their quotient fixes it", is the uniqueness half of [[grp.linear.projective-frames]]
     and of [[grp.linear.isometry-determined-by-three-points]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B34.lean
+  declaration: Arche.Lessons.Sol.L4.B34.s12
+  scope: 'The mathematical content of lines D, F, B, H, A, I, E and G: the fixed points forced by a fixed triangle,
+    uniqueness, the bound 168, that all collineations come from matrices, and the 210 bound. The choice of an order
+    of the lines and the remark that line C assumes linearity are not formal statements and are left out.'

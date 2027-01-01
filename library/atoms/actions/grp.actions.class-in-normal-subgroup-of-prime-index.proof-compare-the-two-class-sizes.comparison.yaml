@@ -22,3 +22,22 @@ source_proof_group:
 references:
 - grp.actions.class-splitting-in-normal-subgroup
 - grp.actions.false-splitting-is-all-or-nothing
+requires:
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything
+  capability: recognise
+  reason: The centraliser-product proof factorises $G$ as $H C_G(x)$ and shows that every conjugating element can be replaced by one in $H$.
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes
+  capability: recognise
+  reason: The class-size proof only learns that the two classes have the same size and concludes that they are equal.
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index
+  capability: state
+  reason: The comparison refers to cases (a) and (b) of the theorem on a class inside a normal subgroup of prime index.
+- atom: grp.actions.class-splitting-in-normal-subgroup
+  capability: apply
+  reason: 'The general form of the argument gives $[G : N C_G(x)]$ as the number of pieces into which the class splits in $N$.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: 'Both proofs and the index $[G : N C_G(x)]$ use the centraliser $C_G(x)$ of an element.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The argument compares the indices $[G:H]=p$, $[G:N C_G(x)]$ and the divisor relation for the index.

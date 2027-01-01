@@ -13,3 +13,13 @@ source:
 refutes: grp.homs.false-wing-is-whole-quotient
 references:
 - grp.series.schreier-refinement
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The witness's first case says that both wings have order $2$, and a butterfly configuration defines the two wings as the quotients $L/L_0$ and $R/R_0$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The refutation compares the order $4$ of the quotients $A/A_0$ and $B/B_0$ with the order $2$ of the wings.
+- atom: grp.cosets.index
+  capability: read
+  reason: The refutation reads the order $4$ of the two quotients from the number of cosets of the smaller subgroup.

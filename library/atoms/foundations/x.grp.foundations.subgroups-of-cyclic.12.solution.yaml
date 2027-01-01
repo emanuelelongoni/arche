@@ -13,9 +13,9 @@ source:
 solves: x.grp.foundations.subgroups-of-cyclic.12
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have
-    an intersection other than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups,
-    and fails for $\mathbb{Z} \times \mathbb{Z}$.'
+  citation: '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have an intersection
+    other than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups, and fails for $\mathbb{Z}
+    \times \mathbb{Z}$.'
 references:
 - grp.abelian.finite-structure
 - grp.foundations.distinct-powers
@@ -25,12 +25,34 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.subgroups-of-infinite-cyclic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: Part (a) writes every nontrivial subgroup of $\langle g\rangle$ as $\langle g^j\rangle$ with $j\ge1$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part (a) uses that the powers of an element of infinite order are pairwise different, so $g^{jk}\ne e$ for $jk\ne0$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (b) infers that a cyclic group containing the infinitely many elements $(k,0)$ must be infinite cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (b) uses that every subgroup of an infinite cyclic group is cyclic.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Part (b) uses that a group isomorphic to a cyclic group is cyclic.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Part (b) uses that $\mathbb{Z}\times\lbrace0\rbrace$ and $\lbrace0\rbrace\times\mathbb{Z}$ are subgroups of $\mathbb{Z}\times\mathbb{Z}$.
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have an intersection
-    other than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups, and fails for
-    $\mathbb{Z} \times \mathbb{Z}$.'
+  - '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have an intersection other
+    than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups, and fails for $\mathbb{Z} \times
+    \mathbb{Z}$.'
   related_uses:
   - '[[grp.foundations.false-finitely-generated-abelian-is-cyclic]]; [[grp.foundations.false-two-generators-not-cyclic]];
-    finitely generated abelian groups in general are [[grp.abelian.finite-structure]] and its infinite
-    companions.'
+    finitely generated abelian groups in general are [[grp.abelian.finite-structure]] and its infinite companions.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.subgroupsOfCyclic12
+  scope: Both parts are proved, for every infinite cyclic group in any universe.

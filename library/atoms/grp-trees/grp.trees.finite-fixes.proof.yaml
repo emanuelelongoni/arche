@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: It defines trees, subtrees and the action of a group on a graph, by which each $g \in G$ carries paths to paths and subtrees to subtrees.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The proof takes the finite orbit of a vertex and the union of the paths between points of that orbit.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion is that some vertex is fixed by all of $G$, so common fixed points are used.
+- atom: grp.free.walks-in-a-tree
+  capability: apply
+  reason: In a tree exactly one walk without backtracking joins two given vertices, so $G$ permutes the paths between points of the orbit.
 proves: grp.trees.finite-fixes
 parts:
 - id: idea

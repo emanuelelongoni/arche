@@ -13,3 +13,16 @@ source:
   first: 249
   last: 255
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It supplies the dihedral group $D_n$ and its standard generators $\rho$ and $\sigma$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claims about $D_n = \langle \rho, \sigma \rangle = \langle \sigma, \sigma\rho \rangle$ and about two reflections generating $D_n$ use generated subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 1 decides whether $D_n$ is cyclic.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 3 says that $\langle \sigma\rho^i, \sigma\rho^j \rangle$ is isomorphic to $D_{n/d}$.

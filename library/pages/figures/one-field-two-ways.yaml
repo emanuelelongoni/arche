@@ -1,0 +1,78 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: Two proofs that there is a field with q = p^n elements, drawn as two stems. The left one collects all roots of X^q - X. The right one finds an irreducible
+  polynomial of degree n by counting and adjoins one root. Below both stands that every polynomial splits over some larger field.
+caption: 'The left way chooses no polynomial. As two splitting fields of $X^q-X$ are isomorphic, it also shows that there is only one such field. The right way chooses a polynomial, so one can calculate at once.'
+height:
+  wide: 560
+  narrow: 660
+ground:
+  wide: 416
+  narrow: 500
+rooms:
+  goal:
+    text: There is a field<br>with $q=p^n$ elements
+    wide:
+    - 50
+    - 62
+    - 46
+    - 100
+    narrow:
+    - 50
+    - 60
+    - 84
+    - 100
+    tone: goal
+  ground:
+    text: A polynomial of degree at least $1$<br>has a root in some larger field
+    wide:
+    - 50
+    - 490
+    - 56
+    - 100
+    narrow:
+    - 50
+    - 582
+    - 88
+    - 116
+    tone: ground
+  all:
+    text: '**All roots**<br>of $X^q-X$: they are<br>different, and sums<br>stay inside'
+    wide:
+    - 24
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 23
+    - 270
+    - 43
+    - 166
+  one:
+    text: '**One root**<br>of an irreducible<br>polynomial of degree $n$,<br>found by counting'
+    wide:
+    - 76
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 77
+    - 270
+    - 43
+    - 166
+struts:
+- - all
+  - goal
+  - 14
+  - -20
+- - one
+  - goal
+  - 14
+  - 20
+- - ground
+  - all
+  - 14
+  - -20
+- - ground
+  - one
+  - 14
+  - 20

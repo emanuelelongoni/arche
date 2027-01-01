@@ -22,3 +22,25 @@ source:
   last: 188
 references:
 - grp.cosets.class-size-is-index
+requires:
+- atom: tech.fibres-are-cosets
+  capability: apply
+  reason: The fibre theorem identifies the fibres of $\kappa$ with the left cosets of the stabiliser, each of size $|C_G(g)|$.
+- atom: grp.actions.conjugation-action-properties
+  capability: read
+  reason: The properties of conjugation give the conjugacy classes as orbits and the centraliser as the stabiliser of $g$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser $C_G(g)$ is the stabiliser whose cosets and index are counted.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: Right multiplication by $g^{-1}$ is injective, so $\kappa(x)=\kappa(x')$ exactly when the corresponding conjugates are equal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index $[G:C_G(g)]$ is the number of cosets of the stabiliser, hence the number of values of $\kappa$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation is used to read the products of transpositions with $(1\,2)$ and to list the six values of $\kappa$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The cycle-type data for $S_4$ gives its order $24$ and its six transpositions, hence the centraliser order $4$.

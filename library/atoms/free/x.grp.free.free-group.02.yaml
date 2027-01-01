@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The domain of $f$ and $g$ is the free group $F(a,b)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $f$ and $g$ are homomorphisms, and the question asks which words lie in their kernels.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The values $(1\,2)$ and $(1\,2\,3)$ in $S_3$ are read as a transposition and a cycle.
+- atom: grp.free.word
+  capability: read
+  reason: The elements $w_1,\dots,w_4$ are words in the generators $a$ and $b$ whose values under $f$ and $g$ are computed.

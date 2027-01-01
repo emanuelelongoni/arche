@@ -15,3 +15,13 @@ references:
 - grp.permutations.a5-simple
 - grp.solvable.an-perfect
 - grp.solvable.false-minimal-normal-subgroup-is-abelian
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Since $A_5$ is simple, its only normal subgroups are $1$ and $A_5$, which leaves no non-trivial abelian normal subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The word simple in the witness means that the only normal subgroups are the trivial one and the whole group.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: A simple abelian group has prime order, so the simple group $A_5$ cannot be abelian.

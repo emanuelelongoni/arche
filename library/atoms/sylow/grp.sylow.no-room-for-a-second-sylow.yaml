@@ -11,3 +11,13 @@ source:
   first: 173
   last: 177
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis counts the elements whose order is not a power of $p$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion describes the Sylow $p$-subgroup as the set of all elements of $p$-power order.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The lemma concludes that $n_p = 1$, where $n_p$ is the number of Sylow $p$-subgroups.

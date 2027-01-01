@@ -1,0 +1,29 @@
+id: lin.wedge.characteristic
+kind: statement
+cluster: lin-wedge
+status: draft
+title: The characteristic polynomial counts what happens to areas
+gist: Each coefficient of the characteristic polynomial is, up to its sign, a trace on a space of products.
+body: 'Let $f\colon V\to V$ be a linear map on a vector space of dimension $n$ over a field $K$, with the matrix
+  $A$ in some basis.
+
+
+  (a) In the polynomials in $t$ we have
+
+  $$\det(1+tf)=\sum_{k=0}^n\operatorname{tr}(\Lambda^kf)\;t^k,$$
+
+  and $\operatorname{tr}(\Lambda^kf)=\sum_S\det A_{S,S}$, where $S$ runs through the sets of $k$ elements of $\{1,\ldots,n\}$
+  and $A_{S,S}$ consists of the rows and columns with numbers in $S$.
+
+
+  (b) Let the characteristic polynomial of $f$ be $(x-\lambda_1)\cdots(x-\lambda_n)$ with $\lambda_i\in K$. Then
+  the characteristic polynomial of $\Lambda^kf$ is the product of the factors $x-\prod_{i\in S}\lambda_i$ over all
+  sets $S$ of $k$ elements of $\{1,\ldots,n\}$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.maps
+  capability: apply
+  reason: Know how a map acts on products.

@@ -1,0 +1,32 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$G$ is finite and solvable'
+- id: B
+  says: 'the order we ask for contains each prime fully or not at all'
+lines:
+- says: 'There is a chain of normal subgroups of $G$ whose layers are commutative and have powers of primes as orders.'
+  uses: [A]
+- says: 'Divide by a term of the chain, and suppose that the quotient $\bar G/M$ has a subgroup $L/M$ of the order we ask for there. Here $M$ is the next layer, and $|M|$ is a power of $p$.'
+  uses: [1]
+- says: 'If $p$ belongs to $\pi$, then $L$ has the order we ask for in $\bar G$, for the whole layer $M$ is wanted.'
+  uses: [2, B]
+- says: 'If $p$ does not belong to $\pi$, then $|M|$ and $|L/M|$ have no common factor.'
+  uses: [2]
+- says: 'So $M$ has a complement $H$ in $L$, since $M$ is commutative. It has the order we ask for in $\bar G$.'
+  uses: [1, 4]
+- says: 'In both cases one gets a subgroup one layer further down. After the last layer one has it in $G$.'
+  uses: [3, 5]
+without:
+  A:
+    instead: '$G$ is any finite group'
+    stands: []
+    why: 'Line 1 falls. There may be a layer that is a simple group and not commutative.'
+    still: Nothing is left, since every line speaks of the layers.
+    example: '$A_5$ has $60 = 4 \cdot 3 \cdot 5$ elements and no subgroup with $15$ or with $20$.'
+  B:
+    instead: 'we ask for any divisor of $|G|$, and $\pi$ consists of its primes'
+    stands: [1, 2, 4, 5]
+    why: 'Line 3 falls. One may need only a part of the layer $M$, and no subgroup with this part need exist.'
+    still: Where a prime is not wanted at all, the layer is cut off as before.
+    example: '$A_4$ has $12$ elements and no subgroup with $6$. The lowest layer has four elements, and one would need two of them.'

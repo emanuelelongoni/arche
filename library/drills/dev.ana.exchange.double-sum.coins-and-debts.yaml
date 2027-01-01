@@ -4,8 +4,7 @@ piles:
   title: One total
   show: 2
   place: after "This is the common bound"
-  note: '*First the sizes.* Drop the signs and add the sizes in the way that is easiest. Is the total finite? Then every
-    order gives one value. If not, look at each order by itself.'
+  note: '*First the sizes.* Drop the signs and add the sizes in the way that is easiest: by rows, by columns, or in one order that comes to every place. Is the total finite? Then rows, columns and all orders in which each place has its turn exactly once give one and the same value. If not, look at each order by itself.'
   items:
   - id: dev.ana.exchange.double-sum.coins-and-debts/two-totals
     marks: {purpose: rows-and-columns, capability: apply, about: [ana.exchange.false-double-sum], needs: [], world: numbers,
@@ -35,7 +34,7 @@ piles:
     form: choice
     many: true
     question: The entry in row $j$ and column $k$ is given, for $j, k = 1, 2, 3, \dots$ For which tables does every order
-      of adding all the entries give one and the same value?
+      in which all the places have their turn, each exactly once, give one and the same value?
     options:
     - $\dfrac1{2^{j + k}}$
     - $(-1)^{j + k}$
@@ -50,10 +49,10 @@ piles:
     - 0
     - 2
     explanation: In the first the sizes are the entries. The row $j$ is worth $\frac1{2^j}$, and all rows together $1$.
-      In the third the sizes have the row sums $\frac C{j^2}$ with $C = 1 + \frac14 + \frac19 + \cdots$, and together $C^2$.
-      In the second the entry is $1$ in infinitely many places, so an order that gives a value does not exist. In the last
-      the sizes in the first row alone are $\frac12, \frac13, \frac14, \dots$, and their sum passes every bound. Some orders
-      then have no value.
+      In the third the sizes have the row sums $\frac C{j^2}$ with $C = 1 + \frac14 + \frac19 + \cdots$, and $C$ is finite because $\frac1{j^2} \le \frac1{j - 1} - \frac1j$ for $j \ge 2$. Together this is $C^2$, a bound for all finite sums of sizes.
+      In the second the entry is $1$ in infinitely many places, so an order that gives a value does not exist, since the terms of a sum with a value go to $0$. In the last
+      the sizes in the first row alone are $\frac12, \frac13, \frac14, \dots$, and their sum passes every bound. This is a warning, but not yet a proof. Look at the positive entries
+      $\frac12, \frac14, \frac16, \dots$ of this row. Their sum passes every bound too. So make a list of all places. In step $i$ take the first place of the list that has not had its turn yet, and then so many of these positive entries, from places that have not had their turn, that the whole sum passes $i$. That is always possible, since only finitely many of them are used up. Every place has its turn exactly once, and the sum passes every bound, so there is no value.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
@@ -62,8 +61,7 @@ piles:
         do not. An order is a bijection from 0, 1, 2, ... to all the places; for the first and the third table rows first
         and columns first give the same value too. The reasons are proved: the row sums 1/2^j with the total 1; the row
         sums C/j^2 of the sizes with the total C^2; the entry 1 in infinitely many places, where no order at all has a value;
-        the sizes 1/2, 1/3, 1/4, ... in the first row, whose sum passes every bound, and an order without a value for the
-        last table.'
+        the sizes 1/2, 1/3, 1/4, ... in the first row, whose sum passes every bound. That the last table has an order without a value is derived from these sizes with a theorem on rearrangements; the order that the explanation builds step by step is not formalised.'
 - name: turn
   title: The other way round
   show: 2
@@ -82,9 +80,9 @@ piles:
     answer:
     - 6
     - 4
-    explanation: Write the term number $n$ as a row of $n$ equal numbers, and add by columns. With $q = \frac23$ the column
+    explanation: Write the term number $n$ as a row, with $n$ equal numbers in the places $1$ to $n$ and $0$ after them, and add by columns. This is allowed, since no number is negative. With $q = \frac23$ the column
       $k$ is $q^k + q^{k + 1} + \cdots = 3q^k$, and all columns give $3 \cdot 2 = 6$. In the second sum number the rows
-      and the columns from $0$. Then row $n$ has $n + 1$ numbers $\frac1{2^n}$. The columns give $2, 1, \frac12, \dots$,
+      and the columns from $0$. Then row $n$ has $\frac1{2^n}$ in the places $0$ to $n$ and $0$ after them. The columns give $2, 1, \frac12, \dots$,
       together $4$.
     lean:
       status: certified
@@ -101,22 +99,21 @@ piles:
       row sums add up to $5$. Must every column have a finite sum, and must the column sums add up to $5$ as well?
     answer: true
     explanation: Finitely many entries lie in finitely many rows, so together they are at most $5$. This is a bound for
-      all finite parts. So every column has a finite sum, and the column sums add up to at most $5$. The same argument with
-      rows and columns exchanged shows that they cannot add up to less.
+      all finite parts. So every column has a finite sum. Take some columns and let the height go to infinity. Then we see that finitely many column sums add up to at most $5$. So the sums of the first column sums grow and never pass $5$, and they have a limit $C \le 5$. The same argument with rows and columns exchanged shows that $5 \le C$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.no_entry_negative
       scope: 'Yes, for every table of real numbers without negative entries: every column has a finite sum, and the column
         sums add up to 5. The same is proved for every total R in the place of 5, with the bound of the explanation (finitely
-        many entries are together at most R) and for every order of all the places. Such tables exist, even with all entries
+        many entries are together at most R) and for every order of all the places. For the total 5 such tables exist, even with all entries
         positive.'
 - name: ceiling
   title: One ceiling
   show: 2
   place: after "For the slopes"
   note: '*Look for a ceiling.* For each place $k$ find a number that no size there passes, whatever the row or the point
-    is. These numbers must have a finite sum. If there are none like this, a value can still get lost, and you must look
+    is. These numbers must have a finite sum. For a limit in every term, each single term must have a limit too. If there are none like this, a value can still get lost, and you must look
     for yourself.'
   items:
   - id: dev.ana.exchange.double-sum.coins-and-debts/limit-inside
@@ -141,14 +138,14 @@ piles:
     - 3
     explanation: In the first and in the third every term goes to $0$, so the sum of the limits is $0$, but each sum over
       $k$ is $1$. In the second no entry is larger than $\frac2{2^k}$, whatever $n$ is, and in the last none is larger than
-      $\frac1{3^k}$. These bounds do not depend on $n$ and have a finite sum, and then the limit may be taken in every term.
+      $\frac1{3^k}$. These bounds do not depend on $n$ and have a finite sum. And for a fixed $k$ the entries go to $\frac1{2^k}$ and to $\frac1{3^k}$. So the limit may be taken in every term, and the limits of the sums are $1$ and $\frac12$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.limit_inside
       scope: For the second and the fourth table the row sums go to the sum of the limits of the terms, for the first and
         the third they do not. For the first and the third it is proved that every term goes to 0 and every sum over k is
-        1; for the other two that 2/2^k and 1/3^k are ceilings with a finite sum. That such a ceiling is always enough is
+        1; for the other two that 2/2^k and 1/3^k are ceilings with a finite sum. That such a ceiling is enough whenever every term has a limit is
         proved for every table of real numbers.
   - id: dev.ana.exchange.double-sum.coins-and-debts/ceiling-for-functions
     marks: {purpose: find-a-ceiling, capability: recognise, about: [ana.exchange.majorant], needs: [], world: numbers, load: 2,
@@ -170,9 +167,9 @@ piles:
     answer:
     - 0
     - 3
-    explanation: In the first and in the last $M_k = \frac1{k^2}$ will do. In the second $f_k(0) = \frac1k$, so $M_k \ge
-      \frac1k$, and these have no finite sum. In the third $f_k(x)$ grows with $x$ past every bound, so there is no $M_k$
-      at all. For $0 \le x \le 1$ there would be one.
+    explanation: In the first and in the last $M_k = \frac1{k^2}$ will do, and these have a finite sum, because $\frac1{k^2} \le \frac1{k - 1} - \frac1k$ for $k \ge 2$. In the second $f_k(0) = \frac1k$, so $M_k \ge
+      \frac1k$, and these have no finite sum. In the third $f_k(x)$ passes every bound if $x$ goes to infinity, so there is no $M_k$
+      at all. For $0 \le x \le 1$ the numbers $\frac1{2^k}$ would do.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean

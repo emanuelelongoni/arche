@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { inquiry, plan } from "../../lib/inquiries";
 import { inline } from "../../lib/render";
-import { treatises } from "../../lib/treatises";
+import { subjects, treatises, writtenArc, writtenTurn } from "../../lib/treatises";
 
 export const metadata: Metadata = { title: "The whole plan" };
 
@@ -40,6 +40,18 @@ export default function PlanPage() {
           </ul>
         </section>
         <section className="links" id="treatises">
+          <h2>A subject to read</h2>
+          <p className="why">Its history and its neighbours, in one picture.</p>
+          <ul className="rows">
+            {[...subjects().values()].map((t) => (
+              <li key={t.name}>
+                <Link href={`/subject/${t.name}`} className="next" prefetch={false}>
+                  {t.question}
+                </Link>
+                <span className="tag">{t.title}</span>
+              </li>
+            ))}
+          </ul>
           <h2>Treatises to read</h2>
           <p className="why">Each is one argument beside one picture that moves with it.</p>
           <ul className="rows">
@@ -61,6 +73,11 @@ export default function PlanPage() {
             <details key={a.id} id={a.id}>
               <summary dangerouslySetInnerHTML={{ __html: inline(a.title) }} />
               <p dangerouslySetInnerHTML={{ __html: inline(a.idea) }} />
+              {writtenArc(a.id) && (
+                <Link href={`/arc/${writtenArc(a.id)!.name}`} className="next" prefetch={false}>
+                  Read it: {writtenArc(a.id)!.question}
+                </Link>
+              )}
               <ol>
                 {a.steps.map(([name, what]) => (
                   <li key={name}>
@@ -77,6 +94,11 @@ export default function PlanPage() {
           {turns.map((u) => (
             <details key={u.id} id={u.id}>
               <summary dangerouslySetInnerHTML={{ __html: inline(u.question) }} />
+              {writtenTurn(u.id) && (
+                <Link href={`/atlas/${writtenTurn(u.id)!.name}`} className="next" prefetch={false}>
+                  Read it: {writtenTurn(u.id)!.question}
+                </Link>
+              )}
               <ul>
                 {[u.root, ...u.through].map((name) => (
                   <li key={name}>

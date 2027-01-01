@@ -1,0 +1,36 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'every nonempty family of ideals of $R$ has a member that lies in no larger one'
+- id: B
+  says: 'products in $R$ may be exchanged, $ab = ba$'
+lines:
+- says: 'Suppose that there are bad ideals.'
+  uses: []
+- says: 'One of them, $I$, lies in no larger bad ideal.'
+  uses: [1, A]
+- says: 'No bad ideal is prime or the whole ring.'
+  uses: [1]
+- says: 'So for every bad ideal there are $a$ and $b$ outside it whose product $ab$ lies in it.'
+  uses: [3]
+- says: 'Whenever $ab$ lies in an ideal $J$, the product of $J + (a)$ and $J + (b)$ lies in $J$.'
+  uses: [B]
+- says: 'For $I$ take $a$ and $b$ from line 4. Then $I + (a)$ and $I + (b)$ are larger than $I$, and so they are not bad.'
+  uses: [2, 4]
+- says: 'The two lists of prime ideals together have a product that lies in $I$.'
+  uses: [5, 6]
+- says: 'So $I$ is not bad, a contradiction.'
+  uses: [2, 7]
+without:
+  A:
+    instead: '$R$ is any commutative ring'
+    stands: [1, 3, 4, 5]
+    why: 'Line 2 falls. Above each bad ideal there may be a larger bad one.'
+    still: Lines 1, 3, 4 and 5 do not need a largest bad ideal.
+    example: 'Take all infinite sequences of zeros and ones, with calculation modulo $2$ in each place, and $I = 0$. The sequences that are $0$ at the place $k$ form a prime ideal $Q_k$. Prime ideals $P_1, \dots, P_n$ with the product $0$ would give one inside each $Q_k$. But modulo any prime ideal of this ring only $0$ and $1$ are left, so none lies strictly inside another. The infinitely many $Q_k$ would all be among the $P_i$.'
+  B:
+    instead: '$R$ need not be commutative, and ideals are closed under multiples from both sides'
+    stands: [1, 2, 3, 4, 6]
+    why: 'Line 5 falls. An element of $(a)$ times one of $(b)$ may contain $a \cdot r \cdot b$, and $ab \in J$ says nothing about it.'
+    still: The other lines up to line 6 speak of single products and of larger ideals.
+    example: 'Take the $2 \times 2$ matrices over a field. The only ideals are $0$ and the whole ring. And $0$ is not prime in our sense, since two matrices other than $0$ can have the product $0$. So there is no prime ideal at all, and $I = 0$ has no list.'

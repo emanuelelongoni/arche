@@ -11,6 +11,28 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: The ring $S=K[x,y]$ is the polynomial ring in variables described there.
+- atom: ring.ideals.linear
+  capability: read
+  reason: The ideal $I=(x^2,xy,y^2)$ consists of the finite linear combinations set out here.
+- atom: ring.quotient.ring
+  capability: read
+  reason: The ring $S/I$ and its cosets are the quotient-ring construction defined there.
+- atom: lin.wedge.maps
+  capability: read
+  reason: The question asks for minors of a matrix, whose determinant interpretation is given there.
+- atom: mod.homological.resolution
+  capability: read
+  reason: Writing down a free resolution of $S/I$ uses the resolution notion described there.
+- atom: lin.exchange.chains
+  capability: read
+  reason: The question asks for the dimension over $K$ of the socle, and that entry identifies dimension by means of subspace chains.
+- atom: ring.depth.gorenstein
+  capability: read
+  reason: The final question asks whether $S/I$ is Gorenstein, whose criterion for a zero-dimensional ring is recalled here.
 exercises:
 - atom: ring.depth.hilbert-burch
   capability: apply

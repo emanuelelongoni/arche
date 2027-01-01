@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The question concerns lower triangular matrices and the groups $B_n(\mathbb{R})$ and $G$ of invertible lower triangular matrices.
+- atom: grp.foundations.group
+  capability: read
+  reason: Parts (a) and (b) ask whether $\mathcal{L}_n$ is a group under the two matrix operations.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks for an explicit isomorphism between the two triangular groups.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Matrix addition and multiplication and their laws are the operations used on $\mathcal{L}_n$.

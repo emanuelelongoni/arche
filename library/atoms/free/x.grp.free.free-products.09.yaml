@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: Both parts ask about elements of order $6$ in a free product $G \ast H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for elements of order $6$, so the definition of the order of an element is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) requires the factors $G$ and $H$ to be non-trivial finite groups.

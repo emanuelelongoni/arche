@@ -12,3 +12,10 @@ source:
   last: 436
 references:
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The claim requires each member of the chain to be a proper subgroup, so the reader needs that proper means not equal to the whole group.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The object in the claim is a chain of subgroups, so the reader needs the definition of a chain in an ordered set.

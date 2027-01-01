@@ -22,3 +22,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The question asks whether each displayed order is a well-ordering, so it needs the defining condition that every non-empty subset has a least element.
+- atom: grp.order.poset
+  capability: read
+  reason: The listed orders include the coordinatewise order on pairs of natural numbers, and deciding whether an order is total requires the notions of partial order, total order and incomparable elements.

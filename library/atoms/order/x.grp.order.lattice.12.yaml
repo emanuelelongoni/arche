@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The map $\delta$ is defined by $\delta(H)=[H,H]$, so the derived subgroup must be known.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Part (a) asks that $\delta$ be order-preserving, so the definition of an order-preserving map is needed.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The domain and codomain are $\operatorname{Sub}(G)$, ordered by inclusion, so the subgroup lattice is the setting.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Part (b) asks for least and greatest fixed points, which uses the least and greatest element notions in the subgroup lattice.

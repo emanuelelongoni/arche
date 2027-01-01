@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The hypothesis and conclusions involve characteristic subgroups.
+- atom: grp.homs.characteristic-implies-normal
+  capability: apply
+  reason: The quotient $G/H$ is formed although only $H$ characteristic is assumed, so one uses that characteristic subgroups are normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks whether characteristic may be weakened to normal.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) speaks of $Aut(G)$ and $Aut(G/H)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks that the assignment to the induced homomorphism be a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ and its automorphism group are central to parts (a) and (b).

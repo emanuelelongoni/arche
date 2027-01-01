@@ -48,6 +48,46 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The first equivalence $hgH=gH \iff g^{-1}hg \in H$ is the criterion for equality of cosets.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The third equivalence uses that $g^{-1}Hg$ and $H$ are finite subgroups of the same order.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The equivalence $g^{-1}Hg = H \iff g \in N$ is the definition of $N_G(H)$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The sentence that $g^{-1}\in N$ exactly when $g\in N$, and the normality of $H$ in $K$, use that $N_G(H)$ is a subgroup and the normaliser criterion.
+- atom: grp.cosets.index
+  capability: apply
+  reason: 'The fixed cosets are the left cosets of $H$ in $N$, so their number is $[N : H]$, while $|X|=[G : H]$.'
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: 'Since $H$ has prime-power order, the fixed-point congruence gives $[N : H] \equiv [G : H] \pmod p$.'
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) applies Cauchy's theorem to the quotient group $N/H$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem produces a subgroup $C$ of order $p$ in $N/H$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: 'The correspondence theorem gives $K = \lbrace x \in N : xH \in C \rbrace$ from $C$.'
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: The product $|K| = p\,|H|$ is a power of $p$, so $K$ is again a $p$-subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'The formula $[G : H_i] = p^{n-i}m$ in (c) and $[G : H] = p^{n-k}m$ in (d) use Lagrange''s theorem.'
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: 'Part 3 of the lemma gives $p \nmid [N : H]$ when $H$ is a Sylow $p$-subgroup.'
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: In (d) the fact that a non-Sylow $p$-subgroup has $|H|\ne p^n$ is cited as (F3).
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]], [[tech.lift-from-a-quotient]].'

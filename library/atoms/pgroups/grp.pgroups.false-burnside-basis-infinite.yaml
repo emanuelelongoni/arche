@@ -11,3 +11,16 @@ source:
   first: 477
   last: 485
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim is about a $p$-group, so the reader must know that every element then has $p$-power order.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The phrase that a set generates $G$ is the notion of a generating set applied to $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The quotient $G/\Phi(G)$ requires the Frattini subgroup $\Phi(G)$ as the intersection of the maximal subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/\Phi(G)$ is a quotient group whose elements are cosets of $\Phi(G)$.

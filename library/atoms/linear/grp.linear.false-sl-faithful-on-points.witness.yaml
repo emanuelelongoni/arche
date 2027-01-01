@@ -13,3 +13,20 @@ source:
 refutes: grp.linear.false-sl-faithful-on-points
 references:
 - grp.linear.centre-of-gl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrix $-I$ lies in $SL_2(\mathbb{F}_3)$ because its determinant is $(-1)^2=1$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The action on the points of $P^1(\mathbb{F}_3)$ shows that the non-identity matrix $-I$ fixes every point.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: A non-identity element fixing every point contradicts faithfulness of the action.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.sl_not_faithful
+  scope: -I in SL_2(F_3) fixes all four points, SL_2(F_2) is faithful, for n at least 1 the kernel is the scalars
+    aI with a^n = 1, of order gcd(n,q-1) over F_q, faithfulness holds exactly when 1 is the only n-th root of unity,
+    and it holds for SL_3(F_2), SL_3(F_3) and SL_2(F_4). Fixing a point is stated as fixing the line spanned by
+    each non-zero vector.

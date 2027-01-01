@@ -12,3 +12,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements to be collected are those whose order is finite, so the definition of element order is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks whether the set of elements of finite order is a subgroup, so the subgroup condition is being tested.

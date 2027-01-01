@@ -16,3 +16,7 @@ references:
 - grp.free.dihedral-presentation
 - grp.free.symmetric-group-presentation
 - grp.zoo.s3
+requires:
+- atom: grp.free.symmetric-group-presentation
+  capability: apply
+  reason: Its $n = 3$ case gives $S_3 \cong \langle s, t \mid s^2, t^2, (st)^3 \rangle$, and its statements 2 and 3 produce the six normal forms and the braid form.

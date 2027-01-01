@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.order-4
+  capability: read
+  reason: The classification of groups of order $4$ supports the assertion that $Q$ is $C_4$ or $V_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition fixes what the homomorphisms from $C_3$ whose number is requested are.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It explains the automorphism groups of $C_4$ and $V_4$ to which those homomorphisms are directed.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The construction tells how a homomorphism gives the semidirect product of order $12$ and how the action is recovered.
+- atom: grp.classification.order-12
+  capability: read
+  reason: The list of five groups is what the semidirect products in the second question are to be identified with.

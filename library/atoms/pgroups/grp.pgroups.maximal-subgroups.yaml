@@ -9,7 +9,7 @@ body: |-
   2. A subgroup $M$ of $G$ is maximal if and only if $[G : M] = p$.
   3. Every maximal subgroup $M$ is normal in $G$, and $G/M$ is cyclic of order $p$.
 
-  Part 1 holds in every finite group: among the subgroups $K$ with $H \le K \ne G$, of which $H$ is one, choose one of largest order; no subgroup lies strictly between it and $G$. In part 2, the direction "index $p$ implies maximal" holds in every finite group, by the multiplicativity of the index. Part 3, and the other direction of part 2, fail for groups that are not $p$-groups ([[grp.pgroups.false-maximal-subgroups-normal-in-general]], [[grp.pgroups.false-maximal-subgroups-prime-index]]).
+  In every finite group each subgroup $H \ne G$ lies in a maximal subgroup, so every finite group other than $\lbrace e \rbrace$ has one: among the subgroups $K$ with $H \le K \ne G$, of which $H$ is one, choose one of largest order; no subgroup lies strictly between it and $G$. In part 2, the direction "index $p$ implies maximal" holds in every finite group, by the multiplicativity of the index. Part 3, and the other direction of part 2, fail for groups that are not $p$-groups ([[grp.pgroups.false-maximal-subgroups-normal-in-general]], [[grp.pgroups.false-maximal-subgroups-prime-index]]).
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 189
@@ -20,7 +20,7 @@ references:
 relations:
 - relation: uses
   target: grp.actions.smallest-prime-index
-  reason: In a group of order a power of p the only prime dividing the order is p, so a subgroup of index
+  reason: If |G| = p^n with p prime and n ≥ 1, the only prime dividing |G| is p, so a subgroup of index
     p is normal; this is Exercise 4, and it is half of the statement about maximal subgroups of a p-group.
 - relation: uses
   target: grp.pgroups.normalisers-grow
@@ -30,3 +30,13 @@ relations:
   target: grp.nilpotent.maximal-subgroups-normal
   reason: A maximal subgroup of a nilpotent group is normal of prime index; for a group of order p^n the
     prime is p.
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: It defines the subgroups that the theorem describes.
+- atom: grp.cosets.index
+  capability: read
+  reason: The second part describes them by their index.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third part is about the quotient by a maximal subgroup.

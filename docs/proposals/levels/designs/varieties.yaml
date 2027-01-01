@@ -8,6 +8,7 @@ readings:
   - id: which-names-help
     question: Can one always find equations if one may name more operations?
     role: spine
+    exists: dev.alg.corners.names.zero-inverse
     answer: >-
       Sometimes. An equation cannot say that something exists, but it can speak of what has a name. If every element has exactly one square root, a symbol for it and two equations describe the class. But no name helps against sizes. A class described by equations contains with two algebras also their product, so its finite sizes can be multiplied. The sizes of the finite fields cannot.
     opening: >-
@@ -36,6 +37,7 @@ readings:
   - id: what-finite-things-obey
     question: Which laws describe the finite things of a kind?
     role: bridge
+    exists: dev.alg.corners.lists.in-the-long-run
     joins: [finite-memory]
     answer: >-
       Often the laws that hold for all of them do not describe them, but an endless list does, of which each satisfies all laws from some point on. Take a class of finite algebras with finitely many operations that is not empty and that contains all parts and images of its members and the products of any two. Then there is a sequence of equations such that a finite algebra belongs to the class exactly if it satisfies all but finitely many of them. For monoids such classes say something about languages, since every language that an automaton can read has a smallest finite monoid.
@@ -63,6 +65,7 @@ readings:
   - id: must-there-be-one-formula
     question: If three corners always force the fourth, must one formula compute it?
     role: spine
+    exists: dev.alg.corners.fourth.missing-corner
     answer: >-
       Yes, if the class is described by equations. Suppose that for every algebra $R$ of pairs in it three corners $(a,c)$, $(b,c)$ and $(b,d)$ in $R$ force the fourth one, $(a,d)$. Then there is one expression $p$ with $p(x,y,y)=x$ and $p(x,x,y)=y$ for all members. One finds it by asking the free algebra on two letters. For groups it is $xy^{-1}z$. It is the same to say that any two congruences can be exchanged. Then an algebra of pairs consists of blocks along a common quotient, if every element of both sides occurs in it.
     opening: >-
@@ -93,6 +96,7 @@ readings:
   - id: when-two-at-a-time-enough
     question: When is it enough to check two at a time?
     role: spine
+    exists: dev.alg.corners.vote.middle-one
     answer: >-
       When there is a rule for a vote. If an expression $m$ returns the majority, that is $x$ whenever at least two of its three entries are $x$, then every algebra of finite rows, with entries from algebras of the class, is known from its pairs of places. In a class described by equations the converse holds too. Lattices have such an expression, and groups do not. The same vote gives finitely many intervals a common point if each two of them meet.
     opening: >-
@@ -122,6 +126,7 @@ readings:
   - id: can-different-things-obey-same-laws
     question: Can two different finite things obey exactly the same laws?
     role: tangent
+    exists: dev.alg.corners.laws.square-and-quaternions
     answer: >-
       Yes. The group of the symmetries of a square and the quaternion group satisfy the same equations, and neither can be taken apart. If there is an expression for the majority, this cannot happen. Then two finite algebras that cannot be taken apart and have the same laws are isomorphic. More precisely, every such algebra with the laws of $A$ is an image of a part of $A$.
     opening: >-

@@ -27,6 +27,25 @@ references:
 - grp.pgroups.generalised-quaternion-properties
 - grp.pgroups.unique-subgroup-of-order-p
 - grp.zoo.cn-subgroup-lattice
+requires:
+- atom: grp.pgroups.counting-subgroups-containing
+  capability: apply
+  reason: Step 1 uses that the number of subgroups of order $p^k$ containing $L$ is $1$ modulo $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of $\langle x\rangle$ a power of $p$, so Step 1 can apply to it.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It makes the subgroup $K$ of $\langle x\rangle$ cyclic and gives uniqueness of the subgroups of orders $p$ and $p^2$ in $K$.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: Step 4 converts the unique subgroup of order $p$ into the alternatives cyclic or generalised quaternion.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: It supplies the cyclic subgroup $C$ of order $2^{m-1}$ and the outside element $y$ of order $4$.
+- atom: grp.pgroups.false-unique-subgroup-of-order-p-cyclic.witness
+  capability: apply
+  reason: The quaternion example $Q_8$ with one subgroup of order $2$ shows why $k>1$ is needed.
 annotations:
   technique_note:
   - None from the registry. The solution uses the congruence for subgroups containing a given subgroup

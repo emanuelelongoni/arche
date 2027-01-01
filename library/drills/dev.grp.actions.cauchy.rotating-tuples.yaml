@@ -191,7 +191,8 @@ piles:
     answer: true
     explanation: 'Let a prime $q$ divide the number of elements. Then, by Cauchy''s theorem, there is an element $x$ of
       order $q$, and $x^{12} = e$. So $q$ divides $12$, and $q$ is $2$ or $3$. The number of elements itself need not divide
-      $12$, or be small: it can be any power of $2$, for instance.'
+      $12$, or be small. For every $n \ge 0$ take the strings of $n$ digits $0$ and $1$, added place by place modulo $2$.
+      They form a group with $2^n$ elements in which $x^2 = e$ for every $x$, and so $x^{12} = e$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/RotatingTuples.lean

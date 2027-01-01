@@ -4,6 +4,8 @@ title: Which primes touch a given set of primes?
 status: draft
 commission: the reading "what-open-sets-mean" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.touching.what-odd-primes-know/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -45,6 +47,8 @@ In the other direction, $(0)$ touches $A$ if only $0$ is zero at all points of $
 In the same way we find everything that a set of points of $\mathbb{Z}$ knows. If it contains $(0)$ or is infinite, then every point touches it. If it consists of finitely many points $(p_1), \dots, (p_k)$, then the number $p_1 \cdots p_k$ is zero at these points and at no others. So only the points of the set touch it.
 
 ::drills know
+
+::live ring-spec/touch
 
 ## Is this a space?
 
@@ -115,7 +119,7 @@ So [who touches whom][^pre] is inclusion, read backwards. The set $\lbrace P \rb
 In $\operatorname{Spec} \mathbb{Z}$ the points $(p)$ are closed. The point $(0)$ is not. Its closure is the whole space, so it is [spread over all of it][^stripe].
 
 [^stripe]: ![stripe]
-  The space of the primes of $\mathbb{Z}$. The pale stripe is the one point $(0)$, which every other point touches.
+  The space of the primes of $\mathbb{Z}$. The shaded stripe is the one point $(0)$, which every other point touches.
 
 :::atom ring.spec.eg-integers | The closed sets of the primes of $\mathbb{Z}$
 The closed sets of $\operatorname{Spec} \mathbb{Z}$ are the whole space and all finite sets of points $(p)$, where $p$ is a prime number.
@@ -178,6 +182,8 @@ So either there is a point, or there is an equation that shows why there is none
 [^compact]: In terms of open sets: if the sets $D(f_i)$ cover the space, then finitely many of them do. For the continuous functions on an interval with both its ends, and the numbers of the interval as points, [the same is a theorem about the line](/read/dev.ring.points.functions.a-space-from-its-ring). Here it holds because there is an equation, and a sum has finitely many terms.
 
 ::drills equations
+
+::live ring-spec/equation
 
 :::write whole-proof proof | The rule for two sets, from memory
 Let $R$ be a commutative ring, and let $A$ and $B$ be sets of prime ideals of $R$. Prove that a prime ideal $P$ touches $A \cup B$ if and only if it touches $A$ or touches $B$. Show by an example in $\mathbb{Z}$ that one direction can fail if of $P$ one knows only that it is an ideal other than the whole ring.

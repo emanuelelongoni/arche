@@ -12,3 +12,10 @@ source:
   last: 350
 references:
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim is about a product of cycles and the lengths of those cycles, so the reader needs the definition of a cycle and its length.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of the order of a product of cycles, so the reader needs the definition of the order of an element.

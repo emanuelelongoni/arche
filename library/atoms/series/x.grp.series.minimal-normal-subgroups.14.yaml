@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis says that $S$ is a non-abelian simple group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The object is the direct product $G = S \times \cdots \times S$ with its coordinate subgroups $S_i$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question concerns $\operatorname{Aut}(G)$ and maps into the symmetric group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for a surjective homomorphism whose kernel consists of factorwise automorphisms.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: Part (c) asks for a description of $\operatorname{Aut}(G)$ as a semidirect product.

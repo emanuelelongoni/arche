@@ -21,6 +21,25 @@ references:
 - grp.nilpotent.closure-properties
 - grp.nilpotent.fitting-subgroup
 - tech.subdirect-embedding
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines A, B and D form the map $\varphi$, speak of its kernel and check that it is a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The components $gN$ and $gM$ are taken in quotient groups whose quotient maps are homomorphisms.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Line C uses the direct product $G/N\times G/M$ and its group operation.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Line G and the order of the lines use the first isomorphism theorem to identify $G/(N\cap M)$ with $\varphi(G)$.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Part 3 makes the direct product $G/N\times G/M$ nilpotent, and part 1 makes its subgroup $\varphi(G)$ nilpotent.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Line H is rejected with $G=S_3$ and $N=M=S_3$, using that $S_3$ has trivial centre.
 annotations:
   technique_note:
   - '[[tech.subdirect-embedding]].'

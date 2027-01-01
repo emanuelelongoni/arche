@@ -35,10 +35,23 @@ references:
 - grp.zoo.dicn-classes
 - grp.zoo.dn-conjugacy-classes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The proof uses that $U=\lbrace c:c^d=1\rbrace$ is the subgroup of order $d$ of $\mathbb{F}_p^\times$ and that $G_{p,d}=G_U$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The passage from the cosets $sU$ to their number $\frac{p-1}{d}$ uses Lagrange's theorem for the subgroup $U$ of $\mathbb{F}_p^\times$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
-  - Counting classes by first finding the classes inside a normal abelian subgroup, then the classes outside
-    it, is also how the classes of $D_n$ are found ([[grp.zoo.dn-conjugacy-classes]]) and those of $\mathrm{Dic}_n$
+  - Counting classes by first finding the classes inside a normal abelian subgroup, then the classes outside it,
+    is also how the classes of $D_n$ are found ([[grp.zoo.dn-conjugacy-classes]]) and those of $\mathrm{Dic}_n$
     ([[grp.zoo.dicn-classes]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B30.lean
+  declaration: Arche.Lessons.Sol.L8.B30.solution15
+  scope: The six class numbers and four names, the class number and the multiset of class sizes for every prime
+    p and divisor d of p-1, and which d give the fewest classes, with the examples p = 5, 7, 13. The closing remarks
+    on commuting probability and related theorems are left out.

@@ -36,6 +36,55 @@ references:
 - tech.count-elements-by-order
 - tech.lift-from-a-quotient
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The answer concerns $SL_2(\mathbb{F}_3)$ and its $24$ elements.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: It supplies the counts of elements of orders $1, 2, 3, 4$ and $6$ used throughout the list.
+- atom: grp.cosets.index
+  capability: read
+  reason: The answer speaks of index $3$, index $4$, and a subgroup of index $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The answer calls $Q_8$ normal, and the proof argues that a normal subgroup of order $3$ would be the unique Sylow $3$-subgroup.
+- atom: lin.annihilate.equation
+  capability: apply
+  reason: It supplies the minimal polynomial used when $A^2 = I$ divides $t^2 - 1 = (t - 1)(t + 1)$.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: It makes an element with $A^2 = I$, $A \ne \pm I$, diagonalisable with eigenvalues $1$ and $-1$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It gives $\det A = -1$ for those eigenvalues, contradicting $A \in SL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: It explains why $-g$ has order $6$ when $g$ has order $3$ and $-I$ is central.
+- atom: grp.solvable.eg-sl2-f3-from-q8-and-c3
+  capability: apply
+  reason: It says the elements of order $1, 2, 4$ form the unique Sylow $2$-subgroup, a copy of $Q_8$, normal with quotient of order $3$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It makes every minimal normal subgroup of the solvable group $SL_2(\mathbb{F}_3)$ elementary abelian.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: It would make a maximal subgroup missing $Z$ a complement of $Z$ of order $12$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It says a normal order-$3$ subgroup would be the only Sylow $3$-subgroup, while there are four.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $|M|$ is even, it gives an element of order $2$ in $M$, necessarily $-I$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: A subgroup $H$ of order $12$ has index $2$ and so contains $g^2$ for every $g$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The subgroup $Q_8$ has prime index $3$, so it is maximal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts maximal subgroups containing $Z$ to orders $2, 4, 6, 8, 12$ and rules out $9$ by divisibility of $24$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'

@@ -18,3 +18,10 @@ references:
 - grp.actions.orbits-partition
 - grp.permutations.disjoint-permutations-commute.proof-check-pointwise
 - grp.permutations.false-infinite-decomposition
+requires:
+- atom: grp.permutations.cycle-decomposition.proof-induction-on-support
+  capability: read
+  reason: The comparison describes this cycle-peeling proof, its use of finiteness, and its extension to permutations of finite support.
+- atom: grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup
+  capability: read
+  reason: The comparison starts from this orbit proof and contrasts its reading of all cycles at once with the cycle-peeling algorithm.

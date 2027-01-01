@@ -21,21 +21,51 @@ source:
 solves: x.grp.linear.order-of-gl.12
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]]: twice, an injective linear map $\pi : U \to U_0$
-    between spaces of equal dimension is bijective, and the inclusion $U_f \subseteq U$ between spaces
-    of equal dimension is an equality. Beyond that, the complements are parametrised as graphs of linear
-    maps.'
+  citation: '[[tech.compare-sizes-to-force-equality]]: twice, an injective linear map $\pi : U \to U_0$ between
+    spaces of equal dimension is bijective, and the inclusion $U_f \subseteq U$ between spaces of equal dimension
+    is an equality. Beyond that, the complements are parametrised as graphs of linear maps.'
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.bruhat-cell-size
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: The construction starts by extending a basis $w_1, \dots, w_k$ of $W$ to a basis of $\mathbb{F}_q^n$, so it needs the finite-list basis selection.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: The comparison $u+f(u)=u'+g(u')$ is made in the decomposition into $U_0$ and $W$, whose uniqueness comes from coordinates in a basis.
+- atom: lin.spaces.maps
+  capability: apply
+  reason: The proof forms linear maps such as $\pi$ and $\omega$, and uses that $f=\omega\circ\pi^{-1}$ is again linear.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: 'Injectivity of $u\mapsto u+f(u)$ is checked by its kernel: $u+f(u)=0$ forces $u=0$.'
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: The step $\dim(W+U_f)=k+(n-k)-0=n$ is the dimension formula for a sum of two subspaces.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Once $\pi:U\to U_0$ is injective and both spaces have dimension $n-k$, it is bijective by the equal-dimension criterion.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: The inclusions $U_f\subseteq U$ and the subspace of dimension $n$ in $\mathbb{F}_q^n$ are turned into equalities because of the dimensions.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: After choosing bases, the linear maps $U_0\to W$ are the $k\times(n-k)$ matrices over $\mathbb{F}_q$, of which there are $q^{k(n-k)}$.
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]]: twice, an injective linear map $\pi : U \to U_0$ between
-    spaces of equal dimension is bijective, and the inclusion $U_f \subseteq U$ between spaces of equal
-    dimension is an equality. Beyond that, the complements are parametrised as graphs of linear maps.'
+  - '[[tech.compare-sizes-to-force-equality]]: twice, an injective linear map $\pi : U \to U_0$ between spaces of
+    equal dimension is bijective, and the inclusion $U_f \subseteq U$ between spaces of equal dimension is an equality.
+    Beyond that, the complements are parametrised as graphs of linear maps.'
   related_uses:
   - 'The same count follows from [[grp.actions.orbit-stabiliser-finite-count]]: the block matrices $\begin{pmatrix}
     I & B \\ 0 & I \end{pmatrix}$ fix $W = V_k$ and act simply transitively on its complements. The complements
-    of $\langle e_{k+1}, \dots, e_n \rangle$ are the largest family in Exercise 19, and the largest Bruhat
-    cell of [[grp.linear.bruhat-cell-size]] is the analogous family for complete flags.'
+    of $\langle e_{k+1}, \dots, e_n \rangle$ are the largest family in Exercise 19, and the largest Bruhat cell
+    of [[grp.linear.bruhat-cell-size]] is the analogous family for complete flags.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B28.lean
+  declaration: Arche.Lessons.Sol.L4.B28.order_of_gl_12_all
+  scope: 'For every finite field and every finite-dimensional space: complements exist, f to the graph U_f is a
+    bijection from Hom(U_0, W) to the complements, and there are q^(k(n-k)) of them. Counting is done through projections
+    onto W, not by the written surjectivity argument. Part (b): a plane in F_3^4 has 81 complements.'

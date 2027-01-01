@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The hypothesis $A\cap\Phi(G)=\lbrace e\rbrace$ uses the Frattini subgroup $\Phi(G)$, defined as the intersection of the maximal subgroups.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion asks whether $A$ has a complement in $G$, so the way a complement meets and fills $G$ must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $A$ is abelian uses the definition of commuting elements, which is needed to read the statement.

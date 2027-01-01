@@ -15,3 +15,13 @@ source:
   last: 433
 references:
 - grp.zoo.order-two-forced
+requires:
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: It gives that each of these two-element groups has the forced table and is isomorphic to $\mathbb{Z}/2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion that all four groups are isomorphic to $\mathbb{Z}/2$ uses the definition of isomorphism.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the group $\mathbb{Z}/2$ to which the four examples are compared.

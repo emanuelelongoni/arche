@@ -19,3 +19,10 @@ relations:
 - relation: specialises
   target: grp.abelian.finite-subgroup-of-field-cyclic
   reason: The n-th roots of unity are a finite subgroup of the multiplicative group of the field C; the polynomial proof deduces the theorem this way.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem says that the roots of unity form a cyclic group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The second part gives the order of each root.

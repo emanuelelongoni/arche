@@ -1,0 +1,64 @@
+id: ana.exp.logarithm.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: Read the laws of powers backwards
+gist: Each law of powers becomes a law of logarithms, and an inequality for the exponential gives the slope.
+body: |-
+  *The argument*
+
+  *Step 1.* The laws in (a) hold. If $x=a^u$ and $y=a^v$, then $xy=a^{u+v}$ and $x^c=(a^u)^c=a^{uc}$. With $a=e^{\log a}$ we get $a^c=e^{c\log a}$. So $x=a^{\log_ax}=e^{\log_ax\,\cdot\,\log a}$, that is, $\log x=\log_ax\cdot\log a$.
+
+  *Step 2.* The logarithm is enclosed as in (b). By [[ana.ineq.exponential-tangent]] $1+t\le e^t$, with equality only for $t=0$. With $t=\log x$ this is $1+\log x\le x$. Put $\frac1x$ for $x$. Then $1-\log x\le\frac1x$.
+
+  *Step 3.* The slopes are as in (c). Let $x>0$ and let $h\ne0$ be so small that $x+h>0$. Then $\log(x+h)-\log x=\log\bigl(1+\frac hx\bigr)$. By (b), with $1+\frac hx$ for $x$, this lies between $\frac{h}{x+h}$ and $\frac hx$. Divided by $h$, it lies between $\frac1{x+h}$ and $\frac1x$, and so it tends to $\frac1x$. The derivative of $e^{x\log a}$ is $e^{x\log a}\log a$ by [[ana.exp.series]] and the chain rule.
+
+  *Step 4.* The logarithm is an area. The function $\log x$ has the continuous derivative $\frac1x$ and the value $0$ at $1$. By [[ana.integral.fundamental-two]] $\log x=\int_1^x\frac{dt}t$.
+
+  *Step 5.* There are no other functions in (d). Let $L$ be monotone and turn products into sums. Then $u\mapsto e^{L(e^u)}$ is monotone and turns sums into products. By [[ana.exp.powers]] it is $b^u=e^{u\log b}$ for some $b>0$. So $L(e^u)=u\log b$, and $L(x)=\log b\cdot\log x$. Conversely all functions $c\log x$ are monotone and turn products into sums. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.logarithm
+requires:
+- atom: ana.exp.powers
+  capability: apply
+  reason: Use the laws of powers, and that there is only one power function for each value at $1$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The exponential lies above its tangent at $0$.
+- atom: ana.exp.series
+  capability: apply
+  reason: The exponential function is its own derivative.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The integral of the derivative is the change of the function, and $\log1=0$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The laws
+  output: The laws in (a) hold.
+- id: s2
+  title: Two bounds
+  output: The logarithm is enclosed as in (b).
+  after:
+  - s1
+- id: s3
+  title: The slope
+  output: The slopes are as in (c).
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The area
+  output: The logarithm is an area.
+  after:
+  - s3
+- id: s5
+  title: No others
+  output: There are no other functions in (d).
+  after:
+  - s1

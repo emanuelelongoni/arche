@@ -23,6 +23,40 @@ references:
 - grp.pgroups.order-p-squared
 - grp.sylow.containment
 - x.grp.classification.simple-groups-up-to-200.03
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The whole example argues that a simple group of order $144$ cannot exist, so the definition of simple group is needed.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: The opening step that a simple group of order $144$ is not abelian uses the classification of simple abelian groups.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The allowed values $1,4,16$ for $n_3$ come from the Sylow divisibility and congruence conditions.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Parts 3, 4 and 5 of the filter theorem exclude $n_3=1$ and $n_3=4$ and later exclude indices $4$ and $2$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The proof lets $P$ act by conjugation on the set of Sylow $3$-subgroups, which is the conjugation action on subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The stabiliser is written $P\cap N_G(Q)$ and the subgroup $N=N_G(D)$ is used, so the normaliser must be defined.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The fact that the $3$-subgroup $P\cap N_G(Q)$ lies in $Q$ is the containment theorem for Sylow subgroups.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit of $Q$ under $P$ has size $9/|P\cap Q|$, which is the finite orbit-stabiliser formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible order $3$ of $P\cap Q$ and the divisibility of $|N|$ by $9$ and into $144$ use Lagrange's theorem.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Groups of order $9$ are abelian, which makes $D=P\cap Q$ normal in $P$ and $Q$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The set $PQ$ has $9 \cdot 9/3 = 27$ elements by the subgroup product formula.
 relations:
 - relation: same-idea-as
   target: grp.sylow.sylow-intersection-normaliser

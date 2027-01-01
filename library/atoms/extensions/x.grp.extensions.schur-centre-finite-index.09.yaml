@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step 1 asserts that $c^n \in Z(G)$ because $G/Z(G)$ has order $n$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The element $c$ is the commutator $[x,y]$ of $x$ and $y$.
+- atom: grp.solvable.commutator-identities
+  capability: read
+  reason: The “second product rule” and the “conjugation rule” applied in step 4 are the commutator identities.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $n$ is the index $[G:Z(G)]$ of the centre.

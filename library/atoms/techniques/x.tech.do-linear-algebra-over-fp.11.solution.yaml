@@ -25,9 +25,30 @@ references:
 - grp.linear.counting-subspaces
 - tech.count-by-successive-choices
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It turns $\mathbb{F}_3^3$ and $\mathbb{F}_3^2$ into vector spaces over $\mathbb{F}_3$, so group homomorphisms are linear maps.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: A linear map $\mathbb{F}_3^3\to\mathbb{F}_3^2$ is represented by the $2\times 3$ matrix of its two coordinate rows.
+- atom: lin.systems.rank
+  capability: apply
+  reason: The map is onto exactly when the matrix has rank $2$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Rank $2$ means the two rows are linearly independent in $\mathbb{F}_3^3$ because row rank equals column rank.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A surjection of rank $2$ from dimension $3$ has kernel of dimension $3-2=1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Two surjections with the same kernel induce isomorphisms from $\mathbb{F}_3^3/K$ onto $\mathbb{F}_3^2$, so one is obtained from the other by a unique element of $GL_2(\mathbb{F}_3)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_2(\mathbb{F}_3)|=(9-1)(9-3)=8\cdot 6=48$, the number of surjections with a fixed kernel.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] and [[tech.count-by-successive-choices]].'
   related_uses:
-  - '[[grp.linear.counting-subspaces]]; [[grp.homs.first-isomorphism]]; Problem 2 of this lesson, where
-    hyperplanes are counted as kernels.'
+  - '[[grp.linear.counting-subspaces]]; [[grp.homs.first-isomorphism]].'

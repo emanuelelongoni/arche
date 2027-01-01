@@ -25,3 +25,25 @@ source:
   first: 98
   last: 116
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Both cases list the values allowed by the Sylow counting theorem and test divisibility and congruence.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The statement that a forced order gives a normal Sylow subgroup uses the criterion that a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The summary names the first situation an order forced at $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Each case starts from the index of a Sylow $p$-subgroup and lists its divisors.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The four subgroups of order $3$ in $A_4$ are counted from the eight $3$-cycles.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2\,3)$ and the $3$-cycles are written in cycle notation in $A_4$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The three subgroups of order $4$ in $D_6$ are read from the rotations and reflections of the hexagon.

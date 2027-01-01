@@ -14,6 +14,16 @@ source:
   first: 152
   last: 159
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The theorem relates the two groups $PSL_n(F) = SL_n(F)/Z(SL_n(F))$ and $PGL_n(F) = GL_n(F)/Z$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: You need cosets and quotient groups to see why $PSL_n(F)$ is identified with, but need not be equal to, a subset of $PGL_n(F)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 4 computes the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$.
 relations:
 - relation: same-idea-as
   target: grp.linear.sl-normal-in-gl

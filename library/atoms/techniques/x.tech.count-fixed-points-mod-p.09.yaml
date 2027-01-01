@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question concerns a Sylow $p$-subgroup $P$ and asks when its conjugate is a Sylow $p$-subgroup of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis says that the index $[G:H]$ is not divisible by $p$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion speaks of a conjugate of $P$ lying inside $H$.

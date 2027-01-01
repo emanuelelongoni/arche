@@ -85,7 +85,7 @@ theorem certificate :
     (¬ ∃ z : ℤ, (0 : ℝ) < z ∧ (z : ℝ) < 1) ∧
     (∀ (p : ℤ) (q : ℕ), 1 ≤ q → Real.exp 1 ≠ p / q) ∧
     Irrational (Real.exp 1) ∧
-    -- and no fraction `a/b` is like that: from `m = b` on the sums, whose denominator is `m!`, are
+    -- and no fraction `a/b` is like that: from `m = b` on the sums, written with the denominator `m!`, are
     -- closer to `e` than any fraction with the denominator `m!` can come to `a/b` without being `a/b`
     (∀ (a : ℤ) (b : ℕ), 1 ≤ b → ∀ m : ℕ, b ≤ m → ∀ u : ℤ, (u : ℝ) / (m ! : ℝ) ≠ a / b →
       0 < Real.exp 1 - s m ∧ Real.exp 1 - s m < |(u : ℝ) / (m ! : ℝ) - a / b|) := by

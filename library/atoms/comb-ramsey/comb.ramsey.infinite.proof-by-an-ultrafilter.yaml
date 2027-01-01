@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: set.size.countable-subset
+  capability: apply
+  reason: Every infinite set contains a countable infinite subset, so proving the result for a countable $X$ is enough.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma supplies an ultrafilter $\mathcal U$ on $X$ containing every set with finite complement.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: The proof uses that a finite intersection of sets in $\mathcal U$ stays nonempty and that a finite partition has exactly one part in $\mathcal U$.
 proves: comb.ramsey.infinite
 parts:
 - id: idea

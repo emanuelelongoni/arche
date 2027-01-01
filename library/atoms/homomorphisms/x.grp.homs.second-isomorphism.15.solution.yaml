@@ -18,6 +18,31 @@ references:
 - grp.homs.complement-copies-quotient
 - grp.products.complement
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.homs.complement-copies-quotient
+  capability: apply
+  reason: Part 3 gives $H_1\cong G/N$ and $H_2\cong G/N$ from $H_i\cap N=\lbrace e\rbrace$ and $H_iN=G$.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Transitivity and symmetry of $\cong$ turn $H_1\cong G/N$ and $H_2\cong G/N$ into $H_1\cong H_2$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order $2\cdot 3=6$ of the product with $N=A_3$ and the products in $V_4$ come from the formula for subgroup products with trivial intersection.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The example uses that in $S_3$ the subgroups $\langle(1\,2)\rangle$, $\langle(1\,3)\rangle$, $\langle(2\,3)\rangle$ have order $2$ and $A_3$ has order $3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The displayed conjugation $(1\,2\,3)\langle(1\,2)\rangle(1\,2\,3)^{-1}=\langle(2\,3)\rangle$ is read by relabelling points.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample uses $V_4=\lbrace e,a,b,ab\rbrace$ and the subgroups $\langle b\rangle$ and $\langle ab\rangle$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ is abelian, every subgroup is normal and therefore equals its only conjugate.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $\langle b\rangle$ in the abelian $V_4$ means that it equals each conjugate of itself.
 annotations:
   technique_note:
   - None from the registry. The corollary is applied twice, and two small groups are inspected.

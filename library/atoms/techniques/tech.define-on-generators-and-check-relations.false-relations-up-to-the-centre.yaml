@@ -13,3 +13,13 @@ source:
   first: 229
   last: 241
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is given as $G = \langle X \mid R \rangle$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis places the value of every relator in the centre of $H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The false conclusion asserts that there is a homomorphism $G \to H$ with $x \mapsto h_x$.

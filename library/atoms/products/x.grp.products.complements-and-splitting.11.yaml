@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim compares the quotient group $G/N$ with $\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase that $G/N$ is isomorphic to $\mathbb{Z}\times\mathbb{Z}$ uses the notion of an isomorphism of groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target group $\mathbb{Z}\times\mathbb{Z}$ is a direct product of two copies of $\mathbb{Z}$.
+- atom: grp.products.complement
+  capability: read
+  reason: The question is whether $N$ has a complement in $G$.

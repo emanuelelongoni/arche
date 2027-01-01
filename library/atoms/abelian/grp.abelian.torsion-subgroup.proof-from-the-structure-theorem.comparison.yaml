@@ -19,3 +19,25 @@ source_proof_group:
 - grp.abelian.torsion-subgroup.proof-from-the-structure-theorem
 references:
 - grp.abelian.false-torsion-free-is-free
+requires:
+- atom: grp.abelian.torsion-subgroup.proof-from-the-structure-theorem
+  capability: recognise
+  reason: The structure-theorem proof compared reads the freeness conclusion off the cyclic decomposition of a finitely generated abelian group.
+- atom: grp.abelian.torsion-subgroup.proof-largest-independent-set
+  capability: recognise
+  reason: The independent-set proof compared chooses a maximal independent set and exposes where finite generation is used.
+- atom: grp.abelian.torsion-subgroup
+  capability: state
+  reason: The comparison is between proofs of part $3$, that a finitely generated torsion-free abelian group is free.
+- atom: grp.abelian.finitely-generated-structure
+  capability: state
+  reason: Both proofs are discussed in relation to the structure theorem for finitely generated abelian groups.
+- atom: grp.abelian.finitely-generated-structure.proof-diagonalise
+  capability: recognise
+  reason: This is the structure-theorem proof from which the cyclic-decomposition proof reads its conclusion.
+- atom: grp.abelian.finitely-generated-structure.proof-split-off-the-torsion
+  capability: recognise
+  reason: The comparison asks whether this torsion-splitting proof uses the structure-theorem proof, which would destroy its independence.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The independent-set proof's second use of finite generation is the theorem on subgroups of a free abelian group of finite rank.

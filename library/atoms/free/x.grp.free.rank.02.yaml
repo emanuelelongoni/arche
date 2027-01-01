@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The two elements are chosen independently and uniformly from a finite group, so the finite probability model is needed.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The event asked for is that the two chosen elements together generate $G$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: One of the groups whose generating probability is asked for is $S_3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Another group in the question is $V_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The third group in the question is the cyclic group $C_4$.

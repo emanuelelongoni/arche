@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The density $d(X,Y)$ counts pairs that are neighbours, so it is formed in the graph with vertex set $V$.
+- atom: prob.finite.space
+  capability: read
+  reason: The random choice of $(x,y)$ in $V_i\times V_j$ and the density $Z$ are interpreted as a random variable on a finite probability space.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: The conditional mean $d(X,Y)$ gives a lower bound for the variance of $Z$ by applying convexity to its square.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The bound of at most $2^{2k}$ parts after at most $2k$ cuts uses the product rule for the choices made by the cuts.
 proves: comb.extremal.regularity
 parts:
 - id: idea

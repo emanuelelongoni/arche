@@ -22,6 +22,19 @@ source:
 references:
 - grp.free.false-order-is-the-product-of-exponents
 - grp.products.semidirect-product
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem forms a new group from presentations of $G$ and $H$ by adjoining generators and relators.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Statement 1 identifies the presented group with the semidirect product of $G$ by $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Statement 2 identifies the presented group with the direct product $G\times H$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The action $\varphi$ of $H$ on $G$ is a homomorphism into the automorphism group of $G$.
 relations:
 - relation: generalises
   target: grp.free.metacyclic-presentation

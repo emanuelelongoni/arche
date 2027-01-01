@@ -28,12 +28,12 @@ references:
 - grp.sylow.counting
 annotations:
   technique_note:
-  - None from the registry. The proof compares sets by multiplying both sides by an element, and checks
-    the subgroup conditions directly.
+  - None from the registry. The proof compares sets by multiplying both sides by an element, and checks the subgroup
+    conditions directly.
   related_uses:
   - $N$ is the normaliser of $H$ ([[grp.cosets.normaliser]]); $N = G$ exactly when $H$ is normal ([[grp.cosets.normal-subgroup]]).
-    When $H$ is finite, $|N/H|$ is also the number of cosets $gH$ fixed by every element of $H$ acting
-    on $G/H$ by left multiplication, a count used in [[grp.sylow.counting]].
+    When $H$ is finite, $|N/H|$ is also the number of cosets $gH$ fixed by every element of $H$ acting on $G/H$
+    by left multiplication, a count used in [[grp.sylow.counting]].
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
@@ -41,3 +41,8 @@ requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: Rules 4 and 5 and associativity of set products.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets18
+  scope: Parts (a), (b) and (c) for every group and subgroup, with a bijection from N/H to the left cosets that
+    are right cosets, and the counts 1 and 2 for the dihedral groups.

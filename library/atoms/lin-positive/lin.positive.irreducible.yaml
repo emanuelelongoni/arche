@@ -1,0 +1,23 @@
+id: lin.positive.irreducible
+kind: definition
+cluster: lin-positive
+status: draft
+title: Irreducible and primitive matrices
+gist: Arrows show which coordinate hears of which, and a matrix is irreducible if news from each place comes to
+  every place.
+body: |-
+  Let $A=(a_{ij})$ be a real $n$ by $n$ matrix with $n\ge1$ and all $a_{ij}\ge0$. Draw the numbers $1,\ldots,n$ as places, and an arrow from $j$ to $i$ whenever $a_{ij}>0$. The arrow says that the coordinate $j$ of $x$ enters the coordinate $i$ of $Ax$. A *path* of length $k\ge0$ from $j$ to $i$ consists of $k$ arrows, each of which begins where the one before it ends. A path of length $k\ge1$ from a place to itself is a *round trip*.
+
+  The entry in row $i$ and column $j$ of $A^k$ is the sum, over all paths of length $k$ from $j$ to $i$, of the products of the entries on their arrows. All these products are positive. So this entry is positive exactly if there is such a path.
+
+  The matrix $A$ is *irreducible* if for all $i,j$ there is a path of length at least $1$ from $j$ to $i$. It is *primitive* if all entries of $A^k$ are positive for some $k\ge1$. Every primitive matrix is irreducible. If $A$ is irreducible, so is its transpose, since all arrows are turned round.
+
+  An irreducible matrix has a positive entry in every row and in every column. So if $x$ is a column with positive entries, $Ax$ has positive entries as well.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Write out the entries of a power as sums of products.

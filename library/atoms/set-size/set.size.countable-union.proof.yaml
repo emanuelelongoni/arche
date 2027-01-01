@@ -26,6 +26,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Injectivity of $(m,n)\mapsto2^m3^n$ uses unique factorisation of positive integers to recover $m$ and $n$ from the prime factors.
+- atom: set.choice.dependent
+  capability: apply
+  reason: Choosing all the surjections $f_m:\mathbb N\to X_m$ at once is an application of countable choice.
+- atom: set.size.same-size
+  capability: read
+  reason: The count reduces to having the size of a subset of $\mathbb N$, which is what $\mathbb N\times\mathbb N$ acquires from the injection.
+- atom: top.base.sizes
+  capability: apply
+  reason: Images and subsets of countable sets are countable, which passes the count from $\mathbb N\times\mathbb N$ to the union and to finite sequences.
 proves: set.size.countable-union
 parts:
 - id: idea

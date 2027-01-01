@@ -17,3 +17,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question takes $G$ to be a finite $p$-group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis says that the abelian subgroup $A$ has index $p$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Part (a) asks about the terms $\gamma_i(G)$ for $i\ge2$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Parts (a), (b) and (c) ask for the class of a nilpotent group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (b) asks for the class of a Sylow $p$-subgroup of $S_{p^2}$.

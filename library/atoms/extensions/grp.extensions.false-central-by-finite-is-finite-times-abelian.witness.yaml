@@ -17,3 +17,25 @@ references:
 - grp.extensions.false-free-abelian-quotient-splits
 - grp.extensions.free-quotient-splits
 - grp.extensions.split-central-is-direct
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $H_2$ is the Heisenberg group over the integers with its third coordinate taken modulo $2$, so its triple product is needed.
+- atom: grp.linear.heisenberg-over-the-integers
+  capability: apply
+  reason: In the integer Heisenberg group it identifies $x$, $y$, $z$ and the relation $[x,y]=z\ne e$, which shows $H_2$ is not abelian.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: The power formula yields $(a,b,c)^k=(ka,kb,\dots)$, and hence only $e$ and $z$ have finite order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument separates elements of finite order in $H_2$ from those of infinite order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: A decomposition $H_2\cong F\times A$ is a direct product of a finite and an abelian factor.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis asks about the centre of $H_2$, identified with the triples having $a$ and $b$ even.
+- atom: grp.cosets.index
+  capability: read
+  reason: The centre has index $4$ in $H_2$, which is the finite index required by the claim.

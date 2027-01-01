@@ -24,6 +24,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: nt.digits.expansion
+  capability: apply
+  reason: The carry count uses the base-$b$ digit expansion when it changes the trailing digits from $n-1$ to $n$ and records that the digit before them grows by $1$.
 proves: logic.machines.counter-cost
 parts:
 - id: idea

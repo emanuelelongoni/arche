@@ -13,3 +13,16 @@ source:
 refutes: grp.linear.false-order-formula-over-z-mod-m
 references:
 - grp.linear.count-independent-tuples.proof-avoid-the-span
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: apply
+  reason: A $1 \times 1$ matrix $(a)$ over $\mathbb{Z}/4$ is invertible when $ab=1$ for some $b$, which is the ring version of invertibility.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Modulo $4$ the only invertible classes are $a=1$ and $a=3$, giving $2$ invertible matrices instead of $4-1=3$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B10.lean
+  declaration: Arche.Lessons.Sol.L4.B10.order_over_z4
+  scope: Over Z/4 there are 2 invertible 1 by 1 matrices against 3 by the formula and 96 invertible 2 by 2 matrices
+    against 180, the vector 2e_1 is nonzero but is no column of an invertible matrix, and the same holds over every
+    commutative ring with a nonzero non-unit, so the claim is false.

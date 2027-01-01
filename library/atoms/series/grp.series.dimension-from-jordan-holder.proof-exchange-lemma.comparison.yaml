@@ -26,3 +26,25 @@ source_proof_group:
 - grp.series.dimension-from-jordan-holder.proof-exchange-lemma
 references:
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.series.dimension-from-jordan-holder.proof-flag-of-spans
+  capability: reconstruct
+  reason: The comparison says this basis proof works with a chain of subspaces and never chooses a vector to exchange.
+- atom: grp.series.dimension-from-jordan-holder.proof-exchange-lemma
+  capability: reconstruct
+  reason: The comparison says this proof works with vectors and linear combinations and needs no quotients.
+- atom: grp.homs.second-isomorphism
+  capability: state
+  reason: The comparison identifies Jordan-Hölder here as the second isomorphism theorem used repeatedly.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The exchange proof works with the independent list $u_1,...,u_m$ and with a dependent list of vectors.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The exchange proof says one vector is a combination of the others and that the remaining vectors span $S$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The completion is to a spanning list and, when the given list is a basis, to a basis of the same space.
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: The basis proof compares two $K$-composition series of $V$ by the operator Jordan–Hölder theorem.

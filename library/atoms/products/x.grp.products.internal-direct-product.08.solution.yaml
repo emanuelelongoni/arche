@@ -28,6 +28,25 @@ references:
 - grp.products.product-commutative-associative
 - grp.products.quotient-of-internal-product
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: In (a) the internal direct product hypothesis gives $H_1\cap H_2=\lbrace e\rbrace$, so $N_1$ and $N_2$ are trivial.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $H_i/N_i$ and $H_i/\lbrace e\rbrace$ and the orders of the quotients in (a) and (d) are read as quotient groups.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Part (b) uses the isomorphism $H/N_1\times H/N_2\cong H/N_2\times H/N_1$ obtained by swapping the factors.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (d) Lagrange gives $|H_1/N_1|\cdot|H_2/N_2|=|H_1|\cdot|H_2|/(|N_1|\cdot|N_2|)$ and forces the common value to be $1$, $2$ or $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: When the common order is $2$ or $3$, the groups of prime order are cyclic, so there is only one isomorphism type; order $1$ is trivial.
+- atom: grp.products.false-swapping-denominators.witness
+  capability: apply
+  reason: For (e) this witness gives $N_1=\lbrace e\rbrace\le N_2$ in $C_4=\langle c\rangle$, with the two sides $C_4$ and $C_2\times C_2$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]].'

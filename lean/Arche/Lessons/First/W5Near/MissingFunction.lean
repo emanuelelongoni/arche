@@ -38,7 +38,8 @@ structure IsNorm {V : Type*} [AddCommGroup V] [Module ℝ V] (N : V → ℝ) : P
   smul : ∀ (t : ℝ) v, N (t • v) = |t| * N v
   add_le : ∀ v w, N (v + w) ≤ N v + N w
 
-/-- A continuous function whose absolute value has the integral `0` over `[a,b]` is `0` there. -/
+/-- Let `a < b`. A continuous function whose absolute value has the integral `0` over `[a,b]` is `0`
+there. -/
 theorem zero_of_integral {g : ℝ → ℝ} (hg : Continuous g) {a b : ℝ} (hab : a < b)
     (h : ∫ x in a..b, |g x| ≤ 0) : ∀ x ∈ Icc a b, g x = 0 := by
   intro x hx
@@ -124,8 +125,9 @@ theorem ramp_mem (n : ℕ) (x : ℝ) : rampFun n x ∈ Icc (0 : ℝ) 1 :=
 theorem ext_ramp (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) : ext (ramp n) x = rampFun n x :=
   ext_of_mem _ hx
 
-/-- A function that is `0` outside the interval from `1/2` to `1/2 + 1/n`, and at most `1` there, has
-an integral of at most `1/n`. -/
+/-- Let `n ≥ 2`, and let `g` be integrable on every bounded interval. If on `[0,1]` it is `0` outside the
+open interval from `1/2` to `1/2 + 1/n`, and `|g| ≤ 1` inside it, then its integral over `[0,1]` is at most
+`1/n`. -/
 theorem small {g : ℝ → ℝ} (hg : ∀ a b, IntervalIntegrable g volume a b) {n : ℕ} (hn : 2 ≤ n)
     (hl : ∀ x ∈ Icc (0 : ℝ) (1 / 2), g x = 0) (hr : ∀ x ∈ Icc (1 / 2 + 1 / (n : ℝ)) 1, g x = 0)
     (hm : ∀ x ∈ Icc (1 / 2 : ℝ) (1 / 2 + 1 / n), |g x| ≤ 1) : ∫ x in (0 : ℝ)..1, g x ≤ 1 / n := by
@@ -171,12 +173,13 @@ theorem ramp_dist {n m : ℕ} (hn : 2 ≤ n) (hm : n ≤ m) : intNorm (ramp m - 
 
 /-! ### No limit -/
 
-/-- The integral over a part of `[0,1]` is at most the integral over `[0,1]`. -/
+/-- The integral of `|f|` over a part of `[0,1]` is at most the integral of `|f|` over `[0,1]`. -/
 theorem part_le (f : C(I, ℝ)) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     ∫ x in a..b, |ext f x| ≤ intNorm f :=
   integral_mono_interval ha hab hb (Eventually.of_forall fun _ => abs_nonneg _) (intble f 0 1)
 
-/-- If `f_n → f` for the integral and `f_n = c` on `[a,b]` for all large `n`, then `f = c` there. -/
+/-- Let `[a,b]` lie in `[0,1]`, with `a < b`. If the ramps `f_n` converge to the continuous `f` for the
+integral and `f_n = c` on `[a,b]` for all large `n`, then `f = c` there. -/
 theorem limit_const {f : C(I, ℝ)} (hf : Tendsto (fun n => intNorm (ramp n - f)) atTop (𝓝 0))
     {a b c : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1)
     (hc : ∀ᶠ n in atTop, ∀ x ∈ Icc a b, rampFun n x = c) : ∀ x ∈ Icc a b, ext f x = c := by
@@ -387,8 +390,8 @@ theorem not_conversely : Tendsto (fun n => intNorm (power n - 0)) atTop (𝓝 0)
   exact ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
     fun h => one_ne_zero (tendsto_nhds_unique tendsto_const_nhds h)⟩
 
-/-- `ana.near.false-one-nearness.witness`. Two norms on a real vector space need not be comparable:
-the maximum on `C([0,1])` is not bounded by a multiple of the integral. No subsequence of the powers
+/-- `ana.near.false-one-nearness.witness`. A norm on a real vector space need not be bounded by a
+multiple of another one: the maximum on `C([0,1])` is not bounded by a multiple of the integral. No subsequence of the powers
 converges for the maximum norm. The integral is at most the maximum, so convergence for the maximum
 implies convergence for the integral, and not conversely. -/
 theorem false_one_nearness :

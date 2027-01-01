@@ -24,6 +24,22 @@ references:
 - grp.order.finite-choice
 - grp.order.transversal
 - grp.order.zorn-equivalents.proof-round-of-implications
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Parts (g) and (h) say what the usual axioms of set theory without choice do not prove, so the omitted principle and the notion of a choice function are needed.
+- atom: grp.order.finite-choice
+  capability: apply
+  reason: Part (a) chooses one element of $X_1$, then one of $X_2$, and so on, relying on the statement that finitely many such choices need no axiom.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: Part (b) uses that every non-empty subset of the natural numbers has a least element, and part (d) uses a well-ordering of the product of the integers with itself.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Part (c) uses that every subgroup contains the identity and so sends each subgroup $H$ to $e$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (d), (g) and (h) choose from cosets, and part (h) restricts a choice function to cosets of the rationals, so the definition of a coset is needed.
 annotations:
   technique_note:
   - None from the registry. Parts (b) to (f) replace a choice by a rule (a well-ordering, an identity

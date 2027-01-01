@@ -29,6 +29,31 @@ references:
 - grp.sylow.order-pq
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It produces an element $a$ of order $3$ because $3$ divides the group order $12$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $a$ gives an automorphism $\kappa$ of the normal subgroup $Q$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It shows that $Q$, being cyclic of order $4$, has an automorphism group of order $2$, determined by the image of $b$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $\kappa^3$ is the identity, the order of $\kappa$ must divide $3$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Since the order of the automorphism group is $2$, the order of $\kappa$ also divides $2$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The commuting elements $a$ and $b$ of coprime orders $3$ and $4$ yield an element $ab$ of order $12$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $12$ generates all $12$ elements, so the group is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, contradicting the required non-abelian group.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.squeeze-by-coprime-divisibility]]:

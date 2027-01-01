@@ -14,3 +14,22 @@ refutes: grp.extensions.false-five-lemma-kernel-into-kernel
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.twisted-classes
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The middle group in the witness is the four-group $V_4$, whose elements $e,n,t,tn$ are used in the maps $\iota$ and $\theta$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The maps $\iota$ and $\pi$ are presented as the injection and quotient map of an extension, so the extension definition is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness asserts that $\theta$, a projection onto a factor, is a homomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The domain of $\iota$ is the cyclic group $C_2$, whose generator is sent to $n$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The fact that the projection of $\langle n\rangle \times \langle t\rangle$ onto its second factor is a homomorphism is used to establish that $\theta$ is a homomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Because $\theta$ is not injective, it cannot be an isomorphism, which needs the group-isomorphism definition.

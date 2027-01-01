@@ -17,3 +17,22 @@ task:
   form: prove
 references:
 - grp.abelian.clt-groups
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: It defines $\mathrm{SL}_2(\mathbb F_3)$ as the group of determinant-one $2\times2$ matrices over the field with three elements used in the question.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The given data about the only element of order $2$ and elements of orders $3$ and $4$ only make sense with the order of an element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) and the data use $Z(G)=\lbrace I,-I\rbrace$ and the condition on $[G:Z(G)]$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) asks whether $G$ has a subgroup of order $12$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound $[G:Z(G)]<12$ in part (b) is about the index of the centre.
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The linked definition and its remark fix the condition $[G:Z(G)]<12$ that part (b) asks about.

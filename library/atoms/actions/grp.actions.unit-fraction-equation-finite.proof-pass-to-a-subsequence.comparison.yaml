@@ -15,3 +15,10 @@ source_proof_group:
 - grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator
 - grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence
 references: []
+requires:
+- atom: grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator
+  capability: read
+  reason: The comparison describes this proof as the constructive one that bounds the smallest denominator and, unwound, bounds every denominator in terms of $k$ and $q$.
+- atom: grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence
+  capability: read
+  reason: The comparison describes this proof as working with $q = 1$, giving no bound and only ruling out an infinite family.

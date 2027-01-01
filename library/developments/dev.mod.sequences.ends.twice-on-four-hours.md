@@ -5,6 +5,8 @@ status: draft
 commission: the reading "arrives-and-dies" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.ends.twice-on-four-hours/checks/
 mathematics: dev.mod.sequences.ends.twice-on-four-hours/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ On the clock with twelve hours $0, 3, 6, 9$ arrive. Multiplication by $4$ kills 
 :::
 
 ::drills middle
+
+::live mod-seq/passes
 
 ## A zero at the end
 
@@ -100,6 +104,8 @@ $$0 \to \mathbb{R} \to S \xrightarrow{\ \frac{d}{dx}\ } S \to 0$$
 is exact. Here a number goes to the constant function with this value.
 
 ::drills ends
+
+::live mod-seq/shadows
 
 ## What exactness is good for
 

@@ -30,3 +30,25 @@ source:
 references:
 - grp.classification.order-8
 - grp.zoo.d4-realisations
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Both groups consist of matrices multiplied as matrices, over $\mathbb{R}$ or over $\mathbb{F}_2$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Case 2 computes with entries in $\mathbb{F}_2$, where $2a = 0$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison counts elements of order $2$ and of order $4$ in each group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The prompt asks whether each group is abelian.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: It justifies that the number of solutions of $x^2 = e$ can tell groups of order $8$ apart.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The list of the five groups of order $8$ lets the count of $6$ solutions single out one of them.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Both groups are identified with $D_4$, the group of symmetries of a square.

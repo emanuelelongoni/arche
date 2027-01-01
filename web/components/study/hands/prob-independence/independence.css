@@ -1,0 +1,187 @@
+/* Drawings of the readings on independence. They share their words and heaps with those on chance. */
+.art .pi-line {
+  fill: none;
+  stroke: var(--field);
+  stroke-width: 2;
+}
+.art .pi-gone {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 4;
+}
+.art .pi-on text {
+  fill: var(--canopy-fg);
+}
+.pi-sides {
+  display: grid;
+  gap: 5px;
+  max-width: 34em;
+  margin: 0 0 18px;
+}
+.pi-sides > * {
+  min-width: 0;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.pi-sides .pi-head {
+  font-style: italic;
+  text-align: left;
+}
+.pi-sides button,
+.pi-grid button {
+  min-height: 36px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.pi-sides button:hover,
+.pi-grid button:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.pi-sides button[aria-pressed="true"] {
+  color: var(--canopy-fg);
+  background: var(--canopy-deep);
+}
+.pi-grid {
+  display: grid;
+  grid-template-columns: 3.1em repeat(3, 74px) 1.6em;
+  gap: 6px;
+  align-items: center;
+  justify-items: stretch;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.pi-grid button {
+  height: 62px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-content: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.pi-grid button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--canopy);
+}
+.pi-grid button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2.5px var(--other);
+}
+.pi-grid button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pi-grid > span {
+  color: var(--ink-3);
+}
+.pi-answers {
+  display: grid;
+  gap: 2px 4px;
+  width: fit-content;
+  text-align: center;
+}
+.pi-answers > * {
+  min-width: 30px;
+  line-height: 1.5;
+}
+.pi-answers .pi-head {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.pi-answers .pi-yes {
+  color: var(--canopy-fg);
+  background: var(--canopy-deep);
+  border-radius: 5px;
+}
+.art .pi-node {
+  cursor: pointer;
+}
+.art .pi-node circle {
+  fill: var(--field);
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+.art .pi-node:hover circle {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.art .pi-node--end circle {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.art .pi-node--ahead circle {
+  fill: var(--canopy-deep);
+}
+.art .pi-node--behind circle {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+svg.art .pi-node text {
+  font-size: 12.5px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+svg.art .pi-node--ahead text {
+  fill: var(--canopy-fg);
+}
+.pi-sheets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 4px 0 18px;
+}
+.pi-sheets figure {
+  margin: 0;
+}
+.pi-sheets svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  border-radius: 4px;
+}
+.pi-sheets figcaption {
+  margin-top: 7px;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-3);
+}
+.pi-sheets .pi-draw {
+  cursor: crosshair;
+  user-select: none;
+}
+.art .pi-paper {
+  fill: var(--air-2);
+}
+.art .pi-lit,
+.art .pi-early {
+  fill: var(--other);
+}
+.art .pi-here {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.16;
+}
+@media (max-width: 720px) {
+  .pi-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .pi-sheets figure:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 290px);
+    justify-self: center;
+  }
+  .pi-grid {
+    grid-template-columns: 3.1em repeat(3, minmax(0, 1fr)) 1.4em;
+  }
+}

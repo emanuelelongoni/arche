@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The question calls $\mathbb{N}$ under addition a monoid that is not a group.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: A congruence is defined as an equivalence relation $\sim$ with $x\sim y$ implying $x+a\sim y+a$.
+- atom: grp.order.congruence-on-group
+  capability: read
+  reason: Part (d) asks for a comparison with congruences on a group.

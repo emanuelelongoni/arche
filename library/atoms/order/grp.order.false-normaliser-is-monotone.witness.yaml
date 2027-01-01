@@ -12,3 +12,13 @@ source:
   last: 491
 refutes: grp.order.false-normaliser-is-monotone
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The witness computes $N_{S_3}(\lbrace e \rbrace) = S_3$ and $N_{S_3}(\langle (1\,2) \rangle) = \langle (1\,2) \rangle$, so the reader needs the definition of the normaliser.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: The refutation exhibits $\lbrace e \rbrace \le \langle (1\,2) \rangle$ whose normalisers are not ordered by inclusion, which is what an order-preserving map would require.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The computation uses the elements and subgroups of $S_3$, in particular that only the elements of $\langle (1\,2) \rangle$ normalise it.

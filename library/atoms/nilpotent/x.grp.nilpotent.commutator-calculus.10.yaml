@@ -15,3 +15,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis is that $G'$ is abelian, and all three iterated brackets lie in $G'$.
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its statement settles the commutator convention under which the iterated brackets $[x,y,z]$ in the claimed identity are read.

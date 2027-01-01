@@ -21,6 +21,19 @@ references:
 - grp.pgroups.false-prime-power-class-sizes
 - grp.pgroups.normal-meets-centre
 - tech.class-equation
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives the non-central class sizes $2$ and $3$ in $S_3$ and its trivial centre, showing why no single $p$ divides both sizes.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: A divisor greater than $1$ is divisible by some prime factor of $|G|$, which need not be the chosen $p$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The final step identifies the corrected argument, when $|G|$ is a power of $p$, as the class-equation proof.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It is the theorem proved by that class-equation argument for groups of prime-power order.
 annotations:
   technique_note:
   - '[[tech.class-equation]].'

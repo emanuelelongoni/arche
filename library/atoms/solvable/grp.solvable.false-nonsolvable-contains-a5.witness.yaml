@@ -15,3 +15,31 @@ references:
 - grp.solvable.nonsolvable-section-criterion
 - grp.zoo.psl2-f7-classes-and-simplicity
 - grp.zoo.psl2-f7-fano-model
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness is the group $GL_3(\mathbb{F}_2)$ of invertible $3\times 3$ matrices over the field with two elements.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries lie in the field with two elements, which is the residue field modulo the prime $2$.
+- atom: grp.zoo.psl2-f7-fano-model
+  capability: apply
+  reason: It states that $GL_3(\mathbb{F}_2)$ has order $168$ and is isomorphic to $PSL_2(\mathbb{F}_7)$.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: The assertion that $GL_3(\mathbb{F}_2)$ is simple follows from the simplicity of the isomorphic group $PSL_2(\mathbb{F}_7)$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The witness must show that $GL_3(\mathbb{F}_2)$ is not solvable.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The text says that the group is perfect and non-trivial before concluding that it is not solvable.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: A non-trivial simple group of order $168$ is not solvable because a simple solvable group would have prime order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $5$ does not divide $168$, Lagrange's theorem forbids a subgroup of order $60$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The excluded subgroup isomorphic to $A_5$ would have order $60$.

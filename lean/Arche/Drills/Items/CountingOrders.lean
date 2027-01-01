@@ -9,11 +9,12 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 
 /-! Certificates for the drills of
 `library/drills/dev.grp.classification.order-statistics.counting-orders.yaml`, and for the claim `m1`
-of the reading. `C n` is the cyclic group with `n` elements, the residues modulo `n` written
-multiplicatively. `DihedralGroup n` is the group of the `2n` symmetries of a regular polygon with `n`
-corners, with the turns `r i` and the reflections `sr i`. `QuaternionGroup 2` is `Q₈`, see `q8`, and
+of the reading. For `n > 0`, `C n` is the cyclic group with `n` elements, the residues modulo `n` written
+multiplicatively. For `n ≥ 3`, `DihedralGroup n` is the group of the `2n` symmetries of a regular polygon
+with `n` corners, with the turns `r i` and the reflections `sr i`. `QuaternionGroup 2` is `Q₈`, see `q8`, and
 `QuaternionGroup 3` is the dicyclic group with `12` elements. `count G n` is the number of elements
-of order `n` in `G`. -/
+of order `n` in `G`. All these numbers are values of `Nat.card`, which is the number of elements for a finite
+set and `0` for an infinite one. -/
 
 set_option autoImplicit false
 
@@ -25,7 +26,7 @@ open scoped Quaternion
 
 /-! ### Tools for counting -/
 
-/-- An order can be read off from finitely many powers. -/
+/-- For a given positive `n`, the powers up to `n` show whether the order is `n`. -/
 theorem order_iff {G : Type*} [Group G] {n : ℕ} (hn : 0 < n) (g : G) :
     orderOf g = n ↔ g ^ n = 1 ∧ ∀ m ∈ Finset.range n, 0 < m → g ^ m ≠ 1 := by
   rw [orderOf_eq_iff hn]
@@ -41,7 +42,7 @@ theorem count_eq {G : Type*} [Group G] [Fintype G] [DecidableEq G] {n : ℕ} (hn
 /-- The squares of a group. -/
 def squares (G : Type*) [Group G] : Set G := {s | ∃ x, s = x ^ 2}
 
-/-- The number of pairs `(x, y)` with `xy = yx`. -/
+/-- The number of pairs `(x, y)` with `xy = yx`, for a finite group; `0` if there are infinitely many. -/
 noncomputable def commuting (G : Type*) [Group G] : ℕ :=
   Nat.card {p : G × G // p.1 * p.2 = p.2 * p.1}
 
@@ -148,8 +149,8 @@ groups whose centres have two elements each; isomorphic groups that consist of p
 matrices; and isomorphic groups with a bijection that is not a homomorphism.
 The explanation: an isomorphism keeps orders and carries squares to squares; centres of the same size
 also occur for groups that are not isomorphic (`D₄` and `Q₈`); every finite group can be written with
-permutations and with matrices; and if two groups have at least three elements, fewer than half of
-the bijections between them are homomorphisms. -/
+permutations and with matrices; and if two isomorphic finite groups have at least three elements, fewer
+than half of the bijections between them are homomorphisms. -/
 theorem prove_that_they_differ :
     ((∀ (G H : Type*) [Group G] [Group H] [Finite G] [Finite H],
         count G 2 = 5 → count H 2 = 3 → IsEmpty (G ≃* H)) ∧
@@ -310,7 +311,8 @@ theorem split_two_p {G : Type*} [Group G] {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2
       rw [h]; ring
     rw [map_inv, powers_apply, ← conj_pow, ht, e, inv_pow]
 
-/-- Two groups with `2p` elements are isomorphic if they have equally many elements of order `2`. -/
+/-- For an odd prime `p`, two groups with `2p` elements are isomorphic if they have equally many elements of
+order `2`. -/
 theorem iso_two_p {G H : Type*} [Group G] [Group H] {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2)
     (hG : Nat.card G = 2 * p) (hH : Nat.card H = 2 * p) (h : count G 2 = count H 2) :
     Nonempty (G ≃* H) := by
@@ -421,7 +423,7 @@ theorem twelve : IsEmpty (C 12 ≃* QuaternionGroup 3) := by
   exact TwentyAndTwentyEight.dicyclic_not_comm (n := 3) (by norm_num)
     ((TwentyAndTwentyEight.comm_congr e).1 fun x y => mul_comm x y)
 
-/-- Every group with `2p` elements is cyclic or the group of the symmetries of a regular polygon with
+/-- For an odd prime `p`, every group with `2p` elements is cyclic or the group of the symmetries of a regular polygon with
 `p` corners, as soon as these two have `1` and `p` elements of order `2`. -/
 theorem list_two_p {G : Type*} [Group G] {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2)
     (hG : Nat.card G = 2 * p) (hc : count (C (2 * p)) 2 = 1) (hd : count (DihedralGroup p) 2 = p) :
@@ -595,7 +597,7 @@ square and `160` in `C₂ × Q₈`.
 The explanation: in `Q₈` all `8` elements commute with `x = ±1`, and with each other `x` commute
 exactly its powers, which are `4`. In the symmetries of a square all commute with `e` and the half
 turn, and exactly `4` with each other element. In `A × B` with `A` commutative only the second entries
-matter, and the number is `|A| · |A|` times the number for `B`. In a commutative group with `16`
+matter, and the number is `|A| · |A|` times the number for `B` (for finite groups; otherwise both sides are `0`). In a commutative group with `16`
 elements it is `256`. -/
 theorem commuting_pairs :
     (commuting (QuaternionGroup 2) = 40 ∧ commuting (DihedralGroup 4) = 40 ∧
@@ -792,7 +794,8 @@ theorem homs_bijective {K G : Type*} [Group K] [Group G] {n : ℕ} (hn : 0 < n)
   · exact ⟨monoidHomOfForallMemZpowers hc (orderOf_dvd_of_pow_eq_one (by rw [o]; exact x.2)),
       Subtype.ext (monoidHomOfForallMemZpowers_apply_gen hc _)⟩
 
-/-- The number of homomorphisms from a cyclic group with `n` elements. -/
+/-- The number of homomorphisms from a cyclic group with `n` elements. If there are infinitely many, both
+sides are `0`. -/
 theorem homs_card (K G : Type*) [Group K] [Group G] [IsCyclic K] {n : ℕ} (hn : 0 < n)
     (hK : Nat.card K = n) : Nat.card (K →* G) = Nat.card {x : G // x ^ n = 1} := by
   obtain ⟨c, hc⟩ := IsCyclic.exists_generator (α := K)

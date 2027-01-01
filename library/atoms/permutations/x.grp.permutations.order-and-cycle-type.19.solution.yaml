@@ -30,6 +30,31 @@ references:
 - grp.permutations.squares-in-sn
 - tech.bezout-on-exponents
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Parts 2 and 3 describe how squaring a cycle gives one cycle of odd length or two cycles of equal length, and how this determines the possible sorting of the cycles of $\sigma$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Exponent laws give $\rho=\rho^{L+1}=(\rho^2)^{(L+1)/2}=c^{(L+1)/2}$ and the corresponding interleaving computations.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: It allows cycles placed on disjoint supports to be multiplied in any order and ensures the product of chosen roots squares to $\sigma$.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: It defines the orbit of a point under a permutation, so the supports $A$ and $B$ of $c$ and $c'$ are recognised as the orbits of points under $\langle cc'\rangle$.
+- atom: comb.count.binomial
+  capability: read
+  reason: It explains the factor $\binom{m}{2j}$ for choosing which $2j$ of the $m$ cycles are to be paired.
+- atom: grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave
+  capability: apply
+  reason: The verifications that the chosen odd root and each of the $\ell$ interleavings really square to the given cycles are those carried out in this proof.
+- atom: x.grp.permutations.order-and-cycle-type.03.solution
+  capability: apply
+  reason: It supplies the count $m!/(2^{m/2}(m/2)!)$ of ways to split the $m$ cycles into $m/2$ unordered pairs, and likewise $(2j)!/(2^j j!)$ for the chosen cycles.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts for different cycle lengths multiply because the choices on disjoint supports are independent, giving the product over $\ell$ used in the count.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] (the unique root of an odd cycle), [[tech.count-by-successive-choices]].'

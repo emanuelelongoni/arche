@@ -13,3 +13,22 @@ source:
 refutes: grp.pgroups.false-maximal-normal-abelian-self-centralising-in-general
 references:
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The counterexample is the group of order $24$ supplied by the linked definition, so you need it to know which group has the listed normal subgroups.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: read
+  reason: The linked data sheet supplies the normal-subgroup data of the group of order $24$, so you need it to justify the list used with $Z$ and $Q_8$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The counterexample uses the classification of the normal subgroups of $G$, so the reader must know the defining condition for a subgroup to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Since only $1$ and $Z$ are abelian among the normal subgroups, the meaning of abelian decides that $Z$ is the only maximal normal abelian subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ is the centre of $G$, so every element of $G$ commutes with it and its centraliser is all of $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conclusion that the centraliser of $Z$ is all of $G$ is the value that contradicts $Z$ being its own centraliser.

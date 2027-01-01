@@ -74,6 +74,31 @@ references:
 - tech.iterate-until-it-settles
 - tech.prove-it-with-room
 - top.compact.extension.proof
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: It supplies the property of a compact set that every sequence has a convergent subsequence, used in step (b).
+- atom: ana.contract.contraction
+  capability: read
+  reason: It defines a complete space, where coming close to each other is enough for a limit in step (b).
+- atom: ana.cont.continuous
+  capability: read
+  reason: It defines continuity, the property whose compatibility with the chosen limit is checked in step (c).
+- atom: ana.near.sequences
+  capability: read
+  reason: It makes continuity testable by sequences, so a convergent sequence of points keeps the property in step (c).
+- atom: top.baire.closed-limit
+  capability: read
+  reason: It says that a closed set contains the limit of a sequence eventually in it, the second example of a property compatible with limits.
+- atom: ana.line.bolzano-weierstrass
+  capability: read
+  reason: It gives convergent subsequences of bounded sequences of numbers in the compact case of step (b).
+- atom: ana.line.cauchy
+  capability: read
+  reason: It gives the criterion by which a sequence of numbers comes close to each other and converges in step (b).
+- atom: ana.contract.arzela-ascoli
+  capability: read
+  reason: It supplies the convergent subsequence of functions in the function case of step (b).
 grain: strategy
 parts:
 - id: cue

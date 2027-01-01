@@ -37,6 +37,28 @@ references:
 - tech.count-by-successive-choices
 - tech.do-linear-algebra-over-fp
 - tech.tabulate-and-guess
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Part 1 says that a tuple generates $G$ exactly when its images span $V=G/\Phi(G)$, which reduces generation in parts (c) and (d) to spanning.
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: It gives $|G|=|\Phi(G)|\,p^d$ and the dimension $d$ of $V=G/\Phi(G)$ used in the cancellation of $|\Phi(G)|^d$ and in $|\Phi(G)|^k$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formulas in parts (c) and (d) use $|GL_d(\mathbb{F}_p)|$ as the number of ordered bases of $\mathbb{F}_p^d$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each vector tuple has $|\Phi(G)|^k$ preimages in $G^k$, so the same factor occurs in numerator and denominator.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: It gives the count $(p^k-1)(p^k-p)\cdots(p^k-p^{d-1})$ for the independent row tuples chosen in part (d).
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The columns span exactly when the rank is $d$, which means that the $d$ rows are linearly independent vectors of $\mathbb{F}_p^k$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proportions in parts (c), (d) and the numerical instances are obtained by multiplying choices and dividing by the number of all tuples.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-by-successive-choices]], [[tech.do-linear-algebra-over-fp]].'

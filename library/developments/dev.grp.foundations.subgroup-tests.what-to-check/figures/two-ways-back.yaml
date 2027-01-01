@@ -1,0 +1,45 @@
+# The two proofs of the finite test. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground and meet at the top. The ground: H is finite and closed under products, and in a group one can cancel. Left stem: two powers
+  of a are equal; so a power of a with a positive exponent is e. Right stem: multiplying by a keeps different elements of H different; so it reaches every element
+  of H, also a and e. At the top both have found e and the inverse of a in H.
+caption: 'Both proofs use that $H$ is finite, and both cancel. The left one uses this for the powers of one element, the right one for all elements of $H$ at once.'
+height: {wide: 580, narrow: 640}
+ground: {wide: 424, narrow: 470}
+rooms:
+  goal:
+    text: '$e$ and $a^{-1}$ lie in $H$'
+    wide: [50, 46, 40, 60]
+    narrow: [50, 44, 66, 60]
+    tone: goal
+  back:
+    text: '$a^n = e$ with $n \ge 1$,<br>and so $a \cdot a^{n-1} = e$'
+    wide: [23, 196, 36, 96]
+    narrow: [22.5, 196, 43, 108]
+  repeat:
+    text: 'Two of the powers<br>$a, a^2, \dots$ are equal'
+    wide: [23, 344, 36, 96]
+    narrow: [22.5, 360, 43, 108]
+  every:
+    text: 'It reaches every<br>element: $ax = a$<br>and $ay = e$'
+    wide: [77, 196, 36, 96]
+    narrow: [77.5, 196, 43, 108]
+  apart:
+    text: 'Multiplying by $a$<br>keeps different<br>elements different'
+    wide: [77, 344, 36, 96]
+    narrow: [77.5, 360, 43, 108]
+  root:
+    text: '$H$ is finite and closed under products.<br>In a group one can cancel.'
+    wide: [50, 508, 62, 84]
+    narrow: [50, 566, 88, 96]
+    tone: ground
+struts:
+  - [back, goal, 15, -30]
+  - [every, goal, 15, 30]
+  - [repeat, back, 14, 0]
+  - [apart, every, 14, 0]
+  - [root, repeat, 17, -60]
+  - [root, apart, 17, 60]
+routes:
+  - {text: one<br> element, wide: [7, 430], narrow: [12, 452]}
+  - {text: the whole<br> set, wide: [93, 430], narrow: [88, 452]}

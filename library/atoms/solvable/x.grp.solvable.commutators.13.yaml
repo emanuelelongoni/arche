@@ -16,3 +16,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The question names $c=[x,y]$ and asks about the identities $[x^m,y]=c^m$ and $[x,y^n]=c^n$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The only hypothesis is that $c$ commutes with one of $x$ and $y$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proposed identities involve the powers $c^m$, $c^n$, $x^m$ and $y^n$.

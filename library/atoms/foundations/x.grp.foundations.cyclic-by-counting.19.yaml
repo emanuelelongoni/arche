@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis of part (a) is that $G$ is a finite abelian group, and the proof uses its commutativity.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks to prove that $G$ is cyclic while part (b) says that $Q_8$ is not cyclic.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The condition in the question is expressed with the power $x^p=e$, so integer powers in a group are needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) asks for the elements of $Q_8$ at which the proof fails, so the definition of this group is required.

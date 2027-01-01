@@ -24,6 +24,31 @@ references:
 - grp.series.order-from-factors
 - grp.solvable.p-groups-supersolvable
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: The quotient $G/K$ is a non-trivial finite $p$-group because this theorem says that passing to a quotient preserves the property of being a $p$-group.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Part 1 of this theorem turns the chief factor $H/K$ into a minimal normal subgroup of $G/K$.
+- atom: grp.pgroups.minimal-normal-order-p
+  capability: apply
+  reason: The minimal normal subgroups of the non-trivial finite $p$-group $G/K$ have order $p$ and lie in its centre.
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: The existence of a chief series $G=G_0>G_1>\cdots>G_m=1$ is guaranteed by this theorem.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The equality $p^n=|G|=p^m$ follows from the order formula along the chief series.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The terms $G_i$ are normal in $G$ and the factors are chief factors by the definition recalled here.
+- atom: grp.series.composition-series
+  capability: read
+  reason: That the chief series is a composition series is seen from the definition of a composition series given there.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: A factor of prime order $p$ is simple, as that entry records for groups of prime order.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]]: a statement about the factor $H/K$ becomes a statement about a minimal

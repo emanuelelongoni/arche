@@ -19,3 +19,16 @@ source:
 references:
 - grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
 - grp.permutations.count-by-cycle-type
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: The cycle type is introduced as a finite multiset of cycle lengths, with multiplicity counted as in this definition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycles of a permutation and the fixed points counted as cycles of length $1$ use this definition of cycles and fixed points.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: That the cycles of each permutation partition $[n]$, so the cycle-type entries add to $n$, is the disjoint cycle decomposition.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The numbers of permutations of the five cycle types in $S_4$ are $1$, $6$, $3$, $8$ and $6$ as supplied by that theorem.

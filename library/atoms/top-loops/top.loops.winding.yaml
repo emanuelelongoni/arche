@@ -20,3 +20,10 @@ requires:
 annotations:
   quoted:
   - Pinned AddCircle.windingNumberIso and windingNumber_eq_div. The period and direction fix the sign.
+lean:
+  path: lean/Arche/Lessons/Winding.lean
+  declaration: Arche.Lessons.Winding.winding
+  scope: At every point b the winding number is a bijection from the fundamental group to the integers and turns
+    the product, in either order of the paths, into addition. It equals the difference of the end values divided
+    by four for every continuous real lift of the loop, and every loop has such a lift. The bijection and the
+    formula are taken from Mathlib's AddCircle.windingNumberIso and AddCircle.windingNumber_eq_div, at period four.

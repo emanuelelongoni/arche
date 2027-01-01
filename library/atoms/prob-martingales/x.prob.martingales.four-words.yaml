@@ -14,6 +14,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.chance.endless
+  capability: read
+  reason: The fair coin is tossed again and again, so events such as one word appearing before another are events on the endless sequence of tosses.
+- atom: prob.chance.discrete
+  capability: read
+  reason: Part (b) compares which word appears sooner on average, which is the expectation of an unbounded whole-number waiting time.
 exercises:
 - atom: prob.martingales.two-words
   capability: apply

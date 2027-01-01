@@ -1,0 +1,100 @@
+id: ana.asymptotics.saddle.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Enlarge the pass
+gist: Near the pass the exponent is a quadratic function, and in a direction that leads down on both sides the integral
+  is a bell curve.
+body: |-
+  *The idea*
+
+  Along the path the absolute value of $e^{\lambda f}$ has one highest point. So the proof of [[ana.asymptotics.laplace]] works once more. Only the bell has a complex width.
+
+  *The argument*
+
+  Let $A=-f''(z_0)w^2$, so $\operatorname{Re}A>0$, and let $h(t)=f(\gamma(t))-f(z_0)$.
+
+  *Step 1.* We have $h(t)=-\frac A2t^2+o(t^2)$ for $t\to0$. Since $f'(z_0)=0$, Taylor's formula gives $f(z)-f(z_0)=\frac12f''(z_0)(z-z_0)^2+O(|z-z_0|^3)$. And $\gamma(t)-z_0=wt+o(t)$. So there is $\delta>0$ with $\operatorname{Re}h(t)\le-\frac{\operatorname{Re}A}4t^2$ for $|t|\le\delta$, and $\gamma$ is continuously differentiable there.
+
+  *Step 2.* The part of the path with $|t|\ge\delta$ does not matter. By compactness there is $\eta>0$ with $\operatorname{Re}h(t)\le-\eta$ for these $t$. So this part, multiplied by $\sqrt\lambda e^{-\lambda f(z_0)}$, is at most $\sqrt\lambda e^{-\lambda\eta}$ times a constant.
+
+  *Step 3.* The part with $|t|\le\delta$ tends to $g(z_0)w\int_{-\infty}^\infty e^{-Au^2/2}\,du$. Put $t=\frac u{\sqrt\lambda}$. The integral becomes
+  $$\int_{-\delta\sqrt\lambda}^{\delta\sqrt\lambda}g(\gamma(t))\,\gamma'(t)\,e^{\lambda h(t)}\,du\qquad\text{with }t=\frac u{\sqrt\lambda}.$$
+  By the first step the integrand tends to $g(z_0)we^{-Au^2/2}$ for every $u$, and its absolute value is at most a constant times $e^{-\operatorname{Re}(A)u^2/4}$. Use [[ana.measure.dominated]].
+
+  *Step 4.* For $\operatorname{Re}A>0$ we have $\int_{-\infty}^\infty e^{-Au^2/2}\,du=\sqrt{\frac{2\pi}A}$, with the root that has a positive real part. For real $A$ this is [[ana.integral.gaussian]]. Both sides are holomorphic in $A$ on the half plane $\operatorname{Re}A>0$. So they agree everywhere there, by [[ana.complex.identity]].
+
+  *Step 5.* The last two sentences of the statement hold. The number $w\sqrt{\frac{2\pi}{-f''(z_0)w^2}}$ has the square $-\frac{2\pi}{f''(z_0)}$. So it is one of two numbers, whatever $w$ is, and $-w$ gives the other sign. In a convex open set a holomorphic function has an antiderivative, by [[ana.complex.goursat]]. So the integral depends only on the ends of the path. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+proves: ana.asymptotics.saddle
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit under the integral after the substitution.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the area under the bell curve.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry the formula from positive numbers to a half plane.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Find an antiderivative in a convex set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The pass is quadratic
+  output: Along the path the exponent is a quadratic function up to a smaller error.
+- id: s2
+  title: Far from the pass
+  output: The part of the path with |t| at least δ does not matter.
+  after:
+  - s1
+- id: s3
+  title: Near the pass
+  output: The other part tends to an integral over a bell curve of complex width.
+  after:
+  - s1
+- id: s4
+  title: The complex bell
+  output: The integral of exp(-Au²/2) is the root of 2π/A.
+- id: s5
+  title: Direction and path
+  output: The limit depends on the direction only by its sign, and in a convex set the integral depends only on the
+    ends.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: f and g are holomorphic
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: f'(z_0) = 0 and f''(z_0) ≠ 0
+  used_in:
+  - s1
+  - s5
+- hypothesis: The real part of f along the path is largest at z_0 only
+  used_in:
+  - s2
+- hypothesis: The direction w leads down on both sides
+  used_in:
+  - s1
+  - s3
+  - s4
+techniques:
+- atom: tech.enlarge-until-something-remains
+  citation: The pass is enlarged by the factor $\sqrt\lambda$. The higher terms of $f$ fade, and a bell curve with
+    a complex width comes to rest.
+  distance: 1
+  span:
+  - s1
+  - s3

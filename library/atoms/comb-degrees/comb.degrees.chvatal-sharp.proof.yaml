@@ -17,6 +17,10 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The construction joins each vertex of $A$ to all other vertices and checks the degrees and the absence of a cycle through all vertices.
 proves: comb.degrees.chvatal-sharp
 parts:
 - id: argument

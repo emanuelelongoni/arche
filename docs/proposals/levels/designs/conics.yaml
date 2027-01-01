@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if a conic is studied by its points, its tangents or its equation of degree two, over the real numbers or another field. What projective maps do to conics is taken from the inquiry on projective geometry, circles have their own inquiry, and quadratic forms in more variables belong to bilinear forms. Rational points without a given first one belong to the inquiry on Hasse's principle, and curves of degree three to that on cubic curves.
 readings:
   - id: why-distances-cones-equations-give
+    exists: dev.geo.conics.cone.same-at-both-ends
     question: Why do distances, cones and equations give the same curves?
     role: spine
     answer: >-
@@ -35,6 +36,7 @@ readings:
       The wrong turn is that the cut must be blunt at the wide end of the cone and pointed at the narrow end, like an egg. It breaks because the plane meets the two sides of the cone at different angles, and this cancels the widening exactly. The proof shows it, since it treats the two balls alike and does not know which one is small. The proof that teaches most is that of geo.conics.dandelin-ellipse, told with the two equal tangents. The foci are found in it and not defined. The calculation in geo.conics.dandelin (c) is needed for the converse, that every point with this sum of distances lies on the cone. The picture is the cone from the side with the balls of radius 1 and 9 and the plane as a line, and beside it the cone in space with one point $X$ and its two pairs of equal tangents. Take the cone $x^2+y^2=z^2$ and the plane $\sqrt7x+5z=9\sqrt2$ of geo.table.eg-cone, and keep this ellipse as the table of the later pages. Say why each point of the cut lies between the two circles in which the balls touch the cone, since otherwise the two lengths would have to be subtracted. Say what the word conic means, and name the distance $2\sqrt7\approx5.29$ of its foci, since the next page begins with it. Say that one cone contains every ellipse up to its place, but not every hyperbola. A cone with a right angle at its tip has no hyperbola whose asymptotes form an angle of more than $90^\circ$ around it.
 
   - id: where-rays-light-go
+    exists: dev.geo.conics.light.forty-folds
     question: Where do rays of light go?
     role: spine
     answer: >-
@@ -56,6 +58,7 @@ readings:
       The wrong turn is that light takes the shortest way from the first focus to the wall and on to the second. All these ways have the same length 8. What is shortest at $P$ is the way over the tangent at $P$. If a wall touches the ellipse at $P$ from inside, the way over $P$ is even the longest among the ways over this wall. The law of the mirror depends only on the tangent. The proof that teaches most is that of geo.table.folds. A broken way of constant length is unfolded and becomes the radius of a circle. The mark is at the distance $2\sqrt7\approx5.29$. The picture is the disc with its creases, and then one crease with $F_1$, $G$, $P$ and the equal angles. A ray through the foci tends to the long axis, and quickly. On the table the tangent of half the angle with the axis is divided by about 4.9 each time, once the ray runs away from the other focus. The page proves in a line that the points with the same distance from two points form the line perpendicular to the segment between them. Close with x.geo.conics.feet.
 
   - id: what-ball-never-crosses
+    exists: dev.geo.conics.table.never-forgets
     question: What does a ball on an elliptic table never cross?
     role: spine
     answer: >-
@@ -78,6 +81,7 @@ readings:
       The wrong turn comes from the page before. A ray through a focus comes as near to the long axis as one likes, so one expects that every ball does so in the end. It breaks at the kept number. For a ray through a focus it is 0 and stays 0. For the kick towards $(3,0)$ it is 1 on every line, and the free region has the half axes $\sqrt8$ and 1. The border in the opening is at $\sqrt7$, the focus. The proof that teaches most is Step 2 of geo.table.caustic.proof. The product is $d_1d_2\langle f_1,n\rangle\langle f_2,n\rangle$. The distances $d_1,d_2$ stay, and the mirror makes the two inner products change places. There is a second way, by folding. Let $G$ and $G'$ be the mirror images of the first focus in a line of the path and in the next one, which meet at $P$. The triangles $F_2PG$ and $F_2PG'$ have two equal sides and the same angle at $P$, so $|F_2-G|=|F_2-G'|$. As $|F_2-G|^2=4(k+c^2)$, this is the kept number again. If $k>0$, the page before says that the line is a tangent of the ellipse that belongs to the circle around $F_2$ through $G$. That the ellipse is smaller than the table needs one line, since a chord of the table has $w^2<16u^2+9v^2$ and so $k<9$. The picture has three paths on one table, one around an ellipse, one through the foci and one between the branches of a hyperbola. State the law of reflection first. Close with x.geo.table.kick, parts (a) and (c). For a ball on the long axis the place alone decides which case it is, unless it is kicked along the axis.
 
   - id: why-is-way-always-twenty
+    exists: dev.geo.conics.box.always-twenty
     question: Why is the way always 20?
     role: tangent
     answer: >-
@@ -98,6 +102,7 @@ readings:
       The wrong turn is to look for symmetry. The rhombus and the rectangle are symmetric in both axes, but a path from another point is only a parallelogram, and nothing seems to be left. What is left is the four tangents. The proof that teaches most is Step 4 of geo.table.box.proof, where the length is found without a single corner. The picture is one path in its rectangle of tangents, with the circle of radius 5 through the corners, and beside it a second path in another rectangle in the same circle. To find the path from a given point, draw the tangent there, and through its two common points with the circle draw the perpendicular lines. These are the next tangents, and they touch the table at the next and the last bounce. The inner ellipse has the half axes 3.2 and 1.8. The circle is used again at the end of the inquiry. Close with x.geo.table.kick, part (b).
 
   - id: how-many-points-fix-conic
+    exists: dev.geo.conics.five.moved-nail
     question: How many points fix a conic?
     role: spine
     answer: >-
@@ -124,6 +129,7 @@ readings:
       The wrong turn is a count. An ellipse has a centre, a direction and two half axes, which makes five numbers, so five points should fix an ellipse. It breaks twice. Five points may fix a hyperbola. And if four of them lie on a line, this line together with any line through the fifth point will do. Six coefficients up to a common factor is the right count, but one still has to prove that the five conditions are independent. The proof that teaches most is that of geo.projective.five-points, where two conics through the five points are combined into one with a sixth point on a line, and this one breaks into lines. The picture is the four nails with an ellipse, a pair of parallel lines and a hyperbola of the family $\frac{x^2}{16}+\frac{y^2}9+\lambda xy=1$, and beside it the table with the lines from $(-4,0)$. The best use of the count is geo.conics.false-parallel. A curve at a constant distance from an ellipse that is no circle looks like an ellipse, but eight of its points lie on no common conic. Problems are x.geo.projective.pencil, which the nails use, and x.geo.table.rational.
 
   - id: when-sixth-point-on-conic
+    exists: dev.geo.conics.ruler.sixth-point
     question: When is a sixth point on the conic through five?
     role: spine
     answer: >-
@@ -149,6 +155,7 @@ readings:
       The wrong turn is to find the equation from the five points and to test the sixth. This works, but it explains nothing, since the answer contains only lines and the equation is thrown away at the end. The proof that teaches most is that of geo.table.pascal-converse. The product of three sides minus a multiple of the product of the three others has degree three. If it has four zeros on a line, the line is a factor, and a conic is left. In Pascal's theorem itself the conic is the factor and the line is left. Show the two side by side. The picture is the construction with the ruler in three steps, and the two hexagons with their lines. On the table take the hexagon $(4,0)$, $(0,3)$, $(0,-3)$, $(-4,0)$, $(3.2,\,-1.8)$, $(-3.2,\,1.8)$. Its opposite sides meet in $(8,-3)$, $(0,0)$ and $(-8,3)$, and these are on one line. Another order of the same six points usually gives another line, and one order is enough for the test. From the dual conic on speak only of real numbers.
 
   - id: if-one-triangle-fits
+    exists: dev.geo.conics.triangles.five-tangents
     question: If one triangle fits between two ellipses, do others fit?
     role: spine
     answer: >-
@@ -170,6 +177,7 @@ readings:
       The wrong turn is to turn the triangle a little and to correct its corners. Each correction moves another side off the inner ellipse, and one never sees why the errors should cancel. The proof that teaches most is Step 4 of geo.table.two-triangles.proof. Pascal's theorem for the six points in one order says that $W$, the common point of $AC'$ and $BB'$, lies on the line $UV$. The converse for the six sides in another order needs that $AC'$, $BB'$ and $UV$ pass through one point. This is the same fact. The picture is two triangles between two ellipses, with the three points $U$, $V$, $W$ on their line. The case that the two triangles share a corner is settled first, since then they are equal. Of geo.conics.euler-triangle state only the result. Together with geo.shapes.radii.proof it says which coins fit into a ring of triangles, and this redeems the promise in the inquiry on triangles. That the radius 7 is the sum of the half axes is shown on the next page.
 
   - id: when-chain-tangents-close
+    exists: dev.geo.conics.chains.another-measure
     question: When does a chain of tangents close?
     role: spine
     answer: >-

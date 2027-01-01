@@ -3,7 +3,7 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  True. Let $G$ have order $12$, with its subgroups of order $4$ cyclic. It has at least one subgroup of order $3$, by Sylow's theorem; so it is enough to show that it does not have more than one. Suppose it has more than one. The number of these divides $4$ and is congruent to $1$ modulo $3$ ([[grp.sylow.counting]]), so it is $4$. Two different subgroups of order $3$ meet only in $e$, so they contain $4 \times 2 = 8$ elements of order $3$. That leaves $4$ elements. A subgroup of order $4$ exists by Sylow's theorem, and it contains no element of order $3$, so it consists of exactly those $4$ elements; hence there is exactly one, $P$, and it is normal, being the only subgroup of its order. By hypothesis $P = \langle c \rangle$ is cyclic of order $4$.
+  True. Let $G$ have order $12$, with its subgroups of order $4$ cyclic. It has at least one subgroup of order $3$, by Sylow's theorem; so it is enough to show that it does not have more than one. Suppose it has more than one. The number of these divides $4$ and is congruent to $1$ modulo $3$ ([[grp.sylow.counting]]), so it is $4$. Any two different subgroups of order $3$ meet only in $e$, so the four contain $4 \times 2 = 8$ elements of order $3$. That leaves $4$ elements. A subgroup of order $4$ exists by Sylow's theorem, and it contains no element of order $3$, so it consists of exactly those $4$ elements; hence there is exactly one, $P$, and it is normal, being the only subgroup of its order. By hypothesis $P = \langle c \rangle$ is cyclic of order $4$.
 
   Let $G$ act on $P$ by conjugation. This gives a homomorphism from $G$ to the automorphism group of $P$, which has order $2$: a generator goes to one of the two generators. An element $x$ of order $3$ maps to an element whose order divides both $3$ and $2$, that is to the identity; so $x c x^{-1} = c$. Then $x$ and $c$ commute and have coprime orders $3$ and $4$, so $xc$ has order $12$ ([[grp.foundations.commuting-coprime-orders]]) and $G$ is cyclic. A cyclic group has only one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), against the assumption. So $G$ has exactly one subgroup of order $3$.
 
@@ -40,6 +40,34 @@ references:
 - tech.compute-order-as-lcm
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The proof begins by knowing that a subgroup of order $3$ exists in a group of order $12$, and later uses one of order $4$, both supplied by Sylow's existence theorem.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of subgroups of order $3$ divides $4$ and is congruent to $1$ modulo $3$, so it is $4$ when not one.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once $P$ is the only subgroup of order $4$, it is a Sylow $2$-subgroup and hence normal.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Since $P$ is normal, $G$ acts on its subgroup $P$ by conjugation, giving a homomorphism into the automorphism group of $P$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of the cyclic group $P$ of order $4$ has order $2$, since a generator can go only to one of the two generators.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: An element $x$ of order $3$ maps to an element whose order divides $3$; since the target has order $2$, its order also divides $2$ and it is the identity.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Since $x$ commutes with $c$ and their orders $3$ and $4$ are coprime, $x c$ has order $12$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has only one subgroup of each order dividing its order, which contradicts the existence of four subgroups of order $3$.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The intersection of two subgroups of order $3$ has order dividing $\gcd(3,3)=3$, and because the subgroups are distinct it is not $3$, so it is $\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.act-on-normal-subgroup-by-automorphisms]],

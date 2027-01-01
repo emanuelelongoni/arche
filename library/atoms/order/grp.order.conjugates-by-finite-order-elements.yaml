@@ -10,6 +10,13 @@ source:
   first: 187
   last: 197
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that $g$ has finite order.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The hypothesis and conclusion concern the conjugate subgroup $gHg^{-1}$.
 relations:
 - relation: specialises
   target: grp.order.conjugates-form-antichain

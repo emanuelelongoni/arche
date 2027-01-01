@@ -13,8 +13,8 @@ Certificate for the claim `m4` of `dev.ana.line.equivalent-forms.six-promises`, 
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- If `1, 2, 3, …` had an upper bound, one could select a convergent sequence from it. But any two
-of these numbers are at least 1 apart. -/
+/-- Suppose that *Select* holds. If `1, 2, 3, …` had an upper bound, one could select a convergent
+sequence from it. But any two different ones of these numbers are at least 1 apart. -/
 theorem companion (h : Select K) : Companion K := by
   intro y
   by_contra! bd
@@ -38,7 +38,7 @@ theorem bounded {x : ℕ → K} (hx : Settles x) : ∃ B, ∀ n, x n ∈ Set.Icc
   · linarith [first n l]
   · linarith [abs_sub_abs_le_abs_sub (x n) (x N), hN n l N le_rfl, first N le_rfl]
 
-/-- A few find the place, and the others are drawn along. -/
+/-- If a subsequence of a sequence that settles converges to `s`, the whole sequence does. -/
 theorem drawn_along {x : ℕ → K} (hx : Settles x) {i : ℕ → ℕ} (hi : StrictMono i) {s : K}
     (hs : Lim (fun k => x (i k)) s) : Lim x s := by
   intro e he
@@ -54,7 +54,7 @@ theorem certificate (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K
     -- from Select to Settle, and nobody is infinitely large
     (Select K → Companion K ∧ Settle K) ∧
     -- on the way, in every ordered field: a sequence that settles stays between two bounds, and if a
-    -- subsequence converges, all its terms converge to the same place
+    -- subsequence converges, the whole sequence converges to the same limit
     (∀ x : ℕ → K, Settles x → ∃ a b, ∀ n, x n ∈ Set.Icc a b) ∧
     (∀ x : ℕ → K, Settles x → ∀ i : ℕ → ℕ, StrictMono i → ∀ s,
       Lim (fun k => x (i k)) s → Lim x s) := by

@@ -26,6 +26,28 @@ references:
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: It gives the displayed formula $(xy)^p=x^py^p[y,x]^{p(p-1)/2}$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since $[x,y]$ is central it commutes with $x$ and $y$, allowing the power-of-a-product theorem to be applied.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites $[y,x]^{p(p-1)/2}$ as $([y,x]^p)^{(p-1)/2}$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equality $(xy)^p=x^py^p$ is precisely the product-preservation condition showing that $g$ mapped to $g^p$ is a homomorphism.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof works with $[x,y]$ and the opposite commutator $[y,x]$.
+- atom: grp.solvable.pair-commutators-in-s3-and-d4
+  capability: apply
+  reason: It supplies the commutators of $D_4$, namely $e$ and $r^2$, for the counterexample at $p=2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies $sr$ as a reflection with $(sr)^2=e$ and gives $s^2r^2=r^2\ne e$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'

@@ -32,6 +32,31 @@ references:
 - tech.split-with-a-section
 - tech.split-with-a-section.eg-torsion-splits-off
 - x.grp.extensions.split-extensions.11
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Since $f(x,y)=2x-3y$ sends $(6,4)$ to $0$, the universal property of the quotient induces $\bar f:A\to\mathbb{Z}$.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: The identification $T=\ker\bar f$ uses the definition of torsion elements and the fact that they form a subgroup.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Because $\ker\bar f$ is finite, every element of it has finite order, which places $\ker\bar f$ inside the torsion subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjection $\bar f:A\to\mathbb{Z}$ with kernel $T$ gives $A/T\cong\mathbb{Z}$ by the first isomorphism theorem.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphic section of $\bar f:A\to\mathbb{Z}$ is fixed by the image of $1$, since homomorphisms out of $\mathbb{Z}$ are determined there.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The equality $\bar f^{-1}(1)=[(2,1)]+T=\lbrace[(2,1)],[(5,3)]\rbrace$ describes a fibre as a coset of the kernel.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A homomorphic section yields a complement, and every complement arises from a section, which classifies both complements.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Because $A$ is abelian, the complement supplied by the section makes the decomposition direct, giving $A=T\oplus\langle[(2,1)]\rangle$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]], with [[tech.identify-a-quotient-by-a-surjection]] to find $T$.'

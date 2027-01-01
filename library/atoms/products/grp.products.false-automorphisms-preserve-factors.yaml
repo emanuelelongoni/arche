@@ -12,3 +12,13 @@ source:
   last: 551
 references:
 - grp.homs.characteristic-subgroup
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim concerns every automorphism of $G \times H$, so the definition of an automorphism is used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroup $G \times 1$ lives in the direct product $G \times H$.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: The notation $G \times 1$ for the copy of the first factor is defined in the theorem on the two factors inside the product.

@@ -13,3 +13,26 @@ source:
 refutes: grp.foundations.false-lattice-determines-group
 references:
 - grp.foundations.eg-subgroups-of-small-groups
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The first witness takes $C_2$ and $C_3$ to be the additive groups of residues modulo $2$ and modulo $3$, which have different orders.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It shows that each of these two groups has exactly two subgroups, $\lbrace 0 \rbrace$ and the whole group.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The two subgroup lattices compared in the witness are the two-element chains formed by those subgroups.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The witness concludes that both lattices are a chain of two elements, so an order isomorphism matching bottom and top must preserve inclusion.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Since the groups have different orders, the witness uses that an isomorphism would have to be a bijection.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B05.lean
+  declaration: Arche.Lessons.Sol.L1.B05.lattice_does_not_determine_group
+  scope: C_2 and C_3 have exactly two subgroups each and order-isomorphic lattices with different orders; S_3 and
+    C_3 x C_3 each have six subgroups forming a bottom, four incomparable middle ones and a top, of the stated sizes,
+    so their lattices are order-isomorphic while the orders are 6 and 9. The claim that order-isomorphic subgroup
+    lattices force isomorphic groups is false. The closing remark on why the earlier argument worked is left out.

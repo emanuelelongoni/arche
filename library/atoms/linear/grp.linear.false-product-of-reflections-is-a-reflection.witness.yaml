@@ -13,3 +13,16 @@ source:
 refutes: grp.linear.false-product-of-reflections-is-a-reflection
 references:
 - grp.linear.rotation-reflection-rules
+requires:
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R2) gives $\mathrm{Ref}(0)\,\mathrm{Ref}(\pi/4)=\mathrm{Rot}(-\pi/2)$ for the composite exhibited in the witness.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: recognise
+  reason: The classification of the plane isometries fixing $0$ identifies the displayed matrix as a rotation and not as a reflection.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B11.lean
+  declaration: Arche.Lessons.Sol.L4.B11.product_of_reflections
+  scope: Ref(0)Ref(pi/4) equals Rot(-pi/2), with rows (0,1) and (-1,0), and is not a reflection; for all p, q the
+    composite is Rot(2(p-q)) of determinant 1, not a reflection, and the identity exactly when the two reflections
+    are equal. That O2 consists only of rotations and reflections is left out.

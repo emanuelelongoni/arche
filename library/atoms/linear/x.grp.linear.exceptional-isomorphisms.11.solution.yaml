@@ -22,9 +22,48 @@ references:
 - grp.linear.projective-groups-centreless
 - grp.zoo.gl2-f3-not-a-direct-product
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The answer $PGL_2(\mathbb F_9)$ has $10\cdot9\cdot8=720$ elements and contains $PSL_2(\mathbb F_9)$ with index $2$.
+- atom: grp.linear.psl2-f9-is-a6
+  capability: apply
+  reason: It gives $PSL_2(\mathbb F_9)\cong A_6$, so the index $2$ subgroup is isomorphic to $A_6$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The map $z\mapsto (1+i)z$ is a Möbius map of the projective line, and it is the identity only for $c=1$.
+- atom: grp.foundations.eg-units-of-the-field-with-nine-elements
+  capability: apply
+  reason: The computations $(1+i)^2=-i$, $(1+i)^4=-1$ and $(1+i)^8=1$ use the nine-element field with $i$ described there.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $(1+i)^4=-1\ne1$ and $(1+i)^8=1$ it follows that the order is exactly $8$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The statement that the order of a permutation of six points is a least common multiple of a partition of $6$ uses the disjoint cycle decomposition.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A permutation of six points has order the least common multiple of the parts of a partition of $6$, so $S_6$ has no element of order $8$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The elements of $A_6$ are the even permutations of six points.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Using the signs of cycles, the possible orders of elements of $A_6$ are among $1,2,3,4,5$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(a,c)$ in $A_6\times C_2$ is the least common multiple of the order of $a$ and of $1$ or $2$, so it is never $8$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the existence of an element of order $8$, which distinguishes $PGL_2(\mathbb F_9)$ from $S_6$ and $A_6\times C_2$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], with the element orders as invariant.'
   related_uses:
-  - '[[grp.linear.false-pgl2-f9-is-s6]]; [[grp.linear.eg-three-groups-of-order-720]], which has one more
-    answer; [[grp.zoo.gl2-f3-not-a-direct-product]].'
+  - '[[grp.linear.false-pgl2-f9-is-s6]]; [[grp.linear.eg-three-groups-of-order-720]], which has one more answer;
+    [[grp.zoo.gl2-f3-not-a-direct-product]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B20.lean
+  declaration: Arche.Lessons.Sol.L4.B20.ex11
+  scope: PGL2 over every field with nine elements has order 720, a subgroup of index 2 isomorphic to A6, an element
+    of order 8 and trivial centre, and is not S6 or A6 x C2.

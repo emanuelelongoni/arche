@@ -26,6 +26,25 @@ references:
 - grp.sylow.simple-of-order-60.proof-index-five-subgroup
 - tech.act-on-cosets
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The number of cosets is $[G:H]=60/12=5$ by Lagrange's theorem.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The kernel of the action on the left cosets of $H$ is the core of $H$, a normal subgroup of $G$ contained in $H$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Because $H\ne G$ and $G$ is simple, the only normal subgroup contained in $H$ is the identity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A homomorphism with trivial kernel carries $G$ isomorphically onto its image, so the image has order $60$.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: A simple group acting on five cosets must act by even permutations, so the image lies in the alternating group on the five cosets.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: There are exactly $60$ even permutations of five points, so an image of order $60$ inside them is the whole alternating group.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'

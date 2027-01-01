@@ -1,7 +1,9 @@
 // Atom bodies and prose to HTML. The display conventions are those of tools/render_development.py.
 import katex from "katex";
 import { Marked } from "marked";
-import { hasAtom, loadAtom } from "./repo";
+import { once } from "./once";
+import { hasAtom, hasReading, loadAtom } from "./repo";
+import { onSite } from "./subjectKeys";
 
 const marked = new Marked({ gfm: true });
 
@@ -70,7 +72,7 @@ function refs(md: string, { onPage }: RenderOptions): string {
   const link = (id: string, words: () => string) =>
     hasAtom(id) ? `<a class="ref" href="${onPage?.has(id) ? `#${id}` : `/atom/${id}`}">${words()}</a>` : `<span class="ref">${words()}</span>`;
   return outsideMath(
-    md.replace(WORDED, (_, id: string, words: string) => link(id, () => words)),
+    once(md, (id) => (hasAtom(id) ? linkText(id) : null)).replace(WORDED, (_, id: string, words: string) => link(id, () => words)),
     (s) => s.replace(REF, (whole, id: string) => (hasAtom(id) ? link(id, () => linkText(id)) : id.includes(".") ? link(id, () => escapeHtml(id)) : whole)),
   );
 }
@@ -88,6 +90,10 @@ export function shape(md: string): string {
     .replace(/^\*(?!\*)([^*\n]+?)\*(?=\s|$)/gm, '<span class="runin">$1</span>');
 }
 
+/** A link to a reading that is not here yet: its words stay, and say so. It is a link again as soon as the reading is there. */
+const toCome = (html: string) =>
+  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : !onSite(id) ? words : `${words} <span class="to-come">(to come)</span>`));
+
 /** Markdown with mathematics to HTML. */
 export function md(source: string, options: RenderOptions = {}): string {
   const math: string[] = [];
@@ -96,8 +102,7 @@ export function md(source: string, options: RenderOptions = {}): string {
     const token = `@@M${math.length - 1}@@`;
     return d !== undefined ? `\n\n${token}\n\n` : token;
   });
-  const html = marked
-    .parse(guarded, { async: false })
+  const html = toCome(marked.parse(guarded, { async: false }))
     // A code span that is exactly the name of an atom leads to it.
     .replace(/<code>([a-z][\w.\-]+)<\/code>/g, (c, id: string) => (id.includes(".") && hasAtom(id) ? `<a class="idref" href="/atom/${id}">${c}</a>` : c))
     .replace(/<table>/g, '<div class="md-body__table-wrap"><table>')
@@ -119,8 +124,12 @@ export function bodyUnderTitle(id: string, options?: RenderOptions): string {
   return atomBody(a?.title || a?.kind === "refuted-claim" ? body : body.replace(/^\s*\*\*[\s\S]+?\*\*\s*(?=\S)/, ""), options);
 }
 
-/** One paragraph's worth of Markdown, without the paragraph. */
-export const inline = (s: string, options?: RenderOptions) => md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, "$1");
+/** One paragraph's worth of Markdown, without the paragraph. Several paragraphs become lines, so that no tag is left without its partner. */
+export const inline = (s: string, options?: RenderOptions) =>
+  md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, (whole, inner: string) => {
+    const lines = inner.replace(/<\/p>\s*<p>/g, "<br>");
+    return lines.includes("</p>") ? whole : lines;
+  });
 
 /** A title without links, for places that are links already. */
 export const titleHtml = (id: string) => inline(atomTitle(id)).replace(/<\/?a\b[^>]*>/g, "");
@@ -156,7 +165,7 @@ const SYMBOL: Record<string, string> = {
   cap: "∩", cup: "∪", cdot: "·", times: "×", rtimes: "⋊", ltimes: "⋉", to: "→", mapsto: "↦", le: "≤", leq: "≤", ge: "≥", ne: "≠", neq: "≠",
   in: "∈", notin: "∉", subseteq: "⊆", trianglelefteq: "⊴", triangleleft: "◁", cong: "≅", equiv: "≡", mid: "∣", nmid: "∤", lt: "<", gt: ">",
   langle: "⟨", rangle: "⟩", lbrace: "{", rbrace: "}", pi: "π", varphi: "φ", phi: "φ", psi: "ψ", rho: "ρ", sigma: "σ", tau: "τ", alpha: "α",
-  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯",
+  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯", ell: "ℓ",
   quad: " ", qquad: "  ", pm: "±", iff: "⇔", Rightarrow: "⇒", lvert: "|", rvert: "|", lambda: "λ", delta: "δ", theta: "θ", gamma: "γ",
 };
 const BB: Record<string, string> = { Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", N: "ℕ", F: "𝔽" };
@@ -182,7 +191,16 @@ export function texText(s: string): string {
     .replace(/\\/g, "");
 }
 
-export const plainTitle = (id: string) => texText(label(id).replace(/\*+/g, ""));
+/** Takes the stars of Markdown away, which stand in pairs around words or begin a line, and leaves the star of a C*-algebra and those in formulas. */
+export const unstarred = (s: string) => {
+  const formulas: string[] = [];
+  return s
+    .replace(/\$\$[^]+?\$\$|\$[^$]+\$/g, (f) => `\uE000${formulas.push(f) - 1}\uE001`)
+    .replace(/^\s*\*\s+/gm, "")
+    .replace(/(?<![\p{L}\p{N}*])(\*{1,3})(?=[^\s*])((?:(?!\n\s*\n)[^])*?[^\s*])\1(?![\p{L}\p{N}*])/gu, "$2")
+    .replace(/\uE000(\d+)\uE001/g, (_, i: string) => formulas[Number(i)]);
+};
+export const plainTitle = (id: string) => texText(unstarred(label(id)));
 
 /** Markdown as plain text, for what is read aloud. */
-export const plainText = (s: string) => texText(s.replace(REF, (_, id: string, w?: string) => w ?? plainTitle(id)).replace(/\*+/g, ""));
+export const plainText = (s: string) => texText(unstarred(s.replace(REF, (_, id: string, w?: string) => w ?? plainTitle(id))));

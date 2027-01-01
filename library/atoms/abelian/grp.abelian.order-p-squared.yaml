@@ -14,6 +14,19 @@ references:
 - grp.abelian.false-order-n-squared
 - grp.pgroups.order-p-squared
 - grp.pgroups.order-p-squared-classification
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem concerns abelian groups of order $p^2$, so the abelian condition is part of the statement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One alternative is that $A$ is cyclic, which uses the definition of a cyclic group.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The other alternative is written $C_p\times C_p$, which uses the notation $C_p$ for the cyclic group of order $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The alternative $C_p\times C_p$ is an external direct product, whose meaning must be known.
 relations:
 - relation: specialises
   target: grp.pgroups.order-p-squared-classification

@@ -21,3 +21,13 @@ relations:
     of a factor x x^-1 or x^-1 x, so "u can be turned into v by moves" is free equivalence; reduced words
     are then a set of normal forms in that sense, and the theorem on reduced forms adds that each word
     reaches only one of them.
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The steps change words in the generators and their inverses.
+- atom: grp.free.normal-form-set
+  capability: recognise
+  reason: The steps are the moves of this definition when there are no relations.
+- atom: grp.order.equivalence-relation
+  capability: recognise
+  reason: Free equivalence is reflexive, symmetric and transitive.

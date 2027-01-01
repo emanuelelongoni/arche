@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-changes-with-four" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.hasse-minkowski.one-new-prime/checks/
 mathematics: dev.nt.quadratic.hasse-minkowski.one-new-prime/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.ternary, capability: apply}
@@ -112,9 +114,11 @@ $$3^2 + 1^2 = 10 = 3 \cdot 1^2 + 7 \cdot 1^2 .$$
 
 ::drills meeting-point
 
+::live nt-quadratic/meet
+
 ## The theorem
 
-Was it luck that there was a prime with the right remainders? No. A theorem of Dirichlet says that [each class of remainders that are prime to the modulus contains a prime](/atom/nt.analytic.dirichlet), and even infinitely many. We use it without a proof. With it our way works for all equations with four unknowns.
+Was it luck that there was a prime with the right remainders? No. A theorem of Dirichlet says that [each class of remainders that are prime to the modulus contains a prime](/atom/nt.analytic.dirichlet), and even infinitely many. [Its proof](/atom/nt.analytic.dirichlet.proof) looks at all primes at once, with infinite series. With this theorem our way works for all equations with four unknowns.
 
 :::atom nt.quadratic.hasse-minkowski | The theorem of Hasse and Minkowski
 Let $n \ge 2$, and let $a_1, \dots, a_n$ be fractions other than $0$. The equation
@@ -160,7 +164,7 @@ If the product $abcd$ is not a square in $\mathbb{Q}_p$, then $ax^2 + by^2 + cz^
 An equation $a_1x_1^2 + \dots + a_nx_n^2 = 0$ with $n \ge 5$ always has one.
 :::
 
-We use this [without a proof](/atom/nt.quadratic.local.proof). Together with the theorem it gives something that one can hardly believe at first: *for five or more unknowns the primes never forbid anything.* If not all coefficients have the same sign, there is a solution in integers. For example there are integers, not all $0$, with $3x^2 + 5y^2 + 7z^2 + 1001u^2 = 2027w^2$, and we know this without having seen them.
+[The proof](/atom/nt.quadratic.local.proof) counts the numbers that a form reaches, up to squares. Together with the theorem this gives something that one can hardly believe at first: *for five or more unknowns the primes never forbid anything.* If not all coefficients have the same sign, there is a solution in integers. For example there are integers, not all $0$, with $3x^2 + 5y^2 + 7z^2 + 1001u^2 = 2027w^2$, and we know this without having seen them.
 
 :::pause
 The equation $x^2 + y^2 = 3z^2 + 21w^2$ fails at $3$. Check that this agrees with the box. Why can the equation not fail at $2$ or at $7$?
@@ -205,4 +209,4 @@ The product of the coefficients is $-n$. If $-n$ is not a square in $\mathbb{Q}_
 In this case the equation does fail. Since $4^k$ is a square, we may take $n = 8m + 7$. Suppose that there is a solution in $2$-adic integers that are not all even. Modulo $8$ it says that $x^2 + y^2 + z^2 + w^2$ is divisible by $8$. The square of an odd number leaves the remainder $1$ modulo $8$, and that of an even one $0$ or $4$. As the sum is divisible by $4$, the number of the odd ones is $4$. But then the sum leaves the remainder $4$ modulo $8$, a contradiction.
 :::
 
-If a positive integer is a sum of three squares of fractions, it is even a sum of three squares of *integers*. This needs one more idea, which we do not show here.
+If a positive integer is a sum of three squares of fractions, it is even a sum of three squares of *integers*. This needs one more idea, [a line through a sphere](/read/dev.nt.squares.three.a-line-through-a-sphere).

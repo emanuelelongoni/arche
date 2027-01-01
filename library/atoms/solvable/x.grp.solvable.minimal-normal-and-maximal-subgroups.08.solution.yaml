@@ -22,6 +22,16 @@ references:
 - grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup
 - tech.induct-on-the-order
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies the subgroups of $G/N$ as $L/N$ with $N \le L \le G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The maximality of $M$ says there is no subgroup $L$ with $M < L < G$, which makes $M/N$ maximal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The missing step is about the subgroup $M/N$ of the quotient group $G/N$ and its containing subgroups.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.induct-on-the-order]].'

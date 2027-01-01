@@ -14,3 +14,19 @@ source:
   first: 153
   last: 160
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The notation $G^{(k)}=G^{(k+1)}$ and the last term $G^{(\infty)}$ are those of the derived series.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: Part 2 identifies $G^{(\infty)}$ as perfect, meaning $(G^{(\infty)})'=G^{(\infty)}$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts 3 and 4 speak of the quotient $G/N$ being solvable and of $G$ itself being solvable.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 2 asserts that $G^{(\infty)}$ is characteristic in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 compares the quotient $G/N$ with $G^{(\infty)}$, so the quotient group construction is needed.

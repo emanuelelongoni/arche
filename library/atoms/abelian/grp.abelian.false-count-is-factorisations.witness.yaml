@@ -14,3 +14,10 @@ refutes: grp.abelian.false-count-is-factorisations
 references:
 - grp.abelian.false-different-lists-different-groups
 - grp.abelian.number-of-abelian-groups
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem gives the isomorphism of $C_2$ and $C_3$ with $C_6$, so the two displayed factorisations produce the same group.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: The theorem on groups of order $6$ says that only one group of that order is abelian, so the two factorisations do not count two different groups.

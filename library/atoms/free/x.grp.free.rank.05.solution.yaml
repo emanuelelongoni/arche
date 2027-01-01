@@ -28,6 +28,40 @@ references:
 - grp.zoo.d4-subgroup-lattice
 - grp.zoo.q8-automorphisms
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: It converts the epimorphism count onto each $G$ into the normal-subgroup count by division by $\lvert\mathrm{Aut}(G)\rvert$.
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: It justifies overlooking all proper subgroups and checking only maximal proper subgroups, since every proper subgroup lies in one of them.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It identifies epimorphisms from $F(a,b)$ onto $G$ with the generating pairs of $G$ that are counted.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: It fixes what it means for a pair of elements to generate $G$, the reduction behind the opening sentence.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the three subgroups $M_1,M_2,M_3$ of order $4$ and their common intersection used in the $D_4$ count.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: It gives the count $3\cdot16-3\cdot4+4=40$ of pairs lying in at least one $M_i$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: It gives $\lvert\mathrm{Aut}(D_4)\rvert=8$, by which the epimorphism count is divided.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It supplies the subgroups $\langle i\rangle,\langle j\rangle,\langle k\rangle$ and their intersections in the $Q_8$ count.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: It gives $\lvert\mathrm{Aut}(Q_8)\rvert=24$, which yields the single normal subgroup with quotient $Q_8$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It lists the proper subgroups of $A_4$ and their intersections used in the calculation of $96$ generating pairs.
+- atom: grp.zoo.a4-automorphisms
+  capability: apply
+  reason: It gives $\lvert\mathrm{Aut}(A_4)\rvert=24$ for the final division to $4$ normal subgroups.
 annotations:
   technique_note:
   - None from the registry. The epimorphisms are counted by inclusion and exclusion over the maximal subgroups,

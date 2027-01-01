@@ -12,3 +12,10 @@ source:
   last: 397
 references:
 - grp.extensions.factor-set
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The claim compares the size of $H^2(Q, A)$ with the number of middle groups, so the definition of $H^2$ as cocycle classes is required.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The phrase middle groups of extensions of $A$ by $Q$ uses the definition of an extension and its middle group.

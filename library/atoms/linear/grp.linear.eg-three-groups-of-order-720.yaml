@@ -24,3 +24,19 @@ source:
   first: 706
   last: 723
 references: []
+requires:
+- atom: grp.linear.psl2-f9-is-a6
+  capability: apply
+  reason: This identifies $PSL_2(\mathbb{F}_9)$ with $A_6$, which has index $2$ in the groups of order $720$.
+- atom: grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points
+  capability: apply
+  reason: Step 2 of this proof gives the faithful action of $S_6$ on the ten points of $P^1(\mathbb{F}_9)$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The maps $z\mapsto(1+i)z$, $z\mapsto1-z^3$ and $z\mapsto\mu(z^3)$ act on the projective line $P^1(\mathbb{F}_9)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_2(\mathbb{F}_9)$ and $PSL_2(\mathbb{F}_9)$ in the list are the projective groups defined there.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Membership in the copy of $PSL_2(\mathbb{F}_9)$ inside $PGL_2(\mathbb{F}_9)$ is tested by whether the determinant is a square.

@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The entry is about the six points of $P^1(\\mathbb{F}_5)$ and the permutations induced by the elements of $PGL_2(\\mathbb{F}_5)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The demand that $H$ have index $6$ in $S_6$ uses the count of cosets of a subgroup.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Showing that $H$ fixes no point concerns points left in place by every element of $H$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) asks about the stabiliser of a point among the six points.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) asks whether $H$ is conjugate in $S_6$ to such a stabiliser.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) asks whether $H$ lies in $A_6$ and determines $|H \\cap A_6|$.

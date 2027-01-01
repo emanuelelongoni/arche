@@ -29,6 +29,16 @@ references:
 - lesson.grp.sylow.counting-elements
 - tech.count-elements-by-order
 - tech.count-elements-until-no-room
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Because $5$ and $3$ divide $60$ exactly once, the Sylow subgroups for these primes have order $5$ and $3$, as given by the theorem that a maximal prime-power subgroup has the full prime-power order.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The counts $6\cdot 4$ and $10\cdot 2$ and the fact that different Sylow $3$- or $5$-subgroups meet in $e$ come from the theorem on elements of prime order.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The assertion that every nonidentity element of a Sylow $2$-subgroup of order $4$ has order $2$ or $4$ uses that an element's order divides the order of its group.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.count-elements-until-no-room]].'

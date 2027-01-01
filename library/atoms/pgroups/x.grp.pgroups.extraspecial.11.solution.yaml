@@ -32,6 +32,22 @@ references:
 - grp.products.false-central-product-determines-factors
 - tech.change-the-presentation
 - tech.count-elements-by-order
+requires:
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: Part (b) uses the classification of groups of order $p^3$ for $p=2$ to recognise the non-abelian group $Q=\langle r,t\rangle$ of order $8$ with six elements of order $4$ as $Q_8$.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: Part (b) applies part 2 of the central-product proposition to identify $P$ with $\langle c\rangle\circ_\theta Q\cong C_4\circ Q_8$ after checking that the intersection is $Z(Q)$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives $Z(Q_8)=\{I,-I\}$, so after $Q$ is identified with $Q_8$ the intersection $\langle c\rangle\cap Q$ is $\langle z\rangle=Z(Q)$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: Part (c) needs the six elements of $D_4$ with square $e$ to obtain $2\cdot 6-1=11$ elements of order $2$ in $C_2\times D_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) counts solutions of $(x,y)^2=(e,e)$ coordinatewise in $C_2\times D_4$ and $C_2\times Q_8$, using the operation in the direct product.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] for (a) and (c); [[tech.change-the-presentation]] for (b): the generator

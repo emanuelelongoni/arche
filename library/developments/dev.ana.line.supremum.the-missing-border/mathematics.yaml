@@ -3,12 +3,13 @@
   place: 'The opening: sheets of paper'
   claim: >
     297/210 = 99/70 and 210/(297/2) = 140/99; (99/70)^2 > 2 > (140/99)^2. For a sheet with sides q < p < 2q (positive reals),
-    r = p/q: the half has the sides q and p/2, q is the longer, and q/(p/2) = 2/r. For real r > 0: r = 2/r iff r^2 = 2;
-    r^2 > 2 iff (2/r)^2 < 2; r^2 < 2 iff (2/r)^2 > 2.
+    r = p/q: the half has the sides q and p/2, q is the longer, and q/(p/2) = 2/r. As algebra, for real r > 0: r = 2/r iff r^2 = 2;
+    r^2 > 2 iff (2/r)^2 < 2; r^2 < 2 iff (2/r)^2 > 2. (For r > 2 the half has the ratio r/2 of the long side to the short one, and this is not r.)
   lean:
     path: lean/Arche/Developments/MissingBorder/Claim1.lean
     declaration: Arche.Developments.MissingBorder.Claim1.certificate
-    scope: All parts of the claim, for every sheet with real sides q < p < 2q and for every real ratio r > 0.
+    scope: All parts of the claim but the bracket, for every sheet with real sides q < p < 2q. The last part compares the numbers r and
+      2/r for every real r > 0, and does not say that 2/r is the ratio of a half.
     status: certified
     axioms:
     - propext
@@ -35,7 +36,7 @@
 - id: m3
   place: '''A sheet that cannot exist'': growing'
   claim: >
-    For all integers (p+2q)^2 - 2(p+q)^2 = -(p^2 - 2q^2). Iterating (p,q) -> (p+2q,p+q) from (1,1) gives (3,2), (7,5), (17,12),
+    For all integers (p+2q)^2 - 2(p+q)^2 = -(p^2 - 2q^2). (On a sheet p is the longer side.) Iterating (p,q) -> (p+2q,p+q) from (1,1) gives (3,2), (7,5), (17,12),
     (41,29), (99,70); the numbers p^2 - 2q^2 are alternately -1 and 1 for ever; both sides grow beyond every bound, and
     p/q tends to sqrt 2.
   lean:
@@ -52,13 +53,13 @@
 - id: m4
   place: '''Two crowds and nobody between them'': the step'
   claim: >
-    For positive p, q and r = p/q, growing gives (r+2)/(r+1), and 2 divided by it is r' = (2r+2)/(r+2). For r > 0: r'-r
+    For a sheet with the sides p >= q > 0 and r = p/q, growing gives a sheet with the ratio (r+2)/(r+1). As algebra, for all positive p, q and r = p/q: (p+2q)/(p+q) = (r+2)/(r+1), and 2 divided by it is r' = (2r+2)/(r+2). For r > 0: r'-r
     = (2-r^2)/(r+2), r'^2-2 = 2(r^2-2)/(r+2)^2; r^2 < 2 implies r' > r and r'^2 < 2; r^2 > 2 implies 0 < r' < r and r'^2
     > 2; and |r'^2-2| <= |r^2-2|/2, strictly if r^2 != 2.
   lean:
     path: lean/Arche/Developments/MissingBorder/Claim4.lean
     declaration: Arche.Developments.MissingBorder.Claim4.certificate
-    scope: All parts of the claim, in any ordered field, so for the fractions and for the real numbers.
+    scope: All parts of the claim as algebra, for all positive p, q and r in any ordered field, so for the fractions and for the real numbers. That (p+2q)/(p+q) is the ratio of the grown sheet if p >= q is read from the picture.
     status: certified
     axioms:
     - propext
@@ -70,13 +71,11 @@
   claim: >
     Among the positive rational numbers let L be those with r^2 < 2 and U the others. Every element of U has r^2 > 2; every
     l in L is less than every u in U; L has no largest and U no smallest element; the rational upper bounds of L are exactly
-    the elements of U; so L has no least upper bound among the rationals. For every e > 0 there are l in L, u in U with
-    u - l < e.
+    the elements of U; so L has no least upper bound among the rationals. For every e > 0 there are l in L, u in U with u - l < e. Here e is rational.
   lean:
     path: lean/Arche/Developments/MissingBorder/Claim5.lean
     declaration: Arche.Developments.MissingBorder.Claim5.certificate
-    scope: 'All parts of the claim, by the argument of the text: the step shows that nobody is the last below or the first
-      above, and going on with it brings the two crowds as close as one likes.'
+    scope: 'All parts of the claim, by the argument of the text: the step shows that nobody is the last below or the first above, and going on with it from 1 and from 2 gives, for every positive rational e, two fractions that are closer than e.'
     status: certified
     axioms:
     - propext
@@ -94,7 +93,7 @@
     path: lean/Arche/Developments/MissingBorder/Claim6.lean
     declaration: Arche.Developments.MissingBorder.Claim6.certificate
     scope: All parts of the claim, in any ordered field that meets the demand, by moving the bound with the step of the
-      text. That such a field exists is not part of it, as in the text.
+      text. That such a field exists is not part of it. The text says that there is one and cites set.numbers.reals-work.
     status: certified
     axioms:
     - propext
@@ -135,7 +134,7 @@
 - id: m9
   place: '''What rises under a ceiling comes to rest'': two rules'
   claim: >
-    With x_1 = sqrt 2, x_(n+1) = sqrt(2+x_n) the first four terms are 1.4142, 1.8478, 1.9616, 1.9904 to within 0.00005.
+    With x_1 = sqrt 2, x_(n+1) = sqrt(2+x_n), taken exactly, the first four terms are 1.4142, 1.8478, 1.9616, 1.9904 to within 0.00005.
     With y_1 = 1, y_(n+1) = 2y_n+1: s = 2s+1 has the only solution -1, the terms are 1, 3, 7, 15, ... and are unbounded,
     so the sequence does not converge.
   lean:
@@ -158,8 +157,7 @@
   lean:
     path: lean/Arche/Developments/MissingBorder/Claim10.lean
     declaration: Arche.Developments.MissingBorder.Claim10.certificate
-    scope: All parts of the claim, with the root of 2 as the root of the real numbers in the library. The lengths are shown
-      to tend to 0 with the step of the text.
+    scope: All parts of the claim, with the root of 2 as the root of the real numbers in the library. For the uniqueness the proof bounds the length after n steps by 1/2^n, by the step of the text. That the lengths tend to 0 is not a part of the statement.
     status: certified
     axioms:
     - propext
@@ -169,14 +167,12 @@
 - id: m11
   place: 'The last proof: 3 in the place of 2'
   claim: >
-    A sheet of ratio r cut across the long side into three equal parts, each part having the sides 1 and r/3, has 1 : r/3
-    = 3/r. For r > 0 and r' = (3r+3)/(r+3): r'-r = (3-r^2)/(r+3), r'^2-3 = 6(r^2-3)/(r+3)^2. The real s = sup{x > 0 : x^2
+    Measure a sheet of ratio r with its short side as the unit, and cut it across the long side into three equal parts. Each part has the sides 1 and r/3, and 1 divided by r/3 is 3/r. For 1 <= r <= 3 this is its ratio of the long side to the short one. For r > 0 and r' = (3r+3)/(r+3): r'-r = (3-r^2)/(r+3), r'^2-3 = 6(r^2-3)/(r+3)^2. The real s = sup{x > 0 : x^2
     < 3} has s^2 = 3, by the argument of the text.
   lean:
     path: lean/Arche/Developments/MissingBorder/Claim11.lean
     declaration: Arche.Developments.MissingBorder.Claim11.certificate
-    scope: All parts of the claim, by the argument of the text, and that s > 0. That a part has the sides 1 and r/3 is taken
-      as given.
+    scope: All parts of the claim, by the argument of the text, and that s > 0. That a part has the sides 1 and r/3, and which of them is the longer one, is taken as given.
     status: certified
     axioms:
     - propext

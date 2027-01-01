@@ -12,3 +12,19 @@ source:
   first: 397
   last: 402
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: 'Both items describe groups with operator sets: $\mathbb{Z}$ acts on $\mathbb{Z}/12\mathbb{Z}$ by multiplication, and the $16$ matrices act on $(\mathbb{Z}/2\mathbb{Z})^2$.'
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The conclusion concerns $W$-subgroups, $W$-simplicity and $W$-composition length, especially that the matrix module is $W$-simple of length $1$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: In the first item the $W$-composition series are identified with the ordinary composition series, and in the second the ordinary group has composition length $2$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The comparison that the matrix module has $W$-composition length $1$ while the group has composition length $2$ uses the notion of composition length.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The second item works with the $16$ matrices of size $2 \times 2$ over $\mathbb{F}_2$ acting on column vectors, so matrices and linear actions are used.

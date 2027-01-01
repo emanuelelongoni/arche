@@ -29,8 +29,8 @@ source:
 solves: x.grp.foundations.subgroups.18
 techniques:
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two
-    subgroups and with Exercise 15.'
+  citation: '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two subgroups
+    and with Exercise 15.'
 references:
 - grp.cosets.coset
 - grp.foundations.eg-subgroups-of-small-groups
@@ -41,12 +41,67 @@ references:
 - grp.foundations.union-of-two-subgroups
 - grp.foundations.unique-maximal-subgroup
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The proof first checks that $\tilde H$ contains $0$ and is closed under differences, and later that residues of multiples of $d$ form a subgroup.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It turns the subgroup $\tilde H$ of $\mathbb{Z}$ into $d\mathbb{Z}$ for a divisor $d$ of $n$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the residue group $\mathbb{Z}/n$ in which $H$ and the residues of the multiples of $d$ are taken.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (b) separates elements of infinite order from elements of finite order.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The pairwise distinctness of powers is used when $g^m=g^{m'k}$ forces $m=m'k$ for $0<m<m'$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It rewrites membership $g^m\in\langle g^{m'}\rangle$ as an equality of powers $g^m=g^{m'k}$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It makes $\langle g\rangle$ and $\langle g^m\rangle$ subgroups and identifies them as the sets of powers used in parts (b) and (c).
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $G=\langle g\rangle$ it gives one subgroup for each divisor of $|g|=n$.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: It counts the divisors of $n=p_1^{a_1}\cdots p_r^{a_r}$ as exponent vectors, giving the product $(a_1+1)\cdots(a_r+1)$.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: It rules out covering $G$ by two proper subgroups, so the argument obtains $s-2\ge3$.
+- atom: x.grp.foundations.subgroups.15
+  capability: apply
+  reason: The step writing $G=H\cup K\cup L$ gives $H\cap K=K\cap L=L\cap H=D$ and two left cosets for each of $H,K,L$.
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: It records that $V_4$ has exactly five subgroups, which supplies the non-cyclic example for $s=5$.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: It defines the left cosets $hK$ and the left cosets of $H$ that the map and the count use.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Since $|G|=4$, the order of each element divides $4$, and this forces every non-identity element to have order $2$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The claim that $ab$ is not $e$, $a$ or $b$ uses cancellation in the comparisons with $a$ and $e$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The exclusion of $ab=b$ uses cancellation on the right to conclude $a=e$.
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two subgroups
-    and with Exercise 15.'
+  - '[[tech.tabulate-and-guess]] in (a); the rest combines (c) with the theorem on unions of two subgroups and with
+    Exercise 15.'
   related_uses:
-  - The count of divisors returns in [[grp.foundations.subgroup-lattice-of-cyclic]], and the groups with
-    no subgroups but the two obvious ones are [[grp.foundations.no-proper-subgroups]]. That a group in
-    which every element lies in a proper subgroup is a union of proper subgroups is also the start of
-    [[grp.foundations.unique-maximal-subgroup]].
+  - The count of divisors returns in [[grp.foundations.subgroup-lattice-of-cyclic]], and the groups with no subgroups
+    but the two obvious ones are [[grp.foundations.no-proper-subgroups]]. That a group in which every element lies
+    in a proper subgroup is a union of proper subgroups is also the start of [[grp.foundations.unique-maximal-subgroup]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.subgroups18_all
+  scope: 'Part (a): the twelve divisor counts, the count of subgroups of Z/n for every n, and the conjecture with
+    its proof. Part (b) for every infinite group. Part (c) for every non-trivial group that is not cyclic. Parts
+    (d) and (e): every group with one to five subgroups, as equivalences. The closing remarks on six subgroups are
+    left out.'

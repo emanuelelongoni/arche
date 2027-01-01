@@ -1,0 +1,51 @@
+/* A sheet on the copier, its frames and its ink. */
+.art .sheet-edge,
+.art .frame-for {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .frame-for {
+  fill: color-mix(in srgb, var(--moss) 16%, transparent);
+  stroke: var(--canopy);
+}
+.art .copied {
+  fill: var(--ink);
+}
+/* The disc of the lens. */
+.art .disc {
+  fill: color-mix(in srgb, var(--moss) 14%, transparent);
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .reach {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-dasharray: 3 5;
+}
+.art .ridge,
+.art .film-now {
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+/* Seats in the hall. */
+.art .seat {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 3;
+}
+.art .seat-bad {
+  stroke: var(--fruit);
+}
+/* Films: the reader's, those on the way, and where they lead. */
+.art .film-wrong,
+.art .film-between {
+  fill: none;
+  stroke-width: 2;
+}
+.art .film-wrong {
+  stroke: var(--other);
+}
+.art .film-between {
+  stroke: color-mix(in srgb, var(--moss) 60%, transparent);
+}

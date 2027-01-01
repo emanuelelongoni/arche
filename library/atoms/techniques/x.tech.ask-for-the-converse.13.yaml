@@ -20,3 +20,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The exercise speaks throughout of a Sylow $p$-subgroup $P$ and of other Sylow $p$-subgroups, so their defining property is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line C uses that $P$ is normal to conclude that its conjugate is itself.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Line B quotes the conjugacy theorem for Sylow subgroups to write $Q$ as a conjugate of $P$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Line E quotes the two restrictions on the number of Sylow subgroups, its congruence and its divisibility of the index.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Line E uses the index $[G : P]$, so the number of cosets must be understood.'

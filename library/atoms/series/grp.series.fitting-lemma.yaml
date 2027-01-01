@@ -29,6 +29,16 @@ references:
 - grp.series.false-fitting-for-arbitrary-endomorphisms
 - grp.series.false-fitting-without-chain-conditions
 - grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The theorem assumes that $G$ satisfies Max-n and Min-n, the two chain conditions on normal subgroups.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The map $f$ is assumed to be a normal endomorphism, and its restriction to $\ker f^n$ is claimed to be nilpotent.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The main conclusion $G = H \times K$ says that $G$ is the internal direct product of the stable image and the stable kernel.
 relations:
 - relation: uses
   target: grp.series.chain-conditions

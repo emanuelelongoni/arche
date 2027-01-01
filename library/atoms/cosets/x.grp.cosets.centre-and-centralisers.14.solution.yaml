@@ -26,10 +26,9 @@ annotations:
   technique_note:
   - None from the registry. The solution factors the index along the chain of subgroups given by the sandwich.
   related_uses:
-  - 'This is [[grp.cosets.central-quotient-not-prime]], proved in the next lesson by a different route:
-    if $G/Z(G)$ had prime order it would be cyclic, which forces $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
-    Exercise 22 uses (a) for groups of order $p^3$, and [[grp.pgroups.order-p-squared]] uses it for groups
-    of order $p^2$.'
+  - 'This is [[grp.cosets.central-quotient-not-prime]], proved in the next lesson by a different route: if $G/Z(G)$
+    had prime order it would be cyclic, which forces $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]). Exercise
+    22 uses (a) for groups of order $p^3$, and [[grp.pgroups.order-p-squared]] uses it for groups of order $p^2$.'
 requires:
 - atom: grp.cosets.centraliser-sandwich
   capability: apply
@@ -37,3 +36,8 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The index of the centre factors through the centraliser.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.centre14
+  scope: Both parts for all groups, finite or not. In (b) a finite index is stated as index not zero, the convention
+    of Mathlib for infinite index.

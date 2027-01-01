@@ -20,3 +20,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It supplies $N=N_G(H)$ and the condition for $H$ to be normal in $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps (1) and (5) assert that $H$ is normal in $N$ and in $K$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step (2) forms the quotient group $N/H$ of order $p^j$.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step (4) invokes the correspondence theorem to obtain the subgroup $K$ of $N$ containing $H$.
+- atom: grp.pgroups.normalisers-grow
+  capability: read
+  reason: Step (1) quotes the theorem that in a finite $p$-group a proper subgroup is strictly smaller than its normaliser.

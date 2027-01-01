@@ -25,8 +25,7 @@ annotations:
   technique_note:
   - None from the registry. The solution substitutes known class counts and centre orders into the theorem.
   related_uses:
-  - '[[grp.cosets.eg-commuting-fractions]]; Exercise 18 asks the same question over all groups of a given
-    order.'
+  - '[[grp.cosets.eg-commuting-fractions]]; Exercise 18 asks the same question over all groups of a given order.'
 requires:
 - atom: x.grp.cosets.centre-and-centralisers.16.solution
   capability: apply
@@ -37,3 +36,9 @@ requires:
 - atom: grp.cosets.eg-centre-of-dn
   capability: apply
   reason: The order of the centre of D_n.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B03.lean
+  declaration: Arche.Lessons.Sol.First.B03.dihedral_five_eighths
+  scope: For every n at least 3, exactly five eighths of the ordered pairs of D_n commute if and only if n = 4;
+    also the class numbers (n+3)/2 and (n+6)/2, the centre of order 1 or 2 with index 2n or n, and that the index
+    is 4 exactly when n = 4. The instances checked by the script are left out.

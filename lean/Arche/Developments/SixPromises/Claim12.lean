@@ -42,7 +42,7 @@ theorem certificate :
     -- `x ≠ 0` is positive exactly if it is a square
     (∀ (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K], Border K →
       ∀ x : K, x ≠ 0 → (0 < x ↔ ∃ z, x = z ^ 2)) ∧
-    -- whoever respects sums and products respects the order and fixes the fractions
+    -- a bijection that respects sums and products respects the order and fixes the fractions
     (∀ (K L : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
       [Field L] [LinearOrder L] [IsStrictOrderedRing L], Border K → Border L →
       ∀ f : K → L, Function.Bijective f → (∀ x y, f (x + y) = f x + f y) →

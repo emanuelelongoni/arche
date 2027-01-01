@@ -31,6 +31,31 @@ references:
 - grp.zoo.q8
 - grp.zoo.v4
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) shows $ij \ne ji$ makes the group not abelian, while part (b) uses abelian to say every element commutes with all.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The conclusion that $-1$ is the only involution in the quaternion group uses the definition as an element of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The computations that $-1$ has order $2$ and that $\pm i, \pm j, \pm k$ have order $4$ use the definition of order.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) uses the quaternion group with $i^2 = j^2 = k^2 = -1$ and $ij = k$, $ji = -k$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) uses that the Klein four-group is abelian and has three involutions.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (d) uses the three transpositions of $S_3$ and products such as $(1\,2)(2\,3) = (1\,2\,3)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (c) computes $|c^{-1}| = 4/\gcd(4, -1) = 4$ from the order-of-a-power formula.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Part (e) excludes even finite groups with exactly two involutions because the number of involutions is odd.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
@@ -38,3 +63,11 @@ annotations:
   - The group in (d), $S_3\cong D_3$, gives [[grp.zoo.false-group-of-even-order-has-a-central-involution.witness]].
     See [[grp.foundations.false-central-involution-is-unique]] and [[grp.foundations.false-every-involution-is-central]]
     for the related claims.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.sol17
+  scope: 'All five parts: the quaternion group and the symmetric group on three points have the stated properties,
+    the Klein four-group is commutative with exactly three involutions, and no group has exactly one element of
+    order 4 and no finite group exactly two involutions. In (d) the involutions are identified as swap 0 1, swap
+    1 2 and swap 0 2 on the points 0, 1, 2 (standing for 1, 2, 3), with the four products of the answer, finRotate
+    3 being the cycle (1 2 3).'

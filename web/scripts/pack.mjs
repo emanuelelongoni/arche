@@ -11,6 +11,10 @@ const { packMeaning } = await import("../lib/search/pack-meaning.ts");
 
 rmSync(PACK, { recursive: true, force: true });
 const { atoms, bytes } = writePack();
+const { packedReadings, READINGS } = await import("../lib/developments.ts");
+const { DRILLS, packedDrills } = await import("../lib/drills.ts");
+writeFileSync(path.join(PACK, READINGS), JSON.stringify(packedReadings()));
+writeFileSync(path.join(PACK, DRILLS), JSON.stringify(packedDrills()));
 const plan = JSON.stringify(readPlan(ROOT));
 writeFileSync(path.join(PACK, "plan.json"), plan);
 const { countFacts, WELCOME } = await import("../lib/welcome.ts");
@@ -31,3 +35,10 @@ try {
 } catch (e) {
   console.warn(`WARNING: the search will go by words and formulas alone, because the model for meaning could not be had. ${e}`);
 }
+const { packLean } = await import("../lib/lean-pack.ts");
+const lean = packLean();
+console.log(`${lean.statements} formal statements packed, ${(lean.bytes / 1e6).toFixed(1)} MB; ${lean.missing} were not found in their files`);
+const { catalogue } = await import("../app/way/catalogue.js");
+writeFileSync("public/way-data.json", JSON.stringify(catalogue()));
+const { writeFaces } = await import("./faces.mjs");
+console.log(writeFaces());

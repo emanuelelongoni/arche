@@ -14,3 +14,13 @@ refutes: grp.solvable.false-complements-conjugate-without-coprimality
 references:
 - grp.products.false-complements-conjugate
 - grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness uses $V_4 = \{e,a,b,ab\}$ and its abelian multiplication.
+- atom: grp.products.complement
+  capability: read
+  reason: The two subgroups $\langle b \rangle$ and $\langle ab \rangle$ are recognised as complements of $N = \langle a \rangle$ using the definition of a complement.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Since conjugation in $V_4$ fixes every subgroup, the two complements are not conjugate subgroups.

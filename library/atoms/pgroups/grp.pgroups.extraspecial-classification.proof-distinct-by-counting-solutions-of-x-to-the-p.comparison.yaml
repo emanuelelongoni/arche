@@ -20,3 +20,19 @@ source_proof_group:
 - grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products
 - grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products
+  capability: read
+  reason: The comparison takes from this proof the explicit new generators showing $D_4 \circ D_4 \cong Q_8 \circ Q_8$.
+- atom: grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p
+  capability: read
+  reason: The comparison uses this proof's route from a symplectic family with data $(1,1),(1,1)$ to $19$ involutions and the identification of $G_+$.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The groups $D_4 \circ D_4$ and $Q_8 \circ Q_8$ are central products.
+- atom: grp.pgroups.extraspecial-normal-form
+  capability: read
+  reason: This theorem defines the data of a symplectic family as the pairs $(\varepsilon_i,\delta_i)$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The argument distinguishes the groups by the number $19$ of involutions.

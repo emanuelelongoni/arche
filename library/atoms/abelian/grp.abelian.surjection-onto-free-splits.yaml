@@ -17,6 +17,16 @@ source:
   last: 183
 references:
 - grp.abelian.false-every-surjection-splits
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The target $F$ is a free abelian group with a finite basis $b_1, \dots, b_n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The theorem is about a homomorphism $f : A \to F$, its kernel $K$ and a homomorphism $s$ going back.'
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part 2 says that $A$ is the internal direct sum of the two subgroups $K$ and $s(F)$.
 relations:
 - relation: uses
   target: grp.abelian.free-abelian-universal-property

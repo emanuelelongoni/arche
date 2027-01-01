@@ -57,6 +57,31 @@ references:
 - tech.study-the-nth-power-map
 - tech.test-against-infinite-groups
 - x.grp.abelian.finite-structure.11
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: In the finite case, an injection $G\to H$ between equal finite orders is a bijection.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: The proof starts by writing $G=T(G)\oplus F$ and $H=T(H)\oplus F'$ with $F$ and $F'$ free of ranks $s$ and $s'$.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: Injections send torsion elements to torsion elements, so $\iota$ and $\kappa$ restrict to maps between the torsion subgroups.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: A non-zero element of the free factor $F$ cannot be torsion, which makes $F\to H/T(H)$ injective.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: A subgroup of the free abelian group $H/T(H)\cong\mathbb Z^{s'}$ is free of rank at most $s'$.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The comparison $s\le s'$ and $s'\le s$ uses that the rank of a free abelian group is well defined.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The counterexample is formed as the direct sum of countably many copies of $C_4$, and $H=C_2\oplus G$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The property that every element killed by $2$ is twice another is preserved by an isomorphism because homomorphisms preserve sums and doubles.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]; [[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]]

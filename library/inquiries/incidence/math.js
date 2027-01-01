@@ -170,14 +170,14 @@ export const cell = (ls, sh, w, h) => ls.map(coef).reduce((poly, [a, b, c], i) =
     return out;
   });
 }, [[-w, -h], [w, -h], [w, h], [-w, h]]);
-/** Whether a polygon still has an area when its corners are rounded as they are drawn, with k units of the picture for one step. */
+/** Whether a polygon, with its corners rounded as they are drawn, has an area of more than half a square unit of the picture. Smaller ones cannot be seen. One step is k units. */
 export const visible = (poly, k) => {
   const r = poly.map((p) => p.map((v) => Number((v * k).toFixed(1))));
   return Math.abs(r.reduce((s, [x, y], i) => { const [u, v] = r[(i + 1) % r.length]; return s + x * v - u * y; }, 0)) > 1;
 };
 /** The corners of the piece with these shores. */
 export const corners = (ls, xs, sh) => xs.filter((x) => shores(ls, x.at).every((s, i) => s === 0 || s === sh[i])).length;
-/** `seen` says how many of the two parts lie at least partly in the picture. */
+/** `seen` says how many of the two parts are large enough in the picture to be seen, as `visible` decides. */
 export const fieldWords = (a, b, seen = 2) => `${seen === 2 ? "The two blue pieces lie opposite each other and are one field." : `This field has two parts that lie opposite each other. ${seen ? "One of them cannot be seen" : "Neither can be seen"} in the picture.`} One has ${many(a, "corner")}, the other ${many(b, "corner")}, together ${word(a + b)}.`;
 
 /* two colours */
@@ -229,18 +229,53 @@ export const away = (l, [x, y]) => {
     return Math.hypot(x - s * a, y - l.b - s * b);
   }));
 };
-/** The line through L and N, and how far M is from it. */
-export const miss = (xs, bent) => {
-  const { last } = pappus(xs, bent);
+/* The same construction with fractions [top, bottom] of whole numbers, bottom > 0, for coins on whole and half steps. */
+const frac = (n, d = 1n) => (d < 0n ? [-n, -d] : [n, d]);
+const minusQ = ([a, b], [c, d]) => [a * d - c * b, b * d], timesQ = ([a, b], [c, d]) => [a * c, b * d], overQ = ([a, b], [c, d]) => frac(a * d, b * c);
+const signQ = ([a]) => (a > 0n ? 1 : a < 0n ? -1 : 0), zero = frac(0n), two = frac(2n);
+const longExact = [[frac(1n, 10n), frac(-7n)], [frac(3n, 20n), frac(7n)]];
+/** A line has the slope m left of the axis and r right of it, and the height b on it. */
+const heightQ = (l, x) => minusQ(timesQ(signQ(x) > 0 ? l.r : l.m, x), minusQ(zero, l.b));
+const throughQ = (p, q, bent) => {
+  if (signQ(minusQ(p[0], q[0])) > 0) [p, q] = [q, p];
+  const [x1, y1] = p, [x2, y2] = q, dx = minusQ(x2, x1), dy = minusQ(y2, y1);
+  if (signQ(dx) === 0) return { v: x1 };
+  const broken = bent && signQ(dy) < 0, s = overQ(dy, dx), at = (m, k) => ({ m, r: broken ? timesQ(two, m) : m, b: minusQ(y1, timesQ(k, x1)) });
+  if (!broken || signQ(x2) <= 0) return at(s, s);
+  if (signQ(x1) >= 0) return at(overQ(s, two), s);
+  const k = overQ(dy, minusQ(timesQ(two, x2), x1));
+  return at(k, k);
+};
+const meetQ = (k, l) => {
+  if (k.v && l.v) return null;
+  if (k.v) return [k.v, heightQ(l, k.v)];
+  if (l.v) return [l.v, heightQ(k, l.v)];
+  const d = minusQ(k.m, l.m), b = minusQ(l.b, k.b);
+  if (signQ(d) === 0) return null;
+  let x = overQ(b, d);
+  if (signQ(x) > 0) x = overQ(b, minusQ(k.r, l.r));
+  return [x, heightQ(k, x)];
+};
+/** Whether M lies on the line through L and N, decided without rounding; null if a crossing is missing. */
+export const ninth = (xs, bent) => {
+  const P = xs.map((row, r) => row.map((x) => { const q = frac(BigInt(Math.round(2 * x)), 2n), [m, b] = longExact[r]; return [q, minusQ(timesQ(m, q), minusQ(zero, b))]; }));
+  const last = [[1, 2], [0, 2], [0, 1]].map(([i, j]) => meetQ(throughQ(P[0][i], P[1][j], bent), throughQ(P[0][j], P[1][i], bent)));
   if (last.some((p) => !p)) return null;
+  const [L, M, N] = last, ln = throughQ(L, N, bent);
+  return signQ(ln.v ? minusQ(M[0], ln.v) : minusQ(M[1], heightQ(ln, M[0]))) === 0;
+};
+/** The line through L and N, whether M is on it, and how far M is from it. Only the distance is rounded. */
+export const miss = (xs, bent) => {
+  const on = ninth(xs, bent), { last } = pappus(xs, bent);
+  if (on === null || last.some((p) => !p)) return null;
   const ln = through(last[0], last[2], bent);
-  return { ln, gap: away(ln, last[1]) };
+  return { ln, on, gap: on ? 0 : away(ln, last[1]) };
 };
 export const bentWords = (xs, bent) => {
   const m = miss(xs, bent);
   if (!m) return "Two of the lines that should cross are parallel now. Pull a coin.";
   const far = pappus(xs, bent).last.some(([x, y]) => Math.abs(x) > 11 + 1e-7 || Math.abs(y) > 10 + 1e-7) ? " Not all of the three crossings lie in the picture." : "";
-  if (Math.abs(m.gap) < 1e-9) return `${bent ? "For these positions the ninth row is there with broken lines, too." : "**Straight lines: L, M and N are in a row.**"}${far}`;
+  if (m.on) return `${bent ? "For these positions the ninth row is there with broken lines, too." : "**Straight lines: L, M and N are in a row.**"}${far}`;
   const g = m.gap;
   return `**Broken lines: M misses the line through L and N** by ${g < 0.01 ? "less than 0.01" : g.toFixed(2)} of a step.${far}`;
 };

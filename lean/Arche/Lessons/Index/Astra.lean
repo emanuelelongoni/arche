@@ -1359,11 +1359,16 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
+import Arche.Lessons.Astra.GrpFusionSmallGapsAlgebra1.Transfer
+import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra1.Centralisers
+import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra2.Four
+import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra2.Involution
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.LinearRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.ListsRows
+import Arche.Lessons.Astra.LinDimensionSmallGapsAlgebra1.Periods
 import Arche.Lessons.Astra.LinMultilinearLMissingAlgebra1.Schur
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.BN
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.Bruhat
@@ -1429,6 +1434,8 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.ModFirstSmallGapsAlgebra1.Trace
+import Arche.Lessons.Astra.ModFirstSmallGapsAlgebra2.Leavitt
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
@@ -1454,6 +1461,8 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Bottom
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
+import Arche.Lessons.Astra.NtDedekindZetaSmallGapsAlgebra1.ClassPrimes
+import Arche.Lessons.Astra.NtDedekindZetaSmallGapsAlgebra2.FourColours
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
@@ -1599,6 +1608,7 @@ import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Cyclic
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Inner
 import Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Prime
 import Arche.Lessons.Astra.ProductsSemidirectProduct1.Centre
+import Arche.Lessons.Astra.RingPointsSmallGapsAlgebra1.Primes
 import Arche.Lessons.Astra.SeriesChainConditions1.Closure
 import Arche.Lessons.Astra.SeriesChainConditions1.Endos
 import Arche.Lessons.Astra.SeriesChainConditions1.Generators

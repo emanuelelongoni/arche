@@ -59,10 +59,11 @@ export const crossing = ([a, b, e], [c, d, f]) => {
 };
 /** What three lines leave to a plate: a point to turn about, a direction to shift in, or nothing. */
 export function plate(lines) {
-  const [p, q, r] = lines, par = (l, m) => Math.abs(l[0] * m[1] - l[1] * m[0]) < 1e-6;
+  const [p, q, r] = lines, par = (l, m) => !crossing(l, m); // the same test as in snap
   if (par(p, q) && par(p, r)) return { shift: [p[0], p[1]] };
   const c = par(p, q) ? crossing(p, r) : crossing(p, q), last = par(p, q) ? q : r;
-  return Math.abs(dot(last.slice(0, 2), c) - last[2]) < 1e-6 ? { centre: c } : {};
+  // the common point may be very far away: then only the direction towards it can be exact
+  return Math.abs(dot(last.slice(0, 2), c) - last[2]) < 1e-8 * (1 + Math.hypot(...c)) ? { centre: c } : {};
 }
 /** A pulled end is drawn to a place where the three lines meet or are parallel, if it is near. */
 export function snap(pin, end, others, near = 7) {
@@ -74,7 +75,7 @@ export function snap(pin, end, others, near = 7) {
   const l = Math.hypot(...dir), u = times((dot(dir, add(end, pin, -1)) < 0 ? -1 : 1) / l, dir), goal = add(pin, times(far, u));
   return Math.hypot(...add(goal, end, -1)) < near ? goal : end;
 }
-export const plateWords = (s, far) => (s.centre || s.shift ? `The plate is not held. The arrows show velocities that all three rods allow. ${s.shift ? "The three lines are parallel." : far ? "The three lines meet outside the picture." : "Look at the three lines."}` : "The plate is held.");
+export const plateWords = (s, far) => (s.centre || s.shift ? `The plate is not held. The arrows show velocities that all three rods allow. ${s.shift ? "The three lines have the same direction." : far ? "The three lines meet outside the picture." : "Look at the three lines."}` : "The plate is held.");
 
 // ---------------------------------------------------------------- the block
 /** The twelve edges of the cube: direction k and the two other coordinates. */
@@ -98,7 +99,7 @@ export function block(on) {
 export function blockWords({ rods, rank }) {
   const n = 6 - rank, r = `${rods} rod${rods === 1 ? "" : "s"}.`;
   if (!n) return `${r} The block is held.${rods > 6 ? " But you have used more than six." : ""}`;
-  return `${r} ${n === 1 ? "One independent motion is" : `${n} independent motions are`} left.${rods > rank ? ` ${rods - rank === 1 ? "One rod says" : `${rods - rank} rods say`} nothing new.` : ""}`;
+  return `${r} ${n === 1 ? "One independent motion is" : `${n} independent motions are`} left.${rods > rank ? ` You can remove ${rods - rank === 1 ? "one suitable rod" : `${rods - rank} suitable rods together`} without changing the allowed motions, but no more.` : ""}`;
 }
 
 /** Where the block with the six rods of chapter 4 carries x if it goes on with its screw, turned by `deg`. */

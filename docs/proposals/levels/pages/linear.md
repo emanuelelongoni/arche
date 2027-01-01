@@ -8,6 +8,57 @@ A wheel. The hub is one map between two spaces; each spoke changes what one may 
 
 What a basis allows one to say, and what it hides.
 
+<a id="tables"></a>
+
+### What does a table of numbers do?
+
+It moves the plane. A map that respects sums and multiples of arrows is known from two arrows, and the table is the list of where they go. One such map after another is again one, and this forces the strange rule by which tables are multiplied. A table with one row measures arrows, and the number it gives is the length of a shadow times a length. So everything that is done with tables has a meaning in a picture, and the rules need not be learnt by heart.
+
+*What belongs here.* A reading belongs if it explains matrices or the scalar product with arrows in the plane and with small lists of numbers, for somebody who has not met a vector space. Bases belong with basis, the determinant in more dimensions with determinant, inner products on any space with nearest, and the solving of systems with elimination.
+
+1. **What does a table of four numbers do to the plane?** **Exists:** `dev.lin.plane.tables.letter-on-rubber`. 2 atoms.
+   - *Answer:* It pulls the plane like a sheet of rubber that is held at one point. The columns say where the arrows $(1,0)$ and $(0,1)$ go, and everything else follows. Squares of a grid become equal parallelograms, all areas are multiplied by $|ad-bc|$, and the sign of $ad-bc$ says whether the plane was turned over. If $ad-bc=0$, the plane is pressed onto a line or a point, and nobody can undo that.
+   - *Opening:* The letter F is printed on a sheet of rubber. The sheet is pinned at one point and then pulled evenly, so that the squares of the printed grid become equal parallelograms. You see only where two arrows have gone. Can you draw the new F?
+   - *Afterwards the reader can* write down the table of a turn, a mirror, a stretching and a slide, and recognise them
+   - *Afterwards the reader can* find the image of any point from two arrows
+   - *Afterwards the reader can* calculate the factor for areas and say what its sign means
+   - *Afterwards the reader can* decide whether a table can be undone, and undo it
+   - *Helped by* [When can a map be undone?](logic.md#maps): A map can be undone if it hits everything and nothing twice.
+   - *Leads to* [Why are tables multiplied in this strange way?](#tables): Pull the sheet twice. Which single table does the same?
+   - *Leads to* [Why must an area have a sign?](#determinant): The number $ad-bc$ has a sign. What is it for, and what takes its place in space?
+   - *Leads to* [How many solutions does a system of linear equations have?](#elimination): To ask which point goes to a given one is to solve two equations.
+   - *Leads to* [What does a matrix know about a map?](#basis): Two other arrows would do as well. Then the same map gets another table.
+   - *For the writer:* The letter F is chosen because no turn and no mirror leaves it as it is. Let the reader guess the image of one point from the two arrows, find the rule, and only then write the table. Say what a map must do so that two arrows are enough: it respects sums and multiples. A picture of a map that bends the lines shows that this is a demand. For the area use slides. They change neither the area nor $ad-bc$, and they lead to a rectangle. The table of $a+bi$ is the bridge to quarter-turns.
+2. **Why are tables multiplied in this strange way?** **Exists:** `dev.lin.plane.product.mirror-then-turn`. 1 atoms.
+   - *Answer:* Because the product is the table of one map after the other. Its columns are the places to which the first map and then the second one carry the two arrows, and if one writes this down, rows meet columns. So the brackets may be moved without any calculation, the order matters, and a product is undone backwards. The same rule holds for tables of any size, as soon as the output of the first fits the input of the second.
+   - *Opening:* Turn the letter F by a quarter turn to the left, and then hold a mirror to it that exchanges left and right. Now do it in the other order. Two different letters. If tables describe such moves, and the product of two tables is one move after the other, then this product cannot obey $AB=BA$. What rule can it be?
+   - *Afterwards the reader can* multiply tables, also of different sizes, and say what the result means
+   - *Afterwards the reader can* predict without calculation when the order does not matter
+   - *Afterwards the reader can* invert a product
+   - *Afterwards the reader can* use the powers of a table to follow a rule that is repeated
+   - *Needs* [What does a table of four numbers do to the plane?](#tables): The columns of a table are the images of two arrows.
+   - *Helped by* [When can a map be undone?](logic.md#maps): One map after another needs no brackets, and is undone backwards.
+   - *Helped by* [Why do angles add when numbers are multiplied?](logic.md#quarter-turns): The table of a turn, and the formulas for the cosine and the sine of a sum.
+   - *Leads to* [What does it mean that a ring acts?](rings.md#ring-actions): Tables can be added and multiplied. Which laws of numbers survive?
+   - *Leads to* [How many invertible matrices are there?](groups.md#gl): The tables that can be undone form a group. How many are there if the entries come from a finite field?
+   - *Leads to* [When is elimination a factorisation?](#elimination): To solve equations by steps is to write a table as a product.
+   - *Leads to* [What do adding, shuffling and turning have in common?](groups.md#group-laws): What undoing means, and why a product is undone backwards, for all things that can be done one after another.
+   - *For the writer:* The wrong turn is the product entry by entry. It is a rule, and it does not say what happens if one pulls twice. Let the reader find the first column of $AB$, which is $A$ applied to the first column of $B$. Read from the right: $AB$ means first $B$, then $A$. The bakery shows tables that are not square: cakes, ingredients, prices. The turns give the addition formulas back. Close with the table with the rows $1,1$ and $1,0$, x.lin.plane.fibonacci, where the factor for areas proves an identity that looks like number theory.
+3. **What does the scalar product measure?** **Exists:** `dev.lin.plane.scalar.shopping-list`. 1 atoms.
+   - *Answer:* How far one arrow goes in the direction of the other. The number $p_1q_1+\cdots+p_nq_n$ is the length of $p$ times the signed length of the shadow of $q$ on the line of $p$, so it is $|p||q|$ times the cosine of the angle. It is $0$ exactly for a right angle, and it is never more than the product of the lengths. In more than three dimensions, where nobody can see an angle, the same number says what an angle is.
+   - *Opening:* Apples cost $3$ and pears $2$ coins a pound. A basket with $x$ pounds of apples and $y$ pounds of pears costs $3x+2y$. Mark all baskets that cost $12$. They lie on a line. Mark all that cost $18$: a parallel line. Now draw the arrow $(3,2)$ of the prices. It stands at a right angle to these lines. What does an arrow of prices know about right angles?
+   - *Afterwards the reader can* find the angle between two arrows, also in more than three dimensions
+   - *Afterwards the reader can* read a line or a plane as the points with one measurement, and find the distance of a point from it
+   - *Afterwards the reader can* say when equality holds in the inequality of Cauchy and Schwarz, and use it to find a largest value
+   - *Afterwards the reader can* read an entry of a product of tables as a scalar product
+   - *Helped by* [Why are tables multiplied in this strange way?](#tables): An entry of a product is a row times a column.
+   - *Helped by* [Why do angles add when numbers are multiplied?](logic.md#quarter-turns): The cosine of a difference of two angles.
+   - *Helped by* [Which maps keep distances?](geometry.md#plane-motions): The scalar product can be calculated from distances.
+   - *Leads to* [What does positivity add?](#nearest): Which laws of the scalar product were used? Whatever obeys them has lengths and angles.
+   - *Leads to* [How is the shadow of a vector computed?](#nearest): The shadow on a plane, and on spaces of any dimension.
+   - *Leads to* [Which measurements read off the coordinates?](#dual): Every measurement that respects sums and multiples is a scalar product with a fixed arrow.
+   - *For the writer:* The basket is the thread, and at the end the same number compares the tastes of two people for films. The proof goes through distances: $|p-q|^2=|p|^2+|q|^2-2\,p\cdot q$ by multiplying out, and by Pythagoras in the picture with the shadow. So a number made of coordinates does not depend on the coordinate cross. The inequality of Cauchy and Schwarz says that a shadow is not longer than its arrow, and in $n$ dimensions it is proved without a picture by looking at the squares of $q-tp$. Only then the angle may be defined there. Close with x.lin.plane.cube, the angle between two diagonals of a cube, and with the distance of a point from a line.
+
 <a id="adding-scaling"></a>
 
 ### What can be added and scaled?
@@ -117,6 +168,7 @@ A basis gives every vector one list of coordinates, only finitely many of them n
    - *Afterwards the reader can* change bases without confusing $P$ and $P^{-1}$
    - *Afterwards the reader can* tell a property of a map from a property of one of its matrices
    - *Needs* [What may a linear map do on a basis?](#basis): A linear map is given by the images of a basis.
+   - *Helped by* [Why are tables multiplied in this strange way?](#tables): In the plane, with the two usual arrows, one sees why tables are multiplied as they are.
    - *Helped by* [Why does every road lead to the same reduced matrix?](#elimination): Row operations multiply a matrix from the left by an invertible matrix.
    - *Leads to* [What is left when both bases are free?](#rank): With two bases to choose the matrix becomes as simple as one can wish, and one number is left.
    - *Leads to* [What does an eigenvalue depend on?](#invariant): With one basis for source and target much more is left, and one asks what it is.
@@ -264,6 +316,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* describe all solutions from the free columns of the reduced form
    - *Afterwards the reader can* count solutions over a finite field from the rank
    - *Afterwards the reader can* find the average number of solutions without solving anything
+   - *Helped by* [What does a table of four numbers do to the plane?](#tables): Two equations with two unknowns ask which point a table carries to a given one.
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Let $N$ be the set of solutions of $Ax=0$. If $Ax=b$ has a solution $u$, all its solutions together are the coset $u+N$. So the solution sets for all $b$ that are reached have the same size.
 2. **What prevents a system from being solvable?** **Exists:** `dev.lin.systems.obstruction.no-solution`. 1 atoms.
    - *Answer:* One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution. Elimination finds one or the other. In terms of rank, the right side, added as a last column, brings one more pivot exactly when the reduced system contains such a row.
@@ -288,6 +341,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* collect row exchanges in a permutation matrix, moving the earlier multipliers along
    - *Afterwards the reader can* tell when the factors are unique
    - *Afterwards the reader can* compute a determinant from the pivots and the number of exchanges
+   - *Needs* [Why are tables multiplied in this strange way?](#tables): A step of the elimination is a product with a table.
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The steps that are collected.
    - *Helped by* [Why does every road lead to the same reduced matrix?](#elimination): A sequence of operations is one invertible matrix.
    - *Leads to* [How many ways can an element of $HK$ be written?](groups.md#fibres): That $L$ and $U$ are unique comes from two groups of matrices whose only common element is $I$. For any subgroups $H$ and $K$, an element $hk$ can be written in as many ways as $H \cap K$ has elements, by the same proof.
@@ -374,6 +428,7 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Afterwards the reader can* turn a parallelogram into a rectangle by slides and read off its area, with the sign
    - *Afterwards the reader can* derive the formula $ad-bc$ from stretching and sliding
    - *Afterwards the reader can* explain why a volume is defined by the value zero for equal vectors and not by the change of sign
+   - *Helped by* [What does a table of four numbers do to the plane?](#tables): The number $ad-bc$ is the factor by which a table multiplies areas in the plane.
    - *Helped by* [How many solutions does a system of linear equations have?](#elimination): Slides and exchanges are the steps of elimination.
    - *Leads to* [What does a determinant do to volume?](analysis.md#measure): There the area of a set in the plane is defined by covering it with boxes, and the theorem that a linear map multiplies it by the size of the determinant joins the two meanings.
    - *For the writer:* The picture is a parallelogram that slides into a rectangle in two steps, beside two squares on either side of one line. The page stays with two vectors in a plane over a field and uses only coordinates in a basis. Problem: which functions obey sliding and, in place of stretching, $D(cv,w)=|c|D(v,w)=D(v,cw)$ in the real plane?
@@ -676,7 +731,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 ### When can several operators be made simple at once?
 
 1. **What do commuting operators share?** 4 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [What does a kept subspace look like in the matrix?](#invariant) · [Which lines does a map keep?](#invariant) · [Which triangles can be reached?](#invariant) · [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [Can more numbers make two matrices similar?](#canonical) · [What does a subspace become among the measurements?](#dual) · [What do commuting operators share?](#several)
 
@@ -695,6 +750,7 @@ It means to follow the law $x'=Ax$ for one unit of time. The solution that start
    - *Afterwards the reader can* solve $x'=Ax$ by splitting the starting vector into parts that a power of $A-\lambda$ kills
    - *Afterwards the reader can* say which functions of $t$ can occur in a solution, and which cannot
    - *Afterwards the reader can* find the factor by which volumes grow from the trace alone
+   - *Needs* [Why is an imaginary power a turn?](analysis.md#growing): The exponential of a complex number grows and turns.
    - *Needs* [What can one do in a space whose points are maps?](analysis.md#operators): The exponential series of a map converges, and $e^{tA}x_0$ is the only solution.
    - *Needs* [How do the factors of a polynomial split a space?](#canonical): Over the complex numbers the space is a sum of parts on which $A$ is a number plus a nilpotent operator.
    - *Needs* [What does a linear map do to every volume?](#determinant): The determinant is the factor for volumes, and the trace.
@@ -785,6 +841,7 @@ A symmetric or alternating form, which gives a number for two vectors, decides w
    - *Afterwards the reader can* compute an inner product from lengths alone
    - *Afterwards the reader can* show with one parallelogram that a length does not come from an inner product
    - *Afterwards the reader can* for a real $n$ by $n$ matrix, bound the square of the trace by $n$ times the sum of the squares of its entries
+   - *Needs* [What does the scalar product measure?](#tables): The scalar product in the plane, its meaning as a shadow, and its laws.
    - *Needs* [What does a form say without lengths?](#nearest): Symmetric bilinear forms.
    - *Leads to* [How is a product of sums bounded?](analysis.md#inequalities-ana): For lists of real numbers the inequality of Cauchy and Schwarz bounds $\sum a_ib_i$ by $\sqrt{\sum a_i^2}\sqrt{\sum b_i^2}$. Hölder's inequality has exponents $p,q>1$ with $\frac1p+\frac1q=1$ in place of $2$ and $2$. For $p\ne2$ the length $\left(\sum|a_i|^p\right)^{1/p}$ does not come from an inner product, if the lists have at least two entries.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): The distance of two vectors obeys the triangle inequality, so an inner product space is a metric space. The theorem there also needs that there are no gaps, which holds in finite dimension.
@@ -982,10 +1039,11 @@ It makes an ellipsoid of it, which may be flat. There are perpendicular directio
 ### How far can eigenvalues move when a matrix moves?
 
 1. **How does an extremal principle find an eigenvalue?** 4 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [Which operators are almost finite?](analysis.md#compact-operators) · [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
+   - *Needs, traced:* [What does convexity give for nothing?](analysis.md#inequalities-ana)
 3. **Where must the eigenvalues lie?** 4 atoms.
-   - *Needs, traced:* [What do prices prove about the cheapest plan?](analysis.md#cheapest-heap) · [What does a determinant say where one cannot divide?](#determinant)
+   - *Needs, traced:* [What do prices prove about the cheapest plan?](analysis.md#cheapest-heap) · [What does compactness mean for a distance?](topology.md#compact) · [What does a determinant say where one cannot divide?](#determinant) · [What does equal dimension buy?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [How does a linear map become a tensor?](#tensors)
 
 ## Forms
 
@@ -1098,7 +1156,7 @@ In an alternating form no vector sees itself, so none can be split off alone. Bu
 ### What are the symmetries of a form made of?
 
 1. **How many mirrors does a symmetry need?** 4 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [What does equal dimension buy?](#dimension) · [How is a form made diagonal?](#quadratic) · [When may a part be cancelled?](#witt)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How much must two subspaces share?](#dimension) · [What does equal dimension buy?](#dimension) · [How is a form made diagonal?](#quadratic) · [When may a part be cancelled?](#witt)
 2. **In which algebra does a vector square to its own length?** *(bridge)* 5 atoms.
    - Joins: [What algebra does a quadratic form generate?](algebra.md#clifford) · [What survives when circles may become lines?](geometry.md#circles)
 
@@ -1232,7 +1290,7 @@ Multiply the vectors of a basis, with a product that is $0$ if a factor occurs t
 ### How do the symmetries of a space act on its tensors?
 
 1. **What do permutations of the factors see?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [Which triangles can be reached?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [Which triangles can be reached?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [What does a set of elements generate?](groups.md#subgroups) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
    - Joins: [What do the representations of the symmetric groups count?](groups.md#symmetric-reps) · [Why do pairs of standard tableaux count permutations?](combinatorics.md#tableaux)
 
 ## Inequalities and positivity
@@ -1246,7 +1304,7 @@ Linear algebra over an ordered field.
 1. **What certifies that there is none?** 3 atoms.
    - *Needs, traced:* [What do few points decide?](geometry.md#helly)
 2. **What is the best value of a linear function?** 4 atoms.
-   - *Needs, traced:* [What certifies that there is none?](#inequalities) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [How many solutions does a system of linear equations have?](#elimination) · [What certifies that there is none?](#inequalities) · [What does a determinant do to volume?](analysis.md#measure)
 3. **How often is a best value certified by a wall?** *(bridge)* 7 atoms.
    - *Needs, traced:* [What certifies that there is none?](#inequalities)
    - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions, and what holds?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)

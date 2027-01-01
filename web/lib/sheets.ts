@@ -5,6 +5,8 @@ const DARK = new Set([
   ...["waves", "primes", "bells", "squares", "roots", "lists", "linear"].map(
     (t) => `treatise/${t}`,
   ),
+  // At night it has a dark paper of its own: components/faces/hinge.css.
+  "face/hinge",
   ...["throws-light-on", "is-proved-by"].map((v) => `view/${v}`),
   ...["lamps", "pair", "midnight", "fifths"].flatMap((d) => [
     `day/${d}`,

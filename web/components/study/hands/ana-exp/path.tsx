@@ -10,7 +10,7 @@ const [W, H, R] = [520, 430, 118];
 const at = ([x, y]: Point) => `${round(W / 2 + x * R)} ${round(H / 2 - y * R)}`;
 const far = ([x, y]: Point) => Math.abs(x) > 6 || Math.abs(y) > 6;
 
-/** The point of the two broken-off sums. It follows the circle for a while and then runs away. */
+/** The point of the two broken-off sums. It follows the point on the circle for a while and then loses it. */
 export default function Path() {
   const [n, terms] = useState(5);
   const [now, go] = useState(16);
@@ -44,7 +44,7 @@ export default function Path() {
           <circle className="rl-open" cx={round(W / 2 + c[0] * R)} cy={round(H / 2 - c[1] * R)} r={11} fillOpacity={0} />
         </svg>
         <Said tall="14em">
-          <p className="big">{d < 0.01 ? "On the circle, as far as one can see." : d < 0.25 ? "It begins to leave the circle." : "It has run away."}</p>
+          <p className="big">{d < 0.01 ? "In the ring, as far as one can see." : d < 0.25 ? "It begins to leave the ring." : "It has lost the ring."}</p>
           <p>
             The ring is the point that runs on the circle with the speed 1. At the time {dec(t, 1)} the distance from it is {small}.
           </p>

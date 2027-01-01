@@ -7,9 +7,9 @@ gist: Three terms of the series give six digits.
 body: |-
   Twenty degrees are a ninth of half a turn, so the angle is $t=\frac\pi9=0.34906585\ldots$ By [[ana.exp.circle]]
   $$\sin t=t-\frac{t^3}6+\frac{t^5}{120}-\cdots .$$
-  The first three terms are $0.34906585$, $0.00708877$ and $0.00004319$, rounded. They give $0.34202027$.
+  The sizes of the first three terms are $0.34906585$, $0.00708877$ and $0.00004319$, each rounded to eight digits after the point. With the signs they give $0.34202027$, and the exact sum $P$ of the three terms differs from this by at most $0.000000015$.
 
-  The remaining terms change their signs, and their sizes fall. So the error is less than the first of them, $\frac{t^7}{5040}<0.00000013$, and the true value is a little smaller than the sum of the three. Hence $0.3420201<\sin20^\circ<0.3420203$.
+  The remaining terms change their signs, and their sizes fall to $0$. So $\sin t$ is less than $P$, by less than the size of the fourth term, $\frac{t^7}{5040}<0.00000013$. Hence $0.3420201<\sin20^\circ<0.3420203$.
 source:
   path: docs/proposals/levels/designs/growing.yaml
   original: true

@@ -82,7 +82,7 @@ The third one is of no use. Outcomes with the prize behind door $3$ are crossed 
 Let the first two be $h_1$ and $h_2$. The weights that are left are $\frac13h_1$ and $\frac13h_2$. So the chances of the doors $1$ and $2$ are as $h_1$ to $h_2$. Only this proportion matters.
 :::
 
-The lower field shows everything that such a host might let you see. The prize behind door $2$ and the prize behind door $3$ are drawn there as one case. Make a host for whom it is better to stay. Then look for a true friend: a host with whom *every* sight, whatever it is, raises the chance of your door.
+The lower field shows everything that such a host might let you see. If the prize itself is seen, this is drawn there as one case, behind whichever door it is. Make a host for whom it is better to stay. Then look for a true friend: a host with whom *every* sight, whatever it is, raises the chance of your door.
 
 ::live prob-independence/own-host
 

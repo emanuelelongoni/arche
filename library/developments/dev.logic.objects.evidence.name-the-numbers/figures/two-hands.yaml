@@ -1,0 +1,32 @@
+alt: >-
+  Two proofs that an irrational number to an irrational power can be rational. On one ground: the square root of 2 is irrational, and powers of powers multiply. On the left, with an empty hand: c, the root of 2 to the power root of 2, is rational or not, and in each case two numbers do it, but nobody says which. On the right, with two numbers in the hand: the root of 2 and 2 log 3 to the base 2, which is irrational because no even number is odd, give 3.
+caption: 'Two proofs of one sentence. The one on the left uses “rational or not” without knowing the side. The one on the right uses nothing of the kind, and names the numbers.'
+height: {wide: 540, narrow: 580}
+ground: {wide: 404, narrow: 444}
+rooms:
+  goal:
+    text: 'An irrational power of an<br>irrational number can be rational'
+    wide: [50, 54, 52, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  left:
+    text: '$c$ is rational<br>or not: each time<br>two numbers do it'
+    wide: [24, 240, 38, 112]
+    narrow: [23, 246, 42, 112]
+  right:
+    text: '$2\log_2 3$ is<br>irrational, and √2<br>to this power is $3$'
+    wide: [76, 240, 38, 112]
+    narrow: [77, 246, 42, 112]
+  ground:
+    text: '√2 is irrational,<br>and $(x^y)^z = x^{yz}$ for $x > 0$'
+    wide: [50, 460, 54, 96]
+    narrow: [50, 504, 82, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]
+routes:
+  - {text: an empty hand, wide: [17, 136], narrow: [16, 140]}
+  - {text: two numbers, wide: [83, 136], narrow: [84, 140]}

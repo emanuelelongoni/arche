@@ -5,6 +5,8 @@ status: draft
 commission: the reading "once-for-all" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.first.once-for-all/checks/
 mathematics: dev.alg.structures.first.once-for-all/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,6 +57,8 @@ Look back at the proof and search for a law. Did we need brackets that can be mo
 :::
 
 ::drills over
+
+::live alg-structures/by-value
 
 ## Maps out of a quotient
 
@@ -130,6 +134,8 @@ The image $\pi(B)$ is a subalgebra of $A/\alpha$. And $B^\alpha$ consists of all
 For groups let $\alpha$ relate the elements of the same coset of a normal subgroup $N$, and let $B$ be a subgroup $H$. The touched heaps are the cosets $hN$, and together they make up the set $HN$ of all products. Inside $H$ the class of $e$ is $H \cap N$. So we read [the second theorem for groups](/read/dev.grp.homs.isomorphism-theorems.second-and-third): $H/(H \cap N) \cong HN/N$. The strange group $HN$ is the union of the touched heaps, no more.
 
 ::drills part
+
+::live alg-structures/touched
 
 ## Dividing twice
 

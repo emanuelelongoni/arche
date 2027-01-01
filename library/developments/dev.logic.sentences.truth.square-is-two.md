@@ -5,6 +5,8 @@ status: draft
 commission: the reading "language" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.truth.square-is-two/checks/
 mathematics: dev.logic.sentences.truth.square-is-two/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -103,6 +105,8 @@ $$\mathbb{R} \models \exists y \; y \cdot y = 1 + 1 , \qquad \text{but not} \qqu
 
 ::drills worlds
 
+::live log-sentences/own-clock
+
 ## Has this said anything at all?
 
 "$\varphi \land \psi$ is true if $\varphi$ is true and $\psi$ is true." Whoever did not know what "and" means will not learn it here. The definition seems to run in a circle.
@@ -164,6 +168,8 @@ Let $\varphi$ be a formula, $x$ a variable and $t$ a term. Suppose that no free 
 So one may do either of two things: *insert the name, or give the thing.* The proof goes the same way as the last one, through terms, simplest formulas, tables and quantifiers. Again only the quantifier is of interest. If $x$ does not occur free in the formula, nothing is replaced, and by the last theorem it does not matter what $x$ is given. So let $\varphi$ be $\forall y \, \psi$, where $y$ is not $x$, and let $x$ occur free in it. The definition gives $y$ one element $m$ after the other. We need that the value of $t$ does not change by this, for on the other side $x$ was given the value that $t$ had *before*. It does not change if $y$ does not occur in $t$. This is just the condition.
 
 ::drills insert
+
+::live log-sentences/caught
 
 ## A better question
 

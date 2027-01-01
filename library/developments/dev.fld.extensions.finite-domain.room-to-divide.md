@@ -5,6 +5,8 @@ status: draft
 commission: the reading "a-space-with-a-product" of the inquiry "seen-from-below" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.extensions.finite-domain.room-to-divide/checks/
 mathematics: dev.fld.extensions.finite-domain.room-to-divide/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: lin.coords.basis, capability: apply}
   - {atom: lin.dimension.injective-iff-surjective, capability: state}
@@ -141,6 +143,8 @@ So $1,\sqrt2,\sqrt3,\sqrt6$ is a basis of $L$, and $[L:\mathbb{Q}]=4$. Comparing
 $$-\frac{333+127\sqrt2+533\sqrt3+743\sqrt6}{22466} .$$
 
 Nobody would have guessed this. But we knew before that there is something of this form.
+
+::live fld-extensions/own-inverse
 
 The brackets show what happened: a number in $L$ has two coordinates in $M$, and [each of these has two coordinates in $\mathbb{Q}$][^grid].
 

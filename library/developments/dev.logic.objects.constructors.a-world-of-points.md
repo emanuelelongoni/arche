@@ -5,6 +5,8 @@ status: draft
 commission: the reading "constructors" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.constructors.a-world-of-points/checks/
 mathematics: dev.logic.objects.constructors.a-world-of-points/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -108,6 +110,8 @@ For $s(m)$ and $s(n)$ it asks about $m$ and $n$ first. If the answer is a proof 
 
 ::drills apart
 
+::live log-objects/own-family
+
 ## One rule for all
 
 We have used the types $\mathbf{0}$, $\mathbf{1}$, $\mathbf{2}$, $A + B$ and $\mathsf{N}$, and each time there was a rule for using their elements. Must one invent a new rule for each new type?
@@ -159,6 +163,8 @@ For a *leaf*: one leaf and no fork. For a *fork* with the branches $f(\mathsf{tt
 
 (In the same way one sees that in a knock-out tournament with $k$ players there are always ${k - 1}$ games, however it is drawn up, if after each game the loser goes home and the winner plays on.)
 :::
+
+::live log-objects/own-recursion
 
 ## A list that knows its length
 

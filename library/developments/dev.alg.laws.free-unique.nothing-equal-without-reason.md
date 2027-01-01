@@ -5,6 +5,8 @@ status: draft
 commission: the reading "nothing-equal-without-reason" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.free-unique.nothing-equal-without-reason/checks/
 mathematics: dev.alg.laws.free-unique.nothing-equal-without-reason/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -18,6 +20,8 @@ And now let somebody decide that repetitions do not matter either. Then $a^2 b$ 
   Words with at most three letters. First all of them. Then each point stands for the words with the same numbers of $a$ (to the right) and of $b$ (upwards). Then only by which letters occur. The hollow point stands for the empty word, which is not counted.
 
 Two small decisions, and an infinite world has shrunk to three things. But look at it from the other side. At each step nothing was made equal that did not *have* to be equal.
+
+::live alg-laws/own-words
 
 :::write guess line
 How would you make this last sentence precise? What does it mean that in an algebra nothing is equal without a reason? One line.
@@ -146,6 +150,8 @@ In one direction this is clear, for $F$ belongs to $\mathcal K$. In the other di
 So one choice of values in one algebra decides about all choices in all algebras. If $X$ is infinite, this one algebra tests every law. Do you want to know whether $(xy)(xz) = x(yz)$ in every semilattice? Put in the sets $\{x\}$, $\{y\}$, $\{z\}$. Both sides are $\{x, y, z\}$. So it is true. And in every commutative monoid? There the left side has $x$ twice and the right side has it once. So it is not.
 
 ::drills test
+
+::live alg-laws/own-words show=law
 
 ## What to take with you
 

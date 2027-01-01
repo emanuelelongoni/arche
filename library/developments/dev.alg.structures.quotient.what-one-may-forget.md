@@ -5,6 +5,8 @@ status: draft
 commission: the reading "classes-that-calculate" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.quotient.what-one-may-forget/checks/
 mathematics: dev.alg.structures.quotient.what-one-may-forget/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -107,6 +109,8 @@ Two heaps of six divide twelve as evenly as four heaps of three. So equal sizes 
 
 ::drills places
 
+::live alg-structures/own-heaps
+
 ## One heap that knows all the others
 
 The heaps of the clock have a remarkable property. Someone tells us only the heap of $0$, which is $\{0, 4, 8\}$. Then we can find all the others. The heap of $1$ is $\{1, 5, 9\}$, for we may add $1$ to related hours, and we may add $-1$ to come back.
@@ -171,6 +175,8 @@ So for lattices in general one has to divide by a relation. The short cut throug
 [^sets]: Write $X \setminus Y$ for what lies in $X$ and not in $Y$. If $X \sim Y$, intersect both with the complement of $Y$: this gives $X \setminus Y \sim \varnothing$, and in the same way $Y \setminus X \sim \varnothing$. Conversely, these two give $X \sim X \cup Y \sim Y$.
 
 ::drills spread
+
+::live alg-structures/own-heaps show=later
 
 ## What to take with you
 

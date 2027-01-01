@@ -5,6 +5,8 @@ status: draft
 commission: the reading "laws-and-models" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.models-laws.two-lists/checks/
 mathematics: dev.alg.closure.models-laws.two-lists/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -37,6 +39,8 @@ So the first one is right. The eleven pages contain nothing that does not follow
 :::
 
 ::drills list
+
+::live alg-closure/own-law
 
 ## Two questions that answer each other
 
@@ -102,6 +106,8 @@ And if one begins with the smaller group $\mathbb{Z}/2$? There $2x = 0$ holds as
 Notice what we have here. Four rotations of a square know a whole class of groups, some of them infinite, like the product of infinitely many copies. And three lines know the same class.
 
 ::drills small
+
+::live alg-closure/own-law show=models
 
 ## What to take with you
 

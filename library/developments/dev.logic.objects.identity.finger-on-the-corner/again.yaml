@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'One way to make, one way to use'
+  ask: 'What is the one rule for using a proof that two things are equal, and what does one have to say when one uses it?'
+  say: 'To give an element of $C(x,y,q)$ for all $x$, $y$ and all $q:x=y$, it is enough to give one of $C(x,x,\operatorname{refl}_x)$ for every $x$.
+    One has to say which $C$, and which element $d(x)$.'
+- part: Paths
+  ask: 'What is the transport, and how does one get it from the one rule?'
+  say: 'For $p:a=b$ and a family $B$ it is a function from $B(a)$ to $B(b)$. By the rule it is enough to say what it is for $\operatorname{refl}$, and
+    there it is the function that does nothing. It depends on $p$, and not only on the fact that $a$ and $b$ are equal.'
+- part: 'Is refl the only one?'
+  ask: 'To show something for all proofs one shows it for $\operatorname{refl}$. Why does this not show that every $q:a=a$ is
+    $\operatorname{refl}_a$?'
+  say: 'The rule needs a statement about all $x$, $y$ and $q:x=y$. "$q$ is equal to $\operatorname{refl}_x$" has a meaning only where $y$ is $x$. If
+    both ends are tied to the same place, the path cannot be pulled in.'
+- part: The sheet
+  ask: 'In which world does the rule hold although an equation has several proofs? How does one see that they are different?'
+  say: 'Where types are read as things with arrows that can be undone. For the place of a square sheet the arrows are its four turns. They are
+    different because something that is carried along them, such as a finger on a corner, arrives at different places.'
+- part: 'And the number 3?'
+  ask: 'Why has $3=3$ only one proof?'
+  say: 'Because a function decides whether two numbers are equal. It gives for equal $x$ and $y$ an official proof $k(x,y)$ that does not depend on
+    any other. By the one rule every $q:x=y$ is equal to $k(x,x)^{-1}\cdot k(x,y)$, and there $q$ does not occur.'

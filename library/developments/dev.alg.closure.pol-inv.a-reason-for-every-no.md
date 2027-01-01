@@ -5,6 +5,8 @@ status: draft
 commission: the reading "operations-and-relations" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.pol-inv.a-reason-for-every-no/checks/
 mathematics: dev.alg.closure.pol-inv.a-reason-for-every-no/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -88,6 +90,8 @@ So [operations and relations][^table] are in the same position as people and lan
 [^table]: From a table of what fits what one gets two maps, and going there and back is a closure. [More about such tables](/read/dev.alg.closure.from-relation.who-speaks-what).
 
 ::drills reason
+
+::live alg-closure/own-gates
 
 ## On an infinite set one can be deceived
 

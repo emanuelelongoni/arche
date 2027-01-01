@@ -5,6 +5,8 @@ status: draft
 commission: the reading "fits-all-of-these" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.from-relation.who-speaks-what/checks/
 mathematics: dev.alg.closure.from-relation.who-speaks-what/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -21,6 +23,8 @@ Five people are at a table, and [this is who speaks what][^table]:
 Ada and Ben want to talk. Which languages do *both* speak? English and French. And who speaks *both* of these languages? Ada, Ben, and also Eva. So Eva can join them.
 
 Now ask again. Which languages do Ada, Ben and Eva all speak? English and French. The question has gone there, back, and there again, and it stands still.
+
+::live alg-closure/languages
 
 [^table]: ![table]
   The same table as a picture. Rows: Ada, Ben, Cem, Dora, Eva. Columns: English, French, German, Italian, Spanish.

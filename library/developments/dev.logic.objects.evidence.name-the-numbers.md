@@ -5,6 +5,8 @@ status: draft
 commission: the reading "evidence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.evidence.name-the-numbers/checks/
 mathematics: dev.logic.objects.evidence.name-the-numbers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -35,6 +37,10 @@ Something with which you can get a proof of $B$ as soon as you have a proof of $
 :::
 
 So let us take a statement as the set of its proofs, or, as one says here, as a *type*, and its proofs as the elements of this type. $a : A$ is read "$a$ is an element of $A$", or "$a$ is a proof of $A$". Pairs, elements of one of two sets with a sign saying of which, and functions [we know](/read/dev.set.maps.by-parts.known-in-pieces) from sets. For each there is a way to make it and a way to use it:
+
+:::aloud
+$a : A$ | a of type A, or: a proves A
+:::
 
 :::atom logic.typed.types | Making and using
 | | made from | used by |
@@ -158,6 +164,8 @@ It is false: $p \lor \neg p$ is true for both truth values, and has no intuition
 
 ::drills values
 
+::live log-objects/own-open-set
+
 ## The merchant
 
 So "$P$ or not $P$" cannot be proved here for a basic type $P$. Can it be *refuted*? Is there perhaps a statement for which neither side holds?
@@ -185,6 +193,8 @@ Now we can say what the proof at the beginning has given us. It has *not* given 
 > $a = \sqrt{2}$ and $b = 2 \log_2 3$. Then $a^b = 2^{\log_2 3} = 3$.
 
 And $b$ is irrational: it is positive, and if $b = \frac{m}{n}$ with natural numbers $m, n \ge 1$, then $2^m = 2^{b n} = 3^{2n}$. But $2^m$ is even and $3^{2n}$ is odd.
+
+::proofs two-hands
 
 (In fact $\sqrt{2}^{\sqrt{2}}$ is irrational too. But this follows from a theorem of Gelfond and Schneider of 1934, which is far deeper than everything here.)
 

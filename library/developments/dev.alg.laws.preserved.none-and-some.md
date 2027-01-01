@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-a-law-survives" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.preserved.none-and-some/checks/
 mathematics: dev.alg.laws.preserved.none-and-some/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -13,6 +15,8 @@ A shepherd cannot count. He knows two words for the size of a flock: *none* and 
 His arithmetic is not bad. $x + y = y + x$ is true for him, and $x + 0 = x$, if $0$ is his "none". It does not matter how he sets the brackets. One would think that all our rules hold for him too, only with fewer numbers.
 
 One evening two flocks come home, and each is joined by a flock of the same size $z$. If we count and find the two equally large now, we know that they were equally large before: from $x + z = y + z$ follows $x = y$. The shepherd only sees that both are now *some*. If he concludes that they had the same name before, he can be wrong. *None* and some is some, and *some* and some is some.
+
+::live alg-laws/shepherd
 
 :::write guess line
 The order and the brackets do not matter for him either. But this rule has not survived his ignorance. What distinguishes it from the others? Guess.

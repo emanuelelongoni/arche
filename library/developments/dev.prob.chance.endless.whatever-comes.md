@@ -45,7 +45,7 @@ If there were such a list, we would get $1 = 0$. So there is none. We were looki
 
 [^cantor]: *Cantor's theorem, by way of a coin.* The usual proof takes any list and builds a sequence that differs from the first one at the first place, from the second at the second place, and so on. So it finds one sequence that is missing. The coin finds that nearly everything is missing. But it relies on more: that fair endless tossing has chances at all.
 
-Look what a coin can do. Give me any list of endless sequences, as clever and as long as you like. I toss, and with the chance $1$ the sequence that comes is not in your list. Now take as your list all sequences that a computer program can print. There are only as many programs as finite texts, and these can be listed. *So a coin that is tossed for ever writes, with the chance $1$, something that no program can print.*
+Look what a coin can do. Give me any list of endless sequences, as clever and as long as you like. I toss, and with the chance $1$ the sequence that comes is not in your list. Now take as your list all sequences that a computer program can print by itself, without any input and without chance. There are only as many programs as finite texts, and these can be listed. *So a coin that is tossed for ever writes, with the chance $1$, something that no program can print.*
 
 :::atom prob.chance.false-zero | Zero is not never
 *It is false* that all outcomes of chance zero together have the chance zero. In endless tossing of a fair coin each single sequence has the chance $0$, and together they have the chance $1$.
@@ -131,14 +131,14 @@ An event of chance $1$ is said to happen *almost surely*. The word "almost" is t
 :::pause no
 Before the coin is tossed for ever, you and a friend each write down a guess of the whole sequence. You write "tails for ever". Your friend takes care to write something that looks really wild. Is your friend more likely to be right?
 +++
-No. Both have the chance $0$, and already for the first ten tosses both have the chance $\frac1{1024}$. It is true that the coin will almost surely write something that no program can print. But very many sequences are of this kind, and your friend has chosen only one of them.
+No. Both have the chance $0$, and already for the first ten tosses both have the chance $\frac1{1024}$. It is true that the coin will almost surely write something that no program can print by itself. But whether your friend's guess is of this kind or not, it is one single sequence, just like yours.
 :::
 
 Then what does the chance zero forbid? Write down one endless sequence today, by any rule you like, and let the coin be tossed tomorrow. The chance that they agree is zero. If you write down a list of endless sequences, one for each day of all time, it is still zero.
 
 After the tosses, somebody points to the sequence that has come and says: "*This* had the chance zero!" That is right. But the target was painted around the arrow after the shot. [If one names a sequence before the tosses][^before], the chance is zero that it will be the one. If one waits and then names the one that has come, one is right for certain.
 
-[^before]: The same is true of a finite draw. Shuffle a pack of $52$ cards well. The order that you see had the chance $\frac1{52!}$, less than one in $10^{67}$. You need not be surprised. You would be, if you had written it down before.
+[^before]: In a finite draw, too, it matters if one names the result before or after. Only the chance of a right guess is then not zero. Shuffle a pack of $52$ cards so that all orders are equally likely. The order that you see had the chance $\frac1{52!}$, less than one in $10^{67}$. You need not be surprised. You would be, if you had written it down before.
 
 *The chance zero does not say that something cannot happen. It says that nobody can point to it in advance and hope to be right.*
 
@@ -147,7 +147,7 @@ Nothing has gone wrong. Each sequence has the chance zero, and one of them comes
 :::
 
 :::write whole-proof proof | A list weighs nothing
-Endless tossing of a fair coin has chances that add along sequences of events, and an event that asks for given results at the first $n$ places has the chance $\frac1{2^n}$. Show without looking back:
+Endless tossing of a fair coin has chances that add along sequences of events that exclude one another, and an event that asks for given results at the first $n$ places has the chance $\frac1{2^n}$. Show without looking back:
 
 (a) Each single sequence has the chance $0$.
 
@@ -171,7 +171,7 @@ Now we can ask about endless tossing itself, and not only about the first $n$ to
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Chances add along lists. If a set cannot be listed, the chances of its single elements may all be zero, and if it is an event, its own chance may still be any number from $0$ to $1$.
+- Chances add along lists of events that exclude one another. If a set cannot be listed, the chances of its single elements may all be zero, and if it is an event, its own chance may still be any number from $0$ to $1$.
 - If single outcomes weigh nothing, begin with the events that finitely many steps decide.
 - If an event asks for something that must hold at every stage, its chance is at most the chance that it holds for the first $n$ stages. Let $n$ grow.
 - The chance zero does not mean "impossible", and the chance one does not mean "without exception". But an event of chance zero, named before, is one on which nobody should bet.

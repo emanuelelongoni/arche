@@ -2,7 +2,8 @@ import { dec } from "../numbers";
 import type { Table } from "./plane";
 import "./plane.css";
 
-export const plain = (v: number) => (Number.isInteger(v) ? dec(v, 0) : dec(v, Number.isInteger(v * 2) ? 1 : 2));
+/** With all its decimals if there are at most four, otherwise rounded to two. */
+export const plain = (v: number) => dec(v, [0, 1, 2, 3, 4].find((n) => Math.abs(v * 10 ** n - Math.round(v * 10 ** n)) < 1e-9) ?? 2);
 
 /** A table of four numbers between brackets. */
 export function Entries({ t, name }: { t: Table; name?: string }) {

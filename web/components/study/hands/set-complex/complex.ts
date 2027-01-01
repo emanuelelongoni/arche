@@ -35,6 +35,11 @@ export function walk(turn: number, m: number): Pair[] {
 /** The one point that z ↦ uz + 1 leaves in its place, if u has the length 1 and is not 1. All corners of the walk are equally far from it. */
 export const centre = (turn: number): Pair | null => (turn % 360 ? [0.5, 0.5 / Math.tan((turn * Math.PI) / 360)] : null);
 
+/** How many degrees a walk of m steps with this turn has turned past a number of whole turns, or, if negative, how many are missing. */
+export const past = (turn: number, m: number) => ((m * turn + 180) % 360) - 180;
+/** Whether a walk is nearer to home after m steps than after any smaller number of steps. */
+export const record = (turn: number, m: number) => Array.from({ length: m - 1 }, (_, i) => i + 1).every((j) => Math.abs(past(turn, m)) < Math.abs(past(turn, j)));
+
 /** The arrows from the middle of a ring with n places to the loaded ones, one after the other. The ring is balanced if the last point is 0 again. */
 export function load(places: number[], n: number) {
   const ends = places.reduce<Pair[]>((w, k) => [...w, [w[w.length - 1][0] + Math.cos((2 * Math.PI * k) / n), w[w.length - 1][1] + Math.sin((2 * Math.PI * k) / n)]], [[0, 0]]);
@@ -42,11 +47,10 @@ export function load(places: number[], n: number) {
   return { ends, sum: [x, y] as Pair, balanced: places.length > 0 && Math.hypot(x, y) < 1e-9 };
 }
 
-const sign = (v: number) => (v < 0 ? "−" : "") + Math.abs(v);
-/** a + bi, as one writes it by hand. */
-export function written([a, b]: Pair): string {
-  const [x, y] = [a + 0, b + 0];
-  const i = Math.abs(y) === 1 ? "i" : `${Math.abs(y)}i`;
+/** a + bi, as one writes it by hand. `num` writes a number that is not negative. */
+export function written([x, y]: Pair, num: (v: number) => string = String): string {
+  const sign = (v: number) => (v < 0 ? "−" : "") + num(Math.abs(v));
+  const i = Math.abs(y) === 1 ? "i" : `${num(Math.abs(y))}i`;
   if (!y) return sign(x);
   if (!x) return (y < 0 ? "−" : "") + i;
   return `${sign(x)} ${y < 0 ? "−" : "+"} ${i}`;

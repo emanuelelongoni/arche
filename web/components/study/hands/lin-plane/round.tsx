@@ -60,23 +60,23 @@ export default function Round() {
         </svg>
         <div>
           <svg viewBox="0 0 620 320" className="art art--square" role="img" aria-label="The price of q against its angle from p, where q has been">
-            <path className="ln-grid" d={`M40 ${Y(25)}H580M40 ${Y(-25)}H580`} />
-            <path className="ln-hop" d={`M40 ${Y(0)}H580M${X(0)} ${Y(28)}V${Y(-28)}`} />
+            <path className="ln-grid" d={`M40 ${Y(25)}H580M40 ${Y(-25)}H580M${X(-90)} ${Y(25)}V${Y(-28)}M${X(90)} ${Y(25)}V${Y(-28)}`} />
+            <path className="ln-hop" d={`M40 ${Y(0)}H580M${X(0)} ${Y(28)}V${Y(-28)}M${X(-90)} ${Y(1.5)}V${Y(-1.5)}M${X(90)} ${Y(1.5)}V${Y(-1.5)}`} />
             {dots.map((d) => (
               <circle key={d} className="ln-trace" cx={X(d)} cy={Y(25 * Math.cos((d * Math.PI) / 180))} r={4.5} />
             ))}
             <circle className="dot-a" cx={X(deg)} cy={Y(dot)} r={9} />
             <text className="ln-tag" x={X(0) + 22} y={Y(25) - 8}>25</text>
-            <text className="ln-tag" x={X(0) + 28} y={Y(-25) + 26}>−25</text>
-            {[-180, -90, 90, 180].map((d) => (
-              <text key={d} className="ln-tag" x={X(d) + Math.sign(d) * (Math.abs(d) === 90 ? 32 : -8)} y={Y(0) - 14}>
+            <text className="ln-tag" x={X(0) + 28} y={Y(-25) - 8}>−25</text>
+            {[-180, -90, 0, 90, 180].map((d) => (
+              <text key={d} className="ln-tag" x={X(d)} y={Y(-28) + 26}>
                 {plain(d)}°
               </text>
             ))}
           </svg>
           <Said tall="7em">
             <p className="big">
-              <i>p</i> · <i>q</i> {Number.isInteger(cost) ? "=" : "≈"} {plain(cost)}
+              <i>p</i> · <i>q</i> {Math.abs(dot - cost) < 1e-9 ? "=" : "≈"} {plain(cost)}
             </p>
             <p>
               {deg === 0

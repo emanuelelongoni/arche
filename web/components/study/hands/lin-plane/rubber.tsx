@@ -15,10 +15,10 @@ const way = (ps: Point[]) => "M" + ps.map((p) => at(p).join(" ")).join("L");
 const RANGE = Array.from({ length: 25 }, (_, i) => i - 12);
 const MIRROR: Table = [-1, 0, 0, 1];
 const AIMS: [string, Table][] = [
-  ["lying", [0, -1, 1, 0]],
-  ["leaning", [1, 1, 0, 1]],
-  ["from behind", MIRROR],
-  ["on the sheet", [2, -1, 1, 1]],
+  ["turned", [0, -1, 1, 0]],
+  ["slanted", [1, 1, 0, 1]],
+  ["mirrored", MIRROR],
+  ["pulled as above", [2, -1, 1, 1]],
   ["a hard one", [1.5, -1, -0.5, 1.5]],
 ];
 const pair = (x: number, y: number) => `(${plain(x)}, ${plain(y)})`;
@@ -67,8 +67,8 @@ export default function Rubber({ show = "find" }: { show?: "find" | "over" }) {
     <>
       <p>
         {over
-          ? "Here is the F as it was printed. Pull the two rings until it lies in the outline, which is its mirror image. The line below shows the number ad − bc on the way."
-          : "Pull the two rings until the letter lies in the outline. They are the places where (1, 0) and (0, 1) go."}
+          ? "Here is the F as it was printed. Pull the two arrows at their ends until it lies in the outline, which is its mirror image. The line below shows the number ad − bc on the way."
+          : "Pull the two arrows at their ends until the letter lies in the outline. The ends are the places where (1, 0) and (0, 1) go."}
       </p>
       {!over && <Choose names={AIMS.map((s) => s[0])} at={aim} on={choose} label="The outline" />}
       <div className="duo">
@@ -103,9 +103,9 @@ export default function Rubber({ show = "find" }: { show?: "find" | "over" }) {
                     ? "Now the sheet is flat. All its points lie on one line, or on one point."
                     : k < 0
                       ? "The sheet has been turned over. One sees the F from behind."
-                      : "One still sees the F from the front, however it is bent."}
+                      : "One still sees the F from the front, however slanted it is."}
               </p>
-              {flat && k !== 0 && <p>{long > 1e-9 ? "When the number was 0, the whole sheet lay on the dashed line." : "When the number was 0, the whole sheet lay on one point."}</p>}
+              {flat && k !== 0 && <p>{long > 1e-9 ? "When the number was last 0, the whole sheet lay on the dashed line." : "When the number was last 0, the whole sheet lay on one point."}</p>}
               <p>
                 <Act on={() => set({ t: ONE, low: 1, high: 1, flat: null })}>Begin again</Act>
               </p>

@@ -99,7 +99,7 @@ It does not.
 From $f(x+y)=f(x)f(y)$ for all real $x,y$ and $f(1)=2$ it does not follow that $f(x)=2^x$ for all $x$.
 :::
 
-To see this, put a function $g$ with $g(x+y)=g(x)+g(y)$ into the exponent, $f(x)=2^{g(x)}$. If $g$ respects sums, $f$ turns sums into products. Now $g(x)=x$ is not the only choice. [There is such a $g$](/read/dev.lin.bases.maps.any-values) with $g(1)=1$ and $g(\sqrt2)=0$. Then $f$ agrees with $2^x$ at all fractions, and at $\sqrt2$ it has the value $1$.
+To see this, put a function $g$ with $g(x+y)=g(x)+g(y)$ into the exponent, $f(x)=2^{g(x)}$. If $g$ respects sums, $f$ turns sums into products. Now $g(x)=x$ is not the only choice. [There is such a $g$](/read/dev.lin.bases.maps.any-values) with $g(1)=1$ and any value at $\sqrt2$ that one likes. Take for it the number $c$ with $2^c=3$. Then $f$ agrees with $2^x$ at all fractions, and $f(\sqrt2)=3$.
 
 :::figure wild
 The claim "three square metres after √2 days", drawn for many of the times *m* + *n*√2. The line is $2^x$. The cloud obeys the rule as faithfully as the line does.
@@ -110,7 +110,7 @@ Nobody can draw the whole of such a function. Near every point it comes as close
 :::write wild proof | How wild it must be
 Let $f$ obey the rule with $f(1)=2$, and suppose that $f(c)\ne2^c$ for some $c$. Show that in every interval, however short, $f$ takes values larger than one million.
 +++ hint
-Divide by $2^x$. The quotient $q(x)=\frac{f(x)}{2^x}$ obeys the rule, too. What is it at fractions? What are $q(c)$, $q(2c)$, $q(3c),\ldots$ or $q(-c)$, $q(-2c),\ldots$?
+The quotient $q(x)=\frac{f(x)}{2^x}$ obeys the rule, too, and is $1$ at every fraction $r$. So $q(x+r)=q(x)$. Suppose $q(c)=1.1$. What are $q(2c)$ and $q(100c)$? Then move $100c$ by a fraction into the interval.
 +++
 The quotient $q$ obeys the rule, and $q(r)=1$ for all fractions $r$. But $q(c)\ne1$. If $q(c)<1$, take $-c$ in place of $c$. So we may suppose $q(c)>1$. Then $q(nc)=q(c)^n$ becomes as large as one likes.
 
@@ -123,6 +123,7 @@ Now let an interval be given, and let $2^x\ge m>0$ on it. Choose $n$ with $q(nc)
 
 There is quite another way to get a function that turns sums into products. In the bank that pays interest at every moment [the coin grows in heaps](/read/dev.ana.series.e.the-generous-bank): the coin itself, its interest, the interest on the interest, and so on. After a time $x$ all heaps together are
 $$E(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$$
+Here $2!=1\cdot2$, $3!=1\cdot2\cdot3$ and so on.
 
 On that page it was taken for granted that this is a power of the number $e$. Now we can prove it. We only have to show that $E$ obeys the rule.
 
@@ -145,7 +146,9 @@ In general the terms $\frac{x^j}{j!}\frac{y^k}{k!}$ with $j+k=n$ have the sum $\
 
 So the slanting lines are the terms of $E(x+y)$. *And so $E(x)E(y)=E(x+y)$.* One may add the table in another order than it was written, because the sums converge even if one makes all terms positive. [With other sums this can go wrong](/read/dev.ana.series.rearrangement.the-head-start).
 
-For $x\ge0$ the function $E$ never falls, since every term grows. For negative numbers use $E(-x)=\frac1{E(x)}$. So $E$ is the *one* function that belongs to its value at $1$, and this value is $e$.
+For $x\ge0$ the function $E$ never falls, since no term falls. For negative numbers use $E(-x)=\frac1{E(x)}$. So $E$ is the *one* function that belongs to its value at $1$, and this value is $e$.
+
+One may also put in [a complex number](/read/dev.set.complex.field.two-quarter-turns) $z=a+ib$ with $i^2=-1$. The series *converges* means: with more and more terms the results close in on one number.
 
 :::atom ana.exp.series | The exponential series
 For every complex number $z$ the series $E(z)=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots$ converges, and
@@ -159,7 +162,7 @@ For every complex number $z$ the series $E(z)=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+
 One writes $e^z$ for $E(z)$, also for complex $z$.
 :::
 
-Part (c) follows from the rule as well. We have $\frac{E(z+h)-E(z)}h=E(z)\cdot\frac{E(h)-1}h$, so one only has to know the slope at $0$. And there $\frac{E(h)-1}h=1+\frac h2+\frac{h^2}6+\cdots$ tends to $1$. *Whoever obeys the rule grows at each moment in proportion to what is there.*
+Part (c) follows from the rule as well. We have $\frac{E(z+h)-E(z)}h=E(z)\cdot\frac{E(h)-1}h$, so one only has to know the slope at $0$. And there $\frac{E(h)-1}h=1+\frac h2+\frac{h^2}6+\cdots$ tends to $1$. *A power $a^x$ changes at each moment in proportion to what is there.*
 
 ::drills series
 
@@ -172,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Equal spans bring equal factors: $f(x+y)=f(x)f(y)$. The value at $1$ then decides the values at all fractions.
 - At $\sqrt2$ the rule alone allows every positive value. Only one of them fits if $f$ never falls or never rises, or if it is continuous. This is what $a^x$ means for a real number $x$.
-- All other solutions are wild in every interval.
+- All other solutions with a positive value at $1$ are wild in every interval.
 - The series $1+z+\frac{z^2}{2!}+\cdots$ obeys the rule, because the binomial theorem adds up the table of products along its slanting lines. On the real line it is $e^x$.
 - To show that two expressions are equal, show that both do what only one thing can do.
 :::
@@ -182,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write half proof | Two measurements
 1. At noon a colony of bacteria covers $3$ square centimetres and at $5$ p.m. it covers $24$. It grows by equal factors in equal times. After what time has it doubled? How much did it cover at $11$ a.m.?
 2. A substance decays by equal factors in equal times. After $30$ years half of it is left. After what time is a tenth left? Give two whole numbers of years between which the answer lies, without a calculator.
-3. Two colonies obey the rule with different factors, and the slower one begins with a million times as much. Does the faster one always overtake it?
+3. Two colonies grow by equal factors in equal times, each with its own factor, and the slower one begins with a million times as much. Does the faster one always overtake it?
 +++ hint
 In the second part use $2^{10}=1024$ and $2^3=8$.
 +++

@@ -35,14 +35,14 @@ $L(1)=L(1\cdot1)=2L(1)$, so $L(1)=0$. Then $L(100)=2L(10)$ and $L\!\left(\frac1{
 In the middle stands $\sqrt{10}$, a little to the right of the $3$. The small numbers have much room, and the large ones stand close together: from $1$ to $2$ it is as far as from $5$ to $10$.
 :::
 
-Where is the $2$? From $2^{10}=1024$ we see it without any instrument. Ten times the distance of the $2$ is a little more than three times the length of the strip, because $1024$ is a little more than $1000$. So the $2$ stands a little to the right of three tenths. More exactly, $L(2)=0.30103\ldots L(10)$.
+Where is the $2$? From $2^{10}=1024$ we see it without any instrument. Ten times the distance of the $2$ is a little more than three times the length of the strip, because $1024$ is a little more than $1000$. So the $2$ stands a little to the right of three tenths. More exactly, $L(2)=0.301029\ldots L(10)$.
 
 ## The way back
 
-[We know which functions turn sums into products](/read/dev.ana.exp.powers.lilies-at-noon): if they never fall or never rise, they are the powers $a^x$. For $a\ne1$ such a function takes every positive value exactly once. So it can be read backwards.
+[We know which functions turn sums into products](/read/dev.ana.exp.powers.lilies-at-noon): if they never fall or never rise and are not $0$ everywhere, they are the powers $a^x$. For $a\ne1$ such a function takes every positive value exactly once. So it can be read backwards.
 
 :::atom ana.exp.logarithm | The logarithm
-Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with $a^y=x$. For $a=e$ one writes $\log x$ and speaks of the *natural* logarithm.
+Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with $a^y=x$. For $a=e=2.718\ldots$ one writes $\log x$ and speaks of the *natural* logarithm.
 
 (a) $\log_a(xy)=\log_ax+\log_ay$ and $\log_a(x^c)=c\log_ax$. Further $\log_ax=\frac{\log x}{\log a}$.
 
@@ -52,6 +52,8 @@ Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with
 
 (d) The functions $L$ on the positive numbers that never fall or never rise and turn products into sums are exactly the functions $c\log x$.
 :::
+
+The sign $\int_1^x\frac{dt}t$ stands for the area under the curve $\frac1t$ from $1$ to $x$. Below we look at it closely.
 
 [So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Another base makes the strips longer or shorter, and the marks keep their proportions.
 
@@ -67,7 +69,7 @@ The number $2^{100}$ has $31$ digits. How many of the numbers $2^1,2^2,\ldots,2^
 Each time the powers reach a new length, the first one begins with a $1$, because its half is still shorter. The next one is its double and begins with $2$ or $3$, and the later ones of this length are larger still. So each of the lengths from $2$ to $31$ has exactly one power that begins with $1$. That makes $30$ of a hundred.
 :::
 
-And $\log_{10}2=0.30103\ldots$ This is no accident. The number $2^n$ has one digit more than the whole part of $\log_{10}2^n=n\log_{10}2$ says. So among the first million powers of two $301\,029$ begin with a $1$. *Who only counts the ones measures the logarithm of two.* On the strip the powers of two walk to the right in equal steps, and the way from $1$ to $2$ takes up three tenths of it.
+And $\log_{10}2=0.301029\ldots$ This is no accident. The number $2^n$ has one digit more than the whole part of $\log_{10}2^n=n\log_{10}2$ says. So among the first million powers of two $301\,029$ begin with a $1$. *Who only counts the ones measures the logarithm of two.* On the strip the powers of two walk to the right in equal steps, and the way from $1$ to $2$ takes up three tenths of it.
 
 ::drills laws
 
@@ -125,7 +127,7 @@ If the piece begins at $1$, its right end must be the number with the logarithm 
 
 The logarithm has no ceiling, for $\log2^n=n\log2$ becomes as large as one likes. But it takes its time. On our strip ten centimetres lead from $1$ to $10$. How long would it have to be for the number of all atoms of the earth, which is roughly $10^{50}$? Five metres.
 
-*It goes to infinity, and it is in no hurry.* Every power of $x$, be it the hundredth root, wins against the logarithm in the end.
+*It goes to infinity, and it is in no hurry.* Every power of $x$ with a positive exponent, be it the hundredth root, wins against the logarithm in the end.
 
 :::write slow proof | Even the hundredth root is faster
 Show that $\frac{\log x}{x^c}\to0$ for $x\to\infty$, for every $c>0$. You have only $\log y<y$ for all $y>0$.

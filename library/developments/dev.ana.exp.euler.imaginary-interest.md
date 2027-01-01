@@ -9,9 +9,9 @@ raised: 2027-01-01
 mathematics-changed: yes
 ---
 
-A strange bank pays imaginary interest. Whoever brings the coin $1$ gets $i$ times a hundred per cent a year.
+A bank that pays a hundred per cent a year adds one more coin to each coin. A strange bank adds $i$ instead, the number with $i^2=-1$.
 
-If the interest is paid once, at the end of the year, the coin becomes $1+i$. If it is paid in two halves, one gets interest on the interest:
+If this interest is paid once, at the end of the year, the coin $1$ becomes $1+i$. If it is paid in two halves, one gets interest on the interest:
 $$\left(1+\frac i2\right)^2=1+i-\frac14=\frac34+i .$$
 
 :::write guess line
@@ -28,6 +28,8 @@ Whoever is pulled only from the side does not get farther from the centre, at le
 
 But with one payment a year the coin has become longer, ${|1+i|}=\sqrt2$. With two payments its length is $\left|\frac34+i\right|=\frac54$. Let us pay more often.
 
+From here on an angle is measured by its arc on the circle with the radius $1$. A whole turn is $2\pi$, and the angle $1$ is about $57.3°$.
+
 ::live ana-exp/payments
 
 Each payment multiplies by $1+\frac in$. In the picture this is a small triangle with a right angle, and the next one stands on its long side. So one can follow the length and the angle, each by itself. Take any real time $t$ instead of one year. Each of the $n$ payments multiplies by $1+\frac{it}n$.
@@ -35,7 +37,7 @@ Each payment multiplies by $1+\frac in$. In the picture this is a small triangle
 :::write length proof | The length
 Find the length of $\left(1+\frac{it}n\right)^n$, and show that it tends to $1$ for $n\to\infty$.
 +++ hint
-Lengths are multiplied. And $1+u\le e^u$.
+Lengths are multiplied. And $1+u\le e^u$, for [the curve of $e^u$ lies above its tangent at $0$](/atom/ana.ineq.exponential-tangent).
 +++
 One factor has the length $\sqrt{1+\frac{t^2}{n^2}}$. So the product has the length $\left(1+\frac{t^2}{n^2}\right)^{n/2}$. This is at least $1$. By $1+u\le e^u$ with $u=\frac{t^2}{n^2}$ it is at most
 $$e^{\frac{t^2}{n^2}\cdot\frac n2}=e^{\frac{t^2}{2n}} ,$$
@@ -61,7 +63,7 @@ After a year one owns $\cos1+i\sin1=0.54\ldots+0.84\ldots i$. One is not richer 
 
 ## The same with the sum
 
-For the ordinary bank [the limit of $\left(1+\frac xn\right)^n$ is the sum of all heaps](/atom/ana.exchange.eg-exponential), $1+x+\frac{x^2}{2!}+\cdots$ The proof never asks if $x$ is real. So we may put in $x=it$ and look at the heaps themselves.
+For the ordinary bank [the limit of $\left(1+\frac xn\right)^n$ is the sum of all heaps](/atom/ana.exchange.eg-exponential), $1+x+\frac{x^2}{2!}+\cdots$ The proof multiplies out and bounds each heap by $\frac{|x|^k}{k!}$. It never asks if $x$ is real. So we may put in $x=it$ and look at the heaps themselves.
 
 :::pause
 The powers of $i$ are $1,\ i,\ -1,\ -i$, and then they repeat. Sort the sum $1+it+\frac{(it)^2}{2!}+\frac{(it)^3}{3!}+\cdots$ into its real and its imaginary part.
@@ -116,6 +118,8 @@ and this is $\frac{\cos3t+3\cos t}4$. [This is how one takes a sound apart into 
 
 ## What gets lost
 
+The main thing has been found. What remains is its price: many logarithms for one number, and a rule for powers that fails.
+
 On the line $e^x$ takes no value twice. In the plane it repeats: $e^{z+2\pi i}=e^z$. Who walks upwards in the plane of the exponents sees the values run round and round.
 
 ::live ana-exp/storeys
@@ -153,7 +157,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In the sum the minus signs of cosine and sine come from the powers of $i$.
 - $e^{x+iy}$ has the length $e^x$ and the angle $y$.
 - The exponential function repeats itself after $2\pi i$. So every number other than $0$ has infinitely many logarithms, and $(e^a)^b=e^{ab}$ is not a rule in the plane.
-- $\cos t=\frac{e^{it}+e^{-it}}2$. Calculations with angles become calculations with powers.
+- $\cos t$ is half the sum of $e^{it}$ and $e^{-it}$. Calculations with angles become calculations with powers.
 :::
 
 ## Problems

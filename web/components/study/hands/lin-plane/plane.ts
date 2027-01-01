@@ -12,9 +12,10 @@ export const same = (s: Table, t: Table) => s.every((v, i) => Math.abs(v - t[i])
 /** Are the two tables equal up to half a turn, without being equal? */
 export const opposite = (s: Table, t: Table) => !same(s, t) && s.every((v, i) => Math.abs(v + t[i]) < 1e-9);
 
-/** If the signed area changes its sign while one goes straight from the first table to the second, the table on the way at which the sheet is flat. Only one column may differ, so that the area changes evenly. */
+/** If the signed area changes its sign while one goes straight from the first table to the second, the table on the way at which the sheet is flat; the second table itself, if it is flat. Only one column may differ, so that the area changes evenly. */
 export function flatBetween(s: Table, t: Table): Table | null {
   const [k, m] = [factor(s), factor(t)];
+  if (!m) return t;
   if (!k || k * m > 0) return null;
   const at = k / (k - m);
   return s.map((v, i) => v + at * (t[i] - v)) as Table;

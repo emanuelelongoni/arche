@@ -42,6 +42,7 @@ export default function Shadow() {
   };
   const real = (f: (x: number, y: number) => void) => (x: number, y: number) => f((x - W / 2) / UNIT, (H / 2 - y) / UNIT);
   const foot = by(t, p);
+  const equal = been.filter((b) => shadow(p, b).dot === dot).length + 1;
   const term = (a: number, b: number) => `${a < 0 ? `(${plain(a)})` : plain(a)} · ${b < 0 ? `(${plain(b)})` : plain(b)}`;
   return (
     <>
@@ -74,7 +75,7 @@ export default function Shadow() {
           <Grip svg={svg} x={at(p)[0]} y={at(p)[1]} now={p[0]} min={-4} max={4} says={`${p[0]}, ${p[1]}`} kind="b" label="The prices p" move={real(putP)} nudge={(s, up) => (up ? putP(p[0], p[1] + s) : putP(p[0] + s, p[1]))} />
           <Grip svg={svg} x={at(q)[0]} y={at(q)[1]} now={q[0]} min={-6} max={6} says={`${q[0]}, ${q[1]}`} kind="a" label="The basket q" move={real(putQ)} nudge={(s, up) => (up ? putQ(q[0], q[1] + s) : putQ(q[0] + s, q[1]))} />
         </svg>
-        <Said tall="13em">
+        <Said tall="16em">
           <p className="big">
             <i>p</i> · <i>q</i> = {plain(dot)}
           </p>
@@ -88,6 +89,11 @@ export default function Shadow() {
                 ? "The shadow is a single point. The two arrows stand at a right angle."
                 : "The basket is empty."}
           </p>
+          {equal > 2 && (
+            <p>
+              {["Three", "Four", "Five", "Six"][equal - 3] ?? equal} baskets for {plain(dot)} {Math.abs(dot) === 1 ? "coin" : "coins"}. They lie on one line.
+            </p>
+          )}
           {dot < 0 && <p>The shadow falls on the other side of 0, so it counts as negative.</p>}
         </Said>
       </div>

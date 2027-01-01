@@ -25,7 +25,7 @@ export default function Payments() {
   const at = ([x, y]: Point): [number, number] => [round(W / 2 + (x - (x0 + x1) / 2) * s), round(H / 2 - (y - (y0 + y1) / 2) * s)];
   const o = at([0, 0]);
   const end = last(t, n);
-  const deg = (a: number) => `${dec((a * 180) / Math.PI, 1)}°`;
+  const angle = (a: number) => `${dec(a, 3)} (${dec((a * 180) / Math.PI, 1)}°)`;
   const goal = [`${dec(1, 0)} year`, "π years", "2π years"][when];
   return (
     <>
@@ -42,9 +42,9 @@ export default function Payments() {
           <Arrow from={o} to={at(way[n])} kind="b" />
         </svg>
         <Said tall="13em">
-          <p className="big">Length {dec(end.length, 3)}, angle {deg(end.angle)}.</p>
+          <p className="big">Length {dec(end.length, 3)}, angle {angle(end.angle)}.</p>
           <p>
-            After {goal} an arc of the length {["1", "π", "2π"][when]} on the circle would have the angle {deg(t)}.
+            A point that ran on the circle with the speed 1 would have the angle {angle(t)} after {goal}.
           </p>
           <p>
             {n === 1
@@ -52,7 +52,9 @@ export default function Payments() {
               : end.length > 1.2
                 ? "The coin still becomes longer, because the interest is laid on in long straight steps."
                 : end.length > 1.01
-                  ? "The way hugs the circle already. Pay more often."
+                  ? k === STEPS.length - 1
+                    ? "More payments do not fit into this picture. What would the length become with more and more of them in the same time?"
+                    : "The way comes closer to the circle. Pay more often."
                   : "The steps are short now, and the coin does not get off the circle by more than a hundredth."}
           </p>
         </Said>

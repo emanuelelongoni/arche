@@ -25,9 +25,13 @@ Turn by three eighths of a whole turn each time. After how many steps are you ho
 The first step is the arrow $1$. Let $u$ be the number of length $1$ with the angle by which one turns. Then the second step is the arrow $u$. [Multiplying adds angles](/read/dev.set.complex.turn.three-squares), so the third step is $u^2$, and so on. After $m$ steps one stands at
 $$1+u+u^2+\dots+u^{m-1} .$$
 
-How does one get from one corner of the walk to the next? By one more step at the end, of course. But one can also add the new step at the *beginning*: turn the whole walk by the angle of $u$, and place the step $1$ before it. So from the corner $p$ one comes to the corner $1+up$.
+One gets to the next corner by one more step at the end. But one can also add the new step at the *beginning*: turn the whole walk by the angle of $u$, and place the step $1$ before it. So from the corner $p$ one comes to the corner $1+up$.
 
-This map, $z\mapsto uz+1$, is the same one at every step. And for $u\ne1$ it is [a turn about one point][^same], namely about $c=\frac1{1-u}$. *So all corners of the walk lie on one circle round $c$.* Whoever walks like this runs round a point without knowing it.
+This move is the same at every step. One writes it $z\mapsto uz+1$, read "$z$ goes to $uz+1$". Does it leave a point alone?
+
+For $u=i$ one walks round a square. The point would satisfy $c=ic+1$, so $c=\frac1{1-i}=\frac12+\frac12i$, the middle of the square. For every $u\ne1$, $c=uc+1$ gives $c=\frac1{1-u}$. Measured from $c$ the move is [only a turn][^same]:
+$$(uz+1)-c=u(z-c),\qquad\text{because }1-c=-uc .$$
+So every corner keeps its distance from $c$: *all corners of the walk lie on one circle round $c$.*
 
 [^same]: ![same-circle]
   Five steps, and the circle on which they end. [Every map $z\mapsto uz+b$ with $|u|=1$, $u\ne1$ is a turn](/read/dev.set.complex.turn.three-squares) by the angle of $u$.
@@ -49,18 +53,20 @@ Now find the answer for three eighths. And in general: what is the smallest $m\g
 +++
 $\frac{3m}8$ is a whole number only if $8$ divides $m$, because $3$ and $8$ have no common divisor. So one needs eight steps, and meanwhile one has turned round three times.
 
-In general one shortens the fraction first. If $d$ is the greatest common divisor of $k$ and $n$, then $\frac kn=\frac{k/d}{n/d}$, and one needs $\frac nd$ steps. With two sixths one is home after three.
+In general one shortens the fraction first. If $d$ is the greatest common divisor of $k$ and $n$, then $\frac kn=\frac{k/d}{n/d}$, and one needs $\frac nd$ steps. With two sixths one is home after three. (If $n$ divides $k$, one never turns and goes straight on.)
 :::
 
 ::live set-complex/walk
 
-[Numbers $z$ with $z^n=1$][^names] are called *$n$-th roots of unity*. They all have length $1$, since $|z|^n=1$ and $|z|$ is not negative. So their angle is a multiple of an $n$-th of a whole turn. There are exactly $n$ of them, and for $n\ge3$ they are the corners of a regular polygon. If $\zeta$ is the first corner after $1$, then the others are $\zeta^2,\zeta^3,\dots$
+[Numbers $z$ with $z^n=1$][^names] are called *$n$-th roots of unity*. They all have length $1$, since $|z|^n=1$ and $|z|$ is not negative. So their angle is a multiple of an $n$-th of a whole turn. There are exactly $n$ of them, and for $n\ge3$ they are the corners of a regular polygon. If $\zeta$ (the Greek letter zeta) is the first corner after $1$, then the others are $\zeta^2,\zeta^3,\dots$
 
 [^names]: With the same angles written as remainders, this is the calculation in [a cyclic group](/read/dev.grp.foundations.cyclic-by-counting.counts). The figures with $\frac kn$ of a turn are [star polygons](/read/dev.grp.portrait.star-polygons.every-second-corner).
 
 ## Never home
 
-Now take the angle of $3+4i$, that is $u=\frac{3+4i}5$. The centre of this walk is $\frac1{1-u}=\frac12+i$. After $61$ steps one has turned by $61\cdot53.13010\ldots°$. This is nine whole turns and not quite one degree, and one stands less than a fiftieth of a step from the beginning. On a drawing the walk is closed. Is one home? Or will it happen later? One is home after $m$ steps exactly if $(3+4i)^m=5^m$, so whole numbers can decide.
+Now take the angle of $3+4i$, that is $u=\frac{3+4i}5$. The centre of this walk is $\frac1{1-u}=\frac12+i$. After $61$ steps one has turned by $61\cdot53.13010\ldots°$. This is nine whole turns and not quite one degree, and one stands less than a fiftieth of a step from the beginning. On a drawing the walk is closed. Is one home? Or will it happen later?
+
+One is home after $m$ steps exactly if $u^m=1$. As $u^m$ is $(3+4i)^m$ divided by $5^m$, this means $(3+4i)^m=5^m$. So whole numbers can decide.
 
 :::write never proof | A remainder that stays
 Calculate $(3+4i)^2$, and look at the remainders of the two parts on division by $5$. Then show that no power of $3+4i$ with an exponent $m\ge1$ is a real number.
@@ -96,6 +102,8 @@ Nothing was calculated. What is made in a symmetrical way has the symmetry too, 
 
 Laboratories need such sums every day. A centrifuge is a ring with places for tubes, and it turns very fast. It does not shake if the equal tubes in it are *balanced*: the arrows from the middle to the tubes have the sum $0$.
 
+::live set-complex/centrifuge
+
 :::write centrifuge proof | Twelve places
 A centrifuge has twelve places at equal distances, like the hours on a clock. Can one balance five tubes? Seven? Which numbers from $1$ to $12$ are impossible?
 +++ hint
@@ -108,7 +116,7 @@ Which two tubes are balanced, and which three? And if the loaded places are bala
 With opposite pairs one gets $2,4,6$, with a triangle $3$, by exchanging $8,9,10$, and $12$ is the full ring. *Only $1$ and $11$ are impossible.* One arrow alone does not have the sum $0$, and with eleven tubes the one empty place would have to have it.
 :::
 
-::live set-complex/centrifuge
+The question at the top is now answered: those numbers of length $1$ come back whose angle is a fraction of a whole turn. The rest of the page uses this to find all roots of a number, an exact cosine, and a real solution by a way through the plane.
 
 ## All roots of all numbers
 
@@ -117,6 +125,8 @@ Let $w$ be any number other than $0$. Which $z$ have $z^5=w$? The length of $z$ 
 :::figure five-roots
 On the left the five solutions of $z^5=1$. On the right the five solutions of $z^5=w$ for another number $w$. The angle of $w$ is divided by five once, and then one goes on by fifths of a whole turn.
 :::
+
+Below, $\gcd(k,n)$ is the greatest common divisor of $k$ and $n$.
 
 :::atom set.complex.roots | Every number has all its roots
 Let $n\ge1$, let $w\ne0$ have the angle $\varphi$, and let $\zeta$ be the number of length $1$ whose angle is an $n$-th of a whole turn.
@@ -172,7 +182,7 @@ $x^3=15x+4$ is solved by $x=4$. In the 16th century there was a formula for such
 $$x=\sqrt[3]{2+11i}+\sqrt[3]{2-11i} ,$$
 if one writes it with $i$. The solution lies on the line, but the formula leaves the line to reach it. Bombelli noticed in 1572 that $(2+i)^3=2+11i$. So one may take $2+i$ and $2-i$ as the cube roots, and their sum is $4$.
 
-And every number has *three* cube roots.
+And every number other than $0$ has *three* cube roots.
 
 ::problem x.set.complex.bombelli
 
@@ -187,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The solutions of $z^n=1$ are the $n$ corners of a regular polygon, the powers of one number $\zeta$.
 - Their sum is $0$ for $n\ge2$, because the star has a symmetry that leaves only $0$ in its place.
-- All corners of a walk with equal steps and equal turns lie on one circle, because $z\mapsto uz+1$ is a turn.
+- All corners of a walk with equal steps and equal turns lie on one circle, because $z\mapsto uz+1$ is a turn if $u\ne1$.
 - A turn by $\frac kn$ of a whole turn returns after $\frac n{\gcd(k,n)}$ steps. The direction of $3+4i$ never returns.
 - Every number other than $0$ has exactly $n$ roots of order $n$. An angle can be divided by $n$ in $n$ ways, because whole turns do not show.
 - $\cos72°=\frac{\sqrt5-1}4$, found by collecting mirror images.

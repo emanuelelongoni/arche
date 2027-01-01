@@ -12,7 +12,7 @@ const [W, H] = [620, 520];
 const by = (t: number, [a, b]: Pair): Pair => [t * a, t * b];
 const half = ([a, b]: Pair): Pair => [-b, a];
 const plain = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? dec(v, 0) : dec(v, 1));
-const say = ([a, b]: Pair) => (Number.isInteger(a) && Number.isInteger(b) ? written([a, b]) : `${plain(a)} ${b < 0 ? "−" : "+"} ${plain(Math.abs(b))}i`);
+const say = (p: Pair) => written(p, plain);
 
 /** Where to go from 2 + i, and how large one step is drawn. Each address on the paper of 2 + i is a number of fifths. */
 const FLAGS: { to: Pair; one: number }[] = [{ to: [0, 5], one: 40 }, { to: [-4, 3], one: 40 }, { to: [1, 0], one: 80 }];

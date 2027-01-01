@@ -11,15 +11,21 @@ const [W, H, X0, Y0, SX, SY] = [560, 430, 50, 390, 160, 41];
 const X = (x: number) => round(X0 + x * SX);
 const Y = (y: number) => round(Y0 - y * SY);
 const TOP = 9.2;
+const MOST = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20, 50]; // from 9 on only the claim 2.665 survives, and at 50 it falls too
+const BEST = 2.665;
 const seen = ([, y]: Point) => y <= TOP;
 
 /** The reader claims an area after √2 days. The rule allows every claim, and the dots show what each one costs. */
 export default function Cloud() {
   const [b, claim] = useState(3);
-  const [N, more] = useState(3);
+  const [at, more] = useState(2);
+  const N = MOST[at];
   const svg = useRef<SVGSVGElement>(null);
   const dots = cloud(b, N);
   const back = retreat(dots.filter(seen)) ?? retreat(dots);
+  const best = Math.abs(b - BEST) < 1e-6;
+  const open = best && N >= 9; // the line 2^x gives the answer away, so it waits for it
+  const fine = back && short(back[0][1], 3) === short(back[1][1], 3) ? 4 : 3;
   const put = (v: number) => {
     const n = clamp(Math.round(v * 200) / 200, 1, 5);
     if (n !== b) claim(n);
@@ -27,16 +33,16 @@ export default function Cloud() {
   return (
     <>
       <p>
-        After √2 days they cover <Scrub value={b} min={1} max={5} step={0.005} px={5} label="Your claim for the area after √2 days" show={(v) => dec(v, 3)} on={put} /> m², you say. Then the rule settles the area after <i>m</i> + <i>n</i>√2 days for all whole numbers <i>m</i> and <i>n</i>. Here are those with <i>n</i> from −{N} to{" "}
-        <Scrub value={N} min={1} max={12} px={18} label="The largest n" on={more} />. Find a claim with which the lilies never retreat, and then take more dots.
+        After √2 days they cover <Scrub value={b} min={1} max={5} step={0.005} px={5} label="Your claim for the area after √2 days" show={(v) => dec(v, 3)} on={put} /> m², you say. Steps of one day and of √2 days, forwards and backwards, lead to the times <i>m</i> + <i>n</i>√2 with whole numbers <i>m</i> and <i>n</i>. So the rule settles the area there. Here are those with <i>n</i> from −{N} to{" "}
+        <Scrub value={at} min={0} max={MOST.length - 1} px={18} label="The largest n" show={(v) => String(MOST[v])} on={more} />. Find a claim with which the lilies never retreat, and then take more dots.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label="The areas that your claim settles, over the days from 0 to 3">
           <path className="axis" d={`M${X(0)} ${Y(0)}H${X(3.1)}M${X(0)} ${Y(0)}V${Y(TOP)}`} />
           <path className="rl-thin" d={`M${X(Math.SQRT2)} ${Y(0)}V${Y(TOP)}`} />
-          <path className="gr-faint" d={graph((u) => 2 ** u, X, Y, 0, 3, 80)} />
+          {open && <path className="gr-faint" d={graph((u) => 2 ** u, X, Y, 0, 3, 80)} />}
           {dots.filter(seen).map(([x, y]) => (
-            <circle key={x} className="rl-dot" cx={X(x)} cy={Y(y)} r={4} />
+            <circle key={x} className="rl-dot" cx={X(x)} cy={Y(y)} r={N > 12 ? 2.5 : 4} />
           ))}
           {back && seen(back[0]) && (
             <>
@@ -65,12 +71,18 @@ export default function Cloud() {
           <p className="big">{back ? "The lilies retreat." : "They never retreat, as far as these dots can tell."}</p>
           <p>
             {back
-              ? `After ${short(back[0][0], 3)} days they cover ${short(back[0][1], 3)} m², and after ${short(back[1][0], 3)} days only ${short(back[1][1], 3)} m².`
-              : N < 9
+              ? `After ${short(back[0][0], 3)} days they cover ${short(back[0][1], fine)} m², and after ${short(back[1][0], 3)} days only ${short(back[1][1], fine)} m².`
+              : !open
                 ? "No dot has caught your claim yet. Take more of them."
-                : "You have 2.665. With still more dots this claim falls as well, and only closer ones remain."}
+                : `You have ${BEST}, and every other claim in steps of 0.005 has fallen. Is it the number itself? Go on to n = 50.`}
           </p>
-          <p>The rule itself has no objection to any claim. Only for one claim do all the dots lie on the thin line.</p>
+          <p>
+            {open
+              ? back
+                ? "So even this claim is not exact. The number begins with 2.6651, and only for the number itself do all dots lie on the thin line 2ˣ."
+                : "The thin line is 2ˣ. The dots lie so near to it that the eye sees no difference."
+              : "The rule itself has no objection to any claim."}
+          </p>
         </Said>
       </div>
     </>

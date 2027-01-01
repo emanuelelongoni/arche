@@ -66,7 +66,7 @@ $$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}p&q\\r&s\end{pmatrix}=\begi
 
 There it is, the strange rule: *row times column.* Nobody chose it. (What a single [row times a column](/read/dev.lin.plane.scalar.shopping-list) measures has a meaning of its own.) For remembering, one sentence is enough: **the columns of $AB$ are $A$ applied to the columns of $B$.**
 
-In $AB$ the table $B$ acts first, because it stands next to the point: $(AB)x=A(Bx)$. One reads from the right.
+Let $x$ be a point, written as a column. In $AB$ the table $B$ acts first, because it stands next to the point: $(AB)x=A(Bx)$. One reads from the right.
 
 ::drills multiply
 
@@ -91,17 +91,17 @@ $BA$ is a table too, with three rows and three columns. It adds up orders and gr
 Who calculates the $1400$ goes along the *row* "butter" of the one table and down the *column* "first shop" of the other one. The output of the one table must be the input of the other one. Here both are amounts of rolls, plaits and cakes. So the number of columns of $A$ must be the number of rows of $B$, and no more is needed.
 
 :::atom lin.plane.product | One table after another
-A table $A$ of real numbers with $m$ rows and $n$ columns and the entries $a_{ij}$ carries a list $x=(x_1,\ldots,x_n)$, written as a column, to the list $Ax$ with the $m$ entries $a_{i1}x_1+\cdots+a_{in}x_n$. Let $B$ be a table with $n$ rows and $k$ columns. The *product* $AB$ is the table with $m$ rows and $k$ columns and the entries
+A table $A$ of real numbers with $m$ rows and $n$ columns and the entry $a_{ij}$ in row $i$ and column $j$ carries a list $x=(x_1,\ldots,x_n)$, written as a column, to the list $Ax$ with the $m$ entries $a_{i1}x_1+\cdots+a_{in}x_n$. Let $B$ be a table with $n$ rows and $k$ columns. The *product* $AB$ is the table with $m$ rows and $k$ columns and the entries
 $$a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}.$$
 Its $j$-th column is $A$ applied to the $j$-th column of $B$.
 
 (a) $(AB)x=A(Bx)$ for every list $x$ of $k$ numbers, and $AB$ is the only table with this property. So $AB$ means: first $B$, then $A$.
 
-(b) $(AB)C=A(BC)$, $A(B+B')=AB+AB'$ and $(A+A')B=AB+A'B$, whenever the sizes fit.
+(b) $(AB)C=A(BC)$, $A(B+B')=AB+AB'$ and $(A+A')B=AB+A'B$, whenever the sizes fit. Tables of the same size are added entry by entry.
 
 (c) If $A$ and $B$ have as many rows as columns, the same number for both, and can be undone by $A^{-1}$ and $B^{-1}$, then $AB$ can be undone, and $(AB)^{-1}=B^{-1}A^{-1}$.
 
-(d) For tables with two rows and two columns the factor for areas of $AB$ is the product of the factors $ad-bc$ of $A$ and of $B$.
+(d) For tables with two rows and two columns the determinant $ad-bc$ of $AB$ is the product of the determinants of $A$ and of $B$.
 :::
 
 ## What one gets for nothing
@@ -118,7 +118,7 @@ Or one asks first for the amounts. The shop needs $9000$ grams of flour and $140
 
 It is the same bill. *The law $(PA)B=P(AB)$ says that it does not matter which two of three steps one takes together.* Whoever wants to check it with entries fills half a page with sums. But both sides do the same with every list: first $B$, then $A$, then $P$.
 
-In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. So $(AB)^{-1}=B^{-1}A^{-1}$, and [the same is true for all maps](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. Written with entries, the same statement is
+In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. If $A^{-1}$ is the table that undoes $A$, then $(AB)^{-1}=B^{-1}A^{-1}$, and [the same is true for all maps](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. The signs fit as well, since a sheet that is turned over twice shows its front again. Written with entries, this says
 $$\begin{aligned}&(ad-bc)(ps-qr)\\&\quad=(ap+br)(cq+ds)\\&\qquad-(aq+bs)(cp+dr),\end{aligned}$$
 and who would have seen that?
 
@@ -140,7 +140,7 @@ The two letters at the beginning have shown it. But were they an exception, or i
 
 ::live lin-plane/moves
 
-Where the order does not matter, one sees why.
+If the order does not matter, we say that two tables *can be exchanged*. In these cases one sees why.
 
 - Half a turn multiplies every arrow by $-1$, and enlarging multiplies it by $\frac32$. Every linear map respects multiples. So these two can be exchanged with everything.
 - The stretch and the mirror work along the axes. Each of the two directions has its own factors, and for numbers the order is indifferent.
@@ -160,7 +160,7 @@ Write the turns down with tables, and you get something for it. To turn by $\bet
 $$\begin{aligned}&\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix}\\&\quad=\begin{pmatrix}\cos(\alpha+\beta)&\cdots\\\sin(\alpha+\beta)&\cdots\end{pmatrix}.\end{aligned}$$
 
 :::pause
-Multiply the first column out. Which formulas do you get?
+The dots stand for the second column, which we do not need. Multiply the first column out. Which formulas do you get?
 +++
 $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ and $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$. They are [the same formulas that came out of the product of two complex numbers](/read/dev.set.complex.turn.three-squares), because these tables are those numbers.
 :::
@@ -173,7 +173,7 @@ $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ and $\sin(\alpha+\b
 
 ## The same move again and again
 
-If a rule is a table, then to follow the rule ten times is to take the tenth power of the table. So whoever can calculate powers can look ahead without going through every day between. [Which web page comes first](/read/dev.lin.positive.links.thousand-pages) is found in this way, and the first problem below does it with the numbers of Fibonacci.
+If a rule is a table, then to follow the rule ten times is to take the tenth power $A^{10}$ of the table, the product of ten tables $A$. So whoever can calculate powers can look ahead without going through every day between. [Which web page comes first](/read/dev.lin.positive.links.thousand-pages) is found in this way, and the first problem below does it with the numbers of Fibonacci.
 
 To look a thousand steps ahead one does not need a thousand products. Squaring ten times gives $A^{1024}$.
 
@@ -227,5 +227,5 @@ Who goes from $j$ to $i$ in two rides changes the bus somewhere, in the town $k$
 $$\begin{aligned}(1,0,0)&\to(0,1,0)\to(1,0,1)\\&\to(1,1,0)\to(1,1,1)\\&\to(2,1,1).\end{aligned}$$
 So there are two ways. They are $1,2,1,2,3,1$ and $1,2,3,1,2,1$.
 
-3. One looks for a power of $A$ without zeros. Who begins in $1$ can be anywhere after four rides, as the line above shows, and also after five, since $(2,1,1)$ has no zero. From $2$ the first ride leads to $(1,0,1)$, so four rides lead to $(2,1,1)$. From $3$ the first ride leads to town $1$, so after five rides one can be anywhere. Once all entries are positive they stay so, because from each town a bus arrives in each town. So five rides are enough: $A^5=\begin{pmatrix}2&2&1\\1&2&1\\1&1&1\end{pmatrix}$. Four are not enough, because from $3$ four rides lead to $(1,1,0)$.
+3. One looks for a power of $A$ without zeros. Who begins in $1$ can be anywhere after four rides, as the line above shows, and also after five, since $(2,1,1)$ has no zero. From $2$ the first ride leads to $(1,0,1)$, so four rides lead to $(2,1,1)$. From $3$ the first ride leads to town $1$, so after five rides one can be anywhere. Once all entries are positive they stay so, because in each town at least one bus arrives, so that every row of $A$ contains a $1$. So five rides are enough: $A^5=\begin{pmatrix}2&2&1\\1&2&1\\1&1&1\end{pmatrix}$. Four are not enough, because from $3$ four rides lead to $(1,1,0)$.
 :::

@@ -15,7 +15,7 @@ Multiply every number on the line by $-1$. What was on the right is now on the l
 Is there a number that does *half* of this, so that multiplying by it twice makes the half turn? Where would it be? Guess before you read on.
 :::
 
-On the line there is none. Twice this number would be once $-1$, so its square would be $-1$. But a positive number has a positive square, a negative number has a positive square too, and $0\cdot0=0$.
+On the line there is none. To multiply by it twice would be the same as to multiply by $-1$ once, so its square would be $-1$. But a positive number has a positive square, a negative number has a positive square too, and $0\cdot0=0$.
 
 This is the end only for somebody who stays on the line.
 
@@ -57,7 +57,7 @@ So let us ask what a number does. $3$ says to an arrow: "Become three times as l
 :::atom set.complex.numbers | Complex numbers
 A *complex number* is a point $w=(a,b)$ of the plane, written $a+bi$. It is multiplied by an arrow $z$ like this:
 $$w\cdot z=a\,z+b\,(\text{$z$ after a quarter turn to the left}).$$
-In coordinates $(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i$, and so $i\cdot i=-1$. The numbers $a+0i$ are the real numbers. The set of all complex numbers is called $\mathbb C$.
+In coordinates $(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i$, and so $i\cdot i=-1$. One calls $a$ the *real part* and $b$ the *imaginary part* of $a+bi$. The numbers $a+0i$ are the real numbers. The set of all complex numbers is called $\mathbb C$.
 :::
 
 One picture holds all of this. On ordinary squared paper one step along is $1$, and one step up is $i$. Now draw squared paper on which one step along is $z$, and one step up is the turned $z$. On this paper $a+bi$ is an *address*: $a$ steps along and $b$ steps up. *The product $(a+bi)z$ is the point that has this address.*
@@ -66,7 +66,7 @@ One picture holds all of this. On ordinary squared paper one step along is $1$, 
 The squared paper of an arrow $z$. Three steps along and two steps up lies $(3+2i)z$, whatever arrow one takes for $z$.
 :::
 
-Below is the paper of $2+i$. Each flag has one address on it. For the third flag you will need parts of a step.
+Below is the paper of $2+i$. Each flag has one address on it. Drag the two numbers in the sentence sideways to change them. The third flag needs parts of a step, and trying is enough: how to calculate them is said under "Dividing".
 
 ::live set-complex/recipe
 
@@ -92,14 +92,18 @@ One can multiply out three brackets twice and compare eight terms with eight ter
 +++ hint
 $w$ says "$a$ times the arrow and $b$ times the turned arrow". From how many different movements are all these instructions made?
 +++
-1. Let $w=a+bi$ and $v=c+di$. Write $J$ for the quarter turn. It takes a sum of arrows to the sum of the turned arrows, and a multiple to the same multiple. Carry out $v$ and then $w$ on an arrow $z$:
-$$\begin{aligned}w(vz)&=a(cz+dJz)+bJ(cz+dJz)\\&=acz+adJz+bcJz+bdJJz\\&=(ac-bd)z+(ad+bc)Jz .\end{aligned}$$
-In the last line $JJz=-z$ was used. What stands there is one instruction again, with the numbers $ac-bd$ and $ad+bc$. These are the coordinates of $wv$. So it is $(wv)z$.
+1. Let $w=a+bi$ and $v=c+di$. First $v$ makes $cz+d\,iz$ from $z$, where $iz$ is the turned arrow.
+
+   Now $w$ needs this new arrow after a quarter turn. One may turn its two pieces one by one: $cz$ becomes $c\,iz$. And $d\,iz$ becomes $-dz$, because $z$ has then made two quarter turns.
+
+   So $w$ adds $a$ times $cz+d\,iz$ and $b$ times $c\,iz-dz$. Together this is
+$$w(vz)=(ac-bd)\,z+(ad+bc)\,iz .$$
+   This is one instruction again, and $ac-bd$ and $ad+bc$ are the coordinates of $wv$. So it is $(wv)z$.
 
 2. The numbers $ac-bd$ and $ad+bc$ stay the same if $a,b$ change places with $c,d$. The reason lies one step deeper. All our instructions are made from one single movement, the quarter turn, and from real factors. A quarter turn does not mind whether it comes before or after another quarter turn. If mirrors were allowed as well, the order would matter at once.
 :::
 
-So the brackets do not matter because *carrying out instructions one after another needs no brackets*, and the order does not matter because everything comes from one turn. The laws for sums are clear, since one adds in each coordinate. That $w(z+z')=wz+wz'$ holds because $J$ turns a sum as a whole.
+So the brackets do not matter because *carrying out instructions one after another needs no brackets*, and the order does not matter because everything comes from one turn. The laws for sums are clear, since one adds in each coordinate. That $w(z+z')=wz+wz'$ holds because the quarter turn turns a sum as a whole.
 
 ## Dividing
 
@@ -137,7 +141,7 @@ $$|zw|=|z|\,|w| .$$
 Further $|z+w|\le|z|+|w|$, and equality holds exactly if one of the two is a multiple of the other by a real number $t\ge0$.
 :::
 
-In a triangle with the sides $z$, $w$ and $z+w$ a detour is not shorter than the straight way. One can calculate this too. In $|z+w|^2=|z|^2+z\bar w+\bar zw+|w|^2$ the two numbers in the middle are mirror images of each other. Their sum is twice the real part of $z\bar w$, and no real part is larger than the length, which is $|z||w|$ here. So $|z+w|^2\le(|z|+|w|)^2$. If there is equality, $z\bar w$ lies on the positive half of the line or is $0$, and then $z$ and $w$ do not point in different directions.
+So the lengths of two numbers decide the length of the product, but not the length of the sum: two arrows of length $1$ can have a sum of any length from $0$ to $2$. They never have a longer one, because a detour is not shorter than the straight way.
 
 ::drills divide
 
@@ -163,7 +167,7 @@ There is a second loss, less well known, and it has led many people astray.
 Where is the mistake?
 $$-1=\sqrt{-1}\,\sqrt{-1}=\sqrt{(-1)(-1)}=\sqrt1=1$$
 +++
-At the second sign of equality. For $a,b\ge0$ the rule $\sqrt a\sqrt b=\sqrt{ab}$ holds, because one has agreed that $\sqrt a$ is the root that is not negative, and a product of two such numbers is not negative. In the plane nothing is negative or positive, so this agreement is lost. And no other one can take its place: the calculation shows that $\sqrt{-1}$, whichever of its two values one takes, spoils the rule.
+At the second sign of equality. For $a,b\ge0$ the rule $\sqrt a\sqrt b=\sqrt{ab}$ holds, because one has agreed that $\sqrt a$ is the root that is not negative, and a product of two such numbers is not negative. In the plane nothing is negative or positive, so this agreement is lost. And no other one can take its place. With $a=b=1$ the rule says $\sqrt1\sqrt1=\sqrt1$, and since $\sqrt1\sqrt1=1$, this forces $\sqrt1=1$. Then the calculation shows that $\sqrt{-1}$, whichever of its two values one takes, spoils the rule.
 :::
 
 :::atom set.complex.false-roots | Not true

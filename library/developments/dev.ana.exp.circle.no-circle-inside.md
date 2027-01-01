@@ -19,7 +19,7 @@ What does it do? And how much work do you think it is to find six digits of $\si
 
 ## A point that runs
 
-A drawing stands still. Let us set it in motion. A point runs round the circle with the radius $1$, to the left, always with the speed $1$. At the time $0$ it is at $(1,0)$. At the time $t$ it has covered an arc of the length $t$.
+A drawing stands still. Let us set it in motion. A point runs round the circle with the radius $1$, to the left (against the clock), always with the speed $1$. At the time $0$ it is at $(1,0)$. At the time $t$ it has covered an arc of the length $t$.
 
 So the time is an angle, if one measures angles by the length of the arc. A whole turn is not $360$ then but $2\pi$, the length of the circle, and a right angle is $\frac\pi2$. At the time $t$ the point is at the place $(\cos t,\sin t)$.
 
@@ -29,7 +29,7 @@ In which direction does it run? [At a right angle to its radius.][^velocity] And
   The place and the velocity. The velocity is the place after a quarter turn.
 
 :::pause
-The quarter turn takes $(x,y)$ to $(-y,x)$. What does this say about the slopes of $\cos$ and $\sin$?
+The quarter turn takes $(x,y)$ to $(-y,x)$. What does this say about the slopes of $\cos$ and $\sin$? (We write $f'$ for the slope of a function $f$.)
 +++
 The place is $(\cos t,\sin t)$. So the velocity is $(-\sin t,\cos t)$. But the coordinates of the velocity are the slopes of the coordinates of the place. So
 $$\cos'=-\sin,\qquad\sin'=\cos .$$
@@ -54,7 +54,7 @@ Next, $\sin t-t+\frac{t^3}6$ has the slope $\cos t-1+\frac{t^2}2\ge0$. So $\sin 
 In the same way one goes on: $\cos t\le1-\frac{t^2}2+\frac{t^4}{24}$, then $\sin t\le t-\frac{t^3}6+\frac{t^5}{120}$, and so on for ever.
 :::
 
-Each bound gives the next one. The sine is caught between two sums, once from above and once from below. Two neighbouring bounds differ by one term, $\frac{t^n}{n!}$, and [this term tends to $0$][^small], however large $t$ is. So the sums lead to the sine itself.
+Each bound gives the next one. The sine is caught between two sums, once from above and once from below. Two neighbouring bounds differ by one term, $\frac{t^n}{n!}$ with $n!=1\cdot2\cdots n$, and [this term tends to $0$][^small], however large $t$ is. So the sums lead to the sine itself.
 
 [^small]: From some $n$ on, each new factor $\frac tn$ is less than $\frac12$. The [polynomials of Taylor](/read/dev.ana.deriv.taylor.wandering-centre) follow many functions in this way, but not all.
 
@@ -145,7 +145,7 @@ Let $\delta=\frac\pi2-t$ be the error of a number $t$ a little below $\frac\pi2$
 +++
 By the formulas for a sum, $C\!\left(\frac\pi2-\delta\right)=S(\delta)$. So the new error is $\delta-S(\delta)$, and by the bounds for the sine it lies between $0$ and $\frac{\delta^3}6$.
 
-At the beginning $\delta$ is about $0.07$. After one step the error is less than $0.00006$, and after two less than $0.0000000000001$. The second step gives $1.57079632679486$, and the double of this is
+At the beginning $\delta$ is about $0.07$. After one step the error is less than $0.00006$, and after two less than $0.0000000000001$. The second step gives $1.57079632679486$. The double of this agrees in thirteen digits after the point with
 $$\pi=3.1415926535897\ldots$$
 :::
 
@@ -194,7 +194,7 @@ The bounds from "Two sums" are enough: $t-\frac{t^3}6\le\sin t\le t$ and $1-\fra
 :::
 
 :::write spring proof | A weight on a spring
-A weight hangs on a spring. Its distance $f(t)$ from the place of rest obeys $f''=-c^2f$ with a number $c>0$.
+A weight hangs on a spring. Its distance $f(t)$ from the place of rest obeys $f''=-c^2f$ with a number $c>0$. Here $f''$ is the slope of the slope $f'$.
 1. Find a solution with $f(0)=a$ and $f'(0)=b$.
 2. Show that there is only one.
 3. How long does one swing take? Does it take longer if one pulls the weight farther down at the beginning?

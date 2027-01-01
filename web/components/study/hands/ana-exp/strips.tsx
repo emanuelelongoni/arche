@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { place, Scrub } from "../kit";
-import { clamp, dec } from "../numbers";
+import { clamp } from "../numbers";
 import { round, Said } from "../ana-shared/plot";
-import { marks } from "./growing";
+import { marks, short } from "./growing";
 import "./growing.css";
 
 const [W, UNIT, X0] = [1000, 900, 50]; // UNIT is the way from 1 to 10
@@ -40,7 +40,7 @@ export default function Strips() {
     if (n !== a) push(n);
   };
   const end = () => (from.current = null);
-  const plain = (v: number) => (Number.isInteger(v) ? String(v) : dec(v, Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 ? 1 : 2));
+  const plain = (v: number) => short(v, 3); // a tenth of a product may need three decimals
   const over = a * b > 10 + 1e-9;
   const seen = X0 + L(a) + L(b);
   return (

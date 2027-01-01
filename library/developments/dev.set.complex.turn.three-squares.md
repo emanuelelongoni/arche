@@ -55,6 +55,8 @@ So one single movement does it all. It carries $1$ to $z$. Then it must carry $i
 
 Now follow the angle from the beginning. From $1$ to $z$ one turns by the angle of $z$, and from there to $wz$ once more, by the angle of $w$. So the angle of the product is the sum.
 
+(In part (c) below $z\mapsto\ldots$ is read "$z$ goes to …".)
+
 :::atom set.complex.turn | To multiply is to turn and to stretch
 The *angle* of a number $z\ne0$ is the angle by which one turns from the direction of $1$ to the left until one has the direction of $z$. It is only determined up to whole turns.
 
@@ -189,7 +191,7 @@ Machin used this in 1706 to calculate a hundred decimal places of $\pi$. The two
 +++ hint
 For the first part look at the parallelogram with the corners $0,1,1+z,z$. For the second part use $\bar p=\frac1p$, and calculate $\frac w{\bar w}$ for $w=\frac{q-r}{p-r}$.
 +++
-1. The sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation: $(1+z)^2=z\,(\bar z+2+z)$, and the bracket is $2+2x$, where $x$ is the real part of $z$. Since $x>-1$, this is a positive real number. So the square of $1+z$ has the direction of $z$.
+1. The sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation: $(1+z)^2=z\,(\bar z+2+z)$, and the bracket is $2+2x$, where $x$ is the real part of $z$. Since $x>-1$, this is a positive real number. So the square of $1+z$ has the direction of $z$, and $1+z$ has half the angle of $z$, up to a half turn. Its real part $1+x$ is positive, and this excludes the half turn.
 
 2. Put $w=\frac{q-r}{p-r}$. For points of the circle $\bar p=\frac1p$, so
 $$\bar w=\frac{\frac1q-\frac1r}{\frac1p-\frac1r}=\frac{(r-q)\,p}{(r-p)\,q}=\frac pq\,w .$$

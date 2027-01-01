@@ -386,7 +386,15 @@ with Fig("baskets", 370, 720) as f:
             x, y = (c - 2 * k) / 3, k
             if x == int(x) and x >= 0:
                 f.dot(*P(complex(x, y)), "b" if c != 12 else "a", 6)
-        f.text(P(c / 3)[0], 358, str(c), size=19)
+        x, y = P(complex((c - 9) / 3, 4.5) if c > 6 else 2 / 3 + 2j)
+        f.text(0, 0, f"{c} coins", size=20)
+        f.out[-1] = f.out[-1].replace("<text", f'<text transform="translate({x + 7:.1f} {y - 5:.1f}) rotate({math.degrees(math.atan2(3, 2)):.1f})"', 1)
+    for n in (2, 4, 6):
+        f.text(P(n)[0], 358, str(n), size=20)
+    for n in (3, 6):
+        f.text(138, P(1j * n)[1] + 8, str(n), "end", 20)
+    f.text(P(6.7)[0], 358, "pounds of apples", "start", 20)
+    f.text(138, P(4.7j)[1], "pounds", "end", 20); f.text(138, P(4.7j)[1] + 27, "of pears", "end", 20)
     arrow(f, P(0), P(3 + 2j), ' style="stroke:var(--other);stroke-width:3.4"', 15)
     f.text(P(3 + 2j)[0] + 9, P(3 + 2j)[1] + 25, "(3, 2)", "start", 20)
     f.text(P(4.9)[0], 120, "a basket is a point,", "start", 18); f.text(P(4.9)[0], 146, "the prices are an arrow", "start", 18)

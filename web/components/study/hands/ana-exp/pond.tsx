@@ -22,10 +22,11 @@ export default function Pond() {
     if (p[0] !== x || p[1] !== y) set(p);
   };
   const exact = (v: number) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
+  const span = (v: number) => `${exact(v) ? "" : "nearly "}${short(v)} ${short(v) === "1" ? "day" : "days"}`;
   const spot = [x / 2, 2 * x].filter((u) => a ** u < 8.4 && u <= 4.4);
   return (
     <>
-      <p>At the time 0 the lilies cover 1 square metre. You measure once more: pull the ring to your measurement. The rule leaves only one curve.</p>
+      <p>At the time 0 the lilies cover 1 square metre. You measure once more: pull the ring to your measurement. Only one curve that never turns back obeys the rule and goes through it.</p>
       <Choose names={["after 1 day 2", "after 3 days 4", "they die back"]} at={BEGIN.findIndex((b) => b.join() === `${x},${y}`)} on={(i) => set(BEGIN[i])} label="A measurement" />
       <div className="duo">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label="The area of the lilies over the days">
@@ -61,8 +62,8 @@ export default function Pond() {
             After half this time the area is √{short(y)}, {exact(Math.sqrt(y)) ? "that is" : "nearly"} {short(Math.sqrt(y))}. After twice this time it is {short(y)}², {exact(y * y) ? "that is" : "nearly"} {short(y * y)}.
           </p>
           <p>
-            One day brings the factor {short(a)}.{" "}
-            {T === null ? "With the factor 1 nothing ever changes." : a > 1 ? `The area doubles in ${short(T)} ${T === 1 ? "day" : "days"}, wherever one begins.` : `Half of the area is gone after ${short(T)} ${T === 1 ? "day" : "days"}, wherever one begins. It never reaches 0.`}
+            One day brings {exact(a) ? "" : "nearly "}the factor {short(a)}.{" "}
+            {T === null ? "With the factor 1 nothing ever changes." : a > 1 ? `The area doubles in ${span(T)}, wherever one begins.` : `Half of the area is gone after ${span(T)}, wherever one begins. It never reaches 0.`}
           </p>
         </Said>
       </div>

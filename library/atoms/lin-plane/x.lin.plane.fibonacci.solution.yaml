@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The powers of $F$ are the tables in (a). We have $F(u_n,u_{n-1})=(u_n+u_{n-1},u_n)=(u_{n+1},u_n)$. For $n=1$ the claim is $F=\begin{pmatrix}u_2&u_1\\u_1&u_0\end{pmatrix}$, which is true. The columns of $F^{n+1}=F\cdot F^n$ are $F$ applied to the columns $(u_{n+1},u_n)$ and $(u_n,u_{n-1})$ of $F^n$, so they are $(u_{n+2},u_{n+1})$ and $(u_{n+1},u_n)$.
 
-  *Step 2.* The identity in (b) holds. The factor for areas of $F$ is $1\cdot0-1\cdot1=-1$. By [[lin.plane.product]] that of $F^n$ is $(-1)^n$, and it is $u_{n+1}u_{n-1}-u_n^2$.
+  *Step 2.* The identity in (b) holds. The determinant of $F$ is $1\cdot0-1\cdot1=-1$. By [[lin.plane.product]] that of $F^n$ is $(-1)^n$, and it is $u_{n+1}u_{n-1}-u_n^2$.
 
   *Step 3.* The formula in (c) holds. The entry in the first row and second column of $F^{2n}=F^nF^n$ is $u_{n+1}u_n+u_nu_{n-1}$. For $u_{64}$ six squarings are enough, because $64=2^6$. $\blacksquare$
 source:
@@ -24,7 +24,7 @@ solves: x.lin.plane.fibonacci
 requires:
 - atom: lin.plane.product
   capability: apply
-  reason: Multiply columns, and multiply the factors for areas.
+  reason: Multiply columns, and multiply the determinants.
 parts:
 - id: answer
   title: The answer
@@ -35,7 +35,7 @@ steps:
   title: The powers
   output: The powers of $F$ are the tables in (a).
 - id: s2
-  title: Areas
+  title: Determinants
   output: The identity in (b) holds.
   after:
   - s1

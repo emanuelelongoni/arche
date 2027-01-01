@@ -76,6 +76,7 @@ check("the broken-off sums follow the circle, longer with every term", () => {
 check("one claim for the area after root 2 days never retreats", () => {
   const good = (N: number, seen = 1e9) => Array.from({ length: 801 }, (_, i) => (200 + i) / 200).filter((b) => !retreat(cloud(b, N).filter((p) => p[1] <= seen)));
   for (let N = 9; N <= 12; N++) assert.deepEqual([good(N), good(N, 9.2)], [[2.665], [2.665]]);
+  assert.deepEqual([good(20, 9.2), good(50, 9.2)], [[2.665], []]);
   assert.ok(good(3).length > 20);
   for (let N = 1; N <= 12; N++) assert.equal(retreat(cloud(2 ** Math.SQRT2, N)), null);
   const [early, late] = retreat(cloud(3, 3))!;

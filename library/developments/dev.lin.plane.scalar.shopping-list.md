@@ -17,7 +17,7 @@ Mark all baskets that cost $12$ on squared paper: $(4,0)$, $(2,3)$, $(0,6)$ and 
 Now draw one more thing into the same picture, the arrow $(3,2)$. It is no basket. It is the list of the prices.
 
 :::figure baskets
-The baskets that cost $6$, $12$ and $18$ coins, and the arrow of the prices.
+The baskets for $6$, $12$ and $18$ coins, and the arrow of the prices.
 :::
 
 :::write guess line
@@ -42,7 +42,7 @@ is called their *scalar product*. It is an odd kind of product: two arrows go in
 
 ## The shadow
 
-Take a basket $q$ and let it slide along its line of equal cost. The price does not change. So the price cannot depend on everything in $q$. *It depends only on the line on which $q$ lies.* Let light fall along these lines. Then every basket throws a shadow on the line of the arrow $p$, and all baskets of the same cost have the same shadow.
+Take a basket $q$ and let it slide along its line of equal cost. The price does not change. So the price cannot depend on everything in $q$. *It depends only on the line on which $q$ lies.* Think of light that shines in the direction of these lines, so at a right angle to $p$. In this light every arrow $q$ throws a shadow on the line of $p$, and all baskets of the same cost have the same shadow.
 
 Go shopping, and watch the prices of the baskets that you leave behind.
 
@@ -88,14 +88,14 @@ In each coordinate $(p_k-q_k)^2=p_k^2+q_k^2-2p_kq_k$.
 +++
 By Pythagoras, used twice in space, $|p-q|^2=(p_1-q_1)^2+(p_2-q_2)^2+(p_3-q_3)^2$. Multiply out and sort: the squares give $|p|^2+|q|^2$, and the rest is $-2(p_1q_1+p_2q_2+p_3q_3)$.
 
-The arrows $p$ and $q$ are two sides of a triangle, and $|p-q|$ is the length of the third. By the theorem of Pythagoras and its converse there is a right angle between $p$ and $q$ exactly if $|p-q|^2=|p|^2+|q|^2$. So exactly if $p\cdot q=0$.
+Let neither arrow be $0$. Then $p$ and $q$ are two sides of a triangle, and $|p-q|$ is the length of the third. By the theorem of Pythagoras and its converse there is a right angle between $p$ and $q$ exactly if $|p-q|^2=|p|^2+|q|^2$. So exactly if $p\cdot q=0$.
 :::
 
 With this the shadow is saved as well. Let $f$ be the end of the shadow of $q$. Then $q=f+(q-f)$, and the second part stands at a right angle to $p$. So it costs nothing, and $p\cdot q=p\cdot f$, as in the plane.
 
 The formula with the three lengths says even more. Whoever can measure lengths can find the scalar product *without any coordinates*:
 $$p\cdot q=\tfrac12\left(|p|^2+|q|^2-|p-q|^2\right).$$
-The sum $p_1q_1+p_2q_2+p_3q_3$ seemed to depend on the cross in which one writes the arrows down. It does not. [Whatever keeps distances keeps it too](/read/dev.geo.motions.isometry.seven-trees).
+The sum $p_1q_1+p_2q_2+p_3q_3$ seemed to depend on the cross in which one writes the arrows down. It does not. [Whatever keeps distances and leaves $0$ in its place keeps it too](/read/dev.geo.motions.isometry.seven-trees).
 
 ## Twenty goods
 
@@ -107,7 +107,7 @@ There is a danger. What must be true of this fraction, so that there is such an 
 It must lie between $-1$ and $1$, as every cosine does. In the plane this is clear: on its way round the circle no basket cost more than the one in the direction of $p$, because a shadow is not longer than its arrow. With twenty coordinates there is no picture that says so. It needs a proof.
 :::
 
-The proof does in numbers what one would do in the picture. It looks for the point of the line of $p$ that is nearest to $q$, and uses nothing but the fact that squares are not negative.
+Nothing new has to be invented. For lists of $n$ numbers we keep the sums that we know, $p\cdot q=p_1q_1+\cdots+p_nq_n$ and $|p|=\sqrt{p\cdot p}$, and one multiplies out as before. In the plane the shadow ended at $tp$ with $t\,|p|^2=p\cdot q$. We take the same $t$, and look at what is left of $q$ beside its shadow.
 
 :::atom lin.plane.scalar | The scalar product measures a shadow
 For $p=(p_1,\ldots,p_n)$ and $q=(q_1,\ldots,q_n)$ in $\mathbb R^n$ the *scalar product* is the number
@@ -128,13 +128,17 @@ For $n>3$ the angle between two arrows other than $0$ is defined by $\cos\theta=
 :::
 
 :::write schwarz proof | No picture, only squares
-Prove $|p\cdot q|\le|p|\,|q|$ for lists of $n$ numbers. Look at $|q-tp|^2$, which is never negative, and choose the best $t$.
+Let $p$ and $q$ be lists of $n$ numbers, and $p\ne0$.
+
+1. Multiply out $|q-tp|^2$.
+2. Put $t=\frac{p\cdot q}{|p|^2}$. What is left?
+3. A sum of squares is never negative. Conclude that $|p\cdot q|\le|p|\,|q|$.
 +++ hint
-$|q-tp|^2=|q|^2-2t\,p\cdot q+t^2|p|^2$. For which $t$ is this smallest? In the plane, which point is $tp$ then?
+In each place $(q_k-tp_k)^2=q_k^2-2t\,p_kq_k+t^2p_k^2$. Now add over all places.
 +++
-If $p=0$, both sides are $0$. Otherwise put $t=\frac{p\cdot q}{|p|^2}$. In the plane $tp$ would be the end of the shadow. Then
+Adding over all places gives $|q-tp|^2=|q|^2-2t\,p\cdot q+t^2|p|^2$. With this $t$ it becomes
 $$\begin{aligned}0\le|q-tp|^2&=|q|^2-2\,\frac{(p\cdot q)^2}{|p|^2}+\frac{(p\cdot q)^2}{|p|^2}\\&=|q|^2-\frac{(p\cdot q)^2}{|p|^2}.\end{aligned}$$
-So $(p\cdot q)^2\le|p|^2|q|^2$. Equality holds only if $q-tp=0$, so if $q$ is a multiple of $p$.
+So $(p\cdot q)^2\le|p|^2|q|^2$. Equality holds only if $q-tp=0$, so if $q$ is a multiple of $p$. (For $p=0$ both sides are $0$.)
 :::
 
 Now one may speak of angles between lists of any length, and people do. Three friends have marked four films. From each mark we have subtracted [the average of that person's marks][^taste]:
@@ -161,15 +165,15 @@ In statistics this cosine is called the *correlation* of two lists.
 
 ## An equation is a wall
 
-Turn the question round. Let $p$ be given, and ask for all points $x$ with $p\cdot x=12$, where $p\ne0$. In the plane they form a line, in space a plane, and $p$ stands upright on it. *So a linear equation describes a wall, and its coefficients are the arrow that stands at a right angle to the wall.* One can read it off without drawing anything.
+You have $12$ coins, but the basket $(5,4)$ costs $23$. Apples still cost $3$ and pears $2$.
 
 :::pause
-[How far is the basket $(5,4)$][^wall] from the line of all baskets that cost $12$? Apples cost $3$, pears $2$.
+In the picture, [what is the shortest way][^wall] from $(5,4)$ to the line of the baskets for $12$ coins? In which direction does it go, and how long is it?
 +++
-The basket costs $23$, so $11$ coins too much. Going one unit of length in the direction of $p$ raises the price by $|p|=\sqrt{13}$. So the distance is $\frac{11}{\sqrt{13}}=3.05\ldots$
-
-In general the distance of $q$ from the wall $p\cdot x=c$ is $\frac{|p\cdot q-c|}{|p|}$.
+It goes straight against the arrow $p=(3,2)$, for $p$ stands at a right angle to the line. Each unit of length in this direction lowers the price by $|p|=\sqrt{13}$, and the price must fall by $11$. So the way has the length $\frac{11}{\sqrt{13}}=3.05\ldots$
 :::
+
+This works for every $p\ne0$. The points $x$ with $p\cdot x=c$ form a line in the plane, and a plane in space, and $p$ stands upright on it. *So a linear equation describes a wall, and its coefficients are the arrow that stands at a right angle to the wall.* The distance of a point $q$ from the wall is $\frac{|p\cdot q-c|}{|p|}$.
 
 [^wall]: ![wall]
   The shortest way to the line goes in the direction of $p$.
@@ -178,7 +182,7 @@ With this an old rule gets a second meaning. [In a product of two tables](/read/
 
 ::drills walls
 
-We have used only a few laws of the scalar product, and for the inequality only that $q\cdot q$ is never negative. [So whatever obeys these laws has lengths and angles](/read/dev.lin.nearest.length.at-most-three), even if it is a space of functions. And the shadow on a line is the first case of [the shadow on a whole space](/read/dev.lin.nearest.shadow.stick-and-table).
+We have used only a few laws of the scalar product: the rules in (a), and that $q\cdot q$ is positive for every $q$ other than $0$. [So whatever obeys these laws has lengths and angles](/read/dev.lin.nearest.length.at-most-three), even if it is a space of functions. And the shadow on a line is the first case of [the shadow on a whole space](/read/dev.lin.nearest.shadow.stick-and-table).
 
 ## What to take with you
 

@@ -114,7 +114,7 @@ If $d-\frac{bc}a$ is not $0$, a multiple of this upright arrow added to $p$ turn
 If $d-\frac{bc}a=0$, then $q$ was a multiple of $p$. The parallelogram is flat, and its area is $0=|ad-bc|$.
 :::
 
-Every square of the grid is enlarged by this factor. So is every triangle, and every polygon, because it can be cut into triangles. A curved figure lies between polygons that are nearly as large as it is, so it has no choice either. A circle with the area $\pi$ becomes an ellipse with the area $|ad-bc|\,\pi$.
+Every square of the grid is enlarged by this factor. So is every triangle, and every polygon, because it can be cut into triangles. A curved figure lies between polygons that are nearly as large as it is, so it has no choice either. If $ad-bc\ne0$, a circle with the area $\pi$ becomes an ellipse with the area $|ad-bc|\,\pi$.
 
 ## What the sign says
 
@@ -148,9 +148,7 @@ If $ad-bc=0$, then all images lie on one line through $0$, some arrow other than
 (c) Let $ad-bc\ne0$. The shorter turn from the direction of $T(1,0)$ to that of $T(0,1)$ goes to the left if $ad-bc>0$, and to the right if $ad-bc<0$.
 :::
 
-Why does the sign know left from right? Slide again. Let $q=(b,d)$ slide along the direction of $p=(a,c)$ until it stands at a right angle to $p$. It stays on its side of the line of $p$. The number stays too, because $a(d+sc)-(b+sa)c=ad-bc$. Now $q$ is a multiple $t\,(-c,a)$ of the arrow that one gets from $p$ by a quarter turn to the left, and the number is
-$$a\cdot ta-(-tc)\cdot c=t\,(a^2+c^2).$$
-It is positive exactly if $t$ is, so exactly if $q$ stands to the left of $p$. [Why an area wants a sign at all](/read/dev.lin.det.sign.two-squares), and what happens in space, is a question of its own.
+Why does the sign know left from right? Turn the pulled sheet slowly, until the first column points straight to the right. The area keeps its size, so the number cannot pass $0$ on the way, and its sign stays. Now the columns are $(a,0)$ with $a>0$ and $(b,d)$, and the number is $ad$. It is positive exactly if $d$ is, so exactly if the second arrow points upwards, to the left of the first one. [Why an area wants a sign at all](/read/dev.lin.det.sign.two-squares), and what happens in space, is a question of its own.
 
 ::drills areas
 
@@ -158,14 +156,16 @@ It is positive exactly if $t$ is, so exactly if $q$ stands to the left of $p$. [
 
 A table with $ad-bc=0$ presses the plane onto a line, or even onto the point $0$. Many points go to the same place then. No map can know from which of them one has come, and [what a map has forgotten, nobody brings back](/read/dev.set.maps.composite.the-way-back).
 
-If $ad-bc\ne0$, one can go back, and the way back is an even pull as well.
+If $ad-bc\ne0$, one can go back, and the way back is an even pull as well. Its first column is the arrow that goes to $(1,0)$. To find it, take $d$ times the first column of our table and $-c$ times the second, so that the lower numbers cancel:
+$$d\,(a,c)-c\,(b,d)=(ad-bc,\;0).$$
+So $(d,-c)$ goes to $(ad-bc,0)$, and one only has to divide by $ad-bc$. In the same way $(-b,a)$ goes to $(0,ad-bc)$. This is the table in part (b).
 
 :::pause
 Go back with our own table. Which point has come to $(5,1)$? One must solve $2x-y=5$ and $x+y=1$.
 +++
 Adding the equations gives $3x=6$, so $x=2$ and $y=-1$. The point was $(2,-1)$.
 
-Part (b) says the same. The table of the way back is $\frac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}$, and it carries $(5,1)$ to $\frac13(5+1,\;-5+2)=(2,-1)$. The $3$ by which one divides is the factor for areas.
+The table in part (b) says the same. Here the table of the way back is $\frac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}$, and it carries $(5,1)$ to $\frac13(5+1,\;-5+2)=(2,-1)$. The $3$ by which one divides is the factor for areas.
 :::
 
 So to solve two equations with two unknowns is to ask for the place from which a point has come. If the plane was not pressed flat, there is always exactly one answer. [If it was, there is none, or there are infinitely many](/read/dev.lin.systems.how-many-solutions).
@@ -188,20 +188,20 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write crossings proof | The same crossings
-A table has four whole numbers $a,b,c,d$. So it carries crossings of the grid to crossings. When is every crossing hit?
+A table has four whole numbers $a,b,c,d$. So it carries crossings of the grid to crossings. When is every crossing the image of a crossing?
 
 1. Try $\begin{pmatrix}2&1\\1&1\end{pmatrix}$ and $\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
 2. Find a condition on $ad-bc$, and prove it.
 +++ hint
-If every crossing is hit, then $(1,0)$ and $(0,1)$ are. What does the way back do with the crossings, and what is its factor for areas?
+If every crossing is the image of a crossing, then $(1,0)$ and $(0,1)$ are. What does the way back do with the crossings, and what is its factor for areas?
 +++
 The answer: exactly if $ad-bc$ is $1$ or $-1$.
 
-1. The first table has $ad-bc=1$. Its way back is $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$, again with whole numbers. So each crossing comes from a crossing. The second table never hits $(1,0)$.
+1. The first table has $ad-bc=1$. Its way back is $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$, again with whole numbers. So each crossing comes from a crossing. Under the second table only $(\frac12,0)$ goes to $(1,0)$, and this is no crossing.
 
 2. Let $ad-bc=\pm1$. Then the table of the way back in (b) has whole numbers, so every crossing comes from a crossing.
 
-Now let every crossing be hit. Then the images do not all lie on one line, so $ad-bc\ne0$ and there is a way back. It carries $(1,0)$ and $(0,1)$ to crossings, so its table $S$ consists of whole numbers as well. Its factor for areas is $\frac1{|ad-bc|}$, because going there and back changes no area. But the factor of a table of whole numbers is a whole number. So $\frac1{|ad-bc|}$ and $|ad-bc|$ are both whole numbers, and $|ad-bc|=1$.
+Now let every crossing be the image of a crossing. Then the images do not all lie on one line, so $ad-bc\ne0$ and there is a way back. It carries $(1,0)$ and $(0,1)$ to crossings, so its table $S$ consists of whole numbers as well. Its factor for areas is $\frac1{|ad-bc|}$, because going there and back changes no area. But the factor of a table of whole numbers is a whole number. So $\frac1{|ad-bc|}$ and $|ad-bc|$ are both whole numbers, and $|ad-bc|=1$.
 
 So the new squares may be very long and thin, and still their corners are all the old crossings. Only the area counts.
 :::

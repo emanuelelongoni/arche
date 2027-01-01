@@ -1,41 +1,84 @@
 # Raise the older readings
 
-Eight lanes, one session each. Together they hold the 427 mathematical readings written before 29 December 2026 that have been brought to the raised form but have not met the [quality checklist](../../quality/README.md). No reading stands in two lanes. The lists were made from the plan on 1 January 2027.
+Twenty-one lanes, one session each. Together they hold the 427 mathematical readings written before 29 December 2026 that have been brought to the raised form but have not met the [quality checklist](../../quality/README.md). No reading and no inquiry stands in two lanes, and no lane starts before its test.
 
-| Lane | Readings | of these First |
-|---|---:|---:|
-| [linear](linear.md) | 34 | 16 |
-| [groups](groups.md) | 64 | 13 |
-| [analysis](analysis.md) | 46 | 9 |
-| [rings](rings.md) | 64 | 5 |
-| [actions](actions.md) | 59 | 6 |
-| [volume](volume.md) | 61 | 7 |
-| [sets](sets.md) | 63 | 5 |
-| [numbers](numbers.md) | 36 | 0 |
+| Test | Lane | Readings | First | Second | Starts with |
+|---:|---|---:|---:|---:|---|
+| 1 | [groups-3](groups-3.md) | 21 | 5 | 8 | `dev.grp.cosets.lagrange.equal-cosets` |
+| 1 | [linear-1](linear-1.md) | 15 | 10 | 2 | `dev.lin.spaces.span.what-is-reached` |
+| 1 | [numbers](numbers.md) | 19 | 0 | 7 | `dev.nt.division.linear-equation.reached-from-two` |
+| 2 | [linear-2](linear-2.md) | 20 | 9 | 1 | `dev.lin.det.sign.two-squares` |
+| 2 | [analysis-1](analysis-1.md) | 23 | 9 | 8 | `dev.ana.deriv.mean-value.two-cameras` |
+| 2 | [rings-1](rings-1.md) | 20 | 5 | 8 | `dev.ring.quotient.kill.what-else-is-zero` |
+| 2 | [fields](fields.md) | 16 | 0 | 13 | `dev.fld.extensions.finite-domain.room-to-divide` |
+| 2 | [sets](sets.md) | 21 | 5 | 6 | `dev.set.numbers.recursion.postman` |
+| 2 | [categories](categories.md) | 22 | 0 | 4 | `dev.cat.products.arrows.one-after-another` |
+| 2 | [topology](topology.md) | 27 | 3 | 13 | `dev.top.nearness.touching.from-outside` |
+| 2 | [pictures](pictures.md) | 26 | 0 | 11 | `dev.geo.between.hull.the-dog-is-home` |
+| 3 | [groups-1](groups-1.md) | 22 | 6 | 6 | `dev.grp.foundations.units-of-a-monoid.undo` |
+| 3 | [groups-2](groups-2.md) | 18 | 6 | 5 | `dev.grp.homs.kernel.which-subgroups` |
+| 3 | [groups-4](groups-4.md) | 16 | 0 | 7 | `dev.grp.products.complement.transversal-subgroup` |
+| 3 | [groups-5](groups-5.md) | 14 | 1 | 7 | `dev.grp.actions.coset-action.every-transitive-action` |
+| 3 | [groups-6](groups-6.md) | 20 | 0 | 4 | `dev.grp.sylow.existence.full-power-subgroup` |
+| 3 | [linear-3](linear-3.md) | 19 | 1 | 7 | `dev.lin.invariant.lines.ten-times` |
+| 3 | [linear-4](linear-4.md) | 21 | 1 | 10 | `dev.grp.actions.torsor.points-without-origin` |
+| 3 | [analysis-2](analysis-2.md) | 23 | 0 | 11 | `dev.ana.exchange.limits.syrup-and-water` |
+| 3 | [rings-2](rings-2.md) | 26 | 0 | 5 | `dev.ring.factors.associates.forgetting-units` |
+| 3 | [rings-3](rings-3.md) | 18 | 0 | 8 | `dev.ring.points.first.what-is-a-value` |
 
-**First** are the 61 readings on which at least a hundred others rest. They are where students begin, so they come before everything else. The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. A lane with no First readings starts last.
+The number beside a reading is its **load**: how many written readings rest on it, directly or through others. So the lanes raise by load. **First** are the 61 readings with a load of at least 100, where students begin. **Second** are the 151 with a load of at least 10.
+
+## Tests before the large run
+
+The method has been tried on very few texts. So it is tested on texts that it has not seen, three times, and each test is larger than the one before. A lane that has started keeps its session and its branch through all tests.
+
+| Test | Lanes that start | Texts at once | The owner reads |
+|---:|---:|---:|---|
+| 1 | 3 | 3 | all three |
+| 2 | 8 | 8 | three of them |
+| 3 | 10 | 21 | three of them |
+
+- In tests 1 and 2 each lane that starts makes the one reading named in the table and then waits. In test 3 the ten new lanes do the same, and the other eleven make the next reading of their lists.
+- In tests 2 and 3 the owner gets the text that the blind readers put lowest, and two drawn by lot (`shuf -n 2`), and is told only afterwards which is which. All this is settled when every text of the test is finished, so nobody gives a text more care because it will be read.
+- **The next test starts only with the owner's word.** Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading.
+- **Stop, and do not go on to the next test,** if more than one text has to be set aside (step 6), if the owner finds a false sentence, or if the owner names the same fault in two texts. Mend the brief or the checklist, and repeat the test with the same number of other texts.
+- After test 3 the checklist stays as it is for the large run. Only a fault that makes texts worse changes it before the end.
+
+During the large run three finished readings are chosen in the same way about every six hours and shown to the owner. The lanes go on meanwhile. If the owner calls one of them not good enough, no lane opens a new reading until the reason is found.
+
+A lane stops by itself and says so in its pull request if two of its readings in a row had to be set aside.
 
 ## Before the first reading
 
 1. Read `AGENTS.md`, `docs/quality/README.md` with its checklist and its briefs, and [Raising a reading](../../agents/raising-readings.md). Where this page and the quality documents differ on how a pass is done, they win.
 2. Start from `origin/claude/inquiry-uniform-fibres`. Never start from `main`.
-3. Push your branch and open a draft pull request into `claude/inquiry-uniform-fibres`, titled "Raise: <lane>". It claims the lane. If one is open with that title, take it up or choose another lane.
+3. Push your branch and open a draft pull request into `claude/inquiry-uniform-fibres`, titled "Raise: <lane>". It claims the lane. If one is open with that title, somebody has the lane already: take it up only if that session has ended.
 
 ## One reading
 
-The checklist is young and will change while the lanes run. Before you open a reading, fetch `origin/claude/inquiry-uniform-fibres`, merge it if `docs/quality/` changed, and work by the newest version. One lift and one spark may not be enough: if the quality documents ask for a second round, or the blind comparison shows that the text can still be much better, do lift and spark again before the check. Better than the old version is not the goal. The goal is a text that could not be bettered.
+The checklist is young and will change while the lanes run. Before you open a reading, fetch `origin/claude/inquiry-uniform-fibres`, merge it if `docs/quality/` changed, and work by the newest version. How many rounds a text gets is said in step 6. Better than the old version is not the goal. The goal is a text that could not be bettered.
 
 1. `python3 tools/quality.py status <id>` says which passes are left. Audit no whole lane first: depth goes before breadth.
 2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out. The order is design, lift, spark, comparison, check. Every reading under "First" begins with a [design](../../quality/briefs/design.md), because so many others rest on it. For the others the leading session decides: would this be the best page on its question if every sentence were perfect? If not, it gets a design too.
 3. Keep what is good. There is no limit on length: a text may grow if what comes in earns its place. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
 4. Keep the ID, the names of `:::write` questions and the keys of stored answers: a reader's answers hang on them.
 5. Look at the page at 1440 and 390 pixels. A development server shows changed texts only after a restart.
-6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark. If the old one wins or ties, the lift goes back. Work in what the reader says at the end keeps the page from being the best there is, where you agree.
+6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark. The reader must prefer the new one with at least 65 per cent. If not, there is one second round of lift and spark. If that fails too, set the text aside: note why, keep the old version, and go on with the next reading. Work in what the reader says at the end keeps the page from being the best there is, where you agree.
 7. The check comes after the comparison, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
 8. After the last edit of each pass, run `python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"`, then commit and push. Without it the record is out of date.
 9. Note what the text taught: after the check, the leading session writes one to three notes with `python3 tools/quality.py learned <id> …`, as [What one text teaches the others](../../quality/README.md#what-one-text-teaches-the-others) says. Then commit and push.
 
 Each pass is a commit of its own that names the reading and the pass. **Commit and push after every pass.**
+
+## Twenty-one lanes side by side
+
+A lane changes only what belongs to its own readings: the text and its folder in `library/developments/`, its drills in `library/drills/<id>.yaml`, its record in `library/quality/`, and the tool folders named at the top of its list. A tool that only its own readings use is its own too, in whichever folder it stands. The rest is shared:
+
+- **A tool folder of another lane** may be used and not changed. If you need it otherwise, build your own in your folder. This concerns above all `grp-foundations`, `grp-cosets`, `grp-permutations`, `geo-affine`, `lin-det`, `ring-quotient` and `nt-division`.
+- **Shared folders and files** (`lin-shared`, `grp-shared`, `ring-shared`, `fld-shared`, `alg-shared`, `ana-plane`, `kit.tsx`, `numbers.ts`, `hands.css`): only add, never change what is there, and keep the addition in a commit of its own.
+- **Programs that draw figures** (`tools/reading_figures_*.py`) serve several readings. Write a new one, `tools/reading_figures_raise_<lane>.py`, and leave the old ones alone.
+- **Drills that [the placement](../../../library/placement/README.md) names** keep their ID and their meaning.
+- **Words and signs** stay as the reading and its neighbours have them. If a better one is needed, note it in the pull request: a lane does not see what the others choose.
 
 ## Stopping well
 
@@ -52,7 +95,7 @@ Six open pull requests hold 55 raised readings that are not merged, and written 
 
 ## What a lane does not do
 
-- It merges nothing, publishes nothing and asks nobody for a review. Merging is done later, lane by lane, with the full check.
+- It merges nothing, publishes nothing and asks nobody for a review. Merging is done later, several lanes at a time, with one full check for each group.
 - **Astra verifies a text only after all three passes by Opus** (the owner, 1 January 2027): it was written, lifted, and given what only this text can have. So the pull request stays a draft, because Astra's programs take their work from pull requests that are not drafts. A reading whose record lacks a pass goes to nobody for verification.
 - It changes neither the checklist nor the briefs. What it learns goes into the notes of step 9, and one session that raises no text makes the next version from them.
 - It writes no new readings and edits no atoms. Faults in an atom go into the pull request under "Noticed, not changed".

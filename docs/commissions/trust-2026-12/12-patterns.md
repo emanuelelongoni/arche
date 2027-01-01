@@ -1,6 +1,6 @@
 # Patterns, their number, and a full turn that cannot be undone
 
-December 2026. Several inquiries took theorems about patterns and turns on trust. This note lists them, what was already proved, and what was written to close the gap. Written by Opus 5.6. The new atoms, the reading and its drills are drafts, without a Lean certificate and without an independent review.
+December 2026. Several inquiries took theorems about patterns and turns on trust. This note lists them, what was already proved, and what was written to close the gap. Written by Opus 5.6. The new atoms, the reading and its drills are drafts. All proofs have a Lean certificate. One claim of the reading, `t1`, and one drill, `parts-of-a-stretched-net`, do not have one yet. No independent review has happened.
 
 ## Proved elsewhere
 

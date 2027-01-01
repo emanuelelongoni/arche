@@ -1,0 +1,32 @@
+.page .plate .letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  min-height: 2.4em;
+  font-size: 1.7em;
+}
+.page .plate .letters .scrub {
+  min-width: 1.5em;
+  text-align: center;
+}
+.page .plate .letters b {
+  font-size: 0.6em;
+  font-weight: 600;
+}
+.page .plate .code {
+  min-width: 8.5em;
+  text-align: center;
+  font-style: normal;
+  font-feature-settings: "lnum", "tnum";
+}
+.page .plate .neighbours {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .page .plate .neighbours .code {
+    order: -1;
+    flex: 0 0 100%;
+    text-align: start;
+  }
+}

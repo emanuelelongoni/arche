@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-pair-encode" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.pairing.cantor.one-number-two-answers/checks/
 mathematics: dev.cat.pairing.cantor.one-number-two-answers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -50,6 +52,8 @@ Can one hide three numbers in one?
 +++
 Yes. First hide $a$ and $b$ in $c(a, b)$. Then hide this and the third number in $c(c(a, b), e)$. One could also begin with the last two and take $c(a, c(b, e))$. This gives other numbers in general, but [it serves as well](/read/dev.cat.families.regroup.brackets).
 :::
+
+::live cat-pairing/one-word
 
 :::pause
 For a *finite* set $X$, can the elements of $X$ stand for all pairs of elements of $X$?

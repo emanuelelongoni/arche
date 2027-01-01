@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What to do with a map
+  ask: A construction makes a new object from every object. What must it do besides, so that it is a functor?
+  say: 'It must also make an arrow $F(f) : F(A) \to F(B)$ from every arrow $f : A \to B$. Identities must become identities, and the
+    composite of two arrows the composite of what the two have become. The first law does not follow from the second.'
+- part: One word in three places
+  ask: What have a map that keeps the order, a homomorphism of groups and an action of a group on a set in common?
+  say: 'All three are functors: from an ordered set to an ordered set, from a group to a group, each read as a category, and from a
+    group to the category of sets.'
+- part: What every functor keeps
+  ask: Why are $A$ and $B$ not isomorphic if $F(A)$ and $F(B)$ are not?
+  say: 'A functor keeps equations between composites. From $r \circ s = 1_A$ follows $F(r) \circ F(s) = 1_{F(A)}$. So it sends an isomorphism
+    to an isomorphism. The other direction is false: two groups may have equally many elements and not be isomorphic.'
+- part: Making a group commutative
+  ask: A functor from groups to groups is given. Why need it not send one-to-one homomorphisms to one-to-one ones?
+  say: To be one-to-one is no equation between a few composites, but a claim about all pairs of elements. The three rotations lie in
+    $S_3$. If one makes both groups commutative, all three go to the neutral element, because they are the derived subgroup of $S_3$.
+- part: Why the centre does not come along
+  ask: Why can no choice of homomorphisms make the centre a functor from groups to groups?
+  say: There are homomorphisms $C \to S_3 \to C$ on which nothing happens, where $C$ has two elements. A functor would give maps between
+    the centres on which nothing happens. But the centre of $S_3$ has only one element, and two cannot go through one and come back.
+- part: What can be read back
+  ask: What does "faithful" mean, and what can one conclude from it about an arrow $f$ for which $F(f)$ can be cancelled on the left?
+  say: 'Different arrows with the same ends become different arrows. Then $f$ can be cancelled on the left too: $f \circ g = f \circ
+    h$ gives $F(g) = F(h)$, and so $g = h$. So a homomorphism of groups that is one-to-one is monic.'

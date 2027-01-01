@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-functor" of the inquiry "same-everywhere" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.natural.preserves.through-and-back/checks/
 mathematics: dev.cat.natural.preserves.through-and-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -157,6 +159,8 @@ In the argument from above $s : C \to S_3$ reaches only two of six elements. It 
 There are other obstacles. Perhaps a single arrow has nowhere to go, whatever one chooses. Think of this too.
 
 ::drills impossible
+
+::live cat-natural/come-along
 
 ## What can be read back
 

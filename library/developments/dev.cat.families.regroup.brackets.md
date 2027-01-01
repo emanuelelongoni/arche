@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-products-unique-what-sense" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.families.regroup.brackets/checks/
 mathematics: dev.cat.families.regroup.brackets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -108,6 +110,8 @@ This is the right by which one leaves the brackets out. The two objects need not
 
 [^brackets]: ![brackets]
   Above the whole entry, hollow the pair inside it, below the answers. The three answers are the same.
+
+::live cat-families/two-calendars
 
 The order does not matter either. For $X \times Y$ with $q$ as its first and $p$ as its second projection is [a product of $Y$ and $X$](/atom/cat.products.order). So it is isomorphic to $Y \times X$, by $\langle q, p \rangle$.
 

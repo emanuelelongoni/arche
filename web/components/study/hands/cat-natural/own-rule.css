@@ -1,0 +1,28 @@
+.page .plate .answers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+  margin: 6px 0 18px;
+  min-height: 12.5em;
+}
+.page .plate .answers table {
+  width: auto;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-feature-settings: "lnum", "tnum";
+}
+.page .plate .answers caption {
+  padding-bottom: 4px;
+  font-style: italic;
+}
+.page .plate .answers td {
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+}
+.page .plate .answers tr[data-bad] td {
+  font-weight: 600;
+  color: var(--miss);
+}

@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The first pair
+  ask: Why are the commuting pairs in a group $B$ the same as the homomorphisms from $\mathbb{Z} \times \mathbb{Z}$ to $B$?
+  say: 'A homomorphism is known by the images $b$ and $c$ of $(1, 0)$ and $(0, 1)$, because these generate the group: $(m, n)$ goes
+    to $b^m c^n$. The images commute, since $(1, 0)$ and $(0, 1)$ do. And for any commuting $b$ and $c$ this rule is a homomorphism.'
+- part: What is a question?
+  ask: What is a universal element of a functor $F$ to the sets?
+  say: 'An object $X$ with an element $x$ of $F(X)$ of which every element in every $F(B)$ is a copy, by exactly one arrow: for each
+    $b$ in $F(B)$ there is exactly one $h : X \to B$ with $F(h)(x) = b$. For "give me an element" of a group it is $1$ in $\mathbb{Z}$.'
+- part: A question without a universal answer
+  ask: Why has the question "give me an element of finite order" no universal answer?
+  say: The universal answer $x$ would itself have some finite order $n$, and so $h(x)^n = e$ for each of its copies. But there are elements
+    of order $n + 1$. For a fixed $n$ the question for the $b$ with $b^n = e$ has a universal answer.
+- part: The question becomes an object
+  ask: A natural transformation gives a map for every object $B$. Why is it known by a single element?
+  say: 'It goes from the arrows $X \to B$ to $F(B)$. Ask it for the identity of $X$, and call the answer $x$. Every arrow $h : X \to
+    B$ is $h \circ 1_X$, so its answer has to be $F(h)(x)$.'
+- part: What can one make of an answer?
+  ask: How does one find all rules that make one element out of two commuting ones and agree with all homomorphisms?
+  say: One looks at the elements of the one group $\mathbb{Z} \times \mathbb{Z}$. The rule is known by its answer for the first pair,
+    and this is some $(m, n)$. So the rules are $(b, c) \mapsto b^m c^n$, and there are no others.

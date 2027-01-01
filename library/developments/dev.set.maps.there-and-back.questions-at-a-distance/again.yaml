@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Forwards and backwards
+  ask: Every map has preimages, also a map that cannot be undone. What does $f^{-1}(B)$ consist of?
+  say: Of all $x$ in the source whose value $f(x)$ lies in $B$. No inverse map is needed for this. A preimage may be empty though $B$
+    is not, if no element of $B$ is a value.
+- part: Why backwards is better
+  ask: Why do preimages respect unions, intersections and complements, whatever the map is?
+  say: A subset $B$ of the target is a question with the answers yes and no. To ask whether $x$ lies in $f^{-1}(B)$ is to ask this question
+    at $f(x)$. What is combined from the answers at one point is combined there in the same way.
+- part: Why forwards is worse
+  ask: Why may $f(A) \cap f(A')$ be larger than $f(A \cap A')$, and for which maps does this never happen?
+  say: To lie in an image means that there is *some* point that goes there. The point found in $A$ and the point found in $A'$ may be
+    different. If $f$ is injective, they must be the same, and only for injective maps are the two sets equal for all $A$ and $A'$.
+- part: There and back
+  ask: Image and preimage do not undo each other. What is brought along, what is lost, and in what sense do they still answer each other?
+  say: $f^{-1}(f(A))$ contains $A$, and also everything that the map cannot tell from a point of $A$. $f(f^{-1}(B))$ has lost the elements
+    of $B$ that are not values. And $f(A) \subseteq B$ holds exactly if $A \subseteq f^{-1}(B)$, since both say that $f(a) \in B$ for
+    all $a \in A$.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "there-and-back" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.there-and-back.questions-at-a-distance/checks/
 mathematics: dev.set.maps.there-and-back.questions-at-a-distance/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -106,6 +108,8 @@ In the second line one has equality for all $A$ and $A'$ exactly if $f$ is injec
 
 If $f$ is injective, the two searches must end at the same point, and the tempting argument is right. If $f$ is not injective, there are $x \ne x'$ with $f(x) = f(x')$. Take $A = \lbrace x \rbrace$ and $A' = \lbrace x' \rbrace$. They are disjoint, and their images are equal and not empty.
 
+::live set-maps/subsets show=meet
+
 For complements not even one half remains. Compared with $f(X \setminus A)$, the complement of $f(A)$ may have too many elements, or too few, or both at once, and it is worth finding out when.
 
 ::drills forwards
@@ -133,6 +137,8 @@ Yet it is a strange sentence. In general, image and preimage do not undo each ot
 
 For the two equalities look at single points. If $f$ is injective and $f(x) = f(a)$, then $x = a$, so nothing new is brought along. If $f(x) = f(x')$ with $x \ne x'$, then $\lbrace x \rbrace$ comes back with $x'$ in it. On the other side, the elements of $f(f^{-1}(B))$ are the values that lie in $B$. If every element of $Y$ is a value, this is all of $B$. If some are not, take $B = Y$, and these are lost.
 
+::live set-maps/subsets show=round
+
 :::pause
 Go there, back, and there again: $f\bigl(f^{-1}(f(A))\bigr)$. The way back may have made $A$ larger. Is the image now larger too?
 +++
@@ -140,6 +146,8 @@ No. The points that were brought along have the same values as points of $A$. On
 :::
 
 Two directions that answer each other in this manner form a *Galois connection*. It is an idea that one meets again and again, [with groups][^groups] and [with equations][^equations], where all inclusions are reversed.
+
+::proofs third-journey
 
 [^groups]: See [Which subgroups does a quotient have?](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient) This is for later. A quotient of a group is an image of it, and its subgroups match those subgroups above that come back unchanged.
 

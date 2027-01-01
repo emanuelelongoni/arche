@@ -5,6 +5,8 @@ status: draft
 commission: the reading "forget" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.quotient.what-a-map-forgets/checks/
 mathematics: dev.set.maps.quotient.what-a-map-forgets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -128,6 +130,8 @@ What should they be told instead? Whether $x$ is even or odd. Since $2^2 = 3 + 1
 
 ::drills rules
 
+::live set-maps/told
+
 ## What every map is made of
 
 Let us use this on the relation that a map $f$ brings along itself: $x \sim y$ if $f(x) = f(y)$. Then the condition holds in both directions, and $\bar f$ is injective. A map can fail to be a bijection for two reasons, because it takes values twice, and because it misses elements of the target. The first fault has been repaired in the source. The second is easy to repair in the target: keep only the values.
@@ -144,6 +148,8 @@ The first is the projection $x \mapsto [x]$, which is surjective. The second is 
   A digit is sent to the last digit of its square. From above: ten digits, six classes, six values, and the values among all ten digits. The hollow ones are not values.
 
 So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then one can calculate with classes by means of representatives, because the class of the result depends only on the classes. Then all three maps respect the calculations.
+
+::live set-maps/stages
 
 ::drills factor
 
@@ -183,6 +189,8 @@ Two. Go [six days forwards and four days back][^lamp]. The colour is the same af
 
 [^lamp]: ![lamp]
   Above, a step of six days. Below, a step of four days back. Together they lead two days on.
+
+::live set-maps/lamp
 
 Here a relation was given that is far from being an equivalence relation: day $n$ with day $n + 4$, and day $n$ with day $n + 6$. More pairs followed from it. In the same way one [glues the ends of a thread](/read/dev.top.built.quotient-map.the-superfluous-point) and gets a circle, by naming one single pair of points. What follows from a few given pairs?
 

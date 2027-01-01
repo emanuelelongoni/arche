@@ -1,0 +1,25 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Not the same number of things
+  ask: Why does one not ask that an equivalence matches the objects one to one? And what does one ask instead?
+  say: How many copies there are of the same thing is not what one wants to know. One asks for functors $F$ and $G$ in the two directions,
+    such that there and back leads from each object to an isomorphic one, and that these isomorphisms fit together with all arrows.
+    So a category with two objects can be equivalent to one with a single object.
+- part: A test with one functor
+  ask: How does one see from $F$ alone that there is a way back, and why does the way back need choices?
+  say: $F$ has to be faithful and full, and every object on the other side has to be isomorphic to some $F(A)$. For each object $B$
+    one chooses such an $A$ and an isomorphism from $F(A)$ to $B$. Then it is forced what becomes of the arrows, since $F$ is full and
+    faithful. For vector spaces the choice is a basis for each space.
+- part: One object of each kind
+  ask: One keeps one object from each class of isomorphic objects. What must one keep besides, so that nothing is lost?
+  say: All arrows between the objects that are kept. Then the inclusion is full and faithful, and each object is isomorphic to one that
+    was kept. So the smaller category is equivalent to the whole.
+- part: What the computer knows
+  ask: Which sentences are true on both sides of an equivalence or on neither, and which not?
+  say: Sentences about objects, arrows and composites that compare two arrows only if both have the same ends, and that never ask if
+    two objects are equal. In each case one can carry them over, since $F$ is full and faithful and reaches everything up to isomorphism.
+    "There are two different objects that are isomorphic" is no such sentence.
+- part: In the mirror
+  ask: How does one show that the category of sets is not equivalent to its mirror image?
+  say: 'With a sentence that an equivalence carries over, and that is true on one side only: every arrow that ends at an initial object
+    is an isomorphism. Among the sets only the empty set is initial, and only the empty set has a map to it. In the mirror the sets
+    with one element are initial, and there it is false.'

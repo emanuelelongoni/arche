@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A table is a machine
+  ask: Why does one multiply tables "rows times columns", and why do the brackets in $C(BA)$ not matter?
+  say: Because $BA$ is the one table that does the work of first $A$, then $B$, and its columns are what comes out if one puts in a
+    single $1$. Both $C(BA)$ and $(CB)A$ do first $A$, then $B$, then $C$, and two different tables of the same shape do different work.
+- part: What we have kept
+  ask: What does one ask of objects and arrows, so that they form a category? And why has an object only one identity?
+  say: Arrows that fit can be composed, the brackets do not matter, and each object has an arrow that changes nothing. If $i$ also changes
+    nothing when it is done after an arrow that ends at $A$, then $i = i \circ 1_A = 1_A$.
+- part: Two checks are enough
+  ask: Some maps between sets with structure are allowed. What has to be checked, and why does nobody check the brackets?
+  say: That the identity maps are allowed, and that the composite of two allowed maps is allowed. Both ways of setting brackets send
+    $x$ to $h(g(f(x)))$, so this law always holds for maps.
+- part: Arrows that are not maps
+  ask: How can an order be a category, though its arrows send nothing anywhere?
+  say: There is one arrow from $a$ to $b$ if $a \preccurlyeq b$, and none otherwise. The identities say $a \preccurlyeq a$, and the
+    composites say that $a \preccurlyeq b$ and $b \preccurlyeq c$ give $a \preccurlyeq c$. The laws hold because there is never more
+    than one arrow from one object to another.
+- part: Must one say how arrows are composed?
+  ask: You know the objects of a category, all arrows with their ends, and the identities. What may you still not know?
+  say: How the arrows are composed. With one object and the arrows $1$ and $a$, both $a \circ a = 1$ and $a \circ a = a$ give a category.
+    In the first $a$ can be undone, in the second it cannot.

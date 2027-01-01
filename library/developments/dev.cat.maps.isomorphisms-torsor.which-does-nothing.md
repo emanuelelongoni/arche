@@ -5,6 +5,8 @@ status: draft
 commission: the reading "group-category" of the inquiry "through-maps" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.maps.isomorphisms-torsor.which-does-nothing/checks/
 mathematics: dev.cat.maps.isomorphisms-torsor.which-does-nothing/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -38,6 +40,8 @@ Go back along one of them and forth along the other. From $b \circ j = k$ one ge
 :::
 
 With cups: to come from $j$ to $k$ you may first rearrange the cups on the shelf and then serve as before, from each place on the shelf to the same saucer. Or you may serve as before, and then carry the cups from saucer to saucer. There is exactly one right rearrangement of each kind.
+
+::live cat-maps/cups
 
 :::atom cat.maps.isomorphisms-torsor | All from one, on both sides
 Let $A$ and $B$ be isomorphic, and let $j : A \to B$ be an isomorphism.
@@ -111,6 +115,8 @@ What are the symmetries at one place, that is, the rearrangements that bring the
 +++
 The empty cell can only go round the frame, or turn back and undo what it did. One round moves the three tiles in a circle, as the picture shows. After three rounds every tile is home. So $\operatorname{Aut}$ has three elements at this place. The theorem on the ways to match gives the same number for every place, and also three arrows from each place to each other one. Together there are $4 \cdot 4 \cdot 3 = 48$ arrows.
 :::
+
+::live cat-maps/tiles
 
 So with the empty cell in its old corner one meets $3$ of the $6$ orders of the tiles, and the others never. Since every place can be reached from every other, one group and the number of places tell how many arrows there are. One could now say: forget the other places and keep the group with three elements. But then one has lost the moves. No single move belongs to that group.
 

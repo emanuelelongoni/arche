@@ -5,6 +5,8 @@ status: draft
 commission: the reading "only-one-line" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.unique.three-books/checks/
 mathematics: dev.set.numbers.unique.three-books/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -169,6 +171,8 @@ But one of them is positive, and the other is not! Yes, and so in the small worl
   The point $(a, b)$ stands for $a + b \sqrt{2}$, to the right $a$ and upwards $b$. Dark points are positive, hollow ones negative or $0$. On the slanted line $a + b\sqrt{2}$, or $a - b\sqrt{2}$, would be $0$. The upper picture shows the usual order, the lower one the other. The map $\tau$ is the mirror between them.
 
 Now go up to the real numbers. Here $\sqrt{2}$ has a root of its own, and $-\sqrt{2}$ has none. Whoever can calculate finds out: *look which of the two is a square.* By filling the gaps we have got new numbers, and among them a root of every positive one. So calculation now sees the order, and every single number can be told from every other: between the two there is a fraction $r$, and one of them is $r$ plus a square, and the other is not. Each has its place, and nobody can change places with anybody.
+
+::live set-numbers/orders
 
 (If one then adds a root of $-1$, the game begins anew. There are two such roots, $i$ and $-i$, and [no calculation prefers one](/read/dev.fld.embeddings.splitting-unique.no-preferred-root).)
 

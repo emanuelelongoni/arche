@@ -5,6 +5,8 @@ status: draft
 commission: the reading "category-of-solutions" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.initial.write-it-once/checks/
 mathematics: dev.cat.universal.initial.write-it-once/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -23,6 +25,8 @@ What must one know about the word in the hole, so that the proof is correct? Loo
 ## Make the solutions into objects
 
 What goes into the hole leads from one thing to another. Two of them, one after the other, are again one, and brackets do not matter. And the identity is one, and changes nothing. We have a name for this: the things are the objects of a category, and in the hole stands the word *arrow*.
+
+::live cat-universal/hole
 
 And what does "best" mean? From $X$ there is exactly one arrow to every object. This is what we call an [initial object][^initial]. (For products the arrows run the other way. We come to this at the end.)
 

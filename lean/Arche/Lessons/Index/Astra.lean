@@ -431,6 +431,10 @@ import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Aliases
 import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Area
 import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Bells
 import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Reconstruction
+import Arche.Lessons.Astra.ClaimsDevCatCancelIsoCriteriaWhatDecides1.Determine
+import Arche.Lessons.Astra.ClaimsDevCatIsoConcreteThereAndBack1.Counts
+import Arche.Lessons.Astra.ClaimsDevCatMapsKnownByMapsAskTheIdentity1.Hidden
+import Arche.Lessons.Astra.ClaimsDevCatNaturalPreservesThroughAndBack1.Roots
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds
@@ -904,6 +908,7 @@ import Arche.Lessons.Astra.ClaimsDevTopChoicesClassesPaperRings1.Ring
 import Arche.Lessons.Astra.ClaimsDevTopFiltersCompactTestsEverySetDecided1.Periodic
 import Arche.Lessons.Astra.ClaimsDevTopFiltersExtendSettlingDown1.Power
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFiltersSufficeCloseEnough1.Tests
+import Arche.Lessons.Astra.ClaimsDevSetNumbersUniqueThreeBooks1.Squares
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber1.Bidual
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber2.Intervals
 import Arche.Lessons.Astra.ClaimsDevTopFiltersNetsSufficeManyEarlyStages1.Fractions

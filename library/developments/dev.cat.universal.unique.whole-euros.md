@@ -5,6 +5,8 @@ status: draft
 commission: the reading "best-approximation" of the inquiry "best-solution" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.universal.unique.whole-euros/checks/
 mathematics: dev.cat.universal.unique.whole-euros/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -36,6 +38,8 @@ You know many examples. If $P$ consists of all subsets of the plane, and $C$ of 
 But a best solution does not always exist.
 
 ::drills smallest
+
+::live cat-universal/payment
 
 ## Then with groups
 

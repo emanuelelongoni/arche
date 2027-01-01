@@ -1,0 +1,36 @@
+.isles {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 2.6fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.isles > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 10px;
+  padding: 20px 10px;
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--canopy) 9%, transparent);
+}
+.isles button {
+  min-height: 44px;
+  padding: 4px 14px;
+  font: inherit;
+  color: var(--ink-3);
+  background: none;
+  border: 1.5px dashed var(--ink-4);
+  border-radius: 22px;
+  cursor: pointer;
+}
+.isles button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+  border: 1.5px solid var(--canopy);
+}
+@media (max-width: 720px) {
+  .isles {
+    grid-template-columns: 1fr;
+  }
+}

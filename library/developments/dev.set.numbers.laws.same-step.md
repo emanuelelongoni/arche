@@ -5,6 +5,8 @@ status: draft
 commission: the reading "arithmetic" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.laws.same-step/checks/
 mathematics: dev.set.numbers.laws.same-step/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -182,6 +184,8 @@ Two different things may well get into each other's way. Let $a$ mean "put on yo
 +++
 They are not equal. In one order the socks end up over the shoes. The argument is about $g^m$ and $g^n$, repetitions of *one* thing. Neither of $a$ and $b$ is a repetition of the other, nor are they both repetitions of a third.
 :::
+
+::live set-numbers/shuffles
 
 Now go back to the numbers. All we know is what comes next, so take for $g$ the one step $s$. To get to $m + n$, go $m$ steps from $0$ and then $n$ steps more. To get to $n + m$, go $n$ steps first. So $m + n = n + m$ says that $m$ steps and $n$ steps can be exchanged, and they can, because **all steps are the same step**. The small claim $s(n) + m = s(n + m)$ was just this: one step can pass $m$ others. It is no law about apples. It is what is left when one thing is repeated and nothing else is done.
 

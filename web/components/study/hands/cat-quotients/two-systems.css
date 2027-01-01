@@ -1,0 +1,31 @@
+.walks {
+  overflow-x: auto;
+  margin: 4px 0 18px;
+  padding-bottom: 6px;
+}
+.walks > div {
+  display: grid;
+  grid-template-columns: 54px repeat(16, minmax(34px, 1fr));
+  min-width: 600px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 2.1;
+  font-feature-settings: "lnum";
+}
+.walks > div:first-child {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+.walks b {
+  font-weight: 400;
+  font-style: italic;
+  text-align: left;
+}
+.walks span[data-again] {
+  color: var(--ink-3);
+}
+.walks span[data-bad] {
+  color: var(--miss);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--miss) 12%, transparent);
+}

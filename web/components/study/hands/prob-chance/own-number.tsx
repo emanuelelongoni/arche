@@ -38,6 +38,7 @@ export default function OwnNumber() {
             {inside && <rect className="pc-cell" x={15 + (300 * k) / n} y={42} width={300 - (300 * k) / n} height={12} />}
             {drawn.map((d, i) => <circle key={i} className="pc-seen" cx={15 + (300 * d) / n} cy={34 - 5 * (i % 5)} r={2.6} />)}
             {inside && <path className="pc-foot" d={`M${15 + (300 * k) / n} 57l-6 12h12z`} />}
+            <text className="pc-tick" x={15} y={92} style={{ textAnchor: "start" }}>0</text>
             <text className="pc-tick" x={315} y={92} style={{ textAnchor: "end" }}>{name(n)}</text>
           </svg>
           <div className="hands__acts">
@@ -50,8 +51,8 @@ export default function OwnNumber() {
           {inside ? (
             <>
               <p className="big">Yours is larger with the chance {per(n - k, n)}.</p>
-              <p>Before I look at mine, you win with the chance {per(n - 1, 2 * n)}, and so do I.</p>
-              <p>{drawn.length ? `Of ${name(drawn.length)} real draws ${small ? `${name(small)}` : "none"} gave me a number up to ${name(k)}.` : "But how often do I get so small a number?"}</p>
+              <p>Before I look at mine, you win with {n > 10 ? "a chance just below 50 per cent" : `the chance ${per(n - 1, 2 * n)}`}, and so do I.</p>
+              <p>{drawn.length ? `Of ${name(drawn.length)} real draws ${small ? `${name(small)}` : "none"} gave me a number up to ${name(k)}.` : `But how often is mine at most ${name(k)}?`}</p>
             </>
           ) : (
             <p className="big">So large a number cannot be drawn here.</p>

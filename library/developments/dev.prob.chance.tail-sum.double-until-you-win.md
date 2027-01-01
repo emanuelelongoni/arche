@@ -15,7 +15,7 @@ If tails comes, you have lost one coin. Now bet two. If you win, you are one coi
 
 Each of these bets is fair. The chance that you are still waiting after $n$ tosses is $\frac1{2^n}$, and this shrinks to zero. And when heads comes at last, you get back all that you lost, and one coin more.
 
-So you have found a way to earn one coin with certainty, out of nothing but fair bets. Tomorrow you do it again.
+So you have found a way to earn one coin with the chance $1$, out of nothing but fair bets. Tomorrow you do it again.
 
 :::write guess line | Your guess
 Is there a mistake? If so, in which sentence?

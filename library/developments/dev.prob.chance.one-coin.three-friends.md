@@ -55,7 +55,7 @@ To know the place of the dart exactly, one would have to toss for ever. *But nob
 :::pause
 When can you stop?
 +++
-As soon as the piece in which the dart lies does not contain $p$ any more. If the piece is to the left of $p$, say yes, and if it is to the right, say no. After each toss only one of the two halves contains $p$. So each toss ends the matter with the chance $\frac12$.
+As soon as the piece in which the dart lies does not contain $p$ any more. If the piece is to the left of $p$, say yes, and if it is to the right, say no. Let the middle of a piece belong to its right half, and let $p < 1$. Then after each toss exactly one of the two halves contains $p$. So each toss ends the matter with the chance $\frac12$. (For $p = 1$ always say yes.)
 :::
 
 So you need only two tosses on average, and it doesn't matter which $p$ you were given. You need not even know $\frac1\pi$. Each toss asks for one more of its binary digits, and on average two are enough.
@@ -88,7 +88,7 @@ The word that ends at toss $k$ means yes exactly if $b_k = 1$. So the chance of 
 At least $k$ tosses are needed if the first $k - 1$ all agreed with the digits. The chance is $\frac1{2^{k-1}}$, and $1 + \frac12 + \frac14 + \cdots = 2$.
 :::
 
-*For each length there is one word that stops. The digits of $p$ only decide which of these words mean yes.*
+*For each length there is exactly one word that stops. The digits of $p$ decide which word it is, and whether it means yes.*
 
 If $p$ is a fraction like $\frac12$ or $\frac38$, there are [two rows of digits][^twice] for it, and either will do.
 
@@ -102,7 +102,7 @@ If $p$ is a fraction like $\frac12$ or $\frac38$, there are [two rows of digits]
 
 ## The same rounds again
 
-The friends needed $\frac83$ tosses on average. The dart needs only two. Where did they waste two thirds of a toss?
+The friends needed $\frac83$ tosses on average. The dart needs only two, but it answers only yes or no. Where do the other two thirds of a toss go?
 
 :::pause
 Let yes mean "the first friend", and throw the dart with $p = \frac13$, so with the digits $0, 1, 0, 1, \dots$ Write down the first few words at which you stop, and what they say. Do you recognise the rounds?
@@ -118,7 +118,7 @@ Can one save still more? No, if $p$ is not of the form $\frac a{2^n}$. The reaso
 
 ## A coin that nobody trusts
 
-Now the friends find out that their coin is bent. It shows heads with some chance $p$, and nobody knows $p$. They only trust that both sides can come up, $0 < p < 1$, and that the tosses do not influence one another. With $q = 1 - p$, a word with $h$ heads and $t$ tails has the chance $p^hq^t$. This is called *independence*.
+Now the friends find out that their coin is bent. It shows heads with some chance $p$, and nobody knows $p$. They only trust that both sides can come up, $0 < p < 1$, that the chance of heads is the same at each toss, and that the tosses do not influence one another, which is called *independence*. With $q = 1 - p$, a word with $h$ heads and $t$ tails then has the chance $p^hq^t$.
 
 Can one make a fair toss from it?
 
@@ -149,7 +149,7 @@ For $p = \frac12$ this is $4$, and for $p = \frac1{10}$ it is $\frac{100}9$, abo
 
 So a bent coin makes fair tosses, and fair tosses make every chance. *A coin that nobody knows can say yes with the chance $\frac1\pi$ exactly.*
 
-We only used that $HT$ and $TH$ are equally likely. A coin whose tosses influence one another can break this.
+For a fair result it is enough that in each round $HT$ and $TH$ are equally likely, whatever came in the rounds before, and that a round with two different results comes at last with the chance $1$. A coin whose tosses influence one another can break this.
 
 :::pause no
 A machine tosses. Heads and tails are equally frequent in the long run. But each result has the chance $\frac9{10}$ to be the same as the one before, whatever came earlier, and the first result is heads. Is the trick still fair if one uses the results in pairs, first with second, third with fourth?

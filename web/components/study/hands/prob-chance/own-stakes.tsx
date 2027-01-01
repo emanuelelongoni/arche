@@ -25,7 +25,7 @@ export default function OwnStakes() {
   const [n, d] = q === 0 ? [0, 1] : [q / (q & -q), 64 / (q & -q)];
   return (
     <>
-      <p>You bet on heads and go home after your first win, or after six tosses. Choose the six stakes.</p>
+      <p>You bet on heads and go home as soon as heads comes, even if your stake was 0, or after six tosses. Choose the six stakes.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.s.join() === s.join())} on={(i) => put(GIVEN[i].s)} label="Stakes to begin with" />
       <div className="duo">
         <div className="pc-bets" role="table" aria-label="For each outcome its chance, your total, and what it adds to the average">
@@ -59,7 +59,7 @@ export default function OwnStakes() {
             <p>You bet nothing, so nothing happens.</p>
           ) : (
             <p>
-              In the worst case you lose {loss} {loss === 1 ? "coin" : "coins"}. With such a loss no plan wins more often than <Fr n={loss} d={loss + 1} /> of the time. {reached ? "Yours does it. Nobody can do better." : "Can you come closer?"}
+              In the worst case you lose {loss} {loss === 1 ? "coin" : "coins"}. With such a loss no plan with whole coins wins more often than <Fr n={loss} d={loss + 1} /> of the time. {reached ? "Yours does it. Nobody can do better." : "Can you come closer?"}
             </p>
           )}
           <p>Each bar begins where the one above it ends. Whatever you stake, the last one ends in the middle, where the first began.</p>

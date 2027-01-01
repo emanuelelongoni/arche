@@ -133,7 +133,7 @@ Another company has two buses. It reports $45$ children in a bus on average, cou
 The variance is $45 \cdot (50 - 45) = 225$. Two buses that are counted alike are equally far from their average, and the square of this distance is the variance. So the distance is $15$, and the buses carried $30$ and $60$ children. Indeed $\frac{30 \cdot 30 + 60 \cdot 60}{90} = 50$.
 :::
 
-*Neither report mentions a single bus, and together they give both away.* With more than two buses they no longer tell each number. But they still tell the variance, which says how unequal the buses are.
+*Neither report mentions a single bus, and together they give both away.* With more than two buses they need not tell each number: $1, 1, 4$ and $0, 3, 3$ both give the averages $2$ and $3$. But they still tell the variance, which says how unequal the buses are.
 
 Try it with three buses of your own.
 
@@ -157,9 +157,7 @@ The children's average is not a trick with buses. Whoever asks from inside weigh
 
 *Waiting.* A tram comes after $5$ minutes, then after $15$, then after $5$, and so on. The average gap is $10$ minutes. You come to the stop in some minute, all minutes being equally likely. You fall into a long gap three times as often as into a short one. So the average gap that people find themselves in is $\frac14 \cdot 5 + \frac34 \cdot 15 = 12.5$ minutes. *It is not that trams hate you.* Long gaps catch more people.
 
-*Friends.* Take a group in which everybody has a friend. On average, the friends of a person have more friends than the person has, as soon as some two friends have different numbers of friends. People with many friends are on many lists of friends, so they are counted often. [But "on average" is not "for most people"][^most], and the first problem below shows why one has to be careful here.
-
-[^most]: *Averages do not count heads.* That the average of one number is larger than that of another one does not say that it is larger for more than half of all people. A few large differences can outweigh many small ones.
+*Friends.* Do your friends have more friends than you? People with many friends are on many lists of friends, so they are counted often. What exactly follows from this, and what does not, is the first problem below.
 
 So the next time you hear an average, ask: *whose average is it?* Who was asked, and who could not be asked, because nobody was on their bus?
 

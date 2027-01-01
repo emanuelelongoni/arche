@@ -3,7 +3,7 @@ piles:
 - name: weights
   title: Can these be weights?
   show: 2
-  note: '*Add before you believe.* Numbers that grow small need not have a finite sum, and with a finite sum one can always divide by it.'
+  note: '*Add before you believe.* Numbers that grow small need not have a finite sum, but if numbers $\ge 0$ have a finite sum that is not $0$, one can divide by it.'
   items:
   - id: dev.prob.chance.no-equal-weights.mine-or-yours/which
     marks: {purpose: test-the-sum, capability: recognise, about: [prob.chance.discrete], needs: [], world: the positive whole numbers, load: 2, belief: Weights that tend to zero can always be made into chances.}
@@ -52,9 +52,9 @@ piles:
     - The number of outcomes is no obstacle. The weights only have to have the sum $1$.
     - Then nothing changes, indeed. But $-1$ and $1$ may each have the weight $\frac12$, too.
     - ''
-    - Symmetries determine the weights if there is only one orbit. Here there are infinitely many.
+    - Symmetries determine the weights if there is only one orbit and it is finite. Here there are infinitely many orbits.
     answer: 2
-    explanation: 'The orbits are $\{0\}$ and $\{x, -x\}$ for $x > 0$. All of them are finite. Give them any chances with the sum $1$, and share each equally. With shifts all integers would form one infinite orbit, and this is what makes a probability impossible. So look at the size of the orbits and not at the size of the set.'
+    explanation: 'The orbits are $\{0\}$ and $\{x, -x\}$ for $x > 0$. All of them are finite. Give them any chances with the sum $1$, and share each equally. With shifts all integers would form one infinite orbit, and this is what makes an unchanged probability impossible. So look at the size of the orbits and not at the size of the set.'
     lean:
       status: open
       scope: To be written.
@@ -70,7 +70,7 @@ piles:
     lines:
     - For $k = 0, 1, 2, \dots$ the set $A_k$ of all numbers with exactly $k + 1$ decimal digits is finite.
     - So each $A_k$ has the share $0$.
-    - The sets $A_0, A_1, A_2, \dots$ have no element in common, and their union is the set of all positive whole numbers.
+    - No two of the sets $A_0, A_1, A_2, \dots$ have an element in common, and their union is the set of all positive whole numbers.
     - So the set of all positive whole numbers has the share $0 + 0 + 0 + \cdots = 0$.
     answer: 3
     explanation: 'A finite set with $m$ elements has at most the part $\frac mn$, and this tends to $0$. So the first three lines are right. In the last one the shares are added along a sequence, and this is not allowed. The share of all numbers is $1$, since the part is $1$ for each $n$. For finitely many of the sets the sum would be right.'

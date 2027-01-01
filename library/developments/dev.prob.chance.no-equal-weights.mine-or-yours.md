@@ -35,7 +35,7 @@ Before anybody looks, there are $n^2$ pairs of numbers, all equally likely. In $
 
 ::live prob-chance/own-number
 
-For each $n$ all is well. The number that is drawn grows with $n$, and a fixed $k$ becomes a rare and very small one. The trouble only begins if one says "and now $n$ is infinite" and keeps both statements. So we have to ask whether there is such a draw at all.
+For each $n$ all is well. If $n$ is large, the number that is drawn is usually large, and a number up to a fixed $k$ becomes rare. The trouble only begins if one says "and now $n$ is infinite" and keeps both statements: that after looking I am sure to lose, and that before looking we are equally good. So we have to ask whether there is such a draw at all.
 
 ## Lay out the sand
 
@@ -50,7 +50,7 @@ This is called [*countable additivity*][^why]. The whole road has the chance $1$
 [^why]: *Why ask for this?* It says that no sand gets lost. All that lies on the road lies at some place of the road. Without the rule, each single place could be empty and the whole road still hold one unit.
 
 :::pause
-Every number gets the same weight $c$. Try $c > 0$, and then $c = 0$.
+Every number gets the same weight $c$. Can $c$ be positive? Can it be $0$?
 +++
 If $c > 0$, take more than $\frac1c$ numbers. Together they already have a chance above $1$. That is too much.
 
@@ -60,7 +60,7 @@ If $c = 0$, then the whole road has the chance $0 + 0 + 0 + \cdots = 0$, and not
 *Zero is too little, and everything else is too much.*
 
 :::atom prob.chance.no-equal-weights | No fair draw from an endless list
-Let $\Omega$ be a set that is finite or can be listed. Let $P$ give each subset a number $\ge 0$, with $P(\Omega) = 1$, such that $P$ is additive for every sequence of subsets that have no element in common.
+Let $\Omega$ be a set that is finite or can be listed. Let $P$ give each subset a number $\ge 0$, with $P(\Omega) = 1$, such that $P$ is additive for every sequence of subsets of which no two have an element in common.
 
 Then $P$ is given by its weights: they have the sum $1$, and $P(A)$ is the sum of the weights of the elements of $A$. Conversely, all weights $\ge 0$ with the sum $1$ give such a $P$.
 
@@ -69,16 +69,16 @@ If $\Omega$ is infinite, the weights are not all equal.
 
 The part about weights holds for a simple reason. The set $A$ is the union of its single elements, and these can be listed. So the rule for sequences adds them up. Conversely, if weights are given and $A$ is cut into $A_1, A_2, \dots$, one may add the weights of $A$ in groups, first within each $A_i$ and then over $i$. [This is allowed because no weight is negative.](/read/dev.ana.exchange.double-sum.coins-and-debts)
 
-A set of outcomes that can be listed, with weights of the sum $1$, is called a *discrete* or *countable probability space*.
+A set of outcomes that is finite or can be listed, with weights of the sum $1$, is called a *discrete* or *countable probability space*.
 
 ## Heaps that halve
 
 If the weights are not equal, the road can be endless without any trouble. [Lay half of the sand][^heaps] on $1$, half of the rest on $2$, half of what is left on $3$, and so on. The number $n$ gets $\frac1{2^n}$, and [the sum of all is $1$](/read/dev.ana.series.blocks.over-the-edge).
 
 [^heaps]: ![heaps]
-  Above: heaps that halve. All the sand finds a place. Below: equal heaps on the first $5$, the first $10$ and the first $20$ numbers. The more numbers, the thinner the layer, and in the end nothing is left anywhere.
+  Above: heaps that halve. All the sand finds a place. Below: equal heaps on the first $5$, the first $10$ and the first $20$ numbers. The more numbers, the thinner the layer, and in the limit nothing is left at any single place.
 
-This is a real draw. Toss a fair coin until heads comes for the first time, and let the number of tosses be the outcome. The first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only.
+This is a real draw. Toss a fair coin until heads comes for the first time, and let the number of tosses be the outcome. Its law is called the *geometric distribution*. The first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only.
 
 :::pause
 We play our game with this draw, and now I look at my number and it is $k$. How likely is it that yours is larger, if no toss of yours depends on mine? For which $k$ would I give up?
@@ -97,9 +97,9 @@ Where did the equal weights come from? On a die they come from symmetries. If a 
 The integers $\dots, -2, -1, 0, 1, 2, \dots$ have such symmetries, too. A shift $x \mapsto x + a$ carries $x$ wherever we like. What breaks here? *The last step, where $1$ is divided by the number of outcomes.* Now the theorem works against us: a probability that no shift changes would have equal weights, and there is none.
 
 :::pause
-Let a group move the elements of a set that can be listed. When does it surely change the chance of some event, whatever the probability is? Look at the orbits.
+Let a group move the elements of a set that can be listed. For which groups is there no probability at all that they leave unchanged? Look at the orbits.
 +++
-If all orbits are infinite. Suppose that the group changes no chance. Then the weights are equal within each orbit. An orbit is infinite, so its weights must all be $0$. If this holds for every orbit, all weights are $0$, and their sum is not $1$.
+For those whose orbits are all infinite. Suppose that the group changes no chance. Then the weights are equal within each orbit. An orbit is infinite, so its weights must all be $0$. If this holds for every orbit, all weights are $0$, and their sum is not $1$.
 
 As soon as there is one finite orbit, one can give all the sand to it, in equal parts, and nothing changes. So the question is only whether there is a finite orbit.
 :::
@@ -126,11 +126,11 @@ The set $\{k\}$ has the part $\frac1n$ as soon as $n \ge k$, and its share is $0
 *It is false* that shares may be added along a sequence of sets that exclude one another. Each single number has the share $0$, and all numbers together have the share $1$.
 :::
 
-For each $n$ the unit of sand is all there, but it is spread over $n$ places. A fixed place sees less and less of it. *In the limit the sand has not vanished. It has moved away along the road, past every place that one watches.* The limit over $n$ and the endless sum may not be exchanged.
+For each $n$ the unit of sand is all there, but it is spread over $n$ places. A fixed place sees less and less of it. *In the limit the sand has not vanished. It has moved away along the road, past every place that one watches.* If one first adds over all places and then lets $n$ grow, one gets $1$. If one first lets $n$ grow at each place and then adds, one gets $0$.
 
 So "half of all numbers are even" is a true sentence about shares. It is not the chance of an event for some draw with equal weights.
 
-One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then there *is* a way to give a chance to every set of positive whole numbers that no shift changes. [It comes from a limit that is forced upon sequences which have none](/read/dev.ana.duality.banach-limit.never-settles); the proof does not tell how to write it down. We keep the rule, and we shall see at once what our game would be like without it.
+One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then one *can* give every set of positive whole numbers a chance, in such a way that no shift changes any chance. [For this one gives a limit also to bounded sequences that have none](/read/dev.ana.duality.banach-limit.never-settles); the proof does not tell how to write it down. We keep the rule. Without it our game would be strange: both of us would know already now that after looking we shall feel sure to lose.
 
 ::drills shares
 
@@ -160,20 +160,20 @@ $$\frac12 + \frac12\,P(a \le T < b) ,$$
 and this is more than $\frac12$, because $T = a$ has a chance above zero.
 :::
 
-So draw your own number $T$ first, and say "larger" exactly if your card shows at most $T$. Here it is tested on any two numbers.
+So toss a coin until heads comes, let $T$ be the number of tosses, and then look at your card. Say "larger" exactly if your card shows at most $T$. Here it is tested on any two numbers.
 
 ::live prob-chance/own-cards
 
-If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. The only draw in the game is your own, and it does not have to be fair. *All numbers alike is more than an endless list can give. Something for every number it can give, and this is enough to win.*
+If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. Both draws in the game are your own. The coin that chooses the card has to be fair. But $T$ does not need equal weights, only a chance above zero for every number. *An endless list cannot give all numbers the same positive chance. But it can give every number some positive chance, and this is enough to win.*
 
 ::drills cards
 
 :::write whole-proof proof | No equal weights
-Let $P$ give each set of positive whole numbers a number $\ge 0$, with $P = 1$ for the set of all, and additive for sequences of sets that have no element in common. Show without looking back that the single numbers do not all have the same chance.
+Let $P$ give each set of positive whole numbers a number $\ge 0$, with $P = 1$ for the set of all, and additive for sequences of sets of which no two have an element in common. Show without looking back that the single numbers do not all have the same chance.
 +++ hint
 Call the common chance $c$. There are two cases.
 +++
-Suppose that $P(\{n\}) = c$ for all $n$. The set of all positive whole numbers is the union of the sequence $\{1\}, \{2\}, \{3\}, \dots$, whose members have no element in common. So
+Suppose that $P(\{n\}) = c$ for all $n$. The set of all positive whole numbers is the union of the sequence $\{1\}, \{2\}, \{3\}, \dots$, of which no two have an element in common. So
 $$1 = c + c + c + \cdots .$$
 If $c = 0$, the right side is $0$. If $c > 0$, choose a whole number $m > \frac1c$. The first $m$ terms have the sum $mc > 1$, and the others are not negative. So the right side is larger than $1$. Both are impossible.
 :::
@@ -189,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Equal weights on an endless list are too little if they are zero, and too much if they are not.
 - What counts is not how many outcomes an event has, but how much weight lies on them.
 - The share of a set of numbers adds up for finitely many sets, and not along a sequence.
-- Weights that are all positive do exist, and they are often as good as equal ones. With them one can even guess which of two unknown numbers is larger, and be right more than half of the time.
+- Weights that are all positive do exist, and sometimes this is all that one needs. With them one can even guess which of two unknown numbers is larger, and be right more than half of the time.
 :::
 
 ## Problems
@@ -205,7 +205,7 @@ Suppose that the smaller amount is always one of $1, 2, 4, 8, \dots$, and that i
 
 (b) For which weights is the first line of your thought right for every $a = 2^k$ with $k \ge 1$? Conclude that there are none.
 
-(c) Now let $w_k = \frac1{2^{k+1}}$. You find $2^k$ coins with $k \ge 1$. For which $k$ is it good to change, if one compares averages?
+(c) Now let $w_k = \frac1{2^{k+1}}$. You find $2^k$ coins with $k \ge 1$. For which of these $k$, if for any, is it good to change, if one compares averages?
 +++ hint
 (a) Which pair of amounts was prepared, and which of the two envelopes did you get?
 +++ hint

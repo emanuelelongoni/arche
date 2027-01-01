@@ -36,9 +36,9 @@ So heads never stops coming, as surely as one can wish. We have used only one th
 Then let us go one step further. *All* sequences together consist of single sequences. Each has the chance zero. So all together have the chance $0$.
 
 :::pause
-But it is certain that some sequence comes, so the chance must be $1$. Which word in the proof does not work for all sequences?
+But it is certain that some sequence comes, so the chance must be $1$. Which property of the earlier set did we use, and is it missing here?
 +++
-The word "list". We may add along a sequence of events, first, second, third, and so on. For this all endless sequences of heads and tails would have to stand in a list.
+That it can be listed. We may add along a sequence of events, first, second, third, and so on. For this all endless sequences of heads and tails would have to stand in a list.
 :::
 
 If there were such a list, we would get $1 = 0$. So there is none. We were looking for a mistake about chances, and we have found a theorem about sets: [*all endless sequences together cannot be listed.*][^cantor] Their zeros cannot be added along a list, and nothing forbids that together they have the chance one.
@@ -67,12 +67,12 @@ We trust this symmetry: to turn the coin over before the toss number $k$, for an
 Turning the coin over before the toss number $k$ exchanges $0$ and $1$ at this place. With such changes at the first $n$ places one comes from $w$ to every other word with $n$ letters. So the $2^n$ events $[w]$ all have the same chance. They exclude one another, and one of them must happen. So each has the chance $\frac1{2^n}$.
 :::
 
-It is [the thought with which one makes a die fair](/read/dev.prob.chance.symmetry.nine-or-ten). Look at it as sand that [runs down a tree][^tree]. At each fork it divides into two equal halves. At every height the whole unit of sand is there, but no single branch keeps any of it on the way down for ever.
+It is [the same thought that gave all sides of a die the same chance](/read/dev.prob.chance.symmetry.nine-or-ten). Look at it as sand that [runs down a tree][^tree]. At each fork it divides into two equal halves. At every height the whole unit of sand is there. But if you follow one single way down for ever, the sand on it tends to zero.
 
 [^tree]: ![tree]
-  The width of a branch is the sand that runs through it. At each height the widths have the sum $1$. Every single way down gets thinner and thinner, and its limit is $0$.
+  The width of a branch is the sand that runs through it. At each height the widths have the sum $1$. Every single way down gets thinner and thinner, and its limit is $0$. (The thinnest branches are drawn a little too wide, so that one can see them.)
 
-From the beginnings one comes to all other questions that one would like to ask. *Does heads come infinitely often? Does the share of heads tend to one half?* Such an event is made from beginnings, by "not" and by "or" along a sequence, as often as one likes. We take all sets that can be made like this, and call them events.
+From the beginnings one comes to nearly all other questions that one would like to ask. *Does heads come infinitely often? Does the share of heads tend to one half?* Such an event is made from beginnings, by "not" and by "or" along a sequence, as often as one likes. For example, "heads comes after toss $N$" is an "or" over the places $N + 1, N + 2, \dots$ And heads comes infinitely often if it is *not* so that this fails for $N = 1$, *or* for $N = 2$, and so on. We take all sets that can be made like this, and call them events. Such a collection is called a *$\sigma$-algebra*.
 
 :::atom prob.chance.endless | The chances of endless tossing
 Let $C$ be the set of all sequences of zeros and ones, and let the events be all sets in the smallest collection that contains the sets $[w]$ for all finite words $w$ and that is closed under complements and under unions of sequences of sets.
@@ -84,15 +84,15 @@ Every set of sequences that can be listed is an event and has the chance $0$.
 
 Read what this says. A trust in the coin, toss by toss, fixes the chances of *all* events, also of those that no finite number of tosses can decide.
 
-That $P([w]) = \frac1{2^n}$ we have proved. The rest needs two facts about [length and measure](/read/dev.ana.length.dust.half-a-stick), and here is what they do.
+That $P([w]) = \frac1{2^n}$ we have proved. The rest needs two facts. The first is about [length](/read/dev.ana.length.dust.half-a-stick), the second is a general theorem about measures. Here is what they do.
 
-*There is such a probability.* Choose a point of the stick from $0$ to $1$, so that each piece has its length as its chance. Write the point in binary digits. The digits begin with $w$ exactly if the point lies in a certain piece of length $\frac1{2^n}$. So the digits of the point behave like tosses of a coin. This is [the dart that a coin can throw](/read/dev.prob.chance.one-coin.three-friends), read backwards. This uses that one can speak of the length of every set that is made from intervals in the way described.
+*There is such a probability.* Choose a point of the stick from $0$ to $1$, so that each piece has its length as its chance. Write the point in binary digits, and if there are two ways, take the one that ends in zeros. Apart from the point $1$, the digits begin with $w$ exactly if the point lies in a certain piece of length $\frac1{2^n}$, taken without its right end. So the digits of the point behave like tosses of a coin. [Elsewhere a coin throws a dart at the stick](/read/dev.prob.chance.one-coin.three-friends). Here we go the other way, from the dart to the tosses. This uses that one can speak of the length of every set that is made from intervals in the way described.
 
-*There is only one.* Two probabilities that agree on all sets $[w]$ agree on all events. This is so because two sets $[w]$ and $[w']$ meet in one of them or not at all, and a general theorem says that this is enough.
+*There is only one.* Two probabilities that agree on all sets $[w]$ agree on all events. This is so because two sets $[w]$ and $[w']$ have no common element, or one contains the other, and a general theorem says that this is enough.
 
-Why do we not simply give a chance to every set of sequences? For finite and for listed sets we did. [Here it can't be done][^all], and so one always has to say which sets are the events.
+Why do we not simply give a chance to every set of sequences? For finite and for listed sets we did. [Here it can't be done, if the symmetry is to hold and one accepts the axiom of choice][^all], and so one always has to say which sets are the events.
 
-[^all]: If one accepts the axiom of choice, there are sets of sequences for which no chance fits. One calls two sequences alike if they differ at only finitely many places, and chooses one sequence from each class. Changing finitely many places then carries the chosen set to a list of sets that do not meet and fill $C$. They would all have the same chance, and a list of equal numbers does not have the sum $1$.
+[^all]: Then there are sets of sequences for which no chance fits. One calls two sequences alike if they differ at only finitely many places, and chooses one sequence from each class. Changing finitely many places then carries the chosen set to an endless list of sets that do not meet and fill $C$. They would all have the same chance, and an endless list of equal numbers does not have the sum $1$.
 
 ::drills beginnings
 
@@ -108,13 +108,13 @@ Of the $4^m$ words with $2m$ letters $2^m$ have only equal pairs. So the chance 
 But write any sequence with each letter doubled, $x_1, x_1, x_2, x_2, \dots$, and you have an element of $A$, and each element of $A$ comes from exactly one sequence like this. So $A$ is as large as the set $C$ of all sequences.
 :::
 
-This shows the way in which such chances are calculated. *Look at the beginnings, find a bound for each length, and let the length grow.* An event that asks something of all tosses is contained in the events that ask it only of the first ones.
+This shows the way in which such chances are calculated. *Look at the beginnings, find a bound for each length, and let the length grow.* An event that asks something of all tosses is contained in the events that ask it only of the first ones. An event like "from some place on there are only tails" has to be cut first into a list of such events, one for each place.
 
-Now make a rule of your own. Cut the tosses into pairs, and say which pairs are allowed. Then change to the longer blocks. There one cuts the tosses into blocks of the lengths $2, 3, 4, 5, \dots$, and only a block of nothing but heads is forbidden.
+Now make a rule of your own. Each beginning is drawn as a piece of the stick from $0$ to $1$, tails as the left half and heads as the right half, and what the rule forbids is cut out. The pale rows show what comes later. Cut the tosses into pairs, and say which pairs are allowed. Then change to the longer blocks. There one cuts the tosses into blocks of the lengths $2, 3, 4, 5, \dots$, and only a block of nothing but heads is forbidden.
 
 ::live prob-chance/own-dust
 
-Four allowed pairs forbid nothing. One allowed pair leaves a single sequence. With two or three the set can't be listed, and it is still without weight. It is a [dust like Cantor's](/read/dev.ana.length.dust.half-a-stick).
+Four allowed pairs forbid nothing. One allowed pair leaves a single sequence. With two or three the set can't be listed, and it is still without weight. It is a [dust like Cantor's](/read/dev.ana.length.dust.half-a-stick), a set of points that contains no whole interval and still cannot be listed.
 
 With the longer blocks something is forbidden for ever, too, and every remaining piece is cut again and again. But this set has a chance of more than one half. *It does not matter how often something is taken away. It matters how much.* The last problem makes this exact.
 
@@ -124,13 +124,13 @@ With the longer blocks something is forbidden for ever, too, and every remaining
 
 An event of chance $1$ is said to happen *almost surely*. The word "almost" is there for a reason. That heads comes infinitely often happens almost surely, but the sequence without any heads is one of the outcomes. Nothing in it breaks the rules. One can only say that it has no weight.
 
-Then what does the chance zero forbid? Write down one endless sequence today, by any rule you like, and let the coin be tossed tomorrow. The chance that they agree is zero. If you write down a list of endless sequences, one for each day of all time, it is still zero.
-
 :::pause no
 You write down "tails for ever". A friend takes care to write down a sequence that looks really wild. Is your friend more likely to be right?
 +++
 No. Both have the chance $0$, and already for the first ten tosses both have the chance $\frac1{1024}$. It is true that the coin will almost surely look wild. But very many sequences look wild, and your friend has chosen only one of them.
 :::
+
+Then what does the chance zero forbid? Write down one endless sequence today, by any rule you like, and let the coin be tossed tomorrow. The chance that they agree is zero. If you write down a list of endless sequences, one for each day of all time, it is still zero.
 
 After the tosses, somebody points to the sequence that has come and says: "*This* had the chance zero!" That is right. But nobody had named it before. The target was painted around the arrow after the shot. [Before the tosses][^before] one could only say "one of the sequences will come", and this has the chance one.
 
@@ -160,7 +160,7 @@ Endless tossing of a fair coin has chances that add along sequences of events, a
 (c) The set of all sequences has the chance $1$. By (b) it would have the chance $0$ if it could be listed.
 :::
 
-With this the question changes for good. We need no longer stop tossing before we ask. [What do very many tosses together tell?](/read/dev.prob.statistics.glivenko.staircase)
+Now we can ask about endless tossing itself, and not only about the first $n$ tosses. [What do very many tosses together tell?](/read/dev.prob.statistics.glivenko.staircase)
 
 ## What to take with you
 
@@ -169,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Chances add along lists. If a set cannot be listed, the chances of its single elements may all be zero, and its own chance may still be anything from $0$ to $1$.
 - If single outcomes weigh nothing, give chances to events. Begin with those that finitely many steps decide.
-- To find the chance of an event about all tosses, bound it by its beginnings.
+- If an event asks something of all tosses, its chance is at most the chance that the first $n$ of them obey. Let $n$ grow.
 - The chance zero does not mean "impossible", and the chance one does not mean "without exception". But an event of chance zero, named before, is one on which nobody should bet.
 :::
 
@@ -177,20 +177,20 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ::problem x.prob.chance.every-word
 
-:::write dust-with-weight proof | A dust that weighs a half
+:::write dust-with-weight proof | A dust that weighs more than a half
 Toss a fair coin for ever, and cut the tosses into blocks of the lengths $2, 3, 4, 5, \dots$ Let $A$ be the event that none of the blocks consists of heads only.
 
 (a) Show that $A$ contains no set $[w]$. So no finite number of tosses can ever tell you that $A$ will happen.
 
-(b) Show that $A$ is an event, and that $P(A) \ge \frac12$.
+(b) Show that $A$ is an event, and that $P(A) > \frac12$.
 
-(c) With the tool above, forbidding just one of the four pairs in every place made the chance zero. Here something is forbidden infinitely often, too. What is the difference?
+(c) With the tool above, forbidding just one of the four pairs in every place made the chance zero. Now let something be forbidden in each block that has the chance $p_k$ in the block number $k$, and let $p_1 + p_2 + \cdots < 1$. Show in the same way that with a positive chance nothing forbidden ever comes. Why does this not apply to the pairs?
 +++ hint
 (b) How likely is it that at least one of the blocks consists of heads only? If events overlap, take from each the earlier ones away before you add.
 +++
 (a) Take any finite word $w$. Some whole block lies behind its last letter. Among the sequences that begin with $w$ there is one with heads only in this block. It is not in $A$.
 
-(b) Let $B_k$ be the event that the block of length $k$ shows heads only, for $k = 2, 3, \dots$ It depends on finitely many tosses, and $P(B_k) = \frac1{2^k}$. The union $B$ of all $B_k$ is an event, and so is $A$, its complement. Let $B_k'$ consist of the sequences in $B_k$ that are in none of the earlier ones. The $B_k'$ exclude one another and have the same union, so $P(B) = \sum_k P(B_k') \le \sum_k P(B_k) = \frac14 + \frac18 + \frac1{16} + \cdots = \frac12$. Hence $P(A) \ge \frac12$.
+(b) Let $B_k$ be the event that the block of length $k$ shows heads only, for $k = 2, 3, \dots$ It depends on finitely many tosses, and $P(B_k) = \frac1{2^k}$. The union $B$ of all $B_k$ is an event, and so is $A$, its complement. Let $B_k'$ consist of the sequences in $B_k$ that are in none of the earlier ones. The $B_k'$ exclude one another and have the same union, so $P(B) = \sum_k P(B_k') \le \sum_k P(B_k) = \frac14 + \frac18 + \frac1{16} + \cdots = \frac12$. And the first two blocks overlap: both show only heads with the chance $\frac1{32}$, so $P(B_3')$ is smaller than $P(B_3)$ by $\frac1{32}$. Hence $P(B) \le \frac12 - \frac1{32}$ and $P(A) > \frac12$.
 
-(c) If one of the four pairs is forbidden everywhere, each new pair takes away the same part, a quarter of what is left. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. In the blocks the forbidden parts become small so fast that their sum is only $\frac12$. *What gets a new chance again and again, however often it has failed, and always the same positive one, happens almost surely. If the chances shrink fast enough, it may fail to happen, for ever, and with a positive chance.*
+(c) As in (b), the chance that something forbidden comes is at most $p_1 + p_2 + \cdots < 1$. For the pairs each $p_k$ is $\frac14$, and the sum is infinite. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. *What gets a new chance again and again, however often it has failed, and always the same positive one, happens almost surely. If the chances shrink so fast that they have a finite sum, and none of them is $1$, it may fail to happen, for ever, and with a positive chance.*
 :::

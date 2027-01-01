@@ -40,7 +40,7 @@ Your page and your friend's page belong to two different maps. Are their laws di
 No. Each value from $1$ to $6$ comes from exactly one side, both for $X$ and for $Y$. So both laws give the weight $\frac16$ to each value.
 :::
 
-The same is true of whole pages. Turn the die upside down before each throw. This changes no chance, and it exchanges your page with your friend's. So each page of a hundred numbers is as likely for you as for your friend. *The stranger with one page cannot tell whose it is.* 
+The same is true of whole pages. Paint the die anew, and write $7 - x$ on each side in place of $x$. The die does not care which number is painted where, so this changes no chance, and it exchanges your page with your friend's. So each page of a hundred numbers is as likely for you as for your friend. *The stranger with one page cannot tell whose it is.* 
 
 ## What the law still knows
 
@@ -119,7 +119,7 @@ What has been lost? The law of $X$ says how much sand lies on each value, and it
 :::pause no
 The stranger now has both pages, and sees that any two numbers side by side have the sum $7$. Can the stranger tell at last which of the two pages is yours?
 +++
-No. Turn the die upside down before each throw once more. It exchanges the two pages and changes no chance. So the pair $(Y, X)$ has the same law as the pair $(X, Y)$. The joint law tells how the two lie together. Whose is whose it has forgotten, too.
+No. Paint $7 - x$ in place of $x$ on each side once more. This exchanges the two pages and changes no chance. So the pair $(Y, X)$ has the same law as the pair $(X, Y)$. The joint law tells how the two lie together. Whose is whose it has forgotten, too.
 :::
 
 :::pause
@@ -187,7 +187,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A random variable is a map. It carries the weight of each outcome to its value, and what arrives is its law.
 - To add over the outcomes, sort them by their values.
-- The law answers every question about this one variable. For a question about two, look at the pair as one variable.
+- The law tells how likely the values of this one variable are, and every average that one can calculate from them. For a question about two, look at the pair as one variable.
 - Two variables with the same law need not be equal, not even once. But if only the law matters, choose the one that makes the question easy.
 :::
 

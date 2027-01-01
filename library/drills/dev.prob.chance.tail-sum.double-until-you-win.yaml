@@ -19,25 +19,6 @@ piles:
     lean:
       status: open
       scope: To be written.
-  - id: dev.prob.chance.tail-sum.double-until-you-win/opposite
-    marks: {purpose: the-condition, capability: explain, about: [prob.chance.false-infinite-sum], needs: [], world: a doubling player and a mirror, load: 2, belief: 'If the sum without signs is infinite, the two totals must differ.'}
-    form: choice
-    question: 'After each bet $X_n$ of the doubling player, a second bet with the win $-X_n$ is placed at once. So the bets are $X_1, -X_1, X_2, -X_2, \dots$, each of them has the average $0$, and the averages without signs have the sum $1 + 1 + 1 + 1 + \cdots = \infty$. What is the average of the total win?'
-    options:
-    - '$0$, although the condition on the sum without signs is not satisfied.'
-    - '$1$, as for the doubling player.'
-    - 'It does not exist, because the condition is not satisfied.'
-    - 'It is infinite.'
-    notes:
-    - ''
-    - 'The second bets take back every win and every loss of the first ones.'
-    - 'If the condition fails, then the theorem says nothing. It does not say that something goes wrong.'
-    - 'In each outcome only finitely many bets are not zero, and they cancel in pairs.'
-    answer: 0
-    explanation: 'In every outcome the total is $0$, so its average is $0$, and this is also the sum of all averages. The condition is enough, but not necessary. It is a frequent slip to read "if this holds, all is well" as "if this does not hold, all is lost".'
-    lean:
-      status: open
-      scope: To be written.
   - id: dev.prob.chance.tail-sum.double-until-you-win/which-step
     marks: {purpose: the-condition, capability: recognise, about: [prob.chance.false-infinite-sum], needs: [], world: a wrong proof, load: 1}
     form: fault
@@ -87,6 +68,25 @@ piles:
     - 'The chances of the values, $\frac1{\sqrt n} - \frac1{\sqrt{n+1}}$, are positive and have the sum $1$. The numbers $P(N \ge n)$ need not have a finite sum.'
     answer: 0
     explanation: 'The average is $\frac1{\sqrt1} + \frac1{\sqrt2} + \cdots$. The first $m$ terms are each at least $\frac1{\sqrt m}$, so their sum is at least $\sqrt m$, and this passes every bound. "It surely comes" and "it comes in a finite time on average" are two different promises. The second one is stronger.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.tail-sum.double-until-you-win/opposite
+    marks: {purpose: the-condition, capability: explain, about: [prob.chance.false-infinite-sum], needs: [], world: a doubling player and a mirror, load: 2, belief: 'If the sum without signs is infinite, the two totals must differ.'}
+    form: choice
+    question: 'After each bet $X_n$ of the doubling player, a second bet with the win $-X_n$ is placed at once. So the bets are $X_1, -X_1, X_2, -X_2, \dots$, each of them has the average $0$, and the averages without signs have the sum $1 + 1 + 1 + 1 + \cdots = \infty$. What is the average of the total win?'
+    options:
+    - '$0$, although the condition on the sum without signs is not satisfied.'
+    - '$1$, as for the doubling player.'
+    - 'It does not exist, because the condition is not satisfied.'
+    - 'It is infinite.'
+    notes:
+    - ''
+    - 'The second bets take back every win and every loss of the first ones.'
+    - 'If the condition fails, then the theorem says nothing. It does not say that something goes wrong.'
+    - 'In each outcome only finitely many bets are not zero, and they cancel in pairs.'
+    answer: 0
+    explanation: 'In every outcome the total is $0$, so its average is $0$, and this is also the sum of all averages. The condition is enough, but not necessary. It is a frequent slip to read "if this holds, all is well" as "if this does not hold, all is lost".'
     lean:
       status: open
       scope: To be written.

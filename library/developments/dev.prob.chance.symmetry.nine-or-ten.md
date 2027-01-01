@@ -30,7 +30,7 @@ Are all twelve lines of the table worth the same? If not, which one is worth lea
 
 The three dice look alike. So paint one red, one green and one blue. The paint does not change how they fall, but now we can say more about a throw: red shows $r$, green shows $g$, blue shows $b$. Such a complete report $(r, g, b)$ is called an *outcome*. There are $6 \cdot 6 \cdot 6 = 216$ of them.
 
-Now take the red die between two fingers, just before the throw, and turn it so that another side is on top. Would you pay more for your bet after this turn, or less? If the die is a good cube, and the hand and the table don't care which number is painted where, the turn changes nothing. *So two outcomes have the same chance if a turn of the red die carries one to the other.*
+Now take the red die between two fingers, just before the throw, and turn it so that another side is on top. Would you pay more for your bet after this turn, or less? If the die is a good cube, and the hand and the table don't care which number is painted where, the turn changes nothing. Imagine the same movement of the hand once without the turn and once with it. Where red would have shown $1$, it now shows $3$, say, and the other dice show what they showed before. *So two outcomes have the same chance if a turn of the red die carries one to the other.*
 
 :::pause
 A turn can bring any side of a cube to the place of any other side. Which outcomes can you reach from $(1, 4, 4)$ if you may turn the red die, the green die and the blue die, one after the other?
@@ -38,10 +38,7 @@ A turn can bring any side of a cube to the place of any other side. Which outcom
 All of them. To reach $(3, 3, 3)$, turn the red die so that the $3$ comes to the place of the $1$. Then turn the green die, and then the blue one, so that a $3$ comes to the place of the $4$. In the same way one reaches every triple. No turn has changed a chance, so all $216$ triples have the same one. Together they have the chance $1$, so each has $\frac1{216}$.
 :::
 
-Think of the whole chance as [one unit of sand][^sand]. It lies on $216$ places in $216$ equal grains. That is all we know, and it is enough to count.
-
-[^sand]: ![heaps]
-  Three lines of the table, with the outcomes that belong to them. Without colours the outcomes over one line look alike. So their grains fall on one heap.
+Think of the whole chance as one unit of sand. It lies on $216$ places in $216$ equal grains. That is all we know, and it is enough to count.
 
 What happens to the grains if we wash the paint off? The outcomes $(1, 4, 4)$, $(4, 1, 4)$ and $(4, 4, 1)$ now look the same, and on the line $1 + 4 + 4$ of the table lie three grains.
 
@@ -53,7 +50,10 @@ Three different numbers can be given to the three dice in $6$ ways, two equal on
 $$\begin{aligned} 9 &: \quad 6 + 6 + 3 + 3 + 6 + 1 = 25, \\ 10 &: \quad 6 + 6 + 3 + 6 + 3 + 3 = 27 . \end{aligned}$$
 :::
 
-The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average. Of the games that end, I win $27$ in $52$.
+[The heaps on the lines are not equally high.][^sand] The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average. Of the throws that decide the game, I win $27$ in $52$.
+
+[^sand]: ![heaps]
+  Three lines of the table, with the outcomes that belong to them. Without colours the outcomes over one line look alike. So their grains fall on one heap.
 
 :::recall guess
 The line worth least is $3 + 3 + 3$. It has a single grain, and $1 + 2 + 6$ has six. The sum $10$ has no such line. You wrote:
@@ -69,16 +69,13 @@ But this is a fact about dice, and one has to look at the world to know it. [For
 
 [^bose]: *Other dice.* Let three photons spread over six states of equal energy, in a box that has one temperature everywhere. There physics does find that the $56$ lists without order are equally likely, and not the $216$ outcomes with colours. Bose saw this in 1924. Photons cannot be painted, not even in thought.
 
-Why did the table mislead us? Try to turn one die in it. What does a turn of the red die do to the line $1 + 4 + 4$? One cannot say, because the line does not tell which number is on the red die. The turn is a map on the outcomes, but not on the lines. *Six lines are six names, and no symmetry carries one of them to the others.*
+Why did the table mislead us? Try to turn one die in it. What does a turn of the red die do to the line $1 + 4 + 4$? One cannot say, because the line does not tell which number is on the red die. The turn is a map on the outcomes, but not on the lines. *Six lines are six names. The turns of one die do not act on them, and no symmetry carries a line with six grains to a line with three or with one.*
 
 ::drills grains
 
 ## What a symmetry says, and what it leaves open
 
-For the dice the symmetries told us everything. Must it be so? Take a thick coin, thick enough to stand on its edge once in a while. It has three outcomes: heads, tails, edge. You trust [one symmetry][^coin], to turn the coin over before the throw.
-
-[^coin]: ![coin]
-  Turning the coin over exchanges heads and tails, and leaves the edge where it is.
+For the dice the symmetries told us everything. Must it be so? Take a thick coin, thick enough to stand on its edge once in a while. It has three outcomes: heads, tails, edge. You trust one symmetry, to turn the coin over before the throw.
 
 :::pause
 Which chances for heads, tails and edge are still possible?
@@ -86,7 +83,10 @@ Which chances for heads, tails and edge are still possible?
 Heads and tails have the same chance $p$, because the turn exchanges them. The edge keeps what is left, $1 - 2p$. Here $p$ can be any number from $0$ to $\frac12$. About the edge the symmetry says nothing at all, and thin coins and thick ones do have different chances.
 :::
 
-So the outcomes fall into families, here $\{\text{heads}, \text{tails}\}$ and $\{\text{edge}\}$. *Inside a family everything is shared equally. How much a family gets is open.* Let us say this in general, for it is always so.
+So the outcomes fall into [families][^coin], here $\{\text{heads}, \text{tails}\}$ and $\{\text{edge}\}$. *Inside a family everything is shared equally. How much a family gets is open.* Let us say this in general, for it is always so.
+
+[^coin]: ![coin]
+  Turning the coin over exchanges heads and tails, and leaves the edge where it is.
 
 Let $\Omega$ be a finite set that is not empty, the set of outcomes. A *probability* $P$ gives each outcome $\omega$ a weight $P(\omega) \ge 0$, and the weights have the sum $1$. An *event* is a set $A$ of outcomes, and its chance $P(A)$ is the sum of the weights of the outcomes in $A$.
 
@@ -94,7 +94,7 @@ A symmetry is [a map of $\Omega$ to itself that can be undone](/read/dev.set.map
 
 [^group]: *A group of symmetries* is a set of such maps. The map that moves nothing is in it, with two maps also the one after the other, and with each map its inverse. So if $\omega'$ can be reached from $\omega$, one can also go back. That is why different orbits never overlap.
 
-We call $P$ *invariant* if no symmetry changes the chance of an event: $P(gA) = P(A)$ for all $g$ in $G$ and all events $A$.
+Now turn this round. Let $G$ be any group of symmetries of $\Omega$, the changes that we trust. We call $P$ *invariant* if none of them changes the chance of an event: $P(gA) = P(A)$ for all $g$ in $G$ and all events $A$.
 
 :::pause
 Show that $P$ is invariant exactly if any two outcomes of the same orbit have the same weight.
@@ -107,7 +107,7 @@ Now let the weights be equal within each orbit. The map $g$ carries the outcomes
 This turns a question about chances into a question about orbits. Let $\Omega_1, \dots, \Omega_k$ be the orbits, with $n_1, \dots, n_k$ outcomes. If the orbit $\Omega_i$ has the chance $w_i$, its $n_i$ outcomes share it equally, and each gets $\frac{w_i}{n_i}$. And conversely, choose any numbers $w_i \ge 0$ with the sum $1$ and share them out like this. The weights are equal within each orbit, so the probability is invariant.
 
 :::atom prob.chance.symmetry | What symmetries say about chances
-Let a group act on a finite set $\Omega$ that is not empty. Let the orbits have $n_1, \dots, n_k$ elements.
+Let a group of symmetries act on a finite set $\Omega$ that is not empty. Let the orbits have $n_1, \dots, n_k$ elements.
 
 For any numbers $w_1, \dots, w_k \ge 0$ with the sum $1$ there is exactly one invariant probability that gives the orbit number $i$ the chance $w_i$. Each outcome in this orbit has the weight $\frac{w_i}{n_i}$. There are no other invariant probabilities.
 
@@ -134,13 +134,13 @@ For the sum $6$ this holds as long as green shows at most $5$. If green shows $6
 
 $$P(A) = w_1 \cdot \frac{|A \cap \Omega_1|}{n_1} + \dots + w_k \cdot \frac{|A \cap \Omega_k|}{n_k} .$$
 
-This is a weighted mean of the shares, and the weights are free. *So the chance of $A$ lies between the smallest and the largest share, and every number between them is possible. The symmetries fix the chance of $A$ exactly if $A$ takes the same share of each orbit.*
+This is a mean of the shares, weighted with the chances of the orbits, and these chances are free. *So the chance of $A$ lies between the smallest and the largest share, and every number between them is possible. The symmetries fix the chance of $A$ exactly if $A$ takes the same share of each orbit.*
 
 Choose for yourself what you trust. You can also add round a clock with six hours, where $1$ comes after $6$. Which symmetries are enough, each by itself, to know the chance of every hour?
 
 ::live prob-chance/own-symmetries
 
-On the clock one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
+Turning both dice glued together is not enough, for two equal numbers stay equal, and they lead only to the hours $2$, $4$ and $6$. But on the clock one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
 
 [^clock]: ![clock]
   The other dice have brought the hand to $4$. The six numbers of my die, on the arrows, lead from there to six different hours.
@@ -148,7 +148,7 @@ On the clock one trusted die settles everything. Whatever green shows, the six r
 :::pause
 Six people want to choose one of them by lot. Each has brought a die, and nobody trusts any die except their own. How can they choose so that all six are content?
 +++
-They take the numbers from $1$ to $6$ as names. Each throws under a cup, so that nobody can answer to what another one has thrown. Then all cups are lifted, and the six numbers are added round the clock. The hour is the name of the one who is chosen.
+They take the numbers from $1$ to $6$ as names. Each throws under a cup, so that nobody can choose a number after seeing another one. Then all cups are lifted, and the six numbers are added round the clock. The hour is the name of the one who is chosen.
 
 Ask me why I am content. I trust my die. Whatever the other five show, its six numbers lead to six different people. So each of us is chosen with the chance $\frac16$, even if the other five dice are loaded and their owners have made a plot against me. Ask the next one, and you hear the same reason about another die.
 :::
@@ -171,9 +171,9 @@ One that carries "heads" to "tails, then heads". The symmetries that we trust tu
 *It is false* that a quantity which takes $n$ values, each with a positive chance, takes each of them with the chance $\frac1n$. The number of heads in two tosses of a fair coin takes the values $0$, $1$, $2$ with the chances $\frac14$, $\frac12$, $\frac14$.
 :::
 
-So a list of cases is never an argument, however complete it is. If two people quarrel about a chance, ask each of them: *which change do you believe to make no difference?* Often the quarrel ends there, because one of them has no answer. If both have one, they disagree about the world, not about mathematics. That a turn of a die doesn't matter is no theorem. It is false for a loaded die, and one has to look and try. The theorem only says what follows if it is true.
+So a list of cases is never an argument, however complete it is. If two people quarrel about a chance, ask each of them: *which change do you believe to make no difference?* Often the quarrel ends there, because one of them has no answer. If both have one, and both have counted correctly, they disagree about the world, not about mathematics. That a turn of a die doesn't matter is no theorem. It is false for a loaded die, and one has to look and try. The theorem only says what follows if it is true.
 
-[It also doesn't say that chances are equal only where one can see a symmetry.][^fair] Perhaps a crooked stone falls on each of its six sides equally often. Then this is a fact about how stones fall, and nobody will read it off its shape.
+[Chances can also be equal where nobody sees a symmetry.][^fair] The theorem does not exclude this. Perhaps a crooked stone falls on each of its six sides equally often. Then this is a fact about how stones fall, and nobody will read it off its shape.
 
 [^fair]: If all weights are equal, then every exchange of outcomes leaves them equal. So there always is a symmetry of the chances. But one finds it after the weights, and it cannot serve as a reason for them.
 
@@ -195,7 +195,7 @@ Let $P$ be invariant and $\omega' = g\omega$. Then $P(\omega') = P(g\{\omega\}) 
 
 Two questions remain. [What is left of a chance if one sees only a number that was calculated from the outcome](/read/dev.prob.chance.transport.two-pages), such as the sum of three dice? And the theorem speaks of finitely many outcomes. The proof divides $1$ by their number. [Shifts carry every whole number to every other one, so should one not be able to draw a whole number, all with the same chance?](/read/dev.prob.chance.no-equal-weights.mine-or-yours)
 
-There is a surprise in the other direction, too. If one chooses the *symmetry* at random, all elements of a finite group being equally likely, then the places to which it carries a point are equally likely among those that can be reached. [This is a theorem about cosets.](/read/dev.grp.actions.orbit-map.fibres-are-cosets)
+There is a surprise in the other direction, too. If one chooses the *symmetry* at random, all elements of a finite group being equally likely, then the places to which it carries a point are equally likely among those that can be reached. [This is a theorem about groups and their cosets.](/read/dev.grp.actions.orbit-map.fibres-are-cosets)
 
 ## What to take with you
 

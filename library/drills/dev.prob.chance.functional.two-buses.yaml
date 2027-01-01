@@ -37,7 +37,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'The first number has the weights $1, 0, 0$, and $\frac{x + z}2$ has $\frac12, 0, \frac12$. A weight may be $0$. The other two rules fail for different reasons, one with sums and one with the order. So each of the wishes is needed.'
+    explanation: 'The first number has the weights $1, 0, 0$, and $\frac{x + z}2$ has $\frac12, 0, \frac12$. A weight may be $0$. The other two rules fail for different reasons, one with sums and one with the order. So the wishes about sums and about the order are both needed. The one about constants is needed too: $x + y + z$ respects sums, multiples and order, but gives $3$ to $(1, 1, 1)$.'
     lean:
       status: open
       scope: To be written.
@@ -75,7 +75,7 @@ piles:
   - id: dev.prob.chance.functional.two-buses/equal
     marks: {purpose: read-the-equality, capability: explain, about: [prob.chance.asking-inside], needs: [], world: buses, load: 1}
     form: choice
-    question: 'A company says that its buses carried $40$ passengers today on average, and it counted every bus in the same way. All passengers were asked how many passengers were on their bus, and the average answer was $40$ too. What follows?'
+    question: 'A company says that its buses carried $40$ passengers today on average, and it counted every bus in the same way. All passengers were asked how many passengers were on their bus, and the average answer was $40$ too. Which of these sentences says the most that follows?'
     options:
     - Every bus carried $40$ passengers.
     - Most buses carried about $40$ passengers.
@@ -83,8 +83,8 @@ piles:
     - Nothing follows, since averages say nothing about single buses.
     notes:
     - ''
-    - More is true. One bus with $41$ passengers would already make the second average larger than the first.
-    - An empty bus is counted by the company. Then the variance would not be $0$, and the passengers would report more than the company.
+    - This is true, but one can say more. One bus with $41$ passengers would already make the second average larger than the first.
+    - This is true, but one can say more. An empty bus is counted by the company. With one, the variance would not be $0$, and the passengers would report more than the company. So there was none.
     - This is a good rule in general. But two averages of the same number, with these two kinds of weights, do say something here.
     answer: 0
     explanation: 'The difference of the two averages is the variance divided by the first one. It is $0$ only if the number is the same for all buses that the company counts. So there was no empty bus either. That two averages agree can be stronger than any single average.'

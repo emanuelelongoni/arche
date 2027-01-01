@@ -66,7 +66,7 @@ export default function OwnDart() {
         </div>
         <Say tall={15} narrow={24}>
           <p className="big">{says === null ? (now.tosses ? "The mark is still in the piece." : `Say yes with the chance ${dec(p, 3)}.`) : says ? "Yes: the dart is to the left of the mark." : "No: the dart is to the right of the mark."}</p>
-          <p>{now.tosses ? `Tosses: ${now.word}. ${says === null ? "You do not know the answer yet." : "Where the dart lies exactly, nobody will ever know, and it does not matter."}` : "Pull the mark where you like, and toss. Heads is the right half, tails is the left one."}</p>
+          <p>{now.tosses ? `Tosses: ${now.word}. ${says === null ? "The rule does not let you stop yet." : "Where the dart lies exactly, nobody will ever know, and it does not matter."}` : "Pull the mark where you like, and toss. Heads is the right half, tails is the left one."}</p>
           <p>
             At the bottom are all the places where a dart can stop, one of each length. Yes has the chance {yes.map((d, i) => <span key={d.tosses}>{i > 0 && " + "}<Fr n={1} d={2 ** d.tosses} /></span>)}{more ? " + …" : "."}
           </p>

@@ -148,6 +148,13 @@ near(X.snap(A0, [0.5, 0.02])[0], 0.5), assert.equal(X.snap(A0, [0.5, 0.02])[1], 
 assert.deepEqual(X.snap(A0, [0.02, 0.01]), [0, 0]);
 assert(X.squareWords(0, A0, thin).includes("evenly on a line") && X.squareWords(1, A0, thin).includes("half axes") && X.squareWords(-1, A0, thin).includes("bends the other way"));
 assert(X.squareWords(0, A0, [0, 0]).includes("at rest") && X.squareWords(1, A0, [0, 0]).includes("line through the Sun"));
+// numbers in words: small ones keep their digits, rounded ones say so, and the side is found before rounding
+assert(X.ladderWords(-0.5, X.ladder(Math.PI / 90, -0.5).mark).endsWith("and about $0.017$ below the floor."));
+assert(X.ladderWords(5.5, X.ladder((88 * Math.PI) / 180, 5.5).mark).includes("about $0.017$ behind the wall"));
+assert(X.ladderWords(1, X.ladder(Math.PI / 2, 1).mark).includes("$0$ from the wall"));
+assert(X.springWords([0.04, 0], [0, 0.04], 1).startsWith("$|z|^2 = 0.0016$ and $|z'|^2 = 0.0016$. Their sum is always $0.0032$."));
+assert(X.springWords([0.031, 0], [0.005, 0.031], 1).includes("about $0.067$ long and about $0.057$ wide"));
+for (const k of [1, 30]) assert(X.springWords([k * 0.066, 0], [0, k * 0.0015], 1).includes("very thin"));
 assert(X.springWords([0, 0], [0, 0], 1).includes("stays") && X.springWords([1, 0], [0, 0.02], 1).includes("thin") && X.springWords([1, 0], [0.5, 0], 1).includes("segment"));
 for (let i = 0; i < 300; i++) { // the spring stays in its picture: 370 and 330 units, 90 for 1
   const A = [rnd(-2, 2), rnd(-2, 2)], B = [rnd(-1.4, 1.4), rnd(-1.4, 1.4)], t = rnd(0, 7), z = X.place(1, A, B, t), tip = X.add(z, X.speed(1, A, B, t));

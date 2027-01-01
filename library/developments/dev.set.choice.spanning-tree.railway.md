@@ -99,7 +99,7 @@ By Baire's theorem there is a sequence $s$ that lies in all $U_n$.
 :::pause no
 Must such a sequence $s$ be an endless walk?
 +++
-No. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$. (Every endless walk does lie in all $U_n$. But there are other sequences in them as well.)
+Not in every town. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$. Take a town with two squares and only the streets $0\to1$ and $1\to0$. The sequence $0,0,1,0,0,1,\dots$ lies in all $U_n$, and already its first step is no street. (The other direction holds: every endless walk lies in all $U_n$, because one can take the place $n+1$.)
 :::
 
 But [a walk is hidden in it][^hidden]. Begin with $s_0$. Somewhere in the sequence stands a square to which a street leads from there. Go to the first place of this kind. From that square a street leads again to some square of the sequence, and so on. "The first place" is a rule, so nothing more has to be chosen. *Baire's theorem has given us an endless walk.*

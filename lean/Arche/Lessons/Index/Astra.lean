@@ -71,6 +71,7 @@ import Arche.Lessons.Astra.AnaEndsTwoEnds2.Tones
 import Arche.Lessons.Astra.AnaEndsTwoEnds2.TraceResult
 import Arche.Lessons.Astra.AnaFlux1.Shell
 import Arche.Lessons.Astra.AnaFlux1.Work
+import Arche.Lessons.Astra.AnaFourierMeanCarleson1.Halving
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear
@@ -109,6 +110,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaTilesCarleson1.Result
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples
@@ -316,6 +318,12 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Choices
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Derivative
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved2.Fall
 import Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved3.Panels
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Layers
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Score
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Binary
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Covers
+import Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Layers
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Egg
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Fourth
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers1.Kernel

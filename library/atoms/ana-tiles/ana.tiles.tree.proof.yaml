@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-tiles
 status: draft
 title: A partition that follows the tree
-gist: The line is cut into intervals that are as long as the tree allows. On each of them the short tiles are far away,
-  and the long ones are active only on a small set.
+gist: The line is cut into intervals that are as long as the tree allows. On each of them the short tiles are far
+  away, and the long ones are active only on a small set.
 body: |-
   *The idea*
 
@@ -75,14 +75,14 @@ steps:
   output: For $s\in T$ and an interval $J$ we have $|a_s|\int_{J\cap E_{\omega_{s2}}}|\varphi_s|\le C\sigma m|I_s|(1+\operatorname{dist}(I_s,J)/|I_s|)^{-10}$.
 - id: s2
   title: The partition
-  output: It is enough to consider the tiles with $|I_s|<|I_t|$, and their sum is at most a sum over short tiles and one
-    over long tiles for the intervals $J$ of a partition of the line.
+  output: It is enough to consider the tiles with $|I_s|<|I_t|$, and their sum is at most a sum over short tiles
+    and one over long tiles for the intervals $J$ of a partition of the line.
   after:
   - s1
 - id: s3
   title: Intervals far from the top
-  output: If $J\not\subseteq3I_t$ and $D=\operatorname{dist}(J,I_t)$, then $D\ge|I_t|$, $\frac D6\le|J|\le D$, and no long
-    tiles occur for $J$.
+  output: If $J\not\subseteq3I_t$ and $D=\operatorname{dist}(J,I_t)$, then $D\ge|I_t|$, $\frac D6\le|J|\le D$, and
+    no long tiles occur for $J$.
   after:
   - s2
 - id: s4
@@ -136,3 +136,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaTilesCarleson1/Result.lean
+  declaration: Arche.Lessons.Astra.AnaTilesCarleson1.Result.certificate
+  scope: The full tree estimate for the stated packets and selectors, using the defining size and mass bounds over
+    all upper subtrees and supertiles. Integrates a common decaying bound for short tiles, sums the transition scales
+    before convolution and proves the packet estimates used here.

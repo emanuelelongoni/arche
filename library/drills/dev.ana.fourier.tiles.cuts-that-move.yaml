@@ -14,8 +14,10 @@ piles:
     answer: [0, 16, 20]
     explanation: 'There are $22 = 16 + 4 + 2$ numbers. The first block has the numbers from $0$ to $15$, the second one from $16$ to $19$, and the third one $20$ and $21$. Each block begins at a multiple of its length.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Binary.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Binary.pieces_of_twenty_two
+      scope: "The exact descending three-block partition of the numbers 0 through 21 starts at 0, 16 and 20, and the starts are aligned."
   - id: dev.ana.fourier.tiles.cuts-that-move/dearest-cut
     marks: {purpose: dyadic-pieces-of-an-interval, capability: explain, about: [ana.fourier-mean.halving], needs: [], world: whole numbers, load: 1, belief: A larger number needs more pieces.}
     form: choice
@@ -25,8 +27,10 @@ piles:
     answer: 0
     explanation: '$31 = 16 + 8 + 4 + 2 + 1$ needs five powers. The next number, $32$, needs one.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Binary.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Binary.dearest_cut
+      scope: "Any decomposition into distinct powers of two uses five, one, two and three powers for the four listed inputs respectively, and each decomposition exists."
 - name: order
   title: Which tile lies under which?
   show: 1
@@ -42,8 +46,10 @@ piles:
     answer: 0
     explanation: 'The time $[0, 1)$ lies in $[0, 4)$, and the frequencies $\bigl[1, \frac54\bigr)$ lie in $[1, 2)$. So the two tiles cross. For the others, either the times or the frequencies are disjoint.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Covers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Covers.three_tiles
+      scope: "Exactly the first of the four stated half-open rectangles intersects the target rectangle."
   - id: dev.ana.fourier.tiles.cuts-that-move/how-long-together
     marks: {purpose: disjoint-sets-under-a-line, capability: apply, about: [ana.tiles.mass], needs: [], world: real line, load: 2, belief: The bound depends on how many tiles there are.}
     form: choice
@@ -53,8 +59,10 @@ piles:
     answer: 0
     explanation: 'The point $(x, \xi(x))$ lies in at most one tile. So the sets for the different tiles are disjoint, and their lengths add up to at most $3$. Each of them is at least a quarter of its $I$. So the $I$ add up to at most $12$. This can be reached: let $E = [0, 3)$ and $\xi(x) = 0$ on $[0, 1)$, and so on, with three tiles $[0, 4) \times \omega$ for three different $\omega$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Covers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Covers.how_long_together
+      scope: "Twelve is a bound on the total time lengths for all disjoint quarter-covering tiles of the stated E, and the explicit three-tile example attains it."
 - name: layers
   title: What if a bound were missing?
   show: 1
@@ -70,8 +78,10 @@ piles:
     answer: 0
     explanation: 'For $n = -1, -2, -3, \dots$ the numbers $2^{-n}$ are $2, 4, 8, \dots$. There one needs the other bound, $2^na$, which falls quickly in this direction. In the same way $2^na$ alone would fail for large $n$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Layers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Layers.without_the_mass
+      scope: "The minimum series converges for positive a. With only 2 to the minus n the positive tail sums to one and the negative tail diverges."
   - id: dev.ana.fourier.tiles.cuts-that-move/highest-layer
     marks: {purpose: two-geometric-series, capability: apply, about: [ana.tiles.square], needs: [], world: real numbers, load: 1, belief: The largest term lies at 0.}
     form: numbers
@@ -80,5 +90,7 @@ piles:
     answer: [4]
     explanation: 'The two numbers are equal if $4^n = 256$, that is, for $n = 4$. Both are $\frac1{16}$ there. For smaller $n$ the first one is smaller than $\frac1{16}$, for larger $n$ the second one.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove2/Layers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove2.Layers.highest_layer
+      scope: "The stated minimum has unique maximizing integer exponent four, where it equals one sixteenth."

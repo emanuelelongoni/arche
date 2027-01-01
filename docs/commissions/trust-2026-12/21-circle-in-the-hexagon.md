@@ -28,7 +28,7 @@ Beside the way: an example with 20 coverings (`eg-two`), a refuted claim (`false
 - V. Gorin, *Nonintersecting paths and the Hahn orthogonal polynomial ensemble*, Functional Analysis and Its Applications 42 (2008), no. 3 (arXiv 0708.2349). The local limit in the hexagon.
 - A. Borodin, G. Olshanski, *Asymptotics of Plancherel-type random partitions*, Journal of Algebra 313 (2007) (arXiv math/0610240). The method with difference operators.
 
-The first paper was looked at in its online version. The data of the others were checked in online lists; the papers were not read. The proofs in the entries are written out in full and do not refer to them.
+The first paper was looked at in its online version, and Gorin's on 1 January 2027: the theorem, the static case and section 4 (a reader on the pull request had pointed to it). The paper of 1998 has the chance at a single place only as Conjecture 6.1. Gorin's Theorem 1 gives it, and his density is that of `comb.lozenges.triangle` in other coordinates. He uses the difference operator for the polynomials of Hahn too, and takes the limit by convergence of operators and a Fourier transform where the entries here count closed walks. The data of the third paper were checked in online lists; it was not read. The proofs in the entries are written out in full and do not refer to them.
 
 ## The reading
 

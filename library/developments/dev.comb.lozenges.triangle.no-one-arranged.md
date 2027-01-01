@@ -267,7 +267,7 @@ Take a regular hexagon with its inscribed circle, and let the grid become finer 
 - *Mixture inside.* In $U$ all three kinds occur, each in the proportion that the triangles prescribe, up to an error of $\varepsilon n^2$ lozenges.
 :::
 
-Henry Cohn, Michael Larsen and James Propp proved this in 1998.
+Henry Cohn, Michael Larsen and James Propp proved this in 1998. Their theorem speaks about whole regions. They left it as a conjecture that the chance at each single place, too, tends to the share that belongs to this point. Vadim Gorin proved that in 2008, and much more about what one sees close to a point. He also starts from a difference operator that does not raise the degree of polynomials, and then takes another way to the cosine than the closed walks.
 
 :::pause no
 Let the side of the hexagon be a million. Does *every* tiling of it respect the circle?

@@ -4,8 +4,10 @@
   claim: The number of tilings of the regular hexagon with the side 20 by lozenges, that is, the product of (i+j+19)/(i+j-1) over 1 <= i, j <= 20, has exactly
     137 decimal digits.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Enumeration.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Enumeration.digits
+    scope: "The actual side-20 tiling count equals the stated rational double product and lies in [10^136, 10^137). The auxiliary exact_count also evaluates the integer itself."
 - id: m2
   place: '"Walkers who avoid each other", the pause, and the drill on fixed numbers'
   claim: Let n >= 1 and 0 < t < 2n. In every tiling of the hexagon H(n,n,n) (coordinates of comb.lozenges.hexagon) exactly min(t, 2n-t) of the unit segments
@@ -30,8 +32,10 @@
   claim: Let d and h be real numbers and m >= 0 an integer. The sum over all closed walks of m steps on the integers from 0 to 0, each step being -1, 0
     or 1, of the product of the factors d for a step 0 and -h for a step 1 or -1, is the average of (d - 2h cos u)^m over 0 <= u <= pi.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Moments.closed_walks
+    scope: "Products of the stated weights over all closed integer walks equal the cosine integral on [0, π] divided by π for all real d, h and every length, including zero."
 - id: m5
   place: '"Six distances"'
   claim: Let beta = (1+s-x)(2-x), eta = x(1-s+x), u1 = s(2-s), u2 = x(2-x), u3 = (1-s+x)(1+s-x) for real numbers s and x. Then beta eta = u2 u3 and 3 -
@@ -57,16 +61,20 @@
   claim: Let n >= 1, 0 < t < 2n, let all tilings of H(n,n,n) have the same chance, and let A be a set of integers. The number of the walkers on the line
     t with a place in A has a variance of at most n.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Uniform.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Uniform.on_one_line
+    scope: "For every internal line of every positive regular hexagon and any set of integers the uniform variance over all actual tilings is at most the mean, which is at most n. The marked path determinant gives the second moment by coefficient comparison."
 - id: m8
   place: The pause on the empty room
   claim: For n >= 1 there is a tiling of H(n,n,n) whose lozenges form three regions, each a rhombus of n^2 lozenges of one kind. For every large n and for
     three of the six corners, no lozenge in the piece between the inscribed circle and this corner has the kind whose short diagonal has the direction of
     neither side at the corner.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Room.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Room.empty_room
+    scope: "Three explicit n by n rhombi in an actual tiling for each n ≥ 1. For n ≥ 12 exactly three exterior corner pieces lack the nonincident direction, using the left or lower end of each short diagonal."
 - id: m9
   place: Problem "Why the curve touches each side only once"
   claim: Let a, b, c > 0. For 0 <= x <= c put u2 = x(a+c-x) and u3 = (b+x)(c-x). Then 2 u2 u3 - u2^2 - u3^2 = -(u2-u3)^2 <= 0, with equality if and only
@@ -90,5 +98,7 @@
   place: The tool on tilings drawn by lot
   claim: For positive integers a, b, c the number of tilings of H(a,b,c) is the product of (i+j+c-1)/(i+j-1) over 1 <= i <= a and 1 <= j <= b.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Enumeration.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Enumeration.count
+    scope: "For arbitrary positive a,b,c the full tiling type of H(a,b,c) is finite and nonempty with the stated double-product cardinal. The coordinate map (t,x) ↦ (t−b,x−t+b) identifies it with IsTiling a c b."

@@ -1,0 +1,65 @@
+id: grp.crystal.folding
+kind: statement
+cluster: grp-crystal
+status: draft
+title: What a folded pattern shows
+gist: The centres, the mirrors and the shape of the folded paper tell the seventeen plane groups apart.
+body: |-
+  Let $\Gamma$ be a crystallographic group of dimension $2$.
+
+  - A *centre* is a point that a rotation in $\Gamma$ other than $1$ fixes. Its *order* is the number of rotations in $\Gamma$ that fix it, with $1$ counted.
+  - A *mirror* is a line for which the reflection in this line belongs to $\Gamma$. A centre is a *corner* if it lies on a mirror, and *free* if it does not.
+  - Two mirrors are *linked* if one can go from the first to the second in finitely many steps, where each step leads from a mirror to one that crosses it or to an image of it under an element of $\Gamma$. The classes of linked mirrors are the *borders* of $\Gamma$.
+  - The *folded paper* is the space $\mathbb R^2/\Gamma$ of the orbits.
+
+  The *marks* of $\Gamma$ are the list of the orders of the free centres, one centre from each orbit, the list of the orders of the corners, one from each orbit, and the number of borders.
+
+  (a) Isomorphic groups have the same marks, and their folded papers are homeomorphic.
+
+  (b) If two groups have the same marks, then they are isomorphic, or one of them is isomorphic to p1 and the other to pg. The folded paper of p1 is a torus and that of pg is a Klein bottle, and these are not homeomorphic.
+
+  (c) The marks of the seventeen groups are as follows.
+
+  | group | free centres | corners | borders |
+  |---|---|---|---|
+  | p1 | none | none | 0 |
+  | p2 | 2, 2, 2, 2 | none | 0 |
+  | p3 | 3, 3, 3 | none | 0 |
+  | p4 | 4, 4, 2 | none | 0 |
+  | p6 | 6, 3, 2 | none | 0 |
+  | pm | none | none | 2 |
+  | pg | none | none | 0 |
+  | cm | none | none | 1 |
+  | pmm | none | 2, 2, 2, 2 | 1 |
+  | pmg | 2, 2 | none | 1 |
+  | pgg | 2, 2 | none | 0 |
+  | cmm | 2 | 2, 2 | 1 |
+  | p3m1 | none | 3, 3, 3 | 1 |
+  | p31m | 3 | 3 | 1 |
+  | p4m | none | 4, 4, 2 | 1 |
+  | p4g | 4 | 2 | 1 |
+  | p6m | none | 6, 3, 2 | 1 |
+
+  So two plane patterns have isomorphic groups if and only if their groups have the same marks and their folded papers have the same shape.
+
+  *Handles and twists*
+
+  One often counts on the folded paper also its handles and its twists. The torus has one handle, and the Klein bottle is a sphere with two twists. So two groups for which all these numbers agree are isomorphic. Conversely, whatever one counts on the folded paper as a space is the same for isomorphic groups.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.crystal.seventeen
+  capability: read
+  reason: Know the names of the seventeen groups.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The order of a centre counts the rotations in its stabiliser.
+relations:
+- relation: generalises
+  target: grp.centres.count
+  reason: There the orders of the centres are found for patterns without mirrors and glides.
+parts:
+- id: handles-and-twists
+  title: Handles and twists

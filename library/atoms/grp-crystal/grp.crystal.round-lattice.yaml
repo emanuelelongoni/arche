@@ -1,0 +1,30 @@
+id: grp.crystal.round-lattice
+kind: statement
+cluster: grp-crystal
+status: draft
+title: A lattice squeezed until it is round
+gist: For every finite group of integer matrices the integer points can be measured in such a way that the group preserves
+  lengths and the shortest vectors point in all directions.
+body: |-
+  Let $n\ge1$ and let $G$ be a finite subgroup of $GL_n(\mathbb Z)$. Then there is a scalar product on $\mathbb R^n$ with the squared length $q(x)=\langle x,x\rangle$ such that
+
+  (a) $q(gx)=q(x)$ for all $g\in G$ and $x\in\mathbb R^n$,
+
+  (b) $q(x)\ge1$ for all $x\in\mathbb Z^n$ with $x\ne0$,
+
+  (c) the vectors $x\in\mathbb Z^n$ with $q(x)=1$ span $\mathbb R^n$.
+
+  *An example*
+
+  Let $G$ be the group of the four matrices that are diagonal with entries $1$ and $-1$, for $n=2$. It preserves $q(x,y)=x^2+cy^2$ for every $c>0$. For $c=4$ the integer points look like the corners of long rectangles, and the shortest vectors $\pm(1,0)$ lie on one line. For $c=1$ the rectangles have become squares, and (c) holds. For $c<1$ condition (b) fails.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.eg-integer-matrices
+  capability: read
+  reason: Know the group of integer matrices with an integer inverse.
+parts:
+- id: an-example
+  title: An example

@@ -1,0 +1,27 @@
+id: x.grp.crystal.rigid
+kind: problem
+cluster: grp-crystal
+status: draft
+title: Patterns that can be stretched
+gist: For some of the seventeen types all patterns of the type have the same shape up to size, and for the others they
+  do not.
+body: A *similarity* of the plane is a motion combined with a change of scale by a positive factor. For which of the
+  seventeen plane crystallographic groups $\Gamma$ is the following true? For every crystallographic group $\Gamma'$
+  that is isomorphic to $\Gamma$ there is a similarity $\alpha$ of the plane with $\Gamma'=\alpha\Gamma\alpha^{-1}$.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.crystal.affine
+  capability: apply
+  reason: Every isomorphism comes from a change of coordinates.
+- atom: grp.crystal.seventeen
+  capability: recognise
+  reason: Go through the list of point groups.
+exercises:
+- atom: grp.crystal.affine
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

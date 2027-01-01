@@ -743,7 +743,7 @@ Why the things around us behave so differently, although they are made of the sa
 ### How does one see an order that is too small for light?
 
 1. **Which grids are there?** 3 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [How many patterns can fill the plane?](groups.md#rotations) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations) · [Which rotations can a lattice have?](groups.md#rotations)
 2. **What do the spots of X-rays know?** 2 atoms.
    - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant)
    - *Missing, statement:* The waves that a grid sends out strongly are the points of its dual grid. The library does not state it.

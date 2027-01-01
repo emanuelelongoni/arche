@@ -1,0 +1,30 @@
+id: x.grp.crystal.thirteen
+kind: problem
+cluster: grp-crystal
+status: draft
+title: Finite groups of two by two integer matrices
+gist: The list of the plane groups is used to count the finite groups of integer matrices up to a change of the basis.
+body: |-
+  Two finite subgroups $G,H$ of $GL_2(\mathbb Z)$ are called *conjugate* if $H=UGU^{-1}$ for some $U\in GL_2(\mathbb Z)$. How many classes of conjugate finite subgroups are there?
+
+  Use the list of the seventeen plane crystallographic groups. A way to begin: for a finite subgroup $G$ let $\Gamma_G$ be the group of the maps $x\mapsto gx+v$ with $g\in G$ and $v\in\mathbb Z^2$.
+source:
+  path: docs/commissions/trust-2026-12/12-patterns.md
+  original: true
+references: []
+requires:
+- atom: grp.crystal.seventeen
+  capability: apply
+  reason: Go through the list and find the groups that have the form in the hint.
+- atom: grp.crystal.affine
+  capability: recognise
+  reason: Compare isomorphisms of the groups with changes of the basis.
+exercises:
+- atom: grp.crystal.seventeen
+  capability: apply
+- atom: grp.crystal.folding
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

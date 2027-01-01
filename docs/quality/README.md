@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 2 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 3 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -15,6 +15,8 @@ Before a lift there can be a **design** ([design.md](briefs/design.md)): several
 
 All of them are Opus 5.6. Each pass is usually shorter than the one before. The check comes last, because each pass brings new sentences and some of these are false. **Astra reads a text only after all three passes** (the owner, 1 January 2027). Lean certificates and the release follow, as [AGENTS.md](../../AGENTS.md) and [docs/releases](../releases/README.md) say.
 
+This page says what the passes are. [Two loops](loops.md) says how often they are repeated: many times for the few pages from which we learn, once for the many that follow, and with a test between the two.
+
 ## Words
 
 - **Floor**: what every text has. Nobody argues whether an item of the floor applies; if it has a `where`, the text either has such a thing or not.
@@ -24,6 +26,8 @@ All of them are Opus 5.6. Each pass is usually shorter than the one before. The 
 - **Spark**: the one thing that could stand on no other page.
 - **Slip** and **short**: a slip is mended in minutes. Short means that the text needs a new thought.
 - **Reference**: a text against which others are held.
+- **Gate**: a question that must be answered with yes before the next step.
+- **Training**, **validation**, **inference**: making the method, testing it on texts that it has not seen, using it.
 
 ## Two tests, because one is not enough
 
@@ -52,12 +56,12 @@ python3 tools/quality.py                              # checks the checklist and
 
 One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID and the working tree, and nothing of its own opinion.
 
-1. Read the text and ask the last question of the lift: would this be the best page on its question if every sentence were perfect? If not, or if many other texts rest on it, begin with the design. You answer this yourself; the lift may still send you back.
+1. Ask the last question of the lift: would this be the best page on its question if every sentence were perfect? A fresh reader answers it. If not, or if many other texts rest on it, begin with the design.
 2. Lift, then look at the page yourself. Commit.
 3. Spark. Commit.
-4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree. What comes in has to earn its place, and what it makes needless goes. Changes of this kind belong to the lift and the spark, so they come before the check.
+4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree. What comes in has to earn its place, and what it makes needless goes. Changes of this kind belong to the lift and the spark, so they come before the check. If one of them changes the argument, the opening or the end, compare again. Then `note … compare --won new --sure 84`.
 5. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
-6. Note what other texts can learn from this one, as the next section but one says. Commit.
+6. Note what other texts can learn from this one, as the next section but one says. In a test, note candidates for hard problems too ([questions.md](questions.md), section 3). Commit.
 7. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
 Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
@@ -101,7 +105,7 @@ python3 tools/quality.py learned <id> nothing --by "Opus 5.6" --says "why nothin
 
 The notes stand in the record of the text, so sessions that work side by side do not touch the same file. **A session that raises texts never changes the checklist or the briefs.** It writes a note.
 
-**Who decides, and when.** One session, which raises no text at the time, makes the next version. It does so when twenty notes are waiting, or before the next large batch begins, whichever comes first. `python3 tools/quality.py lessons origin/<branch> …` shows all notes that wait, also those on branches that are not merged. It opens the place in the text before it believes a note. Then:
+**Who decides, and when.** One session, which raises no text at the time, makes the next version. It does so between two runs, or between two tests, and never while a run is going ([loops.md](loops.md)). Only a fault that brings false sentences is mended at once. `python3 tools/quality.py lessons origin/<branch> …` shows all notes that wait, also those on branches that are not merged. It opens the place in the text before it believes a note. Then:
 
 | A note becomes | if |
 |---|---|
@@ -125,6 +129,8 @@ Every text moves something along a line from the particular to the universal:
 A change of meaning raises `version` by one, and the item gets this number as its `since`. Its `id` stays. A text that was checked with an older version needs only the items that are newer, and `status` names them. Better wording alone raises nothing. Each version gets an entry below, with the evidence for it.
 
 ## Versions
+
+**3, 1 January 2027.** The floor is unchanged. The owner had asked what each kind of question is for, and had said that nothing can replace hard problems. [questions.md](questions.md), designed by another session, answers the first. `why` now says how to look: with all folds closed. The page on the sums of two squares had passed its check although the proof of one theorem and the bound of the last column stood only in folds. `ladder`, exercises with less and less help, is **on trial**: it holds for the texts of the three tests only, and the owner judges it there. New are also the two loops ([loops.md](loops.md)) and the recorded comparison.
 
 **2, 1 January 2027.** The floor is unchanged, so nothing that was checked with version 1 has to be checked again. New are the design, the comparison with the best that exists elsewhere, the severe question at its end, and five ideas in the palette. It comes from a second round on `dev.nt.squares.next.fifteen-steps`, after the owner had called its first lift superior but not ne plus ultra.
 

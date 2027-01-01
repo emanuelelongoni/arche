@@ -5,7 +5,8 @@
     python3 tools/quality.py status [<id or prefix> …] what each text has, and what comes next
     python3 tools/quality.py files <id>               the files of a text, and the mark of their state
     python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"
-                                                      enter a pass: draft, lift, spark, check or audit
+                                                      enter a pass: draft, lift, spark, compare, check or audit.
+                                                      A comparison with the old version adds --won new|old|tie --sure 84
     python3 tools/quality.py learned <id> worked|failed|nothing --about <item, brief or new> --seen-by writer|reader|owner
                                     --by "Opus 5.6" --says "…"
                                                       note what other texts can learn from this one
@@ -27,8 +28,7 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PASSES = ("draft", "lift", "spark", "check", "audit")
-ORDER = ("draft", "lift", "spark", "check")
+PASSES = ("draft", "lift", "spark", "compare", "check", "audit")
 KINDS = ("worked", "failed", "nothing")
 SEEN_BY = ("writer", "reader", "owner")
 VERDICTS = ("meets", "slip", "short", "none")
@@ -91,6 +91,11 @@ def ready_for_astra(text, root=ROOT):
     return "lift" in last and last["lift"] < last.get("spark", -1)
 
 
+def preferred(entry):
+    """Was the new version clearly preferred? docs/quality/loops.md says when a second reader has to agree."""
+    return entry["won"] == "new" and entry["sure"] >= 65
+
+
 def situation(record, now, items):
     """(what was done, what comes next)"""
     passes = record["passes"] if record else []
@@ -106,6 +111,11 @@ def situation(record, now, items):
         return done, "lift" + (f" ({', '.join(short)})" if short else "")
     if last.get("spark", -1) < last["lift"]:
         return done, "spark"
+    if last.get("compare", -1) < last["spark"] and last.get("check", -1) < last["spark"]:
+        return done, "compare"
+    if last.get("compare", -1) > last["spark"] and not preferred(passes[last["compare"]]):
+        rounds = sum(p["pass"] == "compare" for p in passes)
+        return done, "set it aside: the old version stays" if rounds > 1 else "a second round, since the old version was not beaten"
     if last.get("check", -1) < last["spark"]:
         return done, "check"
     check = passes[last["check"]]
@@ -120,7 +130,7 @@ def situation(record, now, items):
 
 def subjects(items, root=ROOT):
     """What a note can be about."""
-    return {i["id"] for part in ("floor", "palette") for i in items[part]} | {
+    return {i["id"] for part in ("floor", "trial", "palette") for i in items.get(part, [])} | {
         p.stem for p in (root / "docs/quality/briefs").glob("*.md")} | {"new"}
 
 
@@ -160,10 +170,10 @@ def undecided(records, decided):
 
 def problems(root=ROOT):
     bad, items = [], checklist(root)
-    ids = [i["id"] for part in ("floor", "palette") for i in items[part]]
+    ids = [i["id"] for part in ("floor", "trial", "palette") for i in items.get(part, [])]
     bad += [f"checklist: {i} stands twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    for part, keys in (("floor", ("asks", "see", "seen")), ("palette", ("idea", "seen"))):
-        for item in items[part]:
+    for part, keys in (("floor", ("asks", "see", "seen")), ("trial", ("asks", "see", "seen")), ("palette", ("idea", "seen"))):
+        for item in items.get(part, []):
             bad += [f"checklist: {item['id']} has no `{k}`" for k in (*keys, "since") if not item.get(k)]
             if item.get("since", 0) > items["version"]:
                 bad.append(f"checklist: {item['id']} is newer than the checklist")
@@ -183,12 +193,18 @@ def problems(root=ROOT):
                 bad.append(f"{where}: {entry.get('pass')} is no pass")
             if not 1 <= entry.get("checklist", 0) <= items["version"]:
                 bad.append(f"{where}: there is no version {entry.get('checklist')} of the checklist")
+            if entry.get("pass") == "compare" and not fair(entry):
+                bad.append(f"{where}: a comparison says `won` (new, old or tie) and `sure` (50 to 100)")
             if entry.get("pass") == "audit":
                 bad += [f"{where}: {b}" for b in wrong_verdicts(entry, floor)]
         for n, entry in enumerate(record.get("learned") or [], 1):
             bad += [f"{path.name}, note {n}: {b}" for b in wrong_note(entry, subjects(items, root))]
     bad += [f"decisions.yaml: {mark} says nothing" for mark, became in decisions(root).items() if not became]
     return bad
+
+
+def fair(entry):
+    return entry.get("won") in ("new", "old", "tie") and 50 <= (entry.get("sure") or 0) <= 100
 
 
 def wrong_verdicts(entry, floor):
@@ -211,6 +227,10 @@ def note(args, root=ROOT):
     items, path = checklist(root), root / f"library/quality/{args.text}.yaml"
     entry = {"pass": args.kind, "by": args.by, "date": datetime.date.today(), "checklist": items["version"],
              "state": state(args.text, root), "says": args.says}
+    if args.kind == "compare":
+        entry |= {"won": args.won, "sure": args.sure}
+        if not fair(entry):
+            raise SystemExit("a comparison needs --won new|old|tie and --sure from 50 to 100")
     if args.kind == "audit":
         if not args.verdicts:
             raise SystemExit("an audit needs --verdicts")
@@ -270,6 +290,8 @@ def main():
     n.add_argument("--by", required=True)
     n.add_argument("--says", required=True)
     n.add_argument("--verdicts")
+    n.add_argument("--won", choices=("new", "old", "tie"))
+    n.add_argument("--sure", type=int)
     w = sub.add_parser("learned")
     w.add_argument("text")
     w.add_argument("kind", choices=KINDS)

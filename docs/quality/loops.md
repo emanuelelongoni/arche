@@ -49,7 +49,7 @@ Nobody uses a text for two tests, and nobody replaces one because it turns out t
 
 Test 2 is passed if all of this holds:
 
-- At least seven of the eight are preferred to their old versions, each with at least 65 per cent.
+- At least seven of the eight are preferred to their old versions, each with at least 75 per cent.
 - Further readers, who were not in the loop, find no false sentence in any of the eight.
 - **One reader gets all eight pages at once** and is asked only what they have in common. If more than two share a device, a kind of opening or a turn of phrase, the method copies and does not teach.
 - The owner reads three pages, chosen as the last section says, and would put each of them online.
@@ -58,7 +58,13 @@ What stands under `trial` in the checklist holds for the texts of the tests. Wit
 
 The owner's verdict decides. Eight texts are too few to prove that a method works: one that succeeds only four times in five still wins seven of eight in half of all cases. But they are enough to find out that it does not.
 
-**Test the judge too**, before test 2. Ten blind readers each get a trap with a known answer: a good page against the same page with its turning points told in advance, or padded by a fifth. If two of them fall for it, [compare.md](briefs/compare.md) is written anew before anybody relies on it.
+**The judge was tested too**, on 1 January 2027, by a session that had not written the brief. Twelve fresh readers each got a pair with a known answer: a page that was padded, one whose turning points were told in advance, one that looked better and was false at its centre, one with many tools and no reasons, and others.
+
+- Nobody preferred the worse text. All ten readings with a clear answer were right, nine of them with 82 per cent or more.
+- **A 66 means nothing.** One reader gave it to a pair that was equal, and another to a page with 15 per cent of padding in new words. So below 75 per cent two texts count as equal. Nothing fell between 66 and 82, and 75 is a choice within this gap.
+- *What this does not show.* There was one reading for each trap, and ten of ten still allow an error in one case of four. Most faults were strong. Whether our readers can order two good pages of different design is not known. The verdicts of the owner have to show it. The questions on mended sentences and on needless passages came in after the test and are not tested.
+
+If [compare.md](briefs/compare.md) changes again in what it asks for first, test it again.
 
 The texts, agreed with the session that plans the run:
 
@@ -73,7 +79,7 @@ For each page the order of [README.md](README.md): design if it is needed, lift,
 | Before | the gate asks |
 |---|---|
 | the lift | Would this be the best page on its question if every sentence were perfect? A fresh reader answers and names the best rival, not the session that would have to pay for the design. If not, a design. |
-| the check | Does a blind reader prefer it to the old version? Below 80 per cent a second one, who reads in the other order, has to agree. Whoever changes the argument, the opening or the end after that has it compared again. |
+| the check | Does a blind reader prefer it to the old version, with at least 75 per cent? If only false sentences stand in the way, the number after mending counts, and they are mended at once. Whoever changes the argument, the opening or the end after that has it compared again. |
 | Astra and the Desk | Does `quality.py status` ask for nothing more? |
 
 **Stop** after one round if the gates are open. If one is shut, one more round. If it is shut again, **set the text aside**: the old version stays in the library, the attempt stays on its branch, and a note says why. A text that fails twice has found something that the method cannot do yet. It is worth more as the next page in training than as a third attempt.
@@ -100,7 +106,7 @@ Nobody can read four hundred pages twice. And a few pages drawn by lot say littl
 
 **The order has to earn trust first.** In the three tests the owner reads nine pages in this way. Only if their verdicts and the order agree there does a low page speak for those above it. If they do not, we have no short cut: the owner reads by lot and by subject, and the run grows more slowly. After three groups without a refusal, the lowest page of each group is enough.
 
-Groups, because a comparison with one fixed reference does not separate well: it gave 66 per cent before and after the second round on the sums of two squares, while a direct comparison of the two gave 84 and 82.
+Groups, because a comparison with one fixed reference does not separate well: it gave 66 per cent, which means equal, before and after the second round on the sums of two squares, while a direct comparison of the two gave 84 and 82.
 
 ## What can go wrong
 

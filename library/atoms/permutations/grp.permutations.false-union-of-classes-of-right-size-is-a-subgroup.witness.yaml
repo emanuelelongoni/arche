@@ -13,3 +13,13 @@ source:
 refutes: grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
 references:
 - grp.cosets.false-union-of-classes-is-normal-subgroup
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It shows that the double transpositions and the $5$-cycles of $S_5$ are each made up of whole conjugacy classes, here one class each.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It gives the $15$ double transpositions and the $24$ $5$-cycles, so that the set has $40$ elements.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The product $(1\,2)(3\,4) \cdot (1\,2\,3\,4\,5)$ is computed point by point and seen to be a $3$-cycle outside the set.

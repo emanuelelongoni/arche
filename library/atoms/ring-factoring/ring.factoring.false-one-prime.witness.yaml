@@ -11,6 +11,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Irreducibility means that the polynomial cannot be written as a product of two non-units, and $f=(X-1)(X-5)$ is such a product.
+- atom: ring.content.units
+  capability: apply
+  reason: The factors $X-1$ and $X-5$ are not units because the only units of $\mathbb Z[X]$ are $\pm1$.
 refutes: ring.factoring.false-one-prime
 relations:
 - relation: illuminates

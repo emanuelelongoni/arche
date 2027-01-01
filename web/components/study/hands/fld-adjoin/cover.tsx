@@ -29,7 +29,7 @@ export default function Cover() {
         label="How many numbers the field has"
       />
       <p>
-        The plane over the remainders modulo {p}. Press a point to take the line through it and 0, or to give it back.
+        The plane over the remainders modulo {p}. Press any point other than 0 to take the line through it and 0, or to give it back.
       </p>
       <div className="duo">
         <svg viewBox={`0 0 ${W} 300`} className="art" role="group" aria-label={`A plane with ${p * p} points`}>
@@ -39,7 +39,7 @@ export default function Cover() {
             if (!x && !y)
               return (
                 <g key={k}>
-                  <circle cx={cx} cy={cy} r={10} className="adj__disc" />
+                  <circle cx={cx} cy={cy} r={10} className={lines.length ? "adj__disc" : "hole"} />
                   <text x={cx} y={cy + 6} className="adj__no adj__no--0">
                     0
                   </text>
@@ -67,7 +67,7 @@ export default function Cover() {
               ? `This needs a finite field. Here a line has only ${p} points, and there are only ${p + 1} directions.`
               : lines.length === p
                 ? `Even ${p} lines are too few. The points that are missed lie on one line, the last direction.`
-                : `Each new line takes ${p - 1} new ${p === 2 ? "point" : "points"}, for two lines have only 0 in common.`}
+                : `The first line takes ${p} points. Each further line takes ${p - 1} new ${p === 2 ? "point" : "points"}, for two lines have only 0 in common.`}
           </p>
           <p>{full ? "Over the rational numbers there are infinitely many directions, and no finite number of lines is enough." : ""}</p>
         </div>

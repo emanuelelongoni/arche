@@ -32,6 +32,25 @@ references:
 - grp.zoo.s4-subgroups
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: It gives the counts $9$, $7$, $3$ and $4$ for the subgroups of $S_4$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It gives the counts $3$, $1$ and $4$ for the subgroups of $A_4$.
+- atom: grp.pgroups.counting-elements-of-order-p
+  capability: apply
+  reason: It proves the congruence in the case $k=1$ by rotating the $p$-tuples with product $e$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It identifies the case where $p^k$ is the largest power of $p$ dividing $|G|$ as the Sylow congruence.
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: It gives the conjecture when $G$ is a $p$-group.
+- atom: grp.pgroups.eg-orders-that-are-not-prime-powers
+  capability: apply
+  reason: It supplies the absence of subgroups of order $6$ in $A_4$ used in part (d).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'

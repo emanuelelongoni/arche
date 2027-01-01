@@ -39,8 +39,8 @@ piles:
   - id: dev.geo.triangle.line.three-coins/fourth-coin
     marks: {purpose: name-the-fourth-centre, capability: recognise, about: [geo.shapes.three-coins], needs: [], world: three circles, load: 1}
     form: choice
-    question: Three circles with the radius $R$ and the centres $x, y, z$ pass through $0$, and no two touch there. Where is the centre of the circle through
-      their three other common points?
+    question: Three different circles with the radius $R > 0$ and the centres $x, y, z$ pass through $0$, and no two touch there. Each two of them meet in one more point.
+      Which expression always gives the centre of the circle through these three points?
     options:
     - $x + y + z$
     - $\frac{x + y + z}3$
@@ -48,11 +48,12 @@ piles:
     - $0$
     notes:
     - ''
-    - Subtract $x + y$ from it. Has the difference the length $R$?
-    - Subtract $x + y$ from it. Has the difference the length $R$?
-    - Then $x + y$ would have to have the length $R$.
+    - Try centres in the directions $0^\circ$, $60^\circ$ and $120^\circ$. How far is the point from $z + x$?
+    - Try centres in the directions $0^\circ$, $60^\circ$ and $120^\circ$. How far is the point from $z + x$?
+    - Then $x + y$ would always have the length $R$. Try centres in the directions $0^\circ$, $60^\circ$ and $120^\circ$.
     answer: 0
-    explanation: $(x + y + z) - (x + y) = z$ has the length $R$, and the same holds for the two others. The other common points are $x + y$, $y + z$ and
+    explanation: $(x + y + z) - (x + y) = z$ has the length $R$, and the same holds for the two others. (If $x + y + z = 0$, all four expressions give the same point, but in general they
+      do not.) The second points in which two of them meet are $x + y$, $y + z$ and
       $z + x$, for example because $|x + y - x| = |y| = R$. The point $\frac{x + y + z}2$ is tempting, for it is the centre of a circle with half the radius
       through the middles of the segments from $0$ to these points.
     lean:
@@ -64,7 +65,7 @@ piles:
   note: '*Half as large.* Which map brings you from the large circle to the small one?'
   items:
   - id: dev.geo.triangle.line.three-coins/radius-of-small
-    marks: {purpose: halve-the-circle, capability: apply, about: [geo.plane.euler-line], needs: [], world: a triangle with integer sides, load: 1}
+    marks: {purpose: halve-the-circle, capability: apply, about: [geo.plane.euler-line], needs: [], world: a circumcentre and an orthocentre, load: 1}
     form: numbers
     question: In a triangle the circumcentre is $(0, 0)$, one corner is $(6, 8)$, and the orthocentre is $(2, 4)$. Find the radius of the circle of the
       nine points and its centre.
@@ -92,18 +93,19 @@ piles:
     - the orthocentre
     - the centre of the circle of the nine points
     - the centre of the inscribed circle
-    - the middle of the longest side
+    - the middle of a longest side
     notes:
     - ''
     - ''
     - In the triangle with the sides $13, 14, 15$ it misses the line, by very little.
-    - Try the triangle with the sides $13, 14, 15$.
+    - Try the triangle with the corners $(0, 0)$, $(14, 0)$, $(5, 12)$.
     answer:
     - 0
     - 1
     explanation: With the circumcentre as origin and $h$ the sum of the corners these points are $h$ and $\frac h2$, and the centroid is $\frac h3$. In
       the triangle with the sides $13, 14, 15$ the centre of the inscribed circle is $\frac1{16}$ away from this line, measured parallel to the altitude
-      on the side $14$.
+      on the side $14$. With the corners $(0, 0)$, $(14, 0)$, $(5, 12)$ the line is $16x_2 = 3x_1 + 45$, and the middle $(\frac{19}2, 6)$ of the side $15$
+      is not on it.
     lean:
       status: open
       scope: To be written.
@@ -122,7 +124,7 @@ piles:
     - Which lines through $A$ are perpendicular to $BH$?
     - Which lines through $A$ are perpendicular to $BH$?
     answer: 0
-    explanation: The line $BH$ is perpendicular to $AC$, so the altitude from $A$ in the triangle $ABH$ is the line $AC$. In the same way the altitude from
+    explanation: Without a right angle $A$, $B$, $H$ form a triangle. The line $BH$ is perpendicular to $AC$, so the altitude from $A$ in the triangle $ABH$ is the line $AC$. In the same way the altitude from
       $B$ is the line $BC$. They meet in $C$.
     lean:
       status: open

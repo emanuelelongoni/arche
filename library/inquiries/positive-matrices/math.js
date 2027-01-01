@@ -1,5 +1,7 @@
 // The mathematics of the pieces, without a page.
 export const say = (x, d = 3) => (Number.isInteger(x) && d === 0 ? String(x) : x.toFixed(d)).replace("-", "−");
+/** A number with d places, and "about" before it if it is rounded. */
+export const about = (x, d) => `${Math.abs(x - +x.toFixed(d)) < 1e-12 ? "" : "about "}$${say(x, d)}$`;
 export const whole = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
 export const log2 = Math.log2, PHI = (1 + Math.sqrt(5)) / 2;
 /** Chances that look like chance and are the same each time. */
@@ -43,7 +45,7 @@ export function sayRule(off) {
   const list = `For $4$, $5$, $6$, $10$ and $20$ signs there are ${c.slice(0, 4).map((x) => `$${whole(x)}$`).join(", ")} and $${whole(c[4])}$ rows. `;
   if (!l) return `${f}${list}**No round trip is left, so the rows come to an end.**`;
   if (Math.abs(l - 1) < 1e-9) return `${f}${list}The growth is $1$, so the freedom is $0$ bits for each sign.`;
-  return `${f}${list}The growth is ${Math.abs(l - 2) < 1e-9 ? "$2$" : `$${say(l, 4)}$`}, so each sign carries $${say(log2(l), 3)}$ bits.`;
+  return `${f}${list}The growth is ${Math.abs(l - 2) < 1e-9 ? "$2$" : about(l, 4)}, so each sign carries ${about(log2(l), 3)} bits.`;
 }
 
 // Two bits on three signs.
@@ -75,7 +77,7 @@ export function sayDisc(bits, signs, scratched) {
 const s2 = (p) => (p > 0 ? p * log2(1 / p) : 0);
 export const surprise = (p) => (s2(p) + s2(1 - p)) / (1 + p);
 export function coinRow(p, n, seed = 11) { const r = dice(seed), row = []; for (let i = 0; i < n; i++) row.push(row[i - 1] ? (r(), 0) : +(r() < p)); return row; }
-export const sayCoin = (p) => `After a $0$ the coin gives a $1$ with the chance $${say(p, 2)}$. In the long run ${say((100 * p) / (1 + p), 1)} percent of the signs are ones, and the mean surprise is $${say(surprise(p), 4)}$ bits for each sign. The ceiling is $${say(log2(PHI), 4)}$.`;
+export const sayCoin = (p) => `After a $0$ the coin gives a $1$ with the chance $${say(p, 2)}$. In the long run ${about((100 * p) / (1 + p), 1)} percent of the signs are ones, and the mean surprise is ${about(surprise(p), 6)} bits for each sign. The ceiling is ${about(log2(PHI), 6)}. The slider goes in steps of $0.01$, so it only comes near to the best coin.`;
 
 // One of all allowed rows, each with the same chance.
 export const RULES = { apart: [3, 6, 7], late: [1], both: [0, 7] };
@@ -91,7 +93,7 @@ export function ones(off, n) {
   const all = fwd.at(-1).reduce((s, x) => s + x, 0), at = (k, bit) => [0, 1, 2, 3].reduce((s, q) => s + ((q >> bit) & 1 ? fwd[k][q] * bwd[n - 2 - k][q] : 0), 0) / all;
   return [at(0, 1), ...Array.from({ length: n - 1 }, (_, k) => at(k, 0))];
 }
-export const sayMiddle = (off, n, i) => `There are $${whole(count(off, n))}$ allowed rows. In ${say(100 * ones(off, n)[i - 1], 2)} percent of them there is a one at the place ${i}.`;
+export const sayMiddle = (off, n, i) => `There are $${whole(count(off, n))}$ allowed rows. In ${about(100 * ones(off, n)[i - 1], 2)} percent of them there is a one at the place ${i}.`;
 
 // Prices: a pair of ones has the weight t.
 export const rho = (t) => (1 + t + Math.sqrt((1 - t) ** 2 + 4)) / 2;
@@ -103,25 +105,28 @@ export function priced(t) {
 export function pricedRow(t, n, seed = 5) { const { p } = priced(t), r = dice(seed), row = []; for (let i = 0; i < n; i++) row.push(+(r() < p[row[i - 1] ?? 0])); return row; }
 export function sayPrice(t) {
   const w = priced(t);
-  return `${t === 0 ? "A pair of ones is forbidden." : t === 1 ? "A pair of ones costs nothing." : t < 1 ? `Each pair of ones has the weight $${say(t, 3)}$, so it costs $${say(-log2(t), 2)}$ bits.` : `Each pair of ones has the weight $${say(t, 3)}$, so it is rewarded with $${say(log2(t), 2)}$ bits.`} The growth is $${say(rho(t), 3)}$. In the rows of the best writer there is a pair at ${say(100 * w.pairs, 1)} percent of the places, and each sign has the mean surprise $${say(w.surprise, 3)}$.`;
+  return `${t === 0 ? "A pair of ones is forbidden." : t === 1 ? "A pair of ones costs nothing." : t < 1 ? `Each pair of ones has the weight $${say(t, 3)}$, so it costs ${about(-log2(t), 2)} bits.` : `Each pair of ones has the weight $${say(t, 3)}$, so it is rewarded with ${about(log2(t), 2)} bits.`} The growth is ${about(rho(t), 3)}. In the rows of the best writer there is a pair at ${about(100 * w.pairs, 3)} percent of the places, and each sign has the mean surprise ${about(w.surprise, 3)}.`;
 }
 
 // Two kinds of brackets.
 const MATE = { "(": ")", "[": "]", ")": "(", "]": "[" };
-/** A row of n brackets by the writer from the left, or in a mirror by the one from the right. */
+/** The same row in a mirror. */
+export const mirrored = (row) => [...row].reverse().map((x) => MATE[x]);
+/** A row of n brackets by the writer from the left, or in a mirror by the one from the right. `seed` is a number, or dice that go on from row to row. */
 export function brackets(n, seed, mirror) {
-  const r = dice(seed), open = [], row = [];
+  const r = typeof seed === "function" ? seed : dice(seed), open = [], row = [];
   for (let i = 0; i < n; i++) {
     const x = Math.floor(3 * r()), c = r() < 0.5 ? ")" : "]";
     if (x < 2) { open.push("(["[x]); row.push("(["[x]); } else row.push(open.length ? MATE[open.pop()] : c);
   }
-  return mirror ? row.reverse().map((x) => MATE[x]) : row;
+  return mirror ? mirrored(row) : row;
 }
 export function fits(row) { const open = []; for (const x of row) if ("([".includes(x)) open.push(x); else if (open.length && MATE[open.pop()] !== x) return false; return true; }
+/** Opening brackets minus closing ones, for each beginning of the row. It can be negative. */
 export const heights = (row) => row.reduce((h, x) => [...h, h.at(-1) + ("([".includes(x) ? 1 : -1)], [0]);
 export function sayBrackets(row, mirror) {
   const o = row.filter((x) => "([".includes(x)).length;
-  return `${mirror ? "The writer from the right" : "The writer from the left"}: of ${row.length} brackets ${o} are opening and ${row.length - o} are closing. The line goes up with each opening bracket and down with each closing one.`;
+  return `${mirror ? "The writer from the right" : "The writer from the left"}: of ${row.length} brackets ${o} are opening and ${row.length - o} are closing. The line shows opening brackets minus closing ones, so it can also fall below its beginning.`;
 }
 
 // Sheets without neighbouring ones.
@@ -138,8 +143,29 @@ export function strip(m, ring = false) {
   return r - 1;
 }
 export const between = (k) => [strip(2 * k) / strip(2 * k - 1), strip(2 * k, true) ** (1 / (2 * k))];
-/** Rounded outwards, so that both numbers stay bounds. */
+/** The same growth between two fractions of whole numbers, [[p, q], [p, q]]: for a positive column v the growth lies between the least and the greatest (Tv)_i / v_i. */
+function enclosed(m, ring = false) {
+  const s = states(m, ring), next = s.map((x) => s.flatMap((y, j) => (x & y ? [] : [j]))), step = (v) => next.map((l) => l.reduce((a, j) => a + v[j], 0n));
+  let v = s.map(() => 1n);
+  for (let k = 0; k < 34; k++) v = step(v);
+  const w = step(v);
+  let lo = 0, hi = 0;
+  w.forEach((x, i) => { if (x * v[lo] < w[lo] * v[i]) lo = i; if (x * v[hi] > w[hi] * v[i]) hi = i; });
+  return [[w[lo], v[lo]], [w[hi], v[hi]]];
+}
+const kept = new Map();
+/** Two whole numbers of millionths with kappa between them, calculated without rounding except outwards. */
+export function millionths(k) {
+  if (kept.has(k)) return kept.get(k);
+  const M = 10n ** 6n, [[p, q]] = enclosed(2 * k), [, [r, t]] = enclosed(2 * k - 1), [, [x, y]] = enclosed(2 * k, true), e = BigInt(2 * k);
+  const down = (p * t * M) / (q * r), fits = (c) => c ** e * y >= x * M ** e;
+  let up = BigInt(Math.round(between(k)[1] * 1e6));
+  while (!fits(up)) up++;
+  while (fits(up - 1n)) up--;
+  kept.set(k, [down, up]);
+  return [down, up];
+}
 export function saySheet(k) {
-  const [a, b] = between(k), d = 6, down = Math.floor(a * 10 ** d) / 10 ** d, up = Math.ceil(b * 10 ** d) / 10 ** d;
-  return `Strips of the widths ${2 * k - 1} and ${2 * k} give the bound $${down.toFixed(d)}$ from below. A tube with the circumference ${2 * k} gives $${up.toFixed(d)}$ from above. The number $\\kappa$ lies between them.`;
+  const [down, up] = millionths(k).map((c) => (Number(c) / 1e6).toFixed(6));
+  return `Strips of the widths ${2 * k - 1} and ${2 * k} give the bound $${down}$ from below. A tube with the circumference ${2 * k} gives $${up}$ from above. The number $\\kappa$ lies between them.`;
 }

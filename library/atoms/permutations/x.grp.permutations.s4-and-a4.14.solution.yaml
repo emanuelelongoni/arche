@@ -30,6 +30,28 @@ references:
 - grp.zoo.a4-automorphisms
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: '$V$ is normal and its multiplication satisfies $d_i^2 = e$ with the product of two different $d_i$ the third, which makes $c_\sigma$ land in $V$ and every permutation of the $d_i$ an automorphism.'
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Showing that $c_\sigma$ respects products and has inverse $c_{\sigma^{-1}}$ uses the definition of an automorphism of $V$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism of $V$ fixes $e$ and permutes the three elements $d_1, d_2, d_3$ of order $2$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of $\sigma \mapsto c_\sigma$ is a subgroup of the automorphism group of order $6$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The image has order divisible by $2$ and by $3$ because it contains elements of orders $2$ and $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Being a subgroup of a group of order $6$, the image has order dividing $6$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: By the first isomorphism theorem the kernel has order $24/6 = 4$ and $S_4/V \cong \operatorname{Aut}(V)$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.identify-a-quotient-by-a-surjection]].'

@@ -78,10 +78,15 @@ for (const bits of range(16)) {
   assert(!go(0));
 }
 
-// the ring: the half turn exchanges (u, v) and (−u, −v), and leaves four points
+// the ring: the half turn sends (u, v) to (−u, −v), tested for 50 pairs, and leaves four points in their places
 for (const [u, v] of range(50).map(() => [7 * rnd(), 7 * rnd()])) X.halfTurn(X.ringAt(u, v), Math.PI).forEach((c, i) => close(c, X.ringAt(-u, -v)[i]));
 
-// polynomials: x³ − 3x has two values with fewer than three solutions, and t² − 1, 2t, t² + 1 solve the case of squares
+for (const [u, v] of [[0, 0], [0, Math.PI], [Math.PI, 0], [Math.PI, Math.PI]]) X.halfTurn(X.ringAt(u, v), Math.PI).forEach((c, i) => close(c, X.ringAt(u, v)[i]));
+
+// polynomials: x³ − 3x − w has a double root for w = 2 and for w = −2, and for five w between them three different real roots
+for (const x of [-2.5, -1, 0.3, 2, 4]) close(x ** 3 - 3 * x - 2, (x - 2) * (x + 1) ** 2), close(x ** 3 - 3 * x + 2, (x + 2) * (x - 1) ** 2);
+for (const w of [-1.9, -1, 0, 0.7, 1.9]) assert([-2, -1, 1, 2].map((x) => Math.sign(x ** 3 - 3 * x - w)).join() === "-1,1,-1,1");
+// t² − 1, 2t, t² + 1 solve the case of squares, tested for three t
 for (const t of [0.3, 2, -5]) close((t * t - 1) ** 2 + (2 * t) ** 2, (t * t + 1) ** 2, 1e-9);
 
 // the train

@@ -24,6 +24,13 @@ const N = (p, k) => X.points(p, k).length;
   assert.equal(47 ** 2, 2209);
   assert.deepEqual(X.close(17, -9, 100000).hits, hits);
 }
+// the numbers of the hunt and of the divisors stay exact up to the limit
+for (const x of [X.LIMIT, X.LIMIT - 1, X.LIMIT - 7]) for (const k of [11, 17]) {
+  const v = BigInt(x) ** 3n + BigInt(k), [r, d] = X.nextSquare(x ** 3 + k);
+  assert.equal(BigInt(x ** 3 + k), v);
+  assert.equal(BigInt(r) ** 2n - v, BigInt(d));
+}
+assert(Number.isSafeInteger(X.LIMIT ** 3 + 17) && Number.isSafeInteger(X.LIMIT ** 2 + 16));
 // 2028
 for (const [n, s, m] of [[2, 2, 9], [3, 2, 9], [5, 3, 11], [4, 11, 16], [6, 4, 7]]) assert(!X.sums(n, s, m).has(2028 % m));
 assert.deepEqual([...X.sums(2, 2, 9)].sort((a, b) => a - b), [0, 1, 2, 4, 5, 7, 8]);
@@ -35,7 +42,7 @@ for (const p of X.primes(60)) for (const n of [2, 3, 4, 5, 6]) if ((p - 1) % n =
 {
   assert.equal(X.check(X.good) % 11, 0);
   let blind = 0;
-  for (const i of range(10)) for (const t of range(10)) {
+  for (const i of range(10)) for (const t of range(i === 9 ? 11 : 10)) {
     if (t === X.good[i]) continue;
     const d = [...X.good];
     d[i] = t;
@@ -67,6 +74,9 @@ for (const [a, p] of [[11, 5], [11, 7], [12, 13], [2, 7]]) {
     y = fit[0].y;
   }
 }
+assert.match(X.stepWords(12, 13, 1, X.step(12, 13, 1, 5).find((c) => c.y === 5)), /12 - 5\^2\$ is \$156\$/);
+for (const p of X.primes(60)) if ((p - 1) % 5) assert.equal(X.sums(5, 1, p).size, p);
+for (const p of [2, 3, ...X.primes(40)]) assert.equal(N(p, 0), p);
 // sums of powers
 for (const p of [3, 5, 7, 11, 13]) for (let j = 1; j < 30; j++) assert.equal(range(p).reduce((s, x) => (s + X.powmod(x, j, p)) % p, 0), j % (p - 1) ? 0 : p - 1);
 // for p = 13 the remainder and the size leave two numbers

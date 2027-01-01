@@ -49,8 +49,8 @@ export default function OwnNet() {
       <p className="line-of">All readers begin at</p>
       <Choose names={[...L]} at={s} on={begin} label="All readers begin at" />
       <Dial id="net-k" label={`Steps: ${k}.`} value={k} min={0} max={40} on={wait} says={`${k} steps`} />
-      <Dial id="net-c" label={`${c} percent of the readers follow a link, the others open any page.`} value={c} min={0} max={100} step={5} on={stay} says={`${c} percent`} />
-      <p aria-live="polite">{c < 100 ? `The brown marks show the ranking. The shares differ from it by ${dec(off, 4)} in all, and ${c} percent can promise at most ${dec(2 * (c / 100) ** k, 4)}.` : "Now nobody leaves the links, and nothing is promised. Watch whether the shares settle."}</p>
+      <Dial id="net-c" label={`${c} percent of the readers follow a link (from a page without links they go to any page), the others open any page.`} value={c} min={0} max={100} step={5} on={stay} says={`${c} percent`} />
+      <p aria-live="polite">{c < 100 ? `The brown marks show the ranking. The shares differ from it by about ${dec(off, 4)} in all. The theorem promises at most ${dec(Math.max(c > 0 ? 1 : 0, Math.ceil(2e4 * (c / 100) ** k - 1e-9)) / 1e4, 4)}, rounded up.` : "Now nobody gets bored, and nothing is promised. Watch whether the shares settle."}</p>
     </>
   );
 }

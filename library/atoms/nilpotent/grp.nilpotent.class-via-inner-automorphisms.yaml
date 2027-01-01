@@ -15,6 +15,19 @@ source:
   first: 185
   last: 193
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem compares the nilpotency class of $G$ with that of $\mathrm{Inn}(G)$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The maps $c_x \colon g \mapsto x g x^{-1}$ make up the group $\mathrm{Inn}(G)$ whose class is measured.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The case of class at most $2$ is restated as $G^{\prime} \le Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition $G^{\prime} \le Z(G)$ is about the derived subgroup $G^{\prime}$.
 relations:
 - relation: uses
   target: grp.homs.inner-automorphisms

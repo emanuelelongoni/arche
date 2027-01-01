@@ -5,10 +5,12 @@
     up.
 - part: Does this hold in every group?
   ask: Which rule for brackets is false?
-  say: $[[H,K],L] = [H,[K,L]]$. Take a reflection of the triangle for $H$ and $K$, and the turns for $L$.
+  say: $[[H,K],L] = [H,[K,L]]$. For a reflection $s$ of an equilateral triangle take $H = K = \{e, s\}$, and let $L$ be the group of the turns. Then
+      the left side is $\{e\}$, and the right side is $L$.
 - part: A law with three terms
   ask: How does one prove the identity of Hall and Witt?
   say: The three factors are $uv^{-1}$, $vw^{-1}$ and $wu^{-1}$ for three words that go round in a circle. So if two factors are $e$, the third is.
 - part: Depths add in every group
   ask: How fast does a group of class $c$ end if one always pairs commutators with commutators?
-  say: After $k$ rounds one is in $\gamma_{2^k}$. So $\lfloor \log_2 c \rfloor + 1$ rounds are enough for $c \ge 1$.
+  say: After $k$ rounds one is in $\gamma_{2^k}$. So $\lfloor \log_2 c \rfloor + 1$ rounds are enough for $c \ge 1$. For $c = 0$ the group is trivial, and no
+      round is needed.

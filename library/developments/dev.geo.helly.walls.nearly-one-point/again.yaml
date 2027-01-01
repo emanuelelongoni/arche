@@ -1,18 +1,19 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Reading the proof
-  ask: For discs of the same radius that have no common point, where do the weights of the proof come from?
-  say: From the smallest disc around the centres. Its centre is an average of at most three of them, and its radius $R$ is greater than $r$. With these
+  ask: For finitely many closed discs of the same radius $r$ that have no common point, where do the weights of the proof come from?
+  say: From the smallest disc around the centres. Its radius $R$ is greater than $r$, and its centre is an average of at most three of the centres at its edge. With these
     weights the mean of the squares of the distances is at least $R^2$ everywhere, and in a common point it would be at most $r^2$.
 - part: Two walls are not enough
   ask: Why is it not a good proof to put a wall between the third set and the common part of the first two?
-  say: The wall exists, but to check it one has to know the common part. A good proof gives a function for each set, which can be tested on this set alone,
+  say: The wall exists, but to check it one still has to show that it is right for the whole common part. A good proof gives a function for each set, which can be tested on this set alone,
     and then one adds.
 - part: Every time
   ask: How does one get functions for $k$ sets from a wall between one point and one set?
-  say: Take all lists of the differences $y_i - y_k$. They form a compact convex set that does not contain $0$. A wall between $0$ and this set is a sum
-    of functions of the single differences. Order it by $y_1, \dots, y_k$.
+  say: Take all lists of the differences $y_i - y_k$. They form a compact convex set that does not contain $0$. So there is a wall between $0$ and this set. Write it as
+    $L + \gamma$ with a linear $L$, positive on the set and negative at $0$, so $\gamma < 0$. Order only the linear part $L$ by $y_1, \dots, y_k$. This gives linear functions $l_i$ with the sum $0$. Let $m_i$ be the least value
+    of $l_i$ on $C_i$. If one takes for each $y_i$ a place where $l_i$ is least, one sees that $m_1 + \dots + m_k > -\gamma > 0$. Subtract $m_i$ from $l_i$, and divide by this sum.
 - part: At most three
   ask: Why are three functions enough in the plane? And what does one know more than by Helly's theorem?
   say: The affine functions form a space of dimension three, and $-1$ is a sum of the $f_i$ with weights that are not negative. Slide along relations until
-    the functions that are left are independent. Helly's theorem says that three sets already have no common point, and the functions prove it for these
-    three.
+    the functions that are left are independent. Helly's theorem says that some three of the sets, or fewer, already have no common point, and the functions that are
+    not $0$ prove it for such sets.

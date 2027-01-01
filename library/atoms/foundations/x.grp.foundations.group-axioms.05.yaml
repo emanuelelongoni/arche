@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The claim is about the class $[a]$ in $\mathbb{Z}/n$ under multiplication, so residue classes modulo $n$ must be known.
+- atom: nt.division.congruence
+  capability: read
+  reason: The step $[a][b]=[1]$ gives $[ab]=[1]$ and hence $n$ divides $ab-1$, so multiplication of classes and congruence modulo $n$ are used.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The hypothesis that $[a]$ is invertible is expressed as the existence of $[b]$ with $[a][b]=[1]$, which uses the definition of an inverse.

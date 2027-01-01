@@ -13,3 +13,7 @@ source:
 refutes: grp.actions.false-isomorphism-of-actions-is-unique
 references:
 - grp.actions.automorphisms-of-a-coset-space
+requires:
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The witness shows that $x \mapsto tx$ and the identity are isomorphisms by checking equivariance through $t(gx) = g(tx)$, so the definition of an isomorphism of actions is required.

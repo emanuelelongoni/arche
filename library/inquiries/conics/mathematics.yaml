@@ -67,13 +67,13 @@
     scope: To be written.
 - id: third-law
   place: 'Try third'
-  claim: 'If $E < 0$ and the motion does not run on a line through $0$, then the half length of the ellipse is $a = \frac\mu{-2E}$, and one round takes the time $2\pi\sqrt{a^3/\mu}$.'
+  claim: 'If $E < 0$ and the motion does not run on a line through $0$, then half the length of the long axis of its ellipse is $a = \frac\mu{-2E}$, and one round takes the time $2\pi\sqrt{a^3/\mu}$.'
   lean:
     status: open
     scope: To be written.
 - id: dome
   place: 'Try roof and try dome'
-  claim: 'Let $H > 0$. The parabolas that points thrown from $0$ with the speed $\sqrt{2gH}$ describe in the plane under a constant pull $g$ downwards all have the directrix $y = H$ and a focus at the distance $H$ from $0$. The points that can be hit, straight throws included, are those with $|Q| \le 2H - y$. If $Q = (x, y)$ with $x \ne 0$, it is hit by two directions of throw if the inequality is strict and by one if there is equality.'
+  claim: 'Let $H > 0$. The parabolas that points thrown from $0$ with the speed $\sqrt{2gH}$, but not vertically, describe in the plane under a constant pull $g$ downwards all have the directrix $y = H$ and a focus at the distance $H$ from $0$. The points that can be hit, straight throws included, are those with $|Q| \le 2H - y$. If $Q = (x, y)$ with $x \ne 0$, it is hit by two directions of throw if the inequality is strict and by one if there is equality.'
   lean:
     status: open
     scope: To be written.
@@ -85,7 +85,7 @@
     scope: To be written.
 - id: reach
   place: 'Try farther'
-  claim: 'Let $S \ne P$ be points of the plane, $r_0 = |PS|$ and $a > \frac{r_0}2$. A point $Q$ not on the line $SP$ lies on an ellipse through $P$ with a focus $S$ and the length $2a$ if and only if $|QS| + |QP| \le 4a - r_0$.'
+  claim: 'Let $S \ne P$ be points of the plane, $r_0 = |PS|$ and $a > \frac{r_0}2$. A point $Q$ not on the line $SP$ lies on an ellipse through $P$ with a focus $S$ and a long axis of the length $2a$ if and only if $|QS| + |QP| \le 4a - r_0$.'
   lean:
     status: open
     scope: To be written.
@@ -103,7 +103,7 @@
     scope: To be written.
 - id: two-crossings
   place: 'Try twice'
-  claim: 'Two different ellipses with a common focus have at most two common points. Three points that are different from $S$ and do not all lie on one ray from $S$ lie on at most one ellipse with a focus at $S$.'
+  claim: 'Two different ellipses with a common focus have at most two common points. Three pairwise different points that are different from $S$ and do not all lie on one ray from $S$ lie on at most one ellipse with a focus at $S$.'
   lean:
     status: open
     scope: To be written.
@@ -127,13 +127,61 @@
     scope: To be written.
 - id: push-squares
   place: 'Try push and try border'
-  claim: 'Let $z = Ae^{\kappa t} + Be^{-\kappa t}$ with $\kappa > 0$, and suppose that $A, B$ do not lie on one line through $0$. Then $w = z^2$ satisfies $|w - 4AB| - |w| = -4\langle A, B\rangle$. For $\kappa = 1$ and the clock $\frac{ds}{dt} = |z|^2$ it satisfies $\frac{d^2w}{ds^2} = -\mu\frac w{|w|^3}$ with the constant $\mu = 2(|\dot z|^2 - |z|^2)$, which can have either sign or be $0$.'
+  claim: 'Let $z = Ae^{\kappa t} + Be^{-\kappa t}$ with $\kappa > 0$, and suppose that $A, B$ do not lie on one line through $0$. Then $w = z^2$ satisfies $|w - 4AB| - |w| = -4\langle A, B\rangle$, and for real $t$ it runs over all points with this equation. For $\kappa = 1$ and the clock $\frac{ds}{dt} = |z|^2$ it satisfies $\frac{d^2w}{ds^2} = -\mu\frac w{|w|^3}$ with the constant $\mu = 2(|\dot z|^2 - |z|^2)$, which can have either sign or be $0$.'
   lean:
     status: open
     scope: To be written.
 - id: middles-of-chords
   place: 'Try centre'
   claim: 'In an ellipse the middles of all chords of one direction lie on a line through the centre, and different directions give different lines.'
+  lean:
+    status: open
+    scope: To be written.
+- id: ladder-edge
+  place: 'The text after try mark'
+  claim: 'Let $0 < x < \ell$. Among the angles $0 < \varphi < \frac\pi2$ with $\ell\cos\varphi \ge x$ the height $\ell\sin\varphi - x\tan\varphi$ is greatest exactly for $x = \ell\cos^3\varphi$, and the greatest height is $\ell\sin^3\varphi$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: far-sun
+  place: 'The text after try farther'
+  claim: 'Let $g, v > 0$ be fixed, let $S$ be at the distance $r_0$ straight below $P$, let $\mu = gr_0^2$ and $a = \frac{gr_0^2}{2gr_0 - v^2}$. For $r_0 \to \infty$ and a fixed point $Q$ at the height $y$ over $P$ we have $|QS| - r_0 \to y$ and $4a - 2r_0 \to \frac{v^2}g$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: escape-reach
+  place: 'The text after try farther'
+  claim: 'Let $S \ne P$, and let $Q$ not lie on the ray from $S$ through $P$. Then there is a parabola with the focus $S$ through $P$ and $Q$. A point that leaves $P$ along its tangent with $v^2 = \frac{2\mu}{|PS|}$ under the law of the Sun in $S$, to the side on which the arc leads to $Q$, runs along this parabola and reaches $Q$ after a finite time.'
+  lean:
+    status: open
+    scope: To be written.
+- id: whole-shadow
+  place: 'Try lid'
+  claim: 'A solution of $w'''' = -\mu\frac w{|w|^3}$ with $\mu > 0$ and $L \ne 0$ on its largest interval of time runs over all points of its curve $|w| = q + \langle e, w\rangle$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: foci-of-the-cut
+  place: 'The text after try same'
+  claim: 'Let a plane $h = q + \langle e, w\rangle$ with $q > 0$ and $e \ne 0$ cut the cone $h = |w|$. If $|e| \ne 1$, the foci of the cut have the distance $\sqrt2\,|e|a$ from its centre, where $a = \frac q{\bigl|1 - |e|^2\bigr|}$ is the long half axis of its shadow if this is an ellipse, and half the distance of the two vertices if it is a hyperbola, and the points in which the vertical lines through the foci of the shadow meet the plane have the distance $\sqrt{1 + |e|^2}\,|e|a$ from it. For $|e| = 1$ the focus of the cut and the point of the plane on the vertical line through the focus of the shadow have the distances $\frac f{\sqrt2}$ and $\sqrt2f$ from the vertex of the cut, where $f$ is the focal length of the shadow. So these points never agree.'
+  lean:
+    status: open
+    scope: To be written.
+- id: pairs-of-pulls
+  place: 'The text after try fifth'
+  claim: 'Let $A \ne -3$, $n = \frac{A + 3}2$, and let $z$ be a twice differentiable map into $\mathbb C \setminus \{0\}$ with $\ddot z = -kz|z|^{A - 1}$. Let $w = z^n$ with a continuous argument, and $\frac{ds}{dt} = |z|^{2n - 2}$. Then $\frac{d^2w}{ds^2} = -c\,w|w|^{B - 1}$ with $(A + 3)(B + 3) = 4$ and the constant $c = n\bigl(k|z|^{2n - 2} + (n - 1)|\dot z|^2\bigr)$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: debris
+  place: 'Try debris'
+  claim: 'Points that start at the same time from $P$ with the same speed, too small to escape, under the law of the Sun in $S$ and not on the line $SP$, are all back in $P$ at the times $kT$, $T = 2\pi\sqrt{a^3/\mu}$, $k = 1, 2, \dots$'
+  lean:
+    status: open
+    scope: To be written.
+- id: transfer
+  place: 'Try transfer'
+  claim: 'Under the law of the Sun the way from the nearest point to the farthest on the ellipse with the nearest distance $r_1$ and the farthest $r_2 > r_1$ takes $\frac12\bigl(\frac{r_1 + r_2}{2r_1}\bigr)^{3/2}$ times the period of the circle with the radius $r_1$, and at the nearest point the speed is $\sqrt{\frac{2r_2}{r_1 + r_2}}$ times that of this circle.'
   lean:
     status: open
     scope: To be written.

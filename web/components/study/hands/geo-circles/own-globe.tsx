@@ -42,13 +42,18 @@ export default function OwnGlobe() {
   for (const q of track) q && Math.abs(q[0]) < 40 && Math.abs(q[1]) < 40 ? runs[runs.length - 1].push(q) : runs.push([]);
   const front = (from: number) => ALL.map(way).map((q, j, l) => (j && back(q) === !!from && back(l[j - 1]) === !!from ? path([l[j - 1], q]) : "")).join("");
   const [top, N] = [eye(now), eye([0, 0, 1])];
-  const reach = w && Math.hypot(...w) < 2.4;
+  // The marker of the shadow is drawn if it lies in the picture and on the piece of the plane that is drawn.
+  const reach = w && (() => {
+    const [a, b] = [0.92 * w[0] + 0.39 * w[1], -0.39 * w[0] + 0.92 * w[1]];
+    const [x, y] = [g.x(eye([w[0], w[1], 0])), g.y(eye([w[0], w[1], 0]))];
+    return Math.abs(a) <= 2.6 && b >= -1.5 && b <= 1.9 && x >= 5 && x <= 435 && y >= 5 && y <= 395;
+  })();
   return (
     <>
       <Choose names={AXES.map((x) => x[0])} at={i} on={choose} label="The axis" />
       <Dial id="globe-turn" label={<>Turned by {deg}°</>} value={deg} min={0} max={360} step={5} on={turn} says={`${deg} degrees`} />
       <div className="duo duo--even">
-        <Sheet says="A globe that is cut by the plane in its equator, a point on it and the ray from the north pole through the point">
+        <Sheet says={`A globe that is cut by the plane in its equator, and a point on it. ${reach ? "The ray from the north pole through the point meets the plane in the shadow." : w ? "The ray and the shadow are left out, because the shadow lies beyond the picture." : "The point is in the north pole and has no finite shadow."}`}>
           <path className="ball" d={g.d(plane.map(eye))} />
           <circle className="rim rim--far" cx={g.x([0, 0])} cy={g.y([0, 0])} r={105} />
           <path className="hair" d={path(equator)} />
@@ -67,7 +72,7 @@ export default function OwnGlobe() {
         </Field>
       </div>
       <div className="duo__say" aria-live="polite">
-        <p>The first shadow is {dec(z[0], 1)}{z[1] ? ` ${z[1] < 0 ? "−" : "+"} ${dec(Math.abs(z[1]), 1)}i` : ""}. Now the shadow is {w && Math.hypot(...w) < 999 ? `${dec(w[0], 2)}${Math.abs(w[1]) > 0.005 ? ` ${w[1] < 0 ? "−" : "+"} ${dec(Math.abs(w[1]), 2)}i` : ""}` : "at ∞: the point is in the north pole"}.</p>
+        <p>The first shadow is {dec(z[0], 1)}{z[1] ? ` ${z[1] < 0 ? "−" : "+"} ${dec(Math.abs(z[1]), 1)}i` : ""}. Now the shadow is {w && Math.hypot(...w) < 999 ? `${dec(w[0], 2)}${Math.abs(w[1]) > 0.005 ? ` ${w[1] < 0 ? "−" : "+"} ${dec(Math.abs(w[1]), 2)}i` : ""}` : "at ∞: the point is in the north pole"}.{w && !reach ? " On the left it lies beyond the picture, so it is left out there, together with its ray." : ""}</p>
         {i === 0 && <p>Each turn by 90° changes the shadow from z to (1 + z)/(1 − z). Stop at 90°, 180° and 270°.</p>}
         {i === 1 && <p>If the globe turns about the poles, the plane turns with it.</p>}
         {i === 2 && <p>The turn by 180° changes the shadow from z to 1/z.</p>}

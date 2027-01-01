@@ -17,6 +17,19 @@ source:
 references:
 - grp.series.composition-series
 - grp.series.jordan-holder
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both parts decide whether a group $G$ is solvable.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (a) assumes that the section $H/K$ is a simple group that is not abelian.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (b) is stated in terms of the factors of a composition series of $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (b) is restated as saying that no composition factor of $G$ is non-abelian.
 relations:
 - relation: illuminates
   target: grp.solvable.sn-not-solvable

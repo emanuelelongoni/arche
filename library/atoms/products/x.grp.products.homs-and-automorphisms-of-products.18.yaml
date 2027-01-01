@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The powers $A^n$ and $B^n$, and the product of $n$ factors appearing in line C, are products of groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem to be ordered starts from $A^n\cong B^n$ and concludes $A\cong B$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The notation $\hom(L, X)$ denotes the number of homomorphisms from $L$ to $X$.
+- atom: grp.products.hom-counts-determine-group
+  capability: read
+  reason: Line E invokes the theorem that homomorphism counts determine a finite group.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line Y names Lagrange's theorem as the reason for its divisibility claim.
+- atom: grp.products.product-universal-property-family
+  capability: read
+  reason: Line C states the $n$-factor form of the rule describing a homomorphism into a product by its component homomorphisms.

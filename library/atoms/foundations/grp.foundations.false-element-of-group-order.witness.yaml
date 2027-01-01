@@ -17,6 +17,16 @@ references:
 - grp.zoo.q8
 - grp.zoo.v4
 - lesson.grp.foundations.cyclic-groups
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness reads the six elements of $S_3$ as the identity, three transpositions and two $3$-cycles, which the data sheet describes.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The witness says $S_3$ has order $6$, so the order of a group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element orders listed for the six permutations are used to see that no element has order $6$, so the definition of order of an element is needed.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B03.lean
   declaration: Arche.Lessons.Sol.L1.B03.element_of_group_order_witness

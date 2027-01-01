@@ -26,10 +26,10 @@ Let $\gamma(s)$ be the place after the length $s$. We write it as a complex numb
 :::pause
 Why is $T'(s)$ always perpendicular to $T(s)$?
 +++
-$T\overline T = 1$. Differentiate: $T'\overline T + T\overline{T'} = 0$. So the real part of $T'\overline T$ is $0$, and this is the inner product of the two directions.
+$T\overline T = 1$. Differentiate: $T'\overline T + T\overline{T'} = 0$. So the real part of $T'\overline T$ is $0$, and this is the inner product of the vectors $T'$ and $T$. (It can be that $T' = 0$, as on a straight road.)
 :::
 
-So there is a real number $\kappa(s)$ with $T' = i\kappa T$. It is called the *curvature*. On a circle of radius $r$ that is run through to the left the direction has turned by the angle $\frac sr$ after the length $s$, so $T = e^{is/r}$, $T' = \frac irT$ and $\kappa = \frac1r$. To the right it is $-\frac1r$. On a straight road it is $0$.
+So there is a real number $\kappa(s)$ with $T' = i\kappa T$. It is called the *curvature*. On a circle of radius $r$ that is run through to the left the direction has turned by the angle $\frac sr$ after the length $s$, so $T(s) = T(0)e^{is/r}$, $T' = \frac irT$ and $\kappa = \frac1r$. To the right it is $-\frac1r$. On a straight road it is $0$.
 
 We take $\kappa$ as the record of the steering wheel. For a real car this is only nearly true: the curvature is about proportional to the angle of the front wheels as long as this angle is small.
 
@@ -84,7 +84,7 @@ A turn multiplies $T$ and $T'$ by the same number, so $T' = i\kappa T$ stays tru
 Nothing had to be calculated. The road is the same piece again and again, and always the same motion carries it on.
 
 :::figure drivers
-One period of each road is drawn thick. The motion $M$ carries it to the next piece: a shift for the first driver, a turn by a third of a full turn for the second one, and a shift again for the third one.
+The thick piece of each road is driven during one period of the record. The motion $M$ carries it to the next piece: a shift for the first driver, a turn by a third of a full turn for the second one, and a shift again for the third one.
 :::
 
 ## Turn or shift
@@ -94,7 +94,7 @@ What a road with a repeating record does is now a question about one motion. We 
 :::pause
 Let $\alpha$ be no multiple of $2\pi$. Which point does $M$ leave where it is? What does this say about the road?
 +++
-$M(z) = e^{i\alpha}z + b$ has the fixed point $z_0 = \frac{b}{1 - e^{i\alpha}}$, and $M$ is the turn about $z_0$ by $\alpha$. The distance of $\gamma(s)$ from $z_0$ is the same after each period. *So the road is bounded.* It stays in a ring around $z_0$ for ever.
+$M(z) = e^{i\alpha}z + b$ has the fixed point $z_0 = \frac{b}{1 - e^{i\alpha}}$, and $M$ is the turn about $z_0$ by $\alpha$. The distance of $\gamma(s)$ from $z_0$ is the same after each period. It is a continuous function, so in the first period it has a largest value, and this is its largest value for ever. *So the road is bounded.* It stays in a disc around $z_0$.
 :::
 
 For the second driver $\alpha = \frac{2\pi}3$. So $M^3$ is the turn by a full turn, and it moves nothing. After three periods this driver is home.
@@ -104,15 +104,15 @@ The third driver has $\alpha = 2\pi$. In each period this driver makes exactly o
 :::pause
 Here $\theta(s) = s + \sin s$. Show that the shift is not $0$. (Use $\cos(s + \sin s) = \cos s\cos(\sin s) - \sin s\sin(\sin s)$. One of the two integrals over a period can be seen at once.)
 +++
-The function $\cos s\cos(\sin s)$ is the derivative of $\sin(\sin s)$, so its integral over a period is $0$. And $\sin s\sin(\sin s)$ is never negative, because $\sin x$ has the same sign as $x$ for $|x| \le 1$. It is $0$ only at the multiples of $\pi$. So the first coordinate of the shift is negative. It is about $-2.76$.
+The function $\cos s\cos(\sin s)$ is the derivative of $\sin(\sin s)$, so its integral over a period is $0$. And $\sin s\sin(\sin s)$ is never negative, because $\sin x$ has the same sign as $x$ for $|x| \le 1$. It is $0$ only at the multiples of $\pi$. So the first coordinate of the shift is negative. (A numerical calculation gives about $-2.76$.)
 :::
 
-So the third driver runs away, and backwards. The road consists of loops.
+So the third driver runs away, and backwards. In the drawing one sees a loop across each place where one piece ends and the next begins.
 
 :::atom geo.roads.periodic | What a repeating record gives
 Let the record have the period $L$ and let $\alpha = \int_0^L\kappa$.
 
-If $\alpha$ is no multiple of $2\pi$, the road is bounded. If $\frac\alpha{2\pi} = \frac mq$, it is home after $q$ periods. If $\frac\alpha{2\pi}$ is irrational and $\kappa$ is not constant, it never comes home.
+If $\alpha$ is no multiple of $2\pi$, the road is bounded. If then $\frac\alpha{2\pi} = \frac mq$ with integers $m$ and $q > 0$, it is home after $q$ periods. If $\frac\alpha{2\pi}$ is irrational and $\kappa$ is not constant, it never comes home.
 
 If $\alpha$ is a multiple of $2\pi$, the road is shifted by $\gamma(L) - \gamma(0)$ in each period. It comes home if this is $0$, and otherwise it is unbounded.
 :::
@@ -157,7 +157,7 @@ The number $\tau$ is called the *torsion*. (Why is $B'$ a multiple of $N$? As $B
 Curvature $\kappa > 0$ and torsion $\tau$ determine a curve in space, if the start and the first three directions are given: the direction $T$, the direction $N$ of the bend, and $T \times N$. For all such functions there is a curve, if $\kappa$ has a continuous derivative and $\tau$ is continuous.
 :::
 
-The proof is not another addition. Turns about different axes do not commute, so one cannot add up angles. One needs [a law of change that fixes the future](/read/dev.ana.contract.picard.one-future) for the three directions at once.
+The proof is not another addition. Turns about different axes need not commute. It matters in which order they are done, so one cannot simply add up angles. One needs [a law of change that fixes the future](/read/dev.ana.contract.picard.one-future) for the three directions at once.
 
 ::drills space
 
@@ -195,7 +195,7 @@ A road $\gamma$ of length $L$ has the record $\kappa(s)$, $0 \le s \le L$. Which
 
 Say it in words, and prove it.
 +++ hint
-Try each one first with the record $1$ on a piece of a circle that is followed by a straight piece.
+Try each one first with a road that begins as a piece of a circle with the record $1$. Then the record falls evenly to $0$, and at last the road goes straight on.
 +++
 (a) The mirror image. For $\overline\gamma$ the direction is $\overline T$, and $\overline T{}' = \overline{i\kappa T} = -i\kappa\overline T$. So the curvature is $-\kappa$.
 
@@ -217,11 +217,11 @@ A driver has the record $c\cos s$ with a number $c > 0$, and begins at $0$ in th
 +++ hint
 In (b), for $c = \pi$, put $u = \sin s$. Compare the places $u$ and $1 - u$.
 +++
-(a) The shift is $\int_0^{2\pi}e^{ic\sin s}\,ds$. If one replaces $s$ by $s + \pi$, then $\sin s$ changes its sign. So the imaginary part $\int\sin(c\sin s)\,ds$ is $0$. In the real part the four quarters of the period give the same, since $|\sin s|$ runs through the same values.
+(a) The shift is $\int_0^{2\pi}e^{ic\sin s}\,ds$. If one replaces $s$ by $s + \pi$, then $\sin s$ changes its sign. So the imaginary part $\int\sin(c\sin s)\,ds$ is $0$. In the real part the four quarters of the period give the same: $s \mapsto \pi - s$, $s \mapsto \pi + s$ and $s \mapsto 2\pi - s$ carry the first quarter to the three others without stretching, and they change $\sin s$ at most by its sign, so $\cos(c\sin s)$ stays the same.
 
 (b) For $c = 1$ the function under the integral is at least $\cos1 > 0$. For $c = \pi$ put $u = \sin s$. Then $F(\pi) = \int_0^1\frac{\cos\pi u}{\sqrt{1 - u^2}}\,du$. (At $u = 1$ take it as a limit.) As $\cos\pi(1 - u) = -\cos\pi u$, we get
 $$F(\pi) = \int_0^{1/2}\!\!\cos\pi u\,\bigl(g(u) - g(1 - u)\bigr)\,du$$
 with $g(u) = \frac1{\sqrt{1 - u^2}}$. This function increases, so the bracket is negative for $u < \frac12$, and $\cos\pi u$ is positive there. So $F(\pi) < 0$.
 
-(c) $F$ is continuous, because $|\cos(c\sin s) - \cos(c'\sin s)| \le |c - c'|$. So $F(c) = 0$ for some $c$ between $1$ and $\pi$. There the shift is $0$, and the road has the period $2\pi$. *It is a figure eight.* The value is $c \approx 2.405$. Try it in the drawing above.
+(c) $F$ is continuous, because $|\cos(c\sin s) - \cos(c'\sin s)| \le |c - c'|$. So $F(c) = 0$ for some $c$ between $1$ and $\pi$. There the shift is $0$, and the road has the period $2\pi$. A numerical calculation gives such a value near $2.405$. In the drawing above hold the wheel at $\frac0{12}$ and try the strengths $2.40$ and $2.41$. *One sees almost a figure eight.*
 :::

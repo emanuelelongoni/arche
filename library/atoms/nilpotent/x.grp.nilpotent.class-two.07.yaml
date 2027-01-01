@@ -26,3 +26,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The standing hypothesis is that $G$ has class at most $2$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The displayed formula and several proposed lines use commutators such as $[y, x]$, $[z, x]$ and $[z, y]$.

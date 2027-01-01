@@ -28,16 +28,18 @@ export default function Six() {
   const squares = all.reduce((s, x) => plus(s, times(x, x)), [0, 1] as Q);
   const height = good ? j(n / d) : 0;
   const different = new Set(all.map(value)).size;
+  const shown = good && height < 16.3;
+  const label = shown ? "The graph of j, and the six numbers of the start on one horizontal line" : good ? "The graph of j. The height that the six numbers share is above the picture" : "The graph of j. For this start it has no value";
   return (
     <>
       <p>
         Begin with <Scrub value={n} min={-9} max={9} label="The numerator" on={setN} /> divided by <Scrub value={d} min={1} max={9} label="The denominator" on={setD} />.
       </p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="art btw__clip" role="img" aria-label="The graph of j, and the six numbers of the start on one horizontal line">
+      <svg viewBox={`0 0 ${W} ${H}`} className="art btw__clip" role="img" aria-label={label}>
         <path d={`M0 ${H - 14}H${W}M${X0} 0V${H}`} className="btw__axis" />
         {[-3, -2, -1, 1, 2, 3, 4, 5].map((k) => <text key={k} x={at(k, 0)[0]} y={H - 1} className="btw__no">{k < 0 ? `−${-k}` : k}</text>)}
         {CURVE.map((c, k) => <path key={k} d={c} className="btw__curve" />)}
-        {good && height < 16.3 && (
+        {shown && (
           <>
             <path d={`M0 ${at(0, height)[1].toFixed(1)}H${W}`} className="btw__level" />
             {all.map((x, k) => <circle key={k} cx={at(value(x), 0)[0].toFixed(1)} cy={at(0, height)[1].toFixed(1)} r={5} className="btw__root" />)}
@@ -53,7 +55,7 @@ export default function Six() {
             </p>
             <p>
               {different < 6 ? `Only ${different} different numbers come, each ${different === 3 ? "twice" : "three times"}. ` : ""}
-              {height < 16.3 ? "All of them stand at the same height of the graph of j." : "All of them stand at the same height, above the edge of the picture."}
+              {shown ? "All of them stand at the same height of the graph of j." : "All of them stand at the same height, above the edge of the picture."}
             </p>
           </>
         ) : (

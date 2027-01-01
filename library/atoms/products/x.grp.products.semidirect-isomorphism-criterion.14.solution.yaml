@@ -23,6 +23,31 @@ references:
 - grp.products.semidirect-abelian-iff
 - grp.products.semidirect-cyclic-acting-group
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Part 2 explains why the disputed step 3 is true when the acting group is cyclic.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: A non-trivial action of $C_4\times C_2$ on $C_3$ gives a non-abelian product, so step 1 is correct.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Every non-trivial action into $C_2$ is surjective, so its kernel has index $2$ in $H$.
+- atom: grp.nilpotent.eg-maximal-subgroups-of-order-eight
+  capability: recognise
+  reason: For $H=C_4\times C_2$ it shows that the subgroups of index $2$ are $\langle u\rangle$, $\langle uv\rangle$ and $\langle u^2,v\rangle$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism cannot carry the cyclic group of order $4$ onto a four-group because isomorphisms preserve being cyclic.
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: The kernels $\langle u\rangle$ and $\langle uv\rangle$ give equivalent actions under $u\mapsto uv$, $v\mapsto v$, while equivalent actions have corresponding kernels.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Equivalent actions give isomorphic products, so the actions with kernels $\langle u\rangle$ and $\langle uv\rangle$ yield one isomorphism class.
+- atom: grp.products.false-same-image-same-product.witness
+  capability: apply
+  reason: The witness supplies the products $S_3\times C_4$ and the dicyclic group times $C_2$ and distinguishes them by $7$ and $3$ involutions.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]], applied correctly: the kernel, up to automorphisms of

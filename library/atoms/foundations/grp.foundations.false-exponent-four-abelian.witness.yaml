@@ -20,6 +20,10 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first witness is the group $D_4$ of symmetries of a square, whose element orders show every fourth power is $e$ and whose quarter turn fails to commute with a reflection.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B04.lean
   declaration: Arche.Lessons.Sol.L1.B04.exponent_four_witness

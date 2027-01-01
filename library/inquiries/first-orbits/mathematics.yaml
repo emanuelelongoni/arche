@@ -1,15 +1,15 @@
 # What the text states in its own words and no atom was found to hold.
 - id: how-the-heaps-end
   place: 'The law "How the heaps end"'
-  claim: 'For every finite multiset of positive integers with sum $n = \frac{k(k+1)}2 + r$, $0 \le r \le k$, iterating "take one from every heap and make a new heap" is eventually periodic, and in every periodic position the Young diagram contains all cells of the diagonals $1$ to $k$ and exactly $r$ cells of the diagonal $k + 1$, which are moved cyclically.'
+  claim: 'For every finite multiset of positive integers that is not empty, with sum $n = \frac{k(k+1)}2 + r$, $0 \le r \le k$, iterating "take one from every heap and make a new heap" is eventually periodic, and in every periodic position the Young diagram contains all cells of the diagonals $1$ to $k$ and exactly $r$ cells of the diagonal $k + 1$, which are moved cyclically.'
   lean: { status: open, scope: To be written. }
 - id: rest
   place: 'Try rest'
-  claim: 'A multiset of positive integers is fixed by the move if and only if it is $\{1, 2, \dots, m\}$ for some $m$.'
+  claim: 'A finite multiset of positive integers that is not empty is fixed by the move if and only if it is $\{1, 2, \dots, m\}$ for some $m \ge 1$.'
   lean: { status: open, scope: To be written. }
 - id: before
   place: 'Try before'
-  claim: 'A position with $m$ heaps has a predecessor under the move if and only if its largest heap has at least $m - 1$ cards.'
+  claim: 'A position with $m \ge 1$ heaps has a predecessor under the move if and only if its largest heap has at least $m - 1$ cards.'
   lean: { status: open, scope: To be written. }
 - id: fall
   place: 'Try fall'
@@ -39,7 +39,16 @@
   place: 'Try back and the paragraph after it'
   claim: 'For each prime number $p$ each of the $2^p$ closed intervals of the length $2^{-p}$ that belong to the words of $p$ letters contains a point $x$ with $T^p(x) = x$. All of them but $0$ and $\frac23$ lie on cycles with exactly $p$ points. So each open interval of $[0, 1]$ contains points of cycles that are as long as one likes.'
   lean: { status: open, scope: To be written. }
+- id: rings-of-every-length
+  place: 'Paragraph after Try back'
+  claim: 'For each $n \ge 1$ the point whose diary repeats the word of $n - 1$ letters $L$ and one $R$ has the least period $n$ under $T$.'
+  lean: { status: open, scope: To be written. }
+- id: no-slow-arrival
+  place: 'Try three'
+  claim: 'If the orbit of a point of $[0, 1]$ under $T$ converges to $a$, then $a$ is $0$ or $\frac23$, and the orbit reaches $a$ after finitely many steps.'
+  lean: { status: open, scope: To be written. }
 - id: everywhere
+
   place: 'Try everywhere'
   claim: 'There is $x$ in $[0, 1]$ whose orbit under $T$ is dense and comes near to every point infinitely often.'
   lean: { status: open, scope: To be written. }
@@ -57,11 +66,15 @@
   lean: { status: open, scope: To be written. }
 - id: digits
   place: 'Try digits'
-  claim: 'An interval of the length $\frac1{1000}$ in $[0, 1]$ is mapped onto $[0, 1]$ by $T^n$ for some $n \le 11$.'
+  claim: 'An interval of the length $\frac1{1000}$ in $[0, 1]$ is mapped onto $[0, 1]$ by $T^{11}$ and not by $T^9$. Whether $T^{10}$ maps it onto $[0, 1]$ depends on its place. For the length $10^{-10}$ the same holds with $35$, $33$ and $34$.'
   lean: { status: open, scope: To be written. }
 - id: the-shadow
   place: 'The law "The shadow"'
   claim: 'If $y_0, y_1, \dots$ in $[0, 1]$ satisfy $|y_{n+1} - T(y_n)| \le e$ for all $n$, there is $x$ in $[0, 1]$ with $|T^n(x) - y_n| \le e$ for all $n$.'
+  lean: { status: open, scope: To be written. }
+- id: who
+  place: 'Try who'
+  claim: 'If $|y_{n+1} - T(y_n)| \le e$ for all $n$ and $x_0 = y_0$, $x_{n+1} = T(x_n)$, then $|x_n - y_n| \le (2^n - 1)e$. The point $x$ of the law on shadows need not be unique: for $0 < e < 1$ and $y_0 = \frac12$, $y_1 = 1 - e$, $y_{n+1} = T(y_n)$ for $n \ge 1$, both $\frac{1-e}2$ and $\frac{1+e}2$ will do.'
   lean: { status: open, scope: To be written. }
 - id: coin
   place: 'Try coin'
@@ -105,7 +118,7 @@
   lean: { status: open, scope: To be written. }
 - id: spread
   place: 'Try spread'
-  claim: '$T^8$ maps every interval of the length $\frac1{100}$ in $[0, 1]$ onto $[0, 1]$. In every neighbourhood of a point $x$ there is $y$ with $|T^n(x) - T^n(y)| \ge \frac12$ for some $n$.'
+  claim: '$T^8$ maps every interval of the length $\frac1{100}$ in $[0, 1]$ onto $[0, 1]$, and $T^7$ does not do so for $[0.495, 0.505]$. In every neighbourhood of a point $x$ there is $y$ with $|T^n(x) - T^n(y)| \ge \frac12$ for some $n$.'
   lean: { status: open, scope: To be written. }
 - id: relatives
   place: 'Try relatives'

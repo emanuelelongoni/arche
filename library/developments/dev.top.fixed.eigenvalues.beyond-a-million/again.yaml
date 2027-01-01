@@ -1,14 +1,13 @@
 # For somebody who comes back: one question for each part, and what to compare with.
 - part: One number is not enough
   ask: Which first idea fails, and at which vector?
-  say: That small eigenvalues make every vector shorter. The matrix with $\frac12$ twice on the diagonal and $100$ beside it sends $(0, 1)$ to $(100, \frac12)$.
+  say: That small eigenvalues make every vector other than $0$ shorter. The matrix with $\frac12$ twice on the diagonal and $100$ beside it sends $(0, 1)$ to $(100, \frac12)$.
 - part: Another ruler
-  ask: How does one find a length in which each step shrinks every vector?
-  say: Divide the matrix by $s$ and add up the lengths of the whole future. One step takes away the first summand.
+  ask: All eigenvalues of $A$ are smaller than $s$ in absolute value, with $0 < s < 1$. How does one find a length in which $A$ shrinks every vector to at most $s$ times its length?
+  say: Let $D = \frac1sA$ and add up the lengths of the whole future under $D$, $|v|' = \sum_k|D^kv|$. One step of $D$ takes away the first summand. So $|Av|' = s(|v|' - |v|) \le s|v|'$.
 - part: The promise
   ask: Why does one eigenvalue outside the unit circle spoil stability?
-  say: In a double cone around the growing directions the growing part gets longer in each step, and the point stays in the cone. So it must leave the neighbourhood,
-    however near it started.
+  say: In a double cone around the growing directions each step near the point makes the growing part longer by at least a fixed factor larger than one, and the point stays in the cone. So whatever starts in the cone must leave the neighbourhood, however near it started, unless it starts at the fixed point itself.
 - part: Round trips
   ask: What does one have to do before asking for the eigenvalues along a cycle?
   say: Multiply the derivatives. Two matrices with only the eigenvalue $0$ can have a product with the eigenvalue $4$.

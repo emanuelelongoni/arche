@@ -29,7 +29,7 @@ piles:
     - 17
     - 68
     explanation: $20 - 6 + 4 - 2 + 2 - 1 + 1 - 1 + 1 - 1 = 17$, for $d = 1, 3, 5, \dots, 19$. Four times this is $68$. Together with the centre there are
-      $69$ crossings, and the area is $20\pi = 62.8$.
+      $69$ crossings, and the area is $20\pi \approx 62.8$.
     lean:
       status: open
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/gauss-error
@@ -43,7 +43,8 @@ piles:
       load: 2
       belief: The error is a fixed share of the area.
     form: choice
-    question: The radius of a disc is made ten times as large. What happens to Gauss's bound for the difference between the area and the number of crossings?
+    question: The radius $r$ of a large disc is made ten times as large. What happens to Gauss's bound $\sqrt2\,\pi r + \frac\pi2$ for the difference between the area
+      and the number of crossings?
     options:
     - It becomes about ten times as large.
     - It becomes about a hundred times as large.
@@ -51,12 +52,14 @@ piles:
     - It becomes smaller.
     notes:
     - ''
-    - So does the area. But errors come only from the edge.
+    - So does the area. But only squares that meet the circle can bring an error.
     - More unit squares lie across the edge.
-    - The difference divided by the area becomes smaller, but not the bound for the difference itself.
+    - The bound divided by the area becomes smaller, but not the bound itself.
     answer: 0
     explanation: The unit squares differ from the disc only near the circle, and the circle becomes ten times as long. The area becomes a hundred times
-      as large. So the error *divided by the area* becomes smaller and goes to $0$.
+      as large. So the bound *divided by the area* becomes about one tenth of what it was. This shows that for large discs the error divided by the area
+      goes to $0$. It need not become smaller in every single step. For the radius $6$ there are $113$ crossings, and the
+      error divided by the area is about $0.0009$. For the radius $60$ there are $11289$, and it is about $0.0018$.
     lean:
       status: open
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/other-grid
@@ -82,15 +85,15 @@ piles:
     - The points are further apart, so there are fewer.
     - Only one direction is stretched.
     answer: 0
-    explanation: To each point belongs a rectangle with the sides $1$ and $3$. All together they fill the disc, up to the edge. So the number times $3$
-      is about the area.
+    explanation: To each point belongs a rectangle with the sides $1$ and $3$. The rectangles of the points in the disc form a figure that differs from the disc only at places at most $\frac{\sqrt{10}}2$ away from
+      the circle, half the diagonal of a rectangle. So the number times $3$ is about the area.
     lean:
       status: open
 - name: signs
   title: Signs and rests
   show: 2
   place: before "What to take with you"
-  note: '*If the sizes do not grow and the signs change,* the first term says it all.'
+  note: '*If the signs change in turn and the sizes do not grow and go to $0$,* no rest is larger in size than its first term.'
   items:
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/bound-rest
     marks:
@@ -103,8 +106,8 @@ piles:
       load: 2
       belief: The rest of a series with many terms is large.
     form: numbers
-    question: $L = 1 - \frac13 + \frac15 - \cdots$ How many terms are enough, by the rule of the first term left out, so that the error is at most the given
-      number?
+    question: $L = 1 - \frac13 + \frac15 - \cdots$ The error is in size at most as large as the first term left out. Which is the smallest number of terms
+      for which this rule promises that the error is at most the given number?
     rows:
     - $\frac1{11}$
     - $\frac1{101}$
@@ -113,8 +116,8 @@ piles:
     - 5
     - 50
     - 500
-    explanation: After $k$ terms the first term left out is $\frac1{2k+1}$. So for $\frac1{101}$ one needs $k = 50$ terms. For three digits after the point
-      one needs hundreds of terms. This is why the series is bad for calculating.
+    explanation: After $k$ terms the first term left out has the size $\frac1{2k+1}$. So for $\frac1{101}$ the rule needs $k = 50$ terms. (In truth the error
+      is small enough earlier, but the rule does not promise it.) To promise an error of at most $0.001$ it needs $500$ terms. This is why the series is bad for calculating.
     lean:
       status: open
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/why-signs
@@ -128,8 +131,8 @@ piles:
       load: 3
       belief: If every error is small, so is their sum.
     form: choice
-    question: In $\lfloor\frac N1\rfloor - \lfloor\frac N3\rfloor + \cdots$ each rounding costs less than $1$. Why does this alone not prove that the sum
-      divided by $N$ comes near to $L$?
+    question: In $\lfloor\frac N1\rfloor - \lfloor\frac N3\rfloor + \cdots$ look at the terms with $d \le N$. Each rounding costs less than $1$. Why does this
+      alone not prove that the sum of these errors is small compared with $N$?
     options:
     - There are about $\frac N2$ roundings, so their sum could be a fixed share of $N$.
     - Because errors less than $1$ can add up to infinity for one $N$.
@@ -137,12 +140,12 @@ piles:
     - Because the signs of the terms are not known.
     notes:
     - ''
-    - For one $N$ there are only finitely many terms that are not $0$.
+    - For one $N$ there are only finitely many $d \le N$.
     - This plays no role.
     - 'They are known: they change in turn.'
     answer: 0
     explanation: An error that is a fixed share of $N$ does not disappear when one divides by $N$. So one compares term by term only in front, up to $\sqrt
-      N$. Behind, one uses the signs.
+      N$. Behind, one uses the signs, also for the terms of $L$ with $d > N$.
     lean:
       status: open
   - id: dev.nt.squares.circle.three-hundred-and-sixteen/growing-sizes
@@ -171,7 +174,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: 'One needs signs that change in turn and sizes that do not grow. Equal sizes are allowed: the last sum is $5$. With $1 - 2 + 3 - 4 + 5
+    explanation: 'One needs signs that change in turn and sizes that do not grow, and in a sum that goes on for ever the sizes must go to $0$. Equal sizes are allowed: the last sum is $5$. With $1 - 2 + 3 - 4 + 5
       = 3$ one sees what growing sizes can do. The third sum is $\frac18$. It lies in between only by chance: with one more term $-\frac14$ it would not.'
     lean:
       status: open

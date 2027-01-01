@@ -20,6 +20,19 @@ references:
 - grp.free.ping-pong
 - grp.free.ping-pong-for-free-products
 - tech.play-ping-pong
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof tracks the images of the set $W$ and the point $q$, and the counterexample uses an action on reduced words.
+- atom: grp.free.word
+  capability: apply
+  reason: The argument uses the value of a word such as $w=y$ and the reduced words $y^{-1}z$ and $z$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The ordered lines and the counterexample depend on what it means for a word and its blocks to be reduced.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The counterexample takes place in the free group $F(x,y,z)$ and uses left multiplication on its reduced words.
 annotations:
   technique_note:
   - '[[tech.play-ping-pong]].'

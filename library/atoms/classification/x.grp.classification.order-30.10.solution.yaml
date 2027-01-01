@@ -20,6 +20,16 @@ references:
 - grp.classification.order-p-squared-q-scheme
 - grp.classification.twice-odd-index-two
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Applying $\varphi$ to $b a b^{-1} = a^t$ uses that a homomorphism carries the product to $\varphi(b)\,\varphi(a)\,\varphi(b)^{-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The same calculation needs $\varphi(b^{-1}) = \varphi(b)^{-1}$ and $\varphi(a^t) = \varphi(a)^t$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Substituting $\varphi(a) = a'^u$ gives $\varphi(a)^t = a'^{ut}$, so the laws of exponents supply the multiplication of exponents.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

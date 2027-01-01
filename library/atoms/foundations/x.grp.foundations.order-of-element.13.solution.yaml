@@ -24,6 +24,22 @@ references:
 - grp.foundations.finite-group-is-torsion
 - grp.zoo.q-and-q-mod-z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The two constructions use the complex numbers, their multiplication, inverses and commutativity, which are provided by this example.
+- atom: grp.foundations.group
+  capability: read
+  reason: To conclude that $U$ and $H$ are groups the text checks closure under products and inverses and uses associativity of multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution asks that every element of $U$ has finite order, computes $|\zeta_n|=n$, and shows that elements of $H$ with $k\ne 0$ have infinite order.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The numbers $\zeta^j$ with $0\le j<n$ are distinct because $\zeta$ has order $n$, as this proposition states for the powers of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $(z^{-1})^m=(z^m)^{-1}$ and $(\zeta^j 2^k)^m=\zeta^{jm}2^{km}$ use the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

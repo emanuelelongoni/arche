@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It defines the equivariant map $f\colon X\to Y$ whose injectivity and surjectivity are asked about.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It fixes the meaning of the stabilisers $G_x$ and $G_{f(x)}$ appearing in (a) and (b).
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: It fixes what transitivity of $G$ on $X$ and on $Y$ means in (b) and (c).

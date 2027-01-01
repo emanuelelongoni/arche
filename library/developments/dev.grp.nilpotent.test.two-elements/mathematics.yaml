@@ -8,8 +8,9 @@
     scope: To be written.
 - id: union-dihedral
   place: Without an end
-  claim: The union $G$ of the dihedral groups with $2^{k+1}$ elements, $k \ge 2$, with a common reflection, is not nilpotent, and for all $x, y \in G$ the
-    sequence reaches $e$.
+  claim: Let $G_k$ be the symmetry group of the regular polygon with $2^k$ corners on a fixed circle that has a corner at a fixed point, for $k \ge 2$. Then
+    $G_k \subset G_{k+1}$. The union $G$ is not nilpotent, and for all $x, y \in G$ the sequence reaches $e$. For the reflection $x$ that fixes the
+    point and the smallest rotation $y \ne e$ in $G_k$ it reaches $e$ after exactly $k$ rounds.
   lean:
     status: open
     scope: To be written.
@@ -28,7 +29,7 @@
     scope: To be written.
 - id: drill-rounds
   place: Drill "How many rounds?"
-  claim: For a reflection $x$ and the smallest rotation $y$ of a regular polygon with $n$ corners the sequence reaches $e$ after $2$, $3$ and $4$ rounds
+  claim: For a reflection $x$ and the rotation $y$ by one corner of a regular polygon with $n$ corners the sequence reaches $e$ after $2$, $3$ and $4$ rounds
     for $n = 4, 8, 16$, and never for $n = 6$.
   lean:
     status: open

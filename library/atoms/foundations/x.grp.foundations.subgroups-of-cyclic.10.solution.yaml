@@ -29,6 +29,19 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.homs.characteristic-subgroup
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies $H=\langle x\rangle$ for an arbitrary subgroup $H$ of the cyclic group, which starts the computation of $f(H)$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It gives $f(\langle x\rangle)=\langle f(x)\rangle$, the rule $f(g^m)=f(g)^m$, and the fact that $f(g)$ generates $G$ in the infinite case.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: Part 3 forces $k=1$ or $k=-1$ once $f(g)=g^k$ and $g\in\langle g^k\rangle$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Its statement that an element and its inverse generate the same subgroup gives $\langle g^{\pm m}\rangle=\langle g^m\rangle$ at the end.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]] in the finite case: $H$ is the only subgroup of its order, and isomorphisms

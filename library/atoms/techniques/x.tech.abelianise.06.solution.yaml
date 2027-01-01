@@ -30,6 +30,28 @@ references:
 - grp.permutations.normal-subgroups-of-s4
 - tech.abelianise.false-subgroups-of-every-index
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The possible kernels of a homomorphism from $S_4$ are the normal subgroups $\{e\}$, $V_4$, $A_4$ and $S_4$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: For kernel $K$, the image is isomorphic to $S_4/K$, giving possible image orders $24$, $6$, $2$ and $1$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The order formula says $S_4$ has $24$ elements and $S_3$ has $6$, bounding the possible image orders.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign gives the homomorphism with kernel $A_4$, whose image can be placed in an order-two subgroup of $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ has the three transposition subgroups $\langle(1\,2)\rangle$, $\langle(1\,3)\rangle$ and $\langle(2\,3)\rangle$.
+- atom: grp.homs.eg-s4-modulo-v4
+  capability: apply
+  reason: The quotient $S_4/V_4$ is isomorphic to $S_3$, accounting for the homomorphisms with kernel $V_4$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: There are six automorphisms of $S_3$, so composing the quotient map with them gives six isomorphisms from $S_4/V_4$ to $S_3$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

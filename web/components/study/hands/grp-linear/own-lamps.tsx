@@ -85,7 +85,7 @@ export default function OwnLamps() {
           <p>
             {heard.length ? `The new lamp listens to the ${heard.join(" and the ")}.` : "The new lamp is always off."} From {name(from)} you meet {n} pattern{n === 1 ? "" : "s"}
             {n === 1 ? ", for this one stays as it is." : back ? `, and you never come back to ${name(from)}.` : " and come back."}{" "}
-            {carries(rule, from) ? `The first three of them span all patterns, so a commuting matrix is known from what it does to ${name(from)}.` : `They do not span all patterns, so ${name(from)} alone does not tell what a commuting matrix does.`}
+            {carries(rule, from) ? `The first three of them span all patterns, so a commuting matrix is known from what it does to ${name(from)}.` : `They do not span all patterns. Some matrix other than 0 commutes with your rule and sends ${name(from)} to 000. So this pattern alone does not tell what a commuting matrix does.`}
           </p>
           <p>{all ? "The walk meets every pattern with some light. So the commuting invertible matrices are the ticks themselves." : `These patterns have images that span everything: ${lit.map(name).join(", ")}. There are as many commuting invertible matrices.`}</p>
         </div>

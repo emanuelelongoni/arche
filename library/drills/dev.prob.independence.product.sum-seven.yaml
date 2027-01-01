@@ -1,0 +1,117 @@
+owner: dev.prob.independence.product.sum-seven
+piles:
+- name: bands
+  title: Do the lines run through?
+  show: 2
+  note: '*Compare the columns.* If each is divided in the same proportions, the observations are independent. Or multiply across the corners.'
+  items:
+  - id: dev.prob.independence.product.sum-seven/missing
+    marks: {purpose: fill-the-table, capability: apply, about: [prob.independence.product], needs: [], world: a table with one gap, load: 2}
+    form: numbers
+    question: '$X$ and $Y$ are independent and take only the values $0$ and $1$. We know $P(X = 0, Y = 0) = \frac16$ and $P(X = 0, Y = 1) = \frac13$. What are $P(X = 1, Y = 0)$ and $P(X = 1, Y = 1)$?'
+    rows:
+    - X = 1, Y = 0
+    - X = 1, Y = 1
+    answer:
+    - 1/6
+    - 1/3
+    explanation: 'The column $X = 0$ has the weight $\frac12$ and is divided as $1$ to $2$. So the other column has the weight $\frac12$, too, and must be divided in the same way.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.product.sum-seven/which-independent
+    marks: {purpose: find-independent-events, capability: recognise, about: [prob.independence.product], needs: [], world: one fair die, load: 2, belief: Two events about the same throw cannot be independent.}
+    form: choice
+    many: true
+    question: 'A fair die with six sides is thrown once. Which pairs of events are independent?'
+    options:
+    - The number is even. The number is at most $4$.
+    - The number is even. The number is at most $3$.
+    - The number is $1$. The number is $2$.
+    - The number is at most $6$. The number is a prime.
+    notes:
+    - 'Among $1, 2, 3, 4$ one half is even, and among all six numbers, too.'
+    - 'Among $1, 2, 3$ only one number of three is even.'
+    - 'They exclude each other, and both have a positive chance.'
+    - 'The first event is certain. Learning it is no news, so it is independent of every event.'
+    answer:
+    - 0
+    - 3
+    explanation: 'It does not matter that both questions are about the same throw. In the first pair $P(A \cap B) = \frac26$, and $\frac12 \cdot \frac23 = \frac13$. In the second pair it is $\frac16$ in place of $\frac14$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.product.sum-seven/averages
+    marks: {purpose: all-functions, capability: explain, about: [prob.independence.product], needs: [], world: a variable and its square, load: 2, belief: If the average of the product is the product of the averages the variables are independent.}
+    form: fault
+    question: '$X$ takes the values $-1, 0, 1$ with the chance $\frac13$ each, and $Y = X^2$. Which is the first line that does not follow?'
+    lines:
+    - $E(X) = 0$.
+    - $XY = X^3 = X$, so $E(XY) = 0$.
+    - So $E(XY) = E(X)E(Y)$.
+    - So $X$ and $Y$ are independent.
+    answer: 3
+    explanation: 'The first three lines are right. But $Y$ is known as soon as one knows $X$, and $P(X = 0, Y = 0) = \frac13$, while $P(X = 0)P(Y = 0) = \frac19$. The theorem needs the product rule for all bounded functions of $X$ and $Y$, and not only for the two variables themselves. Variables with $E(XY) = E(X)E(Y)$ are called *uncorrelated*.'
+    lean:
+      status: open
+      scope: To be written.
+- name: doors
+  title: Who was let in?
+  show: 2
+  note: '*Ask who is missing.* Two properties may be independent among all, and not among those that you see. And the other way round.'
+  items:
+  - id: dev.prob.independence.product.sum-seven/theatre
+    marks: {purpose: condition-on-a-union, capability: apply, about: [prob.independence.conditioning, prob.independence.product], needs: [], world: a school, load: 2}
+    form: numbers
+    question: 'In a town one tenth of the children are very good at sport and one tenth are very good at music, and the two are independent. A school takes exactly the children who are very good at one of the two or at both. Among the children of this school who are very good at sport, what share is very good at music? And among those who are not?'
+    rows:
+    - good at sport
+    - not good at sport
+    answer:
+    - 1/10
+    - 1
+    explanation: 'All children who are very good at sport are in the school, so among them nothing has changed. The others are only there because of music. In the school, sport and music look like enemies.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.product.sum-seven/multiples
+    marks: {purpose: coprime-means-independent, capability: apply, about: [prob.independence.subgroups], needs: [], world: numbers below sixty, load: 2, belief: Divisibility by two different numbers is always independent.}
+    form: choice
+    many: true
+    question: 'A number is drawn from $0, 1, \dots, 59$, all with the same chance. For which pairs are the two events "divisible by the first" and "divisible by the second" independent?'
+    options:
+    - '$4$ and $15$'
+    - '$4$ and $6$'
+    - '$3$ and $20$'
+    - '$2$ and $10$'
+    notes:
+    - 'They have no common divisor except $1$.'
+    - 'Both are even. A multiple of $4$ is even already, so divisibility by $6$ has become more likely.'
+    - 'They have no common divisor except $1$.'
+    - 'Every multiple of $10$ is a multiple of $2$.'
+    answer:
+    - 0
+    - 2
+    explanation: 'All these numbers divide $60$. So the chance of both events together is one divided by the least common multiple, and this is the product exactly if there is no common divisor except $1$. For $4$ and $6$ it is $\frac1{12}$ in place of $\frac1{24}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.product.sum-seven/used-twice
+    marks: {purpose: silent-alone-not-together, capability: explain, about: [prob.independence.product], needs: [], world: two messages and one die, load: 2, belief: If each of two pieces of news says nothing then both together say nothing.}
+    form: choice
+    question: 'Two secret numbers from $1$ to $6$ are to be sent. Somebody throws one fair die in secret, adds its number to the first secret and also to the second one, and publishes the two remainders modulo $6$. Each remainder alone says nothing about the secrets, whatever they are. What can a stranger find out from both together?'
+    options:
+    - the remainder of the difference of the two secrets modulo $6$, and nothing else
+    - nothing
+    - both secrets
+    - the number of the die
+    notes:
+    - ''
+    - 'Subtract one remainder from the other. What becomes of the die?'
+    - 'If both secrets are made larger by $1$ modulo $6$ and the die smaller by $1$, the stranger sees the same.'
+    - 'Each of the six numbers of the die fits what the stranger sees, with other secrets.'
+    answer: 0
+    explanation: 'The die cancels in the difference. Everything else stays hidden, because each pair of secrets with this difference fits just one number of the die, and brings what the stranger sees with the chance $\frac16$. So two pieces of news can be silent one by one and speak together. This is why a *one-time* pad is used one time.'
+    lean:
+      status: open
+      scope: To be written.

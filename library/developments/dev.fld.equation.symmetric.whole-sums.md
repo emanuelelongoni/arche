@@ -11,13 +11,15 @@ assumes:
   - {atom: grp.actions.fermat-congruence-by-rotating-words, capability: recall}
 ---
 
-The equation $x^3=x+1$ has three complex roots. One is real, $1.3247\ldots$, and it is not a fraction. The other two are $-0.6623\ldots\pm0.5622\ldots i$. Call them $a,b,c$, and add up their powers.
+The equation $x^3=x+1$ has three complex roots. [One is real][^roots], $1.3247\ldots$, and it is not a fraction. The other two are $-0.6623\ldots\pm0.5622\ldots i$. Call them $a,b,c$, and add up their powers.
 
 | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $a^n+b^n+c^n$ | $0$ | $2$ | $3$ | $2$ | $5$ | $5$ | $7$ | $10$ | $12$ | $17$ | $22$ | $29$ | $39$ |
 
-All of these are whole numbers. And look at the columns $2,3,5,7,11,13$: each of these primes divides the number below it. The numbers $4,6,8,9,10,12$ do not.
+[^roots]: At $1.324717$ the value of $x^3-x-1$ is negative, at $1.324718$ it is positive. So there is a root $a$ in between. Then $x^3-x-1=(x-a)(x^2+ax+a^2-1)$, and the second factor has the roots $\frac{-a\pm i\sqrt{3a^2-4}}2$. They are not real, because $a^2>\frac43$, and $\frac12\sqrt{3a^2-4}$ lies between $0.56227$ and $0.56228$. A rational root would be a whole number that divides $1$. But neither $1$ nor $-1$ is a root.
+
+All of these are whole numbers. (On this page the whole numbers are $0,\pm1,\pm2,\dots$) And look at the columns $2,3,5,7,11,13$: each of these primes divides the number below it. The numbers $4,6,8,9,10,12$ do not.
 
 :::write guess line
 Two riddles. Why are the sums whole? And why do the primes divide them? For which of the two do you have an idea?
@@ -43,7 +45,7 @@ What did we use for $P(2)$? We wrote $a^2+b^2+c^2$ with the help of the three su
 
 $$s_1=t_1+t_2+t_3,\qquad s_2=t_1t_2+t_1t_3+t_2t_3,\qquad s_3=t_1t_2t_3 .$$
 
-These are the *elementary symmetric polynomials*. In general $s_k$ is the sum of all products of $k$ different letters. If one puts the roots of $x^n+a_1x^{n-1}+\dots+a_n$ in the places of the letters, one gets $s_k=(-1)^ka_k$. So *these* values are known, from the equation alone.
+These are the *elementary symmetric polynomials*. In general $s_k$ is the sum of all products of $k$ different letters. Let $x^n+a_1x^{n-1}+\dots+a_n=(x-\alpha_1)\cdots(x-\alpha_n)$. If one puts $\alpha_1,\dots,\alpha_n$ in the places of the letters and compares the coefficients, one gets $s_k=(-1)^ka_k$. So *these* values are known, from the equation alone.
 
 A polynomial in the letters is called *symmetric* if it does not change when the letters are exchanged, in whatever way. For example $t_1^3+t_2^3+t_3^3$ is symmetric.
 
@@ -57,7 +59,7 @@ For our equation this gives $0-0+3=3$.
 
 Does this always end? Here is a rule for the game. Order the terms as in a dictionary: first compare the exponents of $t_1$, then those of $t_2$, and so on. At the first difference the larger exponent comes first. The term that comes first of all is the *leading term*. In a symmetric polynomial its exponents never increase from left to right, since otherwise an exchange of two letters would give a term that comes earlier.
 
-So one can draw the leading term [as a staircase][^stairs], one column for each letter. Now read the staircase by *rows*. For a row of length $k$ write the factor $s_k$. The product of these factors has exactly this leading term.
+So one can draw the leading term [as a staircase][^stairs], one column for each letter. Now read the staircase by *rows*. For a row of length $k$ write the factor $s_k$. The product of these factors has the same letters with the same exponents in its leading term, and there the coefficient is $1$.
 
 [^stairs]: ![stairs]
   The term $t_1^4t_2^2t_3$ has columns of the heights $4,2,1$. Its rows have the lengths $3,2,1,1$. So $s_3s_2s_1^2$ has this leading term.
@@ -67,10 +69,10 @@ So one can draw the leading term [as a staircase][^stairs], one column for each 
 :::pause
 Why does the product of the $s_k$ that one reads from the rows have the right leading term?
 +++
-The leading term of $s_k$ is $t_1t_2\cdots t_k$. The leading term of a product is the product of the leading terms. A row of length $k$ covers the first $k$ columns, so it adds one to the exponents of $t_1,\dots,t_k$. All rows together give the heights of the columns.
+The leading term of $s_k$ is $t_1t_2\cdots t_k$, with the coefficient $1$. If one multiplies terms, their exponents are added, and this respects the order. So in a product of several $s_k$ the earliest exponents arise only from the leading terms of all factors. Their product has the coefficient $1$. This is not $0$, for the polynomial to reduce is not $0$, so $1\ne0$ in the ring. A row of length $k$ covers the first $k$ columns, so it adds one to the exponents of $t_1,\dots,t_k$. All rows together give the heights of the columns.
 :::
 
-Subtract this product, with the right coefficient. (For sums of powers the formulas that arise are named after Girard and Waring. *Newton's identities* lead there step by step: with $p_k=t_1^k+t_2^k+t_3^k$ one has $p_3=s_1p_2-s_2p_1+3s_3$.) What is left is symmetric again, and its leading term comes later in the dictionary. Its staircase is not higher than the first one, because the first exponent has not grown. There are only finitely many staircases with a bounded height and $n$ columns. So the game ends with $0$.
+Multiply this product by the coefficient of the leading term that is there now, and subtract. If nothing is left, stop. (For sums of powers the formulas that arise are named after Girard and Waring. *Newton's identities* lead there step by step: with $p_k=t_1^k+t_2^k+t_3^k$ one has $p_3=s_1p_2-s_2p_1+3s_3$.) Otherwise what is left is symmetric again, and its leading term comes later in the dictionary. Its staircase is not higher than the first one, because the first exponent has not grown. There are only finitely many staircases with a bounded height and $n$ columns. So the game ends with $0$.
 
 :::atom fld.equation.symmetric | Every symmetric polynomial is a polynomial in the elementary ones
 Let $R$ be a commutative ring, and let $p\in R[t_1,\dots,t_n]$ be symmetric. Then there is exactly one polynomial $P$ with coefficients in $R$ such that $p=P(s_1,\dots,s_n)$.
@@ -103,10 +105,12 @@ The sum is $a^2+b^2+c^2=2$. The sum of the products of pairs is $a^2b^2+a^2c^2+b
 :::
 
 :::pause no
-"The value of an expression in the roots is known only if the expression is symmetric." Look at $a^2b+b^2c+c^2a$ for the roots of $x^3-7x+7$. Its value is $7$ or $14$, according to the order of the names. Is the sentence right?
+"A polynomial in the roots of an equation over $\mathbb{Q}$ has a rational value only if it is symmetric." Look at $a^2b+b^2c+c^2a$ for the roots of $x^3-7x+7$. Its value is [$7$ or $14$][^seven], according to the order of the names. Is the sentence right?
 +++
-The sentence is wrong. The expression is not symmetric, and its value is rational all the same. What this says about the equation is the question of [the next page][^next]. The theorem gives only one direction: symmetric expressions have known values, *for every equation*.
+The sentence is wrong. The polynomial is not symmetric, and its value is rational for each order of the roots. (Which of the two values it is, the equation alone does not say, for it does not know the order.) What this says about the equation is the question of [the next page][^next]. The theorem gives only one direction: a symmetric *polynomial* in the roots has a known value, *for every equation* with leading coefficient $1$.
 :::
+
+[^seven]: Let $U=a^2b+b^2c+c^2a$ and $V=ab^2+bc^2+ca^2$. Here $s_1=0$, $s_2=-7$ and $s_3=-7$. So $U+V=s_1s_2-3s_3=21$. Multiplying out gives $UV=(ab)^3+(bc)^3+(ca)^3+3s_3^2+s_3(a^3+b^3+c^3)$. The formula for the cubes, used for $ab,bc,ca$ with the sums $s_2=-7$, $s_1s_3=0$ and $s_3^2=49$, gives $(-7)^3+3\cdot49=-196$ for the first three terms. And $a^3+b^3+c^3=3s_3=-21$. So $UV=-196+147+147=98$. So $U$ and $V$ are the roots $7$ and $14$ of $y^2-21y+98$. Exchanging $b$ and $c$ exchanges them.
 
 [^next]: [If you know one root of a cubic equation, do you know the others?](/read/dev.fld.equation.other-roots.a-formula-for-two)
 
@@ -181,10 +185,10 @@ Repeat this. The leading exponents that occur have non-increasing entries, the f
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The coefficients of an equation are the elementary symmetric values of its roots.
-- Every symmetric expression in the roots is known, and without any division.
-- The proof is a game with leading terms: read the staircase by rows, subtract, repeat.
-- If the permutations only exchange some values, one knows an equation for these values.
+- In $(x-\alpha_1)\cdots(x-\alpha_n)$ the coefficient of $x^{n-k}$ is $(-1)^ks_k(\alpha_1,\dots,\alpha_n)$.
+- If the leading coefficient is $1$, every symmetric polynomial in the roots has a value that one can calculate from the coefficients, without any division.
+- The proof is a game with leading terms: read the staircase by rows, subtract the product with the right coefficient, repeat.
+- If the permutations of the letters only change the order of a list of polynomials, one knows an equation whose roots are their values, one for each entry of the list.
 - "$p$ times a number" says something only if one knows that the number is whole.
 :::
 
@@ -201,11 +205,11 @@ Let $t_1,\dots,t_n$ be letters, $s_k$ their elementary symmetric polynomials and
 
 (c) The four roots of $x^4-x+1$ are $\alpha_1,\dots,\alpha_4$. Find $\alpha_1^4+\dots+\alpha_4^4$ and $\alpha_1^7+\dots+\alpha_4^7$.
 +++ hint
-For (b), the left side is a symmetric polynomial of degree $k$. Each of its terms contains at most $k$ different letters. What happens if one puts $0$ for the other $n-k$ letters?
+For (b), multiply the left side out, before anything cancels. Each term has the degree $k$, so it contains at most $k$ different letters. What happens if one puts $0$ for the other $n-k$ letters?
 +++
 (a) Each $t_i$ is a root of $\prod_j(x-t_j)=x^n-s_1x^{n-1}+\dots+(-1)^ns_n$. Multiply by $t_i^{k-n}$ and add over $i$.
 
-(b) Let $h$ be the left side. All its terms have the degree $k$, so each term contains at most $k$ different letters. Take a term, and put $0$ for $n-k$ letters that do not occur in it. The $s_j$ and the $p_j$, $j\ge1$, become those of the $k$ letters that are left. So $h$ becomes the corresponding expression for $k$ letters. This is $0$ by (a) with $n=k$, where the last summand is $(-1)^ks_kp_0=(-1)^kk\,s_k$. So the coefficient of the term is $0$. As the term was arbitrary, $h=0$.
+(b) Let $h$ be the left side. Multiplied out, before anything cancels, it has only terms of the degree $k$, so each contains at most $k$ different letters. Take one of these products of letters, and look for its coefficient in $h$. Put $0$ for $n-k$ letters that do not occur in it. The $s_j$ and the $p_j$, $j\ge1$, become those of the $k$ letters that are left. So $h$ becomes the corresponding expression for $k$ letters. This is $0$ by (a) with $n=k$, where the last summand is $(-1)^ks_kp_0=(-1)^kk\,s_k$. Our product of letters is not touched by this. So its coefficient in $h$ is $0$. As it was arbitrary, $h=0$.
 
 (c) Here $s_1=s_2=0$, $s_3=1$, $s_4=1$. By (b) $p_1=0$, $p_2=0$, $p_3=3s_3=3$. From $\alpha^4=\alpha-1$ one gets $p_{k+4}=p_{k+1}-p_k$. So $p_4=p_1-p_0=-4$ and $p_7=p_4-p_3=-7$. (And $7$ divides $p_7-p_1$, as it should.)
 :::

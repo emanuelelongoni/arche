@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { basis, cut, divides, encode, floors, inside, isPrime, killers, lattice, leaves, matrix, membership, needed, pieces, primeCount, span, value, type Mono } from "../../components/study/hands/ring-noether/ideals.ts";
+import { basis, cut, divides, encode, floors, inside, isPrime, killers, lattice, leaves, matrix, membership, needed, pieces, primeCount, span, value, zeros, type Mono } from "../../components/study/hands/ring-noether/ideals.ts";
 
 test("two pairs generate the same as all, and the rows are reduced", () => {
   const box = span(9, -4);
@@ -73,4 +73,21 @@ test("the line and any arrow together give the same ideal", () => {
     }
   }
   assert.equal(primeCount(72), 5);
+});
+
+test("the picture keeps every zero in the middle of a square", () => {
+  const n = 210;
+  const dark = (f: number[]) => new Set(zeros(f, 2, n, 0.03).flatMap(([x, y, l]) => span(l).map((k) => `${x + k},${y}`)));
+  // Three times (u² + uv + v²) with u = x − 1/3 and v = y − 1/3: the only real zero is (1/3, 1/3).
+  assert.ok(dark([1, -3, -3, 3, 3, 3]).has("122,87"));
+  for (const f of [[1, -3, -3, 3, 3, 3], [0, 0, 0, 1, 1, 0], [-1, 0, 0, 1, 0, 1], [0, 1, -1, 0, 0, 0]]) {
+    const seen = dark(f);
+    for (const i of span(n))
+      for (const j of span(n)) {
+        const [x, y] = [2 * (2 * i + 1 - n), 2 * (n - 2 * j - 1)];
+        if (n * n * f[0] + n * (f[1] * x + f[2] * y) + f[3] * x * x + f[4] * x * y + f[5] * y * y === 0) assert.ok(seen.has(`${i},${j}`));
+      }
+  }
+  assert.equal(dark([1, 0, 0, 0, 0, 0]).size, 0);
+  assert.equal(dark([0, 0, 0, 0, 0, 0]).size, n * n);
 });

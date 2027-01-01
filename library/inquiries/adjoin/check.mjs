@@ -11,6 +11,9 @@ for (const [i, way, v] of [[0, "+ r -", r2 - 1], [1, "+ r t +", 1 + 1 / r2], [2,
   close(X.value(walk(way)), v);
 }
 assert.equal(X.keys.turn(X.zero), null);
+// the decimals under the exact value are rounded correctly, also where floating numbers fail
+{ let x = X.keys.plus(X.zero); for (let k = 0; k < 59; k++) x = X.keys.root(x); assert.equal(X.digits(x), "759250124.99401242"); }
+assert.deepEqual(["+", "-", "+ r", "- r", "+ r -", "+ + + r", "+ + + r t -", "- r +"].map((s) => X.digits(walk(s))), ["1.00000000", "−1.00000000", "1.41421356", "−1.41421356", "0.41421356", "4.24264069", "−0.76429774", "−0.41421356"]);
 {
   let level = [X.zero], count = 0;
   for (let k = 0; k < 9; k++) level = level.flatMap((x) => Object.values(X.keys).map((f) => f(x)).filter(Boolean)).filter((x) => ++count && Math.abs(X.value(x)) < 50);
@@ -82,6 +85,24 @@ const totals = X.bills.map((b) => {
   return G.length;
 });
 assert.deepEqual(totals, [20, 8, 5, 6, 120, 12]);
+// as they are drawn, no two places to press overlap, nor two circles with the widest edge, and the circles are large enough for a number
+for (const { roots, view } of X.bills) {
+  const places = roots.map((z) => X.place(z, 185 / view)), [far, size] = X.marks(places);
+  assert(size > 11), assert(places.every(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) + Math.max(far, size + 3) < 210));
+  places.forEach(([x, y], i) => places.slice(0, i).forEach(([a, b]) => assert(Math.hypot(x - a, y - b) >= 2 * Math.max(far, size + 3) - 1e-9)));
+}
+// the distance from √3: a walk of 176 steps ends a little further away than 0.00000001, where floating numbers say less
+{
+  const blocks = [1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 17, 2, 112, 1, 2].reverse(), path = blocks.map((n) => "+ ".repeat(n)).join("t ").trim().split(" ");
+  let x = X.zero;
+  for (const k of path) { x = X.keys[k === "+" ? "plus" : "turn"](x); assert(x.flat().every((v) => `${v}`.length < 10)); }
+  assert.equal(path.length, 176), assert.deepEqual(x[0], [169590482n, 97913111n]);
+  assert(X.gap(x) > 10n ** 152n && Math.abs(X.value(x) - r3) < 1e-8), assert.equal(X.gapWords(X.gap(x)), "about 0.00000001");
+  assert.equal(X.gapWords(X.gap(X.zero)), "about 1.73205081"), assert.equal(X.gapWords(X.gap(walk("+ r"))), "about 0.31783725"), assert.equal(X.gapWords(10n ** 152n - 1n), "less than 0.00000001");
+}
+// x^5 + x^4 - 4x^3 - 3x^2 + 3x + 1 is 1 + S1 + ... + S5, and the comparison of two sums by squaring
+{ const S = [[2], [0, 1]]; for (let j = 1; j < 5; j++) { const a = [0, ...S[j]]; S[j - 1].forEach((c, i) => (a[i] -= c)); S.push(a); } const s = [1, 0, 0, 0, 0, 0]; S.slice(1).forEach((f) => f.forEach((c, i) => (s[i] += c))); assert.deepEqual(s, [1, 3, -3, -4, 1, 1]); }
+assert(361 > 360 && 19 ** 2 === 361 && 4 * 90 === 360 && 10 * 11 === 110 && 5 * 18 === 90);
 // the permutations of the piece keep simple equations between the roots
 const mul = X.C.mul, add = X.C.add, neg = ([a, b]) => [-a, -b];
 for (const [k, P] of [[0, (z) => add(mul(z[1], z[1]), neg(mul(z[0], z[2])))], [1, (z) => add(z[0], z[2])], [2, (z) => add(add(mul(z[0], z[0]), [-2, 0]), neg(z[1]))], [5, (z) => add(z[3], neg(mul(z[2], z[5])))]]) {

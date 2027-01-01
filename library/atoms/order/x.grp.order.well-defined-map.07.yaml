@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rules are stated on left cosets of $H$ and some land on right cosets or left cosets of $K$.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The question asks when a rule given on cosets determines a well-defined map.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (g) sends a coset to the subgroup $gHg^{-1}$.

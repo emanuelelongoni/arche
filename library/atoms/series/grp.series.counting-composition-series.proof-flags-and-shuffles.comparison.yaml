@@ -20,3 +20,22 @@ source_proof_group:
 - grp.series.counting-composition-series.proof-flags-and-shuffles
 references:
 - grp.linear.flag-action
+requires:
+- atom: grp.series.counting-composition-series.proof-sum-over-maximal-normal-subgroups
+  capability: reconstruct
+  reason: The comparison says this recursive proof looks only one step down and works in every finite group.
+- atom: grp.series.counting-composition-series.proof-flags-and-shuffles
+  capability: reconstruct
+  reason: The comparison says this direct proof counts flags globally and needs structural information about the group.
+- atom: grp.linear.flag-action
+  capability: state
+  reason: The comparison identifies the direct counting proof as the case $q=p$ of the action on complete flags.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: state
+  reason: The claim that every composition series of $C_p^n$ is carried to every other uses $Aut(C_p^n)=GL_n(F_p)$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The direct product count is described as shuffles, and the binomial coefficient counts the interleavings.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison is about composition series of a finite group and their counts.

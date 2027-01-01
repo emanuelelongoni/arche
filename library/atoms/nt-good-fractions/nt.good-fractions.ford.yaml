@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: The phrase in lowest terms for a quotient means that numerator and denominator are coprime, which is the coprimality notion supplied by the target.
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Part (c) speaks of the convergents of an irrational number and of two successive ones, so the continued fraction notion is required.
 relations:
 - relation: same-idea-as
   target: nt.approx.dirichlet.proof-by-mediants

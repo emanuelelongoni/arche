@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question works with subgroups $H$ and $K$ and their intersection, so the notion of a subgroup has to be available.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The condition asks for an element of $H$ that does not commute with an element of $K$, so commuting elements must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The least possible order of $G$ is asked for, which requires the order of a group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for an example in which $H$ is normal, so normality is part of the question.

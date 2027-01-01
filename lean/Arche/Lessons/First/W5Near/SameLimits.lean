@@ -204,7 +204,7 @@ theorem same_limits :
 /-- The map `h(x) = x/(1+|x|)`. -/
 noncomputable def squeeze (x : ℝ) : ℝ := x / (1 + |x|)
 
-/-- The inverse map `u ↦ u/(1-|u|)`. -/
+/-- The map `u ↦ u/(1-|u|)`. For `|u| < 1` it is the inverse of `h`. -/
 noncomputable def unsqueeze (u : ℝ) : ℝ := u / (1 - |u|)
 
 /-- The usual distance on the line. -/
@@ -304,7 +304,7 @@ theorem line_complete : Complete line := by
 /-- The sequence `1, 2, 3, …`. -/
 def count (n : ℕ) : ℝ := n + 1
 
-/-- `h(n) = n/(n+1) → 1`. -/
+/-- `h(count n) = (n+1)/(n+2) → 1`. -/
 theorem squeeze_count : Tendsto (fun n => squeeze (count n)) atTop (𝓝 1) := by
   have e : (fun n => squeeze (count n)) = fun n : ℕ => ((n + 1 : ℕ) : ℝ) / ((n + 1 : ℕ) + 1) := by
     funext n

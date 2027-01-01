@@ -64,8 +64,9 @@ piles:
     - 0
     - 3
     explanation: It is enough that some vector has images that span the space. For $\operatorname{diag}(1, 2, 3)$ the vector $(1, 1, 1)$ will do, with the
-      images $(1, 2, 3)$ and $(1, 4, 9)$. For the last one it is $(0, 0, 1)$. With the two others matrices commute that do not commute with one another,
-      and so they cannot all be polynomials in one matrix.
+      images $(1, 2, 3)$ and $(1, 4, 9)$. For the last one it is $(0, 0, 1)$. With each of the two others the matrices commute that have a
+      single $1$, in the first row and second column or in the second row and first column. The two products of these matrices are different, and polynomials
+      in one matrix commute with one another. So they are not both polynomials in it.
     lean:
       status: open
       scope: To be written.
@@ -73,7 +74,8 @@ piles:
   title: Large and small classes
   show: 2
   place: before "A field inside the matrices"
-  note: '*The more commute, the smaller the class.* The two numbers multiply to the order of the whole group.'
+  note: '*The more commute, the smaller the class.* Count the invertible matrices that commute. This number and the size of the class multiply to the order
+    of the whole group.'
   items:
   - id: dev.grp.linear.commuting.three-lamps/class-sizes-seven
     marks: {purpose: class-sizes, capability: apply, about: [grp.linear.conjugacy-classes-of-gl2], needs: [], world: a finite field, load: 2}
@@ -87,7 +89,7 @@ piles:
     - 56
     - 1
     - 48
-    explanation: '$36$ matrices commute with the first one, and $2016 : 36 = 56$. Every matrix commutes with a scalar one. With the third $42$ commute,
+    explanation: '$36$ invertible matrices commute with the first one, and $2016 : 36 = 56$. Every matrix commutes with a scalar one. With the third $42$ invertible ones commute,
       and $2016 : 42 = 48$.'
     lean:
       status: open
@@ -108,8 +110,9 @@ piles:
     - This is the size of a class with two kept lines.
     answer: 2
     explanation: 'Such a $g$ is not scalar, because $-1$ is not a square modulo $3$. For $v \ne 0$ the vector $gv$ is not a multiple of $v$, for the same
-      reason, and $g^2v = -v$. So $g$ has the trace $0$ and the determinant $1$. These matrices are one class. $g$ keeps no line, so $8$ matrices commute
-      with it, and the class has $48 : 8 = 6$ elements.'
+      reason, and $g^2v = -v$. So in the basis $v, gv$ every such $g$ has the matrix $J$ with the columns $(0, 1)$ and
+      $(-1, 0)$. Conversely $J^2 = -1$, and every matrix conjugate to $J$ has the square $-1$ too. So these matrices are exactly one class. $g$ keeps no line,
+      so $8$ invertible matrices commute with it, and the class has $48 : 8 = 6$ elements.'
     lean:
       status: open
       scope: To be written.

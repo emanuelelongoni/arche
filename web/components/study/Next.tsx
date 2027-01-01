@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, type Belief } from "../../lib/study/known";
 import {
@@ -96,7 +97,11 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data(said().goal).then(setData, () => fail(true));
+    const end = begin("placement");
+    data(said().goal).then(
+      (next) => { end?.("ok"); setData(next); },
+      (e) => { end?.(failure(e)); fail(true); },
+    );
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;
@@ -481,8 +486,8 @@ function Found({ data: d, belief: b, among, log, shown }: { data: NextData; beli
     <section className="next__found">
       <h2 className="t-h2">What the {log.length === 1 ? "question" : "questions"} showed</h2>
       <p>
-        {last.length ? <>You seem to have come as far as {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
-        {edge.length > 0 && <>The next things within your reach, and probably new to you, are {listed(edge.slice(0, 3).map(link))}</>}
+        {last.length ? <>The furthest that you seem to have come: {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
+        {edge.length > 0 && <>The next things within your reach, and probably new to you: {listed(edge.slice(0, 3).map(link))}</>}
       </p>
     </section>
   );

@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The setup is an extension $E=(G,\iota,\pi)$, and the lines use that $\iota$ is injective and that elements lie over elements of $Q$.
+- atom: grp.extensions.section
+  capability: read
+  reason: The element $\sigma(y)$ appearing in $K_d$ comes from a homomorphic section of the extension.
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The definition of $K_d$ uses a derivation $d$, and line F refers to $B^1(Q,A)$.
+- atom: grp.extensions.complements-and-h1
+  capability: read
+  reason: For a derivation $d$ it makes $K_d$ a subgroup with $\iota(A)K_d=G$, as lines C and D use.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: Line B uses $y\cdot a$ for the action of $Q$ on $A$, which comes from conjugation by a lift in the extension.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The hypothesis and the lines compare the conjugate subgroup $gK_dg^{-1}$ with $K_{d'}$.

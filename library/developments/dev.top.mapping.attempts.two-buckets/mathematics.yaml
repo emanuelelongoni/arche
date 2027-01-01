@@ -8,27 +8,50 @@
     status: open
 - id: m2
   place: '"What is an attempt?"'
-  claim: A solution of the same law that starts at a instead of x_0 has the error |a - x_0|.
+  claim: 'The error of a continuous x: J -> B is the maximum over J of the norm of x(t) - x_0 - (integral of F(s, x(s)) from
+    t_0 to t). A solution of the same law that starts at a instead of x_0 has the error |a - x_0|.'
   lean:
     scope: To be written.
     status: open
 - id: m3
   place: '"If there is only one place to go", the pause'
-  claim: Two nonnegative solutions of x' = -2 sqrt x with the same start are equal.
+  claim: Two nonnegative solutions of x' = -2 sqrt x with the same start are equal. The same holds for all real solutions
+    of x' = -2 sqrt(max(x, 0)).
   lean:
     scope: To be written.
     status: open
 - id: m4
   place: '"Euler''s polygons"'
-  claim: Euler's polygons for a continuous law with M h <= r are attempts whose errors tend to 0. For -2 sqrt(max(x, 0)) from
-    the start 1 on [0, 2] they converge uniformly to max(1 - t, 0)^2. For 2 sqrt|x| from the start 0 they are constant 0.
+  claim: Euler's polygons with k equal steps for a continuous law with M h <= r are attempts whose errors tend to 0. For -2
+    sqrt(max(x, 0)) from the start 1 on [0, 2] they converge uniformly to max(1 - t, 0)^2. For 2 sqrt|x| from the start 0
+    they are constant 0.
   lean:
     scope: To be written.
     status: open
 - id: m5
   place: '"What lies between can be reached too"'
   claim: For a bounded continuous real law on [0, 1] x R the values at the time 1 of the solutions with a given start form
-    an interval.
+    a nonempty interval, which may be a single point.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"Infinitely many buckets"'
+  claim: In c_0 let F(x)_n = sqrt|x_n| + 1/n. For the attempts with delay 1/k from the start 0 and each t > 0 in their interval,
+    no subsequence of the states x_k(t) converges in c_0.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"Euler''s polygons" (b)'
+  claim: For the law -2 sqrt(max(x, 0)) from the start 1 on [0, 2] let tau_k be the first zero of Euler's polygon with k equal
+    steps. Then tau_k <= 1, and tau_k tends to 1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m8
+  place: the drill polygon-by-hand
+  claim: Euler's polygon with k equal steps for x' = -x from the start 1 on [0, 1] has an error of at most 1/k.
   lean:
     scope: To be written.
     status: open

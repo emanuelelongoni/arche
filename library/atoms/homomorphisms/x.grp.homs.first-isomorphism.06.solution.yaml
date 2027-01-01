@@ -27,6 +27,28 @@ references:
 - grp.homs.simple-group
 - grp.permutations.homomorphic-images-of-sn
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Consequence 3 identifies the homomorphic images of $G$ with the quotients $G/N$ for normal $N$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It lists the normal subgroups $\lbrace e \rbrace$, $A_3$ and $S_3$ of $S_3$ from which the quotients are read.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It gives the quotient group and its coset operation, which lets the listed normal subgroups yield quotients of order $4$, $2$ and $1$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A quotient of order $4$ in which every square is the identity is $V_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each quotient of order $2$ is the cyclic group $C_2$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the six normal subgroups of $D_4$, and its order-$4$ cyclic subgroup and order-$2$ subgroups show that every square lies in the subgroup with elements $e$ and $r^2$.
+- atom: grp.pgroups.eg-normal-subgroups-of-q8-and-d8
+  capability: apply
+  reason: It lists the six normal subgroups of $Q_8$, its centre and the squares $i^2=j^2=k^2=-1$, which supply the normal subgroups and show every square lies in the centre.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

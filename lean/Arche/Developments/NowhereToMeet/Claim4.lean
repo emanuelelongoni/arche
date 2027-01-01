@@ -9,7 +9,7 @@ Certificate for the claim `m4` of `dev.ana.near.nested.nowhere-to-meet`, stated 
 "No gap in the wall": the way up from dimension to dimension.
 
 Of the scalars only completeness is used. Mathlib's theorems on finite-dimensional normed spaces are
-not used, and nothing is compact.
+not used, and the proof uses no compactness.
 -/
 
 namespace Arche.Developments.NowhereToMeet.Claim4
@@ -38,15 +38,16 @@ theorem coord_le (b : Module.Basis ι K V) {i : ι} (h : 0 < delta b i) (v : V) 
   rw [le_div_iff₀ h, ← height b i (b.repr v), b.sum_repr]
   exact height_le b i v
 
-/-- If the coordinates converge, so do the vectors. This needs no inequality. -/
+/-- If the coordinates converge, so do the vectors: a finite linear combination depends continuously on its
+coefficients. No lower estimate for the length is needed. -/
 theorem tendsto_of_coords (b : Module.Basis ι K V) {x : ℕ → V} {t : ι → K}
     (h : ∀ i, Tendsto (fun k => b.repr (x k) i) atTop (𝓝 (t i))) :
     Tendsto x atTop (𝓝 (∑ i, t i • b i)) := by
   have := tendsto_finsetSum Finset.univ fun i _ => (h i).smul_const (b i)
   simpa only [b.sum_repr] using this
 
-/-- If no basis vector is close to its wall, the space is complete: the coordinates of vectors that
-settle do settle, so they converge. -/
+/-- Let the basis be finite and the scalars complete. If each basis vector has a positive distance from its
+wall, the space is complete: the coordinates of vectors that settle do settle, so they converge. -/
 theorem complete_of_delta [CompleteSpace K] (b : Module.Basis ι K V) (h : ∀ i, 0 < delta b i) :
     CompleteSpace V := by
   refine Metric.complete_of_cauchySeq_tendsto fun x hx => ?_
@@ -60,8 +61,8 @@ theorem complete_of_delta [CompleteSpace K] (b : Module.Basis ι K V) (h : ∀ i
   choose t ht using fun i => cauchySeq_tendsto_of_complete (settle i)
   exact ⟨_, tendsto_of_coords b ht⟩
 
-/-- The way up: by induction on the number `n` of basis vectors, all spaces with `n` basis vectors
-are complete, whatever their length. -/
+/-- The way up: over complete scalars, by induction on the number `n` of basis vectors, all spaces with `n`
+basis vectors are complete, whatever their length. -/
 theorem way_up [CompleteSpace K] (n : ℕ) : ∀ {ι V : Type*} [Fintype ι] [NormedAddCommGroup V]
     [NormedSpace K V], Fintype.card ι = n → Module.Basis ι K V → CompleteSpace V := by
   classical

@@ -15,7 +15,7 @@ The game is over when the box is empty.
 :::piece balls
 :::
 
-*Try to play for ever.* The box becomes fuller and fuller, as long as you want it to.
+*Try to play for ever.* Begin with a $3$ and put in a thousand balls with a $2$. If you then put in three balls with a $1$ for each of them, the box becomes fuller a thousand times in a row. In place of a thousand you may take any number.
 
 :::try family
 Can you play for ever?
@@ -59,9 +59,9 @@ A first answer, however rough. **When is one number enough for all?** What was d
 In some game let there be only finitely many possible moves in each position. If each play that begins in a certain position ends, then there is a number $N$ such that all of them are over after at most $N$ moves.
 :::
 
-*Proof.* Call a position *long* if for each number there is a play from it that lasts longer. Suppose that the beginning is long. It has finitely many next positions. If from each of them there were a bound for all plays, we could take the greatest of these bounds and add $1$, and the beginning would not be long. So one of the next positions is long. Go there. It has a long next position as well, and so on. In this way one plays for ever. But each play ends. $\square$
+*Proof.* Call a position *long* if for each number there is a play from it that lasts longer. Suppose that the beginning is long. Then it has at least one next position, for otherwise the play would be over at once, and it has only finitely many. If from each of them there were a bound for all plays, we could take the greatest of these bounds and add $1$, and the beginning would not be long. So one of the next positions is long. Go there. It has a long next position as well, and so on. In this way one plays for ever. But each play ends. $\square$
 
-What was needed? *A finite number of numbers has a greatest one.* With infinitely many possible moves there would be infinitely many bounds, and these need not have a greatest one. Here lies the whole difference between the two rules for the balls.
+What was needed? *Among finitely many numbers (at least one) there is a greatest one.* With infinitely many possible moves there would be infinitely many bounds, and these need not have a greatest one. Here lies the whole difference between the two rules for the balls.
 
 # Every endless row
 @ Can one search through infinitely many cases and be finished?
@@ -75,9 +75,9 @@ The questions are to be honest in one respect. Whoever answers one looks at the 
 :::piece search
 :::
 
-*Choose a question, and let it be asked again and again.* A place that nobody has looked at is left open. When the question looks at an open place, it is told $0$. If the answer is no, the last place at which it was told $0$ is changed to $1$, everything that came after it is forgotten, and the question is asked again. When there is nothing left to change, the search is over.
+*Choose a question, and let it be asked again and again.* A place that nobody has looked at is left open. When the question looks at an open place, it is told $0$. If it looks at this place again, it is told the same as before, and this does not count as a new look. So each place is noted once, in the order of the first visits. If the answer is no, the last $0$ in these notes is changed to $1$, all notes after it are struck out, and the question is asked again. When there is no $0$ left in the notes, the search is over.
 
-From one asking to the next only the last answer $0$ becomes $1$, so nothing between the two is left out. Whenever the search stops, it has told the truth about *all* streams, also about those that it has never seen.
+Why is nothing left out? Think of each open place as a fork in a road, with $0$ on the left and $1$ on the right. First the search goes to the left everywhere. After a no it goes back to the last fork at which it went to the left, and goes to the right there. At all forks behind this one it had already gone to the right, so everything on the left side of this fork has been searched. After the turn it goes to the left again at each new fork. So the ways are tried in turn, from left to right, until the first yes. If there is a yes, the way that led to it shows streams with this answer. If there is none, all ways have been tried, and each stream follows one of them. Whenever the search stops, it has told the truth about *all* streams, also about those that it has never seen.
 
 :::try stops
 Why does the search always stop? Show even more: for each honest question there is a number $N$ such that $N$ looks are enough for every stream.
@@ -90,7 +90,7 @@ A position of the game is what has been seen so far. The question says which pla
 
 Suppose that some play goes on for ever. Then infinitely many places have been given a $0$ or a $1$. Put these at their places in a stream, and put $0$ at all others. For this stream the question looks at one place after the other and never answers. But it is honest. So each play ends.
 
-There are only two moves in each position. From each to all: there is a number $N$ such that all plays are over after at most $N$ looks. So there are at most $2^N$ plays. The search goes through them one by one and never meets the same play twice. So it stops.
+There are only two moves in each position. From each to all: there is a number $N$ such that all plays are over after at most $N$ looks. So there are at most $2^N$ plays. The search goes through them one by one, until the first yes or until none is left, and it never meets the same play twice. So it stops.
 :::
 
 :::law Finitely many looks
@@ -105,7 +105,9 @@ Two people have each written an honest question about streams, in quite differen
 Make a new question out of them: "do the two answers differ?" It is honest, for one can ask the first question and then the second, and both need finitely many looks. Search for a stream with the answer yes. The search stops. If it finds a stream, the questions are different, and one even sees where. If it finds none, they agree for all streams.
 :::
 
-This is remarkable. For questions about *whole numbers* nothing of this kind is possible: no procedure can decide for every two programs whether they give the same answer for all whole numbers. Yet the whole numbers are fewer than the streams, and each is finite. It is not the number of cases that counts.
+This is remarkable. For questions about *whole numbers* nothing of this kind is possible: no procedure can decide for every two programs whether they give the same answer for all whole numbers. For such a procedure could also find out whether a program ever stops. It would compare the question "has it stopped after $n$ steps?" with the question whose answer is always no. But nobody can find this out for every program. Otherwise one could write a program that reads the text of a program and stops exactly if that program, given its own text, does *not* stop. Give the new program its own text. Then it stops exactly if it does not stop.
+
+Yet the whole numbers are fewer than the streams. For each of the numbers $1, 2, 3, \dots$ there is a stream of its own, the one whose only $1$ stands at this place. But no list contains all streams: it misses the stream that differs from the first one in the list at the place $1$, from the second one at the place $2$, and so on. Moreover, each whole number is finite. It is not the number of cases that counts.
 
 :::try dishonest
 "Is there a $1$ somewhere in the stream?" Why does the law say nothing here? Now take endless rows of *whole numbers* instead of zeros and ones. The question is: "look at the first number $n$, and then at the next $n$ places; are they all $0$?" Is this question honest? Is there an $N$?
@@ -127,7 +129,7 @@ No. The first $1$ can come as late as one likes.
 The number $0$ of the stream $0\,0\,0\dots$ is worth nothing to its neighbours. A stream may agree with it at the first thousand places and have a number above a thousand. The number of looks is not like this. If a question answers after $n$ looks at places up to $p$, then it needs just the same $n$ looks for *every* stream that agrees with this one up to the place $p$.
 :::
 
-This is the third way, and it is easily overlooked. *The number of a case must also be enough for the cases that are near enough to it.*
+This is the third way, and it is easily overlooked. With the looks, the number of a case is also enough for all cases that are near enough to it, and this is what makes the proof work. *Where this is not so, there need not be one number for all.*
 
 # Umbrellas
 @ When do finitely many of infinitely many people suffice?
@@ -137,16 +139,18 @@ A street is one kilometre long. At *each* of its points stands somebody with an 
 :::piece umbrellas
 :::
 
-*Choose the sizes.* The street is cut in halves, the halves again, and so on, until in each piece stands somebody whose umbrella covers the piece.
+*Choose the sizes.* The street is cut in halves, the halves again, and so on, as long as there is a piece in which nobody stands whose umbrella covers the whole piece. In the last choice the person at one third has no umbrella.
 
 :::try halves
-Why does the cutting always stop?
+In the three choices where everybody has an umbrella, why does the cutting always stop? And in "Nobody at one third", which piece still needs cutting after every round?
 +++ A hint
-What would happen if it did not stop? You know the endless branch.
+What would happen if it did not stop? You know the endless branch. For the second question, look at who could keep the point $\frac13$ dry.
 +++ Ours
-Each piece that is not yet covered by one of its people is cut into two. So the pieces are a family with at most two children each. If the cutting never stopped, there would be an endless line of pieces, each one half of the piece before, and none covered by somebody in it.
+First let everybody have an umbrella. Each piece that is not yet covered by one of its people is cut into two. So the pieces are a family with at most two children each. If the cutting never stopped, there would be an endless line of pieces, each one half of the piece before, and none covered by somebody in it.
 
 The left ends of these pieces never go back and stay on the street. So they have a limit $c$, and $c$ lies in each of the pieces. At $c$ stands somebody too, and their umbrella reaches a distance $r > 0$ to both sides. But one of the pieces is shorter than $r$, and it contains $c$. So it lies under this umbrella, and there was no reason to cut it. This is a contradiction.
+
+In "Nobody at one third" it is the piece with the point $\frac13$. Halving never cuts at $\frac13$, so after each round this point lies in exactly one piece. Whoever else stands in this piece has an umbrella that reaches less far than to $\frac13$, and the person at $\frac13$ has none. So nobody covers this piece, however often it is cut. The proof above breaks down at $c = \frac13$, where there is no $r > 0$.
 :::
 
 :::law Umbrellas
@@ -185,17 +189,17 @@ Now let $x$ and $y$ be nearer to each other than $\delta$. The point $x$ is unde
 *For $\frac1x$ it is false.* At the points $\frac1n$ and $\frac1{n+1}$ the values differ by $1$, and the points are as near to each other as one likes. The missing point $0$ has no umbrella.
 :::
 
-This is called uniform continuity. [Every continuous function on a compact set has it](A:top.compact.heine-cantor). What *compact* means we now explain.
+This is called uniform continuity. [Every continuous map from a compact space with a distance to a space with a distance has it](A:top.compact.heine-cantor). What *compact* means we now explain.
 
 ## The word for it
 
-The street has two properties that we have used. It could be cut into finitely many small parts, again and again, and what closes in on itself closes in on *a point of the street*. Other sets have these properties too. For a closed and bounded set in the plane one cuts a square into four smaller ones, in space a cube into eight, throws away the parts without a point of the set, and the proof is the same.
+The street has two properties that we have used. It could be cut into finitely many small parts, again and again, and what closes in on itself closes in on *a point of the street*. Other sets have these properties too. For a closed and bounded set in the plane one cuts a square into four smaller ones, in space a cube into eight, throws away the parts without a point of the set, and the proof is the same. With $d$ coordinates in place of two or three one cuts into $2^d$ parts. On an endless line of parts, each half as wide as the one before, each coordinate has a limit. The point with these coordinates belongs to the set, since the set is closed.
 
 :::found
 A set $X$ is *compact* if the following is true. Whatever number $r(x) > 0$ is given to each point $x$ of $X$, one can choose finitely many points of $X$ such that each point of $X$ has a distance less than $r(x)$ from one of the chosen points $x$.
 :::
 
-So each closed and bounded set in the plane or in space is compact. The streams are compact as well, if one calls two streams near when they agree on a long beginning. In spaces without distances one speaks of coverings by open sets instead of umbrellas.
+So each closed and bounded set is compact, in the plane, in space, and with any finite number of coordinates. The streams are compact as well, if one calls two streams near when they agree on a long beginning. (Let their distance be $2^{-j}$ if the place $j$ is the first at which they differ.) Suppose that finitely many umbrellas are never enough for all streams. Then they are never enough for those that begin with $0$, or never for those that begin with $1$. Among these it is again so for one of the two possible next digits, and so on. This leads to a stream. But its umbrella covers all streams that agree with it on a certain beginning, a contradiction. In spaces without distances one speaks of coverings by open sets instead of umbrellas.
 
 :::try end
 The street without its right end consists of all $x$ with $0 \le x < 1$. Give each point an umbrella so that no finite number of people is enough. Do the same for the whole endless line.
@@ -222,15 +226,21 @@ This [joke is due to Oskar Perron](https://susam.net/perrons-paradox.html). Ther
 
 ## A fence
 
-You have a fence of a given length and may enclose a piece of land with it. Which form gives the largest area? Jakob Steiner had an answer that everybody can follow. Suppose that we have the best form.
+You have a fence of a given length and may enclose a piece of land with it. The fence is a closed line that does not cross itself, and the form is all that it encloses, together with the fence. Which form gives the largest area? Jakob Steiner had an answer that everybody can follow. Suppose that we have the best form.
 
 :::try convex
 Show that the best form has no dent. More precisely, with any two of its points it contains the straight segment between them.
 +++ Ours
-If it has a dent, stretch a rope around the whole form. The rope encloses all of the form and also the dent, so it encloses more area. It is not longer than the fence, since on each stretch where it leaves the fence it takes the straight way. Enlarge the new form until the rope has the full length again. Then its area is larger still. So a form with a dent is not the best.
+If it has a dent, stretch a rope around the whole form. The rope encloses all of the form and also the dent, so it encloses more area. Enlarge the new form until the rope has the full length again, if it was shorter. Then its area is larger still. So a form with a dent is not the best.
+
+*What is the rope?* Choose finitely many points of the fence that do not all lie on one line. The smallest form without dents that contains them is a polygon, and its corners are some of these points. Let $H$ be the union of all polygons that one gets in this way. It has no dents, for two of these polygons always lie in a third one, that of all their points together. Each of the polygons can be cut into triangles with corners on the fence. So $H$ consists of the points $\alpha a + \beta b + \gamma c$, where $a, b, c$ are points of the fence and $\alpha, \beta, \gamma \ge 0$ have the sum $1$. From a sequence of such points one can choose a part for which $a, b, c, \alpha, \beta, \gamma$ all have limits. So $H$ is closed. The rope is the border of $H$.
+
+*The rope is a closed line that does not cross itself.* The form $H$ contains a triangle, so it contains a disc about some point $o$. On each ray from $o$ there is a last point $l$ of $H$, since $H$ is closed and bounded. Every point of the ray before $l$ lies in the inside of $H$: reduce the disc towards $l$, and all these smaller discs belong to $H$, as $H$ has no dents. So each ray meets the border in exactly one point, the last one. Now let the directions of some rays tend to a direction. A part of their last points has a limit. It lies on the ray with this direction and on the border, so it is the last point there. This holds for each such part, so the last points themselves tend to it. So when the ray turns once around, its last point runs without jumps once through the whole border. *The same is true for every form without dents that contains a disc.*
+
+*The rope is not longer than the fence.* First take one of the polygons. The fence visits all these corners, in some order, and the shortest closed way through the corners of a polygon without dents is the border of the polygon: a way that crosses itself can be made shorter by joining the four ends at the crossing differently. So this polygon is not longer than the fence. Now take the rope around the whole form. Its length is the least number that is not exceeded by any polygon with its corners on the rope, one after the other. Each such polygon lies in one of the polygons from which $H$ was made. For each of its corners lies in one of them, and these finitely many lie together in one. And a polygon without dents that lies in another one is not longer, since one gets it from the other one by finitely many straight cuts.
 :::
 
-Choose two points $A$ and $B$ of the fence that cut its length into halves. The segment $AB$ cuts the area into two parts.
+Choose two points $A$ and $B$ of the fence that cut its length into halves. The segment $AB$ cuts the area into two parts. For if $AB$ lay on the border, one of the two ways along the fence from $A$ to $B$ would be this segment, and the other way would be longer, since the form has an area. But both ways have the same length. So the segment runs through the inside, and the two ways lie on different sides of it.
 
 :::try mirror
 Show that the two parts have the same area, and that each of them, together with its mirror image in the line $AB$, is again a best form.
@@ -238,7 +248,7 @@ Show that the two parts have the same area, and that each of them, together with
 If one part were larger, we could throw away the other one and put the mirror image of the larger part in its place. The fence would have the same length and the area would be larger. So the parts are equal. Then the form made of one part and its mirror image has the same length and the same area as the best form. So it is a best form too.
 :::
 
-Now look at one half. On its fence choose any point $P$. The segments $AP$ and $BP$ cut the half into a triangle and two sickles.
+Now look at one half. On its fence choose any point $P$ between $A$ and $B$, but not $A$ or $B$ itself. The segments $AP$ and $BP$ cut the half into a triangle and two sickles.
 
 :::piece hinge
 :::
@@ -254,12 +264,14 @@ What do all points $P$ have in common that see a segment $AB$ at a right angle?
 +++ Ours
 The triangle has the area $\frac12\,|AP|\,|BP|\sin\varphi$, where $\varphi$ is the angle at $P$. It grows as long as $\varphi$ comes nearer to a right angle, and it is largest there.
 
-Suppose that in our half $\varphi$ is not a right angle. The half and its mirror image form a best form without dents. So at $A$ and at $B$ the half has angles of at most a right angle. Open or close the hinge a little towards the right angle. If this is little enough, the half still lies on one side of the line $AB$, and the sickles do not run into each other. So the half with its mirror image is a form with the same length of the fence and a larger area. This is a contradiction.
+Suppose that in our half $\varphi$ is not a right angle. The half and its mirror image form a best form without dents. So at $A$ and at $B$ the half has angles of at most a right angle. Open or close the hinge a little towards the right angle. If this is little enough, the angles at $A$ and at $B$ remain smaller than two right angles, so the half still lies on one side of the line $AB$. *And the sickles do not run into each other.* For the form has no dents, so there is a line through $P$ with the whole form on one side. (Take points $p$ outside the form that tend to $P$. Through each of them there is such a line, at a right angle to the way from $p$ to the nearest point of the form. Put an arrow of length $1$ on each of these lines, at a right angle to it and towards the form. A part of these arrows has a limit, and the line through $P$ at a right angle to this limit has the whole form on one side too.) Each sickle lies in the angle between its side of the triangle and this line. These two angles and $\varphi$ make up two right angles together. After a small movement they make up less than four right angles, so the two sickles still have only the point $P$ in common.
 
-So from *each* point $P$ of the fence one sees $AB$ at a right angle. The points with this property form the circle over $AB$ as its diameter. So the best form is a circle.
+So the half with its mirror image is a form with the same length of the fence and a larger area. This is a contradiction.
+
+So from *each* point $P$ of the fence other than $A$ and $B$ one sees $AB$ at a right angle. The points with this property form the circle over $AB$ as its diameter, without $A$ and $B$. So the fence of the best form is a circle.
 :::
 
-It is a wonderful proof. What does it prove? *A form that is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, Steiner's colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
+It is a wonderful proof. What does it prove? *A form whose fence is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, Steiner's colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
 
 ## When is the best one there?
 
@@ -277,6 +289,8 @@ Let finitely many stay. Which of the finitely many $x'$ is the best one, and und
 Suppose that there is no greatest value. Then for each $x$ there is a point $x'$ with $f(x') > f(x)$. As $f$ is continuous, $f(x')$ is larger than $f(y)$ for all $y$ near $x$. Let $r(x)$ say how near. So $x'$ is better than everybody under the umbrella of $x$.
 
 Finitely many umbrellas are enough. They belong to $x_1, \dots, x_n$. Among the finitely many points $x_1', \dots, x_n'$ let $z$ be one with the greatest value. The point $z$ is under one of the umbrellas too, say that of $x_i$. So $f(z) < f(x_i') \le f(z)$. This is a contradiction.
+
+In a compact space without a distance take the set of all $y$ with $f(y) < f(x')$ in place of the umbrella of $x$. It is open and contains $x$, so finitely many of these sets cover $X$, and the proof goes on as before.
 :::
 
 For the whole numbers the proof breaks down where it must. Each number $n$ knows a better one, $n + 1$. But no finite number of umbrellas covers all numbers.
@@ -311,7 +325,7 @@ Take a sheet of squared paper and lay a form on it. For each square write down w
 :::piece cells
 :::
 
-*Two forms, and the squares that they meet.* Pull the second one until both have the same table. How far apart can they still be?
+*Two forms, and the squares that they meet.* Pull the second one and change its size until both have the same table. How far apart can they still be?
 
 We say that two forms $K$ and $L$ are *nearer than $\varepsilon$* if each point of $K$ has a distance less than $\varepsilon$ from some point of $L$, and each point of $L$ from some point of $K$. A form is here any closed set in a fixed large square, not empty, thin or thick, with or without holes.
 
@@ -352,7 +366,9 @@ If a point $p$ does not lie in $L$, go from $p$ to the nearest point of $L$. The
 +++ Another hint
 Walk from $p$ to the other side of this line, at a right angle to it, by a distance $\varepsilon$. Is the point that you reach in $K$?
 +++ Ours
-Suppose that $p = \left(1 - \frac\varepsilon r\right)k$ with $k$ in $K$ does not lie in $L$. As $L$ is closed and has no dents, there is a line through $p$ such that $L$ lies strictly on one side of it. Let $q$ be the point that one reaches from $p$ by going a distance $\varepsilon$ to the other side, at a right angle to the line. Then $q = \left(1 - \frac\varepsilon r\right)k + \frac\varepsilon r\,d$, where $d$ has the distance $r$ from $0$. So $d$ lies in $K$, and $q$ divides the segment from $k$ to $d$. As $K$ has no dents, $q$ lies in $K$. But all points of $L$ are farther from $q$ than $\varepsilon$. This is a contradiction.
+Suppose that $p = \left(1 - \frac\varepsilon r\right)k$ with $k$ in $K$ does not lie in $L$. As $L$ is closed, it has a point $a$ that is nearest to $p$. Take the line through $p$ at a right angle to the segment from $p$ to $a$. All of $L$ lies strictly on the side of $a$. For if a point $b$ of $L$ were on the line or behind it, the angle at $a$ between the directions to $p$ and to $b$ would be smaller than a right angle. The segment from $a$ to $b$ belongs to $L$, as $L$ has no dents, and near $a$ it would have points that are nearer to $p$ than $a$ is.
+
+Let $q$ be the point that one reaches from $p$ by going a distance $\varepsilon$ to the other side, at a right angle to the line. Then $q = \left(1 - \frac\varepsilon r\right)k + \frac\varepsilon r\,d$, where $d$ has the distance $r$ from $0$. So $d$ lies in $K$, and $q$ divides the segment from $k$ to $d$. As $K$ has no dents, $q$ lies in $K$. But all points of $L$ are farther from $q$ than $\varepsilon$. This is a contradiction.
 :::
 
 :::piece squeeze
@@ -367,19 +383,19 @@ Use the last result twice, once for $K$ and $L = K_j$, and once with the two exc
 +++ Ours
 Let the disc have its centre in $0$. For late $j$ the form $K_j$ contains $\lambda K$ with $\lambda$ as near to $1$ as one likes. So $K_j$ too contains a disc about $0$, whose radius is not much smaller. Now exchange the two: for late $j$ also $K$ contains $\lambda K_j$.
 
-If one form without dents lies in another, its area is not larger, and *its border is not longer*. For the length of a border is the least number that is not exceeded by any polygon with its corners on the border, one after the other. Such a polygon in the inner form is made from the outer form by finitely many straight cuts, and each cut replaces a piece of the border by a straight way. So the area of $K_j$ is between $\lambda^2$ and $\lambda^{-2}$ times that of $K$, and the length of its border between $\lambda$ and $\lambda^{-1}$ times that of $K$.
+All these forms contain discs. If one form of this kind without dents lies in another, its area is not larger, and *its border is not longer*. For the length of such a border is the least number that is not exceeded by any polygon with its corners on the border, one after the other. Such a polygon in the inner form is made from the outer form by finitely many straight cuts, and each cut replaces a piece of the border by a straight way. So the area of $K_j$ is between $\lambda^2$ and $\lambda^{-2}$ times that of $K$, and the length of its border between $\lambda$ and $\lambda^{-1}$ times that of $K$.
 :::
 
-Now we can write the missing half. A fence of the length $1$ never encloses more than a square of the side $1$. So there is a least number $a$ that no enclosed area exceeds. Choose forms $K_1, K_2, \dots$ whose areas tend to $a$. We may assume that they have no dents, for as we have seen a rope around a form makes it only better. Shift them into one square. By the selection a part of them settles down to a form $K$ without dents.
+Now we can write the missing half. Two points of a fence of the length $1$ are at most $\frac12$ apart, for one of the two ways between them along the fence is not longer than that. The points of a form that are farthest to the left, to the right, above and below lie on its fence. So each form with such a fence can be shifted into one and the same square of the side $1$, and its area is at most $1$. So there is a least number $a$ that no enclosed area exceeds. Choose forms $K_1, K_2, \dots$ whose areas tend to $a$. We may assume that they have no dents, for as we have seen a rope around a form makes it only better. Shift them into the square. By the selection a part of them settles down to a form $K$ without dents.
 
-Could $K$ be a mere segment or a point? Then the forms would be enclosed in thinner and thinner strips, and their areas would tend to $0$. But $a$ is not $0$. So $K$ contains a disc, and its area is $a$, and its border has the length $1$. *It is a best form.* By Steiner's proof it is a circle.
+Could $K$ be a mere segment or a point? Then the forms would be enclosed in thinner and thinner strips, and their areas would tend to $0$. But $a$ is not $0$. So $K$ contains a disc. Then its border is a closed line that does not cross itself, its area is $a$, and its border has the length $1$. *It is a best form.* By Steiner's proof its fence is a circle.
 
 :::law The fence
-Among all forms that one can enclose with a fence of the length $1$, the circle has the largest area, $\frac1{4\pi}$, and no other form has the same area.
+The largest area that one can enclose with a fence of the length $1$ is $\frac1{4\pi}$. A form has this area exactly if its fence is a circle.
 :::
 
 :::read R:dev.ana.fourier.isoperimetric.always-improve | The same theorem, seen by a different eye
-There it is proved by splitting the fence into waves.
+There it is proved for smooth fences, by splitting the walk along the fence into waves.
 :::
 
 The best form is there, and this time we also know it. It need not be so.
@@ -393,7 +409,7 @@ Take covers whose areas tend to the least possible value, and select. Why is the
 +++ Ours
 Let $a$ be the greatest number such that every cover has at least the area $a$. Take covers $K_1, K_2, \dots$ with areas that tend to $a$, all of them at most $1$. Each contains a disc with the diameter $1$. Shift them so that it has its centre in $0$. If $K_j$ has a point at the distance $\ell$ from $0$, it contains the triangle with this point and the diameter of the disc at a right angle to the direction of the point. Its area is $\frac\ell2$, so $\ell \le 2$. So all covers lie in one square, and we can select: a part of them settles down to a form $K$ without dents. It contains the disc, for it is closed. So its area is the limit $a$.
 
-*$K$ is a cover.* Let $M$ be a thing of the given kind. We may assume that it is closed. For each of the selected forms there is a movement $g_j$ that brings $M$ into $K_j$. A movement is given by an angle, a shift and the choice of a side. These shifts are bounded, as all forms lie in one square. So a part of the movements tends to a movement $g$. For each point $m$ of $M$ the points $g_j(m)$ of $K_j$ tend to $g(m)$. So $g(m)$ lies in $K$. So $g$ brings $M$ into $K$.
+*$K$ is a cover.* Let $M$ be a thing of the given kind. We may assume that it is closed and not empty. For each of the selected forms there is a movement $g_j$ that brings $M$ into $K_j$. Choose a point $m_0$ of $M$. A movement is given by the choice of a side, by an angle from $0$ to a full turn about $m_0$, and by the shift that then brings $m_0$ to $g_j(m_0)$. These shifts are bounded, as $g_j(m_0)$ lies in $K_j$ and all forms lie in one square. So infinitely many of the movements have the same side, and a part of these has angles and shifts that tend to those of a movement $g$. For each point $m$ of $M$ the points $g_j(m)$ of $K_j$ tend to $g(m)$. So $g(m)$ lies in $K$. So $g$ brings $M$ into $K$.
 :::
 
 So a smallest cover exists. *Nobody knows what it looks like.* Henri Lebesgue asked for it in 1914.
@@ -461,7 +477,7 @@ Its beginnings would form a family. Which words belong to it, and how many child
 +++ Ours
 Call a finite word good if it is a part of the given text and contains no forbidden word. There are good words of each length $m$. For only finitely many words have a length of at most $m$. When all of them have had their turn, take a possible text without the words forbidden up to then. Its first $m$ letters are a good word.
 
-A beginning of a good word is good. So the good words form a family: the children of a word are the good words with one letter more. Each has finitely many children, and the family is infinite. So there is an endless branch, and it is the text $C$.
+A beginning of a good word is good. So the good words form a family. It begins with the empty word, and the children of a word are the good words that one gets by writing one more letter at its end. Each has finitely many children, and the family is infinite. So there is an endless branch, and it is the text $C$.
 :::
 
 :::try calm
@@ -469,7 +485,7 @@ Show that $C$ is calm.
 +++ A hint
 Suppose that a part $w$ of $C$ makes one wait for longer and longer. Use the endless branch once more, and find a text without $w$.
 +++ Ours
-Let $w$ be a part of $C$. So $w$ is not forbidden. Suppose that in $C$ there are arbitrarily long stretches without $w$. The parts of $C$ that do not contain $w$ then form a family with members of each length, and its endless branch is a text $C'$. All parts of $C'$ are parts of $C$. So $C'$ is possible, avoids all forbidden words and does not contain $w$. But then $w$ would have been forbidden when its turn came, a contradiction. So some length $d$ is so large that each stretch of $d$ letters of $C$ contains $w$.
+Let $w$ be a part of $C$. So $w$ is not forbidden. Suppose that in $C$ there are arbitrarily long stretches without $w$. The parts of $C$ that do not contain $w$ then form a family in the same way, with members of each length, and its endless branch is a text $C'$. All parts of $C'$ are parts of $C$. So $C'$ is possible, avoids all forbidden words and does not contain $w$. But then $w$ would have been forbidden when its turn came, a contradiction. So some length $d$ is so large that each stretch of $d$ letters of $C$ contains $w$.
 :::
 
 The endless branch was used twice, once to find the text, and once to find one number $d$ for all places.
@@ -482,7 +498,7 @@ We have found many numbers that are enough for all: $N$ steps, $N$ looks, a dist
 :::try tower
 Play with the balls under a new rule: *in step number $k$ you may put in at most $k$ balls.* So one may put in more and more. In the box is a single ball. Why is there, for each number on it, a bound for all games? Find a game that begins with a $3$ and lasts four steps, and one that begins with a $4$ and lasts fourteen. How long does the game of the hint last with a $5$?
 +++ A hint
-Always put in as many balls as allowed, each with a number that is smaller by just $1$. Let $f_m(k)$ be the number of the next step if a ball with the number $m$ is taken out in step $k$, and then all its descendants. Then $f_1(k) = k + 1$.
+Always put in as many balls as allowed, each with a number that is smaller by just $1$. And when you have put in balls, finish one of them with all its descendants before you take out the next one. Let $f_m(k)$ be the number of the next step if a ball with the number $m$ is taken out in step $k$, and then all its descendants. Then $f_1(k) = k + 1$.
 +++ Another hint
 In step $k$ the ball $m$ is replaced by $k$ balls with the number $m - 1$. So $f_m(k)$ comes from $k + 1$ by applying $f_{m-1}$ in all $k$ times. Find formulas for $f_2$ and $f_3$.
 +++ Ours
@@ -492,10 +508,10 @@ If one applies $f_1$ to $k + 1$ in all $k$ times, one gets $f_2(k) = 2k + 1$. Ap
 $$f_3(k) = 2^k(k + 2) - 1 .$$
 The game begins with step $1$. From a $3$ we get $f_3(1) = 5$, that is four steps. From a $4$ we get $f_4(1) = f_3(2) = 15$, that is fourteen steps. From a $5$ we get
 $$f_5(1) = f_4(2) = f_3(f_3(3)) = f_3(39) = 2^{39} \cdot 41 - 1 = 22\,539\,988\,369\,407 .$$
-So one can play for more than twenty-two million million steps. With a step in each second this takes more than seven hundred thousand years.
+So the game that begins with a $5$ lasts exactly $f_5(1) - 1 = 22\,539\,988\,369\,406$ steps, more than twenty-two million million. With a step in each second this takes more than seven hundred thousand years.
 :::
 
-And with a $6$? Then $f_6(1) = f_5(2)$ is a number that cannot be written down with all its digits, not even with one digit on each atom of the earth. The game still ends, and there is still one number for all games. It is the *same law* that promises a bound in both cases. In the first it is $111$, and in the last it is at least this monster.
+And with a $6$? Then $f_6(1) = f_5(2) = f_4(f_4(3))$. We have $f_3(4) = 95$, and $f_3(95) = 97 \cdot 2^{95} - 1$ is larger than $10^{30}$. If one applies $f_3$ once more, one gets $f_4(3)$, so this number is larger than $2^{10^{30}}$. And $f_6(1)$ is larger than $2$ to the power $f_4(3)$. So it has far more than $10^{60}$ digits. The earth has about $10^{50}$ atoms, so one digit on each atom would not be enough. The game still ends, and there is still one number for all games. It is the *same law* that promises a bound in both cases. For the ten balls and a $3$ it is $111$. Here each bound is at least $f_6(1) - 1$, for the game of the hint has so many steps.
 
 So what one gets from the law is that a number exists. Sometimes one can find it by trying everything, as with the streams: one goes through all plays, also after a yes. This comes to an end, and then one can count the looks. But the law does not say beforehand how long this will take. For the umbrellas and the calm texts the proof does not even say how to look. Whoever wants to know the number has to go back to the case in hand, as we did with the ten balls.
 
@@ -527,7 +543,7 @@ $$0 \le \int_{-1}^1 (u'(x) - 1)^2\,dx = \int_{-1}^1 u'(x)^2\,dx - 4 + 2 .$$
 So each road costs at least $2$, and it costs $2$ only if $u'(x) = 1$ everywhere. The straight road is the cheapest, and there is no other.
 :::
 
-The better and better roads do not settle down to a road. They become steeper and steeper, and what they tend to is a wall. The wall is not in the space of roads. All these better and better roads lie between the heights $-1$ and $1$. So we could have allowed only roads between these heights. Then *the space is bounded, and still something is missing*.
+The better and better roads do not settle down to a road. They become steeper and steeper. If one looks at their graphs as forms, these tend to two level pieces with a wall between them, and this is not the graph of a function. If one measures by the greatest difference of the heights, they tend to nothing at all. The wall is not in the space of roads. All these better and better roads lie between the heights $-1$ and $1$. So we could have allowed only roads between these heights. Then *the space is bounded, and still something is missing*.
 
 :::try bumps
 Let $X$ be the set of all continuous functions on the numbers from $0$ to $1$ with values from $0$ to $1$. The distance of two functions is the greatest difference of their values. Give each function an umbrella with the radius $\frac12$. Show that finitely many are not enough.
@@ -537,7 +553,7 @@ Find infinitely many functions, any two of which have the distance $1$.
 Let $f_n$ be $0$ outside the stretch from $\frac1{n+1}$ to $\frac1n$, and let it rise to $1$ in the middle of this stretch and fall again. Where one of these functions is not $0$, all others are $0$. So any two of them have the distance $1$. Under one umbrella with the radius $\frac12$ there can be at most one of them, for two functions under it are nearer to each other than $1$. So finitely many umbrellas cover only finitely many of the $f_n$.
 :::
 
-Here no function is missing, and still finitely many umbrellas are not enough. In a space with ten coordinates, or a thousand, a bounded set has room for only finitely many points any two of which have at least the distance $1$. Among the functions there is room for infinitely many. The forms are different. They too can differ at infinitely many places, but on each squared paper there are only finitely many tables.
+Here no function is missing. Let $f_1, f_2, \dots$ be functions of this set, and for each $\varepsilon > 0$ let there be an $N$ such that any two of the functions from number $N$ on have a distance less than $\varepsilon$. Then at each point the values tend to a number $f(x)$ from $0$ to $1$. Keep one function $f_n$ with $n \ge N$ and let the number of the other one grow. One sees that $f(x)$ and $f_n(x)$ differ by at most $\varepsilon$, for all $x$ with the same $n$. So the distances from $f$ tend to $0$. And near a point $f_N$ changes by less than $\varepsilon$, so $f$ changes by less than $3\varepsilon$. Hence $f$ is continuous too. And still finitely many umbrellas are not enough. In a space with ten coordinates, or a thousand, a bounded set has room for only finitely many points any two of which have at least the distance $1$. Among the functions there is room for infinitely many. The forms are different. They too can differ at infinitely many places, but on each squared paper there are only finitely many tables.
 
 :::read R:dev.top.compact.three-forms.one-more-axis | What does compactness mean for a distance?
 Two things together: nothing is missing, and for each radius finitely many balls are enough.
@@ -561,7 +577,7 @@ For each $x$ choose an hour $n(x)$ at which the candle at $x$ is lower than a ce
 :::
 
 :::try polynomials
-**A short piece knows the whole.** A polynomial is at most $1$ in size on the numbers from $0$ to $\frac1{10}$. Nothing is said about its values further on. Show that there is one number $C$ that is a bound for *all* such polynomials of degree at most $10$. Is there one for all polynomials?
+**A short piece knows the whole.** A polynomial is at most $1$ in size on the numbers from $0$ to $\frac1{10}$. Nothing is said about its values further on. Show that there is one number $C$ such that *all* such polynomials of degree at most $10$ are at most $C$ in size on the numbers from $0$ to $1$. Is there such a number for the polynomials of all degrees together?
 +++ A hint
 A polynomial of degree at most $10$ is given by eleven numbers. Look first at those for which the sizes of the eleven coefficients add up to $1$.
 +++ Ours
@@ -577,7 +593,7 @@ Now let $p$ be any polynomial of degree at most $10$, not $0$, with $m(p) \le 1$
 +++ A hint
 Ask a question about streams, and make it honest.
 +++ Ours
-Ask of a stream: "at which place is the first word of the list completed?" Look at the places of the stream in their order, one by one, and stop as soon as the part seen contains a word of the list. By assumption this happens for each stream. So there is a number $N$ such that for each stream $N$ looks are enough. So each word of the length $N$ contains a word of the list, and this word has at most the length $N$. The list contains only finitely many words of such a length. They are enough.
+Look at the places of the stream in their order, one by one. After $n$ looks compare the part seen with the first $n$ words of the list, and stop as soon as it contains one of them. By assumption this happens for each stream. For some word of the list, say the word number $i$, is completed at some place $p$, and after $n$ looks, where $n$ is the greater of $i$ and $p$, one stops at the latest. So the question is honest, and there is a number $N$ such that for each stream $N$ looks are enough. So each stream contains one of the first $N$ words of the list. They are enough.
 
 In the example the first three words are enough. A stream without $11$ and $00$ alternates, so among its first five letters there is $0101$.
 :::
@@ -604,15 +620,15 @@ It would be easy to find such a $d$ for each $m$. That the same $d$ is enough fo
 
 *The smallest cover.* It exists, as we have seen. The best cover that is known has an area of about $0.8441$, and it comes from Philip Gibbs, who announced it in 2018. Peter Brass and Mehrbod Sharifi showed in 2005 that no cover has less than $0.832$. A [preprint of August 2026](https://arxiv.org/abs/2608.30538) by Ujjwal Mishra claims $0.8344$ instead. In between the smallest one is hidden.
 
-*A blanket for a worm.* Leo Moser asked in 1966 for the smallest form that can hide every curve of the length $1$. Among the forms without dents there is a smallest one, for the same reason. In 2021 Chatchawan Panraksa and Wacharin Wichiramala showed that a slice of a disc with the radius $1$ and an angle of $30^\circ$ is enough, with an area of about $0.2618$. In a [preprint of September 2026](https://arxiv.org/abs/2609.21968) Ethan Keller claims that a form with four corners and an area of about $0.2463$ is enough, and that no form without dents below $0.239$ will do. Nobody knows the smallest one.
+*A blanket for a worm.* Leo Moser asked in 1966 for the smallest form that can hide every curve of the length $1$. Among the forms without dents there is a smallest one, by the same proof. For a worm can lie in a circle, so each of these forms contains a disc with the radius $\frac1{2\pi}$. It takes the place of the disc with the diameter $1$. In 2021 Chatchawan Panraksa and Wacharin Wichiramala showed that a slice of a disc with the radius $1$ and an angle of $30^\circ$ is enough, with an area of about $0.2618$. In a [preprint of September 2026](https://arxiv.org/abs/2609.21968) Ethan Keller claims that a form with four corners and an area of about $0.2463$ is enough, and that no form without dents below $0.239$ will do. Nobody knows the smallest one.
 
 :::found
 - The law of the endless branch, and why each game with the box of balls ends
-- From each to all: where there are finitely many moves, one number of steps is enough for all plays
+- From each to all: if there are finitely many moves in each position and each play from the beginning ends, one number of steps is enough for all these plays
 - A search through all endless streams that comes to an end
 - Finitely many umbrellas cover the street, and what this says about derivatives
 - For a continuous function on the street one distance is enough for all points
-- On a compact set a continuous function has a greatest value
+- On a compact set that is not empty a continuous real function has a greatest value
 - From each sequence of forms one can select a part that settles down, so the best fence and the smallest cover exist
 - Hidden in each endless text there is a calm one, and what this says about coloured numbers
 - If each stream contains a word of a list, finitely many words of the list are enough
@@ -624,9 +640,9 @@ It would be easy to find such a $d$ for each $m$. That the same $d$ is enough fo
 :::
 
 :::ours
-From "for each there is a number" one may not conclude that there is a number for all. The numbers may grow without bound. Three things help. One comes to each case by steps, with only finitely many choices in each step. No endless row of steps leads to a case that is missing. And the number of a case is also enough for all cases that go along with it for long enough. Then one number is enough for all. For if none were, one could at each step choose a way on which none is enough. These steps lead to a case. It has a number, and from some step on this number is enough for all cases that are still on the way. This is a contradiction.
+From "for each there is a number" one may not conclude that there is a number for all. The numbers may grow without bound. Let us speak of numbers for which a larger one is always enough too. Then three things help. One comes to each case by steps, with only finitely many choices in each step. No endless row of steps leads to a case that is missing. And the number of a case is also enough for all cases that go along with it for long enough. Then one number is enough for all. For if none were, one could at each step choose a way on which none is enough. These steps lead to a case. It has a number, and from some step on this number is enough for all cases that are still on the way. This is a contradiction.
 
-A space is called compact if this always succeeds there: whatever numbers are given, one of them is enough for all, as soon as the number of each case also serves the cases near enough to it. A street with both its ends is of this kind, and so are the endless rows of zeros and ones and the forms on a sheet of paper. In such a space finitely many of infinitely many umbrellas suffice, a continuous function has a greatest value, and a proof that begins with "take the best one" is a proof.
+A space is called compact if finitely many of its umbrellas always suffice, whatever sizes they have. Let each case have a number that also serves the cases near enough to it. Then in a compact space that is not empty the greatest of finitely many of these numbers is enough for all. (If smaller numbers are the better ones, as with distances, take the smallest. If there are no cases at all, any number will do.) A street with both its ends is of this kind, and so are the endless rows of zeros and ones and the forms on a sheet of paper. If such a space is not empty, a continuous real function on it has a greatest value. So a proof that begins with "take the best one" is a proof there, if the quantity that is to be greatest is continuous.
 
 There are three warnings. One missing point can be enough to spoil everything. If in one step there are infinitely many choices, all can be lost as well, as with the balls or with the functions on a stretch. And the law does not say how large the number is. To find that out is work of its own.
 :::

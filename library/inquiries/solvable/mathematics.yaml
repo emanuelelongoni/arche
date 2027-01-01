@@ -53,7 +53,7 @@
   lean: {scope: To be written., status: open}
 - id: four-and-five
   place: 'The law "Four states and five"'
-  claim: 'Every finite automaton with at most four states is a quotient of a part of a cascade of resettable switches and cyclic counters. The automaton with five states whose inputs are the $20$ cycles of length three is not.'
+  claim: 'Every finite automaton with at most four states is a quotient of a part of a finite cascade of resettable switches and finite cyclic counters. The automaton with five states whose inputs are the $20$ cycles of length three is not.'
   lean: {scope: To be written., status: open}
 - id: simple-on-wheels
   place: 'Try simple'
@@ -65,7 +65,15 @@
   lean: {scope: To be written., status: open}
 - id: motions
   place: 'Try sheet'
-  claim: 'In the coordinates $x \mapsto R_\alpha(x + z)$ the motions $R_\beta$ and $x \mapsto x + v$ act from the left as $(\alpha, z) \mapsto (\alpha + \beta, z)$ and $(\alpha, z) \mapsto (\alpha, z + R_{-\alpha}v)$. Every nested commutator of depth two of proper motions of the plane is the identity.'
+  claim: 'In the coordinates $x \mapsto R_\alpha(x - z)$ the motions $R_\beta$ and $x \mapsto x + v$ act from the left as $(\alpha, z) \mapsto (\alpha + \beta, z)$ and $(\alpha, z) \mapsto (\alpha, z - R_{-\alpha}v)$. For any four proper motions $a, b, c, d$ of the plane $[[a, b], [c, d]]$ is the identity.'
+  lean: {scope: To be written., status: open}
+- id: triangular-matrices
+  place: 'After Try matrices'
+  claim: 'Let $U$ and $X$ be square matrices of the same finite size with ones on the diagonal and zeros below it. Then $(UX)_{ij} = X_{ij} + U_{ij} + \sum_{i < r < j} U_{ir}X_{rj}$ for $i < j$.'
+  lean: {scope: To be written., status: open}
+- id: cube-wheels
+  place: 'Try cube'
+  claim: 'Let $A$ be a quarter turn of the cube that exchanges the first two axes and $B$ a turn that permutes the three axes cyclically. Each turn is $A^iB^jD$ for exactly one $i \in \{0, 1\}$, $j \in \{0, 1, 2\}$ and $D$ among the four turns that keep each axis, and $D$ is determined by whether it reverses the first and the second axis.'
   lean: {scope: To be written., status: open}
 - id: few-settings
   place: 'Try few'

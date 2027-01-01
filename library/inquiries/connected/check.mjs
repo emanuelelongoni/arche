@@ -60,13 +60,16 @@ const sticks = (f) => {
 };
 assert.deepEqual(X.frames.map(X.pieces), [2, 1, 2, 1]);
 X.frames.forEach(sticks);
+let tested = 0;
 for (let k = 0; k < 300; k++) {
   const f = Array.from({ length: 4 }, () => 1 + 5 * rnd()), s = f.reduce((x, y) => x + y), flat = [0, 1, 2, 3, 4, 5, 6, 7].some((m) => Math.abs(f.reduce((x, y, i) => x + (m & (1 << i) ? -y : y), 0)) < 0.3);
   if (Math.max(...f) < s / 2 && !flat) {
     const [low, high] = X.doors(f);
     assert.equal(low === high ? 2 : 1, X.pieces(f), String(f));
+    tested++;
   }
 }
+assert.equal(tested, 222);
 
 // roots: pull at random, the partners stay mirror images, the number of real ones is even; and the way to two real ones
 {
@@ -115,7 +118,12 @@ for (let k = 0; k < 300; k++) {
 
 // the moth
 close(Math.hypot(...X.moth(1)), 2), close(Math.hypot(...X.moth(2)), 1.5);
-assert(X.mothWords(1).startsWith("0 rounds") && X.mothWords(2).startsWith("1 round "));
+assert.equal(X.mothWords(1), "0 rounds flown. Time left: 1.00. The moth is 100 cm outside the circle.");
+assert.equal(X.mothWords(2), "1 round flown. Time left: 0.50. The moth is 50 cm outside the circle.");
+assert.equal(X.mothWords(1.99), "0.99 rounds flown. Time left: about 0.50. The moth is about 50 cm outside the circle.");
+assert.equal(X.mothWords(11), "10 rounds flown. Time left: 1/1 024. The moth is about 9.1 cm outside the circle.");
+// four clear signs, but one is too near to 0 for the drawing: the row is not lit
+assert.equal(X.row([[-90, -70], [80, -95], [35, 60], [10, 35]]), "++++"); assert(X.row([[-90, -70], [80, -95], [35, 60], [10, 35]], 250).includes("0"));
 close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
 
 // thirteen points: the same table, the third weight formula, the way never leaves out one half
@@ -124,6 +132,12 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
   assert.equal(X.all.length, 286);
   assert.deepEqual(X.changed(X.thirteen(...X.two)), []);
   assert.equal(X.onLine.length, 19);
+  // the grey lines are those of the present picture
+  assert.deepEqual(X.inLine(X.thirteen(...X.one)), X.onLine);
+  assert.deepEqual(X.inLine(X.thirteen(...X.two)), X.onLine);
+  const half = X.thirteen(0.5, 0.4, 0.4), now = X.inLine(half).map(String);
+  assert(now.includes("8,11,12") && X.onLine.every((t) => now.includes(String(t))));
+  assert.equal(String(X.changed(half)[0]), "2,7,8");
   assert.notEqual(one[X.all.findIndex((t) => String(t) === "8,11,12")], 0);
   const d = (p, t) => X.det(...t.map((i) => p[i - 1]));
   let same = 0;
@@ -140,6 +154,24 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
     assert.equal(inside, A || B, `${s} ${t} ${u}`);
   }
   assert(same > 1000);
+  // the table is that of the points in the drawing, also where a total weight is negative; and where a total is 0 a point is lost
+  const flat = (p) => p.map((w) => [(0.3 * w[0] * X.unit[0] + 2 * w[1] * X.unit[1] + w[2]) / X.total(w), (w[0] * X.unit[0] + 0.5 * w[1] * X.unit[1] + 3 * w[2]) / X.total(w)]);
+  const side = Math.sign(X.area(...flat(X.thirteen(...X.one)).slice(0, 3)));
+  const drawn = (p) => ((q) => X.all.map((t) => ((a) => (Math.abs(a) < 1e-7 ? 0 : side * Math.sign(a)))(X.area(...t.map((i) => q[i])))))(flat(p));
+  for (const v of [X.one, X.two, [0.1, 0.1, 0.6]]) assert.deepEqual(X.table(X.thirteen(...v)).map((x) => x + 0), drawn(X.thirteen(...v)).map((x) => x + 0));
+  assert.equal(X.changed(X.thirteen(0.1, 0.1, 0.6)).length, 76);
+  assert.deepEqual(X.lost(X.thirteen(0.035, 0.063, 0.376)), [10]);
+  assert.deepEqual([...X.lost(X.thirteen(...X.one)), ...X.lost(X.thirteen(...X.two))], []);
+}
+
+// what the drawing of the thirteen points cannot show is said
+{
+  const corners = [[20, 510], [620, 510], [278, 15]], view = [-20, -25, 660, 560];
+  const say = (...v) => { const p = X.thirteen(...v); return X.unseen(p.map((w) => [0, 1].map((k) => w.reduce((s, x, i) => s + (x * X.unit[i] * corners[i][k]) / X.total(w), 0))), X.lost(p), view); };
+  assert.equal(say(...X.one) + say(...X.two), "");
+  assert.equal(say(0.1, 0.1, 0.6), " The points 11 and 13 lie outside this drawing. Some points coincide, or nearly: 7 with 10.");
+  assert.equal(say(0.5, 0.2, 0.4), " Some points coincide, or nearly: 3 with 13 and 5 with 11.");
+  assert.deepEqual([1 / 4, 1 / 3, 5 / 12, 7 / 12, 0.333].map(X.share), ["0.250", "1/3 ≈ 0.333", "5/12 ≈ 0.417", "7/12 ≈ 0.583", "0.333"]);
 }
 
 // painting: only the square without a line and the two discs can be painted without a seam

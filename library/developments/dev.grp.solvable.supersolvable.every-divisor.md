@@ -31,16 +31,16 @@ How would one build a subgroup for a given divisor? One goes [down a chain of no
 A finite group $G$ is called *supersolvable* if there is a chain $G = G_0 \supset G_1 \supset \cdots \supset G_n = \{e\}$ of subgroups, each of them *normal in $G$*, such that each layer $G_i/G_{i+1}$ has a prime number of elements.
 :::
 
-[For infinite groups](/atom/grp.solvable.supersolvable-group) one asks for cyclic layers.
+[For infinite groups](/atom/grp.solvable.supersolvable-group) one asks for cyclic layers. But from here on all groups are finite.
 
 :::pause
-Which of these are supersolvable: a commutative finite group, the symmetries of a regular polygon with $n$ corners, a group whose order is a power of a prime $p$? For the last one use that [such a group has an element $z \ne e$ that commutes with all others](/read/dev.grp.actions.class-equation.conjugating-itself).
+Which of these are supersolvable: a commutative finite group, the symmetries of a regular polygon with $n$ corners, a group whose order is a power of a prime $p$? For the last one use that [such a group, if it is not $\{e\}$, has an element $z \ne e$ that commutes with all others](/read/dev.grp.actions.class-equation.conjugating-itself).
 +++
-All of them. In a commutative group every subgroup is normal, and there is a subgroup with a prime number of elements by Cauchy's theorem. Divide by it and go on.
+All of them. The group $\{e\}$ has a chain without any layer. In a commutative group every subgroup is normal, and if it is not $\{e\}$, there is a subgroup with a prime number of elements by Cauchy's theorem. Divide by it and go on until $\{e\}$ is reached.
 
 For the polygon take the rotations, with two cosets. The rotations form a cyclic group, and conjugating with a reflection turns each rotation into its inverse. So every subgroup of the rotations is normal, and one can go down in prime steps.
 
-In a group whose order is a power of $p$ some power of $z$ has order $p$. It generates a normal subgroup with $p$ elements. Divide by it and go on.
+In a group whose order is $p^n$ with $n \ge 1$ let $z$ have the order $p^k$. Then $z^{p^{k-1}}$ has the order $p$. It generates a normal subgroup with $p$ elements. Divide by it and go on.
 :::
 
 The words *normal in $G$* are the point.
@@ -79,7 +79,7 @@ Let $G$ be supersolvable with the chain $G_i$, and let $H$ be a subgroup. Which 
 +++
 $H \cap G_i$ is normal in $H$. Two elements of $H \cap G_i$ lie in the same coset of $H \cap G_{i+1}$ exactly if they lie in the same coset of $G_{i+1}$. So the layer is a subgroup of $G_i/G_{i+1}$. It has a prime number of elements or only one, and then one leaves out a term.
 
-In $G/N$ one takes the images $G_iN/N$. The layers are images of those of $G$.
+In $G/N$ one takes the images $G_iN/N$. The layers are images of those of $G$, so again they have a prime number of elements or only one.
 :::
 
 :::atom grp.solvable.supersolvable-closure | Subgroups, quotients and one way up
@@ -88,7 +88,9 @@ In $G/N$ one takes the images $G_iN/N$. The layers are images of those of $G$.
 (b) Let $N$ be a *cyclic* normal subgroup of $G$, and let $G/N$ be supersolvable. Then $G$ is supersolvable.
 :::
 
-For (b) a finite cyclic group $N$ has [only one subgroup of each order](/read/dev.grp.foundations.cyclic-by-counting.counts). So conjugating with $g$ carries each subgroup of $N$ to itself, and they are all normal in $G$.
+For the product in (a) let $G_i$ and $H_j$ be chains of the two groups $G$ and $H$. Take the terms $G_i \times H$ down to $\{e\} \times H$, and then $\{e\} \times H_j$ down to $\{e\}$. One conjugates in each place alone, so all of them are normal in $G \times H$. In each step only one place changes, and the layer is that of the old chain.
+
+For (b) take a chain of $G/N$. Its terms have the form $K_i/N$, and the $K_i$ go from $G$ down to $N$, with the same layers. It remains to go on inside $N$. A finite cyclic group $N$ has [only one subgroup of each order](/read/dev.grp.foundations.cyclic-by-counting.counts). So conjugating with $g$ carries each subgroup of $N$ to itself, and they are all normal in $G$.
 
 :::atom grp.solvable.false-supersolvable-closed-under-extensions | And without the word cyclic?
 Let $N$ be a normal subgroup of $G$, and let $N$ and $G/N$ be supersolvable. Then $G$ is supersolvable.
@@ -124,13 +126,15 @@ This is false. The witness is the group of the opening, $S_4$.
 
 The layers of a supersolvable group have prime orders. In which order do the primes come? In the six permutations of three letters $3$ lies below and $2$ above, and it cannot be the other way round.
 
-Look at two neighbouring layers, the lower one with $p$ elements and the upper one with $q$ elements, and let $p < q$. Divide by everything below. Then there is a normal subgroup $X$ of $G$ with $pq$ elements.
+Look at two neighbouring layers, the lower one with $p$ elements and the upper one with $q$ elements, and let $p < q$. Let $K$ be the term below both layers. In $G/K$ the two layers form a normal subgroup $X$ with $pq$ elements.
 
 :::pause
-How many subgroups with $q$ elements has $X$? Why is this subgroup normal even in $G$?
+How many subgroups with $q$ elements has $X$? Why is this subgroup normal even in $G/K$?
 +++
-By Sylow's theorem their number divides $p$ and is $1$ more than a multiple of $q$. As $p < q$, it is $1$. Conjugating with an element of $G$ carries $X$ to itself, so also its only subgroup with $q$ elements.
+By Sylow's theorem their number divides $p$ and is $1$ more than a multiple of $q$. As $p < q$, it is $1$. Conjugating with an element of $G/K$ carries $X$ to itself, so also its only subgroup with $q$ elements.
 :::
+
+This subgroup of $G/K$ has the form $Q/K$, where $Q$ is normal in $G$. Put $Q$ in the place of the old term between the two layers. Then the layer with $q$ elements lies below the one with $p$.
 
 *So one can take the larger prime below.* Such an exchange can be repeated as long as somewhere a smaller prime lies directly below a larger one. Each time [one pair fewer stands in the wrong order][^sort]. So it ends.
 
@@ -138,7 +142,7 @@ By Sylow's theorem their number divides $p$ and is $1$ more than a multiple of $
   A group with $2 \cdot 3 \cdot 7$ elements. Two exchanges are enough.
 
 :::atom grp.solvable.supersolvable-sylow-tower | The largest prime lies at the bottom
-Let $G$ be a finite supersolvable group. Then the chain can be chosen so that the primes do not increase from the bottom to the top. In particular the Sylow subgroup for the largest prime is normal, and there is a normal subgroup whose index is the smallest prime.
+Let $G$ be a finite supersolvable group. Then the chain can be chosen so that the primes do not increase from the bottom to the top. In particular, if $G \ne \{e\}$, the Sylow subgroup for the largest prime that divides $|G|$ is normal, and there is a normal subgroup whose index is the smallest such prime.
 :::
 
 ::drills sort
@@ -179,7 +183,7 @@ They are exactly the supersolvable groups. That these pass, we have seen. [That 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A finite group is supersolvable if it has a chain with layers of prime order whose terms are all normal in the whole group.
-- If one chain has such layers, every chain that cannot be refined has them. So one minimal normal subgroup with four elements excludes it.
+- If one chain of normal subgroups of $G$ has such layers, every chain of normal subgroups of $G$ that cannot be refined by normal subgroups of $G$ has them. So one minimal normal subgroup with four elements excludes it.
 - The property goes to subgroups and quotients. Upwards it goes over a cyclic normal subgroup, but not over every supersolvable one.
 - There is a subgroup for every divisor. The converse is false, as $S_4$ shows.
 - The larger primes can be sorted to the bottom, because a group with $pq$ elements has only one subgroup for the larger prime.

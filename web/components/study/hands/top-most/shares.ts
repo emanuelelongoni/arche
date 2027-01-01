@@ -4,7 +4,7 @@ export interface Turn {
   heads: number;
   tails: number;
 }
-/** The fewest results of one kind that bring the share to 99 or to 1 in a hundred. */
+/** After a positive number of results, half of them heads: the results of one kind that bring the share to 99 or 1 in a hundred. This is exact as long as all the numbers in it are safe integers, and approximate beyond. */
 export function answer(heads: number, all: number, up: boolean): Turn {
   const tails = all - heads;
   return up ? { who: "I", heads: Math.max(1, 99 * tails - heads), tails: 0 } : { who: "I", heads: 0, tails: Math.max(1, 99 * heads - tails) };
@@ -24,7 +24,7 @@ export function way(turns: Turn[], points = 40) {
     const m = t.heads + t.tails;
     for (let i = n ? 0 : 1; i <= points && m; i++) {
       const k = n ? n * ((n + m) / n) ** (i / points) - n : m ** (i / points);
-      // Within one turn heads and tails are mixed evenly.
+      // Within one turn heads and tails are mixed evenly. Where they alternate this is the share after each pair, drawn as one line.
       out.push([n + k, (h + (t.heads * k) / m) / (n + k)]);
     }
     h += t.heads;

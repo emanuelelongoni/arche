@@ -3,9 +3,9 @@ piles:
 - name: count
   title: Counting lists
   show: 3
-  place: before "Only the last columns are in danger"
-  note: '*Ask what is forbidden.* For each new column ask only which vectors are not allowed any more. The answer depends on how many columns are there,
-    and not on which.'
+  place: before "Most of the danger lies in the last columns"
+  note: '*Ask what is forbidden.* For each new column ask only which vectors are not allowed any more. They are the span of the columns before it. Which
+    vectors these are depends on the columns, but their number $q^k$ depends only on how many independent columns there are.'
   items:
   - id: dev.grp.linear.count.coin-tosses/three-orders
     marks: {purpose: count-by-avoiding-the-span, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: finite fields, load: 1, belief: The
@@ -29,8 +29,8 @@ piles:
     marks: {purpose: chance-of-the-next-column, capability: apply, about: [grp.linear.count-independent-tuples, grp.invertible.share], needs: [], world: a
         finite field, load: 1, belief: The danger is the same for every column.}
     form: choice
-    question: Over the field with two elements three independent columns with five entries each are given. A fourth column is chosen by tossing a coin for
-      each entry. With which chance are the four columns dependent?
+    question: Over the field with two elements three independent columns with five entries each are given. A fourth column is chosen by tossing a fair coin for
+      each entry, independently of the other entries and of the given columns. With which chance are the four columns dependent?
     options:
     - $\frac1{32}$
     - $\frac18$
@@ -40,7 +40,7 @@ piles:
     - This is the chance of one particular column. How many are forbidden?
     - Did you count the columns, or the sums of columns?
     - ''
-    - This is the chance for the last column of a square matrix.
+    - This would be the chance for a fifth column if the first four were independent.
     answer: 2
     explanation: The three columns have $2^3 = 8$ sums, the empty sum among them. The fourth column is in danger of being one of these $8$ among $2^5 =
       32$.
@@ -84,8 +84,8 @@ piles:
   title: One determinant after the other
   show: 2
   place: before the proof from memory
-  note: '*Equally many, but not for all.* The reason for equal numbers is a coset. Ask for each value of the determinant whether the matrices with this
-    value are one.'
+  note: '*Equally many for each value other than $0$.* The reason is that they form a coset of $SL_n(F)$. The matrices with the determinant $0$ lie outside the group and are
+    no coset. For $n = 1$ there is one of them, as for each other value. For $n \ge 2$ there are more: the share of the invertible ones is less than $1 - \frac1q$, so more than $\frac1q$ of all matrices have the determinant $0$, and less than $\frac1q$ each other value.'
   items:
   - id: dev.grp.linear.count.coin-tosses/determinant-three
     marks: {purpose: cosets-of-the-kernel, capability: apply, about: [grp.linear.order-of-sl], needs: [], world: a finite field, load: 2, belief: 'All values
@@ -109,7 +109,7 @@ piles:
     marks: {purpose: share-does-not-vanish, capability: explain, about: [grp.invertible.share], needs: [], world: finite fields, load: 1, belief: A large
         matrix has so many ways to fail that it hardly ever is invertible.}
     form: choice
-    question: A matrix with a million rows and a million columns is filled at random with elements of a field with $1009$ elements, each equally likely.
+    question: A matrix with a million rows and a million columns is filled with elements of a field with $1009$ elements. Each entry is chosen independently of the others, and all elements are equally likely.
       With which chance is it invertible?
     options:
     - Nearly $0$

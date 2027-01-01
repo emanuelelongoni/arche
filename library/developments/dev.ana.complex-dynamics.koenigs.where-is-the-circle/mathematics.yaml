@@ -1,8 +1,7 @@
 # The mathematics stated here in its own prose that no atom holds, with its certificates (R16).
 - id: m1
   place: The beginning and "What the square root hides"
-  claim: For t_0 = 0 and t_{n+1} = sqrt((1 + t_n)/2) we have t_n = cos(pi/2^(n+1)) and 2 * 4^n (1 - t_n) -> pi^2/4, and the first five values are the ones
-    given.
+  claim: For t_0 = 0 and t_{n+1} = sqrt((1 + t_n)/2) we have t_n = cos(pi/2^(n+1)) and 2 * 4^n (1 - t_n) -> pi^2/4, and for n = 0, ..., 4 these products, rounded to three places, are the ones given. From t_0 = cos(a) with 0 <= a <= pi they tend to a^2.
   lean:
     status: open
     scope: To be written.
@@ -14,7 +13,7 @@
     scope: To be written.
 - id: m3
   place: '"When the slope is zero"'
-  claim: For N(x) = (x + r^2/x)/2 and phi(x) = (x - r)/(x + r) we have phi(N(x)) = phi(x)^2.
+  claim: For r > 0, x > 0, N(x) = (x + r^2/x)/2 and phi(x) = (x - r)/(x + r) we have phi(N(x)) = phi(x)^2.
   lean:
     status: open
     scope: To be written.
@@ -26,7 +25,7 @@
     scope: To be written.
 - id: m5
   place: Problem "A fraction"
-  claim: For f(z) = z/(3 + z) and phi(z) = 2z/(2 + z) we have phi(f(z)) = phi(z)/3, and f^n(z) = 2z/(2 * 3^n + (3^n - 1)z).
+  claim: For |z| < 1, f(z) = z/(3 + z) and phi(z) = 2z/(2 + z) we have phi(f(z)) = phi(z)/3, and f^n(z) = 2z/(2 * 3^n + (3^n - 1)z).
   lean:
     status: open
     scope: To be written.

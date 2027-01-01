@@ -42,7 +42,7 @@ piles:
   title: How many steps?
   show: 2
   place: before "Where does the product come from"
-  note: '*Add the dimensions.* A slowest way uses each layer up, one dimension at a time.'
+  note: '*Add the dimensions.* If the layers have finite dimensions, no way has more steps than their sum. And a way that goes through the layers one after the other, and in each one down by one dimension at a time, has exactly so many.'
   items:
   - id: dev.ring.noether.down.five-steps/longest-chains
     marks:
@@ -104,7 +104,8 @@ piles:
   title: Down or up?
   show: 2
   place: before "What to take with you"
-  note: '*Down is the strong condition.* It gives up, and a common bound. Up alone gives neither.'
+  note: '*Down is the strong condition.* Down implies up, and it gives a common bound. Up alone implies neither down nor a common
+    bound, as the integers show.'
   items:
   - id: dev.ring.noether.down.five-steps/what-follows
     marks:
@@ -132,8 +133,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The first is the theorem. The integers refute the second. In $\mathbb{Z}$ also each climb is finite, and
-      there is no common bound.
+    explanation: The first is the theorem. The third holds since every prime ideal contains one of the finitely many maximal ideals
+      whose product is $0$, and so is equal to it. The integers refute the second. In $\mathbb{Z}$ also each climb is finite, and there is
+      no common bound.
     lean:
       scope: To be written.
       status: open

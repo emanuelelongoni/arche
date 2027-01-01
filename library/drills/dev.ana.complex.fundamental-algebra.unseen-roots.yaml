@@ -49,11 +49,11 @@ piles:
       load: 2
       belief: One may not use roots before they have been found.
     form: choice
-    question: 'In a proof someone writes: “Let $x_1,\dots,x_d$ be the roots of the real polynomial $f$ in some field $L\supseteq\mathbb{R}$.” It is not
+    question: 'In a proof someone writes: “Let $x_1,\dots,x_d$ be the roots of the nonconstant real polynomial $f$ in some field $L\supseteq\mathbb{R}$.” It is not
       yet known that $f$ has complex roots. What is right?'
     options:
     - 'The proof goes in a circle: roots are used to show that there are roots.'
-    - It is allowed, since such a field $L$ can be made for every $f$. That its elements are complex numbers is not used.
+    - It is allowed, since such a field $L$ can be made for every nonconstant $f$. That its elements are complex numbers is not used.
     - It is allowed, because one can take $L=\mathbb{C}$.
     - It is allowed only if $f$ is irreducible over $\mathbb{R}$.
     notes:
@@ -70,7 +70,7 @@ piles:
   title: Count the factors two
   show: 2
   place: after the staircase
-  note: '*What becomes smaller?* The degree itself grows quickly. Watch only how often it can be divided by two.'
+  note: '*What becomes smaller?* From an even degree of at least four the degree itself grows. Watch only how often it can be divided by two.'
   items:
   - id: dev.ana.complex.fundamental-algebra.unseen-roots/steps-to-odd
     marks:
@@ -82,7 +82,7 @@ piles:
       load: 2
       belief: A larger degree is always a harder case.
     form: numbers
-    question: From a degree $d$ one passes to the number $\frac{d(d-1)}2$ of pairs, and again, until the number is odd. How many steps does this take?
+    question: A polynomial of positive degree $d$ has a list of $d$ roots in a splitting field, each as often as it occurs. As long as $d$ is even, replace it by the number $\frac{d(d-1)}2$ of pairs of places in such a list. How many steps does it take until the number is odd?
     rows:
     - from $d=12$
     - from $d=16$
@@ -91,7 +91,7 @@ piles:
     - 2
     - 4
     - 1
-    explanation: If $d$ is even, each step takes away exactly one factor $2$. We have $12=4\cdot3$, $16=2^4$ and $98=2\cdot49$. So it takes $2$, $4$ and
+    explanation: If $d$ is even and positive, a step takes away exactly one factor $2$. We have $12=4\cdot3$, $16=2^4$ and $98=2\cdot49$. So it takes $2$, $4$ and
       $1$ steps. From $12$ one comes to $66$ and to $2145$.
     lean:
       status: open
@@ -105,19 +105,19 @@ piles:
       load: 3
       belief: Any symmetric combination of roots would do.
     form: choice
-    question: Instead of pairs, somebody takes sums of three roots of a polynomial of degree $4$ or $6$. There are $4$ triples among $4$ roots, and $20$
+    question: Take a real polynomial of degree $4$ or $6$. Instead of pairs of its roots, somebody takes triples, and forms the monic polynomial whose roots are the sums of all triples. Roots are listed as often as they occur, and a triple is a choice of three different places in the list. There are $4$ triples among $4$ roots, and $20$
       triples among $6$ roots. Why does the proof not work with triples?
     options:
-    - The polynomial with these roots is not real.
+    - The new polynomial need not be real.
     - The number of triples need not contain fewer factors $2$ than the degree.
     - There are more triples than pairs.
     notes:
-    - It is still fixed when the roots are permuted.
+    - Each automorphism of the splitting field over $\mathbb{R}$ permutes the roots, and so the triples. It fixes the coefficients, so they are real.
     - ''
     - From $4$ roots there are fewer triples than pairs, and size does not matter anyway.
     answer: 1
     explanation: $4$ contains the factor $2$ twice, and so does the number $4$ of triples. $6$ contains it once, and $20$ twice. So nothing need become
-      smaller. For pairs $\frac{d(d-1)}2$ always loses one factor $2$, if $d$ is even.
+      smaller. For pairs $\frac{d(d-1)}2$ always loses one factor $2$, if $d$ is even and positive.
     lean:
       status: open
 - name: needs
@@ -137,16 +137,16 @@ piles:
       load: 3
       belief: If each question has an answer, one answer serves all questions.
     form: fault
-    question: Let $f$ be a real polynomial with the roots $x_1,\dots,x_d$ in a field $L\supseteq\mathbb{C}$. For each integer $t$ there is a pair $j<k$
-      with $x_j+x_k+t\,x_jx_k\in\mathbb{C}$. Which is the first line that does not follow?
+    question: Let $f$ be a real polynomial of degree $d\ge3$ with the roots $x_1,\dots,x_d$ in a field $L\supseteq\mathbb{C}$. Somebody knows that for each
+      integer $t$ there is a pair $j<k$ with $x_j+x_k+t\,x_jx_k\in\mathbb{C}$, and uses this only for $t=1$ and $t=2$. Which is the first line that does not follow?
     lines:
-    - Take $t=1$ and $t=2$. For each of the two there is a pair as described.
-    - For this pair both $x_j+x_k+x_jx_k$ and $x_j+x_k+2x_jx_k$ are in $\mathbb{C}$.
+    - For $t=1$ choose a pair as described, and for $t=2$ choose a pair as described.
+    - The pair chosen for $t=1$ must be the pair chosen for $t=2$. So for this pair both $x_j+x_k+x_jx_k$ and $x_j+x_k+2x_jx_k$ are in $\mathbb{C}$.
     - The difference $x_jx_k$ is in $\mathbb{C}$.
     - So $x_j+x_k$ is in $\mathbb{C}$, and $x_j$ is a root of a polynomial of degree $2$ over $\mathbb{C}$.
     answer: 1
-    explanation: The pair for $t=1$ may be another one than the pair for $t=2$. One has to use more values of $t$ than there are pairs. Then some pair serves
-      two of them.
+    explanation: The two pairs were chosen separately and may be different. For $X(X-1)(X+1)$, for example, every pair would do for each $t$. If one uses
+      more values of $t$ than there are pairs, some pair serves two of them, say $t$ and $t'$. For this pair subtract the two mixtures and divide by $t-t'$. This gives the product, and then the sum.
     lean:
       status: open
   - id: dev.ana.complex.fundamental-algebra.unseen-roots/field-of-all-square-roots
@@ -170,7 +170,9 @@ piles:
     - A root would have degree $3$ over $E$.
     answer: 1
     explanation: As $X^3-2$ has no root in $E$, it is irreducible over $E$. A root in $E(i)$ would generate a field of degree $3$ over $E$ inside a field
-      of degree $2$. So the fact about polynomials of odd degree cannot be left out.
+      of degree $2$. Such a field $E$ exists. Start with $\mathbb{Q}$, adjoin the real square roots of all positive elements, do the same with the new field,
+      and so on, and take the union. Each element of the union is reached by finitely many square roots, so its degree over $\mathbb{Q}$ is a power of $2$.
+      A root of $X^3-2$ has degree $3$. So the fact about polynomials of odd degree cannot be left out.
     lean:
       status: open
   - id: dev.ana.complex.fundamental-algebra.unseen-roots/too-small-for-all
@@ -191,6 +193,7 @@ piles:
     answer:
     - 14
     explanation: $X^n-2$ is irreducible over $\mathbb{Q}$, so a root has degree $n$, and $n$ must divide $12$. The divisors $1,2,3,4,6,12$ remain, so $14$
-      of the $20$ numbers are impossible.
+      of the $20$ numbers are impossible. The other six do occur. If $\alpha^{12}=2$, the field $\mathbb{Q}(\alpha)$ has degree $12$, and for every divisor
+      $n$ of $12$ it contains the root $\alpha^{12/n}$ of $X^n-2$.
     lean:
       status: open

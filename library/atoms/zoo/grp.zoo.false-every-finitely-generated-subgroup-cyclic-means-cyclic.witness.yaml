@@ -14,6 +14,13 @@ refutes: grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic
 references:
 - grp.zoo.q-finitely-generated-subgroups-cyclic
 - grp.zoo.q-not-finitely-generated
+requires:
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  capability: apply
+  reason: It shows that every finitely generated subgroup of $\mathbb{Q}$ is cyclic.
+- atom: grp.zoo.q-not-finitely-generated
+  capability: apply
+  reason: It shows that $\mathbb{Q}$ is not finitely generated, so it is not cyclic.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B1.lean
   declaration: Arche.Lessons.Sol.L8.B1.rat_locally_cyclic_not_cyclic

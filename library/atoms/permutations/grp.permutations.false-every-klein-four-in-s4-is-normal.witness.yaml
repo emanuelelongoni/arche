@@ -12,3 +12,19 @@ source:
   last: 477
 refutes: grp.permutations.false-every-klein-four-in-s4-is-normal
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The definition of $V$ identifies the group as abelian of order $4$ with every nonidentity element of order $2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The definition of isomorphic groups explains what the assertion that $W$ is isomorphic to $V$ requires.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The theorem that disjoint permutations commute shows that $(1\,2)$ and $(3\,4)$ commute, so their products form the subgroup $W$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The rule for conjugating a permutation explains why conjugating $(1\,2)$ by $(1\,3)$ relabels $1$ as $3$ and gives $(3\,2)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition of a normal subgroup shows that a conjugate $(3\,2)$ of $(1\,2)$ outside $W$ means $W$ is not normal.

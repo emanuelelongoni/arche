@@ -23,3 +23,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The table asks for the centres and projective quotients of the groups $GL_n(\mathbb F_q)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The table includes the centre of $SL_n(\mathbb F_q)$ and the group $PSL_n(\mathbb F_q)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Two columns of the table ask for $Z(GL_n(\mathbb F_q))$ and $Z(SL_n(\mathbb F_q))$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Two columns ask for $PGL_n(\mathbb F_q)$ and $PSL_n(\mathbb F_q)$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Every entry called for in the table is the order of a finite group.

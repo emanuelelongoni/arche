@@ -45,7 +45,7 @@ export default function Wind() {
       </div>
       <div aria-live="polite">
         <p className="big">{both ? (n ? `Both stand at the top. ${n} = ${p} · ${n / p} = ${q} · ${n / q}` : "Both stand at the top, at the beginning.") : `One shows ${mod(n, p)}, the other one ${mod(n, q)}.`}</p>
-        <p>{both && n ? `So the clock with ${q} hours loses the hour ${n / p} if one multiplies by ${p}, and the clock with ${p} hours loses the hour ${n / q} if one multiplies by ${q}.` : `Find all numbers below ${p * q} at which both clocks stand at the top.`}</p>
+        <p>{both && n ? `So the clock with ${q} hours loses the hour ${n / p} if one multiplies by ${p}, and the clock with ${p} hours loses the hour ${n / q} if one multiplies by ${q}.` : `Find all numbers from 0 to ${p * q - 1} at which both clocks stand at the top.`}</p>
       </div>
     </>
   );

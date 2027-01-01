@@ -11,6 +11,16 @@ source:
   first: 151
   last: 153
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The theorem classifies finite elementary abelian $p$-groups.
+- atom: grp.pgroups.elementary-abelian
+  capability: state
+  reason: It makes such a group $E$ a vector space over $\mathbb{F}_p$, which is needed to speak of its dimension.
+- atom: lin.further.basis-size
+  capability: read
+  reason: The rank of $E$ is its dimension, the number of elements in any basis.
 relations:
 - relation: same-idea-as
   target: grp.abelian.cyclic-of-maximal-order-is-direct-factor

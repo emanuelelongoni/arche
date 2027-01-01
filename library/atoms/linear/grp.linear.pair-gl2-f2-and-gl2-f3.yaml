@@ -42,3 +42,13 @@ source:
   last: 122
 references:
 - grp.linear.eg-gl2-f2
+requires:
+- atom: grp.linear.eg-gl2-f2
+  capability: read
+  reason: Case 1 names the six matrices $u$, $l$, $s$, $r$, $r'$ of $GL_2(\mathbb{F}_2)$ as in this example.
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: Case 2 counts the invertible matrices of $GL_2(\mathbb{F}_3)$, the group of $48$ elements defined there.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Both cases concern the general linear group $GL_2(F)$ defined there, and use the determinant criterion and the description of a matrix as a linear map.

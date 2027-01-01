@@ -14,7 +14,7 @@ Put a rubber band around an orange, and it slips off. For a proof, choose a poin
 But is there always such a point? There is [a path that passes through every point of a square](/read/dev.top.compact.peano-curve.yes-and-no). Such a path is called a *space-filling curve*. It begins in one corner and ends in another. Now glue the whole border of the square to one point. *The square becomes a sphere*, and the path becomes [a loop that touches everything][^everything].
 
 [^everything]: ![everything]
-  An early stage of such a path. In the limit no point of the square is free.
+  An early stage of such a path. In the limit no point of the square is free. Why does the square become a sphere? Take the square of all $x$ with $\|x\|_\infty \le 1$, where $\|x\|_\infty$ is the larger one of $|x_1|$ and $|x_2|$. Send $x \ne 0$ to $x \, \|x\|_\infty / |x|$, and $0$ to $0$. This is a continuous bijection from the compact square to the closed disc, so it is a homeomorphism, and it carries the border to the rim. And [a disc whose rim is glued to one point is a sphere](/read/dev.top.limits.pushout.factor.two-climbers).
 
 :::write guess line | From where will you look now?
 Can this loop also be pulled to a point? What would you try?
@@ -27,7 +27,7 @@ Let $S^2$ be the surface of a ball with radius $1$ and centre $0$. Take away one
 **In the sphere without one point, any two paths with the same ends are homotopic.**
 
 [^look]: ![projection]
-  Each point $p$ of the sphere other than $q$ is seen from $q$ at one point $p'$ of the plane.
+  Each point $p$ of the sphere other than $q$ is seen from $q$ at one point $p'$ of the plane. Turn the sphere so that $q$ is the north pole $(0, 1)$, and write the points as $(x, z)$ with $x \in \mathbb R^2$. On the plane $z = -1$ one sees $(x, z)$ at $y = \frac{2x}{1 - z}$. The way back is $y \mapsto \bigl(\frac{4y}{|y|^2 + 4}, \frac{|y|^2 - 4}{|y|^2 + 4}\bigr)$. Both maps are continuous. The same formulas hold for $x$ and $y$ in $\mathbb R^n$.
 
 For a loop that misses a point $q$ this is all that we need. The trouble is with the word "choose" in the beginning. For a loop that touches everything there is nothing to choose.
 
@@ -39,7 +39,7 @@ A short piece stays near its beginning. So it does not reach the point opposite 
 
 ## First make the loop thin
 
-A loop $\alpha$ on the sphere is uniformly continuous. So one can cut it into finitely many pieces such that no piece moves farther than $1$ from its beginning. The opposite point has the distance $2$. Let $p$ be the beginning of a piece and $p'$ its end. The piece misses the point $-p$. [The short arc][^arc] of the great circle from $p$ to $p'$ misses it too. Both have the same ends. So in the sphere without $-p$ the piece is homotopic to the arc.
+A loop $\alpha$ on the sphere is uniformly continuous. So one can cut it into finitely many pieces such that no piece moves farther than $1$ from its beginning. The opposite point has the distance $2$. Let $p$ be the beginning of a piece and $p'$ its end. The piece misses the point $-p$. [The short arc][^arc] of the great circle from $p$ to $p'$ misses it too. If $p = p'$, take in its place the path that stays at $p$. Both have the same ends. So in the sphere without $-p$ the piece is homotopic to the arc.
 
 [^arc]: ![thin]
   A loop in five pieces, and the arcs that take their place.
@@ -50,7 +50,7 @@ Do this with every piece. *The loop is homotopic to one that consists of finitel
 
 Finitely many arcs do not cover the sphere. Each arc lies in a plane through the centre. Finitely many planes through $0$ do not contain all of space. For example, a plane through $0$ that is given by $c_0 x + c_1 y + c_2 z = 0$ contains the vector $(1, t, t^2)$ for at most two values of $t$, for these are roots of a polynomial. So some vector $(1, t, t^2)$ lies in none of the planes, and its direction is a free point $q$. Now look from $q$.
 
-In higher dimensions the same steps lead to the goal. There the vectors $(1, t, t^2, \dots, t^n)$ show that finitely many planes do not contain all of space.
+In higher dimensions the same steps lead to the goal. There the vectors $(1, t, t^2, \dots, t^n)$ show that finitely many hyperplanes through $0$ do not contain all of $\mathbb R^{n + 1}$, for each contains at most $n$ of them. And any two points of the sphere are joined by a path: look from a third point $q$, and go straight in the picture.
 
 :::atom top.loops.sphere | No loop is caught on a sphere
 For $n \ge 2$ the sphere $S^n$, the set of all $x$ in $\mathbb R^{n + 1}$ with $|x| = 1$, is *simply connected*: any two points are joined by a path, and every loop can be pulled to its base point.
@@ -81,7 +81,7 @@ For $n \ge 3$ there is no homeomorphism between the plane and $\mathbb R^n$.
 :::
 
 :::note
-*Another proof* comes from [two opposite places on the earth](/read/dev.top.loops.borsuk-ulam.equally-warm). It shows more: every *continuous* map from an open piece of space to the plane has a double point, however small the piece is.
+*Another proof* comes from [two opposite places on the earth](/read/dev.top.loops.borsuk-ulam.equally-warm). It shows more: every *continuous* map from a nonempty open piece of space to the plane sends two different points to the same point, however small the piece is.
 :::
 
 ## What stops a walker, and what catches a loop?
@@ -95,10 +95,10 @@ Take more than a point out of space.
 :::pause
 What must one take out of a space with four dimensions, to stop a walker, and what to catch a loop?
 +++
-A walker is stopped by a space of three dimensions, and a loop is caught by a plane. A line catches nothing any more. In the directions at right angles to the line there are three dimensions, and there only one point is missing.
+A walker is stopped by a whole linear subspace of three dimensions, and a loop is caught by a whole plane. A line catches nothing any more. In the directions at right angles to the line there are three dimensions, and there only one point is missing.
 :::
 
-Only the directions at right angles to what was taken out matter. In these directions a single point is missing. [Everything can be pulled][^orth] to a sphere around it in these directions.
+Take out a linear subspace $U$. Only the directions at right angles to it matter. In these directions a single point is missing. [Everything can be pulled][^orth] to a sphere around it in these directions. For $x = u + v$ with $u$ in $U$ and $v \ne 0$ at right angles to $U$, go straight from $x$ to $v / |v|$. On the way the part at right angles is always a positive multiple of $v$, so one never meets $U$.
 
 [^orth]: ![holes]
   Space without a plane, without a line, and without a point. What is left can be pulled to two points, to a circle, and to a sphere.
@@ -126,7 +126,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a loop misses a point, one sees this from there. A loop that touches everything is first replaced by finitely many arcs, piece by piece. Each piece misses a point of its own.
 - On the circle only the last step fails, for finitely many arcs can cover it.
 - The plane without a point catches a loop, and space without a point does not. So they are not homeomorphic.
-- A walker is stopped by what is missing one dimension, and a loop is caught by what is missing two.
+- Take out a linear subspace. If its dimension is smaller by one than that of the space, it stops a walker. If it is smaller by two, it catches a loop. If it is smaller by three or more, the rest is simply connected.
 :::
 
 ## Problems
@@ -146,7 +146,7 @@ For (b): if a fly $f$ sits in the triangle of $q$, $u$ and $v$, then $q$ lies in
 +++
 (a) Without flies let $\delta = 1$. Otherwise let $\delta > 0$ be the least distance of a point of the loop $\alpha$ from a fly. It exists because the loop is compact. Cut $\alpha$ into pieces so short that any two points of a piece have a distance less than $\delta$. Let $P$ run along the segments from the beginning to the end of each piece. At each time $s$ both ends of the segment lie in the ball with radius $\delta$ around $\alpha(s)$. A ball contains with two points the segment between them. So $P(s)$ and the segment from $\alpha(s)$ to $P(s)$ lie in this ball, and there is no fly in it. So $(1 - t) \alpha(s) + t P(s)$ is a homotopy in $U$ with fixed ends.
 
-(b) Let $f$ sit in the triangle with the corners $q$, $u$, $v$. It is not on the segment from $u$ to $v$, for this belongs to the loop. So $f$ lies on a segment from $q$ to a point $y$ between $u$ and $v$, and $f \ne y$. Then $q$ is on the line through $f$ and $y$. This line lies in the plane through $f$, $u$ and $v$, or, if these lie on a line, in this line. There are finitely many flies and finitely many segments. So $q$ only has to avoid finitely many planes and lines, and these do not fill space.
+(b) Let $f$ sit in the triangle with the corners $q$, $u$, $v$. It is not on the segment from $u$ to $v$, for this belongs to the loop. So $f$ lies on a segment from $q$ to a point $y$ between $u$ and $v$, and $f \ne y$. Then $q$ is on the line through $f$ and $y$. This line lies in the plane through $f$, $u$ and $v$, or, if these lie on a line, in this line. There are finitely many flies and finitely many segments. Put each of the lines into a plane. Then $q$ only has to avoid finitely many planes. They need not pass through $0$, so take the points $(t, t^2, t^3)$. On a plane $c_1 x + c_2 y + c_3 z = d$ lie at most three of them, for these $t$ are roots of a polynomial that is not zero and has degree at most $3$. So some point $(t, t^2, t^3)$ lies on none of the planes.
 
 (c) Take $q$ as in (b). The map $(1 - t) P(s) + t q$ stays in $U$ and deforms $P$ into standing still at $q$. The beginning moves on the way. So [the class of $P$ is conjugate](/read/dev.top.loops.group.forget-the-timetable) to a neutral element, up to a change of the base point, and it is neutral itself. Any two points $u$ and $v$ of $U$ are joined by a path: choose $q$ outside the finitely many lines through $u$ or $v$ and a fly, and go from $u$ to $q$ and on to $v$.
 
@@ -172,7 +172,7 @@ Let a space $X$ be the union of two open sets $U$ and $V$. Let $U$ and $V$ be si
 +++ hint
 Cut a loop at a point $b$ of $U \cap V$ into pieces, each in $U$ or in $V$. At each cut go to $b$ and back.
 +++
-Let $b \in U \cap V$, and let $\alpha$ be a loop at $b$. The sets $\alpha^{-1}(U)$ and $\alpha^{-1}(V)$ are open and cover $[0, 1]$. So there are finitely many times $0 = s_0 < s_1 < \dots < s_N = 1$ such that $\alpha$ sends each stretch between neighbours into $U$ or into $V$. If two neighbouring stretches go into the same set, leave out the time between them. Then at every remaining time $s_k$ the point $\alpha(s_k)$ lies in $U \cap V$, also for $k = 0$ and $k = N$, where it is $b$. Choose a path $\gamma_k$ in $U \cap V$ from $\alpha(s_k)$ to $b$, for $0 < k < N$, and let $\gamma_0$ and $\gamma_N$ be constant. Let $\alpha_k$ be the piece of $\alpha$ from $s_{k - 1}$ to $s_k$. Then $\alpha$ is homotopic to the product of the loops $\overline{\gamma_{k - 1}} \cdot \alpha_k \cdot \gamma_k$, for each way out is followed by the way back. Each of these loops at $b$ lies in $U$ or in $V$, so it can be pulled to $b$. Hence so can $\alpha$. Any two points of $X$ are joined by a path through $b$.
+Let $b \in U \cap V$, and let $\alpha$ be a loop at $b$. The sets $\alpha^{-1}(U)$ and $\alpha^{-1}(V)$ are open and cover $[0, 1]$. If one of the two is all of $[0, 1]$, take one stretch. Otherwise the two complements are compact, not empty and disjoint, so they have a positive distance. A stretch that is shorter than this distance does not meet both, so it lies in one of the two sets. So there are finitely many times $0 = s_0 < s_1 < \dots < s_N = 1$ such that $\alpha$ sends each stretch between neighbours into $U$ or into $V$. If two neighbouring stretches go into the same set, leave out the time between them. Then at every remaining time $s_k$ the point $\alpha(s_k)$ lies in $U \cap V$, also for $k = 0$ and $k = N$, where it is $b$. Choose a path $\gamma_k$ in $U \cap V$ from $\alpha(s_k)$ to $b$, for $0 < k < N$, and let $\gamma_0$ and $\gamma_N$ be constant. Let $\alpha_k$ be the piece of $\alpha$ from $s_{k - 1}$ to $s_k$. Then $\alpha$ is homotopic to the product of the loops $\overline{\gamma_{k - 1}} \cdot \alpha_k \cdot \gamma_k$, for each way out is followed by the way back. Each of these loops at $b$ lies in $U$ or in $V$, so it can be pulled to $b$. Hence so can $\alpha$. Any two points of $X$ are joined by a path through $b$.
 
 For the sphere let $U$ and $V$ be the sphere without the north pole and without the south pole. Both are homeomorphic to the plane. Their intersection is the sphere without both poles, and any two of its points are joined by a path there.
 

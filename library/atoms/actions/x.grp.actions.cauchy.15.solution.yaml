@@ -20,6 +20,16 @@ references:
 - grp.actions.false-element-of-every-divisor-order
 - grp.foundations.commuting-coprime-orders
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives that $S_3$ has order $6$ and elements of orders $1$, $2$ and $3$ only.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It gives the meaning of order in the list of element orders and in the assertion that none has order $6$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma shows that divisibility by two different primes forces divisibility by their product.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

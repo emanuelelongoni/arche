@@ -9,9 +9,9 @@ mathematics-changed: yes
 assumes: [dev.geo.curves.turn.outer-lane]
 ---
 
-The border of a park is an ellipse, $400$ metres long and $200$ metres wide. Somebody mows lanes inside, one farther in than the other. The lane at the distance of $40$ metres from the border is a smooth oval. The lane at $100$ metres, drawn by the same rule, has four sharp points, and between some of them it leads backwards.
+The border of a park is an ellipse, $400$ metres long and $200$ metres wide. Somebody mows lanes inside by a rule: from each place of the border go $d$ metres inwards, at a right angle to the border. For $d = 40$ the lane is a smooth oval. For $d = 100$ it has four sharp points, and between some of them it leads backwards. (By then the rule may lead past a nearer part of the border, and for large $d$ even out of the park.)
 
-Mark the sharp points of all lanes. [They lie on a star with four tips.][^star] *At which distance does the first sharp point appear, and what is this star?*
+Mark the sharp points of all lanes. [They lie on a star with four tips.][^star] *Beyond which distance do sharp points appear, and what is this star?*
 
 [^star]: ![star]
   An ellipse, some of its lanes, and the way of their sharp points.
@@ -32,7 +32,7 @@ At which places of the road does the lane at the distance $d$ have the velocity 
 Where $d\kappa = 1$, that is, where $\varrho = d$. *The lane stops where the road bends exactly with the radius $d$.* Where $\varrho > d$ the lane leads forwards, and where $\varrho < d$ it leads backwards.
 :::
 
-So a lane inside is smooth as long as its distance is less than the smallest radius of curvature of the road.
+So a lane inside stops nowhere and has no sharp points as long as its distance is less than the smallest radius of curvature of the road.
 
 For the park take $100$ metres as the unit. The border is $(2\cos t, \sin t)$.
 
@@ -42,9 +42,9 @@ Compute its radius of curvature. Its speed is $v = \sqrt{4\sin^2t + \cos^2t}$. (
 $\gamma' = (-2\sin t, \cos t)$ and $\gamma'' = (-2\cos t, -\sin t)$. So $\det(\gamma', \gamma'') = 2\sin^2t + 2\cos^2t = 2$ and $\varrho = \frac{v^3}2$. This is $\frac12$ at the two ends of the long axis, where $v = 1$, and $4$ at the ends of the short axis, where $v = 2$.
 :::
 
-*At $50$ metres a lane stops for the first time, and just beyond this distance the lanes have sharp points.* Before it each lane is an oval. Between $50$ and $400$ metres each lane has four places at which it stops, because $\varrho$ takes each value between $\frac12$ and $4$ exactly four times in one round.
+*At $50$ metres a lane stops for the first time.* Before this distance each lane is an oval. At $50$ metres there is still no sharp point, because $1 - d\kappa$ is $0$ at two places but nowhere negative: the lane stops and goes on in the same direction. Between $50$ and $400$ metres each lane has four places at which it stops, because $\varrho$ takes each value between $\frac12$ and $4$ exactly four times in one round. There $1 - d\kappa$ changes its sign, so the lane turns back, and this gives a sharp point. At $400$ metres it leads backwards everywhere, except for two stops, and beyond $400$ metres it stops nowhere.
 
-On a road that also bends to the right one has to look out for something else, too. At a narrow place a lane can meet itself before it stops anywhere.
+On a road that also bends to the right one has to look out for something else, too. At a narrow place a lane can meet itself before it stops anywhere. Think of two large halls, joined by a corridor that is one metre wide, and let no wall bend with a radius below two metres. At half a metre the lanes of the two walls of the corridor fall together, although $1 - d\kappa > 0$ everywhere.
 
 ::drills stop
 
@@ -52,15 +52,15 @@ On a road that also bends to the right one has to look out for something else, t
 
 Where is the lane when it stops? At the point
 $$c(s) = \gamma(s) + \varrho(s)N(s) .$$
-This is the centre of the circle that touches the road at $\gamma(s)$ and bends as it does, the *circle of curvature*. So the sharp points of all lanes together are the way of these centres. It is called the *evolute* of the road.
+This is the centre of the circle that touches the road at $\gamma(s)$ and bends as it does, the *circle of curvature*. So the places where the lanes stop, taken together, are the way of these centres, and all sharp points lie on it. It is called the *evolute* of the road.
 
 :::pause
-Differentiate $c$. Two of the three terms cancel.
+Let $\varrho$ have a continuous derivative. Differentiate $c$. Two terms cancel.
 +++
 $c' = T + \varrho'N + \varrho N' = T + \varrho'N - \varrho\kappa T = \varrho'N$.
 :::
 
-This short formula says two things. *The centre moves in the direction of the normal $N$,* so the line from the road to the centre is a tangent of the way of the centres. *And it moves as fast as the radius changes.* So while the radius grows from $\varrho(s)$ to $\varrho(t)$, the centre covers exactly the way $\varrho(t) - \varrho(s)$.
+This short formula says two things. *The centre moves along the normal,* in the direction $N$ where the radius grows and in the direction $-N$ where it falls. So where $\varrho' \ne 0$ the line from the road to the centre is the tangent of the way of the centres. *And it moves as fast as the radius changes.* So while the radius grows all the time from $\varrho(s)$ to $\varrho(t)$, the centre covers exactly the way $\varrho(t) - \varrho(s)$.
 
 :::pause
 Think of a string that lies along the way of the centres and is pulled tight at its free end. How long is the free part, if the end is on the road? What happens to it when the radius changes?
@@ -69,7 +69,7 @@ The free part goes from $c(s)$ along the tangent to $\gamma(s)$, so it has the l
 :::
 
 :::atom geo.roads.centres | The road is drawn by a string
-Let $\kappa > 0$, and let $\varrho'$ be not $0$ between two places. Then the centres run in the direction of the normals, and their way between the two places is as long as the difference of the radii. Where the radius grows, the road is drawn by the end of a string that is unwound from the way of the centres. Where it falls, the string is wound up.
+Let $\kappa > 0$, let $\varrho$ have a continuous derivative, and let $\varrho'$ be not $0$ between two places. Then the centres run along the normals, and their way between the two places is as long as the difference of the radii. Where the radius grows, the road is drawn by the end of a string that is unwound from the way of the centres. Where it falls, the string is wound up.
 :::
 
 For the park the centres are $c(t) = \bigl(\frac32\cos^3t, -3\sin^3t\bigr)$. [The calculation](/atom/geo.roads.eg-ellipse-centres) is short. This is the star. Its tips are the points where $\varrho' = 0$, the centres for [the four vertices](/read/dev.geo.curves.oval.up-once-down-once) of the ellipse.
@@ -91,7 +91,7 @@ Now look at the circles of curvature themselves. Take a piece of road on which t
 :::pause
 Let $s < t$. The centres $c(s)$ and $c(t)$ are joined by the way of the centres, which has the length $\varrho(s) - \varrho(t)$. Is their distance smaller, equal or larger? What does this say about the two circles?
 +++
-The way of the centres is not straight, because its direction $N$ turns all the time. *So the distance of the centres is less than $\varrho(s) - \varrho(t)$.* A circle whose centre is moved by less than the difference of the radii lies inside of the larger one, without touching it.
+The way of the centres is not straight, because its direction $-N$ turns all the time. *So the distance of the centres is less than $\varrho(s) - \varrho(t)$.* A circle whose centre is moved by less than the difference of the radii lies inside of the larger one, without touching it.
 :::
 
 :::atom geo.curves.nested | Kneser's nested circles
@@ -114,34 +114,42 @@ No. Let $s < t$. The point $\gamma(t)$ lies on the circle of curvature at $t$, a
 Let $\kappa > 0$ and $\kappa' > 0$ on an endless road. Then it never meets itself. If $\kappa$ grows beyond all bounds, the road winds towards one point, although it is infinitely long.
 :::
 
-This does not contradict what we know about ovals. On an oval the curvature has to fall again, and if the oval is no circle, it does so at least twice.
+The road does not reach this point $p$. For all later points, and so $p$ too, lie in the disc at each place $t$, and this disc lies in the open disc at any earlier place $s$. So $p$ is inside the circle at $s$, and $\gamma(s)$ is on it. *Seen from the driver, $p$ is always on the left.* And the direction of the car turns beyond all bounds. So the road winds around $p$ infinitely often.
+
+This does not contradict what we know about ovals. An oval with constant curvature is a circle. On every other oval whose curvature has a continuous derivative it rises and falls at least twice in one round.
 
 ::drills nested
 
 ## A clock
 
-In 1659 Christiaan Huygens looked for a pendulum whose swings all take the same time. An ordinary one does not have this property: if it swings out to a right angle on both sides, it needs about $18$ percent more time than for a very small swing.
+In 1659 Christiaan Huygens looked for a pendulum whose swings all take the same time. An ordinary one does not have this property: if it swings out to a right angle on both sides, [it needs about $18$ percent more time][^wide] than for a very small swing.
 
-First forget the thread. On which curve does a bead slide down in the same time, wherever it starts? Let $s$ be the length along the curve from the lowest point, and $y$ the height. Without friction the bead has the acceleration $s'' = -g\frac{dy}{ds}$ along the curve.
+[^wide]: Let the length be $\ell$. The energy gives $\ell\dot\theta^2 = 2g\cos\theta$. With $\sin\frac\theta2 = \frac1{\sqrt2}\sin u$ the time of a quarter of a swing becomes an integral, and divided by the time for small swings it is $\frac2\pi\int_0^{\pi/2}\bigl(1 - \frac12\sin^2u\bigr)^{-1/2}du \approx 1.180$.
+
+First forget the thread. On which curve does a bead slide down in the same time, wherever it starts? Let $s$ be the length along the curve from the lowest point, counted negative on the left side, and $y$ the height above this point. Without friction the bead has the acceleration $s'' = -g\frac{dy}{ds}$ along the curve.
 
 :::pause
-For which heights $y(s)$ is this the law $s'' = -\omega^2s$? What is known about its solutions?
+For which heights $y(s)$ is this the law $s'' = -\omega^2s$? What is known about its solutions? (Let $\omega > 0$.)
 +++
-If $y$ is a multiple of $s^2$. Then $s = s_0\cos\omega t$ [for a start at rest](/read/dev.ana.ode.exponential.ball-on-the-ice), and the bead is at the bottom at the time $\frac\pi{2\omega}$. *The start $s_0$ does not occur in it.*
+It means $g\frac{dy}{ds} = \omega^2s$, so $y = \frac{\omega^2}{2g}s^2$. Then $s = s_0\cos\omega t$ [for a start at rest](/read/dev.ana.ode.exponential.ball-on-the-ice), and the bead is at the bottom at the time $\frac\pi{2\omega}$. *The start $s_0 \ne 0$ does not occur in it.*
 :::
 
-The arch of a cycloid, $x = r(\varphi + \sin\varphi)$ and $y = r(1 - \cos\varphi)$, does it. A point on the rim of a wheel of radius $r$ that rolls below a ceiling draws this curve. Its velocity by $\varphi$ is
+The arch of a cycloid, $x = r(\varphi + \sin\varphi)$ and $y = r(1 - \cos\varphi)$ for $-\pi \le \varphi \le \pi$, does it. A point on the rim of a wheel of radius $r$ that rolls below a ceiling draws this curve. Its velocity by $\varphi$ is
 $$r(1 + \cos\varphi, \sin\varphi) = 2r\cos\tfrac\varphi2\,\bigl(\cos\tfrac\varphi2, \sin\tfrac\varphi2\bigr) .$$
 So $s = 4r\sin\frac\varphi2$ and $y = 2r\sin^2\frac\varphi2 = \frac{s^2}{8r}$.
 
 :::atom geo.curves.cycloid | The curve of equal times
-On the arch of a cycloid that hangs down, a bead that starts at rest and slides without friction reaches the lowest point after the time $\pi\sqrt{\frac rg}$, from wherever it starts.
+On the arch of a cycloid that hangs down, a bead that starts at rest and slides without friction reaches the lowest point after the time $\pi\sqrt{\frac rg}$, from whatever higher point it starts.
+:::
+
+:::note
+*The quickest way down, too.* A ball starts at rest and slides without friction to a lower point that is not straight below. Among all smooth graphs between the two points, [the quickest is again an arc of a cycloid](/atom/ana.variations.brachistochrone). It leaves the start straight down.
 :::
 
 But a clock needs a thread and no rail. How does one lead the bob of a pendulum along a cycloid?
 
 :::pause
-The bob is the end of a string. What must the string be unwound from? Compute the radius of curvature of the cycloid from the velocity above: the direction has the angle $\frac\varphi2$.
+The bob is the end of a string. What must the string be unwound from? Compute the radius of curvature of the cycloid from the velocity above: for $|\varphi| < \pi$ the direction has the angle $\frac\varphi2$.
 +++
 From the way of the centres. The direction turns by $\frac12$ per unit of $\varphi$ and the speed is $2r\cos\frac\varphi2$, so $\varrho = 4r\cos\frac\varphi2$. The centre is $c = \gamma + \varrho N = \bigl(r(\varphi - \sin\varphi), r(3 + \cos\varphi)\bigr)$.
 :::
@@ -156,12 +164,12 @@ Two half arches of a cycloid meet in a tip. Hang a thread of the length $4r$ fro
 The thread lies down along the cheeks, and the bob moves on a cycloid.
 :::
 
-The thread pulls the bob always at a right angle to its way, and so it changes nothing in the law of motion along the curve. This is physics, and we take it from there. Huygens published clock and theorem in 1673, and the evolute was invented for this purpose.
+While $|\varphi| < \pi$, the free part of the thread is at a right angle to the way of the bob, and so it changes nothing in the law of motion along the curve. (At full height, $|\varphi| = \pi$, the whole thread lies on a cheek and has no free part. So a start there is meant only as the limit of lower ones.) This is physics, and we take it from there. Huygens published clock and theorem in 1673, and the evolute was invented for this purpose.
 
 ::drills clock
 
 :::write whole-proof proof | One inside the other
-Let $\gamma$ be parametrised by arc length, with $\kappa > 0$, $\kappa' > 0$ and $\varrho = \frac1\kappa$. Let $c = \gamma + \varrho N$. Prove without looking back that for $s < t$ the circle of curvature at $t$ lies inside the one at $s$ and does not touch it.
+Let $\gamma$ be parametrised by arc length, with $\kappa > 0$, $\kappa' > 0$ and $\varrho = \frac1\kappa$ with a continuous derivative. Let $c = \gamma + \varrho N$. Prove without looking back that for $s < t$ the circle of curvature at $t$ lies inside the one at $s$ and does not touch it.
 +++ hint
 Compute $c'$. Then compare the distance of two centres with the length of the way between them.
 +++
@@ -173,7 +181,7 @@ So the whole disc at $t$ lies in the open disc at $s$.
 :::
 
 :::recall guess
-A lane can be inside as far as the smallest radius of curvature of the border. Beyond this it gets sharp points. All sharp points together are the way of the centres, and from this way one can get the border back with a string. This was your guess:
+As long as the distance is less than the smallest radius of curvature of the border, a lane stops nowhere. Between the smallest and the largest radius it turns back, for the park at four sharp points. At these two radii themselves the lane of the park only stops at two places, without a sharp point, and beyond the largest one it stops nowhere again. All sharp points lie on the way of the centres, and from this way one can get the border back with a string. This was your guess:
 :::
 
 ## What to take with you
@@ -181,7 +189,7 @@ A lane can be inside as far as the smallest radius of curvature of the border. B
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look for the place where a velocity becomes $0$. There a family of smooth curves gets its corners, and the corners form a curve of their own.
+- Look for the places where a velocity becomes $0$. Only there can a smooth curve get a sharp point. For the lanes of a road all these places together are the way of the centres.
 - If terms cancel in a derivative, read what is left as a sentence. Here it was "the centre moves along the normal, as fast as the radius changes".
 - A way that is not straight is longer than the distance of its ends. This simple sentence can separate things that seem to touch.
 - To build a curve with a property, look for a second curve that produces it.
@@ -190,7 +198,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write inner-oval proof | The lanes of an oval
-An oval has the smallest radius of curvature $\varrho_0$. Show that its lane at a distance $d < \varrho_0$ inside is an oval, too, with the same centres of curvature. By how much is it shorter?
+An oval has a continuous radius of curvature, and its smallest value is $\varrho_0$. Show that its lane at a distance $d$ inside, $0 < d < \varrho_0$, is an oval, too, with the same centres of curvature. By how much is it shorter?
 +++ hint
 What is the radius of curvature of the lane at the direction $\theta$?
 +++
@@ -198,15 +206,17 @@ Use the angle $\theta$ of the direction as the parameter: $\gamma' = \varrho T$.
 :::
 
 :::write string-involute proof | Many ends of one string
-On one piece of a curve without a straight part a string is wound up. Mark two points on its free part, at the distance $a$ from each other. When the string is unwound, both draw a road.
+A string is wound up on a piece of a smooth curve whose curvature is nowhere $0$. Mark two points on its free part, at the distance $a$ from each other. While the string is unwound, both stay on the free part, and both draw a road.
 
 (a) Show that one road is a lane of the other one. (b) What does this say about the question from which road a given curve is the evolute?
 +++ hint
 In which direction does the end of a string move that is unwound?
 +++
-(a) Let $c(u)$ be the curve, parametrised by arc length, with the direction $t(u)$. When the string is unwound up to $c(u)$, its free part begins there and goes back in the direction $-t(u)$. A point of the string has the place $p(u) = c(u) - (u - k)t(u)$ with a constant $k$. Its velocity is $t - t - (u - k)t' = -(u - k)t'$. This is perpendicular to $t$. So the string is perpendicular to the way of each marked point. Both points lie on the string at the constant distance $a$. *So one is the lane of the other at the distance $a$.*
+(a) Let $c(u)$ be the curve, parametrised by arc length, with the direction $t(u)$. When the string is unwound up to $c(u)$, its free part begins there and goes back in the direction $-t(u)$. A point of the string has the place $p(u) = c(u) - (u - k)t(u)$ with a constant $k$. On the free part $u - k > 0$. The velocity of the point is $t - t - (u - k)t' = -(u - k)t'$. This is not $0$, and it is perpendicular to $t$. So the string is perpendicular to the way of each marked point. Both points lie on the string at the constant distance $a$. *So one is the lane of the other at the distance $a$.*
 
-(b) There is not one road, but one for each length of the string. All of them are lanes of each other. This is why all lanes of the park have the same star.
+(b) Let the curve bend to the left with the curvature $K > 0$ and the left normal $n$, so $t' = Kn$, and let $L = u - k$. Then $p' = -LKn$. So the road of the point has the direction $-n$ and the speed $LK$, and its left normal is $t$. As $(-n)' = Kt$, its curvature is $\frac K{LK} = \frac1L$. So its centre of curvature is $p + Lt = c(u)$. *The given curve is the evolute of the road of every marked point.* There is not one road, but one for each length of the string, and they are lanes of each other. (If the curve bends to the right, look at it in a mirror.)
+
+This fits the park. All its lanes have the same star, on each piece on which they do not stop. For if $\varrho$ is the radius of the border and $\theta$ the angle of its direction, the lane has the velocity $(\varrho - d)T$ by $\theta$. Where $\varrho > d$ its left normal is $N$ and its radius $\varrho - d$. Where $\varrho < d$ it runs backwards, its left normal is $-N$, and its radius is $d - \varrho$. In both cases the centre is $\gamma + dN + (\varrho - d)N = \gamma + \varrho N$.
 :::
 
 :::write euler-spiral proof | A steady hand
@@ -216,7 +226,7 @@ A driver starts straight ahead and turns the wheel to the left at a steady rate,
 
 (b) Show that all points of the road from the length $s > 0$ on lie in a circle of radius $\frac1s$.
 
-(c) Give a length after which the road stays in some disc of the radius $\frac1{100}$ for ever. How many full turns has it made by then?
+(c) Give a length after which the road stays in some disc of the radius $\frac1{100}$ for ever. How many full turns has the direction completed by then?
 +++ hint
 In (b) use the circles of curvature.
 +++
@@ -224,5 +234,5 @@ In (b) use the circles of curvature.
 
 (b) For $s > 0$ we have $\kappa > 0$ and $\kappa' = 1 > 0$. For $t > s$ the point $\gamma(t)$ lies on its circle of curvature, and this lies in the circle of curvature at $s$, whose radius is $\frac1s$.
 
-(c) By (b) the length $100$ is enough. Then $\theta = 5000$, and this is $\frac{5000}{2\pi} \approx 796$ full turns. *The end comes near to one point, but the driver never arrives.*
+(c) By (b) the length $100$ is enough. Then $\theta = 5000$, and $\frac{5000}{2\pi} \approx 795.8$. So $795$ full turns are completed, and most of the next one. *The end comes near to one point, but the driver never arrives.* For $s > 0$ we have seen this above. At the start there is no circle of curvature. But let $x$ be a point of the closed disc at some $t > 0$. For $0 < u < t$ this disc lies in the one at $u$, so $x$ is on the left of the tangent at $u$. If $u$ goes to $0$, it follows that no point of the disc at $t$ is on the right of the tangent at the start. The limit point lies inside this disc, and not on its border, so it is truly on the left of this tangent, and so it is not $\gamma(0)$.
 :::

@@ -133,7 +133,7 @@ piles:
       belief: Every map from the relations to $A$ may be added.
     form: choice
     question: $C$ has the generators $c_1,c_2$ and the relations $4c_1=0$ and $6c_2=0$. Lifts are changed by elements of $A$.
-      By what can the pair of the two right sides change?
+      Which formula gives exactly all possible changes of the pair of the two right sides, for every abelian group $A$?
     options:
     - by any pair $(a,b)$
     - by the pairs $(4a,6b)$
@@ -143,7 +143,7 @@ piles:
     - Then every extension would split.
     - ''
     - The two lifts can be changed separately.
-    - The lifts are not unique.
+    - For $A=\mathbb Z$ add $1$ to the first lift alone. Then the pair changes by $(4,0)$.
     answer: 1
     explanation: New lifts $x+a$ and $y+b$ have $4(x+a)=4x+4a$ and $6(y+b)=6y+6b$.
     lean:
@@ -160,9 +160,9 @@ piles:
       load: 1
       belief: Only small modules split off.
     form: yesno
-    question: Let $C=\mathbb Z^{5}$. Does every extension of $C$ by an abelian group $A$ split?
+    question: Let $C=\mathbb Z^{5}$. Does every extension of $C$ by an abelian group $A$ with an abelian group in the middle split?
     answer: true
-    explanation: There are no relations. Lift the five basis elements in any way.
+    explanation: With the basis as generators there are no relations. Lift the five basis elements in any way.
     lean:
       scope: To be written.
       status: open
@@ -184,7 +184,8 @@ piles:
       load: 2
       belief: The number of extensions is the number of groups in the middle.
     form: numbers
-    question: How many extensions of the first group by the second one are there, up to equivalence?
+    question: How many extensions of the first group by the second one are there, with an abelian group in the middle and up to
+      equivalence?
     rows:
     - $\mathbb Z/4$ by $\mathbb Z/6$
     - $\mathbb Z/9$ by $\mathbb Z/3$
@@ -214,7 +215,8 @@ piles:
       belief: There are always as many extensions as homomorphisms.
     form: choice
     many: true
-    question: For which pairs are there exactly as many extensions of $C$ by $A$ as homomorphisms $C\to A$?
+    question: For which pairs are there exactly as many extensions of $C$ by $A$, with an abelian group in the middle and up to
+      equivalence, as homomorphisms $C\to A$?
     options:
     - $C=\mathbb Z/12$, $A=\mathbb Z/18$
     - $C=\mathbb Z/3$, $A=\mathbb Z$

@@ -24,6 +24,13 @@ references:
 - grp.foundations.elements-of-order-d-in-cyclic
 - grp.foundations.order-of-power
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (a) turns $|g^k| = d$ into $n / \gcd(n, k) = d$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: After $n = dc$ and $k = rc$, the step uses $\gcd(dc, rc) = c \gcd(d, r)$.
 annotations:
   technique_note:
   - None from the registry. The solution solves the equation $\gcd(n, k) = n/d$ with the rule (S).

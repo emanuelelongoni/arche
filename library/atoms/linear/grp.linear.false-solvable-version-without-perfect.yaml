@@ -11,3 +11,25 @@ source:
   first: 531
   last: 539
 references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The hypothesis begins with $G$ acting primitively on $X$, and the notion of primitive action with its blocks is what that hypothesis means.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The subgroup $K$ in the statement is the kernel of the primitive action, so the reader needs the description of that kernel.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $A$ is taken inside a point stabiliser, so the notion of the stabiliser of a point is used.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The subgroup $A$ is required to be solvable, so the meaning of a solvable group is part of the hypothesis.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both the subgroup $A$ and the conclusion about normal subgroups of $G$ require the definition of a normal subgroup.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The phrase that the conjugates of $A$ generate $G$ says that the normal closure of $A$ is all of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion says that a normal subgroup contains $G'$, so the derived subgroup must be understood.

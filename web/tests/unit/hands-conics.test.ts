@@ -31,6 +31,16 @@ test("the ball keeps its number, and a path from any point of the edge with four
   }
 });
 
+test("the pieces of a hyperbola end at the edge of the picture", () => {
+  for (const p of [[0.5, 0.5], [1, 2], [-0.5, 3.5]] as P[]) {
+    assert.ok(Math.abs(mixed(p)!) > 1 / 6);
+    // The first piece begins at (4, 0) and the last one ends there. This is the seam and no end of the curve.
+    const ends = pieces(mixed(p)!, 8, 7).flatMap((c) => [c[0], c[c.length - 1]]).filter(([x, y]) => Math.hypot(x - 4, y) > 1e-6);
+    assert.equal(ends.length, 4);
+    for (const [x, y] of ends) assert.ok(Math.abs(Math.abs(x) - 8) < 1e-3 || Math.abs(Math.abs(y) - 7) < 1e-3, `${x}, ${y}`);
+  }
+});
+
 test("the fifth nail gives an ellipse at (3, 1) and a hyperbola at (1, 2)", () => {
   near(mixed([3, 1])!, 47 / 432);
   near(mixed([1, 2])!, 71 / 288);

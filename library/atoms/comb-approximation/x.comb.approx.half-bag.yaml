@@ -15,6 +15,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: comb.approx.knapsack
+  capability: read
+  reason: The bag, its capacity and $\operatorname{opt}$ are those of the knapsack problem, so the definition of the problem and of its optimal value is needed.
 exercises:
 - atom: comb.approx.knapsack
   capability: read

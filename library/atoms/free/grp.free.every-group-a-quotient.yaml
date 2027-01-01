@@ -13,6 +13,19 @@ source:
   first: 188
   last: 194
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The theorem starts from a subset $S$, or elements $g_1,\dots,g_n$, that generate $G$.
+- atom: grp.free.universal-property
+  capability: read
+  reason: It provides the homomorphism $\pi_S\colon F(S)\to G$ extending the inclusion, which the theorem claims to be onto.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion is that $G$ is isomorphic to the quotient $F(S)/\ker\pi_S$.
+- atom: grp.free.presentation
+  capability: read
+  reason: Statement 3 says that every group has a presentation $\langle S\mid K\rangle$.
 relations:
 - relation: uses
   target: grp.free.universal-property

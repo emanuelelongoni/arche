@@ -14,6 +14,7 @@ import { seen } from "./seen";
 
 const v = seen(44, [0, 0]);
 const FIRST: [string, P[]][] = [["3, 4, 5", [[-2, -1.5], [2, -1.5], [-2, 1.5]]], ["acute", [[0, 2.5], [-2.5, -1.5], [2, -2]]], ["on one line", [[-3, -1.5], [0, 0], [3, 1.5]]], ["two corners together", [[-2, 0], [-2, 0], [2.5, 1]]]];
+const common = (m: number, n: number): number => (n ? common(n, m % n) : m);
 const R = 150;
 const globe = seen(R, [0, 0]);
 
@@ -49,8 +50,12 @@ export default function OwnSphere() {
   const [equator, three] = [curve((q) => [Math.cos(q), Math.sin(q), 0]), [0, 1, 2].map(cap)];
   const spot = s && on(s.shadow[0], s.shadow[1], s.height);
   const x = sides(t).map((l) => l * l);
-  const sum = x[0] + x[1] + x[2];
+  // The corners have coordinates in quarters, so these are whole numbers.
+  const whole = x.map((q) => Math.round(16 * q));
+  const least = whole.reduce(common) || 1;
   const flat = s && Math.abs(s.height) < 1e-9;
+  // Three corners in quarters never form an equilateral triangle, so a pole is not reached. The rounded height must not say so.
+  const height = !s ? "" : flat ? "0" : Math.abs(s.height) >= 0.9995 ? (s.height > 0 ? "between 0.999 and 1" : "between −1 and −0.999") : `about ${dec(s.height, 3)}`;
   const together = sides(t).findIndex((l) => l < 1e-9);
   const big = angles.findIndex((d) => d < -1e-9);
   const right = angles.findIndex((d) => Math.abs(d) < 1e-9);
@@ -87,7 +92,7 @@ export default function OwnSphere() {
           <Dial id="sphere-turn" label="Turn the sphere" value={turn} min={0} max={360} step={5} on={spin} says={`${turn} degrees`} />
           <div aria-live="polite">
             <p>{says}</p>
-            {s && <p>Height {dec(s.height, 3)}. The squares of the sides are to each other as {x.map((q) => dec(q / sum, 2)).join(" to ")}.{spot && !spot.front ? " The place is on the far side of the sphere." : ""}</p>}
+            {s && <p>Height {height}. The squares of the sides opposite to a, b, c are to each other as {whole.map((q) => q / least).join(" to ")}.{spot && !spot.front ? " The place is on the far side of the sphere." : ""}</p>}
           </div>
         </div>
       </div>

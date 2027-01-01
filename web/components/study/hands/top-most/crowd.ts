@@ -1,7 +1,8 @@
 /** A crowd walks with all strides from 1 to b = 1 + w/100. After n steps it covers the places from n to bn. */
 export const closes = (w: number) => Math.ceil(100 / w);
-/** With how many steps a place is reached, or 0 if no stride of the crowd reaches it. */
+/** With how many steps a place is reached, or 0 if no stride of the crowd reaches it. For a whole number w >= 1 and a place in hundredths, as the tool uses them: the place is rounded to hundredths. */
 export function steps(w: number, place: number) {
-  const n = Math.floor(place + 1e-9);
-  return n >= 1 && n * (100 + w) >= place * 100 - 1e-7 ? n : 0;
+  const t = Math.round(place * 100);
+  const n = Math.floor(t / 100);
+  return n >= 1 && n * (100 + w) >= t ? n : 0;
 }

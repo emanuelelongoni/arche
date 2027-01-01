@@ -13,6 +13,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.polytopes.euler
+  capability: read
+  reason: The comparison weighs two proofs of the alternating count of faces of a polytope, so the statement being proved must be known.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: The first proof is said to use nothing except the faces, so the reader needs the face notion to see what its sections count.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: 'The alternating formula over intersections is the inclusion-and-exclusion rule: that entry gives it for cardinalities of finite sets, and the comparison invokes the same alternating rule for $\chi$.'
+- atom: geo.convex.hull
+  capability: read
+  reason: The second proof is described as giving results for unions of compact convex sets, so the notion of a convex set is in use.
 compares:
 - geo.polytopes.euler.proof
 - geo.polytopes.euler.proof-by-additivity

@@ -13,7 +13,7 @@ Take the words $u = abababab$ and $v = ababab$. Then $u^3 = v^4$, for both are $
 
 Look for two other words in [the free group](/read/dev.grp.free.reduced-words.dead-ends) $F(a,b)$ with $u^3 = v^4$. But the trick with $ab$ shall not be used: $u$ and $v$ shall not both be powers of one word. (Negative powers count too.)
 
-You may also choose another equation. Take $uv = vu$, or $u\,u\,v\,u^{-1}v\,v\,v = e$, or any other. Only it should not hold for *all* words, as $uu^{-1} = e$ does.
+You may also choose another equation. Take $uv = vu$, or $u\,u\,v\,u^{-1}v\,v\,v = e$, or any other in which only $u$, $v$ and their inverses occur, and no fixed letters such as $a$ or $b$. Bring everything to one side and cancel, with $u$ and $v$ as two letters. Then something must be left. So $uu^{-1} = e$ does not count.
 
 :::write guess line | Does a clever equation help?
 Do you find an equation with two words $u$, $v$ that satisfy it without being powers of one word? If not, what could be the reason?
@@ -28,10 +28,10 @@ Begin with $uv = vu$, and suppose that nothing cancels in $uv$ and in $vu$. Let 
 :::pause
 Say $v = uv'$. What do $u$ and $v'$ satisfy? And how does one go on?
 +++
-$u\,u\,v' = u\,v'u$, so $u\,v' = v'u$. This is the same equation for a shorter pair. One goes on until one of the two words is empty, and then both are powers of the other one. Going back, one sees that $u$ and $v$ were powers of it too.
+$u\,u\,v' = u\,v'u$, so $u\,v' = v'u$. This is the same equation, and again nothing cancels. If $u$ is empty, we are done, for then both words are powers of $v$. If not, the new pair has fewer letters together, and one goes on with it. After finitely many steps one of the two words is empty, and then both are powers of the other one. Going back, one sees that $u$ and $v$ were powers of it too.
 :::
 
-That is a nice proof. But it breaks when something cancels. The words $u = b\,a^2b^{-1}$ and $v = b\,a^3b^{-1}$ commute, and in $uv$ the middle vanishes. One can save the proof with some work. For $u^3 = v^4$ one needs another one, and for $u\,u\,v\,u^{-1}v\,v\,v = e$ still another one.
+That is a nice proof. But it breaks when something cancels. The words $u = b\,a^2b^{-1}$ and $v = b\,a^3b^{-1}$ commute, and in $uv$ the middle vanishes. One can save the proof with some work. But it began with the special form $uv = vu$. What does one do with all the other equations?
 
 *There is a proof for all equations at once, and it looks at no letter at all.*
 
@@ -56,17 +56,17 @@ So $X$ has at most one element. If $X = \{t\}$, then $K$ consists of the powers 
 :::
 
 :::atom grp.letters.one-relation | One relation is enough
-Let $u$ and $v$ be elements of a free group that obey a relation which does not hold for all words. Then $u = t^i$ and $v = t^j$ for one element $t$ and whole numbers $i$, $j$. In particular $uv = vu$.
+Let $u$ and $v$ be elements of a free group, and let $R(u,v) = e$ for some reduced word $R$ in two letters that is not empty. Then $u = t^i$ and $v = t^j$ for one element $t$ and integers $i$, $j$. In particular $uv = vu$.
 :::
 
 :::recall guess
-No equation helps. As soon as two words obey anything, they are powers of one word.
+No equation of this kind helps. As soon as two words satisfy one, they are powers of one word.
 :::
 
 So what does the equation still decide? *Only the exponents.*
 
 :::pause
-Let $R$ be an equation in which the exponents of $u$ have the sum $p$ and those of $v$ the sum $q$. For which $i, j$ do $t^i$ and $t^j$ satisfy it, if $t \neq e$? What does this give for $u\,u\,v\,u^{-1}v\,v\,v = e$?
+Bring the equation to the form $R(u,v) = e$. In $R$ let the exponents of $u$ have the sum $p$ and those of $v$ the sum $q$, with their signs. For $u^3 = v^4$ this is $u^3v^{-4} = e$, with $p = 3$ and $q = -4$. For which $i, j$ do $t^i$ and $t^j$ satisfy it, if $t \neq e$? What does this give for $u\,u\,v\,u^{-1}v\,v\,v = e$?
 +++
 $R(t^i, t^j) = t^{pi+qj}$. An element $t \ne e$ of a free group generates a subgroup that is free and not trivial, so $t$ has infinite order. So the condition is $pi + qj = 0$. In the example $p = 1$ and $q = 4$, so $i = -4j$. The solutions are $u = s^{-4}$ and $v = s$ for any $s$.
 :::
@@ -96,7 +96,7 @@ For each $g \neq e$ in a free group the elements that commute with $g$ are the p
 This gives [a picture of the whole group][^bunch]. Call $C(g)$ the *line* through $g$. If $h \neq e$ lies on the line through $g$, then both have the same line. For everything on $C(g)$ commutes with $h$, so $C(g) \subseteq C(h)$. And since $g$ lies in $C(h)$, also $C(h) \subseteq C(g)$. *So the lines meet only in $e$, and they fill the group.*
 
 [^bunch]: ![bunch]
-  Some of the lines in $F(a,b)$. Two elements lie on one line, or they obey nothing at all.
+  Some of the lines in $F(a,b)$. The point in the middle, where they all meet, is $e$. Two elements lie on one line, or they obey no relation.
 
 :::atom grp.free.abelian-subgroups-cyclic | Commutative subgroups
 Every commutative subgroup of a free group consists of the powers of a single element.
@@ -124,7 +124,7 @@ Each moves one step to the right and reflects in a line. This is called a *glide
 :::pause
 Why has the group that $u$ and $v$ generate no element of finite order except $e$?
 +++
-Each element moves $x$ by a whole number. If this is not $0$, all its powers move $x$ too, so it has infinite order. If it is $0$, then $u$, $v$ and their inverses were used an even number of times, so the reflections cancel. What is left is $(x,y) \mapsto (x, y+k)$ with a whole number $k$. It has infinite order or is $e$.
+Each element moves $x$ by an integer $m$. If $m \ne 0$, its $n$-th power moves $x$ by $nm \ne 0$ for $n = 1, 2, 3, \dots$, so it has infinite order. Now let $m = 0$. Then as many steps to the right were made as to the left, so $u$, $v$ and their inverses were used an even number of times together. Each of them carries $y$ to $-y$ or to $1-y$. After an even number of them $y$ has become $y + k$ with an integer $k$. So the element is $(x,y) \mapsto (x, y+k)$. It has infinite order, or $k = 0$ and it is $e$.
 :::
 
 :::atom grp.free.false-roots-unique-in-torsion-free-groups | The same square
@@ -153,7 +153,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ## Problems
 
-:::write product proof | No free group is a product
+:::write product proof | Two factors, and one is trivial
 Let a free group be the product of two subgroups $G$ and $H$: each element of $G$ commutes with each element of $H$, together they generate the group, and $G \cap H = \{e\}$. Show that one of the two is $\{e\}$.
 +++ hint
 Take $g \neq e$ in $G$ and $h \neq e$ in $H$. On which line do they lie?

@@ -33,9 +33,9 @@ export default function OwnInvert() {
         </Field>
         <div className="duo__say" aria-live="polite">
           <p>The dashed circle has the radius 2. The other two are a circle and its image.</p>
-          <p>{flat ? "The circle goes through the centre of the inversion. Its image is a line." : `The image has the radius ${dec(radius(image), 2)}, and its centre is at the distance ${dec(len(centre(image)), 2)} from the middle.`}</p>
-          <p>{p ? `The small ring is the image of the point a. It is at the distance ${dec(len(p), 2)}.` : "The point a is the centre of the inversion. Its image is ∞."}{!flat && p ? " It is not the centre of the image." : ""}</p>
-          {!flat && <p>From a circle to its image the radius gets the factor {dec(radius(image) / s, 3)}{d > 0.01 ? `, and the distance of the centre the factor ${dec(len(centre(image)) / d, 3)}` : ""}.</p>}
+          <p>{flat ? "The circle goes through the centre of the inversion. Its image is a line." : `The image has about the radius ${dec(radius(image), 2)}, and its centre is at about the distance ${dec(len(centre(image)), 2)} from the middle.`}</p>
+          <p>{p ? `The small ring is the image of the point a. It is at about the distance ${dec(len(p), 2)} from the middle.` : "The point a is the centre of the inversion. Its image is ∞."}{!flat && p ? " It is not the centre of the image." : ""}</p>
+          {!flat && <p>From a circle to its image the radius gets about the factor {dec(radius(image) / s, 3)}{d > 0.01 ? `, and the distance of the centre the factor ${dec(len(centre(image)) / d, 3)}` : ""}.</p>}
         </div>
       </div>
     </>

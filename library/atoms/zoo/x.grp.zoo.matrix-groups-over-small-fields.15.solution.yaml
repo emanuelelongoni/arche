@@ -27,6 +27,31 @@ references:
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.compare-sizes-to-force-equality
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.psl2-f7
+  capability: apply
+  reason: The counted classes and the generators $t$ and $m$ are those of $PSL_2(\mathbb{F}_7)$ as defined there.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: The table supplies the $56$ elements of order $3$ and the $48$ of order $7$, from which the subgroup counts follow, and the order $168$ used for the normaliser orders $168/28$ and $168/8$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The divisions $56/2=28$ and $48/6=8$ use that a subgroup of order $3$ holds two elements of order $3$ and one of order $7$ holds six, while distinct such subgroups meet only in $e$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The parenthetical that $3$ and $7$ divide $168$ once is what allows the subgroups of orders $3$ and $7$ to be recognised as Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Because the subgroups of orders $3$ and $7$ are Sylow subgroups, this theorem makes each family a single conjugacy class.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The normaliser orders are obtained from the numbers of Sylow subgroups, giving $168/28=6$ and $168/8=21$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The check that the $21$ upper triangular classes normalise $\langle t\rangle$ and the conclusion that they exhaust its normaliser use the definition of normaliser.
+- atom: grp.zoo.psl2-f7-presentation
+  capability: apply
+  reason: The final identification uses the presentation to see that $t^i m^j$ for $0\le i<7$ and $0\le j<3$ are $21$ distinct elements.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.compare-sizes-to-force-equality]].'

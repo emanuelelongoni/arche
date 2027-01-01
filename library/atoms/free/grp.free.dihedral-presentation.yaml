@@ -15,6 +15,16 @@ source:
   last: 209
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Both presentations are claimed to give $D_n$, with generators sent to expressions in its rotation $\rho$ and reflection $\sigma$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem compares $D_n$ with the groups presented by $\langle r,s\mid r^n,s^2,srsr\rangle$ and $\langle u,v\mid u^2,v^2,(uv)^n\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Statement 2 asserts that $\bar u\bar v$ has order exactly $n$.
 relations:
 - relation: equivalent-to
   target: grp.zoo.dn-presentation-rotation-reflection

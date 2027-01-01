@@ -23,7 +23,7 @@ Could it be that lists $x$ of length $1$ are turned into lists of length $10$, o
 An example is the table with $a_{ij} = \frac1{i + j}$. All its entries are positive, each row has an infinite sum, and [it is far from clear][^hilbert] what it does to a list. Which part of the work does one save, if one need not find a bound?
 
 [^hilbert]: ![table]
-  The table $\frac1{i + j}$, the darker the larger. Hilbert showed that there is a bound, and Schur that no list becomes more than $\pi$ times as long.
+  The table $\frac1{i + j}$, the stronger the shade the larger. Hilbert showed that there is a bound, and Schur that no list becomes more than $\pi$ times as long.
 
 ## Three sentences on a sequence
 
@@ -68,9 +68,9 @@ Now to the endless table. Both spaces are $\ell^2$, and $\ell^2$ is complete. So
 Compare the two lists place by place. At the place $i$ stands on the one side the $i$th entry of $y$, and this is the limit of the $i$th entries of $Tx^{(n)}$. *So everything follows if each single row is a continuous function of $x$.*
 
 :::pause row
-The $i$th row gives the number $a_{i1}x_1 + a_{i2}x_2 + \cdots$, a limit of the finite sums $a_{i1}x_1 + \dots + a_{ik}x_k$. Each finite sum is a bounded function of $x$. What does the principle of [one bound for all](/read/dev.top.most.one-bound.hair-wide-targets) say, if the sums converge for every $x$?
+The $i$th row gives the number $a_{i1}x_1 + a_{i2}x_2 + \cdots$, a limit of the finite sums $a_{i1}x_1 + \dots + a_{ik}x_k$. For fixed $k$ this finite sum is a *continuous linear function* of $x$, by the inequality of Cauchy and Schwarz. What does the principle of [one bound for all](/read/dev.top.most.one-bound.hair-wide-targets) say, if the sums converge for every $x$?
 +++
-For each single $x$ the finite sums are bounded, because they converge. So their norms have a common bound $c$, by the principle of uniform boundedness. In the limit the whole row is at most $c\,\|x\|$ in size. So the row is a bounded function of $x$.
+For each single $x$ the finite sums are bounded, because they converge. So the norms of these linear functions have a common bound $c$, by the [principle of uniform boundedness](/atom/ana.fourier.uniform-boundedness). This means that for each $x$ all the finite sums are at most $c\,\|x\|$ in size. In the limit the whole row is so too. So the row is a continuous linear function of $x$.
 :::
 
 That is the whole proof. No entry was estimated.
@@ -100,12 +100,14 @@ This holds for all $z$, so $y - Tx$ is perpendicular to everything, also to itse
 
 Read (a) backwards: *a symmetric operator that is not bounded cannot be defined on the whole space.*
 
-Position and momentum in quantum mechanics are such operators. Position multiplies a function $f(t)$ of $L^2(\mathbb R)$ by $t$. It is symmetric, and it is not bounded, since far out $t$ is large.
+Position and momentum in quantum mechanics are such operators. They act on complex functions $f(t)$ in $L^2(\mathbb R)$. Position multiplies by $t$, and momentum takes $f$ to $-if'$ (in suitable units). Let us begin with the functions that have a continuous derivative and are $0$ far out. On them both are symmetric: position because $t$ is real, and momentum [by integration by parts][^parts]. And neither is bounded. Position makes a function very long that lives far out, and momentum one that oscillates fast. So neither can be continued to a symmetric operator on the whole space.
+
+[^parts]: $\int(-if')\bar g = \int f\,\overline{(-ig')}$, since $f\bar g$ is $0$ far out. For the bounds take a function $\phi$ of this kind that has the length $1$ and is $0$ outside of $[0, 1]$. The function $\phi(t - n)$ has the length $1$ too, and multiplied by $t$ at least the length $n$. The function $e^{int}\phi(t)$ has the length $1$, and momentum takes it to $e^{int}(n\phi - i\phi')$, which has at least the length $n - \|\phi'\|$.
 
 :::pause position
 Find a function $f$ in $L^2(\mathbb R)$ for which $t\,f(t)$ is not in $L^2(\mathbb R)$.
 +++
-For example $f(t) = \frac1{1 + |t|}$. The integral of $f^2$ is finite, and $t\,f(t)$ tends to $1$ for $t \to \infty$. The theorem has told us in advance that such an $f$ must exist.
+For example $f(t) = \frac1{1 + |t|}$. The integral of $f^2$ is finite, and $t\,f(t)$ tends to $1$ for $t \to \infty$. The theorem has told us in advance that such an $f$ must exist: otherwise position would be a symmetric operator on the whole space.
 :::
 
 So for these operators one has to say on which vectors they are defined, and the choice matters. This is no carelessness of the physicists that could be repaired. There is no way to repair it.
@@ -115,14 +117,14 @@ So for these operators one has to say on which vectors they are defined, and the
 There [are linear maps that are not continuous](/read/dev.ana.operators.bounded.hairs-breadth). Where do they hide?
 
 :::pause derivative
-Let $X$ be the space of the functions on $[0, 1]$ with a continuous derivative, with $\max|h|$ as length, and $T h = h'$. Show that the assumption of the closed graph theorem holds, and that $T$ is not continuous. What is wrong?
+Let $X$ be the space of the functions on $[0, 1]$ with a continuous derivative, with $\max|h|$ as length. Let $Y$ be the space of all continuous functions on $[0, 1]$, also with the maximum as length, and let $T : X \to Y$ be $T h = h'$. Show that the assumption of the closed graph theorem holds, and that $T$ is not continuous. What is wrong?
 +++
 Let $h_n \to h$ uniformly and $h_n' \to g$ uniformly. Then $h_n(t) = h_n(0) + \int_0^th_n'$, and in the limit $h(t) = h(0) + \int_0^tg$. So $g = h'$, and the assumption holds. But $h_n(t) = \frac1n\sin n^2t$ tends to $0$, and the derivatives $n\cos n^2t$ do not.
 
-So one of the two spaces is not complete, and it must be $X$: a uniform limit of functions with a continuous derivative need not have a derivative.
+So one of the two spaces is not complete. $Y$ is complete, since a uniform limit of continuous functions is continuous. So it must be $X$: a uniform limit of functions with a continuous derivative need not have a derivative.
 :::
 
-This is typical. A discontinuous linear map that one can write down is, in all examples of daily use, defined on a space that is not complete. On a complete space, such maps exist too, but they are made with a basis that nobody can show, and *it is known that without some form of the axiom of choice one cannot prove that there are any*. So if you write down a formula that makes sense for every vector of a complete space, and it is linear, expect it to be continuous. The theorem will usually prove it in two lines.
+This is typical. A discontinuous linear map that one can write down is, in all examples of daily use, defined on a space that is not complete. On complete spaces of infinite dimension such maps exist too. But the reading above makes them with a basis of the whole vector space, and that there is such a basis is proved with the axiom of choice. *No formula comes out of this.* So if you write down a formula that makes sense for every vector of a complete space, and it is linear, expect it to be continuous. The theorem will usually prove it in two lines.
 
 ::drills formula
 
@@ -131,7 +133,7 @@ This is typical. A discontinuous linear map that one can write down is, in all e
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Between complete spaces one may assume that the images converge. Only the limit has to be checked.
+- To show that a *linear* map between complete spaces is continuous, take $x_n \to x$ and assume that $Tx_n \to y$. One only has to show $y = Tx$.
 - The proof looks at the graph as a space of its own, and goes back from there to $X$.
 - A symmetric operator, or an endless table, that is defined on a whole Hilbert space is bounded.
 - A symmetric operator that is not bounded is defined only on a part of the space.
@@ -156,13 +158,13 @@ Let $x_n \to x$ and $Px_n \to y$. In which of the two subspaces lies $y$, and in
 +++
 The $Px_n$ lie in $U$, so $y \in U$. The $x_n - Px_n$ lie in $W$, because $P(x_n - Px_n) = 0$, and they tend to $x - y$. So $x - y \in W$. Hence $Px = Py + P(x - y) = y + 0$, since $P$ does not change the vectors of its image. So $y = Px$, and $P$ is continuous.
 
-Without closed subspaces this fails. A linear function without continuity has a kernel that is not closed, and gives a projection to a line that is not continuous.
+Without closed subspaces this fails. Let $f$ be a linear function on $X$ whose values are numbers and which is not continuous. [Its kernel is not closed.](/read/dev.ana.operators.bounded.hairs-breadth) Choose $u$ with $f(u) = 1$ and put $Px = f(x)u$. Then $P(Px) = Px$, the image is the line through $u$, which is closed, and $P$ is not continuous.
 :::
 
 :::write moment proof | A weight that no sequence refuses
-Let $y_1, y_2, \dots$ be numbers such that $\sum x_ny_n$ converges for every sequence $x$ in $\ell^2$. Show that $\sum y_n^2 < \infty$. Do not try to build a bad $x$.
+Let $y_1, y_2, \dots$ be real or complex numbers such that $\sum x_ny_n$ converges for every sequence $x$ in $\ell^2$, with entries of the same kind. Show that $\sum|y_n|^2 < \infty$. Do not try to build a bad $x$.
 +++ hint
 This is a table with one row.
 +++
-Take the table with the first row $y_1, y_2, \dots$ and zeros below. It turns $x$ into $\bigl(\sum x_ny_n, 0, 0, \dots\bigr)$. By (b) there is $C$ with $\bigl|\sum x_ny_n\bigr| \le C\|x\|$. Put $x_n = y_n$ for $n \le N$ and $0$ for larger $n$. Then $\sum_{n \le N}y_n^2 \le C\bigl(\sum_{n \le N}y_n^2\bigr)^{1/2}$, so $\sum_{n \le N}y_n^2 \le C^2$ for every $N$.
+Take the table with the first row $y_1, y_2, \dots$ and zeros below. It turns $x$ into $\bigl(\sum x_ny_n, 0, 0, \dots\bigr)$. By (b) there is $C$ with $\bigl|\sum x_ny_n\bigr| \le C\|x\|$. Put $x_n = \overline{y_n}$ for $n \le N$ and $0$ for larger $n$. (For real numbers the bar changes nothing.) Then $S_N = \sum_{n \le N}|y_n|^2$ satisfies $S_N \le C\sqrt{S_N}$, so $S_N \le C^2$ for every $N$.
 :::

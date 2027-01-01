@@ -4,12 +4,14 @@
 //   board/     one file: dates and costs, by Claude
 //   answers/   the editor's answers to assignments      notes/     comments       verdicts/  approve, back, reject
 //   releases/  what the editor lets go online, one yes for each list
+//   matters/   what is still to verify and no record says, by Claude (gaps.mjs)
+//   wishes/    the editor on what is still to verify: do this text first, or this matter is settled
 //
 // Each file has one writer, so two of them never change the same one.
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const KINDS = ["tasks", "answers", "notes", "verdicts", "replies", "board", "releases"];
+export const KINDS = ["tasks", "answers", "notes", "verdicts", "replies", "board", "releases", "matters", "wishes"];
 const NAME = /^[A-Za-z0-9_][\w.~-]{0,180}$/;
 const file = (id) => id.replaceAll(":", "~");
 export const sane = (kind, id) => KINDS.includes(kind) && typeof id === "string" && NAME.test(file(id));
@@ -182,7 +184,7 @@ const versions = (m) => `Versions: online ${m.online}, main ${m.main}, base ${m.
 export function handing(kept, texts) {
   const by = Object.fromEntries(texts.map((t) => [t.id, t]));
   const fresh = (kind) => Object.entries(kept[kind]).filter(([, v]) => !v.handed).sort(([, a], [, b]) => a.at.localeCompare(b.at));
-  const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases");
+  const notes = fresh("notes"), verdicts = fresh("verdicts").filter(([id]) => !by[id] || standing(by[id], kept) !== "open"), answers = fresh("answers"), releases = fresh("releases"), wishes = fresh("wishes");
   const lines = [];
   const quote = (words) => words.trim().split("\n").map((l) => `  > ${l}`).join("\n");
   for (const [, r] of releases) lines.push("## Release approved", "This list may go online, exactly as it stands: at the next 22:00 in Rome, or earlier only if I say so in words (docs/releases/README.md).", ...(r.made ? [versions(r.made)] : []), ...r.texts.map((t) => `- ${t.title} (\`${t.id}\` as of \`${t.mark}\`): ${t.how}; route ${t.route}${t.why ? `; ${t.why}` : ""}`), "");
@@ -195,6 +197,10 @@ export function handing(kept, texts) {
     }
     lines.push("");
   }
+  const wished = (wish) => wishes.filter(([, w]) => w.wish === wish);
+  if (wished("first").length) lines.push("## To verify first", "These are online and not fully verified. Do them before the others:", ...wished("first").map(([id, w]) => `- ${w.title} (\`${id}\`)${w.words ? `: ${w.words}` : ""}`), "");
+  if (wished("dropped").length) lines.push("## No longer first", "I take this back; they come in their turn:", ...wished("dropped").map(([id, w]) => `- ${w.title} (\`${id}\`)`), "");
+  if (wished("settled").length) lines.push("## Matters I have settled", ...wished("settled").map(([id, w]) => `- \`${id.replace(/^matter\./, "")}\`: ${w.title}`), "");
   if (notes.length) {
     lines.push("## Comments");
     const pages = Map.groupBy(notes, ([, n]) => n.text ?? n.path);
@@ -207,5 +213,5 @@ export function handing(kept, texts) {
     }
     lines.push("");
   }
-  return { words: lines.join("\n").trim(), names: { notes: notes.map(([id]) => id), verdicts: verdicts.map(([id]) => id), answers: answers.map(([id]) => id), releases: releases.map(([id]) => id) } };
+  return { words: lines.join("\n").trim(), names: { notes: notes.map(([id]) => id), verdicts: verdicts.map(([id]) => id), answers: answers.map(([id]) => id), releases: releases.map(([id]) => id), wishes: wishes.map(([id]) => id) } };
 }

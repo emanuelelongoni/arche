@@ -17,6 +17,10 @@ techniques: []
 references:
 - grp.zoo.binary-words-hamming-weight
 - grp.zoo.false-hamming-weight-is-a-homomorphism
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The witness $u=11110$ and $v=11101$ is checked with the weight formula $\operatorname{wt}(u \oplus v)=4+4-2\times 3=2$ supplied there.
 annotations:
   technique_note:
   - None from the registry. The witness is built so that two words of weight $4$ overlap in three positions, using

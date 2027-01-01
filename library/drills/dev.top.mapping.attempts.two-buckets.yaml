@@ -4,7 +4,8 @@ piles:
   title: What do the attempts tell?
   show: 2
   place: after the theorem on attempts
-  note: '*Which limits are there, and how many solutions?* Attempts may jump only where there is more than one solution.'
+  note: '*Which limits are there, and how many solutions?* Let the law be continuous, the attempts in one closed ball of $\mathbb
+    R^n$, and their errors tend to $0$. Then they can fail to converge only where there is more than one solution.'
   items:
   - id: dev.top.mapping.attempts.two-buckets/conclusions
     marks:
@@ -34,8 +35,9 @@ piles:
     - 0
     - 2
     explanation: 'A subsequence converges, and its limit is a solution. If there were only one solution, all attempts would
-      converge to it. But attempts need not find every solution: the constant attempts $0$ never tell anything about the bucket
-      that fills.'
+      converge to it. But attempts need not find every solution: for the law $x'' = 2\sqrt{|x|}$ from the start $0$ the constant
+      attempts $x_k = 0$ find the solution that stays empty, and no subsequence of them finds $x(t) = t^2$ or another solution
+      that starts to fill.'
     lean:
       status: open
       scope: To be written.
@@ -54,7 +56,7 @@ piles:
     question: The bucket fills with the speed $2 \sqrt x$. Attempts are made for the times from $0$ to $1$.
     rows:
     - An attempt follows the law exactly from the start $\frac1{25}$. Its height at the time $1$ is
-    - Its error, for the start $0$, is
+    - Its error for the start $0$, the greatest difference of the two sides of the integral equation, is
     - The bucket stays empty until the time $\frac14$ and then fills. Its height at the time $1$ is
     answer:
     - 36/25
@@ -81,8 +83,9 @@ piles:
       subsequence has the same limit. Must the whole sequence converge to it?
     answer: true
     explanation: Suppose that infinitely many attempts keep a distance $\eta > 0$ from this limit. A part of them converges
-      uniformly, and to another limit. So there are no such attempts. One does not even need that there is only one solution.
-      The same holds in every compact space in which sequences suffice.
+      uniformly, and to another limit. This cannot be. So for each $\eta > 0$ only finitely many attempts have at least the
+      distance $\eta$ from the limit, and this is convergence. One does not even need that there is only one solution. The
+      same holds in every compact space in which sequences suffice.
     lean:
       status: open
       scope: To be written.
@@ -120,8 +123,9 @@ piles:
   title: Methods and their limits
   show: 2
   place: after Peano's theorem
-  note: '*Which hypotheses are there?* A continuous law gives a solution, a tame law gives only one, and a compact ball is
-    needed for the subsequence.'
+  note: '*Which hypotheses are there?* In $\mathbb R^n$ a continuous law gives a solution for a short time, and there is only
+    one if the speeds at two places always differ by at most $L$ times the distance. That the ball is compact is what this
+    proof uses for the subsequence.'
   items:
   - id: dev.top.mapping.attempts.two-buckets/polygon-by-hand
     marks:
@@ -144,9 +148,12 @@ piles:
     - 1/4
     - 8/27
     - 81/256
-    explanation: In each step the height is multiplied by $1 - \frac1k$. So the last value is $\left( 1 - \frac1k \right)^k$.
-      These numbers tend to $\frac1e \approx 0.368$, slowly. The theorem says that they converge to the solution, since there
-      is only one, and it says nothing about the speed.
+    explanation: 'In each step the height is multiplied by $1 - \frac1k$. So the last value is $\left( 1 - \frac1k \right)^k$.
+      These numbers tend to $\frac1e \approx 0.368$, slowly. The theorem says more: the polygons converge uniformly to the
+      solution, the function $e^{-t}$. At the time $1$ this gives the limit $\frac1e$ of the numbers above. For the polygons
+      stay in $[0, 1]$, so the speed is at most $1$, and within a step the height and with it the speed change by at most
+      $\frac1k$. So the errors are at most $\frac1k$, and there is only one solution. How fast the polygons converge the theorem
+      does not say.'
     lean:
       status: open
       scope: To be written.
@@ -206,8 +213,9 @@ piles:
     - The limit satisfies the integral equation.
     answer: 2
     explanation: In infinite dimension a closed ball is not compact. So at a single time the values $x_k(t)$ need not have
-      a convergent subsequence. In the example with infinitely many buckets this is what happens, and it cannot be repaired,
-      since there is no solution. If a subsequence did converge, the last line would be right.
+      a convergent subsequence. In the example with infinitely many buckets no part of them converges at any time $t > 0$,
+      for in a limit every bucket would be at least $\frac{t^2}4$ high. It cannot be repaired, since there is no solution.
+      If a subsequence did converge, the last line would be right.
     lean:
       status: open
       scope: To be written.

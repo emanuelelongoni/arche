@@ -115,8 +115,8 @@ for (let i = 0; i < 100; i++) { // the circle through the centre of the pull
 // the push: the sentence of the piece agrees with the sign of the strength, and the squares of a push
 for (let i = 0; i < 300; i++) {
   const A = [1.9, 0], B = [rnd(-2, 2), rnd(-2.6, 2.6)], m = X.dot(B, B) - X.dot(A, A), says = X.squareWords(-1, A, B);
-  if (Math.abs(X.area(A, B)) < 0.05) { assert(says.includes("line through the Sun")); continue; }
-  assert(says.includes(m > 0.06 ? "is pulled" : m < -0.06 ? "bends the other way" : "straight line"));
+  if (Math.abs(X.area(A, B)) < 1e-9) { assert(says.includes("line through the Sun")); continue; }
+  assert(says.includes(m > 0 ? "is pulled" : "bends the other way"));
   const z = X.place(-1, A, B, 0.7), v = X.speed(-1, A, B, 0.7);
   near(X.dot(v, v) - X.dot(z, z), m, 1e-6);
 }
@@ -127,3 +127,74 @@ for (let i = 0; i < 200; i++) { // the board and its conic, in both directions; 
   if (Math.abs(L) > 0.1) near(X.dot(B, B) - (2 * mu) / r0, X.dot(C, C) - (mu / L) ** 2, 1e-6);
 }
 near(4.5 ** 2 - 1.5 ** 2, 18);
+// a push with equal numbers has no Sun, and one with nearly equal numbers still has one
+assert(X.squareWords(-1, [1.9, 0], [0, 1.9]).includes("no strength"));
+assert(X.squareWords(-1, [1.9, 0], [-1.915, 0.031]).includes("a little greater") === false && X.squareWords(-1, [1.9, 0], [-1.915, 0.031]).includes("is pulled"));
+assert(X.squareWords(-1, [1.9, 0], [0, 1.901]).includes("a little greater"));
+for (let i = 0; i < 200; i++) { // the part of the path that is drawn stays in the picture
+  const k = i % 2 ? -1 : 0, A = [1.9, 0], B = [rnd(-2.6, 1.2), rnd(-2.6, 2.6)], [from, end] = X.visible(k, A, B, -1.6, 1.6, 3.2);
+  assert(from <= 0 && end >= 0 && end > from);
+  for (let j = 0; j <= 50; j++) assert(Math.max(...X.place(k, A, B, from + ((end - from) * j) / 50).map(Math.abs)) < 3.3);
+}
+for (let d = -178; d < 180; d += 4) { // a throw in any direction lies on its parabola
+  if (Math.abs(d) === 90) continue;
+  for (const [x, y] of X.thrown((d * Math.PI) / 180, 1.25, 2.3)) near(y, X.flat((d * Math.PI) / 180, x), 1e-6), assert(y > -1.2501);
+}
+
+// small inputs of the pieces: a thin curve is not called a segment, and a hand near the line is set on it
+const A0 = [1.9, 0], thin = [0, 0.035];
+assert.deepEqual(X.snap(A0, thin), thin);
+near(X.snap(A0, [0.5, 0.02])[0], 0.5), assert.equal(X.snap(A0, [0.5, 0.02])[1], 0);
+assert.deepEqual(X.snap(A0, [0.02, 0.01]), [0, 0]);
+assert(X.squareWords(0, A0, thin).includes("evenly on a line") && X.squareWords(1, A0, thin).includes("half axes") && X.squareWords(-1, A0, thin).includes("bends the other way"));
+assert(X.squareWords(0, A0, [0, 0]).includes("at rest") && X.squareWords(1, A0, [0, 0]).includes("line through the Sun"));
+// numbers in words: small ones keep their digits, rounded ones say so, and the side is found before rounding
+assert(X.ladderWords(-0.5, X.ladder(Math.PI / 90, -0.5).mark).endsWith("and about $0.017$ below the floor."));
+assert(X.ladderWords(5.5, X.ladder((88 * Math.PI) / 180, 5.5).mark).includes("about $0.017$ behind the wall"));
+assert(X.ladderWords(1, X.ladder(Math.PI / 2, 1).mark).includes("$0$ from the wall"));
+assert(X.springWords([0.04, 0], [0, 0.04], 1).startsWith("$|z|^2 = 0.0016$ and $|z'|^2 = 0.0016$. Their sum is always $0.0032$."));
+assert(X.springWords([0.031, 0], [0.005, 0.031], 1).includes("about $0.067$ long and about $0.057$ wide"));
+for (const k of [1, 30]) assert(X.springWords([k * 0.066, 0], [0, k * 0.0015], 1).includes("very thin"));
+assert(X.springWords([0, 0], [0, 0], 1).includes("stays") && X.springWords([1, 0], [0, 0.02], 1).includes("thin") && X.springWords([1, 0], [0.5, 0], 1).includes("segment"));
+for (let i = 0; i < 300; i++) { // the spring stays in its picture: 370 and 330 units, 90 for 1
+  const A = [rnd(-2, 2), rnd(-2, 2)], B = [rnd(-1.4, 1.4), rnd(-1.4, 1.4)], t = rnd(0, 7), z = X.place(1, A, B, t), tip = X.add(z, X.speed(1, A, B, t));
+  for (const p of [z, tip, X.add(A, B)]) assert(Math.abs(p[0]) * 90 < 370 && Math.abs(p[1]) * 90 < 330);
+}
+assert(X.lidWords(2, 0.8, 8.2).includes("Only the part") && !X.lidWords(2, 0.5, 8.2).includes("Only the part"));
+
+// the edge under the ladder
+for (const x of [0.3, 2, 4.6]) {
+  const best = Math.max(...X.range(20001).map((i) => (Math.acos(x / 5) * i) / 20000).map((p) => 5 * Math.sin(p) - x * Math.tan(p)));
+  near(best, 5 * (1 - (x / 5) ** (2 / 3)) ** 1.5, 1e-6);
+}
+// the speed of escape: a parabola with the focus 0 through P and Q, wherever Q is outside the ray from 0 through P
+for (let i = 0; i < 200; i++) {
+  const P = [2, 0], Q = pt(), rQ = X.len(Q);
+  if (Q[1] ** 2 < 0.01 && Q[0] > 0) continue;
+  // the line <n, x> = -q with |n| = 1 at the distance |P| from P and |Q| from Q, both on the side of 0: <n, P − Q> = |P| − |Q|
+  const d = X.sub(P, Q), turn = Math.acos((2 - rQ) / X.len(d)), qs = [1, -1].map((s) => 2 - X.dot(X.mul(X.by(1 / X.len(d), d), X.dir(s * turn)), P));
+  assert(Math.max(...qs) > 1e-6);
+}
+// the far Sun
+{ const g = 1.3, v = 2, r0 = 1e6, a = (g * r0 * r0) / (2 * g * r0 - v * v); near(4 * a - 2 * r0, (v * v) / g, 1e-4); near(Math.hypot(3, r0 + 0.7) - r0, 0.7, 1e-4); }
+// the foci of the cut and the points above the foci of its shadow
+for (const e of [0.3, 0.8, 1.7]) {
+  const q = 2, a = q / Math.abs(1 - e * e), m = Math.hypot(1, e), mid = (e < 1 ? 1 : -1) * a * e, own = Math.SQRT2 * e * a;
+  const cut = (t) => { const r = X.lidR(q, e, t); return [m * (r * Math.cos(t) - mid), r * Math.sin(t)]; };
+  for (const t of [0.1, 0.9, 2, 3]) {
+    if (!(X.lidR(q, e, t) < 1e3)) continue;
+    const p = cut(t), one = X.len(X.sub(p, [own, 0])), two = X.len(X.add(p, [own, 0]));
+    near(e < 1 ? one + two : Math.abs(one - two), 2 * m * a, 1e-6);
+  }
+  assert(Math.abs(own - m * e * a) > 1e-3);
+}
+// pairs of pulls: z'' = −k z |z|^(A−1), and w = z^n with the clock |z|^(2n−2)
+for (const [A, k] of [[1, 1], [-2, 1], [-2, 0], [-5, 0.7], [2, 1], [0, -1]]) {
+  const n = (A + 3) / 2, B = 4 / (A + 3) - 3, z = [1.2, 0.5], v = [-0.4, 0.9], r = X.len(z), acc = X.by(-k * r ** (A - 1), z), arg = Math.atan2(z[1], z[0]), h = 1e-4;
+  const jerkless = (t) => X.add(z, X.add(X.by(t, v), X.by((t * t) / 2, acc))), pow = (p) => X.by(X.len(p) ** n, X.dir(n * Math.atan2(p[1], p[0])));
+  const rate = (p) => X.len(p) ** (2 * n - 2), w = pow(z), d1 = X.by(1 / (2 * h), X.sub(pow(jerkless(h)), pow(jerkless(-h)))), d2 = X.by(1 / (h * h), X.sub(X.add(pow(jerkless(h)), pow(jerkless(-h))), X.by(2, w)));
+  const s1 = rate(z), s2 = (rate(jerkless(h)) - rate(jerkless(-h))) / (2 * h), got = X.by(1 / s1 ** 2, X.sub(d2, X.by(s2 / s1, d1)));
+  const c = n * (k * r ** (2 * n - 2) + (n - 1) * X.dot(v, v)), want = X.by(-c * X.len(w) ** (B - 1), w);
+  assert(Number.isFinite(arg));
+  got.forEach((x, j) => near(x, want[j], 1e-4 * (1 + Math.abs(c))));
+}

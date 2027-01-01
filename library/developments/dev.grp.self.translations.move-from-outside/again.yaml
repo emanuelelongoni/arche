@@ -1,16 +1,16 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Outside and inside
   ask: How does one see that the turn by $45°$ gives a symmetry of the group of the square that does not come from inside?
-  say: It carries reflections in diagonals to reflections in the other axes. Conjugations from inside carry every class to itself.
+  say: Conjugation by it leaves the turns alone and exchanges the reflections in the diagonals with those in the other axes. So it permutes the eight motions, and it respects products. A motion of the square carries diagonals to diagonals, so conjugation by one never makes this exchange.
 - part: The pentagon has no such neighbour
-  ask: Which permutation of the corners of a pentagon carries the turn $r$ to $r^2$?
+  ask: Number the corners of a regular pentagon $0, 1, 2, 3, 4$ in their order round the edge, and let $r(x) = x + 1$ modulo $5$. Which permutation $u$ that leaves the corner $0$ alone satisfies $uru^{-1} = r^2$?
   say: $x \mapsto 2x$ modulo $5$. It turns the pentagon into a star and is no motion.
 - part: Every group
-  ask: In which larger group is every symmetry of $G$ a conjugation?
+  ask: In which group of permutations is every symmetry of $G$ a conjugation?
   say: 'In the permutations of the set $G$: $f\lambda_gf^{-1} = \lambda_{f(g)}$, where $\lambda_g(x) = gx$.'
 - part: A symmetry that moves no class
-  ask: A symmetry carries each element to one of its conjugates. Is it a conjugation?
-  say: Not always. With permutations of finitely many numbers and an endless exchange there is a helper for each element and none for all.
+  ask: A symmetry carries each element to one of its conjugates. Must it be conjugation by a single element of the group?
+  say: No. In the group of the permutations that move only finitely many of the numbers $1, 2, 3, \dots$, conjugation by an endless exchange carries each element to a conjugate. For each element there is a helper in the group, and none for all.
 - part: What is left over
   ask: What is $\operatorname{Out}(G)$?
   say: All symmetries, where two count as equal if they differ by a conjugation from inside.

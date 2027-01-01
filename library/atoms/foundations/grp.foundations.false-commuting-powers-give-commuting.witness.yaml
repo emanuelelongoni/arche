@@ -15,6 +15,16 @@ references:
 - grp.foundations.order-of-element
 - grp.foundations.powers-of-a-power
 - grp.zoo.d4
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The witness uses the meaning of commuting when it says that $a^0=e$ commutes with every $b$, while $(1\,2)$ and $(1\,3)$ do not.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle multiplication for $(1\,2)$ and $(1\,3)$ shows that this pair in $S_3$ does not commute.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The definition sets $a^0=e$, which is the value used for $a^m$ when $m=0$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B02.lean
   declaration: Arche.Lessons.Sol.L1.B02.commuting_powers_witness

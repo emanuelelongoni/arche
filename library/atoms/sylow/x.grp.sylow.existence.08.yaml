@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis asks that $x$ is not in $Z(G)$, so the reader needs the definition of the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C=C_G(x)$ is a centraliser, so the reader needs its definition.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis and conclusion use the index $[G:C]$, so the reader needs the definition of index.

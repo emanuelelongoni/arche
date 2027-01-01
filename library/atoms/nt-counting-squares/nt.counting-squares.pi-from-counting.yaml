@@ -16,6 +16,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The series $L=1-\frac13+\frac15-\frac17+\cdots$ is an infinite sum, so its meaning is the limit of partial sums.
+- atom: ana.line.square-root
+  capability: read
+  reason: The error bound in part (a) contains $\sqrt N$, whose positive root is supplied there.
 relations:
 - relation: uses
   target: nt.q-series.two-squares

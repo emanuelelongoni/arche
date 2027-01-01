@@ -22,6 +22,22 @@ source:
   last: 166
 references:
 - grp.nilpotent.false-two-steps-are-homomorphisms
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The group $A$ studied here is the stability group of the two-step chain $G \ge N \ge 1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The crossed homomorphisms take their values in the centre $Z(N)$ of $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The maps $d_a$ are defined on the quotient group $G/N$.
+- atom: grp.actions.action
+  capability: read
+  reason: The formula $(gN) \cdot z = g z g^{-1}$ is an action of $G/N$ on $Z(N)$, and it enters the definition of a crossed homomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 3 identifies $A$ with $\mathrm{Hom}(G/N, N)$, the homomorphisms from $G/N$ to $N$.
 relations:
 - relation: illuminates
   target: grp.nilpotent.central-automorphisms

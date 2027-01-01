@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: The number of runs is the number of wires.
     form: numbers
-    question: A machine works on eight bits. After how many runs is every string back for the first time?
+    question: A machine works on eight bits. What is the smallest number $k \ge 1$ such that after $k$ runs all $256$ strings are back at the same time?
     rows:
     - Each bit adds the bit just before it, if there is one.
     - Each bit adds the bit three places before it, if there is one.
@@ -59,7 +59,10 @@ piles:
     - 1
     - 2
     explanation: 'In the second case all products $MN$ are $0$: the first four bits are never changed, and only these are added. This is a chain with two
-      steps, and there everything commutes. Three bits give a chain with three steps, and the group of the machines is isomorphic to the group of the square.'
+      steps, and there everything commutes. With two bits there is only one possible wire, so
+      $MN = 0$ too. Three bits give a chain with three steps. There the machines $s$ and $t$ with a single wire from $1$ to $2$ and from $2$ to $3$ have order $2$, and
+      $st$ has order $4$, since $(st)^2$ has the single wire from $1$ to $3$. So they behave like two reflections of a square whose product is a quarter turn, and the
+      eight machines form a group that is isomorphic to the group of the square.'
     lean:
       status: open
 - name: rest
@@ -88,7 +91,7 @@ piles:
     - As $a$ does nothing on $N$ and on $G/N$, it does nothing on $G$.
     answer: 3
     explanation: On $\mathbb{Z}/4$ the map $x \mapsto -x$ fixes $0$ and $2$, and it carries $\{1, 3\}$ to itself. But it exchanges $1$ and $3$. The movement
-      inside the cosets is what the layers do not see. If one also knows that the order of $a$ has no common prime with $|N|$, the last line becomes true.
+      inside the cosets is what the layers do not see. If $N$ is finite and the order of $a$ has no common prime with $|N|$, the last line becomes true. For $a^{|N|}(x) = xf(x)^{|N|} = x$.
     lean:
       status: open
   - id: dev.grp.nilpotent.chains.eight-runs/orders
@@ -103,8 +106,8 @@ piles:
       belief: The order of such a symmetry divides the number of layers.
     form: choice
     many: true
-    question: $G$ has $72 = 2^3 \cdot 3^2$ elements. Which orders are excluded for an automorphism that does nothing on every layer of a chain of normal
-      subgroups from $G$ to $\{e\}$?
+    question: $G$ has $72 = 2^3 \cdot 3^2$ elements. Which orders are impossible, whatever the group $G$ is, for an automorphism that does nothing on every
+      layer of a chain of normal subgroups from $G$ to $\{e\}$?
     options:
     - $5$
     - $7$
@@ -114,14 +117,15 @@ piles:
     notes:
     - ''
     - ''
-    - The prime $2$ divides $72$.
+    - In $\mathbb{Z}/8 \times \mathbb{Z}/9$ take $(x, y) \mapsto (5x, y)$, and the chain with the middle term $N$ of all $(4u, 3v)$.
     - ''
-    - The prime $3$ divides $72$.
+    - In $\mathbb{Z}/8 \times \mathbb{Z}/9$ take $(x, y) \mapsto (x, 4y)$, and the chain with the middle term $N$ of all $(4u, 3v)$.
     answer:
     - 0
     - 1
     - 3
     explanation: Only the primes $2$ and $3$ can divide the order. If $a$ had order $10$, then $a^2$ would have order $5$ and would do nothing on the layers
-      either. So $10$ is excluded with $5$. That $2$ and $3$ are not excluded does not mean that they occur for each $G$.
+      either. So $10$ is excluded with $5$. The orders $2$ and $3$ occur for $\mathbb{Z}/8 \times \mathbb{Z}/9$. Both maps
+      fix each element of $N$, and they change each element only by one of $N$. This does not mean that these orders occur for each $G$.
     lean:
       status: open

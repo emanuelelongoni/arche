@@ -13,3 +13,19 @@ source:
 references:
 - grp.actions.cauchy
 - grp.solvable.schur-zassenhaus
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim begins with the quotient group $G/N$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $G/N$ is assumed cyclic, so the notion of a cyclic group is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The number $m$ is the order of the cyclic quotient group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that no element of $N$ other than $e$ has order dividing $m$.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion asserts that $N$ has a complement in $G$.

@@ -13,6 +13,16 @@ source:
 refutes: grp.linear.false-sl-faithful-on-points
 references:
 - grp.linear.centre-of-gl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrix $-I$ lies in $SL_2(\mathbb{F}_3)$ because its determinant is $(-1)^2=1$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The action on the points of $P^1(\mathbb{F}_3)$ shows that the non-identity matrix $-I$ fixes every point.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: A non-identity element fixing every point contradicts faithfulness of the action.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B12.lean
   declaration: Arche.Lessons.Sol.L4.B12.sl_not_faithful

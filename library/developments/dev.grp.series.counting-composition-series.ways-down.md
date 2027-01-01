@@ -21,7 +21,7 @@ Where does this number come from? Begin with the product of two groups with two 
 
 ## The first step decides
 
-A way to take a group apart is [a composition series](/read/dev.grp.series.jordan-holder.two-routes-down). It begins with a step from $G$ to a subgroup $M$ that is normal and as large as possible: no normal subgroup lies strictly between. After that one has to take $M$ apart, and this can be done in any of the ways for $M$. So one only has to add.
+A way to take a group apart is [a composition series](/read/dev.grp.series.jordan-holder.two-routes-down). For the group with one element there is nothing to do, and this is one way. In every other finite group $G$ a composition series begins with a first step, to a normal subgroup $M \ne G$ that is as large as possible: no normal subgroup of $G$ lies strictly between $M$ and $G$. After that one has to take $M$ apart, and this can be done in any of the ways for $M$. So one only has to add.
 
 :::atom grp.series.counting-composition-series | Add over the first steps
 Let $c(G)$ be the number of composition series of a finite group $G$. Then $c(\lbrace e \rbrace) = 1$, and for every other $G$
@@ -43,7 +43,7 @@ How many ways has the product $C_2 \times C_2 \times C_2$?
 A maximal subgroup has four elements and is a copy of $C_2 \times C_2$, with $3$ ways. There are seven of them. So there are $7 \cdot 3 = 21$ ways.
 :::
 
-Why seven? Write the elements as triples $(x_1, x_2, x_3)$ of numbers modulo $2$. A subgroup with index two is the set of solutions of *one linear equation*, such as $x_1 + x_3 = 0$. The equation is given by three coefficients that are not all zero, and so there are $2^3 - 1 = 7$.
+Why seven? Write the elements as triples $(x_1, x_2, x_3)$ of numbers modulo $2$. A subgroup with index two is the set of solutions of *one linear equation*, such as $x_1 + x_3 = 0$. The equation is given by three coefficients that are not all zero. Conversely the left side of each such equation takes both values $0$ and $1$, so its solutions are a subgroup with index two. The solutions determine the equation, because the left side is $0$ on them and $1$ everywhere else. So there are $2^3 - 1 = 7$.
 
 For ten factors there are $2^{10} - 1$ first steps, then $2^9 - 1$, and so on:
 $$\begin{aligned} &1023 \cdot 511 \cdot 255 \cdot 127 \cdot 63 \cdot 31 \cdot 15 \cdot 7 \cdot 3 \cdot 1 \\ &\qquad = 10\,414\,855\,105\,976\,475 . \end{aligned}$$
@@ -63,7 +63,7 @@ of them.
 For $60 = 2 \cdot 2 \cdot 3 \cdot 5$ these are $\frac{4!}{2!} = 12$ ways. [One can see them as paths][^sixty] in the picture of the divisors. For $1024$ the picture is a single line, and there is one path.
 
 [^sixty]: ![sixty]
-  The divisors of $60$, and beside each the number of ways from it down to $1$. Each number is the sum of the numbers one step below.
+  The divisors of $60$, and beside each the number of ways from it down to $1$. At the bottom stands $1$, for the one way to stay there. Every other number is the sum of the numbers that are joined to it one step below.
 
 ::live grp-pieces/ways
 
@@ -93,13 +93,13 @@ How does one recognise such a group? By comparing the groups that occur on route
 A finite group has exactly one composition series exactly if of any two of its subnormal subgroups one contains the other.
 :::
 
-*If there is only one route,* then every subnormal subgroup lies on it. For from $G$ to a subnormal subgroup $H$ there is a chain of steps, each to a normal subgroup, and one can go on from $H$ to $\lbrace e \rbrace$. In a finite group one can insert groups until nothing more can be inserted. This gives a complete route through $H$, and it is the only one. And of two groups on one route one contains the other.
+*If there is only one complete route,* then every subnormal subgroup lies on it. For from $G$ to a subnormal subgroup $H$ there is a chain of steps, each to a normal subgroup, and one can go on from $H$ to $\lbrace e \rbrace$. Strike out repetitions. In a finite group one can insert further groups, each normal in the one before, until no new one can be inserted. This gives a complete route through $H$, and it is the only one. And of two groups on one route one contains the other.
 
-*If any two are comparable,* there is only one first step: two different maximal normal subgroups do not contain each other. The same is true for the next group, whose subnormal subgroups are also subnormal in $G$. So there is never a choice.
+*If any two are comparable,* and $G$ has more than one element, there is exactly one first step. There is a maximal normal subgroup because $G$ is finite, and two different ones do not contain each other. The same is true for the next group, whose subnormal subgroups are also subnormal in $G$, until one arrives at $\lbrace e \rbrace$. So there is never a choice.
 
 ## Which orders are possible?
 
-For a cyclic group the pieces can be taken off in every order. That is not always so.
+For a finite cyclic group the pieces can be taken off in every order. That is not always so.
 
 :::atom grp.series.false-every-order-of-factors-occurs | Every order?
 "Every order of the composition factors of a group belongs to some composition series."
@@ -128,19 +128,19 @@ For (b): a subgroup of index $p$ is a kernel. Of what?
 +++ hint
 Which linear equations have the same solutions?
 +++
-(a) A composition series $G > G_1 > \dots$ has a simple quotient $G/G_1$. By the correspondence for quotients this says that $G_1$ is a maximal normal subgroup. What follows after $G$ is a composition series of $G_1$. Conversely, if $M$ is a maximal normal subgroup and $M > \dots > \lbrace e \rbrace$ a composition series of $M$, then $G > M > \dots$ is one of $G$. So the series of $G$ that begin with $M$ correspond to those of $M$.
+(a) A composition series $G > G_1 > \dots$ has a simple quotient $G/G_1$. By the correspondence for quotients this says that $G_1$ is a maximal normal subgroup. What follows after $G$ is a composition series of $G_1$. Conversely, if $M$ is a maximal normal subgroup, put $G$ in front of any composition series of $M$. This gives one of $G$. If $M = \lbrace e \rbrace$, the series of $M$ consists of $M$ alone, and one gets $G > \lbrace e \rbrace$. So the series of $G$ that begin with $M$ correspond to those of $M$.
 
-(b) Subgroups are the same as subspaces here, since a multiple by a number modulo $p$ is a repeated sum. A subgroup $U$ of index $p$ is the kernel of a homomorphism onto a group with $p$ elements, so it is the set of solutions of an equation $a_1x_1 + \dots + a_nx_n = 0$ with coefficients that are not all $0$. There are $p^n - 1$ such equations. Two of them have the same solutions exactly if they are multiples of one another: if both have the kernel $U$, take a vector $v$ outside $U$. The two values at $v$ are different from $0$, so a multiple of the first has the same value at $v$ as the second. Then the two agree on $U$ and at $v$, so everywhere. So always $p - 1$ equations give the same subgroup, and there are $\frac{p^n - 1}{p - 1}$ subgroups.
+(b) Subgroups are the same as subspaces here, since a multiple by a number modulo $p$ is a repeated sum. A subgroup $U$ of index $p$ is the kernel of a homomorphism onto a group with $p$ elements, so it is the set of solutions of an equation $a_1x_1 + \dots + a_nx_n = 0$ with coefficients that are not all $0$. Conversely, let such an equation have $a_j \ne 0$. If one takes $x_j = t/a_j$ and all other coordinates $0$, the left side has the value $t$, for any prescribed $t$ modulo $p$. So the map is onto, and its kernel has index $p$. There are $p^n - 1$ such equations. Two of them have the same solutions exactly if they are multiples of one another: if both have the kernel $U$, take a vector $v$ outside $U$. The two values at $v$ are different from $0$, so a multiple of the first has the same value at $v$ as the second. Then the two agree on $U$ and at $v$, so everywhere. So always $p - 1$ equations give the same subgroup, and there are $\frac{p^n - 1}{p - 1}$ subgroups.
 
-Each of them is a vector space of dimension $n - 1$, so it is a copy of $C_p^{n-1}$. So $c(C_p^n) = \frac{p^n - 1}{p - 1}\,c(C_p^{n-1})$, and with $c(\lbrace e \rbrace) = 1$ the product follows.
+For $n = 0$ there is one series. Let $n \ge 1$. All subgroups are normal. The maximal ones are exactly those of index $p$: a group whose index is a prime number lies in no other one except the whole. And if $U$ is a subspace of dimension less than $n - 1$, then $U$ and one vector outside $U$ span a larger subspace that is still not everything. So the first steps are the $\frac{p^n - 1}{p - 1}$ subgroups that we have counted. Each of them is a vector space of dimension $n - 1$, so it is a copy of $C_p^{n-1}$. So $c(C_p^n) = \frac{p^n - 1}{p - 1}\,c(C_p^{n-1})$, and with $c(\lbrace e \rbrace) = 1$ the product follows.
 :::
 
 ## What to take with you
 
-- To count routes, add over the first steps. The rest is the same question for a smaller group.
-- Subgroups of index $p$ in $C_p^n$ are linear equations, up to a factor.
-- The pieces of a group are a list without order. Which orders occur is a property of the group.
-- Only one way means that nothing on the routes can be compared in two ways: all lies in one line.
+- To count the complete routes of a finite group with more than one element, add over the first steps. The rest is the same question for groups with fewer elements. The group with one element has one complete route, with no steps.
+- A subgroup of index $p$ in $C_p^n$ is given by a linear equation $a_1x_1 + \dots + a_nx_n = 0$ in which not all $a_i$ are $0$. Two equations give the same one if they differ by a factor other than $0$.
+- If a group has a composition series, its pieces are a list without order. Which orders occur is a property of the group.
+- A finite group has only one way exactly if all its subnormal subgroups lie in one line: of any two, one contains the other.
 
 ## Problems
 
@@ -149,7 +149,7 @@ In a city the streets form a grid. You want to go from one corner to another tha
 
 (a) Let $p$ and $q$ be two different primes. Show that the shortest ways correspond to the composition series of the cyclic group with $p^aq^b$ elements.
 
-(b) After $r$ blocks, with $0 \le r \le a + b$, you are at one of several corners. Use this to show that
+(b) Where can you be after $r$ blocks, with $0 \le r \le a + b$? Use this to show that
 $$\sum_i \binom{r}{i}\binom{a + b - r}{a - i} = \binom{a + b}{a} .$$
 
 (c) What does this say about the groups?
@@ -158,7 +158,7 @@ How many ways lead to the corner that lies $i$ blocks to the east and $r - i$ bl
 +++
 (a) A subgroup is known by its index $p^iq^j$ with $0 \le i \le a$, $0 \le j \le b$. Let this be the corner that lies $i$ blocks to the east and $j$ to the south. A step of a composition series multiplies the index by $p$ or by $q$, so it is a block to the east or to the south.
 
-(b) After $r$ blocks one stands $i$ blocks to the east and $r - i$ to the south, for exactly one $i$. To this corner lead $\binom ri$ shortest ways, because one chooses which of the $r$ blocks go east. From there $a - i$ of the remaining $a + b - r$ blocks must go east, which gives $\binom{a + b - r}{a - i}$ ways. Here a binomial coefficient is $0$ if the corner does not exist or cannot be on the way. The sum over $i$ counts all shortest ways, and there are $\binom{a+b}{a}$.
+(b) After $r$ blocks one stands $i$ blocks to the east and $r - i$ to the south, for exactly one $i$. Here $0 \le i \le a$ and $0 \le r - i \le b$. For $r = 0$ and for $r = a + b$ only one corner is possible, and between them often several. To this corner lead $\binom ri$ shortest ways, because one chooses which of the $r$ blocks go east. From there $a - i$ of the remaining $a + b - r$ blocks must go east, which gives $\binom{a + b - r}{a - i}$ ways. Here a binomial coefficient is $0$ if the corner does not exist or cannot be on the way. The sum over $i$ counts all shortest ways, and there are $\binom{a+b}{a}$.
 
 (c) Every composition series of the group passes, after $r$ steps, through exactly one subgroup $U$ whose index has $r$ prime factors. If $G$ is the group, the number of series through $U$ is $c(G/U) \cdot c(U)$. The sum over these $U$ is $c(G)$.
 :::

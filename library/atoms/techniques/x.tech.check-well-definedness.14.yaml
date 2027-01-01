@@ -19,3 +19,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements $\pm1,\pm i,\pm j,\pm k$ and the subgroup $A=\lbrace1,-1\rbrace$ are those of the quaternion group $Q_8$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The set $A$ is the centre of $Q_8$, so its elements commute with all elements of $Q_8$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The symbols $\bar1,\bar\imath,\bar\jmath,\bar k$ are the cosets in the quotient group $Q_8/A$.

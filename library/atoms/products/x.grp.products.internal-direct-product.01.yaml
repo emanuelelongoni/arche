@@ -21,3 +21,31 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Each part asks whether $G$ is the internal direct product of the two subgroups $H$ and $K$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The problem uses the cyclic groups $C_{12}$ and $C_2 = \langle a \rangle$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Parts (c) and (d) work in the dihedral groups $D_6$ and $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (e) works in the quaternion group $Q_8$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Parts (f) and (g) use the symmetric group $S_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (g) uses the alternating group $A_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (f) and (g) use the external direct product $S_3 \times C_2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (g) writes the transposition $(1\,2)$ in cycle notation.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups in the question are given as generated subgroups such as $\langle c^4 \rangle$ and $\langle r^2, rs \rangle$.

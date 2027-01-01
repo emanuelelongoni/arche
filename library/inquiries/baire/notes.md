@@ -13,14 +13,14 @@ Opened on 29 December 2026. The articles of the encyclopaedias are not original 
 | Fekete's series, reported by Pál in 1914 | [Universal Taylor series](https://en.wikipedia.org/wiki/Universal_Taylor_series) |
 | Ackermann 1937, Erdős and Rényi 1963; the drawings with digits and with primes | [Rado graph](https://en.wikipedia.org/wiki/Rado_graph) |
 | Sierpiński 1918 | [Spaces which cannot be written as a countable disjoint union of closed subsets](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/spaces-which-cannot-be-written-as-a-countable-disjoint-union-of-closed-subsets/D24FAD263DF49239740F1A548826CA1B), abstract and list of references |
-| It is not known whether a single digit occurs infinitely often in $\pi$ | [arXiv 2403.16761](https://arxiv.org/abs/2403.16761), section 1.1 |
+| It is not known for any named digit, such as $7$, whether it occurs infinitely often in the decimal digits of $\pi$ | [arXiv 2403.16761](https://arxiv.org/abs/2403.16761), section 1.1 |
 | Martin's axiom, with sizes in between | [Martin's axiom](https://en.wikipedia.org/wiki/Martin%27s_axiom) |
 
 The year 1963 for Cohen's method was seen only in the results of a search. Schmidt's games of the 1960s in the assignment `ruler` are named from memory, not from an opened source.
 
 ## On trust
 
-Nothing in the main line. Named without a proof, each with an atom: Weierstrass on polynomials, Gauss on reciprocity, Dirichlet on primes, the share of the digits with probability $1$, and the two sentences on axioms.
+Nothing in the main line. Named without a proof, each with an atom: Weierstrass on polynomials, Gauss on reciprocity, Dirichlet on primes, the theorem that puts remainders together, the share of the digits with probability $1$ (the atom speaks of length, and the text says why independent throws of a fair die give the same), the list of the roots of polynomials, and the three sentences on axioms (Gödel, Cohen, Martin). That the consistency of the usual axioms is assumed is said in the text. That a smaller collection *can* fill everything under other axioms is neither claimed nor excluded.
 
 ## Theorems
 
@@ -43,8 +43,8 @@ The other claims of the text are listed in `mathematics.yaml`, all without a cer
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the list of the fractions and that each of my turns rules out the first one that is left; the eight digits $0.51505150$; the digits of the root; that a row which comes out of a game follows the plan at each of my turns; that my arrows never change an arrow of the reader, close all chains and add a ring; the rings of the roots; that the drawing with the digits is obliging for 40 pairs of groups, and that joining primes does not depend on the order; partners for seven points; the first terms of a series that comes within $\frac1{10}$ of three curves, with two different numbers of points; the gaps in the stick. It proves none of the general statements.
+`check.mjs` tests by numbers: the list of the fractions and that each of my turns rules out the first one that is left; the eight digits $0.51505150$; the digits of the root; that a row which comes out of a game follows the plan at each of my turns; that my arrows never change an arrow of the reader, close all chains and add a ring of each length up to the number of the turn; the rings of the roots; that the drawing with the digits is obliging for 40 pairs of groups, and that joining primes does not depend on the order; partners for seven points; the first terms of a series that at more than two thousand points, both ends among them, comes within $\frac1{10}$ of three curves, with two different numbers of points, and of four curves that jump between the heights $1$ and $-1$ or until the search ends; the gaps in the stick. It proves none of the general statements.
 
-In the drawing with two sides the piece looks for a partner only up to a bound. In about one game in five a partner lies above it, and the piece says so. The piece with the series stops at the power $x^{4000}$, which it reaches after three or four curves, and says so.
+In the drawing with two sides the piece looks for a partner only up to a bound. In 13 of the 60 games that `check.mjs` plays with its fixed random choices a partner lies above it, and the piece says so. This is no probability for the games of a reader. The piece with the series looks at the sums only at its points and proves nothing between them. It stops at the power $x^{4000}$ and says so. How many curves it can follow before that depends on the curves.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and every piece was used at both widths. Safari, Firefox and a real phone were not tried.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and every piece was used at both widths. That was the first version. After the corrections of 30 and 31 December every piece was opened again at both widths, and the series, the stick and the drawing with two sides were used. Safari, Firefox and a real phone were not tried.

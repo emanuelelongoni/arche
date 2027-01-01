@@ -1,20 +1,19 @@
 # The mathematics stated here in its own prose that no atom holds, with its certificates (R16).
 - id: m1
   place: '"One line against all plans"'
-  claim: For integrable bounded w on [0,1] with integral 0 and integral of (1-t)w(t) equal to 1 one has sup |w| >= 4. Equality holds for w = 4 on [0,1/2)
-    and -4 on (1/2,1], and for no other w up to a null set.
+  claim: For integrable bounded w on [0,1] with integral 0 and integral of (1-t)w(t) equal to 1 one has sup |w| >= 4. Equality holds if and only if |w| <= 4 everywhere and, for almost all t, w(t) = 4 for t < 1/2 and w(t) = -4 for t > 1/2.
   lean:
     status: open
     scope: To be written.
 - id: m2
   place: '"One line against all plans", margin'
-  claim: The function w(t) = 2 pi sin(2 pi t) satisfies both conditions, and its maximum is 2 pi.
+  claim: The function w(t) = 2 pi sin(2 pi t) satisfies both conditions, with the velocity 1 - cos(2 pi s), and the maximum of |w| is 2 pi. For rides from rest to rest over one metre in T seconds the least possible sup |w| is 4/T^2.
   lean:
     status: open
     scope: To be written.
 - id: m3
   place: '"The blind measurement"'
-  claim: The minimum over c of the integral of |1 - t - c| over [0,1] is 1/4, reached exactly for c = 1/2.
+  claim: The minimum over all real c of the integral of |1 - t - c| over [0,1] is 1/4, reached exactly for c = 1/2.
   lean:
     status: open
     scope: To be written.
@@ -39,7 +38,7 @@
     scope: To be written.
 - id: m7
   place: Problem "A function without moments"
-  claim: A continuous function on [0,1] whose integrals against all powers x^n vanish is 0.
+  claim: A continuous function on [0,1] whose integrals against all powers x^n vanish is 0. No continuous h gives g(0) as the integral of hg for all continuous g.
   lean:
     status: open
     scope: To be written.

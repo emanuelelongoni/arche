@@ -17,3 +17,19 @@ source:
   last: 154
 references:
 - grp.zoo.dn-centre
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality is tested by commuting with every element of $D_n$.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The centraliser of an element $z$ is a subgroup, so it is all of $D_n$ once it contains $r$ and $s$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Since $r$ and $s$ generate $D_n$, a subgroup containing both is already all of $D_n$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the $2n$ elements $r^k$ and $r^k s$, the order $n$ of $r$, and the conjugation rule $s r^k s^{-1}=r^{-k}$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $r^{2k}=e$ into the condition that $n$ divides $2k$, and $r^2\ne e$ into the exclusion needed for $r^{k+1}\ne r^{k-1}$.

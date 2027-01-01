@@ -12,3 +12,10 @@ source:
   last: 569
 refutes: grp.sylow.false-divisibility-forces-non-abelian
 references: []
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The counterexample $C_6$ must be abelian, which follows from the fact that every cyclic group is abelian.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The assertion that $C_6$ has exactly one subgroup of order $2$ follows from the description of subgroups of a cyclic group by the divisors of its order.

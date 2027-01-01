@@ -19,6 +19,25 @@ techniques:
 references:
 - grp.pgroups.counting-subgroups
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It writes the elements as $a^ib^j$ and makes the product calculation reduce to the two cyclic coordinates, giving $(a^ib^j)^3=b^{3j}$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It tells from the cube not being $e$ and the ninth power being $e$ that the element has order $9$, while $x^3=e$ gives order at most $3$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a subgroup of order $9$ it excludes orders other than $1$, $3$ or $9$, so a subgroup with no element of order $9$ has every element solving $x^3=e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives that an element of order $9$ generates a cyclic subgroup of order $9$, and that the non-cyclic candidate $\langle a,b^3\rangle$ would need an element of order $9$ to be cyclic.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $9$ has $\phi(9)=6$ generators, so the $18$ elements of order $9$ form $18/6=3$ cyclic subgroups.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They justify the product formula $(ab)^k=a^kb^k$ and the reductions modulo the orders $3$ and $9$ used to distinguish $\langle b\rangle$, $\langle ab\rangle$ and $\langle a^2b\rangle$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -27,6 +27,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: The tails $R_n$ and the passage from bounded partial sums to the finite sum of the series use the definition of an infinite sum.
+- atom: ana.series.telescoping
+  capability: apply
+  reason: Adding the displayed termwise bound over all later indices makes its right side collapse to the endpoint, as telescoping sums do.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: The termwise bound by the telescoping series shows that the series of reciprocal terms is finite.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The inequality forces the $a_k$ past every bound, so $1/(a_{k+1}-1)\to0$ and the telescoping sum equals $1/(a_n-1)$.
 proves: nt.irrational.unit-fractions
 parts:
 - id: argument

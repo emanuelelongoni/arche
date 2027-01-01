@@ -14,3 +14,13 @@ refutes: grp.products.false-pairwise-trivial-suffices
 references:
 - grp.products.independent-products-nontrivial
 - grp.products.internal-product-of-many.proof-induction-on-factors
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample is $V_4=\lbrace e,a,b,ab\rbrace$ with its three subgroups $H_1,H_2,H_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison of $H_1\times H_2\times H_3$ having $8$ elements with $V_4$ uses the direct product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To meet the hypothesis one checks that $H_1,H_2,H_3$ are normal because $V_4$ is abelian.

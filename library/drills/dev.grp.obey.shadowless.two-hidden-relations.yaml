@@ -84,8 +84,9 @@ piles:
     - 2
     explanation: The first has one relator for two letters. In the third the first relator gives the equation $0 = 0$, and
       $a, b \mapsto 1$ solves the second. In the group $\langle a, b \mid a^2, b^2 \rangle$ the equations $2x = 0$ and $2y
-      = 0$ leave only zero. It is infinite for another reason. In the last one the determinant is $5$, so the shadow has five
-      elements.
+      = 0$ leave only zero. It is infinite for another reason. On the number line let $a$ be $x \mapsto -x$ and $b$ be $x
+      \mapsto 2 - x$. Both rules hold, and $ab$ is a shift by $2$ or $-2$, whose powers never return. In the last one the
+      determinant is $5$, so the shadow has five elements.
     lean:
       status: open
       scope: To be written.
@@ -109,7 +110,9 @@ piles:
     question: Two groups have shadows with different numbers of elements. Can they be isomorphic?
     answer: false
     explanation: An isomorphism takes commutators to commutators, so it gives an isomorphism of the shadows. So different
-      shadows prove that the groups are different. Equal shadows prove nothing.
+      shadows prove that the groups are different. If the shadows are equal, the groups need not be isomorphic. The group
+      $\langle a, b \mid (ab)^2 = a^3 = b^4 \rangle$ of the text has the same shadow as the group with two elements, but at
+      least $24$ elements.
     lean:
       status: open
       scope: To be written.
@@ -131,8 +134,9 @@ piles:
     - In a commutative image every commutator is $e$.
     - So all elements of $G'$ are $e$, and $G$ is trivial.
     answer: 3
-    explanation: In a commutative image the commutators are $e$, but not in $G$ itself. A group with $G = G'$ is called *perfect*.
-      The group $A_5$ is perfect and has $60$ elements.
+    explanation: In a commutative image every commutator is $e$. In $G$ itself $aba^{-1}b^{-1}$ is not $e$, for $G$ has $A_5$
+      as an image, and there the images of $a$ and $b$ do not commute. A group with $G = G'$ is called *perfect*. The group
+      $A_5$ is perfect and has $60$ elements.
     lean:
       status: open
       scope: To be written.

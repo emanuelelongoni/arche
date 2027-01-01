@@ -81,7 +81,7 @@ export default function Islands() {
               ? `Whatever numbers you give, the same rational equations are true. All ${size} automorphisms are there.`
               : here === 0
                 ? `Your numbering is the large dot. On its island ${law} is true, and on no other.`
-                : `Now you are on another island: ${law} is no longer true. ${size === 1 ? "A rational root cannot be exchanged for another one." : `The ${words[size] ?? size} numberings around you satisfy the same equations as yours.`}`}
+                : `On your island it is false that ${law}. ${size === 1 ? "Every automorphism over ℚ fixes each rational root, so your numbering is alone." : `Counting yours, ${words[size] ?? size} numberings satisfy the same rational equations.`}`}
           </p>
         </div>
       </div>

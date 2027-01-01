@@ -4,8 +4,8 @@
   question: |-
     Trees are to stand in as many straight rows of three as possible.
 
-    1. For $n = 3, 4, \dots, 9$ trees find as many rows of exactly three as you can. No row may have four. For each number say what you have proved and what you only believe.
-    2. Prove a bound for all $n$ by counting pairs. Then improve it with the theorem that some line has only two trees, or that at least three have.
+    1. For $n = 3, 4, \dots, 9$ trees find as many rows of exactly three as you can. No straight line may contain four or more trees. For each number say what you have proved and what you only believe.
+    2. Prove a bound for all $n$ by counting pairs. Then improve it for trees that do not all stand on one line, with the theorem that at least three lines have exactly two trees. What remains to be said about trees on one line?
     3. Take the curve $y = x^3$. Show that three different points of it with the first coordinates $a, b, c$ lie on a line exactly if $a + b + c = 0$. How many rows of three do you get from the points with whole $a$ between $-m$ and $m$?
     4. What changes if rows of four are wanted? Try, and say where your methods stop.
   good:
@@ -14,7 +14,7 @@
     - "In 3. the equation is derived, and pairs are not counted twice. Equal numbers such as $a = b$ are taken into account."
     - "In 4. it is said clearly what was tried."
   note: "In 3. a line $y = sx + t$ meets the curve where $x^3 - sx - t = 0$. What is the sum of the zeros of such a polynomial?"
-  why: You know that not all rows can have three trees. Here you ask how near one can come, and a curve helps where trying does not.
+  why: You know that trees that do not all stand on one line leave at least three lines with only two trees. Here you ask how near one can come, and a curve helps where trying does not.
 - id: a-proof-for-other-curves
   title: The same proof for other curves
   question: |-
@@ -29,15 +29,15 @@
     - "The bound in 3. has a full proof for all numbers of points and curves, with a constant."
     - "The example in 4. is counted, not only drawn."
     - "If one family can be turned into another one by a map of the plane, this is used."
-  note: "Circles through one fixed point can be turned into lines. For all circles, how many of them pass through three given points?"
+  note: "Circles through one fixed point can be turned into lines by an inversion about this point. The point itself has no image, so take it out and count its meetings separately. For all circles, how many of them pass through three given points?"
   why: You have seen the proof once for lines and once for circles of one size. Whoever can say what a proof needs can use it elsewhere.
 - id: count-in-space
   title: Lattice points in space
   question: |-
-    In the plane two numbers, the points inside and those on the boundary, give the area. In space they do not give the volume.
+    For a convex polygon in the plane with corners in lattice points two numbers, the lattice points inside and those on the boundary, give the area. In space, for solids with corners in lattice points, they do not give the volume.
 
-    1. Take boxes with whole sides $a, b, c$ along the axes. Express the volume, the number of lattice points inside and the number on the boundary by $a, b, c$. Are there two boxes with the same two numbers and different volumes?
-    2. Now count the lattice points in the box enlarged twice, too. Find a formula for the volume of a box from the three numbers. Does the same formula hold for the tetrahedra with the corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,h)$?
+    1. Take the boxes with the opposite corners $(0,0,0)$ and $(a,b,c)$ and with sides along the axes, for positive whole numbers $a, b, c$. Express the volume, the number of lattice points inside and the number on the boundary by $a, b, c$. Are there two boxes with the same two numbers and different volumes?
+    2. Now multiply all coordinates by $2$, and count the lattice points in the enlarged box, too. Find a formula for the volume of a box from the three numbers. Does the same formula hold for the tetrahedra with the corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,h)$ with a positive whole number $h$?
     3. Test your formula on more solids, such as a pyramid or a prism over a lattice triangle. Then either prove it for a class of solids or give a counterexample.
     4. What would you need in dimension four?
   good:

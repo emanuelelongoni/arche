@@ -25,6 +25,11 @@ export default function OwnCut() {
   // the pieces of a hyperbola: r > 0 is one branch and r < 0 the other
   const parts = cut.flatMap((p) => p.reduce<P[][]>((out, q, i) => (i && Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) < 14 ? (out[out.length - 1].push(q), out) : [...out, [q]]), []));
   const second = Number.isFinite(a) ? (kind === "hyperbola" ? -1 : 1) * 2 * a * bend : null;
+  const [shownFocus, shownBall] = [second === null || Math.abs(second - 2.6) < 7.2, balls.every((s) => { const r = Math.abs(s) * Math.SQRT1_2; return r < 15.6 && s + r < 22.5 && s - r > -5.9; })];
+  const hidden = [
+    ...(shownBall ? [] : ["a part of one ball or the whole ball"]),
+    ...(shownFocus ? [] : [kind === "hyperbola" ? "the other focus and the other branch" : "the other focus"]),
+  ];
   return (
     <>
       <Dial id="tilt" label={`The plane is tilted by ${tilt}°`} value={tilt} min={0} max={80} on={turn} says={`${tilt} degrees`} />
@@ -50,10 +55,18 @@ export default function OwnCut() {
           {kind === "circle" || kind === "ellipse"
             ? `It is ${dec(2 * a, 1)} long and ${dec(2 * b, 1)} wide. The balls have the radii ${dec(balls[0] * Math.SQRT1_2, 1)} and ${dec(balls[1] * Math.SQRT1_2, 1)}.`
             : kind === "parabola"
-              ? "The plane is parallel to a line of the cone. There is only one ball."
+              ? "The plane is parallel to exactly one line of the cone. There is only one ball."
               : "The plane cuts both halves of the cone. There is a ball in each of them."}
         </p>
-        <p>The dots in the second picture are the points in which the balls touch the plane.</p>
+        <p>
+          {kind === "circle"
+            ? "The dot in the second picture is the point in which both balls touch the plane."
+            : kind === "parabola"
+              ? "The dot in the second picture is the point in which the ball touches the plane."
+              : "The dots in the second picture are the points in which the balls touch the plane."}
+          {hidden.length > 0 && ` The pictures show only a part. Outside are ${hidden.join(", and ")}.`}
+          {tilt === 28 && " For the cut of the text the plane is tilted by about 27.9°."}
+        </p>
       </div>
     </>
   );

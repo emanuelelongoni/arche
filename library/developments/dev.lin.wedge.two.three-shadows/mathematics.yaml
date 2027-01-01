@@ -1,8 +1,7 @@
 # The mathematics that the reading and its tools state in their own words and that no atom holds (R16).
 - id: m1
   place: The numbers of a parallelogram
-  claim: For v = (1, 2, 0) and w = (0, 2, 3) the minors are 2, 3, 6 and the area is 7. The area of a flat figure is multiplied
-    by one factor under a projection.
+  claim: For v = (1, 2, 0) and w = (0, 2, 3) the minors are 2, 3, 6 and the area is 7. A linear map between two Euclidean planes multiplies the area of every bounded figure with a Jordan area (polygons inside it and around it can be chosen with areas that differ as little as one likes) by the absolute value of its determinant in orthonormal coordinates.
   lean:
     scope: To be written.
     status: open
@@ -20,7 +19,13 @@
     status: open
 - id: m4
   place: An arrow for a plane
-  claim: For A = diag(1, 1, 2), v = (1, 0, 0), w = (0, 1, 1) the vector A(v × w) is not a multiple of Av × Aw.
+  claim: For A = diag(1, 1, 2), v = (1, 0, 0), w = (0, 1, 1) the vector A(v × w) is not a multiple of Av × Aw. For every real 3 by 3 matrix A one has Au · (Av × Aw) = det A · u · (v × w), so Av × Aw = A(v × w) for a rotation A. If A is invertible and Av × Aw = A(v × w) for all v and w, then A is a rotation.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: What is forgotten
+  claim: If w₁, …, wₖ are combinations of independent vectors v₁, …, vₖ with the matrix C of coefficients, then w₁ ∧ … ∧ wₖ is det C times v₁ ∧ … ∧ vₖ.
   lean:
     scope: To be written.
     status: open

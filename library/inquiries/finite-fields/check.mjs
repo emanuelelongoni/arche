@@ -52,12 +52,17 @@ for (const q of [2, 3, 4, 5, 7, 8, 9]) for (let n = 1; n < 12; n++) assert(Numbe
 const perfect = (l, N) => X.distances(l, N).slice(1).every((n) => n === 1);
 same(X.singer(X.W[8]), [0, 1, 3]), same(X.singer(X.W[27]).length, 4);
 assert(perfect(X.singer(X.W[27]), 13));
+assert.throws(() => X.singer(X.W[64]));
 {
   // the rule modulo 3 gives the lamps on thirteen seats
   const u = [0, 0, 1];
   while (u.length < 13) u.push((u.at(-2) + 2 * u.at(-3)) % 3);
   same(u, [0, 0, 1, 0, 1, 2, 1, 1, 2, 0, 1, 1, 1]);
   same(range(13).filter((k) => !u[k]), [0, 1, 3, 9]), same(X.singer(X.W[27]), [0, 1, 3, 9]);
+  // g^9 = g + 1, g^13 = 2, and the first three coefficients c2, c1, c0 + c2 that the text reads off
+  const w = X.W[27], c = w.powers.map((x) => w.list(x));
+  same(c[9], [1, 1, 0]), same(c[13], [2, 0, 0]);
+  for (const k of range(26)) same([0, 1, 2].map((j) => c[(k + j) % 26][2]), [c[k][2], c[k][1], (c[k][0] + c[k][2]) % 3]);
 }
 const D125 = X.singer(X.world(5, [2, 2, 0], 5).powers.length === 124 ? X.world(5, [2, 2, 0], 5) : X.world(5, [2, 3, 0], 5));
 assert(D125.length === 6 && perfect(D125, 31));

@@ -12,6 +12,15 @@ export const mod = (a: number, n: number) => ((a % n) + n) % n;
 /** Lagrange's sum of three numbers, in the given order. */
 export const sum3 = (x: C[]): C => plus(x[0], plus(times(turn(120), x[1]), times(turn(240), x[2])));
 export const cube = (z: C) => times(z, times(z, z));
+/** For three numbers with the sum 0: the cubes of sum3 for the order given and for the order with the last two exchanged.
+    Both come from one midpoint and one half difference, so they agree to the last digit if two of the numbers coincide,
+    and they are conjugate if all three are real. */
+export const cubes = (x: C[]): { pair: [C, C]; same: boolean } => {
+  const m = times([13.5, 0], times(x[0], times(x[1], x[2])));
+  const d = times([0, 1.5 * Math.sqrt(3)], times(minus(x[0], x[1]), times(minus(x[0], x[2]), minus(x[1], x[2]))));
+  const same = Math.hypot(...d) < 1e-9;
+  return { pair: same ? [m, m] : [plus(m, d), minus(m, d)], same };
+};
 
 /** A map k ↦ ak + b modulo a prime, from the images of 0 and 1. */
 export const fromTwo = (to0: number, to1: number, p: number) => ({ a: mod(to1 - to0, p), b: to0 });

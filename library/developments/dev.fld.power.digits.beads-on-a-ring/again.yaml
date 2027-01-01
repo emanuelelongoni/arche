@@ -2,11 +2,11 @@
 - part: Equal numbers are not yet a reason
   ask: Why are there as many rings of each length under $x\mapsto x^q$ in a field with $q^n$ elements as there are necklaces with $n$ beads in $q$ colours
     with this number of positions?
-  say: For each divisor $m$ of $n$ there are $q^m$ elements that are back after $m$ steps, and $q^m$ colourings that repeat after $m$ beads. These numbers
-    determine the numbers of rings. But they do not say which polynomial belongs to which necklace.
+  say: For each divisor $m$ of $n$ there are $q^m$ elements that are back after $m$ steps, and $q^m$ colourings that repeat after $m$ beads. If $R_d$ is the number of rings of length $d$, then $q^m=\sum_{d\mid m}d\,R_d$ on both sides, and this
+    determines the $R_d$ one after the other. But they do not say which polynomial belongs to which necklace.
 - part: A number that turns
   ask: Why does $142857$ turn when one multiplies $\frac17$ by $10$? Where does the same happen in a finite field?
-  say: Multiplying by $q$ modulo $q^n-1$ takes the first of $n$ digits in base $q$ to the end. If $a$ generates the nonzero elements of a field with $q^n$
+  say: We have $\frac17=\frac{142857}{999999}$. Multiply by $10$ and leave out the part before the point. The numerator becomes $10\cdot142857-999999=428571$. The first digit has gone before the point, and the next period brings it back at the end. In general, for a number from $1$ to $q^n-1$, multiplying by $q$ modulo $q^n-1$ takes the first of its $n$ digits in base $q$ to the end, if the result is again taken from $1$ to $q^n-1$. If $a$ generates the nonzero elements of a field with $q^n$
     elements, then $(a^k)^q=a^{qk}$, and the exponent matters modulo $q^n-1$.
 - part: Coordinates that turn
   ask: What is a normal basis of a field with $q^n$ elements over one with $q$ elements, and why does one exist?
@@ -14,5 +14,5 @@
     most $q^{n-1}$ would have $q^n$ roots. So the map satisfies no smaller equation than $\varphi^n=1$, and then some single vector $b$ satisfies none either.
 - part: Two pictures of one field
   ask: What can one see in the digits, and what in the coordinates?
-  say: In the digits of the exponents one sees products, in the coordinates of a normal basis one sees sums. In both the $q$th power is a rotation. Both
+  say: In the digits of the exponents one sees products of elements other than $0$, in the coordinates of a normal basis one sees sums. In both the $q$th power is a rotation. Both
     depend on a choice, of a generator or of $b$.

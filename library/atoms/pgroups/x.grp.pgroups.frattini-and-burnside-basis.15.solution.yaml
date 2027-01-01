@@ -58,6 +58,73 @@ references:
 - tech.count-elements-by-order
 - tech.do-linear-algebra-over-fp
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives that subgroups of cyclic groups are cyclic and that a cyclic group has one subgroup of each possible order.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Step 3 uses that a proper subgroup $\langle g\rangle$ of the finite $p$-group lies in a maximal subgroup.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The opening check uses that the maximal subgroups of $Q_8$ are $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: Step 1 uses this theorem to get $d(G)\ge 2$ when $G$ is not cyclic.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It shows that $M/\Phi$ is a hyperplane of $V$ and counts the $p+1$ maximal subgroups of $G$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Step 1 concludes that $M/\Phi$, being a quotient of the cyclic group $M$, is cyclic.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The hyperplane $M/\Phi$ is an elementary abelian group of order at least $p^2$, so it cannot be cyclic.
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: From $d(G)=2$ appears $|\Phi|=p^{n-2}$ because $G/\Phi$ has dimension $d(G)$ over $\mathbb{F}_p$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: Step 2 identifies the non-cyclic group of order $p^2$ as $C_p\times C_p$.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Step 4 uses that the images of $x$ and $y$ forming a basis of $V$ implies $G=\langle x,y\rangle$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: A subgroup containing $x$ and $y$ contains $G=\langle x,y\rangle$, which shows that elements centralising $\Phi$ fill $G$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The elements commuting with every element of $\Phi$ form the centraliser used to prove $\Phi\le Z(G)$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 1 makes $G/\Phi$ abelian in Step 5 and puts the relevant powers $G^p$ inside $\Phi$ in Step 6.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Since $G/\Phi$ is abelian, the equality of cosets behind $yxy^{-1}=xc$ places $c$ in $\Phi$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Step 5 uses $(yxy^{-1})^p=yx^py^{-1}$ when it compares $x^p$ with $(xc)^p$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Because $x$ and $c$ commute, the computation uses $(xc)^p=x^pc^p$ and $y x^j y^{-1}=x^jc^j$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Step 6 uses the homomorphism $g\mapsto g^p$, its image $G^p$ and its kernel to obtain at least $|G|/|\Phi|=p^2$ solutions of $g^p=e$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Step 3 uses that a cyclic group has exactly $p-1$ elements of order $p$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Step 8 passes from $g^p=e$ or $g^4=e$ to a bound on $|g|$ using the divisibility of exponents.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: A non-abelian group of order $8$ is therefore $D_4$ or $Q_8$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The group $D_4$ is excluded because it has the non-cyclic maximal subgroup $\lbrace e,r^2,s,r^2s\rbrace$.
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: Step 4 uses that the images of $x$ and $y$, lying in two different lines of $V$, form a basis.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] (Steps 1 and 4), [[tech.count-elements-by-order]] (Steps 3 and

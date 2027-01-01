@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-square-root-positive-operator" of the inquiry "spectral" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spectral.root.the-preferred-root/checks/
 mathematics: dev.lin.spectral.root.the-preferred-root/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -91,6 +93,10 @@ One writes $\sqrt T$ for it. *The other roots of $T$ change signs on some eigenv
 
 ::drills root
 
+Choose the signs yourself.
+
+::live lin-spectral/own-root show=roots
+
 ## Products and order
 
 Numbers that are not negative can be added, multiplied and compared. What remains of this?
@@ -136,6 +142,10 @@ The first part gives $\langle T(\lambda v), v \rangle = \lambda\langle Tv, v \ra
 So no eigenvalue of $T - S$ is negative, and $S \le T$.
 
 ::drills order
+
+Compare two matrices of your own, their squares and their roots.
+
+::live lin-spectral/own-root show=order
 
 :::write whole-proof proof | One root and no other
 Let $T$ be a positive operator on an inner product space of finite dimension. Prove without looking back:

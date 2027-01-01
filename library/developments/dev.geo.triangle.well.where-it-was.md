@@ -35,7 +35,7 @@ For the sum of the distances each town pulls equally strongly, however far away 
 
 ## A bound that does not know the place
 
-We need a proof that one place is better than all others. There are infinitely many others. So one should look for a number that is smaller than *every* sum of roads, and then for a place where it is reached.
+We need a proof that one place is better than all others. There are infinitely many others. So one should look for a number that is not larger than *any* sum of roads, and then for a place where the two are equal.
 
 Let the towns be the numbers $a, b, c$, against the clock, and let $p$ be any place. A road does not become longer if one turns it. So the sum of the roads is
 
@@ -64,7 +64,7 @@ If all arrows point in the same direction (or are $0$). So $a - p$, $\omega^2(b 
 :::
 
 [^straight]: ![straight]
-  The three roads, two of them turned, laid end to end. At the best place they form a straight line of the length $3|Q|$.
+  The three roads of the example, two of them turned, laid end to end. At the best place they form a straight line of the length $3|Q|$. (If one angle of the triangle is larger than $120^\circ$, the chain is bent even at the best place.)
 
 So at a place where the three roads make angles of $120^\circ$, in the right order, [nothing is lost][^straight], and no place is better. This answers the riddle.
 
@@ -80,13 +80,13 @@ When the third town moves out along its road, the directions of the three roads 
 
 The proof was too easy, so let us try it where it may fail. Three towns are given. Is there a place from which one sees them under equal angles?
 
-Two of the towns, $b$ and $c$, are seen under $120^\circ$ from the points of two arcs, one on each side of the line. Take a triangle that is very flat, with a town $a$ just beside the middle of the segment from $b$ to $c$. Then all places at which $b$ and $c$ appear under $120^\circ$ are beyond $a$ or on the other side of the segment. From there one sees $a$ between $b$ and $c$, or beside one of them by less than $60^\circ$. *In neither case are the three angles equal.*
+Suppose there is such a place $p$. The three arrows of length $1$ from $p$ to the towns make angles of $120^\circ$, so their sum is $0$. Such an arrow is $a - p$, divided by the distance $|a - p|$. So $p$ is an average of the three towns with positive weights, and it lies inside the triangle. In the triangle $a, p, b$ the angle at $p$ is $120^\circ$, so the angle at $a$ is smaller than $60^\circ$. The same holds in the triangle $a, p, c$. The two angles at $a$ add up to the angle of the triangle of the towns. *So this angle is smaller than $120^\circ$.* For the flat triangle $a = (0, \frac1{10})$, $b = (-1, 0)$, $c = (1, 0)$ it is not: its cosine is $-\frac{99}{101} < -\frac12$. There is no such place.
 
 So the existence needs an argument, and it must use the angles of the triangle. Let $S(p) = |p - a| + |p - b| + |p - c|$.
 
 *A best place exists.* The function $S$ is continuous, and far away it is large. So one can restrict oneself to a closed disc, and there it takes a smallest value. Let this be at $f$.
 
-*What if $f$ is not a town?* Then $S$ has a slope at $f$. The distance $|p - a|$ grows with the slope $1$ in the direction away from $a$. So the gradient of $S$ is $-(u_a + u_b + u_c)$, where the $u$ are the arrows of length $1$ from $f$ to the towns. At a smallest value it is $0$.
+*What if $f$ is not a town?* Then $S$ has a slope at $f$. Let $u_a$, $u_b$, $u_c$ be the arrows of length $1$ from $f$ to the towns. For a small step $h$ one has $|f + h - a|^2 = |f - a|^2 - 2|f - a|\langle u_a, h\rangle + |h|^2$. So $|f + h - a| = |f - a| - \langle u_a, h\rangle$, up to an error that is small compared with $|h|$. The three distances together give the gradient $-(u_a + u_b + u_c)$ of $S$. At a smallest value it is $0$.
 
 :::pause
 Three arrows of length $1$ have the sum $0$. Which angles do they make?
@@ -94,12 +94,12 @@ Three arrows of length $1$ have the sum $0$. Which angles do they make?
 From $u_a + u_b = -u_c$ we get $|u_a + u_b|^2 = 1$, so $2 + 2\langle u_a, u_b\rangle = 1$ and $\langle u_a, u_b\rangle = -\frac12$. This is the angle $120^\circ$. The same holds for the other pairs.
 :::
 
-*What if $f$ is the town $a$?* There $S$ has no slope, because $|p - a|$ has a corner there. Look at what happens if one leaves the town. Let $v_b$ and $v_c$ be the arrows of length $1$ from $a$ to the two other towns. A step of the small length $s$ in the direction of $v_b + v_c$ costs $s$ on the road to $a$, and it gains about $s\,|v_b + v_c|$ on the two others.
+*What if $f$ is the town $a$?* There $S$ has no slope, because $|p - a|$ has a corner there. Look at what happens if one leaves the town. Let $v_b$ and $v_c$ be the arrows of length $1$ from $a$ to the two other towns, and let $v_b + v_c \ne 0$. A step of the small length $s$ in the direction of $v_b + v_c$ costs $s$ on the road to $a$. By the formula above it gains $s\,|v_b + v_c|$ on the two others, up to an error that is small compared with $s$.
 
 :::pause
 When is leaving worth it?
 +++
-If $|v_b + v_c| > 1$. This is $2 + 2\cos\angle a > 1$, so $\cos\angle a > -\frac12$. *Leaving is worth it exactly if the angle at $a$ is smaller than $120^\circ$.*
+If $|v_b + v_c| > 1$, for then the gain is larger than the cost and the error together, as soon as $s$ is small enough. This is $2 + 2\cos\angle a > 1$, so $\cos\angle a > -\frac12$. *Leaving is worth it exactly if the angle at $a$ is smaller than $120^\circ$.*
 :::
 
 (For the "exactly": if the angle is at least $120^\circ$, then $|v_b + v_c| \le 1$, and [one can show](/atom/geo.plane.fermat.proof) that $S(p) > S(a)$ for all $p \ne a$, not only for near ones.)
@@ -210,9 +210,9 @@ For (a) no derivative is needed. Group the roads in pairs.
 +++
 (a) Let $a, b, c, d$ be the corners in order. For every place $p$ we have $|p - a| + |p - c| \ge |a - c|$, with equality exactly for the points of the diagonal from $a$ to $c$. In the same way $|p - b| + |p - d| \ge |b - d|$. The two diagonals of a convex quadrilateral meet in one point, and there and only there both are equalities. So this is the only best place.
 
-(b) Let $d$ be inside the triangle $a, b, c$, or on its boundary but no corner. *The best place is $d$.* Let $p \ne d$. We show $|p - a| + |p - b| + |p - c| + |p - d| > |d - a| + |d - b| + |d - c|$. The point $p$ and the rays from $d$ through $a, b, c$: these three rays divide the plane into three sectors, each with an angle of at most $180^\circ$, because $d$ is in the triangle. So the ray from $d$ opposite to $p$ lies in one of them, say in that between $a$ and $b$ (its edges included). Then $d$ is in the triangle $p, a, b$ or on its boundary, and $|p - a| + |p - b| \ge |d - a| + |d - b|$. By the triangle inequality $|p - d| + |p - c| \ge |d - c|$. The sum of the two gives the claim with $\ge$.
+(b) Let $d$ be inside the triangle $a, b, c$, or on its boundary but no corner. *The best place is $d$.* Let $p \ne d$. We show $|p - a| + |p - b| + |p - c| + |p - d| > |d - a| + |d - b| + |d - c|$. The point $p$ and the rays from $d$ through $a, b, c$: these three rays divide the plane into three sectors, each with an angle of at most $180^\circ$, because $d$ is in the triangle. So the ray from $d$ opposite to $p$ lies in one of them, say in that between $a$ and $b$ (its edges included). Then the way from $p$ through $d$ meets the side from $a$ to $b$ in a point $e$, at $d$ or beyond it. So $d = (1 - t)p + te$ with $0 < t \le 1$. Let $L(x) = |x - a| + |x - b|$. By the triangle inequality $L(d) \le (1 - t)L(p) + tL(e)$, and $L(e) = |a - b| \le L(p)$. So $L(d) \le L(p)$. By the triangle inequality $|p - d| + |p - c| \ge |d - c|$. The sum of the two gives the claim with $\ge$.
 
-Equality in the second one needs that $p$ is on the segment from $d$ to $c$. Equality in the first one, for $p \ne d$, needs that $a$, $b$, $d$, $p$ are on one line, for if $d$ is in the triangle $p, a, b$ and $p$ is not on the line $ab$, the way over $d$ is shorter. Then $c$ would be on this line, too, and there would be no triangle. So the inequality is strict.
+Equality in the second one needs that $p$ is on the segment from $d$ to $c$. Equality in the first one needs $L(p) = |a - b|$, because $t > 0$. So $p$ is on the segment from $a$ to $b$, and $d$, too, because it lies between $p$ and $e$ or is $e$. As $p \ne d$, the point $c$ would be on the line $ab$, too, and there would be no triangle. So the inequality is strict.
 
 (c) If the town moves along the diagonal away from the common point, the diagonals stay on the same lines and still meet in the same point. *So the well stays*, as for three towns.
 :::

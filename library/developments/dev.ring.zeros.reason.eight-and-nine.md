@@ -38,7 +38,7 @@ $$y^2\cdot x^2-(xy+1)(xy-1)=1 .$$
 
 ::live ring-zeros/reason
 
-How does one *find* a reason? One tries to solve the system, and one writes down for each new equation how it comes from the given ones. When the contradiction appears, the reason stands there. [For linear equations](/read/dev.lin.systems.obstruction.no-solution) this is elimination, and numbers are enough as factors. In general the factors are polynomials.
+How does one *find* a reason? One calculates with the equations, but only by adding them and by multiplying them by polynomials, and one writes down for each new equation how it comes from the given ones. When a number other than $0$ stands on the left side, divide by it, and there is the reason. Not every step that one is used to is allowed. From $x^2=0$ one concludes $x=0$ in a field, but $x$ is no multiple of $x^2$. [For linear equations](/read/dev.lin.systems.obstruction.no-solution) this is elimination, and numbers are enough as factors. In general the factors are polynomials.
 
 A reason speaks about all fields at once that contain the coefficients. If there is one, then there is no solution in *any* of them.
 
@@ -54,7 +54,7 @@ If there *are* solutions, one can ask what else follows from the equations. [Thi
 No. $x^2+1=0$ has no real solution. If $(x^2+1)\,g=1$ held for a polynomial $g$, one could insert $x=i$ and get $0=1$.
 :::
 
-So one must look for solutions in a field where at least every equation with *one* unknown has a root. Such a field is called algebraically closed. [The complex numbers are one](/read/dev.ana.complex.fundamental-algebra.unseen-roots), and [every field lies in one](/read/dev.fld.adjoin.one-root-each.one-round).
+So one must look for solutions in a field where at least every polynomial in *one* unknown that is not constant has a root. Such a field is called algebraically closed. [The complex numbers are one](/read/dev.ana.complex.fundamental-algebra.unseen-roots), and [every field lies in one](/read/dev.fld.adjoin.one-root-each.one-round).
 
 :::atom ring.comm.weak-nullstellensatz | Hilbert's theorem on zeros, weak form
 Let $K$ be an algebraically closed field.
@@ -160,10 +160,10 @@ No. The degree $6$ is needed. With $d$ in place of $3$ the same argument gives $
 :::
 
 :::atom ring.zeros.steep | Two small equations with a long reason
-Let $f_1=x^d$ and $f_2=1-xy^{d-1}$ with $d\ge1$. They have no common zero in any field. If $g_1f_1+g_2f_2=1$, then $y$ occurs in $g_1$ with an exponent of at least $d(d-1)$. There is such an equation with $g_1=y^{d(d-1)}$.
+Let $f_1=x^d$ and $f_2=1-xy^{d-1}$ with $d\ge1$. They have no common zero in any field. If $g_1f_1+g_2f_2=1$, then some term $x^iy^j$ of $g_1$ has $j\ge d(d-1)$. (A term without $y$ has $j=0$.) There is such an equation with $g_1=y^{d(d-1)}$.
 :::
 
-Here the product $g_1f_1$ has the degree $d^2$. János Kollár proved in 1988 that it never has to be worse: for polynomials of degree at most $d$ in $n$ unknowns, with $n\ge2$ and $d\ge3$, there is always a reason in which all products $g_if_i$ have at most the degree $d^n$, if there is one at all. We do not prove this. It means that one can *decide* whether there is a solution. One writes down the linear equations for the coefficients up to this degree and solves them. For many unknowns there are too many of them for any computer.
+Here the product $g_1f_1$ has the degree $d^2$. János Kollár proved in 1988 that it never has to be worse: for polynomials of degree at most $d$ in $n$ unknowns, with $n\ge2$ and $d\ge3$, there is always a reason in which all products $g_if_i$ have at most the degree $d^n$, if there is one at all. We do not prove this. It means that one can *decide* whether there is a reason, and so whether there is a solution in an algebraically closed field that contains $K$. One leaves out each $f_i$ that is $0$, writes down the linear equations for the coefficients of the $g_i$ up to this degree and solves them. For this one must be able to calculate exactly in $K$ and to see whether a number is $0$, as with fractions. For many unknowns there are too many of them for any computer.
 
 ::drills length
 
@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A reason is an equation $\sum g_if_i=1$. Whoever has it knows that there is no solution in any field that contains the coefficients, and anybody can check it.
 - Over an algebraically closed field there is always a solution or a reason. Over $\mathbb R$ there may be neither.
-- If there is no reason, one makes a solution: the unknowns themselves modulo a maximal ideal. It lies in a larger field at first.
+- If there is no reason, one makes a solution: the unknowns themselves modulo a maximal ideal that contains all $f_i$. It lies in a field that contains $K$, and this field may be larger than $K$.
 - Colourings of graphs are solutions of polynomial equations.
 - To find a reason of a given degree is linear algebra. The degree can be much larger than the degrees of the equations.
 :::
@@ -202,5 +202,5 @@ For the third part use that $2x-1$ divides $8x^3-1$.
 3. $8x^3-1=(4x^2+2x+1)(2x-1)$. So
 $$\begin{aligned}15&=(8x^3-1)-8(x^3-2)\\&=(4x^2+2x+1)(yf_1-xf_2+f_3)\\&\quad-8\,(xf_1+f_2) .\end{aligned}$$
 
-4. Only where $15=0$, so in characteristic $3$ or $5$. Modulo $3$ take $x=2$, $y=1$. Modulo $5$ take $x=3$, $y=4$. A reason with integers tells where one has to look. [This works for all integer equations](/read/dev.ring.zeros.denominators.one-denominator).
+4. Only where $15=0$, so in characteristic $3$ or $5$. Modulo $3$ take $x=2$, $y=1$. Modulo $5$ take $x=3$, $y=4$. So the combination with integers tells where one has to look, and here both prime numbers work. [The same can be done](/read/dev.ring.zeros.denominators.one-denominator) for all finite systems with integer coefficients that have no complex solution. There is a reason with rational coefficients, and multiplying by a common denominator one gets an integer $N\ne0$ as a combination with integer coefficients. A solution in a field of characteristic $p$ is possible only if $p$ divides $N$.
 :::

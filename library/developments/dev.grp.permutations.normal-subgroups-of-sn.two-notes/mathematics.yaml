@@ -12,7 +12,11 @@
 - id: m3
   place: '"Does it go on like this?", on five teams'
   claim: Among five points there are fifteen pairs of disjoint pairs. The action of S_5 on these fifteen is injective.
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/EasyPieces/FifteenMatchings.lean
+    declaration: Arche.Lessons.EasyPieces.FifteenMatchings.main
+    scope: "With points numbered from 0: there are fifteen unordered pairs of disjoint pairs, and the action of S5 on them is injective."
 - id: m4
   place: '"Does it go on like this?", on commutative groups'
   claim: For n >= 1, every homomorphism from S_n to a commutative group takes equal values at permutations of equal sign.
@@ -25,4 +29,8 @@
   place: The problem "A linear note"
   claim: Let n >= 5 and let M be a homomorphism from S_n to the invertible real d by d matrices with M(x) = I for some x != e. Then R^d is the direct sum of subspaces U and W such that every M(s) is the identity
     on U and multiplication by sgn(s) on W.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: '"Does it go on like this?", on the equation of degree four and its margin note'
+  claim: 'Let a1, a2, a3, a4 be different complex numbers, with elementary symmetric functions e1, e2, e3, e4. The numbers a1 a2 + a3 a4, a1 a3 + a2 a4 and a1 a4 + a2 a3 are different, and they are the roots of Y^3 - e2 Y^2 + (e1 e3 - 4 e4) Y - (e1^2 e4 - 4 e2 e4 + e3^2). Let r be the first of them, {s, t} the roots of X^2 - e1 X + e2 - r and {p, q} those of X^2 - r X + e4, named so that s q + t p = e3. Then the roots of X^2 - s X + p and of X^2 - t X + q together are the four numbers.'
   lean: {status: open, scope: To be written.}

@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.p-core
+  capability: read
+  reason: The symbol $O_p$ in both parts is the largest normal $p$-subgroup whose behaviour is asked about.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) forms the quotient $G/O_p(G)$ and asks for a $p$-core in that quotient.

@@ -18,3 +18,13 @@ source_proof_group:
 - grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
 references:
 - grp.linear.parabolic-subgroups
+requires:
+- atom: grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways
+  capability: read
+  reason: The tuple-counting proof uses only the count of independent tuples, without a group action.
+- atom: grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+  capability: read
+  reason: The orbit proof uses the order of $GL$ and the action and in exchange finds the stabiliser of a subspace.
+- atom: grp.linear.parabolic-subgroups
+  capability: read
+  reason: The stabiliser found by the orbit proof is a parabolic subgroup, and it is $B_2(\mathbb{F}_q)$ when $k=1$ and $n=2$.

@@ -3,7 +3,7 @@ piles:
 - name: beside
   title: Beside the goal
   show: 2
-  note: '*Begin at the moment that matters.* From there it is always the same game.'
+  note: '*Wait for the first visit beside the chosen place.* One can recognise it from the walk so far. With a fair coin the game that begins there is the same from both sides.'
   items:
   - id: dev.prob.chains.first.last-hour/five
     marks: {purpose: use-the-clock, capability: apply, about: [prob.chains.last-on-circle], needs: [], world: a ring with five places, load: 1}
@@ -15,8 +15,9 @@ piles:
     answer:
     - 1/4
     explanation: All four others are equally likely to be the last. It seems that a direct neighbour gets the ball soon, and with the chance $\frac12$ this
-      happens at once. But if the first pass goes to the other side, the ball must go through all the others first or come back through Anna. These two
-      effects are balanced exactly.
+      happens at once. But look at the other half. After a first pass to the right count the places from the person on the left, who is $0$, over Anna, who is $1$. The
+      ball is at $2$, and the other neighbour of the person on the left is at $4$. The ball must come to $4$ before it comes to $0$, and by the gambler this
+      has the chance $\frac24$. In all this is $\frac12\cdot\frac12 = \frac14$.
     lean:
       status: open
       scope: To be written.
@@ -48,15 +49,17 @@ piles:
       after the twelve still equally often the last one?'
     answer: false
     explanation: 'Now the walker mostly goes forward: one, two, three, and so on. So the hour eleven, just behind the start, is usually the last one, and
-      one o''clock is hardly ever the last. The first half of the argument still holds, one waits beside the hour. But it now matters from which side one
-      comes, and the hour one is reached from the side of the twelve.'
+      one o''clock is hardly ever the last. One still waits for the first moment beside the hour, but now it matters on which side this is. The walk begins
+      beside the eleven and beside the one. For the eleven to be the last, the walker must get round to the ten first, going forward. For the one to be the
+      last, they must get round to the two first, going backward. Both are a gambler with one coin who wants $11$. If each round is won with the chance $p \ne \frac12$, let $r = \frac{1 - p}p$. The function $\frac{1 - r^k}{1 - r^{11}}$ is $0$ for $k = 0$ and $1$ for $k = 11$, and between them it is $p$ times its value at $k + 1$ plus $1 - p$ times its value at $k - 1$. So it is the chance with $k$ coins. For $k = 1$ and $p = 0.9$ this is about $0.889$, and for $p = 0.1$ it is less than one in a thousand million.'
     lean:
       status: open
       scope: To be written.
 - name: harmonic
   title: Averages of neighbours
   show: 2
-  note: '*Where an average is largest, all its parts are equally large.* This gives uniqueness, and with it the right to guess.'
+  note: '*If such a function takes its largest value outside of the goals, all values one step later are equally large.* If a goal can be reached from everywhere, this, used for the
+    difference of two solutions, gives uniqueness, and with it the right to guess.'
   items:
   - id: dev.prob.chains.first.last-hour/line
     marks: {purpose: guess-a-function, capability: apply, about: [prob.chains.harmonic], needs: [], world: a gambler, load: 1}
@@ -104,19 +107,20 @@ piles:
     - The walker is often caught at this square.
     notes:
     - ''
-    - Then the station itself would be a neighbour with a larger value, or some neighbour would be nearer.
+    - Even if the station is next door, it has the value $1$, and no value is larger. So the value here would not be larger than at all neighbours.
     - The number of streets does not matter. An average is never larger than all its parts.
     - This changes the time and not the condition for the chance.
     answer: 0
     explanation: An average of numbers cannot be larger than all of them. So a function of this kind has no peak outside of the goals. This simple test
-      finds many mistakes in calculations. The same thought, followed along a way to the goals, shows that there is only one solution.
+      finds many mistakes in calculations. The same thought, for the largest value of the difference of two solutions and followed along a way
+      to a goal, shows that there is only one solution.
     lean:
       status: open
       scope: To be written.
 - name: times
   title: Times
   show: 2
-  note: '*One more than the average one step later.* And a new street may lead astray.'
+  note: '*At the goal the time is $0$. Everywhere else it is one more than the average one step later.* And a new street may lead astray.'
   items:
   - id: dev.prob.chains.first.last-hour/row
     marks: {purpose: calculate-a-time, capability: apply, about: [prob.chains.hitting], needs: [], world: a row of squares, load: 1}
@@ -128,20 +132,21 @@ piles:
     answer:
     - 9
     explanation: Let $h_1, h_2, h_3$ be the times. Then $h_1 = 1 + h_2$, $h_2 = 1 + \frac12(h_1 + h_3)$ and $h_3 = 1 + \frac12h_2$. The first two give $h_2
-      = 3 + h_3$, and then $h_3 = 5$, $h_2 = 8$, $h_1 = 9$. One needs three streets, and the time is $3^2$. For a row with $n$ streets it is $n^2$, since
-      steps forward and backward cancel.
+      = 3 + h_3$, and then $h_3 = 5$, $h_2 = 8$, $h_1 = 9$. One needs three streets, and the time is $3^2$. For a row with $n$ streets it is $n^2$. For
+      if the square number $i$, counted from $0$, gets the value $n^2 - i^2$, all equations are satisfied, and there is only one solution.
     lean:
       status: open
       scope: To be written.
   - id: dev.prob.chains.first.last-hour/sum
     marks: {purpose: read-the-law, capability: recognise, about: [prob.chains.commute], needs: [], world: wires, load: 2}
     form: yesno
-    question: A town with $10$ streets gets one new street. Can the average time for the way from $a$ to $b$ and back become longer by more than one tenth
-      of the old time?
+    question: In a town with $10$ streets one can get from every square to every other one, and all streets are open in both directions. Each street joins two different squares, and no two streets join the same two. A walker takes each
+      street at a square with the same chance. Now one new street is built, and all this still holds. Can the average time for the way from $a$ to $b \ne a$ and back become longer by
+      more than one tenth of the old time?
     answer: false
     explanation: 'The time for the way there and back is twice the number of streets times the electric resistance between $a$ and $b$. A new wire does
       not make the resistance larger. The number of streets grows from $10$ to $11$. So the time grows by at most the factor $\frac{11}{10}$. For the way
-      in one direction there is no such bound: from $a$ to $b$ it was doubled in the small town of three squares.'
+      in one direction this bound does not hold: from $a$ to $b$ it was doubled in the small town of three squares.'
     lean:
       status: open
       scope: To be written.

@@ -54,6 +54,25 @@ references:
 - tech.act-on-lines
 - tech.partition-and-compare-sizes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The table of numbers of subgroups of each order in $C_2^n$ is read off from the formula $\binom{n}{k}_2$ supplied by that theorem.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The proof writes spans such as $D+\langle x\rangle$ and counts vectors outside $W$, so the span of a set of vectors is used.
+- atom: lin.spaces.sum
+  capability: read
+  reason: The subspaces $U+W$ and $D+\langle x\rangle$ are sums of two subspaces, whose elements are used in the Pascal-rule proof.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: The deduction that $U\cap W$ has dimension $k-1$ when $U+W$ is the whole space uses the dimension formula $\dim(U + W) + \dim(U \cap W) = \dim U + \dim W$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The statements that $W$ has dimension $n-1$, that $D+\langle x\rangle$ has dimension $k$, and that $U$ is $k$-dimensional use the notion of dimension coming from a basis.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: The counts $p^n - p^{n-1}$ and $p^k - p^{k-1}$ use that a vector space of dimension $m$ over $\mathbb{F}_p$ has $p^m$ vectors, a basis giving coordinates.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.partition-and-compare-sizes]].'

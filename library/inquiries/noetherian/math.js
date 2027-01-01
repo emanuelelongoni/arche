@@ -21,7 +21,7 @@ export const Q = {
   inv: (a) => Q.of(a[1], a[0]),
   zero: (a) => a[0] === 0n,
 };
-/** Numbers on the clock p, for a prime p. */
+/** Numbers on the clock p, for a prime p with (p - 1)² ≤ 2⁵³ - 1, so that every product of two remainders is exact. */
 export const clock = (p) => {
   const of = (n) => ((n % p) + p) % p;
   const pow = (a, e) => (e ? (e % 2 ? (a * pow(a, e - 1)) % p : pow((a * a) % p, e / 2)) : 1);
@@ -133,9 +133,10 @@ export const cases = [
   { rule: "(x + 1,\\ y)", p: P.make([[1, 0, 1], [-1, 3, 0], [1, 1, 0]]), f: P.make([[1, 1, 0], [1, 0, 0]]), g: P.make([[1, 0, 1]]) },
   { rule: "(y,\\ x^2)", p: P.make([[1, 1, 0], [-1, 0, 1]]), f: P.make([[1, 0, 1]]), g: P.make([[1, 2, 0]]) },
 ];
-/** The conditions p_0, p_1, ... up to the first that is not new. */
+/** The conditions p_0, p_1, ... up to the first that is not new, with this one. This is p_0 itself if it is 0. */
 export const looks = ({ p, f, g }) => {
   const list = [p];
+  if (!p.size) return list;
   for (;;) {
     const q = P.into(list[list.length - 1], f, g), fresh = P.rest(q, P.corners(list)).size > 0;
     list.push(q);
@@ -146,8 +147,8 @@ export const looks = ({ p, f, g }) => {
 /** The four rules of the first page, each with whole numbers over a common denominator. */
 export const rules = [
   { name: "(x + 1,\\ y + 2x + 1)", curve: "y = x^2", start: [0n, 0n, 1n], next: ([x, y, d]) => [x + d, y + 2n * x + d, d], on: ([x, y, d]) => y * d === x * x },
-  { name: "(x + 1,\\ y)", curve: "y = x(x-1)(x-2)(x-3)(x-4)", start: [0n, 0n, 1n], next: ([x, y, d]) => [x + d, y, d], on: ([x, y]) => y === [0n, 1n, 2n, 3n, 4n].reduce((s, k) => s * (x - k), 1n) },
-  { name: "(y,\\ x + y)", curve: "(y^2 - xy - x^2)^2 = 1", start: [0n, 1n, 1n], next: ([x, y, d]) => [y, x + y, d], on: ([x, y]) => (y * y - x * y - x * x) ** 2n === 1n },
+  { name: "(x + 1,\\ y)", curve: "y = x(x-1)(x-2)(x-3)(x-4)", start: [0n, 0n, 1n], next: ([x, y, d]) => [x + d, y, d], on: ([x, y, d]) => y * d ** 4n === [0n, 1n, 2n, 3n, 4n].reduce((s, k) => s * (x - k * d), 1n) },
+  { name: "(y,\\ x + y)", curve: "(y^2 - xy - x^2)^2 = 1", start: [0n, 1n, 1n], next: ([x, y, d]) => [y, x + y, d], on: ([x, y, d]) => (y * y - x * y - x * x) ** 2n === d ** 4n },
   { name: "\\bigl(\\tfrac{3x - 4y}5,\\ \\tfrac{4x + 3y}5\\bigr)", curve: "x^2 + y^2 = 1", start: [1n, 0n, 1n], next: ([x, y, d]) => [3n * x - 4n * y, 4n * x + 3n * y, 5n * d], on: ([x, y, d]) => x * x + y * y === d * d },
 ];
 /** The part of the plane shown for each rule: left, right, lower and upper edge. */
@@ -162,7 +163,7 @@ export const drawn = (i) => {
   if (i === 0) return [run((x) => [x, x * x], a, b)];
   if (i === 1) return [run((x) => [x, x * (x - 1) * (x - 2) * (x - 3) * (x - 4)], -0.3, 4.3)];
   if (i === 3) return [run((t) => [Math.cos(t), Math.sin(t)], 0, 2 * Math.PI)];
-  // y² - xy - x² = s has for each x the two y with (y - x/2)² = 5x²/4 + s
+  // y² - xy - x² = s means (y - x/2)² = 5x²/4 + s: two real y where the right side is positive, one where it is 0, none where it is negative
   const y = (x, s, e) => [x, x / 2 + e * Math.sqrt(Math.max(0, 1.25 * x * x + s))], w = Math.sqrt(0.8);
   return [run((x) => y(x, 1, 1), a, b), run((x) => y(x, 1, -1), a, b), [...run((x) => y(x, -1, 1), b, w).slice(0, -1), ...run((x) => y(x, -1, -1), w, b)], [...run((x) => y(x, -1, 1), a, -w).slice(0, -1), ...run((x) => y(x, -1, -1), -w, a)]];
 };
@@ -188,7 +189,7 @@ export const boardWords = (named) => {
   if (l === 0) return `${mv}, and nothing is left. The game is over.`;
   return `${mv}. ${l === Infinity ? "Infinitely many crossings are left" : `${l} ${l === 1 ? "crossing is" : "crossings are"} left`}.`;
 };
-/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. */
+/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. Exact for the small m used here, up to 51. */
 export const record = (m) => 2 ** (m + 2) - m - 3;
 export const slowWords = (m, named) => {
   const n = named.length, l = left(named), mv = `${n} ${n === 1 ? "move" : "moves"}`;
@@ -200,7 +201,7 @@ export const slowWords = (m, named) => {
 export const F = clock(101);
 export const D = poly(F);
 export const throwDice = (points, rnd) => {
-  // a random polynomial of degree at most 4, corrected so that it is 0 at the points (at most 5, so that the degree stays)
+  // a random polynomial of degree at most 4, corrected so that it is 0 at the points (at most 5 different ones: then each correction is a product of at most four linear factors, and the degree is at most 4)
   const lag = points.map((p) => points.reduce((f, q) => {
     if (q === p) return f;
     const v = p[0] !== q[0] ? [F.inv(F.of(p[0] - q[0])), 1, 0, q[0]] : [F.inv(F.of(p[1] - q[1])), 0, 1, q[1]];

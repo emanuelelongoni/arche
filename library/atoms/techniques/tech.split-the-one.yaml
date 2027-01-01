@@ -70,6 +70,10 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.kill-all-but-one
 - top.sheaves.spec.proof
+requires:
+- atom: ring.split.product
+  capability: read
+  reason: When the move multiplies $1=e_1+\cdots+e_n$ and asks what keeps the parts $e_ix$ from disturbing one another, the splitting of a ring by central pieces is what is used.
 grain: tactic
 parts:
 - id: cue

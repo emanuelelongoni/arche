@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.pgroups.block-code
+  capability: apply
+  reason: The proof works with the words of $K^n$, the places in which two words differ, and the minimum distance of $C$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Every vector is a multiple of one of the chosen $h_j$, so the $h_j$ span $K^r$ and $x\mapsto\sum x_jh_j$ is surjective.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Since $C$ is the kernel of a surjective linear map to $K^r$, rank-nullity gives that the dimension of $C$ is $n-r$.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: The dimension of a vector space is the size of any basis, so $K^n$ and $K^r$ have dimensions $n$ and $r$.
 proves: prob.codes.hamming
 parts:
 - id: idea

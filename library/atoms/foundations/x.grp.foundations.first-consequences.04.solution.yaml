@@ -39,6 +39,22 @@ references:
 - grp.zoo.units-mod-n
 - grp.zoo.v4
 - tech.distinguish-by-an-invariant
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Every table entry and every reduction such as $16$ and $9$ modulo $5$ uses multiplication of residue classes.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The renaming $2^k$ to $k$ uses that $2^j$ multiplied by $2^k$ equals $2^{j+k}$, and that $2^4$ is $1$ modulo $5$.
+- atom: grp.foundations.same-table
+  capability: apply
+  reason: A product-preserving renaming must preserve products, so the final assignments are renamings of this kind.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: The assertion that a renaming sends the identity to the identity follows because it sends a two-sided identity to a two-sided identity, which is unique.
+- atom: grp.foundations.pair-residues-mod-4-and-rectangle
+  capability: apply
+  reason: The comparison uses that the residues modulo $4$ have two elements squaring to the identity and the rectangle has four, with relations such as $hv=r$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of elements whose square is the identity is preserved by any

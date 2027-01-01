@@ -91,7 +91,7 @@ piles:
     - For two maps that can both be lifted the extensions both split.
     - ''
     - Two maps that cannot be lifted may differ by one that can.
-    - Equivalence is about the maps.
+    - For $M=\mathbb Z/3$ and $\mathbb Z$ in $\mathbb Q$ send $1$ to $\frac13$ or to $\frac23$. Both groups are isomorphic to $\mathbb Z$, but the difference cannot be lifted.
     answer: 1
     explanation: $\delta$ respects sums, and $\delta(f-f')=0$ says that $f-f'$ can be lifted.
     lean:
@@ -111,14 +111,14 @@ piles:
     question: An extension of $M$ by $A$ splits after the bottom $A$ has been enlarged to $B$. What follows?
     options:
     - It has split before.
-    - It is the extension that belongs to a map $M\to B/A$.
+    - It is equivalent to the extension that belongs to a map $M\to B/A$.
     - $A$ is a direct summand of $B$.
     - Each extension of $M$ by $B$ splits.
     notes:
     - The rule $2x=1$ over $\mathbb Z$ splits in $\mathbb Q$, but not before.
     - ''
     - $\mathbb Z$ in $\mathbb Q$ is not.
-    - Only this one was considered.
+    - Take $2\mathbb Z$ in $\mathbb Z$ and $M=\mathbb Z/2$. Each extension by $2\mathbb Z$ splits in the larger bottom, but the rule $2x=1$ over $\mathbb Z$ does not split.
     answer: 1
     explanation: This is the exactness at $\operatorname{Ext}(M,A)$. The map is found from the section in the enlarged extension.
     lean:
@@ -147,8 +147,8 @@ piles:
     - 3
     - 3
     - 3
-    explanation: $\operatorname{Hom}(\mathbb Z/3,\mathbb Z)=0$. There are three maps $\mathbb Z/3\to\mathbb Z/3$ and three
-      rules $3x=a$ over $\mathbb Z$, and also three over $\mathbb Z/3$.
+    explanation: $\operatorname{Hom}(\mathbb Z/3,\mathbb Z)=0$. There are three maps $\mathbb Z/3\to\mathbb Z/3$. The group $3\mathbb Z$ is isomorphic to
+      $\mathbb Z$, and over $\mathbb Z$ the rules $3x=a$ give three classes, one for each $a$ modulo $3$. Over $\mathbb Z/3$ there are three too.
     lean:
       scope: To be written.
       status: open
@@ -196,7 +196,7 @@ piles:
       load: 2
       belief: Only cyclic groups have several extensions by $\mathbb Z$.
     form: numbers
-    question: In how many ways can this group stand on $\mathbb Z$, up to equivalence?
+    question: In how many ways can this group stand on $\mathbb Z$, up to equivalence and with an abelian group in the middle?
     rows:
     - $\mathbb Z/10$
     - $\mathbb Z/2\oplus\mathbb Z/2$
@@ -229,8 +229,7 @@ piles:
     - Then $v(n)=n\,v(1)$ defines a homomorphism.
     - For even $n$ it agrees with $u$.
     answer: 1
-    explanation: In $\mathbb Z$ one cannot halve $u(2)$ if it is odd. With $\mathbb Q$ in place of the second $\mathbb Z$
-      the proof is right.
+    explanation: In $\mathbb Z$ one cannot halve $u(2)$ if it is odd. For a homomorphism $u:2\mathbb Z\to\mathbb Q$ the second line can say "and this is a rational number". Then the other lines give an extension $v:\mathbb Z\to\mathbb Q$.
     lean:
       scope: To be written.
       status: open

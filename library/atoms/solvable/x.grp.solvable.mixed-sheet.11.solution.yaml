@@ -39,6 +39,25 @@ references:
 - tech.abelianise
 - tech.write-generators-as-commutators
 - x.grp.solvable.derived-series.15
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It supplies $B_3(F)$ and the unitriangular subgroup $U$ whose matrices are studied.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The proof multiplies and conjugates matrices such as $hx_{12}(z)h^{-1}$, so matrix multiplication must be available.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Reading the diagonal and superdiagonal entries gives abelian quotients, forcing $B'\le U$ and $U'\le Z$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The exhibited commutators generate $U$ and $Z$, so they force $B'=U$ and $U'=Z$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The computations of $[h,x_{12}(z)]$ and $[x_{12}(z),x_{23}(1)]$ use commutators.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: It lists the groups of order $8$, so only $D_4$ and $Q_8$ are non-abelian candidates.
 annotations:
   technique_note:
   - '[[tech.write-generators-as-commutators]] for the lower bounds; [[tech.abelianise]] for the upper

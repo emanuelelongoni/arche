@@ -14,6 +14,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: The question assumes a valuation $v$ with $v(2)=1$ and asks for the values $v(\alpha)$ on roots.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The condition that $K$ is algebraically closed is what the entry on splitting and algebraic closure supplies for the roots of $F$.
 exercises:
 - atom: geo.tropical.valuations
   capability: apply

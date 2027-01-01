@@ -12,3 +12,10 @@ source:
   last: 467
 references:
 - grp.permutations.centraliser-distinct-cycle-lengths
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The quoted count is about the listed cycle lengths with fixed points counted, which is the cycle-type convention.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The phrase that the permutation has a certain number of conjugates uses the definition of conjugate elements.

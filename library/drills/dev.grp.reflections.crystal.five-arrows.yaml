@@ -13,7 +13,7 @@ piles:
       about:
       - grp.reflections.crystal.proof-by-a-shortest-vector
       needs: []
-      world: order 6 and 4
+      world: order 6 and 2
       load: 1
       belief: The difference of two neighbours is always shorter than the arrows.
     form: numbers
@@ -55,7 +55,7 @@ piles:
   title: Read the trace
   show: 2
   place: after the theorem in space
-  note: '*The trace is whole.* In the plane it is $2\cos t$, in space $1 + 2\cos t$.'
+  note: '*If a turn about $0$ carries a lattice to itself, its trace is whole.* In the plane it is $2\cos t$, in space $1 + 2\cos t$.'
   items:
   - id: dev.grp.reflections.crystal.five-arrows/trace-to-angle
     marks:
@@ -127,7 +127,7 @@ piles:
       belief: A divisor of the bound always occurs.
     form: choice
     many: true
-    question: What does the number $48$ alone say about finite groups of $2$ by $2$ matrices with whole entries?
+    question: What does the number $48$ alone say about finite subgroups of $GL_2(\mathbb Z)$?
     options:
     - None of them has $5$, $7$ or $10$ elements.
     - There is one with $48$ elements.
@@ -154,7 +154,7 @@ piles:
       load: 2
       belief: With every prime number the remainders are enough.
     form: yesno
-    question: Are the remainders modulo $2$ enough to tell the elements of a finite group of matrices with whole entries apart?
+    question: Are the remainders modulo $2$ always enough to tell the elements of a finite subgroup of $GL_n(\mathbb Z)$ apart?
     answer: false
     explanation: $1$ and $-1$ have the same remainders modulo $2$, and $\lbrace 1, -1 \rbrace$ is a finite group.
     lean:

@@ -12,7 +12,7 @@ const GOALS: { name: string; u: Vec; v: Vec }[] = [
   { name: "a half turn", u: [-1, 0], v: [0, -1] },
   { name: "a long arrow", u: [3, 2], v: [1, 1] },
 ];
-const S = 56;
+const S = 38; // the fourth corner of the parallelogram reaches 5
 const R = 3;
 const [W, H] = [460, 420];
 const at = ([x, y]: Vec) => `${W / 2 + x * S} ${H / 2 - y * S}`;

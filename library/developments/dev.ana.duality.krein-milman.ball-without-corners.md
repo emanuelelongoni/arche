@@ -27,7 +27,7 @@ From some place on the entries are less than $\frac12$ in size. Take one such pl
 :::
 
 :::recall guess
-This was your guess. If you looked for a corner with ever more ones, your sequence of attempts tends to $(1, 1, 1, \dots)$ at every place. This would be a corner, but it does not tend to $0$.
+This was your guess. Perhaps you tried lists that begin with more and more ones, and then have only zeros. At each fixed place such lists are $1$ from some attempt on, so they tend to $(1, 1, 1, \dots)$ there. This is a corner of the ball of $\ell^\infty$, the space of all bounded lists, but it does not tend to $0$, so it is not in $c_0$.
 :::
 
 In the plane and in every $\mathbb R^n$ this cannot happen: [a compact convex set is the set of all averages of its corners](/read/dev.geo.helly.corners.rubber-band). What the ball of $c_0$ lacks is compactness.
@@ -35,7 +35,7 @@ In the plane and in every $\mathbb R^n$ this cannot happen: [a compact convex se
 Every space has its own answer.
 
 :::write balls proof | Is there room to move both ways?
-A point $x$ of a ball is no corner if one finds a vector $w \ne 0$ such that $x + w$ and $x - w$ both lie in the ball. Use this for the following unit balls.
+A point $x$ of a ball is no corner if one finds a vector $w \ne 0$ such that $x + w$ and $x - w$ both lie in the ball. Use this for the following unit balls. All sequences and functions here have real values.
 
 1. In $\ell^1$, with $\sum|x_n|$ as length: show that $e_1 = (1, 0, 0, \dots)$ is a corner and that $\bigl(\frac12, \frac12, 0, \dots\bigr)$ is none.
 2. For the continuous functions on $[0, 1]$, with $\max|h|$ as length: which functions are corners?
@@ -64,28 +64,28 @@ All spaces are real. The corners of the closed unit ball are
 (e) in a Hilbert space different from $0$: all vectors of length $1$.
 :::
 
-Parts (b) and (e) go the same way. In a Hilbert space use $\|x + w\|^2 + \|x - w\|^2 = 2\|x\|^2 + 2\|w\|^2$: if both points lie in the ball, then $\|x\|^2 + \|w\|^2 \le 1$, and for $\|x\| = 1$ nothing is left for $w$.
+For (b) look at each place by itself. An entry with $|x_n| < 1$ can be moved both ways. If all entries are $1$ or $-1$, two lists of the ball with the middle $x$ must both agree with $x$ at each place. For (e) look at the whole vector and use $\|x + w\|^2 + \|x - w\|^2 = 2\|x\|^2 + 2\|w\|^2$: if both points lie in the ball, then $\|x\|^2 + \|w\|^2 \le 1$, and for $\|x\| = 1$ nothing is left for $w$.
 
 ::drills find
 
 ## Compact means corners
 
-How does one find a corner if one cannot see the set? In $\mathbb R^n$ one goes to the boundary, from there to an edge, and each time the dimension falls. In infinitely many dimensions one could go on like this for ever. So one argues in one stroke.
+How does one find a corner if one cannot see the set? Begin with a compact convex set in $\mathbb R^n$ that is not empty. As long as it has two different points, take a linear function that has different values at them, and keep only the points of the set where this function is largest. They form a compact convex set of smaller dimension, and it is not empty. In the end a single point is left. In infinitely many dimensions one could go on like this for ever. So one argues in one stroke.
 
-From here on $K$ is a convex set in a space in which nearness is given by [seminorms](/read/dev.ana.duality.separation.last-entry) that tell any two points apart. This includes normed spaces, and also weak and weak-star nearness.
+From here on $K$ is a *nonempty compact convex* set in a space in which nearness is given by [seminorms](/read/dev.ana.duality.separation.last-entry) that tell any two points apart. This includes normed spaces, and also weak and weak-star nearness.
 
-A *face* of a convex set $K$ is a nonempty closed convex part $F$ with this property: if a point of $F$ is the middle of two points of $K$, both belong to $F$. [A side of a square is a face][^faces], and so is the whole square. *A face that consists of one point is a corner.* And a face of a face of $K$ is a face of $K$: apply the property twice.
+Faces make sense for every convex set, compact or not. A *face* of a convex set $K$ is a nonempty closed convex part $F$ with this property: if a point of $F$ is the middle of two points of $K$, both belong to $F$. [A side of a square is a face][^faces], and so is the whole square. *A face that consists of one point is a corner.* And a face of a face of $K$ is a face of $K$: apply the property twice.
 
 [^faces]: ![faces]
   A half disc set on a rectangle, and some of its faces: the lower side, two corners, a point of the arc.
 
 :::pause faces
-Let $f$ be a continuous linear function, and let $K$ be compact. Why is the set of the points of $K$ at which $f$ is largest a face?
+Let $f$ be a continuous linear function. Why is the set of the points of $K$ at which $f$ is largest a face?
 +++
-It is not empty, because a continuous function on a compact set has a largest value $s$. It is closed and convex. If $f\bigl(\frac{x + y}2\bigr) = s$ with $f(x), f(y) \le s$, then $f(x) = f(y) = s$.
+It is not empty, because a continuous function on a nonempty compact set has a largest value $s$. It is closed and convex. If $f\bigl(\frac{x + y}2\bigr) = s$ with $f(x), f(y) \le s$, then $f(x) = f(y) = s$.
 :::
 
-Now look for a *minimal* face, one that contains no smaller face. If a face $F$ has two different points $x$ and $y$, some continuous linear $f$ [tells them apart](/read/dev.ana.duality.separation.last-entry), and the points of $F$ where $f$ is largest form a smaller face. *So a minimal face has only one point.* That there is one is given by [Zorn's lemma](/read/dev.ana.measure.hahn-banach.price-of-a-pear) once more, this time downwards.
+Now look for a *minimal* face, one that contains no smaller face. It is compact, as a closed part of $K$. If a face $F$ has two different points $x$ and $y$, some continuous linear $f$ [tells them apart](/read/dev.ana.duality.separation.last-entry), and the points of $F$ where $f$ is largest form a smaller face. *So a minimal face has only one point.* That there is one is given by [Zorn's lemma](/read/dev.ana.measure.hahn-banach.price-of-a-pear) once more, this time downwards.
 
 :::pause down
 For this one needs: if faces lie one inside the other, their common part is a face. Where is compactness used?
@@ -94,7 +94,7 @@ The common part must not be empty. Nonempty closed sets that lie one inside the 
 :::
 
 :::write hull proof | The corners know everything
-Let $K$ be compact and convex, and let $A$ be the closure of the set of all averages of corners of $K$. Show that $A = K$.
+Let $K$ be nonempty, compact and convex, in a space as above, and let $A$ be the closure of the set of all averages of corners of $K$. Show that $A = K$.
 +++ hint
 If a point of $K$ lay outside $A$, there would be [a wall](/read/dev.ana.duality.separation.last-entry) between them. At which points of $K$ does its linear function have the largest value?
 +++
@@ -109,11 +109,11 @@ Let $K$ be a nonempty compact convex subset of a locally convex space.
 (b) Let $T$ be a nonempty compact Hausdorff space, and let $P$ be the set of the linear $\varphi : C(T) \to \mathbb R$ with $\varphi(1) = 1$ and $\varphi(f) \ge 0$ for $f \ge 0$, with the weak-star topology. This is a compact convex set. Its extreme points are the evaluations $f \mapsto f(t)$ at the points $t \in T$.
 :::
 
-*Locally convex* means that nearness is given by seminorms that tell any two points apart. We allow such spaces, and not only the norm, because in the norm the ball of an infinite-dimensional space is never compact.
+*Locally convex* means that nearness is given by seminorms that tell any two points apart. We allow such spaces, and not only the norm, because in the norm [the closed unit ball is compact only in finite dimension](/atom/top.compact.riesz-ball).
 
 In finite dimension every point is an average of corners, without the word *closure*. Here it can be necessary. Part (b) shows it for $T = [0, 1]$. (Its claim on the corners is proved in a problem at the end.) An average of finitely many evaluations looks at finitely many points, and some continuous $f \ge 0$ is $0$ at all of them and has a positive integral. So $\varphi(f) = \int_0^1f$, which is in $P$, is no such average. It is only a limit of averages, for example [of the sums][^riemann] $\frac1n\sum_{k = 1}^nf\bigl(\frac kn\bigr)$.
 
-[^riemann]: These are the sums of Riemann. So the corners of $P$ are the points of the interval, and the averages of corners with all their limits are all ways to distribute a mass of $1$ on it: the *probability measures*.
+[^riemann]: These are the sums of Riemann. By a theorem of Riesz and Markov each element of $P$ is the integral with respect to exactly one probability measure on the Borel sets of the interval, that is, one way to distribute a mass of $1$. The evaluation at $t$ belongs to the whole mass at the point $t$. This theorem, for the compact interval $[0, 1]$, is quoted here and not proved, and nothing below uses it. The mass is $1$ because $\varphi(1) = 1$.
 
 ::drills faces
 
@@ -130,10 +130,12 @@ The balls of $c_0$ and of $L^1([0, 1])$ have no corners. So these spaces, with t
 Think of what a direct proof would have to do: look at all normed spaces, and show for each that its dual is not $c_0$. The corners do it in a line. *They depend on nothing but the space and its length*, and so they can be compared.
 
 :::pause ell-one
-$\ell^1$ is a dual space, that of $c_0$. Does its ball have enough corners?
+$\ell^1$ is a dual space, that of $c_0$: a sequence $a$ in $\ell^1$ [gives the function][^predual] $x \mapsto \sum a_nx_n$. Does its ball have enough corners?
 +++
 The corners are $\pm e_n$. For $x$ in the ball $\sum x_ne_n$ is almost an average: for $n \le N$ take $|x_n|$ as the weight of $e_n$ or $-e_n$, with the sign of $x_n$, and distribute what is missing to $1$ equally on $e_1$ and $-e_1$. For $N \to \infty$ these averages tend to $x$, even in the norm.
 :::
+
+[^predual]: Part (b) of [the theorem on the dual spaces of sequence spaces](/atom/ana.duality.sequence-spaces). Every continuous linear function on $c_0$ comes from exactly one $a$, and its norm is $\sum|a_n|$.
 
 ::drills dual
 
@@ -143,9 +145,9 @@ The corners are $\pm e_n$. For $x$ in the ball $\sum x_ne_n$ is almost an averag
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A ball in infinitely many dimensions can be without corners. For a corner there must be no room to move both ways.
-- A compact convex set has corners. A minimal face is a single point, because a continuous linear function would cut a smaller face out of any other.
+- A nonempty compact convex set has corners, if nearness is given by seminorms that tell any two points apart. A minimal face is a single point, because a continuous linear function would cut a smaller face out of any other.
 - Such a set is the closure of the averages of its corners. In infinite dimension the closure can be necessary.
-- A space whose ball has too few corners is no dual space.
+- The ball of a dual space is the weak-star closure of the averages of its corners. So a space whose ball has too few corners is no dual space.
 :::
 
 ## Problems
@@ -188,7 +190,7 @@ In the third suppose that for each $t$ some $f_t$ has $\varphi(f_t) = 0$ and $f_
 :::
 
 :::write maximum proof | The largest value stands at a corner
-Let $K$ be compact and convex, and let $\varphi : K \to \mathbb R$ be continuous with $\varphi\bigl(\frac{x + y}2\bigr) \le \frac{\varphi(x) + \varphi(y)}2$. Show that $\varphi$ has its largest value at a corner of $K$, perhaps also elsewhere.
+Let $K$ be a nonempty compact convex set in a locally convex space, and let $\varphi : K \to \mathbb R$ be continuous with $\varphi\bigl(\frac{x + y}2\bigr) \le \frac{\varphi(x) + \varphi(y)}2$. Show that $\varphi$ has its largest value at a corner of $K$, perhaps also elsewhere.
 +++ hint
 The set where $\varphi$ is largest need not be convex. Does the proof of the theorem use anywhere that faces are convex?
 +++

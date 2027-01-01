@@ -4,13 +4,15 @@
   say: If a sum of four squares is divisible by $8$, all four numbers are even. So one can halve again and again until the value is $4$.
 - part: Doubling
   ask: Where does the factor $8$ come from?
-  say: $4u$ has $r_4(u)$ even quadruples and $16N(u)$ odd ones, and also $3r_4(u)$ altogether. So $r_4(u) = 8N(u)$.
+  say: Let $u$ be positive and odd, and let $N(u)$ be the number of quadruples of positive odd numbers for $4u$. Then $4u$ has $r_4(u)$ even quadruples
+    and $16N(u)$ odd ones, and also $3r_4(u)$ altogether. So $r_4(u) = 8N(u)$.
 - part: From four squares to two products
-  ask: Which solutions count the divisors?
-  say: Those of $xd+ye=2u$ with $d=e$. Then $d\mid u$, and there are $\frac ud$ choices for $x$.
+  ask: Let $u$ be positive and odd. Which solutions of $xd+ye=2u$ in positive odd numbers give the sum of the divisors of $u$?
+  say: Those with $d=e$. Then $d\mid u$, and there are $\frac ud$ choices for $x$. So there are $\sum_{d\mid u}\frac ud$ of them, and this is the sum of
+    the divisors.
 - part: Partners
-  ask: How does one find the partner of a solution of $kx+le=u$?
-  say: 'Divide $e$ by $2k$, $e=2kt+e''$, hand $2lt$ to $x$, and exchange: $(l,k,e'',x+2lt)$. Of $k$ and $l$ exactly one is even, so the sign changes.'
+  ask: Let $u$ be positive and odd. How does one find the partner of a solution of $kx+le=u$ in positive integers, where $x$ and $e$ are odd and $x<2l$?
+  say: 'Divide $e$ by $2k$, $e=2kt+e''$, hand $2lt$ to $x$, and exchange: $(l,k,e'',x+2lt)$. Since $u$, $x$ and $e$ are odd, exactly one of $k$ and $l$ is even. So the sign changes.'
 - part: The whole theorem
   ask: What is the formula?
-  say: $r_4(n)$ is $8$ times the sum of the divisors of $n$ that are not multiples of $4$.
+  say: For each integer $n\ge1$ the number $r_4(n)$ is $8$ times the sum of the divisors of $n$ that are not multiples of $4$.

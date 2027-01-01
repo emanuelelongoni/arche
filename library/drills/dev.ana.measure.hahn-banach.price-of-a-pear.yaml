@@ -61,7 +61,7 @@ piles:
     - This would be so for a linear function.
     - Add $v$ and $-v$.
     answer: 1
-    explanation: 'From $p(0) = 0$ and $0 = p(v + (-v)) \le p(v) + p(-v)$ we get $p(-v) \ge -5$. Nothing else is forced. For the dealer: whoever returns
+    explanation: 'From $p(0) = 0$ and $0 = p(v + (-v)) \le p(v) + p(-v)$ we get $p(-v) \ge -5$. And each number $r \ge -5$ occurs: on the line take $v = 1$ and $p(t) = \max(5t, -rt)$. This is sublinear, with $p(1) = 5$ and $p(-1) = r$. For the dealer: whoever returns
       a good at once can never earn.'
     lean:
       status: open
@@ -92,7 +92,7 @@ piles:
     - 1.7
     - 2.4
     explanation: 'With $U = \{0\}$ the interval goes from $-p(-v)$ to $p(v)$. If you then choose $2$, the interval for the pear becomes smaller than it
-      was: from $3$ to $3.75$ instead of from $2.80$ to $3.90$. What one fixes first takes freedom away from the rest.'
+      was: from $3$ to $3.75$ instead of from $2.80$ to $3.90$. A price that one fixes can only shrink the other interval or leave it as it is. Here it shrinks.'
     lean:
       status: open
       scope: To be written.
@@ -158,7 +158,7 @@ piles:
       load: 1
       belief: Every union of subspaces is a subspace.
     form: choice
-    question: Why is the union of the domains of a chain of extensions a subspace?
+    question: Take a chain of extensions that is not empty. Why is the union of their domains a subspace?
     options:
     - Every union of subspaces is a subspace.
     - Because $V$ is a vector space.

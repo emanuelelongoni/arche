@@ -30,6 +30,37 @@ references:
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
 - x.grp.series.minimal-normal-subgroups.07
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: The construction begins with the linear map $T$ on $V=\mathbb{F}_2^3$ defined on the basis $e_1,e_2,e_3$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: The subgroup $N$ of translations is identified with the elementary abelian group $C_2^3$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof checks that $N$ is normal in $G$ and that no non-trivial normal subgroup $X$ of $G$ lies properly inside $N$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The conclusions identify $N/1$ and $B/1$ as chief factors and produce the chief series $G>N>1$ and $W>B>1$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Showing that no non-trivial proper normal subgroup lies inside $N$ or $B$ proves that these are minimal normal subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The group has $56$ elements and $N$ has $8$, so Lagrange's theorem gives $[G:N]=7$.
+- atom: grp.series.chief-factor-structure
+  capability: apply
+  reason: Part 1 describes a chief factor that is neither abelian nor simple as a direct power of a non-abelian simple group with at least two factors.
+- atom: grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap
+  capability: apply
+  reason: This construction supplies the group $W$ of order $7200$ and shows that no normal subgroup of $W$ lies strictly between $1$ and $B$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $A$ is a proper non-trivial normal subgroup of $B$, the group $B$ is not simple.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Since $[G:N]=7$ is prime, the prime index theorem makes $N$ maximal, so no subgroup lies strictly between $N$ and $G$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] in (a): a vector space extended by a linear map that leaves no

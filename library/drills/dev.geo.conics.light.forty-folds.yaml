@@ -3,12 +3,12 @@ piles:
 - name: mirror
   title: Fold and reflect
   show: 3
-  note: '*Replace the point by its mirror image.* Then a way with a corner becomes straight.'
+  note: '*Reflect one end in the tangent at the corner.* Then a way that obeys the law of the mirror becomes straight.'
   items:
   - id: dev.geo.conics.light.forty-folds/size-of-region
     marks: {purpose: straighten-the-way, capability: apply, about: [geo.table.folds], needs: [], world: a disc of paper, load: 1}
     form: numbers
-    question: A disc has the radius $10$, and the mark is at the distance $6$ from its centre. The creases leave a region free.
+    question: A disc has the radius $10$, and the mark is at the distance $6$ from its centre. All possible creases together leave a region free.
     rows:
     - How long is it?
     - How wide is it?
@@ -22,10 +22,10 @@ piles:
   - id: dev.geo.conics.light.forty-folds/mark-in-centre
     marks: {purpose: special-case, capability: recognise, about: [geo.table.folds], needs: [], world: a disc of paper, load: 1}
     form: choice
-    question: The mark is the centre of a disc with the radius $8$. What do the creases leave free?
+    question: The mark is the centre of a disc with the radius $8$. What do all possible creases together leave free?
     options:
-    - a disc with the radius $4$
-    - a disc with the radius $8$
+    - all points whose distance from the centre is less than $4$
+    - all points whose distance from the centre is less than $8$
     - only the centre
     - nothing, since all creases pass through the centre
     notes:
@@ -34,7 +34,7 @@ piles:
     - Lay a point of the edge on the centre. Where is the crease?
     - The centre lies on a crease only if it has the same distance from itself as from the edge.
     answer: 0
-    explanation: Each crease is perpendicular to a radius in its middle, so it has the distance $4$ from the centre.
+    explanation: Each crease is perpendicular to a radius in its middle, so it has the distance $4$ from the centre. And each point at a distance of $4$ or more lies on such a line.
     lean:
       status: open
       scope: To be written.
@@ -42,7 +42,7 @@ piles:
     marks: {purpose: straighten-the-way, capability: apply, about: [geo.table.folds], needs: [], world: a disc of paper, load: 2, belief: The crease touches
         in the middle between the mark and the edge.}
     form: choice
-    question: The point $G$ of the edge is laid on the mark $F_1$. In which point does the crease touch the ellipse?
+    question: The point $G$ of the edge is laid on the mark $F_1$. Which description gives the point where the crease touches the ellipse, for every mark inside the disc and every $G$?
     options:
     - where it meets the segment from the centre to $G$
     - where it meets the segment from $F_1$ to $G$
@@ -62,11 +62,12 @@ piles:
     marks: {purpose: only-the-tangent-counts, capability: explain, about: [geo.conics.reflection], needs: [], world: mirrors of different shapes, load: 2,
       belief: Light always takes the shortest way.}
     form: choice
-    question: A mirror touches an ellipse at $P$ and otherwise runs strictly inside it. Light goes from one focus over $P$. What is true?
+    question: A smooth mirror touches an ellipse at $P$ and otherwise runs strictly inside it. Light from one focus meets it at $P$. Compare the ways from
+      one focus over one point of this mirror to the other focus. What is true?
     options:
-    - It goes to the other focus, and the way over $P$ is the longest of all ways over this mirror.
-    - It goes to the other focus, and the way over $P$ is the shortest of all ways over this mirror.
-    - It does not go to the other focus, since the way over $P$ is not the shortest.
+    - It leaves $P$ in the direction of the other focus, and the way over $P$ is the longest of all ways over this mirror.
+    - It leaves $P$ in the direction of the other focus, and the way over $P$ is the shortest of all ways over this mirror.
+    - It does not leave $P$ in the direction of the other focus, since the way over $P$ is not the shortest.
     - All ways over the mirror are equally long.
     notes:
     - ''
@@ -81,7 +82,7 @@ piles:
 - name: foci
   title: Through the foci
   show: 3
-  note: '*Half angles.* In the triangle of the two foci and a point of the ellipse the product of the tangents of the half angles at the foci is always
+  note: '*Half angles.* In the triangle of the two foci and a point of the ellipse off the long axis the product of the tangents of the half angles at the foci is always
     $\frac{a-c}{a+c}$.'
   items:
   - id: dev.geo.conics.light.forty-folds/half-angle-step
@@ -115,8 +116,8 @@ piles:
     - What does the formula say for negative $k$?
     - Can a power of a factor larger than $1$ be $1$?
     answer: 0
-    explanation: For $k \to -\infty$ the formula gives $\theta_k \to 0$, and this is the long axis as well. There is one time at which the ray crosses over
-      from one direction to the other.
+    explanation: Keep the forward direction on each piece. Each step back divides $\tan\frac\theta2$ by $\frac{a+c}{a-c} > 1$. So it goes to $0$, and this is
+      the long axis as well. In the forward order $\tan\frac\theta2$ passes the value $1$ once, perhaps without taking it.
     lean:
       status: open
       scope: To be written.
@@ -126,13 +127,13 @@ piles:
     question: The dish $y^2 = 8x$ catches rays that come in parallel to the axis from the right. A ray on the line $y = 4$ meets the dish at a point $P$.
     rows:
     - the first coordinate of $P$
-    - the first coordinate of the point to which the ray is reflected
-    - the distance from $P$ to this point
+    - the first coordinate of the focus
+    - the distance from $P$ to the focus
     answer:
     - 2
     - 2
     - 4
-    explanation: $16 = 8x$ gives $P = (2, 4)$. The focus is $(2, 0)$, since $4f = 8$. The ray turns by a right angle.
+    explanation: $16 = 8x$ gives $P = (2, 4)$. The focus is $(2, 0)$, since $4f = 8$. The ray is reflected towards the focus, straight down.
     lean:
       status: open
       scope: To be written.
@@ -140,7 +141,8 @@ piles:
     marks: {purpose: equal-ways, capability: explain, about: [geo.conics.focal], needs: [], world: a dish of an antenna, load: 2, belief: Parallel rays
         arrive at the focus at different times.}
     form: choice
-    question: A wave front, a line perpendicular to the axis, comes to a parabolic mirror along the axis. Do its parts arrive at the focus at the same time?
+    question: A dish is a finite piece of a parabola around its vertex. A wave front, a line perpendicular to the axis, comes to it from the open side and is still
+      beyond the rim. Do the parts that meet the dish all reach the focus at the same time after one reflection at the dish?
     options:
     - yes, since for each point of the parabola the distances to the focus and to the directrix are equal
     - no, the outer parts arrive later, since their way after the reflection is longer
@@ -153,7 +155,7 @@ piles:
     - Is the definition of the parabola only true near the axis?
     answer: 0
     explanation: Replace the way from $P$ to the focus by the way from $P$ on to the directrix. Then all ways lead straight from the front to the directrix,
-      and they are equally long.
+      and they are equally long. For $y^2 = 4fx$ and the front $x = L$ this is $(L - x) + (x + f) = L + f$.
     lean:
       status: open
       scope: To be written.

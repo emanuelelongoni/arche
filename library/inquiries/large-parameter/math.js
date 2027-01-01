@@ -58,8 +58,10 @@ export function chain(from, { covered = false, to = 60, fade = 0.08, step = 0.02
   return pts;
 }
 export const far = (pts) => Math.hypot(...pts.at(-1));
-/** What the reader sees: a disc that covers `disc` half turns, or N open rings. The end is the exact one, without fading. */
-export const spotWords = (disc) => `${disc ? `The disc covers the first $${show(disc, 1)}$ half turns, for green light and a screen one metre away a radius of $${show(Math.sqrt(disc / 2), 2)}$ millimetres.` : "There is no disc."} From the beginning of the chain to its end it is one radius of the circle. The middle of the screen is as bright as with free light.`;
+/** The place to which the end of the chain goes if it begins at the half turn `from` and the fading becomes slower and slower: the middle of the circle. */
+export const limit = (from) => [-Math.sin(Math.PI * from), Math.cos(Math.PI * from)];
+/** What the reader sees: a disc that covers `disc` half turns, or N open rings. */
+export const spotWords = (disc) => `${disc ? `The disc covers the first $${show(disc, 1)}$ half turns, for green light and a screen one metre away a radius of $${show(Math.sqrt(disc / 2), 2)}$ millimetres.` : "There is no disc."} In the limit of very slow shortening it is one radius of the circle from the beginning of the chain to its end, and the middle of the screen is as bright as with free light.`;
 export const ringWords = (n) => `${n === 1 ? "One region is open, the hole in the middle" : `$${n}$ regions are open`}. From the beginning of the chain to its end it is $${2 * n}$ radii of the circle, and the middle is $${4 * n * n}$ times as bright as with free light.`;
 
 // duck: a place at the angle β behind the duck
@@ -73,13 +75,15 @@ export function waves(beta) {
   return r < 1e-4 ? [Math.atan(1 / Math.SQRT2)] : [Math.atan((1 - r) / (4 * t)), Math.atan((1 + r) / (4 * t))];
 }
 export const waveLength = (theta, V) => (2 * Math.PI * V * V * Math.cos(theta) ** 2) / 9.81;
-const deg = (a) => (a * 180) / Math.PI, metres = (l) => (l < 1 ? `$${(100 * l).toFixed(1)}$ centimetres` : `$${l.toFixed(1)}$ metres`);
+const deg = (a) => (a * 180) / Math.PI, metres = (l) => (l < 0.0005 ? "less than $0.05$ centimetres" : l < 1 ? `$${(100 * l).toFixed(1)}$ centimetres` : `$${l.toFixed(1)}$ metres`);
+/** On deep water with its skin no crest is slower than this: the fourth root of 4gs, in metres per second. */
+export const SLOWEST = (4 * 9.81 * 7.3e-5) ** 0.25;
 export function duckWords(beta, V) {
   const w = waves(beta), at = `You are $${show(deg(beta), 1)}°$ from the way of the duck. `;
-  if (!w.length) return `${at}No wave stands still here. The water is calm.`;
+  if (!w.length) return `${at}No wave stands still here. Far enough behind the duck the water is nearly calm at this angle.`;
   if (w.length === 1) return `${at}${beta < 1e-9 ? "Behind the duck, exactly on its way, one sees only the long wave," : "Here the two waves have become one,"} ${metres(waveLength(w[0], V))} from crest to crest.`;
   const l = waveLength(w[1], V);
-  return `${at}Two waves pass: a long one with ${metres(waveLength(w[0], V))} from crest to crest, and ${l < 0.02 ? "a very short one, less than $2$ centimetres. Real water makes a ripple of another kind there" : `a short one with ${metres(l)}`}.`;
+  return `${at}Two waves pass: a long one with ${metres(waveLength(w[0], V))} from crest to crest, and ${V * Math.cos(w[1]) < SLOWEST ? `by this calculation a short one with ${metres(l)}. But on real water, with its skin, no crest is slower than about $23.13$ centimetres per second, and these would be slower. So this wave is missing` : `a short one with ${metres(l)}`}.`;
 }
 /** A crest of the pattern, n waves behind the duck, as points (behind, to the side) in units of the longest wave. */
 export const crest = (n, steps = 60) => Array.from({ length: 2 * steps + 1 }, (_, i) => {
@@ -107,7 +111,7 @@ for (const o of [openings.smooth, openings.bell]) {
   o.F = (l) => area((x) => o.f(x) * Math.cos(l * x)) / all;
 }
 export const TOP = 700, PLANET = 1e-10;
-/** For each whole λ the brightest light of the star from there on: beyond TOP one wave more is enough, since all these openings become darker from wave to wave. */
+/** For each whole λ the brightest light of the star from there to TOP + 7, looked up at eight places for each unit. */
 const cache = {};
 export function light(kind) {
   if (cache[kind]) return cache[kind];
@@ -119,14 +123,14 @@ export function light(kind) {
   }
   return (cache[kind] = top);
 }
-/** From which λ on the star is weaker than the planet. */
+/** From which λ on the star is weaker than the planet at all places looked up. */
 export const from = (kind) => {
   const l = light(kind).findIndex((v) => v < PLANET);
   return l < 0 ? null : l;
 };
 export function planetWords(kind, l) {
   const s = light(kind)[l], q = s / PLANET;
-  return `From $\\lambda = ${l}$ on the star has ${s < 1e-14 ? "less than $10^{-14}$" : `at most $${big(s)}$`} of its full light. ${q > 1 ? `This can be $${big(q)}$ times as bright as the planet, which is lost in it.` : "The planet is brighter. There it is!"}`;
+  return `At its brightest between $\\lambda = ${l}$ and about $${TOP}$ the star has ${s < 1e-14 ? "less than $10^{-14}$" : `about $${big(s)}$`} of its full light. ${q > 1 ? `Somewhere from here on it is about $${big(q)}$ times as bright as the planet.` : "The planet is brighter, here and at all these places. There it is!"}`;
 }
 
 // shell: points whose n coordinates come from the bell
@@ -148,7 +152,7 @@ export function logGammaHalf(n) {
   return s;
 }
 export function shellWords(n, all) {
-  if (!all.length) return `In ${n === 1 ? "one dimension" : `${n} dimensions`}. The most crowded place is at the distance $0$. Throw!`;
+  if (!all.length) return `In ${n === 1 ? "one dimension" : `${n} dimensions`}. The points lie most densely at the middle. The hill shows how often each distance comes. Throw!`;
   const mean = all.reduce((a, b) => a + b, 0) / all.length;
   return `$${all.length}$ points in ${n === 1 ? "one dimension" : `${n} dimensions`}: the nearest is $${show(Math.min(...all), 2)}$ away from the middle, the furthest $${show(Math.max(...all), 2)}$, on average $${show(mean, 2)}$. And $\\sqrt{${n}} = ${show(Math.sqrt(n), 2)}$.`;
 }

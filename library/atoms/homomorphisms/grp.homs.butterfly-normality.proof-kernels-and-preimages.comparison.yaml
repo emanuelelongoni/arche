@@ -18,3 +18,22 @@ source_proof_group:
 - grp.homs.butterfly-normality.proof-conjugate-by-hand
 - grp.homs.butterfly-normality.proof-kernels-and-preimages
 references: []
+requires:
+- atom: grp.homs.butterfly-normality.proof-conjugate-by-hand
+  capability: read
+  reason: The comparison calls this the direct proof and follows its check on the two kinds of factor of an element of $L$.
+- atom: grp.homs.butterfly-normality.proof-kernels-and-preimages
+  capability: read
+  reason: The comparison describes this proof as working throughout with kernels and preimages.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The comparison speaks of normal subgroups and of the subgroup $A \cap B_0$ inside $C$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The direct proof has to show that $C$ normalises both $A_0$ and $A \cap B_0$.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The proof uses that the kernel of a homomorphism is a normal subgroup.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: The same proof uses that each subgroup it meets is a preimage along a homomorphism.

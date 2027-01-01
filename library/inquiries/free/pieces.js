@@ -55,7 +55,7 @@ export const pieces = {
       });
       const s = row(0).join("").length, t = row(1).join("").length;
       if (s && t && s !== t) seg(svg, [26 + Math.min(s, t) * w, 34], [26 + Math.min(s, t) * w, 194], "cut");
-      says.textContent = X.bricksSay(row(0), row(1)), l.textContent = extra;
+      says.textContent = X.bricksSay(row(0), row(1), X.lists[k]), l.textContent = extra;
     };
     const add = (r, b) => () => {
       const n = [0, 1].map((q) => [...row(q), ...(q === r ? [b] : [])]);
@@ -75,18 +75,20 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       const k = X.kinds[kind], p = 1 / (1 - k.m), x = (v) => 74 + (v / p) * 540;
+      // the outline of a bar is 1 wide and lies inside, so that the bar ends exactly at its ends; the bar of row 0 has no outline
       for (let n = 0; n <= 6; n++) {
         text(svg, [54, 28 + n * 27], "small small--right", n);
-        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m); S("rect", { x: x(a), y: 14 + n * 27, width: Math.max(1.5, x(b) - x(a)), height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
+        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m), e = n ? 0.5 : 0; S("rect", { x: x(a) + e, y: 14 + n * 27, width: x(b) - x(a) - 2 * e, height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
       }
       w.forEach((h, i) => {
         const [a, b] = X.bar(h, k.l, k.m), y = 226 + i * 50;
-        S("rect", { x: x(a) - 2, y, width: Math.max(4, x(b) - x(a) + 4), height: 16, class: `pick pick--${i}` }, svg);
+        S("rect", { x: x(a), y, width: x(b) - x(a), height: 16, class: `pick pick--${i}` }, svg);
+        if (x(b) - x(a) < 4) S("path", { d: `M${x(a)} ${y - 1}l-6 -10h12z`, class: `pick pick--${i}` }, svg);
         S("rect", { x: 18, y: y - 4, width: 34, height: 27, rx: 5, class: `pick pick--${i}` }, svg), text(svg, [35, y + 17], "small small--on", i + 1);
         text(svg, [74, y + 37], "mono", h || "no step");
       });
       says.textContent = X.machinesSay(...w, k);
-      l.textContent = w.map((h, i) => { const [a, b] = X.bar(h, k.l, k.m), s = (b - a) / p, f = (v) => (v !== 0 && Math.abs(v) < 0.001 ? v.toExponential(4).replace("-", "−") : +v.toFixed(6)); return `${i + 1}: times ${f(s)}, plus ${f(a)}`; }).join(". ") + ".";
+      l.textContent = w.map((h, i) => { const [a, b] = X.bar(h, k.l, k.m), s = (b - a) / p, f = (v) => (v !== 0 && Math.abs(v) < 0.001 ? v.toExponential(4).replace("-", "−") : +v.toFixed(6)); return `${i + 1}: times ${f(s)}, plus ${f(a)}`; }).join(". ") + ". (Rounded. The sentence above does not compare the rounded numbers.)";
     };
     const write = (t) => () => { if (w[on].length < 27) (w[on] += t), draw(); else says.textContent = "There is room for 27 steps."; };
     const pick = choice([[0, "Write history 1"], [1, "Write history 2"]], on, (v) => (on = v));
@@ -174,10 +176,10 @@ export const pieces = {
       W.forEach((p, i) => i % 2 === 0 && dot(svg, at(p), 5, "stop"));
       dot(svg, at([0, 1]), 10, "ring");
       says.textContent = X.roundsSays(m);
-      l.textContent = `The step is ${+m.toFixed(4)}. The ring is the beginning, (0, 1).`;
+      l.textContent = `The step is ${m === Math.SQRT2 - 1 ? "√2 − 1, about 0.4142" : +m.toFixed(4)}. The ring is the beginning, (0, 1).`;
     };
-    const s = slider("The step $m$", 0.1, 2.3, 0.001, m, (v) => ((m = v), draw())), to = (v) => () => ((m = v), (s.querySelector("input").value = v), draw());
-    box.append(side(says, l, s, buttons([["A little less", () => to(Math.max(0.1, +(m - 0.0005).toFixed(4)))()], ["A little more", () => to(Math.min(2.3, +(m + 0.0005).toFixed(4)))()], ["1", to(1)], ["2", to(2)], ["√2 − 1", to(Math.SQRT2 - 1)]])));
+    const s = slider("The step $m$", 0.1, 2.3, 0.0005, m, (v) => ((m = v), draw())), to = (v) => () => ((m = v), (s.querySelector("input").value = v), draw());
+    box.append(side(says, l, s, buttons([["A little less", () => to(X.nudge(m, -1))()], ["A little more", () => to(X.nudge(m, 1))()], ["1", to(1)], ["2", to(2)], ["√2 − 1", to(Math.SQRT2 - 1)]])));
     draw();
   },
 };

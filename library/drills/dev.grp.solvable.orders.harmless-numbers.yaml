@@ -102,7 +102,7 @@ piles:
       purpose: count-orders-with-non-solvable-groups
       capability: apply
       about:
-      - grp.solvable.false-one-p-complement-implies-solvable
+      - grp.layers.orders
       needs: []
       world: numbers up to 500
       load: 2
@@ -148,8 +148,7 @@ piles:
     answer: 0
     explanation: If one refines a chain of normal subgroups until all layers are simple, one layer does not commute. Its order
       divides $120$, and only $60$ is possible. So this layer is $A_5$, and the other one has two elements. $S_5$ and $A_5
-      \times C_2$ contain $A_5$. But the matrices with two rows, entries modulo $5$ and determinant $1$ have $-1$ as their
-      only element of order $2$, and $A_5$ has $15$ such elements. So there $A_5$ appears only as a quotient.
+      \times C_2$ contain $A_5$. Now take the matrices with two rows, entries modulo $5$ and determinant $1$. There are $24 \cdot 5 = 120$ of them, for the first column is not $0$, and then $5$ second columns are possible. [Modulo $\{1, -1\}$ they form a copy of $A_5$](/atom/grp.linear.psl2-f5-is-a5), so the group is not solvable. A matrix $x$ with $x^2 = 1$ and $x \ne 1$ has the eigenvalues $1$ and $-1$ or only $-1$, and one can bring it to a diagonal form. As the determinant is $1$, it is $-1$. A subgroup with $60$ elements would contain an element of order $2$ by Cauchy's theorem, so it would contain $-1$. Its image in $A_5$ would have $30$ elements and be normal, but $A_5$ is simple.
     lean:
       scope: To be written.
       status: open

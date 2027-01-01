@@ -33,3 +33,25 @@ source:
   last: 121
 references:
 - grp.sylow.normaliser-p-elements
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Case 2 works inside $A_4$, whose definition as even permutations and order $|A_4| = 12$ are supplied by the alternating-group theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem excludes subgroups of orders $4$ and $9$ and makes two distinct subgroups of prime order meet only in the identity.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The formulas for conjugating a transposition and a $3$-cycle identify the subgroups moved by the conjugating element in both cases.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Since the acting subgroup has order $p$, the orbit-stabiliser formula makes every orbit size $1$ or $p$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: If a second subgroup were normalised, the product of the two order-$p$ subgroups would have order $p^2$ by the subgroup product formula.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: A subgroup is left in place exactly when it is normalised by the acting subgroup, which uses the definition of the normaliser.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: The impossibility of normalising a second maximal $p$-subgroup is the lemma on what the normaliser of a Sylow subgroup can contain.

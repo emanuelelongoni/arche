@@ -24,3 +24,22 @@ references:
 - grp.zoo.a5-classes
 - grp.zoo.a5-missing-subgroup-orders
 - grp.zoo.a5-subgroups
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The example asks which sets of primes $\pi$ admit a Hall $\pi$-subgroup in $A_5$.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: The element orders of $A_5$ and the count of $24$ elements of order $5$ come from the class list.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It shows that the point stabilisers are all the subgroups of order $12$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Since $A_5$ is transitive on five points, the five copies of $A_4$ are conjugate.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: A group of order $15$ is cyclic, so a subgroup of that order would give an element of order $15$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Counting Sylow $5$-subgroups shows that a subgroup of order $20$ would normalise one, although the normaliser has order only $10$.

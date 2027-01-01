@@ -19,7 +19,8 @@ piles:
       load: 1
       belief: The number of answers is the number of divisors.
     form: numbers
-    question: In the integers you name the number. At most how often can I name something that is missing?
+    question: In the integers you name the number, and I think of an ideal that contains it. How often can I at most name something
+      that is missing, if my ideal is chosen as well as possible for this?
     rows:
     - $60$
     - $97$
@@ -30,8 +31,9 @@ piles:
     - 1
     - 0
     - 6
-    explanation: Each answer replaces the number by a proper divisor and uses up at least one prime factor. $60 = 2 \cdot
-      2 \cdot 3 \cdot 5$ has four, $97$ is a prime, and $1$ generates everything.
+    explanation: Each answer replaces the number by a proper divisor and uses up at least one prime factor. If my ideal is the whole ring,
+      I can divide by one prime at a time until $1$ is reached, so this number of answers is possible. $60 = 2 \cdot 2 \cdot
+      3 \cdot 5$ has four prime factors, $97$ is a prime, $1$ generates everything, and $144 = 2^4 \cdot 3^2$ has six.
     lean:
       scope: To be written.
       status: open
@@ -65,8 +67,8 @@ piles:
     - 0
     - 1
     - 2
-    explanation: Fields have two ideals, and a finite ring has only finitely many. Among the Gaussian integers each ideal
-      has one generator. For the sequences, those that are $0$ from the place $n$ on form an ideal $I_n$, and these ideals
+    explanation: Fields have two ideals, and a finite ring has only finitely many. Among the Gaussian integers each ideal has one
+      generator. The ideal that contains only $0$ is $(0)$. In every other one take $g = a + bi \ne 0$ with the smallest $|g|^2 = a^2 + b^2$. It exists, since these are positive integers. For $z$ in the ideal round both coordinates of $\frac zg$ to get $q$. Then $z - qg$ lies in the ideal, and $|z - qg|^2 \le \frac12|g|^2$. So it is $0$, and $z$ is a multiple of $g$. For the sequences, those that are $0$ from the place $n$ on form an ideal $I_n$, and these ideals
       climb for ever.
     lean:
       scope: To be written.
@@ -133,8 +135,8 @@ piles:
     - So the climb is constant from $I_n$ on.
     - This $n$ is the same for every climb, since the ring is the same.
     answer: 3
-    explanation: Another climb has another union, or the same union with generators that come later. So $n$ depends on the
-      climb. In the integers there are climbs of every finite length.
+    explanation: The proof finds an $n$ for each climb separately. For another climb it can be larger. In the integers $(2^k) \subset
+      (2^{k-1}) \subset \cdots \subset (1)$ needs $k$ steps, and $k$ is arbitrary.
     lean:
       scope: To be written.
       status: open
@@ -142,7 +144,7 @@ piles:
   title: Prime ideals are enough
   show: 1
   place: before "What to take with you"
-  note: '*Largest among the bad.* What is larger than $M$ is good. So in the proof one looks for ideals that are larger than
+  note: '*Maximal among the bad.* Every ideal that contains $M$ and is not $M$ is good. So in the proof one looks for ideals that are larger than
     $M$.'
   items:
   - id: dev.ring.noether.finish.what-is-missing/where-is-b

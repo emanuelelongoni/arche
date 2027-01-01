@@ -2,48 +2,48 @@
 - id: a-text-that-forgets
   title: A text that forgets its beginning
   question: |-
-    Take a long text in any language. A walk goes from letter to letter: from the present letter one goes to the next one with the shares that this pair of letters has in the text. Put all other signs together as one more place.
+    Take a long text in any language. A walk goes from letter to letter: from the present letter one goes to the next one with the shares that this pair of letters has in the text. Put all other signs together as one more place. Join the end of the text to its beginning, so that the last letter is followed by the first one.
 
-    1. Count the pairs and write down the matrix. Which places can be reached from which? Can two walkers from any two letters be at one letter at the same time?
-    2. Compute the row that stays. Compare it with the shares of the letters in the text. The two are nearly equal. Prove that they have to be, and say where a small difference comes from.
-    3. Compute the eigenvalues. After how many steps is the start forgotten up to one percent? Which question about the first letter can be answered longest?
-    4. Run the walk backwards. Is it in balance? Find a round trip through three letters for which the two directions differ very much, and explain it with words of the language.
+    1. Count the pairs and write down the matrix. Which places can be reached from which? Can two walkers from any two letters be at one letter at the same time? If not, what is never forgotten?
+    2. Prove that the shares of the letters in the text are a row that stays, exactly. Is it the only one? What changes if the end is not joined to the beginning? Then a small error in the count can become a large one in the row. Try the text that has a hundred times a, then b, then a, and then a hundred times b.
+    3. Measure the distance of two rows by half of the sum of the absolute differences. After how many steps is the row of *every* first letter within one percent of the row that stays, or does this never happen? Compute powers of the matrix, or prove a bound. Then compute the eigenvalues. What do they say about the time, and what do they not say? Which question about the first letter can be answered longest?
+    4. Run the walk backwards. Is it in balance? For a round trip through three letters multiply the three chances, in the one direction and in the other. Look for a round trip for which the two products differ very much, and explain it with words of the language. If you find none, say what this does and does not prove.
   good:
-    - "All rows of the matrix have the sum one, and it is said what happens to the last letter of the text."
+    - "All rows of the matrix have the sum one, and it is said what follows the last letter of the text."
     - "In 2. there is a proof with a count of what comes in and what goes out at a letter, and not only two lists of numbers."
-    - "In 3. the eigenfunction of the second eigenvalue is looked at, and it is said which letters it puts together."
-    - "In 4. the round trip is counted in the text itself and not only computed from the matrix."
-  note: "Each letter in the text has one letter before it and one after it, except the first and the last one. Often the second eigenvalue is negative, and its function separates vowels from consonants. For a walk that is not in balance the eigenvalues can be complex. Then their absolute value counts."
+    - "In 3. the number of steps comes from powers of the matrix or from a proved bound, and not from the eigenvalues alone. It is said which letters the slowest eigenfunction puts together."
+    - "In 4. the product of the three chances is kept apart from another number: how often these letters follow each other in the text."
+  note: "In the joined text each letter has one letter before it and one after it. So the walk is in balance exactly if each pair of letters is as frequent as the same pair turned round. Among the eigenvalues other than one look for the largest absolute value, since they can be negative or complex. Often this one is negative, and its function separates vowels from consonants. Eigenvalues alone do not give the time: there are walks for which all others are zero, and still the first step does not forget everything."
   why: Andrei Markov counted twenty thousand letters of a poem by Pushkin in 1913. He wanted to show that averages settle even if each step depends on the one before. This was the first use of such a chain.
 - id: how-to-shuffle
   title: A shuffle under test
   question: |-
     Choose a way to mix something that you really use: cards that are cut and put together, tiles that are pushed about on a table, a playlist, or the order in which pupils are called.
 
-    1. Describe one step so exactly that a machine could do it. What are the states, and does the walk forget its start at all?
-    2. Which order is the most frequent one in the long run? Prove your answer.
-    3. Find one event that shows after a small number of steps that the order is not yet random. How often would you have to try in order to convince somebody else?
-    4. Give an upper bound for the number of steps that are enough, by a moment at which everything is exactly random, by two walkers, or by an eigenvalue. How far are the bounds in 3. and 4. apart?
+    1. Describe one step so exactly that a machine could do it. What are the states, and does the walk forget its start at all? If not, what does it remember?
+    2. How frequent is each order in the long run, among those that can be reached? Prove your answer.
+    3. Say what you call random: which chance should each order have? Then find one event that shows after a small number of steps that this is not yet so. How often would you have to try in order to convince somebody else? If one step is already enough, prove that there is no such event.
+    4. Choose an error, for instance one percent, for the chance of every event at once. Give an upper bound for the number of steps after which the error is at most this, or prove that no number of steps is enough. A bound can come from a moment at which everything is exactly random, from two walkers, or from the eigenvalues. If you have a bound from each side, how far are they apart?
   good:
     - "The step is described by chances, and it is said where they were only guessed."
     - "The event in 3. was chosen before the trials were made."
     - "The upper bound is proved for all events at once and not only for the one in 3."
     - "If a bound could not be found, a smaller case with three or four objects is treated completely."
-  note: "If each step is a move that can be undone, chosen in the same way each time, all orders that can be reached are equally frequent in the long run. For cards that are divided into two parts and pushed together it is easier to look at the shuffle backwards: give each card a zero or a one by the toss of a coin, and put the zeros on top."
+  note: "If each step is a move that can be undone, chosen in the same way each time and independently of the past, all orders that can be reached are equally frequent in the long run. This does not mean that the start is forgotten. Whoever always takes one card from the top to the bottom sees all these orders equally often, but after any fixed number of steps the order is certain. One model of pushing two parts of a deck together is easier to look at backwards: give each card a zero or a one by the toss of a coin, and put the zeros on top, without changing the order among the zeros or among the ones. Forwards this means that the size of the upper part is the number of heads in as many tosses as there are cards, and that then all ways to push the two parts into each other are equally likely."
   why: People stop shuffling when a deck looks mixed. A test and a proof are two different answers to the question of when this is right.
 - id: a-network-with-a-door
   title: A network with a narrow door
   question: |-
-    Draw a network with two halves of about ten places each. In each half there are many streets, and only one street joins the halves. A walker chooses at each place one of the streets by chance.
+    Draw a network with two halves of about ten places each. In each half there are many streets, one can get from everywhere to everywhere, and somewhere three places are joined to each other in a triangle. Only one street joins the halves. A walker chooses at each place one of the streets by chance, each equally likely.
 
     1. Compute the eigenvalues of the walk. Which one is the largest below one? Colour the places by its eigenfunction. What do you see?
-    2. Bound the time that it takes to forget the start, from below with the narrow door and from above with the eigenvalues.
-    3. Now add one single street of your choice. Which one makes the second eigenvalue as small as possible? Try to guess first, and then test all of them.
+    2. Why does the walk forget its start, and what could go wrong without a triangle? Bound the time that it takes, from below with the narrow door and from above with the eigenvalues. For this look at the absolute values of all eigenvalues other than one.
+    3. Now add one single street of your choice. Which one makes the largest eigenvalue below one as small as possible? Try to guess first, and then test all of them. Does the walk then also forget faster?
     4. Close the door instead and compare the eigenvalues before and after. How does the number of parts of a network show in the eigenvalues?
   good:
     - "The matrix of the walk is not symmetric if the places have different numbers of streets. It is said how one gets real eigenvalues all the same."
     - "In 2. both bounds are for the same distance and the same error."
     - "In 3. the best street is compared with the guess, and the eigenfunction is used for an explanation."
     - "In 4. there is a proof that the number of parts is the multiplicity of the eigenvalue one."
-  note: "With the shares as weights the matrix becomes a symmetric operator. Dividing by the square roots of the numbers of streets gives a symmetric matrix with the same eigenvalues. A function that is an average of its values at the neighbours is constant on each part."
+  note: "Let $A$ be the matrix with a one for each street, and $D$ the diagonal matrix of the numbers of streets. The walk has the matrix $D^{-1}A$, and $D^{-1/2}AD^{-1/2}$ is symmetric with the same eigenvalues. If the places can be coloured with two colours so that each street joins different colours, $-1$ is an eigenvalue, and the walk never forgets on which colour it began. With a triangle this cannot happen. A function that is an average of its values at the neighbours is constant on each part."
   why: The same calculation finds groups of friends in a network of people and parts of a picture that belong together. It only asks where a walker would remain for a long time.

@@ -47,9 +47,13 @@
   place: 'Try colours'
   claim: 'No commutative operation and no majority operation on a set with three elements preserves the relation $x\ne y$.'
   lean: {scope: To be written., status: open}
+- id: lone-colour
+  place: 'Try lone'
+  claim: 'Let $w$ be an operation with $k\ge2$ places on a set with three elements, with $w(x,\dots,x)=x$ and $w(y,x,\dots,x)=\dots=w(x,\dots,x,y)$. Then $w$ does not preserve the relation $x\ne y$.'
+  lean: {scope: To be written., status: open}
 - id: twice
   place: 'Try twice'
-  claim: 'A nonempty $R\subseteq\{0,1\}^n$ that is preserved by the majority and by $x+y+z$ is the set of the solutions of equations of the forms $x_i=0$, $x_i=1$, $x_i=x_j$ and $x_i=1-x_j$.'
+  claim: 'A nonempty $R\subseteq\{0,1\}^n$ that is preserved by the majority and by $x+y+z$ is the set of the solutions of equations of the forms $x_i=0$, $x_i=1$, $x_i=x_j$ and $x_i=1-x_j$. If $g$ is the number of classes of places (a class may have a single place) tied together by equations of the last two forms in which no place is fixed by the first two, then $|R|=2^g$.'
   lean: {scope: To be written., status: open}
 - id: never-last
   place: 'Try line'
@@ -59,13 +63,17 @@
   place: 'Try endless'
   claim: 'Let $X$ be infinite and let $F$ be a set of subsets of $X$ such that of any three pairwise disjoint sets with union $X$ exactly one is in $F$. If no set with one element is in $F$, then no finite set is, and if $D\in F$ and the symmetric difference of $D$ and $E$ is finite, then $E\in F$.'
   lean: {scope: To be written., status: open}
+- id: endless-exists
+  place: 'Try endless, last paragraph'
+  claim: 'On every infinite set $X$ there is a set $F$ of subsets that contains no finite set and such that of any three pairwise disjoint sets with union $X$ exactly one is in $F$.'
+  lean: {scope: To be written., status: open}
 - id: striking-out
   place: 'Try kept'
   claim: 'Let $m$ preserve $P_{ij}$, $P_{ik}$ and $P_{jk}$. Then $m$ preserves the set of the $(u,v)\in P_{ij}$ for which there is $w$ with $(u,w)\in P_{ik}$ and $(v,w)\in P_{jk}$.'
   lean: {scope: To be written., status: open}
 - id: shortest-ways
   place: 'Try ways'
-  claim: 'Let $d_{ij}$, for finitely many $i$ and $j$, be integers or $\infty$ with $d_{ii}=0$ such that no closed way has negative length. The system $t_j-t_i\le d_{ij}$ has integer solutions, and the smallest number $e$ such that $t_j-t_i\le e$ holds in all of them is the length of the shortest way from $i$ to $j$, if there is a way.'
+  claim: 'Let $d_{ij}$, for finitely many $i$ and $j$, be integers or $\infty$ with $d_{ii}=0$ such that there is a way of finite length from each $i$ to each $j$ and no closed way has negative length. The system $t_j-t_i\le d_{ij}$ has integer solutions, and the smallest number $e$ such that $t_j-t_i\le e$ holds in all of them is the length of the shortest way from $i$ to $j$. Replacing $d_{ij}$ by $d_{ik}+d_{kj}$ whenever this is smaller comes to an end, with these lengths.'
   lean: {scope: To be written., status: open}
 - id: darkest-method
   place: 'Try method'
@@ -74,4 +82,8 @@
 - id: list-with-one-more-card
   place: 'Try card'
   claim: 'Let $M\subseteq\mathbb F_2^n$ be the set of the sums of odd numbers of rows from $p_1,\dots,p_s,q_1,\dots,q_t$ with $s,t\ge1$, and let $\lambda$ be a linear form with $\lambda(p_i)=c$ and $\lambda(q_j)=c+1$. The elements $x$ of $M$ with $\lambda(x)=c$ are the sums of odd numbers of rows from $p_1,\dots,p_s$ and $p_1+q_1+q_j$ with $j\ge2$.'
+  lean: {scope: To be written., status: open}
+- id: made-nothing
+  place: 'After the law "Made or prevented" and try exactly'
+  claim: 'Let $\Gamma$ be a set of nonempty relations on $\{0,1\}$. A finite conjunction of relations from $\Gamma$ without a solution exists if and only if some $A\in\Gamma$ does not contain $(0,\dots,0)$ and some $B\in\Gamma$ does not contain $(1,\dots,1)$. If exactly one of any three of four values in $\{0,1\}$ were $1$, three times the number of ones would be $4$.'
   lean: {scope: To be written., status: open}

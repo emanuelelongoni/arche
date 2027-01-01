@@ -74,6 +74,19 @@ references:
 - tech.go-to-the-border
 - top.coverings.sheets
 - top.coverings.unique-lift.proof
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The move forms the set $A$ where a claim holds and requires it and its complement to be built from open sets, which is the notion supplied there.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Step (d) says that a place outside $A$ has no place of $A$ near it, which is precisely the condition that $A$ be closed.
+- atom: top.connected.in-one-piece
+  capability: read
+  reason: Step (e) uses the condition that the space is not the union of two disjoint nonempty open sets to force $A$ to be all of it.
+- atom: ana.line.supremum
+  capability: read
+  reason: In the interval version one takes the supremum $s$ of the points up to which the claim holds, so the least-upper-bound notion is needed.
 grain: strategy
 parts:
 - id: cue

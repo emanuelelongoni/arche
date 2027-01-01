@@ -64,7 +64,7 @@ piles:
     - Is this wrong for nine points?
     answer: 0
     explanation: Modulo three there is no order, so there is no smallest distance, and there are no sides of a point on a line either. The other three sentences
-      are right in every plane.
+      are right for the nine points modulo three.
     lean:
       status: open
       scope: To be written.
@@ -99,8 +99,8 @@ piles:
   - id: dev.geo.incidence.two.cut-out-piece/seven-of-three
     marks: {purpose: count-pairs, capability: apply, about: [comb.algebraic.lines], needs: [], world: seven points in some plane, load: 1}
     form: choice
-    question: Seven points lie in some plane such that any two of them have exactly one line and each line has exactly three points. How many lines are
-      there?
+    question: Seven points lie in some plane such that any two of them have exactly one line, and each of these lines contains exactly three of the seven.
+      How many such lines are there?
     options:
     - $7$
     - $21$
@@ -122,7 +122,7 @@ piles:
         number between the smallest and the largest occurs.}
     form: choice
     many: true
-    question: Five points of the real plane do not all lie on one line. Which numbers of lines through two or more of them are possible?
+    question: Five points of the real plane do not all lie on one line. Which of these numbers of lines through two or more of them are possible?
     options:
     - $5$
     - $6$
@@ -139,7 +139,8 @@ piles:
     - 3
     explanation: There are ten pairs. A line with three points takes three pairs, so it saves two lines, and a line with four points takes six and saves
       five. With four on a line there are $5$ lines. Without such a line there are none, one or two lines with three points, which gives $10$, $8$ or $6$.
-      Three lines with three points each would need six points.
+      All of these occur. For $10$ put the five points on a circle, since no line meets it more than twice. For $8$ put three points on one line and two on a parallel one, and for $6$ let two lines with three points meet in one of the
+      five. Three lines with three points each would need six points.
     lean:
       status: open
       scope: To be written.
@@ -168,7 +169,7 @@ piles:
     - So the mean of the $r_x$ is at least the mean of the $k_\ell$.
     - The first mean has the denominator $n$ and the second the denominator $b$, and the sums are equal. So $b \ge n$.
     answer: 2
-    explanation: 'The inequality $r_x \ge k_\ell$ holds only if $x$ is not on $\ell$. For a point on the line it can fail: eight points on a line and one
+    explanation: 'The inequality $r_x \ge k_\ell$ was proved only if $x$ is not on $\ell$. For a point on the line it can fail: eight points on a line and one
       beside it, and $x$ on the line, gives $r_x = 2$ and $k_\ell = 8$. So nothing is known about the means directly. The weights in the real proof use
       only the pairs that miss each other.'
     lean:

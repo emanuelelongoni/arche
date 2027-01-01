@@ -18,3 +18,16 @@ source_proof_group:
 - grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex
 references:
 - grp.zoo.dn-vertex-labelling
+requires:
+- atom: grp.zoo.dn-order.proof-adjacent-vertices
+  capability: read
+  reason: The comparison calls it the adjacent-vertex proof, which describes each symmetry as $x \mapsto \varepsilon x + b$ on the labels.
+- atom: grp.zoo.dn-order.proof-orbit-and-stabiliser-of-a-vertex
+  capability: read
+  reason: The comparison says the orbit proof uses one vertex and its two neighbours and proves only the last line of the theorem.
+- atom: grp.zoo.dn-order
+  capability: state
+  reason: The comparison distinguishes the first sentence of the theorem from its last line, so its statement is needed.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: read
+  reason: The adjacent-vertex proof is said to give most of that entry, whose action $x \mapsto \varepsilon x + b$ is compared here.

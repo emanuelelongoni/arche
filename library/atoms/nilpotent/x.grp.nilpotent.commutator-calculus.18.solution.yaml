@@ -50,6 +50,28 @@ references:
 - tech.induct-along-a-series
 - tech.rotate-with-three-subgroups-lemma
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The proof forms $\Gamma=G\rtimes A$, in which $\alpha g\alpha^{-1}=\alpha(g)$ and $[g,\alpha]=g^{-1}\alpha^{-1}(g)$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: With normal subgroup $G_{i+j+1}$ it is applied to $A,G_i,\gamma_j(A)$ to obtain $[\gamma_j(A),A,G_i]\le G_{i+j+1}$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Part 1 rewrites $[\gamma_j(A),A,G_i]=[\gamma_{j+1}(A),G_i]$ as $[G_i,\gamma_{j+1}(A)]$, which is the claim for $j+1$; the equality $[\gamma_j(A),A]=\gamma_{j+1}(A)$ comes from the definition of the lower central series.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_j(A)$ and $\gamma_{j+1}(A)$ in the induction are those of the lower central series of $A$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: From $\gamma_n(A)=1$ it follows that $A$ is nilpotent of class at most $n-1$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: An automorphism satisfying $\delta(g)=g$ for every $g$ is the identity, so $\gamma_n(A)=1$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The equalities $\alpha(G_i)=G_i$ and the hypothesis that the $G_i$ are normal in $G$ are used to show each $G_i$ is normal in $\Gamma$.
 annotations:
   technique_note:
   - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].

@@ -4,8 +4,8 @@ piles:
   title: One round after another
   show: 2
   place: after Tietze's theorem
-  note: '*High, low, or in the middle?* Each round looks only at the third in which a value lies. The error becomes at most
-    two thirds of what it was.'
+  note: '*High, low, or in the middle?* Each round looks only at the third in which a value lies. The *bound* for the error
+    becomes two thirds of what it was.'
   items:
   - id: dev.top.compact.tietze.two-thirds/first-round
     marks:
@@ -29,7 +29,8 @@ piles:
     - 1/6
     - -1/2
     explanation: For $f \ge \frac13$ the guess is $g_1 = \frac13$, and for $f \le -\frac13$ it is $-\frac13$. For values strictly
-      between $-\frac13$ and $\frac13$ one could not say what $g_1$ is, but only that the error is at most $\frac23$.
+      between $-\frac13$ and $\frac13$ one could not say what $g_1$ is, but only that the error is at most $|f| + \frac13$,
+      and so less than $\frac23$.
     lean:
       status: open
       scope: To be written.
@@ -46,16 +47,17 @@ piles:
     form: numbers
     question: The bound at the beginning is $1$.
     rows:
-    - What bound for the error is certain after $3$ rounds?
+    - What is the smallest bound for the absolute value of the error that is certain after $3$ rounds, whatever the function
+      is?
     - After how many rounds is the bound for the error less than $\frac1{10}$ for the first time?
     - How large can $|g_3|$ be at most?
     answer:
     - 8/27
     - '6'
     - 4/27
-    explanation: The error is at most $(\frac23)^n$. We have $(\frac23)^5 = \frac{32}{243} > \frac1{10}$ and $(\frac23)^6
-      = \frac{64}{729} < \frac1{10}$. The third correction is at most one third of the error after two rounds, $\frac13 \cdot
-      \frac49$.
+    explanation: The error is at most $(\frac23)^n$, and where $f = 1$ it is equal to this number. We have $(\frac23)^5 =
+      \frac{32}{243} > \frac1{10}$ and $(\frac23)^6 = \frac{64}{729} < \frac1{10}$. The third correction is at most one third
+      of the bound after two rounds, $\frac13 \cdot \frac49$.
     lean:
       status: open
       scope: To be written.
@@ -99,8 +101,9 @@ piles:
   title: Targets and bounds
   show: 2
   place: after the theorem on bounded functions
-  note: '*Is the set closed? Is the target the line, or made of lines?* If both answers are yes, the function extends. For
-    an unbounded one look out for the ends.'
+  note: '*Is the set closed in a normal space? And which values may the extension take?* If all real numbers are allowed,
+    or all points of $\mathbb R^n$, one can extend each coordinate. If the values have to stay in a smaller set, there may
+    be no extension.'
   items:
   - id: dev.top.compact.tietze.two-thirds/press-and-stretch
     marks:
@@ -117,12 +120,13 @@ piles:
       is the first line that does not follow?
     lines:
     - The function $f' = \frac f{1 + |f|}$ is continuous on $A$, with values strictly between $-1$ and $1$.
-    - By the theorem for bounded functions it has a continuous extension $F$ to $X$ with $|F| \le 1$.
+    - By Tietze's theorem for functions with values from $-1$ to $1$ it has a continuous extension $F$ to $X$ with $|F| \le
+      1$.
     - So $\frac F{1 - |F|}$ is defined and continuous on all of $X$.
     - On $A$ it is equal to $f$.
     answer: 2
-    explanation: Outside $A$ there may be points with $|F| = 1$, and there the denominator is $0$. First one has to multiply
-      $F$ by a function that is $1$ on $A$ and $0$ at these points.
+    explanation: Outside $A$ there may be points with $|F| = 1$, and there the denominator is $0$. One way out is to multiply
+      $F$ first by a continuous function with values from $0$ to $1$ that is $1$ on $A$ and $0$ at these points.
     lean:
       status: open
       scope: To be written.

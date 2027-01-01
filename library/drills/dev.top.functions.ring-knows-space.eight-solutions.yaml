@@ -18,7 +18,7 @@ piles:
       load: 1
       belief: A polynomial equation of degree two has two solutions.
     form: numbers
-    question: $X$ is a compact Hausdorff space with exactly three pieces.
+    question: $X$ is a compact Hausdorff space with exactly three connected components.
     rows:
     - How many solutions has $f^2 = f$ in $C(X)$?
     - How many solutions has $f^2 = 1$?
@@ -27,8 +27,9 @@ piles:
     - '8'
     - '8'
     - '27'
-    explanation: On each piece $f$ is constant, since the values form a connected subset of a finite set. The values are $0,
-      1$ in the first case, $1, -1$ in the second and $-1, 0, 1$ in the third.
+    explanation: On each component $f$ is constant, since the values form a connected subset of a finite set. The components
+      are closed, and as there are only three, each is also open. So every choice of one value for each component gives a
+      continuous function. The values are $0, 1$ in the first case, $1, -1$ in the second and $-1, 0, 1$ in the third.
     lean:
       status: open
       scope: To be written.
@@ -92,8 +93,8 @@ piles:
   title: Which spaces?
   show: 2
   place: after the examples of what the ring does not know
-  note: '*Compact, and with enough functions?* For the points one needs that the space is compact, and for the topology that
-    functions tell points from closed sets.'
+  note: '*Compact, and with enough functions?* If the space is compact, every maximal ideal belongs to a point. If functions
+    tell points apart, it belongs to only one. And if they tell points from closed sets, the ideals give back the topology.'
   items:
   - id: dev.top.functions.ring-knows-space.eight-solutions/ideal-at-infinity
     marks:
@@ -146,8 +147,10 @@ piles:
     answer:
     - 0
     - 4
-    explanation: As the problem on homomorphisms shows, only the values at the points are homomorphisms. The last rule is
-      $f \mapsto f(0)$. Integral and mean respect sums, but not products.
+    explanation: As the problem on homomorphisms shows, only the values at the points are homomorphisms. The first is one,
+      and the last is $f \mapsto f(0)$, since $f$ is continuous. Integral and mean respect sums, but not products. For $f(t)
+      = t$ both give $\frac12$, and for $f^2$ they give $\frac13$ and $\frac12$, not $\frac14$. The greatest value does not
+      respect sums. For $t$ and $1 - t$ it is $1$ both times, and for their sum it is $1$ too, not $2$.
     lean:
       status: open
       scope: To be written.
@@ -165,9 +168,11 @@ piles:
     question: Let $X$ be the interval of all $t$ with $0 < t < 1$. Has $C(X)$ a maximal ideal that belongs to no point of
       $X$?
     answer: true
-    explanation: The functions that are $0$ outside some closed interval inside $X$ form an ideal, and it is not the whole
-      ring. For each point some of these functions is not $0$ there. So a maximal ideal that contains all of them belongs
-      to no point.
+    explanation: 'Take all functions that are $0$ outside some closed interval inside $X$, where each function may have an
+      interval of its own. They form an ideal. For a sum take a closed interval inside $X$ that contains both intervals, and
+      for a multiple keep the interval. The constant $1$ does not belong to it, so it is not the whole ring. For each point
+      $x$ of $X$ some of these functions is not $0$ there: choose $r > 0$ smaller than $x$ and $1 - x$, and take $1 - \frac{|t
+      - x|}r$ where this is positive, and $0$ elsewhere. So a maximal ideal that contains all of them belongs to no point.'
     lean:
       status: open
       scope: To be written.

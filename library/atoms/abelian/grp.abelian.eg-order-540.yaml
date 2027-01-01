@@ -22,3 +22,22 @@ references:
 - grp.abelian.invariant-factors
 - grp.products.crt
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The steps $6\to 2,3$ and $90\to 2,9,5$ split cyclic factors into prime powers by the Chinese remainder theorem.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Collecting the prime powers gives $d_2=2\cdot 9\cdot 5=90$ and $d_1=2\cdot 3=6$, hence $G_1$ is in invariant factor form with $6\mid 90$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The comparison of $G_1$ and $G_2$ is made through the same elementary divisors, the $2$-powers $2,2$, the $3$-powers $9,3$, and the $5$-power $5$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The counts $|G_1[3]|$ and $|G_3[3]|$ use the notation $G[n]$ for the elements killed by $n$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The calculation $|G_1[3]|=\gcd(3,6)\gcd(3,90)=9$, against $|G_3[3]|=\gcd(3,10)\gcd(3,54)=3$, is the formula for the size of $G[n]$ in a product of cyclic groups.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: The unequal counts $9$ and $3$ are used as an invariant to confirm that $G_3$ is not isomorphic to $G_1$.

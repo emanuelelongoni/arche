@@ -24,6 +24,9 @@ export default function OwnVectors() {
   const g = prod(first, second);
   const h = Math.abs(dot(u, a) - dot(u, b));
   const size1 = Math.abs(g);
+  // enough decimals to see on which side of 1 the number is
+  const off = Math.abs(size1 - 1);
+  const fine = off < 1e-6 ? 3 : Math.max(3, 1 - Math.floor(Math.log10(off)));
   const one = [1, -1].some((t) => first.every((x, j) => Math.abs(x - t * second[j]) < 1e-6));
   return (
     <>
@@ -37,10 +40,10 @@ export default function OwnVectors() {
           <path className="against" d={trace(v, second)} />
         </Field>
         <div className="duo__say" aria-live="polite">
-          <p>The first circle is the vector {say(first)}.</p>
-          <p>{kind ? "The line" : "The second circle, of radius 2,"} is the vector {say(second)}.</p>
-          <p>Their product is {dec(g, 3)}. {kind ? `The line is at the distance ${dec(h, 2)} from a, and ${dec(h, 2)} : ${dec(s, 2)} = ${dec(h / s, 3)}.` : ""}</p>
-          <p>{one ? "Both are the same circle." : Math.abs(size1 - 1) < 1e-6 ? "They touch." : size1 < 1 ? `They cross at the angle ${dec((Math.acos(size1) * 180) / Math.PI, 1)}°.` : "They have no common point."}</p>
+          <p>With rounded entries the first circle is the vector {say(first)}.</p>
+          <p>{kind ? "The line" : "The second circle, of radius 2,"} is the vector {say(second)}{kind ? ", rounded too" : ""}. {kind ? "The product and the distances below are calculated with the numbers before rounding." : ""}</p>
+          <p>Their product is about {dec(g, fine)}. {kind ? `The line is at about the distance ${dec(h, fine)} from a, and the radius is ${dec(s, 2)}. The distance divided by the radius is about ${dec(h / s, fine)}.` : ""}</p>
+          <p>{one ? "Both are the same circle." : Math.abs(size1 - 1) < 1e-6 ? "They touch." : size1 < 1 ? `They cross at an angle of about ${dec((Math.acos(size1) * 180) / Math.PI, 1)}°.` : "They have no common point."}</p>
         </div>
       </div>
     </>

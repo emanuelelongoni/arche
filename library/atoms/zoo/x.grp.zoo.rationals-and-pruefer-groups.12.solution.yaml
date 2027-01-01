@@ -19,6 +19,19 @@ references:
 - grp.zoo.cn
 - grp.zoo.q-subgroup-invariants
 - tech.bezout-on-exponents
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The example uses a fraction $a/b = 4/3$ in reduced form, a denominator $b$, and the least positive integer $z = 2$ in $S$.
+- atom: grp.zoo.q-subgroup-invariants
+  capability: apply
+  reason: It gives $S\cap\mathbb{Z}=z\mathbb{Z}$, so $v=-1\notin S$, and it also states that $1/3\notin\langle 2/3\rangle$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It guarantees the existence of the coefficient pair displayed in $1 \cdot 4 + (-1) \cdot 3 = 1$ that is tested in $S = \langle 2/3 \rangle$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The notation $S = \langle 2/3 \rangle$ is read through its integer multiples, which shows that $v = -1 \notin S$.
 annotations:
   technique_note:
   - None from the registry. The move is Bézout's identity scaled by $z$; the registered [[tech.bezout-on-exponents]]

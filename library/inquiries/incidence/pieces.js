@@ -102,7 +102,8 @@ export const pieces = {
       const at = X.chart(p, u), K = 440 / p;
       board.replaceChildren();
       const svg = picture(board, "0 0 440 440", at ? "The points of the plane of remainders, with the eight coins" : "The points of the plane of remainders");
-      const on = at && lit ? X.wholeLine(at[X.names8.indexOf(lit[0])], at[X.names8.indexOf(lit[1])], p) : [];
+      const no = X.fallen(u);
+      const on = at && lit && !no ? X.wholeLine(at[X.names8.indexOf(lit[0])], at[X.names8.indexOf(lit[1])], p) : [];
       for (const x of X.range(p)) for (const y of X.range(p)) dot(svg, [(x + 0.5) * K, (p - y - 0.5) * K], K * 0.4, on.some((c) => c[0] === x && c[1] === y) ? "world__on" : "world__spot");
       const where = {};
       at?.forEach((c, i) => (where[c] = [...(where[c] ?? []), X.names8[i]]));
@@ -114,9 +115,10 @@ export const pieces = {
       if (!at) word(svg, [220, 225], "no sheet of this kind holds all eight", "world__none");
       [...list.children].forEach((b, i) => {
         const r = X.rows8[i], ok = X.holds(p, u, r);
-        b.innerHTML = `<b>${[...r].join(" ")}</b> ${ok ? "in a row" : "not in a row"}`;
-        b.className = ok ? "" : "world__bad";
-        b.setAttribute("aria-pressed", lit === r);
+        b.innerHTML = `<b>${[...r].join(" ")}</b> ${no ? "" : ok ? "in a row" : "not in a row"}`;
+        b.className = ok || no ? "" : "world__bad";
+        b.disabled = no;
+        b.setAttribute("aria-pressed", lit === r && !no);
       });
       say(says, X.worldWords(p, u));
     };
@@ -138,11 +140,14 @@ export const pieces = {
       let words = X.lineWords(ls.length, xs);
       if (xs && xs.length > 1 && field !== null) {
         const s = X.endless(ls)[field], both = [s, s.map((v) => -v)];
+        let seen = 0;
         for (const z of both) {
           const c = X.cell(ls, z, W + 1, H + 1);
-          if (c.length > 2) S("path", { d: `M${c.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "regions__field" }, under);
+          if (!X.visible(c, K)) continue;
+          seen++;
+          S("path", { d: `M${c.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "regions__field" }, under);
         }
-        words = X.fieldWords(...both.map((z) => X.corners(ls, xs, z)));
+        words = X.fieldWords(...both.map((z) => X.corners(ls, xs, z)), seen);
       }
       for (const [a, b] of ls) {
         const d = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [((b[0] - a[0]) / d) * 60, ((b[1] - a[1]) / d) * 60];

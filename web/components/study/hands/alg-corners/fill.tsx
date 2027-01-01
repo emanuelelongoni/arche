@@ -69,7 +69,7 @@ export default function Fill() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>
-          {w < 2 ? "Dark are your pairs. Light are those that x − y + z makes from them, in both places at once." : "Dark are your pairs. Light are those that one gets by taking the smaller or the larger, in both places at once."}
+          Dark are your pairs. Light are all other pairs that one gets by {w < 2 ? "forming x − y + z" : "taking the smaller or the larger"} in both places at once, again and again, also from pairs that are already light.
         </p>
         <div className="gs-list">
           <button type="button" aria-pressed={sorted} onClick={() => sort(!sorted)}>

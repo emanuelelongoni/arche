@@ -1,6 +1,6 @@
 # Notes on "Wheel under wheel"
 
-Written by Opus 5.6, 30 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 30 December 2026. GPT-6.3 Astra has reviewed it since 30 December 2026. Its reviews, and the writer's answers with the corrections, are on pull request #3695. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 
@@ -17,7 +17,7 @@ Seen on 30 December 2026 in search results or abstracts, unless something else i
 | $49\,487\,367\,289$ groups with $1024$ elements | David Burrell, [On the number of groups of order 1024](https://doi.org/10.1080/00927872.2021.2006680), 2021 |
 | $49\,910\,531\,351$ groups with at most $2000$ elements | the number above and the $423\,164\,062$ others, from the count of Besche, Eick and O'Brien |
 | Krohn and Rhodes, 1965 | [Algebraic theory of machines I](https://community.ams.org/journals/tran/1965-116-00/S0002-9947-1965-0188316-1/S0002-9947-1965-0188316-1.pdf), Transactions of the AMS 116, and the statement in [Complexity of finite semigroups: history and decidability](https://arxiv.org/abs/2501.00770) |
-| The number of layers can be found | Margolis, Rhodes, Schilling, [arXiv 2406.18477](https://arxiv.org/abs/2406.18477) |
+| The least number of permutation blocks (the Krohn–Rhodes complexity) can be found | Margolis, Rhodes, Schilling, [arXiv 2406.18477](https://arxiv.org/abs/2406.18477) |
 | Burnside 1904; Feit and Thompson 1963, $255$ pages; Thompson 1968 | from memory; the first two theorems are atoms of the library |
 
 ## Theorems
@@ -28,12 +28,13 @@ Seen on 30 December 2026 in search results or abstracts, unless something else i
 | Digits | `grp.wreath.embedding` | the atom has one normal subgroup and any quotient; the text has a chain with cyclic quotients and proves it with digits |
 | What runs on wheels | `grp.solvable.solvable-equivalent-definitions` | the text defines solvable by rounds and proves what it needs |
 | Solvable groups on $p$ things | `fld.inverse-galois.prime-degree` | cited; the atom says it for groups of equations |
+| Which polynomials can be solved with roots, and which roots to draw | `fld.galois.radicals`, `fld.galois.kummer` | cited |
 | Turns of a dodecahedron | `grp.actions.dodecahedron-is-a5` | cited |
 | Burnside, Feit and Thompson | `grp.solvable.burnside-paqb`, `grp.solvable.feit-thompson` | cited |
 
 ## On trust
 
-Galois's theorem for a prime number of things, the finer form of the theorem of Krohn and Rhodes (the coarser one is proved), and the three theorems in the law of that name, all said openly. The proofs of the text use none of them.
+Galois's theorem for a prime number of things, the finer form of the theorem of Krohn and Rhodes (the coarser one is proved), and the three theorems in the law of that name, all said openly. The proofs that exactly the finite solvable groups run on wheels, and of what machines with four and five states need, use none of them. The restriction on the sizes in "How common are wheels?" uses the first two theorems of that law.
 
 ## Checked, and not
 

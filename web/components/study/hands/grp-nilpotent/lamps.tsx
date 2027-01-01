@@ -10,25 +10,25 @@ const first = (n: number) => Array.from({ length: n }, (_, i) => (i ? 0 : 1));
 
 /** Lamps in a circle. At each tick a lamp is then on exactly if it differed from its right neighbour. */
 export default function Lamps() {
-  const [rows, setRows] = useState<number[][]>([first(8)]);
+  const [{ rows, ticks }, set] = useState<{ rows: number[][]; ticks: number }>({ rows: [first(8)], ticks: 0 });
   const now = rows[rows.length - 1];
   const n = now.length;
   const lit = now.filter(Boolean).length;
   const go = (k: number) => {
     const next = [...rows];
-    for (let j = 0; j < k && next.length < 33; j++) next.push(tick(next[next.length - 1]));
-    setRows(next);
+    for (let j = 0; j < k; j++) next.push(tick(next[next.length - 1]));
+    set({ rows: next.slice(-17), ticks: ticks + k });
   };
-  const ticks = rows.length - 1;
+  const start = (row: number[]) => set({ rows: [row], ticks: 0 });
   return (
     <>
-      <Choose names={SIZES.map(String)} at={SIZES.indexOf(n)} on={(i) => setRows([first(SIZES[i])])} label="The number of lamps" />
+      <Choose names={SIZES.map(String)} at={SIZES.indexOf(n)} on={(i) => start(first(SIZES[i]))} label="The number of lamps" />
       <div className="duo">
         <svg viewBox="0 0 220 220" className="art nil__small" role="group" aria-label={`${n} lamps in a circle`}>
           <circle cx={110} cy={110} r={78} className="nil__ring" />
           {now.map((on, i) => {
             const [x, y] = at(i, n, 78, 110, 110);
-            const flip = () => setRows([now.map((v, j) => (j === i ? 1 - v : v))]);
+            const flip = () => start(now.map((v, j) => (j === i ? 1 - v : v)));
             return (
               <g key={i} role="button" tabIndex={0} aria-pressed={!!on} aria-label={`Lamp ${i + 1}`} className="nil__key" onClick={flip} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip())}>
                 <circle cx={x} cy={y} r={22} className="hit" />
@@ -39,7 +39,7 @@ export default function Lamps() {
         </svg>
         <div className="duo__say" style={{ "--say": "14em" } as React.CSSProperties}>
           <div className="nil__rows" aria-hidden="true">
-            {rows.slice(-17).map((r, i) => (
+            {rows.map((r, i) => (
               <span key={i}>
                 {r.map((v, j) => (
                   <i key={j} data-on={v || undefined} />
@@ -59,7 +59,7 @@ export default function Lamps() {
         <button type="button" onClick={() => go(8)}>
           Eight ticks
         </button>
-        <button type="button" onClick={() => setRows([first(n)])}>
+        <button type="button" onClick={() => start(first(n))}>
           One lamp on
         </button>
       </div>

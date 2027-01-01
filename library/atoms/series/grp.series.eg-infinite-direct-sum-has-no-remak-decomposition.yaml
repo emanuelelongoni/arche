@@ -17,3 +17,16 @@ source:
 references:
 - grp.series.direct-decomposition-exists
 - grp.series.eg-which-groups-satisfy-max-and-min
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The claim is that $E$ has no Remak decomposition into indecomposable factors.
+- atom: grp.products.direct-factor
+  capability: recognise
+  reason: You need to see that $V = \langle x \rangle \oplus W$ is an internal direct product.
+- atom: grp.cosets.index
+  capability: read
+  reason: The kernel $W$ has index $2$ in $V$, which gives $V = \langle x \rangle + W$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the surjection $v \mapsto v_i$ onto $C_2$ has index $2$ by this theorem.

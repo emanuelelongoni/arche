@@ -30,7 +30,7 @@ export default function Shadows() {
     <>
       <div className="lw-row">{triple(v, setV, "v")}{triple(w, setW, "w")}</div>
       <div className="duo">
-        <svg viewBox="-112 -92 224 196" className="lw" style={{ maxWidth: 400 }} role="img" aria-label={`A parallelogram with shadows of area ${p.map(Math.abs).join(", ")}`}>
+        <svg viewBox="-112 -104 224 212" className="lw" style={{ maxWidth: 400 }} role="img" aria-label={`A parallelogram with shadows of area ${p.map(Math.abs).join(", ")}`}>
           <path className="g" d={edge([back, back, back], [f, back, back])} />
           <path className="g" d={edge([back, back, back], [back, f, back])} />
           <path className="g" d={edge([back, back, back], [back, back, 2.2])} />

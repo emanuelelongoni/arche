@@ -59,7 +59,7 @@ piles:
     - 4
     - 2
     - 4
-    explanation: $(it)^2 = i^2t^2 = 1$. $(-t)^2 = t^2 = -1$, so the order is $4$. $(ij\,t)^2 = k^2t^2 = 1$. $j^2 = -1$, so
+    explanation: $(it)^2 = i^2t^2 = 1$. $(-t)^2 = t^2 = -1$, so the order is $4$. $(ij\,t)^2 = k^2t^2 = 1$. Neither $it$ nor $kt$ is $1$, since $t$ commutes with $j$, and $i$ and $k$ do not. $j^2 = -1$, so
       $j$ has order $4$.
     lean:
       scope: To be written.
@@ -121,11 +121,11 @@ piles:
     - $\eta_J \cap \eta_K$ is no longer $\eta_{J \cup K}$.
     notes:
     - ''
-    - This depends only on the majority term.
-    - This is always true.
+    - They are still distributive, because of the majority term.
+    - The two are always equal, whatever $B$ is.
     answer: 0
-    explanation: In a product $B = A \times A$ with $C = B$ both places together decide, and neither alone does. Then $\theta$
-      is the intersection of two larger congruences.
+    explanation: Take the lattice $A = \{0, 1\}$, $C = B = A \times A$ and the map that changes nothing. Both places together decide, and
+      neither alone does. Here $\theta$ is equality. It is the intersection of $\eta_{\{1\}}$ and $\eta_{\{2\}}$, and both are larger.
     lean:
       scope: To be written.
       status: open
@@ -133,7 +133,7 @@ piles:
   title: What do the laws know?
   show: 2
   place: before the proof from memory
-  note: '*With a majority term* every irreducible algebra with the laws of $A$ is an image of a part of $A$.'
+  note: '*If $A$ is finite and has a majority term*, every irreducible algebra with the same operations and the laws of $A$ is an image of a part of $A$.'
   items:
   - id: dev.alg.corners.laws.square-and-quaternions/laws-of-a-chain
     marks:
@@ -176,13 +176,13 @@ piles:
     question: The symmetries of a square and the quaternions are finite, irreducible and obey the same laws, but are not isomorphic.
       Why does this not contradict the theorem?
     options:
-    - Groups have no majority term.
+    - A group with more than one element has no majority term.
     - The two groups are infinite.
     - The theorem speaks only of lattices.
     notes:
     - ''
     - They have eight elements.
-    - It speaks of all algebras with a majority term.
+    - It speaks of all finite algebras with a majority term.
     answer: 0
     explanation: The theorem supposes a majority term, and no class of groups with a member of more than one element has one.
     lean:

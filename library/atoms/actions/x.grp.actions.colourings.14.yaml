@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The faces are coloured black or white and the two colours may be interchanged, so the question works with colourings of the faces and the action on them.
+- atom: grp.actions.eg-cube-rotations
+  capability: read
+  reason: Up to rotation means up to the group of rotations of space carrying the cube to itself, described there.

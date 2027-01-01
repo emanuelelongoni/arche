@@ -14,7 +14,7 @@ $$z - 2, \qquad z + 2, \qquad z^2 - 4$$
 can one choose a square root at every place that is left, so that the choice never jumps?
 
 [^cut]: ![cut]
-  The plane without the segment, and a walk around it. The arrows show the root of $z - 2$ and the root of $z + 2$ at the beginning and after one round.
+  The plane without the segment, and a walk around it. At the beginning both $z - 2$ and $z + 2$ are positive. The right arrow shows the direction of their two positive roots, and the left arrow the direction of both roots after one round.
 
 For $z - 2$ walk once around the segment. The number $z - 2$ turns once around $0$. Its root turns half as fast, and it comes back [with the other sign](/read/dev.top.functions.partition.hats). For $z + 2$ it is the same. *Neither has a root.* And $z^2 - 4$ is their product.
 
@@ -24,7 +24,7 @@ Can the product have a root? Say why, or try to find one.
 
 ## Two signs
 
-Walk around the segment and carry both roots along. Both come back with the other sign. So their product comes back with the sign $(-1)(-1) = 1$. *Two impossibilities do not add up. They cancel.*
+Walk once around the segment and carry both roots along. Both come back with the other sign. So their product comes back with the sign $(-1)(-1) = 1$. *Two impossibilities do not add up. They cancel.*
 
 ::live top-coverings/two-roots
 
@@ -34,15 +34,15 @@ $$(z + 2) \sqrt{\frac{z - 2}{z + 2}}.$$
 :::pause
 The usual square root is continuous on the plane without the numbers $\le 0$. Why does the formula never jump outside the segment?
 +++
-When is $\frac{z - 2}{z + 2} = r$ with a real $r \le 0$? Then $z = 2 \, \frac{1 + r}{1 - r}$. This is real, and it lies between $-2$ and $2$: for $r = 0$ it is $2$, and for $r \to -\infty$ it tends to $-2$. So outside the segment the quotient is never one of the forbidden numbers. The square of the formula is $(z + 2)^2 \, \frac{z - 2}{z + 2} = z^2 - 4$.
+When is $\frac{z - 2}{z + 2} = r$ with a real $r \le 0$? Then $z = 2 \, \frac{1 + r}{1 - r}$. This is real. And $z + 2 = \frac{4}{1 - r} > 0$ and $2 - z = \frac{-4r}{1 - r} \ge 0$, so $-2 < z \le 2$. So outside the segment the quotient is never one of the forbidden numbers. The square of the formula is $(z + 2)^2 \, \frac{z - 2}{z + 2} = z^2 - 4$.
 :::
 
-Now bend the segment into [a zigzag][^zigzag] from $-2$ to $2$. The formula jumps on the old segment, which now belongs to the plane again. Nobody has another one at hand. Is there still a root?
+Now bend the segment into [a zigzag][^zigzag] from $-2$ to $2$. Parts of the old segment now belong to the plane again. If one crosses them, the formula jumps to the other sign. Is there still a root?
 
 [^zigzag]: ![zigzag]
   Another cut from $-2$ to $2$. The plane without it is in one piece.
 
-To find out we have to talk about *all* loops at once.
+We answer this by looking at *all* loops at once. This also works for a curved cut.
 
 ## A loop shuffles the points above it
 
@@ -57,15 +57,15 @@ Let $p$ from $E$ to $X$ be a covering, and let $x$ be a point of $X$.
 
 (a) The classes of loops at $x$ act on the points over $x$ from the right: $(e \cdot g) \cdot h = e \cdot (gh)$.
 
-(b) The homomorphism $p_*$ from $\pi_1(E, e)$ to $\pi_1(X, x)$ is injective. Its image $H$ consists of the classes $g$ with $e \cdot g = e$.
+(b) Let $e$ be a point over $x$. The homomorphism $p_*$ from $\pi_1(E, e)$ to $\pi_1(X, x)$ is injective. Its image $H$ consists of the classes $g$ with $e \cdot g = e$.
 
-(c) If any two points of $E$ are joined by a path, loops lead from each point over $x$ to every other. Then the points over $x$ correspond to the cosets $Hg$, and the number of sheets is the index of $H$.
+(c) Let $e$ be a point over $x$, and let any two points of $E$ be joined by a path. Then loops lead from each point over $x$ to every other. The points over $x$ correspond to the cosets $Hg$, and their number is the index of $H$. If $X$ is connected, this is the number of sheets.
 :::
 
 :::pause
 Which loops below have a *closed* lift from $e$? Why is this part (b)?
 +++
-Exactly those with $e \cdot g = e$. Their lifts are loops above, and they themselves are the images of these loops. So they are the image of $p_*$. That $p_*$ is injective says: if the image of a loop can be pulled to a point, one can lift the deformation, and so the loop itself can be pulled to a point.
+Exactly those whose class $g$ has $e \cdot g = e$. The lift is then a loop at $e$, and its image is the loop below. Conversely each loop at $e$ has an image whose lift from $e$ is closed, namely this loop. So the classes $g$ with $e \cdot g = e$ are the image of $p_*$. That $p_*$ is injective says: if the image of a loop can be pulled to a point, one can lift the deformation, and so the loop itself can be pulled to a point.
 :::
 
 For (c) a path above from $e$ to $e'$ has a shadow, and this is a loop that leads from $e$ to $e'$. Two loops $g$ and $g'$ lead from $e$ to the same point exactly if $Hg = Hg'$. This is [the counting of an orbit](/read/dev.grp.actions.orbit-map.fibres-are-cosets).
@@ -74,9 +74,9 @@ For (c) a path above from $e$ to $e'$ has a shadow, and this is a loop that lead
 
 ## When can a map be lifted?
 
-A square root of $f$ is a lift. For let $f$ be a function without zeros on a space $Y$, and let $p(u) = u^2$. A continuous $g$ with $g^2 = f$ is exactly a lift of $f$ over $p$. So we ask in general: *when does a map $f$ from $Y$ to $X$ have a lift to $E$?*
+A square root of $f$ is a lift. For let $f$ be a continuous complex function without zeros on a space $Y$, and let $p(u) = u^2$. A continuous $g$ with $g^2 = f$ is exactly a lift of $f$ over $p$. So we ask in general: *when does a continuous map $f$ from $Y$ to $X$ have a lift to $E$?*
 
-Let us try. Prescribe the value $e$ at one place $y$, over $f(y)$. To find the value at another place $z$, walk from $y$ to $z$. The image of this walk under $f$ is a path below. Lift it from $e$, and take the end as the value at $z$.
+Let us try. Prescribe the value $e$ at one place $y$, over $f(y)$. Let any two points of $Y$ be joined by a path. To find the value at another place $z$, walk from $y$ to $z$. The image of this walk under $f$ is a path below. Lift it from $e$, and take the end as the value at $z$.
 
 :::pause
 What can go wrong?
@@ -120,7 +120,7 @@ Let $Y$ be path connected and locally path connected, and let $f$ be a continuou
 :::
 
 :::recall guess
-The product has a root, for every cut that joins $-2$ and $2$ and leaves the plane in one piece. Did you ask about one walk, or about all loops? For the answer one needs all of them, and here they are easy to survey.
+The product has a root, for every cut that joins $-2$ and $2$ and leaves the plane in one piece. Did you ask about one walk, or about all loops? One walk shows that a root is impossible, if it comes back with the other sign. That there is a root needs a formula, or a reason that holds for all loops. Here they are easy to survey.
 :::
 
 ::drills choose-a-root
@@ -131,9 +131,9 @@ The product has a root, for every cut that joins $-2$ and $2$ and leaves the pla
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A loop below permutes the points above it, and this depends only on its class. Loops act from the right.
-- The loops with a closed lift from $e$ form a subgroup $H$. If the space above is path connected, its index is the number of sheets.
-- To lift a map, follow walks. It works exactly if every loop of the map's own space has a closed lift from the point where one begins.
-- A function without zeros has a continuous $n$-th root exactly if its turns along every loop are divisible by $n$, and a logarithm exactly if they are $0$. Here the space has to be path connected and locally path connected.
+- The classes of the loops at $x$ with a closed lift from $e$ form a subgroup $H$, the image of $p_*$. If the space above is path connected, its index is the number of points over $x$.
+- To lift a continuous map $f$ on a path connected and locally path connected space, choose a place $y$ and a point $e$ over $f(y)$, and follow walks. It works exactly if for every loop $\alpha$ at $y$ the lift of $f \circ \alpha$ from $e$ is closed.
+- Let $f$ be a continuous complex function without zeros on a path connected and locally path connected space. It has a continuous $n$-th root exactly if its turns along every loop are divisible by $n$, and a continuous logarithm exactly if they are $0$.
 - Two functions without a root may have a product with a root.
 :::
 

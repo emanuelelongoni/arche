@@ -51,7 +51,7 @@ A map that looks like this near each point is called a *local homeomorphism*.
 
 ## Two ants that meet once
 
-First we ask how many ways there are to follow a shadow. Let $Y$ be a connected space, for example the time from $0$ to $1$, and let $g$ and $h$ be two lifts of the same map. Suppose that $g(y) = h(y)$ for one $y$.
+First we ask how many ways there are to follow a shadow. Here $p$ is a covering, from $E$ to $X$. Let $Y$ be a connected space, for example the time from $0$ to $1$, and let $g$ and $h$ be two lifts of the same map. Suppose that $g(y) = h(y)$ for one $y$.
 
 *Paint a point of $Y$ green if $g$ and $h$ agree there, and red if they do not.* Take any point $y$, and an evenly covered set $U$ around its shadow. Near $y$ the lift $g$ stays in one sheet over $U$, and $h$ in one sheet. If it is the same sheet, both lifts agree near $y$, since a sheet has only one point over each point of $U$. If they are two different sheets, the lifts disagree near $y$, since sheets are disjoint. So no point lies at a border between green and red. [A connected space cannot be painted like this](/read/dev.top.connected.intervals.nobody-at-a-border) with both colours. One point is green, so all are.
 
@@ -73,9 +73,9 @@ So counting alone shows that the wire with two rounds is not a covering.
 
 ## The ant can always follow
 
-Let $p$ be a covering, and let a path run below, beginning under the ant. The time from $0$ to $1$ can be cut into finitely many pieces such that during each piece the shadow stays in one evenly covered set. This is [the same argument with small steps](/read/dev.top.loops.degree-homotopy.four-bearings) as for the angle. *One step now means one sheet.* During each piece the ant stays in the sheet in which it is, and there it knows exactly where to go.
+Let $p$ be a covering, and let a path run below, beginning under the ant. The time from $0$ to $1$ can be cut into finitely many pieces such that during each piece the shadow stays in one evenly covered set. For each time has a small interval around it during which the shadow stays in one evenly covered set. These intervals cover the time from $0$ to $1$, so there is [one margin for all of them](/read/dev.top.finite.induction.one-margin-for-all): every piece that is short enough lies in one of the intervals. No distance in $X$ is needed. *One step now means one sheet.* During each piece the ant stays in the sheet in which it is, and there it knows exactly where to go.
 
-If the path is deformed, cut the square of the deformation into small squares, each of which goes into one evenly covered set. Go through them row by row, from left to right. The first square is lifted into the sheet of the given point above its corner. Where a new square meets those that are done, along one side or two sides with a common corner, the lift is known already. This part is in one piece, so it lies in one sheet, and the new square is lifted into the same sheet. *That is why the pieces fit.*
+If the path is deformed, cut the square of the deformation, by the same argument, into small squares, each of which goes into one evenly covered set. Go through them row by row, from left to right. The first square is lifted into the sheet of the given point above its corner. Where a new square meets those that are done, along one side or two sides with a common corner, the lift is known already. This part is in one piece, so it lies in one sheet, and the new square is lifted into the same sheet. *That is why the pieces fit.*
 
 :::atom top.coverings.homotopy-lifting | Paths and deformations can be lifted
 Let $p$ from $E$ to $X$ be a covering.
@@ -87,12 +87,12 @@ Let $p$ from $E$ to $X$ be a covering.
 (c) More generally let $F$ be a continuous map from $Y \times [0, 1]$ to $X$, for any space $Y$. A lift that is given at the time $0$ extends in exactly one way to a lift of $F$.
 :::
 
-Part (c) is called the *homotopy lifting property*. For its proof take a point $y$ of $Y$, and cut the time into finitely many pieces such that during each of them $F$ sends a small open set around $y$ into one evenly covered set. Now $Y$ need not be in one piece. Instead, before each piece of time make the open set around $y$ smaller, until the lift that is known so far lies in one sheet at this moment. This happens only finitely many times. Over each single point $y$ the lift is the lift of a path, and there is only one. So where two pieces of $Y$ overlap, the lifts agree.
+Part (c) is called the *homotopy lifting property*. For its proof take a point $y$ of $Y$. For each time $t$ there are an open set $N_t$ around $y$ and an open interval $I_t$ around $t$ such that $F$ sends $N_t \times I_t$ into one evenly covered set. Finitely many of the intervals cover the time from $0$ to $1$. Let $N$ be the part that their sets $N_t$ have in common, and cut the time into pieces so short that each lies in one of these intervals. So during each piece $F$ sends $N$ into one evenly covered set. Now $Y$ need not be in one piece. Instead, before each piece of time make the open set around $y$ smaller, until the lift that is known so far lies in one sheet at this moment. This happens only finitely many times. Over each single point $y$ the lift is the lift of a path, and there is only one. So where two pieces of $Y$ overlap, the lifts agree.
 
 :::pause
 Why does the lift of the deformation in (b) not move the end?
 +++
-During the deformation the end below stands still. Above it the end of the lift moves continuously, always over the same point. A lift of a path that stands still is a path that stands still, for that is one lift, and there is only one.
+During the deformation the end below stands still. Above it the end of the lift moves continuously, always over the same point. The path that stands still at the point above is a lift of the path that stands still below. From this beginning there is only one lift, so the end does not move.
 :::
 
 :::recall guess
@@ -103,7 +103,7 @@ On the wire without ends the ant can always follow, and on the wire with two rou
 
 One would like to save the first idea. Perhaps one has to require in addition that equally many points lie over every place? *For infinitely many this does not help.* Take a wire that begins at the height $0$, without its end, and winds upwards for ever. Over each place there are infinitely many points, and still an ant can fall off below.
 
-For finitely many it helps.
+For the same finite number, at least one, over every place it helps, if the space $E$ *above* is a Hausdorff space.
 
 :::atom top.sheets.finite-fibres | Two cases in which it suffices
 Let $E$ be a Hausdorff space and $p$ a continuous map from $E$ to $X$. Let every point of $E$ have an open neighbourhood that $p$ maps homeomorphically onto an open set in $X$.
@@ -121,7 +121,7 @@ Take disjoint open neighbourhoods $V_1, \dots, V_n$ of these points that $p$ map
 
 ## Polynomials
 
-This gives many examples, for with polynomials *one only has to count roots*. Let $f(z) = z^3 - 3z$. Over a complex number $w$ lie the solutions of $z^3 - 3z = w$. In general there are three. There are fewer exactly if there is a double root, and a double root is a zero of the derivative $3 z^2 - 3$. So this happens [only for two values][^graph], $w = f(1) = -2$ and $w = f(-1) = 2$.
+This gives many examples, for with polynomials *one only has to count roots*. Let $f(z) = z^3 - 3z$. Over a complex number $w$ lie the solutions of $z^3 - 3z = w$. [A polynomial of degree $n \ge 1$ has a root](/read/dev.top.turns.zero-inside.five-rounds). Divide by the factor that belongs to it, and go on. So $f(z) - w$ is a product of $n$ factors $z - c_i$ and a number, here with $n = 3$. If the $c_i$ are different, there are three solutions. There are fewer exactly if there is a double root, and a double root is a zero of the derivative $3 z^2 - 3$: from $f(z) - w = (z - c) \, q(z)$ one gets $f'(c) = q(c)$, so $c$ is a root of $q$ too exactly if $f'(c) = 0$. So this happens [only for two values][^graph], $w = f(1) = -2$ and $w = f(-1) = 2$.
 
 [^graph]: ![graph]
   The real graph of $z^3 - 3z$. Over a real $w$ between $-2$ and $2$ lie three real points. At the two marked heights two of them meet. Beyond them two of the three points have left the real line.
@@ -130,7 +130,7 @@ This gives many examples, for with polynomials *one only has to count roots*. Le
 Let $f$ be a complex polynomial of degree $n \ge 1$. Let $S$ be the finite set of all values $f(c)$ with $f'(c) = 0$. Over the plane without $S$, the map $f$ is a covering with $n$ sheets. For $n \ge 2$ the map $f$ of the whole plane to itself is not a covering.
 :::
 
-Near a point where $f'(z) \ne 0$ the map is [a homeomorphism between open sets](/read/dev.ana.contract.banach.one-proof-many-spaces). So the case of finite fibres with equally many points applies.
+Near a point where $f'(z) \ne 0$ the map is [a homeomorphism between open sets](/read/dev.ana.contract.banach.one-proof-many-spaces). Over each $w$ outside $S$ lie exactly $n$ points, by the same count. So the case of finite fibres with equally many points applies. If $n \ge 2$, the derivative has a root $c$, and over $f(c)$ lie fewer than $n$ points. The whole plane is connected, so there $f$ is not a covering.
 
 ::drills follow-the-path
 
@@ -140,9 +140,9 @@ Near a point where $f'(z) \ne 0$ the map is [a homeomorphism between open sets](
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A map is a covering if every place below has a neighbourhood over which there lie only separate copies of it. This is a question about places below.
-- Lifts that agree at one point agree everywhere, if they are defined on a connected space.
-- Every path and every deformation of paths can be lifted, and the beginning above decides everything.
-- A map that looks right near each point above may still lose a path. With the same finite number of points in all fibres, in a Hausdorff space, this cannot happen.
+- Let two lifts of the same map through a covering be defined on a connected space. If they agree at one point, they agree everywhere.
+- Through a covering, a path can be lifted from each point over its beginning, in exactly one way. A deformation can be lifted in exactly one way, if a lift is given at the time $0$.
+- A map that looks right near each point above may still lose a path. If all fibres have the same finite number of points, at least one, and the space above is a Hausdorff space, this cannot happen.
 - A polynomial is a covering away from the finitely many values at which roots meet.
 :::
 
@@ -199,7 +199,7 @@ For (b), each point $x$ has an evenly covered neighbourhood $U$, and inside it a
 +++
 (a) Let $e \ne e'$. If $p(e) \ne p(e')$, take disjoint open sets around these two points of $X$. Their inverse images are open and disjoint. If $p(e) = p(e')$, both lie over one evenly covered set, in two different sheets, and sheets are open and disjoint.
 
-(b) Let $x \in X$, and let $U$ be an evenly covered open set that contains $x$. The sheets over $U$ correspond to the points over $x$, so there are finitely many. In a compact Hausdorff space there is an open set $W$ with $x \in W$ whose closure $K$ lies in $U$. The set $K$ is compact. In each sheet the part over $K$ is homeomorphic to $K$, so it is compact. So $p^{-1}(K)$ is a union of finitely many compact sets, and it is compact. Finitely many of the sets $W$ cover $X$. So $E$ is a union of finitely many compact sets.
+(b) Let $x \in X$, and let $U$ be an evenly covered open set that contains $x$. The sheets over $U$ correspond to the points over $x$, so there are finitely many. The set $X \setminus U$ is closed, so it is compact. In a Hausdorff space [a point and a compact set that does not contain it can be separated](/atom/top.sep.compact) by disjoint open sets $W$ and $V$, with $x \in W$ and $X \setminus U \subseteq V$. The closure $K$ of $W$ lies in $X \setminus V$, and so in $U$. The set $K$ is compact. In each sheet the part over $K$ is homeomorphic to $K$, so it is compact. So $p^{-1}(K)$ is a union of finitely many compact sets, and it is compact. Finitely many of the sets $W$ cover $X$. So $E$ is a union of finitely many compact sets.
 
 (c) The fibre over $x$ is the inverse image of a closed point, so it is closed in $E$ and compact. Each of its points has a neighbourhood that contains no other point of the fibre, namely its sheet over an evenly covered set. Finitely many of these sheets cover the fibre, so it is finite.
 :::

@@ -68,6 +68,8 @@ export function contour(F, [x0, x1], [y0, y1], n = 110) {
   return out;
 }
 export const tidy = (x) => (Math.abs(x - Math.round(x)) < 1e-9 ? `${Math.round(x)}` : x.toFixed(3));
+/** The value of t that is drawn: the splitting value, if the slider means one. */
+export const saysValue = (q, t) => { const s = caught(q, t), v = t.toFixed(1); return s === undefined || Math.abs(s - +v) < 1e-9 ? `$t = ${v}$` : `$t \\approx ${tidy(s)}$ (the slider stands at $${v}$)`; };
 export const saysCurve = (q, t) => { const s = caught(q, t); return s === undefined ? "One curve through the four points." : `Two lines! Here $t ${Number.isInteger(+tidy(s)) ? "=" : "\\approx"} ${tidy(s)}$.`; };
 
 // ---- one number that knows them all
@@ -107,7 +109,7 @@ function divide(f, g, p) {
 }
 const gcd = (f, g, p) => (g.length ? gcd(g, divide(f, g, p)[1], p) : f);
 const times = (f, g, m, p) => { const r = Array(Math.max(0, f.length + g.length - 1)).fill(0); f.forEach((a, i) => g.forEach((b, j) => (r[i + j] = (r[i + j] + a * b) % p))); return divide(trim(r), m, p)[1]; };
-/** The degrees of the irreducible factors modulo p, or undefined if there is a double root. */
+/** The degrees of the irreducible factors modulo p, or undefined if there is a multiple root. */
 export function degrees(f, p) {
   let g = trim([...f].reverse().map((c) => mod(c, p)));
   if (gcd(g, trim(g.map((c, i) => (c * i) % p).slice(1)), p).length !== 1) return undefined;
@@ -133,7 +135,8 @@ export const clocks = [
   { name: "x^5 + 11x + 44", f: [1, 0, 0, 0, 11, 44] },
 ];
 export const nextPrime = (f, p) => primes.find((q) => q > p && degrees(f, q));
-export const saysClock = (p, d) => (p ? `Clock with ${p} hours: ${d.length === 1 ? `one factor, of degree ${d[0]}` : `${d.length} factors, of degrees ${d.join(", ")}`}.` : "Not yet pressed.");
+/** What the display says. If the last press of n primes found only k of them, the list is at its end. */
+export const saysClock = (p, d, k, n) => (p ? `Clock with ${p} hours: ${d.length === 1 ? `one factor, of degree ${d[0]}` : `${d.length} factors, of degrees ${d.join(", ")}`}.${k < n ? ` Only ${many(k, "prime")} could be added. The list here ends at 4000.` : ""}` : "Not yet pressed.");
 
 // ---- six double stars on five places
 const line = (a, b) => (a < b ? `${a}${b}` : `${b}${a}`);
@@ -143,7 +146,7 @@ const keyOf = (c) => [way(c), way([0, 2, 4, 1, 3].map((i) => c[i]))].sort().join
 export const stars = (() => { const out = new Map(); for (const p of perms(4)) { const c = [0, ...p.map((x) => x + 1)], k = keyOf(c); if (!out.has(k)) out.set(k, c); } return [...out].map(([key, c]) => ({ key, c })); })();
 export const starTo = (k, p) => { const key = keyOf(stars[k].c.map((i) => p[i])); return stars.findIndex((s) => s.key === key); };
 export const saysStars = (p) => {
-  if (p.every((x, i) => x === i)) return "Nothing has moved yet.";
+  if (p.every((x, i) => x === i)) return "Every place is where it was at the beginning. All six double stars are kept.";
   const q = range(6).map((k) => starTo(k, p)), stay = q.filter((x, i) => x === i).length;
   return stay === 1 ? "One double star is kept." : stay ? `${stay} double stars are kept.` : "No double star is kept.";
 };
@@ -168,7 +171,7 @@ const starry = (() => {
   return out;
 })();
 export const starValue = (a, b) => starry.get(`${a} ${b}`);
-/** The number of shuffles in the box, or 0 if the polynomial is a product. */
+/** The number of shuffles in the box, or 0 if the polynomial is a product. Why 10 and not 5, and why the searches are long enough, is said in notes.md. */
 export const size = (a, b) => (splits(a, b) ? 0 : starValue(a, b) !== undefined ? (isSquare(delta2(a, b)) ? 10 : 20) : isSquare(delta2(a, b)) ? 60 : 120);
 export const rare = () => range(2 * A + 1).flatMap((i) => range(B).map((j) => [i - A, j + 1])).map(([a, b]) => [a, b, size(a, b)]).filter(([, , n]) => n !== 120);
 export const saysBoxOf = (a, b) => {

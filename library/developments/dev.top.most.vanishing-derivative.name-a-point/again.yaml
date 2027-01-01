@@ -1,17 +1,17 @@
 # For somebody who comes back: one question for each part, and what to compare with.
 - part: Some order in every interval
   ask: What does Baire’s theorem on the line give, and why is this not enough?
-  say: Every interval contains a smaller one on which one derivative is $0$, so that $f$ is a polynomial there. But a dust of points may remain between
-    these intervals. Cantor’s staircase is constant on some interval inside every interval, and climbs all the same.
+  say: Every interval of positive length contains a smaller one on which one derivative is $0$, so that $f$ is a polynomial there. But a dust of points may remain between
+    these intervals. Cantor’s staircase is continuous and constant on some interval inside every interval, and climbs all the same.
 - part: The rest
   ask: What makes it possible to use the theorem a second time?
   say: The bad points form a closed subset of the line, so they are a complete space of their own. If there are any, some interval $I$ contains bad points
     and one number $n$ serves for all bad points in $I$.
 - part: The dust is swallowed
   ask: One derivative vanishes on a piece of the dust. How does it come to vanish between the points too?
-  say: The higher derivatives can be calculated along points of the dust, for none of them is isolated, so all of them vanish there. On a gap $f$ is a polynomial.
-    If its degree were at least $n$, its last derivative that is not $0$ would by continuity not be $0$ at an end of the gap, which is a point of the dust.
+  say: The higher derivatives can be calculated along points of the dust, for none of them is isolated, so all of them vanish there. On a gap in $I$ the function is one polynomial.
+    If its degree were at least $n$, its last derivative that is not $0$ would by continuity not be $0$ at the ends of the gap. But one of them is a point of the dust in $I$.
 - part: What was used?
-  ask: Is the theorem true for functions with a thousand derivatives?
+  ask: Suppose that only a thousand continuous derivatives are given on the whole line, but that at each point any order that exists there may be named. Is the theorem still true?
   say: No. Take $0$ for $x \le 0$ and $x^{1001}$ for $x > 0$. It has a continuous thousandth derivative, and at each point one of its derivatives exists
     and is $0$. At the seam one needs the continuity of the $n$th derivative for an $n$ larger than both degrees.

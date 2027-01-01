@@ -34,6 +34,25 @@ references:
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-transfer
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Membership $c(x)\in A\subseteq Z(G)$ makes the $c$'s central, so they can be moved past $s(y)$ and $s(xy)^{-1}$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The elements $x,y,xy$ are cosets of $Q=G/A$, and the section $x\mapsto s(x)c(x)$ is checked in the quotient.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The condition $f'=f$ holds exactly when $c$ is a homomorphism, and every normalised function $c$ is tested for that rule.
+- atom: grp.zoo.q8
+  capability: read
+  reason: In $Q_8$ the elements $\pm i,\pm j,\pm k$ represent the three non-identity cosets of the centre.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The values $ij k^{-1}=1$ and $(-i)j k^{-1}=-1$ use the multiplication in $Q_8$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: In $\mathbb{Z}/4$ the two cosets are $A$ and $1+A$, and $c(1+A)+c(1+A)\in\lbrace 0,4\rbrace=\lbrace 0\rbrace$ verifies the only homomorphism test.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], in its form for a choice of many representatives at once: write

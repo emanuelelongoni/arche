@@ -31,13 +31,18 @@ export default function Dealer() {
           {rows.map((r, i) => {
             const y = 60 + 110 * i;
             // 60 units to the coin, with the dealer's two prices near the middle.
-            const at = (v: number) => Math.min(450, Math.max(10, 230 + 60 * (v - (r.buy + r.sell) / 2)));
+            const at = (v: number) => 230 + 60 * (v - (r.buy + r.sell) / 2);
+            const x = at(r.fruit);
             const off = r.unpack > 1e-9 || r.pack > 1e-9;
             return (
               <g key={r.name}>
                 <path className="axis" d={`M10 ${y + 34}H450`} />
                 <rect className="rl-wash" x={at(r.sell)} y={y} width={at(r.buy) - at(r.sell)} height="34" />
-                <circle className={off ? "rl-dot--b" : "rl-dot"} cx={at(r.fruit)} cy={y + 34} r="8" />
+                {x < 10 || x > 450 ? (
+                  <path className="rl-dot--b" d={x < 10 ? `M4 ${y + 34}L20 ${y + 25}V${y + 43}Z` : `M456 ${y + 34}L440 ${y + 25}V${y + 43}Z`} />
+                ) : (
+                  <circle className={off ? "rl-dot--b" : "rl-dot"} cx={x} cy={y + 34} r="8" />
+                )}
                 <text x={at(r.sell)} y={y + 58}>{money(r.sell)}</text>
                 <text x={at(r.buy)} y={y + 58}>{money(r.buy)}</text>
                 <text className="rl-left" x="10" y={y - 14}>
@@ -47,9 +52,10 @@ export default function Dealer() {
             );
           })}
         </svg>
-        <Said tall="12em">
+        <Said tall="17em">
           <p className="big">{earns ? `Somebody earns ${money(best.gain)}.` : "With a single basket nobody earns."}</p>
-          <p>{earns ? best.says : "The dots stand for the fruit at your prices. Both lie between what the dealer pays for a basket and what the dealer takes for it."}</p>
+          <p>{earns ? best.says : "Both dots lie between what the dealer pays for a basket and what the dealer takes for it."}</p>
+          <p>A dot shows what the fruit of a basket is worth at your prices. An arrow at an end means that this value lies further out.</p>
           <p>{some ? "Which prices of a pear leave both dots in their boxes?" : "At this price of an apple no price of a pear leaves both dots in their boxes."}</p>
         </Said>
       </div>

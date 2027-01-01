@@ -1,15 +1,13 @@
 - part: The largest prime
-  ask: All maximal subgroups have prime index. Why is the Sylow subgroup $P$ for the largest prime $p$ normal?
+  ask: Let $G \ne \{e\}$ be a finite group whose maximal subgroups all have prime index. Why is a Sylow subgroup $P$ for the largest prime divisor $p$ of $|G|$ normal?
   say: Otherwise $N_G(P)$ lies in a maximal $M$ of index $q$. Counting in $G$ and in $M$ gives $q = 1$ modulo $p$, so $q >
     p$, which is impossible.
 - part: What a smallest counterexample looks like
   ask: What is a hidden floor?
-  say: A minimal normal subgroup that lies in every maximal subgroup. Then no index tells its size.
+  say: A minimal normal subgroup that lies in every maximal subgroup. Then no maximal subgroup misses it, and groups with the same indices can have hidden floors of different sizes.
 - part: A map that moves only within the cosets
-  ask: When is an automorphism that does nothing on each layer of a chain the identity?
-  say: If its order has no common factor with the order of the group. From $a(x) = xz$ and $a(z) = z$ one gets $a^m(x) = xz^m$,
-    so $z^m = e$ and $z = e$.
+  ask: Let $\{e\} = H_0 \subseteq H_1 \subseteq \dots \subseteq H_k = H$ be a chain of subgroups of a finite group $H$, and let $a$ be an automorphism of $H$ that maps each coset of $H_{i-1}$ in $H_i$ to itself, for every $i$. When is $a$ surely the identity?
+  say: If its order $m$ has no common factor with $|H|$. Go up the chain. If $a$ is the identity on $H_{i-1}$ and $x$ lies in $H_i$, then $a(x) = xz$ with $z$ in $H_{i-1}$, so $a(z) = z$ and $a^m(x) = xz^m$. As $a^m$ is the identity, $z^m = e$, and so $z = e$.
 - part: A direction that all maps keep
-  ask: How does one find a common direction of commuting maps with $\alpha^{p-1} = 1$?
-  say: Apply $\alpha - 1, \alpha - 2, \dots$ to a vector and take the last result that is not $0$. The directions with the
-    same number form a space that the other maps keep. Go on there.
+  ask: How does one find a common direction of finitely many commuting linear maps on a vector space that is not $\{0\}$ over the field with $p$ elements, if each of them satisfies $\alpha^{p-1} = 1$?
+  say: Begin with a vector $v \ne 0$ and apply $\alpha - 1, \alpha - 2, \dots$ until $0$ comes for the first time, at $\alpha - c$. The vector just before, perhaps $v$ itself, is an eigenvector. All $w$ with $\alpha w = cw$, with $0$, form a space that the other maps keep. Go on there.

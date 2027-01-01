@@ -22,6 +22,19 @@ references:
 - grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
 - grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The selected lines E, B, C and the later expressions with $a^{-n}$ and $b^{-n}$ combine powers according to the laws of exponents.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Lines G and A cancel $a^n$ or $b^n$ on the left, producing $b^n a=a b^n$ and then $ba=ab$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Line G and the discussion of line H cancel $b$ or $b^n$ on the right, fixing what those cancellations really yield.
+- atom: grp.foundations.false-commuting-powers-give-commuting.witness
+  capability: apply
+  reason: The counterexample witness shows that the inference made in line D fails for some integer $n$, which is why D does not belong.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]]: lines E and B compute $(ab)^{n+1}$ twice, with a different hypothesis

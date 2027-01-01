@@ -24,8 +24,10 @@ function Net({ list }: { list: [number, Record<string, number>][] }) {
         const d = b ? Math.hypot(b[0] - x, b[1] - y) : 0;
         // Each arrow bends towards the middle, so that it does not run behind the points between.
         const pull = d ? Math.min(0.75, 28 / Math.max(1, Math.hypot(320 - (x + (b ? b[0] : x)) / 2, 132 - (y + (b ? b[1] : y)) / 2))) : 0;
-        const bow = b && d ? [((x + b[0]) / 2) * (1 - pull) + 320 * pull, ((y + b[1]) / 2) * (1 - pull) + 132 * pull] : [0, 0];
         const [ux, uy] = b && d ? [(b[0] - x) / d, (b[1] - y) / d] : [0, 0];
+        // An arrow through the middle bends to the side, so that it does not lie on the line for a.
+        const through = b && Math.hypot(320 - (x + b[0]) / 2, 132 - (y + b[1]) / 2) < 1;
+        const bow = !b || !d ? [0, 0] : through ? [320 - 28 * uy, 132 + 28 * ux] : [((x + b[0]) / 2) * (1 - pull) + 320 * pull, ((y + b[1]) / 2) * (1 - pull) + 132 * pull];
         // The head stands in the middle of the arrow, where no other arrow begins or ends.
         const [mx, my] = b && d ? [(x + 2 * bow[0] + b[0]) / 4 + 5 * ux, (y + 2 * bow[1] + b[1]) / 4 + 5 * uy] : [0, 0];
         return (
@@ -69,7 +71,7 @@ export default function Cosets() {
     <>
       <p>
         The rules are <i>a</i>² = <i>b</i>³ = (<i>ab</i>)
-        <sup>{n}</sup> = <i>e</i>, and the row 1 is the subgroup of the powers of <i>ab</i>. Press a gap to invent a new row there. Everything that follows from the rules is filled in at once.
+        <sup>{n}</sup> = <i>e</i>, and the row 1 is the subgroup of the powers of <i>ab</i>. Press a gap to invent a new row there. Then each rule is followed from both of its ends in every row. A single missing step is filled in, and rows that must be the same are united.
       </p>
       <Choose
         names={ORDERS.map((k) => (
@@ -125,7 +127,7 @@ export default function Cosets() {
         <>
       <Net list={list} />
       <p>
-        The same as a net: a green line for <i>a</i>, a coloured arrow for <i>b</i>. A ring means that the letter leaves the row where it is.
+        The same as a net: a straight green line joins two rows that <i>a</i> exchanges, and a curved arrow shows <i>b</i>. A ring means that the letter leaves the row where it is.
       </p>
         </>
       )}
@@ -141,15 +143,15 @@ export default function Cosets() {
           </>
         ) : full ? (
           <p>
-            {rows} rows have been invented, and there are still gaps. {n === 6 ? "Whether the table will ever close it does not say." : "With other choices it closes earlier."}
+            You have added {rows - 1} rows to the first one, and there are still gaps. {n === 6 ? "Whether the table will ever close it does not say." : "With other choices it closes earlier."}
           </p>
         ) : before ? (
           <p>
-            The new row is the row {rows}. {fell ? `The rules show that ${fell === 1 ? "one row is" : `${fell} rows are`} the same as an older one, so the table has become shorter: ${merged.slice(-fell).map(([x, y]) => `row ${x} is row ${y}`).join(", ")}.` : filled - was > 1 ? `Besides your entry ${filled - was - 1 === 1 ? "one more follows" : `${filled - was - 1} more follow`} from the rules.` : "Nothing else follows yet."}
+            The new row is the row {rows}. {fell ? `The rules show that ${fell === 1 ? "one row is" : `${fell} rows are`} the same as an older one: ${merged.slice(-fell).map(([x, y]) => `row ${x} is row ${y}`).join(", ")}. Now the table has ${table.size} rows.` : filled - was > 1 ? `Besides your entry ${filled - was - 1 === 1 ? "one more is found" : `${filled - was - 1} more are found`} from the rules.` : "In this way no further entry is found. Choose another gap."}
           </p>
         ) : (
           <p>
-            At the beginning there is one row, and nothing is known about it but that <i>ab</i> leads back to it.
+            At the beginning there is only the row 1, and both of its entries are empty. The word <i>ab</i> leads from it back to it. So <i>a</i> and <i>b</i>² lead from it to the same row.
           </p>
         )}
       </div>

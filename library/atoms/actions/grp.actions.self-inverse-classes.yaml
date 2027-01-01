@@ -15,6 +15,16 @@ source:
   last: 188
 references:
 - grp.actions.inverse-of-class-is-class
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The theorem is about conjugacy classes closed under taking inverses, so the notion of a conjugacy class is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 refers to an element of order $2$, so order of an element must be known.
+- atom: grp.actions.inverse-of-class-is-class
+  capability: apply
+  reason: The equivalence between $K^{-1}=K$ and being conjugate to $x^{-1}$ is used to read both statements about elements.
 relations:
 - relation: uses
   target: grp.actions.inverse-of-class-is-class

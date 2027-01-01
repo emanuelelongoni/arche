@@ -34,7 +34,7 @@ Lift a ball by one whole step. What do you see?
 +++ Another hint
 Put a ball over place $0$ at height $0$. Where are all the others?
 +++ Ours
-If $c$ fits, then $c + 1$, $c + 2$ and $c - 1$ fit too, because a whole step brings the column to itself. Nothing else fits: if $c$ and $c'$ fit, then turn by one place and lift by $c$, and take back the turn with the lift $c'$. The column is lifted by $c - c'$ and looks the same, so $c - c'$ is a whole number.
+If $c$ fits, then $c + n$ fits too for every integer $n$, because $n$ whole steps bring the column to itself. Nothing else fits: if $c$ and $c'$ fit, then turn by one place and lift by $c$, and take back the turn with the lift $c'$. The column is lifted by $c - c'$ and looks the same, so $c - c'$ is a whole number.
 
 So the column determines $c$ up to whole steps, and $a = 6c$ up to multiples of $6$. Conversely $c$ determines the column. If one ball stands over place $0$ at height $0$, those over place $k$ stand at $k c$ plus whole numbers. So up to turning and lifting there are exactly six columns, one for each remainder of $a$ when it is divided by $6$.
 :::
@@ -43,15 +43,15 @@ A turn with a lift is a **screw**. Let us write $x$ for the screw that leads one
 
 $$6x = a\,e .$$
 
-One may choose another screw that leads one place on, for example $x + e$. Then six times this screw is $(a + 6)\,e$. *By choosing one can change $a$ by $6$, by $12$, by $-6$, and by nothing else.*
+One may choose another screw that leads one place on, and these are the $x + ne$ with an integer $n$. Six times this screw is $(a + 6n)\,e$. *By choosing one can change $a$ by the multiples of $6$, and by nothing else.*
 
 :::law Six columns
-A regular column with six places has a remainder $a$ modulo $6$. It says: whoever goes once round with six equal screws has climbed $a$ steps, up to multiples of $6$. Two columns with the same remainder become the same after a turn and a lift.
+A regular column with six places has a remainder $a$ modulo $6$. It says: whoever goes once round with six equal screws, each leading one place on, has climbed $a$ steps, up to multiples of $6$. Two columns with the same remainder become the same after a turn and a lift.
 :::
 
 If $a = 0$, one can choose the screw that does not climb. Six times it is nothing at all. For the other five columns every choice climbs or falls. With $a = 1$ one can go up a sixth at each place, or down five sixths at each place. Or one goes up a sixth five times and then down five sixths, and is back at the same ball. One can choose where the disorder shall be, but it cannot be chosen away.
 
-In crystals such columns occur, but there only $2$, $3$, $4$ or $6$ places are possible. The screws that really climb are written $2_1$, $3_1$, $3_2$, $4_1$, $4_2$, $4_3$ and $6_1$, $6_2$, $6_3$, $6_4$, $6_5$. These are [the eleven screw axes](https://en.wikipedia.org/wiki/Screw_axis) of the crystallographers. The small number is our $a$.
+In crystals such columns occur. If the screw shall bring not only one column but the whole crystal to itself, a crystal whose shifts are all put together from three independent ones, then only $2$, $3$, $4$ or $6$ places are possible, apart from the single place of a pure shift. The screws that really climb are written $2_1$, $3_1$, $3_2$, $4_1$, $4_2$, $4_3$ and $6_1$, $6_2$, $6_3$, $6_4$, $6_5$. These are [the eleven screw axes](https://en.wikipedia.org/wiki/Screw_axis) of the crystallographers. The small number is our remainder $a$, if the step is the smallest shift along the axis that brings the whole crystal to itself, and if one turns in the direction on which the crystallographers have agreed. For a single column in the crystal the smallest shift can be shorter.
 
 :::answer 0
 **What remains when one has chosen as well as one can?** For the column it was a number, or rather a remainder. Will something like this always remain? Write down what you suspect.
@@ -67,7 +67,7 @@ Show that the column $5$ is the mirror image of the column $1$. Which other pair
 +++ A hint
 In an upright mirror up remains up. What becomes of the direction in which one turns?
 +++ Ours
-In an upright mirror the numbers of the places run the other way round, and the heights remain. A screw that leads one place on and climbs $\frac a6$ becomes one that leads one place back and climbs $\frac a6$. Taken backwards it leads one place on and climbs $-\frac a6$. So $a$ becomes $-a$, which is $6 - a$.
+In an upright mirror the numbers of the places run the other way round, and the heights remain. A screw that leads one place on and climbs $\frac a6$ becomes one that leads one place back and climbs $\frac a6$. Taken backwards it leads one place on and climbs $-\frac a6$. So $a$ becomes $-a$, and this has the same remainder modulo $6$ as $6 - a$.
 
 The pairs are $1$ and $5$, and $2$ and $4$. The columns $0$ and $3$ are their own mirror images, because $-0 = 0$ and $-3$ has the remainder $3$.
 :::
@@ -80,14 +80,14 @@ Now two things are reversed.
 No. If one looks at the column from the other end, up and down are exchanged, and so are the two directions in which one can turn. The climb becomes $-\frac a6$ for a place *back*, and this is $\frac a6$ for a place on. So $a$ remains. This is why one can say of a screw that it is a right-handed screw without saying which end is the upper one.
 :::
 
-There are such pairs in nature. [Quartz](https://en.wikipedia.org/wiki/Quartz) crystals occur in two kinds that are mirror images of each other, although the building blocks are not left or right. The groups of their motions contain the screws $3_1$ in one kind and $3_2$ in the other.
+There are such pairs in nature. [Quartz](https://en.wikipedia.org/wiki/Quartz) crystals occur in two kinds that are mirror images of each other. In the form that is usual at room temperature, the groups of their motions contain the screws $3_1$ in one kind and $3_2$ in the other.
 
 Now forget the balls. We only keep the turns with a lift that bring a column to itself, and how one adds them. They are the pairs of a turn and a lift that fits it: the turn leads $k$ places on, and the lift is $\frac{ka}6$ plus a whole number. Call this group $E_a$. In it lie the whole steps, and they form a group like the whole numbers.
 
 :::piece motions
 :::
 
-*Choose the number $m$ of places and the column $a$. Then press the motions.* You see how often one has to repeat the pressed one until nothing has moved, if this ever happens. On the right all balls are pushed to one side, so that only their heights can be seen. The ring shows the places from above. A line leads from each place to the place of the next higher ball. If several stand equally high, it leads to the first of them that one meets going on.
+*Choose the number $m$ of places and the column $a$. Then press the motions.* If you press the same motion again, it is done once more. Another one begins at the start. The orange ring shows where the orange ball is, also when something hides it. You see how often one has to repeat the pressed one until nothing has moved, if this ever happens. On the right all balls are pushed to one side, so that only their heights can be seen. The ring shows the places from above. A line leads from each place to the place of the next higher ball. If several stand equally high, it leads to the first of them that one meets going on.
 
 :::try pure
 A column has $m$ places and the number $a$. How many turns *without* a lift bring it to itself, if one counts the turn by $0$ places too?
@@ -96,7 +96,7 @@ The turn by $k$ places fits the lifts $\frac{ka}m$ plus a whole number. When is 
 +++ Another hint
 Let $g$ be the greatest common divisor of $a$ and $m$. When does $m$ divide $ka$?
 +++ Ours
-The turn by $k$ places does it exactly if $\frac{ka}m$ is a whole number, that is, if $m$ divides $ka$. Let $g$ be the greatest common divisor of $a$ and $m$, with $g = m$ if $a = 0$. Write $a = g a'$ and $m = g m'$. Then $m$ divides $ka$ exactly if $m'$ divides $k a'$, and as $m'$ and $a'$ have no common divisor, exactly if $m'$ divides $k$. Among the numbers from $0$ to $m - 1$ there are $g$ multiples of $m'$. So there are $g$ such turns.
+The turn by $k$ places does it exactly if $\frac{ka}m$ is a whole number, that is, if $m$ divides $ka$. Let $g$ be the greatest common divisor of $a$ and $m$, with $g = m$ if $a = 0$. Write $a = g a'$ and $m = g m'$. Then $m$ divides $ka$ exactly if $m'$ divides $k a'$, and as $m'$ and $a'$ are **coprime**, which means that their greatest common divisor is $1$, exactly if $m'$ divides $k$. Among the numbers from $0$ to $m - 1$ there are $g$ multiples of $m'$. So there are $g$ such turns.
 :::
 
 For six places we get $6, 1, 2, 3, 2, 1$ for $a = 0, 1, 2, 3, 4, 5$. So $E_1$ and $E_2$ are really different: in $E_2$ there is a half turn, and if one does it twice, nothing has happened. In $E_1$ no motion except the one that does nothing ever comes back to the beginning.
@@ -106,13 +106,13 @@ Look at the column from far away, from the side, and only at the heights at whic
 +++ A hint
 The heights are the numbers $\frac{ka}m + n$. Which is the smallest one above $0$?
 +++ Ours
-The heights are $\frac{ka + nm}m$ with whole numbers $k$ and $n$. The numbers $ka + nm$ are just the multiples of $g$, [the greatest common divisor](A:nt.division.linear-equation). So the heights are the multiples of $\frac gm$, and at each of them stand $g$ balls. For $a = 1$ and $a = 5$ both times $g = 1$. From the side one cannot tell a column from its mirror image, and in general one only sees $g$.
+The heights are $\frac{ka + nm}m$ with whole numbers $k$ and $n$. The numbers $ka + nm$ are just the multiples of $g$, [the greatest common divisor](A:nt.division.linear-equation). So the heights are the multiples of $\frac gm$, and at each of them stand $g$ balls. With six places $g = 1$ for $a = 1$ and for $a = 5$. From the side one cannot tell a column from its mirror image, and in general one only sees $g$.
 :::
 
-Mirror images have the same group: one only has to take $x' = -x$ for the new screw. But the same group can also occur without a mirror. With *eight* places the columns $1$ and $3$ have no pure turns, so both groups consist of the multiples of one screw. These columns are not mirror images of each other, since $-1$ is $7$.
+Mirror images have the same group: one only has to number the places the other way round and take $x' = -x$ for the new screw. Then $m x' = -a\,e$. But the same group can also occur without a mirror. With *eight* places the only pure turn of the columns $1$ and $3$ is the one that does nothing. So a motion is known by its lift, and in both columns the lifts are all multiples of $\frac18$. Both groups are like the group of these multiples. These columns are not mirror images of each other, since $-1$ is $7$.
 
 :::law The same steps, the same group
-Let $a$ and $b$ be the numbers of two columns with $m$ places. The two groups of motions can be matched, so that sums correspond to sums and the whole steps to the whole steps, [an isomorphism](A:grp.homs.isomorphic-groups) for short, exactly if there is a number $v$ without a common divisor with $m$ such that $a$ and $vb$ have the same remainder modulo $m$.
+Let $a$ and $b$ be the numbers of two columns with $m$ places. A **matching** of the two groups of motions is [an isomorphism](A:grp.homs.isomorphic-groups) that sends the whole steps of the first exactly onto the whole steps of the second. There is a matching exactly if there is a number $v$ coprime to $m$ such that $a$ and $vb$ have the same remainder modulo $m$.
 :::
 
 :::try match
@@ -122,23 +122,23 @@ A matching sends $e$ to $e$ or to $-e$. Where can it send $x$? Think of the plac
 +++ Another hint
 If $x$ goes to the element $v y + n e$, where $y$ is the screw of the second column, then $6x$, or rather $m x$, goes to $m$ times this.
 +++ Ours
-Let $x$ and $y$ be the screws, so $m x = a e$ and $m y = b e$. Suppose that there is a matching. The steps go to the steps, so $e$ goes to $\varepsilon e$ with $\varepsilon = 1$ or $\varepsilon = -1$. Let $x$ go to $v y + n e$. Up to steps every motion of the first column is a multiple of $x$. So up to steps every motion of the second column is a multiple of $v y$. This means that every place is reached if one always goes on by $v$ places, so $v$ and $m$ have no common divisor. Now $m x = a e$ goes to $m(v y + n e) = (vb + mn)\,e$, and also to $\varepsilon a e$. So $\varepsilon a$ and $vb$ have the same remainder, and $a$ and $\varepsilon v b$ too. The number $\varepsilon v$ has no common divisor with $m$ either.
+Let $x$ and $y$ be the screws, so $m x = a e$ and $m y = b e$. Suppose that there is a matching. The steps go to the steps, so $e$ goes to $\varepsilon e$ with $\varepsilon = 1$ or $\varepsilon = -1$. Let $x$ go to $v y + n e$. Up to steps every motion of the first column is a multiple of $x$. So up to steps every motion of the second column is a multiple of $v y$. This means that every place is reached if one always goes on by $v$ places, so $v$ and $m$ are coprime. Now $m x = a e$ goes to $m(v y + n e) = (vb + mn)\,e$, and also to $\varepsilon a e$. So $\varepsilon a$ and $vb$ have the same remainder, and $a$ and $\varepsilon v b$ too. The number $\varepsilon v$ is coprime to $m$ too.
 
-Conversely let $a = v b + m n$. Send $e$ to $e$ and $x$ to $v y + n e$. This respects the rule $m x = a e$, because $m(vy + ne) = (vb + mn)\,e = a e$. So it sends sums to sums. As $v$ has no common divisor with $m$, every place is reached, and with the steps every motion. If a motion $k x + l e$ goes to $0$, then $kv$ is a multiple of $m$, so $k$ is one, and $k x + l e$ is a multiple of $e$. But $e$ goes to $e$, so the motion is $0$.
+Conversely let $a = v b + m n$. Send $e$ to $e$ and $x$ to $v y + n e$. So $kx + le$ is to go to $k(vy + ne) + le$. Does this depend on how a motion is written in this form? If $kx + le = 0$, the place says that $k = qm$ with an integer $q$, and the height says that $qa + l = 0$. Then the image is $q(vb + mn)\,e + le = (qa + l)\,e = 0$. So the image depends only on the motion, and sums go to sums. As $v$ and $m$ are coprime, every place is reached, and with the steps every motion. If a motion $k x + l e$ goes to $0$, then $kv$ is a multiple of $m$, so $k$ is one, and $k x + l e$ is a multiple of $e$. But $e$ goes to $e$, so the motion is $0$.
 :::
 
-For six places only $v = 1$ and $v = 5$ are possible, and so only mirror images have matching groups. With eight places $v$ can be $1$, $3$, $5$ or $7$, and the four columns $1, 3, 5, 7$ have one group. There is a simpler way to see whether two groups match.
+Only the remainder of $v$ modulo $m$ matters. For six places it is $1$ or $5$, and so two columns with matching groups are equal or mirror images. With eight places it is $1$, $3$, $5$ or $7$, and the four columns $1, 3, 5, 7$ have one group. There is a simpler way to see whether two groups match.
 
 :::try turns
 Show that the groups of two columns with $m$ places match exactly if both columns have equally many pure turns.
 +++ A hint
 The number of pure turns is the greatest common divisor $g$ with $m$. One direction can be read off the law.
 +++ Another hint
-Write $a = g a'$, $b = g b'$ and $m = g m'$. First find $w$ such that $a'$ and $w b'$ have the same remainder modulo $m'$. Then change $w$ by a multiple of $m'$, until it has no common divisor with $m$ either.
+Write $a = g a'$, $b = g b'$ and $m = g m'$. First find $w$ such that $a'$ and $w b'$ have the same remainder modulo $m'$. Then change $w$ by a multiple of $m'$, until it is coprime to $m$ too.
 +++ Ours
 A matching sends pure turns to elements that come back to the beginning after some repetitions. These are again the pure turns. So their numbers are equal.
 
-Conversely let $g$ be the same for both. Then $a'$ and $b'$ have no common divisor with $m'$. So [some multiple of $b'$](A:nt.division.linear-equation), say $u b'$, has the remainder $1$ modulo $m'$. Put $w = a' u$. Then $w b'$ and $a'$ have the same remainder. Neither $a'$ nor $u$ has a common divisor with $m'$, so $w$ has none. Let $t$ be the product of the prime numbers that divide $m$, but neither $m'$ nor $w$, with $t = 1$ if there are none, and put $v = w + t m'$. A prime number $p$ that divides $m$ does not divide $v$: if $p$ divides $m'$, it divides $t m'$ and not $w$. If $p$ divides $w$, it divides neither $t$ nor $m'$. If it divides neither $m'$ nor $w$, it divides $t$ and not $w$. So $v$ and $m$ have no common divisor, and $a = g a'$ and $v b = g v b'$ have the same remainder modulo $g m' = m$. Now use the law.
+Conversely let $g$ be the same for both. Then $a'$ and $b'$ are coprime to $m'$. So [there are integers $u$ and $z$](A:nt.division.linear-equation) with $u b' + z m' = 1$, and $u b'$ and $1$ have the same remainder modulo $m'$. Put $w = a' u$. Then $w b'$ and $a'$ have the same remainder. Both $a'$ and $u$ are coprime to $m'$, so $w$ is too. Let $t$ be the product of the prime numbers that divide $m$, but neither $m'$ nor $w$, with $t = 1$ if there are none, and put $v = w + t m'$. A prime number $p$ that divides $m$ does not divide $v$: if $p$ divides $m'$, it divides $t m'$ and not $w$. If $p$ divides $w$, it divides neither $t$ nor $m'$. If it divides neither $m'$ nor $w$, it divides $t$ and not $w$. So $v$ and $m$ are coprime, and $a = g a'$ and $v b = g v b'$ have the same remainder modulo $g m' = m$. Now use the law.
 :::
 
 :::read R:dev.mod.glue.one-rule.sixfold-is-two | What do you get if you add to the integers a new number $x$ with $6x=2$?
@@ -185,10 +185,10 @@ At place $1$ a number $d$ different from $0$ has been chosen. What about $d + d$
 If nothing were carried, the sum of two chosen numbers would always be a chosen number. At place $1$ the chosen number is $d \ne 0$. Then $d + d$, $d + d + d$ and so on would all be chosen. These are infinitely many numbers, and only ten have been chosen.
 :::
 
-It cannot be avoided. But how many carries *must* there be? The answer has long been known, and it is astonishingly simple. The following proof is in [a paper by Diaconis, Shao and Soundararajan](https://arxiv.org/abs/1309.0434).
+It cannot be avoided. But how many carries *must* there be? The answer has long been known, and it is astonishingly simple. The following proof is close to one in [a paper by Diaconis, Shao and Soundararajan](https://arxiv.org/abs/1309.0434). There $0$ is always one of the digits, and here it need not be.
 
 :::try least
-Ten different numbers are chosen, and $c$ of them are greater than $0$. Let them be $y_1 < y_2 < \dots < y_c$. Show: among the pairs of two such numbers there are at least $1 + 2 + \dots + c$ whose sum has not been chosen. We count $(y, z)$ and $(z, y)$ as two pairs.
+Ten different numbers are chosen, and $c$ of them are greater than $0$. Let them be $y_1 < y_2 < \dots < y_c$. Show: among the pairs of two such numbers there are at least $1 + 2 + \dots + c$ whose sum has not been chosen. If $y \ne z$, we count $(y, z)$ and $(z, y)$ as two pairs.
 +++ A hint
 Begin with the largest, $y_c$. What about $y_c + y_1$, $y_c + y_2$, up to $y_c + y_c$?
 +++ Another hint
@@ -222,10 +222,10 @@ These are $s$ tens. As $s$ stands at place $1$, it is $1$ or $11$ or $-9$ and so
 With the usual digits there is a single carry when one adds $1$: at $9 + 1$. With the digits from $-4$ to $5$ it is at $5 + 1$. One can move the disorder, one can cut it into pieces, but one cannot remove it. The sum always betrays the column.
 
 :::law What no choice changes
-Let $m$ places be given, and for each place a chosen element over it. Let $s$ be chosen for place $1$. If one adds $s$ to each chosen element, the sum of all $m$ carries is $m s$. If one chooses differently, it changes only by $m$ times a step. For the column with the number $a$ it is $a$ steps, up to multiples of $m$.
+Let $m$ places on a ring be given, and let the motions over them commute. Over each place let one be chosen, and let $s$ be the one over place $1$. If one adds $s$ to each chosen element, the sum of all $m$ carries is $m s$. If one chooses differently, it changes only by $m$ times a step. For the column with the number $a$ it is $a$ steps, up to multiples of $m$.
 :::
 
-So we need not try all choices, and there are infinitely many of them. One row of the table is enough, for any choice, and we know what the best choice cannot remove.
+So we need not try all choices, and there are infinitely many of them. The row of place $1$ is enough, for any choice, and we know what the best choice cannot remove.
 
 :::answer 1
 **What remains when one has chosen as well as one can?** You know a number that no choice changes, and you know that at least $25$ carries remain. What would you answer now? Are these two things the same?
@@ -281,18 +281,18 @@ Add pairs by $(p, c) + (q, d) = (p + q + f(c, d),\ c + d)$. The second rule says
 If one puts $c = d = 0$ into the second rule, one gets $f(0, 0) + f(0, u) = f(0, u) + f(0, u)$, so $f(0, u) = f(0, 0)$ for every $u$. Call this $n$. Then $(-n, 0)$ does nothing: $(-n, 0) + (q, d) = (-n + q + n, d)$. And $(p, c)$ is taken back by $(-n - p - f(c, -c),\ -c)$. So this is an abelian group. The pairs $(p - n, 0)$ form a copy of $A$, since $(p - n, 0) + (q - n, 0) = (p + q - n, 0)$. The places are the second entries. Choose $s(c) = (0, c)$. Then $s(c) + s(d) = (f(c, d), c + d)$. This is $s(c + d)$ plus the step $(f(c, d) - n, 0)$, which is the copy of $f(c, d)$.
 :::
 
-So a table is as good as a group with its steps and places. If one chooses other elements, $s(c) + t(c)$ with steps $t(c)$, the table changes by
+And if one begins with a group $E$ and the table of a choice $s$? Then send $(p, c)$ to $p + s(c)$. Every element of $E$ is hit exactly once: its place gives $c$, and $p$ is what is left when $s(c)$ is taken away. By the definition of the carry, sums go to sums. The copy $(p - n, 0)$ of the step $p$ goes to $p - n + s(0)$, and this is $p$, since $s(0) = f(0, 0) = n$. So one gets back the old group with its steps, its places and its choice. *A table is as good as a group with its steps and places, together with a choice.* If one chooses other elements, $s(c) + t(c)$ with steps $t(c)$, the table changes by
 
 $$t(c) + t(d) - t(c + d) .$$
 
 A table of this form is called **free**. It comes from choosing only. If the table of a choice $s$ is free, then $s(c) - t(c)$ is a choice without any carry, because the steps $t(c)$ take away exactly what was carried.
 
-Tables can be added, square by square, and free tables remain free. So we may add the *ways* in which places can stand on steps, as we have added the columns. Two tables mean the same way if their difference is free. *What remains when one has chosen is a table up to free tables.* These classes form a group. It is called $\operatorname{Ext}(C, A)$.
+Tables can be added, square by square, and free tables remain free. So we may add the *ways* in which places can stand on steps, as we have added the columns. Two groups with the same steps and places stand in the same way if they have a matching that leaves every step and every place as it is. Such a matching carries a choice to a choice with the same table. Conversely let the difference of two tables be free. Then one can change the choice in one of the groups until both tables are equal, and as a table gives back its group, there is such a matching. So two tables mean the same way exactly if their difference is free. *What remains when one has chosen is a table up to free tables.* These classes form a group. It is called $\operatorname{Ext}(C, A)$.
 
-For six places on a ring and steps like the whole numbers these classes are our six columns, and adding them is adding the numbers $a$. So $\operatorname{Ext}(\mathbb Z/6, \mathbb Z)$ is a clock with six hours, and the flat column stands at $0$.
+For six places on a ring and steps like the whole numbers these classes are our six columns. For let any table be given. In the group that belongs to it take an element $x$ over place $1$. Then $6x$ is a step $ae$. Choose $kx$ over place $k$, for $k$ from $0$ to $5$. The carry of $i$ and $j$ is $0$ if $i + j < 6$ and $ae$ otherwise. So the given table differs only by a free one from this table, which we call $f_a$. With $x + ne$ in place of $x$ one gets $f_{a + 6n}$, so $a$ may be taken from $0$ to $5$. Two of these six tables do not differ by a free one, because adding a free table changes the sum of the row of place $1$ by a multiple of $6$. And $f_a + f_b = f_{a + b}$, so adding the classes is adding the numbers $a$. With $m$ places everything goes in the same way, with $m$ instead of $6$. So $\operatorname{Ext}(\mathbb Z/6, \mathbb Z)$ is a clock with six hours, and the flat column stands at $0$.
 
 :::read R:dev.mod.glue.sum.where-did-they-go | Can one add two ways of sticking modules together?
-There $E$ with its steps and places is called an extension of $C$ by $A$. Two of them are added without tables, by pairs over the same place, and one sees where the elements of finite order go.
+There $E$ with its steps and places is called an extension of $C$ by $A$. Two of them are added without tables, by pairs over the same place, and one sees where the elements of finite order go. If one chooses over each place the pair of the two chosen elements, its carry is the pair of the two carries, and this pair counts there as their sum. So it is the same addition as with tables.
 :::
 
 Six equal columns were flat. Is this always so? For ten places and any table of steps, are ten copies of the table free? There is a proof in one line that would be hard to guess. The idea is to give to each place the sum of its own row.
@@ -320,10 +320,10 @@ On a clock with $36$ hours let the steps be the multiples of $4$, so the places 
 +++ A hint
 The chosen hours must form a group with four elements.
 +++ Ours
-Choose $0, 9, 18, 27$. Their remainders modulo $4$ are $0, 1, 2, 3$, and the sum of two of them is again one of them. There are nine steps, and four times a step runs through all nine, as $4$ and $9$ have no common divisor. So one can divide by $4$ among the steps. With the hours $0, 1, 2, 3$ the sum of the row of place $1$ is the only carry, $1 + 3 = 4$. To divide it by $4$ we may not take $1$, for this is no step. We need a multiple of $4$ whose fourfold is $4$ on the clock. This is $28$, because $4 \cdot 28 = 112 = 4 + 3 \cdot 36$. Then $1 - 28 = -27$, and this is the hour $9$.
+Choose $0, 9, 18, 27$. Their remainders modulo $4$ are $0, 1, 2, 3$, and the sum of two of them is again one of them. There are nine steps, and four times a step runs through all nine, as $4$ and $9$ are coprime. So one can divide by $4$ among the steps. With the hours $0, 1, 2, 3$ the sum of the row of place $1$ is the only carry, $1 + 3 = 4$. To divide it by $4$ we may not take $1$, for this is no step. We need a multiple of $4$ whose fourfold is $4$ on the clock. This is $28$, because $4 \cdot 28 = 112 = 4 + 3 \cdot 36$. Then $1 - 28 = -27$, and this is the hour $9$. The rows of the places $2$ and $3$ have the sums $8$ and $12$. So for $k = 0, 1, 2, 3$ the sum is $4k$, its quarter among the steps is $28k$, and $k - 28k = -27k$ is the hour $9k$.
 :::
 
-And if one cannot divide? Then one can leave the group $E$ and allow all lifts, not only those that bring the column to itself. Now one may choose over each place the pure turn, and nothing is carried. Only the balls do not come to balls any more. The heights $\frac{ka}6$ say how far each place is from the perfect choice, and one may only move by whole steps. *What remains is what whole steps cannot repair.*
+And if one cannot divide in this way? Then something can remain, but it need not: the flat column has a perfect choice. For any of our columns with $m$ places one can leave the group $E$ and allow all lifts, not only those that bring the column to itself. Now one may choose over each place the pure turn, and nothing is carried. But the turn by $k$ places brings balls to balls only if $\frac{ka}m$ is a whole number. The lifts that fit differ from $\frac{ka}m$ by whole steps. *What remains is what whole steps cannot repair.*
 
 # Two ninths
 @ Can one come close to a perfect choice without there being one?
@@ -349,7 +349,7 @@ An example: in a flat column with $24$ places let the pure turn be chosen over e
 
 Here a flat column with $24$ places is cut open and laid out in rows. A full dot shows the height that has been chosen over a place, and on the thick line it is a pure turn. *Spoil the choice by pressing other dots, then let the places vote.* The share of the pairs with a carry is given. Up to which share is the vote always right?
 
-Let there be $n$ places, and let $\delta$ be the share of the $n^2$ pairs $(c, d)$ with a carry different from $0$.
+Let there be $n$ places, and let $\delta$ be the share of the $n^2$ pairs $(c, d)$ with a carry different from $0$. If a place or a list is chosen *by chance*, here and later, each one is equally likely. If one chooses several times, the choices are independent, and the same one may come again.
 
 :::try agree
 Fix a place $c$. Choose places $u$ and $v$ by chance, independently of each other. Show that $u$ and $v$ have the same opinion on $c$ with a chance of at least $1 - 2\delta$.
@@ -378,7 +378,7 @@ Let $r(c)$ be this opinion, that is, the value that $s(c + u) - s(u)$ has for mo
 :::try perfect
 Show that the choice $r$ has no carry at all.
 +++ A hint
-You want $r(c) + r(d) = r(c + d)$. Look for *one* place $u$ whose opinions on three things are the right ones.
+You want $r(c) + r(d) = r(c + d)$. Look for *one* place $u$ such that three votes are the right ones: that of $u$ on $d$, that of $u$ on $c + d$, and that of $d + u$ on $c$.
 +++ Another hint
 From $u$ one goes to $d + u$, and from there to $c + d + u$.
 +++ Ours
@@ -402,10 +402,12 @@ Take three places in the whole numbers, with the multiples of $3$ as steps, and 
 +++ A hint
 Only $1 + 1$ and $(-1) + (-1)$ leave the choice.
 +++ Ours
-Two of nine pairs have a carry, a share of exactly $\frac29$. A choice without a carry does not exist, for the largest number would be a problem as before. For place $1$ the opinions are $s(1) - s(0) = 1$, $s(-1) - s(1) = -2$, since the place $1 + 1$ is that of $-1$, and $s(0) - s(-1) = 1$. So exactly two thirds are for $1$. For place $-1$ it is the same with $-1$. The vote elects the old choice, and nothing is repaired.
+Two of nine pairs have a carry, a share of exactly $\frac29$. A choice without a carry does not exist: the number chosen for place $1$ is not $0$, and with it all its infinitely many positive multiples would have to be among the three chosen numbers. For place $1$ the opinions are $s(1) - s(0) = 1$, $s(-1) - s(1) = -2$, since the place $1 + 1$ is that of $-1$, and $s(0) - s(-1) = 1$. So exactly two thirds are for $1$. For place $-1$ it is the same with $-1$. On place $0$ all three opinions are $0$. The vote elects the old choice, and nothing is repaired.
+
+In the piece with $24$ places a perfect choice exists, and still the vote can fail at exactly two ninths. Choose the heights $0, 1, -1$ again and again, eight times. There is a carry exactly if both places leave the remainder $1$ modulo $3$, or both the remainder $2$. These are $2 \cdot 8^2 = 128$ of $576$ pairs, exactly two ninths. If $c$ is a multiple of $3$, all $24$ places vote for the old height $0$. For every other place exactly two thirds vote for the old height. So nothing changes.
 :::
 
-This theorem comes from computer science. A program is supposed to calculate a function with $h(x + y) = h(x) + h(y)$, and one wants to find out whether it does so by trying a few pairs. Blum, Luby and Rubinfeld asked this in 1990, and in a paper that appeared in 2008 two of them, with Ben-Or and Coppersmith, proved the theorem for all finite groups, not only abelian ones. That it says something about digits was noticed by Diaconis, Shao and Soundararajan, in the paper that also has the proof with the largest number.
+This theorem comes from computer science. A program is supposed to calculate a function with $h(x + y) = h(x) + h(y)$, and one tries some pairs. A few pairs cannot show that it does so everywhere, for a single false value spoils only a small share of them. But they can tell such a function from those that are far from all such functions. Blum, Luby and Rubinfeld asked this in 1990. For abelian groups the bound $\frac29$ goes back to an argument that Coppersmith found in 1989. Ben-Or, Coppersmith, Luby and Rubinfeld proved the theorem [for all finite groups](https://people.csail.mit.edu/ronitt/papers/convd.pdf), not only abelian ones, in 2004. Diaconis, Shao and Soundararajan used it for digits, in the paper mentioned above.
 
 :::answer 2
 **What remains when one has chosen as well as one can?** One could think that it is a matter of degree, and that a good choice comes closer and closer to a perfect one. What do you say now?
@@ -420,18 +422,20 @@ $$2g = e$$
 
 This is a column with two places. The places are now "as it was" and "reflected". The rule could also be $2g = 0$. Then there is a pure reflection in the line of the walk, as in the print of somebody who jumps with both feet. Footprints of a walker and of a jumper are the columns $2_1$ and $2_0$.
 
-A **ribbon** is a pattern along a line that a shift brings to itself, and among the shifts there is a smallest one, $e$. What else can bring a ribbon to itself? Besides the shifts and the reflection in the long line, with or without a shift, there are the reflections in upright lines and the half turns about points of the long line.
+A **ribbon** is a pattern between two parallel lines, not empty, that a shift along these lines brings to itself, and among the shifts there is a smallest one, $e$. What else can bring a ribbon to itself? Besides the shifts and the reflection in the long line, with or without a shift, there are the reflections in upright lines and the half turns about points of the long line.
 
 :::piece ribbon
 :::
 
-At first somebody hops on one foot. *Choose which motions your ribbon shall have.* The others follow. The marks $0$ and $\frac14$ are measured in steps. How many kinds of ribbons can you find?
+At first somebody hops on one foot. *Choose which motions your ribbon shall have.* Only the shape and the place of the prints count, not their colours, the line in the middle or the marks. The others follow. The marks $0$ and $\frac14$ and the names of the motions are measured in the step with which the ribbon begins. If a shift by half of it fits too, the new step is only half as long, and the marks stay where they are. How many kinds of ribbons can you find?
 
-We lay the $x$-axis along the ribbon and let $e$ be the shift by $1$. Every motion of the ribbon is of the form
+Let the ribbon lie along the $x$-axis and let $e$ be the shift by $1$. Of all heights $y$ that occur in the pattern take the least upper and the greatest lower bound, and lay the axis halfway between them. Then every motion of the ribbon is of the form
 
 $$(x, y) \mapsto (\pm x + p,\ \pm y) .$$
 
-The two signs are the place of the motion. There are at most four places: *nothing*, *long* (the sign of $y$ changes), *upright* (the sign of $x$ changes), and *half turn* (both change). The steps are the shifts by whole numbers. As the motions no longer commute, we write them one after the other as products, and $e^{-1}$ is the shift back.
+For a motion first undone, then $e$, then the motion again, is a shift that brings the pattern to itself. As the pattern lies between two lines, this shift goes along them. So the motion sends the direction of the ribbon to itself or to its opposite, and the heights to heights in the same or in the reversed order. It keeps the two bounds or exchanges them, and so the line halfway between them stays.
+
+The two signs are the place of the motion. There are at most four places: *nothing*, *long* (the sign of $y$ changes), *upright* (the sign of $x$ changes), and *half turn* (both change). The steps are the shifts by whole numbers. The motions need no longer commute: we shall see that an upright mirror turns the steps round. So we write them one after the other as products, and $e^{-1}$ is the shift back.
 
 :::try long
 Let the ribbon have motions over the place "long". Show that by choosing one gets either the pure reflection $y \mapsto -y$ or the glide by $\frac12$, and never both.
@@ -448,13 +452,13 @@ Let the ribbon have a motion over the place "upright". What is it if one does it
 +++ A hint
 $(x, y) \mapsto (-x + p, y)$, and once more.
 +++ Ours
-Twice it is $x \mapsto -(-x + p) + p = x$. So *each* motion over "upright" is undone by itself, whatever has been chosen. It is the reflection in the line $x = \frac p2$. The same holds for the half turns, $(x, y) \mapsto (-x + p, -y)$.
+Twice it is $x \mapsto -(-x + p) + p = x$. So *each* motion over "upright" is undone by itself, whatever has been chosen. It is the reflection in the line $x = \frac p2$. A half turn $(x, y) \mapsto (-x + p, -y)$ is undone by itself too. Its centre is the point $(\frac p2, 0)$.
 :::
 
 One can see the reason without calculating. Let $h$ be a motion over "upright" and $h^2$ the step that comes out. A step $e^n$ is turned round by an upright mirror: doing $h$, then $e^n$, then $h$ backwards gives $e^{-n}$. But $h^2$ commutes with $h$. So the step $h^2$ is equal to its own reverse, and among the shifts only the one by $0$ is. *If the steps are like the whole numbers, a motion turns them round, and twice this motion is a step, then it is the step $0$.* For the screws a turn leaves the steps as they are. This is why there something can remain.
 
 :::read R:dev.grp.sections.cocycle.square-roots | What does a section fail by?
-There a table is written down for places that may turn the steps round.
+There a table is written down for places that may change the steps, for example by multiplying them.
 :::
 
 Is everything fine as soon as *some* places turn the steps round? Let all four places occur, and over "long" a glide by $\frac12$.
@@ -467,7 +471,7 @@ What does one get if one does $h$ and then $k$?
 The mirror changes the sign of $x$, and the half turn changes both signs. So one after the other they change only the sign of $y$, and the place is "long". This is a glide by $\frac12$ plus a whole number. Twice a glide is a shift by an odd number of steps and not nothing. If the four chosen motions were closed, the chosen one over "long", done twice, would be chosen too. It lies over "nothing", so it would be a shift $e^n$ with $n$ odd. With it $e^{2n}, e^{3n}$ and so on would be chosen, and these are more than four.
 :::
 
-So the remainder over "long" stays, although two of the four places turn the steps round. One place alone does not tell what remains for all together.
+So the remainder over "long" stays, although two of the four places turn the steps round. The place "upright" alone does not show it, and neither does "half turn". The place "long" does.
 
 :::try seven
 Show that there are exactly seven kinds of ribbons, if one counts by their motions and does not mind where on the line the pattern begins and how long a step is.
@@ -488,14 +492,14 @@ The places that occur are closed under doing one after the other. So the possibl
 
 *All four:* choose the origin on an upright mirror. Over "long" there is the pure reflection or the glide by $\frac12$. The half turns follow, as upright mirror and long motion one after the other. Two kinds.
 
-Together $1 + 2 + 1 + 1 + 2 = 7$. They are really different: they differ in the set of places, or in whether there is a pure reflection in the long line. And all seven occur: put a mark without any symmetry on the paper, and with it all its images under the motions of the list. If the mark is small enough and lies neither on a mirror nor on the centre of a half turn, no images overlap and no further motion fits.
+Together $1 + 2 + 1 + 1 + 2 = 7$. They are really different: they differ in the set of places, or in whether there is a pure reflection in the long line. And all seven occur: choose a point that none of the motions of the list leaves in its place, except the one that does nothing. Its images under these motions keep a smallest distance from each other. Lay a filled triangle with three different sides round the point, smaller than a third of this distance, and draw all its images. They do not touch. So any motion that brings the pattern to itself carries the first triangle to one of them. Undo the motion of the list that belongs to this image. What is left brings the first triangle to itself, and as its sides are different, it does nothing. So no further motion fits.
 :::
 
 :::law Seven ribbons
-Up to the place of the origin and the length of the step there are seven kinds of ribbons. The only thing that a choice cannot remove is whether twice a motion over "long" is an even or an odd number of steps.
+Up to the place of the origin and the length of the step there are seven kinds of ribbons. Once the places are known, a choice can remove everything but one thing: if there are motions over "long", twice such a motion is an even or an odd number of steps.
 :::
 
-In the plane one has two steps that are independent, and there are $17$ kinds of such patterns. In space the crystallographers Fedorov and Schoenflies found the $230$ kinds [at the beginning of the 1890s](https://en.wikipedia.org/wiki/Space_group), if one counts mirror images as different. In both cases one first asks which places there are and how they turn the steps, and then what remains when one has chosen.
+In the plane take the patterns whose shifts are all put together from two independent steps. Two such patterns count as the same kind if an affine change of coordinates carries the group of motions of the one to that of the other. For the lengths of the two steps and the angle between them are not to matter. Then there are $17$ kinds. In space, with three independent steps, the crystallographers Fedorov and Schoenflies found $230$ kinds [at the beginning of the 1890s](https://en.wikipedia.org/wiki/Space_group), if one counts in the same way, but keeps mirror images apart. In both cases one first asks which places there are and how they turn the steps, and then what remains when one has chosen.
 
 # Halving for ever
 @ If one can choose well as far as one likes, can one choose well for ever?
@@ -585,7 +589,7 @@ So for the gifts $1, 0, 1, 0, \dots$ there is no choice without a carry. If one 
 There is an abelian group with the whole numbers as steps in which a choice without any carry exists over the multiples of each single place, but not over all places.
 :::
 
-And this shows how special the theorem with the two ninths is. It needs a vote, and for a vote one must be able to count the places. Of infinitely many pairs we have not even said what a share should be.
+And this shows that the theorem with the two ninths cannot simply be carried over. Our proof uses a vote in which each place has the same weight, and all weights together are $1$. With infinitely many places there are no such weights: equal weights would add up to $0$ or grow beyond every number. Of infinitely many pairs we have not even said what a share should be.
 
 # What stays
 @ Where does one meet a remainder of all choices?
@@ -599,13 +603,13 @@ $100$ degrees are $\frac5{18}$ of a turn.
 +++ Another hint
 The number $a$ belongs to the screw that leads *one* place on. This is not the way to the next block. How often must one go to the next block to be one place further?
 +++ Ours
-After $k$ blocks one has turned by $\frac{5k}{18}$. This is a whole number for the first time at $k = 18$, after $5$ turns. So there are $18$ places, and a step is as high as $18$ blocks. On each step there is one block over each place, because $5$ and $18$ have no common divisor.
+After $k$ blocks one has turned by $\frac{5k}{18}$. This is a whole number for the first time at $k = 18$, after $5$ turns. So there are $18$ places, and a step is as high as $18$ blocks. On each step there is one block over each place, because $5$ and $18$ are coprime.
 
-To the next block one goes $5$ places on and climbs $\frac1{18}$ of a step. We look for $k$ such that $5k$ has the remainder $1$ modulo $18$. This is $k = 11$, for $55 = 3 \cdot 18 + 1$. So the screw to the next place climbs $\frac{11}{18}$, and $a = 11$. We have gone once round and looked where we arrive. The numbers $a = 11$ and $a = 1$ have the same group, and $v = 5$ or $v = 11$ leads from one to the other: $5 \cdot 11$ has the remainder $1$.
+To the next block one goes $5$ places on and climbs $\frac1{18}$ of a step. We look for $k$ such that $5k$ has the remainder $1$ modulo $18$. This is $k = 11$, for $55 = 3 \cdot 18 + 1$. So the screw to the next place climbs $\frac{11}{18}$, and $a = 11$. We have gone once round and looked where we arrive. The columns $11$ and $1$ have matching groups, for $11 = 11 \cdot 1$, and $5 \cdot 11$ has the remainder $1$. So in the law one takes $v = 11$ in one direction and $v = 5$ in the other.
 :::
 
 :::try fifths
-On a piano one gets from any key to every other key of the same name by octaves. An octave has $12$ keys. A fifth goes $7$ keys up. Arrange the twelve names of the notes on a ring once as neighbours on the keyboard, and once so that a fifth leads from each to the next. Over each name the keys stand one octave above the other, and an octave is one step. Which columns are these? Are they mirror images?
+Think of a piano whose keyboard goes on for ever in both directions, and let each key be higher than the one before by the same amount. An octave has $12$ keys, and each of these has its own name. The names repeat from octave to octave. A fifth goes $7$ keys up. Arrange the twelve names on a ring once as neighbours on the keyboard, going up, and once so that a fifth leads from each to the next. Over each name the keys stand one octave above the other, and an octave is one step. Which columns are these? Are they mirror images?
 +++ A hint
 How many octaves does one climb if one goes once round?
 +++ Ours
@@ -613,51 +617,67 @@ On the first ring one key further is one place on, and it climbs $\frac1{12}$ of
 
 On the second ring a fifth is one place on and climbs $\frac7{12}$. Twelve fifths are $84$ keys, and these are seven octaves. So $a = 7$.
 
-They are not mirror images, since $-1$ has the remainder $11$. But $7 = 7 \cdot 1$, and $7$ has no common divisor with $12$. So the groups can be matched, and this must be so, for it is both times the group of all intervals. Only the names stand in another order.
+They are not mirror images, since $-1$ has the remainder $11$. But $7 = 7 \cdot 1$, and $7$ and $12$ are coprime. So the groups can be matched, and this must be so, for it is both times the group of all intervals. Only the names stand in another order.
 :::
 
 :::try liar
-Someone answers questions about a linear rule: for each of the $1024$ lists $x$ of ten zeros and ones they say a value $h(x)$, which is $0$ or $1$. If all is well, $h(x + y) = h(x) + h(y)$, where one calculates modulo $2$ everywhere. You find that this is false for at most a tenth of all pairs $(x, y)$. Show that there is exactly one linear rule that agrees with $h$ in more than two thirds of all lists, and say how one calculates its value at a list $x$ from a few questions, although $h(x)$ itself may be false.
+Someone answers questions about a linear rule: for each of the $1024$ lists $x$ of ten zeros and ones they say a value $h(x)$, which is $0$ or $1$. If all is well, $h(x + y) = h(x) + h(y)$, where one calculates modulo $2$ everywhere. You find that this is false for at most a tenth of all pairs $(x, y)$. Show that there is exactly one linear rule that agrees with $h$ in more than two thirds of all lists, and say how one finds its value at a list $x$ from questions chosen by chance, with an error as unlikely as one likes, although $h(x)$ itself may be false.
 +++ A hint
 Regard the list as a place and $0$ and $1$ as steps. Then $(h(x), x)$ is a choice.
 +++ Another hint
 Ask for $h(x + u)$ and $h(u)$ for some $u$ taken by chance. To compare the rule with $h$, count the pairs $(x, u)$.
 +++ Ours
-Take the pairs of a value and a list as the group, with the values as steps. The choice $s(x) = (h(x), x)$ has a carry exactly for the pairs where the law is false. This is a share of at most $\frac1{10}$, and that is less than $\frac29$. So the vote gives a choice $r(x) = (\ell(x), x)$ without a carry, and $\ell$ is linear. For each $x$ the value $\ell(x)$ is what more than two thirds of all $u$ give as $h(x + u) - h(u)$. So take some $u$ by chance and ask for $h(x + u)$ and $h(u)$. One such pair of questions misleads with a chance of less than $\frac13$. If one repeats this and takes the more frequent answer, the chance of an error becomes as small as one likes.
+Take the pairs of a value and a list as the group, with the values as steps. The choice $s(x) = (h(x), x)$ has a carry exactly for the pairs where the law is false. This is a share of at most $\frac1{10}$, and that is less than $\frac29$. So the vote gives a choice $r(x) = (\ell(x), x)$ without a carry, and $\ell$ is linear. For each $x$ the value $\ell(x)$ is what more than two thirds of all $u$ give as $h(x + u) - h(u)$. So take some $u$ by chance and ask for $h(x + u)$ and $h(u)$. One such pair of questions misleads with a chance of less than $\frac13$. Repeat this an odd number $N$ of times, each time with a new $u$ independent of the others, and take the more frequent answer. Let $q < \frac13$ be the chance that one pair misleads, and let $S$ be the number of the misleading ones. Its mean is $Nq$. What is the mean of $(S - Nq)^2$? Write $S - Nq$ as a sum of $N$ parts, one for each pair: $1 - q$ if it misleads and $-q$ if not. Each part has the mean $0$. As the pairs are independent, the product of two different parts has the mean $0$ too. So only the $N$ squares remain, and each has the mean $q(1-q)^2 + (1-q)q^2 = q(1-q) \le \frac14$. Together this is at most $\frac N4$. The answer is false only if $S$ is above $\frac N2$. Then $(S - Nq)^2$ is above $\frac{N^2}{36}$. So the chance of this is at most $\frac N4 : \frac{N^2}{36} = \frac9N$. It becomes as small as one likes, but this argument never makes it $0$.
 
 Now to the number of lists in which $h$ and $\ell$ differ. If $h(x) \ne \ell(x)$, then for more than two thirds of the $u$ we have $h(x) \ne h(x + u) - h(u)$, so the pair $(x, u)$ is false. If the share of such $x$ is $q$, then $\frac23 q$ is at most $\frac1{10}$. So $q$ is at most $\frac3{20}$, and $\ell$ agrees with $h$ in at least $85$ of $100$ lists.
 
-Two different linear rules differ in exactly half of all lists, since their difference is a linear rule that is not always $0$, and it takes the values $0$ and $1$ equally often. So another rule than $\ell$ agrees with $h$ in at most $\frac12 + \frac3{20} = \frac{13}{20}$ of the lists, and this is less than two thirds.
+Two different linear rules differ in exactly half of all lists, since their difference is a linear rule that is not always $0$. Say it is $1$ at the list $v$. Then it has different values at $x$ and at $x + v$ for every $x$. So the lists fall into pairs, and it is $0$ for one of each pair and $1$ for the other. So another rule than $\ell$ agrees with $h$ in at most $\frac12 + \frac3{20} = \frac{13}{20}$ of the lists, and this is less than two thirds.
 :::
 
 :::try gear
-The places are the remainders modulo $m$, and the steps are the remainders modulo $n$. A table gives a step $f(c, d)$ for each pair $(c, d)$ of places and obeys the two rules. Show: if $m$ and $n$ have no common divisor, then every such table is free. And if they have one, there is a table that is not free.
+The places are the remainders modulo $m$, and the steps are the remainders modulo $n$. A table gives a step $f(c, d)$ for each pair $(c, d)$ of places and obeys the two rules. Show: if $m$ and $n$ are coprime, then every such table is free. And if they have a common divisor greater than $1$, there is a table that is not free.
 +++ A hint
 For the first half: everybody adds up their row.
 +++ Another hint
 For the second half take a column with $m$ places whose steps are counted only modulo $n$.
 +++ Ours
-There are $m$ places. By the law about the copies $m f$ is free. If $m$ and $n$ have no common divisor, then each number modulo $n$ is $m$ times exactly one number, and so $f$ itself is free.
+There are $m$ places. By the law about the copies $m f$ is free. If $m$ and $n$ are coprime, then each number modulo $n$ is $m$ times exactly one number, and so $f$ itself is free.
 
 Let $g > 1$ divide both. Take the column with the rule $m x = e$ and let $n e$ count as $0$. Its places are the $m$ remainders, its steps the numbers modulo $n$. If there were a choice without a carry, the element over place $1$ would be $x + k e$, and $m$ times it would be $0$. But $m (x + k e) = (1 + m k)\,e$. For this to be $0$, $n$ would have to divide $1 + m k$. Then $g$ would divide $1 + mk$ and $mk$, and so $1$.
 :::
 
 ## Still open
 
-We know exactly how few carries are possible for one digit in the whole numbers: $\left\lfloor \frac{b^2}4 \right\rfloor$ for the base $b$, with the same proof as for ten. What about *pairs* of digits, that is, about adding points of the plane, if one chooses one point for each of the $b^2$ pairs of remainders? If one takes the best digits in both coordinates, about $\frac9{16}$ of all pairs have no carry. Diaconis, Shao and Soundararajan conjectured [in 2013](https://arxiv.org/abs/1309.0434) that no choice is better, and they could not prove it. As they report there, Shao has shown in another paper that the share cannot be larger than about $0.59$.
+We know exactly how few carries are possible for one digit in the whole numbers: $\left\lfloor \frac{b^2}4 \right\rfloor$ for the base $b$, with the same proof as for ten. For if $c$ digits are above $0$ and $d$ below, then $c + d$ is $b - 1$ or $b$, and $\frac{c(c+1)}2 + \frac{d(d+1)}2$ is smallest if $c + d = b - 1$ and the two are as equal as possible. What about *pairs* of digits, that is, about adding points of the plane, if one chooses one point for each of the $b^2$ pairs of remainders? If one takes the best digits in both coordinates, then for large $b$ about $\frac9{16}$ of all pairs have no carry. Diaconis, Shao and Soundararajan conjectured [in 2013](https://arxiv.org/abs/1309.0434) that the best share for pairs is always the square of the best share for one digit. For large $b$ it would then tend to $\frac9{16}$. [Shao conjectured](https://arxiv.org/abs/1308.2247) that for large $b$ no choice has a share that lies above $\frac9{16}$ by more than a given small amount.
 
-They also asked what the best share is for other groups. The two ninths are exact for three places. How much must remain for a given group is in general another question, and each group has its own answer.
+Both are false. Begin with $b = 4$ and the $16$ points with coordinates from $-1$ to $2$. Of the $256$ pairs $144$ have no carry. Now replace the point $(2, -1)$ by $(-2, -1)$ and the point $(-1, 2)$ by $(-1, -2)$. The remainders are the same, and now $150$ pairs have no carry. For one digit in base four the best share is $\frac34$, so with the best digits in both coordinates one does not get beyond $144$. For large $b$ choose from each class of remainders a point for which $x^2 + xy + y^2$ is smallest. Divided by $b$, these points fill a hexagon instead of a square, the one where $2x + y$, $x + 2y$ and $x - y$ lie between $-1$ and $1$. With $u = 2x + y$ and $v = x + 2y$ the share of the pairs without a carry comes as close as one likes to
+
+$$\frac69 \int_0^1 \!\! \int_0^u \bigl( (2 - u)(2 - v) - (1 - v)^2 \bigr)\, dv\, du = \frac7{12} ,$$
+
+and this is more than $\frac9{16}$. The integral adds up how much the hexagon and its shifted copy have in common, for a sixth of all shifts.
+
+Why is this so? Compare a point where $x^2 + xy + y^2$ is smallest with its neighbours, shifted by $\pm(1, 0)$, $\pm(0, 1)$ and $\pm(1, -1)$, after division by $b$. This gives $|2x + y| \le 1$, $|x + 2y| \le 1$ and $|x - y| \le 1$, and that is the hexagon. The map to $(u, v)$ has the determinant $3$, and the image $H$ of the hexagon is given by $|u|, |v|, |u - v| \le 1$. This is a square of area $4$ without two triangles of area $\frac12$, so its area is $3$, and the hexagon has the area $1$. Every point of the plane has a shifted copy, by whole numbers, for which $x^2 + xy + y^2$ is smallest. For this number is at least $\frac{x^2 + y^2}2$, so only finitely many copies can compete. So the shifted hexagons cover the plane. On a square with the side $1$ the pieces of all shifted hexagons together have the area of one hexagon, and this is $1$, as large as the square. So they overlap only at their edges.
+
+Let all points be divided by $b$. Then no chosen point lies outside the hexagon, and every point of the grid inside it is chosen. Only on the edge there can be something to choose. So a pair $p$, $q$ has no carry if $p$, $q$ and $p + q$ all lie inside. What about the pairs of chosen points for which one of the three lies on the edge? There are at most a fixed number times $b$ points of the grid on the edge. If one says which of the three it is and where it lies, there are at most $b^2$ such pairs, for one more chosen point determines the pair. So these are at most a fixed number times $b^3$ of the $b^4$ pairs, and for large $b$ their share goes to $0$, whatever is chosen on the edge. The chosen points are a finer and finer grid in the hexagon. So the share of the pairs whose sum is chosen too tends to the share of all pairs of points of $H$ whose sum lies in $H$.
+
+As $H$ is symmetric about $0$, this is the area of the common part of $H$ and $H$ shifted by $(u, v)$, added up over all $(u, v)$ in $H$ and divided by $3 \cdot 3 = 9$. The map $(u, v) \mapsto (u - v, u)$ sends $H$ to itself. If one applies it again and again, it leads through six equal parts of $H$, and one of them is $0 \le v \le u \le 1$. There the two squares have a rectangle with the sides $2 - u$ and $2 - v$ in common, and two triangles with legs $1 - v$ are cut off from it. This gives the integral. The inner one is $3u - 2u^2 + \frac{u^3}6$, the outer one $\frac78$, and $\frac69 \cdot \frac78 = \frac7{12}$.
+
+Because this contradicts a conjecture in print, we had a computer check a proof of the share $\frac7{12}$ step by step, with the definitions of that paper. It differs from the proof here in two places: how one sees which points are chosen, and the order of integration. The number itself is older. In a paper of 2004 on pictures whose points lie in a hexagonal pattern [a table](https://bigwww.epfl.ch/publications/vandeville0402.pdf) contains $\frac{42}{72}$. This is the share of the pairs of points of a regular hexagon with its centre at $0$ whose sum lies in the hexagon, and a change of coordinates makes ours regular without changing the share. We have found nobody who used it for digits before, in searches up to January 2027.
+
+Does the best share tend to $\frac7{12}$ for large $b$, or are there again and again bases with a clearly larger one? There is not much room. Shao has shown that for large $b$ the share cannot be larger than $1 - \frac{3\sqrt3}{4\pi}$, about $0.587$, by more than a given small amount, and $\frac7{12}$ is about $0.583$.
+
+One can ask the same for every abelian group $E$ with steps $A$, if there are finitely many places: which share of carries is the least, over all choices? In the whole numbers it is $\frac14$ for the multiples of $2$ and $\frac29$ for the multiples of $3$. So it is not enough to know the group. One must also know what a step is.
 
 :::answer 3
 **What remains when one has chosen as well as one can?** Write your last answer. Try to say in it what is counted, what may be changed, and what it means that nothing remains.
 :::
 
 :::ours
-What remains is a class: a table of carries, where two tables count as the same if one gets from one to the other by choosing. No single carry remains, for each can be moved away. What stays is what the whole table says.
+What remains is a class: a table of carries, where two tables count as the same if one gets from one to the other by choosing. No single carry must remain. To make the carry of $c$ and $d$ vanish, choose $0$ over place $0$ if one of the two is place $0$. Otherwise $c + d$ is different from $c$ and from $d$. So one first chooses over $c$ and over $d$, only once if they are the same place, and then $s(c) + s(d)$ over $c + d$, even if this is place $0$. What stays is what the whole table says.
 
-For places on a ring it is one remainder. One finds it by going round once and looking where one arrives. It can be $a = 1$ and $a = 5$ for the same group, as with a screw and its mirror image. Such remainders can be added, and as many copies as there are places always give $0$. If one can divide each step by the number of places in exactly one way, nothing remains. Over an upright mirror of a ribbon nothing remains either, because it turns the steps round.
+For $m$ places on a ring, with motions that commute, it is the step $mx$, up to $m$ times a step, where $x$ is any motion to place $1$. If the steps are like the whole numbers, this is one remainder modulo $m$. One finds it by going round once and looking where one arrives. It can be $a = 1$ and $a = 5$ for the same group, as with a screw and its mirror image. Such remainders can be added, and as many copies as there are places always give $0$. If one can divide each step by the number of places in exactly one way, nothing remains. Over an upright mirror of a ribbon nothing remains either, because it turns the steps round.
 
-For finitely many places it is not a matter of degree. Either a perfect choice exists, or every choice has carries in at least two ninths of the pairs. For infinitely many places one can choose well as far as one likes, and perhaps still not for ever.
+For finitely many places it is not a matter of degree. Either a perfect choice exists, or every choice has carries in at least two ninths of the pairs. For infinitely many places we have not said what a share should be. There something else can happen. In the game of halving, with the gifts $1, 0, 1, 0, \dots$, there is a perfect choice over the multiples of each single place. Any finite number of places are multiples of one place, so there is one for them too. But there is none for all places.
 
 And the carry that one learns at school is not a weakness of our digits. Ten ones are one ten, and this one ten is what remains.
 :::

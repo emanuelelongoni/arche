@@ -28,7 +28,7 @@ Let us call $a$ the *parameter* and $x$ the *unknown*. A condition on both is a 
 [^shadow]: ![shadow]
   The hyperbola $ax = 1$ and its shadow. Only the point $0$ has light. If the curve is cut off at the heights $10$ and $-10$, a whole stretch has light, with its ends in the shadow.
 
-Equations between continuous functions, and inequalities with $\le$, give *closed* conditions: limits of pairs in $C$ belong to $C$. The hyperbola is closed in the plane, and still [its shadow is not closed](/read/dev.top.built.product-map.all-coordinates). What do we need in order that shadows of closed sets are closed?
+Equations between continuous real functions, and inequalities between them with $\le$, give *closed* conditions: limits of pairs in $C$ belong to $C$. For $f = g$ and $f \le g$ say that $f - g$ has its values in a closed set of numbers. An equation between vectors is one equation for each coordinate. The hyperbola is closed in the plane, and still [its shadow is not closed](/read/dev.top.built.product-map.all-coordinates). What do we need in order that shadows of closed sets are closed?
 
 *A first attempt, with sequences.* Let $a_1, a_2, \dots$ be good, with solutions $x_1, x_2, \dots$, and let $a_n$ tend to $a$. If all $x_n$ lie in $[-10, 10]$, a subsequence of them tends to some $x$ in $[-10, 10]$. The pairs $(a_n, x_n)$ of this subsequence tend to $(a, x)$, and since $C$ is closed, $(a, x) \in C$. So $a$ is good.
 
@@ -73,7 +73,7 @@ It is often used in this form: *If a strict inequality $f(a, x) > 0$ holds for a
 :::pause
 The polynomial $x^2 - 2x + 2$ is positive for all $x$ in $[0, 3]$. Does this remain so if one changes the coefficients a little? And if one asks for all real $x$?
 +++
-In $[0, 3]$ yes, for this interval is compact, and $c_2 x^2 + c_1 x + c_0$ depends continuously on $c_0, c_1, c_2$ and $x$. For all real $x$ the argument says nothing. For this polynomial the statement is still true. But take the constant polynomial $1$ and change it to $1 - \varepsilon x$ or $1 - \varepsilon x^2$. For large $x$ it is negative.
+In $[0, 3]$ yes, for this interval is compact, and $c_2 x^2 + c_1 x + c_0$ depends continuously on $c_0, c_1, c_2$ and $x$. For all real $x$ the argument says nothing. For this polynomial the statement is still true, if only the three coefficients are changed. For $c_2$ stays positive and $c_1^2 - 4 c_0 c_2$, which is $-4$, stays negative. But take the constant polynomial $1$ and change it to $1 - \varepsilon x$ or $1 - \varepsilon x^2$ with $\varepsilon > 0$. For large $x$ it is negative.
 :::
 
 ::drills tubes
@@ -99,7 +99,7 @@ One can read this as a table on the words *for some* and *for all*. Let $X$ be t
 | for some $x$ | open | closed, if $X$ is compact |
 | for all $x$ | open, if $X$ is compact | closed |
 
-The two entries without a condition hold for every space $X$. "For some $x$" means a union of sets, one for each $x$, and unions of open sets are open. "For all $x$" means an intersection, and intersections of closed sets are closed. The other two entries need a compact unknown.
+The two entries without a condition hold for every space $X$. "For some $x$" means a union of sets, one for each $x$, and unions of open sets are open. "For all $x$" means an intersection, and intersections of closed sets are closed. For the other two entries we have assumed that $X$ is compact. We shall see that this is needed, if they are to hold for every space of parameters.
 
 :::pause
 Fix $x$ and an open set $O$ of pairs. Why is the set of all $a$ with $(a, x) \in O$ open?
@@ -121,7 +121,7 @@ If one thinks of the closed sets as wishes, then a point that grants any finitel
 
 So let a nonempty family $\mathcal F$ of closed subsets of $X$ be given, any finitely many of which have a common point. We look for a common point of all. We have a strange tool, namely that shadows are closed for every space of parameters. So we have to *build* a space of parameters from the family. We want a limit of solvable problems whose solution is the point we look for.
 
-Here is one. The parameters are the points of $X$ and [one more point, $\infty$][^infinity]. The problem with the parameter $z \in X$ is easy: *find an unknown $x$ that is equal to $z$.* The parameters should tend to $\infty$ if they lie in more and more of the sets of $\mathcal F$. So we call a set $W$ of parameters open if it does not contain $\infty$, or if it contains $\infty$ and all points of $F_1 \cap \dots \cap F_k$ for some finitely many sets $F_1, \dots, F_k$ of $\mathcal F$.
+Here is one. The parameters are the points of $X$ and [one more point, $\infty$][^infinity]. For the parameter $z \in X$ we want one solution at least, namely $x = z$. The parameters should tend to $\infty$ if for each set $F$ of $\mathcal F$ they lie in $F$ from some moment on. So we call a set $W$ of parameters open if it does not contain $\infty$, or if it contains $\infty$ and all points of $F_1 \cap \dots \cap F_k$ for some finitely many sets $F_1, \dots, F_k$ of $\mathcal F$.
 
 [^infinity]: ![infinity]
   The family of the sets $x \ge n$ on the line. The parameters tend to $\infty$ if they become larger than each $n$.
@@ -134,7 +134,7 @@ A union of open sets is open, since one that contains $\infty$ is enough. If $W$
 If $\lbrace \infty \rbrace$ were open, then some $F_1 \cap \dots \cap F_k$ would be empty. But any finitely many sets of $\mathcal F$ have a common point.
 :::
 
-Let $C$ be the smallest closed set that contains all pairs $(z, z)$ with $z \in X$. Its shadow contains all $z \in X$, and by assumption it is closed. If $\infty$ were not in the shadow, the set $\lbrace \infty \rbrace$ would be open, and it is not. So there is a pair $(\infty, x)$ in $C$.
+Let $C$ be the smallest closed set that contains all pairs $(z, z)$ with $z \in X$. A parameter $z$ may get further solutions in this way, but this does no harm. We only need that it has one. The shadow of $C$ contains all $z \in X$, and by assumption it is closed. If $\infty$ were not in the shadow, the set $\lbrace \infty \rbrace$ would be open, and it is not. So there is a pair $(\infty, x)$ in $C$.
 
 Does $x$ lie in every set $F$ of $\mathcal F$? Let $V$ be an open set around $x$. Then $(F \cup \lbrace \infty \rbrace) \times V$ is an open rectangle around $(\infty, x)$. Since $(\infty, x)$ belongs to the smallest closed set that contains all $(z, z)$, the rectangle contains one of them. For this $z$ we have $z \in F$ and $z \in V$. So every open set around $x$ meets $F$, and since $F$ is closed, $x \in F$. We have found the common point.
 
@@ -158,8 +158,8 @@ So the hyperbola from the beginning is not one example among many. Every space t
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "For which $a$ is there an $x$?" asks for a shadow. The shadow of a closed set is closed if the unknown ranges over a compact space. If not, the solutions may run away.
-- Around a compact line there is always a tube. So a strict inequality that holds for all points of a compact space [survives a small change](/read/dev.top.mapping.compact-films.bright-ridge).
-- "For some" keeps open conditions open. "For all" keeps closed ones closed. For the other two one needs a compact unknown.
+- If an open set contains the whole line above a parameter, and the unknown is compact, then it contains a tube around this line. So if $f$ is continuous and $f(a, x) > 0$ for all $x$ of a compact space, this [survives a small change of $a$](/read/dev.top.mapping.compact-films.bright-ridge).
+- "For some" keeps open conditions open. "For all" keeps closed ones closed. The other two hold for every space of parameters exactly if the unknown is compact.
 - Compactness can be said with closed sets: if any finitely many have a common point, all have one.
 - Compact spaces are exactly the spaces of unknowns for which shadows of closed sets are always closed.
 :::
@@ -193,13 +193,13 @@ In (c) there are two unknowns, the eigenvector and the eigenvalue. Is the space 
 
 (b) It is enough to ask for $x \cdot Ax > 0$ for all $x$ of length $1$, since $(tx) \cdot A(tx) = t^2 \, x \cdot Ax$. This is a strict inequality between continuous functions, for all $x$ of a compact space. So the good $A$ form an open set.
 
-(c) Let $A_0$ be a limit of matrices with a real eigenvalue, and let $M$ be greater than the sum of the absolute values of all entries of $A_0$. For all $A$ near $A_0$ this sum is still less than $M$. If $Ax = \lambda x$ with $|x| = 1$, then $|\lambda| = |Ax| < M$. So near $A_0$ the pairs $(x, \lambda)$ range over the compact space of all $x$ with $|x| = 1$ and $\lambda$ in $[-M, M]$, and $Ax = \lambda x$ is a closed condition. So $A_0$ has a real eigenvalue too.
+(c) Let $A_0$ be a limit of matrices with a real eigenvalue, and let $M$ be greater than the sum of the absolute values of all entries of $A_0$. For all $A$ near $A_0$ this sum is still less than $M$. If $Ax = \lambda x$ with $|x| = 1$, then $|\lambda| = |Ax|$. No coordinate of $x$ is greater than $1$ in absolute value, so $|Ax|$ is at most the sum of the absolute values of the entries of $A$. Hence $|\lambda| < M$. So for these $A$ we lose nothing if we allow only pairs $(x, \lambda)$ with $|x| = 1$ and $\lambda$ in $[-M, M]$. They form a closed and bounded set in $\mathbb R^{n+1}$, and so a compact one. The condition $Ax = \lambda x$ is closed. Take the $A$ near $A_0$ as the space of parameters. In it the good $A$ form a closed set, and $A_0$ is a limit of good ones. So $A_0$ has a real eigenvalue too.
 
 The set is open for odd $n$, for then every matrix belongs to it: the characteristic polynomial has odd degree. For even $n$ it is not open. The unit matrix has the eigenvalue $1$. Divide the coordinates into $\frac n2$ pairs, and turn each pair by the same small angle. This matrix is as near to the unit matrix as one likes, and it has no real eigenvalue.
 :::
 
 :::write best-answer proof | Does the best answer vary continuously?
-Let $P$ be a space of questions $a$ and $X$ a nonempty compact space of answers $x$. A continuous function $f(a, x)$ says how good the answer $x$ to the question $a$ is.
+Let $P$ be a space of questions $a$ and $X$ a nonempty compact space of answers $x$. A continuous real function $f(a, x)$ says how good the answer $x$ to the question $a$ is.
 
 (a) Show that every question has a best answer. Let $M(a)$ be its value, the greatest value of $f(a, x)$ for all $x$. Show that $M$ is continuous.
 

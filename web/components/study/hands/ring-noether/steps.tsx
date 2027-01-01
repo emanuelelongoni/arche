@@ -49,7 +49,7 @@ export default function Steps() {
           {at !== n ? "Choose the next smaller ideal." : steps === all ? "Slower is not possible." : "There is a slower way."}
         </p>
         {at === n && <p>
-          {n} has {all} prime factor{all === 1 ? "" : "s"}, counted with repetition, and the ring has as many layers.
+          {n} has {all} prime factor{all === 1 ? "" : "s"}, counted with repetition, and a longest way down has as many steps.
         </p>}
       </div>
     </>

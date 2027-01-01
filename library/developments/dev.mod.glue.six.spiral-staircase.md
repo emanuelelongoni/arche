@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Count modulo $4$, and send $k$ to $\frac k4$ of a full turn: nothing, a quarter turn, a half turn, three quarters. Whole turns do not count. So this is a homomorphism from $\mathbb Z/4$ to the turns modulo $1$, that is, to $\mathbb Q/\mathbb Z$.
+Count modulo $4$, and send $k$ to $\frac k4$ of a full turn: nothing, a quarter turn, a half turn, three quarters. Whole turns do not count. So this is a homomorphism from $\mathbb Z/4$ to $\mathbb Q/\mathbb Z$, the group of the turns by a fraction, modulo $1$.
 
 Can one lift it to the fractions? One would like a homomorphism $\mathbb Z/4\to\mathbb Q$ that sends $k$ to some fraction that is $\frac k4$ up to a whole number. This fails at once. Four times the image of $1$ would have to be $0$, so the image of $1$ would be $0$, and not $\frac14$ or $\frac54$.
 
@@ -24,7 +24,7 @@ What do you get if $k$ goes to $\frac k2$ of a turn? And if every $k$ goes to $0
 
 ## The staircase is a group
 
-The points of the staircase are the pairs $(q,k)$, where $k\in\mathbb Z/4$ and $q$ is a fraction that differs from $\frac k4$ by a whole number. The sum of two such pairs is again such a pair. So the staircase is a group. The points over $0$ are the whole floors, and they form a copy of $\mathbb Z$. *It is an extension of $\mathbb Z/4$ by $\mathbb Z$.*
+The points of the staircase are the pairs $(q,k)$, where $k\in\mathbb Z/4$ and $q$ is a fraction that differs from $\frac k4$ by a whole number. The pair $(0,0)$ is one of them, and the difference of two such pairs is again such a pair. So the staircase is a group, a subgroup of $\mathbb Q\oplus\mathbb Z/4$. The points over $0$ are the whole floors, and they form a copy of $\mathbb Z$. *It is an extension of $\mathbb Z/4$ by $\mathbb Z$.*
 
 :::pause
 Which rule belongs to it? Take $x=(\frac14,1)$ over $1$.
@@ -38,7 +38,7 @@ For half turns take $x=(\frac12,1)$. Now $4x=(2,0)$, and the rule is $4x=2$. [He
   Three buildings over the four elements of $\mathbb Z/4$. The heights over $k$ are $\frac k4+n$ on the left, $\frac k2+n$ in the middle, and $n$ on the right. The thick line is the staircase that begins at the height $0$ over $k=0$.
 
 :::recall guess
-For $\frac k2$ there are *two* staircases, one inside the other. Each has two steps on a floor. One goes from $(0,0)$ to $(\frac12,1)$, $(1,2)$, $(\frac32,3)$, $(2,0)$ and so on. The other one contains $(0,2)$, a point at the height $0$, and its double is $0$. For the zero map there are four, one over each $k$, and each goes straight up. Nobody comes from one $k$ to another. On each floor the four points form a flat ring.
+For $\frac k2$ there are *two* staircases, one inside the other. Each has two steps on a floor. One goes from $(0,0)$ to $(\frac12,1)$, $(1,2)$, $(\frac32,3)$, $(2,0)$ and so on. The other one contains $(0,2)$, a point at the height $0$, and its double is $0$. For the zero map one may take $(1,0)$ as the step. Then there are four staircases, one over each $k$, and each goes straight up. On each floor the four points form a flat ring.
 :::
 
 ::live mod-glue/stairs
@@ -67,7 +67,7 @@ Where does $w$ send the relations? What does this have to do with $Bf$?
 For $k\in K$ we have $g(w(k))=f(\pi(k))=0$. So $w(k)$ lies in $A$. And $p\mapsto(w(p),\pi(p))$ lifts the generators of $M$ to $Bf$. A relation $k$ becomes $(w(k),0)$ there. So $w$, restricted to $K$, describes the extension $Bf$.
 :::
 
-We write $\delta(f)$ for the class of $Bf$ in $\operatorname{Ext}(M,A)$. [Classes of extensions are added](/read/dev.mod.glue.sum.where-did-they-go) if one adds the maps $K\to A$ that describe them. If $w$ lifts $f\pi$ and $w'$ lifts $f'\pi$, then $w+w'$ lifts $(f+f')\pi$. So $\delta(f+f')=\delta(f)+\delta(f')$. *Two maps fail in the same way exactly if their difference can be lifted.*
+We write $\delta(f)$ for the class of $Bf$ in $\operatorname{Ext}(M,A)$. [Classes of extensions are added](/read/dev.mod.glue.sum.where-did-they-go) if one adds the maps $K\to A$ that describe them. If $w$ lifts $f\pi$ and $w'$ lifts $f'\pi$, then $w+w'$ lifts $(f+f')\pi$. So $\delta(f+f')=\delta(f)+\delta(f')$. *Two maps give equivalent extensions exactly if their difference can be lifted.*
 
 Let $C=B/A$, and write $\operatorname{Hom}(M,A)$ for the group of the linear maps from $M$ to $A$. Composing with $A\to B\to C$ gives
 
@@ -81,7 +81,7 @@ $$\begin{aligned}0\to\operatorname{Hom}(M,A)&\to\operatorname{Hom}(M,B)\\ &\to\o
 If the relations of $M$ form a module with a basis, the last map is surjective.
 :::
 
-[Exact](/read/dev.mod.sequences.ends.twice-on-four-hours) means here, for example: an extension of $M$ by $A$ comes loose when $A$ is enlarged to $B$ exactly if it is $Bf$ for some map $f:M\to B/A$. So an extension that comes loose in a larger bottom has been a map all the time.
+[Exact](/read/dev.mod.sequences.ends.twice-on-four-hours) means here, for example: an extension of $M$ by $A$ comes loose when $A$ is enlarged to $B$ exactly if it is equivalent to $Bf$ for some map $f:M\to B/A$. So an extension that comes loose in a larger bottom comes from a map.
 
 :::pause
 Take $M=\mathbb Z/2$, and let $A=2\mathbb Z$ in $B=\mathbb Z$. Find all six groups. Then find the maps, without calculating them.
@@ -104,9 +104,9 @@ In (1) two maps $w$ and $v$ on $P$ agree on $K$. So their difference is a map on
 +++ hint
 In (2) let $u:K\to A$ be the restriction of a map $w:P\to B$. What does $gw$ do with $K$?
 +++ hint
-In (3) a map $K\to C$ extends to $P\to C$. Lift this extension to $B$ and subtract it.
+In (3) let $u:K\to B$ become $0$ in $\operatorname{Ext}(M,C)$. Then $gu$ extends to a map $P\to C$. Lift this extension to $B$ and subtract it.
 +++
-1. $\delta(f)=0$ says that $w|_K=v|_K$ for some $v:P\to A$, where $w$ lifts $f\pi$. Then $w-v$ vanishes on $K$, so it is a linear map $M\to B$. As $v$ has its values in $A$, it lies over $f$. Conversely, if $f$ has a lift $h:M\to B$, take $w=h\pi$. It vanishes on $K$, so $\delta(f)=0$.
+1. $\delta(f)=0$ says that $w|_K=v|_K$ for some $v:P\to A$, where $w$ lifts $f\pi$. Then $w-v$ vanishes on $K$, so it is $h\pi$ for a linear map $h:M\to B$. As $v$ has its values in $A$, we have $gh\pi=g(w-v)=gw=f\pi$. So $gh=f$, and $h$ is a lift of $f$. Conversely, if $f$ has a lift $h:M\to B$, take $w=h\pi$. It vanishes on $K$, so $\delta(f)=0$.
 
 2. Let $u:K\to A$ become $0$ in $\operatorname{Ext}(M,B)$. So $u=w|_K$ for some linear $w:P\to B$. Then $gw$ kills $K$, and so $gw=f\pi$ for some $f:M\to C$. By definition $\delta(f)$ is the class of $w|_K=u$. Conversely $\delta(f)$ is given by $w|_K$, and this extends to $P\to B$, so it becomes $0$.
 
@@ -117,7 +117,7 @@ If $K$ has a basis, every map $K\to C$ can be lifted to $K\to B$. So each class 
 
 And if the relations have relations among themselves? Then the last map may miss something, and [three layers with two given joints](/read/dev.mod.glue.towers.three-layers) need not fit into one building.
 
-The beginning of the sequence is quickly checked: a map to $B$ that $g$ kills has its values in $A$. The same argument, told once for all diagrams of this form, is called [the snake lemma](/atom/mod.exact.snake).
+The beginning of the sequence is quickly checked: a map to $B$ that $g$ kills has its values in $A$. One can also get the whole sequence at once from [the snake lemma](/atom/mod.exact.snake). In the upper row stand the maps from $P$ to $A$, $B$ and $C$, in the lower row the maps from $K$, and one goes down by restricting a map to $K$. The kernels are the maps from $M$, and the lower row modulo what is reached gives the groups of extensions.
 
 ::drills six
 
@@ -155,7 +155,7 @@ For quarter turns $\ker\chi=0$, and there is one staircase. For half turns $\ker
 
 For the third claim look at the heights that occur. The heights $q$ form a group of fractions that contains $\mathbb Z$. If $M$ is finite, they all have a common denominator $N$. So their $N$-folds form a subgroup of $\mathbb Z$, and this consists of the multiples of one number. As $1$ is one of the heights, the heights are the multiples of some $\frac1d$. Choose a point $x$ at the height $\frac1d$. Then each point is in exactly one way a multiple of $x$ plus a point at the height $0$. So $E_\chi\cong\mathbb Z\oplus\ker\chi$.
 
-If you know [the lifting of paths to a covering](/read/dev.top.coverings.homotopy-lifting.ant-and-shadow), you know this staircase already. The line lies over the circle like a spiral, and $E_\chi$ consists of the points of the spiral over four points of the circle. There a closed path may end on another floor. Here a sum that should be $0$ may end on another floor.
+If you know [the lifting of paths to a covering](/read/dev.top.coverings.homotopy-lifting.ant-and-shadow), you know this staircase already. The line lies over the circle like a spiral, and for the quarter turns $E_\chi$ consists of the points of the spiral over four points of the circle. There the lift of a closed path may end on another floor. Here a sum that should be $0$ may end on another floor.
 
 ::drills characters
 
@@ -164,10 +164,10 @@ If you know [the lifting of paths to a covering](/read/dev.top.coverings.homotop
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a map to $B/A$ cannot be lifted to $B$, collect all candidates for the lift. They form an extension of $M$ by $A$. It splits exactly if there is a lift.
-- Two maps give the same extension exactly if their difference can be lifted.
+- If a map to $B/A$ cannot be lifted to $B$, collect for each $m$ the pairs $(b,m)$ with a candidate $b$ for the image of $m$. They form an extension of $M$ by $A$. It splits exactly if there is a lift.
+- Two maps give equivalent extensions exactly if their difference can be lifted.
 - So the sequence of the maps from $M$ goes on with three groups of extensions. An extension comes loose in a larger bottom $B$ exactly if it comes from a map to $B/A$.
-- For groups whose elements have finite order the extensions by $\mathbb Z$ are the homomorphisms to $\mathbb Q/\mathbb Z$. If the group is finite, the kernel counts the staircases.
+- For an abelian group $M$ whose elements have finite order, the abelian extensions by $\mathbb Z$, up to equivalence, correspond to the homomorphisms $M\to\mathbb Q/\mathbb Z$. If the group is finite, the kernel counts the staircases.
 :::
 
 ## Problems
@@ -188,11 +188,11 @@ A homomorphism from $\mathbb Z/m$ to $A$ is an element of $A[m]$, and a rule $mx
 +++
 1. $mb$ is over $mc=0$, so it lies in $A$. Another choice is $b+a$ with $a\in A$, and $m(b+a)=mb+ma$ has the same class.
 
-2. Take $M=\mathbb Z/m$. The homomorphisms from $\mathbb Z/m$ are given by the image of $1$, and this is any element that $m$ kills. The extensions are given by $A/mA$. The relations $m\mathbb Z$ have a basis, so the last map is surjective. Indeed $B\to C$ is surjective.
+2. Take $M=\mathbb Z/m$. The homomorphisms from $\mathbb Z/m$ are given by the image of $1$, and this is any element that $m$ kills. The extensions are given by $A/mA$. The relations $m\mathbb Z$ have a basis, so the last map is surjective. Indeed $B\to C$ is surjective. The map in the middle is $\delta$: for $c\in C[m]$ let $f$ send $1$ to $c$. In $Bf$ take $x=(b,1)$ with $b$ over $c$. Then $mx=(mb,0)$, so the rule is $mx=mb$. In particular the map respects sums.
 
 By hand at $C[m]$: if $mb\in mA$, say $mb=ma$, then $b-a$ lies in $B[m]$ and is over $c$. Conversely, if $c$ comes from $b\in B[m]$, then $mb=0$. At $A/mA$: if $a=mb$ with $b\in B$, then the image $c$ of $b$ satisfies $mc=0$, and $c$ goes to the class of $a$. Conversely, the class of $mb$ is $0$ in $B/mB$.
 
-3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. By the equalities both sides are $|B[m]|\cdot|A/mA|\cdot|C/mC|$ anyway. *The sizes alone tell nothing new. What is new are the maps.*
+3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. By the equalities both sides are $|B[m]|\cdot|A/mA|\cdot|C/mC|$ anyway. So this equality tells nothing new. *But the single sizes tell how large the image of the middle map is:* by exactness it has $|A[m]|\cdot|C[m]|/|B[m]|$ elements.
 :::
 
 :::write more-ways proof | More ways than fractions

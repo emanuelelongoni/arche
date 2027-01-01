@@ -34,6 +34,31 @@ references:
 - grp.zoo.s4-quotient-by-v4
 - tech.identify-a-quotient-by-a-surjection
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: 'The kernel $\ker f$ of $f : S_4 \to S_3$ is normal in $S_4$, so it must be taken from the list of normal subgroups.'
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It supplies the possibilities $1$, $V$, $A_4$, $S_4$ for $\ker f$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The solution treats $S_4/\ker f$ and $S_4/V$ as groups whose orders and isomorphisms are compared.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $S_4/\ker f$ with the image and lets $f$ and $\varphi$ both be read as isomorphisms from $S_4/V$ onto $S_3$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It gives image orders such as $24/4=6$, while the case kernel $1$ is excluded by $24>6$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: It provides a surjection $S_4 \to S_3$ with kernel $V$ through the action on splittings, used as the reference map $\varphi$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It records that $S_3$ has $6$ automorphisms and three subgroups of order $2$, the counts used in the cases.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The kernel $A_4$ case uses that the sign has kernel $A_4$ and image of order $2$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]; [[tech.identify-a-quotient-by-a-surjection]].'

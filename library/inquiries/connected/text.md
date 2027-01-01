@@ -8,7 +8,7 @@ form: chapters
 # Three points
 @ What can never change on the way?
 
-Three points lie on a table, $A$, $B$ and $C$. You may push them about, one after the other or in turns, as far as you like. There is one rule. *They must never lie on one line.*
+Three points lie on a table, $A$, $B$ and $C$. You may push them about as far as you like, one at a time or several together. There is one rule. *They must never lie on one line.*
 
 :::piece three
 :::
@@ -74,16 +74,16 @@ Take a fourth point $D$, with the same rule: no three of the four points may eve
 :::piece sixteen
 :::
 
-*Here you may cross the lines.* Each row that you have seen is lit. How many can you light?
+*Here you may cross the lines.* The drawing lights a row when it sees all four signs clearly. It skips pictures in which three points are on one line, or very nearly. How many rows can you light?
 
 :::try seven
-Two rows stay dark, whatever one does. How many kinds of pictures are there, if two pictures are of the same kind when there is a way from one to the other? Do two pictures with the same row always belong to the same kind?
+Two rows stay dark, whatever one does. Now forbid again that three points lie on one line, at every moment of a way. How many kinds of pictures are there, if two pictures are of the same kind when there is a way from one to the other? Do two pictures with the same row always belong to the same kind?
 +++ A hint
 Bring $A$, $B$ and $C$ to their places as before, and let the whole plane move with them, $D$ included. Then only $D$ is left. Where may it go?
 +++ Another hint
 Into how many regions do the three lines $AB$, $BC$ and $CA$ cut the plane? Are the regions convex?
 +++ Ours
-Shifting, turning and stretching move the whole plane, and they carry points of a line to points of a line. Only the last step, when $C$ goes to $C'$ alone, needs care. At each moment there is one map that is made of a linear map and a shift, leaves $A$ and $B$ where they are, and carries the old $C$ to the present one. Apply it to $D$. It carries lines to lines too, so no three points come to lie on one line.
+Shifting, turning and stretching move the whole plane, and they carry points of a line to points of a line. Only the last step, when $C$ goes to $C'$ alone, needs care. At each moment there is one map that is made of a linear map and a shift, leaves $A$ and $B$ where they are, and carries the old $C$ to the present one. It can be written down. Before this step let $D = A + r(B - A) + q(C - A)$. While $C$ moves, let $D$ be the point $A + r(B - A) + q(C - A)$ with the *same* numbers $r$ and $q$. So $D$ moves continuously. As $B - A$ and $C - A$ never have the same or opposite directions, the map can be undone. So it carries lines to lines and different points to different points, and no three points come to lie on one line.
 
 So we may assume that $A$, $B$ and $C$ are in the same places in both pictures. The three lines through them cut the plane into seven regions: the triangle, three regions along its sides and three behind its corners. Each region is an intersection of half planes, so it is convex. If $D$ is in the same region in both pictures, it can go straight. If not, the two regions lie on different sides of one of the three lines, and then one of the signs $[ABD]$, $[ACD]$, $[BCD]$ is different, so there is no way.
 
@@ -126,10 +126,14 @@ The diagonal cuts the frame into two triangles, one with the sides $a, b, x$ and
 +++ Ours
 A triangle with the sides $a, b, x$ exists exactly if $|a - b| \le x \le a + b$, if we also allow flat ones. So $x$ runs over the interval from the larger of $|a - b|$ and $|c - d|$ to the smaller of $a + b$ and $c + d$.
 
-Lay the diagonal on a line. If neither triangle is flat, $B$ can lie on either side of it, and so can $D$. These are $2 \cdot 2 = 4$ shapes for each $x$. At the ends of the interval one of the triangles is flat, and its corner lies on the diagonal. It is only one, because we have left aside the frames that lie flat as a whole. So at each end there are only two shapes.
+Lay the diagonal on a line. If neither triangle is flat, $B$ can lie on either side of it, and so can $D$. These are $2 \cdot 2 = 4$ shapes for each $x$. At the ends of the interval one of the triangles is flat, and its corner lies on the line through $A$ and $C$. It is only one, because we have left aside the frames that lie flat as a whole. So at each end there are only two shapes.
 :::
 
-So the space of all shapes is built from four copies of an interval, one for each choice of the two sides. Inside the interval nobody can change from one copy to another. The side of $B$ is something that no small step changes, as long as the triangle $ABC$ is not flat, and the same holds for $D$. *Only at the ends of the interval are there doors.* Each end belongs to one of the triangles: it is flat there, and its corner may choose a new side.
+So the space of all shapes is built from four copies of an interval, one for each choice of the two sides. Along each copy the frame moves without jumps, up to the ends. For the length $x$ is never $0$: this would need $a = b$ and $c = d$, and then the frame could lie completely flat. Put $A = (0, 0)$ and $C = (x, 0)$. Then
+$$B = \left(p, \pm\sqrt{a^2 - p^2}\right) \quad\text{with}\quad p = \frac{a^2 + x^2 - b^2}{2x},$$
+and $D$ is given by the same formula with $d$ and $c$ in place of $a$ and $b$. These points depend continuously on $x$. Where a triangle is flat, its root is $0$, and the two signs give the same point. If one then turns the frame about $A$ until $AB$ is back in its nailed place, this too depends continuously on $x$.
+
+Inside the interval nobody can change from one copy to another. The side of $B$ is something that no small step changes, as long as the triangle $ABC$ is not flat, and the same holds for $D$. *Only at the ends of the interval are there doors.* Each end belongs to one of the triangles: it is flat there, and its corner may choose a new side.
 
 :::try doors
 There are four copies, and at each end a door for $B$ or a door for $D$. Which copies hang together? When can the frame be brought into its mirror image?
@@ -165,7 +169,7 @@ Add the first two, and $2b < 2d$ follows. Add the first and the third, and $b < 
 :::
 
 :::law Two circuits or one
-Let four sticks form a closed frame in the plane, and let the frame never be completely flat. Its shapes form two separate circuits if the shortest and the longest stick are together shorter than the other two, and otherwise one single circuit. In the first case there is no way from a shape to its mirror image, and in the second there always is.
+Let four sticks with the lengths $a, b, c, d > 0$ form a closed frame in the plane, and let none of the sums $\pm a \pm b \pm c \pm d$ be $0$, so that the frame can never lie completely flat. Its shapes form two separate circuits if the shortest and the longest stick are together shorter than the other two, and otherwise one single circuit. In the first case there is no way from a shape to its mirror image, and in the second there always is.
 :::
 
 Engineers call the condition after Franz Grashof.
@@ -194,14 +198,14 @@ The equation $x^2 + px + q = 0$ has two real solutions if $p^2 > 4q$, and none i
 
 Can it be done without a moment at which two roots are equal? Let $P_n$ be the set of all polynomials
 $$x^n + c_{n-1}x^{n-1} + \dots + c_1 x + c_0$$
-with real coefficients whose $n$ complex roots are all different. A way in $P_n$ is a motion in which each coefficient changes continuously. We want to know its pieces. We guess that the number of real roots is a difference that no small step can change. But is this so? The roots depend on the coefficients in a complicated way. For the degree five there is not even a formula with radicals.
+with real coefficients whose $n$ complex roots are all different. A way in $P_n$ is a motion in which each coefficient changes continuously. We want to know its pieces. We guess that the number of real roots is a difference that no small step can change. But is this so? The roots depend on the coefficients in a complicated way. For the degree five there is not even a formula with radicals that serves for all polynomials. For example, [the roots of $x^5 - 4x + 2$ cannot be written with radicals](A:fld.galois.quintic).
 
 :::try closeroots
 Let $p$ be in $P_n$, and draw a small disc around each root of $p$, so small that the discs do not meet. Show: if $q$ has the degree $n$, the first coefficient $1$, and all other coefficients near enough to those of $p$, then there is exactly one root of $q$ in each disc.
 +++ A hint
 Let $r$ be a root of $p$. Then $q(r)$ is a small number. And $q(r)$ is the product of the differences of $r$ and the roots of $q$.
 +++ Ours
-Let $\varepsilon$ be the radius of the smallest disc, and let $r$ be a root of $p$. As $p(r) = 0$, the number $q(r) = q(r) - p(r)$ is as small as we like if the coefficients of $q$ are near enough to those of $p$. Let $|q(r)| < \varepsilon^n$, for each of the $n$ roots $r$. With the roots $s_1, \dots, s_n$ of $q$ we have
+Let $\varepsilon$ be the radius of the smallest disc, and let $r$ be a root of $p$. As $p(r) = 0$, the number $q(r) = q(r) - p(r)$ is as small as we like if the coefficients of $q$ are near enough to those of $p$. Let $|q(r)| < \varepsilon^n$, for each of the $n$ roots $r$. By [the fundamental theorem of algebra](A:ana.complex.fundamental-algebra) every polynomial of degree at least $1$ has a complex root. Split off one factor $x - s$ after the other, and $q$ is a product of $n$ such factors. With its roots $s_1, \dots, s_n$, where some may be equal, we have
 $$|q(r)| = |r - s_1| \cdot |r - s_2| \cdots |r - s_n| .$$
 If all factors were at least $\varepsilon$, the product would be at least $\varepsilon^n$. So some $s_j$ is nearer to $r$ than $\varepsilon$ and lies in the disc of $r$. So each of the $n$ discs contains a root of $q$. As $q$ has only $n$ roots and the discs do not meet, there is exactly one in each.
 :::
@@ -236,15 +240,15 @@ At each moment the product of all factors $x - z$, with $z$ running through the 
 Real polynomials of degree $n$ with the first coefficient $1$ and $n$ different complex roots: there is a way between two of them exactly if they have the same number of real roots. On each way from a polynomial with more real roots to one with fewer, there is a moment with a multiple root.
 :::
 
-Look at what this says for somebody who has measured the coefficients. If a polynomial of degree five has five different real roots, then this remains true when each coefficient but the first is a little wrong. Nothing needs to be calculated again. A property that sits in the middle of a piece is safe. In danger is only what sits at the wall.
+Look at what this says for somebody who has measured the coefficients. If a polynomial of degree five has five different real roots, then this remains true when each coefficient but the first is a little wrong. Nothing needs to be calculated again. The number of real roots is safe against small errors as long as all roots are different. It is in danger only at the wall, where some of them are equal.
 
 :::try tangent
 A line cuts the curve $y = x^4 - 3x^2 + x$ in four points. Move the line in any way you like, never upright, until it does not meet the curve at all. Show that at some moment it was a tangent of the curve.
 +++ Ours
-The line $y = mx + b$ meets the curve where $x^4 - 3x^2 + (1 - m)x - b = 0$. While the line moves, $m$ and $b$ change continuously, and so do the coefficients. In the beginning there are four real roots, in the end there are none. So at some moment there is a multiple root. But we need a real one. So look at the *first* moment with a multiple root. (There is a first one. Near a moment without a multiple root there are only such moments, as the discs show.) Before it all roots are different, so all four are still real. At this moment each root is as near as one likes to roots of a moment before, by the same calculation with the product. So it is real as well. So some real $x$ is a multiple root, and there the line touches the curve.
+The line $y = mx + b$ meets the curve where $x^4 - 3x^2 + (1 - m)x - b = 0$. While the line moves, $m$ and $b$ change continuously, and so do the coefficients. In the beginning there are four real roots, in the end there are none. So at some moment there is a multiple root. But we need a real one. So look at the *first* moment with a multiple root. (There is a first one. Near a moment without a multiple root there are only such moments, as the discs show.) Before it all roots are different, so all four are still real. At this moment each root is as near as one likes to roots of a moment before, by the same calculation with the product. So it is real as well. So there is a real multiple root $r$. Then the difference between the curve and the line is $(x - r)^2h(x)$ with a polynomial $h$. Divide it by $x - r$. What is left, $(x - r)h(x)$, is the slope of the chord of the curve from $r$ to $x$ minus the slope of the line, and it tends to $0$ when $x$ tends to $r$. So the line is the tangent of the curve at $r$.
 :::
 
-In the last answer there was a small trap. Two roots off the line may also become equal, and nobody sees it in the graph. One must know from which side one comes to the wall.
+In the last answer there was a small trap. For other polynomials of degree four two roots off the line may become equal too, and nobody sees it in the graph. So a multiple root alone does not give a tangent. We began with four real roots and took the first moment with a multiple root. This guarantees that the multiple root is real.
 
 # Two wagons
 @ Can one way prove that there is no other?
@@ -271,8 +275,7 @@ A pair of places, one on each road, is a point $(s, t)$ of a square. The friends
 :::piece pairs
 :::
 
-*The same roads again, and beside them the square.* The green line is the way of the friends, and the gold line is yours. Grey are the pairs of places at which the loads would overlap.
-
+*The same roads again, and beside them the square.* The green line is the way of the friends, and the gold line is yours. Grey shows roughly where the loads would overlap. For each small square this was tested at only one pair of places, at its middle or a little beyond.
 
 So everything depends on this: two ways in a square, each from a corner to the opposite one, must meet. Whoever draws it believes it. But a way may turn back, cross itself, and wind through the square in a manner that no pencil can follow.
 
@@ -280,7 +283,7 @@ So everything depends on this: two ways in a square, each from a corner to the o
 In the square let one way lead from the left side to the right side, and another one from the lower side to the upper side. Then they have a point in common.
 :::
 
-There is a theorem that tells us that something exists in a square: [each continuous map of the square to itself leaves some point where it is](A:top.loops.brouwer). This is Brouwer's theorem. (It is usually told for a disc. A square is a disc, seen through a suitable lens.) To use it, one has to make a map out of two ways that miss each other.
+There is a theorem that tells us that something exists in a square: [each continuous map of the square to itself leaves some point where it is](A:top.loops.brouwer). This is Brouwer's theorem. (It is usually told for a disc. Stretch each radius of the disc evenly until it ends on the rim of the square around it. This is a continuous map $H$ from the disc to the square, and it can be undone continuously. If $F$ is a continuous map of the square to itself, then $H^{-1}FH$ is one of the disc, so it leaves some point $z$ where it is. Then $F$ leaves $H(z)$ where it is.) To use it, one has to make a map out of two ways that miss each other.
 
 :::try missing
 Let the square consist of all points with coordinates from $-1$ to $1$. Let $h(s)$ go from left to right and $v(t)$ from below to above, with $s$ and $t$ running from $-1$ to $1$. Suppose that $h(s) \ne v(t)$ for all $s$ and $t$. Let $N(s, t)$ be the larger of the two numbers $|h_1(s) - v_1(t)|$ and $|h_2(s) - v_2(t)|$. Show that the map
@@ -310,13 +313,15 @@ There Brouwer's theorem is proved, by counting how often a point goes round.
 One can also turn the story round. Suppose that two wagons with loads of radius $11$ metres have passed each other on these roads. Then no two friends with a rope of $20$ metres can go together from $A$ to $B$. *A way in one task is a proof that there is no way in the other.* Nobody has to look for a hidden difference.
 
 :::try boards
-Four towns lie on the outer rim of a board, in the order $A, B, C, D$. One road is to join $A$ to $C$, and another one $B$ to $D$, without a crossing. On a round board this is impossible, by the law. Is it possible on a round board with a hole in the middle? On the surface of a ring, a torus, from which a small disc has been cut out, with the towns on the rim of the cut?
+Four towns lie on the outer rim of a board, in the order $A, B, C, D$. One road is to join $A$ to $C$, and another one $B$ to $D$, and the two must have no point in common. On a round board this is impossible, by the law. (Move the points of the rim along the rim until the board can be laid on a square with one town on each side, and let each point inside move with its radius.) Is it possible on a round board with a hole in the middle? On the surface of a ring, a torus, from which a small disc has been cut out, with the towns on the rim of the cut?
 +++ A hint
 On the board with a hole, forget the hole.
 +++ Ours
 *With a hole it is impossible as well.* Two roads that avoid the hole and each other would also be two roads on the full board, where they must meet.
 
 *On the torus it is possible.* Take a square whose opposite sides are glued, and cut a small disc out of the middle. Let $A$ be on the right of the disc, $B$ above, $C$ on the left and $D$ below. The road from $A$ goes to the right until it reaches the side of the square, appears on the left side, and comes to $C$ from the left. The road from $B$ goes up, appears below, and comes to $D$ from below. The first stays on the horizontal line through the middle, the second on the upright line, and these two lines meet only in the middle, where the disc is missing.
+
+If the towns stand elsewhere on the rim, in the same order, look at the surface from the side on which this order runs against the clock. Then push the points of the rim along the rim until the towns are at the four places, and let the push die out in a narrow strip around the rim. The rest of the surface stays as it is, and roads without a common point stay without one.
 
 A hole gives a road more to go around, but no more freedom than there was without the hole. A handle gives something new. So the law of the crossing is a statement about the board and not about roads.
 :::
@@ -333,7 +338,7 @@ Look at the tallest person, or at one of the tallest.
 +++ Ours
 Let $M$ be the greatest height, and let Ann have it. The people whose hands she holds are at most as tall as $M$, and their average is $M$. So each of them has the height $M$. The same holds for those whose hands *they* hold, and so on. So everybody to whom a chain of hands leads from Ann is as tall as she is.
 
-If from each person a chain of hands leads to every other, *all are equally tall*. If the people fall into several groups without hands between them, then within each group all are equally tall, and two groups may differ.
+If from each person a chain of hands leads to every other, *all are equally tall*. If not, put two people into the same group if a chain of hands leads from one to the other. Then within each group all are equally tall, and two groups may differ.
 :::
 
 Nobody has measured anything, and nobody has looked farther than to the next one. What everybody knows about their neighbours decides about all, if they hang together.
@@ -372,10 +377,10 @@ Let $X$ be in one piece, and let $f$ be a continuous real function on $X$. If $f
 
 *Proof.* If not, paint $x$ red if $f(x) < c$ and blue if $f(x) > c$. All points are painted, both colours are used, and near each point $f$ stays on the same side of $c$. This cannot be in a set in one piece. $\square$
 
-This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For on the equator, a set in one piece, the difference between the temperature here and the one at the opposite point changes its sign when one goes to the other side.
+This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For take the difference between the temperature here and the one at the opposite point. At the opposite point it is the negative of what it is here. If it is $0$ here, we are done. Otherwise it is below $0$ at one of the two points and above $0$ at the other, and the equator is in one piece. So somewhere it is $0$.
 
 :::try drum
-Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature of a plate that has come to rest is like this, and the height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
+Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature inside a plate is like this when it no longer changes, if the plate conducts heat equally well everywhere and in every direction, and gets or loses heat only at its rim. The height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
 +++ A hint
 The property is "$u(x) = M$", where $M$ is the greatest value. Check both conditions. For one you need the average, for the other only that $u$ is continuous.
 +++ Ours
@@ -386,7 +391,7 @@ The property is "$u(x) = M$", where $M$ is the greatest value. Check both condit
 By assumption it holds somewhere. So $u = M$ everywhere in $G$.
 :::
 
-So in a plate at rest [the hottest place is on the rim](A:ana.potential.maximum), if the plate is not equally warm everywhere. It is the story of the tallest person again, without a next one.
+Take such a plate that is bounded, and whose inside is in one piece, and let the temperature be continuous up to the rim. The plate with its rim is closed and bounded, so there is a hottest place. And [the hottest places are on the rim](A:ana.pde.maximum) and nowhere else, if the plate is not equally warm everywhere. It is the story of the tallest person again, without a next one.
 
 :::try agree
 Let $f$ and $g$ be real functions on an open interval. Suppose that near each point $a$ each of them is given by a power series in $x - a$. Suppose that they agree on some small stretch, however short. Show that they agree everywhere. Which property will you let spread?
@@ -411,7 +416,7 @@ Now back to the ways. If there is a way from $x$ to $y$ in $X$, then no painting
 :::try reach
 Suppose that each point of $X$ has a neighbourhood in $X$ in which ways lead from each point to every other. Let $x$ be a point of $X$. Show: if there is no way from $x$ to $y$, then there is a painting that gives them different colours.
 +++ A hint
-Which points will you paint red? You have hardly a choice.
+If $x$ is red, which points must be red too? Try to paint only those red.
 +++ Ours
 Paint red all points to which a way leads from $x$, and blue all others. Then $x$ is red and $y$ is blue.
 
@@ -433,12 +438,12 @@ Our three sets have the property too. If one moves the points of a picture only 
 # The moth
 @ Can there be no difference, and still no way?
 
-A moth flies round a lamp. It comes nearer with every round, but it never flies nearer than one metre. It begins two metres away. After one round the distance is one and a half metres, after two rounds one and a third. In coordinates: when it has turned through the angle $\varphi$, counted in full turns, with $\varphi \ge 1$, its distance from the lamp is $1 + \frac1\varphi$.
+A moth flies round a lamp. It comes nearer with every round, but it never flies nearer than one metre. It begins two metres away. After one round the distance is one and a half metres, after two rounds one and a third. In coordinates: after $v$ rounds let $\varphi = 1 + v$. Then the moth is in the direction of the angle $\varphi$, counted in full turns from the east, and its distance from the lamp is $1 + \frac1\varphi$.
 
 :::piece moth
 :::
 
-*Let the time run out.* The moth flies faster and faster, and each round takes half as long as the one before. So all of its infinitely many rounds are over at the time $1$. Where is it then?
+*Move the slider to the right.* The moth flies faster and faster. The first round takes half of the time from $0$ to $1$, and each round takes half as long as the one before. The slider ends after $24$ rounds, but the moth flies on. At the time $1$ all of its infinitely many rounds are over. Where is it then?
 
 Let $S$ be the path of the moth, and $K$ the circle with the radius $1$ around the lamp. Let $X$ consist of both.
 
@@ -504,16 +509,18 @@ So there is $\delta > 0$ such that each red point has at least the distance $\de
 A closed and bounded set in the plane, not empty, is in one piece exactly if one can come from each of its points to every other in hops as small as one likes, all of them inside the set.
 :::
 
-This explains what the word promises and what it does not. A set in one piece holds together *for everybody who sees only down to some smallest size*. A computer that draws the moth's path with pixels sees a way. That there is a single motion which does it without any hop is a stronger statement, and for the moth it is false.
+This explains what the word promises and what it does not. A set in one piece holds together *for everybody who sees only down to some smallest size*. Whatever this size is, the late rounds of the moth come closer to the circle than that, so at this size the moth's path and the circle hang together. (The drawing above stops after finitely many rounds, so through the lens a gap can still be seen.) That there is a single motion which does it without any hop is a stronger statement, and for the moth it is false.
 
 # The same table
 @ Does the difference that we can see tell everything?
 
-Now we can take up Ringel's question. Somebody has marked finitely many points on a sheet of paper, with numbers. For each three of them we write down whether one turns left or right when one goes from the first to the second and on to the third, or whether they lie on one line. That is the *table* of the picture. On a way that is allowed, the table must not change. So points that lie on one line stay on one line, and others never come onto one.
+Now we can take up Ringel's question. Somebody has marked finitely many points on a sheet of paper, with numbers. For each three of them we write down whether one turns left or right when one goes from the first to the second and on to the third, or whether they lie on one line. That is the *table* of the picture. In the first chapter it was forbidden that three points lie on one line. Now it is allowed, and the table records it. The example below answers this broader question. For pictures with no three points on one line it decides nothing.
 
-Two pictures have the same table. Is there a way from one to the other? For three and four points in general position we have proved it. For few points it is true: a theorem says so for all tables with at most eight points.
+On a way that is allowed, the table must not change. So points that lie on one line stay on one line, and others never come onto one.
 
-The space of all pictures with a given table is of the harmless kind that we know. It is described by finitely many equations and inequalities between polynomials, and near each point of such a set there are always ways. So there are only two possibilities. Either there is a way, or there is a difference. *If there is no way, the pictures must differ in something that the table does not say.* What could that be?
+Two pictures have the same table. Is there a way from one to the other? For three and four points in general position we have proved it. For few points it is true: a theorem says so for all tables with at most eight points, if the points do not all lie on one line.
+
+The space of all pictures with a given table is of the harmless kind that we know. It is described by finitely many equations and inequalities between polynomials, and near each point of such a set there are always ways. We take this theorem on trust. The proof for the thirteen points below does not need it. So there are only two possibilities. Either there is a way, or there is a difference. *If there is no way, the pictures must differ in something that the table does not say.* What could that be?
 
 ## Thirteen points
 
@@ -532,7 +539,9 @@ The picture was found by Yasuyuki Tsukamoto. It is made in this way. The points 
 To calculate with it, describe a point by three weights $(a, b, c)$. Think of the triangle as a light plate. Put the weights $a$, $b$, $c$ on the corners $1$, $2$, $3$. The point is where the plate balances. So $(1,1,0)$ is the middle between the corners $1$ and $2$, and $(1,2,0)$ is nearer to the corner $2$. Doubling all three weights changes nothing, so only their ratio matters. If the first weight is $0$, the point lies on the line $23$. If two points have the same ratio of the second to the third weight, they lie on one line with the corner $1$. The corners are $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. The point $4$ can be given the weights $(1,1,1)$, if one measures the weights at each corner in a suitable unit. Then
 $$5 = (s, 0, 1), \qquad 7 = (0, t, 1), \qquad 9 = (1, u, 0) .$$
 
-Three points lie on one line exactly if the determinant of their weights is $0$, and its sign says on which side the third one lies. All other points can be calculated, and then so can every entry of the table.
+Three points lie on one line exactly if the determinant of their weights is $0$. Its sign says on which side the third one lies, if the total weight of each point is positive and the corner $3$ lies on the left of the way from $1$ to $2$, as in the picture. For let $\lambda_1, \lambda_2, \lambda_3$ be the units at the corners, all positive, and let $T_1, T_2, T_3$ be the total weights of three points, measured with these units. Let $W$ be the matrix whose rows are the three rows of weights. Multiply its columns by the units and divide its rows by the total weights. Then multiply it from the right by the matrix with the rows $(x_i, y_i, 1)$, where $(x_i, y_i)$ are the corners. The rows of the product are the coordinates of the three points, each with a $1$ at the end. The determinant of such a matrix is the bracket of the first chapter, that is, twice the signed area. As the determinant of a product is the product of the determinants, the bracket of the three points is
+$$[123] \cdot \frac{\lambda_1\lambda_2\lambda_3}{T_1T_2T_3} \cdot \det W.$$
+(A negative weight pulls upwards. If the total of a point is negative, change the signs of all its three weights. If the total is $0$, there is no such point in the plane.) All other points can be calculated, and then so can every entry of the table.
 
 :::try ruler
 Calculate the weights of the points $6$, $8$ and $10$.
@@ -560,28 +569,28 @@ Is $s$ defined for *every* picture with this table, and does it change continuou
 +++ Ours
 Take any picture on such a way. The point $4$ is inside the triangle $123$ as before, because the table says so. So one can choose the units of the weights such that $4 = (1,1,1)$, and the change of units is continuous. The points $5$, $7$ and $9$ are on their lines, so they give numbers $s$, $t$, $u$. For example
 $$s = \frac{[523]\,[124]}{[125]\,[423]} ,$$
-with the signed areas from the beginning. None of these four areas is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table neither $1$, $3$, $7$ nor $1$, $4$, $8$ are on one line. So $t$ is neither $0$ nor $1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
+with the brackets from the first chapter. None of these four brackets is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table neither $1$, $3$, $7$ nor $1$, $4$, $8$ are on one line. So $t$ is neither $0$ nor $1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
 
 The determinant of $9$, $12$ and $13$ is never $0$ on the way. So $1 - 2s$ is never $0$. At the beginning it is $\frac12$ and at the end it is $-\frac16$. No continuous function does this without a zero. So there is no way.
 :::
 
 :::law The same table and no way
-There are two pictures of thirteen numbered points in the plane with the same table, such that every way from one to the other changes the table.
+There are two pictures of thirteen numbered points in the plane, with some triples of points on one line, that have the same table, and such that every way from one to the other changes the table.
 :::
 
 What was the difference? It is the sentence "$s$ is less than $\frac12$". In the first picture it is true, in the second it is false, and on no way that leaves the table alone can it change. It says something about the picture that one cannot read off from any three points. *It follows from the whole table that $s$ is not $\frac12$, and the table does not say on which side it is.*
 
 :::try product
-In the table there is only the sign of the product $(1 - 2s)(1 - 2t + tu - su)$. Why does the sign of a product allow two pieces, when the sign of a single factor does not? Describe a simpler set in the plane that shows the same.
+In the table there is only the sign of the product $(1 - 2s)(1 - 2t + tu - su)$. Why can the points where a product is negative form two pieces? Describe a simpler set in the plane that shows the same, and compare it with the set of all $(x, y)$ with $x < 0$.
 +++ Ours
-A product is negative if one factor is negative and the other positive, and this can happen in two ways. To come from one to the other, both factors would have to change their sign at the same moment, or one after the other. In between the product would be $0$ or positive. The simplest example is the set of all $(x, y)$ with $xy < 0$. It consists of two quarters of the plane without the axes. Somebody who is told only that $xy$ is negative does not know in which quarter they are.
+A product is negative if one factor is negative and the other positive, and this can happen in two ways. To come from one to the other, both factors would have to change their sign at the same moment, or one after the other. In between the product would be $0$ or positive. The simplest example is the set of all $(x, y)$ with $xy < 0$. It consists of two quarters of the plane without the axes. Somebody who is told only that $xy$ is negative does not know in which quarter they are. But $x < 0$ alone describes a half plane. It is convex, so it is in one piece.
 
-For three or four points this cannot happen. A sign says there on which side of *one line* a point lies, and the regions that are left are convex.
+For three or four points, no three of them on one line, this cannot happen. When all but one of them have been brought to their places, a sign says on which side of *one line* the last one lies, and the regions that are left are convex.
 :::
 
-Nikolai Mnëv showed in 1988 that there is no limit to this. The pictures with a given table can form a space of any shape that can be described by polynomial equations and inequalities, up to a deformation. So there are tables with as many pieces as one likes. And there are other questions of the same kind where nobody can expect a simple list of differences.
+Nikolai Mnëv showed in 1988 that there is no limit to this. Count two pictures as the same if a map that carries lines to lines, and does not exchange left and right, leads from one to the other. Then the pictures with a given table can form a space that has, up to a deformation, the shape of any set that is described by finitely many equations and strict inequalities between polynomials with whole coefficients. So there are tables with as many pieces as one likes. And there are other questions of the same kind where nobody can expect a simple list of differences.
 
-A chain of sticks in the plane that does not cross itself can always be straightened, without the sticks passing through each other. Robert Connelly, Erik Demaine and Günter Rote published this in 2003. With a *tree* of sticks, where several meet at one hinge, it can be impossible. There are trees with two shapes and no way from one to the other. The number of pieces can grow exponentially with the number of sticks.
+A chain of sticks in the plane with two free ends that does not cross itself can always be straightened, without the sticks passing through each other. Robert Connelly, Erik Demaine and Günter Rote published this in 2003. With a *tree* of sticks, where several meet at one hinge, it can be impossible. There are trees with two shapes and no way from one to the other. The number of pieces can grow exponentially with the number of sticks.
 
 So the law "a way or a difference" is true, and in a certain sense it does not help. The difference exists. It may be as hard to find as the way.
 
@@ -599,11 +608,11 @@ Lay the first wire on the ground and the second above it. By which angle must on
 +++ Another hint
 For three wires you need something that does not change. Choose a direction on each wire. With points $p_i$ on the wires and directions $u_i$ look at the sign of the determinant with the rows $u_1$, $u_2$ and $p_2 - p_1$. What does it do if you exchange the two wires, or turn a direction round?
 +++ Ours
-*Two wires can.* There is a line that meets both at right angles. Let it be upright. Then the first wire is horizontal, and the second one is horizontal at another height. Seen from above they cross at an angle $\theta$ between $0^\circ$ and $180^\circ$, measured from the first wire against the clock. In a mirror that contains the first wire and the upright line, one sees the first wire and the height unchanged, and the angle is $180^\circ - \theta$. So turn the second wire at its height until the angle is $180^\circ - \theta$. It never passes $0^\circ$ or $180^\circ$, so the wires are never parallel, and because of the heights they never meet.
+*Two wires can.* There is a line that meets both at right angles. Let it be upright. Then the first wire is horizontal, and the second one is horizontal at another height. Seen from above they cross at an angle $\theta$ between $0^\circ$ and $180^\circ$, measured from the first wire against the clock. In a mirror that contains the first wire and the upright line, one sees the first wire and the height unchanged, and the angle is $180^\circ - \theta$. So turn the second wire at its height until the angle is $180^\circ - \theta$. It never passes $0^\circ$ or $180^\circ$, so the wires are never parallel, and because of the heights they never meet. If another mirror is given, reflect the pair that you have now reached in the first mirror and then in the second. This leads to the image in the second mirror. Two reflections one after the other are a turn or a shift, and one can carry it out gradually, with both wires at once.
 
-*Three wires cannot.* Let $s_{12}$ be the sign of the determinant with the rows $u_1$, $u_2$, $p_2 - p_1$. It does not depend on which points of the wires one takes, for another choice adds multiples of $u_1$ and $u_2$ to the last row. The determinant is $0$ only if the wires are parallel or lie in one plane, and in one plane they meet or are parallel. So it is never $0$, and on a way, with directions that move along, the sign does not change. If one exchanges the wires, the first two rows are exchanged and the last one changes its sign, so $s_{21} = s_{12}$. If one turns the direction of one wire round, the sign changes.
+*Three wires cannot.* Let $s_{12}$ be the sign of the determinant with the rows $u_1$, $u_2$, $p_2 - p_1$. It does not depend on which points of the wires one takes, for another choice adds multiples of $u_1$ and $u_2$ to the last row. The determinant is $0$ only if the wires are parallel or lie in one plane, and in one plane they meet or are parallel. So it is never $0$. If one exchanges the wires, the first two rows are exchanged and the last one changes its sign, so $s_{21} = s_{12}$. If one turns the direction of one wire round, the sign changes.
 
-Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. As $s_{ij} = s_{ji}$, it is also the same however the wires are numbered. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
+Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. For near a given time one can choose on each wire the direction that makes an angle of less than $90^\circ$ with the direction at that time, and the point of the wire that is nearest to the origin. Near that time these directions and points move continuously, so the three determinants do too, and none of them is ever $0$. So near each time the product stays the same, and by the first law it is the same at all times. As $s_{ij} = s_{ji}$, it is also the same however the wires are numbered. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
 :::
 
 :::try rhombus
@@ -633,7 +642,7 @@ There are three kinds.
 
 *Let $ac - b^2 > 0$.* Then $ac > b^2 \ge 0$, so $a$ is not $0$, and its sign cannot change. Let $a > 0$. Then $a f(x, y) = (ax + by)^2 + (ac - b^2)y^2$, so $f$ is positive except at $(0, 0)$. Conversely, if $f$ is positive except there, then $a = f(1, 0) > 0$, and $f(-b, a) = a(ac - b^2) > 0$. If $f$ and $g$ are positive in this way, so is $(1 - t)f + tg$ for $0 \le t \le 1$. So one can go straight from $f$ to $g$. These are the bowls. For $a < 0$ take the opposite signs. These are the bowls turned upside down.
 
-*Let $ac - b^2 < 0$.* With $a = m + d$ and $c = m - d$ this says $d^2 + b^2 > m^2$. Let $m$ shrink to $0$, with $d$ and $b$ fixed. The condition remains true. Now $(d, b)$ is a point of the plane other than $(0, 0)$, and each can be brought to every other without passing through $(0, 0)$. So all of them are of one kind. These are the saddles. So a saddle can be changed on such a way until up and down are exchanged, and a bowl cannot.
+*Let $ac - b^2 < 0$.* With $a = m + d$ and $c = m - d$ this says $d^2 + b^2 > m^2$. Let $m$ shrink to $0$, with $d$ and $b$ fixed. The condition remains true. Now $(d, b)$ is a point of the plane other than $(0, 0)$, and each can be brought to every other without passing through $(0, 0)$. So all of them are of one kind. These are the saddles. For in the direction of the angle $\theta$, at the distance $1$ from the origin, $f$ has the value $m + d\cos 2\theta + b\sin 2\theta$. The greatest of these values is $m + \sqrt{d^2 + b^2} > 0$, and the least, in the direction at right angles to it, is $m - \sqrt{d^2 + b^2} < 0$. So the graph goes up in one direction and down in the other. So a saddle can be changed on such a way until up and down are exchanged, and a bowl cannot.
 :::
 
 :::try nested
@@ -645,24 +654,24 @@ Draw a narrow margin around the red points and one around the blue points. Can e
 +++ Ours
 A part of a sequence with one point from each $K_n$ converges, and its limit lies in all of them. So $K$ is not empty. Suppose that $K$ is painted with both colours, and each point has a neighbourhood in its own colour. As with the small hops there is $\delta > 0$ such that red and blue points have at least the distance $\delta$. Let $U$ consist of all points of the plane that are nearer than $\frac\delta3$ to a red point, and $V$ of those that are nearer than $\frac\delta3$ to a blue one. No point lies in both.
 
-Suppose that each $K_n$ has a point $z_n$ outside $U$ and $V$. A part of the sequence of these points converges to some $z$. It lies in all $K_n$, so in $K$, and it lies outside $U$ and $V$, since these are open. But all points of $K$ lie in $U$ or $V$. This is a contradiction. So some $K_n$ lies completely in $U$ and $V$. Paint its points in $U$ red and those in $V$ blue. Both colours occur, since $K$ is contained in $K_n$. So $K_n$ is not in one piece, a contradiction.
+Suppose that each $K_n$ has a point $z_n$ outside $U$ and $V$. A part of the sequence of these points converges to some $z$. It lies in all $K_n$, so in $K$, and it lies outside $U$ and $V$, since these are open. But all points of $K$ lie in $U$ or $V$. This is a contradiction. So some $K_n$ lies completely in the union of $U$ and $V$. Paint its points in $U$ red and those in $V$ blue. Both colours occur, since $K$ is contained in $K_n$. So $K_n$ is not in one piece, a contradiction.
 
 *Without bounds it is false.* Let $K_n$ consist of the lines $y = 0$ and $y = 1$ and of all $(x, y)$ with $x \ge n$ and $0 \le y \le 1$. Each $K_n$ is in one piece. In common they have only the two lines.
 :::
 
-## Still open
+## Two further questions
 
-*How many points does it take?* We know two pictures of thirteen points with the same table and no way between them. For at most eight points there is always a way. What is the smallest number? When Tsukamoto wrote about his example, in 2012, it was not known.
+*How many points does it take?* We know two pictures of thirteen points with the same table and no way between them. For at most eight points, not all on one line, there is always a way. What is the smallest number? When Tsukamoto wrote about his example, in 2012, it was not known.
 
-*Can one walk there?* Take a complex number $c$, begin with $0$, and repeat the step $z \mapsto z^2 + c$. The set of all $c$ for which the walk stays bounded is called the Mandelbrot set. In pictures it seems to be full of islands. Adrien Douady and John Hubbard proved that it is in one piece. Then they asked the next question. Has each point of the set arbitrarily small neighbourhoods in the set that are in one piece? In other words, is there a place in it that is like the circle of the moth? This was asked in 1984. On 20 December 2026 Manvir Jaswal announced a proof that there is no such place. A few days later Kaarel Kurik published a proof that starts from it and that a computer has checked. A week after the announcement no independent mathematician had yet confirmed the argument.
+*Does it hang together near each point?* Take a complex number $c$, begin with $0$, and repeat the step $z \mapsto z^2 + c$. The set of all $c$ for which the walk stays bounded is called the Mandelbrot set. In pictures it seems to be full of islands. Adrien Douady and John Hubbard proved that it is in one piece. Then they asked the next question. Has each point of the set arbitrarily small neighbourhoods in the set that are in one piece? A point without such neighbourhoods would be like the points on the circle of the moth. (Let $z$ be a point of that circle, and take any neighbourhood of $z$ in $X$ whose points are nearer to $z$ than $1$. It contains a point of the moth's path, at some distance $r > 1$ from the lamp. Later the moth passes the direction opposite to $z$, at a distance between $1$ and $r$. Only there has the path this distance from the lamp, and this place is farther from $z$ than $1$. So in the neighbourhood the distance from the lamp takes the values $1$ and $r$, but leaves out one between them. So it is not in one piece.) This was asked in 1984. On 20 December 2026 Manvir Jaswal announced a proof that there is no such point. A few days later Kaarel Kurik published a proof that starts from it and that a computer has checked. A week after the announcement no independent mathematician had yet confirmed the argument.
 
 :::found
 - What no small step changes does not change on any way, and what this says for signs, for tables and for the number of real roots
 - The fourteen pieces of the pictures of four points
 - When four sticks form one circuit of shapes and when two
 - How roots move, and that real ones leave the line in pairs
-- Two ways across a square meet, and what a pair of friends says about a pair of wagons
-- What spreads in a set in one piece, and that a continuous function there leaves out no value
+- In a square a way from left to right meets every way from the lower to the upper side, and what a pair of friends says about a pair of wagons
+- What spreads in a set in one piece, and that a continuous real function there takes every value between two of its values
 - Where near points are joined by ways, there is a way or a difference, and for the moth there is neither
 - Two pictures with the same table and no way between them
 :::
@@ -672,9 +681,9 @@ Suppose that each $K_n$ has a point $z_n$ outside $U$ and $V$. A part of the seq
 :::
 
 :::ours
-That there is a way is shown by a way. That there is none is shown by a difference: something that has one value here and another there, and that no small step can change. For such a thing cannot change on any way at all, also not on those that nobody has thought of. With it one can also prove that something exists. If here and there lie in different pieces, then whoever goes from one to the other all the same must meet the wall. So there is a point of the wall on each such way: a flat triangle, a double root.
+That there is a way is shown by a way. That there is none is shown by a difference: something that has one value here and another there, and that no small step can change. For such a thing cannot change on any way at all, also not on those that nobody has thought of. With it one can also prove that something exists. If here and there lie in different pieces, then whoever goes from one to the other all the same must meet the wall. So there is a point of the wall on each such way: a flat triangle, a multiple root.
 
 Sometimes another way plays the part of the wall. Where two friends have gone together, two wagons cannot pass.
 
-If near each point there are ways to all near points, there is no third possibility: either there is a way or there is a difference. But the difference may be hidden. It can be the side of a diagonal that is not there, or the number of real roots, or a sentence about a ratio that follows from the whole table and stands nowhere in it. And if a space is wild near some of its points, like the circle that the moth never reaches, then it can hold together without a gap, and still there is no way across.
+If near each point there are ways to all near points, there is no third possibility: either there is a way or there is a difference. But the difference may be hidden. It can be the side of a diagonal that is not there, or the number of real roots, or the side of $\frac12$ on which a ratio lies, when the whole table says only that it is not $\frac12$. And if a space is wild near some of its points, like the circle that the moth never reaches, then it can hold together without a gap, and still there is no way across.
 :::

@@ -18,3 +18,10 @@ source:
 references:
 - grp.extensions.false-divisible-kernel-kills-h1
 - grp.extensions.h2-of-cyclic
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: Parts 1 and 3 speak of derivations $d$, the principal ones $d_a$ and the group $H^1(Q, A)$.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Parts 2 and 3 speak of normalised $2$-cocycles $f$, coboundaries $dc$ and the group $H^2(Q, A)$.

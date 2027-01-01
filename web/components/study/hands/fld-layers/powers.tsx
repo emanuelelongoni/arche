@@ -58,7 +58,7 @@ export default function Powers() {
               : g[0].x === 1
                 ? "It lies in the small field. Here nothing is visible, and everything is hidden."
                 : k > Math.log(e) / Math.log(p) + 0.5
-                  ? "It is separable and generates the same field as before. More powers change nothing."
+                  ? "It is separable and generates the same field as before. The element may change with more powers, but the field stays the same."
                   : "Its roots are simple. It generates exactly the visible layer."}
           </p>
         </div>

@@ -23,23 +23,23 @@
     Look for two quantities or two groups of quantities in nature, technology or economy, where one drives the other, but is not driven by it.
 
     1. Write a small linear model $x'=Ax+Xy$, $y'=By$ with numbers, and say what the entries mean.
-    2. Can the corner be cleared by a shear? Decide it by the eigenvalues, or by a matrix $Z$.
-    3. If it can, find $Y$, and say what the new quantity $x-Yy$ means. If it cannot, change one number a little until it can, and compare the solutions.
-    4. Let the changed number go back to its old value. What happens to $Y$, and what happens to the solution?
+    2. Can the corner be cleared by a shear? If $A$ and $B$ have no complex eigenvalue in common, it can. Otherwise give a matrix $Y$ with $AY-YB=-X$, or a matrix $Z$ with $ZA=BZ$ for which the trace of $ZX$ is not $0$.
+    3. If it can, find $Y$, and say what the new quantity $x-Yy$ means. If it cannot, replace $A$ by $A+\varepsilon I$ with a small number $\varepsilon\ne 0$ for which $A+\varepsilon I$ and $B$ have no eigenvalue in common, solve the equation for $Y$ with this matrix, and compare the solutions.
+    4. If you had to change $A$, let $\varepsilon$ go to $0$. What happens to $Y$, and what happens to the solution with fixed initial values at a fixed time?
   good:
     - "The direction of the influence is justified and not only assumed."
-    - "You explain why $Y$ grows without bound although the solution does not jump."
+    - "If the corner could not be cleared at first, you explain why $Y$ grows without bound although the solution does not jump."
     - "You say what the model leaves out."
   why: |-
-    *No measurement can show that two eigenvalues are exactly equal.* So one has to understand what a corner that hardly can be cleared looks like.
+    *If the eigenvalues may be any real numbers, a measurement of finite precision cannot show that two of them are exactly equal.* So one has to understand what a corner that hardly can be cleared looks like.
 - id: teach-the-tower
   title: Three layers for somebody else
   question: |-
-    Explain to somebody who knows clocks, but no modules, why three layers with two elements each, under the rule "four times anything is $0$", cannot be stuck together, although each two neighbours can.
+    Explain to somebody who knows clocks, but no modules, why three layers with two elements each, under the rule "four times anything is $0$", cannot be stuck together so that each two neighbours form one clock with four hours, although each two neighbours alone can.
 
     1. Find an example from daily life in which every two neighbours fit and the whole does not. Say where the comparison is right and where it limps.
     2. Give the proof with an element that is followed through the layers.
-    3. Then change the rule to "nine times anything is $0$", with layers of three elements, and let the other person find the proof.
+    3. Then change the rule to "nine times anything is $0$", with layers of three elements of which each two neighbours shall form one clock with nine hours, and let the other person find the proof.
     4. What would you say if they ask how one can see beforehand which rules cause such trouble?
   good:
     - "The proof is complete and uses no word that you have not explained."

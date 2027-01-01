@@ -25,6 +25,16 @@ references:
 - grp.pgroups.maximal-subgroups
 - grp.sylow.existence
 - tech.put-it-inside-a-maximal-subgroup
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: It supplies the subgroup $P$ of order $p^k$ when $|G| = p^k m$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'The tower law gives $m = [G : P] = [G : M]\,[M : P] = p\,[M : P]$.'
+- atom: grp.order.maximal-subgroup-exists
+  capability: apply
+  reason: Since $G$ is finite, it guarantees that the proper subgroup $P$ lies in a maximal subgroup $M$.
 annotations:
   technique_note:
   - '[[tech.put-it-inside-a-maximal-subgroup]].'

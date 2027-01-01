@@ -18,3 +18,22 @@ task:
   form: compute
 references:
 - grp.products.eg-s4-over-klein
+requires:
+- atom: grp.products.eg-s4-over-klein
+  capability: read
+  reason: The problem takes the decomposition $S_4=V\rtimes P$ and the elements of $V$ from this example.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) asks for all subgroups $K$ lying between $V$ and $S_4$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for the order of each subgroup $K$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks which of the subgroups are normal in $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) uses $A_3$ and $S_3$, with $A_3$ as the alternating group.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The expression $S_3=A_3\rtimes\langle(1\,2)\rangle$ uses the semidirect-product notation.

@@ -21,6 +21,31 @@ references:
 - grp.classification.cyclic-orders
 - grp.extensions.cyclic-numbers
 - grp.sylow.order-pq
+requires:
+- atom: grp.extensions.cyclic-numbers
+  capability: apply
+  reason: The reduction to the test $\gcd(N,\varphi(N))=1$ is the theorem on orders for which every group is cyclic.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The values $\varphi(255)$, $\varphi(1001)$, $\varphi(21)$ and $\varphi(175)$ use Euler's function.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Multiplicativity splits each value at coprime prime factors, and the prime-power formula gives $\varphi(5^2)=5\cdot4$, producing the displayed products.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The non-cyclic witness $C_7\rtimes C_3$ for order $21$ is the non-abelian group defined under that name.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness $C_5\times C_5\times C_7$ of order $175$ is formed with the direct-product construction.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: The assertion that $C_5\times C_5\times C_7$ is non-cyclic uses that a finite product of cyclic groups is cyclic exactly when the factor orders are pairwise coprime.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $C_7\rtimes C_3$ is non-abelian, it cannot be cyclic by the theorem that cyclic groups are abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic factors $C_5$ and $C_7$ in the two witnesses are instances of cyclic groups.
 annotations:
   technique_note:
   - None from the registry. Each part applies [[grp.extensions.cyclic-numbers]] and computes $\varphi$

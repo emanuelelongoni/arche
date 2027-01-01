@@ -36,6 +36,34 @@ references:
 - tech.act-on-cosets
 - tech.interpret-the-fixed-points
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Its first part gives a minimal normal subgroup inside $L$ when $L\ne1$, which must be $N$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It describes faithful actions as those whose permutation kernel is trivial, giving the equivalence in the second part.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: It identifies the kernel $K$ with the elements fixing every point, as used when comparing it with $N$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It gives the criterion that the coset $gH$ is fixed by $n$ exactly when $g^{-1}ng\in H$.
+- atom: grp.series.eg-minimal-normal-subgroups-of-standard-groups
+  capability: apply
+  reason: It states that $S_4$ has the single minimal normal subgroup $V_4$, so $N=V_4$ in the final question.
+- atom: grp.actions.eg-s4-on-cosets-of-d4
+  capability: apply
+  reason: It supplies the subgroup $D_4$ of order $8$ in $S_4$ and the action on its cosets used in the last sentence.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $V_4$ is normal, it makes $V_4D_4$ a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|V_4|\cdot|D_4|/|V_4\cap D_4|$ as the order of $V_4D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes that order divide $24$, so together with being a power of $2$ it is at most $8$, whence $V_4D_4=D_4$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]: a kernel is a normal subgroup, and here every non-trivial one

@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) assumes $H \le G$ has index $2$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The condition is $C_G(h) \subseteq H$ for every $h \in H$ other than $e$, so centralisers are part of the statement.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks every $a \notin H$ to have order $2$, and part (c) says $t$ has order $2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (b) and (c) use abelian groups, so the definition of an abelian group is needed.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (c) forms $G = A \rtimes \langle t \rangle$, which is a semidirect product.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (c) asks whether $G \setminus A$ is a single conjugacy class.

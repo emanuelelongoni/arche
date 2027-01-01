@@ -14,7 +14,7 @@ body: '*The argument*
 
   *Step 1.* The coordinates of a product satisfy the equations. Let $p_{ij}=v_iw_j-v_jw_i$. First let the $v_i$
   and $w_i$ be letters, and work with polynomials with whole coefficients. The determinant with the rows $v,w,v,w$
-  and the columns $i,j,k,l$ is $0$. Expand it by the minors of the first two rows. This gives $2E(i,j,k,l)=0$, so
+  and the columns $i,j,k,l$ is $0$. For if one exchanges in each permutation the two columns that belong to the equal rows $1$ and $3$, the sum falls into pairs with the same product and opposite signs. In the sum over the permutations collect the terms by the two columns that the first two rows use. For each of the six choices the two orders in the first two rows and the two orders in the last two rows give a product of two minors, with the sign of the permutation that puts the chosen columns first. A choice and its complement give the same product with the same sign. So the determinant is $2(p_{ij}p_{kl}-p_{ik}p_{jl}+p_{il}p_{jk})$, and $2E(i,j,k,l)=0$, so
   $E(i,j,k,l)=0$. Now put elements of $K$ for the letters.
 
 
@@ -35,7 +35,7 @@ proves: lin.wedge.plane-test
 requires:
 - atom: lin.exterior.determinant
   capability: apply
-  reason: Expand a determinant by two rows.
+  reason: Know the determinant as a sum over permutations.
 - atom: lin.wedge.algebra
   capability: apply
   reason: Multiply the element by itself.

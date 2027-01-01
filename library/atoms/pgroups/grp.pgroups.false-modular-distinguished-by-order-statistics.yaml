@@ -11,6 +11,19 @@ source:
   first: 559
   last: 567
 references: []
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The first group in the claim is $M_{p^n}$, so you need the definition of this modular group to understand the objects being compared.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second group is written as a product of two cyclic groups, so you need the definition of the direct product operation.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_{p^{n-1}}$ and $C_p$ are cyclic groups, so you need what such a factor means.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Telling the groups apart by numbers of elements of each order requires the definition of the order of an element.
 relations:
 - relation: same-idea-as
   target: grp.pgroups.false-order-statistics-determine-p-cubed

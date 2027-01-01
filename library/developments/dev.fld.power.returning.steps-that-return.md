@@ -26,7 +26,9 @@ Take a field with $64$ elements. Every element satisfies $x^{64}=x$. Now ask for
 
 Up to $8$ all goes well. Then it goes wrong, and at the end it is right again. The equation $x^{16}=x$ has no more solutions than $x^4=x$, and $x^{32}=x$ has only $0$ and $1$.
 
-You can check the numbers. The $63$ elements other than $0$ form a cyclic group. In such a group $x^{15}=1$ has $\gcd(15,63)=3$ solutions, and with $0$ this makes $4$. In the same way $\gcd(31,63)=1$. But this only moves the riddle. Why are the greatest common divisors of $63$ with $1,3,7,15,31$ always numbers of the same form, one less than a power of $2$?
+You can check the numbers. The $63$ elements other than $0$ form a cyclic group. In such a group $x^{15}=1$ has [$\gcd(15,63)=3$ solutions][^count], and with $0$ this makes $4$. In the same way $\gcd(31,63)=1$. But this only moves the riddle. Why are the greatest common divisors of $63$ with $1,3,7,15,31$ always numbers of the same form, one less than a power of $2$?
+
+[^count]: Let $c$ generate a cyclic group with $N$ elements, and let $k\ge1$. Write $x=c^j$ with $0\le j<N$. Then $x^k=1$ says that $N$ divides $kj$, that is, $\frac N{\gcd(N,k)}$ divides $j$. There are $\gcd(N,k)$ such $j$.
 
 :::write guess line
 There is a field with $4$ elements and one with $8$. Does the first one lie in the second? Guess before you go on, and give a reason.
@@ -39,14 +41,16 @@ It sounds reasonable. Both numbers are powers of $2$, and $4$ is less than $8$. 
 But a field also multiplies. The nonzero elements of a subfield with $4$ elements would be a group with $3$ elements inside a group with $7$. And $3$ does not divide $7$.
 
 :::pause
-Find another reason, one that does not use multiplication at all but looks at the large field as a vector space over the small one.
+Find another reason, one that does not count the nonzero elements. Look at the large field as a vector space over the small one.
 +++
 If $S\subseteq E$ are finite fields, $E$ is a vector space over $S$. If $S$ has $s$ elements and the dimension is $k$, then $E$ has $s^k$ elements. But $8$ is not a power of $4$.
 :::
 
+From here on $p$ is always a prime, the characteristic of our fields, and $q$ is a power $p^r$ with $r\ge1$.
+
 The second reason says more. If a field with $p^d$ elements lies in one with $p^n$ elements, then $p^n=(p^d)^k$, so $n=dk$. So *$d$ must divide $n$*. In a field with $64=2^6$ elements only $2$, $4$, $8$ and $64$ come into question. A field with $16$ elements cannot lie there. This explains why $x^{16}=x$ cannot have $16$ solutions: by the reasoning of [the last reading][^field] they would form a field.
 
-[^field]: The solutions of $x^{p^m}=x$ in a field with $p\cdot1=0$ form a field. [Is there a field with $8$ elements, and is there only one?](/read/dev.fld.power.one-field.eight-elements)
+[^field]: For a prime $p$ and $m\ge1$, the solutions of $x^{p^m}=x$ in a field of characteristic $p$ form a field. [Is there a field with $8$ elements, and is there only one?](/read/dev.fld.power.one-field.eight-elements)
 
 It does not explain why there are $4$ solutions. And we do not know yet whether each divisor $d$ really occurs, and how often.
 
@@ -62,7 +66,7 @@ So the equation says: *after four steps of squaring, $x$ is back where it began.
 
 Now it is a question about journeys. Let $\varphi(x)=x^2$, and let $\varphi^m$ be $m$ steps. In our field $\varphi^6$ leaves everything in its place. Suppose that an element is back after $4$ steps. It is also back after $6$. Then it is back after $6-4=2$. For from its place after $4$ steps, which is $x$ itself, two more steps lead to its place after $6$ steps, and that is $x$ again.
 
-So the solutions of $x^{16}=x$ are the solutions of $x^4=x$. That was the riddle.
+Conversely, who is back after two steps is back after four, by going the two steps twice. So the solutions of $x^{16}=x$ are the solutions of $x^4=x$. That was the riddle.
 
 ::live fld-finite/steps
 
@@ -106,9 +110,9 @@ Now the riddle with the numbers $63$, $15$ and $31$ is solved as well. Compare t
 
 $$\gcd(q^m-1,\;q^n-1)=q^{\gcd(m,n)}-1 .$$
 
-This is a statement about whole numbers, and [it has a proof that needs no field][^euclid].
+This is a statement about integers, and [it has a proof that needs no field][^euclid].
 
-[^euclid]: For $m\ge n$ we have $q^m-1=q^{m-n}(q^n-1)+(q^{m-n}-1)$. So one step of Euclid's algorithm for the numbers $q^m-1$ and $q^n-1$ is one step for the exponents. This holds for every whole number $q\ge2$.
+[^euclid]: For $m\ge n$ we have $q^m-1=q^{m-n}(q^n-1)+(q^{m-n}-1)$. So $q^m-1$ and $q^n-1$ have the same common divisors as $q^{m-n}-1$ and $q^n-1$. One may subtract the smaller exponent from the larger one, as Euclid does, until one exponent is $0$. Then the other one is $\gcd(m,n)$. If one subtracts $n$ from $m$ as often as possible, $r<n$ is left, and $q^r-1$ is the remainder of $q^m-1$ on division by $q^n-1$. This holds for every integer $q\ge2$.
 
 ::proofs steps-or-powers
 
@@ -119,7 +123,7 @@ This is a statement about whole numbers, and [it has a proof that needs no field
 Now everything is ready. Let $E$ have $p^n$ elements. Take $q=p$. For each divisor $d$ of $n$ the solutions of $x^{p^d}=x$ form a subfield $E_d$ with $p^d$ elements. On the other hand let $S$ be any subfield. We have seen that $S$ has $p^d$ elements, where $d$ divides $n$. All its elements satisfy $x^{p^d}=x$. So $S$ lies in $E_d$, and both have $p^d$ elements. So $S=E_d$.
 
 :::atom fld.finite.divisors | The subfields
-Let $E$ be a field with $p^n$ elements. For each divisor $d\ge1$ of $n$ it has exactly one subfield with $p^d$ elements, and it has no others. The one for $a$ lies in the one for $b$ exactly if $a$ divides $b$.
+Let $p$ be a prime, and let $E$ be a field with $p^n$ elements. For each divisor $d\ge1$ of $n$ it has exactly one subfield with $p^d$ elements, and it has no others. The one for $a$ lies in the one for $b$ exactly if $a$ divides $b$.
 :::
 
 So the subfields of a field with $4096=2^{12}$ elements are [arranged like the divisors of $12$][^twelve]. And in our field with $64$ elements there is a field with $4$ and one with $8$ elements. Neither lies in the other. [Together they cover][^sixtyfour] only $4+8-2=10$ elements.
@@ -133,28 +137,28 @@ So the subfields of a field with $4096=2^{12}$ elements are [arranged like the d
 :::pause no
 One has a field with $4$ elements in the hand and wants to put it into a field with $64$ elements. Is there only one way to do it?
 +++
-There is only one *place*, since there is only one subfield with $4$ elements. But there are two ways to put it there. The small field has the symmetry $x\mapsto x^2$, which exchanges its two elements other than $0$ and $1$. One can apply it first.
+There is only one *place*, since there is only one subfield with $4$ elements. But there are two ways to put it there. The small field has the symmetry $x\mapsto x^2$, which exchanges its two elements other than $0$ and $1$. One can apply it first. There is no third way, since $0$ and $1$ must go to $0$ and $1$, and the two other elements to the two other elements of the subfield.
 :::
 
 ::drills lattice
 
 ## All the symmetries
 
-Are there other symmetries than the powers of $\varphi$? A symmetry *over $F$* is one that leaves each element of $F$ in its place.
+A symmetry *over $F$* is one that leaves each element of $F$ in its place. The powers of $\varphi$ are such symmetries. Are there others?
 
 First the powers. We have $\varphi^n=\mathrm{id}$. If $\varphi^k=\mathrm{id}$ with $k\ge1$, then all $q^n$ elements are roots of $X^{q^k}-X$, so $q^k\ge q^n$ and $k\ge n$. So $\mathrm{id},\varphi,\dots,\varphi^{n-1}$ are $n$ different symmetries.
 
 :::pause
 Show that there are at most $n$ symmetries of $K$ over $F$. Begin with an element $c$ whose powers are all the nonzero elements of $K$.
 +++
-There is such a $c$, as the group of nonzero elements is cyclic. Every element of $K$ is $0$ or a power of $c$. So a symmetry is known as soon as one knows where it sends $c$. The powers of $c$ span $K$ over $F$, so $F(c)=K$, and the minimal polynomial $f$ of $c$ over $F$ has degree $n$. A symmetry over $F$ does not move the coefficients of $f$. So it sends $c$ to a root of $f$, and there are at most $n$ of these.
+There is such a $c$, as the group of nonzero elements is cyclic. Every element of $K$ is $0$ or a power of $c$. So a symmetry is known as soon as one knows where it sends $c$. The space $K$ has dimension $n$ over $F$, so the $n+1$ elements $1,c,\dots,c^n$ are linearly dependent. This gives a polynomial $f\ne0$ over $F$ of degree at most $n$ with $f(c)=0$. A symmetry over $F$ does not move the coefficients of $f$. So it sends $c$ to a root of $f$, and there are at most $n$ of these.
 :::
 
 :::atom fld.frobenius.finite | One map makes them all
 Let $K$ be a field with $q^n$ elements that contains a field $F$ with $q$ elements. The symmetries of $K$ over $F$ are $\mathrm{id},\varphi,\varphi^2,\dots,\varphi^{n-1}$ with $\varphi(x)=x^q$. They are $n$ different ones, and $\varphi^n=\mathrm{id}$.
 :::
 
-So the symmetries form a cyclic group with $n$ elements. Such a group has [one subgroup for each divisor of $n$][^subgroups]. And $K$ has one field above $F$ for each divisor of $n$. This is no accident. The field with $q^d$ elements consists of all that $\varphi^d$ leaves in its place. The larger the steps, the fewer symmetries there are in the subgroup that $\varphi^d$ generates, and the more elements stay in their place. *Small group, large field.* The order is turned round.
+So the symmetries of $K$ over $F$ form a cyclic group with $n$ elements. Such a group has [one subgroup for each divisor of $n$][^subgroups]. And $K$ has one field above $F$ for each divisor of $n$. This is no accident. The field with $q^d$ elements consists of all that $\varphi^d$ leaves in its place. The larger the steps, the fewer symmetries there are in the subgroup that $\varphi^d$ generates, and the more elements stay in their place. *Small group, large field.* The order is turned round.
 
 [^subgroups]: [Why has a cyclic group one subgroup for each divisor?](/read/dev.grp.foundations.subgroups-of-cyclic.every-divisor)
 
@@ -167,7 +171,7 @@ This was your guess about $4$ and $8$. What is the smallest field that contains 
 :::
 
 :::write whole-proof proof | All subfields, with nothing in front of you
-Let $E$ be a field with $p^n$ elements. Prove: for each divisor $d\ge1$ of $n$ there is exactly one subfield with $p^d$ elements, and there are no other subfields.
+Let $p$ be a prime, $n\ge1$, and let $E$ be a field with $p^n$ elements. Prove: for each divisor $d\ge1$ of $n$ there is exactly one subfield with $p^d$ elements, and there are no other subfields.
 +++ hint
 A subfield $S$ makes $E$ into a vector space. Which equation do the elements of $S$ satisfy?
 +++ hint
@@ -185,7 +189,7 @@ For the existence, show that $X^{p^d}-X$ divides $X^{p^n}-X$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A field with $p^d$ elements lies in one with $p^n$ elements exactly if $d$ divides $n$, and not already if $p^d\le p^n$. Then it has one place there.
+- Let $p$ be a prime. A field with $p^n$ elements has a subfield with $p^d$ elements exactly if $d$ divides $n$, and not already if $p^d\le p^n$. Then it has only one.
 - The equation $x^{q^m}=x$ says that $x$ is back after $m$ steps of $x\mapsto x^q$. Who is back after $m$ steps and after $n$ is back after $\gcd(m,n)$.
 - The powers of this one map are all the symmetries over the small field.
 - An equation with a high power may be a short journey. Ask what one step does.
@@ -196,7 +200,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.fld.power.which-return
 
 :::write small-in-large proof | Two fields inside a third
-Let $E$ be a finite field with $p^n$ elements, and let $A$ and $B$ be its subfields with $p^a$ and $p^b$ elements.
+Let $p$ be a prime, let $E$ be a field with $p^n$ elements, and let $A$ and $B$ be its subfields with $p^a$ and $p^b$ elements.
 
 (a) How many elements has $A\cap B$?
 
@@ -210,7 +214,7 @@ For (c), how many elements can the subfields have together, if each of them has 
 
 (b) A subfield with $p^c$ elements contains $A$ and $B$ exactly if $a$ and $b$ divide $c$. The smallest such $c$ is the least common multiple $l$ of $a$ and $b$, which divides $n$. The subfield with $p^l$ elements lies in all the others that contain $A$ and $B$. So the answer is $p^l$.
 
-(c) Each such subfield has $p^d$ elements, where $d$ divides $n$ and $d<n$, so $d\le\frac n2$. There is at most one for each $d$. Let $m$ be the largest whole number with $m\le\frac n2$. Together they have at most $p+p^2+\dots+p^m$ elements. This is less than $p^{m+1}$. And $m+1\le n$, since $n\ge2$. So some element of $E$ is left. (Here is another way: an element whose powers are all the nonzero elements lies in no smaller field.)
+(c) Each such subfield has $p^d$ elements, where $d$ divides $n$ and $d<n$, so $d\le\frac n2$. There is at most one for each $d$. Let $m$ be the largest integer with $m\le\frac n2$. Together they have at most $p+p^2+\dots+p^m$ elements. This is less than $p^{m+1}$. And $m+1\le n$, since $n\ge2$. So some element of $E$ is left. (Here is another way: an element whose powers are all the nonzero elements lies in no smaller field.)
 :::
 
 :::write equation-in-many proof | One polynomial, many fields

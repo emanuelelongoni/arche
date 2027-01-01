@@ -14,6 +14,19 @@ for (const f of X.fractions(300)) for (const r of X.rowsOf(f)) {
 }
 assert.equal(X.rowsOf([1, 2]).length, 2);
 assert.equal(X.rowsOf([5, 12]).length, 1);
+assert.equal(X.rowsOf([9007199254740990, 9007199254740991])[0](0), 9);
+// the boxes: at the last place the words say that the picture stops
+assert.match(X.zoomWords("two", Array(X.DEEP).fill(0)), /stops/);
+// the stick: six narrow cuts at the left, then a piece into every gap: two gaps are too narrow, and the words say so
+{
+  let l = X.firstPieces;
+  for (let i = 0; i < 6; i++) l = X.lay(l, 0, 0.96);
+  assert.equal(l.length, 8);
+  const all = X.layAll(l, 0.96);
+  assert.deepEqual([all.list.length, all.why, all.thin], [13, "some", 2]);
+  assert.match(X.cutWords(all.list, false, all.why, all.thin), /2 gaps were too narrow/);
+  assert.equal(X.layAll(X.firstPieces, 0.6).why, "");
+}
 // the first fraction that is left is the first one on the list with a row that begins like this
 const LIST = X.fractions(3000), ROWS = LIST.map(X.rowsOf);
 for (let g = 0; g < 400; g++) {
@@ -45,9 +58,9 @@ for (let g = 0; g < 60; g++) {
   assert(!"70710678118654752440".startsWith(d.join("")));
   // the digits of the root, asked for one at a time: the wrong digit is the right one plus 1
   const right = [];
-  for (let k = 0; k < 60; k++) right.push((X.reply("root", right)[0] + 9) % 10);
+  for (let k = 0; k < 400; k++) right.push((X.reply("root", right)[0] + 9) % 10);
   const s = right.reduce((v, x) => v * 10n + BigInt(x), 0n);
-  const lim = 10n ** 120n / 2n;
+  const lim = 10n ** 800n / 2n;
   assert(s * s <= lim && (s + 1n) * (s + 1n) > lim);
 }
 for (const w in X.wishes) for (const n of [0, 1, 5]) words(X.penWords(w, [7, 3], n));
@@ -70,13 +83,15 @@ assert.equal(X.followed("last", [1, 2, 2, 1, 2, 1, 2]).filter((x) => x === "yes"
 assert.deepEqual(X.followed("all", [1, 2, 1, 2]), ["no", "yes", "no", "open"]);
 for (const p in X.plans) for (let g = 0; g < 200; g++) {
   // a row that comes out of a game with the plan goes on as the plan says at each of my turns
-  let d = [], turns = 0;
-  while (d.length < 14) d.push(...range(1 + int(2)).map(() => int(10))), d.push(...X.plans[p].says(d)), turns++;
-  assert(X.followed(p, d).filter((x) => x === "yes").length >= turns);
+  let d = [];
+  const mine = []; // how long the row was before each of my turns
+  while (d.length < 14) d.push(...range(1 + int(2)).map(() => int(10))), mine.push(d.length), d.push(...X.plans[p].says(d));
+  const f = X.followed(p, d);
+  assert(mine.every((j) => f[j - 1] === "yes"));
   words(X.planWords(p, d.slice(0, 14))), words(X.planWords(p, d.slice(0, int(3))));
 }
 
-// arrows: after my turn there is no chain, one ring more of the length n, and arrows never clash
+// arrows: after my turn there is no chain, at least one ring more of each length 1, …, n, and arrows never clash
 for (let g = 0; g < 200; g++) {
   let to = new Map();
   for (let n = 1; n < 5; n++) {
@@ -84,12 +99,12 @@ for (let g = 0; g < 200; g++) {
       const a = 1 + int(60), b = 1 + int(60);
       if (!to.has(a) && ![...to.values()].includes(b)) to.set(a, b);
     }
-    const old = new Map(to);
+    const old = new Map(to), count = (t) => X.walks(t).rings.reduce((c, r) => ((c[r.length] = (c[r.length] ?? 0) + 1), c), {}), before = count(old);
     to = X.myArrows(to, n, 400);
     for (const [a, b] of old) assert.equal(to.get(a), b);
     assert.equal(new Set(to.values()).size, to.size);
     const { rings, chains } = X.walks(to);
-    assert(!chains.length && rings.some((r) => r.length === n) && range(n).every((i) => to.has(i + 1)));
+    assert(!chains.length && range(n).every((l) => (count(to)[l + 1] ?? 0) > (before[l + 1] ?? 0)) && range(n).every((i) => to.has(i + 1)));
     assert.equal(rings.flat().length, to.size), words(X.arrowWords(to));
   }
 }
@@ -102,6 +117,7 @@ for (const [n, k] of [[1, 2], [3, 2], [2, 2], [4, 3], [6, 4]]) {
 
 // digits and primes: symmetric, obliging, and partners keep the lines
 assert(X.byDigits(1, 6) && X.byDigits(2, 6) && !X.byDigits(0, 6));
+assert.deepEqual([X.firstPoints("digits", 0), X.firstPoints("primes", 0), X.firstPoints("digits", 1)], [[], [], [0]]);
 const primes = X.firstPoints("primes", 40);
 assert.deepEqual(primes.slice(0, 5), [5, 13, 17, 29, 37]);
 for (const p of primes) for (const q of primes) if (p !== q) {
@@ -126,7 +142,24 @@ for (let g = 0; g < 60; g++) {
 }
 console.log(`   partners: ${none} of 60 games met a partner above the bound`);
 
-// the series: the sums keep their past and come within the margin; the same with twice as many points
+// the series: what is added is x^(m+1) times a polynomial, so the coefficients up to x^m stay as they are
+{
+  const { at, wt } = X.points(400), m = 2, s = at.map((x) => 0.3 * x - 0.2 * x * x);
+  const added = (f, eps) => {
+    const r = X.follow(at, wt, s, f, m, eps, 60), free = r.m - m, far = at.map((x, i) => [x, (r.sum[i] - s[i]) / x ** (m + 1)]).filter(([x]) => x > 0.2);
+    // a polynomial with `free` coefficients is known from `free` of its points
+    const on = range(free).map((k) => far[Math.round(((k + 0.5) * (far.length - 1)) / free)]);
+    for (const [x, y] of far) {
+      const z = on.reduce((a, [u, v], i) => a + on.reduce((p, [t], j) => (i === j ? p : (p * (x - t)) / (u - t)), v), 0);
+      assert(Math.abs(y - z) < 1e-6, `the powers up to ${m} were touched: ${y} ${z}`);
+    }
+    return r.m;
+  };
+  assert.equal(added(at.map((x, i) => s[i] + x ** 3 - 2 * x ** 4 + x ** 6), 1e-9), 6);
+  const last = added(at.map((x) => x), 0.1);
+  assert(last > 4 && last < 20, `${last}`);
+}
+// the sums come within the margin; the same with more points
 {
   const run = (n) => {
     const { at, wt } = X.points(n);
@@ -138,8 +171,6 @@ console.log(`   partners: ${none} of 60 games met a partner above the bound`);
       assert(c(0) === 0 && h.every((y, i) => Math.abs(c((i + 1) / 5) - y) < 1e-9));
       const f = at.map(c), r = X.follow(at, wt, s, f, m, X.EPS, X.MOST);
       assert(r && r.m > m && r.sum.every((v, i) => Math.abs(v - f[i]) <= X.EPS));
-      // what was added is tiny near 0, as x^(m+1) is
-      if (m > 100) at.forEach((x, i) => x < 0.05 && assert(Math.abs(r.sum[i] - s[i]) < 1e-6));
       out.push([m + 1, r.m]), (s = r.sum), (m = r.m), words(X.seriesWords(out));
     }
     return out;
@@ -147,6 +178,19 @@ console.log(`   partners: ${none} of 60 games met a partner above the bound`);
   const a = run(2400), b = run(3600);
   a.forEach((x, i) => assert(Math.abs(x[1] - b[i][1]) <= 0.02 * x[1] + 1, `${a} ${b}`));
   console.log(`   the powers for three curves: ${a.map((x) => x.join(" to ")).join(", ")}`);
+}
+// curves that jump between the heights 1 and -1: whatever is accepted holds at both ends too
+{
+  const { at, wt } = X.points(2400), out = [];
+  let s = at.map(() => 0), m = 0;
+  for (const h of [1, -1, 1, -1]) {
+    const f = at.map(X.curve(Array(5).fill(h))), r = X.follow(at, wt, s, f, m, X.EPS, X.MOST);
+    if (!r) { out.push("not found"); break; }
+    assert(at[0] === 0 && at.at(-1) === 1 && Math.abs(r.sum.at(-1) - h) <= X.EPS && r.sum[0] === 0);
+    assert(r.sum.every((v, i) => Math.abs(v - f[i]) <= X.EPS));
+    out.push(r.m), (s = r.sum), (m = r.m);
+  }
+  console.log(`   the last powers for curves that jump: ${out.join(", ")}`);
 }
 words(X.seriesWords([], true)), words(X.seriesWords([]));
 
@@ -157,6 +201,6 @@ words(X.seriesWords([], true)), words(X.seriesWords([]));
     l = X.lay(l, int(l.length - 1), rnd() < 0.5 ? 0.6 : 0.96);
     assert(X.gaps(l).length === l.length - 1 && X.gaps(l).every(([a, b]) => b > a)), words(X.cutWords(l));
   }
-  words(X.cutWords(l, true)), words(X.cutWords(l, false, true));
+  words(X.cutWords(l, true)), words(X.cutWords(l, false, "narrow")), words(X.cutWords(l, false, "full"));
   for (let i = 0, k = X.firstPieces; i < 40; i++) (k = X.lay(k, 0, 0.96)), assert(X.gaps(k).every(([a, b]) => b > a));
 }

@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Two friends walk along the shore of a round pond of radius $1$. They hold the ends of a taut cord that crosses the water. In the end both are back where they started, and *the cord was always shorter than $2$*. Then both have gone round equally often.
+Two friends walk along the shore of a round pond of radius $1$. They hold the ends of a taut cord that crosses the water. In the end both are back where they started, and *the cord was always shorter than $2$*. Then both have gone round equally often, if each round backwards takes away one round forwards.
 
 They were never at opposite points of the shore. So between them there was always one shorter arc. Let the first friend walk again, and let them slide at each moment a certain part of this arc towards the place where the second one was: nothing of it, a quarter, a half, all of it. In this way the first walk [changes into the second one][^slide] little by little, and every walk on the way comes back to its start.
 
@@ -28,26 +28,26 @@ There are more walks than one can put in an endless list. How many different *ki
 
 A walk round the pond is a map from a circle to a circle: to each moment of the round belongs a point of the shore, and at the last moment one is where one was at the first. More generally let $f$ and $g$ be continuous maps from a space $K$ to a space $Y$. They are *homotopic* if there is a film $H$ with times from $0$ to $1$ whose first picture is $f$ and whose last picture is $g$. The film is called a *homotopy*, and all the maps that are homotopic to $f$ form its *homotopy class*, its kind.
 
-If $K$ is compact and $Y$ has a distance, [a film is a path in the space of maps](/read/dev.top.mapping.compact-films.bright-ridge). So $f$ and $g$ are of the same kind if *a path in $C(K, Y)$ leads from $f$ to $g$*. The kinds are the pieces of this space that are joined by paths.
+If $K$ is compact and not empty and $Y$ has a distance, [a film is a path in the space of maps](/read/dev.top.mapping.compact-films.bright-ridge). So $f$ and $g$ are of the same kind if *a path in $C(K, Y)$ leads from $f$ to $g$*. The kinds are the pieces of this space that are joined by paths.
 
 :::pause
 Why must every walk on the way end where it began? Suppose that one drops this, and only the first and the last walk have to be closed. What becomes of the kinds?
 +++
-Then every walk can be shrunk. Let the walker stop earlier and earlier, first at the end, then after nine tenths of the time, and at last stand still at the start. So all walks would be of the same kind. *Everything depends on the space in which the path must stay.*
+Then every walk can be shrunk. Let the walker stop earlier and earlier, first at the end, then after nine tenths of the time, and at last stand still at the start. So every walk is of the same kind as standing still at some point. And one can walk from one such point to the other along the shore. So shrink the first walk, move the point, and play the shrinking of the second walk backwards. All walks would be of the same kind. *Everything depends on the space in which the path must stay.*
 :::
 
 It is tempting to look for a number now, such as the number of turns, that tells the kinds apart. [For the circle this succeeds](/read/dev.top.loops.degree-homotopy.four-bearings). But one must first define such a number, and for other spaces nobody has given us one. *So let us count the kinds without knowing them.*
 
 ## Never opposite
 
-In place of the shore take the unit sphere $S^n$ of all vectors of length $1$ in $\mathbb R^{n+1}$. The circle is $S^1$, the surface of a ball is $S^2$, and $S^0$ consists of the two numbers $1$ and $-1$. Let $f$ and $g$ be maps from any space to $S^n$ such that $f(x)$ and $g(x)$ are never opposite, so that $g(x) \ne -f(x)$ for all $x$. How do we slide along the shorter arcs with a formula?
+In place of the shore take the unit sphere $S^n$ of all vectors of length $1$ in $\mathbb R^{n+1}$. The circle is $S^1$, the surface of a ball is $S^2$, and $S^0$ consists of the two numbers $1$ and $-1$. Let $f$ and $g$ be continuous maps from any space to $S^n$ such that $f(x)$ and $g(x)$ are never opposite, so that $g(x) \ne -f(x)$ for all $x$. How do we slide along the shorter arcs with a formula?
 
 :::pause
-Go on the straight segment from $f(x)$ to $g(x)$. It leaves the sphere. How do you bring it back, and where is it used that the points are not opposite?
+Go on the straight segment from $f(x)$ to $g(x)$. If the two points are different, all points between them lie inside the sphere and not on it. How do you bring it back, and where is it used that the points are not opposite?
 +++
-Divide by the length:
+Divide each point of the segment by its distance from the centre:
 $$H(x, t) = \frac{(1 - t) \, f(x) + t \, g(x)}{\lvert (1 - t) \, f(x) + t \, g(x) \rvert}.$$
-This is continuous in $x$ and $t$ together, if the denominator is never $0$. Suppose that $(1 - t) f(x) = -t \, g(x)$. Both $f(x)$ and $g(x)$ have the length $1$, so $1 - t = t$, and then $f(x) = -g(x)$. *The segment passes through the centre only if the points are opposite.*
+This is continuous in $x$ and $t$ together, if the denominator is never $0$. Suppose that $(1 - t) f(x) = -t \, g(x)$. Both $f(x)$ and $g(x)$ have the length $1$, so $1 - t = t$, and then $f(x) = -g(x)$. *The segment passes through the centre only if the points are opposite.* If the two points are equal, the formula stays where it is.
 :::
 
 :::atom top.mapping.never-opposite | Closer than opposite
@@ -75,7 +75,7 @@ Do rounded values at finitely many points fix the kind of $f$? On the unit circl
 At each of these points $z^{101} = z$, so the two tables are the same. But the one map goes round once and the other $101$ times. Between two noted points the second goes round a whole time more, and the table does not notice.
 :::
 
-What is missing is the information *how far one may go from a noted point*. So write it down as well. A continuous map $f$ on a compact metric space is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all). So there is a whole number $m$ such that $|f(x) - f(y)| \le \frac13$ whenever $d(x, y) < \frac1m$. Choose once and for all, for each $m$, a finite set $E_m$ of points of $K$ such that every point of $K$ is closer than $\frac1m$ to one of them. *The table of $f$ consists of such a number $m$ and of the values at the points of $E_m$, up to an error of at most $\frac13$, with fractions as coordinates.*
+What is missing is the information *how far one may go from a noted point*. So write it down as well. A continuous map $f$ on a compact metric space is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all). So there is a positive integer $m$ such that $|f(x) - f(y)| \le \frac13$ whenever $d(x, y) < \frac1m$. Choose once and for all, for each positive integer $m$, a finite set $E_m$ of points of $K$ such that every point of $K$ is closer than $\frac1m$ to one of them. *The table of $f$ consists of such a number $m$ and of the values at the points of $E_m$, up to an error of at most $\frac13$, with fractions as coordinates.*
 
 :::pause
 Let $f$ and $g$ have a common table. How far apart are $f(x)$ and $g(x)$ at most?
@@ -83,7 +83,7 @@ Let $f$ and $g$ have a common table. How far apart are $f(x)$ and $g(x)$ at most
 Let $p$ be a point of $E_m$ closer than $\frac1m$ to $x$, and let $q$ be the value for $p$ in the table. Go from $f(x)$ to $f(p)$, to $q$, to $g(p)$, and to $g(x)$. Each of the four steps is at most $\frac13$. So $|f(x) - g(x)| \le \frac43 < 2$. *The two maps are never opposite, and they are of the same kind.*
 :::
 
-How many tables are there? For each $m$ the set $E_m$ is finite, and there are countably many fractions, so there are countably many lists of values. For a list of finitely many fractions is a point with fractional coordinates, and [there are countably many of these](/read/dev.top.connected.countable-holes.more-routes-than-holes). And there are countably many numbers $m$. Give each kind a table of one of its maps. Different kinds get different tables.
+How many tables are there? For each $m$ the set $E_m$ is finite, and there are countably many fractions, so there are countably many lists of values. For put the entries of two sequences into pairs, and take first the pairs for which the two numbers of the entries have the sum $2$, then those with the sum $3$, and so on. For each sum there are finitely many pairs, and among them the one whose first number is smaller comes first. So each pair has its place in one sequence. A list of three fractions is a pair of a list of two and one more fraction, and so on for each finite length. And there are countably many numbers $m$, so by the same rule the pairs of a number $m$ and a list for this $m$ can be put into one sequence. Give each kind a table of one of its maps. Different kinds get different tables.
 
 :::atom top.mapping.countably-many-kinds | The kinds can be put in a list
 Let $K$ be a compact metric space and $n \ge 0$. The continuous maps from $K$ to $S^n$ fall into at most countably many homotopy classes.
@@ -93,7 +93,7 @@ Let $K$ be a compact metric space and $n \ge 0$. The continuous maps from $K$ to
 The kinds of walks can be put in an endless list, or in a finite one. We know this without any idea of what distinguishes them. For the circle the list is infinite: the walks that go round $0$, $1$, $-1$, $2$, $-2$, $\dots$ times are all of different kinds, and there are no others.
 :::
 
-In [the grid with ten columns](/read/dev.top.mapping.ascoli.notes-in-a-grid) all functions had a common margin, and one number of columns served for all. Here there is no common margin. Each map may need a grid of its own. *That is why the tables are countably many and not finitely many.*
+In [the grid with ten columns](/read/dev.top.mapping.ascoli.notes-in-a-grid) all functions had a common margin, and one number of columns served for all. Here a common margin need not exist. For the circle the powers $z, z^2, z^3, \dots$ have none: the points $1$ and $e^{i\pi/j}$ come as close as we like when $j$ grows, but their $j$th powers are $1$ and $-1$. So no single grid serves for all maps. *But for each grid there are countably many lists of fractions, and there are countably many grids.*
 
 ## What was special about the sphere?
 
@@ -104,9 +104,9 @@ Only two things. Points that are close to each other are joined by a short path 
 :::
 
 :::pause
-Let $K$ be a single point, and let $Y$ be the space of all endless lists of the digits $0$ and $1$. What are the maps, and what are the paths?
+Let $K$ be a single point, and let $Y$ be the space of all endless lists $a = (a_1, a_2, \dots)$ of the digits $0$ and $1$, with the distance $d(a, b) = \sum_{j \ge 1} \frac{|a_j - b_j|}{2^j}$. As a product of countably many spaces with two points [it is compact](/atom/top.compact.countable-product). What are the maps, and what are the paths?
 +++
-A map is a point of $Y$, that is, a list. Along a path each digit is a continuous function with values $0$ and $1$ on an interval, so [it does not change](/read/dev.top.connected.intervals.nobody-at-a-border). So all paths stand still, and *each list is a kind of its own*. The lists cannot be put in a sequence. In this space there are different points as close as one likes that are not joined by any path.
+A map is a point of $Y$, that is, a list. Each digit depends continuously on the list, for $|a_j - b_j| \le 2^j d(a, b)$. So along a path each digit is a continuous function with values $0$ and $1$ on an interval, so [it does not change](/read/dev.top.connected.intervals.nobody-at-a-border). So all paths stand still, and *each list is a kind of its own*. The lists cannot be put in a sequence: take the list whose $j$th digit is different from the $j$th digit of the $j$th list. It is missing. In this space there are different points as close as one likes that are not joined by any path.
 :::
 
 ::drills tables
@@ -116,10 +116,10 @@ A map is a point of $Y$, that is, a list. Along a path each digit is a continuou
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Two maps are homotopic if a film leads from one to the other. Over a compact space this is a path in the space of maps.
-- Maps to a sphere that are never opposite are homotopic. One slides along the segment and divides by the length.
-- So the homotopy classes are open and closed, and different ones have at least the distance $2$.
-- A rough table fixes the kind, if it says also how fine it is. There are countably many tables, so there are at most countably many kinds.
+- Two maps are homotopic if a film leads from one to the other. If the source is compact and not empty and the target has a distance, this is a path in the space of maps.
+- Maps to a sphere that are never opposite are homotopic. One slides along the segment and divides each of its points by the distance from the centre.
+- So for a nonempty compact source the homotopy classes of maps to a sphere are open and closed, and different ones have at least the distance $2$.
+- For a compact *metric* source and a sphere as target a rough table fixes the kind, if it says also how fine it is. There are countably many tables, so there are at most countably many kinds.
 - For this one need not know what distinguishes the kinds.
 :::
 
@@ -162,15 +162,15 @@ Let $U$ be an open subset of $\mathbb R^n$, and let $K$ be a nonempty compact me
 
 (b) Conclude that the continuous maps from $K$ to $U$ fall into at most countably many homotopy classes.
 
-(c) The invertible real matrices with $n$ rows and columns are an open subset of the space of all matrices. What do you learn about families of invertible matrices? Give two maps from a single point to this space that are not homotopic.
+(c) The invertible real matrices with $n$ rows and columns are an open subset of the space of all matrices. What do you learn about families of invertible matrices? For $n \ge 1$ give two maps from a single point to this space that are not homotopic.
 +++ hint
 In (a), how far is $f(K)$ from the points outside of $U$?
 +++ hint
-In (b) the table needs one more entry, since $\varepsilon$ depends on $f$.
+The number $\varepsilon$ in (a) may depend on $f$. For (b), try to note one more positive integer $k$ with $\frac1k \le \varepsilon$ in the table.
 +++
 (a) If $U = \mathbb R^n$, every $\varepsilon$ will do. Otherwise the distance of $f(x)$ from the closed set outside of $U$ is a continuous and positive function of $x$, so it has a least value $\varepsilon > 0$ on the compact space $K$. If $|f(x) - g(x)| < \varepsilon$, then all points $(1 - t) f(x) + t g(x)$ have a distance less than $\varepsilon$ from $f(x)$, so they lie in $U$. This is a homotopy.
 
-(b) Let $k$ be a whole number with $\frac1k \le \varepsilon$. A table of $f$ consists of $k$, of a number $m$ with $|f(x) - f(y)| < \frac1{4k}$ whenever $d(x, y) < \frac1m$, and of values with rational coordinates for the points of $E_m$, with errors less than $\frac1{4k}$. If $f$ and $g$ have the same table, then $|f(x) - g(x)| < \frac1k \le \varepsilon$ for all $x$, so they are homotopic. There are countably many tables.
+(b) For each positive integer $m$ fix a finite set $E_m$ as on this page. Let $k$ be a positive integer with $\frac1k \le \varepsilon$. A table of $f$ consists of $k$, of a positive integer $m$ with $|f(x) - f(y)| < \frac1{4k}$ whenever $d(x, y) < \frac1m$, and of values with rational coordinates for the points of $E_m$, with errors less than $\frac1{4k}$. If $f$ and $g$ have the same table, then $|f(x) - g(x)| < \frac1k \le \varepsilon$ for all $x$, so they are homotopic. There are countably many tables.
 
-(c) A family of invertible matrices that depends continuously on a point of $K$ is a map from $K$ to this open set. So there are at most countably many kinds of such families. For a single point, take a matrix with a positive determinant and one with a negative determinant. Along a path of invertible matrices the determinant is continuous and never $0$, so its sign does not change.
+(c) A family of invertible matrices that depends continuously on a point of $K$ is a map from $K$ to this open set. So there are at most countably many kinds of such families. For a single point, take the unit matrix and the diagonal matrix with the entries $-1, 1, \dots, 1$. Their determinants are $1$ and $-1$. Along a path of invertible matrices the determinant is continuous and never $0$, so its sign does not change.
 :::

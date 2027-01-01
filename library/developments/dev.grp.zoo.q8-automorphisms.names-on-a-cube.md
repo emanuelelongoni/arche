@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-There are five groups with eight elements. How many symmetries have they, renamings that respect all products? Books call them *automorphisms*.
+Up to isomorphism there are [exactly five groups with eight elements](/atom/grp.classification.order-8). How many symmetries have they, renamings that respect all products? Books call them *automorphisms*.
 
 | group | symmetries |
 |---|---|
@@ -22,7 +22,7 @@ There are five groups with eight elements. How many symmetries have they, renami
 The last one has the elements $\pm 1, \pm i, \pm j, \pm k$. The squares of $i$, $j$, $k$ are $-1$, and
 $$\begin{aligned} ij &= k, & jk &= i, & ki &= j, \\ ji &= -k, & kj &= -i, & ik &= -j . \end{aligned}$$
 
-A renaming exchanges the six elements $\pm i, \pm j, \pm k$. To see that it is a symmetry one would have to check many products. *Do you know a thing with six places that are all alike, on which one can see all $24$ at once?*
+A symmetry leaves $1$ alone, and also $-1$, the only element of order two. So it permutes the six elements $\pm i, \pm j, \pm k$. To see that such a permutation is a symmetry one would have to check many products. *Do you know a thing with six places that are all alike, on which one can see all $24$ at once?*
 
 :::write guess line
 Which thing could it be?
@@ -54,11 +54,13 @@ $S_3$ has exactly six symmetries, and all are [conjugations](/read/dev.grp.self.
 
 Here the six conjugations are six different maps, because only $e$ commutes with everything. So the bound is reached.
 
-:::atom grp.homs.aut-of-v4 | The group with three equal elements
-Every permutation of the three elements $a, b, c$ of $V_4$ is a symmetry. So there are six.
+:::atom grp.homs.aut-of-v4 | Three elements that are all alike
+Let $a, b, c$ be the three elements of $V_4$ other than $e$. Every permutation of them that leaves $e$ alone is a symmetry. So there are six.
 :::
 
-Here one looks at the table: the product of any two of them is the third, and this rule does not prefer any.
+Here one looks at the table: each of the three has the square $e$, the product of two different ones is the third, and these rules do not prefer any.
+
+In [$C_4 \times C_2$](/atom/grp.pgroups.aut-of-c4-times-c2) a generator of the first factor can go to any of the four elements $x$ of order four. The generator of the second factor can then go to an element $y$ of order two that is not a power of $x$, and there are two. Every such pair does: $x$ and $y$ commute and generate the group, so $x^my^n$ runs through all eight elements and is multiplied by the same rule as before. That gives $4 \cdot 2 = 8$.
 
 ::drills bound
 
@@ -66,12 +68,14 @@ Here one looks at the table: the product of any two of them is the third, and th
 
 For the quaternion group $i$ and $j$ are enough, since $k = ij$. Where can they go? For $i$ there are six places, the elements of order four. For $j$ the place of $i$ and the opposite one are then taken, because $j$ is not a power of $i$. So four are left, and there are at most $6 \cdot 4 = 24$ symmetries.
 
-And now the thing with six places. [Write the names on the faces of a cube][^cube], so that $x$ and $-x$ lie opposite. Look at a corner where $i$, $j$ and $k$ meet. If you go round it from $i$ to $j$ to $k$, you go against the clock.
+And now the thing with six places. [Write the names on the faces of a cube][^cube], so that $x$ and $-x$ lie opposite. There are two ways to do this that no turn carries into one another. Choose the one in which you go against the clock, seen from outside, if you go from $i$ to $j$ to $k$ round the corner where these three meet.
 
 [^cube]: ![cube]
   Three faces of the cube. Against the clock round this corner stand $i$, $j$, $k$. On the hidden faces are $-i$, $-j$, $-k$.
 
 *All products can be read from the cube.* Take two faces that share an edge, first $x$ and then $y$. At one of the two ends of the edge one goes against the clock from $x$ to $y$. The third face at this corner is $xy$. If one takes $yx$ in place of $xy$, one must use the other end of the edge, and there one finds the opposite face.
+
+*Why is this right for every pair of neighbours?* At the corner of the figure one reads $ij = k$, $jk = i$ and $ki = j$. That is right. If $x$ and $y$ change places, one reads the opposite face, and the product changes its sign, too. Now replace $x$ by $-x$. The mirror halfway between these two faces exchanges them and leaves the other four in their places. But it makes "with the clock" out of "against the clock". So for $-x$ and $y$ one must use the other end of the edge than the image of the old one, and one reads the opposite face again. That is right, since $(-x)y = -(xy)$. The same holds for $y$. In this way one gets from the three pairs to all $24$.
 
 :::pause
 Read $ji$ and $k\,j$ from the cube.
@@ -113,7 +117,7 @@ $$xy = (1\,3\,4\,2) \quad\text{and}\quad x'y' = (3\,4) .$$
 The first has order four, the second order two.
 :::
 
-*The product tells.* A symmetry carries $xy$ to $x'y'$, so these must have the same order as well, and the same holds for every other expression in $x$ and $y$. In $S_4$ there are $8$ circles of three and $6$ circles of four, so $48$ pairs, and each pair generates $S_4$, [by the same argument as for these two](/atom/grp.self.false-orders-suffice). But one symmetry can carry a given pair only to one other pair. If all $48$ could be reached, there would be at least $48$ symmetries. [There are only $24$](/atom/grp.permutations.aut-of-sn).
+*The product tells.* A symmetry carries $xy$ to $x'y'$, so these must have the same order as well, and the same holds for every other expression in $x$ and $y$. In $S_4$ there are $8$ circles of three and $6$ circles of four, so $48$ pairs, and each pair generates $S_4$, [by the same argument as for these two](/atom/grp.self.false-orders-suffice). But one symmetry carries a given pair to exactly one pair, possibly to itself. If all $48$ could be reached, there would be at least $48$ symmetries. [There are only $24$](/atom/grp.permutations.aut-of-sn).
 
 ::drills no-symmetry
 
@@ -130,7 +134,7 @@ Which products must be checked for a turn? Sort them by the position of the two 
 
 *At least $24$.* Let $\rho$ be a turn of the cube. Let it move the six names as it moves the faces, and leave $1$ and $-1$ alone. This is a permutation $f$ of the group. Let $x$ and $y$ be two of the six names.
 
-If $y = x$, then $xy = -1$, and $f(x)f(y) = f(x)^2 = -1$. If $y = -x$, then $xy = 1$. The turn carries opposite faces to opposite faces, so $f(y) = -f(x)$ and $f(x)f(y) = 1$. Otherwise the faces share an edge, and $xy$ is the third face at that end of the edge where one goes from $x$ to $y$ against the clock. A turn carries this corner to a corner, and there one goes from $f(x)$ to $f(y)$ against the clock. So $f(x)f(y)$ is the image of the face $xy$, which is $f(xy)$. For products with $1$ and $-1$ the claim is true because opposite faces stay opposite.
+If $y = x$, then $xy = -1$, and $f(x)f(y) = f(x)^2 = -1$. If $y = -x$, then $xy = 1$. The turn carries opposite faces to opposite faces, so $f(y) = -f(x)$ and $f(x)f(y) = 1$. Otherwise the faces share an edge, and $xy$ is the third face at that end of the edge where one goes from $x$ to $y$ against the clock. We know this for $ij = k$, $jk = i$ and $ki = j$. If $x$ and $y$ change places, or if one of them is replaced by the opposite face, then both the product and the face that one reads change to the opposite, as we have seen. A turn carries this corner to a corner, and there one goes from $f(x)$ to $f(y)$ against the clock. So $f(x)f(y)$ is the image of the face $xy$, which is $f(xy)$. For products with $1$ and $-1$ the claim is true because opposite faces stay opposite.
 
 So $f$ is a symmetry. Two different turns do different things with the faces. There are $24$ turns, so there are at least $24$ symmetries.
 :::
@@ -144,13 +148,13 @@ So $f$ is a symmetry. Two different turns do different things with the faces. Th
 ## Problems
 
 :::write two-dice proof | Two kinds of dice
-On a die the numbers on opposite faces add up to $7$.
+On a die each of the numbers from $1$ to $6$ stands on one face, and the numbers on opposite faces add up to $7$.
 
 (a) How many different dice are there, if two count as equal when one can be turned so that it looks like the other?
 
-(b) Write the names $\pm i, \pm j, \pm k$ on a cube so that opposite faces bear $x$ and $-x$, and this time so that at the corner of $i$, $j$, $k$ they follow each other *with* the clock. Read products by the old rule, against the clock. What product does one read for two faces $x$ and $y$?
+(b) Write the names $\pm i, \pm j, \pm k$ on a cube so that opposite faces bear $x$ and $-x$, and this time so that at the corner of $i$, $j$, $k$ they follow each other *with* the clock. Read products by the old rule, against the clock. What product does one read for two faces $x$ and $y$ that share an edge?
 
-(c) Let a mirror carry the cube to itself. It permutes the six names. Leave $\pm1$ alone. Show that the resulting map $f$ satisfies $f(xy) = f(y)f(x)$ for all $x$ and $y$.
+(c) Take the cube of this page again. Let a mirror carry it to itself. It permutes the six names. Leave $\pm1$ alone. Show that the resulting map $f$ satisfies $f(xy) = f(y)f(x)$ for all $x$ and $y$.
 
 (d) How many permutations of the quaternion group turn all products around in this way?
 +++ hint

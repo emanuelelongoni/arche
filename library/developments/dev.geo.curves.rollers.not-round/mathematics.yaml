@@ -1,14 +1,14 @@
 # The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
 - id: reuleaux
   place: '"Only the width counts"'
-  claim: The Reuleaux triangle with sides 1 has the width 1 in every direction, the length pi and the area (pi - sqrt 3)/2. When it rolls on a line, the
+  claim: The Reuleaux triangle built on an equilateral triangle with straight sides 1 has the width 1 in every direction, the length pi and the area (pi - sqrt 3)/2. When it rolls on a line, the
     height of its middle lies between 1 - 1/sqrt 3 and 1/sqrt 3.
   lean:
     status: open
     scope: To be written.
 - id: rounded
   place: The problem "Round off the corners"
-  claim: The points within the distance r of a Reuleaux triangle of width 1 form a set of constant width 1 + 2r, whose border consists of three arcs of
+  claim: For r > 0 the points within the distance r of a filled Reuleaux triangle of width 1 form a set of constant width 1 + 2r, whose border consists of three arcs of
     radius 1 + r and three of radius r, each with the angle 60 degrees.
   lean:
     status: open
@@ -22,8 +22,15 @@
     scope: To be written.
 - id: coin
   place: The drill on the coin with seven arcs
-  claim: The shape bounded by seven equal arcs of radius w around the opposite corners of a regular polygon with seven corners has constant width w, and
-    each arc has the angle pi/7.
+  claim: Take a regular polygon with seven corners whose longest diagonals have the length w, and join neighbouring corners by the minor arc of radius
+    w around the opposite corner. The shape bounded by these arcs has constant width w, and
+    each arc has the angle pi/7. For the direction turns by pi/7 at each corner, too, and half a turn leads from an arc to the corner that is its centre.
+  lean:
+    status: open
+    scope: To be written.
+- id: barbier-every-shape
+  place: The margin note after Barbier's theorem
+  claim: Let K be a compact convex set in the plane with interior points and with the width w. The length of its border, the least upper bound of the lengths of inscribed polygons, is the integral of w from 0 to pi.
   lean:
     status: open
     scope: To be written.

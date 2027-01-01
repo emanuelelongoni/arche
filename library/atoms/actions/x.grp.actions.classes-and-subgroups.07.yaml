@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is $H \trianglelefteq G$, and the quoted lines to be ordered use that normality.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis fixes the index through $[G:H] = p$ with $p$ prime.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Line **C** puts $C = C_G(x)$, so the centraliser notation is part of the text to be judged.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The goal compares $\mathrm{cl}_G(x)$ and $\mathrm{cl}_H(x)$, so conjugacy classes in a subgroup are needed.

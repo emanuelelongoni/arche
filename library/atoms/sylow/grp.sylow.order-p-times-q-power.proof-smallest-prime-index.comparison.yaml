@@ -19,3 +19,28 @@ source_proof_group:
 references:
 - grp.sylow.existence
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.sylow.index-below-p.proof-narrow-the-count
+  capability: read
+  reason: This is the order proof of the first theorem, which counts Sylow subgroups.
+- atom: grp.sylow.index-below-p.proof-core-of-the-sylow
+  capability: read
+  reason: This is the core proof of the first theorem, grouped with the coset-and-factorial idea.
+- atom: grp.sylow.order-p-times-q-power.proof-smallest-prime-index
+  capability: read
+  reason: This is the smallest-prime proof of the order $p q^k$ theorem, which the comparison places under the coset-action-and-factorial idea.
+- atom: grp.sylow.order-p-times-q-power.proof-special-case
+  capability: read
+  reason: This is the other proof of the order $p q^k$ theorem, which the comparison counts among the two proofs at issue.
+- atom: grp.sylow.normal-core-of-a-sylow.proof-coset-action
+  capability: read
+  reason: This is the sole proof of the theorem on the core, used as the third instance of the coset-and-factorial idea.
+- atom: grp.sylow.counting
+  capability: read
+  reason: One of the two ideas compared is counting the Sylow subgroups with the full counting theorem.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The coset-action idea needs a Sylow subgroup, and the comparison explicitly invokes existence of a subgroup of the right index.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The comparison says uniqueness of the Sylow subgroup comes from the criterion that a Sylow subgroup is normal exactly when it is the only one.

@@ -8,7 +8,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Throw a hundred dice and lay them in a row, just as they fell. Now choose one of the first six in secret and read it. If it shows $4$, go on by four dice and read that one. Go on by as many dice as it shows, and so on, until the next step would lead out of the row. Then you stop on some die.
+Throw a hundred dice and lay them in a row, just as they fell. Now choose one of the first six in secret, without looking at the numbers, and read it. If it shows $4$, go on by four dice and read that one. Go on by as many dice as it shows, and so on, until the next step would lead out of the row. Then you stop on some die.
 
 The dice were thrown only once, and they lie still. Six people can choose six different beginnings.
 
@@ -22,7 +22,7 @@ How likely is it that all six end on the same die? Write down a chance in percen
 
 ## The one who is behind
 
-Take two of the six walkers. They stand at different places, at most five dice apart. Which one of them moves first makes no difference, since the dice lie still. So we make a rule that helps us: *as long as they are apart, the one who is behind moves.*
+The dice are fair and independent of each other. The starts are chosen without looking at the dice, and we uncover each number only when it is read. First let the row go on for ever, so that nobody has to stop. Take two of the six walkers. They stand at different places, at most five dice apart. The dice lie still, so the path of each walker through the row is fixed, whichever of them we follow first. Only the number of moves until they are together depends on the order. So we make a rule that helps us: *as long as they are apart, the one who is behind moves.*
 
 :::pause
 The walker who is behind is $g$ places behind the other one, with $1 \le g \le 5$. What is the chance that they are together after this one move?
@@ -39,29 +39,29 @@ Two walkers in one row of dice. The one who is behind moves, until the other one
 :::
 
 :::atom prob.mixing.dice-row | Six walkers on a row of dice
-The chance that two walkers are still apart after $j$ such moves is $\left(\frac56\right)^j$. In a row of $98$ dice all six paths have run into one with a chance of more than $98$ percent.
+The chance that two walkers are still apart after $j$ such moves is $\left(\frac56\right)^j$. With a chance of more than $98$ percent all six paths have run into one within the first $98$ dice.
 :::
 
 :::pause
-Why $98$ dice? The places of two walkers have at most the sum $11$ at the beginning, and each move makes the sum larger by at most $6$. How many moves of the one who is behind are there surely room for, as long as the two are apart?
+Why $98$ dice? The places of two walkers have at most the sum $11$ at the beginning, and each move makes the sum larger by at most $6$. How many moves can we allow, if a meeting within these moves must surely lie among the first $98$ dice?
 +++
-After $31$ moves the sum is at most $11 + 186 = 197$. If the two are together then, their place is at most $98$. The chance to be still apart is $\left(\frac56\right)^{31} < 0.0036$. Now compare one walker with each of the other five. The chance that at least one of these five meetings fails is at most five times as large, and this is less than $0.018$.
+After at most $31$ moves the sum is at most $11 + 186 = 197$. So if the two meet by then, twice their place is at most $197$, and their place is at most $98$. The chance to be still apart after $31$ moves is $\left(\frac56\right)^{31} < 0.0036$. Now compare one walker with each of the other five. The chance that at least one of these five meetings fails is at most five times as large, and this is less than $0.018$. If all five succeed, all six paths are the same from the last of these five meeting places on. A row that ends after $98$ dice or later contains this place, so there all six stop on the same die.
 :::
 
-The estimate is generous. A computer finds that for a hundred dice all six agree in more than $99.9$ percent of all rows, and that already $52$ dice give more than $98$ percent.
+The estimate is generous. One can calculate the chance exactly, if one builds the row from its end. For each of the first six dice remember only which of the others leads to the same end. If one puts a new die in front and it shows $d$, it leads to the same end as the die that was at the place $d$ before, or it is an end itself if there was none. So only the finitely many ways to divide six places into groups have to be followed, with six equally likely numbers in each step. This gives a chance of more than $99.9$ percent that all six agree in a row of a hundred dice, and already $52$ dice give more than $98$ percent.
 
 So the end knows almost nothing of the choice, although no die was thrown after the choice. *What makes one forget is not that something new happens. Two pasts have led to the same present, and only the present decides how one goes on.*
 
-Magicians use this. Somebody counts secretly through a deck of cards in this way, and the magician names their last card, because the magician has counted secretly, too. The trick is known as *Kruskal's count*, after Martin Kruskal.
+Magicians use this. Somebody counts secretly through a deck of cards in this way. The magician counts secretly, too, from a beginning of their own, and names the last card of their own count. If the two paths have met, it is the right card. The trick is known as *Kruskal's count*, after Martin Kruskal.
 
 ::drills row
 
 ## Only the present counts
 
-A walk of this kind has a name.
+A walk of this kind has a name. (In a finite row think of one more state, "finished". One goes there when the next step would lead out of the row, and stays there for ever. Each die is read at most once, so for a single walker the chances of the next step depend only on the place.)
 
 :::atom prob.chains.chain | Markov chains
-Let $S$ be a finite set of places, also called *states*. For each state $x$ let $p_{xy} \ge 0$ be the chance to go from $x$ to $y$ in the next step, with $\sum_y p_{xy} = 1$. A walk that follows these chances, whatever happened before it came to $x$, is a *Markov chain*.
+Let $S$ be a finite set of places, at least one, also called *states*. For each state $x$ let $p_{xy} \ge 0$ be the chance to go from $x$ to $y$ in the next step, with $\sum_y p_{xy} = 1$. A walk that follows these chances, whatever happened before it came to $x$, is a *Markov chain*.
 :::
 
 Write the chances as a square $P$, with a row for each state. Its rows have the sum $1$. If one wants the chances after two steps, one adds up over the place in the middle: $\sum_z p_{xz}p_{zy}$. This is the entry of $P^2$. In the same way [the chances after $t$ steps are the entries of $P^t$](/atom/prob.chains.steps).
@@ -82,7 +82,7 @@ We say that a chain *forgets its start* if for every place $z$ and any two start
 Must a chain forget? If there are two parts, and one can never get out of either of them, then surely not. But suppose that one can get from every place to every place. Such a chain is called *irreducible*. It seems that nothing can prevent this walk from forgetting.
 
 :::pause no
-A knight jumps about on an empty chessboard, each possible move with the same chance. A knight can reach every square from every square. Does this walk forget its start?
+A knight jumps about on an empty chessboard, each possible move with the same chance. A knight can reach every square from every square: two squares with a common side are joined by three moves, for example $(0, 0) \to (1, 2) \to (3, 1) \to (1, 0)$. This needs a piece of four by three squares. On the board there is always room for it, if one turns or mirrors the way and perhaps runs through it from the other end. Does this walk forget its start?
 +++
 No. A knight changes the colour of its square in every move. If it stands on a white square after $1000$ moves, it began on a white one. Two knights that begin on squares of different colours are never on the same square *at the same time*, however long they jump.
 :::
@@ -96,7 +96,7 @@ So [it is not enough that one can get everywhere](/atom/prob.mixing.false-period
 :::pause no
 Is it necessary that one can get from every place to every place?
 +++
-No. Think of a trap that can be reached from everywhere and that nobody leaves. In the end all walkers are in the trap, and nobody can see from where they came.
+No. Think of a single trap that can be reached from everywhere and that nobody leaves. With finitely many states the chance to be still outside after $t$ steps tends to $0$: from every place one gets into the trap within some fixed number of steps with at least a fixed positive chance. So for every start the chance to be in the trap tends to $1$, and the start is forgotten. (After a finite time a walker may well be still outside.)
 :::
 
 ::drills knights
@@ -133,7 +133,7 @@ Suppose that the chain forgets, and take two starts $x$ and $y$. After $t$ steps
 
 This way to prove something is called *coupling*: one lets two random things run together, so that their meeting says what one wants to know.
 
-In the usual words one asks [whether the lengths of the round trips have a common divisor](/read/dev.lin.positive.zeros.three-year-beetles). Two walkers decide the question without divisors, and also for chains with a trap.
+If one can get from every place to every place, the usual question is [whether the lengths of the round trips have a common divisor greater than $1$](/read/dev.lin.positive.zeros.three-year-beetles). Two walkers decide the question without divisors, and also for chains in which one cannot get everywhere, for example with a trap.
 
 ::live prob-chains/own-pair
 
@@ -160,7 +160,7 @@ Why do they settle at all, and do not only become equal? The chances after $s + 
 What does this distribution say about the walk? [Where the walker is in the long run](/read/dev.prob.chains.share.knight-in-the-corner) is the next question, and it has an answer for the knight, too.
 
 :::recall guess
-With a hundred dice all six end on the same die in more than $99.9$ percent of all rows, and a longer row makes it still more certain. Whoever thought of six different ends has looked at the choice, which stays different, and not at the paths, which run into one. From a common place nobody can see where they came from. And this would remain true with other numbers on the dice, as long as two paths can hit each other. This was your guess:
+With a hundred dice all six end on the same die in more than $99.9$ percent of all rows, and a longer row makes it still more certain: paths that have met stay together, and a further die at the end can make all six agree that did not agree before. (Let a row of $n \ge 6$ dice show $n - 1$ twos and then a one. Some of the six end on the die $n - 1$ and the others on the die $n$. One more die, whatever it shows, brings all of them to the die $n + 1$.) Whoever thought of six different ends has looked at the choice, which stays different, and not at the paths, which run into one. From a common place nobody can see where they came from. With other positive numbers on the dice it is still true that paths stay together once they have met. But how likely a meeting is depends on the numbers. This was your guess:
 :::
 
 ## What to take with you
@@ -169,9 +169,10 @@ With a hundred dice all six end on the same die in more than $99.9$ percent of a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To compare two chances, let two walkers run and ask when they meet.
-- The two may do together whatever they like, as long as each one alone follows the rule.
+- The two may do together whatever they like, as long as each one alone follows the rule. Then the chances at the time $t$ differ at most by the chance that the two are apart at this time.
+- If they also stay together after they have met, this is the chance that they have not yet met.
 - "One can get everywhere" is not enough. Two walkers must be able to be at one place at the same time.
-- If in each block of steps something succeeds with a chance of at least $\varepsilon$, whatever happened before, then the chance that it never succeeds is $0$, and it falls at least geometrically.
+- If in each block of steps something succeeds with a chance of at least $\varepsilon$, whatever happened before, and $\varepsilon > 0$ is the same for all blocks, then the chance that it has not succeeded in the first $j$ blocks is at most $(1 - \varepsilon)^j$. So the chance that it never succeeds is $0$.
 :::
 
 ## Problems
@@ -191,19 +192,21 @@ Suppose now that all round trips are even. Let $x$ and $y$ be the two ends of a 
 :::write cards proof | The trick with cards
 Kruskal's count is done with $52$ cards in random order. An ace counts $1$, a jack, a queen or a king counts $5$, and every other card counts its number. You begin at one of the first ten cards.
 
-(a) Why is it good for the trick that a king counts $5$ and not $10$?
+(a) Why might it help the trick that a king counts $5$ and not $10$?
 
-(b) Consider an endless row of cards whose values are drawn independently and in the same way, each of the numbers $1, \ldots, 10$ with a positive chance, and let $\varepsilon$ be the least of these ten chances. Two walkers are at different places, at most $9$ apart. Show that the walker who is behind hits the other one in each move with a chance of at least $\varepsilon$, as long as they are apart.
+(b) Now consider an endless row of cards whose values are drawn independently and in the same way, each of the numbers $1, \ldots, 10$ with a positive chance, and let $\varepsilon$ be the least of these ten chances. Two walkers are at different places, at most $9$ apart. Show that the walker who is behind hits the other one in each move with a chance of at least $\varepsilon$, as long as they are apart.
 
 (c) Why does this proof not hold word for word for a real deck?
 +++ hint
 For (b), how far apart can the two be after a move?
 +++
-(a) Small steps mean that more cards are visited. So there are more chances to meet before the row ends.
+(a) Let the walker behind move. Then the two are always at most $9$ apart, as (b) shows, so a card that counts $10$ never leads to a meeting in this move. A king that counts $5$ does so if the distance is $5$. Also more cards are read on average before the row ends. For follow one walker. Each card that is read is a random one of those not yet read. So we may use the same sequence of cards for both rules. With kings that count $5$ the walker is after each number of cards at most as far as with kings that count $10$, and sometimes one card more fits into the row.
+
+This makes it plausible that the trick succeeds more often, but it is no proof. There are single decks in which it works with $10$ and fails with $5$. Let two people begin at the places $1$ and $2$. Put a king at $1$, nines at $2$, $43$ and $46$, tens at $6$, $16$, $26$ and $36$, and eights at $11$, $19$, $27$ and $35$. If the king counts $10$, both come to $11$. If it counts $5$, the first one ends at $46$ and the second one at $52$.
 
 (b) The one who is behind moves by at least $1$ and at most $10$ places. So if they were at most $9$ apart before, they are at most $9$ apart after the move. If the distance is $g$, with $1 \le g \le 9$, the card must have the value $g$, and this has a chance of at least $\varepsilon$. As in the row of dice nobody has moved from this card before, so it is independent of the past.
 
-(c) In a real deck the values are not independent. If many small cards have been seen, fewer are left. So the chance in each move depends on the past. The trick still works in most cases, but this has to be shown in another way.
+(c) In a real deck the values are not independent. If many small cards have been seen, fewer are left. So the chance in each move depends on the past. How often the trick works with a real deck has to be found in another way.
 :::
 
 :::write lost proof | Nothing in between

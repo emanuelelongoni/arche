@@ -46,7 +46,7 @@ piles:
       load: 2
       belief: The other roots cannot be found without solving the equation.
     form: choice
-    question: Let $a$ be a root of $x^3-3x+1$. Then $a^2-2$ is another root. Which is the third?
+    question: Let $a$ be a complex root of $x^3-3x+1$. Then $a^2-2$ is another root. Which is the third?
     options:
     - $2-a-a^2$
     - $a-a^2+2$
@@ -56,7 +56,8 @@ piles:
     - The sum of the three would be $2a$.
     - The sum would be $a-4$.
     answer: 0
-    explanation: The sum of the roots is $0$. So the third is $-a-(a^2-2)$.
+    explanation: The sum of the roots is $0$. So the third is $-a-(a^2-2)$. (That $a^2-2$ is a root follows from $(x^2-2)^3-3(x^2-2)+1=(x^3-3x+1)(x^3-3x-1)$. And $a^2-2=a$
+      would give $a=2$ or $a=-1$, and these are no roots.)
     lean:
       status: open
   - id: dev.fld.equation.other-roots.a-formula-for-two/difference
@@ -70,14 +71,14 @@ piles:
       load: 2
       belief: The derivative at a root says nothing about the other roots.
     form: choice
-    question: The polynomial $f=(x-a)(x-b)(x-c)$ has three different roots. What is $f'(a)$?
+    question: Let $f=(x-a)(x-b)(x-c)$. Which formula gives $f'(a)$ for all $a,b,c$ that are different from each other?
     options:
     - $(a-b)(a-c)$
     - $(a-b)(a-c)(b-c)$
     - $0$
     notes:
     - ''
-    - This is $\delta$.
+    - This is $\delta$. It is equal to $f'(a)$ only if $b-c=1$.
     - Then $a$ would be a multiple root.
     answer: 0
     explanation: In the derivative of the product only the summand without the factor $x-a$ remains at $a$. So $\delta=f'(a)(b-c)$.
@@ -109,7 +110,8 @@ piles:
     - 6
     - 3
     - 2
-    explanation: '$D=-27\cdot25=(15\sqrt{-3})^2$. Over $\mathbb{R}$ the polynomial has one real root, and the conjugation exchanges the other two. The equation
+    explanation: '$D=-27\cdot25=(15\sqrt{-3})^2$ is no square in $\mathbb{Q}$, but one in $\mathbb{Q}(\sqrt{-3})$. By Eisenstein''s criterion for $5$ the polynomial is irreducible
+      over $\mathbb{Q}$. So its roots have the degree $3$ and do not lie in $\mathbb{Q}(\sqrt{-3})$, and it is irreducible there too. This gives $6$ and $3$. Over $\mathbb{R}$ the polynomial has one real root, and the conjugation exchanges the other two. The equation
       is the same three times, and still the answers differ: over a larger field more numbers must stay fixed, so some symmetries can be lost, and here
       some are.'
     lean:
@@ -173,7 +175,7 @@ piles:
       load: 3
       belief: The theorem on the discriminant holds in every characteristic.
     form: choice
-    question: Why does the theorem on the discriminant say nothing useful in characteristic $2$?
+    question: Let a polynomial over a field $K$ of characteristic $2$ have different roots. Why does one not see from the question whether $D$ is a square in $K$ if all symmetries are even?
     options:
     - Because $\delta=0$ there
     - Because $\delta=-\delta$ there, so $D$ is always a square in $K$
@@ -183,6 +185,6 @@ piles:
     - ''
     - ''
     answer: 1
-    explanation: All permutations fix $\delta$, so $\delta\in K$ whatever the group is.
+    explanation: All permutations fix $\delta$, so $\delta\in K$ whatever the group is. For example $x^2+x+1$ over $\mathbb{F}_2$ has $D=1$, and a symmetry exchanges its two roots.
     lean:
       status: open

@@ -56,8 +56,8 @@ export default function Cube() {
         <p className="big">{!set.length ? "Press some corners." : ghosts.length ? `The shadows do not see that ${ghosts.map(show).join(", ")} ${ghosts.length > 1 ? "are" : "is"} missing.` : "The shadows on two places know this set."}</p>
         {set.length > 0 && (
           <>
-            <p>{out ? `The vote leads out: ${out.map(show).join(", ")} give ${show(vote(out[0], out[1], out[2]))}.` : "The vote of any three of these rows is again one of them."}</p>
-            <p>{sum ? `The sum leads out: ${sum.map(show).join(" + ")} = ${show(odd(sum[0], sum[1], sum[2]))} modulo 2.` : "The sum modulo 2 of any three of them is again one of them."}</p>
+            <p>{out ? `The vote leads out: ${out.map(show).join(", ")} give ${show(vote(out[0], out[1], out[2]))}.` : "Whichever three of the chosen rows vote, the result is a chosen row."}</p>
+            <p>{sum ? `The sum leads out: ${sum.map(show).join(" + ")} = ${show(odd(sum[0], sum[1], sum[2]))} modulo 2.` : "Whichever three of the chosen rows one adds modulo 2, the result is a chosen row."}</p>
           </>
         )}
       </div>

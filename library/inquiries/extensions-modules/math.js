@@ -20,7 +20,7 @@ export const columnWords = (a, t, l) => {
   return `${how} Every ball covers a ball.${t ? " Do other lifts fit too?" : " A whole step always fits. Now turn as well."}`;
 };
 
-/** The motion that leads k places on in the column a with m places, with its smallest lift: how often until it is over the same place, and how many steps higher it is then. */
+/** The motion that leads k places on in the column a with m places, with its only lift from 0 up to, but not including, one step: how often until it is over the same place, and how many steps higher it is then. */
 export const motion = (m, a, k) => {
   const lift = mod(k * a, m), times = m / gcd(k, m);
   return { lift, times, up: (times * lift) / m };
@@ -53,11 +53,12 @@ export const addWords = (a, b) => {
 export const over = (t, a, c, d) => t[c] + t[d] - t[(c + d) % t.length] + (c + d >= t.length ? a : 0);
 export const bad = (t, a) => range(t.length).flatMap((c) => range(t.length).filter((d) => over(t, a, c, d))).length;
 export const opinion = (t, a, c, u) => t[(c + u) % t.length] - t[u] - (c + u >= t.length ? a : 0);
-/** The most frequent opinion on the place c, and how many places have it. */
+/** The most frequent opinion on the place c, how many places have it, and whether another one is as frequent. Then the opinion with the smallest offset wins, that is, the one nearest to c times the screw, and after that the one that is read first, in the order of the places. */
 export const poll = (t, a, c) => {
   const n = new Map();
   for (const u of range(t.length)) n.set(opinion(t, a, c, u), (n.get(opinion(t, a, c, u)) ?? 0) + 1);
-  return [...n].sort((x, y) => y[1] - x[1] || Math.abs(x[0]) - Math.abs(y[0]))[0];
+  const [first, second] = [...n].sort((x, y) => y[1] - x[1] || Math.abs(x[0]) - Math.abs(y[0]));
+  return [...first, second?.[1] === first[1]];
 };
 export const vote = (t, a) => range(t.length).map((c) => poll(t, a, c));
 export const shareWords = (t, a) => {
@@ -65,8 +66,8 @@ export const shareWords = (t, a) => {
   return b ? `${b} of the ${all} pairs have a carry. This is ${b * 9 < 2 * all ? "less" : b * 9 === 2 * all ? "exactly as much" : "more"} than two ninths, which would be ${(2 * all) / 9}.`.replace("exactly as much than", "exactly as much as") : `None of the ${all} pairs has a carry.`;
 };
 export const voteWords = (t, a) => {
-  const v = vote(t, a), r = v.map((x) => x[0]), n = bad(r, a), least = Math.min(...v.map((x) => x[1]));
-  return `The places have voted. The weakest winner has ${least} of ${t.length} votes. ${n ? `The new choice has a carry in ${n} pairs.` : "The new choice has no carry at all."}`;
+  const v = vote(t, a), r = v.map((x) => x[0]), n = bad(r, a), least = Math.min(...v.map((x) => x[1])), ties = v.filter((x) => x[2]).length;
+  return `The places have voted. The weakest winner has ${least} of ${t.length} votes. ${ties ? `For ${ties} ${ties === 1 ? "place" : "places"} several opinions were equally frequent. Then the height nearest to the thick line was taken, and among those equally near the one that was read first. ` : ""}${n ? `The new choice has a carry in ${n} pairs.` : "The new choice has no carry at all."}`;
 };
 
 // ribbons: a motion is [sign of x, sign of y, shift in quarters of a step]
@@ -80,7 +81,7 @@ export const closure = (names) => {
   }
   return all;
 };
-export const kinds = ["shifts only", "with the long reflection", "with a glide", "with upright mirrors", "with half turns", "with everything", "with everything but the pure long reflection"];
+export const kinds = ["shifts only", "with the long reflection", "with a glide", "with upright mirrors", "with half turns", "with all four places and a pure long reflection", "with all four places and only glides over “long”"];
 /** The number of the kind, from 0 to 6, and whether half a step was a shift too. */
 export const kind = (names) => {
   const all = closure(names), place = (e, d) => all.some((g) => g[0] === e && g[1] === d), pure = all.some((g) => g[0] === 1 && g[1] === -1 && g[2] === 0), half = all.some((g) => g[0] === 1 && g[1] === 1 && g[2] === 2);
@@ -89,11 +90,11 @@ export const kind = (names) => {
 };
 export const ribbonWords = (names, found) => {
   const { n, half } = kind(names);
-  return `A ribbon ${kinds[n]}.${half ? " A shift by half a step fits too, so its step is only half as long." : ""} You have found ${found.size} ${found.size === 1 ? "kind" : "kinds"}.`;
+  return `A ribbon ${kinds[n]}.${half ? " A shift by half a step fits too, so its step is only half as long. The marks keep the old measure: ¼ is now half a new step from 0." : ""} You have found ${found.size} ${found.size === 1 ? "kind" : "kinds"}.`;
 };
 
 // halving
-/** Name, gifts, and what one has if nothing changes any more (from the third day on), where this is possible. */
+/** Name, gifts, and what one has if nothing changes any more (from the third day on), for lists that are known to stay constant. Of the last list only the days that are shown are fixed, so nothing is said about later days. */
 export const lists = [["1, 1, 0, 0, 0, …", (k) => +(k <= 2), 0], ["1, 0, 1, 0, 1, …", (k) => k % 2], ["1, 1, 1, 1, 1, …", () => 1, 1], ["0, 1, 1, 0, 1, …", (k) => +[2, 3, 5, 8, 9, 11, 12].includes(k)]];
 /** What one has after each day, until it cannot be halved; at most `days` days. */
 export const game = (b, gift, days) => {

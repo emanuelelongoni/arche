@@ -63,7 +63,7 @@ export default function BentLine() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">{e === 0 ? "ε = 0: x = 1, and the second solution is the new point." : e === 0.25 ? "ε = 0.25: both solutions are x = 2." : `ε = ${dec(e)}: x ≈ ${show(xs[0])} and x ≈ ${show(xs[1])}.`}</p>
-        <p>{e === 0 ? "On the line there is only one solution. On the circle there are still two." : e > 0 ? "The second solution is on the right. The smaller ε is, the farther away it is." : "The second solution is on the left. The nearer ε is to 0, the farther away it is."}</p>
+        <p>{e === 0 ? "On the line there is only one solution. On the circle the equation for 1/x has a second one, 1/x = 0, and it belongs to ∞." : e > 0 ? "The second solution is on the right. The smaller ε is, the farther away it is." : "The second solution is on the left. The nearer ε is to 0, the farther away it is."}</p>
       </div>
     </>
   );

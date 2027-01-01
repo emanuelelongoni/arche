@@ -20,6 +20,13 @@ solves: x.grp.zoo.symmetric-group-s3.01
 techniques: []
 references:
 - grp.linear.order-of-gl
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Closure, associativity, the identity and inverses are checked one by one against the definition of a group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The six bijections are listed as $e,(1\,2),(1\,3),(2\,3),(1\,2\,3),(1\,3\,2)$, so cycle notation must be understood.
 annotations:
   technique_note:
   - None from the registry. The solution checks the group axioms from the definition and counts by successive choices

@@ -15,3 +15,16 @@ references:
 - grp.order.distributive-lattice
 - grp.order.eg-power-set-lattice
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: This example supplies the lattice operations of $\mathcal{P}(X)$ and its distributivity.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The definition makes $\mathcal{P}(X)$ and $\operatorname{Sub}(C_{30})$ Boolean algebras, and statement 4 gives uniqueness of the complement $X \setminus A$ and of $d \mapsto 30/d$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The bijection sending a subset to the corresponding product of primes is checked as a lattice isomorphism by its preservation of intersections and unions.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: This theorem identifies $\operatorname{Sub}(C_{30})$ with the divisor lattice $D(30)$, transferring the Boolean structure and the complement of order $d$ to order $30/d$.

@@ -27,6 +27,8 @@ export default function Quartic() {
   const u = 124 / Math.max(1.2, ...zs.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
   const at = (x: number, y: number) => ({ cx: Math.round((W / 2 + u * x) * 10) / 10, cy: Math.round((H / 2 - u * y) * 10) / 10 });
   const real = zs.filter((z) => z[1] === 0).length;
+  // A small ring would disappear under the disc of a root (radius 8), so there it is drawn large.
+  const covered = (m: number[]) => zs.some(([x, y]) => u * Math.hypot(x - m[0], y - m[1]) < 8);
   return (
     <>
       <p>
@@ -37,7 +39,7 @@ export default function Quartic() {
         <svg viewBox={`0 0 ${W} ${H}`} className="art" role="img" aria-label={`The four roots: ${zs.map(([x, y]) => `${dec(x)} ${y < 0 ? "−" : "+"} ${dec(Math.abs(y))} i`).join(", ")}`}>
           <path d={`M14 ${H / 2}H${W - 14}M${W / 2} 10V${H - 10}`} className="axis" />
           {pairs.map(({ m, im }, i) => (
-            <circle key={i} {...at(m[0], m[1])} r={5.5} className={Math.abs(m[1]) < 1e-6 && Math.abs(im) < 1e-6 ? "dot-b" : "hole"} />
+            <circle key={i} {...at(m[0], m[1])} r={covered(m) ? 12 : 5.5} className={Math.abs(m[1]) < 1e-6 && Math.abs(im) < 1e-6 ? "dot-b" : "hole"} />
           ))}
           {zs.map(([x, y], i) => (
             <circle key={i} {...at(x, y)} r={8} className="dot-a" />
@@ -54,13 +56,15 @@ export default function Quartic() {
               {term(f.v, "") || " + 0"})
             </p>
           ))}
+          <p>These are all factorisations into two real factors X<sup>2</sup> + …, up to the order. Numbers with decimals are rounded.</p>
           <p>
             {trap
               ? "Two opposite roots have the sum 0, which is real. But their product is not real, so they give no real factor. The sum alone does not decide."
               : real === 4
                 ? "All sums and all products are real, so every way to make two pairs is allowed."
-                : "The small rings are the middles of the six pairs. The amber ones belong to a pair whose sum and product are both real."}
+                : "Not every way to make two pairs is allowed."}
           </p>
+          <p>The rings are the middles of the six pairs. Several pairs may share one. The amber rings belong to pairs whose sum and product are both real. A large ring around a root is a middle at this root or very near it.</p>
         </div>
       </div>
     </>

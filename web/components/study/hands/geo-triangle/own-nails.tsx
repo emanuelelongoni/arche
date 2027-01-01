@@ -33,11 +33,21 @@ export default function OwnNails() {
   const one = add(g, by(0.5, mul(Q, unit(t))));
   const tip = add(one, by(0.5, mul(R, unit(-t))));
   const flat = Math.abs(area(ps as unknown as T)) < 1e-9;
+  const point = A < 1e-9;
+  const nail = Math.sqrt(m * n);
+  // So many decimals that a short axis is not shown as 0 and the thread is shown longer than the way between the nails.
+  let places = 2;
+  while (!flat && places < 9 && (Number(B.toFixed(places)) === 0 || Number((2 * A).toFixed(places)) <= Number((2 * nail).toFixed(places)))) places++;
+  const says = point
+    ? "Three corners in the same place. The curve in the middle is only this point"
+    : flat
+      ? "Three points on one line that can be moved. The curve in the middle is only a segment"
+      : "A triangle whose corners can be moved, with the ellipse that touches its sides in their middles";
   return (
     <>
       <Choose names={FIRST.map((x) => x[0])} at={k} on={(i) => { choose(i); put(FIRST[i][1]); }} label="A triangle to begin with" />
       <div className="duo duo--even">
-        <Field v={v} points={tri} names="abc" step={0.25} move={(i, p) => { choose(-1); if (mode) run(0); put(tri.map((x, j) => (j === i ? p : x))); }} says="A triangle whose corners can be moved, with the ellipse that touches its sides in their middles">
+        <Field v={v} points={tri} names="abc" step={0.25} move={(i, p) => { choose(-1); if (mode) run(0); put(tri.map((x, j) => (j === i ? p : x))); }} says={`${says}. Coordinates are read out with two decimals, rounded.`}>
           {mode === 1 && <path className="hair hair--dash" d={v.d(curve(1))} />}
           <path className="tri-side" d={v.d(tri)} />
           <path className="with" d={v.d(curve(0.5))} />
@@ -47,9 +57,9 @@ export default function OwnNails() {
         <div className="duo__say" aria-live="polite">
           <Choose names={["two arrows", "turn the triangle"]} at={mode} on={set} label="What to move" />
           <Dial id="nails-turn" label={mode ? <>The parts have turned by {t}°</> : <>The arrows have turned by {t}°</>} value={t} min={0} max={360} step={5} on={run} says={`${t} degrees`} />
-          <p>{flat ? "The three corners are on one line, and the ellipse is only a segment." : `The half axes are ${dec(A, 2)} and ${dec(B, 2)}. The thread has the length ${dec(2 * A, 2)}.`}</p>
-          <p>{len(root) < 0.05 ? "The two nails are almost in the same place. The triangle is almost equilateral." : `The nails are at a distance of ${dec(len(root), 2)} from the centroid. They are the zeros of the derivative.`}</p>
-          {mode === 1 && <p>The triangle slides along a second ellipse, twice as large. The first ellipse and its nails stay.</p>}
+          <p>{point ? "The three corners are the same point, and the ellipse is only this point." : flat ? "The three corners are on one line, and the ellipse is only a segment." : `The half axes are ${dec(A, places)} and ${dec(B, places)}. The thread has the length ${dec(2 * A, places)}.`}</p>
+          <p>{`The nails are at a distance of ${dec(nail, places)} from the centroid, one on each side, and ${dec(2 * nail, places)} apart. They are the zeros of the derivative. All lengths are rounded.${!flat && Math.min(m, n) < 0.05 * Math.max(m, n) ? " The triangle is almost equilateral." : ""}`}</p>
+          {mode === 1 && <p>{point ? "There is nothing to turn." : flat ? "The corners move on a segment twice as long. The first segment and the nails stay." : "The triangle slides along a second ellipse, twice as large. The first ellipse and its nails stay."}</p>}
         </div>
       </div>
     </>

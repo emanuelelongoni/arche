@@ -48,13 +48,13 @@ export default function Order() {
           </button>
         ))}
       </div>
-      {g === 0 && <Shelf turned={now} />}
+      {g === 0 && <><Shelf turned={now} /><p>The numbers are the names of the books. (1 2 3) puts 2 where 1 stands, 3 where 2 stands, and 1 where 3 stands.</p></>}
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as CSSProperties}>
         <p className="big">
           {done ? "At the end: " : used.length ? "So far: " : "Begin with any element. "}
           {used.length > 0 && name(now)}
         </p>
-        {used.length > 0 && <p>Carried out, the first one on the left: {used.map((i) => name(all[i])).join(", ")}.</p>}
+        {used.length > 0 && <p>Carried out one after the other: {used.map((i) => name(all[i])).join(", ")}. Each new one is multiplied from the left{g === 1 && ", so i and then j give ji = −k"}.</p>}
         {Object.keys(seen).length > 0 && (
           <p>
             Results so far:{" "}

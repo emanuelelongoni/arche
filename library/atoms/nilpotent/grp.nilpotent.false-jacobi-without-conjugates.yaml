@@ -12,3 +12,7 @@ source:
   last: 575
 references:
 - grp.nilpotent.eg-jacobi-in-class-three
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The formula $[x, y, z][y, z, x][z, x, y] = e$ uses iterated commutators, so the commutator definition is needed.

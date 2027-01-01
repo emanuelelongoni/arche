@@ -25,3 +25,19 @@ source_proof_group:
 references:
 - grp.series.operator-jordan-holder
 - grp.series.series-on-subgroups-and-quotients
+requires:
+- atom: grp.series.schreier-refinement.proof-butterfly-grid
+  capability: read
+  reason: The comparison describes the explicit symmetric answer of this proof, including the formula, the length and the matching of factors.
+- atom: grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time
+  capability: read
+  reason: The comparison says this proof treats the two series unequally and obtains the refinements by a recursion.
+- atom: grp.homs.butterfly
+  capability: read
+  reason: The grid proof whose features are compared uses the butterfly lemma, so the comparison needs that lemma as one of its ingredients.
+- atom: grp.series.perspective-factors
+  capability: read
+  reason: The contrast between projective and merely isomorphic matched factors uses the definition of projective quotients.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: The comparison says the one-subgroup proof uses parts 1 and 2 of the theorem on the series induced on subgroups and quotients.

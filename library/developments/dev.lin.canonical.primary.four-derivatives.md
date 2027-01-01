@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-factors-polynomial-split-space" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.primary.four-derivatives/checks/
 mathematics: dev.lin.canonical.primary.four-derivatives/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -87,6 +89,10 @@ Let $T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ on the real plane. Find t
 $T - 1$ sends $(x, y)$ to $(y, 0)$. Its kernel is the line $y = 0$. A line plus the same line is a line, and not the plane.
 :::
 
+Turn two lines towards each other, and see what becomes of the recipe.
+
+::live lin-canonical/own-cut
+
 So this way of cutting separates different irreducible factors, and it keeps all copies of one factor together. *It does not say that the piece of one factor cannot be cut further by other means.* For two copies of the shear, side by side, each plane is kept, although there is only the factor $t - 1$.
 
 ## One piece for each factor
@@ -124,6 +130,10 @@ Try it with the four derivatives. Over $\mathbb{R}$ we have $t^4 - 1 = (t - 1)(t
 [^cosine]: Subtract from $q$ the combination with the same value and the same derivative at $0$. The rest $g$ has $g^{\prime\prime} = -g$ and $g(0) = g^\prime(0) = 0$. The derivative of $g^2 + (g^\prime)^2$ is $2gg^\prime + 2g^\prime g^{\prime\prime} = 0$. So $g^2 + (g^\prime)^2$ is constant, and it is $0$ at $0$.
 
 So $y = ae^x + be^{-x} + c\cos x + d\sin x$, and there are no other solutions. The hard work was one line about $t^4 - 1$.
+
+Give a solution its four numbers at $0$, and it is known.
+
+::live lin-canonical/own-return
 
 ::drills pieces
 

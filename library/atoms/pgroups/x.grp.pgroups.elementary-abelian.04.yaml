@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim to be proved is that $G$ is abelian, so commutation is what line (P) asserts.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The lines use $g^2$, $g^{-1}$ and $(xy)^2$, so integer powers and inverse notation must be understood.
+- atom: grp.foundations.inverse-of-product
+  capability: read
+  reason: Line (S) contains $(xy)^{-1}=y^{-1}x^{-1}$, which is the inverse rule for a product.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line (R) mentions the centre of $G$, one of the proposed lines to be judged.

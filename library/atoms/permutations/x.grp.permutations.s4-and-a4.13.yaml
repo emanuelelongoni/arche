@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.pair-pairings-and-double-transpositions
+  capability: read
+  reason: The question asks about the stabilisers of the three pairings of four points.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The phrase stabiliser of a pairing uses the definition of the stabiliser of a point.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ whose intersection is requested is the normal four-group of $S_4$.

@@ -10,6 +10,13 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The claim speaks of a polynomial of degree at least $1$ with integer coefficients, so the degree notion is required.
+- atom: ring.poly.evaluation
+  capability: read
+  reason: The expression $f(x)$ congruent to zero modulo a prime and the phrase rational root both require substituting a number into the polynomial.
 relations:
 - relation: contrasts-with
   target: nt.reciprocity.local-global-square

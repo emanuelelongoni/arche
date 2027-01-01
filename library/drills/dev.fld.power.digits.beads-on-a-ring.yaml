@@ -128,7 +128,7 @@ piles:
   title: Choose the right picture
   show: 2
   place: after the two pictures have been compared
-  note: '*What is to become simple?* Products are simple in the exponents, sums in the coordinates. The rotation is simple in both.'
+  note: '*What is to become simple?* Products of elements other than $0$ are simple in the exponents, sums in the coordinates. The rotation is simple in both.'
   items:
   - id: dev.fld.power.digits.beads-on-a-ring/which-picture
     marks:
@@ -143,18 +143,19 @@ piles:
       belief: One description serves for everything.
     form: choice
     question: In a field with $2^n$ elements one wants to know how many $x$ satisfy $x^2+x=0$, $x^4+x=0$, and more generally which $x$ satisfy $x^2+x=c$ for a given
-      $c$. In which picture is the map $x\mapsto x^2+x$ easier to see?
+      $c$. One moves the first bead of the word of $x$ to the end and adds the new word to the old one, bead by bead modulo $2$. In which picture is the result the word of $x^2+x$, for every $n$ and
+      every allowed choice?
     options:
-    - In the digits of the exponents.
-    - In the coordinates of a normal basis.
-    - In both in the same way.
+    - The digits of the exponents.
+    - The coordinates in a normal basis.
+    - Both.
     notes:
-    - How would you find the exponent of a sum?
+    - Try $x=a$ in the field with $8$ elements, where $a^3=a+1$.
     - ''
-    - The map contains a sum.
+    - The turn is right in both. Is the sum?
     answer: 1
-    explanation: In a normal basis one takes the word, turns it by one place and adds the two words bead by bead. A sum of two powers of $a$ cannot be read off the
-      exponents.
+    explanation: In a normal basis, with the word $c_{n-1}\dots c_1c_0$ for $c_0b+c_1b^2+\dots$, squaring moves the first bead to the end, and one adds the two words bead by bead modulo $2$. For the exponents this rule fails in general. In the field with $8$ elements, $a^3=a+1$, the words of $a$ and $a^2$ are $001$ and $010$. Bead by bead one gets $011$, but
+      $a+a^2=a^4$ has the word $100$.
     lean:
       status: open
   - id: dev.fld.power.digits.beads-on-a-ring/necklaces-four-three

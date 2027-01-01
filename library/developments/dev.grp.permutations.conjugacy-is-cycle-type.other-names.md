@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-two-permutations-conjugate" of the inquiry "cycles" in docs/proposals/levels (issue 1572)
 checks: dev.grp.permutations.conjugacy-is-cycle-type.other-names/checks/
 mathematics: dev.grp.permutations.conjugacy-is-cycle-type.other-names/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -76,6 +78,8 @@ Now read downwards: let $\sigma$ send $1$ to $0$, $2$ to $1$, $4$ to $2$, and so
 [^clara]: ![clara]
   The two cycles of the shuffle. Outside stand Anna's numbers, inside Clara's. The two places that stay are not drawn.
 
+::live grp-permutations/rename
+
 Nothing in this was special about the shuffle.
 
 :::atom grp.permutations.conjugacy-is-cycle-type | Conjugate means equal in shape
@@ -145,6 +149,8 @@ In $36$ as well. Each way to spell her permutation $\rho$, written under Anna's,
 :::
 
 The same $z$ appeared in both counts: *(how many are conjugate to $\tau$) times (how many commute with $\tau$) is $n!$*. In every finite group the two numbers have [the order of the group as their product](/read/dev.grp.actions.orbit-counting.conjugates). For $S_n$ one can see why. The $n!$ renamings of $\tau$ are shared out evenly among the permutations of its shape: each is reached by $z$ of them, as we saw for Clara.
+
+::live grp-permutations/rename show=unnoticed
 
 ::drills count
 

@@ -40,15 +40,17 @@ Suppose that such a space has been painted with two colours, so that each point 
 Every path connected space is connected.
 :::
 
+Here, as in the definition, the space has at least one point.
+
 This is how one usually sees that a space is connected. The plane is connected, since any two points are joined by a segment. So is every disc and every triangle. A circle is, because one can walk along it.
 
 ::drills walks
 
 ## More routes than holes
 
-Let $D$ be the set of holes, and let $p$ and $q$ be two points outside $D$. If $D$ lies thinly, one might hope to walk along and go around each hole when it comes. But $D$ may be [*dense*][^dense], which means that each disc contains a hole. Then there is no next hole, and around none of them is there any room.
+Let $D$ be the set of holes, and let $p$ and $q$ be two different points outside $D$. If $D$ lies thinly, one might hope to walk along and go around each hole when it comes. But $D$ may be [*dense*][^dense], which means that each disc contains a hole. Then each disc around a hole contains further holes, so around none of them is there any room. And a way that somebody proposes need not have a first hole. Let the holes be the points with two fractional coordinates, and walk straight from $(-\sqrt 2, 0)$ to $(\sqrt 2, 0)$. Before each hole on this way there is another one, since there is a fraction between $-\sqrt 2$ and its first coordinate.
 
-[^dense]: The points with fractional coordinates are dense in the plane, for in every interval there is a fraction. But they are *countable*: one can write them in a list, first, second, third and so on, which reaches each of them.
+[^dense]: The points with fractional coordinates are dense in the plane, for every disc contains a square, and in every interval with more than one point there is a fraction. But they are *countable*: one can write them in a list, first, second, third and so on, which reaches each of them. The fractions have such a list $r_1, r_2, r_3, \dots$ So list the points $(r_i, r_j)$ by the size of $i + j$, since there are only finitely many for each sum.
 
 :::pause yes
 Every disc contains a hole. Can there still be a path that meets no hole?
@@ -61,13 +63,13 @@ So let us not look for a path around the holes. Let us [offer many paths at once
 [^fan]: ![fan]
   Some of the routes. They share the two ends and nothing else.
 
-Now comes the thought on which everything rests. *Two different routes have only $p$ and $q$ in common.* For if a point of a route is neither $p$ nor $q$, it determines the route. If it lies in the half of $p$, draw the line from $p$ through this point, and it hits the middle line at $m$. If it lies in the half of $q$, use the line from $q$.
+Now comes the thought on which everything rests. *Two different routes have only $p$ and $q$ in common.* For if a point of a route is neither $p$ nor $q$, it determines the route. If it lies on the middle line, it is $m$ itself. If it lies in the half of $p$, draw the line from $p$ through this point, and it hits the middle line at $m$. If it lies in the half of $q$, use the line from $q$.
 
 A hole is neither $p$ nor $q$. So **each hole spoils at most one route.**
 
 ::live top-connected/fan
 
-And there are many routes, one for each real number, if we measure along the middle line. If the holes are countable, then the spoilt routes are countable too. But the real numbers [are not][^uncountable]. So some route is free. Nearly all of them are.
+And there are many routes, one for each real number, if we measure along the middle line. If the holes are countable, then the spoilt routes are countable too. But the real numbers [are not][^uncountable]. So some route is free. In fact uncountably many are, and only countably many are not.
 
 [^uncountable]: No list of real numbers contains all of them, not even all of a given interval with more than one point. [In how many ways can one say that the line has no gaps?](/read/dev.ana.line.equivalent-forms.six-promises)
 
@@ -77,25 +79,25 @@ Let $D$ be a countable set of points in the plane, and let $p$ and $q$ be two po
 The same holds in $\mathbb R^n$ for every $n \ge 2$.
 :::
 
-For [$n > 2$][^more] nothing has to be added. Choose a plane that contains $p$ and $q$, and walk in it.
+If $p = q$, take $m = p$ and stand still. And there are points outside $D$, since the plane is not countable. For [$n > 2$][^more] little has to be added. Choose a plane that contains $p$ and $q$, and walk in it.
 
 [^more]: The holes that lie in this plane are countable too. There is a plane through $p$ and $q$ if there is a direction other than the one from $p$ to $q$, that is, if $n \ge 2$.
 
 :::pause
-On the line one hole is enough to stop a walker. Which sentence of the proof is false there?
+On the line one hole is enough to stop a walker. What goes wrong with the proof there?
 +++
-That there are many routes. On the line there is no direction besides the one from $p$ to $q$. Every way from $p$ to $q$ passes through all numbers between them, so all routes share more than their ends.
+On the line only one point is equally far from $p$ and $q$, the one in the middle. So the proof gives only one route. There are many other routes, for one may first go too far and then turn back. But two of these have more than $p$ and $q$ in common, since every way from $p$ to $q$ passes through all numbers between them. So one hole between them spoils all routes at once.
 :::
 
 :::recall guess
-No finite number is enough, and no list of holes either. On the line one hole blocks all routes at once. In the plane it blocks at most one of ours.
+No finite number is enough, and no list of holes either. On the line one hole between $p$ and $q$ blocks all routes at once. In the plane it blocks at most one of ours.
 :::
 
 We did not find the free route. We only know that the holes cannot spoil them all. Remember this kind of proof. It asks for no knowledge of the enemy, except that he is countable.
 
 ::drills routes
 
-## Every height, uncountably often
+## Every height in between, uncountably often
 
 Look at a landscape. Over each point $x$ of the plane there is a height $f(x)$, and $f$ is continuous. Somewhere the height is $100$ and somewhere it is $300$. Then somewhere it is $200$, because the plane is in one piece. At how many places?
 
@@ -110,7 +112,7 @@ Let $n \ge 2$, let $f : \mathbb R^n \to \mathbb R$ be continuous, and let $c$ li
 
 In particular no continuous real function on the plane takes each of its values only once. We knew this [with three points and one walk][^known]. Now we see how far such a function is from being one-to-one. And we see once more that the plane is not homeomorphic to the line.
 
-[^known]: [When are two spaces the same?](/read/dev.top.nearness.homeomorphism-tests.the-same-space) The plane *can* be mapped one-to-one onto the line, if the map need not be continuous.
+[^known]: [When are two spaces the same?](/read/dev.top.nearness.homeomorphism-tests.the-same-space) Without continuity it can be done. Send the plane one-to-one into the square of all $(x, y)$ with $0 < x < 1$ and $0 < y < 1$, write $x$ and $y$ as decimals that do not end in nines only, and take the digits in turn, one of $x$ and one of $y$. The new decimal tells us both numbers.
 
 :::pause no
 The function $x^2 + y^2$ takes the value $0$ only once. Does this contradict the theorem?
@@ -122,12 +124,16 @@ No, because $0$ is the least value and does not lie strictly between two values.
 
 ## Walls
 
-What if the holes are not countable? Then it depends on where they are, and no longer on how many. [A circle around $p$][^walls] stops the walker. The distance from $p$ is a continuous function on the path. If $q$ lies outside the circle, this distance has to take the value of the radius. A segment that lies beside $p$ stops nobody, though it has as many points as the circle.
+What if the holes are not countable? To stop the walker they have to spoil all our routes, and each spoils at most one. So there must be at least as many holes as points on a line. If there are that many, it depends on where they are. [A circle around $p$][^walls] stops the walker. The distance from $p$ is a continuous function on the path. If $q$ lies outside the circle, this distance has to take the value of the radius. A single segment with its two ends [stops nobody][^beside], if $p$ and $q$ do not lie on it, though it has [as many points as the circle][^many], if it is not a single point.
 
 [^walls]: ![walls]
   Both obstacles are uncountable. One of them lies around $p$.
 
-So counting tells us that countable sets are harmless, and about the others it is silent.
+[^beside]: Put a closed rectangle around the segment, so narrow that $p$ and $q$ stay outside. Walk straight from $p$ to $q$. If this way meets the rectangle, leave it at the first point of the rectangle, go along the rim to the last one, and then go on.
+
+[^many]: Go along the segment with a number $t$ from $0$ to $1$, and round the circle by the angle $2 \pi t$. On the circle $t = 1$ is left out, since one is back at the start. Now send $1$ to $\frac12$, $\frac12$ to $\frac14$, $\frac14$ to $\frac18$ and so on, and every other $t$ to itself. This pairs the points of the segment with those of the circle.
+
+So counting tells us that a set with fewer points than a line is harmless, and every countable set is of this kind. About the others it is silent.
 
 :::note
 *And with a loop?* The plane stays in one piece without one point, and so does space. Counting pieces does not tell them apart. A rope around the hole does: [in space it can be pulled off](/atom/top.loops.plane-and-space), in the plane it cannot.
@@ -138,11 +144,11 @@ So counting tells us that countable sets are harmless, and about the others it i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To show that a space is in one piece, walk. To show that it is not, paint.
+- To show that a space with a point is in one piece, it is enough to walk from any point to any other. To show that it is not, paint it with both colours, without a border.
 - When obstacles are in the way, do not go around them one by one. Offer more routes than there are obstacles, so that each obstacle spoils at most one.
-- For this one has to know only that the routes meet nowhere but at the ends.
+- Against countably many holes, none of them at an end, uncountably many routes are enough, if no two of them meet except at the ends.
 - Dense and numerous are different things. Countably many points can be in every disc.
-- A continuous function on the plane takes every value strictly between two of its values uncountably often.
+- A continuous real function on the plane takes every value strictly between two of its values uncountably often.
 :::
 
 ## Problems
@@ -160,7 +166,7 @@ Hence each hole lies on at most one $R_m$. The $m$ for which $R_m$ contains a ho
 :::
 
 :::write arcs proof | A route without a corner
-Our route has a corner at $m$. Show that one can also walk from $p$ to $q$ along the arc of a circle, or straight, and meet none of the countably many holes. Find a third family of routes that would do.
+Our route may have a corner at $m$. Show that one can also walk from $p$ to $q$ along the arc of a circle, or straight, and meet none of the countably many holes. Find a third family of routes that would do.
 +++ hint
 How many circles go through $p$, $q$ and a third point?
 +++
@@ -174,17 +180,17 @@ A point $x$ of a space $X$ is *harmless* if $X$ without $x$ is connected.
 
 (a) Show that a homeomorphism carries harmless points to harmless points, and the others to others.
 
-(b) Count the harmless points of the intervals $(0, 1)$, $[0, 1)$ and $[0, 1]$, of the letter Y, of the letter X and of a circle. Here Y consists of three segments and X of four, which have one end in common and no other common points. All ends belong to the figures. Conclude that no two of the six figures are homeomorphic.
+(b) Count the harmless points of the intervals $(0, 1)$, $[0, 1)$ and $[0, 1]$, of the letter Y, of the letter X and of a circle. Here Y consists of three closed segments and X of four, each with more than one point. In each figure the segments have one end in common, and any two of them have no other common point. All ends belong to the figures. Conclude that no two of the six figures are homeomorphic.
 +++ hint
 For Y and X look at three kinds of points: free ends, inner points of a segment, and the place where all segments meet.
 +++
 (a) If $h : X \to Y$ is a homeomorphism, then it gives a homeomorphism from $X$ without $x$ to $Y$ without $h(x)$. One of the two is connected if and only if the other is.
 
-(b) An interval stays connected if one takes away an end, and falls apart if one takes away an inner point. So the three intervals have $0$, $1$ and $2$ harmless points.
+(b) Each of the three intervals stays an interval, not empty, if one takes away an end that belongs to it, and falls apart if one takes away an inner point. So the three intervals have $0$, $1$ and $2$ harmless points.
 
 In Y and X let $x$ be the place where all segments meet. Without it the segments are disjoint, not empty, and each is open in the rest, because the others are closed. So the figure falls apart. If $x$ is an inner point of a segment, the part of the segment beyond $x$ and all the rest are two disjoint nonempty open parts. If $x$ is a free end, one can still walk between any two points of the rest, through the place where the segments meet. So exactly the free ends are harmless, $3$ and $4$ of them.
 
-A circle without a point is the image of an interval, so it is connected. All its points are harmless, and there are infinitely many.
+A circle without a point is the image of the interval $(0, 2 \pi)$ under a continuous map: go round once, starting from the point that is missing. So it is connected. All its points are harmless, and there are infinitely many.
 
 The numbers are $0, 1, 2, 3, 4$ and infinitely many. By (a) no two of the figures are homeomorphic.
 :::
@@ -202,7 +208,7 @@ If $f$ had a positive and a negative value, how often would it take the value $0
 +++
 (a) A polynomial is continuous. If it had a positive and a negative value, $0$ would lie strictly between two values, and there would be uncountably many zeros.
 
-(b) By (a) the value $0$ is the least or the greatest value of $f$. Let it be the least. The function $x \mapsto f(x, y_0)$ of one variable has its least value at $x_0$, so its derivative there is $0$. The same holds for $y$. If $0$ is the greatest value, look at $-f$.
+(b) By (a) the value $0$ is the least or the greatest value of $f$. Let it be the least. The polynomial $g(x) = f(x, y_0)$ in one variable has its least value at $x_0$. So $\frac{g(x_0 + h) - g(x_0)}h$ is at least $0$ for $h > 0$ and at most $0$ for $h < 0$. A polynomial has a derivative, and this is the limit from both sides, so it is $0$. The same holds for $y$. If $0$ is the greatest value, look at $-f$.
 
 (c) It has the value $1$ at $(1, 0)$ and $-1$ at $(-1, 0)$. So by (a) it has uncountably many real zeros. One variable more has changed everything.
 :::

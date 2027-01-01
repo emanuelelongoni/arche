@@ -14,3 +14,28 @@ refutes: grp.solvable.false-cyclic-subnormal-series-is-supersolvable
 references:
 - grp.solvable.solvable-group
 - grp.solvable.supersolvable-chief-factors
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Each displayed inclusion is checked to be normal in the one before, which is what makes the chain a subnormal series.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The entry shows that $V_4$ is abelian and normal, and that $(1\,2)(3\,4)$ has order $2$ inside it.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $V_4$ is abelian, every subgroup such as $\langle (1\,2)(3\,4) \rangle$ is normal in it.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The factors of the series are quotient groups whose orders are the corresponding indices.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the displayed subgroup orders into the indices $3$, $2$, $2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each factor has prime order $2$ or $3$, so it is cyclic as the statement claims.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The witness ends by using that $A_4$ is not supersolvable.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The theorem gives $|A_4|=4!/2=12$, which together with $|V_4|=4$ and the order-2 subgroup gives the factor orders $3,2,2$.

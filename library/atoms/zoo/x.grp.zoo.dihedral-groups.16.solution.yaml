@@ -32,6 +32,22 @@ references:
 - grp.zoo.dn-two-involutions.proof-product-plays-the-rotation
 - grp.zoo.infinite-dihedral
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dn-two-involutions.proof-product-plays-the-rotation
+  capability: apply
+  reason: It supplies $x r x = yx = r^{-1}$, the identity from which the conjugations by $x$ and $y$ are derived.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It defines $\langle r\rangle$ as the set of powers of $r$, so $z=r^k$ lies in $\langle r\rangle$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the finite group of part (c), it ensures that the element $xy$ has finite order $m$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) concludes conjugacy from the displayed equation $g x g^{-1} = y$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument uses the orders of $r=xy$ and of $z=r^k$, including that $r$ has order $2k$ and that $z$ has order $2$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]]: the elements $g$ and $z$ are found by moving $x$ past powers of $r$. The

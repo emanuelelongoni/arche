@@ -38,7 +38,7 @@ export default function Arcs() {
   const arcs = paths(Array.from({ length: n }, (_, k) => Array.from({ length: 16 }, (_, j) => arc(wild(k / n), wild((k + 1) / n), j / 16))).flat().concat([wild(0)]));
   return (
     <>
-      <p>The thin line is a loop on a sphere. Cut it into equal pieces, and put a short arc of a great circle in the place of each piece. Pull the point to turn the sphere.</p>
+      <p>The thin line is a loop on a sphere. Cut its time into equal parts, and put a short arc of a great circle in the place of each piece. Pull the point to turn the sphere.</p>
       <Choose names={PIECES.map((k) => `${k} pieces`)} at={i} on={setI} label="How many pieces" />
       <svg ref={svg} viewBox="0 0 640 370" className="art arcs" role="group" aria-label="A loop on a sphere, and arcs in its place">
         <circle className="ball" cx={CX} cy={CY} r={R} />
@@ -53,8 +53,8 @@ export default function Arcs() {
         <Grip svg={svg} x={L + (W * turn) / 24} y={Y} now={turn * 15} min={0} max={360} says={`${turn * 15} degrees`} kind="b" label="Turn the sphere" move={(x) => move(((x - L) * 24) / W)} nudge={(d) => move(turn + d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
-        <p className="big">Farthest from the beginning of its piece: {dec(far)}</p>
-        <p>{far < 1 ? "No piece reaches the point opposite to its beginning. So each piece can be deformed into its arc." : "Some piece moves farther than 1 from its beginning. Cut the loop into more pieces, to be sure that none reaches the opposite point."}</p>
+        <p className="big">Largest distance found from the beginning of a piece: {dec(far)}</p>
+        <p>{far + 91 / (400 * n) < 1 ? "No piece reaches the point opposite to its beginning. So each piece can be deformed into its arc." : "Some piece moves farther than 1 from its beginning. The distance stays below 2, so here too each piece misses the opposite point. With more pieces one gets the bound 1 that the proof uses."}</p>
       </div>
     </>
   );

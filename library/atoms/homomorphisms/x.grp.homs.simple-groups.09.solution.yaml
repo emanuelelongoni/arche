@@ -33,6 +33,34 @@ references:
 - grp.order.false-proper-subgroup-in-maximal
 - grp.order.maximal-subgroup-exists
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: It shows that $\mathbb{Q} \times \lbrace 0 \rbrace$, being of index $2$, is a maximal subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $G$ is abelian, every maximal subgroup $M$ is normal, which allows the quotient $G/M$ to be formed.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem lists the subgroups of $G/M$ and shows that a subgroup containing the index-two subgroup is that subgroup or the whole group.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Since $G/M$ has only the two trivial subgroups, it is cyclic of prime order $p$.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The argument from Exercise 8 says that the image of the divisible subgroup $\mathbb{Q} \times \lbrace 0 \rbrace$ in $G/M$ is again divisible.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The computation of cosets in $G/M$, such as $(x,0)+M$, uses the quotient group structure.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The witness is the direct product $G = \mathbb{Q} \times C_2$ written additively.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: If the group were cyclic, the infinite order of $(1, 0)$ would make it infinite cyclic and hence isomorphic to $\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The non-cyclicity proof uses that $(1, 0)$ has infinite order while $(0, 1)$ has order $2$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the argument is sound for finite groups, and $\mathbb{Q}$,

@@ -16,3 +16,16 @@ source:
   first: 148
   last: 157
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The theorem splits an isometry $f$ using the sets $E_2$, $O_2$ and $\mathrm{Trans}_2$.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The coordinate form $x \mapsto Ax + a$ takes $A$ to be the matrix of $\mathrm{Rot}(\theta)$ or $\mathrm{Ref}(\varphi)$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part 3 says that $\mathrm{Trans}_2$ and $O_2$ are subgroups of $E_2$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The equation $E_2 = \mathrm{Trans}_2\, O_2$ is a product of two subsets of a group.

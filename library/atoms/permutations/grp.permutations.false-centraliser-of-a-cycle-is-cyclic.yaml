@@ -12,3 +12,13 @@ source:
   last: 440
 references:
 - grp.permutations.centraliser-of-n-cycle
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The claim concerns the centraliser in $S_n$ of a $k$-cycle.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element whose centraliser is taken is a $k$-cycle.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim identifies the centraliser with the cyclic group that the cycle generates.

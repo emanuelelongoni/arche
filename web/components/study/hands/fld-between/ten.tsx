@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FIELDS, SYMMETRIES, fieldOf, move, no, point, same, type Num } from "./between";
+import { FIELDS, SYMMETRIES, crowds, fieldOf, lead, move, no, orbit, point, same, spots, type Num } from "./between";
 import { Diagram } from "./diagram";
 import "./between.css";
 
@@ -15,8 +15,8 @@ export default function Ten() {
   for (const k of on) z[TERMS[k][1]][TERMS[k][2]] = 1;
   const fix = SYMMETRIES.filter((s) => same(move(s, z), z)).map(no);
   const f = fieldOf(fix);
-  const images = SYMMETRIES.map((s) => point(move(s, z)));
-  const far = Math.max(1.2, ...images.map(([x, y]) => Math.hypot(x, y)));
+  const places = spots(orbit(z).map(point), 100, 1.2, 76);
+  const close = crowds(places, 100);
   const degree = 8 / fix.length;
   return (
     <>
@@ -30,15 +30,22 @@ export default function Ten() {
       </div>
       <div className="duo">
         <Diagram on={[f]} says={`The diagram of the ten fields. The number generates ${f === 0 ? "the whole field" : f === 9 ? "only the rational numbers" : `the field of ${FIELDS[f].name}`}`} />
-        <svg viewBox="0 0 200 200" className="art btw__small" role="img" aria-label={`The number has ${degree} different images`}>
+        <svg viewBox="0 0 200 200" className="art btw__small" role="img" aria-label={`The number has ${degree} different image${degree === 1 ? "" : "s"}${close.length ? `, and some of them lie close together: ${close.map((b) => b.n).join(", ")}` : ""}`}>
           <path d="M100 8V192M8 100H192" className="btw__axis" />
-          {images.map(([x, y], k) => <circle key={k} cx={(100 + (84 * x) / far).toFixed(1)} cy={(100 - (84 * y) / far).toFixed(1)} r={k ? 5 : 7} className={k ? "btw__open" : "btw__root"} />).reverse()}
+          {places.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={k ? 5 : 7} className={k ? "btw__open" : "btw__root"} />).reverse()}
+          {close.map((b, k) => (
+            <g key={k}>
+              <path d={lead(b)} className="btw__lead" />
+              <text x={b.x.toFixed(1)} y={(b.y + 4.5).toFixed(1)} className="btw__no">{b.n}</text>
+            </g>
+          ))}
         </svg>
       </div>
       <div aria-live="polite">
         <p className="big">
           {on.length ? on.map((k) => TERMS[k][0]).join(" + ") : "0"} has {degree} {degree === 1 ? "image" : "different images"}, so its degree is {degree}.
         </p>
+        {close.length > 0 && <p>Each small number counts the different images whose marks form a group at the other end of its line. In a group each mark touches or overlaps another one.</p>}
         <p>
           {fix.length === 1 ? "Only the identity fixes it, and it generates the whole field." : fix.length === 8 ? "All eight symmetries fix it. It is a rational number." : `It is fixed by ${fix.map((k) => NAMES[k]).join(", ")}.`}
         </p>

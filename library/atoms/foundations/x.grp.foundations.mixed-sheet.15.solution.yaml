@@ -40,6 +40,31 @@ references:
 - grp.homs.homomorphism
 - tech.expand-and-cancel
 - x.grp.foundations.exponents.11
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (a) answers with $g^{j + k} = g^j g^k$, the first law of exponents.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Part (b) reassociates $(g x g^{-1})(g y g^{-1})$ to $g (xy) g^{-1}$ using the group laws.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Part (c) takes $x = y = e$ in $a(xy) = (ax)(ay)$ to get $a = a^2$, and then cancels $a$ to obtain $a = e$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The witness in part (c) is $G = \mathbb{Z}/2$ with $a = 1$, where $0 + 0$ goes to $1$ and not to $1 + 1 = 0$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (d) uses $(xy)^{-1} = y^{-1} x^{-1}$ to compare inversion with commutativity.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The equivalence in part (d) is with $y^{-1} x^{-1} = x^{-1} y^{-1}$ for all $x, y$, which is commutativity of all elements of $G$.
+- atom: grp.foundations.square-law-abelian
+  capability: apply
+  reason: Part (e) invokes the theorem that $(xy)^2 = x^2 y^2$ for all $x, y$ exactly when $G$ is abelian.
+- atom: grp.foundations.false-exponent-three-abelian.witness
+  capability: apply
+  reason: Part (f) uses the Heisenberg group over $\mathbb{F}_3$, in which every cube is the identity and which is not abelian.
 annotations:
   technique_note:
   - '[[tech.expand-and-cancel]] in (b), (c) and (d): each condition is written as an equation between words and

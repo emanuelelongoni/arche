@@ -41,6 +41,34 @@ references:
 - lesson.grp.pgroups.order-p-cubed
 - tech.count-by-successive-choices
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: It supplies the pair $(x,y)$, the data $(r,s)$ and the normal form $x^a y^b$ used to count all automorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It preserves products, inverses and powers, so the relations $yxy^{-1}=x^r$ and $y^2=x^s$ hold for the images as well.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It preserves element orders, so $\varphi(x)$ must again have order $N$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism is determined by the images of $x$ and $y$ because these generate $G$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The $N/2$ generators of $\langle x\rangle$ are the possible values of $x'$ in the three families.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It supplies the counts of outside elements with the required square in the dihedral, quaternion and semidihedral cases.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It supplies the data $(r,s)$ of the dihedral, quaternion and semidihedral groups, in particular the conjugating power $r$ and the square $y^2=x^s$.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: Parts 1--3 give $yxy^{-1}=x^{1+2^{n-2}}$, that $z$ is central, that squares of elements lie in $\langle x\rangle$, and that the involutions are $z,y,zy$; part 4 gives the $2^{n-1}$ elements of order $N$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It identifies the unique involution $z$ of the cyclic subgroups $\langle x\rangle$ and $\langle x'\rangle$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] with [[tech.count-by-successive-choices]]: automorphisms

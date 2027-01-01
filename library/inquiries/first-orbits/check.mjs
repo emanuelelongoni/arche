@@ -36,7 +36,8 @@ for (let n = 1; n <= 16; n++) {
     const t = X.turn(X.cardsOf(h)), d = X.fall(t);
     assert.deepEqual(X.heapsOf(d), X.move(h));
     assert.equal(new Set(d.map(key)).size, n), assert.equal(new Set(t.map(key)).size, n);
-    assert.equal(X.levels(t), X.levels(X.cardsOf(h)));
+    const on = ([i, j]) => i + j - 1;
+    X.cardsOf(h).forEach((c, m) => assert(on(t[m]) === on(c) && on(d[m]) <= on(t[m])));
     const row = X.heapsOf(t), order = row.every((x, i) => !i || row[i - 1] >= x);
     assert(order ? X.levels(d) === X.levels(t) : X.levels(d) < X.levels(t));
     words(X.boardWords(t, true)), words(X.boardWords(d, false, X.levels(t)));
@@ -98,6 +99,23 @@ for (let n = 1; n <= 9; n++) {
 }
 assert.equal(X.frac(X.ringPlace("LRR")), X.frac([2, 7])), assert.equal(X.frac(X.ringPlace("LR")), X.frac([2, 5]));
 assert.deepEqual(walk(2, 7).w, [2, 4, 6]), assert.deepEqual(walk(2, 9).w, [2, 4, 8]);
+// rings of every length: n - 1 letters L and one R
+for (let n = 1; n <= 40; n++) {
+  let x = X.ringPlace("L".repeat(n - 1) + "R");
+  const from = x[0];
+  let k = 0;
+  do (x = X.fold(x)), k++; while (x[0] !== from);
+  assert.equal(k, n);
+}
+// the heaps in any order, places with different denominators, words that are too long, and small numbers
+assert.deepEqual([X.future([1, 3, 4]).tail, X.canBefore([1, 3, 4]), X.canBefore([1, 1, 2, 3, 3])], [0, true, false]);
+assert(!X.doughWords([[1, 2], [1, 1]]).includes("rests")), assert(X.doughWords([[1, 3], [4, 6], [2, 3]]).includes("rests"));
+{
+  const x = [5366666666666667, 8050000000000000]; // two places that a rounded product cannot tell apart
+  assert(!X.doughWords([x, X.fold(x)]).includes("rests"));
+}
+assert.match(X.listWords(0, X.next(X.lists.add.of, 27n) === null), /without a step/);
+assert.throws(() => X.pieceOf("L".repeat(53))), assert.throws(() => X.ringPlace("")), assert.equal(X.T(2 ** -60), 2 ** -59);
 // the late places of L R LL RR LLL RRR ...
 {
   let w = "";
@@ -123,13 +141,38 @@ for (let g = 0; g < 3000; g++) {
   assert(n <= 11 && n >= 10), (globalThis.most = Math.max(globalThis.most ?? 0, n));
 }
 console.log(`   from 1/1000 to the whole strip: at most ${globalThis.most} folds`);
-// the shadow: never farther than one push
+// the same for 1e-10: 34 or 35 folds
+for (const [from, want] of [[0, 34], [0.5 - 5e-11, 35], ...range(300).map(() => [rnd() * 0.999, 0])]) {
+  let a = from, b = a + 1e-10, n = 0;
+  while (b - a < 1) (([a, b] = a <= 0.5 && b >= 0.5 ? [Math.min(X.T(a), X.T(b)), 1] : [X.T(a), X.T(b)].sort((x, y) => x - y)), n++);
+  assert(want ? n === want : n === 34 || n === 35, `${from} ${n}`);
+}
+// seven folds are not enough for every piece of 1/100
+{
+  let a = [495, 1000], b = [505, 1000], n = 1;
+  a = X.fold(a), b = [1000, 1000];
+  for (; n < 7; n++) (a = X.fold(a)), (b = X.fold(b));
+  assert.deepEqual([a[0], b[0]], [640, 0]);
+}
+// the shadow, exactly: never farther than one push
 for (let g = 0; g < 400; g++) {
-  const e = [0.01, 0.05, 0.1][g % 3], ys = [rnd()];
-  for (let i = 0; i < 30; i++) ys.push(X.pushed(ys.at(-1), [e, -e, 0, e * (2 * rnd() - 1)][g % 4 === 3 ? 3 : int(3)]));
+  const e = [2, 5, 10][g % 3], ys = [int(101)];
+  for (let i = 0; i < 60; i++) ys.push(X.pushed(ys.at(-1), g % 4 === 3 ? int(2 * e + 1) - e : [e, -e, 0][int(3)]));
   const xs = X.shadow(ys);
-  xs.slice(1).forEach((x, i) => assert(Math.abs(X.T(xs[i]) - x) < 1e-12));
-  assert(X.gap(ys, xs) <= e + 1e-12 && xs.every((x) => x >= 0 && x <= 1)), words(X.pushWords(ys, e)), words(X.pushWords(ys.slice(0, 1), e));
+  xs.slice(1).forEach(([a, q], i) => {
+    const [b, r] = xs[i], t = 2n * b <= 100n * r ? 2n * b : 200n * r - 2n * b;
+    assert(r === 2n * q && t === a * 2n);
+  });
+  assert(X.gap(ys, xs) <= 10 * e && xs.every(([a, q]) => a >= 0n && a <= 100n * q)), words(X.pushWords(ys, e)), words(X.pushWords(ys.slice(0, 1), e));
+}
+{
+  // without a push the way of 30 hundredths is exact, and the shadow is the raisin itself
+  const ys = [30];
+  for (let i = 0; i < 60; i++) ys.push(X.pushed(ys.at(-1), 0));
+  assert.deepEqual(ys.slice(0, 5), [30, 60, 80, 40, 80]), assert.deepEqual(ys.slice(-2).sort(), [40, 80]), assert.equal(X.gap(ys, X.shadow(ys)), 0);
+  const zs = [2];
+  for (let i = 0; i < 51; i++) zs.push(X.pushed(zs.at(-1), -2));
+  assert(X.gap(zs, X.shadow(zs)) <= 20);
 }
 assert(2 ** 33 < 1e10 && 2 ** 34 > 1e10 && 2 ** 100 < 1e31 && 2 ** 100 > 1e30 && 15 * 10 ** 10 === 150e9);
 
@@ -143,7 +186,7 @@ for (let k = 1; k <= 10; k++) {
   const seen = new Set(range(2 ** k).map((i) => { let n = BigInt(i + 1), w = ""; for (let j = 0; j < k; j++) (w += n % 2n), (n = C(n)); return w; }));
   assert.equal(seen.size, 2 ** k);
 }
-for (let n = 1; n < 2000; n++) {
+for (let n = 1; n <= 2000; n++) {
   assert.equal(run(n, (m) => m + 1).at(-1), 1);
   let m = n;
   for (let i = 0; i < 600 && m !== 3; i++) m = m % 2 ? 3 * m + 3 : m / 2;
@@ -173,6 +216,8 @@ for (let a = 0; a < 12; a++) assert.equal(runs([[1, 4], [3, 2]], 2n ** BigInt(a)
   }
   assert.deepEqual(at, [[19, 2], [69, 3], [281, 5], [710, 7], [2375, 11], [3893, 13], [8102, 17]]);
 }
+assert.equal(X.powerOf2(1n), 0), assert.equal(X.powerOf2(62n), 0), assert.equal(X.powerOf2(64n), 6), assert.throws(() => X.product(62n));
+assert.equal(X.next([[2, 4]], 2n).n, 1n), assert(X.canBefore([]));
 for (const w of [[0, false], [1, false], [7, true], [0, true], [30, false, [2]], [0, false, []]]) words(X.listWords(...w));
 
 // the four problems

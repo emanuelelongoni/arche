@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 Double $0.1$ again and again, and drop the whole part each time, so that $1.6$ becomes $0.6$. By hand one finds
 $$0.1,\ 0.2,\ 0.4,\ 0.8,\ 0.6,\ 0.2,\ \dots$$
-and so on for ever. An ordinary computer agrees for a long time. But after fifty steps it shows $0.40625$ in place of $0.4$, then $0.8125$, $0.625$, $0.25$, $0.5$, and after $55$ steps $0$. There it stays.
+and so on for ever. An ordinary computer shows nearly the same for a long time. But after fifty steps it shows $0.40625$ in place of $0.4$, then $0.8125$, $0.625$, $0.25$, $0.5$, and after $55$ steps $0$. There it stays.
 
 :::write guess line
 In which step did the computer make its mistake?
@@ -20,18 +20,20 @@ In which step did the computer make its mistake?
 
 ## Where the zero comes from
 
-A computer writes numbers in base two, usually with $53$ digits. The fraction $\frac1{10}$ has endlessly many binary digits. So in place of $\frac1{10}$ the computer stores the nearest number that it can write. This is
+A computer writes numbers in base two, usually with $53$ digits. The fraction $\frac1{10}$ has endlessly many binary digits. So in place of $\frac1{10}$ the computer stores [the nearest number that it can write][^nearest]. This is
 $$y = \frac{3602879701896397}{2^{55}}.$$
+
+[^nearest]: This is the usual way of rounding. Between $\frac1{16}$ and $\frac18$ the numbers with $53$ binary digits are the multiples of $\frac1{2^{56}}$. As $\frac{2^{56}}{10} = 7205759403792793.6$, the nearest one is $\frac{7205759403792794}{2^{56}}$, and this is $y$.
 
 :::pause exact
 In base two, doubling only moves the point, and dropping the whole part only takes away digits. So the computer carries out all steps without any error. What is the orbit of $y$?
 +++
-After $n$ steps the denominator is at most $2^{55-n}$. So after $55$ steps the number is whole, and without its whole part it is $0$. The number $y$ has [a tail of the length $55$](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) and ends at a resting point.
+The numerator of $y$ is odd. So after $n$ steps, for $n$ from $0$ to $55$, the denominator is $2^{55-n}$ in lowest terms. After $55$ steps the number is whole, and without its whole part it is $0$. The number $y$ has [a tail of the length $55$](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) and ends at a resting point.
 :::
 
 (As whole parts are dropped, $1$ counts as $0$, and the numbers from $0$ to $1$ form a circle. The points that follow one another are the *orbit* of the first.) The computer has shown a true orbit, only not the one we asked for. How far apart were the two at the beginning? We have $2^{55} = 36028797018963968$, and ten times the numerator of $y$ is $36028797018963970$. So
 $$y - \frac1{10} = \frac{2}{10 \cdot 2^{55}} = \frac1{5 \cdot 2^{55}},$$
-which is less than $10^{-17}$. Each step doubles this difference. After $55$ steps it has become $\frac15$. The true orbit is then at $\frac45$, and the computer is at $1$, which is $0$ on the circle.
+which is less than $10^{-17}$. Each of the first $55$ steps doubles this difference, and then it has become $\frac15$. The true orbit is then at $\frac45$, and the computer is at $1$, which is $0$ on the circle.
 
 ## How a small difference grows
 
@@ -52,17 +54,21 @@ Try to say it for a map $T$ of a metric space $X$: *$T$ depends sensitively on t
 +++
 There is a number $c > 0$, one for the whole space, with this property: for every $x$ and every $\varepsilon > 0$ there are a point $y$ with $d(x, y) < \varepsilon$ and a time $n$ with
 $$d\bigl(T^n(x), T^n(y)\bigr) \ge c.$$
-The time depends on the point and on the error. The size $c$ does not.
+The time may depend on the point and on the error. The size $c$ must be the same for all.
 :::
 
 So $T$ depends sensitively on the start if there is one number $c > 0$ such that close to every point $x$, however close, there is a point whose orbit is at some time at least $c$ away from the orbit of $x$. The usual name for this is *sensitive dependence on initial conditions*. Many know it as the *butterfly effect*.
 
-It is worth noticing how little one gains by measuring better. If the start is known ten times as exactly, one can see $\log_210 \approx 3.3$ steps further. To see twice as far one needs twice as many digits.
+It is worth noticing how little one gains by measuring better. Let the start be known up to an error $\varepsilon$, and let an error $\delta$ be allowed at the end, with $0 < \varepsilon \le \delta < \frac12$. Under doubling [the forecast is safe][^safe] as long as $2^n\varepsilon \le \delta$. If the start is known ten times as exactly, one can go on for three or four steps more, since $\log_210 \approx 3.3$. So for long forecasts with the same $\delta$, twice as many steps need about twice as many digits.
+
+[^safe]: The largest possible error after $n$ steps is the smaller one of $2^n\varepsilon$ and $\frac12$. An error at the start of $\varepsilon$, or of $\frac1{2^{n+1}}$ if this is smaller, leads to it. So the last safe step is the largest $n$ with $n \le \log_2\frac\delta\varepsilon$, and it moves by three or four if $\varepsilon$ is divided by $10$.
 
 :::pause weather
-Doubling is known exactly, and the start up to a small error. One cannot say where the point is after a hundred steps. Name a statement about its future that is safe all the same, and one that is only to be expected.
+Doubling is known exactly, but the possible starts fill an interval that is longer than $\frac1{2^{100}}$. Why is every place possible after a hundred steps? Name a statement about the future that is safe all the same, and one that holds only for *most* of the possible starts.
 +++
-Safe are the statements that hold for all points near the measured one: for instance, where it is after five steps, up to $32$ times the error. A statement that holds for *most* of them can be expected, but it is not certain for this one point. By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) most starts visit each interval at some time. When this happens cannot be known.
+A hundred doublings stretch the interval to a length greater than $1$, so it covers the whole circle. Safe are the statements that hold for all possible starts: for instance, where the point is after five steps, up to $32$ times the error.
+
+By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) and its proof, most of the starts visit every interval of positive length at some time. But the fractions $\frac k{2^m}$ among them do not. Here *most* means all but a meagre set. This says nothing about a probability, and the theorem does not say when a visit takes place.
 :::
 
 ::drills growth
@@ -90,14 +96,14 @@ Take any point $x$. We look for a point near $x$ whose orbit goes away from that
 :::pause two-cycles
 Why are there two cycles without a common point? And why is one of them far from $x$?
 +++
-Two cycles with a common point are the same cycle, since the point determines the rest. If there were only one, all points with a cycle would form a finite set. In an infinite metric space the complement of a finite set is a region that is not empty, and it would contain no point of a cycle.
+Two cycles with a common point are the same cycle, since the point determines the rest. If there were only one, the points that lie on a cycle would be just its finitely many points. In an infinite metric space the complement of a finite set is a region, and it would contain no point that lies on a cycle.
 
 Let $8c$ be the smallest distance between a point of the one and a point of the other cycle. If $x$ had a point of each at a distance less than $4c$, these two points would be less than $8c$ apart. So one of the two cycles keeps at least the distance $4c$ from $x$. And $c$ was chosen without looking at $x$.
 :::
 
 *Second*, there is a point $p$ on a cycle very near to $x$. Let $n$ be the number of steps after which it is back. So at the times $n, 2n, 3n, \dots$ it is again near $x$.
 
-*Third*, there is a point $y$, just as near to $x$, that goes to the far cycle and stays close to it, at a distance less than $c$, for $n$ steps one after another.
+*Third*, there is a point $y$, just as near to $x$, that at some time comes close to the far cycle and stays close to it, at a distance less than $c$, for $n$ steps one after another. It need not hit the cycle.
 
 :::pause companion
 Why can one ask $y$ to stay for $n$ steps, although one can only prescribe the region to which it gets?
@@ -115,7 +121,7 @@ The place of $y$ is less than $c$ from a point of the far cycle, and this point 
 
 As $p$ and $y$ may be chosen as near to $x$ as one likes, and $c$ is always the same, this is what we wanted.
 
-:::atom top.orbits.dense-cycles | Cycles everywhere make a motion unpredictable
+:::atom top.orbits.dense-cycles | Cycles everywhere, and ways from everywhere to everywhere
 Let $X$ be a metric space with infinitely many points and $T : X \to X$ continuous. If one can get from every nonempty open set to every other, and if every nonempty open set contains a point of a cycle, then $T$ depends sensitively on the start.
 :::
 
@@ -133,7 +139,7 @@ Can one predict this motion?
 As well as one can wish. The distance of two points never changes. A measurement with an error of $\frac1{1000}$ gives each later place with the same error, provided that the step is known exactly. There are no cycles here, and so the theorem does not apply.
 :::
 
-So visiting every place and being unpredictable are different things.
+So an orbit can come as near to every place as one likes, and the motion can still be predicted.
 
 ::drills which
 
@@ -160,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - One can know a rule exactly and still not know the future, because one does not know the start exactly.
 - *Sensitive* means: one size $c$ for all points and all errors, however small.
-- When the error is doubled in each step, ten times the precision gives only about three more steps.
+- When the error is doubled in each step and the same error is allowed at the end, ten times the precision gives only three or four more safe steps.
 - Look for three orbits: the point, a neighbour that comes home, and a neighbour that is far away at this moment.
 - A dense orbit alone does not make a motion unpredictable.
 :::
@@ -178,5 +184,5 @@ Let $y_N = x_N$. Suppose that $y_{n+1}$ has been found, with $d(y_{n+1}, x_{n+1}
 $$\begin{aligned} & d(y_{n+1}, 2x_n) \\ & \le d(y_{n+1}, x_{n+1}) + d(x_{n+1}, 2x_n) \\ & \le 2\varepsilon. \end{aligned}$$
 So $y_{n+1} = 2x_n + r$ on the circle for a number $r$ with $|r| \le 2\varepsilon$. Let $y_n = x_n + \frac r2$. Then $2y_n = y_{n+1}$ and $d(y_n, x_n) \le \varepsilon$. In this way one comes back to $y_0$.
 
-So the wrong orbit is close to a true one, though in general not to the one that begins at $x_0$. Forwards the errors grow, backwards they shrink. This is why pictures made by a computer can be trusted in some respects, even where a single prediction cannot.
+So the wrong orbit is close to a true one, though in general not to the one that begins at $x_0$. Forwards the errors can grow. Backwards one may choose, of the two halves of a point, one that is nearest, and either of them if both are equally near. The two errors add up to at most $2\varepsilon$, as we have seen. But the sum is halved, and so the distance from $y_n$ to $x_n$ is at most $\varepsilon$ again. This is why pictures made by a computer can be trusted in some respects, even where a single prediction cannot.
 :::

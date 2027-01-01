@@ -33,6 +33,43 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.products.crt
 - grp.zoo.a4
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The forward direction uses that a cyclic group has exactly one subgroup of each order dividing $|G|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of index $p$ is turned into a subgroup of order $|G|/p$ by Lagrange's theorem.
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: apply
+  reason: The converse counts subgroups of order $p$ through consequence 3 of this theorem and the assumed bounds on index $p$.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: The existence of an element of order $p$ in the abelian group $G$ comes from Cauchy's theorem for abelian groups.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The notation $G_p$ for the $p$-primary component and the claim that a $p$-power order element lies in it need this definition.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic
+  capability: apply
+  reason: Having exactly one subgroup of order $p$ makes the non-trivial $p$-primary component $G_p$ cyclic by this theorem.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The final assembly writes $G$ as the internal direct product of its primary components.
+- atom: grp.products.crt
+  capability: apply
+  reason: The direct product of cyclic primary components of pairwise coprime orders is cyclic by the Chinese remainder theorem for two cyclic groups.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The counterexample uses the order $12$ of $A_4$, its three elements of order $2$ and its eight $3$-cycles from this data sheet.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index $2$ case uses that $[G:H]=2$ means that $H$ has exactly two left cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The index $2$ argument uses that $g^2\in gH$ forces $g\in H$ through equality of cosets.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $p$ generates a subgroup of order $p$, and if $A_4$ were cyclic its generator would have order $12$, while $A_4$ has none.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies consequence 3 of [[grp.abelian.subgroups-and-quotients-match]]

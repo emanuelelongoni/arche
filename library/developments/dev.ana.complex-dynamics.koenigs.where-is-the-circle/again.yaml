@@ -4,11 +4,10 @@
   say: With $t = \cos\theta$ the step halves the angle, and $t = 0$ is the angle $\frac\pi2$. The square of the angle is divided by four exactly.
 - part: Multiply and wait
   ask: How does one find the coordinate, and why does the limit exist?
-  say: As the limit of $\lambda^{-n}f^n(z)$. The error of one step is at most $C|z|^2$, so it falls like $s^{2n}$, while the factor $\lambda^{-n}$ grows
-    more slowly, as $s^2 < |\lambda|$.
+  say: For $0 < |\lambda| < 1$ as the limit of $\lambda^{-n}f^n(z)$, and for $|\lambda| > 1$ in the same way from the inverse step. Let $\mu$ be the slope of the step that one repeats, so $\mu = \lambda$ or $\mu = \frac1\lambda$, and choose $s < 1$ with $s^2 < |\mu| < s$. After $n$ steps from a start near $0$ one is at a point $z_n$ of a size of at most $s^n|z|$. There the *next* step differs from the multiplication by $\mu$ by at most a fixed multiple of $|z_n|^2$, so of $s^{2n}$. Magnified by $|\mu|^{-(n+1)}$ this is the change from one magnified point to the next. It falls at least like the powers of $\frac{s^2}{|\mu|} < 1$, so the changes have a finite sum.
 - part: Why there is only one
   ask: Why can no term keep step in one complex variable?
-  say: $z^j$ is multiplied by $\lambda^j$, and this is different from $\lambda$ for $j \ge 2$ if $\lambda \ne 0$ and $|\lambda| \ne 1$.
+  say: In the coordinate in which the step is $w \mapsto \lambda w$ the term $w^j$ is multiplied by $\lambda^j$, and this is different from $\lambda$ for $j \ge 2$ if $\lambda \ne 0$ and $|\lambda| \ne 1$.
 - part: When the slope is zero
   ask: What is Newton's step for a square root in the right coordinate?
   say: Squaring, with $\varphi(x) = \frac{x - r}{x + r}$.

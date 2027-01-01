@@ -3,7 +3,7 @@ piles:
 - name: corners
   title: Corner or not?
   show: 3
-  note: '*Try the middle.* To show that a point is no corner, find two points of the set with this point halfway. To show that it is one, find a wall.'
+  note: '*Try the middle.* To show that a point is no corner, find two different points of the set with this point halfway. To show that it is one, find a wall that touches only there, or a wall in which it is a corner of the part that is touched.'
   items:
   - id: dev.geo.helly.corners.rubber-band/find-the-corners
     marks: {purpose: recognise-corners, capability: recognise, about: [geo.convex.extreme], needs: [], world: sets in the plane, load: 1, belief: A corner
@@ -21,7 +21,7 @@ piles:
     - ''
     - The edge is round here. Is the point in the middle of two others?
     - It is the middle of $(-1, 0)$ and $(1, 0)$.
-    - All points of the circle are alike in this.
+    - It lies on the circle and in the half disc. Can a point of the circle be the middle of two others in the disc?
     - It is between $(0, 0)$ and $(1, 0)$.
     answer:
     - 0
@@ -45,7 +45,8 @@ piles:
     - 2
     - 8
     explanation: The points $(k, k^2)$ lie on a parabola, and each of them has a tangent with all the others above it. The points $(k, 2k)$ lie on one line,
-      so the hull is a segment with two ends.
+      so the hull is a segment with two ends. Choose coordinate axes along the edges of the cube. Then at a corner of it every coordinate is as large or as small as possible, so it is
+      no middle of two other points. At any other point some coordinate can still go both ways, so it is one.
     lean:
       status: open
       scope: To be written.
@@ -93,7 +94,7 @@ piles:
 - name: walls
   title: The greatest value
   show: 3
-  note: '*Convex means: go to the corners.* For the greatest value this is enough. For the smallest it is not.'
+  note: '*Convex means: go to the corners.* A continuous convex function on a compact convex set in $\mathbb{R}^n$, not empty, takes its greatest value at some corner. Its smallest value need not be taken at a corner.'
   items:
   - id: dev.geo.helly.corners.rubber-band/greatest-on-triangle
     marks: {purpose: test-the-corners, capability: apply, about: [geo.helly.max-at-corner], needs: [], world: a triangle, load: 1}

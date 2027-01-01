@@ -1,13 +1,13 @@
 # For somebody who comes back: one question for each part, and what to compare with.
 - part: Look at the error only
   ask: By what does a step multiply a small error, and why?
-  say: By nearly the slope at the fixed point $p$. The factor is $\frac{f(x) - f(p)}{x - p}$, and this quotient tends to $f'(p)$.
+  say: By nearly the slope at the fixed point $p$, if the step $f$ is differentiable there. For $x \ne p$ the factor is $\frac{f(x) - f(p)}{x - p}$, and this quotient tends to $f'(p)$ as $x$ tends to $p$.
 - part: What the number promises
-  ask: Why can small deviations from the slope not add up over many steps?
-  say: Near $p$ each factor has at most the size $s < 1$. So after a step the point is still near $p$, and the same estimate holds for the next step.
+  ask: At a fixed point the slope has a size less than $1$. Why can small deviations from the slope not keep near points from coming in, even over many steps?
+  say: Take $s$ between this size and $1$. Near $p$ each factor has at most the size $s$. So after a step the point is still near $p$, and the same estimate holds for the next step. After $n$ steps the error has at most $s^n$ times its first size.
 - part: A cycle has one number too
   ask: Why does every point of a cycle have the same multiplier?
   say: By the chain rule it is the product of the slopes at all points of the cycle, and each start gives the same factors in another order.
 - part: And if it is exactly one?
   ask: Give three functions with the slope $1$ at $0$ and different fates of the near points.
-  say: $x - x^3$ brings them in, $x + x^3$ pushes them away, and $x + x^2$ does one on each side.
+  say: $x - x^3$ brings them in, $x + x^3$ pushes them away, and $x + x^2$ brings in those on the left and pushes away those on the right.

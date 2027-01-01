@@ -44,13 +44,13 @@ So $z$ may change places with $u$ and with $y$. Hence $x^ny^n = (uz)^ny^n = u^nz
 Let two codes agree on $ab$ and on $aabb$. Then they agree on $a^nb^n$ for all $n \ge 0$.
 :::
 
-This is pretty, but it goes no further. For another set of words one would need another trick. We want an argument that does not look at the set at all.
+This is pretty. In the same way one can test the words $p^nq^n$ for any two fixed words $p$ and $q$, for a code of $p$ and $q$ is all that counts. But for an arbitrary set of words it gives no test. We want an argument that needs no rule for the set.
 
 ## Numbers for words
 
-Let us turn words into numbers. The lengths are such numbers. If the codes agree on $aab$, then $2|x| + |y| = 2|u| + |v|$, where $|x|$ is the length of $x$. These are linear equations. [Finitely many of infinitely many linear equations are always enough][^linear]. But they say too little: the lengths do not know the order. The codes of $ab$ and of $ba$ are equally long.
+Let us turn words into numbers. The lengths are such numbers. If the codes agree on $aab$, then $2|x| + |y| = 2|u| + |v|$, where $|x|$ is the length of $x$. These are linear equations. [Finitely many of infinitely many such equations are always enough][^linear]. But they say too little: the lengths do not know the order. The codes of $ab$ and of $ba$ are equally long.
 
-[^linear]: The equations are rows with as many entries as there are unknowns. The space that the rows span has a finite dimension, so finitely many rows span it.
+[^linear]: There are four unknowns, $|x|, |y|, |u|, |v|$, and no constant terms. So each equation is a row in $\mathbb{Q}^4$. The space that the rows span has a finite dimension, so finitely many of the rows span it. A solution for these is a solution for all.
 
 One needs numbers for which the order counts. *Matrices* have this property. Let
 
@@ -63,9 +63,9 @@ $$AAB = \begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix} .$$
 :::pause
 Can one read the word off its matrix? Look at what multiplying by $A$ or by $B$ from the left does to the two rows.
 +++
-Let $N$ have the rows $p$ and $q$. Then $AN$ has the rows $p + q$ and $q$, and $BN$ has the rows $p$ and $p + q$. All numbers are at least $0$. So if a word begins with $a$, the upper row of its matrix is the larger one, entry by entry. If it begins with $b$, the lower row is.
+Let $N$ have the rows $p$ and $q$. Then $AN$ has the rows $p + q$ and $q$, and $BN$ has the rows $p$ and $p + q$. All numbers are at least $0$. So if a word begins with $a$, no entry of the upper row of its matrix is smaller than the entry below it. If it begins with $b$, no entry of the lower row is smaller than the one above.
 
-The two rows are never equal, since the determinant is $1$. So [the larger row shows the first letter][^machine]. Subtract the smaller row from it, and the first letter is taken away. Then look again, until the identity matrix is left.
+The two rows are never equal, since the determinant is $1$. So for a word that is not empty one row is larger: no entry is smaller, and at least one is larger. [This row shows the first letter][^machine]. For the empty word, the identity matrix, neither row is larger. Subtract the smaller row from it, and the first letter is taken away. Then look again, until the identity matrix is left.
 :::
 
 [^machine]: ![machine]
@@ -75,7 +75,7 @@ The two rows are never equal, since the determinant is $1$. So [the larger row s
 Send $a$ to $A$ and $b$ to $B$, and a word to the product of the matrices of its letters. Then different words have different matrices. For every finite alphabet there is a map from its words to the $2 \times 2$ matrices with integer entries, which sends different words to different matrices and putting words together to multiplying matrices.
 :::
 
-[More letters](/atom/ring.climb.words-as-matrices.proof) can be written with two: use $b, ab, aab, \dots$ for them. Each piece ends with its only $b$, so nothing is lost.
+[More letters](/atom/ring.climb.words-as-matrices.proof) can be written with two: use $b, ab, aab, \dots$ for them. Each piece ends with its only $b$, so nothing is lost. To find the first of the original letters read up to the first $b$ and count the $a$ before it.
 
 ::drills matrices
 
@@ -101,7 +101,7 @@ The words in $S$ give infinitely many polynomial equations in $16$ unknowns with
 Let $S$ be any set of words over a finite alphabet. There is a finite part $T$ of $S$ such that any two codes that agree on all words in $T$ agree on all words in $S$.
 :::
 
-Nothing about the set $S$ was used. The words of the codes may use any alphabet. Andrzej Ehrenfeucht had conjectured this. It was open for years, although it speaks only of letters. In 1985 Michael Albert and John Lawrence proved it, and independently [Victor Guba][^guba].
+No rule for the set $S$ was used, only that one finite alphabet contains all letters of all its words. The words of the codes may use any alphabet. Andrzej Ehrenfeucht had conjectured this. It was open for years, although it speaks only of letters. In 1985 Michael Albert and John Lawrence proved it, and independently [Victor Guba][^guba].
 
 [^guba]: Guba's paper appeared in 1986. That integer polynomials have this power had been known since 1890. What was missing was the thought of using it for words.
 
@@ -118,7 +118,7 @@ $abba$ is $ab$ and then $ba$, and $abab$ is $ab$ twice. On these they must agree
 ::drills tests
 
 :::write whole-proof proof | From words to equations, with nothing in front of you
-Let $S$ be a set of words in the letters $a$ and $b$. Prove that there is a finite part $T$ of $S$ such that any two codes with values in the words over $\{0, 1\}$ that agree on $T$ agree on $S$. You may use that there is a one-to-one map $\mu$ from these words to integer matrices with $\mu(vw) = \mu(v)\mu(w)$, and that of any set of integer polynomials in finitely many unknowns finitely many have the same common integer zeros as all.
+Let $S$ be a set of words in the letters $a$ and $b$. Prove that there is a finite part $T$ of $S$ such that any two codes with values in the words over $\{0, 1\}$ that agree on $T$ agree on $S$. You may use that there is a one-to-one map $\mu$ from these words to the $2 \times 2$ integer matrices with $\mu(vw) = \mu(v)\mu(w)$, which sends the empty word to the identity matrix, and that of any set of integer polynomials in finitely many unknowns finitely many have the same common integer zeros as all.
 +++ hint
 Take $16$ unknowns, the entries of four matrices.
 +++
@@ -133,7 +133,7 @@ Let $g$ and $h$ be codes that agree on $T$. Put the entries of $\mu(g(a)), \mu(g
 This was your guess about a set of words without a rule:
 :::
 
-There is always a finite test. If your reason spoke about the words in the set, compare it with the proof. There the set is never looked at.
+There is always a finite test. If your reason spoke about the words in the set, compare it with the proof. There one asks for no rule in the set. One only takes the equations that its words give.
 
 ## What to take with you
 
@@ -141,9 +141,9 @@ There is always a finite test. If your reason spoke about the words in the set, 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To use a theorem about equations, turn the objects into points and the question into equations.
-- Words can be matrices without loss, if one chooses the two matrices well. The larger row then shows the first letter.
-- Two codes agree on a word if four polynomials are $0$ at a point. So finitely many words say as much as infinitely many.
-- The proof uses nothing about the set of words, and therefore it does not find the test.
+- Words can be matrices without loss, if one chooses the two matrices well. For a word in $a$ and $b$ that is not empty the larger row then shows the first letter.
+- Two codes agree on a word exactly if the four polynomials of this word are $0$ at the point that stands for the two codes. So for words over a finite alphabet finitely many say as much as infinitely many.
+- The proof needs no rule for the set of words. The theorem on equations says that finitely many of them are enough, and not which, so the proof does not find the test.
 :::
 
 ## Problems
@@ -165,5 +165,5 @@ For a word write down how often each letter occurs.
 +++
 For a word $w$ let $r_w = (r_1, \dots, r_k)$, where $r_i$ says how often the $i$-th letter occurs in $w$. Let the first code give the $i$-th letter a word of length $l_i$ and the second one a word of length $l_i'$. The two codes of $w$ are equally long exactly if $\sum r_i(l_i - l_i') = 0$.
 
-The rows $r_w$ with $w$ in $S$ span a subspace of $\mathbb{Q}^k$. It has a basis of at most $k$ of these rows. Let $T$ contain the words of this basis. If the sum is $0$ for all rows of $T$, it is $0$ for all their combinations, and hence for every $w$ in $S$.
+The rows $r_w$ with $w$ in $S$ span a subspace of $\mathbb{Q}^k$. It has a basis of at most $k$ of these rows. For each row of the basis choose one word in $S$ that has this row, and let $T$ be the set of these words. If the sum is $0$ for all rows of $T$, it is $0$ for all their combinations, and hence for every $w$ in $S$.
 :::

@@ -76,7 +76,7 @@ def main():
         for n in range(1, 5):
             y, w = 8 + 33 * (n - 1), 180 / 2 ** n
             for k in range(0, 2 ** n, 2):
-                box(f, 6 + k * w, y, w, 24, INK)
+                f.path(f"M{6 + k * w:g} {y}h{w:g}v24h{-w:g}Z", "h", INK)  # not rounded: the window has to hold exactly one half
             f.path(f"M6 {y}h180v24h-180Z", "h")
             # What the window from 0.3 to 0.8 sees: the darkness of the disc is one minus the share of white.
             a, b = .3, .8

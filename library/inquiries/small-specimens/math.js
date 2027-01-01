@@ -52,6 +52,11 @@ export const crossing = ([p, u], [q, v]) => {
 export const middleLine = (p, q) => [mid(p, q), [p[1] - q[1], q[0] - p[0]]];
 /** The way from a by half turns about the points of the list: all corners, the last one too. */
 export const round = (a, list) => list.reduce((way, m) => [...way, act(point(m), way.at(-1))], [a]);
+/** Where the last point of a way lies, seen from the first corner. */
+export const beside = ([x, y], [u, v]) => {
+  const part = (d, more, less) => (d ? `${Math.abs(d)} unit${Math.abs(d) === 1 ? "" : "s"} ${d > 0 ? more : less}` : "");
+  return [part(Math.round(u - x), "to the right of", "to the left of"), part(Math.round(v - y), "below", "above")].filter(Boolean).join(" and ");
+};
 
 // ---- Numbers a + b sqrt(2), as [a, b].
 export const R2 = Math.SQRT2;
@@ -77,6 +82,17 @@ export const say = ([a, b]) => {
   if (!b) return `${a}`.replace("-", "−");
   const r = `${Math.abs(b) === 1 ? "" : Math.abs(b)}√2`;
   return a ? `${a} ${b < 0 ? "−" : "+"} ${r}`.replace("-", "−") : `${b < 0 ? "−" : ""}${r}`;
+};
+
+/** A place in the plane with two decimals. */
+export const place = (p) => { const r = p.map((v) => +v.toFixed(2) || 0); return `${far(p, r) < 1e-9 ? "" : "about "}(${r.join(", ").replaceAll("-", "−")})`; };
+/** Where a mark is on the sheet on which the mark of a point may cover it. `points` holds pairs of a point and its letter, `d` is the smallest distance at which nothing is covered. */
+export const sayCovered = (name, p, points, d) => {
+  const side = (change, w) => {
+    const by = points.filter(([q]) => far(see(change(p)), see(change(q))) < d).map(([, l]) => l);
+    return by.length ? `On the ${w} the ${name} lies very near ${by.length > 2 ? `${by.slice(0, -1).join(", ")} and ${by.at(-1)}` : by.join(" and ")} and may be covered. It is at ${place(see(change(p)))}.` : "";
+  };
+  return [side((q) => q, "left"), side((q) => q.map(other), "right")].filter(Boolean).join(" ");
 };
 
 // ---- Stars

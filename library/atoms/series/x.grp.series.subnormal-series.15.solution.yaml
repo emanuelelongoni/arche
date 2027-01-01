@@ -38,6 +38,43 @@ references:
 - grp.sylow.normal-iff-unique
 - tech.argue-one-prime-at-a-time
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The first implication uses that a Sylow $p$-subgroup has order a power of $p$, so its index is coprime to its order.
+- atom: grp.series.subnormal-coprime-index-normal
+  capability: apply
+  reason: This theorem turns subnormality of a Sylow subgroup into normality because its order is coprime to its index.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: In the second implication a normal Sylow subgroup is concluded to be the only one.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The proof multiplies the normal Sylow subgroups and needs products of normal subgroups to be normal and to be subgroups.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The intersection of the growing product with the next Sylow subgroup is trivial because the two orders are coprime.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of each product $P_1\cdots P_j$ is computed from the product formula once the intersection is trivial.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The recognition of $G$ as the internal direct product and the unique expression of an element in the factors both use the theorem on products of several normal subgroups.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: In Step 1 the factors $h_l$ commute, so the power of $h$ is expanded as $h_1^n\cdots h_k^n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $h_l^n=e$, the proof concludes that the order of $h_l$ divides $n$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The order of $h_l$ is a power of $p_l$ dividing $n=p_i^{a_i}q_i$, and Euclid's lemma makes it divide $q_i$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Because $q_i$ is coprime to the order of $h_i$, the proof concludes that $h_i$ is a power of $h_i^{q_i}$.
+- atom: grp.pgroups.subgroups-subnormal
+  capability: apply
+  reason: Step 2 gets a subnormal chain inside each Sylow subgroup $P_i$ from this theorem.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.squeeze-by-coprime-divisibility]].'

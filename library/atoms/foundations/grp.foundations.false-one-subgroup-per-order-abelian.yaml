@@ -11,3 +11,13 @@ source:
   first: 445
   last: 453
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim is restricted to abelian groups, so commutativity of all pairs is part of its hypothesis.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It speaks of subgroups of that abelian group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The phrase at most one subgroup of each order uses the order of a subgroup as the size of a finite group.

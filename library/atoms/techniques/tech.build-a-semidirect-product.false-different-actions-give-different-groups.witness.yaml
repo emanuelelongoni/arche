@@ -14,6 +14,25 @@ refutes: tech.build-a-semidirect-product.false-different-actions-give-different-
 references:
 - grp.classification.order-8
 - grp.products.semidirect-isomorphism-criterion
+requires:
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It gives that $\operatorname{Aut}(V_4)$ permutes the three non-zero vectors as $S_3$ does and has three elements of order $2$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It turns each of the three order-$2$ automorphisms into a non-trivial homomorphism $C_2\to\operatorname{Aut}(V_4)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The twisted product is used to compute $(v,b)^2=(v+\sigma v,e)$ and to count the involutions in each product.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: Each of the three products is non-abelian because its action is non-trivial.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The count of five involutions uses the meaning of an involution as an element of order $2$.
+- atom: grp.classification.nonabelian-order-8
+  capability: apply
+  reason: Since the products are non-abelian of order $8$ and have five involutions, it supplies an involution outside a cyclic subgroup of order $4$ and therefore identifies the product as $D_4$ rather than $Q_8$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.different_actions_same_group

@@ -13,7 +13,7 @@ Do the points $0$, $4$, $3 + 3i$ and $2i$ lie on one circle? One can look for a 
 
 Do the points $0$, $1 + 2i$, $2 + 4i$ and $4 + 7i$ lie on one line? One can compare the slopes, and they do not.
 
-These are two different calculations, and one must know before which of them to do. *Is there one calculation that answers both questions at once, for any four points?*
+These are two different calculations, and one must know before which of them to do. *Is there one calculation that tells, for any four different points, whether they lie on one circle or line?* If the answer is yes, a look at three of the points shows which of the two it is.
 
 :::write guess line | Write your guess
 Four points have six differences. Which expression in these differences could tell whether the points lie on a circle or a line? What should its value show?
@@ -21,20 +21,22 @@ Four points have six differences. Which expression in these differences could te
 
 ## Three points are never a problem
 
-On a circle or a line everything is hard to see, but there is one line that a number recognises at once. It is the real line: $z$ lies on it exactly if $z$ is real. So we would like to move the figure until the circle in question is the real line.
+On a circle or a line everything is hard to see, but there is one line that a number recognises at once. It is the real line: a point $z \ne \infty$ lies on it exactly if $z$ is real. (And $\infty$ lies on it, as on every line.) So we would like to move the figure until the circle in question is the real line.
 
 The maps that we use are the *fractional linear maps*, which are also called *Möbius transformations*,
 
 $$z \mapsto \frac{pz + q}{rz + s} \qquad\text{with } ps - qr \ne 0 .$$
 
-They are made of shifts, of multiplications by a number, and of $z \mapsto \frac1z$.
+They are maps of the plane with $\infty$. For $r = 0$ we have $s \ne 0$, and $\infty$ stays in its place. For $r \ne 0$ the point $-\frac sr$ goes to $\infty$, and $\infty$ goes to $\frac pr$. Solving $w = \frac{pz + q}{rz + s}$ for $z$ gives $z = \frac{sw - q}{-rw + p}$, so the inverse is a map of the same kind. And one after the other gives again such a map: put the one into the other, and the numbers $p, q, r, s$ are multiplied like matrices, so the new determinant is the product of the old ones and not $0$.
+
+They are made of shifts, of multiplications by a number that is not $0$, and of $z \mapsto \frac1z$.
 
 :::pause
 Why does each of these three carry circles and lines to circles and lines?
 +++
 For shifts and for multiplications, which turn and stretch, it is clear. And $\frac1z$ is the inversion $\frac1{\bar z}$ followed by the mirror in the real line. [Inversions carry circles and lines to circles and lines.](/read/dev.geo.circles.keeps.chain-of-coins)
 
-If $r \ne 0$, then $\frac{pz + q}{rz + s} = \frac pr - \frac{ps - qr}{r}\cdot\frac1{rz + s}$, so three kinds are enough.
+If $r \ne 0$, then $\frac{pz + q}{rz + s} = \frac pr - \frac{ps - qr}{r}\cdot\frac1{rz + s}$, and if $r = 0$, the map is $\frac psz + \frac qs$ with $p \ne 0$. So three kinds are enough.
 :::
 
 :::pause
@@ -47,7 +49,7 @@ $$h(z) = \frac{(z - z_2)(z_3 - z_1)}{(z - z_1)(z_3 - z_2)} .$$
 If one of the points is $\infty$, the two factors with it are left out.
 :::
 
-There is no other such map. If $g$ were one, then $g \circ h^{-1}$ would be a fractional linear map that leaves $\infty$, $0$ and $1$ in their places. Leaving $\infty$ means $z \mapsto pz + q$, leaving $0$ means $q = 0$, and leaving $1$ means $p = 1$. *A fractional linear map is known from three points.*
+There is no other such map. If $g$ were one, then $g \circ h^{-1}$ would be a fractional linear map that leaves $\infty$, $0$ and $1$ in their places. Leaving $\infty$ means $z \mapsto pz + q$, leaving $0$ means $q = 0$, and leaving $1$ means $p = 1$. *A fractional linear map is known from three points.* And the three targets may be any three different points: if $h_A$ sends $a_1, a_2, a_3$ to $\infty, 0, 1$, and $h_B$ does this with $b_1, b_2, b_3$, then $h_B^{-1} \circ h_A$ is the only fractional linear map that sends $a_1$ to $b_1$, $a_2$ to $b_2$ and $a_3$ to $b_3$.
 
 ## The fourth point tells
 
@@ -71,18 +73,20 @@ Try it. For $0, 4, 3 + 3i, 2i$
 
 $$\frac{(2i - 4)(3 + 3i)}{2i\,(-1 + 3i)} = \frac{-18 - 6i}{-6 - 2i} = 3 .$$
 
-This is real, and we have not looked for a centre. For the other four points one gets $\frac{2(47 - i)}{65}$. This is not real, so they lie neither on a line *nor on a circle*. The slopes did not say this second thing.
+This is real, and we have not looked for a centre. For the other four points one gets $\frac{2(47 - i)}{65}$. This is not real, so they lie neither on a line *nor on a circle*. Here the slopes say the same: from $0$ to $1 + 2i$ and to $2 + 4i$ the slope is $2$ both times, and to $4 + 7i$ it is $\frac74$. So three of the points are on one line, no circle contains them, and the fourth is not on this line. But if no three points are on one line, the slopes do not tell at once whether there is a circle, and the cross ratio does.
 
 :::pause
 We have fixed an order of the four points. What if somebody takes them in another order?
 +++
-The number changes, but not whether it is real. The theorem says so itself, since "they lie on one circle" does not speak of an order. (If $\lambda$ is the cross ratio, the other orders give only $1 - \lambda$, $\frac1\lambda$, and what one gets by repeating these two.)
+The number can change, but not whether it is real. The theorem says so itself, since "they lie on one circle or line" does not speak of an order.
+
+One can also say which numbers occur. Move the points to $\infty, 0, 1, \lambda$. If one exchanges the first two or the last two, the formula gives $\frac1\lambda$, and if one exchanges the two in the middle, it gives $1 - \lambda$. Every order comes from such exchanges of neighbours. So the other orders give only what one gets from $\lambda$ by repeating $1 - \lambda$ and $\frac1\lambda$. (Some orders give the same number. If one exchanges the first two and also the last two, it is $\lambda$ again.)
 :::
 
-[What does the number measure?][^angles] The angle of $\frac{z_4 - z_2}{z_4 - z_1}$ is the angle under which one sees $z_1$ and $z_2$ from $z_4$. The angle of $\frac{z_3 - z_1}{z_3 - z_2}$ is minus the one from $z_3$. So the cross ratio is real exactly if both angles agree up to $180^\circ$. *This is the old theorem on angles in a circle.* But the number does not ask on which side of the chord a point lies. It needs no cases.
+[What does the number measure?][^angles] Let the four points lie in the plane. The angle of the number $\frac{z_4 - z_2}{z_4 - z_1}$ is the angle by which one turns, at $z_4$, from the direction to $z_1$ to the direction to $z_2$. It has a sign: counterclockwise is positive. The angle of $\frac{z_3 - z_1}{z_3 - z_2}$ is minus the same angle at $z_3$. So the cross ratio is real exactly if both angles, with their signs, agree up to a multiple of $180^\circ$. *This is the old theorem on angles in a circle.* But the number does not ask on which side of the chord a point lies. It needs no cases.
 
 [^angles]: ![angles]
-  Two points see the same chord. If both are on one side, the angles are equal, and if not, they add up to a half turn.
+  Two points of a circle see the same chord. Without signs, the angles are equal if both points are on one side of the chord, and if not, they add up to a half turn.
 
 ::drills real
 
@@ -92,9 +96,9 @@ What is the number good for? Take the triangle with the corners $(0, 0)$, $(6, 0
 
 ::live geo-circles/own-marks
 
-They always have a common point. If a mark goes beyond a corner, the point may leave the triangle, and still it is there. A proof with angles must then be changed, because angles that were added are now subtracted. The cross ratio does not notice.
+As long as no mark lies on a corner, they always have a common point. If a mark goes beyond a corner, the point may leave the triangle, and still it is there. A proof with angles without signs must then be changed, because angles that were added are now subtracted. The cross ratio does not notice, and neither do angles with signs, if one counts them only up to $180^\circ$.
 
-In the figure there are more points than one thinks. The three corners, the three marks and the common point are seven. [The eighth is $\infty$, which lies on all three sides.][^cube]
+In the figure there are more points than one thinks. The three corners, the three marks and the common point are seven, if the common point is none of the others. [The eighth is $\infty$, which lies on all three side lines.][^cube]
 
 [^cube]: ![cube]
   Eight points and six circles. Each side of the cube stands for a circle or line with four points on it.
@@ -132,17 +136,27 @@ The four walls give real numbers different from $0$. So does the floor. So the n
 :::pause
 How does the triangle fit into the cube? Which six circles are the sides, if $z_1 = \infty$?
 +++
-Let $a, b, c$ be the corners, $d, e, f$ the marks on $bc$, $ca$, $ab$, and $m$ the second common point of the circles at $a$ and $b$. Next to $\infty$ in the cube are the corners $a$, $b$ and $c$. So $z_1 = \infty$, $z_2 = a$, $z_3 = f$, $z_4 = b$, $w_1 = c$, $w_2 = e$, $w_3 = m$, $w_4 = d$.
+Let $a, b, c$ be the corners, $d, e, f$ the marks on $bc$, $ca$, $ab$, and $m$ the second common point of the circles at $a$ and $b$. Suppose that there is one, and that the eight points are different. Next to $\infty$ in the cube are the corners $a$, $b$ and $c$. So $z_1 = \infty$, $z_2 = a$, $z_3 = f$, $z_4 = b$, $w_1 = c$, $w_2 = e$, $w_3 = m$, $w_4 = d$.
 
 The three sides of the cube at $\infty$ are the side lines of the triangle. Two more are the circles through $a, e, f, m$ and $b, f, d, m$. The sixth contains $c, e, m, d$, and this was to be shown: *the third circle goes through $m$, too.*
 :::
 
-The theorem speaks of eight different points. If the common point is one of the marks, it says nothing. For the marks $(3, 0)$, $(5, 1)$ and $(0, 1)$ this happens: the circles at $(0, 0)$ and $(6, 0)$ only touch in $(3, 0)$, and there is no second common point. (It cannot be a corner, since no circle contains three points of a side line.)
+The theorem speaks of eight different points. Let no mark be a corner. Then $m$ cannot be a corner, since no circle contains three points of a side line. But $m$ can be the mark $d$ or $e$. Then it lies on the third circle anyway, which goes through $d$ and $e$.
+
+The circles at $a$ and $b$ can also touch in $f$, and there is no second common point. This happens for the marks $(3, 0)$, $(5, 1)$ and $(0, 1)$, where the circles at $(0, 0)$ and $(6, 0)$ touch in $(3, 0)$. *Then the third circle goes through $f$.*
+
+:::pause
+Why? Stretch the circle at $a$ from the point $f$ until it is the circle at $b$ (with a negative factor, if they touch from outside). This is possible: the mirror at the line of the two centres carries both circles to themselves, so it keeps their only common point $f$. So $f$ lies on this line, and the stretching from $f$ that carries the one centre to the other carries the one radius to the other, too. Where do $a$ and $e$ go?
++++
+The point $a$ goes to the second point of the line $ab$ on the new circle, and this is $b$. Let $e$ go to $e'$. Then $e'$ lies on the line $fe$ and on the circle at $b$, and $be'$ is parallel to $ae$. It is not $d$, because $ae$ and $bd$ meet in $c$ and are not parallel.
+
+Now take angles between lines, with signs and up to $180^\circ$. The angle from $ce$ to $cd$ is the one from $be'$ to $bd$. On the circle through $b, f, e', d$ it is equal to the one from $fe'$ to $fd$, and this is the one from $fe$ to $fd$. So $c$ and $f$ see $e$ and $d$ under the same angle, and $c, f, e, d$ lie on a circle or line. As $c, d, e$ do not lie on a line, it is the third circle.
+:::
 
 ::drills cube
 
 :::write whole-proof proof | One calculation for circles and lines
-Show without looking back: for three different points there is exactly one fractional linear map that sends them to $\infty, 0, 1$. Then show that four different points lie on one circle or line exactly if their cross ratio is real. You may use that fractional linear maps carry circles and lines to circles and lines.
+Show without looking back: for three different points $z_1, z_2, z_3$ there is exactly one fractional linear map that sends them, in this order, to $\infty, 0, 1$. Then show that four different points lie on one circle or line exactly if their cross ratio is real. You may use that inverses and compositions of fractional linear maps are fractional linear, and that these maps carry circles and lines to circles and lines.
 +++ hint
 For "exactly one" look at the maps that leave $\infty, 0, 1$ in their places.
 +++
@@ -154,7 +168,7 @@ The cross ratio is $h(z_4)$. It is not $\infty$, because $z_4 \ne z_1$. The map 
 :::
 
 :::recall guess
-The expression is a quotient of products of two differences each, the cross ratio, in which every point occurs once above and once below. It is real exactly for four points on a circle or a line. This was your guess:
+The expression is a quotient of products of two differences each, the cross ratio, in which every point occurs once above and once below. For four different points it is real exactly if they lie on one circle or line. Which of the two it is, three of the points tell. This was your guess:
 :::
 
 On a line the cross ratio is an old friend. It is [what a photograph keeps](/read/dev.geo.infinity.cross-ratio.the-car). Here the same expression works with complex numbers, and it keeps something of the whole plane. Next we use the freedom to move three points anywhere for a [ring of beads that always closes](/read/dev.geo.circles.beads.four-in-a-ring).
@@ -165,14 +179,14 @@ On a line the cross ratio is an old friend. It is [what a photograph keeps](/rea
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To recognise a figure, move it to a place where a number recognises it. All circles and lines can be moved to the real line.
-- Three points can be sent anywhere, by exactly one fractional linear map. So the fourth point carries all the information, and this is the cross ratio.
-- A theorem on circles becomes one on lines if a point is sent to infinity, and the other way round.
-- A real number does not ask for cases. If a proof with angles splits into many positions, try numbers.
+- Three different points, in a given order, can be sent to any three different points by exactly one fractional linear map. So the fourth point carries all the information, and this is the cross ratio.
+- If a point is sent to infinity, exactly those circles and lines that go through it become lines. What is said about common points can be carried there and back.
+- A real number does not ask for cases. If a proof with angles splits into many positions, try numbers, or angles with signs.
 :::
 
 ## Problems
 
-:::write moving-point proof | A point on a ray
+:::write moving-point proof | A point on a line through zero
 For which real numbers $t \ne 0$ does the point $t(1 + i)$ lie on the circle through $1$, $i$ and $-1$? Answer first with the cross ratio and then by looking.
 +++ hint
 Take $z_1 = 1$, $z_2 = -1$, $z_3 = i$.
@@ -199,7 +213,7 @@ Three of the lines form a triangle, and the fourth one makes a mark on each side
 +++
 Let $abc$ be the triangle of the first three lines, and let the fourth line meet $bc$, $ca$, $ab$ in $d$, $e$, $f$. These are six different points. The four triangles are $abc$, $aef$, $bfd$ and $cde$.
 
-The circles through $a, e, f$ and through $b, f, d$ have the point $f$ in common. They do not touch there: else a stretching from $f$ would carry the first circle to the second, and it would carry $a$ to $b$ and $e$ to $d$, because these are the second points on the lines through $f$. Then $ae$ and $bd$ would be parallel, but they meet in $c$. So there is a second common point $m$.
+The circles through $a, e, f$ and through $b, f, d$ have the point $f$ in common. They do not touch there: else, as we have seen above, a stretching from $f$ would carry the first circle to the second, and it would carry $a$ to $b$ and $e$ to $d$, because these are the second points on the lines through $f$. Then $ae$ and $bd$ would be parallel, but they meet in $c$. So there is a second common point $m$.
 
 The point $m$ is not one of the six. If, for example, $m = a$, then the second circle would contain the points $f$, $b$ and $a$ of one line. If $m = e$, it would contain $f$, $d$, $e$ of one line. In the same way for $b$ and $d$. And if $m = c$, then the first circle would contain $a$, $e$, $c$ of one line.
 

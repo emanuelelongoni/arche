@@ -5,16 +5,16 @@
     Take all functions from $[0, 1]$ to $[0, 1]$ that are nowhere steeper than $1$. Two functions count as alike if they differ by at most $\varepsilon$ everywhere.
 
     1. Describe such a function by a list of numbers, so that two functions with the same list are alike. How long is your list for $\varepsilon = \frac15, \frac1{10}, \frac1{20}$, and how many lists are there?
-    2. Not every list that your rule allows belongs to a function. Count the lists that really occur in a small case, by hand or with a program.
+    2. Which of the lists that your rule allows really belong to a function? Find out in a small case, by hand or with a program, and count them.
     3. Find many functions of this kind any two of which are *not* alike. This shows that some number of lists is necessary. How do your two numbers grow when $\varepsilon$ is halved?
     4. Do the same for functions on a square, and for functions whose steepness may be $5$. What becomes of the numbers?
     5. A photo has about a million grey points. Find out how much of it could be left out if one knew that neighbouring points hardly differ. How is this like your lists, and how is it not?
   good:
-    - "For each number of lists it is proved that lists of this length are enough."
+    - "For each error it is said how long one list is, and how many lists are possible, or a bound for their number is proved. It is proved that two functions with the same list are alike."
     - "The bound from below comes from functions that are written down, with a reason why any two of them are not alike."
     - "The growth is described by a formula, and it is compared with the counted cases."
   why: |-
-    *The number of lists measures how large a compact set is.* Its logarithm is called the entropy of the set. For a square of the same side it grows only like the logarithm of $\frac1\varepsilon$. For the functions it grows like $\frac1\varepsilon$ itself, and this is a way to say that they have infinitely many dimensions.
+    *The number of lists measures how large a compact set is.* Take the *least* number of parts into which one can divide the set, so that any two members of a part are at most $\varepsilon$ apart. Its logarithm is called the entropy of the set. For the points of a square with the side $1$ it grows only like the logarithm of $\frac1\varepsilon$. The reason is this. Small squares with sides of at most $\frac\varepsilon2$ can serve as parts, and at most $\lceil \frac2\varepsilon \rceil^2$ of them are needed. On the other hand, points in a grid with the step $2\varepsilon$ must lie in different parts, and there are at least $\left(1 + \lfloor \frac1{2\varepsilon} \rfloor\right)^2$ of them. For these functions on the stretch from $0$ to $1$ it grows like $\frac1\varepsilon$ itself, and this is a way to say that they have infinitely many dimensions. Here is why. Let $m$ be the least integer with $m \ge \frac2\varepsilon$. For $i = 0, \dots, m$ note the integer part of $m f(\frac im)$. Neighbouring entries differ by at most $1$, so there are at most $(m + 1) 3^m$ lists. Let two functions have the same list. At each point $\frac im$ they differ by less than $\frac1m$. From any $x$ the nearest of these points is at most $\frac1{2m}$ away, and on the way there each of the two functions changes by at most $\frac1{2m}$. So they differ by at most $\frac2m \le \varepsilon$ everywhere. On the other hand put stretches of the length $4\varepsilon$ side by side, for $\varepsilon \le \frac14$. On each of them one may put a peak of the height $2\varepsilon$ or leave it out. Any two of these functions are $2\varepsilon$ apart, so they need different lists. The number of these functions is $2^k$, where $k$ is the integer part of $\frac1{4\varepsilon}$.
 - id: a-method-on-trial
   title: A method on trial
   question: |-
@@ -23,27 +23,31 @@
     1. Take the laws $x' = 3 x^{2/3}$ and $x' = -3 \sqrt[3]{x}$ with the start $0$. Find as many solutions as you can on the times from $0$ to $1$. For which law can you prove that you have found all?
     2. Write a small program that makes attempts, with steps of equal length or with a delay. Let it start at $0$, and then at small numbers on both sides. Record where it stands at the time $1$.
     3. Add a small random error in each step, and repeat this a thousand times. Draw how often which end is reached. What happens when the errors become smaller?
-    4. Invent a law on the line whose attempts, with your method, jump for ever between two solutions when the step becomes shorter. Prove that they do.
+    4. Choose a law on the line and a method. The attempts need not start exactly at the right place, but the error of the start has to tend to $0$ when the step becomes shorter. Arrange it so that the attempts number $2, 4, 6, \dots$ tend to one solution and the attempts number $1, 3, 5, \dots$ to a different one. Prove both limits, and prove that the greatest value of $|x_n(t) - x_0 - \int_0^t F(x_n(s))\,ds|$ for $0 \le t \le 1$ tends to $0$. Here $x' = F(x)$ is the law, $x_0$ is the right start, and $x_n$ is the attempt number $n$.
     5. Two people use the same law and different methods, and they get different futures. What should they conclude, and what not?
   good:
     - "Each solution is checked by putting it into the law, also at the places where two pieces meet."
-    - "For the attempts it is proved, and not only observed, that their errors tend to zero."
+    - "For the attempts $x_n$ it is proved, and not only observed, that they stay in one bounded interval, and that the greatest value of $|x_n(t) - x_0 - \\int_0^t F(x_n(s))\\,ds|$ for $0 \\le t \\le 1$ tends to $0$. It is not enough that the error of each single step is small, for many small errors can add up."
     - "The conclusions keep apart what the law says and what the method adds."
   why: |-
     *A law with several futures lets the errors decide.* In models of the weather, of prices or of water in a hole one has to know whether a result belongs to the law or to the method. The theorem on attempts says how much one may conclude without knowing the method.
+
+    *The smallest errors can decide.* Take the law $x' = 3x^{2/3}$ with the start $0$. Let the attempt number $n$ stay at $0$ if $n$ is odd, and let it be $\left(t + \frac1n\right)^3$ if $n$ is even. Each attempt obeys the law exactly, and only the start is wrong, by $0$ or by $\frac1{n^3}$. But the odd ones tend to $0$ and the even ones to $t^3$.
 - id: nearly-home
   title: Nearly home
   question: |-
-    A symmetry of a compact space nearly returns. How soon?
+    Take a compact space with a distance, and with at least one point. A symmetry is a map of it to itself that keeps all distances. If one repeats it, then for each error $\varepsilon > 0$ there is a number of repetitions, at least one, after which all points are back up to $\varepsilon$. How soon? Measure a return by the greatest distance of a point from its start.
 
     1. Turn a disc by the part $\alpha$ of a full turn. For some numbers $\alpha$ of your choice, among them $\sqrt2$, $\pi$ and $\frac{1 + \sqrt5}2$, list the turns at which the disc is nearer to its start than ever before. Which patterns do you see?
-    2. The argument with arcs promises a distance less than $\frac1N$ after at most $N$ turns. For which $\alpha$ is this promise much too careful, and for which nearly exact?
+    2. Measure now by the angle, in parts of a full turn: let $\lVert k\alpha \rVert$ be the distance of $k\alpha$ from the nearest integer. Cut the circle into $N$ equal arcs, each with one of its ends. Two of the positions after $0, 1, \dots, N$ turns lie in the same arc. Conclude that $\lVert k\alpha \rVert < \frac1N$ for some $k$ from $1$ to $N$. For which $\alpha$ is this promise much too careful, and for which nearly exact?
     3. Do the same for two discs that are turned at the same time by different parts. How much longer does one have to wait?
-    4. Choose another compact space with many symmetries, for example a sphere, a cube, or the lists of two digits. Find a number of repetitions that serves for every symmetry and a given error, and try to make it small.
+    4. Choose another compact space with many symmetries, for example a sphere, a cube, or the lists of two digits. For a given error $\varepsilon > 0$ find a bound $N$ before a symmetry is chosen: for every symmetry there is to be a number $k$ from $1$ to $N$ such that after $k$ repetitions each point is back up to this error. The number $k$ may depend on the symmetry. Try to make $N$ small.
     5. Is there a sound for this? Two strings with the frequencies $f$ and $\frac32 f$ sound together. When do both begin again at the same time, and what happens if the second is a little out of tune?
   good:
     - "The lists of best returns are long enough to show a pattern, and it is said what is proved and what is observed."
-    - "For the space of your own choice the number is found before any symmetry is chosen."
+    - "For the space of your own choice the bound $N$ is found before any symmetry is chosen."
     - "In the last part a calculated prediction is compared with something that can be heard or measured."
   why: |-
-    *How well a number can be approached by fractions is a question about returning.* The number $\frac{1 + \sqrt5}2$ keeps away from its start as well as any number can. For this reason it occurs where leaves or seeds should not stand above each other.
+    *Why there is always a return.* Let $\varepsilon > 0$. Choose $m$ points such that each point of the space is at most $\frac\varepsilon4$ away from one of them, and cut the space into $q$ parts in each of which all distances are at most $\frac\varepsilon4$. As the space is compact, both are possible. After each of $0, 1, \dots, q^m$ repetitions write down in which parts the $m$ points are. There are at most $q^m$ such records, so two of them are equal, say after $i$ and after $j > i$ repetitions. Go from a point to one of the $m$ points near it. All distances are kept, so after $i$ and after $j$ repetitions each point is at two places whose distance is at most $\frac{3\varepsilon}4$. The first $i$ repetitions change no distance. So after $j - i$ repetitions each point is at most $\frac{3\varepsilon}4$ away from its start. This bound $q^m$ can be much too large. Take the three points $0$, $1$ and $3$ on a line, and $\varepsilon = \frac12$. Here $m = q = 3$, and the bound is $27$. But the three distances $1$, $2$ and $3$ are different, so every symmetry leaves each point where it is, and one repetition is enough.
+
+    *How well a number can be approached by fractions is a question about returning.* For $\varphi = \frac{1 + \sqrt5}2$ the best returns can be calculated: if $F_1 = F_2 = 1$, $F_3 = 2$ and so on are the numbers of Fibonacci, then $F_m \varphi - F_{m+1} = (-1)^{m+1} \varphi^{-m}$. For call the left side $E_m$. Since $\varphi - 1 = \frac1\varphi$, we have $E_1 = \frac1\varphi$ and $E_{m+1} = F_{m+1}\varphi - F_{m+1} - F_m = \frac{F_{m+1}}\varphi - F_m = -\frac{E_m}\varphi$. So $\lVert F_m \varphi \rVert = \varphi^{-m}$ for $m \ge 2$. And no $k$ with $0 < k < F_{m+1}$ does better. For let $p$ be an integer. The number $D_m = F_m F_{m+2} - F_{m+1}^2$ is always $1$ or $-1$, for $D_1 = 1$ and $D_{m+1} = F_{m+1}(F_{m+1} + F_{m+2}) - F_{m+2}^2 = F_{m+1}^2 - F_{m+2}F_m = -D_m$. So there are integers $a$ and $b$ with $k = a F_m + b F_{m+1}$ and $p = a F_{m+1} + b F_{m+2}$. By the size of $k$, the number $a$ is not $0$, and $a$ and $b$ are not both positive or both negative. So $|k \varphi - p| = \varphi^{-m} |a - \frac b\varphi| \ge \varphi^{-m}$. One can compare these returns with the angles between successive leaves on a stem.

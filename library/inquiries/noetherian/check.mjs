@@ -18,6 +18,9 @@ X.rules.forEach((r, i) => {
 // conditions, look by look
 {
   const n = X.cases.map((c) => X.looks(c).length - 1);
+  assert.equal(X.looks({ p: P.make([]), f: P.make([[1, 1, 0]]), g: P.make([[1, 0, 1]]) }).length, 1);
+  // the same point with another denominator
+  assert(!X.rules[1].on([1n, 0n, 2n]) && X.rules[1].on([4n, 0n, 2n]) && X.rules[2].on([10n, 3n, 11n]) && !X.rules[2].on([1n, 1n, 2n]) && X.rules[2].on([2n, 2n, 2n]));
   assert.deepEqual(n, [3, 1, 4, 2], n.join());
   const y = P.make([[1, 0, 1]]), two = X.looks({ p: P.make([[1, 1, 0]]), f: P.make([[1, 1, 0], [1, 0, 2]]), g: y });
   assert.deepEqual(two.map(S), ["x", "y^{2} + x", "2y^{2} + x"]);
@@ -73,9 +76,12 @@ X.rules.forEach((r, i) => {
   assert.equal(space(1), 12);
   assert.equal(space(2), 65531);
   assert.equal(3 + 65531, 65534);
+  // m = 3: 65531 moves, and then the last plane
+  assert.equal(65531n + (2n ** 65536n - 65534n - 3n), 2n ** 65536n - 6n);
   assert(65000 * Math.log10(2) > 19000);
 }
-// hidden points: throws end with as many free crossings as points
+// hidden points: these sampled throws end with as many free crossings as points.
+// (Not every choice of points does: with five points on one line infinitely many crossings stay free, see below.)
 for (let r = 1; r <= 5; r++) for (let go = 0; go < 6; go++) {
   const pts = [];
   while (pts.length < r) {
@@ -91,6 +97,16 @@ for (let r = 1; r <= 5; r++) for (let go = 0; go < 6; go++) {
     assert(X.left(G.map(X.D.top)) >= r);
   }
   assert.equal(X.left(G.map(X.D.top)), r);
+}
+{
+  const pts = range(5).map((x) => [x, 0]);
+  let G = [];
+  for (let k = 0; k < 9; k++) {
+    const f = X.throwDice(pts, rnd);
+    assert([...f.keys()].every((t) => t.split(",")[1] !== "0"));
+    G = X.D.corners([...G, f]);
+  }
+  assert.equal(X.left(G.map(X.D.top)), Infinity);
 }
 // times
 for (const p of [2, 3, 5]) for (let n = 0; n < 130; n++) {
@@ -111,7 +127,7 @@ for (let i = 0; i < 12; i++) for (let j = 0; j < i; j++) assert(!w(i).includes(w
   assert.deepEqual([...zero].slice(0, 10), [0, 2, 3, 5, 6, 7, 9, 10, 11, 12]);
   assert.deepEqual(range(14).filter((n) => !zero.has(n)), [1, 4, 8, 13]);
 }
-// back from the accident, against all ways forwards
+// back from the accident, against the ways forwards from 64 beginnings, at most 5000 mixtures for each
 for (const { all, start } of X.vessels) {
   let S = start, n = 0;
   for (let T; (T = X.back(all, S)).join() !== S.join(); n++) S = T;
@@ -130,6 +146,13 @@ for (const { all, start } of X.vessels) {
     }
     assert.equal(hit, X.gone(S, [a, b]), `${a},${b}`);
   }
+}
+// a run without end from one B, with at most four A
+for (let a = 0, b = 1, k = 0; k < 200; k++) {
+  [a, b] = [a + 3, b - 1];
+  assert(a <= 4 && b >= 0);
+  [a, b] = [a % 2, b + (a >> 1)];
+  assert(b >= 1 && b >= k / 2);
 }
 // the pieces of the two equations, on whole numbers
 for (let x = -9; x < 10; x++) for (let y = -9; y < 10; y++)

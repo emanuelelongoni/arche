@@ -15,3 +15,10 @@ source:
   first: 160
   last: 168
 references: []
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The hypothesis gives a $p$-complement $H_p$ for each prime $p$ dividing $n$, and the formula uses its index $n_p$.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The conclusion says that the intersection of the chosen $p$-complements is a Hall $\pi$-subgroup.

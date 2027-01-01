@@ -76,14 +76,26 @@ export function roots(f) {
 export const grouped = (f, n, w) => { const h = range(n + 1).map((i) => +(i === n) + (i === 1 ? w : 0)); return classes(roots(f).map((z) => at(h, z)), (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-5); };
 export const saysRoots = (c) => { const s = sizes(c); return s.length === c.length ? `All ${c.length} values are different.` : s.length === 1 ? "All values are equal." : `${s.length} different values, each at ${s[0]} roots.`; };
 
-/* Sums of cosines on [0, 2π]: the partial sums of the series of cosines. */
+/** Where the counts stand beside points with the given places: inside large dots, or, if two points are close, beside small ones. */
+export function marks(points) {
+  const gap = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), least = Math.min(...points.flatMap((p, i) => points.slice(0, i).map((q) => gap(p, q)))), r = Math.min(17, least / 2 - 1);
+  if (r >= 12) return { r, at: points, beside: false };
+  const at = [];
+  for (const p of points) {
+    const free = (q) => (Math.max(Math.abs(q[0]), Math.abs(q[1])) > 188 ? -1 : Math.min(...points.map((z) => gap(z, q) - r), ...at.map((z) => gap(z, q) - 9)));
+    at.push([18, 22, 26].flatMap((far) => range(24).map((k) => [p[0] + (r + far - 6) * Math.cos((Math.PI * k) / 12), p[1] + (r + far - 6) * Math.sin((Math.PI * k) / 12)])).reduce((a, b) => (free(b) > free(a) + 1e-9 ? b : a)));
+  }
+  return { r, at, beside: true };
+}
+
+/* Sums of cosines on [0, 2π]. */
 export const goals = [
   { name: "|\\cos x|", f: (x) => Math.abs(Math.cos(x)) },
   { name: "|x - \\pi|", f: (x) => Math.abs(x - Math.PI) },
   { name: "\\sin x", f: Math.sin },
 ];
 const N = 720;
-/** The best sum of 1, cos x, …, cos nx in the mean. cos kx is a polynomial in cos x of degree k. */
+/** The coefficients of the series of cosines, approximated with 720 midpoints. For n < 360 the sum of 1, cos x, …, cos nx is the best one in the mean on these points, before tiny coefficients are set to 0. cos kx is a polynomial in cos x of degree k. */
 export function cosines(f, n) {
   const x = range(N).map((i) => (2 * Math.PI * (i + 0.5)) / N);
   return range(n + 1).map((k) => (x.reduce((s, u) => s + f(u) * Math.cos(k * u), 0) * (k ? 2 : 1)) / N).map((c) => (Math.abs(c) < 1e-9 ? 0 : c));

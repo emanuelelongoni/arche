@@ -7,7 +7,7 @@ import "../fld-between/between.css";
 
 const say = (d: number[]) => d.join(" + ");
 
-/** The reader goes through the primes and collects the cycles that they show. */
+/** The reader goes through the primes and collects the cycles that they show, in the order in which they were met. */
 export default function Primes() {
   const [e, setE] = useState(0);
   const [k, setK] = useState(1);
@@ -15,7 +15,7 @@ export default function Primes() {
   const { f, group } = EQUATIONS[e];
   const p = PRIMES[k];
   const now = pattern(f, p);
-  const go = (j: number) => (setK(j), setSeen([...new Set([...seen, j])].sort((a, b) => a - b)));
+  const go = (j: number) => (setK(j), setSeen([...new Set([...seen, j])]));
   const found = new Map<string, number>();
   for (const j of seen) {
     const d = pattern(f, PRIMES[j]);
@@ -28,7 +28,7 @@ export default function Primes() {
     <>
       <Choose names={EQUATIONS.map((q) => <i key={q.name}>{q.name}</i>)} at={e} on={(j) => (setE(j), setK(1), setSeen([1]))} label="The polynomial" />
       <p>Modulo the prime <Scrub value={k} min={0} max={PRIMES.length - 1} show={(j) => PRIMES[j]} label="The prime" on={go} />:</p>
-      <svg viewBox="0 0 340 110" className="art" role="img" aria-label={now ? `Cycles of the lengths ${now.join(", ")}` : "No picture, since two roots are equal"}>
+      <svg viewBox="0 0 340 110" className="art" role="img" aria-label={now ? `Cycles of the lengths ${now.join(", ")}` : "No picture, since some roots coincide"}>
         {(now ?? []).map((d, i) => {
           const r = radius(d);
           const c = x + 17 + r;
@@ -50,7 +50,7 @@ export default function Primes() {
         })}
       </svg>
       <div aria-live="polite">
-        <p className="big">{!now ? "Two roots are equal. This prime says nothing." : now.length === 1 ? "The polynomial is irreducible." : <>Factors of the degrees {say(now)}.</>}</p>
+        <p className="big">{!now ? "Some roots coincide modulo this prime. The theorem needs different roots, so it does not give the cycles here." : now.length === 1 ? "The polynomial is irreducible." : <>Factors of the degrees {say(now)}.</>}</p>
         <p>
           {now && (now[0] === 1 ? "The symmetry that belongs to it is the identity. " : `A symmetry moves the ${f.length - 1} complex roots in cycles of these lengths. `)}
           Seen so far: {[...found].map(([d, q]) => `${d} (first for ${q})`).join(", ") || "nothing"}. The group has {group} elements.

@@ -17,6 +17,10 @@ techniques: []
 references:
 - grp.actions.lucas-congruence
 - grp.sylow.binomial-congruence
+requires:
+- atom: grp.sylow.binomial-congruence
+  capability: apply
+  reason: Writing each number as $\binom{p^n m}{p^n}$ and reading its remainder as the remainder of $m$ uses the binomial congruence.
 annotations:
   technique_note:
   - None from the registry. Each part is an instance of the binomial congruence, once the top number is

@@ -4,7 +4,7 @@ piles:
   title: Is it a block?
   show: 2
   place: before "What cannot be split"
-  note: '*Calculate modulo the ideal.* Then every element that kills something other than $0$ must have a power that is $0$.'
+  note: '*Calculate modulo the ideal.* Something other than $0$ must be left, and every element that kills something other than $0$ must have a power that is $0$.'
   items:
   - id: dev.ring.noether.primary.thick-point/which-are-primary
     marks:
@@ -70,7 +70,7 @@ piles:
   title: What must everybody find?
   show: 2
   place: before "A power that is not a block"
-  note: '*Look which prime ideal contains which.* A component is certain if its prime ideal contains no other one of them.'
+  note: '*Look which prime ideal contains which.* Compare minimal decompositions of the same ideal. A component is the same in all of them if its prime ideal contains no other one of the list.'
   items:
   - id: dev.ring.noether.primary.thick-point/certain-components
     marks:
@@ -85,12 +85,11 @@ piles:
       belief: All components are determined if none is superfluous.
     form: choice
     many: true
-    question: In $\mathbb{Q}[x, y]$ a minimal decomposition has components with the radicals $(x)$, $(y)$ and $(x, y)$. Which
-      components does everybody find?
+    question: In $\mathbb{Q}[x, y]$ a minimal decomposition has components with the radicals $(x)$, $(y)$ and $(x, y)$. For which of these radicals is the primary ideal sure to be the same in all minimal decompositions of the same ideal?
     options:
-    - the one with the radical $(x)$
-    - the one with the radical $(y)$
-    - the one with the radical $(x, y)$
+    - $(x)$
+    - $(y)$
+    - $(x, y)$
     notes:
     - ''
     - ''
@@ -98,8 +97,8 @@ piles:
     answer:
     - 0
     - 1
-    explanation: $(x, y)$ contains $(x)$ and $(y)$, so its component is not determined in general. The prime ideals $(x)$
-      and $(y)$ contain no other one of the three.
+    explanation: The prime ideals $(x)$ and $(y)$ contain no other one of the three, so their components are determined. For
+      $(x, y)$ this can fail. With $M = (x, y)$ one has $(x) \cap (y) \cap M^3 = (x) \cap (y) \cap (x^2, y^2) = (x^2y, xy^2)$. For in both cases the products $x^iy^j$ that lie in the intersection are the multiples of $xy$ of degree at least $3$. The ideals $M^3$ and $(x^2, y^2)$ are primary, since their radical $M$ is maximal, and $(x)$ and $(y)$ are prime. No component can be left out. Without $(x)$ the element $y^3$ would lie in the intersection, without $(y)$ the element $x^3$, and without the third one $xy$. So both decompositions are minimal. And $M^3 \ne (x^2, y^2)$, since $x^2$ lies only in the second one.
     lean:
       scope: To be written.
       status: open
@@ -137,7 +136,7 @@ piles:
   title: On the cone
   show: 1
   place: before "What to take with you"
-  note: '*Where does the failure sit?* Look for the point at which the factor that should have a power in the ideal is $0$.'
+  note: '*Where does the failure sit?* Go along the line $x = z = 0$ on the cone. Where is $y$ equal to $0$?'
   items:
   - id: dev.ring.noether.primary.thick-point/why-the-tip
     marks:
@@ -158,7 +157,7 @@ piles:
     - $z^2$ lies in $P^2$, and $z$ does not.
     notes:
     - ''
-    - This is true, and it does not concern $P^2$.
+    - This is half of it. As $y$ is not in the prime ideal $P$, no power of $y$ lies in $P^2$. But $x$ in $P$ leaves open whether $x$ lies in $P^2$.
     - This would be so for a primary ideal too. A power of $z$ lies in $P^2$.
     answer: 0
     explanation: A primary ideal that contains $xy$ and not $x$ would contain a power of $y$.

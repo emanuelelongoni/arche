@@ -33,6 +33,34 @@ references:
 - grp.order.isomorphism-invariants
 - tech.pin-down-a-map-by-generator-images
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 5 yields $f({\downarrow} x) = {\downarrow} f(x)$, while statements 1 to 3 yield preservation of suprema, least elements and covers of the least element.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The notation ${\downarrow} x$ and the principal down-sets whose sizes distinguish the elements of the chain are defined there.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The solution says that in a chain $x < y$ forces ${\downarrow} x \subsetneq {\downarrow} y$, so the defining comparability of a chain is used.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: It gives $\varnothing$ as the least element and the union as the supremum of a family, which recovers $f(A)$ from the singletons in $A$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The map $\sigma \colon X \to X$ obtained from $f$ is injective, and the finiteness of $X$ makes it a permutation by this criterion.
+- atom: grp.order.eg-subsets-as-squarefree-divisors
+  capability: apply
+  reason: Part (c) identifies $D(30)$ with $\mathcal{P}(\lbrace 2, 3, 5 \rbrace)$ through this example, so the automorphism count is $3! = 6$.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The description of $D(12)$ uses the relation 'covered by' when it fixes $2$ and then $4$ and $6$, whose meaning is given there.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: The posets $D(30)$ and $D(12)$ are the divisor posets of the two integers whose automorphisms are counted.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) proves a bijective homomorphism and calls it an isomorphism of groups, so the definition of group isomorphism is used.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

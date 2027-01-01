@@ -3,9 +3,9 @@ kind: witness
 cluster: classification
 status: draft
 body: |-
-  $C_4 \times C_4$ and $C_2 \times Q_8$, both of order $16$. In each, one element has order $1$, three have order $2$ and twelve have order $4$ (Exercise 12 does the count). The first is abelian and the second is not, since $Q_8$ is not, so they are not isomorphic. *Forward reference:* no smaller witness exists. This rests on the list of the $28$ groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]): running through it, any two groups of the same order have different order statistics. Nothing in this lesson depends on it.
+  $C_4 \times C_4$ and $C_2 \times Q_8$, both of order $16$. In each, one element has order $1$, three have order $2$ and twelve have order $4$ (Exercise 12 does the count). The first is abelian and the second is not, since $Q_8$ is not, so they are not isomorphic. *Forward reference:* no smaller witness exists. This rests on the list of the $28$ groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]): running through it, any two different groups of the list that have the same order have different order statistics. Nothing in this lesson depends on it.
 
-  *Where the argument fails.* The order statistics record which elements have which order, but nothing about how elements multiply with one another; whether two elements commute is invisible to them. The proof of completeness on abelian groups in Exercise 13 uses the structure theorem for finite abelian groups, and that is the step that has no analogue here.
+  *Where the argument fails.* The order statistics record only how many elements have each order. In general they do not determine how elements multiply with one another, and, as this pair shows, not even whether all elements commute. The proof of completeness on abelian groups in Exercise 13 uses the structure theorem for finite abelian groups, and this theorem is not available for groups that are not abelian.
 source:
   path: lessons/groups/classification/01-what-classifying-means.md
   first: 290
@@ -13,3 +13,22 @@ source:
 refutes: grp.classification.false-order-statistics-complete
 references:
 - grp.classification.order-up-to-15
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both groups $C_4\times C_4$ and $C_2\times Q_8$ are direct products.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second product uses $Q_8$ as a factor, whose eight elements are those of the quaternion group.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factors $C_4$ and $C_2$ are cyclic groups of those orders, whose element orders determine the counts.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The counts of elements of orders $1$, $2$ and $4$ in both products follow from how orders behave in a direct product.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The assertions that $C_4\times C_4$ is abelian and $C_2\times Q_8$ is not are read from the factors of a direct product.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The conclusion that the two groups are not isomorphic rests on the invariant whether a group is abelian.

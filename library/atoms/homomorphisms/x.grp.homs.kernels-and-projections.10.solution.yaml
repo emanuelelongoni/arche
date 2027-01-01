@@ -25,6 +25,28 @@ references:
 - grp.homs.image-preimage-formulas
 - grp.homs.preimage-of-subgroup
 - tech.ask-for-the-converse
+requires:
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Since $\ker f\subseteq A$, the proof uses $A=f^{-1}(f(A))$, and the same formula after replacing $H$ by $\operatorname{im} f$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: The normal subgroup $f(A)$ has a normal preimage in $G$, which is $A$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The counterexample uses the sign $S_3\to\lbrace 1,-1\rbrace$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies the kernel of that sign with $A_3$, which is not contained in $A=\lbrace e,(1\,2)\rbrace$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $(1\,2)$ in the counterexample is a transposition in cycle notation.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It explains why $A=\lbrace e,(1\,2)\rbrace$ is not normal in $S_3$, since the transpositions form one conjugacy class.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last assertion tests the normality of the subgroup $A$ in $S_3$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]].'

@@ -24,6 +24,28 @@ references:
 - grp.sylow.normal-subgroup-toolkit
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The statements that $n_{11}$ divides $36$ and is $1$ modulo $11$ come from the Sylow counting theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $33$ deduced from index $12$ for $N_G(P)$ is the order-index formula of Lagrange's theorem.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Since $3$ does not divide $11-1=10$, the order-$33$ theorem says that $N_G(P)$ is cyclic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: As $N_G(P)$ is abelian, the Sylow $11$-subgroup $P$ lies in its centre, matching Burnside's hypothesis.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: When $n_{11}=12$, putting $P$ central in $N_G(P)$ lets Burnside's theorem produce a normal $11$-complement.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The normal $11$-complement is the normal subgroup of order $36$ that is neither trivial nor $G$.
+- atom: grp.homs.simple-group
+  capability: recognise
+  reason: A proper non-trivial normal subgroup such as the one of order $36$ shows that $G$ is not simple.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], then Burnside''s theorem applied to the normaliser found.'

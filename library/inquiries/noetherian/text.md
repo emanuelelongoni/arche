@@ -1,7 +1,7 @@
 title: Still on the curve
 question: Which lists must come to an end?
 design: noetherian
-needs: polynomials in several unknowns, and that one in a single unknown has at most as many zeros as its degree; proof by induction; vector spaces in two places
+needs: polynomials in several unknowns, and that one in a single unknown, with coefficients in a field, has at most as many zeros as its degree if it is not $0$; proof by induction; vector spaces in two places
 colour: #8a3b12
 form: chapters
 
@@ -17,18 +17,18 @@ A point jumps about the plane. A rule tells it where to go next, for instance fr
 
 Two of the four are easy to understand. The rule $(x, y) \mapsto (x + 1, y + 2x + 1)$ keeps the point on $y = x^2$, for if $y = x^2$, then $y + 2x + 1 = (x + 1)^2$. One line of algebra, and all jumps are settled at once.
 
-But the rule $(x, y) \mapsto (x + 1, y)$ is a warning. On the curve
+But the rule $(x, y) \mapsto (x + 1, y)$ is a warning. Take the plane with real coordinates. On the curve
 
 $$y = x(x-1)(x-2)(x-3)(x-4)$$
 
 the point $(0, 0)$ is seen five times, at $x = 0, 1, 2, 3, 4$. At the sixth look it is gone. With more factors it would stay for a hundred looks, or for a million, and then leave.
 
 :::try sixlooks
-Show that with this rule and this curve six looks always suffice, wherever the point starts: if it is on the curve at the first six looks, it stays for ever. (In fact no point passes all six.) How many looks suffice if there are a hundred factors?
+Show that with this rule and this curve, in the real plane, six looks always suffice, wherever the point starts: if it is on the curve at the first six looks, it stays for ever. (In fact no point passes all six.) How many looks suffice if there are a hundred factors?
 +++ A hint
 Let the point start at $(a, b)$, and write $h(x)$ for the right side. What do the first six looks say about $h(x) - b$?
 +++ Ours
-If the point is on the curve at the first six looks, then $h(a + k) = b$ for $k = 0, \dots, 5$. So the polynomial $h(x) - b$ has six zeros. But its degree is $5$, so it has at most five. So no point at all passes six looks, and nothing is left to show.
+If the point is on the curve at the first six looks, then $h(a + k) = b$ for $k = 0, \dots, 5$. So the polynomial $h(x) - b$, which is not $0$, has six different zeros $a, a + 1, \dots, a + 5$. But its degree is $5$, so it has at most five. So no point at all passes six looks, and nothing is left to show.
 
 With a hundred factors $101$ looks suffice, by the same reason. And $100$ are not enough, as the start $(0, 0)$ shows.
 :::
@@ -95,7 +95,7 @@ $$p_{k+2} = a_0' p_1 + a_1' p_2 + \dots + a_k' p_{k+1} ,$$
 where $a_i'$ is the polynomial $a_i$ with $f$ and $g$ put in. So $p_{k+2}$ is in the ideal of $p_1, \dots, p_{k+1}$. And $p_{k+1}$ itself is in the ideal of $p_0, \dots, p_k$. So $p_{k+2}$ is there too.
 :::
 
-So one need not look at an infinite list. One forms $p_1, p_2, \dots$ until one of them is not new. If $p_N$ is the first of this kind, then $N$ looks suffice. The point need not even be there. (Perhaps fewer would do. That a condition is new only means that it is not a sum of multiples of the earlier ones.)
+So as soon as one condition is not new, one may stop, and need not look at an infinite list. That this always happens has still to be shown. One forms $p_0, p_1, p_2, \dots$ If $p_N$ is the first that is not new, then $N$ looks suffice. (If $p_0$ is $0$, it says nothing, and $N = 0$.) The point need not even be there. (Perhaps fewer would do. That a condition is new only means that it is not a sum of multiples of the earlier ones.)
 
 :::try both
 Two rules from the beginning are still waiting. Settle them by one look each: $(x, y) \mapsto (y, x + y)$ with the curve $(y^2 - xy - x^2)^2 = 1$, and $(x, y) \mapsto \bigl(\tfrac{3x - 4y}5, \tfrac{4x + 3y}5\bigr)$ with the circle $x^2 + y^2 = 1$.
@@ -106,13 +106,13 @@ Put $y$ and $x + y$ into $q$:
 
 $$(x + y)^2 - y(x + y) - y^2 = x^2 + xy - y^2 = -q .$$
 
-So $q$ changes its sign with each jump, and $q^2 - 1$ remains as it is. The second look says nothing new. The points are $(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), \dots$ So for neighbours $u, v$ among the Fibonacci numbers $v^2 - uv - u^2$ is always $1$ or $-1$.
+So $q$ changes its sign with each jump, and $q^2 - 1$ remains as it is. The second look says nothing new. The points are $(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), \dots$ So if $u$ is a Fibonacci number and $v$ is the next one in the sequence $0, 1, 1, 2, 3, 5, \dots$, then $v^2 - uv - u^2$ is $1$ or $-1$, by turns.
 
 For the circle we have $(3x - 4y)^2 + (4x + 3y)^2 = 25x^2 + 25y^2$. Again $p_1 = p_0$. The rule is a turn about $(0, 0)$.
 :::
 
 :::try squares
-A machine begins with $x = 0$ and $y = 0$. Again and again it does the following: it adds $(x + 1)^2$ to $y$, and then $1$ to $x$. Show by a single look that $6y = x(x + 1)(2x + 1)$ holds at all times. What has been proved?
+A machine begins with $x = 0$ and $y = 0$. Again and again it does the following: it adds $(x + 1)^2$ to $y$, and then $1$ to $x$. Show by a single look that $6y = x(x + 1)(2x + 1)$ holds at the beginning and after each complete round. What has been proved?
 +++ A hint
 Here $f = x + 1$ and $g = y + (x + 1)^2$. Calculate $p_1 - p$ for $p = 6y - x(x+1)(2x+1)$.
 +++ Ours
@@ -122,7 +122,7 @@ $$p_1 - p = 6(x+1)^2 - (x+1)(x+2)(2x+3) + x(x+1)(2x+1) .$$
 
 Take out the factor $x + 1$. What remains is $6x + 6 - (2x^2 + 7x + 6) + (2x^2 + x) = 0$.
 
-So $p_1 = p$, and the second look says nothing new. The machine starts on the curve, for $p(0, 0) = 0$. So it stays there for ever.
+So $p_1 = p$, and the second look says nothing new. The machine starts on the curve, for $p(0, 0) = 0$. So it is there after each complete round. (In the middle of a round, when only $y$ has been changed, it need not be there.)
 
 After $n$ rounds $x$ is $n$, and $y$ is $1^2 + 2^2 + \dots + n^2$. So $1^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}6$. This is a proof by induction: that $p_1$ is not new is its second step.
 :::
@@ -137,7 +137,7 @@ $p_1 = x + y^2$ is new, because no multiple of $x$ contains the term $y^2$. But 
 One look is not enough, for $(0, 1)$ is on the line and jumps to $(1, 1)$.
 :::
 
-It remains to ask whether each such list must come to a standstill. For straight rules and lines there is a simple reason. The conditions are then all of the form $ux + vy$, and among such expressions there is no room for more than two that are independent. But with polynomials the degree may grow with each jump, and there is room without end.
+It remains to ask whether each such list must come to a standstill. For rules like $(x, y) \mapsto (ax + by, cx + dy)$ and lines through $(0, 0)$ there is a simple reason. The conditions are then all of the form $ux + vy$, and among such expressions there is no room for more than two that are independent. But with polynomials the degree may grow with each jump, and there is room without end.
 
 :::try room
 If one allowed in place of the polynomials $a_i$ only *numbers*, then $x, xy, xy^2, xy^3, \dots$ would be a list in which each entry is new. Why is that no such list for our meaning of new? Try to find one that is.
@@ -159,9 +159,9 @@ So a product of powers is a crossing on a board, and there is a game. Name a cro
 :::piece board
 :::
 
-*Press crossings.* The board has no border on the right and at the top; you see only a part of it. The far crossings can be named with the two buttons.
+*Press crossings.* The board has no border on the right and at the top; you see only a part of it. The two buttons name two crossings that are far away.
 
-Your first move may be as far out as you like. If you begin with $(1, 1)$, only the two edges are left. But each of them is infinite. Then you may name $(1000, 0)$ and have a thousand moves more. As a rule nobody can tell after the first move how long the game will last. And yet it always ends.
+Your first move may be as far out as you like. If you begin with $(1, 1)$, only the two edges are left. But each of them is infinite. Then you may name $(1000, 0)$, and after it $(999, 0)$, $(998, 0)$ and so on down to $(0, 0)$. These are a thousand moves more. And you may as well begin at $(M, 0)$ with any $M$. As a rule nobody can tell after the first move how long the game will last. And yet it always ends.
 
 :::law No infinite game
 (Leonard Dickson) Let $n \ge 1$. In every infinite list of points with $n$ coordinates, all of them whole numbers from $0$ on, some point has all its coordinates at least as large as an earlier one.
@@ -190,7 +190,7 @@ At which moment can one give a bound for the rest of the game? In the plane say 
 +++ A hint
 Which crossings are still there if nobody has named one on the lower edge?
 +++ Ours
-As long as no crossing on the lower edge has been named, all $(a, 0)$ are still there, and that is infinitely many. The same holds for the left edge. If $(a, 0)$ and $(0, b)$ have been named, only crossings with a first coordinate less than $a$ and a second one less than $b$ are left, at most $ab$. So the moment is the one when both edges have been hit.
+As long as no crossing on the lower edge has been named, all $(a, 0)$ are still there. Then for each $M$ one can still make more than $M$ moves, $(M, 0), (M - 1, 0), \dots, (0, 0)$, and there is no bound. The same holds for the left edge. If $(a, 0)$ and $(0, b)$ have been named, only crossings with a first coordinate less than $a$ and a second one less than $b$ are left, at most $ab$. So the moment is the one when both edges have been hit.
 
 It cannot be put off for ever, because the game ends, and at the end nothing is left. But it can be put off as long as one likes: $(n, 1), (n-1, 1), \dots, (1, 1)$, and still both edges are free.
 :::
@@ -216,7 +216,7 @@ A general polynomial has many terms. But one of them can speak for all. Order th
 
 $$1 < y < x < y^2 < xy < x^2 < y^3 < \cdots$$
 
-Two things matter here. Below each entry there are only finitely many others. And if one multiplies two of them by the same product of powers, their order stays. So the largest term of $h \cdot x^c y^d$ is the largest term of $h$ times $x^c y^d$.
+Two things matter here. Below each entry there are only finitely many others. And if one multiplies two of them by the same product of powers, their order stays. So for $h \ne 0$ the largest term of $h \cdot x^c y^d$ is the largest term of $h$ times $x^c y^d$.
 
 Now take any ideal $I$, given by however many polynomials. Mark on the board the largest terms of *all* polynomials in $I$ other than $0$. With a crossing everything to the right and above is marked as well, since one may multiply. So what is marked has finitely many corners. For each corner choose a polynomial from $I$ that has its largest term there: $g_1, \dots, g_s$.
 
@@ -229,14 +229,14 @@ for the two largest terms cancel. So $x^2$ is marked too, and it is no multiple 
 :::try divide
 Show that each polynomial $h$ in $I$ is in the ideal of $g_1, \dots, g_s$. The numbers in front of the terms are taken from the fractions, or from any other field.
 +++ A hint
-The largest term of $h$ is a multiple of the largest term of some $g_i$. Take away a multiple of $g_i$.
+If $h \ne 0$, the largest term of $h$ is a multiple of the largest term of some $g_i$. Take away a multiple of $g_i$.
 +++ Ours
 If $h = 0$, there is nothing to show. If not, the largest term of $h$ lies to the right of and above some corner. So it is a number times a product of powers times the largest term of some $g_i$. Take away from $h$ the same multiple of $g_i$. The largest terms cancel. What remains lies in $I$ again, and it is $0$ or its largest term is smaller.
 
 Go on like this. Below each product of powers there are only finitely many others, so after finitely many steps $0$ remains. Together, $h$ is a sum of multiples of the $g_i$.
 :::
 
-How does one find such $g_i$, and how does one decide whether a given polynomial is new? The example shows the way. Bruno Buchberger made a method of it in 1965. Begin with a finite list. Multiply two of its polynomials so that their largest terms cancel in the difference. Take away multiples of all polynomials in the list, as long as one can. If something other than $0$ remains, add it to the list. Do this for every pair, the new ones included. [This ends, and then the largest terms of the list show all corners](A:ring.groebner.algorithm). We do not prove that here. Such a list is called a *Gröbner basis*. After that a polynomial lies in the ideal exactly if nothing remains of it. So the test for new is a calculation.
+How does one find such $g_i$, and how does one decide whether a given polynomial is new? The example shows the way. Bruno Buchberger made a method of it in 1965. Begin with a finite list of polynomials other than $0$. Take two of them. Multiply each by a number and a product of powers, so that both largest terms become the *least* common multiple of the two products of powers, with the number $1$ in front. In the difference they cancel. Now take away multiples of the polynomials in the list, until no term is a multiple of one of their largest terms. If something other than $0$ remains, add it to the list. Do this for every pair, the new ones included. [This ends, and then the largest terms of the list show all corners](A:ring.groebner.algorithm). We do not prove that here. Such a list is called a *Gröbner basis*. After that a polynomial lies in the ideal exactly if nothing remains of it. So the test for new is a calculation, if one can calculate exactly with the coefficients and see whether one of them is $0$.
 
 :::law Hilbert's theorem
 (David Hilbert, 1890) Let $S$ be any set of polynomials in $n$ unknowns with coefficients in a field. One can choose finitely many polynomials in the ideal of $S$ such that all of $S$ lies in their ideal. And a list of polynomials in which each entry is new for the ones before it always ends.
@@ -260,7 +260,9 @@ After a few throws one finds as a rule that exactly as many crossings are free a
 
 Send each polynomial to the list of its values at the $r$ points. Every list of $r$ values occurs: for each of the points there is a polynomial that is $1$ there and $0$ at the others, a product of suitable straight lines. A polynomial in the ideal has the values $0, \dots, 0$. Now take any polynomial. If its largest term lies above a corner, take away a multiple of some $g_i$ as before. If it is free, put it aside and go on with the rest. At the end only terms on free crossings remain, and the values at the points have not changed. So the sums of free products of powers already give all lists of $r$ values. The lists have $r$ places, so there must be at least $r$ free crossings.
 
-That there are no more once enough throws have been made is another matter. It holds if the ideal contains *all* polynomials that are $0$ at the hidden points.
+That there are no more once enough throws have been made is another matter. It holds if the ideal contains *all* polynomials that are $0$ at the hidden points. For suppose there were $r + 1$ free products of powers. Their lists of values have $r$ places, so some sum of them, with numbers in front that are not all $0$, has the values $0, \dots, 0$. Then it lies in the ideal, and its largest term is not free. This cannot be.
+
+The throws need not reach this ideal. If five hidden points lie on the line $y = 0$, each equation of degree at most $4$ has five zeros on this line, so it is a multiple of $y$. Then all $x^k$ stay free for ever.
 :::
 
 And now the question from the beginning is answered. Recall that $p_k = 0$ is the condition for the look after $k$ jumps, and that one look that says nothing new ends the matter.
@@ -271,7 +273,7 @@ Let a rule in $n$ coordinates be given by polynomials, and let $p$ be a polynomi
 
 For the list $p_0, p_1, p_2, \dots$ cannot go on being new. Take for $N$ the number of entries before the first one that is not new. If these are $0$ at a point, so is that one, and by the law of standstill all later ones are.
 
-The theorem is usually called Hilbert's *basis theorem*. Its beginning is famous. An invariant is an expression in the coefficients of a polynomial that stays the same when the unknowns are changed in certain ways, as $b^2 - 4ac$ does for $ax^2 + bx + c$ when $x$ is replaced by $x + t$. All of them arise from a finite list by adding and multiplying, if one is lucky. Paul Gordan had calculated such lists for polynomials in two unknowns in which all terms have the same degree. Hilbert used his theorem to show that they exist for more unknowns too, without giving one. "That is not mathematics, that is theology", Gordan is said to have cried. It is doubtful whether he did: the oldest report that has been found was written $25$ years later, when he was dead. Emmy Noether saw in 1921 how much follows from the ending of lists alone, whatever the elements are. Rings in which no list of elements can go on being new for ever are therefore called **Noetherian**.
+Hilbert's theorem, which we have just used, is usually called his *basis theorem*. Its beginning is famous. Take polynomials in which all terms have the same fixed degree, with coefficients in a field that contains the fractions. An invariant is a polynomial in their coefficients that stays the same under every linear change of the unknowns with determinant $1$, as $b^2 - 4ac$ does for $ax^2 + bxy + cy^2$. If one is lucky, there is a finite list of invariants from which all others arise by adding and multiplying, where numbers of the field may be used too. Paul Gordan had calculated such lists for polynomials in two unknowns. Hilbert used his theorem to show that they exist for more unknowns too, without giving one. "That is not mathematics, that is theology", Gordan is said to have cried. It is doubtful whether he did: the oldest report that has been found was written $25$ years later, when he was dead. Emmy Noether saw in 1921 how much follows from the ending of lists alone, whatever the elements are. Rings in which no list of elements can go on being new for ever are therefore called **Noetherian**.
 
 :::read R:dev.ring.noether.hilbert.the-lowest-first | Can infinitely many equations say more than finitely many?
 The same theorem with whole numbers as coefficients, or with elements of any Noetherian ring. There one always takes a new polynomial of the lowest degree.
@@ -284,9 +286,9 @@ Something that does not look like polynomials at all, and yet it ends for the sa
 # Without a bound
 @ How long can it take?
 
-The proof says that $N$ exists. It does not say how large $N$ is. For a given rule one can find it by going on until nothing is new. But before that? The curve with a hundred factors needed $101$ looks. So the number of unknowns alone gives no bound.
+The proof says that $N$ exists. It does not say how large $N$ is. If the rule and the condition are given, and if one can calculate exactly with the coefficients and see whether one of them is $0$, one finds such an $N$ by going on until a condition is not new. But before that? The curve with a hundred factors needed $101$ looks. So the number of unknowns alone gives no bound.
 
-What if one knows how fast things grow? Let us put a limit on the game with crossings. The first point may have a sum of coordinates of at most $m$, the second of at most $m + 1$, the third of at most $m + 2$, and so on.
+What if one knows how fast things grow? Let us put a limit on the game with crossings. Let $m$ be one of the numbers $0, 1, 2, \dots$ The first point may have a sum of coordinates of at most $m$, the second of at most $m + 1$, the third of at most $m + 2$, and so on.
 
 :::piece slow
 :::
@@ -304,28 +306,28 @@ Suppose there are games of every length. Which first move occurs in infinitely m
 +++ Ours
 Suppose there are games of every length. For the first move there are only finitely many possibilities. So there is a first move with which games of every length begin; otherwise each first move would have its own bound, and the largest of finitely many bounds would be a bound for all. After this first move there are again only finitely many second moves. So there is one with which one can go on for any length. In this way one gets move after move, and never comes to an end. But an infinite game does not exist.
 
-Without a limit there are infinitely many first moves. Each may have its own bound, and there is no largest among infinitely many bounds.
+Without a limit there are infinitely many first moves, and infinitely many bounds need not have a largest one. On one line one sees it at once. After the first move $a$ one can make at most $a$ further moves, $a - 1, \dots, 0$. Each first move has its bound, but there is no bound for all. In the plane some first moves, such as $(1, 1)$, do not even have one.
 :::
 
-For the limits $m, m + 1, m + 2, \dots$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
+For the limits $m, m + 1, m + 2, \dots$ with a whole number $m \ge 0$ let $L_n(m)$ be the length of the longest game. On one line one can do no better than $m, m - 1, \dots, 0$, so $L_1(m) = m + 1$. In the plane it pays, for $m \ge 1$, to begin high up on the left edge and then to clear row after row, each from right to left. For $m = 1$ that is $(0, 1), (2, 0), (1, 0), (0, 0)$.
 
 :::try plane
-Show that $L_2(m) \ge 2^{m+2} - m - 3$. Begin with $(0, m)$, and then play in the row $y = m - 1$, as long as possible.
+Show that $L_2(m) \ge 2^{m+2} - m - 3$. Begin with $(0, m)$. If $m \ge 1$, then play in the row $y = m - 1$, as long as possible, and go on downwards.
 +++ A hint
 How far to the right may you go in the row $y = m - 1$ at the second move? How many moves does this row give?
 +++ Another hint
 Suppose $k$ moves have been made, and you enter the row $y = j$. Then the sum may be $m + k$, so $x = m + k - j$ is allowed.
 +++ Ours
-After $(0, m)$ one move has been made. So the next sum may be $m + 1$. In the row $y = m - 1$ that allows $x = 2$, and then come $x = 1$ and $x = 0$. These are $3$ moves.
+After $(0, m)$ one move has been made. For $m = 0$ the game is over, and $2^2 - 0 - 3 = 1$. Now let $m \ge 1$. The next sum may be $m + 1$. In the row $y = m - 1$ that allows $x = 2$, and then come $x = 1$ and $x = 0$. These are $3$ moves.
 
-In general let the rows down to $y = m - i$ have given $1, 3, \dots, 2^{i+1} - 1$ moves. Together that is $k = 2^{i+2} - i - 3$. In the row $y = m - i - 1$ the first move may have $x = m + k - (m - i - 1) = k + i + 1 = 2^{i+2} - 2$. Then one goes down to $x = 0$, and that gives $2^{i+2} - 1$ moves. So the rule goes on.
+In general let $i < m$, and let the rows down to $y = m - i$ have given $1, 3, \dots, 2^{i+1} - 1$ moves. Together that is $k = 2^{i+2} - i - 3$. In the row $y = m - i - 1$ the first move may have $x = m + k - (m - i - 1) = k + i + 1 = 2^{i+2} - 2$. Then one goes down to $x = 0$, and that gives $2^{i+2} - 1$ moves. So the rule goes on.
 
 The rows $y = m, m - 1, \dots, 0$ give together $\sum_{i=0}^m (2^{i+1} - 1) = 2^{m+2} - 2 - (m + 1)$ moves.
 :::
 
 For $m = 1, 2, 3, 4$ that is $4$, $11$, $26$ and $57$, and nothing longer is possible there: a computer has searched all cases that matter. That may still seem harmless. But add one more coordinate.
 
-Begin with $(0, 0, m)$. Then play the whole plane at height $m - 1$, and after that the plane at height $m - 2$, where a much larger sum is allowed now. For $m = 1$ one gets $12$ moves. For $m = 2$ one gets $65\,531$. And for $m = 3$ the last plane alone gives more than
+Let $m \ge 1$ and begin with $(0, 0, m)$. Then play the whole plane at height $m - 1$, and after that, if $m \ge 2$, the plane at height $m - 2$, where a much larger sum is allowed now, and so on down to height $0$. For $m = 1$ one gets $12$ moves. For $m = 2$ one gets $65\,531$. And for $m = 3$ the last plane alone gives more than
 
 $$2^{65\,000}$$
 
@@ -338,7 +340,7 @@ In the plane at height $j$, after $k$ moves, the sum of the other two may be at 
 +++ Ours
 For $m = 2$: the first move is $(0, 0, 2)$. At height $1$, after one move, the sum of the first two may be $2 + 1 - 1 = 2$. That gives $11$ moves. After $12$ moves one gets to height $0$, and there a sum of $14$ is allowed. That gives $2^{16} - 14 - 3 = 65\,519$ moves. Together $1 + 11 + 65\,519 = 65\,531$.
 
-For $m = 3$: at height $2$ after one move the sum may be $3 + 1 - 2 = 2$, and there are again $11$ moves. At height $1$ after $12$ moves it may be $14$, and there are $65\,519$ moves. So $65\,531$ moves have been made when one gets to height $0$. There a sum of $65\,534$ is allowed, and that gives at least $2^{65\,536} - 65\,537$ moves.
+For $m = 3$: at height $2$ after one move the sum may be $3 + 1 - 2 = 2$, and there are again $11$ moves. At height $1$ after $12$ moves it may be $14$, and there are $65\,519$ moves. So $65\,531$ moves have been made when one gets to height $0$. There a sum of $65\,534$ is allowed, and that gives at least $2^{65\,536} - 65\,537$ moves. Together with the earlier ones these are $2^{65\,536} - 6$.
 :::
 
 With each coordinate a new way of growing comes in. In the plane it is a power of $2$. In space it is a tower of powers, with one more storey for each step of $m$. In four dimensions such towers are piled up in their turn. As a function of $n$ and $m$ together $L_n(m)$ [grows about as fast](https://arxiv.org/abs/1007.2989) as [the function of Wilhelm Ackermann](A:logic.diagonal.ackermann), and no function that is built with loops of a length known beforehand keeps up with it.
@@ -367,7 +369,7 @@ The game is made move by move, so an endless list would give an endless game. Th
 There is a number that depends only on the number $n$ of the unknowns, the degree $e$ of the condition and the degree $d$ of the rule, and with so many looks one always knows whether a point stays for ever.
 :::
 
-So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new, which Buchberger's method decides. Then one *knows* that it is over.
+So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new. If one can add, multiply and divide the coefficients exactly and see whether a number is $0$, as with fractions or on a clock with a prime number of hours, Buchberger's method decides this. Then one *knows* that it is over.
 
 :::read R:dev.ring.noether.finish.what-is-missing | Can one go on for ever naming elements that are missing?
 The same game in the whole numbers and with polynomials over them. Why each climb stops, and why there need not be a longest.
@@ -404,7 +406,7 @@ So a reversible rule cannot push a curve into a part of itself. For other sets i
 
 ## Into pieces
 
-The equation $xy = 0$ has two axes as solutions. Each is closed, and together they are the whole set. An axis cannot be cut any further in this way. With two equations there is more to see.
+The equation $xy = 0$ has two axes as solutions. Each is closed, and together they are the whole set. An axis cannot be cut any further in this way: a closed set that does not contain the whole axis has only finitely many points on it, since one of its polynomials does not become $0$ if one puts $0$ for the other coordinate. Two such sets do not cover the axis. With two equations there is more to see.
 
 :::piece cut
 :::
@@ -434,7 +436,7 @@ Let $C$ be a closed set and $f$ a reversible rule with $f(C) = C$. Show that the
 +++ A hint
 Show first that each piece inside $C$ lies in one of the finitely many pieces that make up $C$.
 +++ Ours
-Let $C = P_1 \cup \dots \cup P_r$ with pieces $P_i$. Take away each one that is contained in another. Let $Q$ be a piece inside $C$. Then $Q$ is the union of the closed sets $Q \cap P_i$. If all of these were smaller than $Q$, one could put them together one after the other, and at some step a union of two smaller closed sets would give $Q$. That cannot be. So $Q \subseteq P_i$ for some $i$. So the pieces of $C$ in the sense of the task are exactly $P_1, \dots, P_r$.
+Let $C = P_1 \cup \dots \cup P_r$ with pieces $P_i$. Take away each one that is contained in another. Let $Q$ be a piece inside $C$. Then $Q$ is the union of the sets $Q \cap P_i$. These are closed: take all equations of both sets together. The union of two closed sets is closed too: if $s = 0$ are the equations of the one and $t = 0$ those of the other, take all equations $st = 0$. At a point outside both sets some $s$ and some $t$ are not $0$, and neither is $st$. If all of these were smaller than $Q$, one could put them together one after the other, and at some step a union of two smaller closed sets would give $Q$. That cannot be. So $Q \subseteq P_i$ for some $i$. So the pieces of $C$ in the sense of the task are exactly $P_1, \dots, P_r$.
 
 As $f$ and its inverse send closed sets to closed sets, $f$ sends pieces to pieces, and keeps the relation "is contained in". So it moves $P_1, \dots, P_r$ among themselves, each to a different one. After $m = r!$ rounds each is back at its place.
 :::
@@ -456,7 +458,7 @@ $$2A \to B, \qquad B \to 3A .$$
 
 With five particles $A$ at once the vessel bursts. Which mixtures are dangerous, so that this *can* happen after some time?
 
-There are infinitely many beginnings, and from each of them there may be infinitely many ways to go on. If one follows them all forwards, one does not come to an end. So let us go backwards.
+There are infinitely many beginnings, and from some of them one can go on for ever. Begin with one $B$. Let a $B$ fall apart, then join the $A$ in pairs until at most one is left, and begin again. There is always a $B$ for the next round, there are never more than four $A$, and the number of $B$ grows without end. If one follows all ways forwards, one does not come to an end. So let us go backwards.
 
 A mixture is a pair $(a, b)$, a crossing on our board. If a mixture is dangerous, then so is each one with more in it: the additional particles may simply lie there, and they prevent nothing. So the set of the dangerous mixtures has finitely many corners.
 
@@ -553,7 +555,7 @@ After $n$ jumps the condition is $(1 + t)^n = t^n + 1$.
 +++ Another hint
 If $n = \ell^e m$ and $\ell$ does not divide $m$, then $(1 + t)^n = (1 + t^{q})^m$ with $q = \ell^e$.
 +++ Ours
-The condition is $(1 + t)^n = t^n + 1$. At time $0$ it says $1 = 2$ and is false. Let $n = qm$ with $q = \ell^e$ and $\ell$ no divisor of $m$. On the clock $\ell$ we have $(1 + t)^\ell = 1 + t^\ell$, so $(1 + t)^q = 1 + t^q$ and $(1 + t)^n = (1 + t^q)^m$.
+The condition is $(1 + t)^n = t^n + 1$. At time $0$ it says $1 = 2$ and is false. Let $n = qm$ with $q = \ell^e$ and $\ell$ no divisor of $m$. On the clock $\ell$ we have $(1 + t)^\ell = 1 + t^\ell$. For the number in front of $t^j$ with $0 < j < \ell$ is $\frac{\ell!}{j!\,(\ell - j)!}$. The prime $\ell$ divides the numerator and not the denominator, so the number is $0$ on the clock. Hence $(1 + t)^q = 1 + t^q$ and $(1 + t)^n = (1 + t^q)^m$.
 
 If $m = 1$, the condition holds. If $m > 1$, the term $m t^q$ occurs in $(1 + t^q)^m$. It is not $0$ on the clock, and it is neither $1$ nor $t^n$. So the condition fails.
 
@@ -565,7 +567,7 @@ The times are $1, \ell, \ell^2, \ell^3, \dots$ For $\ell = 2$ the point is on th
 
 *Choose the clock and let time run.* Each lamp is one moment. It lights up if the condition holds then.
 
-With rational numbers and rules of the form $ax + by + \cdots$ this cannot happen. There [the times are](A:nt.padic-analysis.skolem) finitely many, together with finitely many rows such as "every third time from the seventh on". That was found by Thoralf Skolem, Kurt Mahler and Christer Lech. But the finitely many exceptions are hard to catch.
+With rational numbers and a rule of the form $ax + by + \cdots$ in each coordinate this cannot happen, whatever the condition $p$ is. For then the degrees of $p_0, p_1, p_2, \dots$ do not grow, so there is a relation $c_0 p_0 + \dots + c_r p_r = 0$ with rational numbers that are not all $0$. Putting in the rule again and again, one gets the same relation for $p_i, \dots, p_{i+r}$. So from some time on each value at the moving point is calculated from a fixed number of earlier ones, always in the same way, and also backwards. For such lists [the times are](A:nt.padic-analysis.skolem) finitely many, together with finitely many rows such as "every third time from the seventh on". That was found by Thoralf Skolem, Kurt Mahler and Christer Lech. But the finitely many exceptions are hard to catch.
 
 # Your turn
 @ Where is the list that must end?
@@ -619,23 +621,23 @@ With infinitely many unknowns replace $x_1$ by $0$ and $x_{i+1}$ by $x_i$. Every
 +++ A hint
 For the first part the curve with several factors helps. For the second let the rule push the coordinates on.
 +++ Ours
-In the plane take $(x, y) \mapsto (x + 1, y)$ and $y = x(x-1) \cdots (x - r + 2)$, with $r - 1$ factors. For $r = 1$ the product is empty, and the curve is $y = 1$: it is never left, and one look suffices. For $r \ge 2$ the start $(0, 0)$ passes $r - 1$ looks and then leaves. And $r$ looks suffice, for a polynomial of degree $r - 1$ that is not constant does not take the same value $r$ times.
+In the real plane take $(x, y) \mapsto (x + 1, y)$ and $y = x(x-1) \cdots (x - r + 2)$, with $r - 1$ factors. For $r = 1$ the product is empty, and the curve is $y = 1$: it is never left, and one look suffices. For $r \ge 2$ the start $(0, 0)$ passes $r - 1$ looks and then leaves. And $r$ looks suffice, for a polynomial of degree $r - 1$ that is not constant does not take the same value at $r$ different places.
 
-With $r$ unknowns take $(x_1, \dots, x_r) \mapsto (x_2, \dots, x_r, 0)$ and the condition $x_1 = 0$. The looks ask for $x_1 = 0$, then $x_2 = 0$, up to $x_r = 0$, and after that nothing more. The point $(0, \dots, 0, 1)$ passes $r - 1$ looks and fails at the last one.
+With $r$ unknowns take $(x_1, \dots, x_r) \mapsto (x_2, \dots, x_r, x_1)$ and the condition $x_1 = 0$. The looks ask for $x_1 = 0$, then $x_2 = 0$, up to $x_r = 0$, and after that they repeat. The point $(0, \dots, 0, 1)$ passes $r - 1$ looks and fails at the last one.
 :::
 
 ## Still open
 
-**How many equations?** Finitely many equations are always enough. But how many? A curve in space is cut out by at least two equations. Are two enough for each curve that is a single piece, if one asks for it in projective space and with complex numbers? Take the curve of the points $(s^4 : s^3t : st^3 : t^4)$. If one calculates in a field that contains a clock $\ell$, with a prime $\ell$, two are enough for it, as Robin Hartshorne showed in 1979. With complex numbers nobody knows.
+**How many equations?** Finitely many equations are always enough. But how many? Calculate with complex numbers in projective space of dimension three, with four coordinates, where all terms of an equation have the same degree. Are two equations enough for each curve there that is a single piece? Take the curve of the points $(s^4 : s^3t : st^3 : t^4)$. If one calculates in a field that contains a clock $\ell$, with a prime $\ell$, two are enough for it, as Robin Hartshorne showed in 1979. With complex numbers nobody knows.
 
-**Does it ever come there?** Let a rule consist of sums $ax + by + \cdots$ with whole numbers, and let a plane be given in the same way. Is there a method that decides in each case whether the point ever gets there? Until 2026 this was known only up to four coordinates. In December 2026 [proofs for any number of them](https://mathworld.wolfram.com/SkolemProblem.html) were announced. For one of them a second person is reported to have checked a proof written for a computer. Others still wait. So perhaps this question is no longer open.
+**Does it ever come there?** Let a starting point with whole coordinates be given, a rule that consists of sums $ax + by + \cdots$ with whole numbers, and a plane $ax + by + \cdots = 0$ of the same kind. All these numbers may be negative. Is there a method that decides in each such case whether the point ever gets to the plane? Until 2026 this was known only up to four coordinates. In December 2026 [proofs for any number of them](https://mathworld.wolfram.com/SkolemProblem.html) were announced. For one of them a second person is reported to have checked a proof written for a computer. Others still wait. So perhaps this question is no longer open.
 
 :::answer 3
 **Which lists must come to an end?** Answer for the last time. Say what "new" has to mean, what one learns without knowing when it ends, and where it fails.
 :::
 
 :::ours
-**Our answer.** Lists in which each entry must be new, if "new" means: not obtained from the earlier ones by multiplying and adding, and if there are finitely many unknowns. Behind it stands something simpler. Whole numbers cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
+**Our answer.** Lists of polynomials in finitely many unknowns, with coefficients in a field, in which each entry must be new. Here "new" means: not a sum of earlier entries, each multiplied by any polynomial. Behind it stands something simpler. Whole numbers from $0$ on cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
 
 From the ending alone a great deal follows. Infinitely many conditions say no more than finitely many. For each rule and each curve there is a number $N$ such that a point that is on the curve at the first $N$ looks stays there for ever. A set of solutions falls into finitely many pieces. And what holds for all sets of solutions can be proved by looking at a smallest one for which it fails.
 

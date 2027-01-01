@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp } from "../numbers";
-import { NEAR, onCircle, onLine, step, turn, type Spot, type World } from "./people";
+import { NEAR, onCircle, onLine, pace, route, step, turn, type Spot, type World } from "./people";
 import "./three-people.css";
 
 const WORLDS: World[] = ["line", "circle", "field"];
@@ -23,6 +23,19 @@ export default function ThreePeople() {
     [480, 220],
   ]);
   const svg = useRef<SVGSVGElement>(null);
+  // In the field everybody walks, a short step for each picture, so that the whole way is seen.
+  const stand = useRef(field);
+  const walk = useRef<{ i: number; way: Spot[] }>({ i: 0, way: [] });
+  const frame = useRef(0);
+  const tick = () => {
+    const { i, way } = walk.current;
+    const { spot, left } = pace(stand.current, i, way, 6);
+    stand.current = stand.current.map((q, j) => (j === i ? spot : q));
+    walk.current = { i, way: left };
+    setField(stand.current);
+    frame.current = left.length ? requestAnimationFrame(tick) : 0;
+  };
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const world = WORLDS[at];
   const place = (i: number): Spot => (world === "line" ? [line[i], CY] : world === "circle" ? [CX + R * Math.cos(2 * Math.PI * ring[i]), CY - R * Math.sin(2 * Math.PI * ring[i])] : field[i]);
   const move = (i: number, x: number, y: number) => {
@@ -30,7 +43,8 @@ export default function ThreePeople() {
     if (world === "circle") setRing(turn(ring, i, Math.atan2(CY - y, x - CX) / (2 * Math.PI), 0.06));
     if (world === "field") {
       const p: Spot = [clamp(x, 24, 616), clamp(y, 24, 276)];
-      if (field.every((q, j) => j === i || Math.hypot(p[0] - q[0], p[1] - q[1]) >= NEAR)) setField(field.map((q, j) => (j === i ? p : q)));
+      walk.current = { i, way: route(stand.current, i, p) };
+      if (!frame.current) frame.current = requestAnimationFrame(tick);
     }
   };
   const nudge = (i: number, d: number, up: boolean) => {
@@ -56,7 +70,7 @@ export default function ThreePeople() {
           const out = world === "circle" ? [((x - CX) / R) * 34, ((y - CY) / R) * 30 + 7] : [0, -22];
           return (
             <g key={i}>
-              <Grip svg={svg} x={x} y={y} now={Math.round(world === "circle" ? ring[i] * 360 : x)} min={0} max={640} says={world === "circle" ? `${Math.round(ring[i] * 360)} degrees` : `${Math.round(x)} across, ${Math.round(y)} down`} kind={i === 1 ? "b" : "a"} label={NAMES[i]} move={(u, v) => move(i, u, v)} nudge={(d, up) => nudge(i, d, up)} />
+              <Grip svg={svg} x={x} y={y} now={Math.round(world === "circle" ? ring[i] * 360 : x)} min={0} max={world === "circle" ? 360 : 640} says={world === "circle" ? `${Math.round(ring[i] * 360)} degrees` : `${Math.round(x)} across, ${Math.round(y)} down`} kind={i === 1 ? "b" : "a"} label={NAMES[i]} move={(u, v) => move(i, u, v)} nudge={(d, up) => nudge(i, d, up)} />
               <text className="cap" x={x + out[0]} y={y + out[1]}>
                 {NAMES[i][0]}
               </text>
@@ -81,8 +95,8 @@ export default function ThreePeople() {
         )}
         {world === "field" && (
           <>
-            <p className="big">Nothing stops them.</p>
-            <p>Whoever is in the way can be walked around. So any arrangement can become any other.</p>
+            <p className="big">In the plane nothing stops them.</p>
+            <p>There a point can be walked around, so any arrangement can become any other. On this field the three take up space. Near an edge you may have to move somebody else out of the way first.</p>
           </>
         )}
         {world !== "field" && (

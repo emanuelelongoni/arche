@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: nt.division.exponent
+  capability: apply
+  reason: The uniqueness of the form $2^am$ with $m$ odd uses the exponent of the prime $2$ in an integer.
+- atom: comb.partitions.series
+  capability: read
+  reason: The maps $\alpha$ and $\beta$ act on the parts of a partition and must give again a partition of the same number.
 proves: comb.partitions.odd-distinct
 parts:
 - id: idea

@@ -39,6 +39,19 @@ export const lcm = (l) => l.reduce((a, b) => (a * b) / gcd(a, b), 1);
 /** The least number of teeth for a clock with m hours. */
 export const teeth = (m) => { let s = 0; for (let p = 2; m > 1; p++) { let q = 1; while (m % p === 0) (m /= p), (q *= p); if (q > 1) s += q; } return s; };
 
+/** A point of space on the paper, seen from the right, from above and from the front. */
+export const flat = ([x, y, z], [cx, cy], k, [ex, ey, ez] = [1, 1, 1]) => [cx + k * (0.94 * x * ex - 0.42 * z * ez), cy + k * (-0.97 * y * ey + 0.24 * x * ex + 0.3 * z * ez)];
+/** The same points, pushed apart until no two are closer than d. */
+export const apart = (points, d = 40) => {
+  let at = points;
+  for (let round = 0; round < 500; round++) {
+    const push = at.map((p, i) => at.reduce(([x, y], q, j) => { const e = [p[0] - q[0], p[1] - q[1]], h = Math.hypot(...e); return i === j || h >= d || !h ? [x, y] : [x + (e[0] / h) * (d + 0.1 - h) / 2, y + (e[1] / h) * (d + 0.1 - h) / 2]; }, [0, 0]));
+    if (push.every(([x, y]) => !x && !y)) break;
+    at = at.map((p, i) => [p[0] + push[i][0], p[1] + push[i][1]]);
+  }
+  return at;
+};
+
 // ---- The brick: each half turn as a rearrangement of six things
 export const brick = {
   x: { faces: [0, 1, 3, 2, 5, 4], other: [1, 0, 3, 2, 4, 5] },

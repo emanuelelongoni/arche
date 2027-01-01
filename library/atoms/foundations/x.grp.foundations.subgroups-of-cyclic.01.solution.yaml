@@ -21,6 +21,16 @@ references:
 - grp.foundations.powers-of-a-power
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $|g|=18$ there is one subgroup of each order dividing $18$, and the subgroup of order $d$ is $\langle g^{18/d}\rangle$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: The equality $\langle g^k\rangle=\langle g^{\gcd(18,k)}\rangle$ reduces $g^{12},g^{8},g^{15},g^{-3}$ to the listed powers.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: 'The inclusions in part (c) are decided from the divisor criterion: $3\mid6$ gives inclusion and $6\nmid9$ excludes it.'
 annotations:
   technique_note:
   - None from the registry. Each answer replaces an exponent by its gcd with $18$ and compares orders by divisibility,

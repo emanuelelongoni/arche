@@ -3,8 +3,7 @@ kind: problem
 cluster: ring-free
 status: draft
 title: Which substitutions can be undone?
-gist: Replacing X by a polynomial is a map of the polynomial ring to itself, and one asks when it is bijective and
-  which group arises.
+gist: Replacing X by a fixed polynomial, with the constants left in place, gives a map from the polynomial ring to itself. When is it bijective, and which group do the bijective ones form?
 body: |-
   Let $K$ be a field. For $p\in K[X]$ let $\varphi_p:K[X]\to K[X]$ be the ring homomorphism with $\varphi_p(c)=c$ for $c\in K$ and $\varphi_p(X)=p$.
 
@@ -18,7 +17,7 @@ references: []
 requires:
 - atom: ring.free.universal
   capability: read
-  reason: A homomorphism out of the polynomial ring is given by the image of X.
+  reason: A homomorphism out of the polynomial ring is given by its values on the constants and at X.
 - atom: ring.poly.degree
   capability: read
   reason: Know the degree of a polynomial.

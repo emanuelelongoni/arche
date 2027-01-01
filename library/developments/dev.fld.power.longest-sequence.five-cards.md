@@ -70,10 +70,12 @@ $$f=X^n-c_{n-1}X^{n-1}-\dots-c_1X-c_0 .$$
 For my pack it is $X^5-X^2-1$, or $X^5+X^2+1$ modulo $2$. The short rule with the period $4$ has $X^3+X^2+X+1=(X+1)^3$. It falls apart. The rule with the period $7$ has $X^3+X+1$, which is irreducible. So a reasonable guess is: the rule is good if the polynomial is irreducible.
 
 :::pause no
-Test the guess with $u_{k+4}=u_{k+3}+u_{k+2}+u_{k+1}+u_k$ modulo $2$. The polynomial $X^4+X^3+X^2+X+1$ is irreducible. Is the period $15$?
+Test the guess with $u_{k+4}=u_{k+3}+u_{k+2}+u_{k+1}+u_k$ modulo $2$. The polynomial $X^4+X^3+X^2+X+1$ is [irreducible][^quartic]. Is the period $15$?
 +++
 Begin with $0,0,0,1$. The next terms are $1,0,0,0,1,1,\dots$. The sequence repeats after $5$ steps. So an irreducible polynomial is not enough.
 :::
+
+[^quartic]: Let $b$ be a root in some larger field. As $(X-1)(X^4+X^3+X^2+X+1)=X^5-1$, we have $b^5=1$. And $b\ne1$, since $1$ is no root. So $b$ has the order $5$. If the polynomial had a proper factor, it would have an irreducible factor of degree $1$ or $2$. A root of this factor would lie in a field with $2$ or $4$ elements, and its order would divide $1$ or $3$.
 
 Look for other rules, good and bad:
 
@@ -85,7 +87,7 @@ Something else must decide. Let us see what an irreducible polynomial gives us: 
 
 $$a^{k+n}=c_{n-1}a^{k+n-1}+\dots+c_1a^{k+1}+c_0a^k .$$
 
-This is our rule. *The powers $1,a,a^2,\dots$ obey the rule.* Only they are not in $F$, but in the larger field $K$. How does one get a sequence in $F$ out of them?
+This is our rule. *The powers $1,a,a^2,\dots$ obey the rule.* Only they lie in $K$, and for $n>1$ not all of them lie in $F$: already $a$ does not. How does one get a sequence in $F$ out of them?
 
 :::pause
 Let $\lambda:K\to F$ be a linear map over $F$, for example the one that reads off one coordinate. Show that $u_k=\lambda(a^k)$ obeys the rule. Do all sequences with this rule arise in this way?
@@ -95,7 +97,7 @@ Apply $\lambda$ to the equation for the powers. As $\lambda$ is linear and the $
 All of them arise. Let $u$ obey the rule. As $1,a,\dots,a^{n-1}$ is a basis, there is exactly one linear $\lambda$ with $\lambda(a^k)=u_k$ for $k=0,\dots,n-1$. The two sequences $u_k$ and $\lambda(a^k)$ have the same first $n$ terms and the same rule. So they are equal.
 :::
 
-So every sequence is a *shadow* of the powers of $a$. The powers run round in the field, and $\lambda$ lets us see one coordinate of the journey.
+So every sequence is a *shadow* of the powers of $a$. The powers run round in the field, and $\lambda$ lets us see one number at each step, a fixed linear combination of the coordinates.
 
 If $a^r=1$, then the powers repeat after $r$ steps, and so does the shadow. Could the shadow repeat sooner? A shadow often shows less than the thing.
 
@@ -107,9 +109,9 @@ What are the multiples of an element $z$ in a field, if $z\ne0$? What follows fo
 All elements: every $y$ is $\frac yz\cdot z$. So $\lambda$ would vanish everywhere, and the sequence would be zero everywhere. This was excluded. So $z=0$, that is, $a^r=1$.
 :::
 
-Here one sees what the irreducible polynomial is good for. In a field [there is no room][^ideals] for a small set that contains all multiples of its members. So the shadow is as long as the thing itself.
+Here one sees what the irreducible polynomial is good for. In a field [there is no room][^ideals] for a small set that contains an element other than $0$ and all its multiples: such a set is the whole field. So a shadow that is not zero everywhere is as long as the thing itself.
 
-[^ideals]: In other words, a field has no ideals except $0$ and itself. For $f=(X+1)^3$ the remainders modulo $f$ form a ring with more ideals, and there the shadow can indeed be shorter than the period of the powers.
+[^ideals]: In other words, a field has no ideals except $0$ and itself. For $f=(X+1)^3$ the remainders modulo $f$ over $\mathbb{F}_2$ form a ring with more ideals, and there the shadow can be shorter. Put $t=X+1$. Then $t^2\ne0$ and $t^3=0$. So $X^2=1+t^2\ne1$ and $X^4=1+t^4=1$, and the powers of $X$ have the period $4$. Let $\lambda$ be the value at $1$. It is well defined, since $f(1)=0$, and it takes every power of $X$ to $1$. This shadow has the period $1$.
 
 :::atom fld.power.longest-sequence | The period is an order
 Let $F$ have $q$ elements, let $f=X^n-c_{n-1}X^{n-1}-\dots-c_0$ be irreducible over $F$ with $c_0\ne0$, and let $a$ be a root of $f$ in $K=F(a)$. Let $u$ be a sequence in $F$ with $u_{k+n}=c_{n-1}u_{k+n-1}+\dots+c_0u_k$ that is not zero everywhere.
@@ -123,20 +125,24 @@ Let $F$ have $q$ elements, let $f=X^n-c_{n-1}X^{n-1}-\dots-c_0$ be irreducible o
 
 For (c): the first $q^n-1$ windows are all different. For if two were equal, the sequence would repeat too soon. None of them is zero, and there are only $q^n-1$ words that are not zero.
 
-Now the failure is explained. The root of $X^4+X^3+X^2+X+1$ satisfies $a^5=1$, because $(X-1)(X^4+X^3+X^2+X+1)=X^5-1$. So the period is $5$. The root of $X^4+X+1$ has the order $15$, and that rule is good.
+Now the failure is explained. The root of $X^4+X^3+X^2+X+1$ satisfies $a^5=1$, because $(X-1)(X^4+X^3+X^2+X+1)=X^5-1$. So the period is $5$. The root of $X^4+X+1$ has [the order $15$][^fifteen], and that rule is good.
+
+[^fifteen]: This polynomial is irreducible too: it has no root in $\mathbb{F}_2$, and it is not $(X^2+X+1)^2=X^4+X^2+1$. For its root $a^4=a+1$, so $a^{16}=(a+1)^4=a^4+1=a$ and $a^{15}=1$. If $a^3=1$, then $a^4=a$, which is wrong. If $a^5=1$, then $a(a+1)=1$, so $a^2=a+1$ and $a^3=a^2+a=1$, which is wrong too. So the order is $15$.
 
 ::drills period
 
 ## A good rule for every length
 
-Is there always a rule that reaches $q^n-1$? We need an element $a$ in a field with $q^n$ elements whose powers are all nonzero elements. [There is one][^generator], for the group of the nonzero elements is cyclic. Its minimal polynomial over $F$ has degree $n$, and this is the polynomial of a good rule.
+Is there always a rule that reaches $q^n-1$? We need an element $a$ in a field $K$ with $q^n$ elements [that contains $F$][^above], and the powers of $a$ must be all nonzero elements of $K$. [There is one][^generator], for the group of the nonzero elements is cyclic. Then $F(a)=K$. If the minimal polynomial of $a$ over $F$ has degree $d$, then $F(a)$ has $q^d$ elements. So $d=n$, and this polynomial belongs to a good rule.
+
+[^above]: Take a field above $F$ in which $X^{q^n}-X$ is a product of linear factors, and in it the set $K$ of its roots. As in [the proof for prime fields](/atom/fld.power.one-field), they form a field with $q^n$ elements. It contains $F$, since $x^q=x$ for all $x\in F$.
 
 [^generator]: [Why are the units modulo a prime cyclic?](/read/dev.grp.foundations.primitive-root-mod-p.units-of-a-prime) The proof holds for every finite field.
 
 For $n=5$ and $q=2$ one does not even have to search. The order of $a$ divides $31$. As $31$ is a prime and $a\ne1$, the order is $31$. So *every* irreducible polynomial of degree $5$ modulo $2$ gives a pack of cards. For $n=4$ the number $15$ is not a prime, and there one has to look.
 
 :::pause
-$X^5+X^2+1$ must still be shown to be irreducible modulo $2$. A factor would have degree $1$ or $2$. Finish it.
+$X^5+X^2+1$ must still be shown to be irreducible modulo $2$. If it were a product of two polynomials of smaller degree, one of the two would have degree $1$ or $2$. Finish it.
 +++
 It has the value $1$ at $0$ and at $1$, so it has no factor of degree $1$. The only irreducible polynomial of degree $2$ is $X^2+X+1$. Modulo this polynomial $X^3=1$, so $X^5=X^2$ and $X^5+X^2+1=1\ne0$. So it is no factor.
 :::
@@ -154,9 +160,9 @@ For the trick I have to know the *names* of the cards. Let each window name its 
 And the next four cards? I calculate them. The rule gives me the next colours, and so the next windows: from $01001$ comes $0+0=0$, so the next window is $10010$, then $00101$, and so on.
 
 :::pause yes
-Is it possible to put the black card from my pocket back, somewhere, so that all $32$ windows of the ring are different?
+Is it possible to put the black card from my pocket back, somewhere, so that all $32$ windows of the ring are different, and each old card keeps its name?
 +++
-Yes. Somewhere on the ring stand four black cards in a row. Put the fifth among them. Then the window $00000$ occurs once. All the other windows are still there, each once. But now the rule is broken twice. After $10000$ it demands red, and after $00000$ it demands black for ever. So I must keep two exceptions in mind.
+Yes. Somewhere on the ring stand four black cards in a row. Put the fifth directly before the first of them. Its own window is $00000$, which fits its name. Each old card still begins the same window as before. (For the colours alone any place in this row would do. But then some old cards would begin other windows and have the wrong names.) But now the rule is broken twice. After $10000$ it demands red, and after $00000$ it demands black for ever. So I must keep two exceptions in mind.
 :::
 
 Can one see without the field that five answers never agree at two places? Yes. If they did, the pack would be the same after a rotation by fewer than $31$ places. As $31$ is a prime, all cards would then have the same colour. All black is excluded, and all red breaks the rule. But this does not tell why such a pack exists. The field does.
@@ -164,7 +170,7 @@ Can one see without the field that five answers never agree at two places? Yes. 
 ::drills cards
 
 :::recall guess
-This was your guess about $31$ and $32$. How many cards would a pack have with *three* colours and a memory of four places, if the rule is as good as possible?
+This was your guess about $31$ and $32$. How many cards has the largest pack with *three* colours, if a linear rule over $\mathbb{F}_3$ looks four places back and has no exceptions?
 :::
 
 :::write whole-proof proof | The shadow is as long as the thing, with nothing in front of you
@@ -187,9 +193,9 @@ Conversely let $u_{k+r}=u_k$ for all $k\ge0$. Put $z=a^r-1$. Then $\lambda(za^k)
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A linear rule that looks $n$ places back over a field with $q$ elements, and really uses the oldest term, repeats after at most $q^n-1$ steps.
-- If its polynomial is irreducible, each sequence is a linear shadow of the powers of a root $a$. The period is the order of $a$.
+- If also its polynomial is irreducible, each sequence is a linear shadow of the powers of a root $a$. If it is not zero everywhere, its least period is the order of $a$.
 - So an irreducible polynomial is not enough for the longest period. The root must generate the whole group.
-- To show that a shadow hides nothing, ask whether it can vanish on all multiples of one element $z$. In a field, if $z\ne0$, these multiples are everything.
+- To show that a shadow does not repeat sooner than the thing, look at one element $z$. If the shadow repeats after $r$ steps, $\lambda$ vanishes on all multiples of $z=a^r-1$. In a field, if $z\ne0$, these multiples are everything, and only the shadow that is zero everywhere can do it.
 :::
 
 ## Problems
@@ -197,7 +203,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.fld.power.memory
 
 :::write fair-and-balanced proof | What chance would do
-Let $u$ be a sequence modulo $2$ with a rule that looks $n$ places back and with the largest period $N=2^n-1$.
+Let $n\ge1$, and let $u$ be a sequence modulo $2$ that is not zero everywhere and satisfies a linear rule $u_{k+n}=c_{n-1}u_{k+n-1}+\dots+c_0u_k$. Let its least period be the largest possible one, $N=2^n-1$.
 
 (a) How many ones and how many zeros are there in one period?
 
@@ -207,15 +213,15 @@ Let $u$ be a sequence modulo $2$ with a rule that looks $n$ places back and with
 +++ hint
 For (b): $v$ satisfies the same rule. Can it be zero everywhere?
 +++
-(a) By (c) of the theorem the windows of length $n$ in one period are all words of length $n$ except $00\ldots0$. So if $n\ge1$, the first digits of these windows are the $N$ terms of one period. There are $2^{n-1}$ words that begin with $1$, so there are $2^{n-1}$ ones. There remain $N-2^{n-1}=2^{n-1}-1$ zeros. (The theorem may be used, because the polynomial of a rule with the largest period is irreducible. One can also see it directly: the $N$ windows are different and not zero.)
+(a) Look at the $N$ windows of length $n$ that begin in one period. If two of them were equal, everything after them would be equal too, and the sequence would repeat after fewer than $N$ steps. If one were $00\ldots0$, only zeros would follow, and as $u$ is periodic, it would be zero everywhere. So the $N$ windows are all words of length $n$ except $00\ldots0$. The first digits of these windows are the $N$ terms of one period. There are $2^{n-1}$ words that begin with $1$, so there are $2^{n-1}$ ones. There remain $N-2^{n-1}=2^{n-1}-1$ zeros.
 
-(b) The rule is linear, so $v$ satisfies it. If $v$ were zero everywhere, then $u_{k+s}=u_k$ for all $k$, against the period $N$. So the first window of $v$ is not $00\ldots0$. So it occurs among the windows of $u$, say at the place $t$. Then $v_k=u_{k+t}$ for all $k$, because a window determines all that follows.
+(b) The rule is linear, so $v$ satisfies it. If $v$ were zero everywhere, then $u_{k+s}=u_k$ for all $k$, against the least period $N$. So the first window of $v$ is not $00\ldots0$. So it occurs among the windows of $u$, say at the place $t$. Then $v_k=u_{k+t}$ for all $k$, because a window determines all that follows.
 
 (c) They agree where $v_k=0$. By (b) and (a) there are $2^{n-1}-1$ such places in a period. They differ at $2^{n-1}$ places. So the number of agreements is as near to a half as possible, whatever $s$ is. This is used when one wants to find a weak echo in a noise.
 :::
 
 :::write differences proof | A set with all differences
-Let $u$ be a sequence modulo $2$ with a rule that looks $3$ places back and with the period $7$. Let $D$ be the set of the places $k$ from $0$ to $6$ with $u_k=0$.
+Let $u$ be a sequence modulo $2$ with a linear rule $u_{k+3}=c_2u_{k+2}+c_1u_{k+1}+c_0u_k$ and with the least period $7$. Let $D$ be the set of the places $k$ from $0$ to $6$ with $u_k=0$.
 
 (a) Show that $D$ has $3$ elements.
 

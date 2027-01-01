@@ -1370,6 +1370,7 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
 ### How can a motion be calculated in steps?
 
 1. **Do many small errors stay small?** 1 atoms.
+   - *Needs, traced:* [How well does a polynomial follow a function?](analysis.md#derivative-first) · [What is $e$?](analysis.md#series)
    - *Missing, statement:* A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval. Euler, Runge and Kutta in one theorem.
 2. **Why can a more exact rule give nonsense?** 0 atoms.
    - *Missing, statement:* Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition. The first place where accuracy and stability part.
@@ -1381,6 +1382,7 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
 ### When may a grid replace the space?
 
 1. **What must be proved besides exactness?** 1 atoms.
+   - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire)
    - *Missing, statement:* Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence. The principle of uniform boundedness at work.
 2. **How fast must a grid pass on the news?** 1 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)

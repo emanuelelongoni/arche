@@ -3,7 +3,7 @@ piles:
 - name: arrows
   title: Arrows in a grid
   show: 2
-  note: '*An arrow $(a, b)$ fits $(k - |a|)(k - |b|)$ times* into a square of $k$ by $k$ crossings. And an arrow and its opposite give the same pairs.'
+  note: '*An arrow $(a, b)$ with $|a|, |b| < k$ fits $(k - |a|)(k - |b|)$ times* into a square of $k$ by $k$ crossings. If $|a| \ge k$ or $|b| \ge k$, it does not fit. And an arrow and its opposite give the same pairs.'
   items:
   - id: dev.geo.incidence.distance.root-sixty-five/fit-in-ten
     marks: {purpose: count-the-room, capability: apply, about: [geo.incidence.grid-distances.proof], needs: [], world: a grid of ten by ten, load: 1}
@@ -74,8 +74,8 @@ piles:
     - How often does a fixed arrow fit if $k$ is huge?
     - What happens for $k = 9$?
     answer: 0
-    explanation: A fixed arrow fits $(k - |a|)(k - |b|)$ times, and this divided by $k^2$ tends to $1$. So for large $k$ only the number of the arrows counts,
-      and for small $k$ the room.
+    explanation: If $k$ is large, a fixed arrow fits $(k - |a|)(k - |b|)$ times, and this divided by $k^2$ tends to $1$. So for large $k$ the length with more
+      arrows wins. For small $k$ the room can decide.
     lean:
       status: open
       scope: To be written.
@@ -87,20 +87,21 @@ piles:
   - id: dev.geo.incidence.distance.root-sixty-five/arcs-count
     marks: {purpose: cut-circles, capability: apply, about: [geo.incidence.unit-distances.proof], needs: [], world: circles through given points, load: 1}
     form: choice
-    question: Six unit circles around the given points contain $5, 4, 3, 2, 1, 0$ of these points. The circles with fewer than three points are left out,
+    question: Take the three corners of an equilateral triangle with sides of the length $2$, and the middles of its sides. The unit circles around these
+      six points contain $4, 4, 4, 2, 2, 2$ of the points. The circles with fewer than three points are left out,
       and the others are cut into arcs. How many arcs are there?
     options:
     - $12$
     - $9$
-    - $15$
-    - $14$
+    - $18$
+    - $3$
     notes:
     - ''
-    - Cutting a line with $k$ points gives $k - 1$ pieces. And a circle?
+    - On a line $k \ge 1$ points have $k - 1$ pieces between them. And on a circle?
     - Which circles are left out?
-    - Which circles are left out?
+    - This is the number of the circles that are cut.
     answer: 0
-    explanation: $5 + 4 + 3 = 12$. A circle that is cut at $k$ points falls into $k$ arcs.
+    explanation: $4 + 4 + 4 = 12$. A circle that is cut at $k$ points falls into $k$ arcs.
     lean:
       status: open
       scope: To be written.
@@ -111,20 +112,22 @@ piles:
     question: Someone wants to use the simple count for unit distances among $n$ points *on a sphere* in space, where the distance is measured straight
       through space. What is true?
     options:
-    - 'It works if $1$ is smaller than the diameter: two different points of the sphere have at most two common partners on it, or all points of a circle
-      if they are opposite to each other.'
+    - 'It works with one addition: two different points of the sphere have at most two common partners on it, except for opposite points on a sphere with
+      the diameter $\sqrt2$.'
     - It works word for word for every sphere, since two points have at most two common partners.
     - It does not work, because on a sphere there are no circles.
     - It gives a bound of the order $n$.
     notes:
     - ''
     - Take two opposite points. Which points of the sphere can have the distance $1$ from both?
-    - The points at the distance $1$ from a point form a circle on the sphere.
+    - What do the points of the sphere at the distance $1$ from a point look like, if there are more than one?
     - Why should it be better than in the plane?
     answer: 0
-    explanation: The partners of $q$ on the sphere form a circle, and two different circles have at most two common points. But for two opposite points
-      the two circles can be the same one, if all points at the distance $1$ from $q$ have the distance $1$ from the opposite point, too. This happens for
-      the diameter $\sqrt2$. So this case needs an extra word.
+    explanation: Let the sphere have the radius $R$ and the middle $0$. The partners of $q$ on it are its points $x$ in the plane $q \cdot x = R^2 - \frac12$.
+      They form a circle, or there is only one or none. For two different points $q$ and $r$ these planes are different, except if $r = -q$ and $R^2 =
+      \frac12$. So otherwise there are at most two common partners. In the exceptional case each $q$ has only one opposite point, and it adds at most $d_q$
+      to the count, where $d_q$ is the number of the partners of $q$. With $u$ pairs one gets $\sum d_p(d_p - 1) \le 2n^2 + 2u$, and the bound still has
+      the order $n^{3/2}$.
     lean:
       status: open
       scope: To be written.
@@ -142,7 +145,8 @@ piles:
     notes:
     - ''
     - ''
-    - This is needed later, to show that $X$ is small.
+    - This is not used here. Two arcs of different circles can even cross twice. Later, to show that $X$ is small, one needs that two circles meet at most
+      twice.
     - Nothing about a drawing is used.
     answer:
     - 0
@@ -155,7 +159,7 @@ piles:
   - id: dev.geo.incidence.distance.root-sixty-five/other-size
     marks: {purpose: change-the-unit, capability: apply, about: [geo.incidence.unit-distances], needs: [], world: any distance, load: 1}
     form: choice
-    question: How often can the distance $7$ occur among $n$ points of the plane at most?
+    question: Let $n \ge 2$. How often can the distance $7$ occur among $n$ points of the plane at most?
     options:
     - just as often as the distance $1$ can
     - at most $\frac17$ as often as the distance $1$ can
@@ -168,7 +172,9 @@ piles:
     - The points need not have whole coordinates.
     answer: 0
     explanation: Divide all coordinates by $7$. Then the pairs at the distance $7$ become the pairs at the distance $1$, and the number of points stays
-      the same.
+      the same. Multiplying by $7$ leads back. So neither of the two greatest numbers is larger than the other.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/OtherSize.lean
+      declaration: Arche.Lessons.EasyPieces.OtherSize.main
+      scope: "In the plane, as the complex numbers: the largest number of pairs at distance r among n points, for n at least 2, is the same for every positive r, so the other options for the distance 7 fail; scaling by c carries the distance r to cr and keeps the number of points and of pairs."

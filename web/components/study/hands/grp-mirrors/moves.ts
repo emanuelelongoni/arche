@@ -4,7 +4,7 @@ export const m = (t: Table, a: string, b: string) => t[a < b ? a + b : b + a];
 export const other = (a: string, b: string, n: number) => Array.from({ length: n }, (_, i) => (i % 2 ? b : a)).join("");
 
 export interface Move { at: number; n: number; to: string }
-/** All moves: an alternating part with m letters is turned round. With `cancel` also a pair of equal neighbours goes. */
+/** All moves: an alternating part with m letters is replaced by the alternating part of the same length that begins with the other letter. With `cancel` also a pair of equal neighbours goes. */
 export function moves(t: Table, w: string, cancel = true): Move[] {
   const out: Move[] = [];
   for (let i = 0; i + 1 < w.length; i++) {

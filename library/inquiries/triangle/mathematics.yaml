@@ -42,14 +42,14 @@
     status: open
     scope: To be written.
 - id: returns-unnamed
-  place: 'Try count, the last paragraph (told, after Vályi)'
+  place: 'Try names'
   claim: 'For $n \ge 1$ there are exactly $4^n - 2^n$ triangles up to similarity (mirror images included) that are similar to the triangle that one gets from them after $n$ steps of the heights.'
   lean:
     status: open
     scope: To be written.
 - id: heptagon
   place: 'Try seven'
-  claim: 'Apart from the equilateral one, the only shapes for which one step of the heights gives the same three angles, but each at another corner, are those with angles in the ratio $1 : 2 : 4$ in cyclic order.'
+  claim: 'Apart from the equilateral one, the shapes for which one step of the heights gives at $A$, $B$, $C$ the old angles at $B$, $C$, $A$ are those whose angles at $A$, $B$, $C$ are $\frac{180}7$, $\frac{360}7$, $\frac{720}7$ degrees or a cyclic shift of these. The shapes for which the step gives the same three angles, but at every corner another value than before, are those with these three angles at the corners in any order.'
   lean:
     status: open
     scope: To be written.
@@ -67,13 +67,13 @@
     scope: To be written.
 - id: turn-of-the-disc
   place: 'Try turning'
-  claim: 'Let $0 < t < 1$, $\omega = e^{2\pi i/3}$ and $\lambda = 1 - t + t\omega$. If $a = Q + P$, $b = \omega Q + \omega^2P$, $c = \omega^2Q + \omega P$, then the points $(1 - t)a + tb$, $(1 - t)b + tc$, $(1 - t)c + ta$ have the parts $\lambda Q$ and $\bar\lambda P$. So $\frac PQ$ is multiplied by $\frac{\bar\lambda}\lambda$, which has the absolute value $1$.'
+  claim: 'Let $0 < t < 1$, $\omega = e^{2\pi i/3}$ and $\lambda = 1 - t + t\omega$. If $a = Q + P$, $b = \omega Q + \omega^2P$, $c = \omega^2Q + \omega P$, then the points $(1 - t)a + tb$, $(1 - t)b + tc$, $(1 - t)c + ta$ have the parts $\lambda Q$ and $\bar\lambda P$. So $\frac PQ$ is multiplied by $\frac{\bar\lambda}\lambda$ if $Q \ne 0$. This number has the absolute value $1$.'
   lean:
     status: open
     scope: To be written.
 - id: quarter
   place: 'Try quarter and try nearly'
-  claim: 'The number $\mu = \frac{11 - 5\sqrt3i}{14}$ is not a root of unity. So under the step with $t = \frac14$ no triangle except the equilateral one ever has its first shape again with the same names, and the points $\mu^nq$ are dense in the circle through $q$.'
+  claim: 'The number $\mu = \frac{11 - 5\sqrt3i}{14}$ is not a root of unity. So under the step with $t = \frac14$ no triangle with counterclockwise corners except the equilateral one ever has its first shape again with the same names, and for $0 < |q| < 1$ the points $\mu^nq$ are dense in the circle through $q$ around $0$.'
   lean:
     status: open
     scope: To be written.
@@ -85,7 +85,7 @@
     scope: To be written.
 - id: half-the-area
   place: 'Try area'
-  claim: 'In the same situation let $\frac PQ = \rho(\chi)e^{i\chi}$ for $0 \le \chi \le 2\pi$ with a differentiable $\rho$, $0 < \rho < 1$ and $\rho(0) = \rho(2\pi)$. Then the triangle is turned at the end by minus half the area that the loop surrounds on the sphere of shapes, on the side of the equilateral shape.'
+  claim: 'In the same situation let $\frac PQ = \rho(\chi)e^{i\chi}$ for $0 \le \chi \le 2\pi$ with a differentiable $\rho$, $0 < \rho < 1$ and $\rho(0) = \rho(2\pi)$. Then the last triangle is the first one, turned about the centroid by minus half the area that the loop surrounds on the sphere of shapes, on the side of the equilateral shape, and multiplied from the centroid by the quotient of the last and the first value of $|Q|$.'
   lean:
     status: open
     scope: To be written.
@@ -109,13 +109,13 @@
     scope: To be written.
 - id: right-after-five
   place: 'Try exact'
-  claim: 'The shapes whose word is OOOOO, followed by a right angle, are the points of the three sides, without their ends, of the triangle that one gets from the triangle of the right shapes by shrinking it from the centre $32$ times. All their angles differ from $60^\circ$ by less than $1.875^\circ$, and one angle by exactly $0.9375^\circ$.'
+  claim: 'The shapes whose word is OOOOO, followed by a right angle, are the points of the three sides, without their ends, of the triangle that one gets from the triangle of the right shapes by the homothety with the centre $(60, 60, 60)$ and the ratio $-\frac1{32}$. All their angles differ from $60^\circ$ by less than $1.875^\circ$, and one angle by exactly $0.9375^\circ$.'
   lean:
     status: open
     scope: To be written.
 - id: resting-morley
   place: 'Try morley'
-  claim: 'The equilateral triangles to which the triangles of the middles of the arcs tend have sides parallel to those of Morley''s triangle. Each of these sides is turned from the line $BC$ by $\frac{\beta - \gamma}3$, up to multiples of $60^\circ$.'
+  claim: 'The equilateral triangles to which the triangles of the middles of the arcs tend have sides parallel to those of Morley''s triangle. If $A, B, C$ run counterclockwise, each of these sides is turned from the line $BC$ by $\frac{\beta - \gamma}3$, up to multiples of $60^\circ$, and otherwise by the opposite angle.'
   lean:
     status: open
     scope: To be written.

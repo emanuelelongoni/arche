@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The counts and descriptions are asked for in $GL_2(\mathbb{F}_3)$, whose definition supplies the group in which the Sylow subgroups are taken.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for Sylow $3$-subgroups and Sylow $2$-subgroups, so the notion of a Sylow $p$-subgroup is required.

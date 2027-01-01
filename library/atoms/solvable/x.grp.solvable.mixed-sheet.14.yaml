@@ -23,3 +23,31 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim to be proved is that $G$ is solvable, so the conclusion uses that notion.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Step 1 asserts that sending $g$ to the permutation $x \mapsto gx$ gives an injective homomorphism, which is Cayley's theorem.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Step 2, that $G$ has an element $t$ of order $2$ since $2$ divides $90$, is Cauchy's theorem.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Step 4 uses the sign homomorphism $\operatorname{sgn} \circ \lambda$ and the notion of an odd permutation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The kernel $H$ of index $2$ has order $45$ by Lagrange's theorem applied to $|G| = 90$.
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: Step 5's assertion that $H$ is solvable because $45 = 3^2 \cdot 5$ is the theorem on orders $pq$, $p^2q$ and $pqr$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The final step from solvable $H$ and quotient $G/H$ of order $2$ uses closure of solvability under extensions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group $G/H$ and its order are formed in step 5.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $H$ of the sign homomorphism is normal in $G$, so the quotient $G/H$ is defined.

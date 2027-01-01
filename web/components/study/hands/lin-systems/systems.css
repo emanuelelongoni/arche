@@ -1,0 +1,60 @@
+.sums {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.15em;
+  font-feature-settings: "tnum", "lnum";
+}
+.sums__row {
+  display: contents;
+}
+.sums .scrub {
+  display: inline-block;
+  min-width: 2.3em;
+  padding-block: 7px;
+}
+.sums b {
+  padding-left: 12px;
+}
+.sums > b {
+  padding: 12px 0 0;
+}
+.sums [data-clash] {
+  font-weight: 600;
+  color: var(--other);
+}
+.sheet2 .row3 {
+  fill: none;
+  stroke-width: 3.5;
+  stroke: var(--canopy);
+}
+.sheet2 .row3-1 {
+  stroke: var(--other);
+}
+.sheet2 .row3-2 {
+  stroke: var(--ink);
+}
+.page .plate .forms--row3 {
+  margin-bottom: 14px;
+}
+.page .plate .forms--row3 p {
+  display: flex;
+  gap: 12px;
+}
+.forms--row3 [data-key]::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 5px;
+  align-self: center;
+  border-radius: 3px;
+  background: var(--canopy);
+}
+.forms--row3 [data-key="1"]::before {
+  background: var(--other);
+}
+.forms--row3 [data-key="2"]::before {
+  background: var(--ink);
+}

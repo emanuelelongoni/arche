@@ -15,13 +15,19 @@ export function rowOf(p, n) {
   } while (q !== p);
   return row;
 }
+/** The mark as an exact fraction [numerator, denominator]: it begins at a hundredth, and a fold from the right always leads to the right half. */
+const exactMark = (way) => way.slice(1).reduce(([a, b], x) => [x >= 0.5 ? a + b : a, 2n * b], [BigInt(Math.round(way[0] * 100)), 100n]);
+/** A mark in five decimals. After foldings it is never at an edge, so a rounded 0 or 1 is told by a bound. */
+const markAt = (x, [a, b]) => (x < 5e-6 ? "less than $0.00001$ from the left edge, but not on it" : x > 1 - 5e-6 ? "less than $0.00001$ from the right edge, but not on it" : `at ${(a * 100000n) % b === 0n ? "" : "about "}$${x.toFixed(5)}$`);
 export function stripWords(way, p, n) {
-  const e = way.map((x) => Math.abs(x - p / n)), k = way.length - 1;
-  if (!k) return `The mark is at $${way[0].toFixed(5)}$. From $\\frac{${p}}{${n}}$ it is $${e[0].toFixed(5)}$ away.`;
-  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is at $${way[k].toFixed(5)}$. From $\\frac{${p}}{${n}}$ it is $${e[k].toFixed(5)}$ away.`;
+  const k = way.length - 1, d = Math.abs(way[k] - p / n), at = exactMark(way);
+  const far = at[0] * BigInt(n) === at[1] * BigInt(p) ? `It is exactly at $\\frac{${p}}{${n}}$.` : `From $\\frac{${p}}{${n}}$ it is ${d < 5e-6 ? "less than $0.00001$" : `about $${d.toFixed(5)}$`} away.`;
+  return `${k ? `After ${k === 1 ? "one fold" : `${k} folds`} the` : "The"} mark is ${markAt(way[k], at)}. ${far}`;
 }
 
 // ladder: x → 1 + 1/x
+/** The error is never 0, since every number of the table is a fraction. */
+export const errorWords = (e) => (Math.abs(e) < 5e-8 ? "≈ 0" : show(e, 7));
 export const step = (x) => 1 + 1 / x;
 export function ladder(x, n) {
   const rows = [{ x, factor: null }];
@@ -47,13 +53,15 @@ export function name(a, x) {
   const p = (a + Math.sqrt(a * a - 4)) / 2;
   return x === Infinity ? 1 : (x - p) / (x - 1 / p);
 }
+/** The number in the mill. Only a true 0 is shown as 0, and only a true ∞ as ∞. */
+const number = (x) => (x === Infinity ? "∞" : x && Math.abs(x) < 0.0005 ? `a ${x > 0 ? "positive" : "negative"} number less than $0.001$ away from $0$` : Math.abs(x) >= 1e6 ? `a ${x > 0 ? "positive" : "negative"} number more than $999999$ away from $0$` : `$${show(x, 3)}$`);
 export function millWords(a, way) {
-  const n = way.length - 1, x = way[n], at = `After ${n === 1 ? "one step" : `${n} steps`}: ${x === Infinity ? "∞" : `$${show(x, 3)}$`}. `;
+  const n = way.length - 1, x = way[n], at = `After ${n === 1 ? "one step" : `${n} steps`}: ${number(x)}. `;
   const back = n && way.findIndex((y, i) => i && (y === way[0] || Math.abs(angle(y) - angle(way[0])) < 1e-9));
-  if (a < 2) return at + (back > 0 ? `After ${back} steps the walk was back at its beginning.` : `In the new names each step turns by $${show((2 * Math.acos(a / 2) * 180) / Math.PI, 1)}°$.`);
+  if (a < 2) return at + (back > 0 ? `After ${back} steps the walk was back at its beginning.` : `In the new names each step turns by about $${show((2 * Math.acos(a / 2) * 180) / Math.PI, 1)}°$.`);
   if (a === 2) return at + "In the new names each step goes one to the right.";
   const p = (a + Math.sqrt(a * a - 4)) / 2;
-  return at + `$${show(p, 3)}$ pulls with the multiplier $${show(1 / p / p, 3)}$, and $${show(1 / p, 3)}$ pushes with $${show(p * p, 3)}$.`;
+  return at + `One number, about $${show(p, 3)}$, pulls with a multiplier of about $${show(1 / p / p, 3)}$. Another, about $${show(1 / p, 3)}$, pushes with about $${show(p * p, 3)}$.`;
 }
 
 // field: friends who walk to the middle of the rope
@@ -65,18 +73,20 @@ export function split(P) {
   return { A: Q.map((q, k) => [0, 1].map((c) => (PHI * q[c] + N(k, c)) / r)), B: Q.map((q, k) => [0, 1].map((c) => (q[c] / PHI - N(k, c)) / r)) };
 }
 export const size = (P) => Math.sqrt(P.reduce((s, p) => s + p[0] ** 2 + p[1] ** 2, 0));
+/** A quotient of two sizes, with a bound in place of a row of zeros. */
+const times = (q) => (q < 0.00005 ? "less than $0.0001$ times" : `$${q.toFixed(4)}$ times`);
 const signals = (n) => (n === 1 ? "one signal" : `${n} signals`);
 const spread = (P) => { const c = middle(P); return size(P.map((p) => [p[0] - c[0], p[1] - c[1]])); };
 export function fieldWords(first, P, n) {
   if (!n) return "Pull the friends about, and then give the signal.";
   const a = spread(first), b = spread(P);
-  return a < 1e-9 ? "All five stand at the same place." : `After ${signals(n)} the form is $${(b / a).toFixed(4)}$ times as large as at the beginning.`;
+  return a < 1e-9 ? "One cannot tell the five places apart here." : `After ${signals(n)} the form is ${times(b / a)} as large as at the beginning.`;
 }
 export function partWords(P, n) {
   const { A, B } = split(P), [a, b] = [size(A), size(B)], w = n ? `After ${signals(n)}` : "At the beginning";
-  if (a + b < 1e-9) return "All five stand at the same place.";
-  if (a < 1e-4 * b) return `${w} the form is a slanted star. The pentagon is missing.`;
-  return `${w} the star is $${(b / a).toFixed(4)}$ times as large as the pentagon.${b < 0.01 * a ? " It is as good as gone." : ""}`;
+  if (a + b < 1e-9) return "One cannot tell the five places apart here.";
+  if (a < 1e-4 * b) return `${w} the form looks like a slanted star. The pentagon is too small to be seen.`;
+  return `${w} the star is ${times(b / a)} as large as the pentagon.${b < 0.01 * a ? " One hardly sees it any more." : ""}`;
 }
 
 // machine: decimals with a fixed number of digits, and exact fractions, both with whole numbers of any size
@@ -114,7 +124,9 @@ export function machineWords(all, digits) {
   const first = all.findIndex((r) => far(r) > 0.5);
   if (first < 0) return `With ${digits} digits: up to the number ${n} the two agree to within one half.`;
   const v = Number(decimal(all[n][0], 6).replace("−", "-"));
-  return `With ${digits} digits: from the number ${first} on the two are more than one half apart.${Math.abs(v - 100) < 0.01 ? " Now the computer is at $100$ and stays there." : ""}`;
+  const full = (i) => all[i][0][0] === 100n && all[i][0][1] === 1n;
+  const end = full(n) && full(n - 1) ? " The computer has had exactly $100$ twice in a row, and so it stays there." : Math.abs(v - 100) < 0.01 ? " Now the computer is within $0.01$ of $100$." : "";
+  return `With ${digits} digits: the number ${first} is the first one where the two are more than one half apart.${end}`;
 }
 
 // game: rock, paper, scissors, year by year
@@ -127,8 +139,8 @@ export const product = ([x, y, z]) => x * y * z;
 export const near = (w, h) => { const k = h / (3 + h * (w - 1)); return 1 - k * (w - 1) + k * k * (w * w + w + 1); };
 export function gameWords(way, more) {
   const n = way.length - 1, p = way[n], v = 27 * product(p), low = Math.min(...p), names = ["rock", "paper", "scissors"];
-  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} $${x.toFixed(3)}$`).join(", ")}.`;
-  const t = more ? ` The product is $${v < 0.0005 && v > 0 ? "0.000\\dots" : v.toFixed(4)}$ times its largest value.` : "";
+  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} ${x < 0.0005 ? "less than $0.001$" : x >= 0.9995 ? "more than $0.999$, but less than $1$" : `$${x.toFixed(3)}$`}`).join(", ")}.`;
+  const t = more ? ` The product is ${v < 0.0005 ? "less than $0.0005$" : `$${v.toFixed(4)}$`} times its largest value.` : "";
   return s + t + (more && v > 0.99995 ? " As far as one can see, the population is in balance." : low < 0.0005 ? ` There is hardly any ${names[p.indexOf(low)]} left.` : "");
 }
 
@@ -145,6 +157,6 @@ export function spin(alpha, r, n = 2000) {
 }
 export function discWords({ way, gone }) {
   if (gone) return `After ${gone} ${gone === 1 ? "step" : "steps"} the walk is more than $2$ away from $0$, and it does not come back.`;
-  const d = way.map(([x, y]) => Math.hypot(x, y)), all = [Math.min(...d), Math.max(...d)];
-  return `In ${way.length - 1} steps the distance from $0$ lay between $${all[0].toFixed(3)}$ and $${all[1].toFixed(3)}$. At the end it is $${d.at(-1).toFixed(3)}$.`;
+  const d = way.map(([x, y]) => Math.hypot(x, y)), low = Math.floor(1000 * Math.min(...d)) / 1000, high = Math.ceil(1000 * Math.max(...d)) / 1000;
+  return `In ${way.length - 1} steps the distance from $0$ lay between $${low.toFixed(3)}$ and $${high.toFixed(3)}$. At the end it is about $${d.at(-1).toFixed(3)}$.`;
 }

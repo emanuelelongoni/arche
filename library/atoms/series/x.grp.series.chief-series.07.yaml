@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claims are about chief factors and chief series of $G$, so the definition of these terms is what is being applied to a group of order $p^n$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The assertion that a chief factor is central uses the notion of a central chief factor explained there.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks whether every chief series is a composition series, so a reader needs the definition of a composition series.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last part asks for a normal subgroup of order $p^i$, so the condition for a subgroup to be normal is part of the question.

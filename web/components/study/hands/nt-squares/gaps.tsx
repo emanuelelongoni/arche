@@ -11,10 +11,10 @@ const COUNTS = [1, 2, 3, 4, 5];
 /** Neighbours that are spoiled, each by a prime of its own. The order of the primes can be changed. */
 export default function Gaps() {
   const [order, setOrder] = useState([3, 7]);
-  const [best, setBest] = useState(spoil([3, 7]));
+  /** The smallest n found so far, for each number of neighbours. */
+  const [best, setBest] = useState<Record<number, number>>({ 2: spoil([3, 7]) });
   const put = (o: number[]) => {
-    const n = spoil(o);
-    setBest(o.length === order.length ? Math.min(best, n) : n);
+    setBest({ ...best, [o.length]: Math.min(best[o.length] ?? Infinity, spoil(o)) });
     setOrder(o);
   };
   const n = spoil(order);
@@ -49,7 +49,7 @@ export default function Gaps() {
         ))}
       </ol>
       <p>
-        {k > 1 && `The smallest n that you have found with these primes is ${best}. `}
+        {k > 1 && `The smallest n that you have found with these primes is ${best[k]}. `}
         If one does not prescribe any primes, the first {k === 1 ? "number that is not a sum of two squares is " : `${k} neighbours that are not sums of two squares are ${firstGap(k) + 1} to `}
         {firstGap(k) + k}.
       </p>

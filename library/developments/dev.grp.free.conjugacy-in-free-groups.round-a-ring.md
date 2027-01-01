@@ -41,7 +41,7 @@ What happens when $ab$ becomes $ba$? The letter $a$ goes away in front and comes
 
 ## Write the word round a ring
 
-So [write the letters round a ring][^ring]. Then there is no first and no last letter. Neighbours that are inverse to each other are struck out wherever they stand, also over the place where the word began.
+So [write the letters round a ring][^ring], clockwise, and always read them clockwise too. Then there is no first and no last letter. One may begin to read at any bead, but one may not turn the ring over and read it backwards. Neighbours that are inverse to each other are struck out wherever they stand, also over the place where the word began.
 
 [^ring]: ![ring]
   The ring of $a^2b^2$. Read from the top it gives $a^2b^2$, and from the next bead $ab^2a$.
@@ -92,10 +92,14 @@ If something cancels at the left seam, then $c = y^{-1}c'$. What is $ycy^{-1}$ t
 In both cases $c_1 = ycy^{-1}$ is read from the ring of $c$, and so it is cyclically reduced. And $d = h\,c_1h^{-1}$ with a word $h$ that has one letter less than $g$. Go on in the same way with $h$ and $c_1$. After as many steps as $g$ has letters, nothing of $g$ is left, and $d$ is a word on the ring of $c$.
 :::
 
+If $c$ is empty, then $d = geg^{-1} = e$, so $d$ is empty too, and both rings have no bead. So this case is settled as well.
+
+Now take any two conjugate words and cancel each of them round its ring. What is left are two cyclically reduced words, which are conjugate again, so they are on the same ring. And the other way round, if the same ring is left for two words, then both are conjugate to the words on it, and so to each other. Each striking out takes away two letters. So in a conjugacy class the words on the ring are the shortest ones, and there are no others of this length: a word of this length on which something could be struck out would lead to a shorter one.
+
 *However long $g$ is, it only turns the ring.* It may turn it round several times, but it does nothing else.
 
 :::atom grp.free.conjugacy-in-free-groups | Conjugate words
-Two words are conjugate in a free group exactly if the same ring is left after all cancelling round the ring. The shortest elements of a conjugacy class are the words on this ring.
+Two words are conjugate in a free group exactly if the same ring, read in the same direction, is left after all cancelling round the ring. The shortest elements of a conjugacy class are the words on this ring.
 :::
 
 This is a procedure that always comes to an end: strike out, and compare one word with all turns of the other one. So $abab$ and $a^2b^2$ are not conjugate.
@@ -124,7 +128,7 @@ With three letters there are $28$ such words. How many rings are these?
 A word of three letters that looks the same after a turn by one place has three equal letters. There are four of these, and each is alone on its ring. The other $24$ words lie on their rings in threes, for if a turn by two places changed nothing, a turn back by one place would not either. So there are $4 + 8 = 12$ rings.
 :::
 
-The number $3$ of letters was convenient, because it is prime. A ring with a prime number of beads looks the same after a turn only if all beads are equal. [The same idea with beads that may lie anywhere](/read/dev.grp.actions.lucas-congruence.rings-of-beads) gives Fermat's little theorem. Here it gives a sister of it, in the last problem.
+The number $3$ of letters was convenient, because it is prime. Let a ring have a prime number $p$ of beads, and let it look the same after a turn by $k$ places with $0 < k < p$. Then all beads are equal. For if one goes on by $k$ places again and again, one comes to every bead. [The same idea with beads that may lie anywhere](/read/dev.grp.actions.lucas-congruence.rings-of-beads) gives Fermat's little theorem. Here it gives a sister of it, in the last problem.
 
 ::drills count-rings
 
@@ -133,10 +137,10 @@ The number $3$ of letters was convenient, because it is prime. A ring with a pri
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Conjugate words have the same sums of exponents. This is a quick test, but it only ever says no.
+- Conjugate words have the same sums of exponents. So different sums show quickly that two words are not conjugate. Equal sums need not show that they are, as $abab$ and $a^2b^2$ in $F(a,b)$ tell.
 - To decide, write the word round a ring and cancel round the ring. The ring is left, not the word.
 - A conjugating element of any length only turns the ring. The proof peels it off letter by letter.
-- So conjugacy classes in a free group can be listed and counted.
+- So in a free group on finitely many letters one can list and count the conjugacy classes whose shortest elements have a given length.
 :::
 
 ## Problems
@@ -150,14 +154,14 @@ Decide for each pair, and give a $g$ with $u = g\,v\,g^{-1}$ if there is one.
 
 (c) $u = a\,b\,a^{-1}b^{-1}$ and $v = b^{-1}a\,b\,a^{-1}$
 +++
-(a) In $u$ one strikes out $a^{-1}$ and $a$ at the ends. This leaves $bab$. On its ring one reads $bab$, $abb$, $bba$. So $v = b^2a$ is on it, and they are conjugate. From $b\,(b^2a)\,b^{-1} = b^3ab^{-1}$ one sees that one must turn the other way: $bab = b^{-1}(b^2a)\,b$. So $u = a^{-1}b^{-1}(b^2a)\,b\,a$, with $g = a^{-1}b^{-1}$.
+(a) In $u$ one strikes out $a^{-1}$ and $a$ at the ends. This leaves $bab$. On its ring one reads $bab$, $abb$, $bba$. So $v = b^2a$ is on it, and they are conjugate. Move the first letter $b$ of $b^2a$ to the end. This gives $bab = b^{-1}(b^2a)\,b$. So $u = a^{-1}b^{-1}(b^2a)\,b\,a$, with $g = a^{-1}b^{-1}$.
 
 (b) No. Nothing can be struck out. In $u$ the letter after $a$ is $b$, and there is only one letter $a$ on each ring. On the ring of $v$ the letter after $a$ is $b^{-1}$. So the rings are different. Here $v = u^{-1}$, and so this element is not conjugate to its inverse.
 
 (c) Yes. On the ring of $u$, begin with the last letter: $b^{-1}a\,b\,a^{-1}$. So $v = b^{-1}u\,b$ and $u = b\,v\,b^{-1}$.
 :::
 
-:::write inverse proof | No element is conjugate to its inverse
+:::write inverse proof | Only the identity is conjugate to its inverse
 Show: if $u \neq e$ in a free group, then $u$ is not conjugate to $u^{-1}$.
 +++ hint
 Let $g\,u\,g^{-1} = u^{-1}$. What does $g^2$ do with $u$?

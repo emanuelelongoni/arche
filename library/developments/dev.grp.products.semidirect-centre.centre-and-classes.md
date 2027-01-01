@@ -6,6 +6,8 @@ commission: centre-and-classes in docs/proposals/levels/designs/complements.yaml
 purpose: >-
   For a reader who can multiply in a semidirect product: how the centre, the orders of elements, the conjugacy classes
   and the subgroups above the normal factor are read from the action.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.semidirect-product, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: apply}
@@ -66,6 +68,8 @@ If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2
 The element $(n, u)$ is central when $u$ acts as conjugation by $n^{-1}$. So take $n = (1\,2)$, which is its own inverse. No other $n$ gives the same conjugation, because only $e$ commutes with all of $S_3$. And $(1\,2)$ is fixed by the action. So $((1\,2), u)$ commutes with everything. For the same reason $(n, e)$ is central only for $n = e$. So the centre has two elements. The action of $u$ and the conjugation by $(1\,2)$ cancel each other.
 :::
 
+::live grp-products/cyclic-twist show=centre
+
 ::drills centre
 
 ## Powers
@@ -94,6 +98,8 @@ Modulo $9$ we have $4^3 = 64 = 1$. What is the order of $(1, 1)$ in $C_9 \rtimes
 +++
 Here $1 + 4 + 16 = 21 = 3$ modulo $9$, so $(1, 1)^3 = (3, 0)$. This has order $3$, and so $(1, 1)$ has order $9$. For $(3, 1)$ the sum is multiplied by $3$, and $9 = 0$. So $(3, 1)$ has order $3$.
 :::
+
+::live grp-products/cyclic-twist show=powers
 
 ::drills powers
 
@@ -136,6 +142,10 @@ One can see the last classes in another way. If $c \neq 1$, then $x = cx + k$ ha
 
 [^fixed]: ![fixed]
   Two conjugate maps modulo $7$. The large dot stays in its place: the first map leaves $0$ in its place, and the second $6$. The arrows have the same pattern, moved around the circle.
+
+::proofs shift-and-point
+
+::live grp-products/cyclic-twist show=classes
 
 ::drills classes
 

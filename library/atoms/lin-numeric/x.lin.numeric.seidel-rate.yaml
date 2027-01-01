@@ -16,6 +16,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: The problem is about solving $Ax=b$ and follows the error $(d,e)$ before a round.
+- atom: lin.numeric.dominant
+  capability: read
+  reason: It defines the methods of Jacobi and of Gauss and Seidel whose rounds and convergence are examined.
+- atom: lin.numeric.iteration
+  capability: read
+  reason: Part (b) asks when each method converges from every start, the convergence question for a repeated linear step.
 exercises:
 - atom: lin.numeric.dominant
   capability: apply

@@ -16,11 +16,11 @@ Opened on 30 December 2026.
 | Averages of continuous functions on a road are distributions of chances | [Riesz, Markov and Kakutani](https://en.wikipedia.org/wiki/Riesz%E2%80%93Markov%E2%80%93Kakutani_representation_theorem). No atom of the library states it. The text needs it only for the name "lot" |
 | Motzkin 1967, Artin 1927 | [Hilbert's seventeenth problem](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem) |
 | Conway 1961 | [Conway's Soldiers](https://en.wikipedia.org/wiki/Conway%27s_Soldiers) |
-| Whether "no" always has a short proof is open, and most expect that it has not | [Co-NP](https://en.wikipedia.org/wiki/Co-NP) |
+| Whether "no" always has a short proof that is quickly checked is open, and most expect that it has not. For finitely many linear inequalities whose coefficients and bounds are whole numbers of any sign, written in digits, and with unknowns 0 or 1, this is the question NP = coNP. (A clause of a formula says that the values of its literals have at least the sum 1.) | [Co-NP](https://en.wikipedia.org/wiki/Co-NP) |
 
 ## On trust
 
-Nothing in the main line. Told as history: Thompson's group, the five pieces of Robinson, the question about short proofs. The hard half of Tarski's theorem, the balls and the plane are links to atoms that have proofs.
+In the main line the theorem of divergence, for bounded regions with a piecewise smooth surface (the atom `ana.forms.divergence` has it for a ball). Linked to atoms that prove them: Bézout's identity (`ring.gcd.pid-bezout`) and the fundamental theorem of algebra (`ana.complex.fundamental-algebra`). Told as history: Thompson's group, the five pieces of Robinson, the question about short proofs. The hard half of Tarski's theorem, the balls and the theorem on solvable groups are links to atoms that have proofs. The text applies the last one to the moves of the plane.
 
 ## Theorems
 
@@ -35,7 +35,8 @@ Statements of the atoms were read and compared. Their certificates were not look
 | Smallest disc | near `geo.helly.smallest-ball`, part (b); the text proves the half it needs |
 | Limits of lots, and of averages over long stretches | `ana.duality.alaoglu`, part (b) for continuous functions on a road, part (a) for bounded functions on the whole numbers |
 | A group without fair average can be doubled | `grp.amenable.means`. There the pieces give exactly two copies, here they cover twice. By `grp.amenable.equidecomposable` this is the same |
-| Free turns, two balls, the plane | `grp.amenable.rotations`, `grp.amenable.banach-tarski`, `grp.amenable.solvable` |
+| Free turns, two balls | `grp.amenable.rotations`, `grp.amenable.banach-tarski` |
+| Solvable groups have a fair average | `grp.amenable.solvable`. That the moves of the plane form such a group is shown in the text |
 | The free group is not amenable (proved in the text) | `grp.geometric.free-not-amenable` |
 | Motzkin's polynomial (proved in the text) | `x.logic.real.motzkin`, there with another factor |
 | Artin | `logic.real.seventeen` |
@@ -46,9 +47,9 @@ The other claims are listed in `mathematics.yaml`, all without a certificate.
 
 ## What was calculated
 
-`check.mjs` repeats: all positions of the clones after up to nine moves, the sums of the weights, the walls of the four bottles, the baker, the game with fingers, the best wells for random villages, the rain through random nets, the equation of the saddle by differences, the plans of the three games on up to 33 places, the smallest disc, the branches of the net up to five letters, the boxes of eggs, the identity for Motzkin's polynomial at random points, the pegs and the two flat polynomials.
+`check.mjs` repeats: all positions of the clones that can be reached in up to nine moves without leaving the 8 by 8 fields that are drawn, the sums of the weights, the walls of the four bottles, the baker, the game with fingers, the best wells for random villages, the rain through random nets, the equation of the saddle by differences, the plans of the three games on up to 33 places, the smallest disc, the branches of the net up to five letters, the boxes of eggs, the identity for Motzkin's polynomial at random points, the pegs and the two flat polynomials.
 
-That the plans for the root of the distance come near to a lot spread over the whole road, thick at the ends, is seen in the calculation up to 65 places and is not proved in the text.
+The calculation up to 65 places suggests that the plans for the root of the distance come near to a lot spread over the whole road, thicker at the ends. This is not proved, and the text says so. In all grids of the piece every place has a positive chance.
 
 ## Neighbours
 

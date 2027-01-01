@@ -82,7 +82,7 @@ export const pieces = {
 
   slide(box) {
     const svg = picture(box, "-230 -230 460 460", "Two rings of numbers, one inside the other"), says = line();
-    let w = X.W[13], a = 3, b = 0, shown = 3;
+    let w = X.W[13], a = 3, b = 0, shown = 3, turns = 0; // turns: only the last turn may draw
     const draw = (turn = shown) => {
       shown = turn;
       const m = w.q - 1, size = w.n === 1 ? 22 : 16;
@@ -101,13 +101,13 @@ export const pieces = {
     };
     const tell = () => { const N = (k) => X.name(w, w.powers[X.mod(k, w.q - 1)]), P = (k) => (/\+/.test(N(k)) ? `(${N(k)})` : N(k)); say(says, `${P(a)} · ${P(b)} = ${N(a + b)}. The places are ${a} + ${b} = ${a + b}${a + b >= w.q - 1 ? `, that is ${a + b - w.q + 1} after a full turn` : ""}.`); };
     const go = (k) => {
-      const m = w.q - 1, from = shown, by = X.mod(k - from + m / 2, m) - m / 2;
+      const m = w.q - 1, from = shown, by = X.mod(k - from + m / 2, m) - m / 2, mine = ++turns;
       a = k;
       const name = focused(svg)?.getAttribute?.("aria-label");
-      glide(420, (s) => draw(from + by * s)).then(() => { draw(k); if (name) [...svg.querySelectorAll("[aria-label]")].find((n) => n.getAttribute("aria-label") === name)?.focus({ preventScroll: true }); });
+      glide(420, (s) => { if (mine === turns) draw(from + by * s); }).then(() => { if (mine !== turns) return; draw(k); if (name) [...svg.querySelectorAll("[aria-label]")].find((n) => n.getAttribute("aria-label") === name)?.focus({ preventScroll: true }); });
       tell();
     };
-    const load = (v) => ((w = v), (a = 1), (b = 0), draw(1), tell());
+    const load = (v) => (turns++, (w = v), (a = 1), (b = 0), draw(1), tell());
     const how = el('<p class="quiet"></p>');
     const about = () => say(how, w.n === 1 ? `Modulo ${w.p}, the walk multiplies by ${w.g}.` : `Here $t^${w.n} = t + 1$ and the numbers count modulo ${w.p}. The walk multiplies by $t$.`);
     box.append(side(choice([7, 13, 8, 9].map((q) => [X.W[q], `${q} numbers`]), w, (v) => (load(v), about())), says, how));

@@ -17,3 +17,10 @@ references:
 - grp.free.reduced-words
 - grp.free.reduced-words.proof-diamond-lemma
 - grp.free.reduced-words.proof-van-der-waerden-action
+requires:
+- atom: grp.free.free-product-normal-form.proof-van-der-waerden-action
+  capability: read
+  reason: The action proof is one of the two proofs compared, and it reads the reduced sequence from a permutation $\sigma_w$ unchanged by the steps.
+- atom: grp.free.free-product-normal-form.proof-diamond-lemma
+  capability: read
+  reason: The rejoining proof is the other proof compared, and it uses the confluence lemma and then checks the group laws.

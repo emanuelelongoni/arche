@@ -24,3 +24,16 @@ source:
 references:
 - grp.permutations.centraliser-distinct-cycle-lengths
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The theorem gives that the conjugators of $(1\,2\,3)(4\,5)$ form one coset of the centraliser, so the six listed alignments exhaust them.
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: The centraliser order $3\cdot 2=6$ bounds the coset and hence the number of conjugators.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The alignment writes $(1\,2\,3)(4\,5)$ under $(1\,4\,2)(3\,5)$ in disjoint cycle notation and reads off each $\sigma$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Every coset of the centraliser has as many elements as the centraliser, namely $3\cdot 2=6$, so the six alignments exhaust the conjugators.

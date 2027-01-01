@@ -12,7 +12,9 @@ assumes:
   - {atom: fld.embeddings.normal, capability: recall}
 ---
 
-We calculate modulo $2$. Let $t$ be a variable, and let $a$ be a root of $X^6-t$ over the rational functions in $t$. The field of $a$ has the degree $6$. But it has only *three* embeddings into a large field, because the polynomial has only three different roots.
+We calculate modulo $2$. Let $t$ be a variable, and let $a$ be a root of $X^6-t$ over the rational functions in $t$. The field of $a$ has the degree $6$. But it has only *three* embeddings, because the polynomial has only three different roots. ([How we count][^count] is said in the note.)
+
+[^count]: Let $L$ be a finite extension of $K$. If nothing else is said, we count the embeddings of $L$ *over $K$*, that is, those that keep the elements of $K$. And they go into an algebraic closure of $K$ that contains $L$. In this field every polynomial of positive degree has a root.
 
 Something hides from the embeddings. The culprit is easily found. The element $a^3$ is a square root of $t$, and it is new. Usually a new square root has two places to go to, plus and minus. But modulo $2$ we have $-a^3=a^3$. So there is only one place, and half of the degree is invisible.
 
@@ -30,7 +32,7 @@ Is there an element of $K(a)$ that is a new square root of an element of $K$? Wh
 
 ## What can be seen
 
-Let us first collect what the embeddings do see. Let $L$ be a finite extension of a field $K$ of characteristic $p$. The elements of $L$ that are *separable* over $K$, so those whose minimal polynomial has only simple roots, form [a field][^field] $S$, the *separable closure* of $K$ in $L$. This field is seen completely: a separable extension has as many embeddings as its degree.
+Let us first collect what the embeddings do see. Let $L$ be a finite extension of a field $K$ of characteristic $p$. The elements of $L$ that are *separable* over $K$, so those whose minimal polynomial has only simple roots, form [a field][^field] $S$, the *separable closure* of $K$ in $L$. This field is seen completely: a finite separable extension has as many embeddings as its degree.
 
 [^field]: If $a$ and $b$ are separable, then so is every element of $K(a,b)$. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
@@ -52,7 +54,9 @@ Suppose that $\sigma$ and $\tau$ are embeddings of $L$ that agree on $S$. Show t
 Let $a^q\in S$. Then $\sigma(a)^q=\sigma(a^q)=\tau(a^q)=\tau(a)^q$. In characteristic $p$ it follows that $(\sigma(a)-\tau(a))^q=0$, and so $\sigma(a)=\tau(a)$.
 :::
 
-So over $S$ there is *no choice at all*, however large the degree is. And one can always continue, if $\Omega$ is large enough. The field $S$ is the last one that the embeddings see.
+So over $S$ there is *no choice at all*, however large the degree is. And [one can always continue][^continue], if $\Omega$ is large enough. The field $S$ is the last one that the embeddings see.
+
+[^continue]: Suppose that the minimal polynomials of some generators of $L$ are products of factors of degree $1$ over $\Omega$. Then every embedding of $S$ over $K$ can be continued to $L$. And $S$ itself has all its $[S:K]$ embeddings into $\Omega$: the roots of these polynomials generate a field $N\subseteq\Omega$ that is normal over $K$. $L$ can be embedded in it, so the minimal polynomial of each element of $S$ has a root in $N$ and therefore all its roots. [The proof in full](/atom/fld.layers.two-layers.proof)
 
 :::atom fld.layers.two-layers | A visible layer and a layer without choice
 Let $L$ be a finite extension of a field $K$ of characteristic $p>0$, and let $S$ be the field of the elements that are separable over $K$.
@@ -68,7 +72,7 @@ For part (c) one climbs from $S$ to $L$ by steps of the degree $p$. If $M$ is a 
 
 [^step]: If it were $(X-c)^j$ with $j<p$, the coefficient $-jc$ would lie in $M$. As $j$ is invertible modulo $p$, $c$ would lie in $M$.
 
-*Finding $S$ is easy if $L=K(a)$.* Write the minimal polynomial as $g(X^q)$ with $q$ as large as possible. Then $S=K(a^q)$. For $K(a^q)\subseteq S$ has the degree $\deg g$, and $[S:K]$ is the number of embeddings, so the number of different roots of $g(X^q)$. This is $\deg g$ too. For $X^6-t$ modulo $2$ we have $q=2$ and $S=K(a^2)$, of the degree $3$. For $X^4+sX^2+t$ we have $q=2$ again, and $a^2$ is a root of $Y^2+sY+t$. Its derivative is $s\ne0$. So $S=K(a^2)$ has the degree $2$.
+*Finding $S$ is easy if $L=K(a)$.* Write the minimal polynomial as $g(X^q)$, where $q$ is the largest *power of $p$* that divides all its exponents. Then $S=K(a^q)$. For $K(a^q)\subseteq S$ has the degree $\deg g$, and $[S:K]$ is the number of embeddings, so the number of different roots of $g(X^q)$. This is $\deg g$ too. For $X^6-t$ modulo $2$ we have $q=2$ and $S=K(a^2)$, of the degree $3$. For $X^4+sX^2+t$ we have $q=2$ again, and $a^2$ is a root of $Y^2+sY+t$. Its derivative is $s\ne0$. So $S=K(a^2)$ has the degree $2$.
 
 ::live fld-layers/powers
 
@@ -78,12 +82,16 @@ For part (c) one climbs from $S$ to $L$ by steps of the degree $p$. If $M$ is a 
 
 So the hidden part lies *on top*, above $S$. Can one also put it *at the bottom*?
 
-Let $P$ be the set of all $x\in L$ for which some power $x^{p^k}$ lies already in the small field $K$. These are the elements that every embedding leaves in its place. They are called *purely inseparable* over $K$. They form a field too. It is natural to expect that $P$ takes the hidden part, and that above $P$ everything is separable. [The tower would only be turned over][^towers].
+Let $P$ be the set of all $x\in L$ for which some power $x^{p^k}$ lies already in the small field $K$. These are the elements that [every embedding of $L$ over $K$ leaves in its place][^place]. They are called *purely inseparable* over $K$. They form a field too. It is natural to expect that $P$ takes the hidden part, and that above $P$ everything is separable. [The tower would only be turned over][^towers].
+
+[^place]: We mean the embeddings into an algebraic closure that contains $L$. It is not enough to look at the automorphisms of $L$. If $x^{p^k}\in K$, then $x$ and its image have the same power, so they are equal. Conversely let every embedding keep $x$. Each root of the minimal polynomial of $x$ is the image of $x$ under an embedding of $K(x)$, and this can be continued to $L$. So $x$ is the only root. All roots are repeated equally often, a power of $p$ times. So the minimal polynomial is $(X-x)^{p^k}=X^{p^k}-x^{p^k}$, and $x^{p^k}\in K$.
 
 [^towers]: ![towers]
   On the left the visible layer below and the hidden one on top. This always exists. On the right the attempt to exchange the layers.
 
-For $X^6-t$ modulo $2$ this is right. The field $P=K(a^3)$ has the degree $2$, and over it $a$ is a root of $X^3-a^3$, a separable polynomial.
+For $X^6-t$ modulo $2$ this is right. The field $K(a^3)$ has the degree $2$ and lies in $P$, since $(a^3)^2=t$. Over it $a$ is a root of $X^3-a^3$, a separable polynomial. So $K(a^3)$ is [all of $P$][^all].
+
+[^all]: Let $E$ be a field with $K\subseteq E\subseteq P$ over which $L$ is separable. Let $x\in P$, say $x^{p^k}\in K$. Then the minimal polynomial of $x$ over $E$ divides $X^{p^k}-x^{p^k}=(X-x)^{p^k}$, and it has only simple roots. So it is $X-x$, and $x\in E$.
 
 And now the second example. Have you found a new square root of an element of $K$? Suppose that there is one: $b\in L$ with $b\notin K$ and $b^2\in K$. Then $K(b)$ has the degree $2$, and $a$ satisfies a quadratic equation over it,
 
@@ -108,7 +116,7 @@ You could not find it, because it does not exist. Half of the degree is hidden, 
 :::pause yes
 For $X^6-t$ modulo $3$ the hidden layer on top has the degree $3$. Can it be put below in this case?
 +++
-Yes. $a^2$ is a cube root of $t$, so $a^2\in P$, and $K(a^2)$ has the degree $3$. Over it $a$ is a root of $X^2-a^2$, which is separable modulo $3$. In the other order: $S=K(a^3)$ with $(a^3)^2=t$.
+Yes. $a^2$ is a cube root of $t$, so $a^2\in P$, and $K(a^2)$ has the degree $3$. Over it $a$ is a root of $X^2-a^2$, which is separable modulo $3$. So $P=K(a^2)$, for the same reason as before. In the other order: $S=K(a^3)$ with $(a^3)^2=t$.
 :::
 
 This is similar to something in the theory of groups. A group with a normal subgroup $N$ need not contain a second subgroup that takes the part of the quotient. [Such a complement may be missing][^complement], although the numbers would allow it. The two situations are only alike. One does not follow from the other.
@@ -139,11 +147,11 @@ Let $L$ be a finite normal extension of $K$ in characteristic $p>0$, and let $G$
 (d) $[S:K]=[L:P]=|G|$.
 :::
 
-The proof is short, because the group does the work. An element of $P$ stays in place under all automorphisms. In a normal extension [each root of its minimal polynomial][^carry] is an image under $G$. So there is only one root, and therefore some power $x^{p^k}$ lies in $K$. And above the field that a finite group fixes, everything is Galois. That is [Artin's theorem][^artin].
+The proof is short, because the group does the work. An element of $P$ stays in place under all automorphisms. In a normal extension [each root of its minimal polynomial][^carry] is an image under $G$. So there is only one root, and therefore some power $x^{p^k}$ lies in $K$. And $L$ is Galois over the field that the finite group $G$ fixes. This follows from [Artin's theorem][^artin].
 
 [^carry]: [Which permutations of the roots are symmetries?](/read/dev.fld.symmetry.relations.which-permutations)
 
-[^artin]: The field $F$ that a finite group $G$ of automorphisms of $L$ fixes satisfies $[L:F]=|G|$, and the extension is Galois. [What remains of the symmetry when the base grows?](/read/dev.fld.symmetry.larger-base.what-is-left)
+[^artin]: The theorem says $[L:P]=|G|$. So $L$ has as many embeddings over $P$ as its degree, and it is separable over $P$. It is also normal over $P$: it is generated over $K$ by all roots of a polynomial over $K$, and so also over $P$. [What remains of the symmetry when the base grows?](/read/dev.fld.symmetry.larger-base.what-is-left)
 
 :::pause
 Prove the first half of (c): why is an element of $S\cap P$ in $K$?
@@ -151,7 +159,13 @@ Prove the first half of (c): why is an element of $S\cap P$ in $K$?
 Let $x\in S\cap P$. Its minimal polynomial has only simple roots, as $x\in S$. And it has only one root, as $x\in P$. So it has the degree $1$, and $x\in K$.
 :::
 
-So one can always turn the tower over if the field contains with one root of any irreducible polynomial over $K$ all its roots. That is enough, but it is not necessary: the field of $X^6-t$ modulo $2$ from the beginning contains only one of the three roots, as there is no cube root of $1$ other than $1$ in it, and still its tower can be turned over.
+And why do $S$ and $P$ together generate $L$? Let $E$ be the field that they generate, and let $a\in L$. By (b) $a$ is separable over $P$, so also over the larger field $E$. But some $a^q$ lies in $S\subseteq E$, with a power $q$ of $p$. So the minimal polynomial of $a$ over $E$ divides $X^q-a^q=(X-a)^q$ and has only simple roots. It is $X-a$, and $a\in E$.
+
+For (d) count the embeddings of $L$ over $K$. By the first theorem there are $[S:K]$. As $L$ is normal, they all lead into $L$, so they are the $|G|$ automorphisms. And $[L:P]=|G|$ is Artin's theorem.
+
+So one can always turn the tower over if the field contains with one root of any irreducible polynomial over $K$ all its roots. That is enough, but it is not necessary: the field of $X^6-t$ modulo $2$ from the beginning contains only one of the three roots, as [there is no cube root of $1$ other than $1$][^cube] in it, and still its tower can be turned over.
+
+[^cube]: As $t=a^6$, the field is $\mathbb{F}_2(a)$, the rational functions in $a$. Let $\frac uv$ be a fraction in lowest terms with $u^3=v^3$. Then $u$ divides $v^3$ and $v$ divides $u^3$. So both are constants other than $0$, and the only one is $1$.
 
 ::drills turn
 
@@ -178,8 +192,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Every finite extension in characteristic $p$ has a separable layer below, which the embeddings see completely, and above it a layer without any choice.
 - The reason is one line: $\sigma(a)^q=\tau(a)^q$ implies $\sigma(a)=\tau(a)$.
-- The number of embeddings is the degree of the lower layer.
-- The hidden layer cannot always be put below. There may be no completely hidden element at all.
+- The number of embeddings over $K$ into an algebraic closure is the degree of the lower layer.
+- The hidden layer cannot always be put below. Outside $K$ there may be no completely hidden element, even if there is a hidden layer on top.
 - In a normal extension the layers can be exchanged, and the group shows how.
 :::
 

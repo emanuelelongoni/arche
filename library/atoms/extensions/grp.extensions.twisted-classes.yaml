@@ -17,6 +17,22 @@ source:
   first: 152
   last: 162
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The theorem defines twists $E^{(\alpha,\beta)}=(G,\ \iota\circ\alpha^{-1},\ \beta\circ\pi)$ of extensions and speaks of their equivalence classes.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem uses $\alpha\in\operatorname{Aut}(N)$ and $\beta\in\operatorname{Aut}(Q)$.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: Part 3 gives the outer action $\psi_{E^{(\alpha,\beta)}}(q)$ in terms of $\psi_E$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The final correspondence is with the orbits of $\operatorname{Aut}(N)\times\operatorname{Aut}(Q)$ on equivalence classes.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The pairs classified are those of a group and a normal subgroup.
 relations:
 - relation: contrasts-with
   target: grp.extensions.equivalence-is-isomorphism

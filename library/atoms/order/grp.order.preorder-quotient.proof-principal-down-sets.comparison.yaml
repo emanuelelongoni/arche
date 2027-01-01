@@ -20,3 +20,28 @@ source_proof_group:
 references:
 - grp.order.down-set-embedding
 - tech.check-well-definedness
+requires:
+- atom: grp.order.preorder-quotient.proof-descend-to-classes
+  capability: reconstruct
+  reason: This is the axiom-checking proof whose treatment of representatives and transitivity the comparison describes.
+- atom: grp.order.preorder-quotient.proof-principal-down-sets
+  capability: reconstruct
+  reason: This is the lower-set proof whose kernel description and avoidance of antisymmetry the comparison contrasts with the first proof.
+- atom: grp.order.preorder-quotient
+  capability: read
+  reason: The comparison speaks of the two axioms of a preorder and of the quotient relation becoming a partial order.
+- atom: grp.order.poset
+  capability: read
+  reason: The comparison uses antisymmetry and partial orders as the property that the lower-set proof avoids checking.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The comparison speaks of the quotient by the preorder relation and of its classes.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The statement that the lower-set proof reads the equivalence relation off as a kernel uses the relation of having the same value.
+- atom: grp.order.down-set-embedding
+  capability: read
+  reason: The comparison says that the lower-set proof shows every preorder is inclusion between subsets, which is this embedding theorem.
+- atom: tech.check-well-definedness
+  capability: read
+  reason: The final comparison says that the axiom-checking proof generalises to rules unchanged under replacing an element by an equivalent one, which is this technique.

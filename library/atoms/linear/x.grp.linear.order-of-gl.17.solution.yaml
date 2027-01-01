@@ -35,6 +35,31 @@ references:
 - grp.linear.transvection
 - tech.classify-matrices-by-canonical-form
 - tech.tabulate-and-guess
+requires:
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: For odd $q$ it gives $2\ne0$ and inversion of $2$, while for even $q$ it gives $-1=1$, so the two proofs split as they do.
+- atom: lin.maps.direct
+  capability: apply
+  reason: The splitting $\mathbb{F}_q^2=E_+\oplus E_-$ is a direct-sum decomposition into the subspaces fixed and negated by $A$.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: The count of ordered pairs of distinct lines is $(q+1)q$ because there are $q+1$ lines in $\mathbb{F}_q^2$.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: In the even case $N=A-I$ is neither zero nor invertible, so its kernel and image are lines, and $N^2=0$ forces $\mathrm{im}\,N\subseteq\ker N$.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: For a line $L$ the matrices $N$ with image in $L$ and kernel containing $L$ correspond to linear maps from the quotient $\mathbb{F}_q^2/L$ to $L$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The quotient $\mathbb{F}_q^2/L$ is one-dimensional, which is why there are $q-1$ nonzero maps to $L$.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: The difference between the two cases is stated as diagonalisability for odd $q$ and its failure for even $q$.
+- atom: lin.bases.free
+  capability: apply
+  reason: In the odd case $A$ is constructed and determined by prescribing its values on one basis vector of $L$ and one of $L'$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]].'

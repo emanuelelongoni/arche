@@ -43,7 +43,7 @@ export default function Turns() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">{near ? `After ${n} ${n === 1 ? "turn" : "turns"} the disc is less than ${dec(width, width % 1 ? 1 : 0)}° from its start.` : `Can you bring it closer than ${width}° to its start, with at most ${arcs} turns?`}</p>
-        <p>{n >= first ? `The first time was after ${first} ${first === 1 ? "turn" : "turns"}.` : "It has not yet been that close."}</p>
+        <p>{n >= first ? `The first time was after ${first} ${first === 1 ? "turn" : "turns"}.` : n > 0 ? "It has not yet been that close." : "Now it is at its start. Turn it at least once."}</p>
       </div>
     </>
   );

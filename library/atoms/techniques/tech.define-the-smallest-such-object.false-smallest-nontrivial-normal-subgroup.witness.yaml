@@ -13,6 +13,16 @@ source:
 refutes: tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup
 references:
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The definition and table of $V_4$ show that it is abelian and has the three named order-$2$ subgroups.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list shows that the three order-$2$ subgroups are distinct and meet pairwise only in $\lbrace e\rbrace$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: For an abelian group every subgroup is normal, so the three order-$2$ subgroups are normal in $V_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B39.lean
   declaration: Arche.Lessons.Sol.L8.B39.no_smallest_nontrivial_normal

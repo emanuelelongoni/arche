@@ -4,7 +4,7 @@ piles:
   title: Forget the first digit
   show: 2
   place: after the remark on fractions
-  note: '*Write the number in base two.* The point after $n$ steps has the digits from the place $n + 1$ on.'
+  note: '*Write the number in base two.* The point after $n$ steps has the digits from the place $n + 1$ on. If a number can be written in two ways, take the one that ends in zeros.'
   items:
   - id: dev.top.orbits.one-orbit-everywhere.every-word-in-one-number/first-visit
     marks:
@@ -41,7 +41,7 @@ piles:
       load: 2
       belief: It is enough that the digits never repeat.
     form: choice
-    question: Which of these numbers have a dense orbit under doubling? They are given by their binary digits.
+    question: Which of these numbers have a dense orbit under doubling? The first three are described by their binary digits, the last is an ordinary fraction.
     many: true
     options:
     - $1$ at the places $2, 4, 8, 16, \dots$ and $0$ elsewhere
@@ -55,7 +55,7 @@ piles:
     - How many points has its orbit?
     answer:
     - 1
-    explanation: 'A dense orbit needs every finite word among the digits. In the first number the word $11$ never occurs. In the third every row of zeros
+    explanation: 'A dense orbit must come into the inside of the interval of each word, so every finite word must occur among the digits. This is also enough. For every interval contains the whole interval of some word, and when the digits before this word have been dropped, the number lies in it. In the second number every word occurs, even twice in a row. In the first number the word $11$ never occurs. In the third every row of zeros
       is short: $000$ does not occur. A fraction has only finitely many points in its orbit.'
     lean:
       status: open
@@ -74,8 +74,7 @@ piles:
     form: yesno
     question: One orbit of a continuous map of the circle is dense. Must the orbit of every point close to its start be dense?
     answer: false
-    explanation: Under doubling there are fractions as close as one likes to any point, and their orbits are finite. That two starts are close says something
-      about the first steps only.
+    explanation: Under doubling there are fractions as close as one likes to any point, and their orbits are finite. If two starts are close enough, the orbits stay close for as many steps as one has fixed before. They need not stay close for ever, as doubling shows.
     lean:
       status: open
       scope: To be written.
@@ -83,7 +82,7 @@ piles:
   title: From everywhere to everywhere?
   show: 2
   place: after the remark on isolated points
-  note: '*Look for an obstacle.* A region that one cannot leave, or a quantity that is kept, separates some regions from others.'
+  note: '*Look for an obstacle.* This can be an open region that one cannot leave and that misses another open region. Or it can be a continuous quantity that is kept and has two different values.'
   items:
   - id: dev.top.orbits.one-orbit-everywhere.every-word-in-one-number/which-transitive
     marks:
@@ -105,14 +104,13 @@ piles:
     - $t \mapsto 2t^2 - 1$ on the interval from $-1$ to $1$
     notes:
     - ''
-    - How many arcs does a short arc visit?
+    - How many different images does a short arc have?
     - Can one get from small numbers to large ones?
     - ''
     answer:
     - 0
     - 3
-    explanation: For $3x$ an arc grows until it covers the circle. Turning by $\frac25$ brings each point back after five steps, so a short arc visits only
-      five short arcs. For $x^2$ on the interval all points except $1$ fall to $0$, and one never gets back. And $c$ is the shadow of doubling.
+    explanation: For $3x$ an arc grows until it covers the circle. Turning by $\frac25$ brings each point back after five steps, so an arc shorter than $\frac15$ has only five images, itself included, and they leave a gap that it never reaches. For $x^2$ the numbers between $0$ and $\frac12$ stay between $0$ and $\frac12$, so one never gets from there to the numbers between $\frac34$ and $1$. And $c$ is the shadow of doubling.
     lean:
       status: open
       scope: To be written.
@@ -132,7 +130,7 @@ piles:
     - doublings
     answer:
     - 10
-    explanation: After $n$ steps the arc has been stretched to the length $\frac{2^n}{1000}$. For $n = 9$ this is $0.512$, for $n = 10$ it is $1.024$.
+    explanation: Lay the arc on the line. After $n$ steps its length there is $\frac{2^n}{1000}$. For $n = 9$ this is $0.512$, too short for the circle. For $n = 10$ it is $1.024$, so the arc goes once round the circle and a little more.
     lean:
       status: open
       scope: To be written.
@@ -158,8 +156,7 @@ piles:
     - It is the same step.
     - ''
     answer: 2
-    explanation: Every fraction has a finite orbit, so no orbit is dense here. Between any two regions one still gets, because each arc contains fractions
-      that end up where one likes. Among the fractions one can choose points closer and closer to a point that is missing, so the space is not complete.
+    explanation: Every fraction has a finite orbit, so no orbit is dense here. But one still gets from every region to every other. Choose an open arc of the full circle that contains a fraction and whose fractions all belong to the first region. Take a fraction $q$ in the second region and so many steps $n$ that the arc is stretched over the whole circle. Then some point of the arc goes to $q$. It has the form $\frac{q + j}{2^n}$ with an integer $j$, so it is a fraction and belongs to the first region. Among the fractions one can choose points closer and closer to a point that is missing, so the space is not complete.
       That is where the proof breaks.
     lean:
       status: open

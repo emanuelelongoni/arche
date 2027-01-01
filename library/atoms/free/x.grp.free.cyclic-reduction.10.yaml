@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Lines B, G and H use the cyclic reduction, cyclically reduced words and rotations, so those notions must be understood.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Line B says that $u^n=a c^n a^{-1}$ is reduced as written, and line H says that $v'^n=b d^n b^{-1}$ is reduced and discusses a first and last letter that are inverses, so reduced words and inverse pairs must be understood.
+- atom: grp.free.free-groups-torsion-free
+  capability: state
+  reason: Lines C and D both invoke that a free group has no element of finite order other than $e$, and this theorem states exactly that fact.
+- atom: grp.foundations.conjugate-power
+  capability: recognise
+  reason: Line B writes $u^n = a c^n a^{-1}$ and line F writes $v'^n = a^{-1} v^n a$, which are instances of the theorem on powers of conjugates.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The whole task uses powers such as $u^n$ and $v^{-n}$ with $n \ge 1$, so the notation of integer powers must be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Line G infers something from $c^n$ and $d^n$ being conjugate, so the definition of conjugate elements is needed.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Line A compares $c$ and $d$ as words and calls each a prefix of one word of length $\ell(c)$, so word length and prefix must be understood.

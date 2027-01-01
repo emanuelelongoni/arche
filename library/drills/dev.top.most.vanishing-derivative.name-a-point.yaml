@@ -4,7 +4,7 @@ piles:
   title: A space of its own
   show: 2
   place: after the interval with one number for the dust
-  note: '*Forget the line.* For somebody who lives on the dust there is nothing between its points. Read the words *closed*, *ball* and *isolated* in the
+  note: '*Forget the line.* For somebody who lives on the dust the points of the line outside the dust do not exist. Read the words *closed*, *ball* and *isolated* in the
     dust, and only then translate the result back.'
   items:
   - id: dev.top.most.vanishing-derivative.name-a-point/no-one-alone
@@ -34,7 +34,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: In an interval every point has neighbours. In Cantor’s set each point lies in one of the $2^n$ pieces of the $n$th stage, and both ends
+    explanation: In the interval from $0$ to $1$ every point has other points of the interval as near as one likes. In Cantor’s set each point lies in one of the $2^n$ pieces of the $n$th stage, and both ends
       of this short piece belong to the set. The number $\frac12$ is isolated in the second set, although $0$ is not, and $2$ is isolated in the last.
     lean:
       status: open
@@ -64,7 +64,7 @@ piles:
     - Which space are we in?
     answer: 1
     explanation: The set $C$ is closed in the line, so it is a complete space. A ball of this space consists of all points of $C$ in some open interval
-      with its centre in $C$. One of the $F_n$ contains such a ball. No $F_n$ contains an interval of the line, since $C$ itself does not.
+      with its centre in $C$. One of the $F_n$ contains such a ball. No $F_n$ contains an interval of positive length, since $C$ itself does not.
     lean:
       status: open
       scope: To be written.
@@ -82,7 +82,7 @@ piles:
     question: Can the points of Cantor’s set be put on a list?
     answer: false
     explanation: The set is a complete space, not empty, and none of its points is isolated. If its points stood on a list, they would be countably many
-      closed sets without a ball that fill the space. So already this space has more points than fit on a list, although it has no length.
+      closed sets without a ball that fill the space. So already this space has more points than fit on a list, although it can be covered by intervals whose total length is as small as one likes.
     lean:
       status: open
       scope: To be written.
@@ -90,8 +90,7 @@ piles:
   title: At the seam
   show: 2
   place: after the theorem
-  note: '*Continuity carries a value over.* What holds on a gap up to its end holds at the end, and what holds along a sequence of points holds at their
-    limit. For each step of the proof ask which derivatives had to be continuous.'
+  note: '*Continuity carries a value over.* Let a sequence converge to a point at which a function is defined and continuous. If the function has one and the same value at all points of the sequence, it has this value at the limit too. So a constant value on a gap is also the value at each end of the gap at which the function is continuous. For each step of the proof ask which derivatives had to be continuous.'
   items:
   - id: dev.top.most.vanishing-derivative.name-a-point/order-of-the-seam
     marks:
@@ -104,10 +103,10 @@ piles:
       load: 1
       belief: Two different polynomials can meet with all derivatives equal.
     form: numbers
-    question: Let $f(x) = 0$ for $x \le 0$ and $f(x) = x^5$ for $x > 0$. How many derivatives has $f$ at the point $0$, and what is the limit of the fifth
+    question: Let $f(x) = 0$ for $x \le 0$ and $f(x) = x^5$ for $x > 0$. What is the largest whole number $j$ for which the derivative $f^{(j)}(0)$ exists, and what is the limit of the fifth
       derivative $f^{(5)}(x)$ when $x$ goes to $0$ from the right?
     rows:
-    - The number of derivatives at $0$
+    - The largest order $j$ at $0$
     - The limit from the right
     answer:
     - 4
@@ -132,7 +131,7 @@ piles:
       set?
     answer: true
     explanation: No point of the set is isolated, so for each $x$ in it there are points $x_k \ne x$ of the set with $x_k \to x$. The quotients $\frac{f(x_k)
-      - f(x)}{x_k - x}$ are all $0$, and they tend to $f^{\prime}(x)$. In the gaps between the points of the set nothing is said about $f^{\prime}$.
+      - f(x)}{x_k - x}$ are all $0$, and they tend to $f^{\prime}(x)$. This argument does not make $f^{\prime}$ zero in the gaps, where the function may rise and fall.
     lean:
       status: open
       scope: To be written.
@@ -181,8 +180,7 @@ piles:
       $f$ agree with a polynomial on $(0, 1)$?
     answer: true
     explanation: The interval $(0, 1)$ is not complete with its usual distance. But if the set $F$ of bad points is not empty, some closed interval $[a,
-      b]$ inside $(0, 1)$ has a point of $F$ between its ends. The points of $F$ in $[a, b]$ form a complete space, and the proof can be carried out near
-      this point.
+      b]$ inside $(0, 1)$ has a point of $F$ between its ends. The points of $F$ in $[a, b]$ form a complete space $K$, and Baire’s theorem holds also in the part of $K$ between $a$ and $b$, which is open in $K$ and not empty. It gives an open interval $I$ inside $(a, b)$ that meets $F$, with one number for all points of $F$ in $I$. None of these points is isolated in $F$, and the proof goes on as before.
     lean:
       status: open
       scope: To be written.

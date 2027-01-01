@@ -47,15 +47,15 @@ piles:
       load: 1
       belief: One may cross a saddle in any direction.
     form: choice
-    question: At a saddle $f''(z_0) = 2$. In which direction may the path cross it?
+    question: At a saddle $f''(z_0) = 2$. Which of these velocities $w$ satisfies the condition of the theorem?
     options:
     - along the real axis, $w = 1$
     - upwards, $w = i$
     - at $45$ degrees, $w = 1 + i$
     notes:
-    - Then $\operatorname{Re}f$ has its *smallest* value at $z_0$.
+    - Then $\operatorname{Re}f$ has a strict local *minimum* at $z_0$ along the path.
     - ''
-    - $2(1 + i)^2 = 4i$ has the real part $0$. That is just not enough.
+    - $2(1 + i)^2 = 4i$ has the real part $0$. The theorem says nothing then, and higher terms decide.
     answer: 1
     explanation: We need $\operatorname{Re}(2w^2) < 0$. For $w = i$ this is $-2$. For $w = 1$ one walks from a valley between two mountains up both ways.
     lean:
@@ -72,12 +72,9 @@ piles:
       load: 3
       belief: Each path has its own integral.
     form: yesno
-    question: Two paths with the same ends in a convex open set, on which $f$ and $g$ are holomorphic, satisfy the conditions of the theorem at two *different*
-      saddles $z_0$ and $z_1$. Must $\operatorname{Re}f(z_0) = \operatorname{Re}f(z_1)$ hold, if $g(z_0)$ and $g(z_1)$ are not $0$?
-    answer: true
-    explanation: The integral is the same number. By the first path its size is about $\frac C{\sqrt\lambda}e^{\lambda\operatorname{Re}f(z_0)}$, and by
-      the second $\frac{C'}{\sqrt\lambda}e^{\lambda\operatorname{Re}f(z_1)}$, with $C, C' > 0$. For all large $\lambda$ this is only possible if the exponents
-      agree.
+    question: Let $f$ be holomorphic on a convex open set. Can two paths in it with the same ends satisfy the conditions of the theorem at two *different* saddles $z_0$ and $z_1$ of $f$?
+    answer: false
+    explanation: For every holomorphic $g$ the two integrals are equal. Name the saddles so that $\operatorname{Re}f(z_0) \ge \operatorname{Re}f(z_1)$, and take $g(z) = z - z_1$. Multiply the integral by $\sqrt\lambda\,e^{-\lambda f(z_0)}$. By the first path the limit is not $0$, as $g(z_0) \ne 0$. By the second path it is $0$, as $g(z_1) = 0$. This cannot be.
     lean:
       status: open
       scope: To be written.
@@ -92,18 +89,17 @@ piles:
       load: 1
       belief: The best path goes over the highest point.
     form: choice
-    question: '"I look for the point $z$ where $|e^{f(z)}|$ is largest in the plane, and lead the path through it." What is wrong?'
+    question: 'Let $f$ be holomorphic on the whole plane and not constant. "I look for the point $z$ where $|e^{f(z)}|$ is largest in the plane, and lead the path through it." What is wrong?'
     options:
     - One must take the smallest value.
     - The path may not be moved.
     - There is no such point.
     notes:
     - There $e^{f}$ would have to be small. It has no smallest size either.
-    - It may, for holomorphic functions.
+    - It may, with fixed ends, as $f$ is holomorphic on the whole plane.
     - ''
     answer: 2
-    explanation: The absolute value of a holomorphic function that is not constant has no local maximum in an open set. One looks for a point that is highest
-      *on the path*, and moves the path until this height is as small as possible.
+    explanation: The function $e^f$ is holomorphic on the plane and not constant, so its absolute value has no local maximum. One tries to make the largest value *on the path* smaller by moving the path. If one reaches a path that satisfies the conditions of the theorem, one can calculate the leading part at its pass.
     lean:
       status: open
       scope: To be written.
@@ -175,7 +171,7 @@ piles:
       load: 2
       belief: An exact formula is always good for calculating.
     form: choice
-    question: Somebody computes $q_{20}$ numerically as an average over the circle with $r = 3$ and gets nonsense, although the formula is exact. Why?
+    question: Somebody computes $q_{20}$ as an average over many equally spaced points of the circle with $r = 3$, with only three digits in each value, and gets nonsense. The formula is exact. What makes it so sensitive to rounding?
     options:
     - Large numbers of all directions have to cancel.
     - The formula holds only for $r = 1$.
@@ -185,8 +181,7 @@ piles:
     - It holds for every $r > 0$.
     - That would do no harm.
     answer: 0
-    explanation: The terms go up to $\bigl(\frac{13}3\bigr)^{20}$, more than $1500$ times $3^{20}$, and they must cancel down to $0.108 \cdot 3^{20}$. With
-      few digits, or few points on the circle, nothing right is left. On the circle $r = 1$ there is hardly any cancelling.
+    explanation: The average of the *sizes* is about $2075$ times $q_{20}$, on the whole circle and also on every grid of at least $21$ equally spaced points. (The size of the twentieth power is the square of the size of the tenth, so here too only the powers from $e^{-20i\theta}$ to $e^{20i\theta}$ occur.) An error in the third digit of each value can therefore be larger than the answer. Take for example $40$ points, beginning on the positive real axis, and round each real part to three digits. Then the average is $33\,266\,500$ instead of $377\,379\,369$. On the circle $r = 1$ nothing cancels for $n = 20$. The number of points is another matter. With $21$ or more equally spaced points the average is exact, apart from rounding, as only the powers from $z^{-20}$ to $z^{20}$ occur.
     lean:
       status: open
       scope: To be written.

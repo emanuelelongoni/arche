@@ -18,7 +18,7 @@ const NAMES = TET_TURNS.map((t) => t.name);
 export default function TwoTurns() {
   const [a, first] = useState(0);
   const [b, second] = useState(3);
-  const [seen, note] = useState<number[]>([]);
+  const [seen, note] = useState<number[]>(() => [made(TET_TURNS[a].q, TET_TURNS[b].q).length]);
   const all = made(TET_TURNS[a].q, TET_TURNS[b].q);
   const pick = (i: number, j: number) => {
     first(i);
@@ -52,7 +52,7 @@ export default function TwoTurns() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p>
-            One after another in any order, these two give {all.length} turns{all.length === 12 ? ". These are all." : ":"}
+            If one uses these two as often as one likes and in any order, one gets {all.length} turns, with the identity{all.length === 12 ? ". These are all." : ":"}
           </p>
           <p>{all.map((q) => whole(moved(q, TET))).join(", ")}</p>
           {seen.length > 0 && <p>Numbers that you have met: {seen.join(", ")}.</p>}

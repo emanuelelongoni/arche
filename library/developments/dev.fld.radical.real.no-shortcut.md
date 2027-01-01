@@ -27,7 +27,7 @@ The start and the end are real. Is there a better way, with roots of real number
 
 ## Three points on a circle
 
-What does the formula do? The cube roots of a number $\cos\theta+i\sin\theta$ are three points [on the circle][^circle] at the angles $\frac\theta3$, $\frac\theta3+120°$ and $\frac\theta3+240°$. The three roots of the equation are twice the shadows of these points on the real axis.
+What does the formula do? The cube roots of a number $\cos\theta+i\sin\theta$ are three points [on the circle][^circle] at the angles $\frac\theta3$, $\frac\theta3+120°$ and $\frac\theta3+240°$. Twice the shadows of these points on the real axis are the roots of $x^3-3x-2\cos\theta$. For $\theta=120°$ this is the equation of the opening.
 
 [^circle]: ![circle]
   The three cube roots of $\omega$ at the angles $40°$, $160°$ and $280°$. Below each point lies half a root of $x^3-3x+1$.
@@ -37,16 +37,18 @@ What does the formula do? The cube roots of a number $\cos\theta+i\sin\theta$ ar
 :::pause
 Let $x=2\cos\varphi$. Use $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ to show that $x^3-3x=2\cos3\varphi$. Which angle has to be divided by three for $x^3-3x+1=0$?
 +++
-$x^3-3x=8\cos^3\varphi-6\cos\varphi=2\cos3\varphi$. This should be $-1$, so $\cos3\varphi=-\frac12$ and $3\varphi=120°$. The other solutions are $3\varphi=480°$ and $3\varphi=840°$.
+$x^3-3x=8\cos^3\varphi-6\cos\varphi=2\cos3\varphi$. This should be $-1$, so $\cos3\varphi=-\frac12$. So $3\varphi$ is $120°$ or $-120°$, up to full turns. With $120°$, the angle of $\omega$, we get $3\varphi=120°$, $480°$ or $840°$, so $\varphi=40°$, $160°$ or $280°$, up to full turns. With $-120°$ we get the opposite angles, which have the same cosines.
 :::
 
 So for real roots the cube root of a complex number is [a third of an angle](/read/dev.fld.draw.required.out-of-reach) in disguise. In 1572 Rafael Bombelli found a way back from the complex numbers. The formula for $x^3=15x+4$ gives $\sqrt[3]{2+11i}+\sqrt[3]{2-11i}$. He noticed that $(2+i)^3=2+11i$. So the sum is $(2+i)+(2-i)=4$.
 
 :::pause no
-"So for each cubic with three real roots one only has to look carefully, and the complex cube root can be found in the same way." Is this right?
+"So for each cubic with rational coefficients and three different real roots one only has to look carefully, and the complex cube root can be found in the same way." Is this right?
 +++
-No. The real part $2$ of $2+i$ is half of the root $4$. So to know it is to know a root. If no root is rational, there is no cube root $a+bi$ with a rational $a$, because $2a$ would be a root. Then one is where we began.
+No. The real part $2$ of $2+i$ is half of the root $4$. So to know it is to know a root. Take $x^3+px+q$ with rational $p$ and $q$ and three different real roots. If $a+bi$ is a cube root in the formula, then [$2a$ is a root][^shift]. So if no root is rational, no cube root has a rational real part. Then one is where we began.
 :::
+
+[^shift]: The numbers under the two cube roots are conjugate and not real. The product of $U=a+bi$ and its partner $V$ is $-\frac p3$. Also $U\overline U$ is a positive number whose third power is $U^3\,\overline U^3=-\frac{p^3}{27}$, so it is $-\frac p3$ too. So $V=\overline U$, and $U+V=2a$. If there is a term $Ax^2$, one first puts $x=y-\frac A3$. The roots are then $2a-\frac A3$, and the argument is the same.
 
 ## A real root sign has lonely roots
 
@@ -105,9 +107,9 @@ $L\cap E$ lies between $F$ and $L$ and is not $L$, so it is $F$. So the smallest
 *Third step.* [So $LE$ lies between $E$ and $E(b)$][^first], and it is larger than $E$. The step has the prime degree $q$, so $LE=E(b)$ and $q=p$. And $LE$ is Galois over $E$. But a real root sign with an odd prime exponent and $b\notin E$ is never Galois. This is a contradiction.
 
 [^first]: ![first]
-  The step at which the tower reaches $L$ for the first time. The dark line is Galois of degree $p$. If $E(b)$ is the same field as $LE$, it would have to be Galois too.
+  The step at which the tower reaches $L$ for the first time. The line from $F$ to $L$ is Galois of degree $p$. If $E(b)$ is the same field as $LE$, it would have to be Galois too.
 
-So no odd prime divides the degree of $L$. *For real roots a real tower would need a Galois step of odd degree, and no real root sign makes one.*
+So no odd prime divides the degree of $L$. *If an odd prime $p$ divided it, a real tower would need a Galois step of degree $p$, and no real root sign makes one.*
 
 :::atom fld.radical.real-by-real | Real root signs do no more than square roots
 Let $K$ be a field of real numbers, and let $f$ be irreducible over $K$ with only real roots. Let $L$ be the field that its roots generate. The following are equivalent.
@@ -131,7 +133,7 @@ And (c) implies (a), since square roots are root signs.
 
 ## What this means for the cubic
 
-An irreducible cubic has a degree that is divisible by $3$. So if its three roots are real, none of them can be written with real root signs. Not with cube roots, not with seventh roots, not with any.
+Let $f$ be an irreducible cubic. One root alone generates a field of degree $3$, so the degree of the field $L$ of all roots is divisible by $3$. So if the three roots are real, none of them can be written with real root signs. Not with cube roots, not with seventh roots, not with any.
 
 :::atom fld.inverse-galois.casus | The casus irreducibilis
 Let $K$ be a field of real numbers, and let $f$ be an irreducible polynomial of degree three over $K$ with three real roots. Then no tower of real fields over $K$, each made from the one before by one root sign, contains a root of $f$.
@@ -145,7 +147,7 @@ The equation $x^3=2$ is solved by the real root $\sqrt[3]2$. Why does this not c
 Its other two roots are not real. The theorem needs that *all* roots are real. Here the field $\mathbb Q(\sqrt[3]2)$ is not Galois, and no Galois step is needed to reach one root.
 :::
 
-It is strange. *An irreducible cubic with one real root is solved by real root signs, and one with three real roots is not.*
+It is strange. *If an irreducible cubic has only one real root, real root signs can express this root. If it has three real roots, they can express none of them.*
 
 :::pause
 Let $p$ and $q$ be rational and let $x^3+px+q$ have only one real root. Why does the formula stay real?
@@ -163,12 +165,12 @@ Now let both work on irreducible equations over $\mathbb Q$ that have only real 
 For the same ones! If the machine finds a root, then by (c) all roots come from square roots, and these can be drawn. Conversely ruler and compass make only square roots of positive numbers, and the machine can do this too.
 :::
 
-[Folding paper](/read/dev.geo.constructions.origami.two-things-at-once) is stronger here. One fold finds the roots of $x^3-3x+1$, though no real root sign does. A fold solves cubic equations, and not only $x^3=c$.
+[Folding paper](/read/dev.geo.constructions.origami.two-things-at-once) is stronger here. One fold finds a root of $x^3-3x+1$, though no real root sign does. The crease has the root as its slope, and for each of the three roots there is such a crease. The same works for every cubic equation with real coefficients whose last coefficient is not $0$, and not only for $x^3=c$: each *real* root is the slope of a possible crease, and each possible crease gives a real root. (If the last coefficient is $0$, then $0$ is a root.)
 
 ::drills machines
 
 :::recall guess
-You had asked for a real way. One can know that there is none, without trying a single formula: the real root signs have no companions, and an equation whose roots are all real would need them.
+You had asked for a real way. One can know that there is none, without trying a single formula: a real root sign with an odd prime exponent that does something has no real companions. An irreducible equation whose roots are all real would need them as soon as an odd prime divides the degree of the field of its roots.
 :::
 
 ## What to take with you
@@ -178,8 +180,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - For three real roots the cube root in the formula is a third of an angle. To calculate it with real numbers leads back to the same equation.
 - A real root sign with an odd prime exponent $q$ has degree $q$ or does nothing. In the first case it is not Galois, since the other roots are not real.
-- If all roots are real, the field of the roots is a real Galois extension. A real tower that reaches it needs a Galois step.
-- So real root signs reach such roots only if the degree is a power of $2$, and then square roots are enough.
+- Let $f$ be irreducible with only real roots, and let $L$ be the field of the roots. Suppose that a real tower reaches a root $\alpha$ and that an odd prime $p$ divides the degree of $L$. Then one can enlarge the base to a field $F$ such that $L=F(\alpha)$ is Galois over $F$ of degree $p$. Built over $F$ with prime exponents, the tower would reach $L$ by a Galois step of degree $p$, and no real root sign makes one.
+- So for an irreducible equation whose roots are all real, real root signs reach a root exactly if the degree of the field of the roots is a power of $2$. Then square roots are enough for all roots.
 :::
 
 ## Problems
@@ -209,5 +211,5 @@ In which tower does $s$ lie?
 +++
 $s$ lies in the real tower that adjoins $\sqrt[n_1]{c_1}$, then $\sqrt[n_2]{c_2}$, and so on. Its minimal polynomial $f$ is irreducible and has only real roots. By the theorem, (a) implies (b), the degree of the field $L$ of all roots is a power of $2$. The degree of $f$ is the degree of $\mathbb Q(s)$, and this divides the degree of $L$. So it is a power of $2$ too.
 
-For $s=\sqrt2+\sqrt3$ the minimal polynomial is $x^4-10x^2+1$ with the four real roots $\pm\sqrt2\pm\sqrt3$. For $s=\sqrt[3]2$ it is $x^3-2$, which has two roots that are not real.
+For $s=\sqrt2+\sqrt3$ we have $\frac1s=\sqrt3-\sqrt2$. So $\mathbb Q(s)$ contains $\sqrt2$ and $\sqrt3$. And $\sqrt3$ is not in $\mathbb Q(\sqrt2)$: from $(a+b\sqrt2)^2=3$ with rational $a,b$ follows $ab=0$, and then $a^2=3$ or $b^2=\frac32$, which is impossible. So $s$ has degree $4$. From $(s^2-5)^2=24$ we get its minimal polynomial $x^4-10x^2+1$, with the four real roots $\pm\sqrt2\pm\sqrt3$. For $s=\sqrt[3]2$ it is $x^3-2$, which has two roots that are not real.
 :::

@@ -26,6 +26,22 @@ references:
 - grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
 - grp.permutations.generators-of-sn
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: The factors $E_{12}(6)$ and $E_{21}(5)$ and their inverses are the elementary transvections introduced there.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The matrix in part (a) is checked to have determinant $1$ in $SL_2(\mathbb F_7)$.
+- atom: grp.linear.sl2-over-the-integers
+  capability: apply
+  reason: Part (b) takes place in $SL_2(\mathbb Z)$ and checks $\det=8-7=1$ before factoring.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The determinant calculations $18-10=8$ and $\det=8-7=1$ use the two-by-two determinant formula.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The rearrangements $E_{21}(2)E_{12}(1)A=E_{12}(1)$ and $E_{12}(4)E_{12}(-1)=E_{12}(3)$ use the addition relation among elementary transvections.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]]: each matrix is multiplied by generators until it is

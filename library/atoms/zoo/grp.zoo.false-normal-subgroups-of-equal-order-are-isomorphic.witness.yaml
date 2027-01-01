@@ -12,6 +12,22 @@ source:
   last: 455
 refutes: grp.zoo.false-normal-subgroups-of-equal-order-are-isomorphic
 references: []
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The subgroups $C = \langle r \rangle$ and $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and their orders are taken from the list of the ten subgroups of $D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the stated index $2$ from the listed order $4$ of both subgroups and the order of $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index $2$ makes both $C$ and $K_1$ normal.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction uses that $C$ has an element of order $4$ while $K_1$ has none.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Since an isomorphism preserves element orders, the presence of an order-$4$ element in $C$ but not in $K_1$ shows that they are not isomorphic.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.equal_order_not_iso

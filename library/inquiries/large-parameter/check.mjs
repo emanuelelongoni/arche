@@ -30,7 +30,7 @@ for (const r of [2, 3, 4]) close(same(r, 4000) / ((2 / (PI * 4000)) ** (r / 2) *
 close((2 / (PI * 100)) * sqrt((PI * 100) / 4), 0.0564, 1e-3), close(2 / (sqrt(3) * PI), 0.37, 0.01), close((4 / PI ** 2) * sqrt(PI / 8), 0.254, 1e-3);
 for (const n of [2, 10, 100]) { const p = X.people(n), m = n / 2; for (let j = 0; j <= m; j++) assert(p[m + j] / p[m] <= exp((-j * j) / n) + 1e-12), j && close(p[m + j] / p[m], range(j).reduce((a, i) => (a * (m - i)) / (m + 1 + i), 1)); }
 for (const n of [3, 11, 101]) assert(Math.max(...X.people(n)) <= Math.max(...X.people(n - 1)) + 1e-15);
-{ let s = 0; for (let n = 1; n <= 1500; n++) s += same(4, n); s += (2 * 0.25397) / sqrt(1500); close(s, 0.49, 0.01), close(s / (1 + s), 1 / 3, 0.02); }
+{ let s = 0; const half = (n) => 4 * Math.ceil(sqrt(n)) + 2; for (let n = 1; n <= 10000; n++) { const m = n >> 1; for (let k = Math.max(0, m - half(n)); k <= Math.min(n, m + half(n)); k++) s += X.chance(n, k, 0.5) ** 4; } const rest = 4 / (PI ** 1.5 * sqrt(9999)); close(s, 0.487367, 1e-6), assert(rest < 0.0072 && s + rest < 0.495), close(s / (1 + s), 0.33, 0.01); for (const n of [2, 3, 10, 101, 1000]) assert(same(4, n) <= 2 / (PI * (n - 1)) ** 1.5); }
 { const H = X.wait(3); assert(X.round(H, () => 1) && X.round(H, () => 0)); let i = 0; assert(!X.round(H, () => i++ % 2)); }
 words(X.friendWords(0, [[], [], []])), words(X.friendWords(12, [[1, 4], [3], []]));
 
@@ -40,7 +40,8 @@ close(sum(P), 1), close(sum(M), 1), close(1.05 ** 100, 131.5, 1e-3), close(0.9 *
 P.forEach((p, k) => close((p * 1.5 ** k * 0.6 ** (100 - k)) / 1.05 ** 100, M[k]));
 assert(top(P, 62) < 0.0106 && top(P, 62) > 0.0099), close(top(M, 62), 0.984, 1e-3);
 { const A = X.people(1000), B = X.money(1000), a = top(A, 621), b = 1 - top(B, 621); assert(a > 0.9e-14 && a < 1e-14 && sum(B.slice(0, 621)) < 1e-10 && b < 1e-6), close(1.05 ** 1000 / 1e21, 1.5, 0.05); }
-{ const I = log(2) + (5 / 7) * log(5 / 7) + (2 / 7) * log(2 / 7); close(I, 0.095, 1e-3), assert.equal(Math.floor((1000 * I) / log(10)) + 1, 42); }
+{ const I = log(2) + (5 / 7) * log(5 / 7) + (2 / 7) * log(2 / 7); close(I, 0.095, 1e-3), close(1 / X.chance(1000, 714, 0.5) / 1e42, 4.42, 1e-3); }
+assert(8e9 * top(X.people(1000), 621) < 8e-5), close(top(P, 62), 0.01049, 1e-3), close(X.chance(100, 60, 0.6), 0.0812, 1e-3), close(sum(range(21).map((i) => X.chance(100, 50 + i, 0.6))), 0.9685, 1e-4), close(sqrt(1.0125), 1.00623, 1e-5);
 { const g = (x) => (1 + x / 2) * (1 - 0.4 * x); close(g(0.25), 1.0125), assert(range(101).every((i) => g(i / 100) <= g(0.25)) && g(0.5) <= 1 && g(0.51) < 1), close(sqrt(1.0125), 1.006, 1e-3); }
 close((sqrt(1.5) + sqrt(0.6)) / 2, 0.99967, 1e-5), close(((sqrt(1.5) + sqrt(0.6)) / 2) ** 1000, 0.72, 1e-3), close(sqrt(1.5) / (sqrt(1.5) + sqrt(0.6)), 0.6126, 1e-4);
 for (const n of [10, 100, 1000]) for (const s of [0, 1, 37, 50, 62, 71, 99, 100]) words(X.moneyWords(n, Math.round((n * s) / 100)));
@@ -71,8 +72,25 @@ close(1000 ** -0.5, 0.03, 0.01), close(1000 ** (-1 / 3), 0.1), close(1000 ** (1 
 
 // the planet
 for (const [k, o] of Object.entries(X.openings)) { const all = area(o.f, -1, 1); for (const l of [1, 7.3, 40]) close(o.F(l), area((x) => o.f(x) * cos(l * x), -1, 1) / all, 1e-6); for (const l of [5, 60, 350, 700]) words(X.planetWords(k, l)); for (let l = 5; l < 700; l += 0.37) assert(o.F(l) ** 2 <= X.light(k)[Math.floor(l)] * 1.01 + 1e-20, `${k} ${l}`); }
-assert.equal(X.from("clear"), null), assert.equal(X.from("bell"), 24), assert(X.from("smooth") > 90 && X.from("smooth") < 95 && X.from("square") > 110 && X.from("square") < 114 && X.from("corner") === 632), close(X.openings.bell.f(1), 4e-6, 1e-6), close((1 / 1e5) ** 2, 1e-10, 1e-20);
-for (const l of [50, 100, 200]) assert(abs(X.openings.smooth.F(l)) < 3 * exp(-sqrt(l)));
+assert.equal(X.from("clear"), null), assert.equal(X.from("bell"), 24), assert(X.from("smooth") === 94 && X.from("square") === 112 && X.from("corner") === 632), close(X.openings.bell.f(1), 4e-6, 1e-6), close((1 / 1e5) ** 2, 1e-10, 1e-20);
+for (const [k, a] of [["corner", 4], ["square", 16]]) for (let l = 60; l < 700; l += 0.9) assert(abs(X.openings[k].F(l)) <= a / l ** (k === "corner" ? 2 : 3));
+{ const F = X.openings, d = 6e-7; // the bounds of try best
+  for (let l = 24.2; l < 700; l += 0.13) assert(abs(F.bell.F(l)) <= (exp((-l * l) / 50) + d) / (1 - d) && abs(F.square.F(l)) <= (15 * (l * l + 3 * l + 3)) / l ** 5 && abs(F.corner.F(l)) <= 4 / l ** 2);
+  assert((0.4 * exp(-12.5)) / sqrt(2 * PI) < d && area((x) => exp((-x * x) / 2), 5, 14) * 2 / sqrt(2 * PI) < d && (exp(-(24.2 ** 2) / 50) + d) / (1 - d) < 1e-5 && (15 * (120 ** 2 + 363)) / 120 ** 5 < 1e-5 && 4 / 633 ** 2 < 1e-5); }
+for (let m = 1; m < 400; m++) { const p = X.chance(2 * m, m, 0.5); assert(m * p * p < 1 / PI); }
+for (const [n, w] of [[2, 1.12], [100, 1.02]]) { const f = (r) => (n - 1) * log(r) - (r * r) / 2, t = sqrt(n - 1); let a = t, b = t + 3; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(t) - f(c) < 1) a = c; else b = c; } close(a - t, w, 3e-3); }
+close(area(X.openings.smooth.f, -1, 1) / E, 0.444, 1e-3), assert(area(X.openings.smooth.f, -1, 1) / E > exp(-4 / 3) && (2 * exp(1 / 3)) / 3e5 < 1e-5);
+for (let l = 1; l < 700; l += 0.7) assert(abs(X.openings.smooth.F(l)) <= (2 * exp(1 / 3)) / l);
+// the border of the wake against a direction inside, for a smooth strength
+{ const w = (u) => (abs(u - 0.7) < 0.5 ? exp(-1 / (1 - ((u - 0.7) / 0.5) ** 2)) : 0), size = (r, l) => { const f = (u) => l * (1 - r * u) * sqrt(1 + u * u); return Math.hypot(area((u) => w(u) * cos(f(u)), 0.2, 1.2, 40000), area((u) => w(u) * sin(f(u)), 0.2, 1.2, 40000)); }, r = 1 / sqrt(8); close((size(r, 64000) * 40) / (size(r, 8000) * 20), 1, 0.05); for (const l of [1000, 8000, 64000]) assert(size(0.33, l) * sqrt(l) < 4); }
+// a very short wave is not told as 0
+assert.match(words(X.duckWords(0.0052, 0.5)), /less than \$0\.05\$ centimetres/);
+// the short wave of the duck: which one is missing on real water
+close(X.SLOWEST, 0.2313, 1e-3), assert(/missing/.test(X.duckWords((11 * PI) / 180, 0.5)) && !/missing/.test(X.duckWords((19 * PI) / 180, 0.5)) && !/missing/.test(X.duckWords((11 * PI) / 180, 4)));
+// the angle at a place, from the wave number and the way
+for (const [x, y, th] of [[5, 1, 0.3], [3, 1, 1.1], [2, 0.4, -0.7]]) { const u = tan(th); close((-x * cos(th) + y * sin(th)) / cos(th) ** 2, -(x - y * u) * sqrt(1 + u * u)); }
+// the double standstill of the wake
+for (const [x, y] of [[3, 1], [sqrt(8), 1], [2, 1]]) for (const u of [-1, 0.2, 0.7, 2]) { const p = (v) => (x - y * v) * sqrt(1 + v * v), e = 1e-5; close((p(u + e) - p(u - e)) / 2 / e, (x * u - y * (1 + 2 * u * u)) / sqrt(1 + u * u), 1e-7); }
 
 // nobody at the top
 for (const n of [1, 2, 3, 10, 100, 1000]) { const s = sqrt(n); close(area((r) => X.weight(n, r), 0, s + 9, 9000), 1, 1e-4); if (n > 1) { const t = sqrt(n - 1); for (const d of [-0.3, 0.3]) if (t + d > 0) assert(X.weight(n, t + d) < X.weight(n, t)); } words(X.shellWords(n, [])), words(X.shellWords(n, [s, s + 1])); }

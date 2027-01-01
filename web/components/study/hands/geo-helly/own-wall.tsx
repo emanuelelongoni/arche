@@ -66,7 +66,7 @@ export default function OwnWall() {
           ) : (
             <>
               <p className="big">It touches in one point.</p>
-              <p>This is a corner, near ({dec(touch[0][0], 1)}, {dec(touch[0][1], 1)}). {r ? "Turn a little, and it is another one." : "Turn a little, and it is still the same one."}</p>
+              <p>This is a corner, near ({dec(touch[0][0], 1)}, {dec(touch[0][1], 1)}). {r ? `On one arc the point moves when you turn.${n > 2 ? " But each step is five degrees, and this can jump over a straight side to the next arc." : ""}` : "It stays the same one until a whole side is touched."}</p>
             </>
           )}
         </div>

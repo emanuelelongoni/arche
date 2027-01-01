@@ -31,6 +31,19 @@ source:
   path: docs/proposals/levels/designs/nullstellensatz.yaml
   original: true
 references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The proof reads $\det(X_{ij})$ as the signed sum whose terms choose one entry from each row and each column, which is why a term with two such entries cannot occur.
+- atom: ring.poly.many
+  capability: read
+  reason: The polynomial ring in the $X_{ij}$ over $K$ is a domain, so the degree argument cannot lose its leading coefficient.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The additivity of degree in $X$ turns $\det(X_{ij})=gh$ into the exclusion of $X$ from $h$ and of $Y$ from $g$.
+- atom: ring.content.criteria
+  capability: read
+  reason: Showing that one factor in $\det(X_{ij})=gh$ is constant proves irreducibility only because an irreducible element admits no factorization into two non-units.
 proves: ring.zeros.det-irreducible
 parts:
 - id: idea

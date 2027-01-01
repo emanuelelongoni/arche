@@ -22,13 +22,13 @@ piles:
     - the turn by $60°$?
     - the turn by $120°$?
     - the turn by $180°$?
-    - all five turns together?
+    - the five turns other than the one by $0°$ together, if a class is counted once for each of these turns to which it belongs?
     answer:
     - 1
     - 3
     - 4
     - 12
-    explanation: $1 + 3 + 4 + 3 + 1 = 12 = 2 \cdot 6$.
+    explanation: $1 + 3 + 4 + 3 + 1 = 12 = 2 \cdot 6$. There are only six different classes, one of middles of cells, two of corners and three of middles of sides. They are counted five times, twice and once, and $1 \cdot 5 + 2 \cdot 2 + 3 \cdot 1 = 12$.
     lean:
       status: open
       scope: To be written.
@@ -98,7 +98,7 @@ piles:
       load: 3
       belief: A turn has one centre, so a linear part has one class.
     form: fault
-    question: Somebody counts for a pattern whose only linear parts are $1$ and $-1$. Where is the mistake?
+    question: Somebody counts for a crystallographic group of the plane whose only linear parts are $1$ and $-1$. Where is the mistake?
     options:
     - A half turn has exactly one centre.
     - So the linear part $-1$ has one class of centres up to shifts.
@@ -126,7 +126,7 @@ piles:
       load: 1
       belief: A complicated pattern may have many kinds of centres.
     form: yesno
-    question: Is there a pattern of shifts and turns with five kinds of centres?
+    question: Is there a crystallographic group of the plane that consists of shifts and turns and has five kinds of centres?
     answer: false
     explanation: Five brackets of at least $\frac12$ make more than $2$.
     lean:
@@ -158,7 +158,7 @@ piles:
     - The sum is $2 + \frac1{42}$.
     - The honeycomb.
     - The sum is $\frac94$.
-    explanation: On the sphere the sum is less than $2$, in the plane it is $2$. Lists with more than $2$ belong to another geometry.
+    explanation: On the sphere the sum is less than $2$, in the plane it is $2$. The sums of these two lists are larger than $2$, so they belong to neither.
     lean:
       status: open
       scope: To be written.

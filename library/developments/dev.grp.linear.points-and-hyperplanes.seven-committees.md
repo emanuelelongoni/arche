@@ -18,7 +18,7 @@ Now exchange the words *person* and *committee*. Any two committees share exactl
 A *renaming* is a permutation of the seven people such that every committee becomes a committee. The renamings form a group.
 
 :::write guess line
-Suppose that you get only this group, as it moves two sets of seven things. Could you find out which seven are the people?
+Suppose that you get only the table of this group, and are told how each element moves two sets of seven things. All things and all elements of the group have new names, and nobody tells you the old ones. Could you find out which seven are the people?
 :::
 
 [^plane]: ![plane]
@@ -78,7 +78,7 @@ For (b): a point stays if $(g - 1)x = 0$, and a line stays if $f(g - 1) = 0$. Wh
 (b) By (a) the line with the row $f$ stays exactly if $fg^{-1} = f$, that is $f = fg$ or $f(g - 1) = 0$. The point $x$ stays exactly if $(g - 1)x = 0$. Let $r$ be the rank of $g - 1$. [Rows and columns have the same rank](/read/dev.lin.rank.rows.thousand-rows), so both equations have a space of solutions of dimension $3 - r$. Without $0$ each has $2^{3 - r} - 1$ solutions.
 :::
 
-One can go one step further. By [the counting of orbits](/read/dev.grp.actions.burnside.counting-orbits), the number of orbits of a group is the average number of things that stay. *So every subgroup of the $168$ has as many orbits on the lines as on the points.*
+One can go one step further. By [the counting of orbits](/read/dev.grp.actions.burnside.counting-orbits), the number of orbits of a finite group on a finite set is the average, over the elements of the group, of the number of things that stay. *So every subgroup of the $168$ has as many orbits on the lines as on the points.*
 
 This looks like a proof that the two sets cannot be told apart.
 
@@ -88,7 +88,7 @@ This looks like a proof that the two sets cannot be told apart.
 
 Take all renamings that keep *one point* $p$ in its place. There are $\frac{168}7 = 24$. How do they move the other points, and how the lines?
 
-On the points there are two orbits: $p$ itself, and the six others. On the lines there are also two orbits, as there must be. But look at their sizes. Three lines go through $p$, and four do not. No renaming that keeps $p$ carries one sort to the other. So the orbits have $3$ and $4$ lines.
+On the points there are two orbits: $p$ itself, and the six others. For let $x$ and $y$ be two of the others. Then $p, x$ and $p, y$ can each be completed to a basis, and so some matrix keeps $p$ and carries $x$ to $y$. On the lines there are also two orbits, as there must be. But look at their sizes. Three lines go through $p$, and four do not. No renaming that keeps $p$ carries one sort to the other. So the orbits have $3$ and $4$ lines.
 
 :::pause
 Why is this the difference that we are looking for?
@@ -99,7 +99,9 @@ The $24$ renamings keep a point, and they keep no line. If the two actions were 
 :::pause no
 Two actions on seven things, and each element of the group keeps as many things in the one as in the other. Is it always possible to match the two sets such that the group moves both in the same way?
 +++
-No. If $\beta$ were such a matching from points to lines, with $\beta(gx) = g\beta(x)$, then every $g$ that keeps $p$ would keep the line $\beta(p)$. But the $24$ renamings that keep $p$ keep no line at all. For a single $g$ one can always find a matching, since it has cycles of the same lengths on both sets. There is no matching that serves for all $g$ at once.
+No. If $\beta$ were such a matching from points to lines, with $\beta(gx) = g\beta(x)$, then every $g$ that keeps $p$ would keep the line $\beta(p)$. But the $24$ renamings that keep $p$ keep no line at all. There is no matching that serves for all $g$ at once.
+
+For a single $g$ one can always find a matching, since it has cycles of the same lengths on both sets. Why? Let $c_d$ be the number of its cycles of length $d$ on one of the sets. The power $g^k$ keeps all things of a cycle if its length divides $k$, and otherwise none. So $g^k$ keeps $\sum_{d \mid k} d\,c_d$ things. These numbers are the same for both sets. The number for $k = 1$ gives $c_1$, and then one finds $c_2, c_3, \dots$ one after the other. So the $c_d$ are the same as well. Match cycles of the same length, and go round in both.
 :::
 
 :::atom grp.linear.points-and-hyperplanes | Points and lines are different things
@@ -114,7 +116,7 @@ The same can be said about subgroups. [Two actions on orbits are the same exactl
 The stabilisers of points and the stabilisers of lines in $GL_3(\mathbb F_2)$ are $14$ different subgroups, all isomorphic to $S_4$. No element of the group conjugates a stabiliser of a point to a stabiliser of a line.
 :::
 
-Each of them is [the group of the cube](/read/dev.grp.zoo.s4-cube.painted-faces). The four things on which the stabiliser of a line acts are the four points off this line.
+Each of them is isomorphic to [the group of the turns of a cube](/read/dev.grp.zoo.s4-cube.painted-faces). The four things on which the stabiliser of a line acts are the four points off this line.
 
 ::drills difference
 
@@ -122,7 +124,7 @@ Each of them is [the group of the cube](/read/dev.grp.zoo.s4-cube.painted-faces)
 
 So there are two different sets of seven things. Which one is the set of people?
 
-*Nobody can say.* Write each line as a point, namely as the column of its row $f$. When $g$ moves the points, it changes the row to $fg^{-1}$, so it changes the column to $(g^{-1})^{T}f^T$. So on lines $g$ acts like the matrix
+*Nobody can say*, if only the table of the group and the two actions are given. (If somebody tells us which element is which permutation of the people, it is easy.) Write each line as a point, namely as the column of its row $f$. When $g$ moves the points, it changes the row to $fg^{-1}$, so it changes the column to $(g^{-1})^{T}f^T$. So on lines $g$ acts like the matrix
 $$g^* = (g^{-1})^{T}$$
 on points. The map $g \mapsto g^*$ is a symmetry of the group, since $(gh)^* = g^*h^*$, and doing it twice gives $g$ again.
 
@@ -133,13 +135,13 @@ Where does $g \mapsto g^*$ send the stabiliser of a point?
 +++
 The first half was just calculated: $g$ moves the row $f$ of a line as $g^*$ moves the point $f^T$. Since $(g^*)^* = g$, also $g^*$ moves lines as $g$ moves points.
 
-So $g \mapsto g^*$ sends the stabiliser of a line to the stabiliser of a point. A conjugation sends the stabiliser of a line to the stabiliser of another line.
+So $g \mapsto g^*$ sends the stabiliser of a line to the stabiliser of a point. The conjugation by $h$ sends the stabiliser of a line $\ell$ to the stabiliser of the line $h\ell$. This may be the same one, but it is never the stabiliser of a point.
 :::
 
 *So the group knows that there are two sets, and it does not know which is which.* It is the same with a left and a right glove. Everyone sees that they are different. But the words "left" and "right" have to be agreed upon.
 
 :::recall guess
-From the group one sees that there are two different sets of seven things, because the renamings that keep one thing of the first set keep none of the second. Which set is that of the people cannot be found out, since a symmetry of the group exchanges the two.
+From the group one sees that there are two different sets of seven things, because the renamings that keep one thing of the first set keep none of the second. Which set is that of the people cannot be found out, since the elements of the group have new names too, and a symmetry of the group exchanges the two actions.
 :::
 
 ## What to take with you
@@ -177,7 +179,7 @@ A popular card game has cards with eight pictures each. Any two cards have exact
 
 (a) Make such a game with seven cards and three pictures on each card.
 
-(b) Now suppose that every card has $k$ pictures, that any two cards have exactly one picture in common, that any two pictures are together on exactly one card, and that every picture is on $k$ cards. How many cards are there? How many pictures?
+(b) Now let $k \ge 1$, and suppose that there is at least one card, that every card has $k$ pictures, that any two cards have exactly one picture in common, that any two pictures are together on exactly one card, and that every picture is on $k$ cards. How many cards are there? How many pictures?
 
 (c) How many cards belong to such a game with $k = 8$? The game in the shops has $55$ cards. What can you conclude?
 +++ hint
@@ -185,9 +187,9 @@ In (b) hold one card in your hand and count the others by the picture that they 
 +++
 (a) The cards are the seven committees and the pictures are the seven people.
 
-(b) Take one card. Every other card has exactly one picture in common with it. Each of the $k$ pictures of the card is on $k - 1$ other cards. So there are $1 + k(k - 1)$ cards. If one exchanges the words card and picture, the conditions stay the same. So there are also $1 + k(k - 1)$ pictures.
+(b) Take one card. Every other card has exactly one picture in common with it. Each of the $k$ pictures of the card is on $k - 1$ other cards. So there are $1 + k(k - 1)$ cards. Since $k \ge 1$, there is also at least one picture. If one exchanges the words card and picture, the conditions stay the same. So there are also $1 + k(k - 1)$ pictures.
 
-(c) $1 + 8 \cdot 7 = 57$. So a game with $55$ cards cannot fulfil all conditions of (b). In fact it is such a game from which two cards were left out, so some pictures are on fewer than eight cards. It still works, because leaving out cards does not harm the rule that any two cards share exactly one picture.
+(c) $1 + 8 \cdot 7 = 57$. So a game with $55$ cards cannot fulfil all conditions of (b). If any two of its cards share exactly one picture, then each card has a picture that is on fewer than eight cards. For otherwise the card would share a picture with $8 \cdot 7 = 56$ others, and there are only $54$. If one leaves out two cards of a full game with $57$, one gets a game with $55$ cards in which any two still share exactly one picture. Whether the game in the shops was made in this way does not follow from these numbers.
 :::
 
 ::problem x.grp.zoo.matrix-groups-over-small-fields.13

@@ -33,7 +33,8 @@ piles:
     - 0
     - 2
     explanation: By the theorem these are the nilpotent groups. A subgroup of a nilpotent group is nilpotent, so one copy of $S_3$ inside is enough to say
-      no. In $A_4$ the product of elements of the orders $2$ and $3$ has the order $3$, and not $6$. When you test such a rule, look for a copy of $S_3$
+      no. In $A_4$ the identity and the three double exchanges form a normal subgroup $V$. An element of order $2$ lies in $V$, and one of order $3$ does
+      not, so their product is outside $V$. There all elements have the order $3$, and not $6$. When you test such a rule, look for a copy of $S_3$
       or $A_4$ first.
     lean:
       status: open
@@ -56,11 +57,13 @@ piles:
     - $yx$ has another order.
     notes:
     - ''
-    - Two elements of coprime orders in $C_3 \times S_3$ show that this need not be.
+    - Let $a$ generate $C_4$ and $b$ generate $C_9$. In $C_4 \times C_9 \times S_3$ take $x = (a, e, (1\,2))$ and $y = (e, b, (1\,2\,3))$.
     - One pair cannot show this.
     - $yx = y(xy)y^{-1}$ always has the same order as $xy$.
     answer: 0
-    explanation: 'One pair whose orders multiply says nothing about commuting. The theorem uses the property for all pairs, and it needs a count of all
+    explanation: 'In $C_4 \times C_9$ the elements $(a, e)$ and $(e, b)$ commute, and their product has the order $36$. In $C_4 \times C_9 \times S_3$ the
+      elements $(a, e, (1\,2))$ and $(e, b, (1\,2\,3))$ have the orders $4$ and $9$, too. The last entry of their product has the order $2$, so its order is
+      $36$. But they do not commute, and the group is not nilpotent, since it contains $S_3$. The theorem assumes the property for all pairs, and it needs a count of
       products. The other direction is true for one pair: if $x$ and $y$ commute and have coprime orders, the orders multiply.'
     lean:
       status: open
@@ -98,9 +101,12 @@ piles:
     - 1
     - 2
     explanation: 'Each of the first three breaks one of the equivalent properties. A subgroup that is not normal is no witness: in a nilpotent group it
-      only has to be smaller than its normaliser.'
+      only has to be different from its normaliser.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/OrdersThatMultiply.lean
+      declaration: Arche.Lessons.EasyPieces.OrdersThatMultiply.main
+      scope: "For finite groups: each of the first three options shows that the group is not nilpotent; in a nilpotent group a proper subgroup differs from its normaliser; and the symmetry group of the square, of order 8, is nilpotent with a subgroup that is not normal."
   - id: dev.grp.nilpotent.finite.orders-that-multiply/climb-by-normalisers
     marks:
       purpose: climb-by-normalisers
@@ -122,7 +128,8 @@ piles:
     - 4
     - 8
     - 16
-    explanation: A turn $r^k$ respects $H$ exactly if $r^ksr^{-k} = r^{2k}s$ is $s$, so for $k = 0$ and $k = 4$. So $N(H) = \{e, r^4, s, r^4s\}$. Now $r^{2k}s$
+    explanation: Let $r$ be the turn by one corner. The turn $r^k$ respects $H$ exactly if $r^ksr^{-k} = r^{2k}s$ is $s$, so exactly if $4$ divides $k$. This
+      gives $e$ and $r^4$. A reflection $r^ks$ respects $H$ exactly if $r^k$ does. So $N(H) = \{e, r^4, s, r^4s\}$. Now $r^{2k}s$
       has to be $s$ or $r^4s$, so $r^2$ comes in, and at the last step $r$. Each time the number of elements doubles. It cannot stop below $G$, since $16$
       is a power of a prime.
     lean:
@@ -146,7 +153,8 @@ piles:
     - Each Sylow subgroup is commutative, because its number of elements is a power of a prime.
     - So $G$ is commutative.
     answer: 3
-    explanation: 'Groups with $p$ or $p^2$ elements are commutative, but with $p^3$ elements this is no longer so. The group of the square has $8$ elements.
+    explanation: 'Groups with $p$ or [$p^2$ elements](/atom/grp.pgroups.order-p-squared) are commutative, but a group with $p^3$ elements need not be. The group of
+      the square has $8$ elements, and a quarter turn does not commute with a reflection.
       What is true: each Sylow subgroup is nilpotent, and so is $G$.'
     lean:
       status: open
@@ -177,7 +185,9 @@ piles:
     - 0
     - 1
     - 3
-    explanation: The first and the last are nilpotent, so they have a normal subgroup for each divisor. $A_4$ is not nilpotent, but it happens to have this
-      one. It has none with $2$, $3$ or $6$ elements. One divisor alone does not decide.
+    explanation: The first and the last are nilpotent, so they have a normal subgroup for each positive divisor. $A_4$ is not nilpotent, but the identity and the three
+      double exchanges form a normal subgroup. It has none with $2$ or $3$ elements, since the three double exchanges are conjugate to each other, and so are
+      the four subgroups with $3$ elements. And it has none with $6$, since a subgroup with half of the elements would contain all eight cycles of three
+      letters. So a normal subgroup for one divisor does not show that a group is nilpotent. But if there is none for one positive divisor, the group is not nilpotent.
     lean:
       status: open

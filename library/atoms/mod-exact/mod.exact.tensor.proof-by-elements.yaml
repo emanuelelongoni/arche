@@ -19,6 +19,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Exactness gives that $g$ is onto and that $gf=0$, so every $c\otimes m$ is $g(b)\otimes m$ and the image $I$ of $f\otimes1$ lies in the kernel of $g\otimes1$.
+- atom: mod.tensor.product
+  capability: apply
+  reason: The proof works with the products $b\otimes m$ and the relation $f(a)\otimes m$, which come from the construction of $B\otimes M$ and $A\otimes M$.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The quotient $(B\otimes M)/I$ and its classes are formed in order to construct and test $\bar g$.
+- atom: mod.tensor.hom
+  capability: apply
+  reason: The bilinear map $h(c,m)$ of Step 2 yields the required linear map $C\otimes M\to(B\otimes M)/I$.
 proves: mod.exact.tensor
 parts:
 - id: idea

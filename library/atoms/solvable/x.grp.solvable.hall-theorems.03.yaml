@@ -20,3 +20,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Every part of the question is about Hall $\pi$- or $\sigma$-subgroups.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts (d) and (e) restrict the question to finite solvable groups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (d) uses $gHg^{-1} \cap K$, and part (e) speaks of subgroups being conjugate.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (f) characterises Hall subgroups using Sylow subgroups.

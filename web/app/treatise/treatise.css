@@ -466,10 +466,32 @@
   --ff: Jost,sans-serif;
 }
 .treatise {
+  /* The second colour of the paper as it is read in words: under a lamp it is a little nearer to the ink. */
+  --mark: var(--k);
   position: relative;
   color: var(--c);
   background: var(--b);
   font-family: var(--ff);
+}
+@media screen {
+  [data-light="morning"] .treatise:not(.light-dark) {
+    --mark: color-mix(in oklab, var(--k) 60%, var(--c));
+  }
+  [data-light="evening"] .treatise:not(.light-dark) {
+    --mark: color-mix(in oklab, var(--k) 62%, var(--c));
+  }
+  [data-light="night"] .treatise:not(.light-dark, .light-turns) {
+    --mark: color-mix(in oklab, var(--k) 38%, var(--c));
+  }
+  [data-light="night"] .treatise.light-turns {
+    --mark: color-mix(in oklab, var(--k) 70%, var(--c));
+  }
+}
+/* The ink of this one is nearer to its paper than elsewhere, so the moon shines brighter on it. */
+@media screen {
+  [data-light="night"] .treatise[data-style="halves"] {
+    --lamp: #d3e4e2;
+  }
 }
 /* The line at the top lies on the paper of the treatise and goes away with it. */
 .treatise .top {
@@ -481,17 +503,6 @@
   backdrop-filter: none;
   border: 0;
   font-family: var(--font-body);
-}
-.treatise .top :is(.crumbs a, .goto, .goto kbd, .top__map, .own a, .own button) {
-  color: color-mix(in srgb, var(--c) 82%, transparent);
-}
-.treatise .top .goto {
-  background: none;
-  border-color: color-mix(in srgb, var(--c) 28%, transparent);
-}
-.treatise .top :is(.crumbs a, .goto, .top__map, .own a, .own button):hover {
-  color: var(--c);
-  background: none;
 }
 .treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
   --sign: var(--c);
@@ -566,7 +577,7 @@
 .treatise .words .sub,
 .treatise .words .inq {
   margin: 0 0 .55em;
-  color: var(--k);
+  color: var(--mark);
   font-size: 17px;
   line-height: 1.35;
 }
@@ -602,7 +613,7 @@
 }
 .treatise .words a {
   color: inherit;
-  text-decoration-color: var(--k);
+  text-decoration-color: var(--mark);
 }
 .treatise .cert {
   all: unset;
@@ -615,7 +626,7 @@
   vertical-align: baseline;
   position: relative;
   top: 3px;
-  color: var(--k);
+  color: var(--mark);
 }
 .treatise .words .cert,
 .treatise .words .cert:hover {
@@ -624,18 +635,18 @@
   border: 0;
   border-radius: 4px;
   background: none;
-  color: var(--k);
+  color: var(--mark);
 }
 .treatise .words .cert:hover,
 .treatise .words .cert[aria-expanded=true] {
-  background: color-mix(in srgb,var(--k) 18%,transparent);
+  background: color-mix(in srgb,var(--mark) 18%,transparent);
 }
 .treatise .katex-display+.cert {
   float: right;
   margin-top: -2.75em;
 }
 .treatise .cert:focus-visible {
-  outline: 2px solid var(--k);
+  outline: 2px solid var(--mark);
 }
 .treatise .cert svg,
 .treatise .in svg {
@@ -650,7 +661,7 @@
 .treatise .in svg {
   display: inline;
   vertical-align: -2px;
-  color: var(--k);
+  color: var(--mark);
 }
 .treatise .lean {
   margin: -.2em 0 1.1em;
@@ -658,8 +669,8 @@
   font-size: .86em;
   line-height: 1.45;
   color: var(--c);
-  border-left: 2px solid var(--k);
-  background: color-mix(in srgb,var(--k) 8%,transparent);
+  border-left: 2px solid var(--mark);
+  background: color-mix(in srgb,var(--mark) 8%,transparent);
 }
 .treatise .lean p {
   margin: 0 0 .4em;
@@ -684,7 +695,7 @@
 .treatise .trust b {
   font-weight: inherit;
   font-style: italic;
-  color: var(--k);
+  color: var(--mark);
 }
 .treatise .words h3 {
   font-weight: inherit;
@@ -704,14 +715,14 @@
   min-height: 46px;
   padding: 8px 17px;
   border-radius: 3px;
-  border: 1px solid var(--k);
+  border: 1px solid var(--mark);
   background: transparent;
   color: inherit;
   cursor: pointer;
   touch-action: manipulation;
 }
 .treatise .words button:hover {
-  background: var(--k);
+  background: var(--mark);
   color: var(--b);
 }
 .treatise[data-style=film] .words button {
@@ -724,7 +735,7 @@
 .treatise[data-style=waves] .words strong,
 .treatise[data-style=primes] .words strong {
   font-weight: 400;
-  color: var(--k);
+  color: var(--mark);
 }
 .treatise[data-style=loops] .words {
   font-size: 21px;
@@ -824,4 +835,37 @@
 }
 .treatise .steps li {
   margin: 0 0 .55em;
+}
+/* At night, on the pages that turn: what --turn makes of their three colours, for the words beside the canvas. */
+@media screen {
+  [data-light="night"] .treatise.light-turns[data-style="loops"] {
+    --b: #1d1b18;
+    --c: #d6d4d1;
+    --k: #ff9385;
+    --sign: #d6d4d1;
+  }
+  [data-light="night"] .treatise.light-turns[data-style="table"] {
+    --b: #161614;
+    --c: #dfdfdf;
+    --k: #ff94b9;
+    --sign: #dfdfdf;
+  }
+  [data-light="night"] .treatise.light-turns[data-style="lens"] {
+    --b: #322d3f;
+    --c: #d8d3ee;
+    --k: #ff907f;
+    --sign: #d8d3ee;
+  }
+  [data-light="night"] .treatise.light-turns[data-style="game"] {
+    --b: #5e3426;
+    --c: #e9d6e0;
+    --k: #78bcc0;
+    --sign: #e9d6e0;
+  }
+  [data-light="night"] .treatise.light-turns[data-style="groups"] {
+    --b: #5d3d00;
+    --c: #e0dcd6;
+    --k: #ffa495;
+    --sign: #e0dcd6;
+  }
 }

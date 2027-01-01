@@ -48,15 +48,15 @@ piles:
       load: 2
       belief: One orbit that goes away is enough.
     form: choice
-    question: What must one show to prove that $p$ is *not* stable?
+    question: Let $p$ be a fixed point. Which of these says exactly that $p$ is *not* stable?
     options:
     - There is one start whose orbit gets away from $p$.
-    - There is a distance $\varepsilon$ that orbits from arbitrarily near starts reach.
+    - There is an $\varepsilon > 0$ such that from starts as near to $p$ as you like some orbit gets at least $\varepsilon$ away from $p$.
     - Every orbit goes far away.
     notes:
-    - Perhaps nearer starts stay.
+    - This follows, but it is not enough. Perhaps nearer starts stay.
     - ''
-    - That is much more than needed.
+    - The orbit of $p$ itself stays at $p$.
     answer: 1
     explanation: 'The definition says: for every $\varepsilon$ there is a $\delta$. Its negation says: there is an $\varepsilon$ such that no $\delta$ will
       do. So for this one $\varepsilon$ there are starts as near as you like whose orbits are at some time at least $\varepsilon$ away.'
@@ -78,7 +78,7 @@ piles:
     question: The runners move from $x$ to $x + \frac12x(1 - x)$, and $0$ and $1$ are now *two different* places, the ends of a straight track. Is $1$ stable
       now?
     answer: true
-    explanation: Near $1$ all points move towards $1$ and stay below it. The runners from near $0$ are not near $1$ any more. It was the gluing of the two
+    explanation: Every point $x$ with $0 < x < 1$ moves towards $1$ and stays below it, and $1$ itself rests. So the distance from $1$ never grows. The runners from near $0$ are not near $1$ any more. It was the gluing of the two
       ends that spoiled stability.
     lean:
       status: open
@@ -115,8 +115,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: The theorem says $f(x) < x$ for $0 < x < 1$. So a point on the right never moves further to the right. But it may land on the other side,
-      and even further away than it was.
+    explanation: The theorem says $f(x) < x$ for $0 < x < 1$. So $\frac34$ and $\frac12$ are impossible. The other two do occur. The step that sends every number to $0$ gives $f\left(\frac12\right) = 0$. And the step with $f(x) = -\frac32x$ for $x > 0$ and $f(x) = 0$ for $x \le 0$ gives $-\frac34$, and after two steps everything is at $0$. So a point may land on the other side, and even further away than it was.
     lean:
       status: open
       scope: To be written.
@@ -158,15 +157,14 @@ piles:
     question: Where does the proof of the theorem use that the space is a line?
     options:
     - Where a limit is a fixed point.
-    - Where a continuous function has a least value.
-    - Where the orbit that goes away has to pass a fixed point before it can come back.
+    - Where a continuous function with real values has a least value on a compact set that is not empty.
+    - Where a point just to the right of $0$ moves to the right and comes back, and so there must be another fixed point.
     notes:
     - This is true in each metric space.
-    - This is true on every closed arc too.
+    - This is true on every compact set that is not empty, also on a closed arc.
     - ''
     answer: 2
-    explanation: A continuous map on a circle has the intermediate value property on its arcs too. But an orbit can leave $0$ on one side and come back
-      on the other. On the line one can come back only by turning round, and for this one has to get past a fixed point.
+    explanation: On the line a point that has moved to the right can come back only by turning round. Then $f(x) - x$ changes its sign, and there is a fixed point in between. On a circle an orbit can leave the point on one side and come back on the other, without ever turning round. The runners do this.
     lean:
       status: open
       scope: To be written.
@@ -202,7 +200,7 @@ piles:
     - 0
     - 2
     explanation: Under halving seven steps are enough for all, since $2^{-7} < \frac1{100}$. Under $\frac x{1 + |x|}$ the point $x > 0$ is at $\frac x{1
-      + nx} \le \frac1n$, so $101$ steps are enough. The runners need longer and longer, the nearer to $0$ they start on the far side of the gate.
+      + nx} \le \frac1n$, so $101$ steps are enough. For $x < 0$ the distances are the same. The runners need longer and longer, the nearer to the gate they start just after it. A step makes $x$ at most $\frac32$ times as large, so from $x < \frac14\left(\frac23\right)^N$ one is still below $\frac14$ after $N$ steps.
     lean:
       status: open
       scope: To be written.
@@ -217,18 +215,17 @@ piles:
       load: 2
       belief: Finiteness only makes the proof shorter.
     form: choice
-    question: A common time $N$ is known for $\varepsilon$. Which step of the proof of stability needs that $N$ is one number?
+    question: A common time $N$ is known for $\varepsilon$. If it is $0$, we take $1$ instead, so let $N \ge 1$. Which step of the proof of stability needs that $N$ is one number?
     options:
     - that each $T^n$ is continuous
-    - that there is a smallest $\delta$ for the times before $N$
+    - that one can choose a positive radius for each time before $N$ and take the smallest of those chosen
     - that $T(p) = p$
     notes:
     - This holds for all $n$.
     - ''
     - This has nothing to do with $N$.
     answer: 1
-    explanation: Before the time $N$ there are the maps $T, \dots, T^{N-1}$. Each gives its own $\delta$, and the smallest of finitely many positive numbers
-      is positive. Of infinitely many it could be $0$.
+    explanation: Before the time $N$ there are only the start itself and the maps $T, \dots, T^{N-1}$. For each of them one chooses a positive $\delta$ that serves for it. These are $N$ positive numbers, at least one, so there is a smallest one among them, and it is positive. Infinitely many need not have one. For example, no positive number is smaller than all of $1, \frac12, \frac13, \dots$
     lean:
       status: open
       scope: To be written.

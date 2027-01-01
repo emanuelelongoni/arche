@@ -18,6 +18,25 @@ refutes: grp.linear.false-gl-isomorphic-to-sl-times-units
 references:
 - grp.linear.centre-of-gl
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness computes with explicit elements of $GL_2(\mathbb{F}_3)$ and its centre.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It uses that $-I = 2I$ lies in $SL_2(\mathbb{F}_3)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison group $SL_2(\mathbb{F}_3) \times C_2$ is an external direct product.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The second factor is the cyclic group $C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument computes the centre of $GL_2(\mathbb{F}_3)$ and compares it with the centre of the product.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism carries the centre onto the centre, so the different centre sizes separate the two groups.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B8.lean
   declaration: Arche.Lessons.Sol.L4.B8.glNotIsoSlTimesUnits

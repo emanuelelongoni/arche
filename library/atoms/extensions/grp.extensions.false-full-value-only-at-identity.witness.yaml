@@ -18,3 +18,16 @@ refutes: grp.extensions.false-full-value-only-at-identity
 references:
 - grp.extensions.character-values
 - grp.extensions.prime-power-class
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness is built on $Q_8$ and uses the elements $i,j,-1$ with $-1=i^2$, together with their matrix images.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The matrices define a faithful representation of $Q_8$ on $\mathbb{C}^2$, so faithfulness is needed.
+- atom: grp.extensions.character
+  capability: read
+  reason: The character value is read as the trace of the representing matrix, in particular $\chi(-1)=-2$ and $2=\chi(e)$.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The value $\chi(-1)=-2$ is the trace of minus the identity matrix, so the trace rule for square matrices is used.

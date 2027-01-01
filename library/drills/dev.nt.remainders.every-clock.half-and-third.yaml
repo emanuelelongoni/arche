@@ -136,7 +136,7 @@ piles:
   title: The modulus that decides
   show: 2
   place: before "Two equations at once"
-  note: '*Beware of "for all".* For a linear equation one modulus decides, and one can name it. In general a solution for
+  note: '*Beware of "for all".* For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus decides, and one can name it: the greatest common divisor of the coefficients. In general a solution for
     each modulus is not one solution for all.'
   items:
   - id: dev.nt.remainders.every-clock.half-and-third/name-the-modulus
@@ -162,8 +162,7 @@ piles:
     - 6
     - 7
     - 1
-    explanation: $\gcd(6, 10) = 2$, $\gcd(12, 18) = 6$ and $\gcd(35, 21) = 7$. Any two of $6, 10, 15$ have a common divisor,
-      but all three have only $1$. So $6x + 10y + 15z$ takes every value.
+    explanation: $\gcd(6, 10) = 2$, $\gcd(12, 18) = 6$ and $\gcd(35, 21) = 7$. Any two of $6, 10, 15$ have a common divisor greater than $1$, namely $2$, $3$ or $5$, but no number greater than $1$ divides all three. So $6x + 10y + 15z$ takes every value.
     lean:
       scope: To be written.
       status: open
@@ -197,8 +196,9 @@ piles:
   title: Together or alone
   show: 1
   place: after "From the second degree on"
-  note: '*Eliminate first.* Take away one unknown. What is left is one equation with one unknown, and it names the modulus
-    that objects.'
+  note: '*Eliminate first.* Take away one unknown. In these four systems one equation with one unknown is left. If its
+    coefficient does not divide the right side, the absolute value of the coefficient is a modulus that objects. If it does, solve it
+    and look for the other unknown.'
   items:
   - id: dev.nt.remainders.every-clock.half-and-third/which-systems
     marks:

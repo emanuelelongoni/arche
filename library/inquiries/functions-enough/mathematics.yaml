@@ -45,7 +45,7 @@
   lean: { status: open, scope: To be written. }
 - id: mcshane
   place: 'The law "From a few places to all", try highest, try forced'
-  claim: 'Let $L \ge 0$, let $A$ be a nonempty subset of a metric space and $f : A \to \mathbb R$ with $|f(a) - f(b)| \le L\,d(a,b)$. Then $H(x) = \inf_a (f(a) + L\,d(a,x))$ extends $f$ with the same constant and is the greatest extension of this kind. If $A$ is finite and $L > 0$, all such extensions agree at $x$ exactly if there are $a, b \in A$ with $f(b) - f(a) = L(d(a,x) + d(x,b))$.'
+  claim: 'Let $L \ge 0$, let $A$ be a nonempty subset of a metric space and $f : A \to \mathbb R$ with $|f(a) - f(b)| \le L\,d(a,b)$. Then $H(x) = \inf_a (f(a) + L\,d(a,x))$ extends $f$ with the same constant and is the greatest extension of this kind, and $\sup_a (f(a) - L\,d(a,x))$ is the least. At a single point each value between the two occurs for such an extension. If $A$ is finite and $L > 0$, all such extensions agree at $x$ exactly if there are $a, b \in A$ with $f(b) - f(a) = L(d(a,x) + d(x,b))$.'
   lean: { status: open, scope: To be written. }
 - id: corners
   place: 'Try corners'
@@ -73,11 +73,11 @@
   lean: { status: open, scope: To be written. }
 - id: clock
   place: 'Try clock'
-  claim: 'There are exactly $132$ numbers $h \in [0,1)$ for which $h \ne 12h$ and $h = 144h$ modulo $1$.'
+  claim: 'There are exactly $132$ numbers $h \in [0,1)$ for which $h \not\equiv 12h \pmod 1$ and $h \equiv 144h \pmod 1$.'
   lean: { status: open, scope: To be written. }
 - id: table-of-sums
   place: 'Try fill'
-  claim: 'The entries $r_i + c_j$ of an $m \times n$ table in a set $S$ of cells determine all entries exactly if the bipartite graph of $S$ on the rows and columns is connected. The least size of such an $S$ is $m + n - 1$.'
+  claim: 'Let $m, n \ge 1$. The entries $r_i + c_j$ of an $m \times n$ table in a set $S$ of cells determine all entries exactly if the bipartite graph of $S$ on the rows and columns is connected. The least size of such an $S$ is $m + n - 1$.'
   lean: { status: open, scope: To be written. }
 - id: power-sums
   place: 'Try hidden'
@@ -91,3 +91,41 @@
   place: 'Before try torn'
   claim: 'No continuous map from $[0,1]$ onto $[0,1]^2$ is injective.'
   lean: { status: open, scope: To be written. }
+- id: jump-places
+  place: 'Try jump'
+  claim: 'The map $[0,1)^2 \to [0,1)$ that mixes the decimals of $x$ and $y$, written without endless rows of nines, is discontinuous exactly at the points at which at least one of the two coordinates is positive and has a finite decimal expansion.'
+  lean: { status: open, scope: To be written. }
+- id: no-continuous-root
+  place: 'Before the law "Five sums"'
+  claim: 'There is no continuous $r : [0,20] \to \mathbb R$ such that $r(c)$ is a zero of $x^7 + 8x^2 + cx + 1$ for each $c$.'
+  lean: { status: open, scope: To be written. }
+- id: bag-distance
+  place: 'Before try torn'
+  claim: 'For $u \le v$ and $u'' \le v''$ one has $\max(|u-u''|, |v-v''|) \le \max(|u-v''|, |v-u''|)$.'
+  lean: { status: open, scope: To be written. }
+- id: rows-of-digits
+  place: 'Too many differences'
+  claim: 'The map $(b_j) \mapsto \sum_{j \ge 1} 2b_j/3^j$ from $\lbrace 0,1 \rbrace^{\mathbb N}$ with the product topology to $\mathbb R$ is continuous and injective.'
+  lean: { status: open, scope: To be written. }
+- id: dimension-of-networks-and-surfaces
+  place: Try curve, the text after it
+  claim: A finite graph with at least one edge has covering dimension $1$, and a nonempty compact surface has covering dimension
+    $2$.
+  lean:
+    scope: To be written.
+    status: open
+- id: network-without-continuation
+  place: More than a number at each place
+  claim: Let $S$ be the star of three segments of length $1$ with the path metric. There is a map from its three ends to $\mathbb
+    R^2$ that does not increase distances and has no extension to $S$ that does not increase distances.
+  lean:
+    scope: To be written.
+    status: open
+- id: no-common-precision
+  place: The price of digits
+  claim: 'Let $\psi_1, \dots, \psi_5 : [0,1]^2 \to \mathbb R$ be continuous and $\delta > 0$. There are $p, r \in [0,1]^2$
+    with $|\psi_q(p) - \psi_q(r)| < \delta$ for all $q$ and a continuous $f$ on $[0,1]^2$ such that $f = \sum_q g_q \circ
+    \psi_q$ implies $|g_q(\psi_q(p)) - g_q(\psi_q(r))| \ge \frac15$ for some $q$.'
+  lean:
+    scope: To be written.
+    status: open

@@ -41,6 +41,19 @@ Done. `https://www.arche.academy/api/account` answers `"on":true` when both sett
 
 They take effect with the next deployment. The morning after, the store should hold a file `nightly/<date>.jsonl.gz`.
 
+**Editors, who comment on the live site.** The code is written and waits for one setting:
+
+1. In Vercel under **Settings → Environment Variables** add `EDITORS`: the email address of the first editor, the one they sign in with, marked Sensitive, for Production. Several addresses stand with commas between them. It takes effect with the next deployment. Do not write an address of an editor into this repository, which is public.
+2. That editor signs in and finds a green button at the bottom left of every page. Under *All comments* (`/editorial`) they can tag further editors by address, at once and without a deployment.
+
+**Claude, who works on the comments.** The code is written and waits for one key, saved in two places. Without it the comments are only read on the site:
+
+1. Make a random key of at least 32 characters, for instance in a password manager. Nobody has to know it afterwards, and it belongs in no chat and no file.
+2. In Vercel under **Settings → Environment Variables** add it as `EDITORIAL_KEY`, marked Sensitive, for Production. It takes effect with the next deployment.
+3. In the cloud environment in which Claude works, add it as a network secret for `www.arche.academy`, sent as the header `Authorization` with the value `Bearer ` and then the key.
+
+To stop Claude's access at once, delete the network secret. To change the key, change both.
+
 **Assistants that see a reader's study.** The code is written and waits for you ("The connector" in [README.md](README.md)). Do it in this order, once the release with it is online:
 
 1. In the Neon Console, on the branch `main` (production), under **Settings → Better Auth → OAuth provider**, switch it on. **Login page URL**: `https://www.arche.academy/connect`. **Consent page URL**: `https://www.arche.academy/connect/allow`. **MCP Server URL**: `https://www.arche.academy/mcp`. Leave dynamic client registration off: Claude does not need it.

@@ -4,10 +4,10 @@
   say: The size of its terms is multiplied by $\frac{k + 1}\lambda$ each time, and this is larger than $1$ from some place on.
 - part: The error, exactly
   ask: How large is the error after $N$ terms?
-  say: Smaller than the first term left out, and of the same sign. For it is the integral of $\frac{t^N}{1 + t}e^{-\lambda t}$.
+  say: It is $(-1)^N$ times the integral of $\frac{t^N}{1 + t}e^{-\lambda t}$. So it has the sign of the first term left out and is smaller in size.
 - part: How good is the best stop?
-  ask: Where should one stop, and what is the error there? What is fixed first in the promise of an asymptotic expansion?
-  say: Near the smallest term, and there the error is about as small as $e^{-\lambda}$. First the number of terms is fixed, then $\lambda$ grows.
+  ask: For the series with $k!$, where should one stop, and what is the error there for large whole $\lambda$? What is fixed first in the promise of an asymptotic expansion?
+  say: After $\lambda$ terms, next to the smallest ones, and there the error is about $\sqrt{\frac\pi{2\lambda}}\,e^{-\lambda}$. First the number of terms is fixed, then $\lambda$ grows.
 - part: Half of the last term
-  ask: Why is the error at the best place about half of the next term?
+  ask: Why is the size of the error at the best place about half of the size of the next term, for large whole $\lambda$?
   say: In the remainder the place $t = 1$ wins, and there the factor $\frac1{1 + t}$ is $\frac12$.

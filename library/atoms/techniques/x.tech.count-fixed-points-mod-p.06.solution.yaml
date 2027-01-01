@@ -21,6 +21,10 @@ references:
 - grp.sylow.counting
 - grp.sylow.eg-order-twenty
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The solution uses the theorem to restrict $n_2$ to the divisors of $3$ that are odd and $n_3$ to the divisors of $16$ that are $1$ modulo $3$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

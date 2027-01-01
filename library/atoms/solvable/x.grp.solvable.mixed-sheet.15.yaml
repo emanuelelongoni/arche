@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and the subgroup $M \cap N$ are normal subgroups of $G$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: recognise
+  reason: The quotient $G/(M \cap N)$ is legitimate because $M \cap N$ is again normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/M$, $G/N$ and $G/(M \cap N)$ are the objects whose solvability is at issue.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question asks for solvability of $G/(M \cap N)$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The requested bound in terms of derived length requires the definition of the derived series and derived length.

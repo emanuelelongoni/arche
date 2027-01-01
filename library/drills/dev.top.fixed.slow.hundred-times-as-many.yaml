@@ -4,7 +4,7 @@ piles:
   title: Find the ruler
   show: 2
   place: after the theorem on slow arrival
-  note: '*Read off $q$ and $c$.* What is lost in one step is about $c\,x^{q+1}$. Then $u = x^{-q}$ grows by about $qc$.'
+  note: '*Read off $q$ and $c$.* What is lost in one step is about $c\,x^{q+1}$. Then what a step adds to $u = x^{-q}$ tends to $qc$ along an orbit that tends to $0$ from the right.'
   items:
   - id: dev.top.fixed.slow.hundred-times-as-many/constants
     marks:
@@ -25,7 +25,7 @@ piles:
     answer:
     - 1/2
     - 1/4
-    explanation: For $f$ we have $q = 1$, $c = 2$, and $\frac1x$ grows by nearly $2$. For $g$ we have $q = 2$, $c = 2$, and $\frac1{x^2}$ grows by nearly
+    explanation: For $f$ we have $q = 1$, $c = 2$, and what a step adds to $\frac1x$ tends to $2$. For $g$ we have $q = 2$, $c = 2$, and what a step adds to $\frac1{x^2}$ tends to
       $4$.
     lean:
       status: open
@@ -50,10 +50,10 @@ piles:
     notes:
     - That is the sine, where the first lost term has the power three.
     - ''
-    - The ruler grows by $\frac12$. What does this say for $\frac1u$?
+    - The ruler grows by nearly $\frac12$ in the long run. What does this say for $\frac1u$?
     - The slope is $1$, not $\frac12$.
     answer: 1
-    explanation: $\ln(1 + x) = x - \frac{x^2}2 + \cdots$, so $q = 1$ and $c = \frac12$. The ruler $\frac1x$ grows by nearly $\frac12$, so $x_n \approx \frac2n$.
+    explanation: $\ln(1 + x) = x - \frac{x^2}2 + \cdots$, so $q = 1$ and $c = \frac12$. For $x > 0$ we have $0 < \ln(1 + x) < x$. So the orbit falls and stays positive, and its limit is a fixed point, which can only be $0$. Thus the theorem applies. The ruler $\frac1x$ grows by nearly $\frac12$ in the long run, and $\frac n2 x_n \to 1$.
     lean:
       status: open
       scope: To be written.
@@ -75,11 +75,11 @@ piles:
     - smallest for $x - x^2$, largest for $x - x^4$
     - smallest for $\frac9{10}x$, largest for $x - x^4$
     notes:
-    - For $x < 1$ is $x^4$ larger or smaller than $x^2$?
+    - For $0 < x < 1$, is $x^4$ larger or smaller than $x^2$?
     - What does $0.9^n$ do against $\frac1n$?
     - ''
     answer: 2
-    explanation: They behave like $\frac1n$, $\bigl(\frac1{3n}\bigr)^{1/3}$ and $0.9^n$. In the long run each power of $n$ loses against $0.9^n$. A step
+    explanation: The first two are about $\frac1n$ and $\bigl(\frac1{3n}\bigr)^{1/3}$ in the long run, and the third is exactly $0.9^n$ times its start. For every fixed $A > 0$ the number $0.9^n$ is smaller than $\frac An$ and than $A\bigl(\frac1{3n}\bigr)^{1/3}$ from some $n$ on. A step
       that takes away less, like $x^4$, is slower.
     lean:
       status: open
@@ -106,7 +106,7 @@ piles:
     - ''
     - Read the first line of the theorem.
     answer: 1
-    explanation: Put $y = -x$. Then the step becomes $y \mapsto y - y^2$ on the positive numbers, with $c = 1$. So $n\,y_n \to 1$. The theorem itself asks
+    explanation: Put $y = -x$. Then the step becomes $y \mapsto y - y^2$ on the positive numbers, with $c = 1$. For $0 < y < 1$ we have $0 < y - y^2 < y$, so the orbit falls and tends to the only fixed point $0$. So $n\,y_n \to 1$, that is $n\,x_n \to -1$. The theorem itself asks
       for $c > 0$ and for positive points.
     lean:
       status: open
@@ -151,7 +151,7 @@ piles:
     form: yesno
     question: For the step $x - x^2$ let $x_n$ and $y_n$ be the orbits of $\frac12$ and of $\frac14$. Does $\frac{x_n}{y_n}$ tend to $1$?
     answer: true
-    explanation: 'Both $n\,x_n$ and $n\,y_n$ tend to $1$, so the quotient does so too. Here it is easy to see directly: $\frac14$ is the second point of
+    explanation: 'For $0 < x < 1$ we have $0 < x - x^2 < x$, so both orbits stay positive and tend to the only fixed point $0$. By the theorem both $n\,x_n$ and $n\,y_n$ tend to $1$, so the quotient does so too. Here it is easy to see directly: $\frac14$ is the second point of
       the orbit of $\frac12$.'
     lean:
       status: open
@@ -169,7 +169,7 @@ piles:
     form: yesno
     question: 'And for the step $\frac x2$: does the quotient of the orbits of $\frac12$ and of $\frac14$ tend to $1$?'
     answer: false
-    explanation: It is $2$ at each time. A motion with a multiplier between $0$ and $1$ remembers its start as a factor. The slow motion forgets it.
+    explanation: It is $2$ at each time, because after $n$ steps each point is $2^{-n}$ times its start. So under $x \mapsto ax$ with $0 < a < 1$ two positive orbits keep their quotient for ever. The slow motion of the last question forgets it.
     lean:
       status: open
       scope: To be written.

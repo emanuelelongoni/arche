@@ -19,10 +19,10 @@ export default function OwnStar() {
   const wound = all.filter((x) => (g <= 90 ? x >= t && x <= Math.PI / 2 : x <= t && x >= Math.PI / 2)).map((x) => ellipse(x).centre);
   return (
     <>
-      <Dial id="star-d" label={<>The lane {d} m inside</>} value={d} min={0} max={400} step={5} on={far} says={`${d} metres`} />
+      <Dial id="star-d" label={<>The lane {d} m along the inward normals</>} value={d} min={0} max={400} step={5} on={far} says={`${d} metres`} />
       <Dial id="star-t" label="Walk along the northern border" value={g} min={0} max={180} step={2} on={go} says={`place ${g} of 180`} />
       <div className="duo duo--even">
-        <Sheet says="An ellipse, a lane inside, the star of the centres, and a string">
+        <Sheet says="An ellipse, the lane along its inward normals, the star of the centres, and a string">
           <path className="tri-side" d={v.d(BORDER)} />
           <path className="hair" d={v.d(STAR)} />
           <path className="with" d={v.d(all.map((x) => inside(x, d / 100)))} />
@@ -31,7 +31,7 @@ export default function OwnStar() {
           <circle className="crumb" cx={v.x(centre)} cy={v.y(centre)} r={5} />
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p>{d < 50 ? "This lane stops nowhere. It is an oval." : d === 50 ? "This lane stops for the first time, at two tips of the star." : d < 400 ? "This lane stops at four points of the star, and between them it leads backwards in two places." : "This lane stops at the northern and the southern tip of the star, and leads backwards everywhere else."}</p>
+          <p>{d < 50 ? "This lane stops nowhere. It is an oval." : d === 50 ? "This lane stops for the first time, at two tips of the star. It has no sharp point yet." : d < 400 ? "This lane stops at four points of the star, and between them it leads backwards in two places." : "This lane stops at the northern and the southern tip of the star, and leads backwards everywhere else."}</p>
           <p>At your place the border bends with the radius {dec(100 * rho, 0)} m. This is the free part of a string of 400 m that is fixed at the southern tip. {dec(400 - 100 * rho, 0)} m lie along the star.</p>
         </div>
       </div>

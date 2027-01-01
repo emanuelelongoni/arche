@@ -19,6 +19,19 @@ references:
 - grp.foundations.totient
 - grp.foundations.totient-multiplicative
 - grp.products.crt
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It gives step (1) as count 1 and the values $\varphi(4) = 2$ and $\varphi(2)\varphi(2) = 1$ that show the claim is false.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: It gives that the least common multiple of $m$ and $n$ divides $x - y$ whenever both $m$ and $n$ do.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma makes step (4) correct once $\gcd(m, n) = 1$ is added.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: 'It is why (5) is correct: an injective map between the finite sets of $mn$ elements is a bijection.'
 annotations:
   technique_note:
   - None from the registry. The solution tests each step on the smallest witness $m = n = 2$ to locate the failure.

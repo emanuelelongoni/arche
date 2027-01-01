@@ -23,7 +23,7 @@ const step = (a, plus, minus) => `$${Math.abs(a)}$ ${a < 0 ? minus : plus}`;
 export const moduli = [7, 5, 10, 11, 13, 17];
 export const coloured = (p, n, [x, y]) => mod(y - n * x, p) === 0;
 export const survives = (p, n) => mod(n * n + 1, p) === 0;
-/** The nearest coloured dot to (0, 0), other than it, the first one against the clock from the right. */
+/** A coloured dot other than (0, 0) that is nearest to it. Among several, one with the largest first coordinate. */
 export const nearest = (p, n) => {
   let best = [0, p];
   for (let x = -p; x <= p; x++) for (let y = -p; y <= p; y++) if ((x || y) && coloured(p, n, [x, y])) { const d = x * x + y * y, e = best[0] ** 2 + best[1] ** 2; if (d < e || (d === e && x > best[0])) best = [x, y]; }
@@ -130,7 +130,7 @@ export const sumOf = (n, [x, y]) => {
 export const saysExchange = ({ n }, Y, done) => {
   if (done === 4) return `Four squares have gone on each side. With $x_5 = 1$ and $x_6 = 0$ there remains $${sumOf(n, last(Y))}$.`;
   const c = Y[done][done], i = done + 1;
-  return `In $y_${i}$ the number $z_${i}$ has the factor $${tex(c)}$. ${same(c, F(1)) ? `So $y_${i} = z_${i}$ cannot be solved for $z_${i}$. Take the other sign.` : same(c, F(-1)) ? `So $y_${i} = -z_${i}$ cannot be solved for $z_${i}$. Take the other sign.` : "Both signs are possible."}`;
+  return `In $y_${i}$ the number $z_${i}$ has the factor $${tex(c)}$. ${same(c, F(1)) ? `So $y_${i} = z_${i}$ does not determine $z_${i}$. Take the other sign.` : same(c, F(-1)) ? `So $y_${i} = -z_${i}$ does not determine $z_${i}$. Take the other sign.` : "Both signs are possible."}`;
 };
 
 // pack
@@ -146,7 +146,7 @@ export const saysPack = (A) => {
 };
 
 // weigh
-/** The variance of each weight compared with one reading, or null where the weight cannot be found. */
+/** The variance of each weight divided by that of one reading, or null if the weighings do not determine all weights. (One of them may still be determined.) */
 export const variances = (A) => {
   const k = A.length, M = mul(flat(A), A).map((r, i) => [...r.map((x) => F(x)), ...range(k).map((j) => F(i === j ? 1 : 0))]);
   for (let c = 0; c < k; c++) {
@@ -162,8 +162,8 @@ export const variances = (A) => {
 export const value = ([n, d]) => Number(n) / Number(d);
 export const saysWeigh = (A) => {
   const k = A.length, v = variances(A);
-  if (!v) return "These weighings do not determine all weights. Two different sets of weights give the same exact readings.";
+  if (!v) return "These weighings do not determine all weights: two different sets of weights give the same exact readings. So no variances are shown here, even if one of the weights can be found.";
   const worst = v.reduce((x, y) => (value(y) > value(x) ? y : x));
-  if (v.every((x) => same(x, F(1, k)))) return `Every weight has the variance $\\frac1${k}$. With $${k}$ weighings nothing better is possible.`;
-  return `The largest variance is ${same(worst, F(1)) ? "that" : `$${tex(worst)}$ times that`} of a single reading. No plan with $${k}$ weighings gets any weight below $\\frac1${k}$.`;
+  if (v.every((x) => same(x, F(1, k)))) return `Every weight has $\\frac1${k}$ of the variance of a single reading. With $${k}$ weighings nothing better is possible.`;
+  return `The largest variance is ${same(worst, F(1)) ? "that" : `$${tex(worst)}$ times that`} of a single reading. No plan with $${k}$ weighings gets any weight below $\\frac1${k}$ of it.`;
 };

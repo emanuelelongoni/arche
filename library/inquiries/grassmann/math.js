@@ -59,10 +59,11 @@ export const crossing = ([a, b, e], [c, d, f]) => {
 };
 /** What three lines leave to a plate: a point to turn about, a direction to shift in, or nothing. */
 export function plate(lines) {
-  const [p, q, r] = lines, par = (l, m) => Math.abs(l[0] * m[1] - l[1] * m[0]) < 1e-6;
+  const [p, q, r] = lines, par = (l, m) => !crossing(l, m); // the same test as in snap
   if (par(p, q) && par(p, r)) return { shift: [p[0], p[1]] };
   const c = par(p, q) ? crossing(p, r) : crossing(p, q), last = par(p, q) ? q : r;
-  return Math.abs(dot(last.slice(0, 2), c) - last[2]) < 1e-6 ? { centre: c } : {};
+  // the common point may be very far away: then only the direction towards it can be exact
+  return Math.abs(dot(last.slice(0, 2), c) - last[2]) < 1e-8 * (1 + Math.hypot(...c)) ? { centre: c } : {};
 }
 /** A pulled end is drawn to a place where the three lines meet or are parallel, if it is near. */
 export function snap(pin, end, others, near = 7) {
@@ -74,7 +75,7 @@ export function snap(pin, end, others, near = 7) {
   const l = Math.hypot(...dir), u = times((dot(dir, add(end, pin, -1)) < 0 ? -1 : 1) / l, dir), goal = add(pin, times(far, u));
   return Math.hypot(...add(goal, end, -1)) < near ? goal : end;
 }
-export const plateWords = (s, far) => (s.centre || s.shift ? `The plate can begin to move. The arrows show how. ${s.shift ? "The three lines are parallel." : far ? "The three lines meet far outside the picture." : "Look at the three lines."}` : "The plate is held.");
+export const plateWords = (s, far) => (s.centre || s.shift ? `The plate is not held. The arrows show velocities that all three rods allow. ${s.shift ? "The three lines have the same direction." : far ? "The three lines meet outside the picture." : "Look at the three lines."}` : "The plate is held.");
 
 // ---------------------------------------------------------------- the block
 /** The twelve edges of the cube: direction k and the two other coordinates. */
@@ -98,7 +99,7 @@ export function block(on) {
 export function blockWords({ rods, rank }) {
   const n = 6 - rank, r = `${rods} rod${rods === 1 ? "" : "s"}.`;
   if (!n) return `${r} The block is held.${rods > 6 ? " But you have used more than six." : ""}`;
-  return `${r} ${n === 1 ? "One motion is" : `${n} independent motions are`} left.${rods > rank ? ` ${rods - rank === 1 ? "One rod says" : `${rods - rank} rods say`} nothing new.` : ""}`;
+  return `${r} ${n === 1 ? "One independent motion is" : `${n} independent motions are`} left.${rods > rank ? ` You can remove ${rods - rank === 1 ? "one suitable rod" : `${rods - rank} suitable rods together`} without changing the allowed motions, but no more.` : ""}`;
 }
 
 /** Where the block with the six rods of chapter 4 carries x if it goes on with its screw, turned by `deg`. */
@@ -107,7 +108,7 @@ export function along(x, deg) {
   // a full motion with the length sqrt 2 of omega slides by h omega, so by -1/2 for each unit of the angle
   return add(add(add(c, u), add(times(Math.cos(a), v), cross(w, v), Math.sin(a))), w, -a / 2);
 }
-export const screwWords = (deg) => (deg ? `Turned by $${deg}$ degrees about the axis, and at the same time moved along it by $${(Math.abs(deg) * Math.PI / 360).toFixed(2)}$ edges.` : "The block at the beginning, with its axis and its six rods.");
+export const screwWords = (deg) => (deg ? `Turned by $${deg}$ degrees about the axis, and at the same time moved along it by about $${(Math.abs(deg) * Math.PI / 360).toFixed(2)}$ edges.` : "The block at the beginning, with its axis and its six rods.");
 
 // ---------------------------------------------------------------- the still point
 /** Sideways velocity of x if everything turns about c with speed 1. */
@@ -118,10 +119,11 @@ export const still = (any) => {
   while (!c[0] && !c[1]);
   return c;
 };
-export const stillWords = (c, l) => {
-  if (!l.length) return "Nothing pressed yet. Look for the point where no arrow appears.";
-  const x = l[l.length - 1], v = about(c, x), n = `${l.length} press${l.length === 1 ? "" : "es"}`;
-  return !v[0] && !v[1] ? `Found with ${n}. Here the block does not move sideways.` : `After ${n}: this point moves with the sideways velocity $(${v.join(", ")})$.`;
+/** `x` is the point pressed last, `k` the number of presses. */
+export const stillWords = (c, x, k) => {
+  if (!k) return "Nothing pressed yet. Look for the point where no arrow appears.";
+  const v = about(c, x), n = `${k} press${k === 1 ? "" : "es"}`;
+  return !v[0] && !v[1] ? `Found with ${n}. Here the block does not move sideways.` : `After ${n}: the point $(${x.join(", ")})$, pressed last, moves with the sideways velocity $(${v.join(", ")})$.`;
 };
 
 // ---------------------------------------------------------------- four rods
@@ -131,7 +133,7 @@ export const fourRods = (c) => [
   [[1, 1, 0], [0, 0, 1]],
   [[c / 2, c / 2, 0.5], [1, -1, 0]],
 ];
-/** The lines from (a, 0, 0) to (0, b, 1) that meet all four rods. */
+/** The lines from (a, 0, 0) to (0, b, 1) that meet or are parallel to each of the four rods. */
 export function common(c) {
   const q = c * c - 2 * c;
   if (q < 0) return [];
@@ -140,8 +142,8 @@ export function common(c) {
 }
 const f2 = (x) => String(Math.round(x * 100) / 100);
 export const fourWords = (c) => {
-  const l = common(c), say = ([a, b]) => `from $(${f2(a)}, 0, 0)$ to $(0, ${f2(b)}, 1)$`;
-  return l.length === 2 ? `Two lines meet all four rods: ${say(l[0])}, and ${say(l[1])}.` : l.length ? `One line meets all four rods${c ? "" : ", if one lets it be parallel to the third"}: ${say(l[0])}.` : "No line meets all four rods. The block still has motions, but no turn.";
+  const l = common(c), exact = l.flat().every((x) => Math.abs(100 * x - Math.round(100 * x)) < 1e-9), say = ([a, b]) => `from $(${f2(a)}, 0, 0)$ to $(0, ${f2(b)}, 1)$`;
+  return l.length === 2 ? `Two lines meet all four rods: ${say(l[0])}, and ${say(l[1])}.${exact ? "" : " The numbers are rounded to hundredths."}` : l.length ? `One line meets all four rods${c ? "" : ", if one lets it be parallel to the third"}: ${say(l[0])}.` : "No line meets all four rods. The block still has motions, but no turn.";
 };
 
 // ---------------------------------------------------------------- the wasted rod
@@ -186,4 +188,4 @@ export function playRim(e, r = 10, l = 10) {
   return lo;
 }
 const deg2 = (x) => (Math.round((x / rad) * 100) / 100).toFixed(2);
-export const playWords = (tenths) => (tenths ? `A play of $${(tenths / 10).toFixed(1)}$ millimetres. The left plate can turn by $${deg2(playMiddle(tenths / 100))}$ degrees, and the right one by $${deg2(playRim(tenths / 100))}$ degrees.` : "No play. Neither plate can move.");
+export const playWords = (tenths) => (tenths ? `A play of $${(tenths / 10).toFixed(2)}$ millimetres. The left plate can turn by about $${deg2(playMiddle(tenths / 100))}$ degrees, and the right one by about $${deg2(playRim(tenths / 100))}$ degrees.` : "No play. Neither plate can move.");

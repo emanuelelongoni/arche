@@ -8,8 +8,8 @@
 - part: In one piece
   ask: How does one say with a map that a space is in one piece?
   say: A space with at least one point is connected exactly if every continuous map from it to $\lbrace 0, 1 \rbrace$ is constant,
-    where every subset of $\lbrace 0, 1 \rbrace$ is open. If a map takes both values, the points behind $0$ and those behind
-    $1$ are two disjoint nonempty open parts.
+    where every subset of $\lbrace 0, 1 \rbrace$ is open. If such a continuous map takes both values, the points behind $0$
+    and those behind $1$ are two disjoint nonempty open parts, and together they are the whole space.
 - part: The parts of the line
   ask: Which sets of real numbers are connected, and what goes wrong with the others?
   say: Those with at least one element that contain with two numbers all numbers between them, that is, the intervals. If
@@ -19,5 +19,6 @@
   ask: Why is the continuous image of a connected space connected, and why is there no such theorem for what lies behind a
     set?
   say: A colouring of the image becomes a colouring of the space, if each $x$ takes the colour of $f(x)$. There it has only
-    one colour. In the other direction two points of different colours may have the same image, as $1$ and $-1$ under $x \mapsto
-    |x|$.
+    one colour. What lies behind a connected set may be in two pieces. Under $x \mapsto |x|$ the points $1$ and $-1$ lie behind
+    the set that contains only $1$. These two points form a space in which each is open alone, so they may have different
+    colours.

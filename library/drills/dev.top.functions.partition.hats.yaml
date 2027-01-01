@@ -19,7 +19,8 @@ piles:
       belief: Divide the depths by their sum.
     form: numbers
     question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
-      but at most $1$. What are the weights at $x = 0.3$?
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$. What are they at $x = 0.3$?
     rows:
     - $\rho_1$
     - $\rho_2$
@@ -44,10 +45,12 @@ piles:
       load: 2
       belief: A weight ends at the border of its set.
     form: numbers
-    question: The same three sets $x < 1$, $0 < x < 3$ and $x > 2$ cover the line.
+    question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$.
     rows:
-    - 'The weight of the first set is $0$ from this point on: $x = {}$'
-    - The weight of the second set is $0$ to the left of $x = {}$
+    - 'The least $t$ such that the weight of the first set is $0$ for all $x \ge t$'
+    - The greatest $t$ such that the weight of the second set is $0$ for all $x \le t$
     - The weights of the second and the third set are equal and not $0$ at $x = {}$
     answer:
     - 2/3
@@ -73,8 +76,7 @@ piles:
     question: Open sets $U_1, \dots, U_n$ cover a space with a distance, and none is the whole space. Let $a_i$ be the distance
       from the outside of $U_i$. Are the functions $\frac{a_i}{a_1 + \dots + a_n}$ continuous with the sum $1$?
     answer: true
-    explanation: They are, and each is $0$ outside its set. But they do not end *before* the border. So a product with a function
-      that grows near the border of $U_i$ may jump. This is why one takes away half of the greatest.
+    explanation: Each distance is continuous. At each point some $a_i$ is positive, because the sets are open and cover the space. So the sum is positive, and one may divide. Each quotient is positive exactly on $U_i$. So it need not end *before* the border, and a product with a function that grows near the border of $U_i$ may jump. This is why one takes away half of the greatest.
     lean:
       status: open
       scope: To be written.
@@ -103,7 +105,7 @@ piles:
     - choose a vector of length $1$ that is perpendicular to a given direction in space
     - choose a solution of a system of linear equations whose coefficients depend on $x$
     - choose a root of a polynomial whose coefficients depend on $x$
-    - choose a symmetric matrix with only positive eigenvalues
+    - choose a real symmetric matrix of a given size with only positive eigenvalues
     notes:
     - ''
     - Is the middle of two opposite vectors allowed?
@@ -114,8 +116,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The solutions of a linear system form a convex set, and so do the symmetric matrices $A$ with $v \cdot Av
-      > 0$ for all $v \ne 0$. Vectors of length $1$ and roots of polynomials do not. There the task may still be solvable
+    explanation: The numbers $\ge g(x)$ form a half line, which is convex, and the solutions of a linear system form a convex set. A real symmetric matrix $A$ has only positive eigenvalues exactly if $v \cdot Av > 0$ for all $v \ne 0$, as one sees in a basis of perpendicular eigenvectors. Averages keep these inequalities. The vectors of length $1$ and the roots of a polynomial need not form convex sets. For $w^2 = 1$ the mean of the roots $1$ and $-1$ is $0$, and this is not a root. There the task may still be solvable
       for some spaces.
     lean:
       status: open
@@ -134,7 +135,7 @@ piles:
     question: Take the part of the circle $|z| = 1$ with $z \ne 1$. Is there a continuous $w$ on it with $w^2 = z$?
     answer: true
     explanation: Let the angle $\varphi$ of $z$ run strictly between $0$ and $2 \pi$, and take the point with the angle $\frac\varphi2$.
-      The allowed values do not form convex sets, and still there is a choice. Convexity is enough, but not necessary.
+      The allowed values do not form convex sets, and still there is a choice. On a space with a distance, if there are continuous choices near each point, convexity is enough for a choice on the whole space. This arc shows that it is not necessary.
     lean:
       status: open
       scope: To be written.
@@ -178,8 +179,7 @@ piles:
       a continuous $f$ with $g(x) < f(x) < h(x)$ for all $x$?
     answer: false
     explanation: For $x \le 0$ we have $f(x) < 1$, and for $x > 0$ we have $f(x) > 1$. So $f(0) < 1$, but $f(0)$ would have
-      to be a limit of values greater than $1$. Near the point $0$ there is no allowed choice at all, so the theorem does
-      not apply. The points with $g(x) < c$ and $h(x) > c$ do not form open sets here.
+      to be a limit of values greater than $1$. So on no open set around $0$ is there a *continuous* allowed choice, and the theorem does not apply. The points with $g(x) < \frac12$ are those with $x \le 0$, and they do not form an open set.
     lean:
       status: open
       scope: To be written.

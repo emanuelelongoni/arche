@@ -6,8 +6,8 @@
 
     1. Choose an irreducible polynomial of degree $4$ modulo $2$ and write the $15$ powers of its root as sums. Is the root a generator? If not, find one.
     2. Make a table or a tool from which one can read products and sums quickly. Which of the two is hard in your notation?
-    3. A friend has chosen another polynomial. Give a list that translates their elements into yours. How many such lists are there?
-    4. Mark the subfields in your table, and mark which elements belong to the same polynomial.
+    3. A friend has chosen another irreducible polynomial of degree $4$ modulo $2$. Give a list that pairs their elements with yours, each with exactly one, so that all sums and products are kept. How many such lists are there?
+    4. Mark the subfields in your table, and mark which elements are roots of the same irreducible polynomial modulo $2$.
   good:
     - "The table has been tested: some products are calculated once with the table and once by hand."
     - "The translation respects one sum and one product that were not used to find it."
@@ -21,16 +21,18 @@
   question: |-
     Write a small program, or work with paper and patience.
 
+    Count only polynomials with leading coefficient $1$.
+
     1. Find all irreducible polynomials of degree at most $6$ modulo $2$ by crossing out products, as one finds primes. Compare their numbers with the formula.
-    2. For each one of degree $4$ and $6$ find the period of the rule that belongs to it. Predict first which periods can occur, and how many polynomials belong to each.
+    2. For each one of degree $4$ and $6$ find the smallest period of a sequence with the rule that belongs to it. Begin with $0, \dots, 0, 1$. Predict first which periods can occur, and how many polynomials belong to each.
     3. Do the same for degree $2$ and $3$ modulo $3$.
     4. State what you have seen as a sentence about $q$ and $n$, and prove it.
   good:
     - "The prediction was written down before the count."
-    - "The sentence says how many polynomials of degree $n$ have a root of a given order."
+    - "The sentence fixes a field with $q$ elements. It says how many irreducible polynomials of degree $n$ over it, with leading coefficient $1$, have a root of a given order."
     - "It is tested in one case that was not used to find it."
   note: |-
-    There are $\varphi(r)$ elements of order $r$ in the field, and they all have the same degree $n$, the least number for which $r$ divides $q^n-1$. So $\frac{\varphi(r)}n$ polynomials belong to $r$. For $q=2$ and $n=6$ the orders are $63$, $21$ and $9$, with $6$, $2$ and $1$ polynomials.
+    Fix a field $\mathbb{F}_q$ with $q$ elements, and count the irreducible polynomials over it with leading coefficient $1$. Let $r \ge 1$ divide $q^n-1$ for some $n \ge 1$, and let $n$ be the least such number. The field with $q^n$ elements has $\varphi(r)$ elements of order $r$. Such an element $x$ returns after $e$ steps $x \mapsto x^q$ exactly if $r$ divides $q^e-1$, so it has the degree $n$ over $\mathbb{F}_q$. So $\frac{\varphi(r)}n$ polynomials belong to $r$, all of degree $n$. For all other $r$ there are none. The polynomial $X$ has the root $0$, which has no order. For $q=2$ and $n=6$ the orders are $63$, $21$ and $9$, with $6$, $2$ and $1$ polynomials.
   why: |-
     *Three counts meet here:* polynomials, elements and periods. If one of them is wrong, the others will tell you.
 - id: teach

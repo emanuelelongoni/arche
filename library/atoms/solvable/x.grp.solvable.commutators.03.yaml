@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both parts are stated with the commutator values $[a,b]$ and $[b,a]$, so that notation must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) concerns elements of a finite group of odd order, so finiteness and the order of a group are used.

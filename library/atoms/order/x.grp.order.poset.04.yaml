@@ -20,3 +20,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The exercise asks which statements hold for posets, including whether a subset with the induced relation is a poset.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The statements concern maximal elements, minimal elements and a greatest or least element.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (b) asks whether a poset with a greatest element must be a chain.

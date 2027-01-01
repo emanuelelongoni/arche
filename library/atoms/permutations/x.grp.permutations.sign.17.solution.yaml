@@ -27,6 +27,25 @@ references:
 - grp.permutations.sign-is-unique
 - grp.permutations.sign-on-a-finite-set
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof checks that $(\sigma\tau) \cdot A = \sigma \cdot (\tau \cdot A)$, which is the defining law of an action on the two-element subsets.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The induced permutation acts on the finite set of two-element subsets, so its sign is the sign of a permutation of a finite set.
+- atom: grp.permutations.sign-is-unique
+  capability: apply
+  reason: The solution concludes that $\chi$ is trivial or equals the sign by the uniqueness theorem for homomorphisms from $S_n$ to the sign group.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The map $\chi$ is obtained by composing $\sigma \mapsto \sigma^{(2)}$ with the sign, so composition of homomorphisms is used.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Part (a) describes $(1 2)^{(2)}$ as a product of $n - 2$ disjoint transpositions together with fixed subsets.
+- atom: comb.count.binomial
+  capability: apply
+  reason: Part (d) counts the swapped pairs of $k$-subsets by the binomial coefficient with parameters $n-2$ and $k-1$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

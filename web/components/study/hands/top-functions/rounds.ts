@@ -19,7 +19,7 @@ const away = (mark: boolean[]): number[] => {
   for (let i = N - 1; i >= 0; i--) d[i] = Math.min(d[i], d[i + 1] + 1);
   return d;
 };
-/** One round: a function between −c/3 and c/3 on the whole interval that has these values where h is in the lower and in the upper third. */
+/** One round, at the grid points only: a function between −c/3 and c/3 that has these values at the grid points of the set where h is in the lower and in the upper third. Between grid points the drawing joins the values, and there the bound for the error need not hold. */
 export const guess = (h: number[], c: number): number[] => {
   const index = Array.from({ length: N + 1 }, (_, i) => i);
   const low = away(index.map((i) => inside(i) && h[i] <= -c / 3));

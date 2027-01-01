@@ -5,7 +5,7 @@
 // the texts and entries, one for the site itself, which is taken only from main and the working branch.
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { gather, run } from "./prepare.mjs";
+import { gather, mergeOptions, run } from "./prepare.mjs";
 
 export function read(words) {
   const [, online, main, base, root, heads] = /^Versions: online (\w{40}), main (\w{40}), base (\w{40}), root (\w{40}), heads ((?:[0-9a-f]{12} ?)*)$/m.exec(words) ?? [];
@@ -21,7 +21,7 @@ if (import.meta.main ?? process.argv[1] === import.meta.filename) {
   await git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*");
   await gather(repo, join(resolve(folder), "site"), [], (step, detail) => console.error(step, detail ?? ""), made);
   const texts = await git("-C", join(resolve(folder), "site"), "rev-parse", "HEAD");
-  const tree = (await git("merge-tree", "--write-tree", "-X", "theirs", made.base, made.main)).split("\n")[0];
+  const tree = (await git(...mergeOptions(join(resolve(folder), "site-attributes")), "merge-tree", "--write-tree", "-X", "theirs", made.base, made.main)).split("\n")[0];
   const site = await git("-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "commit-tree", tree, "-p", made.base, "-p", made.main, "-m", "The site as it was handed off");
   console.log(JSON.stringify({ online: made.online, texts, site }));
 }

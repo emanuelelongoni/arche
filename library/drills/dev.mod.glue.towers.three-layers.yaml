@@ -47,7 +47,7 @@ piles:
       belief: The rule that each joint obeys holds for the tower.
     form: numbers
     question: Layers with $p$ elements are stuck together, so that each two neighbours form $\mathbb Z/p^2$. Which is the
-      smallest number that kills the whole tower?
+      smallest positive whole number that kills the whole tower?
     rows:
     - $p=2$, three layers
     - $p=3$, three layers
@@ -96,16 +96,16 @@ piles:
       belief: Towers are missing over every ring.
     form: choice
     many: true
-    question: For which rings can every tower with a finitely generated top be built?
+    question: Let $k$ be a field. For which rings can every tower with a finitely generated top be built?
     options:
     - $\mathbb Z$
     - $k[t]$
     - $k[t]/(t^2)$
-    - a field
+    - the field $k$
     notes:
     - ''
     - ''
-    - $k[t]/(t^3)$ is what one would need, and there $t^2\ne0$.
+    - Take three layers $k$, with $X=Y=k[t]/(t^2)$. For $e$ over the top $te\ne0$ in the upper two layers, and then $t^2e\ne0$. But $t^2=0$.
     - ''
     answer:
     - 0
@@ -198,9 +198,10 @@ piles:
     - 2
     - 3
     - 1
-    explanation: Over $\mathbb Z$ the relations have a basis, so $\operatorname{Ext}^2=0$. Over $\mathbb Z/4$ and $\mathbb
-      Z/9$ all maps in the list of maps to $\mathbb Z/p$ are $0$. Over $\mathbb Z/6$ every extension splits, because the relations
-      of $\mathbb Z/2$ are a direct summand of the ring.
+    explanation: Over $\mathbb Z$ the relations have a basis, so $\operatorname{Ext}^2=0$. Over $\mathbb Z/p^2$ there are
+      $p$ linear maps $f$ from the ring to $\mathbb Z/p$, and composed with the multiplication by $p$ each becomes $0$, for $f(px)=pf(x)=0$.
+      So nothing is divided out. The ring $R=\mathbb Z/6$ is $2R\oplus3R$, and $K=2R$ are the relations of $\mathbb Z/2$. Lift the projection
+      $R\to2R$ along a surjective map onto $2R$, and restrict the lift to $2R$. This is a section. So $\operatorname{Ext}(K,\mathbb Z/2)=0$.
     lean:
       scope: To be written.
       status: open

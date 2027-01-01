@@ -155,7 +155,7 @@ piles:
       belief: The opposite extension has another module in the middle.
     form: choice
     many: true
-    question: $E$ is an extension of $C$ by $A$. How does one get an extension with the opposite class?
+    question: $E$ is an extension of $C$ by $A$. Which of these give an extension with the opposite class for every $E$?
     options:
     - Put $A$ in by $a\mapsto-a$, and leave the rest.
     - Use the projection $e\mapsto-p(e)$, and leave the rest.
@@ -164,12 +164,13 @@ piles:
     notes:
     - ''
     - ''
-    - Then $e\mapsto-e$ is an equivalence with $E$.
-    - Then it is no extension of $C$ by $A$.
+    - Then $e\mapsto-e$ is an equivalence with $E$. So the class is the same, and in general it is not its own opposite.
+    - This would need maps from $C$ into $E$ and from $E$ onto $A$. In general there are none that fit.
     answer:
     - 0
     - 1
-    explanation: If one puts $-a$ in place of $a$, what the relations have become gets the opposite sign.
+    explanation: If one puts $-a$ in place of $a$, what the relations have become gets the opposite sign. For the projection $-p$
+      take the lift $-w$ in place of $w$, since $(-p)(-w)=pw$. Then the relations go to $-u$ too.
     lean:
       scope: To be written.
       status: open
@@ -191,7 +192,7 @@ piles:
       belief: If the orders are different, the extension splits.
     form: choice
     many: true
-    question: For which $C$ and $A$ does every extension of $C$ by $A$ split?
+    question: For which $C$ and $A$ does every extension of $C$ by $A$ with an abelian group in the middle split?
     options:
     - $C=\mathbb Z/8$, $A=\mathbb Z/15$
     - $C=\mathbb Z/4$, $A=\mathbb Z/2$
@@ -222,7 +223,7 @@ piles:
       load: 2
       belief: After $m$ copies it splits for the first time.
     form: numbers
-    question: How many copies of the extension must one add until the result splits for the first time?
+    question: What is the smallest number $r\ge1$ for which the sum of $r$ copies of the extension splits?
     rows:
     - $12x=8$ over $\mathbb Z$
     - $12x=5$ over $\mathbb Z$

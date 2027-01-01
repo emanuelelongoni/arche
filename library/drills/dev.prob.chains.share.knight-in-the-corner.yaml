@@ -25,7 +25,7 @@ piles:
   - id: dev.prob.chains.share.knight-in-the-corner/king
     marks: {purpose: find-the-shares, capability: apply, about: [lin.positive.graph-walk], needs: [], world: a chessboard, load: 2}
     form: numbers
-    question: A king moves at random on an empty chessboard. It has $3$ moves in a corner, $5$ on each of the other squares at the edge and $8$ on every
+    question: A king moves on an empty chessboard and takes each of its possible moves with the same chance. It has $3$ moves in a corner, $5$ on each of the other squares at the edge and $8$ on every
       square inside. How many moves does the way back to its corner take on average?
     rows:
     - moves
@@ -41,21 +41,20 @@ piles:
     marks: {purpose: find-what-counts, capability: explain, about: [lin.positive.graph-walk], needs: [], world: two towns, load: 2}
     form: choice
     question: In a connected town the square $x$ has two streets and $y$ has two streets as well. The square $x$ is in the busy centre, $y$ is at the end
-      of a long quiet road. Which one is visited more often in the long run by a walker who chooses the next street by chance?
+      of a long quiet road. A walker takes each of the streets at a square with the same chance. For which of the two is the mean share of the time in the long run larger?
     options:
-    - Both equally often
-    - $x$, because more ways lead through the centre
-    - $y$, because the walker is caught on the long road
+    - For neither, the two are equal.
+    - For $x$, because more ways lead through the centre
+    - For $y$, because the walker is caught on the long road
     - This depends on where the walker begins.
     notes:
     - ''
     - Only the streets that touch the square count. Many ways lead through the squares near $x$, but only two streets lead into $x$ itself.
-    - They stay there for a long time once they are there. But they come there rarely.
-    - In a connected town the shares in the long run do not depend on it.
+    - However long they stay near the end of the road, only the number of streets at $y$ itself counts in the long run.
+    - In a connected town with finitely many streets the mean shares in the long run do not depend on it.
     answer: 0
-    explanation: 'The share is the number of streets at the square divided by twice the number of all streets. So it is the same for $x$ and $y$. What differs
-      is the pattern of the visits: at the end of the long road they come in groups with long pauses, and in the centre they are spread more evenly. The
-      average does not see this.'
+    explanation: 'The mean share tends to the number of streets at the square divided by twice the number of all streets. So it is the same for $x$ and $y$. How the visits
+      are spread in time can be different, but this depends on the whole map, and we do not know it. The average does not see it.'
     lean:
       status: open
       scope: To be written.
@@ -85,7 +84,7 @@ piles:
     marks: {purpose: count-visits, capability: apply, about: [prob.chains.kac.proof], needs: [], world: a city with shares, load: 2}
     form: numbers
     question: The stationary shares of three squares $a$, $b$, $c$ are $\frac12$, $\frac13$ and $\frac16$, and one can get from everywhere to everywhere.
-      How often is a walker at $b$ on average between two visits to $a$? How often between two visits to $c$?
+      How often is a walker at $b$ on average between a visit to $a$ and the next visit to $a$? How often between a visit to $c$ and the next one?
     rows:
     - between visits to a
     - between visits to c
@@ -101,7 +100,7 @@ piles:
   - id: dev.prob.chains.share.knight-in-the-corner/unique
     marks: {purpose: use-uniqueness, capability: explain, about: [prob.chains.kac.proof], needs: [], world: many round trips, load: 2}
     form: choice
-    question: With the round trips from $a$ one finds a stationary distribution whose value at $a$ is one divided by the average time of the way back to
+    question: In one irreducible chain with finitely many states take two states $a$ and $b$. With the round trips from $a$ one finds a stationary distribution whose value at $a$ is one divided by the average time of the way back to
       $a$. With the round trips from $b$ one finds another one. Why are they equal?
     options:
     - Because an irreducible chain has only one stationary distribution.
@@ -128,7 +127,7 @@ piles:
   - id: dev.prob.chains.share.knight-in-the-corner/exists
     marks: {purpose: tell-apart, capability: recognise, about: [prob.chains.share], needs: [], world: two states, load: 1}
     form: yesno
-    question: A walker changes between two rooms in every step. Is it true that the average share of the time in the first room tends to $\frac12$, although
+    question: A walker begins in the first of two rooms and changes the room in every step. Is it true that the average share of the time in the first room tends to $\frac12$, although
       the chance to be there after $t$ steps has no limit?
     answer: true
     explanation: After $t$ steps the chance is $1$ or $0$, in turn. So it has no limit. The average of $1, 0, 1, 0, \ldots$ over the first $n$ times is
@@ -169,7 +168,8 @@ piles:
     - The speed does not occur in the shares.
     answer: 0
     explanation: At even times the knight stands on a square of its first colour. The shares of these $32$ squares have the sum $\frac12$, because every
-      move leads from one colour to the other. So within this half each share counts twice. At odd times the chance is $0$, and the average of $\frac1{84}$
+      move leads from one colour to the other. So on this half the shares, each taken twice, are a distribution, and two moves do not
+      change it. Looked at after every second move, the walk forgets its start among these $32$ squares, so its chances tend to these numbers. At odd times the chance is $0$, and the average of $\frac1{84}$
       and $0$ is $\frac1{168}$.
     lean:
       status: open

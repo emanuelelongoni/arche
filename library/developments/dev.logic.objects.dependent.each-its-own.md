@@ -5,6 +5,8 @@ status: draft
 commission: the reading "dependent" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.dependent.each-its-own/checks/
 mathematics: dev.logic.objects.dependent.each-its-own/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -75,6 +77,8 @@ A type can promise as much as one likes. The more it promises, the more its elem
 :::
 
 ::drills families
+
+::live log-objects/run-the-proof
 
 ## Moving things about
 
@@ -149,6 +153,8 @@ So there are two readings of "for every $s$, this or that". One says that each $
 Not all sentences of this form are lost. For every number $n$ one can find out whether it is prime: try the divisors. For every sequence one can find out whether there is a $1$ among the first thousand members. *This* is what an element of $\prod_x (B(x) + \neg B(x))$ is: a procedure that decides $B$.
 
 ::drills answers
+
+::live log-objects/reading-machine
 
 :::recall guess
 Each answer lies in its own type $L(n)$, and the function in $\prod_n L(n)$. All the lists together, each with its length, form $\sum_n L(n)$.

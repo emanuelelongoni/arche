@@ -16,7 +16,7 @@ Here is a proof that in *every* triangle $ABC$ the sides $AB$ and $AC$ are equal
 
 *If the bisector of the angle at $A$ is perpendicular to $BC$*, the triangle is its own mirror image, and the claim is clear.
 
-*Otherwise* the bisector meets the perpendicular in the middle of $BC$ in a point $K$. From $K$ drop the perpendiculars to the lines $AB$ and $AC$, with the feet $E$ and $F$.
+*Otherwise* the bisector, drawn from $A$ as a ray without an end, meets the perpendicular in the middle of $BC$ in a point $K$. From $K$ drop the perpendiculars to the lines $AB$ and $AC$, with the feet $E$ and $F$.
 
 1. The point $K$ is on the bisector. So $|AE| = |AF|$ and $|KE| = |KF|$.
 2. The point $K$ is on the perpendicular in the middle of $BC$. So $|KB| = |KC|$.
@@ -34,9 +34,9 @@ The first suspicion falls on the congruent triangles, for that is where the work
 :::pause
 Find $K$, $E$ and $F$ for this triangle, and test the steps one by one.
 +++
-The bisector is the line $x_1 = x_2$. The middle of $BC$ is $(2, \frac32)$, and the perpendicular there consists of the points $(2 + 3t, \frac32 + 4t)$. For $t = \frac12$ both coordinates are equal, so $K = (\frac72, \frac72)$, $E = (\frac72, 0)$ and $F = (0, \frac72)$.
+The bisector is the ray $x_1 = x_2 \ge 0$. The middle of $BC$ is $(2, \frac32)$, and the perpendicular there consists of the points $(2 + 3t, \frac32 + 4t)$. For $t = \frac12$ both coordinates are equal, so $K = (\frac72, \frac72)$, $E = (\frac72, 0)$ and $F = (0, \frac72)$.
 
-The distances from the two sides: $|AE| = |AF| = \frac72$ and $|KE| = |KF| = \frac72$. True. The distances from $B$ and $C$: $|KB|^2 = \frac14 + \frac{49}4$ and $|KC|^2 = \frac{49}4 + \frac14$. True. The third sides: $|EB| = \frac12$ and $|FC| = \frac12$. True.
+The feet have the same distance from $A$, $|AE| = |AF| = \frac72$, and $K$ has the same distance from the *lines* $AB$ and $AC$, $|KE| = |KF| = \frac72$. True. The distances from $B$ and $C$: $|KB|^2 = \frac14 + \frac{49}4$ and $|KC|^2 = \frac{49}4 + \frac14$. True. The third sides: $|EB| = \frac12$ and $|FC| = \frac12$. True.
 
 The last line: $|AB| = \frac72 + \frac12 = 4$. True. But $|AC| = 3$, and $\frac72 + \frac12 = 4$. *False.*
 :::
@@ -45,12 +45,12 @@ All the congruences are right. The mistake is in the last line, which looks as i
 
 ::live geo-triangle/own-drawing
 
-Pull the corners. In the drawing of the proof the point $K$ is inside the triangle. In truth it is outside whenever $|AB| \ne |AC|$. The circle through the corners shows why: the point that halves the arc from $B$ to $C$ away from $A$ is on the bisector, because equal arcs are seen from $A$ under equal angles, and it is equally far from $B$ and $C$. So $K$ is this point. (From [these middles of the arcs](/read/dev.geo.triangle.arcs.ring-and-coin) one can later compute the centre of the inscribed circle.)
+Pull the corners. In the drawing of the proof the point $K$ is inside the triangle. In truth it is outside whenever $|AB| \ne |AC|$. The circle through the corners shows why: the point that halves the arc from $B$ to $C$ away from $A$ is on the bisector, because equal arcs are seen from $A$ under equal angles, and it is equally far from $B$ and $C$. So $K$ is this point. The line $BC$ separates the two arcs, so $K$ and $A$ are on different sides of it, and the triangle is on the side of $A$. (From [these middles of the arcs](/read/dev.geo.triangle.arcs.ring-and-coin) one can later compute the centre of the inscribed circle.)
 
 :::pause
 Can you see this without a drawing? Suppose that $E$ is between $A$ and $B$ and that $F$ is between $A$ and $C$. What does the proof then show?
 +++
-Then all four steps are correct, and $|AB| = |AC|$. The same holds if both feet are beyond, for then both lengths are the same difference. (The feet are never on the other side of $A$, because the angles between the bisector and the sides are smaller than a right angle.) *So in a triangle with $|AB| \ne |AC|$ exactly one foot is on its side.* Read in this way, the false proof is a true proof of something else.
+Then the sums in step 4 are right. Step 3 holds even if $E = B$ or $F = C$, where there is no triangle, for by Pythagoras $|EB|^2 = |KB|^2 - |KE|^2 = |KC|^2 - |KF|^2 = |FC|^2$. So $|AB| = |AC|$. The same holds if both feet are beyond, for then both lengths are the same difference. (The feet are never on the other side of $A$, because the angles between the bisector and the sides are smaller than a right angle.) *So in a triangle with $|AB| \ne |AC|$ exactly one foot is on its side.* Read in this way, the false proof is a true proof of something else.
 :::
 
 ## What a drawing decides
@@ -60,7 +60,9 @@ The text of the proof never says that $F$ lies between $A$ and $C$. It only writ
 - in which order points stand on a line, and on which side of a line a point is;
 - whether three points are exactly on one line, or two lengths exactly equal.
 
-For the second kind take a triangle with the sides $7, 8, 9$. The centre of the inscribed circle seems to lie on the line through the circumcentre and the centroid. It misses this line by a tenth, and [only a proof can say so for certain](/read/dev.geo.triangle.formula.one-odd-power).
+For the second kind take a triangle with the sides $7, 8, 9$. The centre of the inscribed circle seems to lie on the line through the circumcentre and the centroid. It misses this line by $\frac1{\sqrt{89}}$, which is about $0.106$, and only [a calculation][^miss] can say so for certain. [Another page](/read/dev.geo.triangle.formula.one-odd-power) shows that it misses the line in every triangle with three different sides.
+
+[^miss]: Let $A = (0, 0)$, $B = (9, 0)$ and $C = \left(\frac{16}3, \frac{8\sqrt5}3\right)$, so that $|BC| = 7$ and $|CA| = 8$. The circumcentre is $\left(\frac92, \frac3{\sqrt5}\right)$ and the centroid is $\left(\frac{43}9, \frac{8\sqrt5}9\right)$. Both lie on the line $26x - 5\sqrt5\,y = 102$. The centre of the inscribed circle is $\frac{7A + 8B + 9C}{24} = (5, \sqrt5)$. Its distance from the line is $\frac{|130 - 25 - 102|}{\sqrt{676 + 125}} = \frac3{\sqrt{801}} = \frac1{\sqrt{89}}$.
 
 This does not mean that one should do without drawings. One should take out of them each time what one uses, write it down as a sentence, and ask whether it holds for *all* triangles. A second drawing of a quite different triangle often does it. The cheapest test is a triangle with numbers.
 
@@ -70,7 +72,7 @@ This does not mean that one should do without drawings. One should take out of t
 
 In a triangle with two equal sides two [bisectors][^bisector] are equal, those from the ends of the third side. The mirror exchanges them. Is the converse true? *Must a triangle with two equal bisectors have two equal sides?*
 
-[^bisector]: The bisector at $A$ is the segment from $A$ to the opposite side that halves the angle at $A$. Its length is $w_A$.
+[^bisector]: From here on the bisector at $A$ is only the segment from $A$ to the opposite side that halves the angle at $A$. Its length is $w_A$. (In the false proof we needed the whole ray, for $K$ is beyond the side.)
 
 One would like to look for congruent triangles. The bisectors $w_A$ and $w_B$ are equal, the side $AB$ is common, and then an angle is missing. There is no mirror to begin with. This is what makes the converse hard. In 1840 C. L. Lehmus asked Charles Sturm for a purely geometric proof. Sturm passed the question on, and Jakob Steiner was one of the first who found an answer. People have been looking for shorter ones ever since.
 
@@ -79,7 +81,7 @@ First we need the length. Let $U = B - A$ and $V = C - A$, so $|U| = c$ and $|V|
 :::pause
 The arrows $bU$ and $cV$ are equally long. What does this say about their sum? Where does the bisector meet the side $BC$?
 +++
-Both have the length $bc$. So they are two sides of a rhombus, and the diagonal $bU + cV$ halves the angle. The point $A + \frac{bU + cV}{b + c} = \frac{bB + cC}{b + c}$ is on this diagonal, and it is on the segment $BC$, because its weights are positive and have the sum $1$. So it is the end of the bisector.
+Both have the length $bc$. So they are two sides of a rhombus, and the diagonal $bU + cV$ halves the angle. The point $A + \frac{bU + cV}{b + c} = \frac{bB + cC}{b + c}$ is on the ray from $A$ in the direction of this diagonal, because $\frac1{b + c} > 0$. And it is on the segment $BC$, because its weights are positive and have the sum $1$. So it is the end of the bisector.
 :::
 
 So $w_A = \frac{|bU + cV|}{b + c}$. The scalar product is known from the sides, $2\langle U, V\rangle = b^2 + c^2 - a^2$, and
@@ -118,7 +120,7 @@ Q = ab(a + b) + 3abc + (a + b)c^2 + c^3 .
 
 It looks as if this second proof were pure algebra. But at one place it says "positive". *Is this word necessary?*
 
-An algebraic identity does not know what the letters mean. So put $-c$ in the place of $c$. The formula for $w_A^2$ becomes $\frac{bc\,(a^2 - (b - c)^2)}{(b - c)^2}$, and this is also a square of a length. It belongs to the bisector of the [exterior angle][^exterior] at $A$, measured from $A$ to the line $BC$ (if $b \ne c$). So the identity speaks about exterior bisectors, too. But now $Q$ contains minus signs.
+An algebraic identity does not know what the letters mean. So put $-c$ in the place of $c$. The formula for $w_A^2$ becomes $\frac{bc\,(a^2 - (b - c)^2)}{(b - c)^2}$, and this is also a square of a length. It belongs to the bisector of the [exterior angle][^exterior] at $A$, measured from $A$ to the line $BC$ (if $b \ne c$). In the same way $w_B^2$ becomes the square for the exterior bisector at $B$ (if $a \ne c$). So for $b \ne c$ and $a \ne c$ the identity speaks about exterior bisectors, too. But now $Q$ contains minus signs.
 
 [^exterior]: ![exterior]
   Two equal exterior bisectors $AD$ and $BE$ in a triangle with three different sides.
@@ -128,9 +130,9 @@ The triangle with the sides $a = 19 + \sqrt{41}$, $b = 50$, $c = 40$ has two equ
 :::
 
 :::pause
-Somebody announces a proof of the theorem on bisectors that uses only identities between the sides, and never that something is positive. Why can you put it aside without reading it?
+Somebody announces a proof of the theorem on bisectors that uses only identities between the sides, and never that something is positive. Put $-c$ in the place of $c$ in every step. What must go wrong?
 +++
-The identities stay true if $c$ is replaced by $-c$. Then the same proof would show the theorem for exterior bisectors. But there it is false. *So each proof must at some place use a sign*, or something else that is different for the exterior angles.
+An identity stays true wherever its two sides have a meaning. If this were so for all steps, the same proof would show the theorem for exterior bisectors. But there it is false. *So each proof must at some place use a sign*, or something else that is different for the exterior angles. That can be hidden in a division: to cancel the factor $Q$ one must know that it is not $0$, and for the triangle above it becomes $0$ when $c$ is replaced by $-c$.
 :::
 
 The same thing decided about the false proof at the beginning: a sum and a difference, that is, a sign.
@@ -157,7 +159,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Test a proof on one example with numbers. If the result is false there, go through the steps with the numbers, and the wrong one shows itself.
 - From a drawing one takes silently the order of points. Say it as a sentence, and ask whether it always holds.
 - If a converse has no symmetry to start with, compare the unequal cases. If "smaller" always leads to "larger", then "equal" can only come from "equal".
-- Ask of a proof where it uses a sign. If it uses none, it also proves what comes out if the signs are changed, and this may be false.
+- Ask of a proof where it uses a sign. Change a sign in all its steps, in the hypotheses too. If the changed hypotheses hold and every step keeps its meaning and stays valid, the changed conclusion is proved as well. If you know that this conclusion is false, look for the step that fails, for example a division by something that has become $0$.
 :::
 
 ## Problems
@@ -189,5 +191,5 @@ Compute $P$. On which side of the line $BP$ are $A$ and $E$?
 +++
 The first perpendicular is $x_1 = 1$. The condition $|PD| = |PE|$ for $P = (1, y)$ is $1 + (y - 5)^2 = 16 + (y - 4)^2$, so $y = -3$ and $P = (1, -3)$. Then $|PA|^2 = |PB|^2 = 10$ and $|PD|^2 = |PE|^2 = 65$, and $|AD| = |BE| = 5$. So the two triangles are congruent, as the proof says. The angles $PAD$ and $PBE$ both have the cosine $\frac{-15}{5\sqrt{10}}$, so they are about $161.6^\circ$. The angles $PAB$ and $PBA$ are both about $71.6^\circ$.
 
-At $A$ everything is right: the ray $AB$ lies between $AP$ and $AD$, and $161.6^\circ - 71.6^\circ = 90^\circ$. At $B$ the angle $ABE$ has the cosine $\frac{-6}{2 \cdot 5} = -\frac35$, so it is about $126.9^\circ$. And $71.6^\circ + 126.9^\circ \approx 198.4^\circ$ is larger than $180^\circ$. So the ray $BA$ does *not* lie between $BP$ and $BE$ within the angle $PBE$. This angle opens to the other side, and it is $360^\circ$ minus the sum. *The subtraction at $B$ is wrong.* The drawing that goes with this proof shows $E$ on the wrong side of the line $BP$.
+At $A$ everything is right: the ray $AB$ lies between $AP$ and $AD$, and $161.6^\circ - 71.6^\circ = 90^\circ$. At $B$ the angle $ABE$ has the cosine $\frac{-6}{2 \cdot 5} = -\frac35$, so it is about $126.9^\circ$. Their sum, computed before rounding, is about $198.4^\circ$ and larger than $180^\circ$. So the ray $BA$ does *not* lie between $BP$ and $BE$ within the angle $PBE$. This angle opens to the other side, and it is $360^\circ$ minus the sum. *The subtraction at $B$ is wrong.* The sides can be computed, too: $\det(P - B, A - B) = -6$ and $\det(P - B, E - B) = 5$ have different signs, so $A$ and $E$ are on different sides of the line $BP$. The proof was silent about this.
 :::

@@ -4,7 +4,7 @@ piles:
   title: Run the machine
   show: 1
   place: after the first small rules
-  note: '*Watch the window, not the term.* The sequence repeats as soon as a whole window comes again. That a single colour comes again says nothing.'
+  note: '*Watch the window, not the term.* The sequence repeats as soon as a whole window comes again. A single colour can come again before the whole window does, so in general its return alone does not show a period.'
   items:
   - id: dev.fld.power.longest-sequence.five-cards/run-a-rule
     marks:
@@ -17,8 +17,8 @@ piles:
       load: 1
       belief: The period is found by watching single terms.
     form: numbers
-    question: Over $\mathbb{F}_3$ let $u_{k+2}=u_{k+1}+u_k$, and begin with $0,1$. Find the least period, and compare with the largest one that a rule with
-      two places could have.
+    question: Over $\mathbb{F}_3$ let $u_{k+2}=u_{k+1}+u_k$, and begin with $0,1$. Find the least period, and compare with the largest least period of a rule $u_{k+2}=cu_{k+1}+du_k$
+      over $\mathbb{F}_3$.
     rows:
     - least period
     - largest possible period
@@ -26,8 +26,9 @@ piles:
     - 8
     - 8
     explanation: $0,1,1,2,0,2,2,1$ and then $0,1$ again. So the period is $8=3^2-1$. These are the numbers of Fibonacci modulo $3$. The term $0$ returns
-      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. Only a pair of neighbours decides how the sequence goes
-      on.
+      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. One term that comes back is not enough. A pair of neighbours that comes back is, because
+      the rule calculates all later terms from it. No rule has a longer period, whatever $c$ and $d$ are, also for $d=0$. In one least period of a periodic sequence all pairs of neighbours are different.
+      If the pair $0,0$ occurs, the sequence is zero everywhere and has the period $1$. Otherwise there are only $3^2-1=8$ pairs.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/oldest-term-missing
@@ -59,7 +60,7 @@ piles:
   title: The period is an order
   show: 2
   place: after the statement on the period
-  note: '*Do not write the sequence.* If the polynomial is irreducible, find the order of its root. It divides $q^n-1$, and usually only a few powers must
+  note: '*Do not write the sequence.* If the polynomial is irreducible with $c_0\ne0$ and the sequence is not zero everywhere, find the order of the root. It divides $q^n-1$, and usually only a few powers must
     be tested.'
   items:
   - id: dev.fld.power.longest-sequence.five-cards/order-degree-six
@@ -72,14 +73,14 @@ piles:
       load: 2
       belief: An irreducible polynomial gives the longest period.
     form: numbers
-    question: The polynomial $X^6+X^3+1$ is irreducible modulo $2$. The rule is $u_{k+6}=u_{k+3}+u_k$. Which period has a sequence with this rule that is
+    question: The polynomial $X^6+X^3+1$ is irreducible modulo $2$. The rule is $u_{k+6}=u_{k+3}+u_k$. What is the least period of a sequence with this rule that is
       not zero everywhere?
     rows:
-    - period
+    - least period
     answer:
     - 9
     explanation: $(X^3-1)(X^6+X^3+1)=X^9-1$. So the root satisfies $a^9=1$. It does not satisfy $a^3=1$, because then $a^6+a^3+1=3=1\ne0$. So its order
-      is $9$, and not $63$.
+      is $9$, and not $63$. This also shows why the polynomial is irreducible. A proper factor would give an irreducible factor of degree at most $3$, and the order of its root would divide $1$, $3$ or $7$.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/which-lengths-safe
@@ -110,7 +111,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: $7$, $31$ and $127$ are primes. The order of a root $a\ne1$ divides this prime, so it is the prime itself.
+    explanation: $7$, $31$ and $127$ are primes. The order of a root $a\ne1$ divides this prime, so it is the prime itself. The two polynomials for $4$ and $6$ are irreducible, because their roots have the orders $5$ and $9$. If one of them were a product of two polynomials of smaller degree, it would have an irreducible factor of degree at most $2$ for the quartic and at most $3$ for the other. The order of a root of this factor would divide $1$, $3$ or $7$.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/shadow-shorter
@@ -135,7 +136,7 @@ piles:
     - Which period has it?
     answer: 1
     explanation: $1,1,1,\dots$ has the period $1$. The linear map $\lambda$ with $\lambda(1)=\lambda(X)=1$ vanishes on all multiples of $X-1$, and it is
-      not zero. In a field this cannot happen.
+      not zero. Here the class of $X-1$ is not $0$. In a field a linear map that is not zero cannot vanish on all multiples of an element other than $0$.
     lean:
       status: open
 - name: cards

@@ -56,7 +56,7 @@ export default function OwnEquation() {
               No modulus can forbid this equation. It has the solution x = {signed(found[0])}, y = {signed(found[1])} in integers.
             </p>
           ) : all ? (
-            <p>{good.length ? `Up to ${TOP} it is forbidden by ${list(good)}.` : `No modulus up to ${TOP} forbids it. This proves nothing: a larger one may.`}</p>
+            <p>{good.length ? `Up to ${TOP} it is forbidden by ${list(good)}.` : `No modulus up to ${TOP} forbids it. A short search found no solution in integers. These tests alone do not decide whether there is one.`}</p>
           ) : (
             <p className="hands__acts">
               <button type="button" className="drill__link" onClick={() => show(true)}>

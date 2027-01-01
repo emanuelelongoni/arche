@@ -29,6 +29,28 @@ source:
   first: 225
   last: 247
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The map $\Theta$ is defined on the pairs of the semidirect product $\operatorname{Hol}(G) = G \rtimes \operatorname{Aut}(G)$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: '$L = \lambda(G)$ and $R = \rho(G)$ are the groups of left and right translations.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Parts 3 and 4 identify the image of $\Theta$ with the normaliser of $L$ and of $R$ in $\mathrm{Sym}(G)$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The normaliser is stated to be an internal semidirect product $L \rtimes \operatorname{Aut}(G)$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part 2 says that $(g, a) \cdot x = g\, a(x)$ is a faithful action.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 2 says that this action on $G$ is transitive.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part 2 identifies the stabiliser of the point $e$ with $\widehat{A}$.
 relations:
 - relation: uses
   target: grp.permutations.cayley

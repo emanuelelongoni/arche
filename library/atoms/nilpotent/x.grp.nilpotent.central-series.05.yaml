@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It tells the reader what the hypothesis $x \in Z_2(G)$ means in the displayed computation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It fixes what it means that $[x, g]$ is central, the only fact allowed in supplying the blank.
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its statement fixes the conventions $[a,b]=a^{-1}b^{-1}ab$ and $a^b=b^{-1}ab$ by which $[x,g]$ and $[x,g]^h$ are read.

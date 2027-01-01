@@ -31,20 +31,20 @@ export default function Waiting() {
     <>
       <Choose names={ROWS.map((r) => r.name)} at={at} on={setAt} label="A sequence of functions" />
       <p>
-        Allow an error of <Scrub value={e} min={1} max={50} px={10} label="The error in hundredths" show={(v) => dec(v / 100)} on={setE} />, and pull the point.
+        Allow an error of <Scrub value={e} min={1} max={50} px={10} label="The error" show={(v) => dec(v / 100)} on={setE} />, and pull the point.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 440" className="art art--square" role="group" aria-label={`The function that is good enough at the point ${dec(x)}, and below it how long each point has to wait`}>
+        <svg ref={svg} viewBox="0 0 460 440" className="art art--square" role="group" aria-label={`${N ? `The function of the stage ${N}, the first that is good enough at the point ${dec(x)}` : `The function of the stage ${MOST}, which is not yet good enough at the point ${dec(x)}`}, and below it how long each point has to wait, as far as this is at most ${MOST} stages`}>
           <rect className="rl-field" x={L} y={30} width={R - L} height={160} />
           <path className="rl-pale" d={graph((t) => row.f(1, t), X, Y, 0, 1, 200)} />
-          <path className="rl-a" d={graph((t) => row.f(n, t), X, Y, 0, 1, 1200)} />
+          <path className="rl-a" d={graph((t) => row.f(n, t), X, Y, 0, 1, at === 1 ? 2 * n : 1200)} />
           <text x={L + 4} y={22} className="rl-left">
             stage {n}
           </text>
           <path className="axis" d={`M${L} 190H${R}`} />
           <path className="rl-dash" d={`M${round(X(x))} 30V400`} />
           <text x={L + 4} y={238} className="rl-left">
-            how long each point waits
+            how long each point waits, up to {MOST}
           </text>
           <path className="axis" d={`M${L} 400H${R}`} />
           {steps.map(([t, k]) => k > 0 && <circle key={t} className="rl-dot--b" cx={round(X(t))} cy={round(S(k))} r={1.7} />)}
@@ -63,8 +63,8 @@ export default function Waiting() {
             {lonely
               ? `At this point nothing ever happens. But look at the points beside it: they wait longer and longer, and no stage serves for all of them.${at === 0 ? " Here the limit jumps." : " Yet the limit is 0 everywhere, without a jump."}`
               : at === 2
-                ? "One stage is good enough for all points together, the one that is needed at 1. So the limit is continuous."
-                : `Near this point one stage serves for all: take the longest wait in a small interval around it. ${at === 0 ? "Go closer to 1, and it becomes longer." : "Go closer to 0, and it becomes longer."}`}
+                ? "One stage is good enough for all points together, the one that is needed at 1. This is so for every error, since the values at the stage n are at most 1/n. So the limit is continuous."
+                : `Near this point one stage serves for all: take the longest wait in a small interval around it. ${at === 0 ? "The wait can stay the same for a while, but towards 1 it grows without bound." : "The wait can stay the same for a while, but towards 0 it grows without bound."}`}
           </p>
         </Said>
       </div>

@@ -19,7 +19,7 @@ piles:
     - 2/3
     explanation: 'From the third room to the second one goes with the chance $\frac12 \cdot \frac23 = \frac13$, because the weight falls from $3$ to $2$.
       So one stays with the chance $\frac23$. Check: from the second to the third room goes $2 \cdot \frac12 = 1$, and back $3 \cdot \frac13 = 1$. A refused
-      proposal means that one stays and counts this place once more. Who leaves these repetitions out draws from another distribution.'
+      proposal means that one stays and counts this place once more. Whoever counts only the changes of room gets another distribution here. From each end one then always goes to the middle, and from the middle to the first room with the chance $\frac13$ and to the third with $\frac23$. These moves are in balance with the weights $1, 3, 2$.'
     lean:
       status: open
       scope: To be written.
@@ -39,7 +39,7 @@ piles:
     - Only $\frac{\pi_y}{\pi_x}$ occurs, and there the sum cancels.
     answer: 0
     explanation: 'The chance of a state is its weight divided by the sum. In a quotient of two chances the sum cancels. This is the reason why the method
-      is used so much: in physics, in statistics and for sets with side conditions the weights are easy, and their sum is what nobody can calculate. The
+      is used so much: in physics, in statistics and for sets with side conditions one can often calculate each weight easily, while the sum has far too many terms. The
       price is that one does not learn the sum in this way, only draws.'
     lean:
       status: open
@@ -52,8 +52,8 @@ piles:
     answer: true
     explanation: 'The first cell has $3$ choices and each further one has exactly $2$, whatever happened before. So each of the $12$ colourings has the
       chance $\frac13 \cdot \frac12 \cdot \frac12$. The method was unfair when the middle cell came last, because then there were sometimes $2$ choices
-      and sometimes $1$. So it depends on whether the *number* of choices is always the same. On our grid with $9$ colours it is not, in any order: two
-      neighbours of a cell that are coloured before it can have equal or different colours.'
+      and sometimes $1$. So it depends on whether the *number* of choices is always the same. On our grid with $9$ colours it is not, in any order: the
+      last cell has at least two neighbours, and these can have equal or different colours.'
     lean:
       status: open
       scope: To be written.
@@ -76,8 +76,8 @@ piles:
     - 2
     - 2
     explanation: There are $20 \cdot 6 = 120$ instructions. At the cell itself at least $6 - 2 = 4$ colours make the two equal. At each of the $2$ neighbours
-      one colour may do harm. So the average falls from $1$ to at most $1 - \frac{4 - 2}{120}$. Without the exchange there would be $4$ harmful instructions,
-      and nothing would be gained. In general the condition is that there are more than twice as many colours as neighbours.
+      one colour may do harm. So the average falls from $1$ to at most $1 - \frac{4 - 2}{120}$. Without the exchange there could be up to $4$ harmful
+      instructions, and against $4$ good ones the estimate gives nothing. In general the estimate works if there are more than twice as many colours as neighbours.
     lean:
       status: open
       scope: To be written.
@@ -139,8 +139,10 @@ piles:
     answer:
     - 360
     explanation: Here $n = 20$, $\Delta = 2$, $q = 6$. So $\frac q{q - 2\Delta}n = \frac62 \cdot 20 = 60$, and $\log\frac n\varepsilon = \log20 + 3 \approx
-      6$. This makes $360$ steps, $18$ for each cell. There are more than $9 \cdot 10^{13}$ colourings of this ring. The number of steps grows with the
-      number of cells and hardly more, while the number of colourings is multiplied by about $5$ with each new cell.
+      6$. This makes $360$ steps, on average $18$ for each cell. For $n$ cells the number of steps grows like $n\log n$. The number $C_n$ of right
+      colourings is multiplied by about $5$ with each new cell. For a row of $n$ cells has $6 \cdot 5^{n-1}$ right colourings, and those with equal ends
+      are the right colourings of a ring with $n - 1$ cells. So $C_n = 6 \cdot 5^{n-1} - C_{n-1}$, and with $C_3 = 6 \cdot 5 \cdot 4 = 120$ one gets $C_n = 5^n + 5(-1)^n$.
+      For $n = 20$ this is more than $9 \cdot 10^{13}$.
     lean:
       status: open
       scope: To be written.
@@ -168,12 +170,12 @@ piles:
   - id: dev.prob.chains.sample.hundred-cells/proper
     marks: {purpose: watch-the-path, capability: recognise, about: [prob.mixing.path-coupling], needs: [], world: two colourings, load: 2}
     form: yesno
-    question: Two right colourings of a grid differ in exactly two cells that lie side by side. Can one always change one into the other cell by cell, such
-      that the colouring in between is right as well?
+    question: Two right colourings of a grid differ in exactly two cells that lie side by side. Can one always get from one to the other by exactly two changes
+      of a single cell, such that the colouring in between is right as well?
     answer: false
     explanation: Let the two cells be red and blue in the first colouring and blue and red in the second. After one change both would be red or both blue.
-      So the colouring in between is wrong. This is why the chain of the text is defined on all colourings, right or wrong. The wrong ones are only used
-      in the proof, as steps on the way. Whoever begins with a right colouring never leaves the right ones.
+      So the colouring in between is wrong. (With more changes and a third colour there may be a way.) This is why the chain of the text is defined on all colourings, right or wrong. If both walks begin with right colourings, wrong ones
+      are only used in the proof, as steps on the way between the two, and neither walk ever comes to one. The left grid in the experiment begins with a wrong one.
     lean:
       status: open
       scope: To be written.

@@ -81,8 +81,8 @@ export default function Onto() {
             {!rows.length
               ? "D₃, D₅ and D₉ are the symmetries of the regular polygons with 3, 5 and 9 corners. A₄ and A₅ are the even permutations of four and five points, and S₄ consists of all permutations of four points."
               : rows.length < GROUPS.length
-                ? "So far the numbers agree. This proves nothing. Ask for another group."
-                : "All six numbers agree. Counting proves nothing here. But there is a way from one list to the other, and it proves that they describe the same group."}
+                ? "So far the numbers agree. This does not prove that the groups are isomorphic. Ask for another group."
+                : "All six numbers agree. This alone does not prove that the groups are isomorphic. But there is a way from one list to the other, and it proves that they describe the same group."}
           </p>
         )}
       </div>

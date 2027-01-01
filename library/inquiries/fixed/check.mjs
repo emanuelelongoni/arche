@@ -20,6 +20,12 @@ for (let n = 3; n < 60; n += 2) for (let p = 1; p < n; p++) {
   const way = [x];
   for (const s of "RLRL") way.push((x = X.fold(x, s))), words(X.stripWords(way, 1, 3));
   assert.deepEqual(way, [0.5, 0.75, 0.375, 0.6875, 0.34375]);
+  // "about" unless the five decimals are exact, also where the numbers of the computer cannot tell
+  const after = (x0, row) => [...row].reduce((w, s) => [...w, X.fold(w.at(-1), s)], [x0]);
+  assert.match(words(X.stripWords(after(0.5, "RLRL"), 1, 3)), /at \$0\.34375\$/);
+  assert.match(words(X.stripWords(after(0.33, "RLRLRRLLRLLLLLRLLLRLRLRRRLRRRRRLLLLLLLLR"), 1, 3)), /at about \$0\.50192\$/);
+  assert.match(words(X.stripWords(after(0.2, X.rowOf(1, 5)), 1, 5)), /exactly at/);
+  for (let m = 1; m < 100; m++) assert.match(words(X.stripWords([m / 100], 1, 3)), /mark is at \$/);
 }
 
 // one and one over
@@ -53,6 +59,14 @@ for (let i = 0; i < 300; i++) {
   words(X.millWords(a, [x, X.mill(a, x)])), words(X.millWords(b, [x])), words(X.millWords(2, [0, Infinity]));
 }
 assert.match(X.millWords(1, [2, 0.5, -1, 2]), /After 3 steps the walk was back/);
+{ // near the edges of what is shown: no false 0, 1 or ∞
+  let y = 2;
+  for (let k = 0; k < 17; k++) y = X.mill(-0.3, y);
+  assert.match(words(X.millWords(-0.3, [2, y])), /a positive number less than/);
+  assert.match(X.millWords(1, [2, 1e10]), /a positive number more than/), assert.match(X.millWords(1, [1, 0]), /: \$0\.000\$/);
+  assert.match(words(X.stripWords([0.5, 2 ** -18], 1, 3)), /not on it/), assert.match(words(X.stripWords([0.5, 1 - 2 ** -18], 1, 3)), /right edge/);
+  assert.match(words(X.gameWords([[0.0002, 0.0002, 0.9996]], false)), /scissors more than/);
+}
 
 // the field: split, factors, the form, four friends
 for (let i = 0; i < 100; i++) {
@@ -61,7 +75,7 @@ for (let i = 0; i < 100; i++) {
   P.forEach((p, k) => [0, 1].forEach((c) => {
     close(A[k][c] + B[k][c] + m[c], p[c]);
     close(A[(k + 4) % 5][c] + A[(k + 1) % 5][c], A[k][c] / PHI, 1e-9), close(B[(k + 4) % 5][c] + B[(k + 1) % 5][c], -B[k][c] * PHI, 1e-9);
-    // the same corners of the regular forms, moved by one linear map, walk alike: after five signals each is -(factor)^5 times itself or itself
+    // after five signals A is −(φ/2)^5 times itself and B is (1/(2φ))^5 times itself, so after ten both factors are positive
   }));
   close(X.middle(Q)[0], m[0]);
   let U = P;
@@ -81,15 +95,15 @@ close(Math.cos(Math.PI / 5), PHI / 2), close(Math.cos((2 * Math.PI) / 5), 1 / (2
 
 // the machine
 for (const d of [8, 16, 30]) {
-  const all = X.rows(d, 46);
+  const all = X.rows(d, 61), hundred = ([a]) => a[0] === 100n && a[1] === 1n, stays = { 8: 20, 16: 32, 30: 56 }[d];
+  assert.equal(all.findIndex((r, i) => i && hundred(r) && hundred(all[i - 1])), stays), assert(all.slice(stays).every(hundred));
   all.forEach(([, [a, b]], n) => {
     const w = (k) => 4n * 5n ** BigInt(k) - 3n * 6n ** BigInt(k);
     assert.equal(a * w(n), b * w(n + 1));
   });
-  for (let n = 1; n < 45; n++) { const [a, b] = all[n][1], [c, e] = all[n + 1][1]; assert.equal(c * a, e * (11n * a - 30n * b)); }
-  close(Number(X.decimal(all[45][0], 9)), 100, 1e-6), assert(Math.abs(Number(X.decimal(all[45][1], 9)) - 6) < 0.001);
-  assert.match(X.machineWords(all, d), /at \$100\$/);
-  for (let n = 3; n <= 46; n++) words(X.machineWords(all.slice(0, n), d));
+  for (let n = 1; n < 60; n++) { const [a, b] = all[n][1], [c, e] = all[n + 1][1]; assert.equal(c * a, e * (11n * a - 30n * b)); }
+  assert(Math.abs(Number(X.decimal(all[60][1], 9)) - 6) < 0.001);
+  for (let n = 3; n <= 61; n++) assert.equal(/stays there/.test(words(X.machineWords(all.slice(0, n), d))), n > stays);
 }
 assert.equal(X.decimal(X.round([-2n, 3n], 4), 6), "−0.666700"), assert.equal(X.decimal(X.round([99999n, 1n], 3), 1), "100000.0");
 for (const u of [5, 6, 100]) close(111 - 1130 / u + 3000 / u / u, u);
@@ -113,7 +127,8 @@ close(X.near(2, 0.5), 1, 1e-12), assert(X.near(2, 0.49) < 1 && X.near(2, 0.51) >
 // the disc
 for (const k of Object.keys(X.angles)) for (let r = 2; r <= 45; r++) {
   const s = X.spin(X.angles[k], r / 100);
-  words(X.discWords(s));
+  const told = words(X.discWords(s)), d = s.way.map(([x, y]) => Math.hypot(x, y));
+  if (!s.gone) { const [, a, b] = told.match(/between \$([\d.]+)\$ and \$([\d.]+)\$/).map(Number); assert(a <= Math.min(...d) && b >= Math.max(...d) && b - a < Math.max(...d) - Math.min(...d) + 0.0021); }
   if (k === "golden" && r <= 30) assert(!s.gone && Math.min(...s.way.map(([x, y]) => Math.hypot(x, y))) > 0.6 * (r / 100));
 }
 for (let q = 1; q < 2000; q++) { const e = Math.abs(q * PHI - Math.round(q * PHI)); assert(e >= 1 / (4 * q)); }
@@ -124,7 +139,9 @@ for (const K of [1, 1000]) { const f = (x) => x / 2 + K * x * x, end = (x) => { 
   let x = 1, y = 1;
   for (let i = 0; i < 17; i++) x = Math.sqrt(Math.sqrt(5 * x));
   for (let i = 0; i < 9; i++) y = Math.sqrt(Math.sqrt(Math.sqrt(Math.sqrt(125 * y))));
-  close(x, 1.7099759467, 1e-10), close(y, 1.3797296615, 1e-10);
+  assert.equal(x.toFixed(10), "1.7099759466"), (x = Math.sqrt(Math.sqrt(5 * x)));
+  assert.equal(x.toFixed(10), "1.7099759467"), assert.equal(Math.cbrt(5).toFixed(10), "1.7099759467");
+  assert.equal(y.toFixed(10), "1.3797296615"), assert.equal((5 ** 0.2).toFixed(10), "1.3797296615");
   const angle = (P, k) => { const v = [1, 2].map((j) => [0, 1].map((c) => P[(k + j) % 3][c] - P[k][c])); return Math.acos((v[0][0] * v[1][0] + v[0][1] * v[1][1]) / Math.hypot(...v[0]) / Math.hypot(...v[1])); };
   const T = [[0, 0], [5, 0], [1, 3]], len = (i, j) => Math.hypot(T[i][0] - T[j][0], T[i][1] - T[j][1]), half = (len(0, 1) + len(1, 2) + len(2, 0)) / 2;
   const touch = range(3).map((k) => { const [i, j] = [(k + 1) % 3, (k + 2) % 3], t = (half - len(k, j)) / len(i, j); return [0, 1].map((c) => T[i][c] + t * (T[j][c] - T[i][c])); });

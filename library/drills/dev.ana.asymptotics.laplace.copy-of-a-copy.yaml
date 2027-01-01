@@ -43,15 +43,14 @@ piles:
       load: 1
       belief: The light falls like one over the exponent.
     form: numbers
-    question: For the exponent $n$ the light of a lamp is about $0.4$, and near its middle the brightness falls like $1 - at^2$. About how large is the
-      light for the exponent $100n$? By which factor must the glass enlarge more?
+    question: The light of a lamp for the exponent $m$ is about $\sqrt{\frac\pi{am}}$, and its brightness has fallen to $\frac1e$ at about the distance $\frac1{\sqrt{am}}$ from the middle. Suppose that both are already accurate for $m = n$, where the light is $0.4$, and for $m = 100n$. About how large is the light for the exponent $100n$? About how many times as much must the glass enlarge to show this distance as long as before?
     rows:
     - the light
     - the factor
     answer:
     - '0.04'
     - '10'
-    explanation: The width is proportional to $\frac1{\sqrt n}$. A hundred times the exponent makes it ten times smaller.
+    explanation: In the two approximations the light and the distance are proportional to $\frac1{\sqrt m}$. So a hundred times the exponent makes both about ten times smaller.
     lean:
       status: open
       scope: To be written.
@@ -77,7 +76,7 @@ piles:
   title: Find the place, then the number
   show: 2
   place: after the proof of the theorem
-  note: '*Four numbers are enough.* The place $c$, and there $\varphi(c)$, $\varphi''''(c)$ and $g(c)$.'
+  note: '*For a single highest point $c$ inside the interval, as in the theorem and with $g(c) \ne 0$, four numbers give the leading term.* The place $c$, and there $\varphi(c)$, $\varphi''''(c)$ and $g(c)$. With several such points of the same height, add what each one gives. If the sum is not $0$, it is the leading term. If it is $0$, a smaller term may remain.'
   items:
   - id: dev.ana.asymptotics.laplace.copy-of-a-copy/sine-power
     marks:
@@ -98,7 +97,7 @@ piles:
     answer:
     - '2'
     - 1/2
-    explanation: The highest point is $\frac\pi2$. There $\varphi = \ln\sin t$ has the value $0$ and the second derivative $-1$. So the integral is about
+    explanation: The highest point is $\frac\pi2$. Use the theorem on $[\frac\pi4, \frac{3\pi}4]$, since at the ends $0$ and $\pi$ the logarithm is not defined. The rest gives at most $\frac\pi2 \cdot 2^{-n/2}$. At $\frac\pi2$ $\varphi = \ln\sin t$ has the value $0$ and the second derivative $-1$. So the integral is about
       $\sqrt{\frac{2\pi}n}$.
     lean:
       status: open
@@ -139,7 +138,7 @@ piles:
       load: 2
       belief: Of two tops only one can win.
     form: choice
-    question: The exponent $\varphi$ has two highest points of the same height, with $\varphi'' = -1$ at the first and $\varphi'' = -4$ at the second. Let
+    question: On a closed interval the continuous function $\varphi$ is largest at exactly two points, both inside the interval. Near each it is twice continuously differentiable, with $\varphi'' = -1$ at the first and $\varphi'' = -4$ at the second. Let
       $g = 1$. Which share of the integral does the first one give in the limit?
     options:
     - one half
@@ -168,7 +167,7 @@ piles:
       load: 1
       belief: The sign ∼ means that the difference tends to zero.
     form: choice
-    question: '"Laplace''s method gives $n! \sim \sqrt{2\pi n}(\frac ne)^n$. So the error of the formula tends to $0$ as $n$ grows." What is wrong?'
+    question: '"Laplace''s method gives $n! \sim \sqrt{2\pi n}(\frac ne)^n$. So the difference of the two sides tends to $0$ as $n$ grows." What is wrong?'
     options:
     - Only the relative error tends to $0$.
     - The formula is right only for even $n$.
@@ -178,7 +177,7 @@ piles:
     - ''
     - Compute the difference for $n = 10$, where $10! = 3\,628\,800$ and the formula gives $3\,598\,696$.
     answer: 0
-    explanation: The *quotient* tends to $1$. The difference $n! - \sqrt{2\pi n}(\frac ne)^n$ grows without bound. For $n = 10$ it is about $30\,000$, and
+    explanation: The *quotient* tends to $1$, so the relative error tends to $0$. The difference $n! - \sqrt{2\pi n}(\frac ne)^n$ grows without bound. For $n = 10$ it is about $30\,000$, and
       the relative error is below one per cent.
     lean:
       status: open

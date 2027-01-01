@@ -10,7 +10,7 @@ piles:
     marks: {purpose: exchange-as-commutator, capability: apply, about: [grp.renaming.no-sign], needs: [], world: Sym of the integers, load: 2,
       belief: 'What is left of an action on infinitely many points and its copy also moves infinitely many points.'}
     form: numbers
-    question: 'Let $a$ exchange $2k$ and $2k + 1$ for all $k \ge 0$. How many numbers are moved by $a\,s\,a^{-1}s^{-1}$ if $s$ is the step'
+    question: 'Let $a$ exchange $2k$ and $2k + 1$ for all $k \ge 0$ and leave every negative number alone. How many numbers are moved by $a\,s\,a^{-1}s^{-1}$ if $s$ is the step'
     rows:
     - $k \mapsto k + 2$
     - $k \mapsto k + 6$
@@ -25,7 +25,7 @@ piles:
     marks: {purpose: refute-a-sign, capability: recognise, about: [grp.renaming.no-sign], needs: [], world: Sym of the integers, load: 3,
       belief: 'Some rule for even and odd can be saved by giving up a few exchanges.'}
     form: fault
-    question: 'Somebody defends a sign for the hotel: "$a$ exchanges infinitely many pairs, so I call it even. If one pair is taken out, I call the rest odd." Which is the first line that is wrong?'
+    question: 'Somebody defends a sign for the hotel: "The first action $a$ exchanges $2k$ and $2k + 1$ for all $k \ge 0$, and I call it even. If only the exchange of $0$ and $1$ is taken out, I call the rest $b$ odd." Which is the first line that is wrong?'
     options:
     - 'The rest $b$ exchanges $2k$ and $2k + 1$ for all $k \ge 1$, and $ba = (0\,1)$.'
     - 'With $a$ even and $b$ odd, $ba$ is odd, as it should be for an exchange.'
@@ -75,7 +75,7 @@ piles:
   title: Where does it lie?
   show: 3
   place: after the theorem on the four normal subgroups
-  note: '*Count what is moved.* Finitely or infinitely many? And if finitely many, is it even or odd?'
+  note: '*First look at what is moved.* Are these finitely or infinitely many numbers? If finitely many, write the permutation as a product of exchanges and count *these*. And do not forget $e$.'
   items:
   - id: dev.grp.renaming.no-sign.endless-hotel/everything
     marks: {purpose: place-in-the-chain, capability: apply, about: [grp.renaming.normal-in-sym], needs: [], world: Sym of N, load: 2,

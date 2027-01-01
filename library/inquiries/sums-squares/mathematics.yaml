@@ -31,6 +31,10 @@
   place: 'Try mirror'
   claim: 'The reflection $(x,y,z)\mapsto\frac13(x+2y+2z,2x+y-2z,2x-2y+z)$ in the plane $x=y+z$ carries $(x,y,z)\in\mathbb Z^3$ to $\mathbb Z^3$ if and only if $3\mid x-y-z$.'
   lean: {status: open, scope: To be written.}
+- id: twins-in-copper
+  place: 'Try copper'
+  claim: 'Let $F$ be the set of the $(x,y,z)\in\mathbb Z^3$ with $x+y+z$ even. The reflection $(x,y,z)\mapsto\frac13(x+2y+2z,2x+y-2z,2x-2y+z)$ carries $(x,y,z)\in F$ to $F$ if and only if $3\mid x-y-z$, and these points form a subgroup of index $3$ in $F$.'
+  lean: {status: open, scope: To be written.}
 - id: balls-in-four
   place: 'Try pigeons, Try lengths and Try ball'
   claim: 'For an odd prime $p$ and integers $a,b$ with $p\mid a^2+b^2+1$ the set of the $(x,y,z,w)\in\mathbb Z^4$ with $p\mid z-ax-by$ and $p\mid w-bx+ay$ contains a point with $x^2+y^2+z^2+w^2=p$.'
@@ -45,11 +49,23 @@
   lean: {status: open, scope: To be written.}
 - id: fractions-to-whole
   place: 'Try fractions and Try enough'
-  claim: 'If an integer $n\ge1$ is a sum of two squares of rational numbers, it is one of two squares of integers. If there is a rational $6\times6$ matrix $A$ with $AA^{\mathsf T}=nI$, there is an integer one.'
+  claim: 'If an integer $n\ge1$ is a sum of two squares of rational numbers, it is one of two squares of integers. If for some $k\ge1$ there is a rational $k\times k$ matrix $A$ with $AA^{\mathsf T}=nI$, there is an integer one.'
   lean: {status: open, scope: To be written.}
 - id: weighing
   place: 'Try bound and Try perfect'
   claim: 'Let $A$ be an invertible $k\times k$ matrix with entries in $\{0,1,-1\}$. Each diagonal entry of $(A^{\mathsf T}A)^{-1}$ is at least $\frac1k$, and all of them are $\frac1k$ if and only if all entries of $A$ are $\pm1$ and $A^{\mathsf T}A=kI$.'
+  lean: {status: open, scope: To be written.}
+- id: variance-of-a-rule
+  place: 'Try bound'
+  claim: 'If $e_1,\dots,e_k$ are random variables with the mean $0$, the same finite variance $\sigma^2$ and pairwise covariance $0$, then $c_1e_1+\dots+c_ke_k$ has the variance $(c_1^2+\dots+c_k^2)\sigma^2$. If $\sum c_ia_i=1$ with $a_i\in\{0,1,-1\}$, then $\sum c_i^2\ge\frac1k$, with equality if and only if all $a_i=\pm1$ and $c_i=\frac{a_i}k$.'
+  lean: {status: open, scope: To be written.}
+- id: three-things
+  place: 'Try largest'
+  claim: 'For every invertible $3\times3$ matrix $A$ with entries in $\{0,1,-1\}$ the largest diagonal entry of $(A^{\mathsf T}A)^{-1}$ is at least $\frac12$. For the rows $(1,1,1),(1,-1,1),(1,1,-1)$ all three are $\frac12$, for $(1,1,1),(1,-1,0),(1,0,-1)$ they are $\frac13,\frac23,\frac23$.'
+  lean: {status: open, scope: To be written.}
+- id: four-pictures
+  place: 'The remark under the definition of a pack of cards'
+  claim: 'Let any two different cards have exactly one picture in common, let each card have at least three pictures, and let there be two different cards. Then there are four pictures of which no three are on one card.'
   lean: {status: open, scope: To be written.}
 - id: equal-distances
   place: 'Try apart'
@@ -66,4 +82,16 @@
 - id: five-in-six
   place: 'Try five'
   claim: 'There are no five pairwise perpendicular vectors in $\mathbb Z^6$ whose squares of lengths are all $3$.'
+  lean: {status: open, scope: To be written.}
+- id: ellipse
+  place: 'Assignment "The same questions for another form"'
+  claim: 'For $R>0$ the points of the plane with $x^2+2y^2\le R^2$ form a figure with the area $\frac{\pi R^2}{\sqrt2}$.'
+  lean: {status: open, scope: To be written.}
+- id: minus-two
+  place: 'Assignment "The same questions for another form"'
+  claim: 'Let $p$ be an odd prime. Then $-2$ is a square modulo $p$ if and only if $p$ is $1$ or $3$ modulo $8$.'
+  lean: {status: open, scope: To be written.}
+- id: next-larger
+  place: 'Assignment "A portrait of one number"'
+  claim: 'For every integer $n\ge1$ there is a sum of two squares $s$ of integers with $n<s<n+2+2\sqrt2\,\sqrt[4]{n+1}$.'
   lean: {status: open, scope: To be written.}

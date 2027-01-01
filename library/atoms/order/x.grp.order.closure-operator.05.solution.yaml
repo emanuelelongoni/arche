@@ -31,6 +31,40 @@ references:
 - grp.order.false-composite-of-closures
 - grp.order.galois-closure
 - grp.order.galois-closure.proof-apply-the-maps-three-times
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: All six maps are judged against (C1), (C2) and (C3), and the failures and successes are expressed with these axioms.
+- atom: grp.cosets.conjugate-subset
+  capability: apply
+  reason: The check for the union of all conjugates uses the definition of conjugating a subset.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The witness in $S_3$ and the double centraliser map are evaluated from the definition of the centraliser of a subset.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The witness in $S_3$ uses the trivial centre of $S_3$.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The double centraliser map is identified as a closure operator by the statement on double application in that entry.
+- atom: grp.order.eg-commuting-relation
+  capability: apply
+  reason: The double centraliser map is obtained as $\rho\circ\lambda$ from the commuting relation, whose two maps are described in this example.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since N is normal, HN=NH, and the equivalence between HK=KH and HK being a subgroup then gives that HN is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ is what allows $HN$ to be treated as a subgroup, and in the final discussion normality of $H$ is equivalent to $H\subseteq\operatorname{core}_G(H)$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The failures and successes in (f) use the core $\operatorname{core}_G(H)$ and its relation to the subgroups containing it.
+- atom: grp.order.eg-core-as-interior
+  capability: apply
+  reason: The core is known to satisfy order preservation and idempotence and the reverse of (C1), which is the assertion of this interior-operator example.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The final discussion identifies $G\subseteq C_G(G)$ with $G$ being abelian and uses that in an abelian group every centraliser is the whole group.
 annotations:
   technique_note:
   - 'For (d), the move proposed below as *apply a Galois map three times*: $C(C(C(A))) = C(A)$ gives idempotence.

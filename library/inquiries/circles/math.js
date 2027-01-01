@@ -8,18 +8,24 @@ export const say = (x, d = 3) => {
   const s = Math.abs(x) >= 1e6 ? x.toExponential(2) : x.toFixed(d);
   return (/^-0\.?0*$/.test(s) ? s.slice(1) : s).replace("-", "−");
 };
+/** A small distance in words: never 0.0000000. */
+export const small = (x) => (x < 1e-7 ? "less than 0.0000001" : say(x, x < 1e-3 ? 7 : 4));
 export const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 
 // Mirrors: a circle { c, r }, or the line of all x with x·n = h, for a vector n of length 1.
 export const circle = (x, y, r) => ({ c: [x, y], r });
 export const wall = (n, h) => ({ n, h });
+/** The point ∞. A round mirror exchanges it with its centre, and it lies on every line. */
+export const INFINITY = [Infinity, Infinity];
+export const finite = (z) => z.every(Number.isFinite);
 export function reflect(m, z) {
+  if (!finite(z)) return m.n ? INFINITY : [...m.c];
   if (m.n) {
     const t = 2 * (z[0] * m.n[0] + z[1] * m.n[1] - m.h);
     return [z[0] - t * m.n[0], z[1] - t * m.n[1]];
   }
-  const d = sub(z, m.c), k = (m.r * m.r) / (d[0] ** 2 + d[1] ** 2);
-  return [m.c[0] + k * d[0], m.c[1] + k * d[1]];
+  const d = sub(z, m.c), k = (m.r * m.r) / (d[0] ** 2 + d[1] ** 2), out = [m.c[0] + k * d[0], m.c[1] + k * d[1]];
+  return finite(out) ? out : INFINITY;
 }
 /** The image of the circle k in the round mirror m, if k does not go through the centre of m. */
 export function reflectCircle(m, k) {
@@ -56,7 +62,7 @@ export const twoMirrors = (d) => [circle(0, 0, 1), circle(d, 0, 1)];
 /** The images in the order of the chain that begins with the mirror `first`. */
 export function chain(mirrors, z, n, first) {
   const out = [];
-  // the newest mirror is reflected as well: the k-th image is behind the mirror `first`
+  // the outermost reflection is the one in `first`. If the open discs are disjoint and z is outside both, each image is behind this mirror
   for (let k = 1; k <= n; k++) {
     let x = z;
     for (let j = k - 1; j >= 0; j--) x = reflect(mirrors[(first + j) % 2], x);
@@ -68,7 +74,7 @@ export const crowd = (d) => (d < 2 ? [] : d === 2 ? [[1, 0]] : [[(d - Math.sqrt(
 export const sayTwo = (d, z, n) => {
   if (d < 2) return `The mirrors cross at an angle of ${say(Math.acos(Math.abs(1 - (d * d) / 2)) / RAD, 1)}°. All images lie on one circle or line, and they do not come to rest anywhere on it.`;
   const last = chain(twoMirrors(d), z, n, 0).at(-1), goal = crowd(d)[0], e = n ? far(last, goal) : 0;
-  const where = !n ? "" : ` In the left mirror, the image after ${many(n, "reflection")} is ${e < 1e-9 ? "less than a billionth" : say(e, e < 1e-3 ? 7 : 4)} away from the point where they crowd.`;
+  const where = !n ? "" : ` In the left mirror, the image after ${many(n, "reflection")} is ${small(e)} away from the point where they crowd.`;
   return (d === 2 ? "The mirrors touch." : `The mirrors are apart. The gap is ${say(d - 2, 2)}.`) + where;
 };
 
@@ -84,11 +90,14 @@ export const potential = (D, list, z) => list.reduce((s, [x, q], k) => {
   const a = [x, 0], b = [D - x, 0], [p, r] = k % 2 ? [b, a] : [a, b];
   return s + q / far(z, p) + q / far(z, r);
 }, 0);
-/** The charge that is really on each ball: sinh a · Σ ± 1/sinh((k+1)a) with 2 cosh a = D. */
-export const limit = (D) => (D <= 2 ? Math.LN2 : total(charges(D, 4000)));
+/** The charge on each ball for D > 2, up to the 4000th image (the error is less than 1/4002), and for D = 2 its limit from above. */
+export const limit = (D) => {
+  if (!(D >= 2)) throw new RangeError("the balls overlap");
+  return D === 2 ? Math.LN2 : total(charges(D, 4000));
+};
 export const sayBalls = (D, n) => {
   const l = charges(D, n), p = potential(D, l, [-1, 0]);
-  return `${n ? `With ${many(n, "image")} of each first charge` : "With only the two first charges"}, each ball carries ${say(total(l), 5)}. The potential at the far left of the left ball is ${say(p, 5)}, and it should be 1.`;
+  return `${n ? `With ${many(n, "image")} of each first charge` : "With only the two first charges"}, the charges in each ball make ${say(total(l), 5)} together. The potential at the far left of the left ball is ${say(p, 5)}, and it should be 1.`;
 };
 
 // Three touching mirrors over the real line.
@@ -100,14 +109,20 @@ export function wayHome(z, most = 500) {
   for (let k = behind(z); k >= 0 && way.length < most; k = behind(z)) (way.push(k), (z = reflect(THREE[k], z)));
   return way;
 }
-/** All walls over the interval from 0 to 1: pairs of neighbours p/q, r/s, as long as the wall is wider than e. */
+/** All walls over the interval from 0 to 1: pairs of neighbours p/q, r/s, each wall with a width of at least e. */
 export function walls(e, p = 0, q = 1, r = 1, s = 1) {
   return 1 / (q * s) < e ? [] : [[p, q, r, s], ...walls(e, p, q, p + r, q + s), ...walls(e, p + r, q + s, r, s)];
 }
+/** Does the reflection in the mirror k of THREE lift the point z (1), lower it (-1) or keep its height (0)? */
+export const rise = (k, z) => { const t = 1 - 4 * ((z[0] - 0.5) ** 2 + z[1] ** 2); return k < 2 || Math.abs(t) < 1e-12 ? 0 : Math.sign(t); };
+/** A way from a first point [{ z }], with the mirror k as the next one. The same mirror twice leads back to the very point before, without new rounding. */
+export const go = (way, k) => (way.at(-1).k === k ? way.slice(0, -1) : [...way, { k, z: reflect(THREE[k], way.at(-1).z) }]);
 export const NAMES = ["the left line", "the right line", "the circle"];
+/** A positive height in words: never 0.0000. */
+export const sayHeight = (h) => (h < 1e-4 ? "greater than 0 and less than 0.0001" : say(h, 4));
 export const sayRoom = (z, steps, last) => {
   const b = behind(z);
-  return `${last}The point is at ${say(z[0])} ${z[1] < 5e-4 ? "+ a little i" : `+ ${say(z[1])}i`}, at the height ${say(z[1], 4)}. ${b < 0 ? `It is at home after ${many(steps, "reflection")}.` : `It is behind ${NAMES[b]}.`}`;
+  return `${last}The point is at ${say(z[0])} ${z[1] < 5e-4 ? "+ a little i" : `+ ${say(z[1])}i`}, and its height is ${sayHeight(z[1])}. ${b < 0 ? `It is at home after ${many(steps, "reflection")}.` : `It is behind ${NAMES[b]}.`}`;
 };
 
 // Addresses. An interval is [p, q, r, s] for p/q < r/s.
@@ -126,7 +141,9 @@ export function address(x, n) {
 }
 export const runs = (w) => (w.match(/L+|R+/g) ?? []).map((r) => [r[0], r.length]);
 export const sayWord = (w) => (w ? runs(w).map(([l, n]) => (n < 4 ? l.repeat(n) : `${n} × ${l}`)).join(", ") : "still empty");
-/** The digits of the continued fraction of 0 < x < 1. */
+/** The digits of the continued fraction of p/q with whole numbers 0 < p < q, exact. The last one is at least 2. */
+export const euclid = (p, q) => (p ? [Math.floor(q / p), ...euclid(q % p, p)] : []);
+/** An estimate of the first digits of an irrational 0 < x < 1. The rounding errors grow, and for a fraction the end is not found reliably: use euclid. */
 export function digits(x, n) {
   const out = [];
   while (out.length < n && x > 1e-9) { const a = Math.floor(1 / x); out.push(a); x = 1 / x - a; }
@@ -148,14 +165,15 @@ export const sayDust = (d, n) => {
 };
 
 // Two raisins and a die.
-export const front = (m, throws, z) => throws.reduce((x, k) => reflect(m[k], x), z);
-export const back = (m, throws, z) => throws.reduceRight((x, k) => reflect(m[k], x), z);
 export const reduce = (throws) => throws.reduce((w, k) => (w.at(-1) === k ? w.slice(0, -1) : [...w, k]), []);
+// Equal neighbours are crossed out first: far out in a word the rounding errors would grow on the way back.
+export const front = (m, throws, z) => reduce(throws).reduce((x, k) => reflect(m[k], x), z);
+export const back = (m, throws, z) => reduce(throws).reduceRight((x, k) => reflect(m[k], x), z);
 export const sayDie = (m, throws, z) => {
   const n = throws.length;
   if (!n) return "Both raisins lie in the middle.";
   const before = throws.slice(0, -1), a = far(front(m, throws, z), front(m, before, z)), b = far(back(m, throws, z), back(m, before, z)), w = reduce(throws);
-  const d = (x) => (x < 1e-9 ? "by less than a billionth" : `by ${say(x, x < 1e-3 ? 7 : 4)}`);
+  const d = (x) => `by ${small(x)}`;
   return `${many(n, "throw")}, the last one was ${throws.at(-1) + 1}. It moved the left raisin ${d(a)} and the right one ${d(b)}. Without equal neighbours the word has ${many(w.length, "letter")}${w.length ? ` and begins with ${w.slice(0, 8).map((x) => x + 1).join(" ")}` : ""}.`;
 };
 

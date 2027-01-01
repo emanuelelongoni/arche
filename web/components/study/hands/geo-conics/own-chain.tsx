@@ -24,7 +24,7 @@ export default function OwnChain() {
   return (
     <>
       <p>The radius of the circle:</p>
-      <Choose names={["7", "5", "4.1946", "6"]} at={RADII.indexOf(R)} on={(i) => size(RADII[i])} label="The radius of the circle" />
+      <Choose names={["7", "5", "≈ 4.1946", "6"]} at={RADII.indexOf(R)} on={(i) => size(RADII[i])} label="The radius of the circle" />
       <Dial id="steps" label={`${n} ${n === 1 ? "step" : "steps"}`} value={n} min={1} max={40} on={go} />
       <Dial id="first" label="Where to begin" value={t} min={0} max={360} on={move} says={`${t} degrees`} />
       <div className="lamps"><label>
@@ -47,7 +47,7 @@ export default function OwnChain() {
         <div className="duo__say" aria-live="polite">
           <p className="big">{home ? `Home after ${n} steps.` : "Not home."}</p>
           <p>{home ? `The chain has gone around ${rounds === 1 ? "once" : rounds === 2 ? "twice" : `${rounds} times`}.` : "Go on, or begin somewhere else."}</p>
-          {measure && <p>In the new measure each step is {dec(24 * part(R), 2)} marks long, wherever it begins.</p>}
+          {measure && <p>In the new measure each step is {R === 6 ? "about " : ""}{dec(24 * part(R), 2)} marks long, wherever it begins.</p>}
         </div>
       </div>
     </>

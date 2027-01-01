@@ -22,7 +22,7 @@ export function undo(a: Matrix): Matrix {
 }
 export const bracket = (a: Matrix, b: Matrix): Matrix => times(times(a, b), times(undo(a), undo(b))).map((row) => row.map((v) => v + 0));
 
-/** A walk on the grid: each step is x, X (back), y or Y (down). The corner entry grows by the distance from the axis at each step up. */
+/** A walk on the grid: each step is x, X (back), y or Y (down). At a step up the corner entry changes by the horizontal coordinate a, which can be negative, and at a step down by -a. */
 export type Step = "x" | "X" | "y" | "Y";
 export function walk(steps: Step[]): { path: [number, number][]; c: number } {
   let [a, b, c] = [0, 0, 0];

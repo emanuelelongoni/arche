@@ -132,15 +132,24 @@ export const angle = (A) => {
   return (Math.atan2(off, c) * 180) / Math.PI;
 };
 export const axis = (A) => {
-  const v = [A[2][1] - A[1][2], A[0][2] - A[2][0], A[1][0] - A[0][1]], l = Math.hypot(...v);
-  return l < 1e-12 ? null : v.map((x) => x / l);
+  let v = [A[2][1] - A[1][2], A[0][2] - A[2][0], A[1][0] - A[0][1]], l = Math.hypot(...v);
+  // For a half turn about u the matrix A + 1 is 2uu^T, so each column that is not 0 lies on the axis.
+  if (l < 1e-9 && A[0][0] + A[1][1] + A[2][2] < 0) {
+    const k = [0, 1, 2].reduce((m, i) => (A[i][i] > A[m][m] ? i : m), 0);
+    v = [0, 1, 2].map((i) => A[i][k] + (i === k ? 1 : 0));
+    l = Math.hypot(...v);
+  }
+  return l < 1e-9 ? null : v.map((x) => x / l);
 };
 export const size = (deg) => 2 * Math.sin((deg * Math.PI) / 360);
 /** g stays; h is replaced again and again by what remains of the four moves of g and h. */
 export function shrink(alpha, beta, between, steps = 6) {
+  // The steps at which nothing is left for a reason, and not only as far as the computer can calculate: equal axes, a half turn at
+  // a right angle, and for a half turn g the doubling of the angle, if the axes are at a right angle or h is a half turn too.
+  const zero = (k) => k > 0 && (between === 0 || (between === 90 && beta === 180 && k > 1) || (alpha === 180 && ((between === 90 && (2 ** k * beta) % 360 === 0) || (beta === 180 && (2 ** (k + 1) * between) % 360 === 0))));
   const t = (between * Math.PI) / 180, g = turn([0, 0, 1], alpha), out = [];
   let h = turn([Math.sin(t), 0, Math.cos(t)], beta);
-  for (let k = 0; k <= steps; k++) out.push({ angle: angle(h), axis: axis(h) }), (h = fourTurns(g, h));
+  for (let k = 0; k <= steps; k++) out.push({ angle: zero(k) ? 0 : angle(h), axis: zero(k) ? null : axis(h), nothing: zero(k) }), (h = fourTurns(g, h));
   return out;
 }
 
@@ -151,15 +160,27 @@ export const word = (n) => words[n] ?? String(n);
 /** The uses of the machine of which x is made: each is [on or back, the renumbering]. The first is done first. */
 export const useAgain = (uses, h) => [...uses, ...uses.toReversed().map(([on, k]) => [!on, after(k, h)])];
 const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).join("");
-export const sayUses = (uses) => (uses.length > 4 ? `${uses.length} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
+/** `uses` is the list, or only the number, as a BigInt, if there are more than four. */
+export const sayUses = (uses) => (typeof uses === "bigint" ? `${uses} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
 
+/** Whether the picture shows the axis of a turn that is left. Below a millionth of a degree it is not drawn. */
+export const drawn = (r) => !!r.axis && r.angle > 1e-6;
+/** What the ball says about axes that are missing in the picture. */
+export const sayMissing = (list) => (list.slice(1).some((r) => !r.nothing && !drawn(r)) ? " For turns by a millionth of a degree or less no axis is drawn. Whether such a turn is exactly nothing, the picture does not say." : "");
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {
-  const end = list.at(-1).angle;
-  if (list.some((r) => r.angle < 1e-9)) return "Now nothing is left.";
-  return `After five times ${showAngle(end)} are left.`;
+  const end = list.at(-1).angle, k = list.length - 1, after = `After ${many(k, "time").replace(/^\d+/, word(k))}`;
+  if (list.some((r) => r.nothing)) return "Now nothing is left.";
+  if (end < 0.1) return `${after} less than 0.1° is left.`;
+  return `${after} about ${showAngle(end, false, places(list))} are left.${alike(list, places(list)) ? " Some of these angles differ by less than the numbers show." : ""}`;
 }
-export const showAngle = (d) => (d < 1e-9 ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
+/** An angle that the reader has set: a rounded value is marked as such. */
+export const showInput = (d) => (d > 0 && d < 0.1 ? "less than 0.1°" : `${+d.toFixed(2) === d ? "" : "about "}${+d.toFixed(2)}°`);
+export const showAngle = (d, nothing, digits = 1) => (nothing ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(digits)}°`);
+/** Whether two angles in a row are different but would be shown alike. A difference of 1e-9 or less is taken for an error of the calculation. */
+const alike = (list, digits) => list.some((r, k) => k && r.angle >= 0.1 && Math.abs(r.angle - list[k - 1].angle) > 1e-9 && r.angle.toFixed(digits) === list[k - 1].angle.toFixed(digits));
+/** How many digits after the point the angles of this list need, so that one sees them change: at most four. */
+export const places = (list) => [1, 2, 3].find((d) => !alike(list, d)) ?? 4;
 
 /** What the machine says about what is left. */
 export function sayLeft(p, uses) {

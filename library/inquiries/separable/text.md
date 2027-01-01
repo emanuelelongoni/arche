@@ -17,7 +17,7 @@ Sooner or later all boxes are empty, since everything moves to the left. Suppose
 
 *Press a box to change its number, and move.* Then try another prime. How many moves are enough for any row?
 
-After thirteen moves everything would be gone in any case. It never takes so long. And after the first move some boxes are empty that nobody has emptied on purpose.
+After thirteen moves everything would be gone in any case. With the primes here it never takes so long. And if all boxes are full at the beginning, the first move does not only empty the last one. Some others are empty too, and nobody has emptied them on purpose.
 
 Write what lies in box $n$ in front of $x^n$, and add everything up. Then the boxes are a polynomial, and the move is the one that turns $cx^n$ into $ncx^{n-1}$. *It is differentiating.*
 
@@ -63,7 +63,7 @@ $x^{n-1}$ is the derivative of $\frac1nx^n$ if $p$ does not divide $n$. If $p$ d
 $D^{p-1}$ turns $x^m$ into $m(m-1) \cdots (m-p+2)\,x^{m-p+1}$. These are $p - 1$ consecutive numbers. None of them is divisible by $p$ exactly if the next one, $m - p + 1$, is, and so exactly for $m = p-1, 2p-1, \dots$. Different $m$ give different powers of $x$. So $D^{p-1}f = 0$ exactly if these coefficients are $0$.
 :::
 
-So $x^{p-1}$ is the first one without an antiderivative. That is an old acquaintance. Among the ordinary fractions $\frac1x$ has no antiderivative, for there one needs the logarithm. And $x^{p-1} = x^p \cdot \frac1x$, where $x^p$ behaves like a constant.
+So $x^{p-1}$ is the first power of $x$ without an antiderivative. That is an old acquaintance. Among the fractions over the rational numbers $\frac1x$ has no antiderivative. For write such a fraction as $x^{-m}u$, where $u$ is neither $0$ nor infinite at $0$. For $m \le 0$ its derivative is not infinite at $0$. For $m > 0$ its derivative is $x^{-m-1}(xu' - mu)$, and this has at $0$ at least the power $x^2$ in the denominator. So $\frac1x$ never comes out, and in analysis one needs the logarithm there. And $x^{p-1} = x^p \cdot \frac1x$, where $x^p$ behaves like a constant.
 
 What behaves like a constant deserves the name. Only one step so far has used more than that $p$ ones add up to $0$: that each coefficient is a $p$th power. We do not need it now. So let $K$ be any field in which $p$ ones add up to $0$, for instance the remainders modulo $p$, and let $K(x)$ be the field of all fractions of polynomials with coefficients in $K$. Call an element with the derivative $0$ a **constant of $D$**.
 
@@ -86,7 +86,7 @@ With $p = 3$ for instance the fraction $\frac1{1+x} = \frac{(1+x)^2}{(1+x)^3} = 
 # Twice
 @ What does a slope of zero tell at a single point?
 
-The derivative can also be $0$ at one point only. On the real line the graph is level there. If it is on the axis at the same time, it touches the axis and does not cross it, or it crosses it very flatly. A root is there twice at least.
+The derivative can also be $0$ at one point only. On the real line the graph is level there. If it is on the axis at the same time, it touches the axis and does not cross it, or it crosses it very flatly. For a polynomial other than $0$ one can say it exactly: the root is then there at least twice.
 
 :::try both
 Let $f \ne 0$ be a polynomial over any field and $a$ a root of $f$. Show that $(x - a)^2$ divides $f$ exactly if $f'(a) = 0$.
@@ -96,7 +96,7 @@ $f = (x - a)g$. Differentiate.
 $f' = g + (x - a)g'$. So $f'(a) = g(a)$. This is $0$ exactly if $x - a$ divides $g$, that is, if $(x-a)^2$ divides $f$.
 :::
 
-So a multiple root is a common root of $f$ and $f'$. And one need not know the root to find out whether there is one, in any larger field: [divide $f$ and $f'$ by one another as with whole numbers](R:dev.ring.multiple.remove.nobody-looked) until the greatest common divisor is found, and see whether it is constant.
+So a multiple root is a common root of $f$ and $f'$. And one need not know the root to find out whether there is one in *some* larger field: [divide $f$ and $f'$ by one another as with whole numbers](R:dev.ring.multiple.remove.nobody-looked) until the greatest common divisor is found. There is one exactly if this divisor is not constant. (It need not lie in the larger field that one has in mind: $(x^2+1)^2$ has multiple roots, but no real ones.)
 
 How often does it happen? Take all polynomials $x^3 + bx + c$ modulo a prime. There are $p^2$ of them, and they fit on a board.
 
@@ -119,7 +119,7 @@ If $r = 0$, then $f = x^3$. If $r \ne 0$, then $b = -3r^2$ and $c = 2r^3$ are no
 
 The dark squares are the points $(-3r^2, 2r^3)$. Over the real numbers this is a curve with a sharp tip, and nearly no point lies on it. Here one point in $p$ does. Is that an accident of degree $3$?
 
-Before we count, one question has to be settled. Polynomials without a multiple root and polynomials without a square factor should be the same thing. Are they? An irreducible polynomial has no factors but constants and itself. Can it have a multiple root?
+Before we count, one question has to be settled. Polynomials without a multiple root and polynomials without a square factor should be the same thing. Are they? An irreducible polynomial has no factors but constants and constant multiples of itself. Can it have a multiple root?
 
 :::try irreducible
 Let $f$ be irreducible over a field $K$. Show that $f$ has a multiple root in some larger field exactly if $f' = 0$. Conclude that this is impossible if $K$ contains the rational numbers, and also if $K$ is finite.
@@ -160,7 +160,7 @@ Each polynomial with leading coefficient $1$ is $s\,h^2$ in exactly one way, whe
 +++ Another hint
 Sort all $q^n$ polynomials by the degree of $h$, and do the same for degree $n - 2$.
 +++ Ours
-Factor a polynomial into irreducible ones. If $g$ occurs $2k$ or $2k+1$ times, put $g^k$ into $h$, and in the second case one $g$ into $s$. There is no other way. By the last law different irreducible factors with multiplicity one give no multiple root: each of them has only simple roots, and two different ones have no common root, since the minimal polynomial of a root is determined by the root. So $S_n$ counts the polynomials without a square factor.
+Factor a polynomial with leading coefficient $1$ into irreducible ones that also have the leading coefficient $1$. If $g$ occurs $2k$ or $2k+1$ times, put $g^k$ into $h$, and in the second case one $g$ into $s$. There is no other way. By the last law different irreducible factors with multiplicity one give no multiple root: each of them has only simple roots, and two different ones have no common root, since the minimal polynomial of a root is determined by the root. So $S_n$ counts the polynomials without a square factor.
 
 If $h$ has the degree $k$, there are $q^k$ choices for $h$ and $S_{n-2k}$ for $s$. So
 $$q^n = S_n + q\,S_{n-2} + q^2S_{n-4} + \dots$$
@@ -176,12 +176,12 @@ For $n - 2$ this says $q^{n-2} = S_{n-2} + q\,S_{n-4} + \dots$. Multiply it by $
 # Equal sums
 @ How close can a cube come to a square?
 
-The cube $8$ and the square $9$ differ by $1$. Among larger whole numbers cubes and squares keep away from one another, unless they are equal, and it is hard to say how far. Ask the same for polynomials with complex coefficients: how small can the degree of $f^3 - g^2$ be, if it is not $0$?
+The cube $8$ and the square $9$ differ by $1$. Can larger cubes and squares that are not equal come as close as this? How close can they come? For whole numbers we leave these questions open here. Ask the same for polynomials with complex coefficients: how small can the degree of $f^3 - g^2$ be, if it is not $0$?
 
 :::piece near
 :::
 
-*Choose $a$, $b$ and $c$ such that as much as possible disappears.* Of a degree of $6$, how much is left at least?
+*Choose $a$, $b$ and $c$ such that as much as possible disappears, but not everything: $f^3 - g^2$ must not be $0$.* Which settings make its degree as small as possible, and what is this degree?
 
 Perhaps larger polynomials can come closer than small ones. There is so much more to choose. The answer hangs on a derivative, and it concerns all sums, not only cubes and squares.
 
@@ -230,7 +230,7 @@ $$3\deg f \le \deg f + \deg g + \deg h - 1 , \qquad 2\deg g \le \deg f + \deg g 
 The sum is $3\deg f + 2\deg g \le 2\deg f + 2\deg g + 2\deg h - 2$. So $\deg f \le 2\deg h - 2$.
 :::
 
-For $\deg f = 2$ this gives $\deg h \ge 2$. If $f$ and $g$ have a common root $r$, then $(x-r)^2$ divides $h$, and the degree is at least $2$ as well. With $f = x^2 + 2$ and $g = x^3 + 3x$ all that is left is $3x^2 + 8$. Nothing comes closer, unless $f$ and $g$ are both constant. *Without a common root, large polynomials stay further away than small ones.*
+For $\deg f = 2$ this gives $\deg h \ge 2$. If $f$ and $g$ have a common root $r$, then $(x-r)^2$ divides $h$, and the degree is at least $2$ as well. With $f = x^2 + 2$ and $g = x^3 + 3x$ all that is left is $3x^2 + 8$. Nothing comes closer, unless $f$ and $g$ are both constant. *Without a common root the bound grows with the degree of $f$: the larger $f$ is, the larger is the degree that must be left.*
 
 And whole numbers? Put prime factors in place of roots. For $a + b = c$ without a common factor one would expect that $c$ is at most the product of the different primes in $abc$. This is false: for $1 + 8 = 9$ the product is only $2 \cdot 3 = 6$. The abc conjecture of 1985 says that something a little weaker is true. In December 2026 proofs of it were published, and [the computer version of one of them has been checked](https://math.mit.edu/~drew/abc/).
 
@@ -271,7 +271,7 @@ No limit was used. So it should also work where a curve consists of a few scatte
 *Here are all points with $y^2 = x^3 + ax + b$ modulo $p$. Press one of them.* The line through it has the slope that one gets from the equation: $2yy' = 3x^2 + a$. How often does it meet the curve? What happens at the points with $y = 0$?
 
 :::try touching
-Let $p$ be odd, $(x_0, y_0)$ a point of the curve with $y_0 \ne 0$, and $s = \frac{3x_0^2 + a}{2y_0}$. Show that the line with the slope $s$ through this point meets the curve there twice: put $y = y_0 + s(x - x_0)$ into the equation, and show that $x_0$ is a multiple root of the polynomial that arises.
+Let $p$ be odd, $(x_0, y_0)$ a point of the curve with $y_0 \ne 0$, and $s = \frac{3x_0^2 + a}{2y_0}$. Show that the line with the slope $s$ through this point meets the curve there at least twice, if one counts with multiplicity: put $y = y_0 + s(x - x_0)$ into the equation, and show that $x_0$ is a multiple root of the polynomial that arises.
 +++ A hint
 A multiple root is a common root of a polynomial and its derivative.
 +++ Ours
@@ -312,7 +312,7 @@ Two examples, with $p$ ones equal to $0$ and $D$ the usual derivative of $\mathb
 
 The case in which one can choose freely is the most interesting. Let everything in $M$ stand still, $D = 0$ on $M$. Can $a$ move nevertheless?
 
-If $f' \ne 0$, then $Da = 0$. The number $a$ is held fast by its equation. It has other places, the other roots of $f$, and to them one can *jump*. But it cannot move a little.
+If $f' \ne 0$, then $Da = 0$. The number $a$ is held fast by its equation. If the degree of $f$ is larger than $1$, there are other places, the other roots of $f$ in an [algebraically closed field](A:fld.galois.closure) around $M(a)$. To each of them one can *jump*: there is a map of $M(a)$ into that field that keeps sums, products and the elements of $M$ and sends $a$ there. The new place need not lie in $M(a)$. But $a$ cannot move a little.
 
 If $f' = 0$, then $Da$ can be anything. What does that mean? Take a new sign $\varepsilon$ with $\varepsilon^2 = 0$, though $\varepsilon$ is not $0$: a step so small that its square no longer counts. A derivation is a way to move all numbers by such a step without disturbing sums and products. For if each $u$ goes to $u + Du\,\varepsilon$, then
 $$(u + Du\,\varepsilon)(v + Dv\,\varepsilon) = uv + (u\,Dv + v\,Du)\,\varepsilon ,$$
@@ -331,7 +331,7 @@ Begin with a root $c$ of $x^m - s$, where $s^{p^d} = t$.
 Let $s$ be the element of a larger field with $s^{p^d} = t$. Then $x^n - t = (x^m)^{p^d} - s^{p^d} = (x^m - s)^{p^d}$. The polynomial $x^m - s$ has the derivative $mx^{m-1}$. As $m \ne 0$ and $s \ne 0$, the two have no common root. So $x^m - s$ has $m$ different roots.
 :::
 
-[Every finite extension consists of two floors](R:dev.fld.layers.two-layers.the-hidden-half): below one that is seen completely by jumping, and above it one where there is no other place to go. [At the top of the upper one things glide](R:dev.fld.layers.no-derivations.a-step-without-length).
+[Every finite extension consists of two floors](R:dev.fld.layers.two-layers.the-hidden-half): below one that is seen completely by jumping, and above it one without a choice: as soon as one has said where the lower floor goes, there is exactly one place for each number of the upper one. If the upper floor is more than nothing, [something at its top can glide](R:dev.fld.layers.no-derivations.a-step-without-length). If it is missing, nothing can.
 
 :::answer 2
 **What does it mean that a derivative is zero?** There were functions, roots and now numbers that can or cannot move. Say it in one sentence that fits all three.
@@ -340,7 +340,7 @@ Let $s$ be the element of a larger field with $s^{p^d} = t$. Then $x^n - t = (x^
 # An equation for growth
 @ Which functions are their own derivative?
 
-$y' = y$ describes what grows just as fast as it is large. Over the real numbers it has the solutions $ce^x$. None of them except $0$ is a fraction of polynomials, but that needs a thought. Modulo $p$ one sees it at once.
+$y' = y$ describes what grows just as fast as it is large. Over the real numbers it has the solutions $ce^x$. None of them except $0$ is a fraction of polynomials. For let $y = \frac uv \ne 0$ with real polynomials $u$ and $v$. Then $y' = y$ says $u'v - uv' = uv$. But the right side has the degree $\deg u + \deg v$, and the left side is $0$ or has a smaller one. Modulo $p$ there is a shorter way.
 
 :::try growth
 Show that $y' = y$ has no solution other than $0$ in $K(x)$, if $p$ ones are $0$ in $K$.
@@ -352,12 +352,12 @@ $$D^p\left(\frac fh\right) = D^p\left(\frac{fh^{p-1}}{h^p}\right) = \frac{D^p(fh
 because $h^p$ is a constant of $D$. So $y = 0$.
 :::
 
-*What is emptied by five moves cannot reproduce itself.* And what about $y' = ay$, where $a$ is another fraction? For $a = \frac1x$ the solution is $y = x$. For $a = \frac1{2x}$ one would like to take $\sqrt x$, which is not a fraction. But modulo $7$ we have $\frac12 = 4$, and $y = x^4$ has the derivative $4x^3 = \frac4x\,y$. So there is a solution, and one that depends on the prime. How can one see for any $a$ whether there is one?
+*What is emptied by five moves cannot reproduce itself.* And what about $y' = ay$, where $a$ is another fraction? For $a = \frac1x$ one solution is $y = x$. All others are $cx$ with a constant $c$ of $D$, since $\left(\frac yx\right)' = 0$. For $a = \frac1{2x}$ one would like to take $\sqrt x$, which is not a fraction. But modulo $7$ we have $\frac12 = 4$, and $y = x^4$ has the derivative $4x^3 = \frac4x\,y$. So there is a solution other than $0$, and one that depends on the prime. How can one see for any $a$ whether there is one other than $0$?
 
 For $y' = y$ it was enough to differentiate $p$ times. Do the same with the whole equation: put $\nabla u = u' - au$. We look for a $u \ne 0$ with $\nabla u = 0$, and we ask what happens if one applies $\nabla$ again and again.
 
 :::try ladder
-$\nabla(fu)$ is not $f\,\nabla u$. Calculate it for $f$ and $u$ in $K(x)$. Then find $\nabla^p(fu)$. What kind of operation is $\nabla^p$?
+$\nabla(fu)$ need not be $f\,\nabla u$. Calculate the difference for $f$ and $u$ in $K(x)$. Then find $\nabla^p(fu)$. What kind of operation is $\nabla^p$?
 +++ A hint
 $\nabla(fu) = f'u + f\,\nabla u$. What comes out if one does it $p$ times?
 +++ Ours
@@ -385,7 +385,7 @@ Let $p$ ones be $0$ in the field $K$, and let $a$ be in $K(x)$. Begin with $1$ a
 :::piece test
 :::
 
-*Choose an equation and press the primes one after the other.* For some equations all primes say yes, for some none does, and for some the primes are divided. Write down which primes say yes for $a = \frac1{x^2+1}$ before you read on.
+*Choose an equation and press the primes one after the other.* "Yes" means that there is a solution other than $0$. For some equations all primes here say yes, for some none does, and for some the primes are divided. Write down which primes say yes for $a = \frac1{x^2+1}$ before you read on.
 
 :::try arctan
 Show that $y' = \frac y{x^2+1}$ has a solution other than $0$ in $\mathbb{F}_p(x)$ exactly if $p$ leaves the remainder $1$ on division by $4$.
@@ -394,40 +394,46 @@ For these primes there is an $i$ with $i^2 = -1$ modulo $p$. Split $\frac1{x^2+1
 +++ Another hint
 If $p$ leaves the remainder $3$, then $x^2 + 1$ is irreducible. Look at $p = 2$ separately. Make $y$ a polynomial, and look how often $x^2 + 1$ divides it.
 +++ Ours
-Let $p$ leave the remainder $1$. Then there is an $i$ with $i^2 = -1$ modulo $p$. Let $m$ be a whole number with $m = \frac1{2i}$ modulo $p$, and $y = \left(\frac{x-i}{x+i}\right)^m$. Then
+Let $p$ leave the remainder $1$. Then [$p = u^2 + v^2$ with positive whole numbers $u$ and $v$](A:ring.gauss.fermat), since $p$ is no square, and $p$ does not divide $v$, since $v < p$. So $i = \frac uv$ satisfies $i^2 = -1$ modulo $p$. Let $m$ be a whole number with $m = \frac1{2i}$ modulo $p$, and $y = \left(\frac{x-i}{x+i}\right)^m$. Then
 $$\frac{y'}y = m\left(\frac1{x-i} - \frac1{x+i}\right) = \frac{2im}{x^2+1} = \frac1{x^2+1} .$$
 
 In the other cases let $y \ne 0$ be a solution. If we multiply it by the $p$th power of its denominator, a constant of $D$, it remains a solution. So let $y$ be a polynomial, $(x^2+1)\,y' = y$.
 
-If $p$ leaves the remainder $3$, then $x^2+1$ is irreducible modulo $p$. Let $y = (x^2+1)^kv$, where $x^2+1$ does not divide $v$. Putting this in and dividing by $(x^2+1)^k$ gives
+If $p$ leaves the remainder $3$, then $x^2+1$ is irreducible modulo $p$. For a root $i$ would give $i^{p-1} = (-1)^{\frac{p-1}2} = -1$, since $\frac{p-1}2$ is odd. But $i^{p-1} = 1$ by Fermat's little theorem. Let $y = (x^2+1)^kv$, where $x^2+1$ does not divide $v$. Putting this in and dividing by $(x^2+1)^k$ gives
 $$2kx\,v + (x^2+1)\,v' = v .$$
 So $x^2+1$ divides $(2kx - 1)\,v$, and so it divides $2kx - 1$. But this has at most the degree $1$ and is not $0$.
 
 If $p = 2$, then $x^2 + 1 = (x+1)^2$. Let $y = (x+1)^kv$, where $x + 1$ does not divide $v$. Then $k(x+1)\,v + (x+1)^2v' = v$. So $x+1$ divides $v$. This is false.
 :::
 
-Over the real numbers $e^{\arctan x}$ is a solution of this equation. The primes modulo which it can be solved are just the odd primes that are [sums of two squares](A:ring.gauss.fermat). What has a function on the real line to do with this? More than one thinks.
+Over the real numbers $e^{\arctan x}$ is a solution of this equation. The primes modulo which it has a solution other than $0$ among the fractions are just the odd primes that are [sums of two squares](A:ring.gauss.fermat). What has a function on the real line to do with this? More than one thinks.
 
-A function $y$ is called *algebraic* if it satisfies a polynomial equation whose coefficients are fractions in $x$ with rational coefficients, not all of them $0$. The function $\sqrt x$ is one. Is $e^x$ one?
+A function $y$ is called *algebraic* if it satisfies a polynomial equation whose coefficients are fractions in $x$ with rational coefficients, not all of them $0$. We look at a function on an interval where it is defined. The function $\sqrt x$ for $x > 0$ is one. Is $e^x$ one?
 
 :::try algebraic
-Let $a$ be a fraction in $x$ with rational coefficients, and let $y \ne 0$ be an algebraic function with $y' = ay$. Show that $y' = ay$ has a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions.
+Let $a$ be a fraction in $x$ with rational coefficients, and let $y \ne 0$ be an algebraic function with $y' = ay$ on an open interval in which no denominator of $a$ is $0$. Show that $y' = ay$ has a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions.
 +++ A hint
-Let $f$ be the minimal polynomial of $y$ over $\mathbb{Q}(x)$. All its roots satisfy the same differential equation. What does the product of the roots satisfy?
+On a smaller interval $y$ satisfies an irreducible equation $f(y) = 0$ with coefficients in $\mathbb{Q}(x)$. All roots of $f$ in a larger field satisfy the same differential equation. What does the product of the roots satisfy?
 +++ Another hint
-Let $c$ be this product and $d$ the number of roots. Then $c$ is in $\mathbb{Q}(x)$ and $c' = da\,c$. Modulo $p$ one can divide by $d$.
+Let $c$ be this product and $d$ the number of roots. Then $c$ is in $\mathbb{Q}(x)$ and $c' = da\,c$. If the prime $p$ does not divide $d$, one can divide by $d$ modulo $p$.
 +++ Ours
-Let $d$ be the degree of $f$, and let $y_1 = y, y_2, \dots, y_d$ be its roots in a larger field. As $f' \ne 0$, there is by the law of the three cases exactly one derivation on each field $\mathbb{Q}(x, y_i)$ that continues the usual one, and $Dy_i = -\frac{f^D(y_i)}{f'(y_i)}$ is the same formula for all $i$. The equation $-\frac{f^D(y)}{f'(y)} = ay$ says that $f^D(y) + ay\,f'(y) = 0$. So $f$ divides the polynomial $f^D(z) + az\,f'(z)$, and this vanishes at all $y_i$. So $Dy_i = ay_i$ for all $i$. (In the field that all the roots generate one adjoins one root after the other, and $D$ is continued in one way only.)
+First we look for an irreducible equation for $y$. Since $y$ is continuous and not $0$ everywhere, there is a smaller open interval on which $y$ is nowhere $0$. Split the polynomial of the equation that $y$ satisfies over $\mathbb{Q}(x)$ into a fraction other than $0$ and irreducible factors with the leading coefficient $1$. Make the interval smaller again, so that none of the finitely many zeros of denominators lies in it and this fraction is not $0$ there. Now put in $y$. The product of the factors is $0$ on the interval. If the first factor is not $0$ everywhere on it, then it is nowhere $0$ on a smaller open interval, and there we go on with the other factors. At the end one factor $f$ has $f(y) = 0$ on a whole open interval $J$.
 
-So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$, and it is not $0$.
+If $g$ is another polynomial over $\mathbb{Q}(x)$ with $g(y) = 0$ on $J$, outside of zeros of denominators, then $f$ divides $g$. For otherwise there would be polynomials $s$ and $t$ over $\mathbb{Q}(x)$ with $sf + tg = 1$, and at nearly every point of $J$ this would say $0 = 1$.
+
+Differentiate $f(y) = 0$ on $J$. This gives $f^D(y) + y'f'(y) = 0$, where $f^D$ has the derivatives of the coefficients of $f$ as its coefficients. So $f^D(y) + ay\,f'(y) = 0$ on $J$, and $f$ divides the polynomial $f^D(z) + az\,f'(z)$.
+
+Let $d$ be the degree of $f$. Now we leave the functions and take the roots $y_1, \dots, y_d$ of $f$ in a field that contains $\mathbb{Q}(x)$. As $f' \ne 0$, there is by the law of the three cases exactly one derivation on each field $\mathbb{Q}(x, y_i)$ that continues the usual one, and $Dy_i = -\frac{f^D(y_i)}{f'(y_i)}$ is the same formula for all $i$. The polynomial $f^D(z) + az\,f'(z)$ vanishes at all $y_i$, since $f$ divides it. So $Dy_i = ay_i$ for all $i$. (In the field that all the roots generate one adjoins one root after the other, and $D$ is continued in one way only.)
+
+So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$. It is not $0$, for otherwise the irreducible $f$ would be $z$, and $y$ would be $0$ on $J$.
 
 Multiply $c$ by a rational number such that $c = \frac uv$, where $u$ and $v$ have whole coefficients, and in neither of them all coefficients have a common divisor greater than $1$. Then modulo each prime $u$ and $v$ are not $0$. Let $p$ be a prime that does not divide $d$ and modulo which $a$ makes sense, that is, no denominator becomes $0$. Then $c' = da\,c$ also holds modulo $p$. Let $m$ be a whole number with $md = 1$ modulo $p$. For $Y = c^m$ we have
 $$\frac{Y'}Y = m\,\frac{c'}c = mda = a .$$
 :::
 
-*So $e^x$ is not algebraic, for modulo no prime can $y' = y$ be solved.* And $e^{\arctan x}$ is not algebraic, because infinitely many primes leave the remainder $3$ on division by $4$. One learns something about functions on the real line by asking all primes, one after the other.
+*So $e^x$ is not algebraic, for modulo no prime $y' = y$ has a solution other than $0$ among the fractions.* And $e^{\arctan x}$ is not algebraic, because infinitely many primes leave the remainder $3$ on division by $4$. For if some such primes are given, multiply them, and take $4$ times the product minus $1$. This number is odd and leaves the remainder $3$. So not all its prime factors leave the remainder $1$. One of them leaves the remainder $3$, and it is none of the given ones. One learns something about functions on the real line by asking all primes, one after the other.
 
-Does the way back work too? Suppose that $y' = ay$ can be solved modulo nearly all primes. One needs a fact about numbers: *an irreducible polynomial with rational coefficients and a degree of at least $2$ has no root modulo $p$ for infinitely many primes $p$.* It is proved [by counting prime ideals](A:x.nt.dedekind-zeta.roots) for whole coefficients and the leading coefficient $1$. That is enough: if $g$ of degree $n$ has the leading coefficient $1$ and $k$ is a common denominator of the others, take $k^n g\left(\frac zk\right)$.
+Does the way back work too? Suppose that $y' = ay$ has a solution other than $0$ among the fractions modulo nearly all primes. One needs a fact about numbers: *an irreducible polynomial with rational coefficients and a degree of at least $2$ has no root modulo $p$ for infinitely many primes $p$.* It is proved [by counting prime ideals](A:x.nt.dedekind-zeta.roots) for whole coefficients and the leading coefficient $1$. That is enough: if $g$ of degree $n$ has the leading coefficient $1$ and $k$ is a common denominator of the others, take $k^n g\left(\frac zk\right)$.
 
 :::try wayhome
 Let $a$ be in $\mathbb{Q}(x)$, and let $y' = ay$ have a solution other than $0$ in $\mathbb{F}_p(x)$ for all primes $p$ with finitely many exceptions. Show that
@@ -436,18 +442,22 @@ with *different* complex numbers $r_i$ and *rational* $c_i$. So $y = (x - r_1)^{
 +++ A hint
 Modulo $p$ let $y = \prod (x - r)^{m_r}$. What is $\frac{y'}y$?
 +++ Another hint
-Split $a$ into partial fractions over $\mathbb{C}$. For nearly all primes nothing coincides and nothing vanishes modulo $p$ that was different or not $0$ before.
+Complex numbers have no remainders modulo $p$. But an equation between polynomials with rational coefficients remains true modulo all primes that divide none of the denominators. If $u$ and $v$ have no common factor, there is such an equation $su + tv = 1$.
++++ A third hint
+Let $c$ be one of the numbers above the partial fractions of $a$, and $q$ its minimal polynomial over $\mathbb{Q}$. Show that $q$ has a root modulo nearly all $p$.
 +++ Ours
 Modulo $p$ a solution $y$ is, in a large enough field, a constant times a product of powers $(x - r)^{m_r}$ with whole numbers $m_r$. So $a = \frac{y'}y = \sum \frac{m_r}{x - r}$. There is no polynomial part, no higher power of $x - r$ in a denominator, and what stands above is a remainder modulo $p$.
 
-Write $a = \frac uv$ with polynomials without a common factor. If $v$ had a multiple root, $v$ and $v'$ would have a common divisor of degree at least $1$. This would remain so modulo nearly all $p$, while $u$ and $v$ remain without a common factor. So a higher power would occur in the denominator, and that is impossible. If the degree of $u$ were not smaller than that of $v$, this also would remain so modulo nearly all $p$. So $a = \sum \frac{c_i}{x - r_i}$ with the different roots $r_i$ of $v$ and, as one finds by multiplying with $x - r_i$, $c_i = \frac{u(r_i)}{v'(r_i)}$.
+If $a = 0$, the sum is empty. Otherwise write $a = \frac uv$, where $u$ and $v$ are polynomials over $\mathbb{Q}$ without a common factor and $v$ has the leading coefficient $1$. We take only finitely many polynomials over $\mathbb{Q}$ and finitely many equations between them. All of them can be read modulo nearly all $p$, and we may leave out finitely many primes more. So $u$ and $v$ keep their degrees. There are polynomials $s$ and $t$ over $\mathbb{Q}$ with $su + tv = 1$. So $u$ and $v$ have no common factor modulo nearly all $p$ either.
 
-The polynomial $R(z) = (z - c_1) \cdots (z - c_m)$ does not change if one permutes the $r_i$, since each $c_i$ is the same fraction in its $r_i$. The $r_i$ are all the roots of $v$, and $v$ has rational coefficients. So the coefficients of $R$ are rational. The same calculation can be done modulo nearly all $p$, and there all roots of $R$ are remainders modulo $p$. So each irreducible factor of $R$ over $\mathbb{Q}$ has a root modulo nearly all $p$. By the fact about numbers its degree is $1$. So all $c_i$ are rational.
+If $v$ had a multiple root, then $v = g^2w$, where $g$ and $w$ have rational coefficients and the leading coefficient $1$, and $g$ is not constant. This remains so modulo nearly all $p$. Then a higher power of some $x - r$ would stand in the denominator of $a$, and that is impossible. If the degree of $u$ were not smaller than that of $v$, there would be a polynomial part modulo nearly all $p$, and that is impossible too. So over $\mathbb{C}$ we have $a = \sum \frac{c_i}{x - r_i}$ with the different roots $r_i$ of $v$ and, as one finds by multiplying with $x - r_i$, $c_i = \frac{u(r_i)}{v'(r_i)}$.
+
+It remains to show that $c = c_i$ is rational. Let $r = r_i$, let $h$ be the minimal polynomial of $r$ over $\mathbb{Q}$, and $q$ that of $c$, of degree $n$. If one multiplies $q\left(\frac u{v'}\right)$ by $(v')^n$, one gets a polynomial $k$ over $\mathbb{Q}$, and $k(r) = 0$. So $h$ divides $k$, and it divides $v$. And $v$ and $v'$ have no common factor. All this remains true modulo nearly all $p$, for the last point again by an equation with the sum $1$. Take such a $p$, and let $\varrho$ be a root of $h$ modulo $p$ in a larger field. Then $v(\varrho) = 0$ and $k(\varrho) = 0$, but $v'(\varrho) \ne 0$. So $\frac{u(\varrho)}{v'(\varrho)}$ is a root of $q$ modulo $p$. But this is the number that stands above $x - \varrho$ in $a$ modulo $p$. So it is a remainder modulo $p$. So $q$ has a root modulo nearly all $p$. By the fact about numbers its degree is $1$, and $c$ is rational.
 
 Finally $y = \prod (x - r_i)^{c_i}$ satisfies $\frac{y'}y = a$. If $n$ is a common denominator of the $c_i$, then $y^n$ is a fraction with coefficients that are algebraic numbers. These numbers satisfy equations with rational coefficients themselves, and so $y$ satisfies one with coefficients in $\mathbb{Q}(x)$. So $y$ is algebraic.
 :::
 
-So for these equations the primes decide everything. In 1969 Alexander Grothendieck asked whether this is so for *all* linear differential equations, also for several unknown functions at once. It has become [one of the great questions of the subject](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture).
+So for these equations the primes decide whether there is an algebraic solution other than $0$. In 1969 Alexander Grothendieck asked a question of this kind for *all* systems of linear differential equations, with several unknown functions at once. One must then ask for as many independent solutions as there are unknown functions. It has become [one of the great questions of the subject](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture).
 
 :::found
 - Three cases for a slope: one, any, none
@@ -483,7 +493,7 @@ Modulo $p$ we have $(1 + h)^p = 1 + h^p$. Take $(1 + h)^n$ apart in this way.
 +++ Ours
 Modulo $p$ we have $(1+h)^{p^i} = 1 + h^{p^i}$. So
 $$(1+h)^n = (1+h)^{n_0}\,(1+h^p)^{n_1}\,(1+h^{p^2})^{n_2} \cdots$$
-On the right each power $h^k$ arises in only one way, since the digits of $k$ say what must be taken from each factor. So modulo $p$
+On the right there is at most one way to get $h^k$, since the digits of $k$ say what must be taken from each factor: $h^{k_ip^i}$ from the factor with $n_i$. This is possible exactly if $k_i \le n_i$ for all $i$. If it is not possible, $h^k$ does not occur, and one of the numbers $\binom{n_i}{k_i}$ is $0$. So in each case modulo $p$
 $$\binom nk = \binom{n_0}{k_0}\binom{n_1}{k_1}\binom{n_2}{k_2} \cdots$$
 For digits $n_i < p$ the number $\binom{n_i}{k_i}$ is a divisor of $n_i!$ if $k_i \le n_i$, so not divisible by $p$. If $k_i > n_i$, it is $0$.
 :::
@@ -535,9 +545,9 @@ An element of $L$ is $z = \sum k_{ij}\,b^ic^j$ with $k_{ij}$ in $K$. So $z^p = \
 Let $u \ne v$ be in $K$, and let $K(b + uc) = K(b + vc)$. This field contains the difference $(u - v)c$, so also $c$ and $b$. Then it is $L$. But it is generated by one element. So the fields $K(b + uc)$ are all different, and $K$ is infinite.
 :::
 
-[The number of elements that one needs is the number of independent directions](R:dev.fld.layers.generators.one-number-for-two) in which something can glide, as soon as there is one.
+For a finite extension $L$ of $K$ in which something can glide while $K$ stands still, [the number of elements that one needs is the number of independent directions](R:dev.fld.layers.generators.one-number-for-two) in which it can do so.
 
-*Nearly everywhere is not everywhere.* On the real line there is a continuous function that has the slope $0$ at nearly every point and still climbs from $0$ to $1$: [the staircase of Cantor](A:ana.lebesgue.false-staircase.witness). It climbs in the few places where nobody looks. So also on the real line one must not be content with nearly every point.
+*Nearly everywhere is not everywhere.* On the real line there is a continuous function that has the slope $0$ at every point outside a set of length $0$ and still climbs from $0$ to $1$: [the staircase of Cantor](A:ana.lebesgue.false-staircase.witness). It climbs in the few places where nobody looks. This set has infinitely many points. With finitely many exceptions it could not happen: a continuous function that has the slope $0$ everywhere else is constant between them, and so everywhere. So also on the real line one must say what "nearly" means.
 
 ## Your own choice
 
@@ -550,7 +560,7 @@ Let $f$ have at least the degree of $g$, $n = \deg f$. At how many points does $
 +++ Another hint
 Points at which $f$ takes the value $0$ or $1$ more than once are roots of $f'$.
 +++ Ours
-Let $n = \deg f \ge \deg g$. The roots of $f$ and those of $f - 1$, counted with multiplicity, are $2n$ together. A root with the multiplicity $e$ is a root of $f'$ with the multiplicity $e - 1$, since $f' = (f-1)'$. As $f' \ne 0$ has the degree $n - 1$, the $e - 1$ add up to at most $n - 1$. So there are at least $2n - (n-1) = n + 1$ *different* points. At all of them $f - g$ vanishes. But its degree is at most $n$. So $f - g = 0$.
+Let $n = \deg f \ge \deg g$. The roots of $f$ and those of $f - 1$, counted with multiplicity, are $2n$ together. Let $r$ be a root with the multiplicity $e$ of one of them, say $F = (x-r)^eu$ with $u(r) \ne 0$. Both have the derivative $f'$. So $f' = (x-r)^{e-1}\bigl(eu + (x-r)u'\bigr)$, and the bracket has the value $e\,u(r) \ne 0$ at $r$. So $(x-r)$ occurs exactly $e - 1$ times in $f'$, and not at all if $e = 1$. As $f' \ne 0$ has the degree $n - 1$, the $e - 1$ add up to at most $n - 1$. So there are at least $2n - (n-1) = n + 1$ *different* points. At all of them $f - g$ vanishes. But its degree is at most $n$. So $f - g = 0$.
 
 Modulo $p$ it is false: $x$ and $x^p$ both vanish only at $0$, and both take the value $1$ only at $1$, for $x^p - 1 = (x-1)^p$. The derivative of $x^p$ is $0$, and this is where the proof breaks.
 :::
@@ -560,7 +570,7 @@ Modulo $p$ it is false: $x$ and $x^p$ both vanish only at $0$, and both take the
 +++ A hint
 How often is each root of $f$ in $f'$? What is the degree of the quotient?
 +++ Ours
-Let $f = f' \cdot k$. The degree of $k$ is $1$. A root of $f$ with the multiplicity $e$ has the multiplicity $e - 1$ in $f'$, so $1$ in $k$. So $f$ has only one root, and $f = c(x - r)^n$. All these are divisible by their derivative.
+Let $f = f' \cdot k$. The degree of $k$ is $1$. If $x - r$ occurs $e \ge 1$ times in $f$, it occurs exactly $e - 1$ times in $f'$, as we have calculated for the two polynomials with the same marks. So it occurs once in $k$. So $f$ has only one root, and $f = c(x - r)^n$. All these are divisible by their derivative.
 
 Modulo $p$ we can take $x^p - x$. Its derivative is $-1$, and this divides everything. It has the $p$ different roots $0, 1, \dots, p-1$.
 :::
@@ -589,20 +599,20 @@ has the value $r_i^k$ at each $r_i$, and its degree is at most $n - 1$. The same
 
 ## The question of Grothendieck
 
-Do the primes decide for *every* linear differential equation whether all its solutions are algebraic? Nicholas Katz proved it in 1972 for the equations that come from geometry, and it has been proved for many other families since. On 29 December 2026 [a proof of all cases was announced](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture), with a version for the computer.
+Take a system $Y' = AY$ for $n$ unknown functions, where the entries of the square matrix $A$ are fractions in $x$ with rational coefficients. A *full set* of solutions consists of $n$ solutions whose determinant is not $0$. Suppose that modulo nearly all primes there is a full set among the fractions. Is there then a full set of algebraic solutions? One solution other than $0$ would not be enough: $u' = 0$, $v' = v$ has the solution $(1, 0)$ modulo each prime, but no full set of algebraic solutions. Nicholas Katz proved it in 1972 for the equations that come from geometry, and it has been proved for many other families since. On 29 December 2026 [a proof of all cases was announced](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture), with a version for the computer.
 
 :::answer 3
-**What does it mean that a derivative is zero?** Say what it means for a function, for a root, for a number that is adjoined to a field, and what they have in common.
+**What does it mean that a derivative is zero?** Say what it means for a function, for a root, for a number that is adjoined to a field as a root of a polynomial, and what they have in common.
 :::
 
 :::ours
 **Our answer.** It means that nothing moves *in the first order*. Whether this is the same as standing still depends on where one is.
 
-For a function on an interval of the real line it is the same, and so it is for fractions over the rational numbers. Where $p$ ones are $0$, all fractions in $x^p$ have the derivative $0$. They play the part of the constants, and over them $K(x)$ has only the dimension $p$. This is why one can decide modulo $p$ whether $y' = ay$ has a solution, by differentiating $p$ times.
+For a function on an interval of the real line it is the same, and so it is for fractions over the rational numbers. Where $p$ ones are $0$, all fractions in $x^p$ have the derivative $0$. They play the part of the constants, and over them $K(x)$ has only the dimension $p$. This is why one can decide modulo $p$ whether $y' = ay$ has a solution other than $0$ among the fractions: one begins with $u = 1$ and replaces $u$ by $u' - au$, $p$ times. There is such a solution exactly if the result is $0$.
 
-At a root it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
+At a root of a polynomial other than $0$ it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
 
-For a number $a$ that is adjoined to a field, the derivative of its polynomial decides how $a$ can move. If it is not $0$, the equation holds $a$ fast: it can only jump to another root, and its slope is determined. If it is $0$, there are fewer places to jump to than the degree promises. Then $a$ either has no slope at all, or it can glide freely.
+Let a number $a$ be adjoined to a field $M$, and let $f$ be its *minimal polynomial over $M$*. The slopes $w$ in $M(a)$ that $a$ can have are the solutions of $f'(a)\,w = -f^D(a)$, where $D$ tells the slopes in $M$. If $f'$ is not $0$, the equation holds $a$ fast: there is exactly one slope, and if $M$ stands still, it is $0$. Then $a$ can only jump to another root, if there is one, and this may lie outside $M(a)$. If $f'$ is $0$, there are fewer places than the degree promises. Then the slopes in $M$ decide: if $f^D$ is not $0$, $a$ can have no slope at all, and if it is $0$, $a$ can have any. If $M$ stands still, the second is true, and $a$ can glide freely.
 
 And to see what the derivative does not see, one looks at the higher powers of the step. A polynomial that stands still for all these eyes is constant.
 :::

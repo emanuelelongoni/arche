@@ -34,9 +34,9 @@ That pancake flipping is NP-hard, the bounds for many pancakes, the angles that 
 
 ## What was checked
 
-`check.mjs` runs the pieces' own code: 2,000 random rows and 1,500 random rings, each played in four ways, with the number of presses and the pressed numbers against the heights; the place of the last 1; that each room of the park has a good door; the fall of the number of walls for 2,000 points and the formula with whole parts; 3k triangles up to k = 8; the presses of all arms in the piece; the heights in the pictures of row and ring after each press; the six rooms and the six pictures with weights; all weights; the three solutions of the equation with fractions, with arms up to 59; 60 random starts for each of four arms; the hidden numbers, Q and the squares for the arms 1, 2, 4; all stacks up to six pancakes; all shelves with five books; the sixteen orders of votes by counting them.
+`check.mjs` runs the pieces' own code: 2,000 random rows and 1,500 random rings. Each row and each ring with a positive sum is played in four random ways, and the number of presses is compared with the wrong pairs or families. For rows the pressed numbers are compared with the differences of heights. A ring whose sum is not positive is played once, up to 300 presses. It also tests the sixteen plays from three times −1; the place of the last 1; that each room of the park has a good door; the fall of the number of walls for 2,000 points and the formula with whole parts; 3k triangles up to k = 8; the presses of all arms in the piece; the heights in the pictures of row and ring for 400 single presses each; the six rooms and the six pictures with weights; all weights; the three solutions of the equation with fractions, with arms up to 59; 60 random starts for each of four arms; the hidden numbers, Q and the squares for the arms 1, 2, 4; all stacks up to six pancakes; all shelves with five books; the sixteen orders of votes by counting them.
 
-Not checked by a computer: the general proofs. No certificate exists yet, and no independent review by Astra.
+Not checked by a computer: the general proofs. No certificate exists yet. The independent reviews by GPT-6.3 Astra and our answers are on pull request 3398.
 
 ## Who has read it
 

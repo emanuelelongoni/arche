@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem asks for the orders of four general linear groups.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups $GL_2(\mathbb{F}_2)$, $GL_2(\mathbb{F}_3)$, $GL_3(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_5)$ are the general linear groups of the question.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target group $S_3$ is the symmetric group on three points, and the action on three nonzero vectors is a permutation representation.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The problem asks for an isomorphism $GL_2(\mathbb{F}_2)\cong S_3$.

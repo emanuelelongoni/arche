@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The question asks for the subgroups and normal subgroups of $H_3$, the case $p=3$ of the group defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second part asks which subgroups are normal, so the notion of a normal subgroup defined there is required.

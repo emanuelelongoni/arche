@@ -4,8 +4,8 @@ piles:
   title: Timetables
   show: 2
   place: after the definition of the group
-  note: '*Same route, or another route?* If only the speed differs, average the timetables. If the route differs, one has
-    to look at the space.'
+  note: '*Same route, or another route?* If only the speed differs, average the timetables. If the route differs, try the
+    laws first: a way out and the same way back can be pulled in, in every space. What is left may depend on the space.'
   items:
   - id: dev.top.loops.group.forget-the-timetable/where-is-the-walker
     marks:
@@ -65,7 +65,9 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The first uses the laws of the group. In the third both sides are even equal as walks. In the last only the
+    explanation: The first uses the laws of the group. In the plane without two points the loops around the two points, taken
+      in the two orders, are not homotopic, as the reading on the picture on two nails shows. On the circle let $\alpha$ turn
+      once. Then $\overline\alpha$ turns $-1$ times. In the third both sides are even equal as walks. In the last only the
       timetable is different.
     lean:
       status: open
@@ -89,7 +91,8 @@ piles:
     - For all $t$ we have $H(0, t) = b$.
     - For all $t$ we have $H(1, t) = b$. So $H$ is a homotopy with fixed ends.
     answer: 3
-    explanation: $H(1, t) = \alpha(1 - t)$, and this runs back along the whole loop. The end is not fixed.
+    explanation: $H(1, t) = \alpha(1 - t)$, and this runs back along the whole loop. It is $b$ for all $t$ only if $\alpha$
+      stands still from the beginning.
     lean:
       status: open
       scope: To be written.
@@ -97,8 +100,9 @@ piles:
   title: Calculate with loops
   show: 2
   place: after the theorem on loops whose beginning may move
-  note: '*Translate into the group.* On the circle count turns. Elsewhere a change of the base point is a conjugation, and
-    in a commutative group it does nothing.'
+  note: '*Translate into the group.* On the circle count turns. A path from one base point to another gives an isomorphism
+    of the two groups. Two such paths give isomorphisms that differ by a conjugation, so for a commutative group the path
+    does not matter.'
   items:
   - id: dev.top.loops.group.forget-the-timetable/in-the-circle
     marks:
@@ -156,9 +160,9 @@ piles:
       load: 2
       belief: There are as many classes as elements.
     form: yesno
-    question: The group $\pi_1(X, b)$ is isomorphic to the group of all six permutations of three things. If the beginning
-      of a loop at $b$ may move, but it must be at $b$ at the start and at the end, are there exactly three classes of loops
-      at $b$?
+    question: The group $\pi_1(X, b)$ is isomorphic to the group of all six permutations of three things. Loops at $b$ are
+      deformed continuously, and every stage must be a loop. The beginning may move together with the end, but at the first
+      and at the last stage both must be at $b$. Are there exactly three classes of loops at $b$?
     answer: true
     explanation: 'The classes are the conjugacy classes of the group: the identity, the three exchanges, and the two rotations.'
     lean:
@@ -176,8 +180,8 @@ piles:
       belief: A free deformation says less about being contractible.
     form: choice
     many: true
-    question: $\alpha$ is a loop at $b$. During a deformation its beginning may move. It ends as standing still at some point.
-      What follows?
+    question: $\alpha$ is a loop at $b$. It is deformed continuously, and every stage is a loop. The beginning may move, together
+      with the end. The last stage is standing still at some point. What follows?
     options:
     - $\alpha$ is homotopic to standing still with fixed ends
     - the group $\pi_1(X, b)$ has only one element
@@ -191,8 +195,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'Conjugate to the neutral element means neutral. The deformation gives the map of the disc: the rim is $\alpha$,
-      and the smaller circles are the later stages.'
+    explanation: 'If the beginning moves along $\gamma$, the isomorphism $T_\gamma$ carries the class of $\alpha$ to the neutral
+      element at the last point. So the class of $\alpha$ is neutral too. The deformation gives the map of the disc: the rim
+      is $\alpha$, and the smaller circles are the later stages.'
     lean:
       status: open
       scope: To be written.

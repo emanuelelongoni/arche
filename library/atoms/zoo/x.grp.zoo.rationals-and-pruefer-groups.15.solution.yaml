@@ -20,6 +20,25 @@ references:
 - grp.zoo.q-mod-z-torsion
 - grp.zoo.roots-of-unity-cyclic
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that the order of each $w \in H$ divides the order $n$ of $H$, hence $w^n = 1$.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: It states that $\mu_n$ has exactly $n$ elements and is cyclic, which identifies it with $H$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The exponent divisibility criterion gives $w^n = 1$ from the fact that the order of $w$ divides $n$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It carries the cyclicity of $\mu_n$ across to any subgroup isomorphic to it.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The deduction depends on distinguishing cyclic finite subgroups from a subgroup isomorphic to $V_4$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It states that every element of $V_4$ other than $e$ has order $2$, so $V_4$ is not cyclic.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: one inclusion between two sets of $n$ elements.'

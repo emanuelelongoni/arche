@@ -19,7 +19,7 @@ export const home = (points, goal, near = 14) => points.map((p, i) => far(p, goa
 export function threeWords(points, goal, free) {
   const n = home(points, goal).filter(Boolean).length;
   const there = n === 3 ? "All three points are in their places." : n === 2 ? "Two points are in their places. The third is not." : n === 1 ? "One point is in its place." : "No point is in its place yet.";
-  return free ? there : `${there} Farther than this you cannot pull, or the three would be on one line.`;
+  return free ? there : `${there} The drawing stops here, a little before the three would be on one line.`;
 }
 
 // ---- four points and their sixteen rows
@@ -31,7 +31,7 @@ export const row = (p, least = 0) => triples.map((t) => {
 export const rows = Array.from({ length: 16 }, (_, k) => [8, 4, 2, 1].map((b) => (k & b ? "−" : "+")).join(""));
 export const rowWords = (now, lit) => {
   const count = lit === 1 ? "1 of the 16 rows is lit." : `${lit} of the 16 rows are lit.`;
-  return now.includes("0") ? `Three of the points are on one line. ${count}` : count;
+  return now.includes("0") ? `Three of the points are on one line, or nearly. ${count}` : count;
 };
 
 // ---- four sticks. A is at (0, 0) and B at (a, 0).
@@ -69,7 +69,12 @@ export const open = (ring, a) => {
 };
 /** Where a shape of the circuit stands among the four copies: [diagonal, side of B, side of D]. */
 export const standing = (s, a) => [Math.hypot(...s.C), area([0, 0], s.C, [a, 0]) > 0 ? 1 : -1, area([0, 0], s.C, s.D) > 0 ? 1 : -1];
-export const doorWords = ([, b, d], name) => `B is ${b > 0 ? "on the left" : "on the right"} and D ${d > 0 ? "on the left" : "on the right"} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat: here is its door.` : ""}`;
+/** `name` is the corner whose door is near, and `flat` says that its triangle is flat. */
+export const doorWords = ([, b, d], name, flat = false) => {
+  const side = (s) => (s > 0 ? "on the left" : "on the right");
+  if (flat) return `${name} lies on the line through A and C: here is its door. ${name === "B" ? "D" : "B"} is ${side(name === "B" ? d : b)} of the way from A to C.`;
+  return `B is ${side(b)} and D ${side(d)} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat. Its door is nearby.` : ""}`;
+};
 export const mirror = ({ C, D }) => ({ C: [C[0], -C[1]], D: [D[0], -D[1]] });
 export const apart = (s, t) => Math.max(far(s.C, t.C), far(s.D, t.D));
 /** From place i of a closed list on, as long as `cost` becomes smaller. */
@@ -143,7 +148,7 @@ export const roads = [smooth(first, 40), smooth(first.map((p, i) => [p[0] + shif
 export const rope = 20, load = 11;
 export const last = roads[0].length - 1;
 export const gap = (i, j) => far(roads[0][i], roads[1][j]);
-/** Bring one wagon towards the place `to`, step by step, until the loads would touch. */
+/** Bring one wagon towards the place `to`, step by step, as long as the loads do not overlap. */
 export function drive(place, who, to) {
   const p = [...place], step = Math.sign(to - p[who]);
   while (p[who] !== to) {
@@ -161,7 +166,7 @@ export const behind = roads.map((road) => {
 export const at = (who, share) => behind[who].findIndex((x) => x >= share - 1e-12);
 /** The way of the friends: side by side, never more than the rope apart. */
 export const friends = Array.from({ length: last + 1 }, (_, i) => [i, i]);
-export const wagonWords = ([i, j], free) => (i === last && j === 0 ? "Both wagons have arrived." : `The middles are ${Math.round(gap(i, j))} metres apart.${free ? "" : " Now the loads touch, and this wagon must stop."}`);
+export const wagonWords = ([i, j], free) => (i === last && j === 0 ? "Both wagons have arrived." : `The middles are ${Math.round(gap(i, j))} metres apart.${free ? "" : " One step more, and the loads would overlap. So this wagon must stop."}`);
 
 // ---- the moth
 export const moth = (turns) => {
@@ -169,9 +174,12 @@ export const moth = (turns) => {
   return [r * Math.cos(w), r * Math.sin(w)];
 };
 export const mothWords = (turns) => {
-  const n = Math.floor(turns - 1 + 1e-9), left = 2 ** (1 - turns), cm = 100 / turns;
-  const time = left > 0.01 ? left.toFixed(2) : `1/${Math.round(1 / left).toLocaleString("en-GB").replace(/,/g, " ")}`;
-  return `${n === 1 ? "1 round" : `${n} rounds`} flown. Time left: ${time}. The moth is ${cm >= 10 ? Math.round(cm) : cm.toFixed(1)} cm outside the circle.`;
+  // The slider moves in hundredths of a round. What is rounded is called so.
+  const n = Number((turns - 1).toFixed(2)), left = 2 ** -n, cm = 100 / (1 + n);
+  const about = (x, shown) => (Math.abs(x - shown) < 1e-9 ? "" : "about ");
+  const parts = Math.round(1 / left), time = left > 0.01 ? about(left, +left.toFixed(2)) + left.toFixed(2) : `${about(1 / left, parts)}1/${parts.toLocaleString("en-GB").replace(/,/g, " ")}`;
+  const far = cm >= 10 ? String(Math.round(cm)) : cm.toFixed(1);
+  return `${n === 1 ? "1 round" : `${Number.isInteger(n) ? n : n.toFixed(2)} rounds`} flown. Time left: ${time}. The moth is ${about(cm, +far)}${far} cm outside the circle.`;
 };
 
 // ---- thirteen points, by their weights on the corners 1, 2, 3
@@ -180,13 +188,37 @@ export const thirteen = (s, t, u) => [
   [s * t, t, 1 - s * u], [s + t - u - s * t + s * u, t - u + s * u, 1 - u + s * u], [s + t - s * t - s * s * u, t, 1 - s * u], [s * (t - u + s * u), t - u + s * u, 1 - u + s * u],
 ];
 export const det = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+/** The units of the weights at the three corners in the drawing, and the total weight of a point. */
+export const unit = [0.96, 1.27, 1];
+export const total = (w) => w[0] * unit[0] + w[1] * unit[1] + w[2] * unit[2];
+/** The points that are not in the plane, since their total is 0. */
+export const lost = (p) => p.flatMap((w, i) => (Math.abs(total(w)) < 1e-9 ? [i] : []));
 export const all = [];
 for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) for (let k = j + 1; k < 13; k++) all.push([i, j, k]);
 const sign = (x) => (Math.abs(x) < 1e-12 ? 0 : Math.sign(x));
-export const table = (p) => all.map(([i, j, k]) => sign(det(p[i], p[j], p[k])));
+/** The table of the drawing: a point with a negative total has its three weights with the wrong signs. */
+export const table = (p) => {
+  const turn = p.map((w) => Math.sign(total(w)));
+  return all.map(([i, j, k]) => sign(det(p[i], p[j], p[k])) * turn[i] * turn[j] * turn[k]);
+};
 export const one = [1 / 4, 7 / 12, 1 / 3], two = [7 / 12, 5 / 12, 1 / 3];
 const first13 = table(thirteen(...one));
 export const changed = (p) => table(p).flatMap((x, i) => (x === first13[i] ? [] : [all[i]]));
+/** A number of a slider in words: the shares of the two given pictures are exact, all others have three decimals. */
+export const share = (x) => {
+  const name = [["1/3", 1 / 3], ["5/12", 5 / 12], ["7/12", 7 / 12]].find(([, y]) => x === y)?.[0];
+  return (name ? `${name} ≈ ` : "") + x.toFixed(3);
+};
+const listed = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+/** Which points one cannot see in the drawing, because they lie outside the view [x, y, width, height] or on another point. `gone` are those without a place. */
+export const unseen = (q, gone, [x, y, w, h]) => {
+  const there = q.map((p, i) => [p, i]).filter(([, i]) => !gone.includes(i));
+  const out = there.filter(([p]) => p[0] < x || p[0] > x + w || p[1] < y || p[1] > y + h).map(([, i]) => i + 1);
+  const pairs = there.flatMap(([p, i]) => there.filter(([r, j]) => j > i && far(p, r) < 14).map(([, j]) => `${i + 1} with ${j + 1}`));
+  return (out.length ? ` ${out.length === 1 ? "The point" : "The points"} ${listed(out)} ${out.length === 1 ? "lies" : "lie"} outside this drawing.` : "") + (pairs.length ? ` Some points coincide, or nearly: ${listed(pairs)}.` : "");
+};
+/** The triples that lie on one line now. */
+export const inLine = (p) => table(p).flatMap((x, i) => (x === 0 ? [all[i]] : []));
 export const onLine = all.filter((_, i) => first13[i] === 0);
 export const tableWords = (list) => {
   if (!list.length) return "None of the 286 entries has changed.";

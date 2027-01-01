@@ -9,12 +9,12 @@ mathematics-changed: yes
 assumes:
   - {atom: ring.multiple.irreducible, capability: recall}
   - {atom: fld.symmetry.roots, capability: apply}
-  - {atom: ring.content.gauss, capability: recall}
+  - {atom: ring.content.gauss-ufd, capability: recall}
 ---
 
-Take the polynomial $X^6-t$, where $t$ is a variable. It is [irreducible][^irreducible] over the field of the rational functions in $t$, whether their coefficients are rational numbers or remainders modulo a prime number. How many *different* roots does it have in a large field?
+Take the polynomial $X^6-t$, where $t$ is a variable. It is [irreducible][^irreducible] over the field of the rational functions in $t$, whether their coefficients are rational numbers or remainders modulo a prime number. How many *different* roots does it have? We count them in a larger field over which the polynomial is a product of factors of degree $1$, here and in the whole text.
 
-[^irreducible]: As a polynomial in $t$ it has the degree $1$ and the coefficients $X^6$ and $-1$, which have no common factor. So it is not a product of two polynomials in $X$ and $t$. By the lemma of Gauss it is then irreducible over the rational functions in $t$ as well.
+[^irreducible]: Let $F$ be the field of the coefficients. As a polynomial in $t$ it has the degree $1$ and the coefficients $X^6$ and $-1$. If it is a product of two polynomials in $X$ and $t$, one of them does not contain $t$. This one divides $X^6$ and $-1$, so it is a constant. Now suppose that $X^6-t=c\,UV$ with a rational function $c$ in $t$ and polynomials $U,V$ of positive degree in $X$, whose coefficients in $F[t]$ have no common factor. By [the lemma of Gauss](/atom/ring.content.gauss-ufd) the coefficients of $UV$ have no common factor either, and those of $X^6-t$ have none. So $c$ is a constant, and we would have a product in $X$ and $t$ again. The same proof works for $X^n+t(X^j+1)$ with $0<j<n$, because $X^n$ and $X^j+1$ have no common factor.
 
 | Coefficients | Different roots |
 |---|---|
@@ -23,7 +23,7 @@ Take the polynomial $X^6-t$, where $t$ is a variable. It is [irreducible][^irred
 | modulo $2$ | $3$ |
 | modulo $3$ | $2$ |
 
-Modulo $2$ for example let $c$ be a square root of $t$. Then $X^6-t=X^6-c^2=(X^3-c)^2$, since $2X^3c=0$. So each root is there twice.
+Modulo $2$ for example let $c$ be a square root of $t$. Then $X^6-t=X^6-c^2=(X^3-c)^2$, since $2X^3c=0$. The polynomial $X^3-c$ has the derivative $3X^2=X^2$, and $c\ne0$. So the two have no common root, and $X^3-c$ has three simple roots. In the square each of them is there twice.
 
 :::write guess line
 Is there an irreducible polynomial of degree $6$, over any field, with exactly *five* different roots? Or with four? Guess.
@@ -31,7 +31,7 @@ Is there an irreducible polynomial of degree $6$, over any field, with exactly *
 
 ## What the derivative says, and what it does not
 
-A root $a$ of $f$ is repeated exactly if it is also a root of the derivative $f'$. If $f$ is irreducible, there is only one way for this to happen: [the derivative is $0$ as a polynomial][^derivative]. In a field that contains the rational numbers (one says: of *characteristic $0$*) this is impossible. In a field in which $p$ ones add up to $0$, for a prime $p$ (of *characteristic $p$*), it says that every exponent in $f$ is a multiple of $p$. So $f(X)=g(X^p)$ with a smaller polynomial $g$.
+Let $f\ne0$. A root $a$ of $f$ is repeated exactly if it is also a root of the derivative $f'$. If $f$ is irreducible, there is only one way for this to happen: [the derivative is $0$ as a polynomial][^derivative]. In a field that contains the rational numbers (one says: of *characteristic $0$*) this is impossible. In a field in which $p$ ones add up to $0$, for a prime $p$ (of *characteristic $p$*), it says that every exponent in $f$ is a multiple of $p$. So $f(X)=g(X^p)$ with a smaller polynomial $g$.
 
 [^derivative]: $f'$ has a smaller degree than $f$. If it is not $0$, the irreducible $f$ does not divide it, and the two have no common root. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
@@ -43,13 +43,13 @@ A polynomial all of whose roots are simple, in every larger field, is called *se
 It is wrong. With $c^9=t$ we have $X^9-t=(X-c)^9$. So there is one root, and it is repeated *nine* times. The derivative only says *that* a root is repeated. After one has written $f(X)=g(X^3)$ with $g=Y^3-t$, one has to ask the same question about $g$ again.
 :::
 
-And the other way round: $X^9+tX^3+t$ is also irreducible modulo $3$ and has the derivative $0$. Here $g=Y^3+tY+t$ has the derivative $t\ne0$, so $g$ has three different roots. The polynomial of degree $9$ has three different roots, each three times.
+And the other way round: over the rational functions in $t$ modulo $3$ the polynomial $X^9+tX^3+t$ is also irreducible, by the note at the beginning. It has the derivative $0$. Here $g=Y^3+tY+t$ has the derivative $t\ne0$, so $g$ has three different roots. The polynomial of degree $9$ has three different roots, each three times.
 
 So $9$ and $3$ can occur. Can an *irreducible* polynomial also have one root twice and another one five times?
 
 ## Two lines with a symmetry
 
-Let $f$ be irreducible over $K$, and let $L$ be the field that all its roots generate. Let $a$ and $b$ be two roots. There is [a symmetry of $L$][^symmetry] that keeps all elements of $K$ in place and sends $a$ to $b$. Apply it to the equation
+Let $f$ be irreducible over $K$, and let $L$ be the field that all its roots generate over $K$. Let $a$ and $b$ be two roots. There is [a symmetry of $L$][^symmetry] that keeps all elements of $K$ in place and sends $a$ to $b$. Apply it to the equation
 
 $$f=(X-a)^e\,u(X),\qquad u(a)\ne0 .$$
 
@@ -67,7 +67,7 @@ The argument is worth remembering. The multiplicity is a number that belongs to 
 
 [^orbit]: The same thought counts things in orbits. [How do you count orbits of different sizes?](/read/dev.grp.actions.burnside.counting-orbits)
 
-So a polynomial of degree $6$ with $m$ different roots satisfies $6=m\cdot e$. The numbers five and four are excluded: they do not divide $6$. But what about a single root, repeated six times?
+So an irreducible polynomial of degree $6$ with $m$ different roots satisfies $6=m\cdot e$. The numbers five and four are excluded: they do not divide $6$. But what about a single root, repeated six times?
 
 ## Which number it is
 
@@ -102,11 +102,13 @@ The first proof explains why the multiplicities are equal. The second also finds
 
 ## Which fields never show this?
 
-For a repeated root one needs an irreducible polynomial $g(X^p)$. This is only possible if some coefficients of $g$ are not $p$th powers. For if all are, say $g=\sum c_i^pY^i$, then $g(X^p)=\left(\sum c_iX^i\right)^p$, and this is not irreducible.
+If an irreducible polynomial has a repeated root, the field has a characteristic $p>0$, and the polynomial has the form $g(X^p)$. This is only possible if some coefficients of $g$ are not $p$th powers. For if all are, say $g=\sum c_i^pY^i$, then $g(X^p)=\left(\sum c_iX^i\right)^p$, and this is not irreducible.
 
-In characteristic $0$, and over finite fields, where [every element is a $p$th power][^finite], irreducible polynomials are therefore separable. Such fields are called *perfect*. The smallest example of the opposite needs a variable: $X^p-t$ over the rational functions in $t$ modulo $p$.
+In characteristic $0$, and over finite fields, where [every element is a $p$th power][^finite], irreducible polynomials are therefore separable. Such fields are called *perfect*. A field that is not perfect [needs something like a variable][^variable]. An example is the field of the rational functions in $t$ modulo $p$, with the polynomial $X^p-t$.
 
 [^finite]: In a finite field of characteristic $p$ the map $x\mapsto x^p$ respects sums and products and is injective. So it reaches every element.
+
+[^variable]: Let $K$ have the characteristic $p>0$. If an element of $K$ satisfies an equation over the field with $p$ elements, other than $0=0$, it lies in a finite field inside $K$. So it is a $p$th power there. If this holds for all elements of $K$, then $K$ is perfect.
 
 :::pause no
 The derivative of $X^6+X^2+1$ modulo $2$ is $0$. Is this polynomial irreducible over the field with two elements?
@@ -155,8 +157,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - All roots of an irreducible polynomial are repeated equally often, because a symmetry carries each to each.
 - The common number is $1$ in characteristic $0$ and a power of $p$ in characteristic $p$. One reads it off from the exponents.
-- $f'=0$ says that roots are repeated, but not how often.
-- Over perfect fields it does not happen. One needs an element that is not a $p$th power.
+- If $f$ is not constant, $f'=0$ says that all roots are repeated, but not how often.
+- Over a perfect field no irreducible polynomial has a repeated root. For one that has, one needs a characteristic $p>0$ and an element that is not a $p$th power.
 - What the symmetries do not change is the same everywhere on an orbit.
 :::
 
@@ -171,7 +173,7 @@ Let $K$ be a field of characteristic $p>0$ and $c\in K$.
 
 (b) Let $c$ be no $p$th power in $K$. Show that $X^{p^n}-c$ is irreducible for every $n\ge1$.
 
-(c) How many different roots has $X^{p^n}-c$, and how often is each repeated?
+(c) How many different roots has $X^{p^n}-c$ in a larger field over which it is a product of factors of degree $1$, and how often is each repeated?
 +++ hint
 Over a larger field $X^p-c=(X-a)^p$. How does a factor over $K$ look?
 +++ hint
@@ -189,13 +191,13 @@ Let $f=X^4+X^2+t^2$ and $g=X^4+tX^2+t^2$ over the rational functions in $t$ modu
 
 (a) Both have the derivative $0$. Which of them is a square, and is the other one irreducible?
 
-(b) How many different roots does each of them have, and how often are they repeated?
+(b) How many different roots does each of them have in a larger field over which it is a product of factors of degree $1$, and how often are they repeated?
 
 (c) Give a polynomial over the same field with a simple root and a double root whose irreducible factors are separable. Why does it not contradict the theorem?
 +++ hint
 For $g$ find a quadratic equation for $X^2$, and use that $w^2+w+1$ is irreducible modulo $2$.
 +++
-(a) $f=(X^2+X+t)^2$ is a square. For $g$ let $h=Y^2+tY+t^2$. Its roots are $tw$ and $t(w+1)$ with $w^2+w+1=0$. These do not lie in the field $K$, because $w\notin K$: a rational function that satisfies an equation over the field with two elements is constant. So $h$ is irreducible over $K$. Is $g=h(X^2)$ irreducible? Let $a$ be a root of $g$ with $a^2=tw$. Then $K(a)$ contains $w=\frac{a^2}t$, so $K(a)\supseteq K(w)$. The element $a$ lies in $K(w)$ only if $tw$ is a square there. As $w=(w^2)^2$ is a square, $t$ would have to be a square in $K(w)$, the rational functions in $t$ over the field with four elements. But $t$ has odd degree. So $K(a)$ has the degree $4$, and $g$ is irreducible.
+(a) $f=(X^2+X+t)^2$ is a square. For $g$ let $h=Y^2+tY+t^2$. Its roots are $tw$ and $t(w+1)$ with $w^2+w+1=0$. These do not lie in the field $K$, because $w\notin K$. For suppose that $w=\frac PQ$ in lowest terms. Then $P^2+PQ+Q^2=0$. So $Q$ divides $P^2$, and $Q$ is constant. If $P$ were not constant, $P^2$ would be the only term of the highest degree. So $w$ would be $0$ or $1$, and these do not satisfy $w^2+w+1=0$. So $h$ is irreducible over $K$. Is $g=h(X^2)$ irreducible? Let $a$ be a root of $g$ with $a^2=tw$. Then $K(a)$ contains $w=\frac{a^2}t$, so $K(a)\supseteq K(w)$. The element $a$ lies in $K(w)$ only if $tw$ is a square there. As $w=(w^2)^2$ is a square, $t$ would have to be a square in $K(w)$, the rational functions in $t$ over the field with four elements. But $t$ has odd degree. So $K(a)$ has the degree $4$, and $g$ is irreducible.
 
 (b) $X^2+X+t$ has the derivative $1$, so it has two different roots, and $f$ has two roots, each twice. $h$ has the derivative $t\ne0$, so $g$ has two different roots, each twice.
 

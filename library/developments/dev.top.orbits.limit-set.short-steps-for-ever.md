@@ -10,19 +10,21 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Take the number $0.5$, square it and subtract the result from $1$. Do the same with what you get, again and again:
+Take the number $0.5$, square it and subtract the result from $1$. Do the same with what you get, again and again. Rounded to four decimals, this gives
 $$0.5,\ 0.75,\ 0.4375,\ 0.8086,\ 0.3462,\ \dots$$
-The numbers do not repeat, and they do not seem to settle either. Start with $2$ instead, and they run away: $2, -3, -8, -63, \dots$
+The exact numbers never repeat, although their rounded values do in the end. And they do not seem to settle either. Start with $2$ instead, and [they run away][^away]: $2, -3, -8, -63, \dots$
+
+[^away]: If $|t| \ge 2$, then $t^2 - 1 \ge |t| + 1$, since $t^2 - |t| - 2 = (|t| - 2)(|t| + 1) \ge 0$. So the size grows by at least $1$ at each step.
 
 :::write guess line
 What will become of the numbers that began with $0.5$? And if numbers cannot run away, must they come close to something?
 :::
 
-[In a finite set](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) an orbit has no choice: it must come back to a place where it was. In an interval there are infinitely many places. So it may never come back to a place that it has visited. The question is whether there must still be places to which it comes *near* again and again.
+[In a finite set](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) an orbit has no choice: it must come back to a place where it was. In an interval of positive length there are infinitely many places. So it may never come back to a place that it has visited. The question is whether there must still be places to which it comes *near* again and again.
 
 ## Every second number
 
-Let $T(x) = 1 - x^2$. Look only at every second number: $0.5,\ 0.4375,\ 0.3462,\ 0.2253,\ \dots$ They fall.
+Let $T(x) = 1 - x^2$. Look only at every second number, again rounded: $0.5,\ 0.4375,\ 0.3462,\ 0.2253,\ \dots$ The exact numbers get smaller each time.
 
 :::pause second
 Two steps together are $T(T(x)) = 1 - (1 - x^2)^2 = 2x^2 - x^4$. Show that this is smaller than $x$ and positive for $0 < x \le \frac12$. What follows for the orbit of $0.5$?
@@ -36,7 +38,7 @@ So the orbit never settles, and yet we know everything about its end. It comes n
 
 ## The places that are approached again and again
 
-What should one ask of a place $p$ in order to say that the orbit of $x$ keeps coming near to it? Not that the orbit stays near, for $0$ and $1$ are left at each step. Only that it comes back: *however small the neighbourhood of $p$, and however late it is, at some later time the orbit is in this neighbourhood.*
+What should one ask of a place $p$ in order to say that the orbit of $x$ keeps coming near to it? Not that the orbit stays near. In our example it is near $0$ at late even times and near $1$ at late odd times, so it stays near neither. Only that it comes back: *however small the neighbourhood of $p$, and however late it is, at some later time the orbit is in this neighbourhood.*
 
 :::atom top.orbits.limit-set | The limit set
 Let $T : X \to X$ be a map of a metric space and $x \in X$. The *limit set* $\omega(x)$ consists of all points $p$ such that for each $\varepsilon > 0$ and each $N$ there is some $n \ge N$ with $d(T^n(x), p) < \varepsilon$.
@@ -50,7 +52,7 @@ Find the limit sets: of $5$ under $x \mapsto \frac x2$ on the line, of $0$ under
 $\{0\}$, since the orbit converges to $0$. The empty set, since the orbit runs away from every place. And the cycle: its points are visited again and again, and the points of the tail are not.
 :::
 
-One also says *omega-limit set*, after the letter $\omega$. The limit set forgets how the orbit began. The first thousand steps play no role, nor does the place where one started. What it keeps is the end. But the second example warns us: there may be nothing to keep.
+One also says *omega-limit set*, after the letter $\omega$. The limit set forgets how the orbit began. One may leave out the first thousand steps and start later on the same orbit: $\omega(T^m(x)) = \omega(x)$ for each $m \ge 0$. (Another start with another orbit can of course have another limit set.) What it keeps is the end. But the second example warns us: there may be nothing to keep.
 
 ::drills find
 
@@ -58,7 +60,7 @@ One also says *omega-limit set*, after the letter $\omega$. The limit set forget
 
 On the line the orbit of $0$ under $x \mapsto x + 1$ escapes. Suppose now that the space $X$ is [compact](/read/dev.top.compact.three-forms.one-more-axis), so that every sequence has a subsequence that converges to a point of $X$. Then the limit set is not empty, and this is just what the word says: the orbit is a sequence, and the limit of a convergent subsequence is approached again and again.
 
-And something more is true. The step maps the limit set to itself: if the orbit comes near $p$ again and again, then one step later it comes near $T(p)$ again and again, since $T$ is continuous. In the example, $0$ goes to $1$ and $1$ goes to $0$.
+And something more is true if the step $T$ is continuous. Then it maps the limit set into itself: if the orbit comes near $p$ again and again, then one step later it comes near $T(p)$ again and again. For $T(x) = 1 - x^2$ and the orbit of $0.5$, the point $0$ goes to $1$ and $1$ goes to $0$.
 
 Does the step reach *every* point of the limit set in this way? Let $p$ be in the limit set. Where did the orbit come from when it came near $p$?
 
@@ -67,7 +69,7 @@ Let $X$ be compact and $T$ continuous. Show that each $p \in \omega(x)$ is $T(q)
 +++ hint
 Take times $n_1 < n_2 < \cdots$ along which the orbit tends to $p$. Look at the orbit one step before each of them.
 +++
-Let $T^{n_k}(x) \to p$ with $1 \le n_1 < n_2 < \cdots$ The points $T^{n_k - 1}(x)$ need not converge. But $X$ is compact, so some of them, along a subsequence of the times, converge to a point $q$. The times still grow beyond every bound, so $q \in \omega(x)$. By continuity the points one step later converge to $T(q)$ along these times. But one step later they are some of the points $T^{n_k}(x)$, and these tend to $p$. So $T(q) = p$.
+Let $T^{n_k}(x) \to p$ with $1 \le n_1 < n_2 < \cdots$ We do not know whether the points $T^{n_k - 1}(x)$ converge. But $X$ is compact, so some of them, along a subsequence of the times, converge to a point $q$. The times still grow beyond every bound, so $q \in \omega(x)$. By continuity the points one step later converge to $T(q)$ along these times. But one step later they are some of the points $T^{n_k}(x)$, and these tend to $p$. So $T(q) = p$.
 :::
 
 :::atom top.orbits.limit-set-basics | What the limit set is
@@ -90,10 +92,12 @@ A sum whose terms tend to $0$ need not converge. $1 + \frac12 + \frac13 + \cdots
 
 So let a point go round. Take [a cylinder][^cylinder] with its rim, and let the step be
 $$T(s, \theta) = \Bigl(\frac s{1 + s},\ \theta + s\Bigr) ,$$
-where $s$ from $0$ to $1$ is the height above the rim and $\theta$ the place around the cylinder, measured in full turns. From the height $1$ one comes to $\frac12, \frac13, \frac14, \dots$, and at the same time one is carried round by $1, \frac12, \frac13, \dots$ of a full turn. The heights tend to $0$, and the steps tend to $0$ as well.
+where $s$ from $0$ to $1$ is the height above the rim and $\theta$ the place around the cylinder, measured in full turns. [The cylinder is compact, and $T$ is continuous][^metric]. From the height $1$ one comes to $\frac12, \frac13, \frac14, \dots$, and at the same time one is carried round by $1, \frac12, \frac13, \dots$ of a full turn. The heights tend to $0$, and the steps tend to $0$ as well.
+
+[^metric]: The distance of two points is the difference of their heights plus the shorter way round between their places. If one bends a square so that two opposite sides meet, one gets the cylinder. So it is a continuous image of a compact set, and it is compact. The first coordinate of $T$ is continuous, and so is the sum of $\theta$ and $s$, taken round the circle. The step from the height $\frac1n$ has at most the length $\frac1n - \frac1{n+1} + \frac1n$, and this tends to $0$.
 
 [^cylinder]: ![cylinder]
-  The point sinks to the rim and is carried round it for ever, in shorter and shorter steps.
+  The point sinks to the rim and is carried round for ever, by smaller and smaller parts of a turn.
 
 ::live top-orbits/cylinder
 
@@ -102,9 +106,9 @@ The way round is as long as $1 + \frac12 + \frac13 + \cdots$, so there are infin
 What saves an orbit from this? If the limit set has only finitely many points, it cannot wander.
 
 :::pause nearest
-Let the limit set be finite, and let the orbit be very close to it from some time on. At the time $n$ let $q$ be the point of the limit set that is near. Which point is near at the time $n + 1$?
+Let $T$ be a continuous map of a compact space, and let the limit set be finite. From some time on the orbit is as close to it as we like. At such a time $n$ let $q$ be the point of the limit set that is near. Which point is near at the time $n + 1$?
 +++
-$T(q)$. For if $T^n(x)$ is close enough to $q$, then $T^{n+1}(x)$ is close to $T(q)$, by continuity. It is also close to some point of the limit set. Two different points of a finite set have a distance that is not small. So the near point is $T(q)$ itself.
+$T(q)$. To see this, choose $r > 0$ such that any two different points of the limit set are at least $2r$ apart. There are finitely many points $q$ in it. So by continuity there is one $\delta$ with $0 < \delta \le r$ for all of them: if $y$ is closer to $q$ than $\delta$, then $T(y)$ is closer to $T(q)$ than $r$. Now let the orbit be closer to the limit set than $\delta$ from some time on. At the time $n + 1$ it is closer than $r$ to $T(q)$, which belongs to the limit set, and also to the point that is near then. These two are less than $2r$ apart, so they are the same.
 :::
 
 So from some time on the near point runs along an orbit of its own, and the true orbit runs beside it. In a finite set this is a cycle in the end, and as every point of $\omega(x)$ must be approached again and again, it is all of $\omega(x)$.
@@ -117,7 +121,7 @@ Let $T$ be a continuous map of a compact metric space to itself, and let $\omega
 This was your guess about the orbit of $0.5$. Compare:
 :::
 
-It cannot run away from the interval, so it must come close to something again and again. Its limit set consists of the two points $0$ and $1$. It could have been a larger cycle, or an infinite set. Did you use the tool to find a step for which you cannot say what the limit set is?
+It cannot run away from the interval, so it must come close to something again and again. Its limit set consists of the two points $0$ and $1$. Other steps have longer cycles as limit sets, or infinite sets as on the cylinder. Did you use the tool to find a step for which you cannot say what the limit set is?
 
 :::write whole-proof proof | It must come near, with nothing in front of you
 Let $X$ be a compact metric space that is not empty, $T : X \to X$ continuous and $x \in X$. Prove that there is a closed set $K \subseteq X$ that is not empty, with $T(K) = K$, such that for each $\varepsilon > 0$ all but finitely many points of the orbit have a distance less than $\varepsilon$ from some point of $K$.
@@ -141,7 +145,7 @@ To find the limit set one had to follow the orbit. Sometimes this is not necessa
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - An orbit that never repeats still has an end: the set of the places that it approaches again and again.
-- In a compact space this set is never empty, and the step maps it onto itself.
+- In a compact space this set is never empty. If the step is continuous as well, it maps the set onto itself.
 - To go one step back, go along the times and pass to a subsequence once more.
 - Short steps do not mean that one arrives. Ask for the sum of the steps, or for finitely many places where one can rest.
 :::
@@ -155,7 +159,7 @@ Which numbers stay where they are after two steps? $2x^2 - x^4 - x$ has the fact
 +++
 $2x^2 - x^4 - x = -x(x - 1)(x^2 + x - 1)$. So the numbers that are back after two steps are $0$, $1$ and $g = \frac{\sqrt5 - 1}2$. The number $g$ is fixed by $T$, since $g^2 = 1 - g$. Its limit set is $\{g\}$.
 
-Let $F(x) = 2x^2 - x^4$. It is increasing on the interval, because its derivative $4x(1 - x^2)$ is positive between $0$ and $1$. For $0 < x < g$ the product above is negative, so $F(x) < x$, and also $F(x) > 0$. So the numbers at the even times fall and stay positive, and their limit is fixed by $F$ and less than $g$. It is $0$. For $g < x < 1$ we have $F(x) > x$ and $F(x) < F(1) = 1$. So the numbers at the even times rise, and their limit is $1$. The numbers at the odd times tend to $T(0) = 1$ or to $T(1) = 0$. So for all points except $g$ the limit set is $\{0, 1\}$.
+Let $F(x) = 2x^2 - x^4$. It is increasing on the interval: for $0 \le x < y \le 1$ we have $F(y) - F(x) = (y^2 - x^2)(2 - x^2 - y^2) > 0$. For $0 < x < g$ the product above is negative, so $F(x) < x$, and also $F(x) > 0$. So the numbers at the even times fall and stay positive, and their limit is fixed by $F$ and less than $g$. It is $0$. For $g < x < 1$ we have $F(x) > x$ and $F(x) < F(1) = 1$. So the numbers at the even times rise, and their limit is $1$. The numbers at the odd times tend to $T(0) = 1$ or to $T(1) = 0$. So for all points except $g$ the limit set is $\{0, 1\}$.
 :::
 
 :::write monotone proof | Steps that keep the order

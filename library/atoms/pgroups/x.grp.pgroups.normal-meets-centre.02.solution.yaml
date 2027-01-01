@@ -22,6 +22,28 @@ references:
 - grp.pgroups.false-normal-of-order-p-squared-central
 - grp.pgroups.minimal-normal-order-p
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) uses $V_4=C_2\times C_2$ and the subgroup $N=C_2\times1$ of order $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The examples and part (c) use $Z(G)$ and the fact that central elements commute with every element.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $V_4$ the subgroup $N=C_2\times1$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) shows $gHg^{-1}=H$ for every $g$ and therefore $H$ is normal in $G$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Part (b) uses that every group of order $p^2$ is abelian.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Part (d) uses that in $D_4$ the centre is $\langle r^2\rangle$ of order $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In part (d), $N=\langle r\rangle$ has index $2$ in $D_4$ and is therefore normal.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (d) are settled by witnesses among the smallest $p$-groups,

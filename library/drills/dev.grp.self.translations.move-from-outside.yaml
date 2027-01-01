@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: Multiplication of the corners leaves the turns alone.
     form: choice
-    question: The corners of a regular heptagon are numbered modulo $7$. Let $r(x) = x + 1$ and $u(x) = 3x$. What is $uru^{-1}$?
+    question: Number the corners of a regular heptagon $0, 1, 2, 3, 4, 5, 6$ in their order round the edge, and calculate modulo $7$. Let $r(x) = x + 1$ and $u(x) = 3x$. What is $uru^{-1}$?
     options:
     - $r$
     - $r^3$
@@ -29,7 +29,7 @@ piles:
     - ''
     - This is $u^{-1}ru$, since $3 \cdot 5 = 15$ leaves the remainder $1$.
     - ''
-    explanation: '$u(r(u^{-1}(x))) = 3(u^{-1}(x) + 1) = x + 3$, and this is $r^3$. One can see it without a calculation: $r$ carries $0$ to $1$, so $uru^{-1}$ carries $u(0) = 0$ to $u(1) = 3$. The map $u$ is not a motion of the heptagon, but it carries every motion to a motion.'
+    explanation: '$u(r(u^{-1}(x))) = 3(u^{-1}(x) + 1) = x + 3$, and this is $r^3$. In other words, every step from $x$ to $x + 1$ becomes the step from $3x$ to $3x + 3$. The map $u$ is not a motion of the heptagon, but conjugation by it carries every motion to a motion: $x \mapsto \pm x + b$ goes to $x \mapsto \pm x + 3b$.'
     lean:
       status: open
       scope: To be written.
@@ -44,9 +44,9 @@ piles:
       load: 2
       belief: A larger figure gives new symmetries only for the square.
     form: yesno
-    question: A regular hexagon lies in a regular dodecagon. Is conjugation by the turn by $30°$ a symmetry of the hexagon's group that does not come from inside?
+    question: Every second corner of a regular dodecagon is a corner of a regular hexagon. Is conjugation by the turn by $30°$ about the common centre a symmetry of the hexagon's group that does not come from inside?
     answer: true
-    explanation: 'It carries the axes through corners to the axes through middles of sides. A motion of the hexagon carries corners to corners, so it never does this. For the pentagon in the decagon the same idea fails, because there every axis goes through a corner and the middle of a side.'
+    explanation: 'It leaves the turns alone and exchanges the two kinds of axes. It carries the axes through corners to the axes through middles of sides. A motion of the hexagon carries corners to corners, so it never does this. For the pentagon in the decagon the same idea fails, because there every axis goes through a corner and the middle of a side.'
     lean:
       status: open
       scope: To be written.
@@ -54,7 +54,7 @@ piles:
   title: What is left
   show: 2
   place: after the numbers for the small groups
-  note: '*Divide twice.* First $G$ by its centre, then the number of symmetries by the result.'
+  note: '*For these finite groups divide twice.* The number of elements by that of the centre gives the conjugations from inside. Then divide the number of symmetries by the result.'
   items:
   - id: dev.grp.self.translations.move-from-outside/out-orders
     marks:
@@ -76,7 +76,7 @@ piles:
     - 6
     - 2
     - 2
-    explanation: 'Two elements $g$ and $h$ give the same conjugation exactly if $h^{-1}g$ lies in the centre. So the number of conjugations from inside is the number of elements divided by that of the centre. The centres have $4$, $1$ and $2$ elements, so there are $1$, $12$ and $6$ conjugations. This gives $\frac61$, $\frac{24}{12}$ and $\frac{12}6$. In $V_4$ all symmetries come from outside except the identity.'
+    explanation: 'Two elements $g$ and $h$ give the same conjugation exactly if $h^{-1}g$ lies in the centre. So in a finite group the number of conjugations from inside is the number of elements divided by that of the centre. The centres have $4$, $1$ and $2$ elements, so there are $1$, $12$ and $6$ conjugations. This gives $\frac61$, $\frac{24}{12}$ and $\frac{12}6$. In $V_4$ all symmetries come from outside except the identity.'
     lean:
       status: open
       scope: To be written.
@@ -104,7 +104,7 @@ piles:
     - 3
     notes:
     - ''
-    - Most conjugations do this.
+    - A conjugation from inside can do this, too. In $S_3$ conjugation by $(1\,2)$ carries $(2\,3)$ to $(1\,3)$.
     - ''
     - Conjugations leave the centre alone.
     explanation: A conjugation $x \mapsto gxg^{-1}$ keeps every class and leaves every element of the centre alone.

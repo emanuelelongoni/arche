@@ -79,14 +79,17 @@ export function lattice(h: readonly P[]) {
     }
   return { inside, edge };
 }
+/** The segments between two of the points that contain no third one. */
+export const free = (p: readonly P[]) =>
+  pairs(p.length)
+    .map(([i, j]) => [p[i], p[j]] as [P, P])
+    .filter(([a, b]) => !p.some((q) => q !== a && q !== b && !cross(a, b, q) && (q[0] - a[0]) * (q[0] - b[0]) + (q[1] - a[1]) * (q[1] - b[1]) < 0));
 /** Cut the hull of the points into triangles without further points: take the segments in the order of `key` that cross none before. */
 export function cut(p: readonly P[], key: (a: P, b: P) => number): [P, P][] {
-  const free = pairs(p.length)
-    .map(([i, j]) => [p[i], p[j]] as [P, P])
-    .filter(([a, b]) => !p.some((q) => q !== a && q !== b && !cross(a, b, q) && (q[0] - a[0]) * (q[0] - b[0]) + (q[1] - a[1]) * (q[1] - b[1]) < 0))
+  const order = free(p)
     .map((e) => ({ e, k: key(...e) }))
     .sort((s, t) => s.k - t.k);
   const kept: [P, P][] = [];
-  for (const { e } of free) if (!kept.some((g) => meet(...e, ...g))) kept.push(e);
+  for (const { e } of order) if (!kept.some((g) => meet(...e, ...g))) kept.push(e);
   return kept;
 }

@@ -12,7 +12,7 @@ const pane = (svg, x, y, w, h) => {
   S("rect", { x, y, width: w, height: h }, S("clipPath", { id }, svg));
   return group(svg, { "clip-path": `url(#${id})` });
 };
-/** We stand a little beside place 0, so that no ball hides behind another. */
+/** We stand a little beside place 0, so that in a column at rest no ball hides behind another. */
 const angle = (k, m) => (TAU * k) / m + 0.22;
 /** Balls on a column with m places: `at` lists [place, height], a step is `step` high. Balls behind are smaller and paler. */
 const ball = (g, { cx, base, r, step, m, turn = 0, up = 0 }, [k, h], cls, size = 11) => {
@@ -80,7 +80,8 @@ export const pieces = {
     const above = picture(box, "0 0 240 240", "The places from above"), both = el('<div class="both"></div>');
     both.append(svg, above);
     const cols = el('<div class="buttons cols"></div>'), keys = el('<div class="buttons keys"></div>');
-    const draw = (turn = 0, up = 0) => {
+    /** `past` whole steps have been left below: the picture follows the orange ball. */
+    const draw = (turn = 0, up = 0, past = 0) => {
       g.replaceChildren();
       const size = m > 6 ? 9 : 11, some = (behind) => {
         for (const i of order(m, turn)) {
@@ -91,8 +92,9 @@ export const pieces = {
       some(true);
       post(g, cx, 130, H);
       some(false);
+      ball(g, { cx, base, r: 105, step, m, turn, up }, [0, 0], "trace", size + 3); // also seen when the orange ball is hidden
       for (const n of X.range(5)) S("line", { x1: 330, x2: 540, y1: base - (n - 1) * step, y2: base - (n - 1) * step, class: "rung" }, g);
-      for (const n of X.range(3)) S("text", { x: 562, y: base - n * step + 5, class: "name" }, g).textContent = n;
+      for (const n of X.range(3)) S("text", { x: 562, y: base - n * step + 5, class: "name" }, g).textContent = n + past;
       const x = X.range(m).map((i) => 350 + (i * 170) / (m - 1 || 1));
       for (const h of X.heights(m, a, 5)) X.range(m).filter((i) => X.mod(i * a, m) === h % m).forEach((_, j) => S("circle", { cx: x[j], cy: base - (h / m - 1) * step, r: size * 0.75, class: "now" }, g));
     };
@@ -107,15 +109,15 @@ export const pieces = {
       for (const i of X.range(m)) S("circle", { cx: at(i)[0], cy: at(i)[1], r: 9, class: `now${i ? "" : " first"}` }, above);
     };
     const tell = () => {
-      say(says, times ? `${X.motionWords(m, a, k)} Done ${times} ${times === 1 ? "time" : "times"}.` : "Press a motion, and press it again.");
+      say(says, times ? `${X.motionWords(m, a, k)} Done ${times} ${times === 1 ? "time" : "times"}. The orange ball is at the height $${X.frac(times * X.motion(m, a, k).lift, m)}$.` : "Press a motion, and press it again.");
     };
     const go = async (i) => {
       const mine = ++run;
       times = i === k ? times + 1 : 1;
       k = i;
-      const { lift } = X.motion(m, a, k), t0 = (times - 1) * k, h0 = ((times - 1) * lift) / m, high = (h) => (h < 2.6 ? h : h - Math.ceil(h - 2.6));
+      const { lift } = X.motion(m, a, k), t0 = (times - 1) * k, h0 = ((times - 1) * lift) / m, past = (h) => (h < 2.6 ? 0 : Math.ceil(h - 2.6)), show = (turn, h) => draw(turn, h - past(h), past(h));
       tell();
-      await glide(700, (u) => mine === run && draw(t0 + u * k, high(h0 + (u * lift) / m)));
+      await glide(700, (u) => mine === run && show(t0 + u * k, h0 + (u * lift) / m));
     };
     const load = (nm, na) => {
       run++;
@@ -236,9 +238,11 @@ export const pieces = {
       if (r.every((h) => Math.abs(h) <= 1)) t = r;
       voted = true;
       draw();
-      say(result, words + (t === r ? "" : " It does not fit into the picture."));
-    }], ["Spoil three places", () => {
-      for (let i = 0; i < 3; i++) t[any(n)] = [-1, 1][any(2)];
+      say(result, words + (t === r ? "" : " Some of its heights lie outside the picture. The dots and the number above still show the old choice, and it stays in use."));
+    }], ["Spoil three flat places", () => {
+      const flat = X.range(n).filter((i) => !t[i]);
+      if (flat.length < 3) return say(result, "Fewer than three places are still flat. Press “Flat again” first.");
+      for (let i = 0; i < 3; i++) t[flat.splice(any(flat.length), 1)[0]] = [-1, 1][any(2)];
       voted = false;
       draw();
     }], ["Flat again", () => {

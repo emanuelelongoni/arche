@@ -4,8 +4,9 @@ piles:
   title: Name the covering
   show: 2
   place: after the theorem on coverings and subgroups
-  note: '*Which loops have a closed lift from the marked point?* They form the name. A subgroup of finite index can be described
-    by the shuffle that it leaves of the sheets.'
+  note: '*Which loops have a closed lift from the marked point?* Their classes form the name. Write down for each loop how
+    it shuffles the sheets. The subgroup of the marked point consists of the classes whose shuffle leaves this point where
+    it is.'
   items:
   - id: dev.top.coverings.classification.twelve-ways/three-sheets-names
     marks:
@@ -74,8 +75,8 @@ piles:
       load: 1
       belief: A covering with one sheet need not be a homeomorphism.
     form: yesno
-    question: $p$ is a covering of a path connected space $X$ by a path connected space, and every loop below has a closed
-      lift from one point $e$ over $x$. Is $p$ a homeomorphism?
+    question: $p$ is a covering of a path connected space $X$ by a path connected space. Fix one point $e$ over $x$. Every
+      loop at $x$ has a closed lift from this same point $e$. Is $p$ a homeomorphism?
     answer: true
     explanation: The subgroup is the whole group, with index $1$. So there is one sheet, and a covering with one sheet is
       a bijection that is a homeomorphism near each point.
@@ -124,8 +125,9 @@ piles:
       load: 2
       belief: There are as many coverings as subgroups.
     form: numbers
-    question: How many path connected coverings, up to isomorphism, with any number of sheets, has a space that can be unfolded
-      and has this group of loops?
+    question: Let $X$ be path connected and locally path connected, not empty, and let every point have a neighbourhood whose
+      loops can be pulled to a point in $X$. How many coverings with a nonempty path connected space above has $X$, up to
+      isomorphism and with any number of sheets, if this is its group of loops?
     rows:
     - a group with one element
     - a group with a prime number of elements
@@ -170,6 +172,8 @@ piles:
     - 0
     - 1
     explanation: The subgroups of $\mathbb Z$ are $n \mathbb Z$. For $n \ge 1$ the space is a circle, for $n = 0$ the line.
+      The circle beside a line is not in one piece. The interval has one point over $1$ and two over $-1$, so it is no covering.
+      Near the point where the two circles touch the map is not injective.
     lean:
       status: open
       scope: To be written.

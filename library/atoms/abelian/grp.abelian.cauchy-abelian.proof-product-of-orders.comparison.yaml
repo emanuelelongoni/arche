@@ -25,3 +25,13 @@ source_proof_group:
 references:
 - grp.actions.cauchy
 - tech.cover-by-a-product-of-cyclics
+requires:
+- atom: grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+  capability: read
+  reason: The quotient proof is the first proof compared, and the comparison describes its induction and its use of quotients.
+- atom: grp.abelian.cauchy-abelian.proof-product-of-orders
+  capability: read
+  reason: The product-of-orders proof is the second proof compared, and the comparison quotes its stronger conclusion about the product of element orders.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The comparison invokes the class equation for the repair when $p$ does not divide the order of the centre.

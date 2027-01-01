@@ -2,9 +2,9 @@
 # statement above uses the one below.
 alt: >-
   Two proofs that the square of a prime p of at least 5 divides the numerator of the sum of 1/k for k below p, drawn as two stems. The left one adds the
-  first fraction and the last and is left with the sum of all squares modulo p. The right one compares the values of one polynomial at 0 and at p, and uses
-  that its coefficient of X² is divisible by p. Both stand on Fermat's theorem and on the fact that a polynomial modulo a prime has no more roots than its degree.
-caption: 'The left proof adds pairs, and the sum of all squares gives the second factor. The right one compares two values, and the coefficient of $X^2$ gives it.'
+  first fraction and the last and is left with the sum of all squares modulo p. The right one compares the values of one polynomial at 0 and at p, which are equal, and uses
+  that its coefficient of X² is divisible by p. Both stand on Fermat's theorem and on the fact that modulo a prime a polynomial other than 0 has at most as many roots as its degree.
+caption: 'The left proof adds pairs, and the sum of all squares gives the second factor. The right one compares two values, and the coefficient of $X^2$ gives it. Here $S$ is the sum and $B$ the bracket in $2S = p \cdot B$.'
 height: {wide: 660, narrow: 740}
 ground: {wide: 510, narrow: 584}
 rooms:
@@ -14,11 +14,11 @@ rooms:
     narrow: [50, 56, 78, 96]
     tone: goal
   pairs:
-    text: '**The pairs**<br>$\frac1k + \frac1{p-k} = \frac p{k(p-k)}$'
+    text: '**The pairs**<br>$2S = p \cdot B$, and $B \equiv 0$ modulo $p$'
     wide: [22, 216, 36, 112]
     narrow: [23, 216, 43, 130]
   values:
-    text: '**The two values**<br>$f(p) = f(0)$'
+    text: '**The two values**<br>$0 = f(p) - f(0) \equiv c_1p$<br>modulo $p^3$'
     wide: [77, 216, 34, 112]
     narrow: [78, 216, 40, 130]
   squares:
@@ -30,7 +30,7 @@ rooms:
     wide: [77, 390, 34, 92]
     narrow: [78, 420, 40, 110]
   ground:
-    text: '$c^{p-1} = 1$ for $c \ne 0$, and no polynomial<br>has more roots than its degree'
+    text: '$c^{p-1} = 1$ for $c \ne 0$, and a polynomial $\ne 0$<br>has at most as many roots as its degree'
     wide: [50, 584, 56, 90]
     narrow: [50, 664, 88, 92]
     tone: ground

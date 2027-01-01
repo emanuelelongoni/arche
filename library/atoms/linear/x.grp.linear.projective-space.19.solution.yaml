@@ -48,6 +48,28 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: The seven lines and the collineation group of order $168$ used for $\mathcal{L}_0$ come from the Fano plane.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The count of $35$ three-element subsets of a seven-element set is a binomial count.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Part (b) uses $7!/168 = 5040/168 = 30$ for the number of plane structures, which is the finite orbit–stabiliser formula.
+- atom: grp.linear.collinear-triples
+  capability: apply
+  reason: The non-collinear three-element subsets form one orbit because $GL_3(\mathbb{F}_2)$ is transitive on non-collinear ordered triples.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: A set of seven triples carried to itself by $K$ must be one orbit, here the seven lines, because the orbits have sizes $7$ and $28$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The element $\sigma$ in $S_7$ normalises $K$ exactly when its conjugation preserves $K$, and the computation shows this forces $\sigma(\mathcal{L}_0) = \mathcal{L}_0$.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: 'The number of conjugates is $[S_7 : K] = 30$, by the bijection between conjugates and cosets of the normaliser.'
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]

@@ -45,3 +45,31 @@ references:
 - grp.solvable.maximal-subgroup-prime-power-index
 - grp.solvable.minimal-normal-elementary-abelian
 - grp.solvable.minimal-normal-irreducible-action
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The first case computes with permutations of four points in cycle notation inside $S_4$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: In both cases the subgroups $V_4$ and $T$ are shown to be minimal normal subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Each case picks a maximal subgroup that does not contain the minimal normal subgroup.
+- atom: grp.products.complement
+  capability: read
+  reason: The chosen maximal subgroup is shown to be a complement of the normal subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: '$V_4$ and $T$ are treated as vector spaces over $\mathbb{F}_2$ and $\mathbb{F}_7$, with subgroups as subspaces.'
+- atom: grp.solvable.eg-maximal-subgroups-of-s4
+  capability: apply
+  reason: It gives that $A_4$ is the only subgroup of order $12$ in $S_4$, so $S_3$ is maximal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula for $|HK|$ shows that the maximal subgroup and the normal subgroup fill the whole group.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The translations $T$ are normal because they form the kernel of the map sending $x \mapsto ax+b$ to $a$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The stabiliser $G_0$ is maximal because its index $7$ is prime.

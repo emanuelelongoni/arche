@@ -1,4 +1,4 @@
-# What the text states in its own words and no atom was found to hold. No certificates yet.
+# What the text states in its own words and no atom was found to hold. Only `two-digits` has a certificate.
 - id: six-columns
   place: 'The law "Six columns"'
   claim: 'Let $m\ge 1$ and let $E$ be an abelian group with an element $e$ of infinite order such that $E/\langle e\rangle$ is cyclic of order $m$, with a chosen generator $c$. There is exactly one $a\in\{0,\dots,m-1\}$ such that some $x\in E$ over $c$ has $mx=ae$. For another triple $(E'',e'',c'')$ with the same $m$ there is an isomorphism $E\to E''$ with $e\mapsto e''$ and $c\mapsto c''$ if and only if the two numbers $a$ are equal.'
@@ -37,7 +37,7 @@
   lean: {scope: To be written., status: open}
 - id: two-ninths
   place: 'The law "Two ninths, or none at all"'
-  claim: 'Let $E$ be an abelian group, $A$ a subgroup with $E/A$ of finite order $n$ and $s:E/A\to E$ with $s(c)\in c$ for all $c$. If $s(c)+s(d)\ne s(c+d)$ for fewer than $\frac29n^2$ pairs $(c,d)$, then there is a homomorphism $r:E/A\to E$ with $r(c)\in c$ for all $c$, and for each $c$ the equation $r(c)=s(c+u)-s(u)$ holds for more than $\frac23n$ elements $u$. For $E=\mathbb Z$, $A=3\mathbb Z$ and the values $-1,0,1$ there are exactly $2=\frac29\cdot 9$ such pairs, and no such $r$ exists.'
+  claim: 'Let $E$ be an abelian group, $A$ a subgroup with $E/A$ of finite order $n$ and $s:E/A\to E$ with $s(c)\in c$ for all $c$. If $s(c)+s(d)\ne s(c+d)$ for fewer than $\frac29n^2$ pairs $(c,d)$, then there is a homomorphism $r:E/A\to E$ with $r(c)\in c$ for all $c$, and for each $c$ the equation $r(c)=s(c+u)-s(u)$ holds for more than $\frac23n$ elements $u$. For $E=\mathbb Z$, $A=3\mathbb Z$ and the values $-1,0,1$ there are exactly $2=\frac29\cdot 9$ such pairs, and no such $r$ exists. For $E=\mathbb Z\oplus\mathbb Z/24$, $A=\mathbb Z\oplus 0$ and $s(c)=(0,c),(1,c),(-1,c)$ for $c\equiv 0,1,2\pmod 3$ there are exactly $128=\frac29\cdot 576$ such pairs, and for each $c\not\equiv 0\pmod 3$ exactly two thirds of all $u$ satisfy $s(c+u)-s(u)=s(c)$, and for each $c\equiv 0\pmod 3$ all $u$ do.'
   lean: {scope: To be written., status: open}
 - id: seven-ribbons
   place: 'The law "Seven ribbons"'
@@ -58,4 +58,28 @@
 - id: gear
   place: 'Try gear'
   claim: 'Let $m,n\ge 1$. Every $f:(\mathbb Z/m)^2\to\mathbb Z/n$ with $f(c,d)=f(d,c)$ and $f(c,d)+f(c+d,u)=f(d,u)+f(c,d+u)$ has the form $t(c)+t(d)-t(c+d)$ if and only if $\gcd(m,n)=1$.'
+  lean: {scope: To be written., status: open}
+- id: six-tables
+  place: 'The passage on $\operatorname{Ext}(C,A)$ after try back'
+  claim: 'Let $m\ge 1$ and let $f:(\mathbb Z/m)^2\to\mathbb Z$ satisfy $f(c,d)=f(d,c)$ and $f(c,d)+f(c+d,u)=f(d,u)+f(c,d+u)$. For $a\in\mathbb Z$ and $0\le i,j<m$ let $f_a(i,j)=0$ if $i+j<m$ and $f_a(i,j)=a$ otherwise. There is exactly one $a\in\{0,\dots,m-1\}$ such that $f-f_a$ has the form $t(c)+t(d)-t(c+d)$, and $f_a+f_b=f_{a+b}$.'
+  lean: {scope: To be written., status: open}
+- id: ribbon-form
+  place: 'The passage before try long'
+  claim: 'Let $M\subset\mathbb R^2$ be nonempty with bounded second coordinate, and suppose that among the $p>0$ for which $(x,y)\mapsto(x+p,y)$ maps $M$ onto itself there is a smallest one. Let $h$ be the mean of the infimum and the supremum of the second coordinates on $M$. Every isometry of the plane that maps $M$ onto itself has the form $(x,y)\mapsto(\varepsilon x+p,\ h+\delta(y-h))$ with $\varepsilon,\delta\in\{1,-1\}$ and real $p$.'
+  lean: {scope: To be written., status: open}
+- id: liar-majority
+  place: 'Try liar'
+  claim: 'Let $N$ be odd and let $N$ independent trials each fail with the same probability $q<\frac13$. The probability that more than half of them fail is at most $\frac9N$.'
+  lean: {scope: To be written., status: open}
+- id: two-digits
+  place: 'The section "Still open"'
+  claim: 'For $b\ge 1$ let $C_b$ be the largest value of $b^{-4}\,|\{(p,q)\in S^2:p+q\in S\}|$ over all sets $S\subset\mathbb Z^2$ that contain exactly one element of each class modulo $b\mathbb Z^2$. For $b=4$ and $S=\{-1,0,1,2\}^2$ there are $144$ such pairs, and if $(2,-1)$ and $(-1,2)$ are replaced by $(-2,-1)$ and $(-1,-2)$, there are $150$. If $S_b$ consists of exactly one element of each class, one for which $x^2+xy+y^2$ is smallest, whichever is taken if there are several, the shares for $S_b$ tend to $\frac7{12}$, so $\liminf_b C_b\ge\frac7{12}>\frac9{16}$. If $c_b$ is the largest share for one digit, that is, for $b\mathbb Z\subset\mathbb Z$, then $c_b^2$ tends to $\frac9{16}$, and $C_b>c_b^2$ for $b=4$ and for all large $b$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/DigitPairs/Main.lean
+    declaration: Arche.Lessons.DigitPairs.Main.two_digits
+    scope: "The whole claim, with the definitions of arXiv 1309.0434 written additively in lean/Arche/Lessons/DigitPairs/Defs.lean. A pair has no carry if its sum is one of the chosen points, and best is the supremum of the shares, which is shown to be attained. Also proved: smallest representatives exist for every b, the square of the best share for one digit tends to 9/16, the best share for pairs does not, and it is greater than that square for all large b and for b = 4. So both forms of the conjecture in section 7 of that paper fail. Limit.lean replaces the covering argument by a direct inequality for points inside the hexagon, and Volume.lean computes the volume 7/12 with another order of integration than the text. Not formalised are the bound of Shao and the remark that a product of two sets of digits has the product of their shares"
+- id: one-carry-away
+  place: 'The closing answer'
+  claim: 'Let $E$ be an abelian group, $A$ a subgroup and $c,d\in E/A$. There is a map $s:E/A\to E$ with $s(u)\in u$ for all $u$ and $s(c)+s(d)=s(c+d)$.'
   lean: {scope: To be written., status: open}

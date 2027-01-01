@@ -24,7 +24,7 @@ export default function OwnTouch() {
       <Choose names={PAIRS.map((x) => x[0])} at={i} on={choose} label="Which coin is touched in the other way" />
       <Dial id="touch-push" label="Push the coins together" value={t} min={0} max={1} step={0.02} on={push} says={`${Math.round(100 * t)} percent`} />
       <div className="duo duo--even">
-        <Sheet says="Three coins and two circles that touch all of them">
+        <Sheet says={lost ? "Three coins. Both solutions are now one of the coins itself, and no circle is counted here" : "Three coins and two circles that touch all of them"}>
           {cs.map((c, j) => <g key={j}><path className="ball" d={trace(v, circle(c, 1))} /><text className="mark" x={v.x(c) - 5} y={v.y(c) + 6}>{j + 1}</text></g>)}
           {found.map(({ x, rho }, j) => <path key={j} className={rho > 0 ? "with" : "against"} d={trace(v, circle(x, Math.abs(rho)))} />)}
         </Sheet>

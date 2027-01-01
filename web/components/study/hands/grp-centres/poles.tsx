@@ -9,7 +9,7 @@ const ALL = SOLIDS.map((s) => poles(s.turns));
 const at = (v: number) => (150 + 118 * v).toFixed(1);
 const down = (v: number) => (150 - 118 * v).toFixed(1);
 
-/** A solid in a glass ball, with a pin wherever some rotation of the solid leaves the ball alone. */
+/** A solid in a glass ball, with a pin at each point of the surface that some rotation of the solid other than the identity leaves alone. */
 export default function Poles() {
   const [i, go] = useState(0);
   const [turned, spin] = useState(25);
@@ -30,7 +30,7 @@ export default function Poles() {
             <path key={`${a} ${b}`} d={`M${at(see[a][0])} ${down(see[a][1])}L${at(see[b][0])} ${down(see[b][1])}`} />
           ))}
           {dots.map(({ j, p }, m) => (
-            <circle key={m} className={`pole kind-${j}`} data-back={p[2] < -0.01 ? "" : undefined} cx={at(p[0])} cy={down(p[1])} r={7} />
+            <circle key={m} className={`pole kind-${j}`} data-back={p[2] < -1e-9 ? "" : undefined} cx={at(p[0])} cy={down(p[1])} r={7} />
           ))}
         </svg>
         <div>

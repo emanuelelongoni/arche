@@ -20,6 +20,25 @@ techniques:
   citation: '[[tech.abelianise]], for the second check.'
 references:
 - tech.abelianise
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The correction reads the factor from the transfer convention and step (5) multiplies the resulting factors.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $a$ by $t^{-1}$ relabels its entries and produces the corrected second factor.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The check that steps (1) and (2) are correct uses that conjugates of $a$ by elements of $A_4$ lie in $H$ because $H$ is normal.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: read
+  reason: The assertion that $H$ is normal in $A_4$ is part of what must be confirmed before rejecting step (3).
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Step (5) and the final product use that the derived subgroup of the abelian group $V_4$ is trivial.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computations of the products of the indicated cycles require the meaning of a cycle as a permutation.
 annotations:
   technique_note:
   - '[[tech.abelianise]], for the second check.'

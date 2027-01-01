@@ -12,7 +12,7 @@ export function split(set, at) {
   if (set.has(up) && set.has(right)) return "This clone cannot split. The fields above and to the right of it are both taken.";
   if (set.has(up)) return "This clone cannot split. The field above it is taken.";
   if (set.has(right)) return "This clone cannot split. The field to the right of it is taken.";
-  if (i + 1 >= SIZE || j + 1 >= SIZE) return "The board goes on for ever, but the picture ends here. Split another clone.";
+  if (i + 1 >= SIZE || j + 1 >= SIZE) return "The board goes on for ever, but the picture ends here. Try another clone, take a move back, or begin again.";
   const next = new Set(set);
   next.delete(at), next.add(up), next.add(right);
   return next;
@@ -83,23 +83,47 @@ export function fingerWords(rounds, sum, last) {
 // towns
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], len = (a) => Math.hypot(...a), unit = (a) => { const l = len(a); return l < 1e-12 ? [0, 0] : [a[0] / l, a[1] / l]; };
 export const total = (P, A) => A.reduce((s, a) => s + len(sub(a, P)), 0);
-/** The best place for the well, and the arrows that prove it. */
+/** Two places count as the same below this distance. */
+const same = (a, b) => len(sub(a, b)) < 1e-9, towards = (a, P) => (same(a, P) ? [0, 0] : unit(sub(a, P)));
+/** The best place for the well, and arrows with the sum 0 and no length above 1. At the best place they show the whole length. */
 export function best(A) {
   for (let k = 0; k < A.length; k++) {
-    const e = A.map((a) => unit(sub(a, A[k]))), s = e.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]), same = A.filter((a) => len(sub(a, A[k])) < 1e-9).length;
-    if (len(s) <= same + 1e-9) return { at: A[k], arrows: A.map((a, i) => (len(sub(a, A[k])) < 1e-9 ? [-s[0] / same, -s[1] / same] : e[i])) };
+    const e = A.map((a) => towards(a, A[k])), s = e.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]), m = A.filter((a) => same(a, A[k])).length;
+    if (len(s) <= m + 1e-9) return { at: A[k], arrows: balanced(A.map((a, i) => (same(a, A[k]) ? [-s[0] / m, -s[1] / m] : e[i]))) };
   }
   let P = [0, 1].map((i) => A.reduce((s, a) => s + a[i], 0) / A.length);
   for (let n = 0; n < 4000; n++) {
     const w = A.map((a) => 1 / Math.max(1e-12, len(sub(a, P)))), W = w.reduce((x, y) => x + y, 0);
     P = [0, 1].map((i) => A.reduce((s, a, k) => s + w[k] * a[i], 0) / W);
   }
-  return { at: P, arrows: A.map((a) => unit(sub(a, P))) };
+  // then Newton's method, until the arrows cancel
+  const pull = (Q) => A.reduce((s, a) => { const u = towards(a, Q); return [s[0] + u[0], s[1] + u[1]]; }, [0, 0]);
+  for (let n = 0, g = pull(P); n < 60 && len(g) > 1e-13; n++) {
+    let xx = 0, xy = 0, yy = 0;
+    for (const a of A) { const d = sub(a, P), l = len(d), [x, y] = unit(d); (xx += (y * y) / l), (xy -= (x * y) / l), (yy += (x * x) / l); }
+    const D = xx * yy - xy * xy, step = [(yy * g[0] - xy * g[1]) / D, (xx * g[1] - xy * g[0]) / D];
+    let t = 1, Q, h;
+    do { (Q = [P[0] + t * step[0], P[1] + t * step[1]]), (h = pull(Q)), (t /= 2); } while (!(len(h) < len(g)) && t > 1e-9);
+    if (!(len(h) < len(g))) break;
+    (P = Q), (g = h);
+  }
+  return { at: P, arrows: balanced(A.map((a) => towards(a, P))) };
+}
+/** The arrows with the sum 0 and no length above 1, so that they never show more than the pipes. */
+function balanced(e) {
+  const s = e.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]), f = e.map((v) => [v[0] - s[0] / e.length, v[1] - s[1] / e.length]), m = Math.max(1, ...f.map(len));
+  return f.map((v) => [v[0] / m, v[1] / m]);
 }
 export const along = (P, A, arrows) => A.reduce((s, a, i) => s + dot(arrows[i], sub(a, P)), 0);
-export const townWords = (P, A, arrows) => {
-  const l = total(P, A), s = `The three pipes together are $${show(l)}$ kilometres long.`;
-  return arrows ? `${s} Measured along the arrows it is $${show(along(P, A, arrows))}$ kilometres.` : s;
+/** The same for every well, since the arrows have the sum 0. Here it is worked out without the well. */
+export const shadow = (A, arrows) => A.reduce((s, a, i) => s + dot(arrows[i], sub(a, A[0])), 0);
+/** Two decimals, a half rounded up, also if the computer misses the half by a hair. */
+const hundredths = (x) => show(Math.floor(x * 100 + 0.5 + 1e-7) / 100);
+/** P and A in the units of the picture, `km` of them to a kilometre. At the best place both lengths are equal, and they are shown so. */
+export const townWords = (P, A, arrows, km = 1) => {
+  const w = arrows ? shadow(A, arrows) : 0, all = Math.max(w, total(P, A)), same = arrows && all - w < 1e-7 * km;
+  const s = `The three pipes together are about $${hundredths((same ? w : all) / km)}$ kilometres long.`;
+  return arrows ? `${s} Measured along the arrows it is about $${hundredths(w / km)}$ kilometres.` : s;
 };
 
 // rain: a net from the side, a line through points; the frame goes from the first to the last
@@ -108,7 +132,7 @@ export const netLength = (pts) => pts.slice(1).reduce((s, p, i) => s + len(sub(p
 export const passes = (pts, x) => pts.slice(1).reduce((s, p, i) => s + (pts[i][0] < x && p[0] >= x ? 1 : pts[i][0] >= x && p[0] < x ? -1 : 0), 0);
 export function rainWords(pts, threads) {
   const r = netLength(pts) / (pts.at(-1)[0] - pts[0][0]), n = threads.reduce((s, x) => s + passes(pts, x), 0);
-  return `The net is $${show(r)}$ times as long as the frame is wide. Threads of rain that pass through it: $${n}$. Where the net is folded back, a thread passes it from the wrong side, and this counts as minus one.`;
+  return `The net is $${show(r)}$ times as long as the frame is wide. Passages of the threads of rain through it: $${n}$. Where the net is folded back, a thread can pass it more than once, and a passage from the wrong side counts as minus one.`;
 }
 
 // road: three games, both plans on n places
@@ -140,7 +164,7 @@ export function roadWords(kind, n) {
   const { first, value } = plans(kind, n);
   if (kind === "larger") return `Numbers from $1$ to $${n}$ are allowed. Both write $${n}$, the last one, and the value is $0$. If more numbers are allowed, both needles move on to the right.`;
   if (kind === "distance") return `$${n}$ places are allowed. The treasure is at one of the two ends, each with the chance $\\frac12$. The other side digs in the middle. The value is $0.5$.`;
-  return `$${n}$ places are allowed. Both sides use all places, and both have the same plan: $${show(100 * first[0], 1)}$ per cent at each end, $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is $${show(value, 3)}$.`;
+  return `$${n}$ places are allowed. Both sides use all places, and both have the same plan: about $${show(100 * first[0], 1)}$ per cent at each end, and about $${show(100 * first[(n - 1) / 2], 1)}$ per cent in the middle. The value is about $${show(value, 3)}$.`;
 }
 
 // tree: words in a, A = a⁻¹, b, B = b⁻¹

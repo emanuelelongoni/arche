@@ -37,7 +37,7 @@ export default function OwnChain() {
       </div>
       <div className="duo__say" aria-live="polite">
         <p>In the stack all coins are equal. The marked one is {h < 0.05 ? "in the middle" : `${dec(h, 1)} of its diameters ${t > 0 ? "above" : "below"} the middle`}.</p>
-        <p>In the chain its image has the radius 1 / ({dec(Math.abs(t), 1)}² + 2) = {dec(1 / (t * t + 2), 3)}, and its centre is {dec(Math.abs(centre(chain[marked])[1]), 3)} {t < 0 ? "below" : "above"} the middle line. This is {dec(Math.abs(centre(chain[marked])[1]) * (t * t + 2) / 2, 1)} of its own diameters.</p>
+        <p>In the chain its image has the radius 1 / ({dec(Math.abs(t), 1)}² + 2) ≈ {dec(1 / (t * t + 2), 3)}, and its centre is about {dec(Math.abs(centre(chain[marked])[1]), 3)} {t < 0 ? "below" : "above"} the middle line. This is {dec(Math.abs(centre(chain[marked])[1]) * (t * t + 2) / 2, 1)} of its own diameters.</p>
         <p>The chain can stand in any place. It never has an end at the point on the left.</p>
       </div>
     </>

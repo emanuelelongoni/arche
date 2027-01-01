@@ -40,7 +40,7 @@ for (const p of [5, 7]) for (const _ of range(300)) {
   const N = roots(a) + roots(b) + roots(c);
   assert(Math.max(a.length, b.length, c.length) - 1 <= N - 1, `${a} | ${b}`);
 }
-// tangents meet the curve twice, and the three roots add up to s²
+// tangents meet the curve at least twice, counted with multiplicity, and the three roots add up to s²
 for (const p of [7, 11, 13]) for (const a of range(p)) for (const b of range(p)) for (const [x, y] of X.points(a, b, p)) {
   const s = X.tangent(a, [x, y], p);
   if (s === undefined) { assert.equal(y, 0); continue; }

@@ -89,7 +89,7 @@ piles:
   title: How many are free?
   show: 2
   place: before "Too few directions"
-  note: '*Find a free element, and check that the others are integral.*'
+  note: '*Find free elements, perhaps none, and check that everything is integral over them.*'
   items:
   - id: dev.ring.zeros.turn.free-coordinates/count-free
     marks:
@@ -138,7 +138,7 @@ piles:
     - $x^2+y^2$
     notes:
     - ''
-    - Over $x=0$ the coordinate $y$ is arbitrary.
+    - For $x=0$ a monic equation for $y$ over $K[x]$ would give one for the variable $y$ in $K[y]$ with coefficients in $K$. There is none.
     - ''
     - ''
     answer:
@@ -161,14 +161,16 @@ piles:
       load: 2
       belief: Integral is not passed on.
     form: fault
-    question: Which is the first line that is wrong?
+    question: In a commutative ring that contains the field $K$, let the first two lines be given. Which is the first of the other lines that
+      does not follow?
     lines:
     - $x$ is integral over $K[u]$.
     - $y$ is integral over $K[u,x]$.
     - So $y$ is integral over $K[u]$.
     - So $u$ is integral over $K$.
     answer: 3
-    explanation: The third line is right, integral over integral is integral. About $u$ nothing is said, and it can be free.
+    explanation: The third line is right, integral over integral is integral. About $u$ nothing is said, and it can be free. For example
+      take $x=y=0$ in the ring of polynomials $K[u]$.
     lean:
       scope: To be written.
       status: open
@@ -176,7 +178,7 @@ piles:
   title: Digits
   show: 2
   place: before "No complex curve fits into a box"
-  note: '*$x^iy^j$ becomes $ei+j$.*'
+  note: '*With $x=u+y^e$ the highest power of $y$ from $x^iy^j$ has the exponent $ei+j$.*'
   items:
   - id: dev.ring.zeros.turn.free-coordinates/weights-of-terms
     marks:
@@ -216,7 +218,8 @@ piles:
       belief: One needs $e$ larger than the degree.
     form: choice
     many: true
-    question: For which $e$ does only one term of $x^2y+xy^4+y^5$ bring the highest power of $y$, if one puts $x=u+y^e$?
+    question: Put $x=u+y^e$ in each of the three terms of $x^2y+xy^4+y^5$, and take the highest exponent of $y$ in each, before adding. For which
+      $e$ is the largest of these three exponents reached by only one term?
     options:
     - $e=1$
     - $e=2$
@@ -255,7 +258,7 @@ piles:
   title: In a box?
   show: 2
   place: before "What to take with you"
-  note: '*Finite or unbounded, if the points are complex.*'
+  note: '*The set of all complex solutions is finite or unbounded.*'
   items:
   - id: dev.ring.zeros.turn.free-coordinates/which-bounded
     marks:
@@ -285,8 +288,10 @@ piles:
     - 2
     explanation: 'The third system: $y=2-x$ gives $2x^2-4x+4=0$, so there are two points.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/BoundedZeroSets.lean
+      declaration: Arche.Lessons.EasyPieces.BoundedZeroSets.main
+      scope: "The four sets of complex solutions: the first and the last are unbounded, the second is bounded, and the third consists of the two points (1+i,1-i) and (1-i,1+i)."
   - id: dev.ring.zeros.turn.free-coordinates/real-argument
     marks:
       purpose: where-complex-is-used

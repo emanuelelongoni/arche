@@ -23,6 +23,31 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.games.analytic
+  capability: apply
+  reason: The proof begins with $A=f(\mathcal N)$ for a continuous map and uses the compact images $f(S_n)$ of its analytic pieces.
+- atom: logic.games.space
+  capability: apply
+  reason: The witnesses are points $y$ of the sequence space, and $S_n$ is defined by $y(i)\le k_i$ for all $i<n$.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The proof takes limits of the outer measures along the increasing sets $S_n$ and of the measures of the decreasing closed sets $\overline{f(S_n)}$.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The set $S=\bigcap S_n$ is a product of finite sets and is therefore compact.
+- atom: top.trace.extrema
+  capability: apply
+  reason: The continuous image $K=f(S)$ of the compact set $S$ is compact.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The proof uses that $f^{-1}(U)$ is open for the open set $U\supseteq K$, which is the defining property of the continuous map $f$.
+- atom: top.sep.compact
+  capability: apply
+  reason: For $x\notin K$ the compact set $K$ can be separated from $x$, giving an open set $U\supseteq K$ whose closure does not contain $x$.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The final claim applies the result to the Lebesgue measure on $\mathbb R^n$ after dividing $\mathbb R^n$ into countably many cubes.
 proves: logic.games.measurable
 parts:
 - id: idea

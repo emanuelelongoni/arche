@@ -27,6 +27,25 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The proof works over the field $K$ and uses that a product of two nonzero elements is nonzero when a line meets the parabola in only two points.
+- atom: geo.affine.flat
+  capability: read
+  reason: The conclusion identifies $m=\alpha x+\beta y+\gamma$ with the line through $X,Y,Z$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitution of $y=x^2$ gives $\ell_{st}(x,x^2)=(x-s)(x-t)$ and makes $f(x,x^2)$ and $g(x,x^2)$ equal.
+- atom: ring.poly.division
+  capability: apply
+  reason: Dividing $f-g$ by $y-x^2$ as a polynomial in $y$ produces the remainder $0$ and the factor $m=\alpha x+\beta y+\gamma$.
+- atom: ring.factors.field-series
+  capability: read
+  reason: It supplies unique factorisation in the polynomial ring over a field in one variable.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Adjoining the second variable preserves unique factorisation, so $\ell_{12}$ would have to be a factor of $g$ if $f=g$.
 proves: geo.plane.pascal
 parts:
 - id: idea

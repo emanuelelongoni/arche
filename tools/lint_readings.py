@@ -16,7 +16,7 @@ the exercises with their explanations) and reports:
   guess       the reader is asked for a guess, and the page never comes back to it, or comes back only
               with "This was your guess", so that there is nothing to compare it with
   yes-no      Yes and No stand under a question that they do not answer ("Where is the mistake?")
-  raw         a line that begins with ::: and that the page does not understand, so that it shows it as text
+  raw         a mark that the page does not understand (tools/form.py, which also stops a merge)
   alone       the reading links to no other reading, or no other reading links to it
 
 A finding is a place to look at, not a verdict: some references are near enough to be harmless.
@@ -28,6 +28,9 @@ import sys
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import form  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEVS = ROOT / "library/developments"
@@ -46,8 +49,6 @@ GUESS = re.compile(r"^:::write guess\b", re.M)
 RECALL = re.compile(r"^:::recall guess[ \t]*\n(.*?)^:::", re.M | re.S)
 PAUSE = re.compile(r"^:::pause (?:yes|no)[ \t]*\n(.*?)^\+\+\+", re.M | re.S)
 OPEN = re.compile(r"\W*(?:(?:and|but|so|then|now),? +)?(?:which|what|where|how|why|who|whose|when)\b", re.I)
-# As FENCE and DIRECTIVE in web/lib/developments.ts, with the line that closes a box.
-FENCE = re.compile(r"^:::(?:atom|problem|pause|note|write|recall|claim|live|figure|aloud)(?:\s+[^\s|]+)?(?:\s+(?:line|short|proof))?(?:\s*\|\s*.+?)?\s*$|^:::\s*$")
 READ = re.compile(r"/read/(dev(?:\.[\w-]+)+)")
 ATOMS = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}
 
@@ -128,9 +129,8 @@ def lint(dev, joined):
         found.append(("guess", "the page", wrong, ""))
     for question in yes_no(source):
         found.append(("yes-no", "a pause", "not a question of yes or no", question[-170:]))
-    for line in source.splitlines():
-        if line.startswith(":::") and not FENCE.match(line):
-            found.append(("raw", "a box", "shown as text", line))
+    for line, says in form.faults_of(DEVS / f"{dev}.md"):
+        found.append(("raw", f"line {line}", "a mark that the page does not understand", says))
     if not joined[dev]:
         found.append(("alone", "the page", "links to no other reading", ""))
     if not any(dev in to for to in joined.values()):

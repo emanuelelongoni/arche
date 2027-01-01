@@ -29,6 +29,43 @@ references:
 - grp.pgroups.frattini-of-p-group
 - tech.let-the-group-act
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 4 gives that $\Phi$ is characteristic, hence $\beta(\Phi)=\Phi$ for every automorphism $\beta$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The step from $\Phi$ being characteristic to the equality $\beta(\Phi)=\Phi$ uses the defining condition for a characteristic subgroup.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (a) verifies the identity, closure under products and closure under inverses in order to conclude that $A$ is a subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The calculations $\alpha\beta(x)\in x\Phi$ and $\alpha^{-1}(x)\in x\Phi$ use the criterion for belonging to the same coset of $\Phi$.
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (b) checks the identity law and $(\alpha\beta)\cdot t=\alpha\cdot(\beta\cdot t)$ for the displayed rule on $T$.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Part 1 of Burnside's basis theorem gives that every tuple whose image is the basis $(\pi(x_i))$ generates $G$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism agreeing with the identity on the generating set $\lbrace y_1,\dots,y_d\rbrace$ must be the identity.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Since the stabilisers are trivial, the finite orbit–stabiliser formula gives every orbit of $A$ on $T$ size exactly $|A|$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition $T$, so their common size $|A|$ divides $|T|$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each $y_i$ ranges over a coset of $\Phi$, and every such coset has size $|\Phi|$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product count $|T|=|\Phi|^d$ combines the $d$ independent choices of the coordinates $y_i$.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: Having order dividing the power of $p$ equal to $|\Phi|^d$ makes the finite group $A$ a $p$-group.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], [[tech.pin-down-a-map-by-generator-images]].'

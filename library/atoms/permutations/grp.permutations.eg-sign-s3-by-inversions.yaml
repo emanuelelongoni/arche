@@ -22,3 +22,16 @@ source:
 references:
 - grp.permutations.adjacent-length-is-inversions
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The table lists the inversions as pairs of positions and counts them in the column $\mathrm{inv}$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The last column uses the formula $(-1)^{\mathrm{inv}}$ for the sign.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The statement that the three transpositions are odd and the two $3$-cycles are even uses the sign of a cycle.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: The assertion that no product of fewer adjacent transpositions equals $(1\,3)$ uses the least number of adjacent transpositions.

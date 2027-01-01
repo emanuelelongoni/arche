@@ -29,7 +29,7 @@ function Arcs({ p, at, y, up, pale }: { p: Perm; at: (i: number) => number; y: n
         const [tx, ty] = [(b - cx) / d, (r - cy) / d];
         const head = [1, -1].map((k) => `${(b - 7 * tx - k * 4.5 * ty).toFixed(1)} ${(r - 7 * ty + k * 4.5 * tx).toFixed(1)}`);
         return (
-          <g key={i} className={pale(i) && pale(j) ? "arc arc--gone" : "arc"}>
+          <g key={i} className={pale(i) && (p[j] !== i || pale(j)) ? "arc arc--gone" : "arc"}>
             <path d={`M${a} ${r}Q${cx} ${cy.toFixed(1)} ${b} ${r}`} />
             {p[j] !== i && <path d={`M${head[0]}L${b} ${r}L${head[1]}`} />}
           </g>
@@ -39,11 +39,14 @@ function Arcs({ p, at, y, up, pale }: { p: Perm; at: (i: number) => number; y: n
   );
 }
 
-/** Undo a permutation under other names, see what is left, and go on with it. */
+/** So many uses after k steps, as a number that stays exact. */
+const power = (k: number) => (k <= 10 ? `${2 ** k}` : `2^${k}`);
+
+/** Undo a permutation, do it again under other names, see what is left, and go on with it. */
 export default function OwnUse() {
   const [from, begin] = useState(0);
   const [x, become] = useState(FROM[0].x);
-  const [uses, count] = useState(1);
+  const [steps, count] = useState(0);
   const [picks, pick] = useState(START);
   const n = x.length;
   const ready = picks.length === 3;
@@ -56,7 +59,7 @@ export default function OwnUse() {
   const reset = (i: number) => {
     begin(i);
     become(FROM[i].x);
-    count(1);
+    count(0);
     pick(START);
   };
   const touch = (i: number) => pick(picks.includes(i) ? picks.filter((j) => j !== i) : ready ? [i] : [...picks, i]);
@@ -64,7 +67,7 @@ export default function OwnUse() {
   let say = "";
   if (!w) say = `Touch ${NUMBER[3 - picks.length]} more ${picks.length === 2 ? "place" : "places"}. The renaming sends the first to the second, the second to the third and the third to the first.`;
   else if (!left.length) say = "Nobody notices this renaming, because it commutes with the permutation. Nothing is left. Take other places.";
-  else if (circle) say = `A circle of three! It is a product of ${uses * 2} uses of the permutation with which you began.`;
+  else if (circle) say = `A circle of three! It is a product of ${power(steps + 1)} uses of the permutation with which you began.`;
   else if (n === 4) say = "A double exchange again. With four places it is always one, whatever you choose. A fifth place would be needed.";
   else say = `Of ${NUMBER[n]} places only ${NUMBER[left.length]} still change. You could go on with this and undo it in the same way.`;
   return (
@@ -107,9 +110,9 @@ export default function OwnUse() {
         </svg>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "13.5em" } as React.CSSProperties}>
-            <p className="lab">{uses === 1 ? "you have" : `you have, from ${uses} uses`}</p>
+            <p className="lab">{steps === 0 ? "you have" : `you have, from ${power(steps)} uses`}</p>
             <p className="big">{show(x)}</p>
-            <p className="lab">undone under the names {g ? show(g) : "…"}, it leaves</p>
+            <p className="lab">undone, and then done again under the names {g ? show(g) : "…"}, it leaves</p>
             <p className="big">{w ? show(w) : "…"}</p>
             <p>{say}</p>
           </div>
@@ -120,7 +123,7 @@ export default function OwnUse() {
               disabled={!w || !left.length}
               onClick={() => {
                 become(w!);
-                count(uses * 2);
+                count(steps + 1);
                 pick([]);
               }}
             >

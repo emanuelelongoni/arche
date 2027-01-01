@@ -28,15 +28,20 @@ piles:
     notes:
     - ''
     - ''
-    - Is there a compact set of such numbers that contains all of them in some interval?
+    - Can a compact set of such numbers contain all of them that lie in some interval of positive length in $[0, 1]$?
     - ''
     answer:
     - 0
     - 1
     - 3
     explanation: In the interval, in the plane and among the whole numbers each moment has a compact neighbourhood. For the
-      whole numbers the moment itself is one. Among the irrational numbers of $[0, 1]$ no compact set contains all irrational
-      numbers of an interval, since some of them tend to a fraction. For such times there are films that do not pass.
+      whole numbers the moment itself is one. Among the irrational numbers of $[0, 1]$ no compact set contains all that lie
+      in an interval of positive length. For inside such an interval there is a fraction, and irrational numbers of the interval
+      tend to it. A compact set is closed on the line, so it would contain this fraction too. For such times there are films
+      that do not pass. Take the string on the nail and the formula for the fractions, but with fractions $b_n$ that tend
+      to $\frac{\sqrt2}2$ in the place of $\frac{\sqrt2}n$. No $b_n$ is a moment now. In each neighbourhood of the nail and
+      the moment $\frac{\sqrt2}2$ there is an $n$, then a small $u > 0$, and then a moment so close to $b_n$ that the value
+      is greater than $\frac12$.
     lean:
       status: open
       scope: To be written.
@@ -94,8 +99,9 @@ piles:
     - On $V$, during this interval, $F$ is within $\varepsilon$ of $F(p, t_0)$.
     answer: 2
     explanation: The intersection of infinitely many intervals around $t_0$ can be $t_0$ alone. The set $V$ is all right,
-      for the points behind it form a union of open intervals. The conclusion is true, because one can choose the numbers
-      $r_n$ all alike. But this has to be proved, and the compactness of closed intervals is needed for it.
+      for the points behind it form a union of open intervals. It is true that $F$ is continuous, but perhaps not with these
+      widths. One first chooses one compact span of time for all loops, and then for each $n$ a new width $\delta_n$ that
+      serves during the whole span. This uses that the span is compact.
     lean:
       status: open
       scope: To be written.
@@ -114,9 +120,11 @@ piles:
       in time. Must it be a film?
     answer: false
     explanation: Already on a line it need not be. The function $\frac{2xt}{x^2 + t^2}$, with the value $0$ at $(0, 0)$, is
-      continuous along each horizontal and each vertical line, but on the diagonal it is $1$ up to the point $(0, 0)$. Away
-      from the nail $S$ looks like a line, so the example can be put there. In the theorem the film is given on the old space,
-      in place and time together. That is a stronger assumption.
+      continuous along each horizontal and each vertical line, but on the diagonal it is $1$ up to the point $(0, 0)$. It
+      can be carried over to $S$. The function $a(q(x)) = \sin(2 \pi x)$ is well defined and continuous on $S$. Put it in
+      the place of $x$ in the formula. For $x$ just below $\frac12$ and $t = a(q(x)) > 0$ the value is $1$, but at the point
+      $q(\frac12)$ and the moment $0$ it is $0$. In the theorem the film is given on the old space, in place and time together.
+      That is a stronger assumption.
     lean:
       status: open
       scope: To be written.
@@ -230,8 +238,8 @@ piles:
     - '64'
     - '32'
     explanation: There are $2^6 = 64$ maps on the six pairs. There are $2^2 = 4$ maps from $X$ to $Y$, and so $4^3 = 64$ families
-      of three of them. But $C(X, Y) \times C(Z, Y)$ has $4 \cdot 8 = 32$ elements. A map of a pair is more than a pair of
-      maps.
+      of three of them. But $C(X, Y) \times C(Z, Y)$ has $4 \cdot 8 = 32$ elements. So here there are more maps of a pair
+      than pairs of maps.
     lean:
       status: open
       scope: To be written.
@@ -277,9 +285,9 @@ piles:
     - This is a pair of paths again.
     answer:
     - 0
-    explanation: A map on the square is a path of paths. A pair of paths is less. If $Y$ has two points and all sets are open,
-      each map on the square is constant, since the square is in one piece, and there are $2$ of them. But there are $4$ pairs
-      of constant paths, and spaces with $2$ and with $4$ points are not homeomorphic.
+    explanation: A map on the square is a path of paths. A pair of paths is something else. If $Y$ has two points and all
+      sets are open, each map on the square is constant, since the square is in one piece, and there are $2$ of them. But
+      there are $4$ pairs of constant paths, and spaces with $2$ and with $4$ points are not homeomorphic.
     lean:
       status: open
       scope: To be written.

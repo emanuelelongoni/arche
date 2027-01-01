@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.partitions.series
+  capability: apply
+  reason: The coefficients of $D=\prod_{m\ge1}(1+X^m)$ and $O=\prod_{m\text{ odd}}\frac1{1-X^m}$ record the two partition counts.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The product $E=\prod_{m\ge1}(1-X^m)$ has constant coefficient one, so it is a unit and may be divided out.
 proves: comb.partitions.odd-distinct
 parts:
 - id: idea

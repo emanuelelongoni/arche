@@ -119,7 +119,7 @@ piles:
   - id: dev.geo.triangle.arcs.ring-and-coin/other-triangle
     marks: {purpose: change-the-triangle, capability: reconstruct, about: [geo.shapes.arcs], needs: [], world: the middles of the arcs, load: 2}
     form: choice
-    question: The incentre of a triangle is one of the known points of the triangle of the middles of its arcs. Which one, and why?
+    question: The incentre of a triangle is one of the known points of the triangle of the middles of its arcs. Which one is it in every triangle, and why?
     options:
     - Its orthocentre, because the bisectors of the first triangle are the altitudes of the second one.
     - Its incentre, because halves of halves of arcs are again halves.
@@ -132,8 +132,9 @@ piles:
     - The circumcentre is $0$ for both.
     answer: 0
     explanation: The chords $am_a$ and $m_bm_c$ are perpendicular, since the products of their ends are opposite. So $am_a$, $bm_b$, $cm_c$ are altitudes
-      there, and in the first triangle they bisect the angles. The sum $m_a + m_b + m_c$ is the orthocentre and not the centroid, because the origin is
-      the circumcentre.
+      there, and in the first triangle they bisect the angles. The circumcentre is $0$, so the orthocentre is the sum $m_a + m_b + m_c$,
+      and the centroid is a third of it. In an equilateral triangle the sum is $0$, and all four points are the same. But only the first answer is right for
+      every triangle.
     lean:
       status: open
       scope: To be written.

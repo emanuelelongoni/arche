@@ -5,10 +5,9 @@ import { Choose } from "../kit";
 import { shadow, sums } from "./groups";
 import "./presentations.css";
 
-const STEP = 30;
 const [CX, CY] = [320, 195];
 const [W, H] = [10, 6];
-const P = (x: number, y: number) => `${CX + STEP * x} ${CY - STEP * y}`;
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 const LETTERS = [
   { c: "a", name: "a", d: [1, 0] },
   { c: "A", name: "a⁻¹", d: [-1, 0] },
@@ -16,10 +15,6 @@ const LETTERS = [
   { c: "B", name: "b⁻¹", d: [0, -1] },
 ];
 const show = (w: string) => [...w.matchAll(/(.)\1*/g)].map(([run, c]) => c.toLowerCase() + (c === c.toLowerCase() ? (run.length > 1 ? [...String(run.length)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join("") : "") : "⁻" + [...String(run.length)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join(""))).join("") || "e";
-const path = (w: string) => {
-  let [x, y] = [0, 0];
-  return "M" + P(0, 0) + [...w].map((c) => { const { d } = LETTERS.find((l) => l.c === c)!; return "L" + P((x += d[0]), (y += d[1])); }).join("");
-};
 
 /** Two relators as walks on squared paper. Points that differ by a walk become one. */
 export default function Shadow() {
@@ -36,16 +31,27 @@ export default function Shadow() {
     if (to.length <= 14 && !far(to)) set(to);
   };
   const det = u[0] * v[1] - u[1] * v[0];
+  // The squares become smaller if the fourth corner of the parallelogram would lie outside the paper.
+  const STEP = 30 / (det ? Math.max(1, Math.abs(u[0] + v[0]) / W, Math.abs(u[1] + v[1]) / H) : 1);
+  const [GW, GH] = [Math.floor((30 * W) / STEP + 1e-9), Math.floor((30 * H) / STEP + 1e-9)];
+  const P = (x: number, y: number) => `${CX + STEP * x} ${CY - STEP * y}`;
+  const path = (s: string) => {
+    let [x, y] = [0, 0];
+    return "M" + P(0, 0) + [...s].map((c) => { const { d } = LETTERS.find((l) => l.c === c)!; return "L" + P((x += d[0]), (y += d[1])); }).join("");
+  };
   const zero = (x: number, y: number) => {
     if (det) return (x * v[1] - y * v[0]) % det === 0 && (y * u[0] - x * u[1]) % det === 0;
-    for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) if (i * u[0] + j * v[0] === x && i * u[1] + j * v[1] === y) return true;
-    return false;
+    // Both walks end on one line. Its points that count are the multiples of the greatest common divisor.
+    const s = u[0] || u[1] ? u : v, g = gcd(s[0], s[1]);
+    if (!g) return !x && !y;
+    const p = [s[0] / g, s[1] / g], along = (q: number[]) => (p[0] ? q[0] / p[0] : q[1] / p[1]), k = along([x, y]);
+    return x === k * p[0] && y === k * p[1] && k % gcd(along(u), along(v)) === 0;
   };
-  const grid = Array.from({ length: 2 * W + 1 }, (_, i) => i - W).flatMap((x) => Array.from({ length: 2 * H + 1 }, (_, j) => [x, j - H]));
+  const grid = Array.from({ length: 2 * GW + 1 }, (_, i) => i - GW).flatMap((x) => Array.from({ length: 2 * GH + 1 }, (_, j) => [x, j - GH]));
   return (
     <>
       <p>
-        The word goes one square to the right for <i>a</i> and one up for <i>b</i>. If the order of the letters no longer matters, only its end counts. Choose a relator and change it. A word can have up to 14 letters, and its end must lie on the paper.
+        The word goes one square to the right for <i>a</i> and one up for <i>b</i>. If the order of the letters no longer matters, only its end counts. Choose a relator and change it. Each word can have up to 14 letters. Its end must stay within 10 squares to the left or right of the beginning and within 6 squares above or below it, even when the squares are drawn smaller.
       </p>
       <Choose names={w.map((s, i) => <span key={i}><i>{show(s)}</i></span>)} at={at} on={setAt} label="The relator that you change" />
       <svg viewBox="0 0 640 390" className="art rules" role="img" aria-label={`The relators end at (${u.join(", ")}) and (${v.join(", ")}). The marked points are the elements that become e.`}>
@@ -54,7 +60,7 @@ export default function Shadow() {
           <path key={i} className={`way ${i ? "way--b" : ""}`} opacity={i === at ? 1 : 0.4} d={path(s)} />
         ))}
         {grid.map(([x, y]) => (
-          <circle key={`${x},${y}`} className={zero(x, y) ? "dot" : "dot dot--pale"} cx={CX + STEP * x} cy={CY - STEP * y} r={zero(x, y) ? 6 : 2.4} />
+          <circle key={`${x},${y}`} className={zero(x, y) ? "dot" : "dot dot--pale"} cx={CX + STEP * x} cy={CY - STEP * y} r={((zero(x, y) ? 6 : 2.4) * STEP) / 30} />
         ))}
       </svg>
       <div className="choose">
@@ -72,7 +78,7 @@ export default function Shadow() {
           The sums of the exponents are ({u.map((k) => String(k).replace("-", "−")).join(", ")}) and ({v.map((k) => String(k).replace("-", "−")).join(", ")}). The large points become <i>e</i>.
         </p>
         <p className="big">{n === Infinity ? "The shadow is infinite, and so is the group." : `The shadow has ${n} element${n > 1 ? "s" : ""}.`}</p>
-        <p>{n === Infinity ? "" : n === 1 ? "Does it follow that the group is trivial?" : `The group itself has at least ${n} elements. It may have many more.`}</p>
+        <p>{n === Infinity ? "" : n === 1 ? "Does it follow that the group is trivial?" : `So the group has at least ${n} elements. Other groups with the same shadow can be larger.`}</p>
       </div>
     </>
   );

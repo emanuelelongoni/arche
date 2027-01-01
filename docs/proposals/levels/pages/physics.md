@@ -146,7 +146,7 @@ Paths that make something stationary, and what they keep.
 1. **What does the equation of Euler and Lagrange say of a falling body?** 4 atoms.
    - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Which areas can be calculated?](analysis.md#riemann-integral)
 2. **What is phase space?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Why has a symplectic space no local shape?](geometry.md#phase-space)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What does positivity add?](linear.md#nearest) · [Why has a symplectic space no local shape?](geometry.md#phase-space) · [When can one map be computed from another?](linear.md#rank)
    - *Missing, statement:* The Legendre transform carries the Lagrangian equations to Hamilton's. Both sides are held and the passage is not.
 
 <a id="conserved"></a>
@@ -154,8 +154,9 @@ Paths that make something stationary, and what they keep.
 ### What stays constant while everything moves?
 
 1. **Why does a symmetry conserve something?** 3 atoms.
-   - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction)
+   - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [Does it matter in which direction one differentiates first?](analysis.md#best-linear) · [What takes the place of the slope?](analysis.md#best-linear) · [When does a law of change fix the future?](analysis.md#contraction) · [What does the sign of a slope say?](analysis.md#derivative-first)
 2. **Why do planets move on ellipses?** 4 atoms.
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [How far apart can two maps with the same derivative be?](analysis.md#best-linear) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 3. **How do coupled things oscillate?** 3 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 
@@ -168,7 +169,7 @@ Paths that make something stationary, and what they keep.
    - *Missing, statement:* A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form. The library does not state it.
    - *Missing, statement:* A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change. The library does not state it.
 2. **What does a swing keep while its thread is slowly shortened?** 2 atoms.
-   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first)
+   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [What does positivity add?](linear.md#nearest) · [When can one map be computed from another?](linear.md#rank)
    - *Missing, statement:* For an oscillator whose frequency changes slowly by a given factor, energy divided by frequency changes as little as one likes if the change is slow enough. The library does not state it.
 
 <a id="many-parts"></a>
@@ -179,6 +180,7 @@ Paths that make something stationary, and what they keep.
    - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [Can polynomials imitate every function?](analysis.md#function-limits) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* The normal frequencies of a loaded string with fixed ends tend to those of the continuous string as the beads get finer. The library does not state it.
 2. **What does a symmetry of a field keep?** 1 atoms.
+   - *Needs, traced:* [Does it matter in which direction one differentiates first?](analysis.md#best-linear) · [What takes the place of the slope?](analysis.md#best-linear) · [What does the sign of a slope say?](analysis.md#derivative-first) · [When does a row of beads become a string?](#many-parts)
    - *Missing, statement:* Every one-parameter symmetry of the Lagrangian of a field gives a current whose divergence is zero on solutions. The library does not state it.
 3. **How can a symmetric law have a one-sided answer?** 0 atoms.
    - *Missing, statement:* Small motions about a lowest point of a potential that is kept by rotations contain one of frequency zero, if the rotations move that point. The library does not state it.
@@ -241,7 +243,7 @@ From a comb that bends water to the light of a lamp.
 1. **What does one charge do to all of space?** 3 atoms.
    - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 2. **Why is one safe in a car when lightning strikes?** 2 atoms.
-   - *Needs, traced:* [What does the boundary know about the inside?](analysis.md#heat-wave)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Is there one margin for all points?](topology.md#compact) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [May one integrate in either order?](analysis.md#limit-integral) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* In a cavity without charges in a conductor the field is zero. The library does not state it.
    - *Missing, statement:* The potential outside given conductors is determined by their voltages, if it fades far away. The library does not state it.
 3. **What does a heap of charges look like from afar?** 1 atoms.
@@ -334,7 +336,7 @@ One speed for everyone, and then matter that tells clocks how to run.
 
 - *Missing, statement:* The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$. The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent.
 1. **Why do velocities not add?** 2 atoms.
-   - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
+   - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
    - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
@@ -354,6 +356,7 @@ One speed for everyone, and then matter that tells clocks how to run.
    - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
    - *Missing, statement:* The mass of a system of two particles is at least the sum of their masses, with equality only if they move together. The library does not state it.
 2. **How can light push an electron?** 1 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana)
    - *Missing, statement:* The change of wavelength of light that is scattered by an electron at rest depends on the angle alone. The library does not state it.
 3. **What does it take to make something heavy?** 0 atoms.
    - *Missing, statement:* The least energy of a beam that makes given particles from a target at rest is found from the invariant mass. The library does not state it.
@@ -366,6 +369,7 @@ One speed for everyone, and then matter that tells clocks how to run.
    - *Needs, traced:* [Why keep potentials that cannot be measured?](#moving-fields)
    - *Missing, statement:* Under a change of steady observer the electric and magnetic fields are parts of one two-form, and two combinations of them stay the same. The library does not state it.
 2. **Why does a neutral wire pull a moving charge?** 1 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana)
    - *Missing, statement:* The force of a current on a charge that moves along with it is the electric force in the frame of the charge. The library does not state it.
 3. **Why keep potentials that cannot be measured?** 2 atoms.
    - *Missing, statement:* Two potentials give the same field on a simply connected region exactly if they differ by a gradient. The library does not state it.
@@ -394,6 +398,7 @@ One speed for everyone, and then matter that tells clocks how to run.
 1. **What does a round mass do to space and time?** 0 atoms.
    - *Missing, statement:* A round solution of Einstein's equation in empty space is the one that Schwarzschild found, and it is static outside its critical radius. The library does not state it.
 2. **Why does the orbit of Mercury not close?** 1 atoms.
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [Why do distances, cones and equations give the same curves?](geometry.md#conics) · [What does the sign of a slope say?](analysis.md#derivative-first)
    - *Missing, statement:* The first correction to a Kepler orbit in this metric turns it by an angle proportional to mass over semi-latus rectum. The library does not state it.
    - *Missing, statement:* Light that passes a star is bent by twice the angle that a falling body at its speed would have in Newton's theory. The library does not state it.
 3. **What is so special about the horizon?** 1 atoms.
@@ -418,8 +423,9 @@ Hilbert space as a place where things happen.
 ### What can a measurement find?
 
 1. **What are states and observables?** 4 atoms.
-   - *Needs, traced:* [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
 2. **Why can position and momentum not both be sharp?** 3 atoms.
+   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What are the three theorems?](analysis.md#limit-integral) · [What can one do in a space whose points are maps?](analysis.md#operators) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 3. **Why does matter not collapse?** 3 atoms.
    - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
 
@@ -430,8 +436,9 @@ Hilbert space as a place where things happen.
 1. **What is entanglement?** 3 atoms.
    - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [Which axes does a map prefer?](linear.md#svd)
 2. **What does Bell's inequality exclude?** 2 atoms.
+   - *Needs, traced:* [When does light come in grains?](#atom-and-light) · [What does the sum of a diagonal know?](groups.md#characters) · [What do three pairs of sunglasses know about light?](#interference) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is the adjoint of an operator?](linear.md#spectral) · [What is the square root of a positive operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [What does a tensor product do to maps?](linear.md#tensors)
 3. **What can be done with a shared pair?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What do three pairs of sunglasses know about light?](#interference)
+   - *Needs, traced:* [When does light come in grains?](#atom-and-light) · [What does the sum of a diagonal know?](groups.md#characters) · [What do three pairs of sunglasses know about light?](#interference) · [What is the adjoint of an operator?](linear.md#spectral) · [How many products does a tensor need?](linear.md#tensors) · [What does a tensor product do to maps?](linear.md#tensors)
 
 <a id="spin"></a>
 
@@ -463,6 +470,7 @@ Hilbert space as a place where things happen.
    - *Missing, statement:* The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor. The library does not state it.
    - *Missing, statement:* Passing and returned parts add up to one for a barrier of any shape. The library does not state it.
 3. **Why are the steps of a swing all alike?** 2 atoms.
+   - *Needs, traced:* [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What are the three theorems?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* From the commutation rule and a lowest state follows the whole ladder of the oscillator, with even steps. The library does not state it.
 4. **Why does a free particle spread?** 1 atoms.
    - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [Which areas can be calculated?](analysis.md#riemann-integral)
@@ -564,6 +572,7 @@ Hilbert space as a place where things happen.
    - *Missing, statement:* A steady change of states without memory has a generator of one form. The library does not state it.
    - *Missing, statement:* Off the diagonal the state of a system fades when its surroundings tell the alternatives apart. The library does not state it.
 3. **Which accounts of a measurement are there?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [What does a part of a system know?](#everyday-world) · [What do three pairs of sunglasses know about light?](#interference) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [What does a tensor product do to maps?](linear.md#tensors)
    - *Missing, statement:* Each of the main accounts gives up at least one of three assumptions that together contradict the predictions. The library does not state it.
 
 <a id="all-paths"></a>
@@ -736,6 +745,7 @@ Why the things around us behave so differently, although they are made of the sa
 1. **Which grids are there?** 3 atoms.
    - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations)
 2. **What do the spots of X-rays know?** 2 atoms.
+   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant)
    - *Missing, statement:* The waves that a grid sends out strongly are the points of its dual grid. The library does not state it.
 3. **How does a crystal tremble?** 2 atoms.
    - *Needs, traced:* [What are the orthogonality relations for?](groups.md#duality-ab) · [Can polynomials imitate every function?](analysis.md#function-limits)
@@ -747,7 +757,7 @@ Why the things around us behave so differently, although they are made of the sa
 ### Why does copper conduct and glass not?
 
 1. **What does a periodic field do to a wave?** 2 atoms.
-   - *Needs, traced:* [What are the orthogonality relations for?](groups.md#duality-ab)
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [What does the sign of a slope say?](analysis.md#derivative-first) · [What are the orthogonality relations for?](groups.md#duality-ab) · [What does complex differentiability say about directions?](analysis.md#holomorphic) · [What can one do in a space whose points are maps?](analysis.md#operators) · [How can one see whether an infinite sum has a value?](analysis.md#series)
    - *Missing, statement:* The bounded solutions of an equation of second order with a periodic potential are built from waves times periodic functions. The library does not state it.
    - *Missing, statement:* Their energies fill bands, with gaps between them. The library does not state it.
 2. **Why must a band be half full?** 0 atoms.
@@ -934,6 +944,7 @@ What can be known of things that nobody can put on a table.
 2. **How does one step carry the next?** 0 atoms.
    - *Missing, statement:* In a chain of comparisons the squares of the relative errors add if the errors are independent. The library does not state it.
 3. **What does the colour of a galaxy tell?** 1 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana)
    - *Missing, statement:* The shift of a spectral line of a moving source is the factor by which clocks and distances change together. The library does not state it.
 
 <a id="stars"></a>
@@ -941,7 +952,7 @@ What can be known of things that nobody can put on a table.
 ### How does a star stay up, and how does it end?
 
 1. **Why does the sun not fall in?** 2 atoms.
-   - *Needs, traced:* [Why does the Earth pull as if it were a point?](analysis.md#flux) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
+   - *Needs, traced:* [How far apart can two maps with the same derivative be?](analysis.md#best-linear) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* A ball of gas in balance that loses energy gets hotter if its pressure is that of an ordinary gas of single atoms. The library does not state it.
 2. **Why do big stars die young?** 1 atoms.
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
@@ -982,6 +993,7 @@ What can be known of things that nobody can put on a table.
 1. **What does a tiny dip in the light tell?** 0 atoms.
    - *Missing, statement:* Depth and length of a transit give the size of the planet against its star and the density of the star, on a circular orbit. The library does not state it.
 2. **What does a wobble tell?** 2 atoms.
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [Why do distances, cones and equations give the same curves?](geometry.md#conics) · [What does the sign of a slope say?](analysis.md#derivative-first)
    - *Missing, statement:* The speed of the star gives the mass of the planet times the sine of an unknown angle. The library does not state it.
 3. **How warm is it there?** 0 atoms.
    - *Missing, statement:* A planet that takes up light and gives off heat has a temperature with the fourth root of the received light. The library does not state it.
@@ -1065,6 +1077,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 ### When may one believe a simulation?
 
 1. **Why do the planets on the screen spiral away?** 1 atoms.
+   - *Needs, traced:* [What does positivity add?](linear.md#nearest) · [When can one map be computed from another?](linear.md#rank)
    - *Missing, statement:* A step that keeps the symplectic form keeps a nearby energy for a long time. The library does not state it.
    - *Missing, statement:* Euler's step multiplies the energy of a swing by a factor greater than one. The library does not state it.
 2. **How can chance calculate a balance?** 2 atoms.
@@ -1080,4 +1093,5 @@ Errors, noise, simulations and units: what stands between a measurement and a se
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank)
    - *Missing, statement:* Fixing seven constants fixes seven units, if the matrix of the exponents is invertible. The library does not state it.
 2. **How does one tell which of two clocks is wrong?** 1 atoms.
+   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [What fits into a list?](logic.md#sizes)
    - *Missing, statement:* With three independent clocks the instability of each is found from the three comparisons. The library does not state it.

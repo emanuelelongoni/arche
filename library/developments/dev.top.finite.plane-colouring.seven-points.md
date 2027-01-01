@@ -39,12 +39,12 @@ The distance from $A$ to $D$ is $\sqrt3$. If one turns the second pair about $A$
 
 Now suppose that every *finite* set of points can be coloured with $k$ colours. How do we colour infinitely many? One would like to go through the points one after another and give each a colour that is still allowed.
 
-Take a small case, with [three points in a row and two colours][^stuck]. Somebody begins at the two ends and paints one of them green and the other orange. Each step was allowed. Now the middle point cannot be coloured. The three points *can* be coloured with two colours, but not if one begins like this. An early choice may be wrong, and one may notice it only much later. With infinitely many points one has no "later" at which one could go back.
+Take a small case, with two colours and [three points in a row][^stuck], each at the distance $1$ from the next. Somebody begins at the two ends and paints one of them green and the other orange. Each step was allowed. Now the middle point cannot be coloured. The three points *can* be coloured with two colours, but not if one begins like this. An early choice may be wrong, and one may notice it only much later. Then one can go back and change it. But with infinitely many points one may have to go back again and again, and nobody promises that the colour of a point ever comes to rest.
 
 [^stuck]: ![stuck]
   Both ends were allowed. The middle has no colour left.
 
-So we have to decide on all points at once. Is there a space in which one can look for the whole colouring?
+So let us look at all points at once. Is there a space in which one can look for the whole colouring?
 
 ## The space of all attempts
 
@@ -64,6 +64,8 @@ A space is compact if and only if every nonempty family of closed subsets, any f
 :::
 
 So there is an attempt that grants *all* the wishes. It is a colouring of the plane.
+
+The theorem speaks of a nonempty family. If there are no wishes at all, because no two of the points are at distance $1$, every attempt will do, for example the one with a single colour.
 
 Nothing in this proof was special to the plane. The points may be the points of any [graph](/read/dev.comb.graphs.colouring.how-few-colours), and here a graph may have infinitely many points and edges.
 
@@ -92,9 +94,9 @@ If $k$ colours are too few for the plane, then they are too few for some finite 
 So if four colours are too few, there *had* to be a finite set that shows it. The only question was whether one could find it. The theorem gives no hint where to look, and no bound for the number of points. *What is impossible is impossible for finitely many reasons.*
 
 :::pause
-For nine colours cut the plane into squares with side $\frac35$ and paint them in a pattern that repeats after three squares in both directions. Why does this work?
+For nine colours cut the plane into squares with side $\frac35$. Each square gets its lower and its left edge, without the ends that belong to the next squares. Give nine different colours to the squares of a block of $3 \times 3$ squares, and repeat this block in both directions. Why does this work?
 +++
-Two points of one square are closer than $\frac35 \sqrt2 = 0.84\dots$ Two different squares of the same colour are separated in one direction by two whole squares, so their points have a distance of more than $\frac65$ (or not less, and the border belongs to one side only). The distance $1$ lies between.
+Two points of one square are closer than $\frac35 \sqrt2 = 0.84\dots$ Two different squares of the same colour are separated in one direction by at least two whole squares, so their points have a distance of more than $\frac65$. The distance $1$ lies between.
 :::
 
 :::recall guess
@@ -107,7 +109,7 @@ The art is to see *what* the attempts are. Here is a second example. Each person
 
 [^hall]: This is Hall's theorem. The condition is clearly necessary. That it is enough is quoted here. [Three proofs](/atom/comb.order.hall)
 
-What are the attempts? An attempt gives every person one candidate *from the own list*, and two persons may get the same. The factors are the lists, and they are finite. The wishes are "these two persons get different candidates", one for each pair. Each wish looks at two places. Finitely many wishes speak of finitely many persons, and these can be satisfied by the theorem for finite companies.
+What are the attempts? An attempt gives every person one candidate *from the own list*, and two persons may get the same. The factors are the lists, and they are finite. The wishes are "these two persons get different candidates", one for each pair. Each wish looks at two places. Finitely many wishes speak of finitely many persons, and these can be satisfied by the theorem for finite companies. Every other person gets any candidate from the own list. (By the condition for $m = 1$ no list is empty. We use the axiom of choice to fix one candidate from each list. It [follows from Tychonoff's theorem](/read/dev.top.compact.tychonoff.shoes-and-socks) in its general form, which we use here.) If there is at most one person, there are no wishes, and any attempt will do.
 
 :::atom comb.order.hall-infinite | Partners for an infinite company
 If every person has a finite list, and any $m$ persons together have at least $m$ different candidates, for each $m \ge 1$, then all can get different candidates from their lists.
@@ -132,7 +134,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If any finitely many closed wishes can be granted in a compact space, all can be granted by one point.
 - Look at the space of all attempts, right or wrong. It is compact if at each place there are only finitely many possibilities.
-- A wish that looks at finitely many places of an attempt is a closed set.
+- Let there be finitely many possibilities at each place, and call every set of them open. Then a wish that looks at finitely many places only is a closed set, and an open one too. With other compact factors one has to check whether it is closed.
 - Read backwards: if something of this kind is impossible, a finite part is already impossible. The theorem does not say which.
 - With infinitely many possibilities at one place all this may be false.
 :::
@@ -169,10 +171,12 @@ An attempt is a list $(x_1, x_2, x_3, \dots)$ in which $x_k$ is one of the $p^k$
 Finitely many wishes speak of places up to some $K$ only. Take $z_K$, and for $k \le K$ let $x_k$ be its remainder after division by $p^k$. Then $f(x_k)$ and $f(z_K)$ differ by a multiple of $p^k$, so $f(x_k)$ is divisible by $p^k$. The wishes of the second kind hold too. The places after $K$ may be filled in any way. So all wishes can be granted together. Such a list is called a *$p$-adic zero* of $f$.
 
 For $x^2 + 1$ and $p = 5$ the list $2, 7, 57, 182$ will do: $2^2 + 1 = 5$, $7^2 + 1 = 2 \cdot 25$, $57^2 + 1 = 26 \cdot 125$ and $182^2 + 1 = 53 \cdot 625$. Each number leaves the one before as remainder: $182 = 125 + 57$, $57 = 2 \cdot 25 + 7$, $7 = 5 + 2$.
+
+This list can be continued without end. Let $x^2 + 1 = q \cdot 5^k$, where $x$ leaves the remainder $2$ after division by $5$. Then $(x + t \cdot 5^k)^2 + 1$ differs from $(q + 2xt) \cdot 5^k$ by a multiple of $5^{k+1}$. Since $2x$ is not divisible by $5$, one of the numbers $t = 0, 1, 2, 3, 4$ makes $q + 2xt$ divisible by $5$.
 :::
 
 :::write order proof | Everything in one line
-On a set $S$ some pairs are compared, $a < b$, in such a way that $a < b$ and $b < c$ give $a < c$, and never $a < a$. Show that one can put all elements of $S$ into one line, that is, find a total order on $S$ in which all the old comparisons remain true. The set $S$ may be infinite.
+On a set $S$ some pairs are compared, $a < b$, in such a way that $a < b$ and $b < c$ give $a < c$, and never $a < a$. (If $S$ has at most one element, there is nothing to do.) Show that one can put all elements of $S$ into one line, that is, find a total order on $S$ in which all the old comparisons remain true. The set $S$ may be infinite.
 +++ hint
 First let $S$ be finite. Which element can stand at the left end?
 +++ hint

@@ -3,14 +3,14 @@
   place: The opening, and "No slope anywhere"
   claim: T(1/3) = T(2/3) = 2/3. The chords of T over [0, 1], [0, 1/2], [1/4, 1/2], [1/4, 3/8] have the slopes 0, 1, 0, 1. For x in [0, 1) let D_n be the
     slope of the chord of T over [j/2^n, (j+1)/2^n) containing x. Then D_n is the number of digits 0 minus the number of digits 1 among the first n binary
-    digits of x (the expansion with j = floor(2^n x)).
+    digits of x (the expansion with j = floor(2^n x)). The chord of T over [1 - 1/2^n, 1] has the slope -n, so T restricted to [0, 1] has no derivative at 1.
   lean:
     status: open
     scope: To be written.
 - id: m2
   place: '"A trick, and its end"'
   claim: T(x) is rational for rational x. The function T(x) + sqrt 2 x takes different values at different rational numbers and is differentiable nowhere.
-    T(x) + sqrt 2 x + sqrt 3 takes no rational value at a rational number.
+    T(x) + sqrt 2 x + sqrt 3 takes no rational value at a rational number, and it is neither nondecreasing nor nonincreasing on any interval of positive length.
   lean:
     status: open
     scope: To be written.
@@ -44,8 +44,7 @@
     scope: To be written.
 - id: m7
   place: The problem "A function that names its points"
-  claim: In the space of continuous maps [0, 1] -> R^2 with the maximum distance most maps are injective on the rational numbers of [0, 1]. There is a nonempty
-    open set of such maps none of which is injective.
+  claim: In the space of continuous maps [0, 1] -> R^2 with the maximum distance most maps are injective on the rational numbers of [0, 1]. For each fixed pair p != q of real numbers in [0, 1] most maps separate p and q. There is a nonempty open ball in the space of all these maps in which no map is injective.
   lean:
     status: open
     scope: To be written.

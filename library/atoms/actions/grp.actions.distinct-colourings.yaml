@@ -14,6 +14,22 @@ source:
   last: 166
 references:
 - grp.actions.free-action
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The hypothesis that $G$ acts faithfully on $X$ uses the permutation representation and its kernel.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The theorem claims that $G$ acts freely on the injective colourings, so the definition of a free action is needed.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The set of injective colourings $X\to K$ and the action of $G$ on it are instances of the colouring action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Counting the colourings up to symmetry means counting the orbits of the action on injective colourings.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The numerator $k(k-1)\cdots(k-n+1)$ and the case $k=n$ with $n!$ colourings use the counting of injective maps.
 relations:
 - relation: contrasts-with
   target: grp.actions.false-divide-by-the-order-of-the-group

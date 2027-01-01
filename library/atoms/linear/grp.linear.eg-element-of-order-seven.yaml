@@ -15,3 +15,25 @@ source:
 references:
 - grp.cosets.lagrange
 - grp.linear.singer-cycle
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix $C\in GL_3(\mathbb{F}_2)$ and its action by $Ce_1 = e_2$, $Ce_2 = e_3$, $Ce_3 = e_1 + e_2$ are read in the group of invertible matrices over $\mathbb{F}_2$.
+- atom: grp.linear.eg-fano-plane-and-a-point-stabiliser
+  capability: read
+  reason: The seven points of the Fano plane and the point stabiliser of order $24$ are taken from the Fano-plane example.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If $g$ fixed a point, its order $7$ would have to divide the order $24$ of that stabiliser, which Lagrange rules out.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertions that $C$ has order $7$ and that every element of order $7$ has cycles of length $1$ or $7$ use the definition of element order.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The phrase that $C$ permutes the seven points in a single cycle, and later cycles of length $1$ or $7$, uses cycle and fixed-point terminology.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order $7$ of $C$ is read from the single $7$-cycle in $100\mapsto 010\mapsto 001\mapsto 110\mapsto 011\mapsto 111\mapsto 101\mapsto 100$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries $0$ and $1$ and the vector space behind $GL_3(\mathbb{F}_2)$ lie in the field of two elements.

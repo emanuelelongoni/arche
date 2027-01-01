@@ -32,6 +32,19 @@ references:
 - grp.foundations.inverse-of-product
 - tech.ask-what-the-proof-used
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: In (a) the reversal rule gives $(ab)^{-1}=b^{-1}a^{-1}$, which with $a=a^{-1}$ and $b=b^{-1}$ yields $ba$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Part (c) cites this theorem to obtain $(ab)^2=a^2b^2$ from $ab=ba$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (b) uses the six elements of $S_3$, its transpositions and $3$-cycles, and the fact that $S_3$ is not abelian.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: The displayed products $(1\,2\,3)=(1\,3)(1\,2)$ and $(1\,3\,2)=(1\,2)(1\,3)$ express the two $3$-cycles as products of transpositions.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]] in (a): reading the conjugation proof for where its hypothesis is used shows

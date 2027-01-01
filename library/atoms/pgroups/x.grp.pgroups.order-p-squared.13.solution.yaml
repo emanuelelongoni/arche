@@ -25,6 +25,34 @@ references:
 - grp.pgroups.false-centre-of-order-p
 - grp.pgroups.order-16-invariants
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The solution restricts and computes $Z(G)$ both in general and in its examples.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts $\lvert Z(G) \rvert$ to $1, p, p^2, p^3, p^4$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It rules out the value $1$ for $\lvert Z(G) \rvert$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument treats $G/Z(G)$ as a group and gives it order $p$ under the excluded case.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient $G/Z(G)$ of order $p$ is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic $G/Z(G)$ would force $G$ abelian and hence $Z(G) = G$ of order $p^4$, a contradiction.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: It shows $C_{16}$ is abelian and so has centre of order $16$.
+- atom: grp.pgroups.eg-c2-times-d4
+  capability: apply
+  reason: The example $C_2 \times D_4$ is quoted for its centre $C_2 \times \lbrace e, r^2 \rbrace$ of order $4$.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: For $D_8$ the calculation uses the elements $r^k$ and $r^k s$ and solves $r^{-k} = r^k$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

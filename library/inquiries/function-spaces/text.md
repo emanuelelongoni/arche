@@ -19,20 +19,20 @@ Small numbers are good.
 :::piece judges
 :::
 
-*Your copy differs from the original only by its teeth.* Choose how many there are, how high they are, and how much of the paper they take up. Can you please one judge and make another one furious?
+*Your copy differs from the original only by its teeth.* Choose how many there are, how high they are, and how much of the paper they take up. The picture draws heights smaller than widths, but the three numbers belong to the true lines. The third judge is content up to the length $1.10$ and furious from $2$ on. Can you please one judge and make another one furious?
 
 :::try judges
-For each of the three judges ask: if this judge is nearly content, are the two others nearly content as well?
+For each of the three judges ask: if this judge is nearly content, are the two others nearly content as well? Now any copy is allowed, not only one with teeth, and it may begin at another height.
 +++ A hint
 Make the teeth higher and narrower, or lower and more numerous.
 +++ Another hint
 Let the paper be $1$ wide. What can the area be at most if the greatest gap is $\frac1{100}$?
 +++ Ours
-*The first judge pleases the second one.* If the gap is at most $\varepsilon$ everywhere and the paper is $1$ wide, the area is at most $\varepsilon$. *But not the third one.* A thousand teeth of the height $\frac1{100}$, side by side on a flat line, make it about $20$ long and not $1$, for each tooth goes up and down.
+*The first judge pleases the second one.* If the gap is at most $\varepsilon$ everywhere and the paper is $1$ wide, the area is at most $\varepsilon$. *But not the third one.* Put $m^2$ teeth of the height $\frac1m$ side by side on a flat line. The gap $\frac1m$ becomes as small as one likes, but the copy has the length $\sqrt{1 + 4m^2}$, for each tooth goes up and down. With $m = 100$ it is about $200$ long and not $1$.
 
 *The second judge pleases nobody.* A single tooth of the height $1$ on a foot $\frac1n$ wide encloses the area $\frac1{2n}$. It is as small as one likes, but the greatest gap is $1$, and on a flat stretch the line is longer by nearly $2$.
 
-*The third one pleases nobody either.* A line that runs far above the original, with the same shape, has the same length.
+*The third one pleases nobody either.* A line that runs far above the original, with the same shape, has exactly the same length, and the gap and the area are as large as one likes. (Among the copies with teeth on a flat line this cannot happen. Take such a copy with a tooth of the height $h$, and reflect the part behind its peak in the level line through the peak. The way now leads from the height $0$ to the height $2h$ over the width $1$, so the copy is at least $\sqrt{1 + 4h^2}$ long. If it is at most $1 + e$ long, then $h \le \frac12\sqrt{2e + e^2}$. So a small excess of length forces a small gap.)
 :::
 
 So "nearly the same" is not one thing. One has to say what the copy is for.
@@ -52,13 +52,13 @@ What is this good for? One can ask which questions have nearly the same answer f
 :::try questions
 Two walkers on a straight road are never more than $\varepsilon$ apart, for a very small $\varepsilon$. For which of these questions must their answers nearly agree?
 
-(a) Where are you at the time $\frac12$? (b) How far did you get, at the farthest? (c) What was your mean position? (d) When were you at your farthest place? (e) How long was your way?
+(a) Where are you at the time $\frac12$? (b) What is the greatest number on the road that you reached, counted from the same milestone $0$? (c) What was your mean position? (d) When were you at this greatest number? (e) How long was your way?
 +++ A hint
-For (d) think of somebody who nearly reaches the farthest place twice.
+For (d) think of somebody who nearly reaches the greatest number twice.
 +++ Ours
-(a), (b) and (c) differ by at most $\varepsilon$. For (b): where the first one is farthest, the second one is at most $\varepsilon$ less far. So the second one's greatest value is at least the first one's minus $\varepsilon$, and the same holds the other way round.
+(a), (b) and (c) differ by at most $\varepsilon$. For (b): when the first one is at their greatest number, the second one is at most $\varepsilon$ below it. So the second one's greatest value is at least the first one's minus $\varepsilon$, and the same holds the other way round. For (c): the difference of the mean positions is the mean of the differences, and each of these lies between $-\varepsilon$ and $\varepsilon$.
 
-(d) need not agree. Let both go to the place $1$ early and once more late. The first one gets a little farther the first time, by $\varepsilon$, and the second one the second time.
+(d) need not agree. Let both go to the place $1$ early and once more late. The first one goes a little beyond it the first time, by $\varepsilon$, and the second one the second time.
 
 (e) need not agree either. The second one may tremble all the time.
 :::
@@ -68,7 +68,7 @@ For (d) think of somebody who nearly reaches the farthest place twice.
 :::try stairs
 Climb from the lower left corner of a square with the side $1$ to the upper right one by a staircase with $n$ equal steps. How long is the staircase? Where does it go when $n$ grows?
 +++ Ours
-All steps together go $1$ to the right and $1$ up. So the length is $2$ for every $n$. Now walk along both of them evenly, in the time $1$. At the times $\frac kn$ both are at the same corner. In between both are in the same small square with the side $\frac1n$, one on two of its sides and the other on its diagonal, and they are never farther apart than $\frac1n$. So for the first judge the staircases come to the diagonal as close as one likes. But the diagonal has the length $\sqrt2$, about $1.41$. *The length has made a jump in the limit, downwards.*
+All steps together go $1$ to the right and $1$ up. So the length is $2$ for every $n$. Now walk along both of them evenly, in the time $1$. At the times $\frac kn$ both are at the same corner. In between look at the time $s$ after the beginning of a step, and let the step go first to the right. On the staircase one is twice as fast in the direction in which one goes just then. So up to $s = \frac1{2n}$ one is there ahead by $s$ to the right and behind by $s$ upwards, and afterwards both differences are $\frac1n - s$. Hence the two are never farther apart than $\frac{\sqrt2}{2n}$, and this is less than $\frac1n$. So for the first judge the staircases come to the diagonal as close as one likes. But the diagonal has the length $\sqrt2$, about $1.41$. *The length has made a jump in the limit, downwards.*
 :::
 
 Could it also jump upwards? Can a line of the length $2$ be the limit of lines of the length $\sqrt2$?
@@ -80,7 +80,7 @@ A first answer, however rough. **When are two movements close?** Which of the ju
 # On a leash
 @ Must they be in step?
 
-You sign your name twice. The two lines on the paper are nearly the same. But the second time you hesitated before the last letter. So at the time $0.8$ the two pens were at quite different places, and the greatest gap is large. The first judge says that the two signatures have little in common.
+You sign your name twice. The two lines on the paper are nearly the same. But the second time you hesitated before the last letter. At the time $0.8$ the second pen was still resting there, and the first one was already two centimetres away from this place. So the greatest gap is at least two centimetres. The first judge says that the two signatures have little in common.
 
 This judge should be given a dog.
 
@@ -89,7 +89,7 @@ A person walks along the first line and a dog along the second one, each from th
 :::piece leash
 :::
 
-*Pull the point through the square.* To the right the person goes on, upwards the dog does. In the dark regions the leash would be too short. A way from the lower left corner to the upper right one, never to the left, never down, and outside of the dark regions, is a pair of walks that this leash allows.
+*Pull the point through the square.* To the right the person goes on, upwards the dog does. A way without jumps from the lower left corner to the upper right one, never to the left and never down, is a pair of walks. This leash allows it exactly if at every point of the way the gap is at most the length of the leash. The dark regions show roughly where the gap is too large. They are only a guide, for the piece tests the centre of each of many small squares.
 
 :::try pace
 Two walkers go the same way on a straight road from $0$ to $3$. The person walks straight on. The dog runs from $0$ to $2$, back to $1$, and then to $3$. Each place that one of them visits is visited by the other one too. How long must the leash be at least?
@@ -98,7 +98,7 @@ Where is the person when the dog is at $2$, and where when it is at $1$ on the w
 +++ Ours
 *At least $\frac12$.* When the dog turns at $2$, the person is at some place $x \ge 2 - L$, where $L$ is the length of the leash. Later the dog turns at $1$. There the person is at some place $x' \le 1 + L$. As the person never goes back, $x' \ge x$. So $1 + L \ge 2 - L$, that is $L \ge \frac12$.
 
-*And $\frac12$ is enough.* Both go to $1.5$ together. There the person waits while the dog runs to $2$, back to $1$ and again to $1.5$. Then they go on together.
+*And $\frac12$ is enough.* Put a mark on the road at each half unit. Both go from mark to mark, and at each mark the one who comes first waits for the other. So they are always between the same two neighbouring marks, even if one of them rests on the way. At the mark $1.5$ the person waits while the dog runs to $2$, back to $1$ and again to $1.5$. During this time the dog is at most $\frac12$ away. Then they go on from mark to mark.
 
 So it is not enough to compare which places are visited. The order counts, and only the speed does not.
 :::
@@ -135,7 +135,7 @@ There are infinitely many ways to walk. How many answers do you need?
 :::piece report
 :::
 
-*The thin line is her walk, and the coloured line is what you report.* Up to the time $\frac18$ the report stays at $0$. Then in each eighth of an hour it goes up or down as fast as is allowed. Keep the error at most $\frac18$ until the end. If you choose wrongly, you may notice it only later.
+*The thin line is her walk, and the coloured line is what you report.* Up to the time $\frac18$ the report stays at $0$. Then in each eighth of an hour it goes up or down as fast as is allowed. Keep the error at most $\frac18$ until the end. If it becomes greater, take the last answer back and give the other one. As long as the error is at most $\frac18$, you can still come to the end.
 
 :::try enough
 Show that $n - 1$ answers are always enough. Which question do you answer each time?
@@ -171,7 +171,7 @@ If the same report served for both with an error of at most $\frac1n$, they woul
 Look at all walks on a straight road during the time $1$ that start at $0$ and are never faster than $1$. To know each of them with an error of at most $\frac1n$ at each time, one needs exactly $2^{n-1}$ different reports, for each whole number $n \ge 1$.
 :::
 
-So there are finitely many movements, *up to a small error*. This is like the points of a stretch or a cube, and yet it is quite different. For a cube with the edge $1$ about $n^3$ points are enough, so that each point of the cube is near one of them, and for a cube of the dimension $k$ about $n^k$, up to a factor that does not depend on $n$. The number $2^{n-1}$ is finally larger than each of these. Suppose that one could mark these walks by three numbers from $0$ to $1$, so that the greatest gap of two walks is at most a hundred times the greatest difference of their numbers. Then about $(100\,n)^3$ reports would be enough, and for large $n$ this is less than $2^{n-1}$. With three hundred numbers and any other factor in place of a hundred it is the same. *So walks cannot be marked faithfully by finitely many numbers.*
+So there are finitely many movements, *up to a small error*. This is like the points of a stretch or a cube, and yet it is quite different. For a cube with the edge $1$ about $n^3$ points are enough, so that each point of the cube is near one of them, and for a cube of the dimension $k$ about $n^k$, up to a factor that does not depend on $n$. The number $2^{n-1}$ is finally larger than each of these. Suppose that one could mark these walks by three numbers from $0$ to $1$, so that the greatest gap of two walks is at most a hundred times the greatest difference of their numbers. Then about $(100\,n)^3$ reports would be enough, and for large $n$ this is less than $2^{n-1}$. With three hundred numbers and any other factor in place of a hundred it is the same. *So there is no fixed number of numbers from $0$ to $1$ that marks the walks in such a way that the greatest gap is at most a fixed multiple of the greatest difference of the marks.*
 
 Halve the error, and you need about twice as many answers. For a point in a cube you would need only a few more. Andrey Kolmogorov and Vladimir Tikhomirov [introduced this way of measuring sets of functions](https://arxiv.org/abs/1805.09883) in the 1950s.
 
@@ -204,7 +204,7 @@ At the time $t$ go from the one walker back to the beginning of the part, then a
 +++ Ours
 Let the parts be at most $\frac\varepsilon{4L}$ long, and let any two points of the same cell be at most $\frac\varepsilon2$ apart. At the time $t$, in a part that begins at $s$, each of the two is at most $L \cdot \frac\varepsilon{4L} = \frac\varepsilon4$ away from its place at the time $s$. At the time $s$ both are in the same cell. So they are at most $\frac\varepsilon4 + \frac\varepsilon2 + \frac\varepsilon4 = \varepsilon$ apart.
 
-A bounded room has finitely many cells of a given size, and there are finitely many parts of the hour. *So there are finitely many notes.* (If $L = 0$, all stand still, and the cells alone are enough.)
+For the cells take a grid of equal squares or cubes that are small enough. The room is bounded, so only finitely many of them meet it. A point on a common edge is given to one of its cells. And there are finitely many parts of the hour. *So there are finitely many notes.* (If $L = 0$, all stand still, and the cells alone are enough.)
 :::
 
 With these notes in place of the reports one goes on as before. For the errors $1, \frac12, \frac13, \dots$ one crosses out all except infinitely many movements that share a note, and takes one from each list. At each time their places come as close to each other as one likes, so they tend to some place. This place belongs to $K$ if $K$ is *closed*, that is, if it contains the limits of its sequences. A closed and bounded part of the plane or of space is called *compact*.
@@ -213,7 +213,7 @@ With these notes in place of the reports one goes on as before. For the errors $
 Let $K$ be a compact part of the plane or of space, and let $L$ be a number. Then each endless list of movements in $K$, during the time from $0$ to $1$ and never faster than $L$, has a part that tends to a movement in $K$, and this one is never faster than $L$ either.
 :::
 
-Is all this needed? Give up the bound for the speed, and wave a flag up and down $k$ times during the hour, with $k = 1, 2, 4, 8, \dots$ No part of these movements tends to a movement. Or give up the plane, and take a space with infinitely many directions that are at right angles to each other. Let the $k$th walker stand still in the $k$th direction, at the distance $1$ from the centre. Nobody is slower, and nobody goes far. But any two of them are $\sqrt2$ apart, and no part of them tends to anything. *There is too much room.*
+Is all this needed? Give up the bound for the speed, and wave a flag up and down $k$ times during the hour, with $k = 1, 2, 4, 8, \dots$, always from $0$ to $1$ and back: $f_k(t) = \frac12(1 - \cos 2\pi k t)$. At the time $\frac1{2k}$ the movement $f_k$ is at $1$, and all later ones in the list, $f_{2k}, f_{4k}, \dots$, are at $0$. So any two of them have the greatest gap $1$, and no part of them tends to a movement. Or keep the bound for the speed, and give up that the room is compact. Take a space with infinitely many directions that are at right angles to each other, and in it the room of all points at a distance of at most $1$ from the centre. Let the $k$th walker stand still in the $k$th direction, at the distance $1$ from the centre. Nobody is slower, and nobody goes far. But any two of them are $\sqrt2$ apart, and no part of them tends to anything. *There is too much room.* This room is bounded and closed, but it is not compact. For in such a space *compact* means that each endless list of points of the room has a part that tends to a point of the room. With this demand the law holds there too.
 
 And yet the speed is not quite the point.
 
@@ -229,7 +229,7 @@ At the time $0$ the speed is $\frac{\sqrt k}2$, and this grows beyond all bounds
 We needed the speed only to know that nobody gets farther than $\frac\varepsilon4$ during a short part. For this the parts may be at most $\frac{\varepsilon^2}{16}$ long here. So this is enough: *for each $\varepsilon > 0$ there is one $\delta > 0$, the same for all movements of the list and for all times, such that nobody gets farther than $\varepsilon$ in a time shorter than $\delta$.*
 :::
 
-Such a list is called *equicontinuous*. In a compact room this demand is enough. It is also necessary, if not only the list itself but each endless part of it is to have a part that tends to a movement. This is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli).
+Such a list is called *equicontinuous*. In a compact room this demand is enough. It is also necessary, if not only the list itself but each endless part of it is to have a part that tends to a movement. This is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli), which speaks of all sequences whose members are taken from the list, in any order and with repetitions. Such a sequence has the property too. Either one member of the list occurs in it infinitely often, and then these places form a part that does not change at all. Or one can choose members from it that stand later and later in the list. They form an endless part of the list, and it has a part that tends to a movement.
 
 :::read R:dev.top.mapping.ascoli.notes-in-a-grid | When must some functions of a sequence crowd together?
 What one must demand if there is no speed, and why nothing less will do.
@@ -243,15 +243,15 @@ A sailing boat cannot sail straight against the wind. Let us say that ours can s
 :::piece tack
 :::
 
-*You sail in a channel.* Press when you want to turn. How few turns do you need?
+*You sail in a channel.* Press when you want to turn. The boat goes in steps of $\frac1{200}$ mile to the north, and it turns only between two steps. In this game every point of the upper edge counts as arrived. How few turns do you need?
 
 :::try length
-The harbour is one mile to the north. You sail there by tacking, in as many turns as you like. How far do you sail? And how far from the straight line do you have to go?
+Now the harbour is a single point, one mile exactly to the north. You sail there by tacking, in as many turns as you like. How far do you sail? And how far from the straight line do you have to go?
 +++ Ours
-On each stretch one gets as far to the north as one goes to the side, so the way is $\sqrt2$ times as long as the progress. It is $\sqrt2$ miles, *whatever the turns are*. With many turns one stays as close to the straight line as one likes. The courses come as close to the straight course as one likes, but none of them is it, and none is shorter than $\sqrt2$.
+On each stretch one gets as far to the north as one goes to the side, so the way is $\sqrt2$ times as long as the progress. It is $\sqrt2$ miles, *whatever the turns are*. Tack evenly: sail $m$ stretches to the north-east and $m$ to the north-west in turn, each of them $\frac1{2m}$ miles further to the north. Then one is never farther than $\frac1{2m}$ miles from the straight line. These courses come as close to the straight course as one likes, but none of them is it, and none is shorter than $\sqrt2$.
 :::
 
-Here is the staircase again, turned by $45^\circ$. A bird sees no difference between a boat that tacks a thousand times and one that goes straight to the north. But the second one is not allowed.
+Here is the staircase again, turned by $45^\circ$. A bird sees hardly a difference between a boat that tacks evenly a thousand times and one that goes straight to the north. But the second one is not allowed.
 
 Which courses can one imitate in this way? Let $t$ be the way made good to the north, from $0$ to $1$, and $f(t)$ the distance to the east of the start. A course of our boat has the slope $1$ or $-1$ everywhere, except at finitely many turns.
 
@@ -266,7 +266,7 @@ Let $g$ be the course of the boat. While it sails to the right, $g - f$ does not
 
 *There are finitely many turns.* Between two turns $g - f$ changes by $\frac2n$. On a stretch of the length $s$ both $g$ and $f$ change by at most $s$, so $g - f$ changes by at most $2s$. So each stretch between two turns is at least $\frac1n$ long, and there are at most $n + 1$ turns.
 
-*No others.* Each course $g$ satisfies $|g(s) - g(t)| \le |s - t|$. If courses tend to $f$, this remains true for $f$.
+*No others.* Each course $g$ satisfies $|g(s) - g(t)| \le |s - t|$. If courses tend to $f$, this remains true for $f$. And each course begins at $0$, so $f(0) = 0$ too. So both demands on $f$ are needed.
 :::
 
 So the rule "always at $45^\circ$" is lost in the limit, and the rule "never steeper than $45^\circ$" remains. One should know beforehand which rules remain.
@@ -282,7 +282,7 @@ For (d): the times at which the movements pass through $p$ form a sequence betwe
 
 (b) Yes. The distance of $w_k(s)$ and $w_k(t)$ is at most $|s - t|$, and this remains true in the limit.
 
-(c) No, as the boat shows. If it sails steadily, the limit is a boat that goes straight, slower by the factor $\sqrt2$.
+(c) No. Let $w_k$ go round the centre evenly on the circle with the radius $\frac1k$, so $w_k(t) = \frac1k (\cos kt, \sin kt)$. Its speed is exactly $1$ at each time. But the limit stands still at the centre. The boat shows something similar. If it tacks evenly, more and more often, and always with the same speed, the limit goes straight, slower by the factor $\sqrt2$.
 
 (d) Yes. Let $w_k(t_k) = p$. A part of the times $t_k$ tends to some time $t$. For these $k$ the distance of $p$ and $w(t)$ is at most the greatest gap plus the distance of $w(t_k)$ and $w(t)$. Both tend to $0$, so $w(t) = p$.
 
@@ -305,6 +305,18 @@ Suppose somebody measures $w$ at finitely many times and gets more than $L$.
 Choose finitely many times $t_0 < t_1 < \dots < t_m$. For each $w_k$ the sum of the straight distances between the places at these times is at most $L$. There are only $m$ distances, and each of them tends to that of $w$. So the sum for $w$ is at most $L$ as well. As this holds for each choice of times, the length of $w$ is at most $L$.
 :::
 
+One more fact about length will be needed. We shall often say "walk it evenly". Can every movement $w$ of a finite length $\ell$ be walked so that the same places come in the same order, in the time $1$, and nobody is faster than $\ell$?
+
+:::try evenly
+Let $s(t)$ be the length of $w$ up to the time $t$. Show that $s$ makes no jumps. How does one get the even walk from this?
++++ A hint
+Measure at finitely many times, so well that only $\varepsilon$ is missing in the whole length. How much can be missing on a short piece?
++++ Ours
+If one cuts the time at some moment, the lengths of the two parts add up to $\ell$, for one may always measure at this moment too, and the sum only grows by it. So $\ell$ is at most the sum of the two lengths. And measurements of the two parts, put together, are a measurement of the whole, so the two lengths together are at most $\ell$. Let $\varepsilon > 0$, and choose finitely many times at which the measured sum is greater than $\ell - \varepsilon$. Let $t$ be any time, and $u$ a time so near to it that none of the chosen times lies strictly between them. Measure at $t$ and $u$ as well. In all at most $\varepsilon$ is missing, and so at most $\varepsilon$ on the piece from $t$ to $u$. Hence $|s(t) - s(u)| \le |w(t) - w(u)| + \varepsilon$. If $u$ tends to $t$, the right side comes as close to $\varepsilon$ as one likes. So $s$ makes no jump, and it takes every value from $0$ to $\ell$.
+
+If $s(t) = s(u)$, no length lies between these times, so $w(t) = w(u)$. So we may say: *after the length $s$ one is at the place $v(s)$.* The straight distance of $v(s)$ and $v(s')$ is at most $|s - s'|$. The even walk is at $v(\ell t)$ at the time $t$.
+:::
+
 This answers the question about the staircase. *Length can disappear in the limit, but none can be added.* And it is good luck that it is this way round. Somebody who looks for a *shortest* way does not mind if the length drops.
 
 :::answer 2
@@ -325,7 +337,7 @@ Let somebody bring you a shorter walk. How can you place it in the forest so tha
 +++ Ours
 Straight on for the length $2$ is enough, for no straight stretch of this length has room in the open disc.
 
-Let a walk have the length $\ell < 2$. Lay it on the map so that its *middle*, the point after the length $\frac\ell2$, is the centre of the disc. Each point of the walk is at most $\frac\ell2 < 1$ away from its middle, for the walk itself leads from the one to the other. So all of it lies inside the forest, and whoever starts at its beginning in this direction does not get out.
+Let a walk have the length $\ell < 2$. Lay it on the map so that its *middle*, the point after the length $\frac\ell2$, is the centre of the disc. (There is such a point, for the length up to a time makes no jumps.) Each point of the walk is at most $\frac\ell2 < 1$ away from its middle, for the walk itself leads from the one to the other. So all of it lies inside the forest, and whoever starts at its beginning in this direction does not get out.
 :::
 
 In other forests, straight on need not be the best idea. Suppose that you are on a strip of land $1$ mile wide and endlessly long, with a road along each of its two edges. Straight on may go wrong, for you could be walking along the strip. What now?
@@ -360,9 +372,9 @@ Walk each of them evenly, in the time $1$.
 +++ Another hint
 Three things remain. There is a limit walk $w$. How long is it? And why does it lead out, from each start $p$ and in each direction?
 +++ Ours
-*There are such walks.* A straight one that is longer than the greatest distance in the forest.
+*There are such walks.* The forest is bounded, so it lies in a disc with some radius $R$. A straight walk that is longer than $2R$ leads out.
 
-*They crowd together.* Let $w_1, w_2, \dots$ be walks that lead out for certain, with lengths $\ell_k$ that tend to the greatest lower bound $\ell$. Draw them all from the same point $0$, and walk each of them evenly in the time $1$. Then the speeds are the numbers $\ell_k$, and they stay below some number $L$. All the walks remain in the disc with the radius $L$ around $0$. So a part of them tends to a walk $w$. We forget the others.
+*They crowd together.* Let $w_1, w_2, \dots$ be walks that lead out for certain, with lengths $\ell_k$ that tend to the greatest lower bound $\ell$. Draw them all from the same point $0$, and walk each of them evenly in the time $1$. Then nobody is faster than $\ell_k$, and these numbers stay below some number $L$. All the walks remain in the disc with the radius $L$ around $0$. So a part of them tends to a walk $w$. We forget the others.
 
 *It is short enough.* For each $\varepsilon > 0$ the lengths are at most $\ell + \varepsilon$ from some $k$ on. So the length of $w$ is at most $\ell + \varepsilon$, since length can only drop. Hence it is at most $\ell$.
 
@@ -386,14 +398,14 @@ The proof does not say what the best walk looks like. For a forest in the shape 
 
 On a large ice rink there is a sign at each place, and it says with what velocity one has to skate there, how fast and in which direction. Neighbouring signs say nearly the same. A skater wants to obey at each moment. Can she?
 
-It sounds as if she only had to do it. But at each moment her velocity depends on where she is, and where she is depends on her velocities up to now. Which movement is it? If the signs follow a complicated rule, nobody can write it down.
+It sounds as if she only had to do it. But at each moment her velocity depends on where she is, and where she is depends on her velocities up to now. Which movement is it? We want a reason that there is one even if we cannot find a formula for it.
 
 So let us take a skater who is a little slow. She reads each sign and does what it says, but only a moment $\delta$ later.
 
 :::piece late
 :::
 
-*The faint line is a movement that obeys at once.* Make the delay shorter. On the first rink the signs send one round in a circle.
+*The faint line is nearly a movement that obeys at once.* It is calculated in many short steps. Make the delay shorter. On the first rink the signs send one round in a circle.
 
 :::try late
 At the time $t$ the slow skater has the velocity that the sign demands *at the place where she was at the time* $t - \delta$. Before the start, and at the start, she stands at $x_0$. Why is there no question whether such a movement exists?
@@ -433,9 +445,9 @@ Now $F(x(s))$ depends continuously on $s$. So $x$ has at each time $t$ the veloc
 Let $F$ assign a velocity to each point of the plane, continuously and with a common bound for all speeds. Then from each start $x_0$ there is a movement during the time from $0$ to $1$ that has the velocity $F(x)$ whenever it is at $x$.
 :::
 
-This is [a theorem of Giuseppe Peano](A:ana.contract.peano). It also holds in space, and if the signs change with time. But there are spaces with infinitely many directions in which the signs can be such that [nobody can obey, not even for a moment](A:top.mapping.false-everywhere). The slow skater is an idea of Leonida Tonelli, and one still speaks of [Tonelli sequences](https://arxiv.org/abs/1202.1152).
+This is [a theorem of Giuseppe Peano](A:ana.contract.peano). It also holds in space, and if the signs change with time. But there is a space with infinitely many directions, and signs on it, continuous and with a common bound, such that [nobody who starts at $0$ can obey, not even for a moment](A:top.mapping.false-everywhere). (The signs in the linked example have no bound. Replace each of their coordinates that is greater than $2$ by $2$. This changes nothing at a distance of at most $1$ from the start, and there one would have to begin.) The slow skater is an idea of Leonida Tonelli, and one still speaks of [Tonelli sequences](https://arxiv.org/abs/1202.1152).
 
-The steps are the same as in the forest: attempts, crowding, and a limit that keeps the demand. In the forest the demand was to get out for certain, and here it is a law of motion. And in both cases the proof gives no recipe. *Which* part of the attempts tends to something, it does not say, and there may be several limits.
+The steps are the same as in the forest: attempts, crowding, and a limit that keeps the demand. In the forest the demand was to get out for certain, and here it is a law of motion. And in both cases the proof gives no recipe. *Which* part of the attempts tends to something, it does not say. And even if all attempts tend to one and the same movement, the signs may allow others.
 
 :::try choice
 On a straight track the sign at the place $x$ says: velocity $2\sqrt{|x|}$. The start is $x = 0$. Find two movements that obey. What does the slow skater do, however short her delay is? (For large $|x|$ the signs may be bounded, that does not matter here.)
@@ -471,7 +483,7 @@ With a millionth of a second it takes a million times as long, but it happens as
 :::piece clocks
 :::
 
-*Choose how long you will look, and how much gap you allow.* Then set the second clock.
+*Choose how long you will look, and how much gap you allow.* The picture is turned so that the hand of the right clock points to twelve. Then set the second clock.
 
 So the first judge is too strict here. This judge says that the slow clock is as far from the right one as a clock that stands still at the wrong hour. But if one makes the slow clock better and better, its movement should come nearer to the right one. What can one demand instead? That the gap is small *during a long time*, and the better the clocks agree, the longer it is.
 
@@ -485,10 +497,10 @@ Here are two families of movements to try this on.
 :::piece screw
 :::
 
-*Turn the screw towards $0$.* The line shows the gap between the movement for $z$ and the movement for $0$, at each time up to $10$. Which of the three numbers tend to $0$?
+*Turn the screw towards $0$.* The line shows the gap between the movement for $z$ and the movement for $0$ at the times up to $10$. It is drawn with short straight pieces. Which of the three numbers tend to $0$?
 
 :::try meanings
-Three people say what it is to mean that $w_z$ tends to $w_0$. The first one: at each single time the gap tends to $0$. The second one: the greatest gap for all time tends to $0$. The third one: for each $T$ the greatest gap up to the time $T$ tends to $0$. Which of the two families changes without a jump at $z = 0$, by our agreement? And who of the three judges both families rightly?
+Three people say what it is to mean that $w_z$ tends to $w_0$. The first one: at each single time the gap tends to $0$. The second one: the gap for all time tends to $0$, measured by the least number that no gap exceeds, or infinite if there is none. The third one: for each $T$ the greatest gap up to the time $T$ tends to $0$. Which of the two families changes without a jump at $z = 0$, by our agreement? And who of the three judges both families rightly?
 +++ A hint
 For the outing look at the places $w_z(t)$ with $t = z$, for smaller and smaller $z$.
 +++ Ours
@@ -523,7 +535,7 @@ So the question "when are two movements close?" has at most one right answer, as
 For movements without an end, in the plane or in space, there is exactly one right meaning of "close". In this meaning movements $w_k$ tend to $w$ if and only if for each $T$ the greatest gap between $w_k$ and $w$ during the time from $0$ to $T$ tends to $0$.
 :::
 
-[The proof](A:top.mapping.wishes) uses that [stretches of time from $0$ to $T$ are compact](A:top.mapping.uniform-on-compacts). If the time ends at $1$, one gets the first judge back.
+[The proof](A:top.mapping.wishes) uses that each time has a compact stretch of time around it. The right meaning asks for [a small gap on each compact set of times](A:top.mapping.uniform-on-compacts). And this is the same as a small gap on each stretch from $0$ to $T$, for such a stretch is compact, and each compact set of times is bounded and so lies in one of them. If the time ends at $1$, one gets the first judge back.
 
 :::read R:dev.top.mapping.wishes.turning-line | Is there one right way to say that maps are close?
 Finitely many wishes of the form "during this time stay in this region", and why they make the right meaning.
@@ -555,7 +567,7 @@ For which spaces of times there is a right meaning, and for which there is none.
 What the right meaning is good for if places are glued together, and what goes wrong with holes in time.
 :::
 
-*Where it becomes too expensive.* Finitely many reports are enough for walks. But how many?
+*Where it becomes too expensive.* For walks of one hour that start at $0$ and are never faster than $1$, finitely many reports were enough. But how many does one need for other sets of functions?
 
 :::try bumps
 Instead of the time take $d$ numbers from $0$ to $1$, for example the two coordinates on a map. Look at all functions of them that have values between $-1$ and $1$ and are nowhere steeper than $1$: if no coordinate changes by more than $s$, the value does not change by more than $s$. We want to know each of them with an error of at most $\frac1{20}$. Show that for $d = 2$ one needs at least $2^{81}$ reports, and for $d = 10$ more than three thousand million answers yes or no.
@@ -564,12 +576,12 @@ Divide the square into $81$ equal small squares, and put a small hill or a small
 +++ Another hint
 How high may a hill be whose foot is a small square with the side $\frac19$? How far apart are its top and the bottom of a hollow there?
 +++ Ours
-Divide the region into $9^d$ equal cells with the side $\frac19$. On each cell put a hill or a hollow: the value at a point is the distance to the nearest wall of its cell, with the sign $+$ or $-$. This is nowhere steeper than $1$. In one cell with one sign this is clear. And if two points have different signs or cells, the straight way between them crosses a wall, where the value is $0$, and each part of the way is at least as long as the value at its end.
+Divide the region into $9^d$ equal cells with the side $\frac19$. On each cell put a hill or a hollow: the value at a point is the distance to the nearest wall of its cell, with the sign $+$ or $-$. This is nowhere steeper than $1$. In one cell with one sign this is clear. And if two points have different signs or cells, the straight way between them crosses a wall at some point. We measure lengths by the greatest change of a coordinate. The value at each of the two points, without its sign, is the distance to the nearest wall, so it is at most the length of the way from this point to the crossing. Both parts together are as long as the whole way, for they lie on one straight line. So the two values differ by at most this length.
 
 So there are $2^{9^d}$ functions. Two different ones differ at the middle of some cell, by $\frac1{18} + \frac1{18} = \frac19$. This is more than $\frac2{20}$. So no two of them can share a report. For $d = 2$ one needs at least $2^{81}$ reports. For $d = 10$ one needs at least $9^{10} = 3\,486\,784\,401$ answers yes or no.
 :::
 
-So whoever wants to learn an unknown quantity that depends on ten numbers, and knows about it only that it is not steep, has a hopeless task, although there are finitely many possibilities up to the error. *Crowding is a promise without a date.*
+So it can be hopeless to learn an unknown quantity that depends on ten numbers, if one knows about it only that its values lie between $-1$ and $1$ and that it is nowhere steeper than $1$. Already for the error $\frac1{20}$ one may need more than three thousand million answers. This also depends on how far apart the bounds are. If the values lay between $0$ and $\frac1{10}$, the single report "always $\frac1{20}$" would be enough, without any answer. And finitely many reports are always enough: one notes rounded values at the points of a fine grid. *Crowding is a promise without a date.*
 
 # Your turn
 @ What would you take as an attempt?
@@ -577,13 +589,15 @@ So whoever wants to learn an unknown quantity that depends on ten numbers, and k
 :::try shortestleash
 **The shortest leash.** For two movements $v$ and $w$ in the plane let $L$ be the greatest lower bound of the lengths of all leashes with which the person and the dog can walk. Show that they can also walk with the leash $L$ itself.
 +++ A hint
-A pair of walks consists of two timetables. At the time $u$ the person is at $v(\sigma(u))$ and the dog at $w(\tau(u))$. Here $\sigma$ and $\tau$ go from $0$ to $1$ and never back. Why can we not say at once that such timetables crowd together?
+A pair of walks consists of two timetables. At the time $u$ the person is at $v(\sigma(u))$ and the dog at $w(\tau(u))$. Here $\sigma$ and $\tau$ go from $0$ to $1$ without jumps and never back. Why can we not say at once that such timetables crowd together?
 +++ Another hint
 Two pairs of timetables may look quite different and still describe the same pair of walks. Which of them would you choose?
 +++ Another hint
 Choose a new clock: let it show the mean of $\sigma$ and $\tau$.
 +++ Ours
-Take pairs $(\sigma_k, \tau_k)$ with leashes $L_k$ that tend to $L$. Instead of the time use the number $u = \frac12(\sigma_k + \tau_k)$ as the clock. It goes from $0$ to $1$ and never back. If it stands still, both stand still, for neither goes back. So the places of both are determined by $u$. When $u$ grows by $h$, the sum $\sigma_k + \tau_k$ grows by $2h$, and so each of the two grows by at most $2h$. *Now both timetables have at most the speed $2$.*
+Timetables need not crowd together. For example $t, t^2, t^3, \dots$ tend to $0$ at each time $t < 1$ and to $1$ at the time $1$, so no part of this list tends to a movement.
+
+Take pairs $(\sigma_k, \tau_k)$ with leashes $L_k$ that tend to $L$. Instead of the time use the number $u = \frac12(\sigma_k + \tau_k)$ as the clock. It goes from $0$ to $1$ without jumps and never back, so it shows every number from $0$ to $1$. If it stands still, both stand still, for neither goes back. So the places of both are determined by $u$. When $u$ grows by $h$, the sum $\sigma_k + \tau_k$ grows by $2h$, and so each of the two grows by at most $2h$. *Now both timetables have at most the speed $2$.*
 
 So a part of the pairs $(\sigma_k, \tau_k)$, as movements in a square, tends to a pair $(\sigma, \tau)$. The rules "from $0$ to $1$" and "never back" remain in the limit, for they are said with "equal" and "at least". At each time $u$ the distance of $v(\sigma_k(u))$ and $w(\tau_k(u))$ is at most $L_k$. As $v$ and $w$ are continuous, the distance of $v(\sigma(u))$ and $w(\tau(u))$ is at most $L$.
 :::
@@ -601,7 +615,7 @@ For the other half look at the function $k(x)$, the least value of $h(y) + |x - 
 
 *And not more.* Let $k(x)$ be the least value of $h(y) + |x - y|$. For $y = x$ one sees $k(x) \le h(x)$. If one changes $x$ by $s$, each of the numbers $h(y) + |x - y|$ changes by at most $s$, and so does the least one. So $k$ is nowhere steeper than $1$. And $h(x) - k(x)$ is the greatest value of $h(x) - h(y) - |x - y|$, so at most $2e$. So $k$ lies between $h - 2e$ and $h$, and $g = k + e$ lies between $h - e$ and $h + e$.
 
-*There can be several.* Let $h$ be $0$ except for a very narrow peak of the height $\frac15$ in the middle. At the peak $g$ is fixed. But at the distance $\frac15$ from the middle, and farther away, $g$ may be constant with any value from $-e$ to $e$.
+*There can be several.* Let $r = |x - \frac12|$ be the distance from the middle, and let $h$ have a narrow peak there: $h(x)$ is the greater one of $0$ and $\frac15 - 4r$. The middle and a place with $r = \frac1{20}$ give $2e \ge \frac15 - \frac1{20}$, so $e \ge \frac3{40}$. Now let $c$ be any number from $-\frac3{40}$ to $\frac3{40}$, and let $g_c(x)$ be the greater one of $c$ and $\frac18 - r$. It is nowhere steeper than $1$. Up to $r = \frac1{20}$ it is $\frac18 - r$, and $g_c - h = 3r - \frac3{40}$ lies between $-\frac3{40}$ and $\frac3{40}$. Farther away $h$ is $0$, and $g_c$ lies between $-\frac3{40}$ and $\frac3{40}$. So each $g_c$ is a best imitation, and they are all different.
 :::
 
 :::try everything
@@ -615,33 +629,33 @@ For $f$ and $\varepsilon$ choose $n$ with $\frac1n \le \varepsilon$. One of the 
 :::
 
 :::try harbour
-**The nearest harbour.** In a lake, a closed and bounded part of the plane, there are islands, which are open and do not belong to it. Two points $a$ and $b$ of the lake can be joined by some way in the lake that has a finite length. Show that there is a shortest one. Then show that the following task need not have a solution: join $a$ and $b$ by a shortest way in the lake that does *not touch* any island.
+**The nearest harbour.** In a lake, a closed and bounded part of the plane, there are islands, which are open and do not belong to it. Two points $a$ and $b$ of the lake can be joined by some way in the lake that has a finite length. Show that there is a shortest one. Then show that the following task need not have a solution: join $a$ and $b$ by a shortest way in the lake that does *not touch* any island, not even its shore.
 +++ A hint
 Attempts, crowding, and a limit that still does what the attempts did. Which rule is of the kind that remains?
 +++ Ours
 Let $\ell$ be the greatest lower bound of the lengths of all ways from $a$ to $b$ in the lake, and take ways whose lengths tend to $\ell$. Walk each evenly in the time $1$. The speeds are bounded, and the lake is closed and bounded. So a part of them tends to a movement $w$ in the lake. It begins at $a$ and ends at $b$, and its length is at most $\ell$, since length can only drop. So it is a shortest way.
 
-Now let the lake be a large disc with one round island, exactly between $a$ and $b$. There are two shortest ways, one on each side, and both go a part of the way along the shore of the island. Ways that do not touch it can come as close to them as one likes, and in length too, but each of them is longer. So there is no shortest one among them. "Do not touch" is a rule that is lost in the limit.
+Now let the lake be the square of all points with coordinates between $-2$ and $2$, without the open disc with the radius $1$ around $0$, the island. Let $a = (-1, 1)$ and $b = (1, 1)$. Their distance is $2$, and only the straight way has this length. It touches the shore at $(0, 1)$. But for $0 < \delta < 1$ one can go straight to $(0, 1 + \delta)$ and from there straight to $b$. This way does not touch the island, and its length $2\sqrt{1 + \delta^2}$ comes as close to $2$ as one likes. So there is no shortest one among the ways that do not touch. "Do not touch" is a rule that is lost in the limit.
 :::
 
 ## Still open
 
 *The forest.* In July 2026 Alexander Temerev and Alessio Doria [announced](https://arxiv.org/abs/2607.24483) the exact answer for a triangle with the angles $36^\circ$, $36^\circ$ and $108^\circ$. The best way out consists of seven pieces. Zhipeng Deng [claims](https://arxiv.org/abs/2606.13987), in a preprint of June 2026, that a general calculation comes as close to the best walk as one likes. A method that gives the exact answer for every shape is not known.
 
-*The worm.* A walk leads out of a forest for certain if it has no room in it. So one can also ask the other way round, as [Leo Moser](https://en.wikipedia.org/wiki/Moser%27s_worm_problem) did: what is the smallest area of a region in which every line of the length $1$ has room, if one may turn it and move it? Nobody knows.
+*The worm.* A walk leads out of a forest for certain if it has no room in it. So one can also ask the other way round, as [Leo Moser](https://en.wikipedia.org/wiki/Moser%27s_worm_problem) did: how small can the area of a convex region be in which every line of the length $1$ has room, if one may turn it and move it, and if it may touch the edge? Nobody knows the exact number.
 
 *The dog.* Nobody has found a way to calculate the shortest leash that is much quicker than filling the square, and nobody has proved, without a further assumption, that there is none.
 
 :::found
 - "Close" has several meanings, and they judge the same copy differently
 - If the places and their order count, but not the times, the shortest leash measures the difference
-- To know a slow walk up to $\frac1n$ one needs exactly $2^{n-1}$ different reports
+- For the walks on a road during the time $1$ that start at $0$ and are never faster than $1$, one needs exactly $2^{n-1}$ different reports for the error $\frac1n$, for each whole number $n \ge 1$
 - Walkers with a common bound for the speed, in a compact room, must crowd together, and one can do with less than a bound for the speed
 - In the limit bounds for the distances at given times remain, but directions may be lost, and length can only drop
 - Attempts, crowding, and a limit that keeps the demand: in this way one finds a best way out, a shortest leash, and a movement that obeys a law
 - If the movements have no end, the gap must be small during each bounded time, and this is the only meaning for which exactly the right families change without jumps
 - If one looks only at the times that are fractions, there is no right meaning at all
-- With too much room there need be no crowding, and with many variables it comes too late to be of use
+- With too much room there need be no crowding, and with many variables the number of reports that one needs can be very large
 :::
 
 :::answer 3
@@ -653,5 +667,5 @@ Two movements are close if at no moment of a long time they are far apart. For m
 
 This is a choice, but not an arbitrary one. If "it changes without a jump" is to mean for a whole movement that its place depends continuously on the time and on what we change, there is only this one meaning. Whoever wants something else from the word gets something else. For two lines that are drawn from one end to the other, where only the pace does not matter, it is the leash.
 
-What makes the greatest gap so useful is that there are few movements. If nobody is faster than a common bound, and all stay in a compact room in the plane or in space, then up to a small error there are only finitely many, and each endless list of attempts has a part that comes to a limit. The limit keeps every bound for the distance between the places at two given times. It need not keep the direction or the exact speed, and it may be shorter. So one must look each time whether the limit still does what one wanted. If it does, one has found something that nobody has to write down: a best way out, or a movement that obeys at each moment.
+What makes the greatest gap so useful is that there are few movements. Look at the time from $0$ to $1$, or at another stretch of time with two ends. If nobody is faster than a common bound, and all stay in a compact room in the plane or in space, then up to a small error there are only finitely many movements, and each endless list of attempts has a part that comes to a limit. For movements without an end choose such a part for the time from $0$ to $1$, from it a further part for the time from $0$ to $2$, and so on. Now take the first member of the first part, the second member of the second part, and so on. From its $m$th member on, this list is a part of the $m$th part, so it comes to a limit during the time from $0$ to $m$. The limits for different $m$ agree where both are defined. The limit keeps every bound for the distance between the places at two given times. It need not keep the direction or the exact speed, and it may be shorter. So one must look each time whether the limit still does what one wanted. If it does, one has found something that nobody has to write down: a best way out, or a movement that obeys at each moment.
 :::

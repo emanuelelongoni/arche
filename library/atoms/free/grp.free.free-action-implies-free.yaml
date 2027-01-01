@@ -16,3 +16,13 @@ source:
   last: 193
 references:
 - grp.free.orbit-subtree
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The hypothesis is that $G$ acts freely on a tree $\Gamma$, and $D$ is a subtree of it.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The subtree $D$ is chosen to contain exactly one vertex of each orbit of $G$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion is that the set $A$ is a free basis of $G$, so that $G$ is free.

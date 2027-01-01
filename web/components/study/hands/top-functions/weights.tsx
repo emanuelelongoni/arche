@@ -19,7 +19,7 @@ export default function Weights() {
   let left = 0;
   return (
     <>
-      <p>The upper list has only zeros. Press the digits of the lower one. Each place at which the lists differ adds its weight to the distance.</p>
+      <p>The upper list has only zeros. Press the digits of the lower one. Each place at which the lists differ adds its weight to the sum.</p>
       <Choose names={WEIGHTS.map((v) => v.name)} at={w} on={setW} label="The weights" />
       <svg viewBox="0 0 640 250" className="art weights" role="group" aria-label="Two lists of digits and the sum of the weights">
         {y.map((v, i) => (
@@ -53,8 +53,8 @@ export default function Weights() {
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
-        <p className="big">The first {PLACES} places give {dec(sum, 3)}.</p>
-        <p>{rest === Infinity ? "All later places could still add as much as one likes. Two lists that differ everywhere have no distance." : `All later places together can add at most ${dec(rest, 3)}. To be near means to agree at the first places.`}</p>
+        <p className="big">The first {PLACES} places give about {dec(sum, 3)}.</p>
+        <p>{rest === Infinity ? "All later places could still add as much as one likes. For two lists that differ everywhere the sum is infinite, so these weights give no distance." : `All later places together can add at most a number that is about ${dec(rest, 3)}. To be near means to agree at the first places.`}</p>
       </div>
     </>
   );

@@ -16,17 +16,17 @@ const say = (node, words) => (node.innerHTML = inline(words));
 
 export const pieces = {
   keys(box) {
-    let now = X.zero, past = [], got = new Set(), best = [Infinity, X.zero], goal = 0, presses = 0;
+    let now = X.zero, past = [], got = new Set(), best = X.gap(X.zero), goal = 0, presses = 0;
     const shown = el('<div class="keys__shown" aria-live="polite"></div>'), says = line();
     const draw = (note = "") => {
-      const v = X.value(now), t = X.targets[goal], hit = X.targets.findIndex((u) => u.at && X.same(u.at, now));
+      const t = X.targets[goal], hit = X.targets.findIndex((u) => u.at && X.same(u.at, now));
       if (hit >= 0) got.add(hit);
-      const far = Math.abs(v - Math.sqrt(3));
-      if (far < best[0]) best = [far, now];
+      const far = X.gap(now);
+      if (far < best) best = far;
       const b = el("<b></b>"), digits = el("<span></span>");
-      say(b, `$${X.exact(now)}$`), (digits.textContent = v.toFixed(8).replace("-", "−")), shown.replaceChildren(b, digits);
+      say(b, `$${X.exact(now)}$`), (digits.textContent = X.digits(now)), shown.replaceChildren(b, digits);
       goals.childNodes.forEach((b, i) => b.classList.toggle("keys__got", got.has(i)));
-      say(says, note || (hit >= 0 ? `This is $${X.targets[hit].name}$, after ${X.many(presses, "press", "presses")}.` : t.at ? `Wanted: $${t.name}$, that is ${X.value(t.at).toFixed(8)}\u2026` : `Wanted: $\\sqrt3$, that is 1.73205080\u2026 The nearest number so far is ${best[0] < 1e-8 ? "less than 0.00000001" : best[0].toFixed(8)} away.`));
+      say(says, note || (hit >= 0 ? `This is $${X.targets[hit].name}$, after ${X.many(presses, "press", "presses")}.` : t.at ? `Wanted: $${t.name}$, rounded ${X.digits(t.at)}.` : `Wanted: $\\sqrt3$, rounded 1.73205081. The nearest number so far is ${X.gapWords(best)} away.`));
       act.children[4].disabled = !past.length;
     };
     const go = (k) => () => {
@@ -124,10 +124,10 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       seg(svg, [[-205, 0], [205, 0]], "bill__axis"), seg(svg, [[0, -205], [0, 205]], "bill__axis");
-      const free = X.owned(G, bought), K = 185 / e.view, n = e.roots.length;
-      e.roots.forEach(([x, y], i) => {
-        const g = S("g", {}, svg), p = [x * K, -y * K], mine = bought.includes(i), gift = !mine && free.includes(i);
-        dot(g, p, 24, "bill__far"), dot(g, p, 15, mine ? "bill__root bill__root--mine" : gift ? "bill__root bill__root--free" : "bill__root");
+      const free = X.owned(G, bought), K = 185 / e.view, n = e.roots.length, places = e.roots.map((z) => X.place(z, K)), [far, size] = X.marks(places);
+      places.forEach((p, i) => {
+        const g = S("g", {}, svg), mine = bought.includes(i), gift = !mine && free.includes(i);
+        dot(g, p, far, "bill__far"), dot(g, p, size, mine ? "bill__root bill__root--mine" : gift ? "bill__root bill__root--free" : "bill__root");
         if (mine) text(g, [p[0], p[1] + 6], "bill__num", bought.indexOf(i) + 1);
         press(g, `Root ${i + 1}`, () => {
           if (free.includes(i)) return;
@@ -165,22 +165,24 @@ export const pieces = {
   },
 
   map(box) {
-    const W = 700, H = 420, K = 105, svg = picture(box, `0 0 ${W} ${H}`, "The numbers of the list in the plane"), under = S("g", {}, svg), says = line();
-    let size = 4, all, at = [W / 2 + 1.72 * K, H / 2 - 0.5 * K];
+    const W = 700, H = 420, svg = picture(box, `0 0 ${W} ${H}`, "The numbers of the list in the plane"), under = S("g", {}, svg), says = line();
+    let size = 4, wide = false, K = 105, all, at = [W / 2 + 1.72 * K, H / 2 - 0.5 * K];
+    const fit = () => (wide ? Math.min(105, ...all.map(({ at: [x, y] }) => Math.min((W / 2 - 10) / (Math.abs(x) || 1e-9), (H / 2 - 10) / (Math.abs(y) || 1e-9)))) : 105);
     const put = ([x, y]) => [W / 2 + x * K, H / 2 - y * K];
     const near = () => all.reduce((b, e) => { const p = put(e.at), d = Math.hypot(p[0] - at[0], p[1] - at[1]); return d < b[0] - 1e-9 ? [d, e, p] : b; }, [Infinity]);
     const draw = () => {
       under.replaceChildren();
       seg(under, [[0, H / 2], [W, H / 2]], "map__axis"), seg(under, [[W / 2, 0], [W / 2, H]], "map__axis");
       for (const e of all) { const p = put(e.at); if (p[0] > -9 && p[0] < W + 9 && p[1] > -9 && p[1] < H + 9) dot(under, p, Math.max(2.5, 13 - 1.7 * e.size), e.f.length === 2 ? "map__dot map__dot--one" : "map__dot"); }
-      const [, e, p] = near();
+      const [, e, p] = near(), here = all.filter((e) => { const p = put(e.at); return p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H; }).length;
       dot(under, p, 15, "map__near"), seg(under, [at, p], "map__line");
       ring.draw();
-      say(says, `${X.many(all.length, "number")} up to size ${size}. Next to the ring: $${X.short(e.at)}$, a root of $${X.show(e.f)}$. Its price is ${e.f.length - 1}, and it came with size ${e.size}.`);
+      say(says, `${X.many(all.length, "number")} up to size ${size}, ${here === all.length ? "all" : here} of them in this picture. Next to the ring: $${X.short(e.at)}$, a root of $${X.show(e.f)}$. Its price is ${e.f.length - 1}. The first polynomial on the list with this root has size ${e.size}.`);
     };
-    const load = (v) => ((size = v), (all = X.list(size)), draw());
+    const view = () => { const [x, y] = [(at[0] - W / 2) / K, (H / 2 - at[1]) / K]; K = fit(); at = put([x, y]); at = [Math.min(W - 5, Math.max(5, at[0])), Math.min(H - 5, Math.max(5, at[1]))]; draw(); };
+    const load = (v) => ((size = v), (all = X.list(size)), view());
     const ring = grip(svg, { label: () => "The ring", cls: "map__ring", step: 7, at: () => at, to: ([x, y]) => ((at = [Math.min(W - 5, Math.max(5, x)), Math.min(H - 5, Math.max(5, y))]), draw()) });
-    box.append(side(says, slider("Size", 2, 8, 1, size, load)));
+    box.append(side(says, slider("Size", 2, 8, 1, size, load), choice([[false, "Near $0$"], [true, "All numbers"]], false, (v) => ((wide = v), view()))));
     load(size);
   },
 };

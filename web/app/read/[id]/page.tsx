@@ -6,7 +6,8 @@ import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
-import { Header } from "../../../components/Mark";
+import { ReadingBar } from "../../../components/study/ReadingBar";
+import { Header, TextTools } from "../../../components/Mark";
 import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
@@ -50,23 +51,24 @@ export default async function Read({ params }: Props) {
     ) ?? [];
   return (
     <>
-      <Header map={back}>
-        <nav className="crumbs" aria-label="Where you are">
-          {place && (
-            <>
-              <Link href={`/plan/${place.inquiry.tree}#${place.inquiry.name}`} className="crumbs__wide">
-                {plans().trees.find((t) => t.id === place.inquiry.tree)!.title}
-              </Link>
-              <i aria-hidden="true" className="crumbs__wide" />
-              <Link href={`/inquiry/${place.inquiry.name}`} dangerouslySetInnerHTML={{ __html: inline(place.inquiry.title) }} />
-            </>
-          )}
-        </nav>
-      </Header>
-      {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+      <Header map={back} />
       <main className="page page--reading" id="top">
         <header className="page__head">
+          <nav className="crumbs" aria-label="Where you are">
+            {place && (
+              <>
+                <Link href={`/plan/${place.inquiry.tree}#${place.inquiry.name}`} className="crumbs__wide">
+                  {plans().trees.find((t) => t.id === place.inquiry.tree)!.title}
+                </Link>
+                <i aria-hidden="true" className="crumbs__wide" />
+                <Link href={`/inquiry/${place.inquiry.name}`} dangerouslySetInnerHTML={{ __html: inline(place.inquiry.title) }} />
+              </>
+            )}
+          </nav>
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
+          <TextTools map={back} path={dev && place ? `/way#text-${id}` : undefined}>
+            {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+          </TextTools>
         </header>
         {plan && (
           <div className="prose">
@@ -77,6 +79,7 @@ export default async function Read({ params }: Props) {
         {plan && <GatheredAtoms dev={plan} />}
         <Veil />
         {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
+        <ReadingBar text={place ? `${place.inquiry.name}/${place.member.handle}` : undefined} subject={place?.inquiry.tree} />
         {dev && <Moves moves={movesIn(id)} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">

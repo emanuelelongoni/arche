@@ -70,6 +70,16 @@ references:
 - tech.look-through-every-map
 - tech.split-off-one-piece
 - tech.split-the-one
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It lets $n$ be written as a product of powers of different primes in step (a).
+- atom: grp.products.crt-congruences
+  capability: read
+  reason: It is the splitting result for remainders modulo coprime moduli, the instance of step (b) named in the text.
+- atom: grp.abelian.primary-decomposition
+  capability: read
+  reason: It is the splitting result for a finite abelian group into its prime parts, the other instance of step (b).
 grain: strategy
 parts:
 - id: cue

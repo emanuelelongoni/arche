@@ -46,6 +46,31 @@ references:
 - tech.act-on-itself-by-translation
 - tech.pair-off-with-an-involution
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The pairing argument shows that an unpaired element has $t^2=e$ with $t$ different from $e$, hence has order $2$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: In part (d) the cycles of the permutation sending $x$ to $gx$ have length equal to the order $k$ of $g$, because $g^ix=x$ exactly when $g^i=e$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: A product of $m$ disjoint transpositions has sign $(-1)^m=-1$, and the sign is multiplicative when forming the homomorphism in part (c).
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Part (d) uses that a cycle of length $k$ has sign $(-1)^{k-1}$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the surjective sign homomorphism is normal and has index $2$ by the first isomorphism theorem.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) concludes that $G$ is not simple once a proper nontrivial normal subgroup has been found.
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof repeatedly speaks of a subgroup of index $2$ and obtains the index of the kernel from the quotient.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For $|G|=12$ the possible element orders are $1,2,3,4,6,12$, since an element order divides the group order.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]

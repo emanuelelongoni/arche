@@ -45,13 +45,13 @@ More cannot be concluded from this. We shall see that both cases occur. First lo
 
 ## One question decides everything
 
-Nothing here depended on the number six. Let $a$ have the order $m$, and let its powers be half of a group.
+Nothing here depended on the number six. Let the powers of $a$ be a subgroup of index two in a group, so that the other elements form one coset. Let $b$ be one of them, and let it reverse $a$. Let $m$ be the order of $a$. It may be infinite.
 
 - If $m$ is odd, then $a^{2k} = e$ gives $a^k = e$. So $b^2 = e$.
 - If $m = 2n$ is even, then $b^2$ is $e$ or $a^n$.
 - If $a$ has infinite order, then $k = 0$, so $b^2 = e$.
 
-And if $b^2$ is known, the whole group is known. Every element is $a^i$ or $a^ib$ with exactly one $i$, and every product can be calculated. One moves $b$ past the powers of $a$ by $ba^i = a^{-i}b$, and replaces $b^2$ by its value. So [two groups with the same answers are isomorphic](/read/dev.grp.homs.isomorphism.what-is-kept).
+And if $b^2$ is known, the whole group is known. Every element is $a^i$ or $a^ib$, and there is only one way to write it if we take $0 \le i < m$, or all integers $i$ if $a$ has infinite order. Every product can be calculated. One moves $b$ past the powers of $a$ by $ba^i = a^{-i}b$, and replaces $b^2$ by its value. So [two groups with the same answers are isomorphic](/read/dev.grp.homs.isomorphism.what-is-kept).
 
 For $b^2 = e$ we know the group. For $m \ge 3$ it is [the group of the regular polygon with $m$ corners](/read/dev.grp.zoo.dn-two-involutions.two-mirrors), and for infinite order that of an endless row of points. In the other case it has a name, too.
 
@@ -62,10 +62,10 @@ Let $n \ge 1$. A group with $4n$ elements is called *dicyclic* if it is generate
 :::atom grp.portrait.reversed-half | One question after the reversal
 Let the powers of $a$ be a subgroup of index two in a group $G$, let $b$ be outside, and let $bab^{-1} = a^{-1}$. Then $b^2$ is $e$, or $a$ has an even order $2n$ and $b^2 = a^n$.
 
-If $b^2 = e$, then $G$ is isomorphic to the group $D_m$ of a regular polygon, where $m$ is the order of $a$, or to the group $D_\infty$ of an endless row of points. If $b^2 \ne e$, then $G$ is isomorphic to $\mathrm{Dic}_n$.
+If $b^2 = e$, then $G$ is isomorphic to $D_m$, where $m$ is the order of $a$, or to the group $D_\infty$ of an endless row of points if this order is infinite. For $m \ge 3$ the group $D_m$ is that of the regular polygon with $m$ corners. If $b^2 \ne e$, then $G$ is isomorphic to $\mathrm{Dic}_n$.
 :::
 
-Here $D_1$ is the group with two elements and $D_2$ the group of a rectangle.
+Here $D_1$ is the group with two elements and $D_2$ the group of a rectangle that is not a square.
 
 :::pause
 We have met a dicyclic group before. Which one is $\mathrm{Dic}_2$?
@@ -89,7 +89,7 @@ The matrix $b$ exchanges the two coordinates, up to a sign. So conjugation by $b
 Let $n \ge 1$ and $\zeta = \cos\frac{\pi}{n} + \mathrm i\sin\frac{\pi}{n}$. The matrices $\begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}$ and $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ generate a dicyclic group with $4n$ elements. It consists of $2n$ diagonal matrices and $2n$ matrices with zeros on the diagonal.
 :::
 
-If the sign in $b$ is left out, so that $b$ only exchanges the coordinates, then $b^2 = 1$, and one gets the group of the polygon with $2n$ corners. A single sign is the whole difference.
+If the sign in $b$ is left out, so that $b$ only exchanges the coordinates, then $b^2 = 1$, and one gets the group $D_{2n}$. For $n \ge 2$ this is the group of the regular polygon with $2n$ corners. A single sign is the whole difference.
 
 So the voice on the telephone was right.
 
@@ -111,13 +111,13 @@ In the group of the polygon [the arrows of $b$ close after two steps][^two], in 
 It has not:
 $$(a^ib)(a^ib) = a^i\,(ba^ib^{-1})\,b^2 = a^ia^{-i}b^2 = b^2 .$$
 
-*All elements outside have the same square.* So it does not matter which one you ask for. In the group of a polygon with $2n$ corners all $2n$ elements outside have the order two. In $\mathrm{Dic}_n$ all of them have the order four, and then the half turn is the only element of order two.
+*All elements outside have the same square.* So it does not matter which one you ask for. In $D_{2n}$ all $2n$ elements outside have the order two. In $\mathrm{Dic}_n$ all of them have the order four, and then the half turn is the only element of order two.
 
 :::atom grp.zoo.generalised-quaternion-groups | Only one element of order two
 A dicyclic group has exactly one element of order two. If a dicyclic group has $2^k$ elements with $k \ge 3$, it is called a generalised quaternion group.
 :::
 
-[The argument with the eight points](/read/dev.grp.portrait.quaternion-four-dimensions.follow-minus-one) works for these last groups as well. In a group with $2^k$ elements every subgroup except $\lbrace e \rbrace$ contains an element of order two. If there is only one, it lies in all of them. So a generalised quaternion group with $2^k$ elements needs $2^k$ points.
+[The argument with the eight points](/read/dev.grp.portrait.quaternion-four-dimensions.follow-minus-one) works for these last groups as well. In a group with $2^k$ elements every subgroup except $\lbrace e \rbrace$ contains an element of order two. For take $x \ne e$ in the subgroup. By Lagrange's theorem its order divides $2^k$, so it is $2^j$ with $j \ge 1$, and $x^{2^{j-1}}$ has the order two. If there is only one such element in the group, it lies in all of them. Let a generalised quaternion group with $2^k$ elements act on some points, so that only $e$ leaves every point alone. Then the element of order two moves some point. The stabiliser of this point does not contain it, so it is $\lbrace e \rbrace$, and the point is carried to $2^k$ different points. So $2^k$ points are needed. They are enough, since the group acts on itself by multiplication from the left.
 
 :::recall guess
 "What is the order of $b$?" Two means the hexagon, four means $\mathrm{Dic}_3$, and there is no other answer.
@@ -127,18 +127,18 @@ A dicyclic group has exactly one element of order two. If a dicyclic group has $
 
 ## The same question elsewhere
 
-**A half turn done twice.** The turns of space that carry a regular polygon with $n$ corners to itself form the group $D_n$. The reflections of the polygon come from half turns about axes in its plane. [Above every turn of space lie two quaternions of length one](/atom/geo.quaternions.rotation), $q$ and $-q$. Above a half turn lies a quaternion with $q^2 = -1$. So the $4n$ quaternions above $D_n$ form the group $\mathrm{Dic}_n$. The half turn that undoes itself in space does so only up to a sign above it.
+**A half turn done twice.** Let $n \ge 3$, and let a regular polygon with $n$ corners have its centre at the origin. The turns of space that carry it to itself form the group $D_n$. The reflections of the polygon come from half turns about axes in its plane. All these turns leave the origin alone. [Above each of them lie exactly two quaternions of length one](/atom/geo.quaternions.rotation), $q$ and $-q$. Above a half turn both of them have the square $-1$. Now let $u$ be a vector of length one at a right angle to the polygon, and let $a = \cos\frac{\pi}n + u\sin\frac{\pi}n$. This lies above the turn by one step. This turn has the order $n$, and $a^n = -1$, so $a$ has the order $2n$. Its $2n$ powers are all quaternions above the $n$ turns about $u$ that carry the polygon to itself, two above each. Let $b$ lie above a reflection of the polygon. Then $ab$ lies above a reflection, too. So $abab = (ab)^2 = -1 = b^2$. This gives $aba = b$, that is, $bab^{-1} = a^{-1}$. So the $4n$ quaternions above $D_n$ form the group $\mathrm{Dic}_n$. The half turn that undoes itself in space does so only up to a sign above it.
 
-**What is left open.** We knew half of the group and how $b$ acts on it. One thing remained open: *which element of the half is $b^2$?* It had to be an element that $b$ leaves alone. It is the same whenever a group is to be built from an abelian normal subgroup and one more element, whose powers fill the rest. One chooses the action, and then the value of the first power that falls back into the subgroup.
+**What is left open.** We knew half of the group and how $b$ acts on it. One thing remained open: *which element of the half is $b^2$?* It had to be an element that $b$ leaves alone. It is similar whenever a group $G$ has an abelian normal subgroup $A$ and one more element $b$ such that the cosets $b^iA$ with $i$ in $\mathbb Z$ fill $G$. Suppose first that some power of $b$ with a positive exponent lies in $A$, and that $b^r$ with $r \ge 1$ is the first power that lies in $A$. One has to know how $b$ acts on $A$ by conjugation, and which element of $A$ is $b^r$. It must be one that $b$ leaves alone. Then all products can be calculated. If no power of $b$ with a positive exponent lies in $A$, the action alone is enough. For then every element is $xb^i$ with exactly one $x$ in $A$ and one $i$ in $\mathbb Z$, and with $\phi(x) = bxb^{-1}$ we have $(xb^i)(yb^j) = x\,\phi^i(y)\,b^{i+j}$.
 
 :::write whole-proof proof | The two possibilities from memory
-Let $G$ be a group, let the powers of $a$ form a subgroup of index two, and let $b$ be outside with $bab^{-1} = a^{-1}$. Let $a$ have the order $m$. Show that $b^2 = e$, or that $m$ is even and $b^2 = a^{m/2}$. Show that all elements outside $\langle a \rangle$ have the same square.
+Let $G$ be a group, let the powers of $a$ form a subgroup of index two, and let $b$ be outside with $bab^{-1} = a^{-1}$. Let $m$ be the order of $a$, which may be infinite. Show that $b^2 = e$, or that $m$ is finite and even and $b^2 = a^{m/2}$. Show that all elements outside $\langle a \rangle$ have the same square.
 +++ hint
 Where does $b^2$ lie?
 +++ hint
 What does conjugation by $b$ do to $b^2$? Give two answers.
 +++
-The cosets of $\langle a \rangle$ are $\langle a \rangle$ and $b\langle a \rangle$. If $b^2 = ba^i$, then $b = a^i$, which is false. So $b^2 = a^k$ for some $k$. Conjugation by $b$ carries $a^k$ to $a^{-k}$, and it leaves $b^2$ alone. So $a^{-k} = a^k$ and $a^{2k} = e$. So $m$ divides $2k$. If $m$ divides $k$, then $b^2 = e$. Otherwise $m$ is even, because an odd $m$ that divides $2k$ divides $k$. Then $\frac m2$ divides $k$, and $k$ is an odd multiple of $\frac m2$. So $b^2 = a^{m/2}$.
+The cosets of $\langle a \rangle$ are $\langle a \rangle$ and $b\langle a \rangle$. If $b^2 = ba^i$, then $b = a^i$, which is false. So $b^2 = a^k$ for some $k$. Conjugation by $b$ carries $a^k$ to $a^{-k}$, and it leaves $b^2$ alone. So $a^{-k} = a^k$ and $a^{2k} = e$. If $a$ has infinite order, then $k = 0$ and $b^2 = e$. Otherwise $m$ divides $2k$. If $m$ divides $k$, then $b^2 = e$. Otherwise $m$ is even, because an odd $m$ that divides $2k$ divides $k$. Then $\frac m2$ divides $k$, and $k$ is an odd multiple of $\frac m2$. So $b^2 = a^{m/2}$.
 
 An element outside $\langle a \rangle$ has the form $a^ib$, because $\langle a \rangle b$ is the other coset, too. And $(a^ib)^2 = a^i(ba^ib^{-1})b^2 = a^ia^{-i}b^2 = b^2$.
 :::
@@ -148,7 +148,7 @@ An element outside $\langle a \rangle$ has the form $a^ib$, because $\langle a \
 - "It changes nothing" must be followed by "about what?". To commute with $a$ is less than to be $e$.
 - An element commutes with its own powers. If something else says how it acts on such a power, compare the two.
 - That an argument leaves two cases open does not show that both occur. Then one needs an example.
-- When a group is built from a half and one more element, the square of this element is a free choice among few.
+- If an element outside a cyclic subgroup of index two reverses it, its square is $e$ or, if the subgroup has a finite even order, the half turn. There is no third possibility.
 
 ## Problems
 

@@ -58,7 +58,7 @@ export default function Telephone() {
             <i>b</i>² · <i>b</i> = {row(two)}.
           </p>
           <p>{good ? <b>Both are the same.</b> : <b>But both are b · b · b, so this cannot be.</b>}</p>
-          {good && <p>{t === 0 ? `This is the group of the polygon with ${m} corners.` : `b² is the half turn, and the group has ${2 * m} elements. Only one of them has the order two.`}</p>}
+          {good && <p>{t === 0 ? `This is the group of the regular polygon with ${m} corners.` : `b² is the half turn, and the group has ${2 * m} elements. Only one of them has the order two.`}</p>}
         </div>
       </div>
     </div>

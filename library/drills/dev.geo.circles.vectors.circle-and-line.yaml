@@ -3,7 +3,7 @@ piles:
 - name: vectors
   title: From a figure to a vector
   show: 2
-  note: '*Make $|w|^2 - km$ equal to $1$.* Then the first entry is one over the radius.'
+  note: '*Make $|w|^2 - km$ equal to $1$.* Then the first entry is one over the radius, up to its sign, and $0$ for a line.'
   items:
   - id: dev.geo.circles.vectors.circle-and-line/vectors-circle
     marks: {purpose: write-as-a-vector, capability: apply, about: [geo.inversion.touching], needs: [], world: a circle on the real line, load: 1}
@@ -38,7 +38,7 @@ piles:
     - For this $w$ would be $i$.
     answer: 0
     explanation: Put the entries into $k|z|^2 - 2\operatorname{Re}(\bar wz) + m = 0$. This gives $-2\operatorname{Re}z + 4 = 0$. The first entry is the
-      curvature, and $0$ means straight. The last entry is *twice* the distance from $0$, because of the $2$ before the real part.
+      curvature, and $0$ means straight. For a line the absolute value of the last entry is *twice* the distance from $0$, because of the $2$ before the real part.
     lean:
       status: open
       scope: To be written.
@@ -52,7 +52,7 @@ piles:
     answer:
     - 2
     - 1
-    explanation: 'Here $k = 2$, $w = 4$, $m = 6$, and $|w|^2 - km = 16 - 12 = 4$. So divide the vector by $2$ and get $(1, 2, 3)$ with the length $1$. The
+    explanation: 'Here $k = 2$, $w = 4$, $m = 6$, and $|w|^2 - km = 16 - 12 = 4$. So divide the vector by $2$ and get $(1, 2, 3)$ with $|w|^2 - km = 1$. The
       curvature is $1$ and the centre $\frac21$. Before the division one may not read off one over the radius: $2$ is not the curvature.'
     lean:
       status: open
@@ -115,7 +115,7 @@ piles:
     - Then the first and the last entry would have to be equal.
     - The entries are exchanged and not inverted.
     answer: 0
-    explanation: 'The inversion exchanges the first and the last entry. The length $4 - 3 = 1$ stays. The circle had the radius $\frac13$ and the centre
+    explanation: 'The inversion exchanges the first and the last entry. The number $|w|^2 - km = 4 - 3 = 1$ stays. The circle had the radius $\frac13$ and the centre
       $\frac23$, and the image has the radius $1$ and the centre $2$. One check: the ends $\frac13$ and $1$ of the diameter go to $3$ and $1$.'
     lean:
       status: open
@@ -167,8 +167,9 @@ piles:
     - This is wrong if the centre of the inversion lies inside.
     - For circles that touch the radii do not matter.
     answer: 0
-    explanation: Send the point of contact to infinity. Then both pairs become two parallel lines, and "inside" and "outside" have disappeared. The sign
-      of the product only tells on which side of each figure we stand. That is why the theorem speaks of the absolute value.
+    explanation: Send the point of contact to infinity. Then both pairs become two parallel lines, and "inside" and "outside" have disappeared. For
+      both pairs the absolute value of the product is $1$. If one chooses the other side for one of the two figures, the product changes its sign, and if one does it for both, it does not. No sides are given here, and so the theorem speaks of
+      the absolute value.
     lean:
       status: open
       scope: To be written.

@@ -24,8 +24,8 @@ piles:
     - 1
     - 1
     explanation: 'From $1$ the way is forced to $2$ and to $3$. That is two arrows. From $3$ one may stay, or go on to $1$. For $1$ to $3$ with four arrows:
-      $1, 2, 3, 3, 3$, and $1, 2, 3, 1, 2$ ends at $2$. So there is one. For $1$ to $1$: $1, 2, 3, 3, 1$, also one. If all entries are $1$, these numbers
-      are the entries of the fourth power.'
+      $1, 2, 3, 3, 3$, and $1, 2, 3, 1, 2$ ends at $2$. So there is one. For $1$ to $1$: $1, 2, 3, 3, 1$, also one. Let the matrix have the entry $1$ for each
+      of these arrows and $0$ everywhere else. Then these numbers are entries of its fourth power.'
     lean: &id001
       status: open
       scope: To be written.
@@ -72,7 +72,7 @@ piles:
 - name: one-direction
   title: One kept direction
   show: 2
-  note: '*Allow a rest, and everything becomes positive.*'
+  note: '*Allow a rest in each of $n - 1$ steps: for an irreducible $A$ all entries of $(I + A)^{n-1}$ are positive.*'
   items:
   - id: dev.lin.positive.zeros.three-year-beetles/one-direction-leslie
     marks:
@@ -84,7 +84,7 @@ piles:
       world: animals with two ages
       load: 1
     form: numbers
-    question: Animals live for two years. In the first year each one has one young one, and half of the animals survive. In the second year each one has
+    question: Animals live for at most two years. In the first year each one has one young one, and half of the animals survive. In the second year each one has
       four young ones and dies. So $A = \begin{pmatrix}1 & 4\\ \frac12 & 0\end{pmatrix}$. What is the growth $\rho$? In the even mixture, how many young
       animals are there for each old one?
     rows:
@@ -109,14 +109,14 @@ piles:
     form: choice
     question: Why does the proof use $(I + A)^{n-1}$ and not $A^{n-1}$?
     options:
-    - 'Because $A^{n-1}$ may have zeros: one may reach a place only with fewer steps.'
+    - 'Because $A^{n-1}$ may have zeros: a place that can be reached need not be reached in exactly $n - 1$ steps.'
     - Because $A$ does not commute with $A^{n-1}$.
     - Because $I + A$ has the same eigenvalues as $A$.
     - Because $A^{n-1}$ may be $0$.
     notes:
     - ''
     - Every matrix commutes with its powers.
-    - They are larger by $1$. Only the eigenvectors are the same.
+    - To each eigenvalue $\lambda$ of $A$ belongs $\lambda + 1$. Only the eigenvectors are the same.
     - For an irreducible matrix no power is $0$, since every place has an arrow going out.
     answer: 0
     explanation: For the beetles $A^2$ has only three positive entries, and so has every power. With a rest one can waste time, and so all places that are
@@ -161,7 +161,8 @@ piles:
     - 2
     - 2
     explanation: All round trips are put together from these two, so the period is the greatest common divisor of $6$ and $10$, which is $2$. The eigenvalues
-      on the circle are $\rho$ and $-\rho$. The number $6$ of the shorter trip says nothing by itself, and neither does the least common multiple $30$.
+      on the circle are $\rho$ and $-\rho$. The period divides $6$, and so it also divides the least common multiple $30$, but neither number alone tells
+      which divisor it is.
     lean: *id001
   - id: dev.lin.positive.zeros.three-year-beetles/clock-forget
     marks:
@@ -184,11 +185,12 @@ piles:
     - ''
     - This gives one kept direction. For forgetting one needs in addition that the period is $1$.
     - All of them have an even length.
-    - This makes them rarer in the end, but it does not keep the start alive.
+    - In the distribution that a jump leaves as it is, these squares have smaller chances. This does not keep the start alive.
     answer: 0
-    explanation: After an even number of jumps the knight is on the colour of its first square. So all round trips have even lengths, and the period is
-      $2$. The board is a clock with two hours, white and black. The eigenvalue $-1$ belongs to it, with $+1$ on one colour and $-1$ on the other. If the
-      knight may also rest now and then, the start is forgotten.
+    explanation: After an even number of jumps the knight is on the colour of its first square. So all round trips have even lengths. A jump and
+      the same jump back make a round trip of the length $2$, so the period is $2$. The board is a clock with two hours, white and black. The eigenvalue $-1$
+      belongs to it. For let $d_i$ be the number of jumps from the square $i$. The numbers $d_i$ are kept by a jump, because each neighbour $j$ of $i$ sends $\frac{d_j}{d_j} = 1$ to $i$, and there are $d_i$ neighbours. Now give the square $i$ the sign $s_i = 1$ on one colour and $s_i = -1$ on the other, and begin with the numbers $s_id_i$. Each neighbour $j$ of $i$ sends $\frac{s_jd_j}{d_j} = s_j = -s_i$ to $i$. So the number at $i$ becomes $-s_id_i$, and the eigenvalue is $-1$. If the knight also
+      rests in each step with a fixed chance between $0$ and $1$, the start is forgotten.
     lean: *id001
   - id: dev.lin.positive.zeros.three-year-beetles/clock-wait
     marks:
@@ -200,8 +202,8 @@ piles:
       world: a matrix with five rows
       load: 2
     form: numbers
-    question: A matrix with five rows and columns has no negative entry. Which power is enough to decide whether it is primitive? If that power has a zero,
-      how many powers have only positive entries?
+    question: What is the least whole number $k \ge 1$ with the following property? Every matrix $A$ with five rows and columns and without negative entries is primitive
+      exactly if $A^k$ has no zero. And if this power $A^k$ of some $A$ has a zero, how many of the powers $A, A^2, A^3, \ldots$ have only positive entries?
     rows:
     - power
     - powers without zeros
@@ -209,5 +211,6 @@ piles:
     - 17
     - 0
     explanation: 'By the theorem of Wielandt all powers from $(5 - 1)^2 + 1 = 17$ on are positive if the matrix is primitive. So if $A^{17}$ has a zero,
-      the matrix is not primitive, and no power is positive. One need not calculate seventeen products: $A^2, A^4, A^8, A^{16}, A^{17}$ are five.'
+      the matrix is not primitive, and no power is positive. A smaller $k$ is not enough: the ring with one short cut is primitive, but its sixteenth
+      power has a zero, and so have all before it. One need not calculate seventeen products: $A^2, A^4, A^8, A^{16}, A^{17}$ are five.'
     lean: *id001

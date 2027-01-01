@@ -220,8 +220,8 @@ piles:
   title: What can functions see?
   show: 1
   place: after the question about functions
-  note: '*Open sets or functions?* Both can keep points apart, and they are not equally strong. A function that tells two
-    points apart gives two disjoint open sets. The way back is the difficult one.'
+  note: '*Open sets or functions?* Both can keep points apart, and they are not equally strong. A continuous real function
+    with different values at two points gives two disjoint open sets around them. The way back is the difficult one.'
   items:
   - id: dev.top.connected.golomb.what-colour-has-thirty/from-function-to-sets
     marks:
@@ -262,7 +262,9 @@ piles:
     - Then $f(x) = 0$ and $f(y) = 1$.
     answer: 2
     explanation: A point that touches both $U$ and $V$ would need the value $0$ and the value $1$. In the space of rows there
-      is always such a point. In a space with a distance one can choose $U$ and $V$ smaller, and then there is a way.
+      is always such a point. In a space with a distance $d$ there is a way, if one chooses $U$ and $V$ smaller. Take $r >
+      0$ with $3r < d(x, y)$, and let $f(z)$ be $0$ for $d(x, z) \le r$, $1$ for $d(x, z) \ge 2r$, and $\frac{d(x, z)}{r}
+      - 1$ in between. This $f$ is continuous, $0$ on the ball of radius $r$ around $x$ and $1$ on the one around $y$.
     lean:
       status: open
       scope: To be written.
@@ -292,14 +294,14 @@ piles:
       needs: []
       world: whole numbers
       load: 2
-      belief: In a connected space there is at least one path.
+      belief: In a connected space with more than one point some path is not constant.
     form: yesno
     question: Is every continuous map from $[0, 1]$ *into* the space of rows constant? You may use that in $[0, 1]$ a union
       of countably many disjoint closed sets, at least two of them not empty, is never the whole interval.
     answer: true
     explanation: Single numbers are closed in the space of rows. So the points of $[0, 1]$ that are sent to a given number
       form a closed set, and these countably many disjoint sets fill the interval. By the fact that you may use only one of
-      them is not empty. So this space is connected, and nobody can walk in it at all.
+      them is not empty. So this space is connected, but every path in it stays at one point.
     lean:
       status: open
       scope: To be written.

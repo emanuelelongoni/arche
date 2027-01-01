@@ -64,20 +64,20 @@ piles:
   - id: dev.geo.conics.chains.another-measure/where-steps-are-long
     marks: {purpose: find-the-kept-measure, capability: explain, about: [geo.conics.tangent-map], needs: [], world: a chord that turns, load: 2}
     form: choice
-    question: A chord touches the inner ellipse at a point that is three times as far from its end $P'$ as from its end $P$. The chord turns a little. What
-      do the two ends do?
+    question: A chord of the outer circle turns and always touches the inner ellipse. At this instant the point of contact is three times as far from its end
+      $P'$ as from its end $P$. Measure the speeds of the two ends per radian by which the chord turns. How do they compare at this instant?
     options:
-    - $P'$ moves about three times as far as $P$.
-    - $P$ moves about three times as far as $P'$.
-    - Both move equally far.
-    - $P'$ moves about nine times as far as $P$.
+    - $P'$ is three times as fast as $P$.
+    - $P$ is three times as fast as $P'$.
+    - Both are equally fast.
+    - $P'$ is nine times as fast as $P$.
     notes:
     - ''
     - The chord turns about the point of contact. Which end is farther away?
     - This would be so if it touched in the middle.
-    - The way grows with the distance, not with its square.
+    - The speed grows with the distance, not with its square.
     answer: 0
-    explanation: 'The ways have the quotient $|P''M| : |PM|$, because the chord makes equal angles with the circle at both ends.'
+    explanation: 'The speeds have the quotient $|P''M| : |PM|$, because the chord makes equal angles with the circle at both ends.'
     lean:
       status: open
       scope: To be written.
@@ -104,8 +104,7 @@ piles:
     marks: {purpose: compare-with-the-border, capability: explain, about: [geo.table.centred-circle], needs: [], world: an ellipse in a circle, load: 3,
       belief: A larger circle needs more steps.}
     form: choice
-    question: Around the table with $a = 4$, $b = 3$ take a circle of radius $5.5$ with the same centre. What can you say about its chains? (With a larger
-      radius each step goes further around the circle, seen from the centre.)
+    question: Around the table with $a = 4$, $b = 3$ take a circle of radius $5.5$ with the same centre. What follows about its chains from the criteria for three and for four steps alone?
     options:
     - They close neither after three nor after four steps.
     - They close after four steps.
@@ -115,10 +114,12 @@ piles:
     - ''
     - This needs exactly $R = 5$.
     - If one closes after three steps, all do, and then $R = 7$.
-    - Is this proved? They might close after seven steps, for example, having gone around twice.
+    - What do the two criteria say about five steps, or about seven?
     answer: 0
-    explanation: Three steps close only for $R = 7$ and four only for $R = 5$. Between them a chain needs more than three steps and fewer than four for
-      one round, on the average. For some radii between $5$ and $7$ it closes after seven steps in two rounds.
+    explanation: Three steps close only for $R = 7$ and four only for $R = 5$. About other numbers of steps this says nothing. And other numbers do
+      occur, as the following shows. If one scales the circle to the radius $1$, a larger $R$ makes the inner ellipse smaller, so from the same point a step goes further around. This stays so for several steps, because a beginning that lies further on also ends further on. So for $5 < R < 7$ four
+      steps are more than one round and three are less, and the part of a round in one step, in the new measure, lies between $\frac14$ and $\frac13$. It changes
+      continuously with $R$. For the step from the top goes on by the angle $2\arctan\frac{\sqrt{R^2 - 9}}4$, and the density $\bigl(R^2\bigl(\frac{\cos^2t}{16} + \frac{\sin^2t}9\bigr) - 1\bigr)^{-1/2}$ is continuous in $R$ and $t$ together for $5 \le R \le 7$, where the number in the bracket is at least $\frac9{16}$. So the integrals over this step and over the whole circle are continuous in $R$, and so is their quotient. So for some radius between $5$ and $7$ it is $\frac27$, and the chains close after seven steps in two rounds.
     lean:
       status: open
       scope: To be written.
@@ -128,7 +129,7 @@ piles:
     form: choice
     question: In the circle of radius $5$ around the table all chains of four steps close. Must they all have the same length?
     options:
-    - Not by the theorem on equal lengths, since the circle and the table do not have the same foci.
+    - No. There is one with the length $28$ and one with the length $20\sqrt2$.
     - Yes, by the theorem on equal lengths.
     - Yes, since in the new measure all steps have the same length.
     - No, because most of these chains do not close at all.
@@ -138,8 +139,9 @@ piles:
     - Is the new measure the usual length?
     - Look at the opening.
     answer: 0
-    explanation: 'The chain is the path of a ball only if both ellipses have the same foci. In fact the lengths differ: the rectangle with the sides $8$
-      and $6$ has the perimeter $28$, and the square on the axes has $20\sqrt2 \approx 28.28$.'
+    explanation: 'The rectangle with the sides $8$ and $6$ has the perimeter $28$, and the square with its corners on the axes has $20\sqrt2 \approx 28.28$.
+      The theorem on equal lengths does not apply, since the circle and the table do not have the same foci. With the same foci every chain is the path of a ball.
+      Here a single chain may be one, like the square, but not all of them are.'
     lean:
       status: open
       scope: To be written.

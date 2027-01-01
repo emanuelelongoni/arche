@@ -15,3 +15,13 @@ source:
   last: 401
 references:
 - grp.linear.transvection-properties
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Every transvection has determinant $1$, so every product of transvections also has determinant $1$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity of the determinant makes the determinant of a product of determinant-one matrices equal to $1$, while $\mathrm{diag}(-1,1)$ and $s$ have determinant $-1$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The claim that neither matrix is a product of transvections uses the definition of a transvection.

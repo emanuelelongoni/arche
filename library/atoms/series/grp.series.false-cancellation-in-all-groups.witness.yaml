@@ -13,3 +13,13 @@ source:
 refutes: grp.series.false-cancellation-in-all-groups
 references:
 - grp.products.false-cancellation-for-infinite-groups
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $G$ is the direct sum of countably many copies of $\mathbb{Z}$, with only finitely many non-zero entries.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness compares the direct products $G \times \mathbb{Z}$ and $G \times 1$.
+- atom: grp.homs.homomorphism
+  capability: recognise
+  reason: You must see that the shift $(m, (k_1, k_2, \dots)) \mapsto (m, k_1, k_2, \dots)$ is an isomorphism.

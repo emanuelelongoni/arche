@@ -5,7 +5,7 @@
   lean: { status: open, scope: To be written. }
 - id: speeds
   place: 'Try speeds'
-  claim: 'With $S = \sum_{j=1}^n j^m$, the share $n^m/S$ tends to $0$ for fixed $m$, to $1 - e^{-c}$ for $m = cn$ with $c > 0$, and to $1$ for $m = n^2$.'
+  claim: 'With $S = \sum_{j=1}^n j^m$, the share $n^m/S$ tends to $0$ for each fixed real $m$, to $1 - e^{-c}$ for $m = cn$ with $c > 0$, and to $1$ for $m = n^2$.'
   lean: { status: open, scope: To be written. }
 - id: moser
   place: 'Try moser'
@@ -13,7 +13,7 @@
   lean: { status: open, scope: To be written. }
 - id: bell-quotient
   place: 'Try bell'
-  claim: 'For even $n = 2m$, $p_k = \binom nk2^{-n}$ and $0 \le j \le m$ one has $p_{m+j}/p_m \le e^{-j^2/n}$. If $j/\sqrt n \to x$, the quotient tends to $e^{-2x^2}$.'
+  claim: 'For even $n = 2m \ge 2$, $p_k = \binom nk2^{-n}$ and integers $0 \le j \le m$ one has $p_{m+j}/p_m \le e^{-j^2/n}$. If $j/\sqrt n \to x$, the quotient tends to $e^{-2x^2}$.'
   lean: { status: open, scope: To be written. }
 - id: height
   place: 'Try height'
@@ -27,6 +27,10 @@
   place: 'Try again'
   claim: 'Let $r$ people throw fair coins independently. With probability $1$ all have the same number of heads after infinitely many rounds if $r \le 3$, and after only finitely many if $r = 4$.'
   lean: { status: open, scope: To be written. }
+- id: four-friends
+  place: 'Text after try again'
+  claim: 'The chances that four people have the same number of heads after round $n$, summed over all $n \ge 1$, have a sum between $0.487$ and $0.495$.'
+  lean: { status: open, scope: To be written. }
 - id: ruin
   place: 'Try typical'
   claim: 'Let $M_n$ be the product of $n$ independent factors, each $1.5$ or $0.6$ with chance $\frac12$. Then $P(M_n < 0.95^n) \to 1$, while $E(M_n) = 1.05^n$.'
@@ -39,13 +43,21 @@
   place: 'Try quarter'
   claim: '$(1 + \frac x2)(1 - \frac{2x}5)$ is largest on $[0,1]$ at $x = \frac14$, with the value $1.0125$, and smaller than $1$ for $\frac12 < x \le 1$.'
   lean: { status: open, scope: To be written. }
+- id: crowd
+  place: 'Try crowd'
+  claim: 'If $8 \cdot 10^9$ people play $1000$ independent rounds, their average is smaller than $10^{-7} \cdot 1.05^{1000}$ with a probability of more than $0.998$.'
+  lean: { status: open, scope: To be written. }
+- id: quarter-growth
+  place: 'Try quarter'
+  claim: 'With the part $x$ in the game the money $M_n$ satisfies $M_n^{1/n} \to \sqrt{(1 + \frac x2)(1 - \frac{2x}5)}$ almost surely, for $0 \le x \le 1$.'
+  lean: { status: open, scope: To be written. }
 - id: disc
   place: 'Try circle'
   claim: 'For $a, \epsilon > 0$ the modulus of $\int_{S}^\infty e^{(ia-\epsilon)s}ds$ is $e^{-\epsilon S}/|\epsilon - ia|$, which tends to $\frac1a$ for $\epsilon \to 0$, for each $S \ge 0$.'
   lean: { status: open, scope: To be written. }
 - id: rings
   place: 'Try rings'
-  claim: '$|\int_{E_N}e^{ias}ds| = \frac{2N}a$, where $E_N$ is the union of the intervals $[2j\frac\pi a, (2j+1)\frac\pi a]$ for $0 \le j < N$.'
+  claim: 'For $a > 0$ and an integer $N \ge 0$ let $E_N$ be the union of the intervals $[2j\frac\pi a, (2j+1)\frac\pi a]$ for the integers $0 \le j < N$. Then $|\int_{E_N}e^{ias}ds| = \frac{2N}a$.'
   lean: { status: open, scope: To be written. }
 - id: no-standstill
   place: 'Law "Where nothing stands still", try parts'
@@ -67,6 +79,10 @@
   place: 'Try two'
   claim: 'For $0 < \beta < \frac\pi2$ the equation $\tan\beta = \frac u{1+2u^2}$ has two real solutions $u$, one or none according to whether $\sin\beta$ is smaller than $\frac13$, equal to it or larger.'
   lean: { status: open, scope: To be written. }
+- id: double-standstill
+  place: 'Try third'
+  claim: 'For $X, Y > 0$ the function $(X - Yu)\sqrt{1 + u^2}$ has the derivative $\frac{Xu - Y(1 + 2u^2)}{\sqrt{1 + u^2}}$. If $X^2 = 8Y^2$, this is $\frac{-2Y(u - 1/\sqrt2)^2}{\sqrt{1 + u^2}}$.'
+  lean: { status: open, scope: To be written. }
 - id: edges
   place: 'Try edges'
   claim: 'For $\lambda > 0$: $\int_{-1}^1e^{i\lambda x}dx = \frac{2\sin\lambda}\lambda$ and $\int_{-1}^1(1-|x|)e^{i\lambda x}dx = \frac{2(1-\cos\lambda)}{\lambda^2}$.'
@@ -74,6 +90,31 @@
 - id: smooth
   place: 'Try smooth'
   claim: 'If $f$ is $m$ times continuously differentiable on the line and $0$ outside $[-1,1]$, then $|F(\lambda)| \le \lambda^{-m}\int|f^{(m)}|$ for $\lambda > 0$.'
+  lean: { status: open, scope: To be written. }
+- id: endless
+  place: 'Text after try smooth, try flat'
+  claim: 'The functions that are $e^{-1/(1-x^2)}$ for $|x| < 1$ and $0$ elsewhere, and $e^{-1/t^2}$ for $t \ne 0$ and $0$ at $0$, have derivatives of every order on the line.'
+  lean: { status: open, scope: To be written. }
+- id: planet-bounds
+  place: 'Try best'
+  claim: 'With $Q(\lambda) = |F(\lambda)/F(0)|$ one has $Q(\lambda) < 10^{-5}$ for all $\lambda \ge 100000$ if $f = 1$, for all $\lambda \ge 300000$ if $f(x) = e^{-1/(1-x^2)}$ inside and $0$ at $\pm1$, for all $\lambda \ge 633$ if $f(x) = 1 - |x|$, for all $\lambda \ge 120$ if $f(x) = (1 - x^2)^2$, and for all $\lambda \ge 24.2$ if $f(x) = e^{-25x^2/2}$, each on $[-1, 1]$.'
+  lean: { status: open, scope: To be written. }
+- id: bell-transform
+  place: 'Text before the law "No opening is too good", try back'
+  claim: 'For $\sigma > 0$ and real $\lambda$: $\int_{-\infty}^\infty e^{-x^2/2\sigma^2}e^{i\lambda x}dx = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\lambda^2/2}$.'
+  lean: { status: open, scope: To be written. }
+- id: border-decay
+  place: 'Try third'
+  claim: 'Let $w$ be infinitely often differentiable on the line and $0$ outside a bounded interval, and $I_r(\lambda) = \int w(u)e^{i\lambda(1 - ru)\sqrt{1 + u^2}}du$. For $r = 1/\sqrt8$ the limit of $\lambda^{1/3}|I_r(\lambda)|$ for $\lambda \to \infty$ is $c\,|w(1/\sqrt2)|$ with a number $c > 0$ that does not depend on $w$. For $0 < r < 1/\sqrt8$ one has $I_r(\lambda) = O(\lambda^{-1/2})$.'
+  lean: { status: open, scope: To be written. }
+- id: root-moment
+  place: 'Try moment'
+  claim: '$E(\sqrt{M_n}) = (\frac{\sqrt{1.5} + \sqrt{0.6}}2)^n$, and the part of it that comes from exactly $k$ heads, divided by it, is $\binom nkp^k(1-p)^{n-k}$ with $p = \frac{\sqrt{1.5}}{\sqrt{1.5} + \sqrt{0.6}}$.'
+  lean: { status: open, scope: To be written. }
+- id: slice-formula
+
+  place: 'Try slice'
+  claim: 'For $n \ge 2$ the $(n-1)$-dimensional volume of $\{x \in [-\frac12, \frac12]^n : \sum x_j = 0\}$ is $\frac{\sqrt n}\pi\int_{-\infty}^\infty(\frac{\sin u}u)^ndu$.'
   lean: { status: open, scope: To be written. }
 - id: too-good
   place: 'Law "No opening is too good", try back, try taylor, try walk'

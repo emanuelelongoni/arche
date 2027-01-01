@@ -26,3 +26,16 @@ source:
 references:
 - grp.order.lattice
 - grp.order.sublattice-and-homomorphism
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The signature counts binary, unary and nullary operations, and a nullary operation is a chosen element such as an identity.
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: A lattice is compared with monoids, groups, rings, fields and modules by the carrier and the list of operations of an algebraic structure.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: That entry defines sublattices and lattice homomorphisms, which are the notions matched here with substructure and homomorphism for lattices.
+- atom: grp.order.lattice
+  capability: read
+  reason: The lattice rows use meet and join, and the closing point says the order is recovered from either operation.

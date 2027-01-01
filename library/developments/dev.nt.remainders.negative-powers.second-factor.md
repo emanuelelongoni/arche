@@ -1,6 +1,6 @@
 ---
 id: dev.nt.remainders.negative-powers.second-factor
-title: Why does $p^2$ divide the numerator of $1 + \frac12 + \cdots + \frac1{p-1}$?
+title: Why does $p^2$ divide the numerator of $1 + \frac12 + \cdots + \frac1{p-1}$ for primes $p \ge 5$?
 status: draft
 commission: the reading "which-congruences-hold-better-than" of the inquiry "remainders" in docs/proposals/levels/designs/remainders.yaml
 mathematics: dev.nt.remainders.negative-powers.second-factor/mathematics.yaml
@@ -40,11 +40,11 @@ But look at what remains. If we add the pairs for all $k$ from $1$ to $p - 1$, e
 
 $$2S = p \cdot \left( \frac1{1(p-1)} + \frac1{2(p-2)} + \cdots + \frac1{(p-1)1} \right) .$$
 
-The second factor $p$ must be hidden in the bracket. To find it, we have to calculate with fractions modulo $p$.
+The second factor $p$ must be hidden in the bracket. We can find it if we reduce the fractions in the bracket modulo $p$.
 
 ## Fractions modulo $p$
 
-If $p$ does not divide the denominator, a fraction has a place among the classes modulo $p$. For $\frac12$ is the class that gives $1$ if it is multiplied by $2$. Modulo $7$ this is $4$. All rules for fractions remain true, since they follow from this property. For fractions $u$ and $v$ without $p$ in their denominators we write $u \equiv v \pmod{p^e}$ if $p^e$ divides the numerator of $u - v$ in lowest terms. For integers this is what it always was. Sums and products of such congruences are again congruences.
+If $p$ does not divide the denominator, a fraction has a place among the classes modulo $p$: $\frac ab$ is the one class that gives $a$ if it is multiplied by $b$. So $\frac12$ is the class that gives $1$ if it is multiplied by $2$. Modulo $7$ this is $4$. We can add, subtract and multiply these classes as we do with fractions. But we may divide or cancel only by a class other than $0$. For fractions $u$ and $v$ without $p$ in their denominators we write $u \equiv v \pmod{p^e}$ if $p^e$ divides the numerator of $u - v$ in lowest terms. For integers this is what it always was. Sums and products of such congruences are again congruences.
 
 :::pause
 In the bracket stands $\frac1{k(p-k)}$. What is this modulo $p$? Which sum has to be $0$?
@@ -68,11 +68,11 @@ $$\begin{gathered}1 + \frac18 + \frac1{27} + \frac1{64} = \frac{2035}{1728}, \\ 
 
 Only one factor $5$. But for $p = 3$ it is $1 + \frac18 = \frac98$, and there are two factors $3$. It is just the other way round.
 
-Let $k$ be odd. We add the terms of $j$ and $p - j$ again. By the binomial theorem
+Let $p$ be an odd prime and $k \ge 1$ odd. We add the terms of $j$ and $p - j$ again. By the binomial theorem
 
 $$\begin{aligned}j^k + (p - j)^k &\equiv j^k - j^k + kp\,j^{k-1} \\ &= kp\,j^{k-1} \pmod{p^2} .\end{aligned}$$
 
-Here the factor $p$ comes with a companion, the exponent $k$. Divide by $j^k(p-j)^k$, which is $-j^{2k}$ modulo $p$:
+Here the factor $p$ comes with a companion, the exponent $k$. Divide by $j^k(p-j)^k$. On the right stands then $p$ times a fraction. If that fraction changes by a multiple of $p$, the product changes only by a multiple of $p^2$. So we may replace $j^k(p-j)^k$ by $-j^{2k}$, to which it is congruent modulo $p$:
 
 $$\frac1{j^k} + \frac1{(p-j)^k} \equiv -\frac{kp}{j^{k+1}} \pmod{p^2} .$$
 
@@ -107,10 +107,10 @@ For $p = 5$ it is $X^4 - 10X^3 + 35X^2 - 50X + 24$. All coefficients in the midd
 :::pause
 Modulo $p$ compare $f$ with $X^{p-1} - 1$. Which roots have they?
 +++
-By Fermat's theorem $X^{p-1} - 1$ is $0$ at all $p - 1$ classes other than $0$. So is $f$. The difference of the two has a degree of at most $p - 2$, for the highest terms cancel. But it has $p - 1$ roots. Modulo a prime this is only possible if it is $0$. So modulo $p$ the two are the same polynomial.
+By Fermat's theorem $X^{p-1} - 1$ is $0$ at all $p - 1$ classes other than $0$. So is $f$. The highest terms cancel. So if the difference of the two were not $0$, it would have a degree of at most $p - 2$, but at least $p - 1$ roots. Modulo a prime this is impossible, so the difference is $0$. So modulo $p$ the two are the same polynomial.
 :::
 
-:::atom nt.modular.linear-factors | All classes as roots of one polynomial
+:::atom nt.modular.linear-factors | All nonzero classes as roots of one polynomial
 Let $p$ be a prime. Modulo $p$ the polynomials $X^{p-1} - 1$ and $(X - 1)(X - 2) \cdots (X - (p-1))$ are equal. So the coefficients $c_1, \dots, c_{p-2}$ are divisible by $p$.
 :::
 
@@ -121,7 +121,7 @@ $$0 = f(p) - f(0) = c_1p + c_2p^2 + c_3p^3 + \cdots + p^{p-1} .$$
 [^graph]: ![graph]
   The polynomial for $p = 5$, squeezed in height. It is symmetric about the middle between $0$ and $5$, and at both places it has the height $24$.
 
-From the third term on everything is divisible by $p^3$. As $c_2$ is divisible by $p$, the second term is too. So $p^3$ divides $c_1p$, and $p^2$ divides $c_1$. But $c_1$ is our sum: if one multiplies out, one factor $X$ is taken from each bracket in turn, and
+From the third term on everything is divisible by $p^3$. As $c_2$ is divisible by $p$, the second term is too. So $p^3$ divides $c_1p$, and $p^2$ divides $c_1$. But $c_1$ is our sum, multiplied by $-(p-1)!$, which $p$ does not divide. For if one multiplies out, the terms with $X$ come from taking $X$ from one bracket and the numbers from all others, and
 
 $$c_1 = -(p-1)! \left( 1 + \frac12 + \cdots + \frac1{p-1} \right) .$$
 
@@ -156,7 +156,7 @@ Compare the values of $f$ at $0$, at $p$ and at $-p$.
 +++
 Let $f = X^{p-1} + c_{p-2}X^{p-2} + \cdots + c_1X + c_0$. As $p - 1$ is even, $f(0) = (p-1)! = f(p)$. So $c_1p + c_2p^2 + c_3p^3 + \cdots + p^{p-1} = 0$. All terms from the third on are divisible by $p^3$, and $p - 1 \ge 4$, so $X^2$ is not the highest power. Therefore $p$ divides $c_2$, and $p^3$ divides $c_2p^2$. So $p^3$ divides $c_1p$ too.
 
-Then every term of $f(-p) - f(0) = -c_1p + c_2p^2 - c_3p^3 + \cdots + p^{p-1}$ is divisible by $p^3$. And $f(-p) = (-1)^{p-1}(p+1)(p+2) \cdots (2p-1) = \binom{2p-1}{p-1}(p-1)!$. So $p^3$ divides $\left( \binom{2p-1}{p-1} - 1 \right)(p-1)!$. As $p$ does not divide $(p-1)!$, it divides the first factor three times.
+Then every term of $f(-p) - f(0) = -c_1p + c_2p^2 - c_3p^3 + \cdots + p^{p-1}$ is divisible by $p^3$. And $f(-p) = (-1)^{p-1}(p+1)(p+2) \cdots (2p-1) = \binom{2p-1}{p-1}(p-1)!$. So $p^3$ divides $\left( \binom{2p-1}{p-1} - 1 \right)(p-1)!$. As $p$ does not divide $(p-1)!$, $p^3$ divides $\binom{2p-1}{p-1} - 1$.
 :::
 
 ## What to take with you
@@ -165,8 +165,8 @@ Then every term of $f(-p) - f(0) = -c_1p + c_2p^2 - c_3p^3 + \cdots + p^{p-1}$ i
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If a congruence holds better than it should, look for the pairing that explains the first factor, and then look at what remains.
-- A fraction is a class modulo $p$, if $p$ does not divide its denominator. A sum over all $\frac1k$ is a sum over all $k$ in another order.
-- Behind the factors stands the same condition again: a sum of all $k$-th powers is $0$ modulo $p$ if $p - 1$ does not divide $k$.
+- A fraction is a class modulo $p$, if $p$ does not divide its denominator. Modulo $p$ the sum of $\frac1k$ over all $k$ from $1$ to $p - 1$ is the sum of all these $k$ in another order.
+- Behind the factors stands the same condition again: for $k \ge 1$ the sum of all $k$-th powers is $0$ modulo $p$ exactly if $p - 1$ does not divide $k$.
 - Exceptions are worth a look. The prime $3$ fails for a reason, and the reason is the theorem.
 - To learn something about the coefficients of a polynomial, compare its values at two points.
 :::

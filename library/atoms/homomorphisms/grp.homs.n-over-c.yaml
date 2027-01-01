@@ -15,6 +15,25 @@ source:
 references:
 - grp.homs.false-n-over-c-is-aut
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The elements $g$ whose conjugation maps $H$ onto itself form the normaliser $N_G(H)$, the domain of $\gamma$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The kernel of $\gamma$ is claimed to be the centraliser $C_G(H)$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map $\gamma$ takes values in the group $\operatorname{Aut}(H)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem says that $g \mapsto \gamma_g$ is a homomorphism and names its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion is about the quotient $N_G(H)/C_G(H)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: That quotient is said to be isomorphic to a subgroup of $\operatorname{Aut}(H)$.
 relations:
 - relation: uses
   target: grp.actions.conjugation-on-subgroups

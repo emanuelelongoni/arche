@@ -26,6 +26,29 @@ for (let k = 0; k < 12; k++) {
   assert(X.crossings(pts).length >= most - 1);
 }
 
+// the flower: each of its three outer regions has its own number
+{
+  const three = X.labels(X.lines.flower.points).filter((l) => l.n === -1);
+  assert(three.length === 3 && three.every((l) => X.around(X.lines.flower.points, l.at) === -1));
+  for (const l of Object.values(X.lines)) for (const { at, n } of X.labels(l.points)) assert.equal(X.around(l.points, at), n);
+}
+// a stroke there and back has no turning number, and through the nails it has no word
+{
+  const stroke = X.fromFinger(range(61).map((i) => [0.1 + (0.8 * i) / 60, 0.52])).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4));
+  assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).includes("not clear how far"));
+  assert(X.turnWords(stroke, X.unclear(stroke)).startsWith("Here the pencil turns back sharply") && X.turnWords(stroke, 180).startsWith("The arrow shows the direction here. But"));
+  assert(X.noWord(stroke).startsWith("The line runs into a nail"));
+  // no number stands on a line that is drawn there and back
+  const paper = (p) => p.map((q) => q.map((v) => Math.round(v * 1e4) / 1e4));
+  assert.deepEqual(X.labels(paper(X.fromFinger(range(24).map((i) => (i % 2 ? [0.98, 0.98] : [0.02, 0.02]))))), []);
+  // close to a nail is not into it, and corners on a cut are moved first
+  for (const y of [0.519, 0.521]) assert(X.noWord(paper(X.fromFinger(X.even([[0.1, 0.85], [0.1, y], [0.5, y], [0.5, 0.85]], 80)))).startsWith("The line is too close to a nail"));
+  assert(X.wordWords(paper(X.fromFinger(X.even([[0.52, 0.1], [0.52, 0.45], [0.34, 0.45], [0.34, 0.1]], 80)))).startsWith("Corners on a cut are first moved a little to the left. Word:"));
+  for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert.equal(X.unclear(l.points), Infinity);
+  for (const l of Object.values(X.cords)) assert.equal(X.noWord(l.points), "");
+  assert(X.noWord([[0.34, 0.2], [0.5, 0.9], [0.1, 0.9]]).startsWith("The line begins on a cut"));
+}
+
 // turning numbers of the given lines, and one of the two numbers is odd, the other one even
 for (const [k, t] of Object.entries({ ring: 1, eight: 0, loop: 2, flower: -2 })) assert.equal(X.turning(X.lines[k].points) + 0, t);
 const soft = () => {
@@ -54,10 +77,54 @@ assert(tested > 30, `only ${tested} smooth lines`);
   }
 }
 
+// a line that has shrunk to a point has no direction, from the very beginning on
+{
+  const paper = (p) => X.fromFinger(p).map((q) => q.map((v) => Math.round(v * 1e4) / 1e4)), point = paper(range(240).map((i) => [i % 2 ? 0.9 : 0.1, 0.52]));
+  assert(X.unclear(point) === 0 && X.turnWords(point, 0).startsWith("The line has become too small") && X.still(point, 0));
+  // sixteen narrow rounds: smoothing takes them off the nail, and this is said
+  const rounds = range(240).map((i) => [0.2 + 0.18 * Math.cos((2 * Math.PI * i) / 15), 0.52 + 0.18 * Math.sin((2 * Math.PI * i) / 15)]);
+  assert(X.word(rounds) === "a".repeat(16) && X.word(paper(rounds)) === "" && X.wordChange(rounds, paper(rounds)).includes("Smoothing has changed the short word"));
+  assert.equal(X.wordChange(X.cords.one.points, X.cords.one.points), "");
+}
+// few points are enough for a line, and a line that has become tiny has no direction to show
+{
+  const six = [[0.5, 0.9], [0.1, 0.9], [0.1, 0.2], [0.9, 0.2], [0.9, 0.9], [0.5, 0.9]];
+  assert(X.enough(six) && X.word(X.fromFinger(six)) === "ab" && !X.enough([[0.5, 0.5], [0.6, 0.5]]));
+  const sixty = X.fromFinger(range(240).map((i) => [[0.1, 0.1], [0.9001, 0.1], [0.9001, 0.9001], [0.1, 0.9001]][i % 4]));
+  assert(X.tiny(sixty) && [0, 100, 240].every((i) => X.turnWords(sixty, i).startsWith("The line has become too small")));
+  for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert(!X.tiny(l.points));
+}
+// every meeting is counted by a mark
+for (const a of X.pairs) for (const b of X.pairs.slice(0, -1)) for (let k = 0; k <= 20; k++) {
+  const [p, q] = [X.numbers(a), X.numbers(b)];
+  assert.equal(X.marks(p, q, k / 20).reduce((s, m) => s + m.n, 0), X.meetings(p, q, k / 20).length);
+}
+assert(X.meetings([0, 0], [3, 1], 0.6).length === 8 && X.marks([0, 0], [3, 1], 0.6).some((m) => m.n === 2));
+// one piece over another: the gap is cut only when the piece between the crossings can be seen
+for (let k = 0; k <= 100; k++) {
+  const [y, x] = X.move("over", k / 100), two = Math.max(...x.points.map((p) => p[0])) > 35;
+  assert.equal(two, X.moveWords("over", k / 100).includes("two crossings"), k);
+  assert.equal(x.gap === "all", two && !X.moveWords("over", k / 100).includes("too close"));
+  assert(!y.gap);
+}
+// the gap of the little loop lies at its crossing
+for (let k = 0; k < 50; k++) {
+  const [low, high] = X.move("loop", k / 100), p = 1.5 - (3 * k) / 100, y = 80 - 52 * p;
+  assert(X.crossings([...low.points, ...high.points.slice(1), [300, -300], [-300, -300]]).some((c) => Math.hypot(c.at[0], c.at[1] - y) < 0.6), k);
+  assert(k / 100 <= X.SEEN ? high.gap.some((q) => Math.hypot(q[0], q[1] - y) < 0.01) && high.gap[0][1] > y + 8 && high.gap.at(-1)[1] < y - 8 : high.gap === null && X.moveWords("loop", k / 100).includes("too small"));
+}
+
 // the two ways through the triangle: a line without crossings, one round on both, and two halves on the long one
 {
   const pts = range(480).map((i) => X.bean(i / 480));
   assert.equal(X.crossings(pts).length, 0);
+  close(X.sight([0, 0]), 0, 1e-4);
+  assert(range(20001).every((i) => X.bean(i / 20000)[1] > -1e-12));
+  assert(X.pairWords("short", 0.48).endsWith("turned by about 0.37 rounds.") && X.pairWords("long", 0.5).endsWith("turned by 0.5 rounds.") && X.pairWords("short", 1).endsWith("turned by 1 round."));
+  for (const way of ["short", "long"]) for (let k = 0; k <= 100; k++) {
+    const pair = X.pairAt(way, k / 100), a = X.sight(pair), [x, y] = X.bean(pair[0]), p = [150 + 92 * x, 235 - 92 * y], v = [Math.cos(a), -Math.sin(a)], l = 58;
+    assert(p[0] + l * v[0] >= 12 && p[1] + l * v[1] >= -28 && p[1] + l * v[1] <= 268, `${way} ${k} ${l}`);
+  }
   close(X.sightTurned("short", 1), 1, 1e-3);
   close(X.sightTurned("long", 1), 1, 1e-3);
   close(X.sightTurned("long", 0.5), 0.5, 1e-3);

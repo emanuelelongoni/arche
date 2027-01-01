@@ -28,6 +28,28 @@ references:
 - grp.permutations.sign
 - grp.products.direct-product
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof that $f(z)y=f(gz)=yf(z)$ shows that $f(z)$ is in $Z(H)$, and the same definition is used for $Z(G)$ and $Z(H)\cap f(G)$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The identities $f(z)y=f(zg)=f(gz)=yf(z)$ and $h f(x)=f(gx)$ use that $f$ preserves products.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The strictness example uses the sign map from $S_3$ to $\lbrace1,-1\rbrace$ as a surjective homomorphism onto a two-element group.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The example uses $Z(S_3)=\lbrace e\rbrace$, and part (c) again uses this value for the centre of $S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) uses coordinatewise multiplication in $C_2\times S_3$, namely $(u,v)(u',v')=(uu',vv')$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (d) uses that an isomorphism is both surjective and injective, so the inclusions from (a) and (b) apply to it.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: Part (c) takes a cyclic group $C_2$ of order $2$; this theorem constructs $C_n$ for $n=2$, with a non-identity element $c$ satisfying $c^2=e$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (c).'

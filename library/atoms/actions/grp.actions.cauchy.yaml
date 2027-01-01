@@ -20,8 +20,7 @@ references:
 relations:
 - relation: illuminates
   target: grp.abelian.torsion-generators-finite
-  reason: For an abelian group, Cauchy's theorem follows from the divisibility |G| divides the product of
-    the orders of any generating set, taken over all elements of G, with no action needed.
+  reason: For a finite abelian group, |G| divides the product of the orders of the elements of any finite generating set. Taken for the set of all elements of G, this gives Cauchy's theorem with no action needed.
 - relation: specialises
   target: grp.sylow.existence
   reason: When p divides |G| a Sylow p-subgroup is not trivial, and a non-trivial group of p-power order contains
@@ -43,8 +42,7 @@ relations:
 - relation: illuminates
   target: x.grp.actions.cauchy.22
   reason: The problem asks for infinite groups with every element of p-power order, with no element of finite
-    order but e, and with elements of every prime order; in none of them can the hypothesis "p divides |G|"
-    be stated.
+    order but e, and with elements of every prime order; for none of them is "p divides |G|" a statement about whole numbers.
 requires:
 - atom: grp.foundations.order-of-element
   capability: read
@@ -56,4 +54,4 @@ parts:
   title: The result
 - id: hypotheses
   title: The hypotheses
-  reason: A composite divisor breaks the conclusion, and without finiteness the hypothesis is not a divisibility of whole numbers.
+  reason: For a composite divisor the conclusion can fail, as it does for $4$ in $V_4$, and without finiteness the hypothesis is not a divisibility of whole numbers.

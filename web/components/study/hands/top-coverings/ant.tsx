@@ -7,7 +7,7 @@ import "./coverings.css";
 
 const WIRES = [
   { name: "two rounds, no ends", from: 0, to: 2 },
-  { name: "begins at 0, then for ever", from: 0, to: Infinity },
+  { name: "above 0, without 0, then for ever", from: 0, to: Infinity },
   { name: "for ever in both directions", from: -Infinity, to: Infinity },
 ];
 const [CX, RX, RY] = [320, 130, 32];
@@ -33,7 +33,7 @@ export default function Ant() {
   const ground = 338;
   return (
     <>
-      <p>The ant begins at the height ½. Move its shadow along the ring, forwards or backwards.</p>
+      <p>Each place of the slider is a new walk. The ant begins at the height ½, and its shadow goes along the ring in one direction. Choose how far, and whether forwards or backwards.</p>
       <Choose names={WIRES.map((w) => w.name)} at={i} on={setI} label="The wire" />
       <svg ref={svg} viewBox="0 0 640 420" className="art cov" role="group" aria-label="A winding wire above a ring, with an ant and its shadow">
         <path className="thin" d={line(0, 1, (u) => ground + D(u))} />

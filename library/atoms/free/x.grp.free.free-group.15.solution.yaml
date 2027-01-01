@@ -20,6 +20,19 @@ references:
 - grp.free.eg-free-subgroups-of-f2
 - grp.free.false-three-elements-rank-three
 - grp.free.schreier-basis
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: All three parts use the criterion to decide freeness from non-empty reduced words of value $e$.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: It turns reduced concatenations without an inverse pair at a junction into non-identity elements of the free group.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The displayed cancellations and the checks that the listed words are reduced are read from the definition of inverse pairs.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) gets the formula for negative powers by inverting the reduced product $b a^n b^{-1}$.
 annotations:
   technique_note:
   - None from the registry; each part applies the basis criterion, (a) by showing that substitution produces

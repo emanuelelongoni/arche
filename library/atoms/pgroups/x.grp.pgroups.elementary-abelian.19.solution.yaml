@@ -30,6 +30,22 @@ references:
 - grp.pgroups.elementary-abelian-subgroup-count
 - tech.tabulate-and-guess
 - x.grp.pgroups.normalisers-grow.16
+requires:
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The table's numbers and the assertion that each $N(n,k)$ is odd come from the theorem's count and congruence for subgroups of $C_p^n$.
+- atom: grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane
+  capability: apply
+  reason: The odd-$p$ proof uses its recursion $N(n,k)=N(n-1,k)+p^{n-k}N(n-1,k-1)$ with the stated boundary values.
+- atom: comb.count.pascal
+  capability: apply
+  reason: Modulo $2$ the recursion becomes Pascal's rule, so the values $N(n,k)$ are forced by the binomial coefficients.
+- atom: comb.count.binomial
+  capability: read
+  reason: The comparison $N(n,k)\equiv\binom{n}{k}\pmod 2$ uses the binomial coefficients.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The equality $\sum_k\binom{n}{k}=2^n$ follows by putting $1$ for both terms in the binomial theorem.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

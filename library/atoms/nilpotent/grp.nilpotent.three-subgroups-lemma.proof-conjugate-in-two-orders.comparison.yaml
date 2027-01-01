@@ -18,3 +18,28 @@ source_proof_group:
 - grp.nilpotent.three-subgroups-lemma.proof-hall-witt-modulo-n
 - grp.nilpotent.three-subgroups-lemma.proof-conjugate-in-two-orders
 references: []
+requires:
+- atom: grp.nilpotent.three-subgroups-lemma.proof-conjugate-in-two-orders
+  capability: reconstruct
+  reason: It is the double-conjugation proof whose action of $H$ and $L$ on $K$ is contrasted with the Hall–Witt proof.
+- atom: grp.nilpotent.three-subgroups-lemma.proof-hall-witt-modulo-n
+  capability: reconstruct
+  reason: It is the proof modulo $N$ that rests on the Hall–Witt identity.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: state
+  reason: The comparison explains what the hypotheses of the three subgroups lemma mean for conjugation.
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: The first proof's extra strength from the identity is explicitly compared.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Both proofs finish by replacing the subgroup with a centraliser when passing from generators.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both proofs require $N$ to be normal in order to pass to the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison identifies passage to $G/N$ as the shared reason for needing normality.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The double-conjugation proof must know that $K$ normalises $[K,L]$ and that $H$ centralises it.

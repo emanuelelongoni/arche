@@ -11,20 +11,30 @@ import { at, corners, digits } from "../../components/study/hands/top-compact/wa
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
-test("the room of a point is the best margin that some set gives it", () => {
+test("the room of a point is the least upper bound of its margins, possibly infinite", () => {
   for (const zero of [true, false])
     for (const thin of [true, false]) {
       const k = { zero, thin };
       const margin = (y: number, c: number) => {
         const [lo, hi] = ofPoint(k, c);
+        // Without 0 a set from 0 to beyond 1 is the whole space, and then every number is a margin.
+        if (!zero && lo === 0 && hi > 1) return Infinity;
         return y > lo && (hi > 1 || y < hi) ? Math.min(y - lo, hi > 1 ? Infinity : hi - y) : 0;
       };
       for (let i = zero ? 0 : 1; i <= 100; i++) {
         const y = i / 100;
         let best = zero ? margin(y, 0) : 0;
         for (let j = 1; j <= 2000; j++) best = Math.max(best, margin(y, j / 2000));
+        if (best === Infinity) {
+          assert.equal(room(k, y), Infinity);
+          assert.equal(margin(y, helper(k, y)), Infinity);
+          continue;
+        }
         assert.ok(best <= room(k, y) + 1e-9 && best >= room(k, y) - 2e-3, `${JSON.stringify(k)} ${y}`);
-        if (helper(k, y)) near(margin(y, helper(k, y)), Math.min(room(k, y), margin(y, helper(k, y))));
+        // The named set gives the whole room, except beyond 5/8 for the thin sets, where no set does.
+        const got = margin(y, helper(k, y));
+        if (thin && y > 0.625) assert.ok(got > 0 && got < room(k, y));
+        else near(got, room(k, y));
       }
     }
 });
@@ -114,4 +124,9 @@ test("the walk is where its digits say, and it does not jump", () => {
   for (const n of [1, 2, 4]) for (const c of corners(n)) at(c.t, 3 ** n).place.forEach((v, i) => near(v, c.place[i], 1e-5));
   // Times nearer than 1/9 ** n have places that are nearer than twice the side of a square of stage n, in each coordinate.
   for (let i = 0; i < 6561; i++) at(i, 6561).place.forEach((v, k) => assert.ok(Math.abs(v - at(i + 1, 6561).place[k]) <= 2 ** -3));
+});
+
+test("a row of numbers goes as far as it is asked to", () => {
+  assert.deepEqual(rows([], 1001).map((r) => r.ns.length), [1001]);
+  assert.deepEqual(rows([], 700).map((r) => r.ns.length), [700]);
 });

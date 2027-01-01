@@ -13,3 +13,19 @@ source:
   first: 156
   last: 162
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: '$G\times H$ in the displayed formulas is the external direct product of the two groups.'
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The assertion about $\prod_j G_j$ requires the full direct product of a family of groups.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The subgroup $\bigoplus_j G_j$ of elements with only finitely many non-identity coordinates is the direct sum defined there.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The first displayed family of equalities concerns the lower central series terms $\gamma_i(G\times H)$.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The second displayed family of equalities concerns the upper central series terms $Z_i(G\times H)$.

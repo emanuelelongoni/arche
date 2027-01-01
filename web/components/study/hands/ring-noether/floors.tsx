@@ -51,12 +51,12 @@ export default function Floors() {
         {ORDER.map((k) => (
           <p key={k} data-new={fresh[k] || undefined}>
             <span>degree {k}</span>
-            <span>{rows[k] ? `multiples of ${lead[k]}, as in ${show(rows[k]!)}` : "nothing but 0"}</span>
+            <span>{rows[k] ? `multiples of ${lead[k]}, as in ${show(rows[k]!)}` : "only 0"}</span>
           </p>
         ))}
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as CSSProperties}>
-        <p>These are the leading coefficients of all polynomials in the ideal. Above degree 3 they are the same as in degree 3.</p>
+        <p>On each floor stand the leading coefficients of the polynomials of this degree in the ideal, and 0. Above degree 3 the floors are the same as in degree 3.</p>
         <p className="big">{list.length ? `A list from below: ${list.join(", ")}.` : "The ideal is 0."}</p>
       </div>
     </>

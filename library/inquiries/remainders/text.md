@@ -1,7 +1,7 @@
 title: What a clock can know
 question: What do remainders know about an equation?
 design: remainders
-needs: remainders and primes, Fermat's congruence, a polynomial over a field has at most as many zeros as its degree; binomial coefficients
+needs: remainders and primes, Fermat's congruence, a polynomial in one unknown over a field, other than $0$, has at most as many zeros as its degree; binomial coefficients
 colour: #1b6e75
 form: chapters
 
@@ -19,7 +19,7 @@ We look for whole numbers. So we want a cube that becomes a square when one adds
 :::piece hunt
 :::
 
-*Try some $x$, and then let the machine go on.* It writes down the hits, and the cubes that miss a square by $3$ or less.
+*Try some $x$, and then let the machine go on.* It writes down the hits, and also each $x$ for which the sum misses a square by $3$ or less.
 
 With $17$ there are hits at $-2$, $-1$, $2$, $4$ and $8$, then at $43$ and $52$, and after that nothing for a long time. At $5234$ there is one more. With $11$ there are near misses. For $x = 13$ you get $2208$, and $47^2$ is $2209$. For $x = 40$ you get $64\,011$, and $253^2$ is $64\,009$. But up to $100\,000$ there is no hit. Does this mean anything?
 
@@ -33,7 +33,7 @@ We add $\frac1{2x^{3/2}}$ for all $x$ above $N = 100\,000$. The integral of $\fr
 So one would bet three hundred to one that nothing more will come. But the numbers $x^3 + 11$ are not chosen by chance, and a good bet is not a proof.
 :::
 
-The machine goes through the $x$ one by one, and it will never be through. We need something that speaks about all $x$ at once. Here is a first try. If two numbers are equal, they leave the same remainder, whatever we divide by. Divide by $8$.
+The machine goes through the $x$ one by one. Wherever it stops, infinitely many $x$ are left. We need something that speaks about all $x$ at once. Here is a first try. If two numbers are equal, they leave the same remainder, whatever we divide by. Divide by $8$.
 
 :::try eight
 Suppose $y^2 = x^3 + 11$. Show that $x$ is odd, and then even that $x$ leaves the remainder $1$ on division by $4$.
@@ -65,7 +65,7 @@ Take the number $2028$. Is it a sum of two squares? A sum of two cubes, if negat
 
 *Choose a power and how many of them may be added. Then look for a clock on which $2028$ is out of reach.* The filled places are the sums that occur.
 
-If the place of $2028$ stays empty on a single clock, the matter is closed. No computer needs to look. But if it is filled on every clock you try, you have learned nothing yet.
+If the place of $2028$ stays empty on a single clock, the matter is closed. No computer needs to look. But if it is filled on every clock you try, the question is still open.
 
 :::try powers
 Find a clock that forbids two squares, one that forbids two cubes, one that forbids three fifth powers, and one that forbids eleven fourth powers. In each case give the few numbers one has to check.
@@ -83,13 +83,13 @@ On the clock $11$ fifth powers are $0, 1, -1$, and three of them add up to somet
 On the clock $16$ fourth powers are $0$ and $1$. Eleven of them add up to at most $11$. But $2028 = 16 \cdot 126 + 12$.
 :::
 
-Why is $11$ the right clock for fifth powers? On the clocks of most primes fifth powers go everywhere. On the clock $7$ they do, and on the clock $13$. The reason is Fermat's congruence: if a prime $p$ does not divide $x$, then $x^{p-1} \equiv 1 \pmod p$.
+Why is $11$ the right clock for fifth powers? On the clock $7$ fifth powers go everywhere, and on the clock $13$ too. The reason is Fermat's congruence: if a prime $p$ does not divide $x$, then $x^{p-1} \equiv 1 \pmod p$. If $5$ does not divide $p - 1$, there is an $e > 0$ for which $p - 1$ divides $5e - 1$. Then $(x^5)^e = x$ on the clock $p$ for every $x$, so different places have different fifth powers, and every place is one. It is another matter if $p - 1$ is a multiple of the exponent.
 
 :::law Few values
 Let $p$ be a prime, and let $p - 1 = nd$. Then $n$-th powers take at most $d + 1$ values on the clock $p$: the value $0$, and at most $d$ others.
 :::
 
-For if $c = x^n$ is not $0$, then $c^d = x^{p-1} = 1$ on this clock. And $c^d = 1$ has at most $d$ solutions there, because a polynomial of degree $d$ has at most $d$ zeros on the clock of a prime.
+For if $c = x^n$ is not $0$, then $c^d = x^{p-1} = 1$ on this clock. And $c^d = 1$ has at most $d$ solutions there, because a polynomial of degree $d$ in one unknown has at most $d$ zeros on the clock of a prime.
 
 So for $n$-th powers one asks the primes that are one more than a small multiple of $n$: $11$ for fifth powers, with $d = 2$, and $7$ and $13$ for sixth powers. Powers of the primes that divide $n$ are worth asking too, such as $9$ for cubes and $16$ for fourth powers. [Exactly $d$ values besides $0$ occur, and one can say which.](A:nt.remainders.power-classes)
 
@@ -105,7 +105,7 @@ One need not try the clock $10$ if one has tried $2$ and $5$. If there is a solu
 A polynomial equation with whole coefficients has a solution on every clock if it has one on each clock $p^e$, where $p$ is a prime and $e \ge 1$.
 :::
 
-[The numbers of solutions on such clocks are even multiplied.](A:nt.remainders.one-prime-power)
+[The numbers of solutions are even multiplied.](A:nt.remainders.one-prime-power) For a clock $m > 1$ take for each prime that divides $m$ the largest power of it that divides $m$. The number of solutions on the clock $m$ is the product of the numbers on these clocks. (They must have no common factor: $x^2 = 0$ has one solution on the clock $2$, two on the clock $8$, and four on the clock $16$.)
 
 But the powers count. Two squares can give $2028$ on the clock $3$, by $0 + 0$, and on the clock $9$ they cannot.
 
@@ -132,7 +132,7 @@ On the clock $10$ a digit with the factor $2$ may be changed by $5$, and the sum
 
 In January 2007 books went over to thirteen digits and the clock $10$, with the factors $1$ and $3$ in turn. There a single wrong digit is still noticed, because $1$ and $3$ have no factor in common with $10$. But if $1$ and $6$ stand side by side and change places, nothing is noticed: the sum moves by $2 \cdot 5$.
 
-In this guard you can see what a clock does. It compares two things without seeing them, and it sees only a remainder. *If the remainders differ, the things differ.* If they agree, the clock says nothing. An equation is such a comparison too, with infinitely many cases at once.
+In this guard you can see what a clock does. It compares two things without seeing them, and it sees only a remainder. *If the remainders differ, the things differ.* If they agree, this alone does not show that the things are equal. An equation is such a comparison too, with infinitely many cases at once.
 
 # Ask them all
 @ What if no clock says no?
@@ -161,7 +161,7 @@ If $k$ is even, $1 - k$ is odd, so it is a cube $x^3$, and $1^2 = x^3 + k$. If $
 
 ## One digit more
 
-For an odd prime $p$ we need not look at all the powers $p^e$. From a solution on the clock $p$ one can climb.
+For an odd prime $p$ we need not look at all the powers $p^e$. From a suitable solution on the clock $p$ one can climb.
 
 :::piece climb
 :::
@@ -220,18 +220,18 @@ A sum over the whole clock can be simpler than each of its parts. Add up all $j$
 
 $$S_j = 0^j + 1^j + 2^j + \cdots + (p-1)^j .$$
 
-If $c$ is not $0$ on the clock $p$, then $cx$ runs through the whole clock when $x$ does. So $S_j \equiv c^j S_j$. The sum does not change if it is multiplied by $c^j$. So if there is a $c$ with $c^j \ne 1$, the sum must be $0$.
+If $c$ is not $0$ on the clock $p$, then $cx$ runs through the whole clock when $x$ does. So $S_j \equiv c^j S_j$. The sum does not change if it is multiplied by $c^j$. So if there is a $c$ other than $0$ with $c^j \ne 1$, the sum must be $0$.
 
 :::law The sum of all powers
 Let $p$ be a prime and $j \ge 1$. On the clock $p$ the sum $S_j$ is $-1$ if $p - 1$ divides $j$, and $0$ otherwise.
 :::
 
 :::try sums
-Prove the rest: that such a $c$ exists if $p - 1$ does not divide $j$, and that the sum is $-1$ if it does.
+Prove the rest: that such a $c \ne 0$ exists if $p - 1$ does not divide $j$, and that the sum is $-1$ if it does.
 +++ A hint
-By Fermat you may replace $j$ by its remainder on division by $p - 1$.
+By Fermat you may replace the exponent in $c^j$ by its remainder on division by $p - 1$, if $c$ is not $0$. The term $0^j = 0$ stays by itself.
 +++ Ours
-Let $r$ be the remainder of $j$ on division by $p - 1$. Then $c^j = c^r$ for every $c$ that is not $0$. If $0 < r < p - 1$, the equation $c^r = 1$ has at most $r$ solutions on the clock $p$, fewer than there are places other than $0$. So there is a $c$ with $c^r \ne 1$.
+Let $r$ be the remainder of $j$ on division by $p - 1$. Then $c^j = c^r$ for every $c$ that is not $0$. If $0 < r < p - 1$, the equation $c^r = 1$ has at most $r$ solutions on the clock $p$, fewer than there are places other than $0$. So there is a $c \ne 0$ with $c^r \ne 1$.
 
 If $p - 1$ divides $j$, then each term except $0^j = 0$ is $1$. There are $p - 1$ of them, and $p - 1 \equiv -1$.
 :::
@@ -256,12 +256,12 @@ For $p = 7$ this is $N \equiv -\binom32 k = -3k$. For $k = 11$ that is $-33$, wh
 
 And now look at the right side. In the binomial coefficient only numbers up to $\frac{p-1}2$ are multiplied, and $p$ divides none of them. If $p$ does not divide $k$ either, then the right side is not $0$ on the clock $p$. *So $N$ is not divisible by $p$. So $N$ is not $0$.* There is a solution, and we have not seen it.
 
-Had the right side been $0$, we would know nothing: $N$ might be $p$, or $2p$, or indeed $0$. A remainder other than $0$ promises something. The remainder $0$ promises nothing.
+The remainder $0$ would not have been enough, for $0$ itself is a multiple of $p$. (Here it comes only if $p$ divides $k$, and then one can see the solutions of $y^2 = x^3$: they are the pairs $(t^2, t^3)$, one for each $t$, so $N = p$. For $x = 0$ gives $y = 0$ and comes only from $t = 0$. And if $x \ne 0$, only $t = \frac yx$ is possible, and it does, since $t^2 = \frac{x^3}{x^2} = x$ and $t^3 = tx = y$.) A remainder other than $0$ promises something. The remainder $0$ by itself promises nothing.
 
 :::try gap
-Finish the proof that no clock ever objects. Let $p$ leave $1$ on division by $3$, and let $x, y$ be a solution on the clock $p$. Climb to all clocks $p^e$. What if $y \equiv 0$?
+Finish the proof that no clock ever objects. Let $p$ leave $1$ on division by $3$. Find a solution on the clock $p$ from which one can climb to all clocks $p^e$. What if $p$ divides $k$? What if $y \equiv 0$?
 +++ A hint
-If $p$ does not divide $y$, keep $x$. If it does, keep $y$ and improve $x$.
+If $p$ divides $k$, begin with $x = 1$ and $y = 1$. If not, any solution will do: if $p$ does not divide $y$, keep $x$, and if it does, keep $y$ and improve $x$.
 +++ Ours
 If $p$ divides $k$, start with $x = 1$ and $y = 1$. If not, take the solution that must be there.
 
@@ -285,10 +285,10 @@ For $p = 7$ we have $11 \equiv 4 = 2^2$, and $-4 = 3$ is no cube: remainder $2$.
 :::
 
 :::read R:dev.nt.remainders.no-permutation.seven-against-three | Which polynomials cannot shuffle the remainders?
-The same sums, put to another use: why no polynomial of degree three can take seven different values on the clock $7$.
+The same sums, put to another use: why no polynomial that has degree three on the clock $7$ can take seven different values there.
 :::
 
-:::read R:dev.nt.remainders.negative-powers.second-factor | Why does $p^2$ divide the numerator of $1 + \frac12 + \cdots + \frac1{p-1}$?
+:::read R:dev.nt.remainders.negative-powers.second-factor | Why does $p^2$ divide the numerator of $1 + \frac12 + \cdots + \frac1{p-1}$ for primes $p \ge 5$?
 Sums with negative powers, on the clock $p^2$.
 :::
 
@@ -401,13 +401,13 @@ Let $u$ and $v$ be whole numbers that agree on some clocks, no two of which have
 For the product divides $u - v$, and the only multiple of it that is small enough is $0$. Both numbers of Cole have $21$ digits. The product of the primes from $2$ to $59$ has $22$ digits. So if the two agree on these seventeen clocks, they are equal.
 
 :::try books
-Two libraries each have a file with a million letters, and they want to know over the telephone whether the two are the same. Read each file as one huge number, with $8$ binary digits for each letter. One library chooses at random a prime below $10^{12}$. It reads out this prime and the remainder of its number. Suppose the files differ. How likely is it that the clock does not notice? There are more than $37\,000\,000\,000$ primes below $10^{12}$.
+Two libraries each have a file with a million letters, and they want to know over the telephone whether the two are the same. Read each file as one huge number, with $8$ binary digits for each letter. One library chooses at random a prime below $10^{12}$, each with the same chance. It reads out this prime and the remainder of its number. Suppose the files differ. Find a bound, the same for all such files, for the chance that the clock does not notice. There are more than $37\,000\,000\,000$ primes below $10^{12}$.
 +++ A hint
 How many different primes can divide the difference of the two numbers?
 +++ Ours
-The difference is less than $2^{8\,000\,000}$. If $r$ different primes divide it, it is at least $2^r$. So fewer than $8\,000\,000$ primes divide it. The clock fails only if it is one of these. The chance is less than $\frac{8\,000\,000}{37\,000\,000\,000}$, which is less than one in $4600$.
+The difference is less than $2^{8\,000\,000}$. If $r$ different primes divide it, it is at least $2^r$. So fewer than $8\,000\,000$ primes divide it. The clock fails exactly if it is one of these. How many there are below $10^{12}$ depends on the files. But in every case the chance is less than $\frac{8\,000\,000}{37\,000\,000\,000}$, which is less than one in $4600$.
 
-Two numbers of twelve digits replace a million letters. If that is not safe enough, choose three primes, one after the other. Then the chance is less than one in $97$ thousand million. But a clock agreed on once and for all would not do. Whoever knows it can change a file so that it does not notice.
+Two numbers of at most twelve digits replace a million letters. If that is not safe enough, choose three primes in this way, each without regard to the others. Then the chance is less than one in $97$ thousand million. But a clock agreed on once and for all would not do. Whoever knows it can change a file so that it does not notice.
 :::
 
 Again it matters whether the clock is chosen before or after.
@@ -440,7 +440,9 @@ And if there is no bound for the size? [On every clock $-1$ is a sum of four squ
 
 So one asks two witnesses: all clocks, and the size. If an equation has solutions on every clock, and also in ordinary real numbers, must it have one in whole numbers? You know the answer already. $y^2 = x^3 + 11$ passes both tests: every $x$ from $-2$ on has a real $y$. It has no solution.
 
-If one asks only for fractions, the two witnesses are sometimes enough. Take an equation $ax^2 + by^2 + cz^2 = 0$, where none of $a$, $b$, $c$ is $0$, and look for a solution other than $(0,0,0)$. Here clocks and size together decide, if one asks for real numbers that are not all $0$, and on each clock $p^e$ for a solution in which $p$ does not divide all three numbers. [That is a theorem of Adrien-Marie Legendre.](A:nt.quadratic.ternary) For cubes it breaks. The equation $3x^3 + 4y^3 + 5z^3 = 0$ [passes all these tests](A:nt.places.selmer), and it has no solution other than $(0,0,0)$, as Ernst Selmer showed in 1951.
+If one asks only for fractions, the two witnesses are sometimes enough. Take an equation $ax^2 + by^2 + cz^2 = 0$ with whole numbers $a$, $b$, $c$, none of them $0$, and look for a solution other than $(0,0,0)$. Here clocks and size together decide, if one asks for real numbers that are not all $0$, and on each clock $p^e$ for a solution in which $p$ does not divide all three numbers. [That is a theorem of Adrien-Marie Legendre.](A:nt.quadratic.ternary) For cubes it breaks. The equation $3x^3 + 4y^3 + 5z^3 = 0$ [passes all these tests](A:nt.places.selmer), and it has no solution other than $(0,0,0)$, as Ernst Selmer showed in 1951.
+
+Both links speak of $p$-adic numbers where we speak of all clocks $p^e$. That comes to the same. On each clock $p^e$ there are only finitely many solutions of our kind, and each gives one on every smaller clock $p^d$. So one can choose a solution on the clock $p$ that comes from solutions on arbitrarily large clocks, then one on the clock $p^2$ that continues it and has the same property, and so on. Such a sequence is a $p$-adic solution other than $(0,0,0)$. Conversely, take a $p$-adic solution other than $(0,0,0)$. Multiply it by a power of $p$, so that all three numbers are $p$-adic integers and $p$ does not divide all of them. It is still a solution, since all terms of the equation have the same degree. A $p$-adic integer has a remainder on each clock $p^e$, and these remainders are the solutions on the clocks.
 
 :::try strong
 Why must one ask for a solution in which $p$ does not divide all three numbers? Show that $ax^3 + by^3 + cz^3 = 0$ has a solution other than $(0,0,0)$ on the clock $8$, whatever $a$, $b$, $c$ are. Then show that the stronger demand is a fair one.
@@ -449,7 +451,7 @@ Try $x = y = z = 2$.
 +++ Ours
 On the clock $8$ the triple $(2, 2, 2)$ is a solution, because all cubes in it are divisible by $8$. So such a solution says nothing about $a$, $b$ and $c$.
 
-The stronger demand is fair, because each true solution other than $(0,0,0)$ meets it. Divide the three numbers by their greatest common divisor. Then no prime divides all three, and what remains is a solution on every clock.
+The stronger demand is fair, because an equation that has a solution in whole numbers or fractions other than $(0,0,0)$ always meets it. Multiply the three numbers by a common denominator, and divide them by their greatest common divisor. The equation stays true, since all its terms have degree three. Now no prime divides all three, and we have a solution of the stronger kind on every clock.
 :::
 
 # Seventeen points
@@ -477,11 +479,11 @@ Take each corner of a square with side $1$ exactly $n - 1$ times. Suppose $n$ of
 Arnfried Kemnitz asked in 1983 whether one more point is always enough. For $n = 3$ that would be nine points, for $n = 5$ seventeen, for $n = 7$ twenty-five. He could show it for $n = 2, 3, 5, 7$ and for products of these numbers. In the autumn of 2003 two people proved it for all $n$, each without knowing of the other: Christian Reiher, then a student, and Carlos di Fiore, who was still at school. Reiher's proof needs nothing but counting on the clock $p$, and you have all the tools.
 
 :::law A whole centre
-Among $4n - 3$ points of the plane with whole coordinates there are always $n$ whose centre has whole coordinates. Points may coincide.
+Let $n \ge 1$. Among $4n - 3$ points of the plane with whole coordinates there are always $n$ whose centre has whole coordinates. Points may coincide.
 :::
 
 :::try products
-Show: if the law holds for $a$ and for $b$, it holds for $ab$. So it is enough to prove it for primes.
+Show: if the law holds for $a$ and for $b$, it holds for $ab$. So it is enough to prove it for primes, since for $n = 1$ the one point will do.
 +++ A hint
 From $4ab - 3$ points take away $a$ with a whole centre, and again, as long as $4a - 3$ are left. How many groups do you get?
 +++ Ours
@@ -490,7 +492,7 @@ As long as at least $4a - 3$ points are left, one can take away $a$ of them with
 Their centres are $4b - 3$ points with whole coordinates. Among them there are $b$ with a whole centre. The $ab$ points in these $b$ groups have the same centre, because the groups are of equal size.
 :::
 
-For $n = 2$ we have the law already. So let $p$ be an odd prime from now on, and count on the clock $p$. That $p$ points have a whole centre means that their sum is $(0, 0)$ on this clock. For a list $X$ of points and a number $j$ we write $[j]$ for the number of ways to choose $j$ of the points in $X$ with the sum $(0, 0)$. We want to show that $[p]$ is not $0$ if $X$ has $4p - 3$ points.
+For $n = 2$ we have the law already. So let $p$ be an odd prime from now on, and count on the clock $p$. That $p$ points have a whole centre means that their sum is $(0, 0)$ on this clock. For a list $X$ of points and a number $j$ we write $[j]$ for the number of ways to choose $j$ of the points in $X$ with the sum $(0, 0)$. This is an ordinary whole number. That $[j] = 0$ means that there is no such choice, and that $[j] \equiv 0$ means only that $p$ divides the number of them. We want to show that $[p]$ is not $0$ if $X$ has $4p - 3$ points.
 
 ## A polynomial for each choice
 
@@ -503,7 +505,7 @@ By Fermat $x_i^{p-1}$ is $1$ or $0$. So the $i$ with $x_i \ne 0$ are a choice of
 How many solutions are there? We count without looking, as before.
 
 :::law Too many unknowns
-(Ewald Warning) On the clock $p$ let some polynomials in $n$ unknowns be given, the sum of whose degrees is less than $n$. Then the number of their common zeros is divisible by $p$.
+(Ewald Warning) On the clock $p$ let some polynomials in $n$ unknowns be given, the sum of whose degrees is less than $n$. (The degree of a term is the sum of its exponents, and the polynomial $0$ gets the degree $0$.) Then the number of their common zeros is divisible by $p$.
 :::
 
 :::try warning
@@ -516,7 +518,7 @@ The degree of the product is less than $n(p - 1)$. What does this mean for the e
 The product $P$ of all $1 - f^{p-1}$ is $1$ at a common zero and $0$ elsewhere. So on the clock $p$ the number of zeros is the sum of $P$ over all points. The degree of $P$ is less than $n(p - 1)$. So in each term $x_1^{e_1} \cdots x_n^{e_n}$ of $P$ some exponent is less than $p - 1$. The sum of the term over all points is $S_{e_1} \cdots S_{e_n}$, and the factor that belongs to this exponent is $0$. For exponent $0$ too, since $S_0 = p$.
 :::
 
-Our three polynomials have at most the degree $p - 1$ each, together at most $3p - 3$. So as soon as the list has at least $3p - 2$ points, the number of solutions is divisible by $p$. Sorted by the size of the choice, it is $1 - [p] + [2p] - [3p] + \cdots$, for $p$ is odd. The $1$ belongs to the empty choice.
+Our three polynomials have at most the degree $p - 1$ each, together at most $3p - 3$. So as soon as the list has at least $3p - 2$ points, the number of solutions is divisible by $p$. Sorted by the size of the choice, it is on the clock $p$ the same as $1 - [p] + [2p] - [3p] + \cdots$, for $p$ is odd. The $1$ belongs to the empty choice.
 
 :::try firstcounts
 Let a list $J$ have $3p - 2$ or $3p - 1$ points. Show on the clock $p$, first,
@@ -543,7 +545,7 @@ With $z$ there is one unknown more. A choice of $j$ points together with some $z
 +++ Ours
 With $z$ there are $3p - 2$ unknowns, and the sum of the degrees is still at most $3p - 3$. So the number of solutions is divisible by $p$.
 
-The solutions with $z = 0$ give $1 - [p] + [2p]$, for $3p$ points do not exist in $J$. A choice of $j$ points with $z \ne 0$ comes from $(p-1)^{j+1}$ solutions, that is $(-1)^{j+1}$. For $j = p - 1$ this is $-1$, and for $j = 2p - 1$ it is $1$. A choice of $3p - 1$ points does not exist.
+On the clock $p$ the solutions with $z = 0$ give $1 - [p] + [2p]$, for $3p$ points do not exist in $J$. A choice of $j$ points with $z \ne 0$ comes from $(p-1)^{j+1}$ solutions, that is $(-1)^{j+1}$. For $j = p - 1$ this is $-1$, and for $j = 2p - 1$ it is $1$. A choice of $3p - 1$ points does not exist.
 :::
 
 :::try longlist
@@ -555,7 +557,7 @@ Count once without $z$ and once with it, and compare.
 +++ Ours
 Without $z$ only choices of $0, p, 2p, \dots$ points count, and $4p$ points do not exist in $X$. So we get the first congruence.
 
-With $z$ the number of solutions is divisible by $p$ too. Choices of $4p - 1$ points do not exist either. So the number is the number without $z$, and added to it $-[p-1] + [2p-1] - [3p-1]$. So this is divisible by $p$.
+With $z$ the number of solutions is divisible by $p$ too. Choices of $4p - 1$ points do not exist either. So on the clock $p$ the number is the number without $z$, and added to it $-[p-1] + [2p-1] - [3p-1]$. So this is divisible by $p$.
 :::
 
 ## Two ways to count the same
@@ -581,7 +583,7 @@ The $1$ is counted $\binom{4p-3}p$ times. As $4p - 3 = 3p + (p - 3)$, this is $3
 :::piece tally
 :::
 
-*Put nine points on the clock $3$.* Each of the nine places may be used several times. You see how many choices of each size have the sum $(0, 0)$. Try to bring $[3]$ down to $0$.
+*Put nine points on the clock $3$.* Each of the nine places may be used several times. For the six sizes in our congruences, $2, 3, 5, 6, 8, 9$, you see how many choices have the sum $(0, 0)$. Try to bring $[3]$ down to $0$.
 
 *Third step.* Cut $X$ into three parts $A$, $B$, $C$ with $p - 1$, $p - 2$ and $2p$ points, such that $A$ and $C$ both have the sum $(0,0)$. In how many ways is that possible? Count it twice.
 
@@ -689,7 +691,7 @@ A cube with $48$ digits, and a square less than two million away. Marshall Hall 
 :::
 
 :::ours
-**Our answer.** A single clock can say no, and then the matter is closed for all numbers. It cannot say yes. It forgets how large a number is and which sign it has, and even if all clocks agree, there may be no solution.
+**Our answer.** If a polynomial equation with whole coefficients has no solution on one single clock, it has no solution in whole numbers. That it does not say no is in general no yes. (For some equations it is: if a linear equation in whole numbers has a coefficient other than $0$, [one well-chosen clock decides it](A:nt.remainders.one-modulus).) A clock forgets how large a number is and which sign it has, and there are equations that no clock forbids and that have no solution.
 
 But one may ask more of remainders than "does this clock forbid the equation?". One may let the clock depend on the numbers. For $y^2 = x^3 + 11$ no clock forbids everything, and yet one can say beforehand where each pair finds a clock that forbids it. And one may ask not for the solutions but for their number. If it leaves a remainder other than $0$, it is not $0$. Or one supposes that nothing is there, and the remainders of several counts contradict each other. So remainders can promise that something is there, though they do not say where: a solution on the clock $p$, or $p$ points with a whole centre among $4p - 3$.
 
@@ -705,6 +707,6 @@ So remainders know when two things are different. Everything else we have to bri
 - The remainder of the number of solutions on the clock $p$, by adding over the whole clock
 - No square is $11$ more than a cube, and the same for infinitely many other numbers
 - Warning's theorem on equations with many unknowns
-- Among $4n - 3$ points of the plane there are $n$ with a whole centre
+- Among $4n - 3$ points of the plane with whole coordinates there are $n$ with a whole centre
 - How to compare two long numbers over the telephone
 :::

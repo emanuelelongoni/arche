@@ -22,6 +22,28 @@ references:
 - grp.zoo.q-and-q-mod-z
 - grp.zoo.z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: It makes a group of order $p^n$ finite by definition and records the finite or infinite alternative in the question.
+- atom: grp.abelian.eg-three-multiplicative-groups
+  capability: read
+  reason: It supplies the non-zero complex numbers under multiplication as an ambient group for both constructed sets.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The subgroup tests justify the closure and inverse calculations for $\mu_{p^\infty}$ and for the set of all roots of unity.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The roots-of-unity theorem supplies $e^{2\pi i / p^k}$ and $e^{2\pi i / q}$ as roots of unity, with orders $p^k$ and $q$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It changes $z^{p^k} = 1$ into the statement that the order of $z$ divides $p^k$.
+- atom: grp.actions.prime-power-order-by-elements
+  capability: read
+  reason: Its equivalence between $|G|$ being a power of $p$ and every element having $p$-power order is the statement whose direction is under discussion.
+- atom: grp.actions.cauchy
+  capability: read
+  reason: It is the theorem for finite groups that the solution says cannot apply to the infinite construction in (a).
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

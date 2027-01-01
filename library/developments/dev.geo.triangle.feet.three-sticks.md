@@ -21,7 +21,7 @@ Is this not simply the triangle inequality? No. For the corners $A$, $B$, $C$ an
 
 ## Drop three perpendiculars
 
-From $P$ drop the perpendiculars to the three side lines. Their feet are $D$ on $BC$, $E$ on $CA$ and $F$ on $AB$. The three feet are the corners of a new triangle.
+From $P$ drop the perpendiculars to the three side lines. Their feet are $D$ on $BC$, $E$ on $CA$ and $F$ on $AB$. The three feet are the corners of a new triangle. It can be flat, and if $P$ is a corner, two of the feet are the same point.
 
 ::live geo-triangle/own-feet
 
@@ -47,7 +47,7 @@ Compute $e - d$, and write it as a product. How long is it?
 $e - d = \frac12\bigl(a - b - c\bar p(a - b)\bigr) = \frac12(a - b)(1 - c\bar p)$. And $|1 - c\bar p| = |c||\bar c - \bar p| = |c - p|$. So $|DE| = \frac12|AB| \cdot |PC|$.
 :::
 
-*The difference of two feet is a product.* One factor belongs to the triangle, and the other one is a distance of the point. For a circle of radius $R$ one divides by $2R$ instead of $2$.
+*The difference of two feet is a product.* One factor belongs to the triangle, and the other one has the absolute value $|PC|$. For a circle of radius $R$ one divides by $2R$ instead of $2$.
 
 :::atom geo.shapes.feet | The sides of the triangle of the feet
 Let $A, B, C$ be the corners of a triangle with the circumradius $R$, and let $D, E, F$ be the feet of the perpendiculars from a point $P$ to $BC$, $CA$, $AB$. Then
@@ -59,7 +59,7 @@ $$\begin{gathered}
 \end{gathered}$$
 :::
 
-If the triangle is equilateral, the three factors are the same. *The triangle of the sticks is the triangle of the feet, enlarged.* It was in the picture all the time.
+If the triangle is equilateral, the three factors are the same. *So the feet have distances in the ratio of the sticks.* If they are not on one line, the triangle of the sticks is the triangle of the feet, enlarged. It was in the picture all the time.
 
 In any triangle we have learned the following. For three points $D, E, F$ no distance is larger than the sum of the two others. So for *four* points $A, B, C, P$
 
@@ -71,7 +71,7 @@ This is the [inequality of Ptolemy](/read/dev.geo.motions.right-angle.squared-pa
 
 ## When do the feet fall on one line?
 
-Equality holds if the feet are on one line. When is this?
+There is equality here exactly if $F$ lies on the segment from $D$ to $E$, its ends included. The names can be exchanged, so there are three such inequalities. In one of them there is equality exactly if the feet are on one line. When is this?
 
 :::pause
 Let $P$ be on the circle, so $\bar p = \frac1p$. Then $e - d = \frac{(a - b)(p - c)}{2p}$. Compute the quotient of $e - d$ and its mirror image $\overline{e - d}$, if $p \ne c$.
@@ -86,7 +86,7 @@ And if it is not on the circle? One might fear a long computation. But look at t
 :::pause
 What kind of function is it in the two coordinates of $P$? Where is it $0$? What is its value at the centre of the circle?
 +++
-The coordinates of the feet are of the first degree, so the area is a polynomial of degree at most two. It is $0$ on the whole unit circle. At the centre the feet are the midpoints of the sides, so its value there is $\frac S4$, where $S$ is the area of $ABC$ with its sign.
+Each coordinate of a foot has the form $\lambda x + \mu y + \nu$ with fixed numbers, where $x$ and $y$ are the coordinates of $P$. So the area is a polynomial of degree at most two. It is $0$ on the whole unit circle. At the centre the feet are the midpoints of the sides, so its value there is $\frac S4$, where $S$ is the area of $ABC$ with its sign.
 :::
 
 :::pause
@@ -106,7 +106,7 @@ Inside the circle it has the orientation of $ABC$, and outside the opposite one.
 [^four]: ![four]
   The point in the centre, inside, on the circle and outside. The triangle of the feet becomes flat on the circle and turns over.
 
-[If the point goes out through the circle, the triangle of its feet turns over.][^four] On the way it is flat for one moment. The line is called the *Simson line* of the point. So in Ptolemy's inequality one product is equal to the sum of the two others exactly for the points of the circle through $A$, $B$, $C$.
+[If the point goes out through the circle, the triangle of its feet turns over.][^four] It is flat whenever the point is on the circle. If the point walks straight outwards from the centre, this happens once. The line is called the *Simson line* of the point. So in Ptolemy's inequality one product is equal to the sum of the two others exactly for the points of the circle through $A$, $B$, $C$.
 
 ::drills flat
 
@@ -119,7 +119,7 @@ Let the sun shine at a right angle to the side $AB$. The segment $DE$ throws a s
 :::pause
 Walk from $E$ to $P$ and from $P$ to $D$. How far do the two shadows go? The angles at $A$ and $B$ are $\alpha$ and $\beta$.
 +++
-$PD$ is perpendicular to $BC$ and has the length $x$. It makes with $AB$ the angle $90^\circ - \beta$. So its shadow has the length $x\sin\beta$. In the same way the shadow of $EP$ is $y\sin\alpha$, and both go in the direction from $A$ to $B$. Together: $x\sin\beta + y\sin\alpha$.
+$PD$ is perpendicular to $BC$ and has the length $x$. The arrow from $P$ to $D$ makes with the arrow from $A$ to $B$ the angle $|90^\circ - \beta|$. So its shadow has the length $x\sin\beta$. In the same way the shadow of $EP$ is $y\sin\alpha$, and both go in the direction from $A$ to $B$. Together: $x\sin\beta + y\sin\alpha$.
 :::
 
 So $|DE| \ge x\sin\beta + y\sin\alpha$. Multiply by $2R$. On the left we get $c \cdot |PC|$, and on the right [$2R\sin\beta = b$ and $2R\sin\alpha = a$](/read/dev.geo.triangle.arcs.ring-and-coin):
@@ -141,7 +141,13 @@ since $t + \frac1t - 2 = \frac{(t - 1)^2}t \ge 0$.
 Let $P$ be a point inside a triangle or on its boundary. The sum of its distances from the corners is at least twice the sum of its distances from the side lines. Equality holds exactly for the centre of an equilateral triangle.
 :::
 
-Paul Erdős posed this as a problem in 1935, and Louis Mordell proved it. A much more obvious inequality, $a \cdot |PA| \ge b\,y + c\,z$, compares areas. It is true, and it does not help: if one divides and adds, the fractions do not come in pairs. *Here $y$ belongs to $c$ and $z$ to $b$, and this small difference is the whole theorem.*
+Our proof gives the inequality for inner points. Both sides are continuous, so it holds on the boundary, too, and so do the three inequalities from which it comes. *When is there equality?*
+
+At the corner $A$ the sum of the distances is $b + c$. The right side is $2h$ with the altitude $h$ from $A$. Both $b$ and $c$ are at least $h$, and they cannot both be equal to it. So there is no equality at a corner. At every other point at least two of $x, y, z$ are positive, say $x$ and $y$. Then equality needs $\frac cb = \frac bc$ and $\frac ca = \frac ac$, so $a = b = c$. And $DE$ must be as long as its shadow, so it is parallel to $AB$. In an equilateral triangle $D$ and $E$ are higher than $P$ by $\frac x2$ and $\frac y2$, if $AB$ lies at the bottom. So $x = y$, and in the same way $y = z$. This is the centre. There each distance from a corner is twice the distance from a side, and equality holds.
+
+Paul Erdős posed this as a problem in 1935, and Louis Mordell proved it. A much more obvious inequality, $a \cdot |PA| \ge b\,y + c\,z$, [compares areas][^areas]. It is true, but if one divides and adds, the fractions do not come in pairs: the factor of $x$ is $\frac ab + \frac ac$, and this can be smaller than $2$. Now reflect $P$ in the bisector at $A$. The mirror image may lie outside the triangle, but it stays in the angle at $A$, and there the comparison holds, too. The distance from $A$ stays, and $y$ and $z$ change places. So the same comparison for the mirror image says $a \cdot |PA| \ge c\,y + b\,z$, and this is ours. *Here $y$ belongs to $c$ and $z$ to $b$, and this small difference makes the pairs.*
+
+[^areas]: Let $X \ne A$ be a point of the angle at $A$, its sides included, with the distances $y$ and $z$ from $CA$ and $AB$. Twice the areas of $CAX$ and $ABX$ are $by$ and $cz$. Both triangles have the side $AX$, and $B$ and $C$ are not on the same side of the line $AX$. So the two altitudes on $AX$ together are the shadow of $BC$ on a line perpendicular to $AX$, and this is at most $a$. Hence $by + cz \le a \cdot |AX|$. For $X = A$ both sides are $0$.
 
 ::drills shadow
 
@@ -158,7 +164,7 @@ As $P$ is not on the circumcircle, $D, E, F$ are not on one line. So they form a
 :::
 
 :::recall guess
-Drop the perpendiculars from the point to the three side lines. The triangle of the feet has sides in the ratio of the three sticks. This was your guess about the sticks:
+Drop the perpendiculars from the point to the three side lines. The triangle of the feet has sides in the ratio of the three sticks. If the point is on the circle through the corners, this triangle is flat. This was your guess about the sticks:
 :::
 
 ## What to take with you
@@ -189,7 +195,7 @@ For (c): the squares of the distances of $C$ from $P$ and from its mirror image 
 +++
 (a) By the theorem on the feet, with equal sides, $|PC| \le |PA| + |PB| = 8$.
 
-(b) In the triangle $ABP$ we have $49 = 9 + 25 - 2 \cdot 15\cos\varphi$, so $\cos\varphi = -\frac12$ and $\varphi = 120^\circ$. Let $P$ be on the other side of $AB$ than $C$. From the arc of the circumcircle on that side one sees $AB$ under $180^\circ - 60^\circ = 120^\circ$, and only from this arc on that side. So $P$ is on the circle, one of the three distances is the sum of the two others, and as $|PC| \ne 2$ (since $|PC| \ge |AC| - |PA| = 4$), it is $|PC| = 8$.
+(b) In the triangle $ABP$ we have $49 = 9 + 25 - 2 \cdot 15\cos\varphi$, so $\cos\varphi = -\frac12$ and $\varphi = 120^\circ$. Let $P$ be on the other side of $AB$ than $C$. The circle through $A$, $B$, $P$ has the radius $\frac7{2\sin120^\circ} = \frac7{\sqrt3}$, and the circle through $A$, $B$, $C$ has the radius $\frac7{2\sin60^\circ}$, which is the same. From $P$ one sees $AB$ under an angle larger than $90^\circ$, so the centre of the first circle is on the other side of $AB$ than $P$, the side of $C$. The centre of the second one is on this side, too. There is only one point on this side with the distance $\frac7{\sqrt3}$ from $A$ and $B$. So the two circles are the same, and $P$ is on the circle through the corners. Then one of the three distances is the sum of the two others, and as $|PC| \ne 2$ (since $|PC| \ge |AC| - |PA| = 4$), it is $|PC| = 8$.
 
 (c) Let $M$ be the midpoint of $AB$. Put $A = (-\frac72, 0)$, $B = (\frac72, 0)$, $C = (0, \frac{7\sqrt3}2)$ and $P = (x, \mp y)$ with $y > 0$. From $9 = (x + \frac72)^2 + y^2$ and $25 = (x - \frac72)^2 + y^2$ we get $14x = -16$, $x = -\frac87$, and $x^2 + y^2 = 17 - \frac{49}4 = \frac{19}4$. The sum of the squares of the distances of $C$ from the two positions is $2(x^2 + y^2) + 2 \cdot \frac{147}4 = \frac{19 + 147}2 = 83$. One of the squares is $64$. So the other is $19$, and $|PC| = \sqrt{19} \approx 4.36$. This position is on the side of $C$ and not on the circle, and $3, 5, \sqrt{19}$ are the sides of a triangle.
 :::
@@ -199,7 +205,7 @@ Let $P$ be a point of the circumcircle, and let $H$ be the orthocentre. Show tha
 +++ hint
 With the circumcircle as unit circle the orthocentre is $a + b + c$. Compute $m - d$.
 +++ hint
-All differences of points on the line have the quotient $\frac{abc}p$ with their mirror images.
+All differences $w$ of two feet satisfy $w = \frac{abc}p\,\bar w$. If $w \ne 0$, this gives the direction of the line.
 +++
 Let $m = \frac12(p + a + b + c)$ be the midpoint. With $\bar p = \frac1p$ we have $d = \frac12\bigl(p + b + c - \frac{bc}p\bigr)$, so
 

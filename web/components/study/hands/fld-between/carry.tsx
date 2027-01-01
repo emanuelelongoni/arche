@@ -31,8 +31,8 @@ export default function Carry() {
           {to === f ? `${name(f)} is carried to itself.` : `${name(f)} is carried to ${name(to)}.`}
         </p>
         <p>
-          {g > 0 ? `Its group consists of the identity and the ${SHORT[g]}. Conjugation turns the latter into the ${SHORT[no(after(after(s, SYMMETRIES[g]), undo(s)))]}. ` : ""}
-          Degree {8 / group.length} = {own} {own === 1 ? "symmetry" : "symmetries"} · {copies} {copies === 1 ? "copy" : "copies"}.
+          {g > 0 ? `The group of ${name(f)} consists of the identity and the ${SHORT[g]}. Conjugation turns this into the ${SHORT[no(after(after(s, SYMMETRIES[g]), undo(s)))]}, which with the identity forms the group of ${name(to)}. ` : ""}
+          {name(f)} has the degree {8 / group.length} = {own} {own === 1 ? "symmetry" : "symmetries"} · {copies} {copies === 1 ? "copy" : "copies"}.
         </p>
       </div>
     </>

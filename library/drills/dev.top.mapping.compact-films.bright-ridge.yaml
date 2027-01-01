@@ -28,16 +28,17 @@ piles:
     - $e^{-x/t}$ for $t > 0$
     notes:
     - ''
-    - Try the place $x = \sqrt t$. The value there is $\frac12$ at every time.
+    - Try the place $x = \sqrt t$. The value there is $\frac12$ at every time $t > 0$, but at the time $0$ it is $0$.
     - ''
     - The place $0$ sees the value $1$ at each time $t > 0$.
     answer:
     - 0
     - 2
-    explanation: 'The first is at most $t$, and the third is at most $t$ too, since $\frac{x^2}{t + x} \le x \le 1$. A bound
-      that does not contain the place is the quickest proof. For the other two there is a place, still or moving, that keeps
-      its value. On each straight line through the corner the second one does tend to $0$, and this is the trap: the place
-      may also come along a curve.'
+    explanation: 'The absolute value of the first is at most $t$, and the third lies between $0$ and $t$, since $\frac{x^2}{t
+      + x} \le x \le 1$ for $t > 0$. A bound that does not contain the place is the quickest proof. For the other two there
+      is a place, still or moving, that keeps its value. On each straight line through the corner the second one does tend
+      to $0$. For on the line $t = 0$ it is $0$ everywhere, and on a line $x = ct$ with $c \ge 0$ it is $\frac{c^2 t}{1 +
+      c^4 t^2} \le c^2 t$ for $t > 0$. This is the trap: the place may also come along a curve, such as $x = \sqrt t$.'
     lean:
       status: open
       scope: To be written.
@@ -83,8 +84,8 @@ piles:
       that $D(f_n, 0) = n$ for each $n$?
     answer: true
     explanation: Let $f_n$ be a tent of height $n$ over the interval from $0$ to $\frac1n$, and $0$ elsewhere. Each place
-      is left by the tents sooner or later, and the place $0$ is never under one. The topology of the product looks at finitely
-      many places only, so it has no idea how high the functions are elsewhere.
+      is left by the tents sooner or later, and the place $0$ is never under one. A basic neighbourhood in the topology of
+      the product looks at finitely many places only, so it does not limit how high the functions are elsewhere.
     lean:
       status: open
       scope: To be written.
@@ -108,10 +109,12 @@ piles:
     - Finitely many of the sets $V_x$ cover $[0, 1]$.
     - The least of the finitely many $\delta_x$ serves for all places.
     answer: 1
-    explanation: Each single picture $f_t$ is continuous, so for each $t$ there is such a neighbourhood. But it depends on
-      $t$, and there are infinitely many $t < \delta_x$. One neighbourhood for all of them is exactly what a film gives in
-      addition. The later lines are sound. Look in such proofs for the moment at which one choice is asked to serve for infinitely
-      many cases.
+    explanation: Each single picture $f_t$ is continuous, so for each $t$ there is such a neighbourhood. But it may depend
+      on $t$. For the clip $\frac{2tx}{t^2 + x^2}$ take the place $0$ and $\varepsilon = \frac12$. Each neighbourhood of $0$
+      contains a place $x' > 0$ with $x' < \delta_0$, and at the time $t = x'$ its brightness is $1$. In a film one can choose
+      $V_x$ and a bound for the times *together*, and this bound may have to be smaller than the $\delta_x$ of the first line.
+      The later lines are sound. Look in such proofs for the moment at which one choice is asked to serve for infinitely many
+      cases.
     lean:
       status: open
       scope: To be written.
@@ -143,7 +146,7 @@ piles:
     - This is one fixed place, and it sees $\frac n{2^{n+1}} \to 0$.
     - There the value is less than $n \cdot \frac1{n^2}$.
     - ''
-    - There $x_n^n$ is tiny.
+    - There the value is $n^{1-n} \left( 1 - \frac1n \right)$. For $n \ge 2$ this is at most $2^{1-n}$, so it tends to $0$.
     answer: 2
     explanation: At $1 - \frac1n$ the value is $\left( 1 - \frac1n \right)^n$, and it tends to $\frac1e$. The factor $n$ makes
       up for the short way to the edge, and $x^n$ has not yet died. One finds the place by asking where two factors are in
@@ -208,8 +211,9 @@ piles:
       load: 2
       belief: The place at which the greatest value is taken moves continuously.
     form: choice
-    question: You want to show that the greatest value of $x \mapsto g(x, t)$ on $[0, 1]$ depends continuously on $t$, for
-      a continuous $g$. Which step does the work?
+    question: Let $g$ be a continuous real function on $[0, 1] \times [0, 1]$, with the pictures $g_t(x) = g(x, t)$. You want
+      to show that the greatest value of $g_t$ depends continuously on $t$. Which statement gives both the continuity of the
+      family for $D$ and the step from there to the greatest values?
     options:
     - For each $x$ the value $g(x, t)$ is continuous in $t$.
     - The pictures $g_t$ form a path for $D$, and the greatest values of two functions differ by at most $D$.
@@ -219,11 +223,12 @@ piles:
     - This holds for $\frac{2tx}{t^2 + x^2}$ too, whose greatest value jumps.
     - ''
     - This gives the greatest value. It says nothing about how it changes, and the place may jump.
-    - This compares functions at one time.
+    - With $g_t = g_s + (g_t - g_s)$ this helps in the second step. It does not show that $D(g_t, g_s)$ is small.
     answer: 1
     explanation: If $D(g_t, g_s) \le \varepsilon$, then $g_t(x) \le g_s(x) + \varepsilon$ for all $x$. So the greatest value
       of $g_t$ is at most that of $g_s$ plus $\varepsilon$, and the same holds with the roles exchanged. The place of the
-      greatest value need not change continuously.
+      greatest value need not change continuously. For $g(x, t) = (2t - 1) x$ it is $0$ for $t < \frac12$ and $1$ for $t >
+      \frac12$.
     lean:
       status: open
       scope: To be written.

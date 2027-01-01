@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed minimal normal throughout.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The hypothesis says that $N$ is an elementary abelian $p$-group.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (a) takes a normal $p$-subgroup $P$, and part (b) works with a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis on $P$ and on $N$ uses normal subgroups, and part (a) shows a fixed subgroup is normal in $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) says the minimal normal subgroup lies in the centre $Z(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: 'Part (c) uses $C_G(N)$ and the index $[G : C_G(N)]$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (c) asks about divisibility of the index $[G : C_G(N)]$.'

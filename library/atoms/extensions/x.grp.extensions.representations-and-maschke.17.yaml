@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question asks about invariant subspaces, invariant complements, reducibility and direct sums of invariant subspaces, all in the sense of a representation defined there.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: It defines the regular representation of $G$ whose vector space over $\mathbb{F}_p$ is $\mathbb{F}_p[G]$ in the question.
+- atom: lin.maps.direct
+  capability: read
+  reason: The last assertion concerns the direct sum of two non-zero invariant subspaces, which is the direct sum defined there.

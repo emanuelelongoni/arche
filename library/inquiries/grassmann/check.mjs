@@ -20,11 +20,11 @@ for (const _ of range(50)) {
   zero(dot(row(add(c, w, 1.7), d), turn));
   zero(dot(row(a, w), turn));
   zero(dot(row(a, d), turn) - det([d, w, add(a, c, -1)]));
-  // every motion is a screw about its axis
+  // every motion with w other than 0 is a screw about its axis
   const h = X.pitch(m), g = X.axis(m);
   zero(size(add(velocity(m, add(g, m.slice(0, 3), any())), times(h, m.slice(0, 3)), -1)));
 }
-// two turns: the sum is a turn or a shift exactly if the lines meet
+// two turns: the sum is a turn, a shift or 0 exactly if the lines meet or are parallel; here they do not
 const sum = add([1, 0, 0, 0, 0, 0], [0, 1, 0, ...cross([0, 0, 1], [0, 1, 0])]);
 assert.deepEqual(sum.map((x) => x + 0), [1, 1, 0, -1, 0, 0]);
 assert.equal(X.pitch(sum), -0.5);
@@ -137,6 +137,14 @@ const legs = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => row([x, y, 0], [0,
 assert(range(6).every((i) => legs[0][i] - legs[1][i] + legs[2][i] - legs[3][i] === 0));
 assert.equal(solve(legs).rank, 3);
 
+// at the quarter turn: a turn to the left and a sinking with the speed rs / 2h
+for (const [r, h] of [[0.7, 1], [1.6, 0.4], [1, 3]]) X.rodsOf(X.platform(90, r, h)).forEach(([p, q]) => zero(dot(row(q, add(p, q, -1)), [0, 0, 1, 0, 0, -r / (2 * h)])));
+// a weight on four legs, with positive shares
+for (const [x, y] of [[0.5, 0.5], [0.4, 0.7]]) {
+  const f = [(1 - x) * (1 - y), x * (1 - y), x * y, (1 - x) * y], sum = legs.reduce((s, l, i) => add(s, l, f[i]), Array(6).fill(0));
+  assert(f.every((q) => q > 0));
+  zero(size(add(sum, row([x, y, 0], [0, 0, 1]), -1)));
+}
 // the platform: the determinant and the four planes vanish together, for any triangles
 for (const _ of range(60)) {
   const p = { A: range(3).map(vec), B: range(3).map(vec) }, q = X.loose(p), e = X.criterion(X.table(p));
@@ -190,6 +198,29 @@ const radial = [90, 210, 330].map((d) => X.lineOf(T(d, 5), T(d, 11)));
 zero(Math.hypot(...X.plate(radial).centre));
 assert.deepEqual(X.plate([[1, 0, 0], [1, 0, 2], [-1, 0, 5]]).shift, [1, 0]);
 assert.deepEqual(X.plate([[1, 0, 0], [0, 1, 0], [Math.SQRT1_2, Math.SQRT1_2, 1]]), {});
+// two lines that are nearly parallel: the third is drawn to their far common point, and a turn about it is left
+{
+  const mid = [240, 232], pins = [90, 210, 330].map((d) => [mid[0] + T(d, 58)[0], mid[1] - T(d, 58)[1]]), l = [[320, 296], [136, 179]].map((e, i) => X.lineOf(pins[i], e));
+  const end = X.snap(pins[2], [348, 349], l), s = X.plate([...l, X.lineOf(pins[2], end)]);
+  assert(s.centre && Math.hypot(...s.centre) > 1e6);
+  [...l, X.lineOf(pins[2], end)].forEach(([a, b], i) => zero(dot([-b, a], X.about(s.centre, pins[i])) / Math.hypot(...s.centre), 1e-8));
+  // one line twice and a parallel one: a shift is left
+  assert(X.plate([[0, 1, 0], [0, 1, 0], [0, 1, 1]]).shift);
+}
+// one rod can be removed, but not any one
+for (const s of [["000", "001", "010", "100", "110", "200"], ["000", "001", "100", "111", "201", "211"]]) {
+  const rods = s.map((n) => edges.find((e) => [e.k, ...e.a.filter((_, i) => i !== e.k)].join("") === n).row);
+  assert.equal(solve(rods).rank, 5);
+  assert.equal(rods.filter((_, i) => solve(rods.filter((_, j) => j !== i)).rank === 5).length, 4);
+}
+// the platform after the quarter turn: the sum of the squares of the sides has no part of first order
+for (const [r, h] of [[0.7, 1], [1.6, 0.4]]) {
+  const { A, B } = X.platform(90, r, h), D = range(3).map((i) => {
+    const [j, k] = range(3).filter((x) => x !== i), e = add(A[k], A[j], -1), v = vec();
+    return add(v, e, -dot(v, e) / dot(e, e));
+  });
+  zero([[0, 1], [0, 2], [1, 2]].reduce((q, [i, j]) => q + dot(add(B[i], B[j], -1), add(D[i], D[j], -1)), 0));
+}
 for (const k of range(200)) {
   const pins = [90, 210, 330].map((d) => T(d, 60)), ends = pins.map((p, i) => add(p, T(17 * k + 97 * i, 80))), l = pins.map((p, i) => X.lineOf(p, ends[i]));
   const near = X.snap(pins[2], ends[2], l.slice(0, 2)), s = X.plate([l[0], l[1], X.lineOf(pins[2], near)]);

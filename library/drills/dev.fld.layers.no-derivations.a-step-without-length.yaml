@@ -4,7 +4,7 @@ piles:
   title: Move by a small amount
   show: 2
   place: after the jumps
-  note: '*Insert $a+u\varepsilon$ and look at what stands at $\varepsilon$.* The answer is always $f''(a)u$. So the derivative decides whether an element can move.'
+  note: '*Insert $a+u\varepsilon$ and look at what stands at $\varepsilon$.* For a polynomial $f$ the answer is $f''(a)u$. If $f$ is the minimal polynomial of $a$ over $K$, then $a$ can move by $u\varepsilon$ in $K(a)$ exactly if $f''(a)u=0$.'
   items:
   - id: dev.fld.layers.no-derivations.a-step-without-length/square-moves
     marks:
@@ -58,8 +58,8 @@ piles:
     answer:
     - 1
     - 3
-    explanation: One needs $f'(a)u=0$ with $u\neq0$. For the minimal polynomials $X^3-t$ modulo $3$ and $X^6-t$ modulo $2$ the derivative is $0$. The last element
-      can both jump and creep.
+    explanation: One needs $f'(a)u=0$ with $u\neq0$ for the minimal polynomial $f$. The polynomials $X^3-t$ modulo $3$ and $X^6-t$ modulo $2$ are irreducible by Eisenstein with $t$, so they are minimal, and their derivative is $0$. The last element
+      can both jump and creep. For $X^6-t=(X^3-a^3)^2$, and $X^3-a^3$ has three different roots in an algebraic closure, since its derivative $X^2$ is $0$ only at $0$.
     lean:
       status: open
   - id: dev.fld.layers.no-derivations.a-step-without-length/inverse-rule
@@ -73,7 +73,7 @@ piles:
       load: 2
       belief: A derivation sends the inverse to the inverse of the image.
     form: choice
-    question: Let $D$ be a derivation of a field and $a\neq0$. What is $D(a^{-1})$?
+    question: Let $D$ be a derivation of a field and $a\neq0$. Which formula for $D(a^{-1})$ holds always, in every characteristic?
     options:
     - $D(a)^{-1}$
     - $-D(a)$
@@ -83,7 +83,7 @@ piles:
     - $D(a)$ may be $0$.
     - Apply $D$ to $a\cdot a^{-1}=1$.
     - ''
-    - Check the sign.
+    - In characteristic $2$ this is the same as the right answer. But it fails for $a=x$ and the usual derivative on $\mathbb{F}_3(x)$.
     answer: 2
     explanation: $0=D(1)=D(a\cdot a^{-1})=D(a)a^{-1}+aD(a^{-1})$. This holds in every characteristic.
     lean:
@@ -110,12 +110,12 @@ piles:
     options:
     - $1$
     - $x^3+1$
-    - $10x^3+10$, which is $x^3$
+    - $x^3+2$
     - $x^3$
     notes:
     - Use $(x+1)^3=x^3+1$.
     - ''
-    - $10=1$ modulo $3$, for both terms.
+    - The coefficient of $x^2$ in $(x+1)^5$ is $10$, and this is $1$ modulo $3$. So the constant term of $w$ is $1$.
     - Calculate $(x^3+1)(x+1)^2$.
     answer: 1
     explanation: '$(x+1)^5=(x^3+1)(x^2+2x+1)$. So $u=w=x^3+1$ and $v=2(x^3+1)$. The derivatives give the same: $f''''=20(x+1)^3=2(x^3+1)$, and $w=-f''''=x^3+1$.'
@@ -132,7 +132,7 @@ piles:
       load: 1
       belief: There are as many directions as the degree.
     form: numbers
-    question: Let $L$ have the degree $125$ over $M$, and let all fifth powers of elements of $L$ lie in $M$. What is the dimension over $L$ of the space of derivations
+    question: Let $L$ have characteristic $5$ and the degree $125$ over $M$, and let all fifth powers of elements of $L$ lie in $M$. What is the dimension over $L$ of the space of derivations
       of $L$ over $M$? And what is its dimension over $M$?
     rows:
     - over $L$
@@ -171,14 +171,14 @@ piles:
     - 0
     - 2
     - 3
-    explanation: The values at $x$ and $y$ are free, and they determine everything. In the third case $D(y)=-1$. In the fourth $xD(y)=1$, so $D(y)=\frac1x$.
+    explanation: The products $x^iy^j$ with $0\le i,j<p$ are a basis of $L$ over $M$, as the note at the Taylor formula shows. So the values at $x$ and $y$ are free, and they determine everything. In the third case $D(y)=-1$. In the fourth $xD(y)=1$, so $D(y)=\frac1x$.
     lean:
       status: open
 - name: test
   title: Test with derivations
   show: 2
   place: after the theorem
-  note: '*Separable, no derivation, and $KL^p=L$ say the same for finite extensions.* The third condition is often the quickest to check.'
+  note: '*For a finite extension $L$ of $K$ in characteristic $p$ three things say the same: it is separable, every derivation of $L$ over $K$ is $0$, and $KL^p=L$.* The third condition is often the quickest to check.'
   items:
   - id: dev.fld.layers.no-derivations.a-step-without-length/generated-by-powers
     marks:
@@ -189,7 +189,7 @@ piles:
       needs: []
       world: finite extensions
       load: 2
-      belief: An extension whose generator is a p-th power is separable.
+      belief: If K(a) is separable over K, then a must be a p-th power in K(a).
     form: choice
     question: Let $K=\mathbb{F}_2(t)$ and $L=K(a)$ with $a^3=t$. Is $L$ separable over $K$, and how does one see it with squares?
     options:
@@ -227,8 +227,8 @@ piles:
     - 27
     - 3
     - 1
-    explanation: $KL^3=K(a^3)$ has the degree $9$ over $K$. The derivations see only the top step. For three cube roots of independent variables one would have the
-      same degree $27$ and dimension $3$.
+    explanation: By Eisenstein with $t$ the polynomials $X^{27}-t$ and $X^9-t$ are irreducible over $K$. So $L$ has the degree $27$, and $KL^3=K(a^3)$ has the degree $9$. The derivations see only the top step. If one adjoins cube roots $x,y,z$ of the variables $r,s,t$ to $\mathbb{F}_3(r,s,t)$, one has the
+      same degree $27$, since the $27$ products $x^iy^jz^k$ with exponents below $3$ are a basis. But all third powers lie below, and the dimension is $3$.
     lean:
       status: open
   - id: dev.fld.layers.no-derivations.a-step-without-length/fault-derivation
@@ -250,7 +250,7 @@ piles:
     - So $b\in KL^p$.
     - So $b$ is separable over $K$.
     answer: 3
-    explanation: Take $a^{p^2}=t$ and $b=a^p$. All derivations send $b$ to $0$, but its minimal polynomial is $X^p-t$. Only if $KL^p$ is *all* of $L$ does separability
-      follow.
+    explanation: Take $K=\mathbb{F}_p(t)$ and $L=K(a)$ with $a^{p^2}=t$, and $b=a^p$. All derivations of $L$ over $K$ send $b$ to $0$, but its minimal polynomial is $X^p-t$, which is irreducible by Eisenstein. The equation $KL^p=L$ would say
+      that all of $L$ is separable. For a single element $b\in KL^p$ nothing follows.
     lean:
       status: open

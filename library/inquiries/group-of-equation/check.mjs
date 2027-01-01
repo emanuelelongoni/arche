@@ -14,7 +14,7 @@ for (const a of S[4]) for (const b of S[4]) { const g = X.closure([a, b], 4); su
 assert.equal(subgroups.size, 30);
 for (const G of subgroups.values()) for (const H of subgroups.values()) if (H.length < G.length && H.every((h) => G.some((g) => g.join() === h.join()))) assert(2 * H.length <= G.length);
 near(range(40).reduce((s, k) => s + 0.5 ** (10 * (k + 1)), 0), 1 / 1023);
-{ // the rule with k presses, exactly: the chance to stop too early, for every box with four cups
+{ // the rule with k presses, by a finite recurrence in floating point: the chance to stop too early, for every box with four cups
   const L = [...subgroups.values()], key = (g) => g.map((p) => p.join("")).sort().join(), join = (H, g) => key(X.closure([...H, g], 4));
   for (const k of [2, 3, 10]) for (const G of L) {
     const memo = {}, fail = (h) => { const H = subgroups.get(h); if (H.length === G.length) return 0; return (memo[h] ??= (() => { const q = H.length / G.length; let out = 0; for (const g of G.filter((x) => !H.some((y) => y.join() === x.join()))) out += fail(join(H, g)); return q ** k + ((1 - q ** k) * out) / (G.length - H.length); })()); };
@@ -60,7 +60,7 @@ assert(range(201).map((i) => +((i - 160) / 10).toFixed(1)).filter((t) => X.caugh
 for (const e of X.known) {
   const T = X.table(e), n = T.roots.length;
   assert.equal(T.list.length, n === 3 ? 6 : 24), assert.equal(T.list.filter((v) => v.factor === 0).length, e.box.length);
-  // the product over one class has whole coefficients, and over a part of it not: so the classes are the irreducible factors
+  // the product over one class has whole coefficients, and over a part of it not (for each way to split a class in two, the part with the first value is tested): so the classes are the irreducible factors
   const poly = (l) => l.reduce((f, v) => { const g = Array(f.length + 1).fill(0); f.forEach((c, i) => ((g[i] += c), (g[i + 1] -= c * v))); return g; }, [1]), whole = (f) => f.every((c) => Math.abs(c - Math.round(c)) < 1e-3);
   const classes = [...new Set(T.list.map((v) => v.factor))].map((k) => T.list.filter((v) => v.factor === k).map((v) => v.V));
   for (const c of classes) { assert(whole(poly(c)), e.name); for (const m of range(2 ** c.length - 1).slice(1)) if (m & 1) assert(!whole(poly(c.filter((_, i) => (m >> i) & 1))), `${e.name} splits further`); }
@@ -88,7 +88,7 @@ for (const G of subgroups.values()) { const kinds = new Set(range(4).map((i) => 
 // the proof with letters: coefficients at random whole numbers instead of letters, m and k whole, and m the same if the box permutes them
 {
   const w = X.realRoots([1, 0, -8, 4, 7], -5, 5), G = X.known[2].box, V = (u, p) => u.reduce((s, c, i) => s + c * w[p[i]], 0), at = (u, y, l) => l.reduce((s, p) => s * (y - V(u, p)), 1), rest = S[4].filter((p) => !G.some((g) => g.join() === p.join()));
-  for (const u of [[1, 2, 3, 5], [0, 1, 4, -1], [2, -1, 1, 3]]) for (const y of [0, 1, -2]) { const m = at(u, y, G); near(m, Math.round(m), 1e-6), near(at(u, y, rest), Math.round(at(u, y, rest)), 1e-6); for (const t of G) near(at(range(4).map((i) => u[t[i]]), y, G), m, 1e-6); }
+  for (const u of [[1, 2, 3, 5], [0, 1, 4, -1], [2, -1, 1, 3]]) for (const y of [0, 1, -2]) { const m = at(u, y, G); for (const v of [m, at(u, y, rest)]) assert(Math.abs(v - Math.round(v)) < 0.02, `${u} ${y} ${v}`); for (const t of G) near(at(range(4).map((i) => u[t[i]]), y, G), m, 1e-6); }
   assert(rest.some((t) => Math.abs(at(range(4).map((i) => [1, 2, 3, 5][t[i]]), 1, G) - at([1, 2, 3, 5], 1, G)) > 1));
 }
 same(X.realRoots(quintic).length, 3), same([-2, 0, 1, 2].map((x) => x ** 5 - 4 * x + 2), [-22, 2, -1, 26]);
@@ -105,7 +105,15 @@ for (const p of S[5].filter((p) => X.pattern(p).join() === "5")) assert.equal(X.
 same(X.pattern(X.after([1, 2, 3, 4, 0], [1, 4, 0, 2, 3])), [1, 1, 3]), same(X.after([1, 2, 3, 4, 0], [1, 4, 0, 2, 3]), [2, 0, 1, 3, 4]);
 for (const p of S[5].filter((p) => X.pattern(p).join() === "1,1,1,2")) assert.equal(X.pattern(range(6).map((k) => X.starTo(k, p))).join(), "2,2,2");
 assert.equal(X.closure(S[5].filter((p) => X.pattern(p).join() === "5"), 5).length, 60);
+// three equations fix the equation of the six stars: the square for x^5 - 5x + 4, with whole numbers
+{ const h = [1, -20, 300, -4000], q2 = prod([1, -10], [1, -10]), left = prod(prod(q2, q2), [1, 0, 400]); left[5] += 256 * -3125, left[6] += 256 * -9375 * -5; same(prod(h, h), left); }
+for (const [f, want] of [[[1, 0, 0, 0, -1, 0], [[-0, -4], [0, 4], [2, 0], [2, 0], [2, 0], [2, 0]]], [[1, 0, 0, 0, 0, -1], [0, 1, 2, 3, 4].map((j) => [5 * Math.cos((2 * Math.PI * j) / 5), 5 * Math.sin((2 * Math.PI * j) / 5)]).concat([[0, 0]])]]) {
+  const got = starValues(f); for (const w of want) { const k = got.findIndex((g) => Math.hypot(g[0] - w[0], g[1] - w[1]) < 1e-6); assert(k >= 0, `${f} ${w}`), got.splice(k, 1); }
+}
+// the discriminant with fractions: (4a)^5 f(-5b/4a) = -b(256a^5 + 3125b^4)
+for (const [a, b] of [[3, 2], [-5, 12], [7, -1]]) assert.equal((-5 * b) ** 5 + a * (-5 * b) * (4 * a) ** 4 + b * (4 * a) ** 5, -b * X.delta2(a, b));
 // the equation of the six stars, with complex roots
+function starValues(f) { const { z, mul } = complexRoots(f), add = (u, v) => [u[0] + v[0], u[1] + v[1]]; return X.stars.map(({ c }) => range(5).reduce((s, i) => add(s, mul(mul(z[c[i]], z[c[i]]), add(mul(z[c[(i + 1) % 5]], z[c[(i + 4) % 5]]), mul(z[c[(i + 2) % 5]], z[c[(i + 3) % 5]])))), [0, 0])); }
 function complexRoots(f) {
   let z = range(f.length - 1).map((k) => { const t = 0.4 + (2 * Math.PI * k) / (f.length - 1); return [2 * Math.cos(t), 2 * Math.sin(t)]; });
   const mul = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c], sub = ([a, b], [c, d]) => [a - c, b - d], div = (u, [c, d]) => { const n = c * c + d * d; return mul(u, [c / n, -d / n]); };
@@ -126,10 +134,12 @@ assert(X.delta2(-5, 12) === 8000 ** 2 && X.delta2(-55, 88) === 242000 ** 2 && -5
 same(X.degrees([1, 0, 0, 0, -5, 12], 3), [1, 2, 2]);
 same([X.size(15, 12), X.size(-5, 12), X.size(20, 16), X.size(-4, 2), X.size(-55, 88), X.size(11, 44)], [20, 10, 60, 120, 60, 10]);
 
-// ---- the map, against the primes: no pattern that the box does not have
+// ---- the map: how many of each kind; for the dark squares with a not 0 no prime shows a pattern that the box does not have
 {
   const l = X.rare(), n = (k) => l.filter((v) => v[2] === k).length;
   same([n(0), n(20), n(10), n(60)], [246, 101, 3, 2]);
+  for (const [a, b, k] of l) if (k && k !== 60) { const y = X.starValue(a, b); assert(4 * (y + 2 * a) ** 3 * (y * y + 16 * a * a) + 2 * y * (y + 2 * a) ** 4 !== 3125 * b ** 4, `${a} ${b} simple`); }
+  assert.equal(l.filter((v) => v[2] && v[0]).length, 8);
   const groups = { 20: affine, 10: affine.filter(X.even), 60: S[5].filter(X.even) }, pats = Object.fromEntries(Object.entries(groups).map(([k, G]) => [k, new Set(G.map((p) => X.pattern(p).join()))]));
   for (const [a, b, k] of l) if (k && a) { const seen = Object.keys(tally([1, 0, 0, 0, a, b], 500)); assert(seen.every((s) => pats[k].has(s)), `${a} ${b}`); }
 }

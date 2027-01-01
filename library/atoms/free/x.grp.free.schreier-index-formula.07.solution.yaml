@@ -48,6 +48,31 @@ references:
 - tech.count-edges-and-vertices
 - tech.fold-a-labelled-graph
 - tech.mutually-inverse-homs
+requires:
+- atom: grp.free.folding
+  capability: apply
+  reason: It turns the wedge of $ab$, $ba$ and $a^3$ into the five-edge folded graph whose lack of completeness makes the index infinite.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: Membership of words such as $a^{-1}ba^{-1}$, $b\,a^2\,b$ and $b^2$ is read by following walks from vertex $1$.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: The spanning tree labelled $\epsilon,a,a^2$ gives the free basis $a^3$, $ab$, $ba^{-2}$.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It gives the endomorphisms sending $x,y,z$ to $x,y,zx$ and to $x,y,zx^{-1}$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: It shows that $x,y,zx$ is a free basis once the endomorphism sending $z$ to $zx$ is seen to be an automorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It yields that the kernel $M$ has index $3$.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: It gives that $M$ has rank $4$ from its index $3$.
+- atom: grp.free.free-group-needs-rank-generators
+  capability: apply
+  reason: The last sentence says three generators cannot generate a subgroup of rank $4$ in $F_2$.
 annotations:
   technique_note:
   - '[[tech.fold-a-labelled-graph]] (proposed with this lesson); [[tech.mutually-inverse-homs]] (proposed

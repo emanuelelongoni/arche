@@ -4,8 +4,8 @@ piles:
   title: From the time to the place
   show: 2
   place: after the section on the time of a place
-  note: '*Halve the digits, deal them out, read in base two.* If the digit $1$ occurs, the time lies in a gap. Then find the
-    two ends of the gap, and walk.'
+  note: '*Halve the digits, deal them out, read in base two.* First write the time without the digit $1$ if this is possible,
+    as in $\frac13 = 0.0222\dots$ If it is not possible, the time lies in a gap. Then find the two ends of the gap, and walk.'
   items:
   - id: dev.top.compact.peano-curve.yes-and-no/place-at
     marks:
@@ -67,8 +67,8 @@ piles:
       load: 1
       belief: Every time has a list of answers.
     form: numbers
-    question: Between $\frac13$ and $\frac23$ one walks straight from $(\frac12, 1)$ to $(\frac12, 0)$. Between $\frac19$
-      and $\frac29$ one walks straight from $(\frac12, \frac12)$ to $(0, \frac12)$. Where is one?
+    question: Between $\frac13$ and $\frac23$ one walks straight and at constant speed from $(\frac12, 1)$ to $(\frac12, 0)$.
+      Between $\frac19$ and $\frac29$ one walks in the same way from $(\frac12, \frac12)$ to $(0, \frac12)$. Where is one?
     rows:
     - 'at the time $\frac59$: $x$'
     - 'at the time $\frac59$: $y$'
@@ -111,16 +111,22 @@ piles:
     - 0
     - 2
     explanation: A number has two lists exactly if it lies strictly between $0$ and $1$ and is a fraction whose denominator
-      is a power of two. One such coordinate is enough. For $(\frac34, \frac58)$ there are even four lists.
+      is a power of two. For let two lists of the same number differ for the first time in the place $n$. This place makes
+      a difference of $2^{-n}$, and the later places can make up for it only if they are all $1$ in the list with the $0$
+      and all $0$ in the other. Conversely, such a fraction has a list that ends with zeros. Change its last $1$ to $0$ and
+      all zeros after it to $1$. The sum stays the same, since the new ones together give just what was lost. So there are
+      exactly two lists. One such coordinate is enough. For $(\frac34, \frac58)$ there are even four lists.
     lean:
       status: open
       scope: To be written.
 - name: lists-and-pieces
   title: Lists and pieces
   show: 2
-  place: after the proof that everything compact comes from lists
-  note: '*Cut into finitely many small closed pieces, and name each by a few answers.* A list then names one point. A point
-    on a common edge has several names.'
+  place: after the proof that every nonempty compact space with a distance is a continuous image of the space of lists
+  note: '*Cut into finitely many small closed pieces, none of them empty. Fix a number of answers, let each list of so many
+    answers name one piece, and use every piece. Cut each piece again in this way, with diameters that tend to $0$.* In a
+    nonempty compact space with a distance each endless list then names exactly one point. A point on a common edge has several
+    names.'
   items:
   - id: dev.top.compact.peano-curve.yes-and-no/images-of-lists
     marks:
@@ -223,7 +229,7 @@ piles:
     answer: false
     explanation: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism. But the space of lists
       falls into two open pieces, the lists that begin with $0$ and those that begin with $1$, and the interval does not fall
-      into two open pieces. So some numbers must have two names, in every such system.
+      into two open pieces. So in every continuous map from the lists onto the interval some number has at least two names.
     lean:
       status: open
       scope: To be written.

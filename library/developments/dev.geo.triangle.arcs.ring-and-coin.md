@@ -47,7 +47,7 @@ The bisector at $a$ halves the angle under which one sees $b$ and $c$. By the th
 
 $$m_a^2 = bc, \qquad m_b^2 = ca, \qquad m_c^2 = ab .$$
 
-*To halve an arc is to take a square root.* A number has two square roots, and one has to be careful with the signs.
+*To halve an arc is to take a square root.* Each number of the unit circle has two square roots, and one has to be careful with the signs.
 
 :::pause
 Let $a = e^{i\alpha}$, $b = e^{i\beta}$, $c = e^{i\gamma}$ with $\alpha < \beta < \gamma < \alpha + 2\pi$. Find the three middles of the arcs. What is their product?
@@ -78,7 +78,7 @@ The points $b$, $c$ and $j$ have the same distance from $m_a$. The point $2m_a -
 
 *The difficult centre of one triangle is the easy centre of another one.*
 
-The equal distances one can compute: with square roots $u, v, w$ of $a, b, c$ such that $m_a = -vw$, $m_b = -wu$, $m_c = -uv$ one has $j = -(uv + vw + wu)$, and
+The equal distances one can compute. Take the square roots $u = e^{i\alpha/2}$, $v = -e^{i\beta/2}$, $w = e^{i\gamma/2}$ of $a, b, c$, with the angles from above. Then $m_a = -vw$, $m_b = -wu$ and $m_c = -uv$, all three at once. So one has $j = -(uv + vw + wu)$, and
 
 $$\begin{gathered}
 |m_a - j| = |uv + wu| = |v + w|, \\[2pt]
@@ -100,24 +100,24 @@ So $|AI| \cdot |IM| = R^2 - |OI|^2$. This contains the distance that we are look
 :::pause
 Find $|AI|$ from the radius $r$. Find $|IM|$ from the equal distances and the length of a chord.
 +++
-The perpendicular from $I$ to the side $AB$ has the length $r$, and the angle at $A$ is $\frac\alpha2$. So $r = |AI|\sin\frac\alpha2$. And $|IM| = |BM|$ is a chord that is seen from $A$ under $\frac\alpha2$. So it is $2R\sin\frac\alpha2$. In the product the sine cancels: $|AI| \cdot |IM| = 2Rr$.
+The perpendicular from $I$ to the side $AB$ has the length $r$, and the angle at $A$ is $\frac\alpha2$. So $r = |AI|\sin\frac\alpha2$. And $|IM| = |BM|$. The chord $BM$ is seen from $A$ under the angle $\frac\alpha2$. So its length is $2R\sin\frac\alpha2$. In the product the sine cancels: $|AI| \cdot |IM| = 2Rr$.
 :::
 
 :::atom geo.shapes.radii | Two radii know the distance
-In each triangle $|OI|^2 = R^2 - 2Rr$. There is a triangle with the circumradius $R$ and the inradius $r$ if and only if $R \ge 2r$.
+In each triangle $|OI|^2 = R^2 - 2Rr$. For given numbers $R, r > 0$ there is a triangle with the circumradius $R$ and the inradius $r$ if and only if $R \ge 2r$.
 :::
 
 Euler published this formula in 1767, and William Chapple had already found it in 1746. For the ring and the coin it gives $64 - 48 = 16$. *The centre of the coin must lie exactly $4$ from the centre of the ring.*
 
-A square is never negative. So $R \ge 2r$ in every triangle, and the coin with the radius $5$ has no place at all, although it lies easily in the ring. It would need a ring with the radius $10$. If $R = 2r$, the centres are equal, and the triangle is equilateral.
+A square is never negative. So $R \ge 2r$ in every triangle, and the coin with the radius $5$ has no place at all, although it lies easily in the ring. It needs a ring with a radius of at least $10$. If $R = 2r$, then $O = I$, and all three sides have the distance $r$ from the centre $O$ of the ring. So each has the length $2\sqrt{R^2 - r^2}$, and the triangle is equilateral.
 
 :::pause
-Now the converse. Let $R \ge 2r$. Construct a triangle with two equal sides. Put $A = (0, R)$ at the top of the ring, the coin at $J = (0, -d)$ with $d = \sqrt{R^2 - 2Rr}$, and draw the third side as the level line that touches the coin from below. What has to be shown?
+Now the converse. Let $R \ge 2r > 0$. Construct a triangle with two equal sides. Put $A = (0, R)$ at the top of the ring, the coin at $J = (0, -d)$ with $d = \sqrt{R^2 - 2Rr}$, and draw the third side as the level line that touches the coin from below. What has to be shown?
 +++
-The line has the height $-d - r$. It meets the ring in $B$ and $C$, because $d + r < R$. The middle of the lower arc is $M = (0, -R)$. The incentre of the triangle $ABC$ is on the segment $AM$, at the distance $|BM|$ from $M$. So one has to show $|BM| = |JM| = R - d$. A point $(x, y)$ of the ring has from $M$ the distance with the square $x^2 + (y + R)^2 = 2R(R + y)$. So $|BM|^2 = 2R(R - d - r) = 2R^2 - 2Rd - 2Rr = R^2 - 2Rd + d^2 = (R - d)^2$.
+The line has the height $-d - r$. It meets the ring in $B$ and $C$, because $d + r < R$: we have $(R - r)^2 - d^2 = r^2 > 0$. The middle of the lower arc is $M = (0, -R)$. The incentre of the triangle $ABC$ is on the segment $AM$, at the distance $|BM|$ from $M$. So one has to show $|BM| = |JM| = R - d$. A point $(x, y)$ of the ring has from $M$ the distance with the square $x^2 + (y + R)^2 = 2R(R + y)$. So $|BM|^2 = 2R(R - d - r) = 2R^2 - 2Rd - 2Rr = R^2 - 2Rd + d^2 = (R - d)^2$.
 :::
 
-If one takes $-d$ instead of $d$, one gets [a second triangle][^two] with two equal sides. For the ring and the coin the sides are in the ratio $2 : 2 : 1$ and $2 : 2 : 3$.
+If $R > 2r$ and one takes $-d$ instead of $d$, one gets [a second triangle][^two] with two equal sides. (For $R = 2r$ we have $d = 0$, and it is the same one.) For the ring and the coin the sides are in the ratio $2 : 2 : 1$ and $2 : 2 : 3$.
 
 [^two]: ![two]
   Ring $8$, coin $3$, distance $4$. Two of the triangles that fit.
@@ -148,9 +148,17 @@ $$|n - j| = \tfrac12(1 - 2r) = \tfrac12 - r .$$
 In each triangle that is not equilateral the incircle lies inside the circle of the nine points and touches it in exactly one point. The three excircles touch the circle of the nine points from outside.
 :::
 
-For the excircles one changes the sign of one root. Then $j$ becomes an excentre, and $1 - 2r$ becomes $1 + 2r_a$.
+For the excircles one changes the sign of one root, say of $u$. Then $j$ becomes $uv + wu - vw = 2m_a - j$, and this is the excentre $j_a$ opposite to $a$. The centre $n$ stays, because it contains only the squares. So $|n - j_a| = \frac12|j_a|^2$, as before. Now $j_a$ lies outside the circle, on the line from $a$ through $m_a$ and beyond $m_a$. Let $r_a$ be the radius of the excircle. The distance from $a$ to $j_a$ is $r_a$ divided by $\sin\frac\alpha2$, where $\alpha$ is again the angle at the corner $a$. The distance from $m_a$ to $j_a$ is that from $m_a$ to $j$, so it is $2\sin\frac\alpha2$. The product is $2r_a$.
 
-Karl Wilhelm Feuerbach found this in 1822 by computing the distances from the sides. In the triangle with the sides $13, 14, 15$ the radii are $\frac{65}{16}$ and $4$, and the centres are $\frac1{16}$ apart. In a drawing one sees only one circle.
+:::pause
+For a point $P$ outside the circle, on the line of a chord, what is the product of its distances from the two ends of the chord?
++++
+With the half chord $h$ and the distance $x > h$ from the middle of the chord it is $(x + h)(x - h) = x^2 - h^2$, and this is $|OP|^2 - R^2$.
+:::
+
+So $|j_a|^2 = 1 + 2r_a$, and $|n - j_a| = \frac12 + r_a$. This is the sum of the radii, and the circles touch from outside.
+
+Karl Wilhelm Feuerbach found this in 1822 by computing the distances from the sides. In the triangle with the sides $13, 14, 15$ the altitude to the side $14$ is $12$, and it cuts this side into $5$ and $9$. So the area is $84$. The inradius is the area divided by half the sum of the sides, $\frac{84}{21} = 4$. The circumradius is $\frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{65}8$. So the two circles have the radii $\frac{65}{16}$ and $4$, and their centres are $\frac1{16}$ apart. In a small drawing they look like one circle.
 
 ::drills touching
 
@@ -176,7 +184,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - On the unit circle the mirror image of a number is its inverse. So questions on directions of chords become questions on products.
 - If a point is hard to reach, look for a triangle in which it is easy. The incentre is the orthocentre of the middles of the arcs.
 - Compute one quantity in two ways, one that contains what you know and one that contains what you want.
-- Two circles touch if one distance is the sum or the difference of the radii. So a theorem on touching is a calculation of one length.
+- Two different circles touch exactly if the distance of their centres is the sum or the difference of the radii. So a theorem on touching is a calculation of one length.
 :::
 
 ## Problems

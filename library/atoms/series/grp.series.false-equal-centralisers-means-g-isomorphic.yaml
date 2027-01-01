@@ -12,3 +12,13 @@ source:
   last: 539
 references:
 - grp.series.chief-factor-centraliser-properties
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claim concerns chief factors of $G$ and distinguishes being $G$-isomorphic from being isomorphic as groups.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The phrase with the same centraliser in $G$ refers to the centraliser attached to a chief factor.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis compares the two chief factors as abstract groups before the conclusion asks for a $G$-isomorphism.

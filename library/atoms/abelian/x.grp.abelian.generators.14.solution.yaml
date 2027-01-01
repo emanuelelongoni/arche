@@ -31,6 +31,22 @@ references:
 - grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
 - tech.project-onto-a-factor
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The induction writes $\mathbb{Z}^n$ as $\mathbb{Z}^{n-1} \times \mathbb{Z}$ and uses the projection onto the last factor.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $\pi(H)$ is a subgroup of $\mathbb{Z}$ and the vectors with last coordinate $0$ form the kernel subgroup $H_0$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Since $\pi(H)$ is a subgroup of $\mathbb{Z}$, it equals $d\mathbb{Z}$ for some $d \geq 0$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The element $h-qw$ lies in $H_0$ because $H$ and $H_0$ are subgroups closed under sums and inverses.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: After $c=c'$, cancelling $cw$ from the equality of two expressions leaves an equality between two expressions in $H_0$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]], [[tech.take-least-exponent-and-divide]] (through $\pi(H) = d\mathbb{Z}$).'

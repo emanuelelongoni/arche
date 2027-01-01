@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.actions.class-splitting-in-normal-subgroup
 - grp.actions.normal-subgroup-orbits-equal-size
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normality of $N$ is used to make $gng^{-1}$ lie in $N$ and to make $gNg^{-1}$ all of $N$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Writing $\varphi(nxn^{-1}) = (gng^{-1})\, y\, (gng^{-1})^{-1}$ uses the definition of the conjugacy class of $x$ in $N$.
 annotations:
   technique_note:
   - None from the registry. The step is a computation with the conjugation map.

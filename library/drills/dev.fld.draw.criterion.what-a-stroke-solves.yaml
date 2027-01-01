@@ -4,7 +4,7 @@ piles:
   title: Read the circle
   show: 2
   place: after the reason why the circle works
-  note: '*The end of the diameter is the pair of sum and product.* Everything else about the equation can be seen on the axis. Watch the sign of the sum: in $x^2-sx+q$
+  note: '*If the circle meets the axis, the end of the diameter is the pair of sum and product.* The axis shows the real solutions, and a point where the circle only touches counts twice. Watch the sign of the sum: in $x^2-sx+q$
     it is hidden behind a minus.'
   items:
   - id: dev.fld.draw.criterion.what-a-stroke-solves/end-of-diameter
@@ -80,8 +80,8 @@ piles:
   title: What does the mark cost?
   show: 2
   place: after the statement about one stroke
-  note: '*Ask only for the common point.* Drawing a line or a circle costs nothing. The new mark needs the root of one number, and this number may turn out to be
-    a square already.'
+  note: '*Ask only for the common point.* Drawing a line or a circle costs nothing. The new mark needs at most one square root. The number under it may turn out to be
+    a square already, and then nothing new is needed.'
   items:
   - id: dev.fld.draw.criterion.what-a-stroke-solves/line-meets-circle
     marks:
@@ -153,7 +153,7 @@ piles:
     - ''
     - This is true, but it does not say anything about their common points.
     answer: 1
-    explanation: After subtracting, $x^2+y^2$ is gone and a line is left. The number of common points alone does not bound the degree of their coordinates.
+    explanation: After subtracting, $x^2+y^2$ is gone. Two different circles with a common point have different centres, so a line is left. The number of common points alone does not bound the degree of their coordinates.
     lean:
       status: open
 - name: tower
@@ -191,16 +191,16 @@ piles:
       needs: []
       world: real numbers
       load: 2
-      belief: Any chain of steps of degree 2 up to a field that contains z will do.
+      belief: If the last field contains a real number z, all fields below it are real.
     form: fault
-    question: Someone shows that a real number $z$ can be drawn. Which is the first line that does not follow?
+    question: The first line is given, and $z$ is real. Someone wants to conclude that $z$ can be drawn. Which is the first line that does not follow?
     lines:
     - $z$ lies in a field $E\subseteq\mathbb{C}$, and there are fields $\mathbb{Q}\subset E_1\subset E$ with steps of degree $2$.
     - So $E_1=\mathbb{Q}(\sqrt d)$ with a rational number $d$.
     - So $d>0$, and $\sqrt d$ can be drawn.
     - If all numbers of $E_1$ can be drawn, then so can the real square roots of its positive elements.
     answer: 2
-    explanation: 'Nobody has said that $E_1$ is real. It could be $\mathbb{Q}(i)$. The number $z$ can nevertheless be drawn, but one needs another reason: a complex
-      square root can be found with real ones.'
+    explanation: 'Nobody has said that $E_1$ is real. It could be $\mathbb{Q}(i)$, for example for $z=\sqrt2$ in $E=\mathbb{Q}(i,\sqrt2)$. The number $z$ can nevertheless be drawn, but one needs another reason: a complex
+      square root can be found with two real ones.'
     lean:
       status: open

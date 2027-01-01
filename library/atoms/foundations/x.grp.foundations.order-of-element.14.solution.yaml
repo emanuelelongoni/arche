@@ -28,6 +28,25 @@ references:
 - grp.foundations.order-of-power
 - tech.bezout-on-exponents
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element $x$ is given its finite order $m$, and the argument compares this with $|s(x)|$ and $|z|$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: An element of order $2$, such as the hypothetical $x^{m/2}$, is an involution by this definition.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: The theorem supplies an involution when $|G|$ is even and rules out involutions when $|G|$ is odd.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: The proposition gives that every $x$ in the finite group $G$ has finite order $m$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula yields $|x^{m/2}|=m/\gcd(m,m/2)$ and $|x^2|=m/\gcd(m,2)$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The exponent laws turn $x^m=e$ into $x=x^{m+1}=(x^2)^{(m+1)/2}$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'

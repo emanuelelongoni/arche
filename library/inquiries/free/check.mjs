@@ -25,10 +25,17 @@ for (let i = 0; i < W.length; i++) for (let j = 0; j < i; j++) {
   if (X.root(...b)) for (const u of b) assert.equal(X.root(...b).repeat(u.length / X.root(...b).length), u);
 }
 for (let i = 0; i < W.length; i++) for (let j = 0; j < i; j++) for (let k = 0; k < j; k++) { const b = [W[i], W[j], W[k]], t = X.twice(b); assert.equal(X.remnants(b).includes(""), t !== null); if (t) assert(reads(b, t[0].map((q) => b[q]).join("")) > 1); }
+assert.equal(X.twice(["a", "a"]), null), assert.deepEqual(X.remnants(["a", "a"]), []), assert.equal(X.twice(["a", "a", "ab", "bb"]), null); // a brick that is given twice counts once
 assert.equal(reads(["a", "ab", "ba"], "aba"), 2);
 assert.deepEqual(X.lists.map((b) => { const t = X.twice(b); return t && t[0].map((i) => b[i]).join("").length; }), [10, null, 10, null]);
 for (let n = 1; n < 8; n++) assert.equal(reads(["a", "ab", "bb"], "a" + "b".repeat(n)), 1);
 assert.deepEqual([X.bricksSay(["a"], []), X.bricksSay(["a", "ab"], ["aab"]), X.bricksSay(["aba"], ["ab"])], ["Now lay another brick below.", "Both rows are aab. It can be read in two ways.", "a sticks out above."]);
+// a first brick beside which no other brick fits is spoken of, and only then: compared with a trial of all bricks
+for (const list of X.lists) for (const b of list) {
+  const fits = list.some((c) => c !== b && (b.startsWith(c) || c.startsWith(b)));
+  for (const says of [X.bricksSay([b], [], list), X.bricksSay([], [b], list)]) assert.equal(says.startsWith("Now lay"), fits, b);
+}
+assert.deepEqual(X.lists.map((list) => list.filter((b) => !X.canBegin([b], list)).join()), ["baab", "", "bab", "bb"]);
 // machines
 for (const k of ["half", "thirds"]) { const { l, m, exact } = X.kinds[k]; assert.equal(l + m <= 1, k === "half"); const s = new Set(); for (let n = 0; n <= 10; n++) for (const w of X.words(n)) s.add(key(X.machine(w, ...exact))); assert.equal(s.size, 2 ** 11 - 1); }
 assert(X.sameMap("TDD", "DTT", X.kinds.gold));
@@ -73,6 +80,10 @@ assert.notDeepEqual(X.run(ab(X.fool), [1, 0], 2), [1, 0]);
   for (const [f, h] of [[mir, mir], [mir, rot], [rot, mir], [rot, rot]]) assert(dist(go(long, f(1, 2, 3), h(2.2, -1, 0.5))) < 1e-9);
   assert(dist(go(X.fool, mir(1, 2, 3), rot(2.2, -1, 0.5))) > 0.1);
 }
+{ // the old word with a mirroring
+  const go = { x: ([u, v]) => [1 - v, 1 + u], X: ([u, v]) => [v - 1, 1 - u], y: ([u, v]) => [u, -v], Y: ([u, v]) => [u, -v] };
+  assert.deepEqual([...X.fool].reverse().reduce((p, s) => go[s](p), [0, 0]).map((v) => v + 0), [8, 0]);
+}
 { const D = (x) => x / 2, T = (x) => x / 2 + 1, D1 = (x) => 2 * x, T1 = (x) => 2 * (x - 1); for (const x of [0, 1, 5.5]) assert.equal(T(D1(T(D1(T1(D(x)))))), x); }
 assert.equal([5, 4, 6, 3, 2, 1].reduce((a, b) => (a * b) / X.gcd(a, b)), 60);
 // small worlds
@@ -100,7 +111,7 @@ assert(X.fooled("aaabaBBBAB", 3) && X.fooled("aaabaBBBAB", 5) && !X.fooled("aaab
 for (let n = 1; n <= 7; n++) for (const w of free(n)) { assert(Math.max(...X.matrix(w, 2).map(Math.abs)) <= 3 ** n); if (n < 7) assert(odd.filter((p) => X.fooled(w, p)).length <= n); }
 assert.deepEqual([X.smallSays("aaa", 3), X.smallSays("aaa", 5), X.fooledSay("aaa")], ["All 9 places come back. The word fools the world with 3.", "5 of 25 places come back. The world with 5 notices this word.", "Of the worlds with 3, 5, 7 and 11 it fools: 3."]);
 // rounds
-for (const m of [0.3, 1, 1.7, 2.4]) { let p = [0.7, -1.1]; for (let i = 0; i < 5; i++) { const q = X.round(p, m); near(X.kept(p, m), X.kept(q, m), 1e-6); near(X.kept(p, m), (1 - m / 2) * (p[0] ** 2 + p[1] ** 2) + (m / 2) * (p[0] + p[1]) ** 2, 1e-6); p = q; } }
+for (const m of [0.3, 1, 1.7, 2.4]) { let p = [0.7, -1.1]; for (let i = 0; i < 5; i++) { const q = X.round(p, m); near(X.kept(p, m), X.kept(q, m), 1e-6); near(X.kept(p, m), ((2 + m) / 4) * (p[0] + p[1]) ** 2 + ((2 - m) / 4) * (p[0] - p[1]) ** 2, 1e-6); p = q; } }
 for (let k = 3; k <= 30; k++) for (let j = 1; j < k; j++) if (2 * j !== k) assert(id(X.matrix("Ba".repeat(k), X.closing(k, j)), 1e-6));
 near(X.closing(6), 1), near(X.closing(5), 1.1755, 1e-4), near(X.closing(5, 2), 1.9021, 1e-4), near(X.closing(10), (Math.sqrt(5) - 1) / 2), near(2 - X.closing(10) ** 2, (1 + Math.sqrt(5)) / 2), near(Math.cos(Math.PI / 5), (1 + Math.sqrt(5)) / 4);
 assert(id(X.matrix("Baaaa".repeat(6), 0.5))), assert.equal("Baaaa".repeat(6).length, 30);
@@ -108,7 +119,14 @@ assert(id(X.matrix("Baaaa".repeat(6), 0.5))), assert.equal("Baaaa".repeat(6).len
   const m = Math.SQRT2 - 1; for (let n = 1; n <= 8; n++) for (const w of free(n)) assert(!id(X.matrix(w, m), 1e-9)); }
 near(-1 - Math.SQRT2, -2.414, 1e-3), near(-Math.sqrt(3) - 1, -2.73, 5e-3), near(-Math.sqrt(5) - 1, -3.23, 1e-2), near((-Math.sqrt(5) - 1) / 2, -1.61, 1e-2);
 assert.deepEqual([1, 2, 0.5, 0.7].map(X.roundsSays).map((s) => s.slice(0, 20)), ["After 6 rounds the p", "The points run away ", "The points stay on a", X.roundsSays(0.7).slice(0, 20)]);
+// the slider: each step of the buttons is a setting of the slider, also from the root of 2 less 1
+assert.equal(X.nudge(Math.SQRT2 - 1, 1), 0.4145), assert.equal(X.nudge(Math.SQRT2 - 1, -1), 0.414), assert.equal(X.nudge(0.1, -1), 0.1), assert.equal(X.nudge(2.3, 1), 2.3);
+for (let i = 0; i < 4400; i++) { const a = +(0.1 + i * 0.0005).toFixed(4), b = +(0.1 + (i + 1) * 0.0005).toFixed(4); assert.equal(X.nudge(a, 1), b), assert.equal(X.nudge(b, -1), a); }
+assert.equal(X.nearest(0.1), null), assert.equal(X.nearest(0.1, 63).rounds, 63), assert.equal(X.nearest(0.389).rounds, 16);
 assert.equal(X.nearest(1).rounds, 6), assert.equal(X.nearest(X.closing(5)).rounds, 5), assert.equal(X.nearest(1.176).rounds, 5);
+for (const m of [2, 2.3]) { const s = X.walk(m, 12).map((p) => p.map(Math.abs)); s.forEach((p, i) => { assert(Math.abs(p[0] - p[1]) > 1 - 1e-9); if (i) assert(Math.max(...p) >= Math.max(...s[i - 1]) + 1 - 1e-9); }); }
+{ let [p, q] = [1n, 7n]; const l = X.walk(0.5, 30); for (let n = 1; n <= 30; n++) { assert(p % 2n !== 0n), near(l[2 * n][0], Number(p) / (2 * 4 ** (n - 1)), 1e-6); [p, q] = [q, 7n * q - 16n * p]; } }
+for (const n of [3, 4, 5]) assert(id(X.matrix(("B" + "a".repeat(n * n)).repeat(6), 1 / n), 1e-6));
 // four more
 { let L = [[[1, 1, 1], ""]]; const seen = new Set(["1,1,1"]); for (let n = 1; n <= 7; n++) { L = L.flatMap(([p, w]) => [0, 1, 2].map((i) => [p.map((v, j) => (i === j ? p[0] + p[1] + p[2] : v)), i + w])); for (const [p] of L) { assert(!seen.has(`${p}`)); seen.add(`${p}`); } } }
 { const e = [[2n, 1n], [1n, 2n]]; assert.equal(key(X.machine("DTTD", ...e)), key(X.machine("TDDT", ...e))), assert.equal(key(X.machine("DT", ...e)), "1,1,2,1"), assert.equal(key(X.machine("TD", ...e)), "1,1,1,1"); }

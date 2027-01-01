@@ -38,7 +38,7 @@ piles:
     - the angle in degrees
     answer:
     - 144
-    explanation: $360^\circ - 216^\circ = 144^\circ$. The turn runs with the clock, so the triangles stand outside. An isosceles triangle cannot have the
+    explanation: $360^\circ - 216^\circ = 144^\circ$. The turn runs with the clock, so each tip is on the right of its side. If no corner points inwards, this is outside. An isosceles triangle cannot have the
       angle $216^\circ$ at its tip. A turn by more than half a circle is the same as a smaller one in the other direction, and this puts the tip on the
       other side.
     lean:
@@ -48,21 +48,21 @@ piles:
     marks: {purpose: choose-the-rounds, capability: select, about: [geo.shapes.polygons], needs: [], world: a quadrilateral, load: 2, belief: Each round
         makes the polygon more regular.}
     form: choice
-    question: A crooked quadrilateral runs against the clock. Which two rounds make a square of it, or a point?
+    question: Which two rounds make a square or a point of every quadrilateral?
     options:
-    - squares outside, then middles
-    - squares outside, twice
-    - middles, twice
-    - squares inside, then squares outside
+    - $k = 3$ and then $k = 2$, squares on the right of each side and then middles
+    - $k = 3$ twice
+    - $k = 2$ twice
+    - $k = 1$ and then $k = 3$, squares on the left and then squares on the right
     notes:
     - ''
-    - The part $e_2$ is still there.
-    - The part $e_3$ is still there.
-    - The part $e_2$ is still there, and the squares are lost.
+    - The part $e_2$ can still be there.
+    - The part $e_3$ can still be there.
+    - The part $e_2$ can still be there, and the squares are lost.
     answer: 0
-    explanation: The first round deletes $e_3$ and the second one $e_2$. It is tempting to repeat a good step. But squares outside twice delete the same
-      part twice, and middles twice, too. The rounds must be *different*. Squares inside and then outside delete the two parts that are squares. What remains
-      is a segment that is run to and fro.
+    explanation: The first round deletes $e_3$ and the second one $e_2$. It is tempting to repeat a good step. But the same round twice deletes only
+      one part. This is enough for special quadrilaterals in which the other part was missing, and not for every one. The rounds $1$ and $3$ delete the two
+      parts that are squares. What remains is a segment that is run to and fro, or a point.
     lean:
       status: open
       scope: To be written.
@@ -87,7 +87,8 @@ piles:
     - It depends on the hexagon.
     answer: 0
     explanation: Only the mean and $e_5$ are left, and $\zeta^5 = \zeta^{-1}$. Each round deletes exactly the part with its own number. The part $e_1$ would
-      run against the clock, but it is the first one to disappear. If one leaves out the round $k = 1$ in place of $k = 5$, the direction is the other one.
+      run against the clock, but it is the first one to disappear. If one leaves out the round $k = 1$ in place of $k = 5$, then $e_1$ is left, a
+      hexagon against the clock, or a point if this part was missing.
     lean:
       status: open
       scope: To be written.

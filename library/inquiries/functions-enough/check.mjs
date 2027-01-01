@@ -12,13 +12,17 @@ for (let k = 0; k < 3000; k++) {
   at.forEach((t) => close(X.between(h, t), level, 1e-6));
 }
 
+assert.deepEqual(X.stretches([35, 60, 82, 82, 70, 30, 14, 20], 82), [2]);
+assert.deepEqual(X.stretches([5, 60, 82, 55, 70, 30, 14, 5], 5), [7]);
+
 // two readings one after the other give the sine
 for (let k = 0; k < 500; k++) {
   const t = 7 * rnd(), a = 0.1 + 2.9 * rnd(), [u, v] = X.delayed(t, a);
   close((u * Math.cos(a) - v) / Math.sin(a), Math.sin(t), 1e-7);
 }
 
-// the photographs: no crossing is never seen, and the number is always odd; in space the bridges are apart
+// the photographs from the sampled, slightly offset directions: the number of crossing pairs is odd. From some exceptional
+// directions towns or bridges fall together instead, and the number can be 0. In space the bridges are apart
 for (const N of Object.values(X.networks)) {
   for (let a = 0; a < 360; a += 3) for (let b = -90; b <= 90; b += 5) {
     const n = X.crossings(X.photograph(N.towns, (a * Math.PI) / 180 + 1e-4, (b * Math.PI) / 180 + 1e-4), N.bridges).length;
@@ -35,6 +39,8 @@ assert(X.sameShape(X.kite, X.kite.map(([x, y]) => [4 - x, 3 - y])));
 
 // stations
 assert.equal(X.lowest([[0, 10], [10, 4]], 3), 7), assert.equal(X.highest([[0, 10], [10, 4]], 3), 11);
+// 11 at km 3 and 6 at km 4 are allowed one by one, but not together
+assert(X.lowest([[0, 10], [10, 4]], 4) <= 6 && X.highest([[0, 10], [10, 4]], 4) >= 6 && X.highest([[0, 10], [10, 4], [3, 11]], 4) >= 10 && X.lowest([[0, 10], [10, 4], [3, 11]], 4) > 6);
 assert.equal(X.lowest([[0, 10], [10, 0]], 3), 7), assert.equal(X.highest([[0, 10], [10, 0]], 3), 7);
 for (let k = 0; k < 500; k++) {
   const st = range(3).map(() => [20 * rnd(), 8 * rnd()]);
@@ -49,9 +55,12 @@ for (let k = 0; k < 500; k++) {
 
 // three of the five sheets, everywhere, also on the edges of the cells
 for (let i = 0; i <= 150; i++) for (let j = 0; j <= 150; j++) assert([0, 1, 2, 3, 4].filter((q) => X.dark(i / 150, j / 150, q)).length >= 3);
-for (const q of range(5)) for (const [a, b] of X.blocks(q)) for (const x of [a + 1e-6, (a + b) / 2, b - 1e-6]) assert(!X.inStreet(x, q));
+for (const q of range(5)) for (const [a, b] of X.blocks(q)) for (const x of a < b ? [a, a + 1e-6, (a + b) / 2, b - 1e-6, b] : [a]) assert(!X.inStreet(x, q));
+assert.deepEqual([0, 1, 2, 3, 4].map((q) => X.blocks(q).filter(([a, b]) => a === b)), [[[0, 0]], [], [], [], [[1, 1]]]);
+assert.equal(X.darkSheets((245 - 195) / 250, 1 - (206 - 6) / 250), 5);
 
-// the five functions: two steps of the construction, and one rough guess with five sixths
+// the five functions: two refinements for illustration, tested at sampled points, and one vote with five sixths.
+// They do not keep to the reserve of the proof: the second change is larger than the reserve of the first step.
 {
   const phi = range(5).map(() => () => 0), steps = [3, 300];
   let size = 1;

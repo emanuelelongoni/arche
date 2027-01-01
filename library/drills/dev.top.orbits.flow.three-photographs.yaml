@@ -4,7 +4,7 @@ piles:
   title: When will it be back?
   show: 2
   place: after three-halves
-  note: '*Add and subtract the times of return.* What is the smallest positive one that you get?'
+  note: '*Add and subtract the times of return.* Is there a smallest positive one among those that you get, or do they come as near to $0$ as one likes?'
   items:
   - id: dev.top.orbits.flow.three-photographs/common-period
     marks:
@@ -17,7 +17,7 @@ piles:
       load: 1
       belief: The least period is one of the times that were seen.
     form: choice
-    question: A lamp under a flow is at the same place at the times $0$, $\frac34$ and $\frac{5}{6}$, and it does move. What is the longest its least period
+    question: A lamp under a flow on a metric space is at the same place at the times $0$, $\frac34$ and $\frac{5}{6}$, and it does move. What is the longest its least period
       can be?
     options:
     - $\frac34$
@@ -46,7 +46,7 @@ piles:
       load: 2
       belief: Two irrational times always mean rest.
     form: choice
-    question: For which pairs of times of return can one be sure that the point rests?
+    question: A point moves under a flow on a metric space. For which pairs of times of return can one be sure that it rests?
     many: true
     options:
     - $\sqrt2$ and $\sqrt8$
@@ -61,8 +61,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: 'What counts is whether the quotient is a fraction. $\sqrt8 : \sqrt2 = 2$ is one, so the point may go round in $\sqrt2$ seconds. For $1$
-      and $1.4142$ both are multiples of $0.0002$.'
+    explanation: 'What counts is whether the quotient is a fraction. If it is not, the two times are not multiples of one positive number. So the closed group of all times of return is $\mathbb R$, and the point rests. $\pi$ is known to be irrational. And $\sqrt3 : \sqrt2 = \frac pq$ would give $2p^2 = 3q^2$, where the prime $3$ occurs an even number of times on the left and an odd number of times on the right. But $\sqrt8 : \sqrt2 = 2$ is a fraction, so the point may go round in $\sqrt2$ seconds. And $1$ and $1.4142$ are both multiples of $0.0002$.'
     lean:
       status: open
       scope: To be written.
@@ -78,11 +77,10 @@ piles:
       load: 2
       belief: The law of a flow alone gives the three kinds of motion.
     form: yesno
-    question: A point moves in jumps, without continuity, but still $\varphi_s(\varphi_t(x)) = \varphi_{s+t}(x)$ holds for all times. It is back after $1$
+    question: For all times $s$ and $t$ let $\varphi_0(x) = x$ and $\varphi_s(\varphi_t(x)) = \varphi_{s+t}(x)$, but let nothing be said about continuity. A point is back after $1$
       and after $\sqrt2$ seconds. Must it rest?
     answer: false
-    explanation: The numbers $m + n\sqrt2$ form a group $G$ that is not all of $\mathbb R$. Let the places be the classes of numbers that differ by a member
-      of $G$, and let $t$ be added. Each point is back exactly at the times in $G$. Only continuity carries rest from these times to all others.
+    explanation: The numbers $m + n\sqrt2$ form a group $G$ that is not all of $\mathbb R$. Let the places be the classes of numbers that differ by a member of $G$, any two of them at the distance $1$, and let $t$ be added. Each point is back exactly at the times in $G$. Every open interval of time contains members of $G$ and members of $\frac12 + G$. At these the point is at two different places, at the distance $1$ from each other. So its way is continuous at no time. Only continuity carries rest from the times in $G$ to all others.
     lean:
       status: open
       scope: To be written.
@@ -90,7 +88,7 @@ piles:
   title: Photograph of a flow?
   show: 2
   place: after the half turn
-  note: '*Look for an obstacle.* Does the step undo itself? Does a cycle stand alone? Would two points have to meet?'
+  note: '*Look for an obstacle.* Can the step be undone, and continuously? Does a cycle of two or more points stand alone among the cycles of its length? Would two points have to meet?'
   items:
   - id: dev.top.orbits.flow.three-photographs/which-steps
     marks:
@@ -120,7 +118,7 @@ piles:
     - 0
     - 3
     explanation: For $x \mapsto \frac x2$ take $2^{-t}x$. Turning by any angle is a step of a steady rotation. $x^2$ on the line takes $1$ and $-1$ to the
-      same place. And $-2x$ would have to carry $1$ past the resting point $0$.
+      same place. For $T(x) = -2x$ the point $0$ would rest during the whole flow, since $T(\varphi_s(0)) = \varphi_s(T(0)) = \varphi_s(0)$ and $0$ is the only point that $T$ leaves in place. The way from $1$ to $-2$ would meet it, and two points never meet.
     lean:
       status: open
       scope: To be written.

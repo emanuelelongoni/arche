@@ -2,7 +2,7 @@
 import { inquiries, links, pageOf, plan, type Inquiry } from "../inquiries";
 import { developments } from "../developments";
 import { inline, plainText } from "../render";
-import { arcs as arcPages, subjects as subjectPages, turns as atlasPages, written, type Treatise } from "../treatises";
+import { subjects as subjectPages, written, writtenArc, writtenTurn, type Treatise } from "../treatises";
 import { layCrown, type Tie } from "./layout";
 import { clearing, type CrownIn, type InquiryIn, type PageIn } from "./types";
 
@@ -82,8 +82,8 @@ export function crownData(): CrownIn {
     parts: parts.map(({ s }) => ({ id: s.id, title: plainText(s.title), about: plainText(s.about), page: pageIn(written(s.id), "treatise") })),
     inquiries: units,
     links: ties.map((t) => [t.from, t.to, t.weight, t.need ? 1 : 0]),
-    ideas: arcs.map((a) => ({ id: a.id, title: plainText(a.title), about: plainText(a.idea), page: pageIn(arcPages().get(a.id), "arc"), steps: a.steps.map(([name, says]) => ({ at: at.get(name)!, says: plainText(says) })) })),
-    questions: turns.map((u) => ({ id: u.id, title: plainText(u.title), about: plainText(u.question), page: pageIn(atlasPages().get(u.id), "atlas"), steps: [u.root, ...u.through].map((name) => ({ at: at.get(name)!, says: "" })) })),
+    ideas: arcs.map((a) => ({ id: a.id, title: plainText(a.title), about: plainText(a.idea), page: pageIn(writtenArc(a.id), "arc"), steps: a.steps.map(([name, says]) => ({ at: at.get(name)!, says: plainText(says) })) })),
+    questions: turns.map((u) => ({ id: u.id, title: plainText(u.title), about: plainText(u.question), page: pageIn(writtenTurn(u.id), "atlas"), steps: [u.root, ...u.through].map((name) => ({ at: at.get(name)!, says: "" })) })),
     home: lay(false),
     tall: lay(true),
   });

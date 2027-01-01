@@ -28,7 +28,7 @@ export default function Jump() {
     <>
       <Choose names={[...RIDDLES.map((_, i) => `Riddle ${i + 1}`), "With 1 in place of 2"]} at={n} on={(i) => (go(i), put(""))} label="Which matrix" />
       <div className="duo">
-        <svg viewBox="0 0 300 300" className="art art--square twoparts" role="img" aria-label={`The plane with its two parts. The first column is (${now[0]}, ${now[2]})`}>
+        <svg viewBox="0 0 300 300" className="art art--square twoparts" role="img" aria-label={`The plane with the two parts A and B, which leave out the two diagonals. The first column is (${now[0]}, ${now[2]})`}>
           <path className="twoparts__a" d="M150 150L6 6L6 294ZM150 150L294 6L294 294Z" />
           <text x={24} y={155}>
             A
@@ -91,7 +91,7 @@ export default function Jump() {
             )}
             {done && (
               <p>
-                You have multiplied by <Word w={[...done].reverse().join("")} />.{back && !home && !one && done.length > 7 ? " If the entries grow, you go the wrong way." : ""}
+                You have multiplied by <Word w={[...done].reverse().join("")} />.{back && !home && !one && done.length > 7 ? " If an entry grows in absolute value, you are moving away from the identity." : ""}
               </p>
             )}
           </div>

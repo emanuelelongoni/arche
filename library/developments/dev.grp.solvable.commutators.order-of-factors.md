@@ -17,7 +17,7 @@ Try it.
 
 In the end two books have changed places, and the third is where it was. This is always so. Which two they are depends on the order. So [the order matters, but not as much as it could][^half]. Only three of the six results occur.
 
-[^half]: There are $720$ orders. Each of the three results comes from $240$ of them.
+[^half]: There are $720$ orders, and each of the three results comes from $240$ of them. For rename the three books in the same way in all six factors. This turns an order into another one, and its result is renamed too. So the three results occur equally often.
 
 :::write guess line
 What do you think decides which results can occur? Would you expect the same for the eight elements $\pm 1, \pm i, \pm j, \pm k$ of the quaternion group, where $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$?
@@ -54,9 +54,9 @@ Let $g_1, \dots, g_n$ be elements of a group $G$. If one multiplies them in anot
 :::pause
 What does this say about the three books and about the quaternion group? Find $G'$ first.
 +++
-With three books $[(1\,2), (1\,3)] = (1\,2\,3)$. A commutator always contains each exchange twice, so it is an even rearrangement. Hence $G'$ consists of $e$ and the two cycles of length three. The product of all six elements contains three exchanges, so it is odd, and the odd ones form the other coset.
+With three books $[(1\,2), (1\,3)] = (1\,2\,3)$. Write $a$ and $b$ as products of exchanges. Backwards these products give $a^{-1}$ and $b^{-1}$. So $aba^{-1}b^{-1}$ is a product of an even number of exchanges, and it is an even rearrangement. Hence $G'$ consists of $e$ and the two cycles of length three. The product of all six elements contains three exchanges, so it is odd, and the odd ones form the other coset.
 
-In the quaternion group $[i, j] = ij \cdot (-i)(-j) = k \cdot k = -1$. As a sign can always be pulled to the front, each commutator is $1$ or $-1$. So $G' = \{1, -1\}$. And $1 \cdot (-1) \cdot i(-i) \cdot j(-j) \cdot k(-k) = -1$. So only $1$ and $-1$ can occur.
+In the quaternion group $[i, j] = ij \cdot (-i)(-j) = k \cdot k = -1$. The signs commute with everything, and any two of $i, j, k$ satisfy $ab = -ba$ if they are different. So $ab = \pm ba$ for all $a, b$ in the group, and each commutator is $1$ or $-1$. So $G' = \{1, -1\}$. And $1 \cdot (-1) \cdot i(-i) \cdot j(-j) \cdot k(-k) = -1$. So only $1$ and $-1$ can occur. If one exchanges the neighbours $-i$ and $j$ here, the result is $1$.
 :::
 
 In both cases [every element of the coset occurs][^denes].
@@ -77,9 +77,9 @@ $aN \cdot bN = bN \cdot aN$ means $abN = baN$. As $ab = [a, b]ba$, this says tha
 Let $G$ be a group. Then $G'$ is a normal subgroup, and $G/G'$ is commutative. A quotient $G/N$ is commutative if and only if $G' \subseteq N$.
 :::
 
-$G'$ is normal, because conjugating turns commutators into commutators. So among all $N$ that make the quotient commutative, $G'$ is the smallest one. *$G/G'$ is the largest commutative image of $G$.* It is called the *abelianisation* of $G$. The criterion also shows how to find $G'$ without computing all commutators. A normal subgroup with commutative quotient bounds it from above, and a few commutators bound it from below.
+$G'$ is normal, because conjugating turns commutators into commutators. So among all $N$ that make the quotient commutative, $G'$ is the smallest one. *$G/G'$ is the largest commutative image of $G$.* It is called the *abelianisation* of $G$. The criterion also shows how to find $G'$ without computing all commutators. A normal subgroup with commutative quotient bounds it from above, and the subgroup that some commutators generate bounds it from below. If the two are equal, one has found $G'$.
 
-[For example][^square] take the eight symmetries of a square, with the quarter turn $r$ and a reflection $s$. We have $srs^{-1} = r^{-1}$, so $[s, r] = r^{-2} = r^2$. And the quotient by $\{e, r^2\}$ has four elements, so it is commutative. Hence $G' = \{e, r^2\}$.
+[For example][^square] take the eight symmetries of a square, with the quarter turn $r$ and a reflection $s$. We have $srs^{-1} = r^{-1}$, so $[s, r] = r^{-2} = r^2$. The subgroup $\{e, r^2\}$ is normal, because $r^2$ commutes with $r$ and $sr^2s^{-1} = r^{-2} = r^2$. The quotient by it has four elements, so it is commutative. Hence $G' = \{e, r^2\}$.
 
 [^square]: ![square]
   The eight symmetries in four pairs $\{g, r^2g\}$. Between the pairs the order does not matter.
@@ -110,7 +110,7 @@ $A_4/V$ has three elements. An element $x$ of it satisfies $x^3 = e$, so its ima
 
 ## A set that is almost a subgroup
 
-The set of the commutators contains $e$. With an element it contains its inverse and all its conjugates. In all groups that we have met it is even a subgroup.
+The set of the commutators contains $e$. With an element it contains its inverse and all its conjugates. In all groups that we have met it is even a subgroup, [also in $S_5$][^sfive].
 
 :::atom grp.solvable.false-derived-subgroup-is-set-of-commutators | Is every element of $G'$ a commutator?
 Let $G$ be a group. Then every element of $G'$ is of the form $aba^{-1}b^{-1}$.
@@ -122,9 +122,11 @@ A group in which one can see it [is made from vectors](/atom/grp.solvable.false-
 
 $$(u, A)(v, B) = (u + v,\; A + B + C),$$
 
-where $C$ has the entry $u_iv_j$ for $i < j$. In the other order $v_iu_j$ stands there instead. So the commutator of the two is $(0, D)$ with the entries $u_iv_j + v_iu_j$. All sums of such tables belong to $G'$, and these are all $64$ tables, for with two different unit vectors $D$ has a single $1$, in any place one likes. *Now count.* If $u$ and $v$ span a plane, $D$ depends only on this plane, for $u + v$ and $v$ give the same $D$. Otherwise $D = 0$. There are $35$ planes in the space with $16$ vectors, since $15 \cdot 14$ pairs belong to them and $3 \cdot 2$ to each. So at most $36$ of the $64$ elements are commutators.
+where $C$ has the entry $u_iv_j$ for $i < j$. In the other order $v_iu_j$ stands there instead. So the commutator of the two is $(0, D)$ with the entries $u_iv_j + v_iu_j$. All sums of such tables belong to $G'$, and these are all $64$ tables, for with two different unit vectors $D$ has a single $1$, in any place one likes. *Now count.* If $u$ and $v$ span a plane, $D$ depends only on this plane, for $u + v$ and $v$ give the same $D$. Otherwise $D = 0$. There are $35$ planes in the space with $16$ vectors, since $15 \cdot 14$ pairs belong to them and $3 \cdot 2$ to each. So at most $36$ of the $64$ elements are commutators. (It is exactly $36$, for different planes give different $D$. To see this, let $M$ be the table with the entry $u_iv_j + v_iu_j$ for *all* $i, j$. It is known from $D$, for it is symmetric and has $0$ on the diagonal. And it sends a vector $x$ to $(v \cdot x)u + (u \cdot x)v$. If $u$ and $v$ are independent, the two numbers $v \cdot x$ and $u \cdot x$ take all four pairs of values, so the values of $M$ fill the plane.)
 
-[^ninetysix]: This was found by a computer that went through all of them.
+[^sfive]: Every commutator in $S_5$ is even. An even rearrangement that is not $e$ is a cycle of three letters, a cycle of five, or a product of two exchanges without a common letter. In the first two cases put the letters round a regular triangle or pentagon, and let $r$ be the cycle, a rotation by one corner. In the third case put the four letters round a square such that the rearrangement is the half turn $r^2$, with $r$ the quarter turn. Let $s$ be a reflection. As $srs^{-1} = r^{-1}$, we get $[s, r^k] = r^{-2k}$. For three letters $[s, r] = r^{-2} = r$, for five letters $[s, r^2] = r^{-4} = r$, and for the square $[s, r] = r^{-2} = r^2$. So every even rearrangement is a single commutator. The other groups that we have met have fewer than $96$ elements.
+
+[^ninetysix]: This is found with a computer, which counts the commutators in each group of a list of all groups with at most $96$ elements. Such a list is part of the program GAP. A group with $96$ elements in which one needs a product consists of the triples $(q, v, t)$ with $q$ in the quaternion group, $v$ in a group $\{0, a, b, c\}$ in which $x + x = 0$ for each $x$, and $t$ modulo $3$. Here $t = 1$ acts on the others by $i \to j \to k \to i$ and $a \to b \to c \to a$. Its $G'$ has $32$ elements, and $29$ of them are commutators.
 
 :::write whole-proof proof | The smallest price, with nothing in front of you
 Let $G$ be a group and $G'$ the subgroup that is generated by all commutators $[a, b] = aba^{-1}b^{-1}$. Prove that $G'$ is normal, and that for a normal subgroup $N$ the group $G/N$ is commutative if and only if $G' \subseteq N$.
@@ -140,7 +142,7 @@ Let $N$ be normal. The cosets $aN$ and $bN$ commute exactly if $abN = baN$, that
 This was your guess about what decides:
 :::
 
-What decides is the coset of $G'$ in which the product lies. The order only chooses an element of this coset. For the quaternion group $G' = \{1, -1\}$. So a product of as many quaternions as you like has at most two results, and they differ only in the sign. Take four of the eight elements and try to get both.
+The coset of $G'$ in which the product lies says what is possible. The order only chooses an element of this coset. If one multiplies all elements of a finite group, each once, every element of the coset occurs. For a shorter list perhaps only some of them do. For the quaternion group $G' = \{1, -1\}$. So a product of as many quaternions as you like has at most two results, and they differ only in the sign. Compare the orders of $1, -1, i, -i$ with those of $i, -i, j, -j$.
 
 ## What to take with you
 
@@ -150,8 +152,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - $ab = [a, b]ba$. A commutator is the price for exchanging two neighbours.
 - All products of the same elements lie in one coset of $G'$, whatever the order.
 - $G/N$ is commutative exactly if $N$ contains $G'$.
-- To find $G'$, take a normal subgroup with commutative quotient and a few commutators.
-- Every homomorphism to a commutative group is one of $G/G'$.
+- A normal subgroup with commutative quotient contains $G'$, and $G'$ contains what some commutators generate. If both are the same, this is $G'$.
+- Every homomorphism from $G$ to a commutative group goes through $G \to G/G'$, in exactly one way.
 - A product of commutators need not be a commutator.
 :::
 

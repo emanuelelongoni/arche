@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The displayed application of the counting theorem to $n_q$ dividing $p$ and being $1$ modulo $q$ is the setting of the missing step.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question names a Sylow $q$-subgroup $Q$ and asks for the step that makes it normal.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The final assertion that $Q$ is normal once $n_q = 1$ uses the equivalence between normality of a Sylow subgroup and its uniqueness.

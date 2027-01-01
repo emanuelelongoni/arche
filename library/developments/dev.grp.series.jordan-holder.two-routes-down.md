@@ -11,7 +11,9 @@ mathematics-changed: yes
 
 Take the group $S_4$ of all permutations of four things. Go down from subgroup to subgroup, until only $e$ is left, and never skip a subgroup that lies between.
 
-You can pass through groups with $24, 6, 2, 1$ elements: first the permutations that leave one thing alone, then those that leave two alone. That makes three steps. Or you can go through $24, 8, 4, 2, 1$, beginning with the motions of a square. That makes four.
+You can pass through groups with $24, 6, 2, 1$ elements: first the permutations that leave the thing $4$ in its place, then those that leave both $3$ and $4$ in their places. That makes three steps. Or you can go through $24, 8, 4, 2, 1$, beginning with the motions of a square. That makes four. [Neither route skips a subgroup][^no-skip].
+
+[^no-skip]: If one subgroup lies strictly between two others, the quotient of their numbers of elements is a product of two factors larger than $1$. So nothing lies in a step in which the number is divided by $2$ or by $3$. There remains the step from $24$ to $6$. A subgroup between would have $12$ elements, so it would be normal in $S_4$. It would contain the exchange $(1\,2)$, hence all exchanges, and these give all of $S_4$.
 
 Now we add a rule. *Each subgroup has to be normal in the one before.* And from now on only subgroups that keep this rule count as lying between.
 
@@ -21,7 +23,7 @@ Which steps of the two routes break the rule? And if the rule is kept, can two c
 
 ## The rule
 
-Why this rule? If $N$ is normal in $G$, then the step from $G$ to $N$ leaves something behind that is itself a group, [the quotient $G/N$](/read/dev.grp.cosets.quotient-group.cosets-form-a-group). We have taken a *piece* off, and $N$ is what still has to be taken apart. Without the rule there would be a number of cosets and nothing more.
+Why this rule? If $N$ is normal in $G$, then the step from $G$ to $N$ leaves something behind that is itself a group, [the quotient $G/N$](/read/dev.grp.cosets.quotient-group.cosets-form-a-group). We have taken a *piece* off, and $N$ is what still has to be taken apart. If $N$ is not normal, there are still the cosets, and $G$ moves them about. But one cannot multiply them by multiplying their elements, and so they are not a group of this kind.
 
 :::atom grp.series.subnormal-subgroup | Routes down
 A *subnormal series* of a group $G$ is a chain of subgroups
@@ -41,7 +43,7 @@ $S_4 > A_4 > V > K > \lbrace e \rbrace$ with $24, 12, 4, 2, 1$ elements. Here $V
 
 ## Where a route ends
 
-When can nothing be inserted between $G_i$ and $G_{i+1}$? A group $H$ in between, normal in $G_i$, corresponds to [a normal subgroup $H/G_{i+1}$ of the piece $G_i/G_{i+1}$](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient). So nothing can be inserted exactly if the piece has no normal subgroups except itself and $\lbrace e \rbrace$. Such a group, if it has more than one element, is called *simple*.
+Let $G_i$ and $G_{i+1}$ be neighbours on a route, and different. When can no further group be inserted between them? A group $H$ in between, normal in $G_i$, corresponds to [a normal subgroup $H/G_{i+1}$ of the piece $G_i/G_{i+1}$](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient). So nothing can be inserted exactly if the piece has no normal subgroups except itself and $\lbrace e \rbrace$. Such a group, if it has more than one element, is called *simple*.
 
 :::atom grp.series.composition-series | Complete routes
 A *composition series* of a group is a subnormal series in which every factor is a simple group.
@@ -75,11 +77,11 @@ Let the two routes meet. We write the first one as $G = G_0 > G_1 > \dots$ and t
 | $\langle r^3 \rangle$ | $2$ | $1$ | $1$ | $1$ |
 | $\lbrace e \rbrace$ | $1$ | $1$ | $1$ | $1$ |
 
-Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Both are normal in $D$. So [their product is a normal subgroup](/read/dev.grp.cosets.product-formula.permute), and we can ask: *what does $D$ have that is lost by going down and also by going right?* To see it, we count everything as nothing that lies in one of the two smaller groups. That is the quotient
+Look at a small square of four neighbouring entries. At the top left stands $D = G_i \cap H_j$. Below it stands $G_{i+1} \cap H_j$, and to the right $G_i \cap H_{j+1}$. Call them $X$ and $Y$. Both are normal in $D$. So [they permute, $XY = YX$, and their product is a subgroup](/read/dev.grp.cosets.product-formula.permute). It is normal in $D$, because $d(XY)d^{-1} = (dXd^{-1})(dYd^{-1}) = XY$ for each $d$ in $D$. So we can ask: *what remains of $D$ if both smaller groups count as nothing?* Then their products count as nothing too. So what remains is the quotient
 $$Q_{ij} = (G_i \cap H_j) \,/\, (G_{i+1} \cap H_j)(G_i \cap H_{j+1}) .$$
 
 :::pause
-Calculate the number of elements of $Q_{ij}$ for the place in the first row and the second column. [The product of two subgroups $A$ and $B$ has $\frac{|A| \cdot |B|}{|A \cap B|}$ elements](/read/dev.grp.cosets.product-formula.size).
+Calculate the number of elements of $Q_{ij}$ for the place in the first row and the second column. [The product of two finite subgroups $A$ and $B$ has $\frac{|A| \cdot |B|}{|A \cap B|}$ elements](/read/dev.grp.cosets.product-formula.size).
 +++
 $D$ has $6$ elements. Below it stands a $3$, to the right a $3$, and at the bottom right, where the two meet, a $3$. So the product has $\frac{3 \cdot 3}{3} = 3$ elements, and $Q$ has $6 : 3 = 2$.
 :::
@@ -102,14 +104,14 @@ Why does each row have exactly one such place? Take the step from $G_i$ to $G_{i
 [^fall]: ![fall]
   The second route, looked at in one piece of the first. In the beginning one sees everything, at the end nothing. In between it can fall only once.
 
-In the piece $S = G_i/G_{i+1}$ each group $H_j$ of the second route leaves an image: the image $B_j$ of $G_i \cap H_j$. In the beginning $H_0 = G$, and the image is all of $S$. In the end $H_m = \lbrace e \rbrace$, and the image is $\lbrace e \rbrace$. And $B_{j+1}$ is normal in $B_j$, because $H_{j+1}$ is normal in $H_j$.
+In the piece $S = G_i/G_{i+1}$ each group $H_j$ of the second route leaves an image: the image $B_j$ of $G_i \cap H_j$. In the beginning $H_0 = G$, and the image is all of $S$. In the end $H_m = \lbrace e \rbrace$, and the image is $\lbrace e \rbrace$. And $B_{j+1}$ is normal in $B_j$. For $H_{j+1}$ is normal in $H_j$, so renaming by an element of $G_i \cap H_j$ keeps $G_i \cap H_{j+1}$, and this remains true for the images.
 
 Now $S$ is simple. As long as $B_j$ is all of $S$, the next image $B_{j+1}$ is a normal subgroup of $S$, so it is $S$ or $\lbrace e \rbrace$. Once it is $\lbrace e \rbrace$, it stays so. *So the images fall exactly once, from everything to nothing.*
 
 And $Q_{ij}$ says how much falls at the place $j$:
 $$B_j / B_{j+1} \cong Q_{ij} .$$
 
-To see this, map $G_i \cap H_j$ onto $B_j/B_{j+1}$. An element $x$ goes to the neutral element if $x = dg$ with $d$ in $G_i \cap H_{j+1}$ and $g$ in $G_{i+1}$. Then $g = d^{-1}x$ lies in $H_j$ as well. So what is lost is exactly the product $(G_i \cap H_{j+1})(G_{i+1} \cap H_j)$.
+To see this, map $G_i \cap H_j$ onto $B_j/B_{j+1}$. An element $x$ goes to the neutral element exactly if its image in $S$ lies in $B_{j+1}$, that is, if it is also the image of some $d$ in $G_i \cap H_{j+1}$. This means that $g = d^{-1}x$ lies in $G_{i+1}$. As $d$ and $x$ lie in $H_j$, so does $g$. So $x = dg$ lies in the product $(G_i \cap H_{j+1})(G_{i+1} \cap H_j)$. Conversely, for every such product $dg$ the image is that of $d$. So what is lost is exactly this product.
 
 So in row $i$ all quotients are trivial except one, and this one is isomorphic to the piece $G_i/G_{i+1}$.
 
@@ -140,7 +142,7 @@ Is there not a much easier proof? The numbers of elements of the pieces multiply
 :::pause
 When is this enough, and when not?
 +++
-It is enough if all pieces have a prime number of elements. But a simple group with $60$ elements is one piece, and $60 = 2 \cdot 2 \cdot 3 \cdot 5$ could also be four. From the number alone one cannot know that a group with $60$ elements does not have both kinds of routes. And for an infinite group there is no number at all.
+It is enough if on both routes all pieces have a prime number of elements. Then the primes are the same on both, each as often, and [a group with $p$ elements is cyclic](/atom/grp.cosets.prime-order-cyclic), so equal primes belong to isomorphic pieces. But [the simple group $A_5$](/atom/grp.permutations.a5-simple) has $60$ elements and is a single piece, while the cyclic group with $60$ elements has the route $60, 30, 15, 5, 1$ with four pieces. So the number $60$ alone does not say what the pieces are. And for infinite groups there is no factorisation into primes. $\mathbb Z$ and $\mathbb Z \times \mathbb Z/2$ have equally many elements, although a group with two elements has been added.
 :::
 
 The theorem needs its hypotheses. If the pieces are not simple, even the same number of steps does not help.
@@ -156,7 +158,7 @@ And if the subgroups are not normal in the ones before, the number of steps can 
 :::atom grp.series.false-maximal-chains-of-subgroups-have-equal-length | Without the rule?
 "All chains of subgroups of a finite group into which nothing can be inserted have the same number of steps."
 
-No. In $A_4$ one can go down through $12, 3, 1$ elements and through $12, 4, 2, 1$. There is no subgroup with six elements that could be inserted into the first chain.
+No. In $A_4$ one can go down through $12, 3, 1$ elements and through $12, 4, 2, 1$. There is [no subgroup with six elements](/atom/grp.permutations.a4-no-subgroup-of-order-6) that could be inserted into the first chain. It would be normal, with a quotient of two elements. In this quotient every cycle of length three becomes the identity, since its third power is $e$. So all eight cycles of length three would lie among the six elements.
 :::
 
 :::write whole-proof proof | The theorem from memory
@@ -168,7 +170,7 @@ Describe what falls at $j$ by a quotient that does not prefer one of the two ser
 +++
 Let $D_{ij} = G_i \cap H_j$. The groups $D_{i+1,j}$ and $D_{i,j+1}$ are normal in $D_{ij}$. Let $Q_{ij} = D_{ij}/D_{i+1,j}D_{i,j+1}$.
 
-Fix $i < n$. Let $B_j$ be the image of $D_{ij}$ in $G_i/G_{i+1}$. Then $B_0 = G_i/G_{i+1}$ and $B_m$ is trivial, and $B_{j+1}$ is normal in $B_j$. Map $D_{ij}$ onto $B_j/B_{j+1}$. The kernel consists of the $x = dg$ with $d \in D_{i,j+1}$ and $g \in G_{i+1}$. Then $g = d^{-1}x \in H_j$, so $g \in D_{i+1,j}$. So the kernel is $D_{i,j+1}D_{i+1,j}$, and $B_j/B_{j+1} \cong Q_{ij}$.
+Fix $i < n$. Let $B_j$ be the image of $D_{ij}$ in $G_i/G_{i+1}$. Then $B_0 = G_i/G_{i+1}$ and $B_m$ is trivial, and $B_{j+1}$ is normal in $B_j$, because $D_{i,j+1}$ is normal in $D_{ij}$. Map $D_{ij}$ onto $B_j/B_{j+1}$. An $x$ in $D_{ij}$ lies in the kernel exactly if it has the same image in $G_i/G_{i+1}$ as some $d \in D_{i,j+1}$, that is, if $x = dg$ with $g \in G_{i+1}$. Then $g = d^{-1}x \in H_j$, so $g \in D_{i+1,j}$. So the kernel is $D_{i,j+1}D_{i+1,j}$, and $B_j/B_{j+1} \cong Q_{ij}$.
 
 Let $j$ be the last index for which $B_j$ is the whole factor. Then $j < m$, and $B_{j+1}$ is a normal subgroup of the simple group $G_i/G_{i+1}$ and is not all of it. So it is trivial. So $Q_{ij} \cong G_i/G_{i+1}$, and all other quotients in the row are trivial.
 
@@ -179,8 +181,8 @@ The definition of $Q_{ij}$ is symmetric. So for each $j$ exactly one $Q_{ij}$ is
 
 - A step to a normal subgroup takes a piece off. A route is complete if every piece is simple.
 - To compare two chains, look at one step of the first and let the whole second chain pass by.
-- An expression that treats both sides alike proves two statements at once.
-- A simple group leaves only two possibilities, everything or nothing. That is how it is used.
+- If the hypotheses and an expression treat both sides alike, one proof gives two statements. Here both routes are complete, and $Q_{ij}$ does not prefer one of them.
+- A *normal* subgroup of a simple group is everything or nothing. That is how simplicity is used. Other subgroups there may be many.
 
 Two questions remain. [What can one compare if the pieces are not the last ones?](/read/dev.grp.series.schreier-refinement.four-and-six) And [how many complete routes does a group have?](/read/dev.grp.series.counting-composition-series.ways-down)
 

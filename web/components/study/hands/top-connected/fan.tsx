@@ -18,6 +18,8 @@ const SETS = [
   { name: "a dust of 90", holes: dust(90) },
 ];
 const [LO, HI] = [16, 304];
+/** Places on the middle line are compared after rounding, everywhere in the same way. */
+const round = (y: number) => Math.round(y * 1e6) / 1e6;
 
 /** Two points, holes, and one route for each point of the line in the middle. */
 export default function Fan() {
@@ -25,22 +27,28 @@ export default function Fan() {
   const [holes, put] = useState(SETS[1].holes);
   const [m, go] = useState(160);
   const svg = useRef<SVGSVGElement>(null);
-  const bad = holes.map(spoils);
+  const bad = holes.map((h) => {
+    const y = spoils(h);
+    return y === null ? null : round(y);
+  });
   const seen = bad.filter((h): h is number => h !== null && h >= LO && h <= HI);
   // Close to a spoilt place one means that place.
   const to = (y: number) => {
-    const v = clamp(y, LO, HI);
+    const v = round(clamp(y, LO, HI));
     const near = seen.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a), Infinity);
     go(Math.abs(near - v) < 1.5 ? near : v);
   };
-  const met = holes.filter((_, i) => bad[i] !== null && Math.abs(bad[i]! - m) < 1e-6);
+  const met = holes.filter((_, i) => bad[i] === m);
+  // Two pins may stand at one point, and two holes may share a mark. Count each point and each mark once.
+  const points = (hs: Hole[]) => new Set(hs.map((h) => `${h.x} ${h.y}`)).size;
+  const [marks, all, stopping] = [new Set(seen).size, points(holes), points(met)];
   // A hole at p or q itself would stop every route.
   const move = (i: number, x: number, y: number) => [P, Q].every((e) => Math.hypot(x - e.x, y - e.y) > 16) && put(holes.map((h, j) => (j === i ? { x: clamp(x, 20, 620), y: clamp(y, 20, 300) } : h)));
   const free = () => {
     // The middle of the widest stretch between spoilt places.
     const s = [LO, ...seen.sort((a, b) => a - b), HI];
     const k = s.slice(1).reduce((best, v, i) => (v - s[i] > s[best + 1] - s[best] ? i : best), 0);
-    go((s[k] + s[k + 1]) / 2);
+    go(round((s[k] + s[k + 1]) / 2));
   };
   const some = holes.length <= 4;
   return (
@@ -69,9 +77,9 @@ export default function Fan() {
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
-        <p className="big">{met.length ? `This route is stopped${met.length > 1 ? `, by ${met.length} holes at once` : ""}.` : "This route is free."}</p>
+        <p className="big">{met.length ? `This route is stopped${stopping > 1 ? `, by ${stopping} holes at once` : ""}.` : "This route is free."}</p>
         <p>
-          Each hole marks at most one place on the middle line. {holes.length === 1 ? (seen.length ? "Your hole spoils one route that you can see here." : "The route that your hole spoils, if there is one, lies outside this picture.") : `You see ${seen.length} marks here for ${holes.length} holes${seen.length < holes.length ? ". What is missing lies outside the picture, or belongs to a hole beside all routes" : ""}.`}
+          Each hole marks at most one place on the middle line. {holes.length === 1 ? (seen.length ? "Your hole spoils one route that you can see here." : "If your hole spoils a route, its point m lies beyond the part of the line that you can reach here.") : `You see ${marks} ${marks === 1 ? "mark" : "marks"} here for ${all} ${all === 1 ? "hole" : "holes"}${marks < all ? ". Some holes share a mark, or have it beyond the part of the line that you can reach, or lie beside all routes" : ""}.`}
         </p>
         {met.length > 0 && (
           <p>

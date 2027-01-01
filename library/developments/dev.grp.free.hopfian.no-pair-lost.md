@@ -25,7 +25,7 @@ Does every pair come out again in some place, or are some lost? And what could t
 
 For vectors one would argue as follows. Two vectors that generate the plane are a basis. For if they obeyed a relation, one could solve it for one of them, and the other one alone would generate the plane.
 
-In a group one cannot solve a relation. Already in $\mathbb Z$ this breaks. The numbers $2$ and $3$ generate $\mathbb Z$, for $3 - 2 = 1$. Neither can be left out. And still they obey the relation $2 + 2 + 2 = 3 + 3$.
+In a group a relation need not let us write one generator with the others. Already in $\mathbb Z$ this breaks. The numbers $2$ and $3$ generate $\mathbb Z$, for $3 - 2 = 1$. Neither can be left out. And still they obey the relation $2 + 2 + 2 = 3 + 3$.
 
 :::atom grp.free.false-generating-set-of-free-group-is-a-basis | Generators with a relation
 "If elements of a free group generate it, they are a free basis."
@@ -51,7 +51,7 @@ In the drawing each small square is a pair of elements of $S_3$. Its row is $g$ 
 
 ::live grp-free/pairs
 
-Try other words too. If a pair is lost, the two words cannot generate the free group. If none is lost in $S_3$, this alone proves nothing, as $a$ and $b^7$ show. In $S_3$ the seventh power of each element is the element itself.
+Try other words too. If a pair is lost, the two words cannot generate the free group. If none is lost in $S_3$, it does not follow that they generate it, as $a$ and $b^7$ show. In $S_3$ the seventh power of each element is the element itself, so every pair stays where it is. But send $a$ to $0$ and $b$ to $1$ in $\mathbb Z/7$. Then both words go to $0$ and $b$ does not, so they do not generate $b$.
 
 ::drills pairs
 
@@ -107,7 +107,7 @@ So there is no relation $R$. Everything fits together.
 If $n$ elements generate the free group on $n$ letters, they are a free basis. In other words, every surjective homomorphism $F_n \to F_n$ is an isomorphism.
 :::
 
-A group in which every surjective homomorphism to itself is an isomorphism is called *Hopfian*. The proof used that the free group has finitely many generators and is residually finite, and nothing else. Every group with these two properties is Hopfian.
+A group in which every surjective homomorphism to itself is an isomorphism is called *Hopfian*. The same count works for every group that has finitely many generators and is residually finite. But in general one may not put any elements in the place of the generators, so one counts homomorphisms to a finite group instead of pairs. The last problem does this. *Every group with these two properties is Hopfian.*
 
 :::recall guess
 Every pair comes out again. A relation between $x$ and $y$ would have to hold for all pairs in all finite groups, and no reduced word except the empty one does that.
@@ -131,7 +131,7 @@ And with *more* than $n$ words? They may generate $F_n$, as $2$ and $3$ generate
 
 [Three cases][^three] are left for $k$ words that generate $F_n$. If $k < n$, there are none. If $k = n$, they are a free basis. If $k > n$, they obey a relation.
 
-[^three]: *With vectors* it is the same: too few do not generate, the right number is a basis, too many are dependent. But the proof is another one, because one cannot divide.
+[^three]: *With vectors* it is the same: too few do not generate, the right number is a basis, too many are dependent. But the proof is another one. For vectors one divides by a coefficient that is not $0$. In a group there need not be anything like it: in $\mathbb Z$ one cannot divide $3$ by $2$.
 
 With infinitely many letters this breaks down. Send the first of the letters $x_1, x_2, x_3, \dots$ to $e$ and each other one to the letter before it. This homomorphism is surjective, but $x_1$ goes to $e$.
 
@@ -144,9 +144,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If $n$ words generate the free group on $n$ letters, there is no relation between them. One need not look for one.
 - The reason is a count in finite groups. An injective map from a finite set to itself loses nothing.
-- Finite groups can lend this to an infinite group if they see every element of it.
+- Finite groups can lend this to a group with finitely many generators, if each element other than $e$ can be told from $e$ in some finite image. Then every surjective homomorphism of the group to itself is injective.
 - To see a reduced word in a finite group, let a point walk along a row, one step for each letter.
-- Fewer words never generate, and more words always obey a relation.
+- Fewer than $n$ words never generate the free group on $n$ letters. More than $n$ words that generate it always obey a relation.
 :::
 
 ## Problems

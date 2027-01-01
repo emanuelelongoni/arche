@@ -25,6 +25,37 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - tech.fibres-are-cosets
 - x.grp.actions.class-equation.12
+requires:
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index
+  capability: apply
+  reason: The normal subgroup $A_5$ of index $2$ lets the prime-index theorem be applied with $p = 2$ to each class.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The commutation of the odd permutation $(4\,5)$ with $(1\,2\,3)$ used to keep the class of $3$-cycles whole follows because the two permutations are disjoint.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The equality $120/24 = 5$ for the order of the centraliser of $\sigma$ relies on the finite-group relation between class size and centraliser order.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The assertion that the centraliser contains the $5$ powers of $\sigma$ needs the order $5$ obtained from the cycle type of $\sigma$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Having $5$ powers fill a centraliser of size $5$ uses the distinct powers of an element of order $5$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The facts that $(1\,2)$ and $(4\,5)$ are odd and that $\sigma$ is even follow from the parity of cycle lengths.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Every element of $\tau\langle \sigma \rangle$ is odd because $\tau$ is odd and the sign is multiplicative on its product with the even powers of $\sigma$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The rule that conjugating by $\tau$ replaces each entry $i$ by $\tau(i)$ computes $(1\,3\,5\,2\,4) = \sigma^2$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The conclusion that no element of $A_5$ conjugates $\sigma$ to $\sigma^2$ uses that $A_5$ consists of the even permutations of $S_5$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The set $\tau\, C_{S_5}(\sigma) = \tau \langle \sigma \rangle$ is formed from the definition of the centraliser of $\sigma$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]]: in (b), the set of elements carrying $\sigma$ to $\sigma^2$ under conjugation

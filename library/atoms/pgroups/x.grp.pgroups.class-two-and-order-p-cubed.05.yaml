@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks whether a power map is a homomorphism, so the definition of homomorphism is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The maps $x \mapsto x^2$ and $x \mapsto x^3$ involve powers in a group, so integer powers must be defined.

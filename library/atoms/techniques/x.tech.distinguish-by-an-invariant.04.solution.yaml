@@ -36,6 +36,34 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.eliminate-from-a-complete-list
 - x.grp.classification.order-8.01
+requires:
+- atom: grp.classification.order-12
+  capability: apply
+  reason: The identification starts from the complete list $C_{12}$, $C_2 \times C_6$, $A_4$, $D_6$ and $\mathrm{Dic}_3$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Only $D_6$ has seven involutions, and invariance of the number of elements of order $2$ transfers this count to $G$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The count compares the involutions of the five possible groups.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: For $C_{12}$ there is exactly one involution, namely the element $6$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: For $A_4$ the three involutions are the products of two disjoint transpositions.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $D_6$ the count gives the half turn $r^3$ and the six reflections, seven in all.
+- atom: grp.free.dicyclic-presentation
+  capability: apply
+  reason: The group $\mathrm{Dic}_3$ is read from the presentation $\langle a, x \mid a^6,\ x^2 = a^3,\ x a x^{-1} = a^{-1} \rangle$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The step $(a^k x)^2 = a^k (x a^k x^{-1}) x^2$ uses $x a^k x^{-1} = a^{-k}$ from the relation inverting $a$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: For $C_2 \times C_6$ the solutions of $2x=0$ are counted as pairs with entries in $\lbrace 0, 1 \rbrace \times \lbrace 0, 3 \rbrace$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]]: the list is what makes the count an identification. Within it, each

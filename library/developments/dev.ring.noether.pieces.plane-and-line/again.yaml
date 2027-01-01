@@ -1,9 +1,10 @@
 - part: Cut
   ask: The product $ab$ lies in $I$. How does one cut?
   say: The zeros of $I$ are those of $I + (a)$ and those of $I + (b)$ together. If neither $a$ nor $b$ lies in $I$, both ideals
-    are larger. A prime ideal cannot be cut.
+    are larger. A prime ideal cannot be cut in this way.
 - part: Do not cut at all
-  ask: How does one show without a tree that each ideal has finitely many prime ideals over it whose product lies in it?
+  ask: How does one show without a tree that for each ideal $I$ of a commutative Noetherian ring there is a finite list of prime
+    ideals over $I$ whose product lies in $I$? (Repetitions and the empty list are allowed.)
   say: Take an ideal for which it fails, as large as possible. It is not prime and not the whole ring, so $ab$ lies in $I$
     with $a$ and $b$ outside. For $I + (a)$ and $I + (b)$ it holds, and the product of all these prime ideals lies in $(I
     + (a))(I + (b)) \subseteq I$.

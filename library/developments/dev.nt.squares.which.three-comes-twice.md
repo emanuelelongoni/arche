@@ -18,7 +18,7 @@ are not. But $9 = 3^2 + 0^2$, $18 = 3^2 + 3^2$, $36 = 6^2 + 0^2$ and $45 = 6^2 +
 So one factor $3$ spoils something, and a second one repairs it. But $63 = 9 \cdot 7$ fails, although it has two factors $3$. So $7$ is a culprit too. And $5$ is not: $5$, $10$, $15 = 3 \cdot 5$, $20$, $25$ fail only once, at $15$.
 
 :::write guess line
-Which primes behave like $3$, and which like $5$? Write down a rule by which one could decide for *each* number whether it is a sum of two squares.
+Which primes behave like $3$, and which like $5$? Write down a rule by which one could decide for *each* positive integer whether it is a sum of two squares.
 :::
 
 ::live nt-squares/hundred
@@ -49,7 +49,7 @@ $q$ divides $x$ and $y$, so $x = qx'$ and $y = qy'$, and $n = q^2(x'^2 + y'^2)$.
 
 ## Nothing else can go wrong
 
-Now let each bad prime occur an even number of times in $n$. Is $n$ then a sum of two squares? We put it together from its factors. [The product of two sums of two squares is one again](/read/dev.nt.squares.descent.times-one-hundred-and-thirty). So it is enough to look at the pieces:
+Now let $n$ be a positive integer in which each bad prime occurs an even number of times. Is $n$ then a sum of two squares? We put it together from its factors. [The product of two sums of two squares is one again](/read/dev.nt.squares.descent.times-one-hundred-and-thirty). So we begin with $1 = 1^2 + 0^2$ and multiply by one piece after the other. For $n = 1$ there is no piece, and we are done. These are the pieces:
 
 - $2 = 1^2 + 1^2$.
 - A prime that is $1$ modulo $4$ [is a sum of two squares](/read/dev.nt.squares.descent.times-one-hundred-and-thirty).
@@ -63,7 +63,7 @@ A positive integer is a sum of two squares of integers exactly if each prime tha
 This was your rule:
 :::
 
-Like $3$ behave the primes that are $3$ modulo $4$, and like $5$ all others. If your rule said "no prime like $3$ may occur", it was too strict, as $9$ and $45$ show. If it looked at the remainder of the whole number, it was not strict enough: $21$ is $1$ modulo $4$.
+Like $3$ behave the primes that are $3$ modulo $4$, and like $5$ all others. If your rule said "no prime like $3$ may occur", it was too strict, as $9$ and $45$ show. If it accepted every number that is $1$ modulo $4$, it was not strict enough: it accepted $21$, in which $3$ and $7$ occur once each.
 
 :::pause
 Write $90 = 2 \cdot 3^2 \cdot 5$ as a sum of two squares, by building it from its factors.
@@ -86,19 +86,21 @@ Which of them are sums of two squares? The last one is a prime.
 +++
 $2023$ has one factor $7$, and $2024$ has $11$ and $23$ once each. $2027$ is itself $3$ modulo $4$. So these three are not.
 
-In $2025$ the prime $3$ occurs four times. So it is one: $2025 = 45^2 + 0^2 = 27^2 + 36^2$. And $1013$ is $1$ modulo $4$, so $2026$ is one, too: $2026 = 45^2 + 1^2$.
+In $2025$ the prime $3$ occurs four times. So it is one: $2025 = 45^2 + 0^2 = 27^2 + 36^2$. And $2026 = 45^2 + 1^2$ is one, too. (This had to be so. $1013$ is a prime, since no prime up to $31$ divides it, and it is $1$ modulo $4$.)
 :::
 
-How many numbers are good? [Up to $100$ there are $43$][^square]. Up to $1000$ about $33$ of a hundred are good, up to a million about $22$. Edmund Landau proved in $1908$ that the share goes to $0$, but very slowly. The larger a number is, the more room it has for a bad prime that comes once.
+How many numbers are good? [Up to $100$ there are $43$][^square]. Up to $1000$ about $33$ of a hundred are good, up to a million [about $22$][^count]. Edmund Landau proved in $1908$ that the share goes to $0$, but very slowly. The larger a number is, the more room it has for a bad prime that comes once.
 
 [^square]: ![square]
   The numbers from $1$ to $100$. Those that are sums of two squares are filled. The multiples of $3$ have a ring: only $9, 18, 36, 45, 72, 81, 90$ among them are filled.
+
+[^count]: There are $330$ up to $1000$, and $216\,341$ up to a million. A computer counts them like this: list all $a^2 + b^2 \le N$ with $a \ge 1$ and $0 \le b \le a$, and count each value once.
 
 ::drills build
 
 ## With fractions it is no easier
 
-$3$ is not a sum of two squares of integers. Could it be a sum of two squares of *fractions*? There are many more of these.
+$3$ is not a sum of two squares of integers. Could it be a sum of two squares of *fractions*? Among the numbers from $0$ to $3$ there are only two squares of integers, $0$ and $1$, but infinitely many squares of fractions.
 
 :::pause
 Suppose $3 = \left(\frac xz\right)^2 + \left(\frac yz\right)^2$ with integers $x, y, z$ and $z \ne 0$. How often does the prime $3$ occur in $x^2 + y^2 = 3z^2$?
@@ -106,7 +108,7 @@ Suppose $3 = \left(\frac xz\right)^2 + \left(\frac yz\right)^2$ with integers $x
 In $z^2$ each prime occurs an even number of times. So in $3z^2$ the prime $3$ occurs an odd number of times. But $3z^2$ is a sum of two squares of integers. This cannot be.
 :::
 
-The same argument works for each $n$. So with fractions one gets no new integers. One prime was enough to see that the equation has no solution. But [whenever such an equation fails at one place, it fails at a second one too](/read/dev.nt.quadratic.product.never-alone).
+The same argument works for each positive integer $n$: a bad prime that occurs an odd number of times in $n$ does so in $nz^2$ too. And $0 = 0^2 + 0^2$, while a negative number is no sum of squares. So with fractions one gets no new integers. One prime was enough to see that the equation has no solution. But [whenever such an equation fails at one place, it fails at a second one too](/read/dev.nt.quadratic.product.never-alone).
 
 ## What to take with you
 
@@ -114,13 +116,13 @@ The same argument works for each $n$. So with fractions one gets no new integers
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If a prime $q \equiv 3$ modulo $4$ divides $x^2 + y^2$, it divides $x$ and $y$. For otherwise $\frac xy$ would be a square root of $-1$ modulo $q$.
-- So such a prime comes in pairs. All other primes do no harm.
-- A number is a sum of two squares exactly if each prime $3$ modulo $4$ occurs an even number of times.
+- So in a positive sum of two squares such a prime comes in pairs. All other primes do no harm.
+- A positive integer is a sum of two squares exactly if each prime $3$ modulo $4$ occurs in it an even number of times.
 - Each bad prime has to come in pairs *by itself*.
 - Sums of two squares of fractions give no further integers.
 :::
 
-*What comes next?* Between $1493$ and $1508$ there is no sum of two squares. [How long can one have to wait for the next one?](/read/dev.nt.squares.next.fifteen-steps) And if there is a way, [how many are there?](/read/dev.nt.squares.ways.twenty-four-points)
+*What comes next?* None of the $14$ integers from $1494$ to $1507$ is a sum of two squares. [How long can one have to wait for the next one?](/read/dev.nt.squares.next.fifteen-steps) And if there is a way, [how many are there?](/read/dev.nt.squares.ways.twenty-four-points)
 
 ## Problems
 

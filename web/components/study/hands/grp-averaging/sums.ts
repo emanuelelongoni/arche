@@ -41,7 +41,7 @@ export function blocks(a: readonly number[]) {
 
 export const LONG = [
   { name: "back and forth", f: (n: number) => (n % 2 ? -1 : 1) },
-  { name: "odd number of binary digits", f: (n: number) => (n > 0 && n.toString(2).length % 2 ? 1 : 0) },
+  { name: "positive, with an odd number of binary digits", f: (n: number) => (n > 0 && n.toString(2).length % 2 ? 1 : 0) },
   { name: "the number itself", f: (n: number) => n },
 ];
 export const average = (f: (n: number) => number, from: number, long: number) => Array.from({ length: long }, (_, i) => f(from + i)).reduce((a, b) => a + b, 0) / long;

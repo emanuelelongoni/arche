@@ -15,7 +15,7 @@
     - "Where there is one piece, a movement is described that a reader can carry out with two coins."
     - "The conjecture uses words that belong to networks, such as stations, rails, rings and junctions."
   why: |-
-    *One space for all positions.* A drawing of the rails has one piece. The space of the arrangements may have several, and it is this space that decides what the robots can do.
+    *One space for all positions.* Even if the rails hang together in one piece, the space of the arrangements may have several, and it is this space that decides what the robots can do.
 - id: walls
   title: Walls made by an equation
   question: |-
@@ -24,7 +24,7 @@
     1. Into how many pieces does the wall divide the space? Prove it, with a path in each piece that follows the steps of elimination.
     2. Do the same for $n \times n$ matrices. Then replace the real numbers by the complex ones. Why is there no wall any more, although the equation is the same?
     3. Now let the matrices be real and *symmetric*, with $\det A \ne 0$. How many pieces are there for $n = 1, 2, 3$? Find for each piece something that can be counted and that tells it from the others.
-    4. The polynomials $x^3 + bx + c$ with real $b$ and $c$ are the points of a plane. Those with a double root form a curve. Draw it. What do the polynomials on one side of it have in common?
+    4. The polynomials $x^3 + bx + c$ with real $b$ and $c$ are the points of a plane. Those with a multiple root form a curve. Draw it. What do the polynomials on one side of it have in common?
     5. Choose a wall of your own: a family of objects given by numbers, and an equation that the bad ones satisfy. Find the pieces, and say what they mean.
   good:
     - "For each count there are two proofs: that one can walk inside each piece, and that one cannot walk from one to another."
@@ -36,11 +36,11 @@
 - id: own-topology
   title: Decide what is near
   question: |-
-    On the positive whole numbers one can choose which sets are to be called open. One choice is known: a set is open if with each number $a$ in it there is a row $a, a + b, a + 2b, \dots$ inside the set, with $b$ having no common factor with $a$. With this choice the whole numbers are in one piece, and any two of them have disjoint open sets around them.
+    On the positive whole numbers one can choose which sets are to be called open. One choice is known: a set is open if with each number $a$ in it there is a positive whole number $b$ that has no common factor with $a$ and for which the whole row $a, a + b, a + 2b, \dots$ lies inside the set. A neighbourhood of a number is then a set that contains an open set around it. With this choice the positive whole numbers are in one piece, and any two of them have disjoint open sets around them. [The proof is here.](/read/dev.top.connected.golomb.what-colour-has-thirty)
 
-    1. Leave out the condition on $b$. Is the space still in one piece?
-    2. Demand more: let $b$ be a number without a square factor. What stays true? Go through the proof that you know and mark each place at which the condition on $b$ is used.
-    3. Which maps from the space to itself are continuous? Try $n \mapsto n + 1$, $n \mapsto 2n$, $n \mapsto n^2$ and two of your own choice.
+    1. Let $b$ be any positive whole number, also one that has a common factor with $a$. Is the space still in one piece?
+    2. Return to the known choice and demand more: $b$ has no common factor with $a$, and $b$ is not divisible by the square of any number greater than $1$. What stays true? Go through the proof that you know and mark each place at which the condition on $b$ is used.
+    3. You now have three spaces: the one with the known choice, the one of question 1 and the one of question 2. For each of them, which of the following maps from the space to itself are continuous? Try $n \mapsto n + 1$, $n \mapsto 2n$, $n \mapsto n^2$ and two of your own choice.
     4. Invent a rule of your own for the whole numbers, for the points of a grid, or for words. Is it a topology? Is the space in one piece? Can any two points be separated? Change the rule until both answers are yes, or explain what stands in the way.
   good:
     - "Each claim that a set is open is checked at every point of the set."
@@ -48,4 +48,4 @@
     - "For a map that is not continuous, one open set and one point are named at which it fails."
     - "The rule that you invented is the third or fourth attempt, and the earlier ones are there too, with the reason why they failed."
   why: |-
-    *Number theory with other words.* "In one piece" says here that certain rows always meet. So each question on the space is one on remainders.
+    *Number theory with other words.* Two of the rows may have no common number, such as $1, 4, 7, \dots$ and $2, 5, 8, \dots$ But a common multiple of the two steps has numbers of both rows in each of its neighbourhoods. This is why the space is in one piece. So questions on the space become questions on remainders.

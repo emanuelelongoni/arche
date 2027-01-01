@@ -18,6 +18,31 @@ references:
 - grp.cosets.index-two-parity
 - grp.linear.bn-pair-of-gl
 - grp.linear.false-double-cosets-multiply
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: For fixed $x$, the condition $xy\in B$ is read as $y\in x^{-1}B$, a left coset of $B$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The coset $x^{-1}B$ has exactly $|B|$ elements, which gives the factor $|B|$ in the count $|C||B|$.
+- atom: x.grp.linear.borel-and-bruhat.03.solution
+  capability: apply
+  reason: 'The assertion $x^{-1}\in C$ for $x\in C$ is the cited Exercise 3(c): the inverse of a matrix with non-zero lower-left entry has non-zero lower-left entry.'
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: The containments $x^{-1}B\subseteq CB=C$ and $B(CC)B=CC$ use absorption and reassociation for products of subsets.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: In (c), $B(CC)B=CC$ says that $CC$ is a union of double cosets of $B$.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: The Bruhat decomposition of $GL_2(\mathbb F_q)$ leaves only $B$, $C=BwB$ and the whole group as possible double cosets, so $CC$ must be one of them.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The factor $q$ in $|C||B|=q|B|^2$ comes from the cell-size formula for $w=s_1$.
+- atom: prob.finite.space
+  capability: apply
+  reason: Under the uniform choice on $C\times C$, the probability in (b) is the ratio $|C||B|/|C|^2$.
 annotations:
   technique_note:
   - None from the registry. Part (a) counts the solutions $y$ of $xy \in B$ as a coset; part (c) uses that a set

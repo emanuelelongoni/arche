@@ -14,6 +14,19 @@ refutes: grp.zoo.false-every-quotient-is-isomorphic-to-a-subgroup
 references:
 - grp.zoo.q8-classes-and-centre
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It states that $Q_8 / Z(Q_8)$ is a Klein four-group.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It records that $Q_8$ has only one element of order $2$ and that all its subgroups of order $4$ are cyclic.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The Klein four-group has three elements of order $2$.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: An isomorphism preserves the number of elements of each order, so the counts three and one separate the groups.
 lean:
   path: lean/Arche/Lessons/Sol/First/B01.lean
   declaration: Arche.Lessons.Sol.First.B01.q8_quotient_not_subgroup

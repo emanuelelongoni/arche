@@ -44,7 +44,7 @@ export default function Questions() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">{need === 1 ? "One new point is enough." : `${need} new points are needed.`}</p>
-        <p>{asked.length === 0 ? "Nothing is asked, so all numbers may go to the same new point." : idle ? "Being less than 20 needs no new point. All late numbers give the same answer." : "Each list of answers that occurs again and again needs a new point of its own."}</p>
+        <p>{asked.length === 0 ? "Nothing is asked, so all numbers may go to the same new point." : idle ? "The question about 20 needs no further point. From 20 on the answer is always no." : "Each list of answers that occurs again and again needs a new point of its own."}</p>
       </div>
     </>
   );

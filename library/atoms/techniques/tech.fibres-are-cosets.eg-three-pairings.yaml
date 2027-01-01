@@ -23,3 +23,19 @@ source:
 references:
 - grp.actions.orbit-stabiliser-bijection
 - grp.actions.transitive-is-coset-action
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The conclusion that the action is transitive uses the condition that $P_1$ can be carried to $P_2$ and to $P_3$, hence to every split.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The permutations carrying $P_1$ to $P_2$ are exactly a left coset of $D$, and likewise for $P_3$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: All cosets of $D$ have the size of $D$, which gives eight permutations for each transporter and accounts for all $24$ elements.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action on the three splits is read as the homomorphism $\rho$ whose kernel and fibres are then studied.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Every non-empty fibre of $\rho$ is a coset of $V$, so each has $4$ elements and there are six fibres.

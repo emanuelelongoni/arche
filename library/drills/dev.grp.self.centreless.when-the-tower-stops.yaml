@@ -31,7 +31,7 @@ piles:
     notes:
     - ''
     - Both elements commute with everything.
-    - It has $24$ symmetries and only $12$ conjugations from inside.
+    - Conjugations by the $24$ elements of $S_4$ give $24$ different symmetries of $A_4$, [and these are all](/atom/grp.zoo.a4-automorphisms). Only the $12$ even permutations give conjugations from inside.
     - The half turn commutes with everything.
     - ''
     explanation: For a complete group the number of symmetries is the number of elements, and in addition only $e$ commutes with everything.
@@ -77,14 +77,14 @@ piles:
       load: 3
       belief: The theorem holds for every group.
     form: fault
-    question: Here somebody shows that the group $A$ of symmetries of *every* group $G$ is complete if each symmetry of $A$ keeps $I$. Where is the mistake?
+    question: Here somebody wants to show for *every* group $G$ that the group $A$ of its symmetries is complete if each symmetry of $A$ keeps $I$. The proof begins like this. Which is the first step that is not justified?
     options:
     - Let $\beta$ be a symmetry of $A$, with $\beta(I) = I$.
     - So for each $g$ there is exactly one $\alpha(g)$ in $G$ with $\beta(c_g) = c_{\alpha(g)}$.
     - $\alpha$ is a symmetry of $G$, and $\beta(c_g) = \alpha c_g\alpha^{-1}$.
     - So $\gamma(f) = \alpha^{-1}\beta(f)\alpha$ leaves all $c_g$ alone.
     answer: 1
-    explanation: There is at least one such element, and exactly one only if different elements give different conjugations. For this only $e$ may commute with everything.
+    explanation: 'There is at least one such element, and exactly one only if different elements give different conjugations. For this only $e$ may commute with everything. The end of the proof fails, too. For $G = C_5$ the only conjugation is the identity, and $A$ is cyclic with four elements. The symmetry of $A$ that inverts every element leaves all $c_g$ alone, and it is not the identity.'
     lean:
       status: open
       scope: To be written.
@@ -101,7 +101,7 @@ piles:
     form: yesno
     question: A group with $12$ elements has a normal subgroup that is a copy of $S_3$. Is the group a copy of $S_3 \times C_2$?
     answer: true
-    explanation: '$S_3$ is complete, so it is a direct factor, and the other factor has two elements. For a normal subgroup that is not complete this would be wrong. $C_3$ is normal in $S_3$ with two elements left over, but $S_3$ is not $C_3 \times C_2$.'
+    explanation: '$S_3$ is complete, so it is a direct factor, and the other factor has two elements. A normal subgroup of index $2$ that is not complete need not be a direct factor. $C_3$ is normal of index $2$ in $S_3$, but $S_3$ is not commutative and $C_3 \times C_2$ is.'
     lean:
       status: open
       scope: To be written.

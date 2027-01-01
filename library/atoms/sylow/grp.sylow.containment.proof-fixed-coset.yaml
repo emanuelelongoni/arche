@@ -40,7 +40,7 @@ annotations:
 requires:
 - atom: grp.sylow.maximal-has-full-order
   capability: apply
-  reason: The specified Sylow subgroup has index prime to p.
+  reason: The given Sylow p-subgroup has index prime to p.
 - atom: grp.actions.coset-action
   capability: apply
   reason: The given p-subgroup acts on the left cosets of the Sylow subgroup, and fixing a coset means
@@ -59,8 +59,7 @@ parts:
   title: The idea
 - id: argument
   title: The argument
-  reason: The index is found first, because the count modulo p says something only when the index is prime
-    to p.
+  reason: The index is found first, because the count modulo p forces a fixed coset only when the index is prime to p.
 steps:
 - id: s1
   title: The index
@@ -111,7 +110,7 @@ relations:
 - relation: same-idea-as
   target: grp.actions.p-subgroup-fixes-a-coset.proof-count-the-fixed-cosets
   reason: The second and third steps are that proof for the subgroup S; this proof adds only that the
-    index of a Sylow subgroup is prime to p.
+    index of a Sylow p-subgroup is prime to p.
 lean:
   path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
   declaration: Arche.Lessons.Sylow.ConjugateAndCounted.containment

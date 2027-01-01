@@ -4,7 +4,7 @@ piles:
   title: Which points come in?
   show: 2
   place: after the stable manifold
-  note: '*The dimension from the eigenvalues, the direction from the eigenvectors, the shape from the map.*'
+  note: '*The dimension:* count the eigenvalues inside the unit circle, each as often as it is a zero of the characteristic polynomial. *The direction:* $E^s$. *The shape:* from the map.'
   items:
   - id: dev.top.hyperbolic-dynamics.stable.who-comes-in/dimension
     marks:
@@ -23,9 +23,9 @@ piles:
     - a curve that touches the third axis
     - a piece of a surface that touches the plane of the first two axes
     - the plane of the first two axes itself
-    - a ball
+    - a full ball of three dimensions
     notes:
-    - That is the part that goes out.
+    - This is the local unstable curve. Its points stay near when one goes backwards. Forwards the points beside it can go out as well.
     - ''
     - It touches this plane, but it may be curved.
     - Then all eigenvalues would lie inside.
@@ -49,8 +49,7 @@ piles:
     question: 'For the step $(x, y) \mapsto \bigl(\frac x2 + y^3,\ 3y\bigr)$: is the set of the points that stay near $(0, 0)$ a piece of the line $y =
       0$?'
     answer: true
-    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the curve
-      of the points that go out.
+    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the unstable manifold, the set of the points whose backward orbits tend to $(0, 0)$. It is $x = \frac2{53}y^3$. For let $w = x - \frac2{53}y^3$. A step turns $w$ into $\frac x2 + y^3 - \frac{54}{53}y^3 = \frac w2$. So backwards $w$ is doubled in each step, while $y$ is divided by three, and the past tends to $(0, 0)$ exactly if $w = 0$.
     lean:
       status: open
       scope: To be written.
@@ -85,18 +84,17 @@ piles:
       load: 2
       belief: It is a trick to save calculation.
     form: choice
-    question: Why does one compute the growing part $x_k^u$ from $x_{k+1}^u$ and not from $x_{k-1}^u$?
+    question: For the part in $E^u$ one computes $x_k^u$ from $x_{k+1}^u$. How does this help to make $T$ a contraction?
     options:
-    - Because backwards mistakes shrink.
-    - Because the past is not known.
-    - Because $A$ is not invertible on this part.
+    - The unknown $x_{k+1}^u$ is multiplied by $A^{-1}$, which shrinks on $E^u$.
+    - The rest $\varphi$ disappears from the equation.
+    - The value $x_0^u$ is given in this way.
     notes:
     - ''
-    - The past begins with $x_0$, and $x_0^u$ is what we look for.
-    - It is invertible there, and this is used.
+    - It is still there, as the term $-A^{-1}\varphi^u(x_k)$. For two sequences with the distance $D$ these terms differ by at most $\lambda\varepsilon D$.
+    - It is what we look for.
     answer: 0
-    explanation: Forwards a mistake is enlarged in each step, backwards it is made smaller. So only backwards one gets a contraction. The equation is the
-      same.
+    explanation: On $E^u$ the map $A^{-1}$ makes every length at most $\lambda$ times as long. With the rest the factor is at most $\lambda(1 + \varepsilon)$, and this is at most $\lambda + \varepsilon < 1$. Solved for $x_{k+1}^u$ the same equation would multiply the unknown by $A$, which enlarges on $E^u$.
     lean:
       status: open
       scope: To be written.
@@ -119,7 +117,7 @@ piles:
     form: yesno
     question: An orbit of a map with a saddle at $0$ tends to $0$. Must its first point lie in the local stable manifold $W$?
     answer: false
-    explanation: It may start far away, or it may start in the ball and leave it once. But from some time on its points lie in $W$.
+    explanation: It may start far away. For some maps it may also start in the ball, leave it and come back. But from some time on its points lie in $W$.
     lean:
       status: open
       scope: To be written.
@@ -134,11 +132,11 @@ piles:
       load: 2
       belief: Then the theorem says nothing.
     form: choice
-    question: All eigenvalues lie inside the unit circle. What does the theorem say then?
+    question: Let $F$ satisfy the conditions of the theorem, and let $0 < |\mu| < 1$ for every eigenvalue $\mu$ of $A$. What is $W$, in every dimension?
     options:
-    - It does not apply, since there is no unstable space.
-    - $W$ is a curve.
-    - $W$ is the whole small ball.
+    - The theorem does not apply, since there is no unstable space.
+    - only the point $0$
+    - the whole small ball
     notes:
     - One of the spaces may be $\{0\}$.
     - What is $E^s$?

@@ -38,6 +38,31 @@ references:
 - tech.recognise-a-product-from-inside.eg-order-twelve
 - tech.rule-out-a-complement-by-element-orders
 - tech.split-with-a-section
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The formula $ba^ib^{-1}=a^{-i}$ is obtained from $bab^{-1}=a^{-1}$ by taking the power of a conjugate.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The orders $2$ of $a^3$, $3$ of $a^2$, and $4$ of each $a^ib$ are checked by the criterion that $g^k=e$ exactly when the order divides $k$.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: That $\langle a^2\rangle$ is normal because $ba^2b^{-1}=a^{-2}$ is the test of normality on the generators $a$ and $b$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient orders $4$ and $6$, and the product of cosets showing that the quotient of order $6$ is not abelian, use the quotient group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders $4$ and $6$ of the quotients, and the index $2$ of $\langle a\rangle$, follow from $|\mathrm{Dic}_3|=12$ and Lagrange's theorem.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The non-abelian group of order $6$ is identified as $S_3$ by the classification of groups of order at most $7$.
+- atom: grp.homs.complement-copies-quotient
+  capability: apply
+  reason: A complement of $\langle a^3\rangle$ would be isomorphic to the quotient $S_3$ and so would contain an element of order $2$.
+- atom: grp.products.complement
+  capability: apply
+  reason: Checking a complement in (a) and (c) uses trivial intersection and generation, and an index-$2$ complement would have order $2$.
 annotations:
   technique_note:
   - (a) [[tech.split-with-a-section]], or equally [[tech.recognise-a-product-from-inside]]; (b) and (c)

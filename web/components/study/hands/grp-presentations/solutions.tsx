@@ -6,8 +6,8 @@ import { cycles, generated, same, still, value, type Perm } from "./groups";
 import "./presentations.css";
 
 const LISTS = [
-  { name: "b² = e,  bab⁻¹ = a²", rules: [["bb", "", "b²", "e"], ["baB", "aa", "bab⁻¹", "a²"]], sizes: [1, 2, 6] },
-  { name: "a² = e,  b³ = e,  (ab)³ = e", rules: [["aa", "", "a²", "e"], ["bbb", "", "b³", "e"], ["ababab", "", "(ab)³", "e"]], sizes: [1, 3, 12] },
+  { name: "b² = e,  bab⁻¹ = a²", rules: [["bb", "", "b²", "e"], ["baB", "aa", "bab⁻¹", "a²"]], sizes: [1, 2, 6], why: "" },
+  { name: "a² = e,  b³ = e,  (ab)³ = e", rules: [["aa", "", "a²", "e"], ["bbb", "", "b³", "e"], ["ababab", "", "(ab)³", "e"]], sizes: [1, 3, 12], why: " If a = e, the image has 1 or 3 elements. If a ≠ e, then b ≠ e, so b is a cycle of three points. As b and ab are even, a is a double exchange. The point that b leaves in its place has a partner in a. Conjugating a by b and by b² moves this partner round the cycle of b. So a and the two results are all three double exchanges. With e they form a subgroup of four elements, and its products with e, b and b² are the whole image." },
 ];
 const X = (i: number) => 40 + 60 * i;
 
@@ -48,7 +48,7 @@ export default function Solutions() {
   const [a, setA] = useState<Perm>([1, 0, 2, 3]);
   const [b, setB] = useState<Perm>([0, 2, 1, 3]);
   const [found, setFound] = useState<number[][]>([[], []]);
-  const { rules, sizes } = LISTS[list];
+  const { rules, sizes, why } = LISTS[list];
   const test = (p: Perm, q: Perm, l = list) => LISTS[l].rules.map(([v, w]) => same(value(v, { a: p, b: q }), w ? value(w, { a: p, b: q }) : still(4)));
   const set = (p: Perm, q: Perm, l = list) => {
     setA(p);
@@ -72,7 +72,7 @@ export default function Solutions() {
         <Strands name="a" p={a} on={(p) => set(p, b)} kind="" />
         <Strands name="b" p={b} on={(q) => set(a, q)} kind="way--b" />
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "11em" } as React.CSSProperties}>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
         <p>
           {rules.map(([v, w, l, r], i) => (
             <span key={l}>
@@ -83,7 +83,7 @@ export default function Solutions() {
         <p className="big">{good ? `So there is a homomorphism. Its image has ${n} element${n > 1 ? "s" : ""}.` : "So no homomorphism sends the letters to these two."}</p>
         <p>
           {found[list].length === sizes.length
-            ? `You have found images with ${sizes.slice(0, -1).join(", ")} and ${sizes[sizes.length - 1]} elements. Other sizes do not occur in this group.`
+            ? `You have found images with ${sizes.slice(0, -1).join(", ")} and ${sizes[sizes.length - 1]} elements. Other sizes do not occur in this group.${why}`
             : found[list].length
               ? `Sizes found so far: ${found[list].join(", ")}. There are others.`
               : "Which sizes can the image have?"}

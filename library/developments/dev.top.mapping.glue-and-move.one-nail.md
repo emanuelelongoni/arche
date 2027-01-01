@@ -52,7 +52,7 @@ The histories live in the set $C(\mathbb R, \mathbb R)$ of all continuous functi
 :::pause
 Which places of the string have the same history as the place $0$, whatever the film is? And what does this give for $S$?
 +++
-All whole numbers. At each moment they have the temperature of the nail. So $x \mapsto h_x$ is a continuous map on the line that takes the same value at glued points. It passes to the glued space. There is a continuous map $k : S \to C(\mathbb R, \mathbb R)$ with $k(q(x)) = h_x$.
+All whole numbers, and no other place. At each moment the whole numbers have the temperature of the nail. The film $f(x, t) = \sin^2(\pi x)$ is $0$ at all of them and positive everywhere else, so no other place must have this history. Hence $x \mapsto h_x$ is a continuous map on the line that takes the same value at glued points. It passes to the glued space. There is a continuous map $k : S \to C(\mathbb R, \mathbb R)$ with $k(q(x)) = h_x$.
 :::
 
 The map $k$ sends each point $s$ of $S$ to its history $t \mapsto F(s, t)$, and it is continuous. Now use the right topology a second time, in the other direction. A continuous family of functions of time is a film. So $F(s, t)$ is continuous in $s$ and $t$ together. *That is the whole proof.* The nail was never mentioned, and no $\varepsilon$ was needed.
@@ -89,11 +89,11 @@ $$f(n + u, \, t) = (1 - 2|u|) \cdot \frac{|u|}{|u| + \bigl| t - \frac{\sqrt2}n \
 
 and let $f(x, t) = 0$ for all $x \le \frac12$. The denominator is never $0$, for $t$ is a fraction. Halfway between two whole numbers both formulas give $0$. So $f$ is continuous for all real $x$ and all fractions $t$. At all whole numbers it is $0$ at all moments. So the nail always has the temperature $0$, and $f$ gives a function $F$ on $S \times \mathbb Q$.
 
-But very close to the missing moment, at a place $n + u$ with a small $u$, the last factor is close to $1$, and so is the whole temperature. Name a neighbourhood of the nail and the moment $0$.
+But first fix a place $n + u$ with a small $u \ne 0$. Then choose a fraction $t$ so close to the missing moment that $\bigl| t - \frac{\sqrt2}n \bigr|$ is small even compared with $|u|$. The last factor is then close to $1$, and the temperature is close to $1 - 2|u|$. Name a neighbourhood of the nail and the moment $0$.
 
 ::live top-mapping/nail
 
-You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a whole number $n \ge 1$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, with $0 < u < \frac14$, and at last a fraction $t$ with $|t| < r$, so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. In the same order we saw that [there is no right topology on the functions on the fractions](/read/dev.top.mapping.locally-compact.tents-over-holes). The neighbourhood is named first, and then a missing number inside it is chosen, here $\frac{\sqrt2}n$. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
+You always lose. A neighbourhood contains a span $|t| < r$ and a width $\delta_n > 0$ for each $n$. The answer first takes a whole number $n \ge 1$ with $\frac{\sqrt2}n < r$. Then it takes a place $n + u$ inside your width, with $0 < u < \frac14$, and at last a fraction $t$ with $|t| < r$, so close to $\frac{\sqrt2}n$ that the temperature is greater than $\frac12$. In the same order we saw that [there is no right topology on the functions on the fractions](/read/dev.top.mapping.locally-compact.tents-over-holes). The neighbourhood is named first, with an $r > 0$ such that all fractions between $-r$ and $r$ are among its moments. Then $n$ is chosen, such that the missing number $\frac{\sqrt2}n$ lies in this real interval. Only the fraction near it, which is chosen last, is a moment. So $F$ is not continuous at $(p, 0)$, though $F(q(x), t)$ is continuous on $\mathbb R \times \mathbb Q$. So the following claim is false.
 
 :::atom top.mapping.false-glue-and-move | May one always glue first?
 Let $q : X \to S$ be a quotient map and $T$ a topological space. Then $(x, t) \mapsto (q(x), t)$ is a quotient map from $X \times T$ to $S \times T$. *This is false*, for example for the string on the nail and the fractions as moments.
@@ -107,7 +107,7 @@ No. At the missing moment the formula gives $1 - 2|u|$ beside the place $n$, and
 
 The histories still make sense, now in $C(\mathbb Q, \mathbb R)$ with [the compact-open topology][^open]. Every film passes there too, so $s \mapsto k_s$ is a continuous family of functions of time. *And here it is not a film.* We have known that such families must exist on the fractions. This one is quite explicit.
 
-[^open]: In it a neighbourhood of a function $g$ prescribes finitely many conditions of the form: this compact set of moments goes into that open set of temperatures. During a compact set of moments each loop is calm close enough to the nail.
+[^open]: In it each neighbourhood of a function $g$ contains a basic one. This consists of all functions that satisfy finitely many conditions of the form: this compact set of moments goes into that open set of temperatures. During a compact set of moments each loop is calm close enough to the nail.
 
 ::drills holes-in-time
 
@@ -120,9 +120,11 @@ $$\bigl( (n, x), \, t \bigr) \; \longmapsto \; q \bigl( n, \, (1 - t)x \bigr).$$
 By the theorem it is a film on the glued space. In one unit of time the wheel shrinks into its hub.
 
 [^spokes]: ![spokes]
-  Infinitely many spokes at one hub, drawn as far as there is room. In the glued space an open set around the hub may have its own width on each spoke, which no picture in the plane can show. The hub has no compact neighbourhood, but this does not matter. Only time has to be locally compact.
+  Infinitely many spokes at one hub, drawn as far as there is room. In the glued space an open set around the hub may have its own width on each spoke, which no picture in the plane can show. The hub has no compact neighbourhood, but this does not matter. We use that time is a locally compact Hausdorff space, and we ask nothing of this kind of the wheel.
 
-The hub has no compact neighbourhood, and [no distance gives this topology][^nodistance]. Still nothing had to be computed. This is one reason to take the time of a deformation from $[0, 1]$, and it is how one deforms spaces that are put together from infinitely many discs of all dimensions, glued along their rims (*cell complexes*). A deformation with a time from $[0, 1]$ is called a *homotopy*.
+[The hub has no compact neighbourhood][^hub], and [no distance gives this topology][^nodistance]. Still nothing had to be computed. This is one reason to take the time of a deformation from $[0, 1]$, and it is how one deforms spaces that are put together from infinitely many discs of all dimensions, glued along their rims (*cell complexes*). A deformation with a time from $[0, 1]$ is called a *homotopy*.
+
+[^hub]: In a neighbourhood $K$ of the hub choose on each spoke a point other than the hub. Every set of chosen points is closed in the wheel, since it has at most one point on each spoke. So for each $n$ the wheel without all chosen points except that on the spoke $n$ is open. These sets cover $K$, but finitely many of them contain only finitely many of the chosen points.
 
 [^nodistance]: Suppose that a distance does. On the spoke number $n$ take a point $x_n \ne 0$ whose distance from the hub is less than $\frac1n$. These points tend to the hub. But the set of all points of the wheel except the $x_n$ is open, since it is open on each spoke, and it contains the hub.
 
@@ -130,9 +132,9 @@ The theorem can also be used twice. The torus is the product of two circles, and
 
 ## Two ways to freeze
 
-We have cut a film in two ways, by moments and by places. Let us put this into one general statement. Let $X$, $Z$ and $Y$ be spaces, and let $g$ be a continuous map from $X \times Z$ to $Y$. Freeze $z$. Then a map $x \mapsto g(x, z)$ remains, an element of $C(X, Y)$, and it depends continuously on $z$. So $g$ gives an element of $C(Z, C(X, Y))$. If $X$ is a locally compact Hausdorff space, each element comes from exactly one $g$. That is [the exponential law](/read/dev.top.mapping.wishes.turning-line), $y^{xz} = (y^x)^z$. It compares two *sets*.
+We have cut a film in two ways, by moments and by places. Let us put this into one general statement. Let $X$, $Z$ and $Y$ be spaces, and let $g$ be a continuous map from $X \times Z$ to $Y$. Give $C(X, Y)$ the compact-open topology. Freeze $z$. Then a map $x \mapsto g(x, z)$ remains, an element of $C(X, Y)$, and it depends continuously on $z$. So $g$ gives an element of $C(Z, C(X, Y))$. If $X$ is a locally compact Hausdorff space, each element comes from exactly one $g$. That is [the exponential law](/read/dev.top.mapping.wishes.turning-line), $y^{xz} = (y^x)^z$. So far it compares two *sets* of continuous maps, $C(X \times Z, Y)$ and $C(Z, C(X, Y))$.
 
-But both sides are spaces, if we give all sets of maps the compact-open topology. Two films $g$ can be near each other, and two paths in a space of maps can be near each other. *Is it the same nearness?* To compare compact sets and open sets on both sides is a long exercise, since on the right-hand side the open sets are themselves made of maps. There is a shorter way. A right topology is known as soon as one knows which families are continuous. So let us ask for the families on both sides.
+But both of these are spaces too, if we give them the compact-open topology as well. Two films $g$ can be near each other, and the two families of maps that belong to them, with parameters in $Z$, can be near each other. *Is it the same nearness?* For $Z = [0, 1]$ these families are paths in a space of maps. To compare compact sets and open sets on both sides is a long exercise, since on the right-hand side the open sets are themselves made of maps. There is a shorter way. A right topology is known as soon as one knows which families are continuous. So let us ask for the families on both sides.
 
 Let $W$ be any space of parameters, and suppose that $X$ and $Z$ are locally compact Hausdorff spaces. Then $X \times Z$ is one too, since a product of two compact neighbourhoods is a compact neighbourhood. So all the topologies here are right.
 
@@ -151,7 +153,7 @@ Take as the space of parameters the set $C(X \times Z, Y)$ itself, and the famil
 Let $X$ and $Z$ be locally compact Hausdorff spaces and $Y$ any space. Send $g$ to the family that belongs to $z$ the map $x \mapsto g(x, z)$. This is a homeomorphism from $C(X \times Z, Y)$ to $C(Z, C(X, Y))$, for the compact-open topologies.
 :::
 
-For $X = Z = [0, 1]$ a path in the space of paths is the same as a map on the square, and paths of paths are near each other exactly if the maps on the square are. As the square has two sides, one may exchange the roles of $X$ and $Z$. So $C(Z, C(X, Y))$ and $C(X, C(Z, Y))$ are homeomorphic too. In the proof for the string we made the same exchange for one single film, and there the old space could be arbitrary.
+For $X = Z = [0, 1]$ a path in the space of paths is the same as a map on the square, and paths of paths are near each other exactly if the maps on the square are. One may also exchange the roles of $X$ and $Z$. For the map $(z, x) \mapsto (x, z)$ is a homeomorphism from $Z \times X$ to $X \times Z$, so it gives one from $C(X \times Z, Y)$ to $C(Z \times X, Y)$. Now use the theorem on both sides. So $C(Z, C(X, Y))$ and $C(X, C(Z, Y))$ are homeomorphic too. In the proof for the string we made the same exchange for one single film, and there the old space could be arbitrary.
 
 ::drills two-ways
 
@@ -161,7 +163,7 @@ For $X = Z = [0, 1]$ a path in the space of paths is the same as a map on the sq
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A film has two kinds of cuts, the moments and the histories. If one is hard to glue, try the other.
-- Glued points have the same history. So a film passes to the glued space, if time is a locally compact Hausdorff space.
+- If a film has at each moment the same value at glued points, these have the same history. Then the film passes to the glued space, if time is a locally compact Hausdorff space.
 - To deform a glued space, deform the old one and keep glued points together.
 - If time has holes, the theorem can fail. Infinitely many loops then need spans of time that shrink to nothing.
 - Spaces of maps can be compared by their continuous families. In this way $C(X \times Z, Y)$ and $C(Z, C(X, Y))$ are homeomorphic for locally compact Hausdorff spaces $X$ and $Z$.
@@ -184,7 +186,7 @@ It is enough to look at the products of an open set of $X$ and an open set of $T
 +++
 Let $V$ be a set in $S \times T$, and let the points behind it form an open set $O$. Let $(s, t)$ be in $V$, and choose $x$ with $q(x) = s$. Then $(x, t)$ is in $O$. So there are open sets $A$ around $x$ and $B$ around $t$ with $A \times B \subseteq O$. The set $q(A) \times B$ is open, since $q$ is open. It contains $(s, t)$ and lies in $V$. So $V$ is open. The map is continuous and surjective, so it is a quotient map.
 
-The map to the circle is open. If $A$ is an open set of the line, the points behind $q(A)$ form the union of all shifts $A + n$ by whole numbers, and this is open. So the film on the line gives a film on the circle, also with fractions as moments. The map to the string on the nail is not open. The image of the interval from $-\frac12$ to $\frac12$ contains the nail. So the points behind it are this interval and all whole numbers, and this set is not open. On the circle one width around $x$ serves for all the copies $x + n$, and the loops on the nail are free to have their own.
+The map to the circle is open. If $A$ is an open set of the line, the points behind $q(A)$ form the union of all shifts $A + n$ by whole numbers, and this is open. So the film on the line gives a film on the circle, also with fractions as moments. The map to the string on the nail is not open. Take the open interval of all $x$ with $-\frac12 < x < \frac12$. The points behind its image are this interval and all whole numbers, and this set is not open, for it contains $1$ but no other number near $1$. On the circle one width around $x$ serves for all the copies $x + n$, and the loops on the nail are free to have their own.
 :::
 
 :::write torus proof | Glue twice

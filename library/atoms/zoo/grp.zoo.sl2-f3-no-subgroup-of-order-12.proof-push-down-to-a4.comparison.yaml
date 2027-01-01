@@ -19,3 +19,19 @@ source_proof_group:
 - grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-push-down-to-a4
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-index-two-would-hold-all-elements-of-order-three
+  capability: read
+  reason: The comparison calls this the square proof, which needs the full count of elements by order in $SL_2$ over the field of three elements.
+- atom: grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-push-down-to-a4
+  capability: read
+  reason: The quotient proof is the one that uses that $-I$ is the only involution and then reduces to $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The quotient proof quotes the statement that $A_4$ has no subgroup of order $6$, which the comparison identifies as itself coming from the squares argument.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison describes the descent as passing through a central quotient $G/Z$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The generalisation uses the quotient group construction when it passes from $G/Z$ having no subgroup to $G$ having none.

@@ -4,7 +4,7 @@ piles:
   title: Count the pieces
   show: 2
   place: after the first refuted claim
-  note: '*Can $l = l + 1$ happen?* Look for a copy of the group inside itself or among its quotients.'
+  note: '*Can $l = l + 1$ happen?* Look for a copy of the group among its smaller subnormal subgroups, or among its quotients by more than $\lbrace e \rbrace$.'
   items:
   - id: dev.grp.series.composition-series-iff-chain-conditions.no-last-piece/which-have-none
     marks:
@@ -32,7 +32,7 @@ piles:
     - It is finite.
     - Squaring is onto and has a kernel with two elements.
     - It is finite.
-    explanation: Every finite group has one. For the two infinite groups a normal subgroup or a quotient is a copy of the whole.
+    explanation: Every finite group has one. In $\mathbb Z \times \mathbb Z$ a smaller normal subgroup is a copy of the whole. In the group of the complex numbers the quotient by $\lbrace 1, -1 \rbrace$ is one.
     lean:
       status: open
       scope: To be written.
@@ -45,7 +45,7 @@ piles:
       needs: []
       world: products
       load: 3
-      belief: A group in which every element has order two is small.
+      belief: A group in which every element other than $e$ has order two is finite.
     form: yesno
     question: Let $G$ be the group of all sequences $(a_1, a_2, a_3, \dots)$ of zeros and ones, added modulo $2$. Is $G$ isomorphic to $G/N$ for some normal subgroup $N \ne \lbrace e \rbrace$?
     answer: true
@@ -149,7 +149,7 @@ piles:
     form: yesno
     question: Let $G$ have a composition series and let $N$ be a normal subgroup. Does $N$ have one?
     answer: true
-    explanation: 'Cut the route of $G$ with $N$. The images in the simple pieces are everything or nothing, because $N$ is normal. For a subgroup that is not normal this can fail: the images may be any subgroups of the pieces, and an infinite simple piece can have a subgroup without a route.'
+    explanation: 'Cut the route of $G$ with $N$. The images in the simple pieces are everything or nothing, because $N$ is normal. For a subgroup that is not normal this can fail. An image can then be a part of a simple piece, and an infinite simple piece can have a subgroup without a route.'
     lean:
       status: open
       scope: To be written.

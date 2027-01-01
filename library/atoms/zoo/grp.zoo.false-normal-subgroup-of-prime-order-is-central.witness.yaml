@@ -13,6 +13,13 @@ source:
 refutes: grp.zoo.false-normal-subgroup-of-prime-order-is-central
 references:
 - grp.homs.aut-of-cyclic
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The witness takes the element $a$ and the subgroup $\langle a\rangle$ from the definition of $C_7 \rtimes C_3$.
+- atom: grp.zoo.c7-c3-data-sheet
+  capability: apply
+  reason: The facts that $\langle a\rangle$ has order $7$ and that the centre is trivial are the data recorded for this group.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.prime_order_not_central

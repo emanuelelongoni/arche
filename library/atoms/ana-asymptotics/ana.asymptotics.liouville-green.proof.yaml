@@ -8,7 +8,7 @@ gist: With another clock and another unit of length the equation becomes the one
 body: |-
   *The idea*
 
-  Measure the time by the phase $s=S(t)$ and the deflection in the unit $q^{-1/4}$. Then the stiffness is constant, and what remains of its change is a term that does not grow with $\lambda$.
+  Measure the time by the phase $s=S(t)$ and the deflection in the unit $q^{-1/4}$. Then the leading part of the stiffness is constant, and what remains of its change is a term that does not grow with $\lambda$.
 
   *The argument*
 
@@ -24,7 +24,7 @@ body: |-
   $$v(s)=c(s)-\frac1\lambda\int_0^s\sin\bigl(\lambda(s-\sigma)\bigr)\,r(\sigma)\,v(\sigma)\,d\sigma.$$
   Let $m=\max|v|$. Then $m\le B+\frac K\lambda m$. For $\lambda\ge2K$ this gives $m\le2B$, and so $|v-c|\le\frac{2KB}\lambda$. Multiply by $p$.
 
-  *Step 3.* Let $J(s)=v'(s)^2+\lambda^2v(s)^2$. Then $e^{-K/\lambda}J(0)\le J(s)\le e^{K/\lambda}J(0)$. We have $J'=2v'(v''+\lambda^2v)=-2rvv'$. As $2\lambda|v||v'|\le J$, this gives $|J'|\le\frac{|r|}\lambda J$. If $u$ is not $0$, then $J$ is never $0$, and $|(\ln J)'|\le\frac{|r|}\lambda$. Integrate.
+  *Step 3.* Let $J(s)=v'(s)^2+\lambda^2v(s)^2$. Then $e^{-K/\lambda}J(0)\le J(s)\le e^{K/\lambda}J(0)$. We have $J'=2v'(v''+\lambda^2v)=-2rvv'$. As $2\lambda|v||v'|\le J$, this gives $|J'|\le\frac{|r|}\lambda J$. Put $H(s)=\frac1\lambda\int_0^s|r|$. Then $Je^{-H}$ never rises and $Je^H$ never falls. So if $J$ is $0$ at one place, it is $0$ everywhere, and then $v=0$ and $u=0$. In this case the claim is clear. If $u$ is not $0$, then $J$ is never $0$, and $|(\ln J)'|\le\frac{|r|}\lambda$. Integrate.
 
   *Step 4.* Part (b) holds. With $u'=\frac1p(v'+pp'v)$ and $\sqrt q=p^{-2}$ we get
   $$\frac{2E(t)}{\sqrt{q(t)}}=\bigl(v'+pp'v\bigr)^2+\lambda^2v^2=J+2pp'vv'+(pp')^2v^2,$$
@@ -75,8 +75,7 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.choose-coordinates-that-fit
-  citation: The clock $S(t)$ runs as fast as the phase, and the unit $q^{-1/4}$ follows the amplitude. In these coordinates
-    the stiffness no longer changes.
+  citation: The clock $S(t)$ runs as fast as the phase, and the unit $q^{-1/4}$ follows the amplitude. In these coordinates the leading part of the stiffness no longer changes.
   distance: 1
   span:
   - s1

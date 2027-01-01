@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-forms-over-finite-field" of the inquiry "quadratic" in docs/proposals/levels (issue 1651)
 checks: dev.lin.forms.finite.circle-on-a-clock/checks/
 mathematics: dev.lin.forms.finite.circle-on-a-clock/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,6 +59,8 @@ The proof gives also $c = 0$, but there perhaps only the solution $v = 0$. For $
 
 ::drills values
 
+::live lin-forms/two-sets
+
 ## Lines through one point
 
 Now we count. On the circle we know one point, $P = (-1, 0)$. Draw all lines through $P$. For the real circle every line except the tangent meets it in exactly one more point. Is this so here too?
@@ -104,6 +108,8 @@ If $-1$ is a square, there are two lines on which the form is $0$. Together they
 :::
 
 ::drills points
+
+::live lin-forms/clock-curve
 
 ## Only two forms
 
@@ -155,7 +161,7 @@ As $q(e) \ne 0$, the space is the direct sum of the line of $e$ and $e^\perp$. A
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a finite field with an odd number of elements a little more than half of the elements are squares, if one counts $0$. So two variables are enough for every value other than $0$.
-- The points of a conic are counted by the lines through one of them. There is one more or one less than there are elements, and the directions in which the form is zero decide.
+- In a finite field with an odd number of elements let $a, b, c$ be different from $0$. The points with $ax^2 + by^2 = c$ are counted by the lines through one of them. There is one more or one less than there are elements, and the directions in which the form is zero decide.
 - In each dimension $n \ge 1$ there are two kinds of nondegenerate forms. The determinant, up to squares, tells them apart.
 - For real forms there are $n + 1$ kinds. There one cannot always reach the value $1$.
 :::

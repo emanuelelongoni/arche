@@ -18,3 +18,16 @@ references:
 - grp.series.length-inequalities
 - grp.zoo.a4-normal-subgroups
 - x.grp.series.chief-series.07
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The text classifies the normal series of $A_4$ without repeated terms, so the definition of a normal series is needed.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroups $1$, $V_4$ and $A_4$ give exactly the normal series $A_4>1$ and $A_4>V_4>1$ without repeated terms.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: '$V_4$ is not simple, so the series $A_4>V_4>1$ has the non-simple factor $V_4$.'
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim asks for simple factors, and $A_4$ has the proper non-trivial normal subgroup $V_4$, so the series $A_4>1$ fails.

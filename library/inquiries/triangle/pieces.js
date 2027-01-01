@@ -28,6 +28,10 @@ const pair = (box, left, right, a, b) => {
   return out;
 };
 const ON = plane(250, 0, 60);
+/** So close to a right angle the drawing of the feet stops. */
+const NEAR = 1e-7;
+/** An angle with all its decimals, if there are at most four. */
+const exact = (x) => `${Number(x.toFixed(4))}^\\circ`;
 const land = (parent) => (draw(parent, X.CORNERS.map(ON), "land"), names(parent, ON, X.CORNERS, 1.11));
 const drag = (svg, name, get, set, step = 5) => grip(svg, { cls: "map__hand", step, label: () => `${name}: ${get().map((x) => X.say(x)).join(", ")} degrees`, at: () => ON(X.place(get())), to: (p) => set(X.whole(X.angles(ON.back(p)))) });
 
@@ -49,7 +53,7 @@ const cutting = (box, disc) => {
     way.forEach((w) => dot(gr, at2(w), 6, "spot--old"));
     dot(gr, at2(tri), 10, "spot--ring");
     const n = way.length - 1;
-    say(says, `${n ? `After ${n} ${n === 1 ? "step" : "steps"}` : "First triangle"}: ${X.tell(X.shapeOf(tri), 1)}.`);
+    say(says, `${n ? `After ${n} ${n === 1 ? "step" : "steps"}` : "First triangle"}: ${X.told(X.shapeOf(tri), 1)}.`);
   };
   const step = () => ((tri = settle(X.cut(cut, tri))), way.push(tri));
   const begin = () => ((tri = settle(first)), (way = [tri]), show());
@@ -103,7 +107,7 @@ export const pieces = {
       if (n) draw(g, u.map((x) => at(X.dir(x))), "next");
       names(g, at, t.map(X.dir), 1.13);
       hands.forEach((h) => h.draw());
-      say(says, `At the beginning the angles are ${X.tell(X.shapeOf(t.map(X.dir)), 1)}. After ${n === 1 ? "one step" : `${n} steps`} they are ${X.tell(X.shapeOf(u.map(X.dir)), 1)}.`);
+      say(says, `At the beginning the angles are ${X.told(X.shapeOf(t.map(X.dir)), 2)}. After ${n === 1 ? "one step" : `${n} steps`} they are ${X.told(X.shapeOf(u.map(X.dir)), 2)}.`);
     };
     box.append(side(slider("Number of steps", 0, 9, 1, n, (v) => ((n = v), show())), says));
     show();
@@ -111,14 +115,14 @@ export const pieces = {
 
   feet(box) {
     const [left, right] = pair(box, "The triangle, its heights and their feet", "The map with the way of the shape", "The triangle, blown up", "Its places on the map"), says = line();
-    let any = true, twin = false, s = [79.7, 57.4, 42.9], way = [s], t2 = null;
+    let any = true, twin = false, s = [79.7, 57.4, 42.9], way = [s], t2 = null, gone = -1, met = false;
     const gl = S("g", {}, left), gr = S("g", {}, right), at = plane(185);
-    const begin = (v) => ((s = v), (way = [v]), (t2 = twin ? [v[0] + 0.01, v[1] - 0.01, v[2]] : null));
-    const hand = grip(right, { cls: "map__hand", step: 5, label: () => `The first place: ${way[0].map((x) => X.say(x, 1)).join(", ")} degrees`, at: () => ON(X.place(way[0])), to: (p) => { const v = X.angles(ON.back(p)), w = X.whole(v); begin(any && Math.min(...v) > 0.5 ? v : w); show(); } });
+    const begin = (v) => ((s = v), (way = [v]), (gone = -1), (t2 = twin ? [v[0] + 0.01, v[1] - 0.01, v[2]] : null));
+    const hand = grip(right, { cls: "map__hand", step: 5, label: () => `The first place: ${X.about(way[0], X.fine(way[0], 1))}${way[0].map((x) => X.say(x, X.fine(way[0], 1))).join(", ")} degrees`, at: () => ON(X.place(way[0])), to: (p) => { const v = X.angles(ON.back(p)), w = X.whole(v); begin(any && Math.min(...v) > 0.5 ? v : w); show(); } });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
-      const t = X.inCircle(s), l = X.letter(s), f = X.feetOf(t);
+      const t = X.inCircle(s), l = X.letter(s, NEAR), f = X.feetOf(t);
       dot(gl, [0, 0], 185, "circle");
       if (l !== "O") f.forEach((p, i) => { const [a, b] = [t[(i + 1) % 3], t[(i + 2) % 3]], near = X.len(X.sub(p, a)) < X.len(X.sub(p, b)) ? a : b; seg(gl, at(near), at(p), "help"); });
       t.forEach((p, i) => seg(gl, at(p), at(f[i]), "help"));
@@ -131,9 +135,9 @@ export const pieces = {
       if (t2) dot(gr, ON(X.place(t2)), 8, "skater");
       dot(gr, ON(X.place(s)), 10, "spot--ring");
       hand.draw();
-      say(says, `${way.length === 1 ? "First triangle" : `After ${way.length - 1} ${way.length === 2 ? "step" : "steps"}`}: ${X.tell(s, any ? 1 : 0)}. ${l ? `It is ${X.kind(s)}.` : "It has a right angle. Two of the feet fall together, and there is no next triangle."}${way.length > 40 ? " Here the drawing stops, because its own rounding has grown too large." : ""}${t2 ? ` The neighbour began $0.01^\\circ$ away. Now it is $${X.say(Math.max(...s.map((x, k) => Math.abs(x - t2[k]))), 2)}^\\circ$ away.` : ""}`);
+      say(says, `${way.length === 1 ? "First triangle" : `After ${way.length - 1} ${way.length === 2 ? "step" : "steps"}`}: ${X.told(s, any ? 1 : 0)}. ${l ? `It is ${X.kind(s)}.` : X.stop(s, NEAR)}${way.length > 40 ? " The drawing stops after $40$ steps, because rounding errors can grow if the angles are not whole numbers." : ""}${t2 ? ` At the beginning the angles of the neighbour differed from those of the first triangle by at most $0.01^\\circ$.${way.length > 1 ? ` Now the largest difference between corresponding angles is ${X.apart(Math.max(...s.map((x, k) => Math.abs(x - t2[k]))))}.` : ""}` : gone >= 0 ? (met ? ` The neighbour met a right angle after ${gone} ${gone === 1 ? "step" : "steps"} and has no next place.` : ` After ${gone} ${gone === 1 ? "step" : "steps"} the neighbour was too close to $90^\\circ$ to go on reliably.`) : ""}`);
     };
-    const step = () => { if (!X.letter(s) || way.length > 40) return; s = X.feet(s); way.push(s); if (t2 && X.letter(t2)) t2 = X.feet(t2); };
+    const step = () => { if (!X.letter(s, NEAR) || way.length > 40) return; s = X.feet(s); way.push(s); if (t2) X.letter(t2, NEAR) ? (t2 = X.feet(t2)) : ((met = t2.includes(90)), (gone = way.length - 2), (t2 = null)); };
     box.append(says, buttons([["Take the feet", () => (step(), show())], ["Ten times", () => (X.range(10).forEach(step), show())], ["Begin again", () => (begin(way[0]), show())], ["A close neighbour, on or off", () => ((twin = !twin), begin(way[0]), show())]]), choice([[true, "Any angles"], [false, "Whole degrees"]], true, (v) => ((any = v), begin(v ? way[0] : X.whole(way[0])), show())));
     show();
   },
@@ -154,7 +158,7 @@ export const pieces = {
       dot(h, [0, 0], 180, "circle");
       draw(h, t.map(at), "shape");
       names(h, at, t, 1.14);
-      say(says, `${w ? `The words that begin with $${[...w].join("\\,")}$ fill the dark part.` : "No letter yet: all triangles."} The triangle in its middle has the angles ${X.tell(m, 1)}. No angle in this part differs from these by more than $${X.say(Math.max(...p.map((q) => Math.max(...q.map((x, i) => Math.abs(x - m[i]))))), 1)}^\\circ$.`);
+      say(says, `${w ? `The words that begin with $${[...w].join("\\,")}$ fill the dark part.` : "No letter yet: all triangles."} The triangle in its middle has the angles $${m.map(exact).join(",\\ ")}$. No angle in this part differs from these by more than $${exact(Math.max(...p.map((q) => Math.max(...q.map((x, i) => Math.abs(x - m[i]))))))}$.`);
     };
     const put = (l) => () => (w.length < 6 && (w += l), show());
     box.append(side(other, buttons([..."OABC"].map((l) => [l, put(l)]).concat([["Remove the first letter", () => ((w = w.slice(1)), show())], ["New word", () => ((w = ""), show())]])), says));
@@ -187,9 +191,9 @@ export const pieces = {
       dot(gr, on([0, 0]), 5, "spot");
       dot(gr, on([0, 0]), 250 * rho, "loop");
       dot(gr, on(X.by(rho, X.dir(a))), 11, "spot");
-      say(says, chi === 1 ? `The shape is the first one again. The triangle is turned by $${X.say(k / X.RAD)}^\\circ$.` : `${X.say(100 * chi)} per cent of the round. Only pulls and pushes along the poles, and at no time any angular momentum.`);
+      say(says, chi === 1 ? `The shape is the first one again. The triangle is turned by ${Math.abs(Number((k / X.RAD).toFixed(2)) - k / X.RAD) > 1e-9 ? "about " : ""}$${X.say(k / X.RAD, 2)}^\\circ$.` : `${X.say(100 * chi)} per cent of the round. Only pulls and pushes along the poles, and at no time any angular momentum. The second slider does not belong to this motion. It chooses another run, at another fixed distance from the equilateral shape.`);
     };
-    box.append(says, slider("Go through the shapes", 0, 1, 0.01, chi, (v) => ((chi = v), show())), slider("How far from the equilateral shape", 0.1, 0.9, 0.05, rho, (v) => ((rho = v), show())));
+    box.append(says, slider("Go through the shapes", 0, 1, 0.01, chi, (v) => ((chi = v), show())), slider("Another run, at the distance", 0.1, 0.9, 0.05, rho, (v) => ((rho = v), show())));
     show();
   },
 };

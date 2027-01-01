@@ -28,6 +28,22 @@ references:
 - tech.count-elements-by-order
 - tech.squeeze-a-sum
 - x.grp.foundations.cyclic-by-counting.05
+requires:
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: Line E is justified by counting elements of order $d$ through their cyclic subgroups in blocks of $\varphi(d)$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It supplies the divisibility that makes line H sort the elements into orders dividing the group order.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Line A uses the identity $\sum_{d \mid n} \varphi(d) = n$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It lets line D turn an element of order $n$ into a generator of the cyclic group.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It gives $\varphi(d)$ and the fact $\varphi(d) > 1$ for $d \ge 3$ used to refute line F.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] in E and H; [[tech.squeeze-a-sum]] in A.'

@@ -24,6 +24,13 @@ references:
 - grp.homs.kernel-normal
 - grp.sylow.sylow-of-gl
 - grp.zoo.pair-matrices-and-unitriangular
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries $a, b, c$ are taken in the field $\mathbb{F}_p$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The elements $U(a,b,c)$ are $3 \times 3$ matrices multiplied and inverted as matrices over a field.
 relations:
 - relation: specialises
   target: grp.sylow.sylow-of-gl

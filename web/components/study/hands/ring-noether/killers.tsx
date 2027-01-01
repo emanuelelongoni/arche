@@ -15,6 +15,8 @@ export default function Killers() {
   const names = Object.keys(START);
   const alive = !inside(z, gens);
   const ann = killers(gens, z);
+  const long = ann.find((g) => g[0] + g[1] > 1);
+  const step: [Mono, Mono] | null = long ? (long[0] ? [[1, 0], [long[0] - 1, long[1]]] : [[0, 1], [0, long[1] - 1]]) : null;
   const change = (g: Mono[]) => put(needed(g));
   const press = (m: Mono) => {
     if (mode) {
@@ -50,7 +52,7 @@ export default function Killers() {
               <p className="big">
                 z = {name(z)} is killed by {ideal(ann)}.
               </p>
-              <p>{isPrime(ann) ? "This is a prime ideal." : `This is not a prime ideal. Multiply z by a factor of ${name(ann.find((g) => g[0] + g[1] > 1)!)}, and more kills it.`}</p>
+              <p>{isPrime(ann) || !step ? "This is a prime ideal." : `This is not a prime ideal. It contains ${name(long!)}, but neither ${name(step[0])} nor ${name(step[1])}. Multiply z by ${name(step[0])}. The result is not 0, and now ${name(step[1])} kills it too.`}</p>
               <p>The shaded products kill z and are not 0 themselves.</p>
             </>
           ) : (

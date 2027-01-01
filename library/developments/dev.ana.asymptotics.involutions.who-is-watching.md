@@ -39,7 +39,7 @@ In how many of the pictures is a given guest watching? Use this to express the a
 In $I_{n - 1}$ of them. So the average number of watchers, over all pictures, is $\frac{n\,I_{n - 1}}{I_n}$.
 :::
 
-For $n = 20$ this is $4.05$, and for $n = 100$ it is $9.54$. This is close to $\sqrt n$.
+For $n = 20$ this is $4.05$, and for $n = 100$ it is $9.54$. This is close to $\sqrt n$. An average alone does not say what happens in most pictures. For twenty guests one can count: the pictures with $0$, $2$ or $4$ watching are $71.6$ per cent of all. So in most of them at most four are watching. The most frequent number is $4$, with $41.3$ per cent.
 
 :::recall guess
 This was your guess about the watchers. Compare:
@@ -136,8 +136,8 @@ An error of $\frac12$ in the place, although the place itself is as large as $\s
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If the highest point moves with $n$, go with it: put $x = r + u$ with the true top $r = r_n$.
-- Look at the second derivative at the top. It tells whether the hill becomes narrower, keeps its width, or becomes wider.
-- The exponent must be right up to an error that tends to $0$. A small error in the place costs its square, times half the second derivative.
+- Look at the second derivative at the top. If it is negative, it suggests the width $\frac1{\sqrt{|h_n''(r)|}}$. Then check that the exponent is nearly a parabola over such a distance.
+- The exponent must be right up to an error that tends to $0$. If one misses an inner top by $d$, the exponent is too small by $-\frac12h_n''(\xi)d^2$, with $\xi$ between the two places. One may take the second derivative at the top itself if, on the whole way, it differs from the one at the top by at most some $\varepsilon_n$ with $\varepsilon_nd^2 \to 0$.
 - Counting can lead to integrals. The moments of the bell curve count pairings.
 :::
 
@@ -159,11 +159,11 @@ Here $-\frac{u^2}2 - 2u = -\frac{(u + 2)^2}2 + 2$ was used.
 :::write average proof | About root n are watching
 Show from the formula for $I_n$ that $\frac{nI_{n - 1}}{I_n}$, divided by $\sqrt n$, tends to $1$.
 +++ hint
-Compute the quotient of the formula for $n - 1$ and for $n$. Which factor is not near $1$?
+Write the quotient of the formula for $n - 1$ and for $n$ as three factors. What is the limit of each? Which two constants cancel when you multiply by $\sqrt n$?
 +++
 The quotient of the formulas for $n - 1$ and $n$ is
 $$\frac{\bigl(\frac{n - 1}e\bigr)^{(n - 1)/2}}{\bigl(\frac ne\bigr)^{n/2}}\,e^{\sqrt{n - 1} - \sqrt n} = \Bigl(1 - \frac1n\Bigr)^{(n - 1)/2}\Bigl(\frac en\Bigr)^{1/2}e^{\sqrt{n - 1} - \sqrt n} .$$
-The first factor tends to $e^{-1/2}$, and the last one to $1$. So the whole is $\frac1{\sqrt n}$ times something that tends to $1$. As $I_{n - 1}$ and $I_n$ are the formulas times factors that tend to $1$, the same holds for $\frac{I_{n - 1}}{I_n}$. Multiply by $n$.
+The first factor tends to $e^{-1/2}$, and the last one to $1$. The second is $e^{1/2}$ times $\frac1{\sqrt n}$, and $e^{-1/2}$ and $e^{1/2}$ cancel. So the whole is $\frac1{\sqrt n}$ times something that tends to $1$. As $I_{n - 1}$ and $I_n$ are the formulas times factors that tend to $1$, the same holds for $\frac{I_{n - 1}}{I_n}$. Multiply by $n$.
 :::
 
 :::write wide proof | A top that runs, and widens

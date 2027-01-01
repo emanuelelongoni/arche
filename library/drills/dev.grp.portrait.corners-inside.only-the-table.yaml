@@ -4,7 +4,7 @@ piles:
   title: Read it from the table
   show: 2
   place: after the bench with the table
-  note: '*Only the table.* Use the table at the beginning, and remember that in $pq$ the motion $q$ comes first.'
+  note: '*Only the table.* For the triangle use the table at the beginning, and remember that in $pq$ the motion $q$ comes first. For any other figure count its own motions.'
   items:
   - id: dev.grp.portrait.corners-inside.only-the-table/where-does-it-go
     marks:
@@ -53,7 +53,7 @@ piles:
     - 5
     - 5
     - 3
-    explanation: The pentagon has five reflections, one through each corner. The square has four reflections and also the half turn. In the square two opposite corners share a mirror.
+    explanation: Only reflections and the half turn have the order two. The pentagon has five reflections, one through each corner, and no half turn. The square has four reflections and the half turn, and two opposite corners share a mirror. The rectangle has two reflections and the half turn, and its mirrors go through no corner.
     lean:
       status: open
       scope: To be written.
@@ -110,7 +110,7 @@ piles:
     - 2
     - 3
     - 6
-    explanation: The automorphisms are the conjugations, and $gxg^{-1} = x$ says that $g$ commutes with $x$. A reflection commutes with $e$ and itself, a turn with the three turns.
+    explanation: The automorphisms are the conjugations, and $gxg^{-1} = x$ says that $g$ commutes with $x$. A reflection commutes only with $e$ and itself, a turn by a third only with $e$ and the two turns.
     lean:
       status: open
       scope: To be written.
@@ -129,9 +129,9 @@ piles:
       needs: []
       world: V4
       load: 2
-      belief: Three elements of order two always stand for three things that the group permutes.
+      belief: If a group has exactly three elements of order two, some conjugation must move one of them.
     form: yesno
-    question: A group with four elements has three elements of order two. Is there an element $g$ and an element $s$ of order two in it with $gsg^{-1} \ne s$?
+    question: Suppose that a group with four elements has three elements of order two. Can $gsg^{-1} \ne s$ happen in it, with $s$ one of the three and $g$ any element?
     answer: false
     explanation: A group with four elements is commutative. So $gsg^{-1} = s$ for all $g$ and $s$.
     lean:
@@ -148,14 +148,14 @@ piles:
       load: 3
       belief: A turn stands for a corner as well as a reflection does.
     form: choice
-    question: A corner was found again as the reflection that leaves it alone. Why does no turn belong to a corner in this way?
+    question: A corner was found again as the reflection that leaves it alone. Why does neither of the two turns by a third belong to a corner in this way?
     options:
-    - Because a turn has the order three, and the triangle has three corners.
-    - Because a turn leaves no corner alone, and conjugation cannot carry a turn to a reflection.
+    - Because a turn by a third leaves one corner alone, but not always the same one.
+    - Because a turn by a third moves all three corners.
     - Because turns do not have an inverse of the same kind.
     answer: 1
     notes:
-    - The order alone decides nothing. The question is what the turn leaves alone.
+    - A permutation of three points that has the order three leads them round. If it left one alone, it could at most exchange the other two.
     - ''
     - The inverse of a turn is a turn.
     explanation: A corner was recognised by the motions that leave it alone. These are $e$ and one reflection.

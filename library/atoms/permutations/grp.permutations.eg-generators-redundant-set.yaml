@@ -12,3 +12,16 @@ source:
   last: 411
 references:
 - grp.permutations.transposition-graph
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question whether a generating set is minimal is stated in terms of no element being removable while the set still generates $S_3$ or $S_4$.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: Generation by any two of the three transpositions of $S_3$, and by $\lbrace s_1,s_2,s_3\rbrace$ in $S_4$ with failure when one is removed, is decided by connectivity of the graph of transpositions.
+- atom: grp.permutations.two-standard-generators-for-sn
+  capability: apply
+  reason: The two-element generating set $\lbrace (1\,2),(1\,2\,3\,4)\rbrace$ of $S_4$ is the case $n=4$ of the theorem that $(1\,2)$ and $(1\,2\,\ldots\,n)$ generate $S_n$.
+- atom: comb.graphs.graph
+  capability: read
+  reason: The phrases connected and disconnected for the graph with two of the three possible edges on three points use basic graph terminology.

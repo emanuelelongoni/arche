@@ -30,6 +30,16 @@ source:
   path: docs/proposals/levels/designs/nullstellensatz.yaml
   original: true
 references: []
+requires:
+- atom: fld.indets.slots
+  capability: read
+  reason: Expressions such as $a^2+ab+b^2$ are manipulated as formal polynomials in the four slots $a,b,c,d$.
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Membership of $J$ is closed under finite sums and multiplication by ring coefficients, which puts $(b-c)(a-d)$, $3ad(b-c)$ and $a^3d^3-1$ into $J$.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Working modulo $J$ means passing to the quotient ring in which elements of $J$ vanish, so $b-c \in J$ gives $b=c$ and then $0=e(b,c)$ modulo $J$.
 solves: x.ring.zeros.four-vertices
 parts:
 - id: idea

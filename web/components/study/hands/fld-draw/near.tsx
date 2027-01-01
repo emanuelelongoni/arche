@@ -32,7 +32,7 @@ export default function Near() {
           {shown} has degree {t.degree(n)}.
         </p>
         <p>
-          The goal is {digits(t.goal, 8)}, with degree {t.own}. On a drawing with the unit of one metre the difference is {length(err)}.
+          The goal is {digits(t.goal, 8)}, with degree {t.own}. On a drawing with the unit of one metre the difference is about {length(err)}.
         </p>
         <p>
           {t.own === 3

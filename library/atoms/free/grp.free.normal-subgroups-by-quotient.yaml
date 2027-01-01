@@ -18,6 +18,25 @@ source:
   first: 185
   last: 196
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The theorem assumes that $G$ is finitely generated, and this is what makes the epimorphism set finite.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Epimorphisms, their kernels and compositions of homomorphisms are used throughout.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: Part 1 relies on kernels being normal and on every normal subgroup being a kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/\ker f$ and $G/N$ are formed throughout.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The equivalences $G/\ker f\cong Q$ and $G/N\cong Q$ use the notion of isomorphic groups.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 2 and the denominator in part 3 use $\operatorname{Aut}(Q)$.
 relations:
 - relation: same-idea-as
   target: grp.free.finitely-many-subgroups-of-index-n

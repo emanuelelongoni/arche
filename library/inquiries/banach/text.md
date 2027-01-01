@@ -15,7 +15,7 @@ Call a field $(i, j)$ if it lies $i$ steps to the right of the corner and $j$ st
 :::piece clones
 :::
 
-*Press a clone, and it splits. First let a single clone begin in the corner. Then let three begin, one on each marked field.*
+*Press a clone to split it. If it cannot split, the picture says why. First let a single clone begin in the corner. Then let three begin, one on each marked field.*
 
 :::try corner
 One clone in the corner: can the three marked fields be emptied? And if three clones begin, one on each marked field? If you find a way, write it down. If you find none, write down how sure you are.
@@ -36,11 +36,11 @@ Give every clone a weight that depends only on its field, so that no move change
 +++ A hint
 Look at a single move. What must be true of the three weights in it?
 +++ Another hint
-One clone is replaced by two. If you treat above and right alike, how much must each of the two weigh?
+One clone is replaced by two. Try to give the two new clones the same weight at every split. How much must each of them weigh?
 +++ Ours
-The two new clones must weigh together as much as the one that split. If above and right are treated alike, each of them weighs half as much. So a clone on the field $(i, j)$ weighs
+The two new clones must weigh together as much as the one that split. If the two weigh the same at every split, each of them weighs half as much as the one that split. So a clone on the field $(i, j)$ weighs
 $$\frac1{2^{i + j}} .$$
-There are others, for instance $\frac1{3^i}\bigl(\frac23\bigr)^j$, if right and above are not treated alike.
+There are others, for instance $\frac1{3^i}\bigl(\frac23\bigr)^j$, if the two new clones need not weigh the same.
 :::
 
 From now on a clone on the field $(i, j)$ weighs $\frac1{2^{i + j}}$. Now weigh the board, not only the clones.
@@ -66,7 +66,7 @@ The weight of all other fields is larger than $1$, so the weight alone does not 
 +++ Another hint
 When a clone in the lowest row splits, one of the two stays in the row and one leaves it.
 +++ Ours
-The six fields weigh $1 + 1 + \frac34$, and $\frac54$ is left for the others. The clone weighs only $1$. So the weight is silent.
+The six fields weigh $1 + 1 + \frac34$, and $\frac54$ is left for the others. The clone weighs only $1$. And finitely many clones outside can weigh exactly $1$. If they filled just the fields with $i + j = 3$, $4$ and $5$, they would weigh $\frac48 + \frac5{16} + \frac6{32} = 1$. So the weight is silent.
 
 But in the lowest row there is always exactly one clone, and in the first column too. Outside the six fields the clone in the lowest row weighs at most $\frac18$, and so does the one in the first column. The other fields have $i, j \ge 1$ and $i + j \ge 3$. There are $s - 1$ of them with $i + j = s$, and together they weigh
 $$\frac28 + \frac3{16} + \frac4{32} + \dots = \frac34 .$$
@@ -115,7 +115,7 @@ What does the piece write when it cannot fill the order? It names a new quantity
 
 Everybody can check this in their head, without knowing how it was found. It is a witness against *all* mixtures. In the drawing it is a straight line, with all bottles on one side and the order on the other.
 
-Is there always such a line if the order cannot be filled? Let $M$ be the set of all mixtures of finitely many bottles, and $t$ the order. We work with any number of ingredients, so $M$ and $t$ lie in a space with as many dimensions as there are ingredients.
+Is there always such a line if the order cannot be filled? Let $M$ be the set of all mixtures of finitely many bottles, at least one, and $t$ the order. We work with any number of ingredients, so $M$ and $t$ lie in a space with as many dimensions as there are ingredients.
 
 :::try nearest
 Show that among all mixtures there is one, $q$, that lies nearest to $t$. Then show: for every mixture $p$
@@ -141,12 +141,12 @@ Let $w = t - q$. This is not $0$, since $t$ is not a mixture. By the last task $
 :::
 
 :::law A mixture or a wall
-Let finitely many points and a point $t$ be given in a space with finitely many dimensions. Then exactly one of two things is true. Either $t$ is a mixture of the points, or there is a vector $w$ with $w\cdot t > w\cdot p$ for each of the points $p$.
+Let finitely many points, at least one, and a point $t$ be given in a space with finitely many dimensions. Then exactly one of two things is true. Either $t$ is a mixture of the points, or there is a vector $w$ with $w\cdot t > w\cdot p$ for each of the points $p$.
 :::
 
-This is different from the clones. There a witness came from a good idea. Here nobody needs an idea. Whoever says "it works" can show the shares, and whoever says "it does not" can show a wall. Each of the two can be checked in a minute, and one of them exists.
+This is different from the clones. There a witness came from a good idea. Here nobody needs an idea. Whoever says "it works" can show the shares, and whoever says "it does not" can show a wall. To check the shares one works out the mixture. To check the wall one compares its value for the order with its value for each bottle. And one of the two always exists.
 
-The proof used that the set of all mixtures has no gaps and that with two points it contains the line between them. In this form it is a theorem about [every closed convex set](A:geo.convex.separation).
+The proof used that the set of all mixtures has no gaps and that with two points it contains the line between them. In this form it is a theorem about [every closed convex set that is not empty](A:geo.convex.separation).
 
 What about problems that do not look like bottles? A baker has $4$ kilograms of flour, and the oven for $4$ hours. A loaf needs $2$ kilograms and $1$ hour. A cake needs $1$ kilogram and $2$ hours. Things may be baked in part.
 
@@ -160,7 +160,7 @@ Let a kilogram of flour and an hour each cost one third of a coin. Then a loaf u
 In letters: from $2x + y \le 4$ and $x + 2y \le 4$ one gets $3(x + y) \le 8$ by adding.
 :::
 
-The prices are the witness. They have been found by *adding inequalities*. Is this always possible? If a system of inequalities has no solution, can one always add some of them, each as often as needed, so that something plainly false comes out?
+The prices are the witness. They have been found by *adding inequalities*. Is this always possible? If finitely many inequalities of this kind have no common solution, can one always multiply them by suitable numbers $\ge 0$ and add them, so that something plainly false comes out?
 
 :::try betray
 Finitely many inequalities are given, each of the form $a_1x_1 + \dots + a_nx_n \le b$. Show: if they have no common solution, one can multiply them by numbers $\ge 0$ and add them so that $0 \le c$ comes out, with a negative number $c$.
@@ -176,12 +176,12 @@ So the system of all these $L \le U$, together with the old inequalities without
 Do the same with $x_2$, and so on. In the end no unknown is left, and there are only statements $0 \le c$. If all of them are true, one can go back and find a solution. If there is none, one of them is false, and it is a sum of the inequalities of the beginning, with factors $\ge 0$.
 :::
 
-A system that contradicts itself [betrays itself by adding](A:geo.convex.infeasible). One does not have to be clever, only to add.
+If finitely many such inequalities contradict each other, [they betray themselves by adding](A:geo.convex.infeasible), after each has been multiplied by a suitable number $\ge 0$. One does not have to be clever, only patient.
 
 This is the wall once more. The shares must be $\ge 0$, add up to $1$ and give the right sugar and acid. If the order cannot be mixed, these conditions contradict each other, and one can add them to something false. For the order with $4$ and $8.5$ the acid has in that sum the factor $7$ and the sugar the factor $-1$. An equation may have a negative factor, for it is two inequalities.
 
 :::found
-If one may mix finitely many things, there are only two cases: a mixture, or a wall. If finitely many inequalities have no common solution, adding them shows it. In both cases "no" has a witness that is as easy to check as "yes".
+If one may mix finitely many things, there are only two cases: a mixture, or a wall. If finitely many inequalities like those of the baker have no common solution, one can multiply them by numbers $\ge 0$ and add them to something false. In both cases "no" has a witness that is as easy to check as "yes".
 :::
 
 # Nothing shorter
@@ -215,7 +215,7 @@ Three arrows are the witness. They do not see where the well is. Whoever moves t
 :::piece arrows
 :::
 
-*The same villages. The yellow line under the picture measures the three ways along the arrows.*
+*This picture begins with the villages where they stood at first. What you have moved in the other picture does not count here. The yellow line under the picture measures the three ways along the arrows. All three arrows are drawn in the same scale. An arrow that is too short to be seen is not drawn, but it is counted.*
 
 Do such arrows always exist? If one angle of the triangle is very wide, there is no place with three equal angles.
 
@@ -240,14 +240,16 @@ Let first $P$ be none of the points. In which direction should one move the well
 +++ Another hint
 If $P$ is one of the points, say $A_n$, moving by a small step $h$ in the direction $u$ costs $h$ for this village. What does one gain with the others?
 +++ Ours
-If $P$ is none of the points, let $e_i$ be the arrow of the length $1$ from $P$ to $A_i$, and $s$ their sum. If one moves $P$ by a small step $h$ in the direction $u$, where $|u| = 1$, the distance from $A_i$ changes by $-h\,e_i\cdot u$, up to an error that is small compared with $h$. The sum changes by $-h\,s\cdot u$. If $s$ were not $0$, one could take $u$ in the direction of $s$, and the sum would become smaller. So $s = 0$.
+If $P$ is none of the points, let $e_i$ be the arrow of the length $1$ from $P$ to $A_i$, and $s$ their sum. If one moves $P$ by a small step $h$ in the direction $u$, where $|u| = 1$, the distance from $A_i$ changes by $-h\,e_i\cdot u$, up to an error that is small compared with $h$. So the sum changes by $-h\,s\cdot u$, again up to an error that is small compared with $h$. If $s$ were not $0$, one could take $u$ in the direction of $s$, and the sum would become smaller. So $s = 0$.
 
-If $P$ is one of the points, let $m$ be the number of the $A_i$ that lie at $P$, usually $1$. Let $s$ be the sum of the arrows to the others. The step changes the sum of the distances by $mh - h\,s\cdot u$, up to a small error. As $P$ is best, $s\cdot u \le m$ for every $u$, hence $|s| \le m$. Give each of the $m$ points at $P$ the arrow $-\frac sm$.
+If $P$ is one of the points, let $m$ be the number of the $A_i$ that lie at $P$, usually $1$. Let $s$ be the sum of the arrows to the others. The step changes the sum of the distances by $mh - h\,s\cdot u$, up to an error that is small compared with $h$. As $P$ is best, $s\cdot u \le m$ for every $u$, hence $|s| \le m$. Give each of the $m$ points at $P$ the arrow $-\frac sm$.
 :::
 
-A best place always exists: far away the sum is large, and on a closed disc it has a smallest value. So for wells there is always a witness as well, for any number of villages. What the arrows are for the well, a river can be for a surface.
+If there is at least one village, a best place always exists: far away the sum is large, and on a closed disc it has a smallest value. So for wells there is always a witness as well, for any number of villages. What the arrows are for the well, a river can be for a surface.
 
 A flat round frame has a net stretched over it. Does a flat net need the least material? Of course, one would say. But why? There are endlessly many nets, hanging down, standing up, with bumps.
+
+A net is here a surface made of finitely many smooth pieces with the frame as its rim. It has no other hole. To say this exactly: the net is the flat disc itself, or the net and the flat disc together enclose one or more bounded parts of space, and at every point of the disc that is not on the net, one side of the disc belongs to these parts and the other side does not.
 
 :::piece rain
 :::
@@ -259,10 +261,10 @@ Rain falls straight down, the same amount on each square metre of ground. Use it
 +++ A hint
 How much rain falls on the net? How much can fall on one square metre of it?
 +++ Ours
-Nothing of the rain is lost and nothing is added on the way. Each thread of rain that would hit the disc must meet the net at least once. So at least as much rain falls on the net as on the disc. If in each second one litre falls on each square metre of level ground, it is one litre for each square metre of the disc. But a square metre of the net gets at most one litre, and less if it stands at a slant. So the net has at least as many square metres as the disc.
+Nothing of the rain is lost and nothing is added on the way. Take a thread of rain through a point of the disc. If the point lies on the net, the thread meets the net there. If not, one side of the disc is enclosed at this point. On that side the thread runs in a bounded part of space. It must leave this part somewhere, and not through the disc, which it meets only once. So it leaves through the net. Hence each thread that would hit the disc meets the net at least once, and at least as much rain falls on the net as on the disc. If in each second one litre falls on each square metre of level ground, it is one litre for each square metre of the disc. But a square metre of the net gets at most one litre, and less if it stands at a slant. So the net has at least as many square metres as the disc.
 :::
 
-The rain is a witness against all nets. If a net has a fold, a thread passes it several times, and some of these times from the wrong side. If one counts these as negative, the same amount passes through every net that has two sides. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
+The rain is a witness against all nets. If a net folds back over itself, a thread can pass it several times, and some of these times from the wrong side. If one counts these as negative, the amount is the same for every net into which the flat one can be pulled. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
 
 :::try stream
 Let a net be given by the height $z = u(x, y)$ over a region $D$ of the plane, and let $W = \sqrt{1 + u_x^2 + u_y^2}$. In the whole column over $D$ let water flow with the velocity
@@ -277,11 +279,13 @@ For a stream with the velocity $(a, b, c)$ the amount that arises per second in 
 +++ Ours
 The length of $(-u_x, -u_y, 1)$ is $W$, so the speed is $1$. The products with $(1, 0, u_x)$ and $(0, 1, u_y)$ are $0$, so the stream is perpendicular to the net.
 
-The velocity does not depend on $z$, so what arises in a unit of volume is $-\bigl(\frac{u_x}W\bigr)_x - \bigl(\frac{u_y}W\bigr)_y$, and this is $0$ by assumption. Hence through another net in the column, with the same rim, there flows as much as through the first one, for what enters the space between them must leave it. Through the first net it is exactly its area, for the water crosses it at a right angle with the speed $1$. Through the other it is at most its area. So the first net has the smallest area.
+The velocity does not depend on $z$, so what arises in a unit of volume is $-\bigl(\frac{u_x}W\bigr)_x - \bigl(\frac{u_y}W\bigr)_y$, and this is $0$ by assumption. Now take another net in the column with the same rim, and look at the bounded parts of space that the two enclose. Because no water arises there, as much flows in as out. (This is [the divergence theorem](A:ana.forms.divergence). It is proved there for a ball, and we use it for a region with finitely many smooth pieces as its surface.)
+
+The water crosses the first net upwards. So into an enclosed part *above* the first net it flows through the first net, and it can get out only through the other one. In an enclosed part *below* the first net it is the other way round: it comes in through the other net and leaves through the first. If the other net folds back over itself, the water can cross it several times, in and out. Then count what flows the right way as positive and what flows back as negative: for a part above the first net the right way is out of the part, for a part below it is into the part. Counted so, in both cases as much water passes through the other net as through that piece of the first. Through the first net it is exactly the area of the piece, for the water crosses it at a right angle with the speed $1$. Through the other it is at most the area, for the speed is $1$ and what flows back only makes the amount smaller. Where the two nets lie on each other, the areas are equal. So the first net has the smallest area.
 :::
 
 :::law The stream as a witness
-Let $u$ be a function with two continuous derivatives on a closed and bounded region $D$ of the plane with a smooth rim, and let it satisfy the equation of the last task. Then no net in the column over $D$ with the same rim has a smaller area than the net $z = u(x, y)$. Here a net means a surface made of finitely many smooth pieces that encloses, together with the first one, a part of space.
+Let $u$ be a function with two continuous derivatives on a closed and bounded region $D$ of the plane with a smooth rim, and let it satisfy the equation of the last task. Then no net in the column over $D$ with the same rim has a smaller area than the net $z = u(x, y)$. Here a net means a surface made of finitely many smooth pieces. If it is not the first one itself, the two together enclose bounded parts of space, whose surfaces are made of finitely many smooth pieces too. At every point of the first net inside the rim that is not on the other net, one side belongs to these parts and the other side does not.
 :::
 
 One net that is not flat at all: over the square $|x| < \frac\pi2$, $|y| < \frac\pi2$ take
@@ -324,9 +328,9 @@ What happens if you always show one finger? If you take turns? If you throw a co
 +++ A hint
 With a fair coin, work out your average against each of the two answers.
 +++ Ours
-Against a fixed habit the other one soon knows your next move, and from then on you lose each time.
+The other one looks back at your last $60$ moves, or at all of them if there are fewer, and at what came there after a move like your last one. If you always show the same, or if you take turns, they soon know your next move, and from then on you lose each time.
 
-With a fair coin you get $\frac{-2 + 3}2 = \frac12$ on average if the other shows one finger, and $\frac{3 - 4}2 = -\frac12$ if they show two. They know this and always show two. You lose half a coin in each round.
+With a fair coin you get $\frac{-2 + 3}2 = \frac12$ on average if the other shows one finger, and $\frac{3 - 4}2 = -\frac12$ if they show two. They know this and always show two. You lose half a coin per round on average.
 :::
 
 So each fixed move is bad, and a coin is bad too. Yet the other one does not know what a lot will say. Is there a better lot?
@@ -338,7 +342,7 @@ Draw both averages as lines over $p$. The other one always chooses the lower.
 +++ Ours
 Against one finger you get $-2p + 3(1 - p) = 3 - 5p$, against two $3p - 4(1 - p) = 7p - 4$. The first falls with $p$, the second rises. The smaller of the two is largest where they are equal, at $p = \frac7{12}$. There both are $\frac1{12}$.
 
-So you *win*, one twelfth of a coin per round on average, whatever the other one does, and even if they know your lot. The game is not fair.
+Throw this lot anew in each round, so that its result does not depend on the rounds before or on what the other one shows. Then you *win*, one twelfth of a coin per round on average, whatever the other one does, and even if they know the chances of your lot. The game is not fair.
 :::
 
 This is a promise that you can keep against everybody. Could you promise yourself more? Perhaps with a lot that depends on the rounds before, or on the weather?
@@ -348,12 +352,12 @@ With $p = \frac7{12}$ you win $\frac1{12}$ on average, whatever happens. Show th
 +++ A hint
 Who could be the witness against all your plans?
 +++ Ours
-The other one can throw a lot too. If they show one finger with the chance $\frac7{12}$, your average is $-2 \cdot \frac7{12} + 3 \cdot \frac5{12} = \frac1{12}$ if you show one, and $3 \cdot \frac7{12} - 4 \cdot \frac5{12} = \frac1{12}$ if you show two. So in each round you get $\frac1{12}$ on average, whatever you do and for whatever reason you do it.
+The other one can throw a lot too, anew in each round, so that it depends neither on the rounds before nor on what you show. If it says one finger with the chance $\frac7{12}$, your average is $-2 \cdot \frac7{12} + 3 \cdot \frac5{12} = \frac1{12}$ if you show one, and $3 \cdot \frac7{12} - 4 \cdot \frac5{12} = \frac1{12}$ if you show two. So in each round you get $\frac1{12}$ on average, whatever you do and for whatever reason you do it.
 :::
 
 Look at who is who. Your plan is an attempt, and there are endlessly many plans. The lot of the other one is *one* measurement that shows $\frac1{12}$ for all of them. And from the other side your lot is the witness against all plans of theirs.
 
-Is this an accident of the numbers? Take any table with finitely many rows and columns. You choose the row, the other one the column, and in each place stands what you win. A **mixed plan** is a lot over the rows, or over the columns.
+Is this an accident of the numbers? Take any table with finitely many rows and columns, at least one of each. You choose the row, the other one the column, and in each place stands what you win. A **mixed plan** is a lot over the rows, or over the columns.
 
 :::try either
 A mixed plan of yours gives one average for each column. Read this list as a point in space, and think of the bottles.
@@ -364,11 +368,11 @@ A mixed plan of yours has a list of results, one number for each column. Look at
 +++ Another hint
 If not, there is a wall. Why can none of the numbers in its vector $w$ be negative? Then divide by their sum.
 +++ Ours
-For a mixed plan $p$ let $r(p)$ be the list of its averages against the columns. Let $C$ be the set of all lists $y$ with $y \le r(p)$ in each place, for some $p$. It contains with two lists all that lie between them. It is closed: if lists $y_k \le r(p_k)$ go to $y$, one can choose a part of the sequence for which the $p_k$ go to a plan $p$, since the plans form a closed and bounded set. Then $y \le r(p)$.
+For a mixed plan $p$ let $r(p)$ be the list of its averages against the columns. Let $C$ be the set of all lists $y$ with $y \le r(p)$ in each place, for some $p$. With two lists $y$ and $z$ it contains the whole segment between them. For if $y \le r(p)$ and $z \le r(q)$ in each place, and $0 \le t \le 1$, then $ty + (1 - t)z \le r(tp + (1 - t)q)$. It is closed: if lists $y_k \le r(p_k)$ go to $y$, one can choose a part of the sequence for which the $p_k$ go to a plan $p$, since the plans form a closed and bounded set. Then $y \le r(p)$.
 
 If $(v, \dots, v)$ is in $C$, you have the plan that was promised. If not, let $q$ be the point of $C$ nearest to it. There is one: take any point of $C$; only the points of $C$ that are not farther away matter, and they form a closed and bounded set. Let $w = (v, \dots, v) - q$. As with the bottles, $w \cdot y \le w \cdot q < w\cdot(v, \dots, v)$ for all $y$ in $C$.
 
-No $w_j$ is negative. For suppose that one is. One may lower $y_j$ to $-1000$, to $-1\,000\,000$ and so on, and stay in $C$. Then $w\cdot y$ would grow beyond all bounds, but it is at most $w\cdot q$. And $w$ is not $0$. So we may divide $w$ by the sum of its numbers. Then it is a mixed plan for the columns, and $w\cdot r(p) < v$ for every plan $p$ of yours, in particular for each single row.
+No $w_j$ is negative. For suppose that one is. Take any $y$ in $C$. One may lower $y_j$ by as much as one likes and stay in $C$. Then $w\cdot y$ would grow beyond all bounds, but it is at most $w\cdot q$. And $w$ is not $0$. So we may divide $w$ by the sum of its numbers. Then it is a mixed plan for the columns, and $w\cdot r(p) < v$ for every plan $p$ of yours, in particular for each single row.
 :::
 
 :::try value
@@ -382,7 +386,7 @@ For $v + \frac1k$ you have no plan. So the other one has a plan $w_k$ that keeps
 :::
 
 :::law The theorem of von Neumann
-In every game with a finite table there is a number $v$ so that one side can promise itself at least $v$ on average, and the other side can hold it to at most $v$. Each side needs only one mixed plan. The number $v$ is called the **value** of the game.
+In every game with a finite table, with at least one row and one column, there is a number $v$ so that one side can promise itself at least $v$ on average, and the other side can hold it to at most $v$. Each side needs only one mixed plan. The number $v$ is called the **value** of the game.
 :::
 
 John von Neumann published it in [1928](https://en.wikipedia.org/wiki/Minimax_theorem). It does not matter who announces their lot first.
@@ -405,7 +409,9 @@ Which lot do you choose if the other one knows it? How much can you promise your
 +++ A hint
 A lot over the whole numbers gives each number a chance, and all chances together are $1$. How large is the chance that your number lies above a very large $N$?
 +++ Ours
-Whatever lot you take, the chances add up to $1$. So for each $\varepsilon > 0$ there is an $N$ such that your number lies above $N$ with a chance less than $\varepsilon$. The other one writes $N + 1$ and wins with a chance larger than $1 - \varepsilon$. So you can promise yourself nothing more than the worst, $-1$.
+Whatever lot you take, the chances add up to $1$. So for each $\varepsilon > 0$ there is an $N$ such that your number lies above $N$ with a chance less than $\varepsilon$. The other one writes $N + 1$ and wins with a chance larger than $1 - \varepsilon$. So you can promise yourself nothing more than the worst, $-1$, and in this respect all lots are equally bad.
+
+Still there is a difference. If your lot uses only finitely many numbers, the other one writes a larger one and wins for certain. If it uses numbers as large as you like, for instance $n$ with the chance $\frac1{2^n}$, you win with a positive chance against every answer, also against a lot. So if you also want that nobody can beat you for certain, choose such a lot. The other one can come as near to $+1$ on average as they like, but never reach it.
 
 But the other one is no better off. Whatever lot *they* take, you can answer in the same way, and so they cannot hold you to anything less than $+1$.
 :::
@@ -450,7 +456,7 @@ For (b): what could one do with the disc if there were a wall between $c$ and th
 +++ Another hint
 For (c): if $c = \sum\lambda_ia_i$ with places on the rim, let the chance of $a_i$ be $\lambda_i$. Then use arrows, as for the wells.
 +++ Ours
-We may assume that there are at least two different places, so $r > 0$.
+If all places are the same point $a$, then $c = a$ lies on the rim, digging there costs nothing, and no distance is below $0$. So the value is $0 = r$. From now on there are at least two different places, so $r > 0$.
 
 (a) Whoever digs at $c$ is never farther away than $r$.
 
@@ -473,7 +479,7 @@ Because $f$ is continuous on a closed square, there are numbers $\varepsilon_n$ 
 A promise is never larger than a limit. So $v_n - \varepsilon_n \le v_m + \varepsilon_m$ for all $n$ and $m$. Hence the $v_n$ come together and go to a number $v$. For large $n$ the plans $p_n$ and $q_n$ do what is asked.
 :::
 
-So the gap is closed. If only the places $0, \frac1n, \frac2n, \dots, 1$ are allowed, the game has a value $v_n$ and a best plan $p_n$. Against *every* $y$ from $0$ to $1$ this plan still gives at least $v_n - \varepsilon_n$, where $\varepsilon_n$ goes to $0$, and the $v_n$ go to $v$. But a plan that reaches $v$ exactly would be better than one that comes near to it. For this the plans $p_n$ must have a limit.
+So the gap is closed. If only the places $0, \frac1n, \frac2n, \dots, 1$ are allowed, the game has a value $v_n$ and a best plan $p_n$. Against *every* $y$ from $0$ to $1$ this plan still gives at least $v_n - \varepsilon_n$, where $\varepsilon_n$ goes to $0$, and the $v_n$ go to $v$. But a plan that reaches $v$ exactly would be better than one that comes near to it. For this it is enough that a part of the sequence of the plans $p_n$ has a limit.
 
 :::try limit
 A lot over the places from $0$ to $1$ gives to each continuous function $g$ its average $P(g)$. For the plans $p_n$ write $P_n(g)$. Use the following fact: from every sequence of such averages one can choose a part so that $P_n(g)$ has a limit $P(g)$ for *every* continuous $g$. Show that $P$ is then a plan that gives at least $v$ against every $y$.
@@ -487,10 +493,10 @@ For the chosen part, $P_n(1) = 1$ and $P_n(g) \ge 0$ if $g \ge 0$. Both remain t
 If both sides choose a number from $0$ to $1$ and the win $f(x, y)$ is continuous, there is a value $v$, and both sides have a lot that reaches it.
 :::
 
-The fact that was used is [the theorem of Banach and Alaoglu](A:ana.duality.alaoglu). For continuous functions on the road it says: if infinitely many measurements never show more than the largest size of the function, one can choose a part of them that settles down at every single question. Look at the game with the *root* of the distance in the piece. There the needles become more and more, and lower and lower, and no single place keeps its needle. But they do not escape. In the calculation they come near to a lot that is spread over the whole road, thick at the ends and thin in the middle.
+The fact that was used is [the theorem of Banach and Alaoglu](A:ana.duality.alaoglu). For continuous functions on the road it gives this: let $L_1, L_2, \dots$ be measurements that are *linear*, and let none of them ever show more than the largest size of the function, $|L_n(g)| \le \max|g|$. Then one can choose a part of the sequence that settles down at every single question $g$. One makes it settle down first on a list of functions that come near to all others, here the polynomials with rational coefficients. Look at the game with the *root* of the distance in the piece. There all places are used, and with more places the needles become lower. But nothing escapes, for the road has two ends. The pictures suggest a lot that is spread over the whole road, thicker at the ends than in the middle. We have not proved this.
 
 :::read R:dev.ana.duality.alaoglu.one-question-at-a-time | One question at a time
-How a sequence that settles down nowhere can settle down for every single question.
+How a sequence can settle down for every single question, and yet not for all questions together.
 :::
 
 Could one not simply *allow* the escape? Let us invent a lot over the whole numbers that lies beyond each number: for each $N$ the chance of a number above $N$ is $1$. With an ordinary lot this is impossible. Here every single number has the chance $0$, and we give up the rule that the chances of all single numbers add up to $1$.
@@ -500,7 +506,7 @@ Suppose that both sides in the game of the larger number use such a lot. Work ou
 +++ A hint
 Let first the number of the other one be fixed.
 +++ Ours
-If I fix the number $y$ of the other one, my number lies above it with the chance $1$. So for each $y$ I win on average $1$, and the average of this over all $y$ is $1$. But if I fix my own number first, the other one wins each time, and the average is $-1$. The result depends on which lot one asks first, so the question who wins has no answer. With ordinary lots this [does not happen](A:ana.measure.fubini).
+If I fix the number $y$ of the other one, my number lies above it with the chance $1$. So for each $y$ I win on average $1$, and the average of this over all $y$ is $1$. But if I fix my own number first, the number of the other one lies above it with the chance $1$. So for each number of mine I win on average $-1$, and the average of this over all my numbers is $-1$. The result depends on which lot one asks first, so the question who wins has no answer. With ordinary lots this [does not happen](A:ana.measure.fubini).
 :::
 
 Such lots exist, if the chances have to add up only for finitely many cases at a time. They can do strange things. But they can also be of use.
@@ -532,7 +538,7 @@ The witness here is *the share of the numbers in a long stretch*. A shift change
 
 Now a place where there is no long stretch. Think of a net of roads without any round trip, and from each crossing go four roads: right, left, up, down. Each crossing has a name, the shortest way to it from the starting point. It is a word in $a$ (right), $a^{-1}$ (left), $b$ (up) and $b^{-1}$ (down), in which a letter never stands next to its opposite. These words form a group. One multiplies by writing them one after another and striking out opposites that meet. It is the **free group** with the two generators $a$ and $b$.
 
-Multiplying *from the left* with $a$ puts one step to the right *before* the whole way: first go right, then follow the old way. From $b$ one gets $ab$, and from $a^{-1}b$ one gets $b$. This moves the whole net, and neighbours remain neighbours.
+Multiplying *from the left* with $a$ puts one step to the right *before* the whole way: first go right, then follow the old way. From $b$ one gets $ab$, and from $a^{-1}b$ one gets $b$. This moves the whole net, and neighbours remain neighbours. The starting point moves along one road, other crossings may move farther: from $a^{-1}b$ to $b$ there are three roads.
 
 :::piece tree
 :::
@@ -549,7 +555,7 @@ From $a^{-1}w$ one gets $w$, and $w$ is any word that does not begin with $a$. S
 In the same way $B$ and $bB'$ are the whole group. But the four sets $A$, $A'$, $B$, $B'$ have no common elements. So the group has been doubled with four pieces, two of which are not moved at all, and the starting point is even left over.
 :::
 
-One branch, moved by one step, has become three branches and the starting point. Why does the share in a long stretch not forbid this? Take all crossings that are at most $n$ steps from the starting point. About two thirds of them lie at the rim, at the distance $n$ exactly. So a move by a single step can change the share of a piece very much.
+One branch, multiplied from the left by a single letter, has become three branches and the starting point. Why does the share in a long stretch not forbid this? Take all crossings that are at most $n$ steps from the starting point. About two thirds of them lie at the rim, at the distance $n$ exactly. So multiplying by a single letter can change the share of a piece very much.
 
 What would be the perfect witness against doubling? A **fair average**: it gives every part $T$ of the group a number $\mu(T)$ from $0$ to $1$, the whole gets $1$, the number of two parts together is the sum of their numbers if they have no common element, and moving changes nothing: $\mu(gT) = \mu(T)$ for every $g$ in the group, where $gT$ consists of all $gt$ with $t$ in $T$.
 
@@ -577,10 +583,12 @@ An equation between sums of finitely many averages, or an inequality with $\le$,
 Let $T$ be a set and $T + 1$ the shifted one. The counts of both in the stretch from $1$ to $N$ differ by at most $1$. So $|M_N(T + 1) - M_N(T)| \le \frac1N$. Now $\mu$ is near to $M_N$ at both sets for infinitely many $N$, so $\mu(T + 1) = \mu(T)$. Repeating this, and going backwards, one gets it for every shift.
 :::
 
-The help came from the theorem of Banach and Alaoglu again, now for a space so large that one can no longer choose a sequence. The fair average gives a number to *every* set, also to those whose share never settles down. But nobody can write it down by a rule. We know that it exists, and little more.
+The help came from the theorem of Banach and Alaoglu again, now for all bounded functions on the whole numbers. Here one cannot choose a part of the sequence $M_1, M_2, \dots$ that settles down at every set. For from any part one can choose places $N_1 < N_2 < \dots$ of which each is much larger than the one before, and take the set of all numbers from $N_1 + 1$ to $N_2$, from $N_3 + 1$ to $N_4$, and so on. At the chosen places its share is by turns near to $1$ and near to $0$.
+
+The fair average gives a number to *every* set, also to those whose share never settles down. But this proof gives no way to work out the number of any set we like.
 
 :::read R:dev.ana.duality.banach-limit.never-settles | A limit for what never settles
-What such an average says about a sequence that goes up and down for ever, and when all fair averages agree.
+There the averages belong to sequences $x_1, x_2, \dots$ that begin somewhere. What does such an average say about a sequence that goes up and down for ever, and for which sequences do all these averages agree?
 :::
 
 So the whole numbers have a fair average and cannot be doubled. The free group can be doubled and has none. Is there a group that has no fair average and still cannot be doubled?
@@ -591,9 +599,9 @@ A group has a fair average if and only if it cannot be doubled by its own moves.
 
 One half is proved above. The other half is [the hard one](A:grp.amenable.means), and it is again a theorem about a witness: if doubling is impossible, there is a *reason* for it, one measurement of all parts that is the same after each move. As with the bottles there are two cases and no third. But the witness is no longer a list of numbers that one can write on a slip of paper.
 
-All this becomes visible in space. Two turns about suitable axes through the middle of a ball [have no relation](A:grp.amenable.rotations) with each other: no series of these turns brings the ball back to where it was, unless some turn in it is undone at once. So among the turns there is a free group. With it one can cut a ball into finitely many pieces and put them together as [two balls of the same size](A:grp.amenable.banach-tarski). This is the theorem of Banach and Tarski. Raphael Robinson showed in 1947 that [five pieces are enough, and that four are not](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox). The volume, one would think, must be a witness against it. But not all of the pieces can have a volume. Some are too rough for it, and so the witness cannot be heard.
+All this becomes visible in space. Take a ball whose radius is larger than $0$. Two turns about suitable axes through its middle [have no relation](A:grp.amenable.rotations) with each other: if one makes some of these turns one after another, and never undoes a turn at once, then not all points of the ball are back in their old places. So among the turns there is a free group. This is the first step of a proof that one can cut such a ball into finitely many pieces and put them together, by turns and shifts, as [two balls of the same size](A:grp.amenable.banach-tarski). This is the theorem of Banach and Tarski. Raphael Robinson showed in 1947 that [five pieces are enough, and that four are not](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox). The volume, one would think, must be a witness against it. But not all of the pieces can have a volume. Some are too rough for it, and so the witness cannot be heard.
 
-In the plane the same trick is impossible. The turns and shifts of the plane have a fair average, because [they are built in two steps from groups in which the order does not matter](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the plane.
+The whole plane cannot be doubled by turns and shifts. These moves have a fair average. For each of them has the form $x \mapsto Rx + t$ with a turn $R$ about $0$ and a shift by $t$. If one makes two moves one after the other, their turns $R$ are made one after the other too. The moves with the same $R$ differ only by a shift. So the group is built in two steps, from the shifts and from the turns about $0$. In each of these two groups the order does not matter, and [then there is a fair average](A:grp.amenable.solvable). Fix one point of the plane, and give to a set of the plane the number $\mu$ of all those moves that bring this point into the set. So [the average of the group becomes one of the plane](A:grp.amenable.means), and nobody can double the whole plane. About a disc this says nothing. Any number of shifted copies of a disc find room side by side in the plane, so this average gives every disc the number $0$.
 
 And the groups in between? One case became famous. Take all ways of stretching the line from $0$ to $1$ onto itself with finitely many kinks, where all kinks lie at fractions like $\frac38$ with a power of two below, and all slopes are powers of two. These form a group, called $F$ after Richard Thompson. It [contains no free group with two generators](https://en.wikipedia.org/wiki/Thompson_groups), so it cannot be doubled as above. Perhaps it can in another way. Does it have a fair average? Thompson himself considered this question [in 1973](https://arxiv.org/abs/2610.18360), and it stayed open for half a century. In September 2026 OpenAI announced a proof that there is none, and in October Sang-hyun Kim and Yash Lodha gave a simpler form of it [in a preprint](https://arxiv.org/abs/2610.18360). If it is right, Tarski's theorem says that $F$ can be doubled.
 
@@ -602,7 +610,7 @@ Where do witnesses come from? **How can one be sure that something cannot be don
 :::
 
 :::found
-Against doubling the witness is a fair average. If a group has none, it can be doubled. The average may exist and still be something that nobody can write down.
+Against doubling the witness is a fair average. If a group has none, it can be doubled. The proof that there is such an average may give no way to calculate it.
 :::
 
 # Without a witness
@@ -625,27 +633,27 @@ With parts of boxes $17$ is easy, $\frac{17}4$ boxes of $4$. So there can be no 
 The wall answers a softer question, namely whether it is possible with parts of boxes. If the answer to this is no, we are done. If it is yes, nothing is decided. Sometimes another kind of witness helps.
 
 :::try halves
-Another shop also takes full boxes *back*, so negative numbers are allowed. It has boxes of $6$, $10$ and $14$ eggs. Can one leave it with $7$ eggs more than before? In general let the boxes hold $s_1, \dots, s_k$ eggs, whole numbers larger than $0$, and let $t$ be the whole number that is wanted. When can it not be done, and what is the witness?
+Another shop also takes full boxes *back*, so negative numbers are allowed. It has boxes of $6$, $10$ and $14$ eggs. Can one leave it with $7$ eggs more than before? In general let there be $k \ge 1$ kinds of boxes. They hold $s_1, \dots, s_k$ eggs, whole numbers larger than $0$, and let $t$ be the whole number that is wanted. When can it not be done, and what is the witness?
 +++ A hint
 Halve everything.
 +++ Ours
 All boxes are even, and so is each sum of them. $7$ is odd. In other words: if one multiplies everything by $\frac12$, the boxes become whole numbers and the wish does not.
 
-In general let $g$ be the greatest common divisor of the $s_i$. If $g$ divides $t$, it can be done, since $g$ itself is a sum of the $s_i$ with whole factors. If not, multiply by $\frac1g$: all boxes become whole, and $\frac tg$ is not. So here too there are two cases and no third. The witness is a fraction.
+In general let $g$ be the greatest common divisor of the $s_i$. If $g$ divides $t$, it can be done, since $g$ itself is a sum of the $s_i$ with whole factors. This is [Bézout's identity](A:ring.gcd.pid-bezout), used for the numbers $\frac{s_i}g$, which have no common divisor except $1$ and $-1$. If not, multiply by $\frac1g$: all boxes become whole, and $\frac tg$ is not. So here too there are two cases and no third. The witness is a fraction.
 :::
 
-So there is always a simple witness if the boxes are whole but may be given back, and also if nothing is given back but boxes may be cut. If both restrictions come together, whole boxes *and* nothing given back, no such simple rule is known that serves for every list of boxes.
+So there is always a simple witness if the boxes are whole but may be given back, and also if nothing is given back but boxes may be cut. If both restrictions come together, whole boxes *and* nothing given back, the greatest common divisor is no longer enough: with boxes of $4$ and $7$ it is $1$, and $17$ is impossible. There is still a test. Let $m$ be the smallest box. For each remainder on division by $m$ find the smallest number of eggs with this remainder that one can buy, if there is one. Then $t$ eggs are possible exactly if the number found for the remainder of $t$ exists and is at most $t$, for what is missing can be added in boxes of $m$. To find these smallest numbers it is enough to look at purchases of at most $m - 1$ boxes. For put the boxes of a purchase down one after another, and note the remainder of the eggs so far, beginning with $0$. With $m$ boxes or more some remainder comes twice. Leave out the boxes between these two moments, and fewer eggs have the same remainder. But this table has $m$ lines, and that is very many if $m$ is a number with many digits.
 
 There is a second place where one can miss the wall. It is about inequalities themselves. How does one show that a polynomial never becomes negative? The simplest witness is a sum of squares. $x^2 - 2x + 2$ is $(x - 1)^2 + 1^2$, and nobody has to try any $x$.
 
 :::try onevar
-Let $p$ be a polynomial in one unknown with real numbers, never negative and not $0$. Show that it is a sum of two squares of polynomials.
+Let $p$ be a polynomial in one unknown with real numbers, never negative and not $0$. Show that it is a sum of two squares of real polynomials.
 +++ A hint
 Write $p$ as a product over its complex roots. How often does a real root occur?
 +++ Another hint
 If $z$ is a root that is not real, so is $\bar z$, and $(x - z)(x - \bar z) = |x - z|^2$ for real $x$.
 +++ Ours
-At a real root that occurred an odd number of times $p$ would change its sign. So each real root occurs an even number of times. The other roots come in pairs $z$ and $\bar z$, equally often. So one can divide the roots into two halves, so that the second consists of the conjugates of the first. Let $q$ be the product of the $x - z$ over the first half, times the square root of the leading number of $p$, which is positive. For real $x$ we have $p(x) = q(x)\,\overline{q(x)} = |q(x)|^2$.
+By [the fundamental theorem of algebra](A:ana.complex.fundamental-algebra) $p$ is its leading number times the product of all $x - z$, where $z$ runs through the complex roots, each as often as it occurs. At a real root that occurred an odd number of times $p$ would change its sign. So each real root occurs an even number of times. The other roots come in pairs $z$ and $\bar z$, equally often. So one can divide the roots into two halves, so that the second consists of the conjugates of the first. Let $q$ be the product of the $x - z$ over the first half, times the square root of the leading number of $p$, which is positive. For real $x$ we have $p(x) = q(x)\,\overline{q(x)} = |q(x)|^2$.
 
 Now write $q = r + is$ with real polynomials $r$ and $s$. Then $p = r^2 + s^2$ for all real $x$, and so as polynomials.
 :::
@@ -662,13 +670,13 @@ Take the three numbers $x^4y^2$, $x^2y^4$ and $1$. Their product is $x^6y^6$, an
 :::
 
 :::try nosquares
-Show that $M$ is not a sum of squares of polynomials.
+Show that $M$ is not a sum of squares of real polynomials.
 +++ A hint
 Suppose that $M = q_1^2 + \dots + q_k^2$. Which powers can occur in the $q_i$? Put $y = 0$ and $x = 0$ first.
 +++ Another hint
 What is the factor of $x^2y^2$ on the right?
 +++ Ours
-Suppose that $M = q_1^2 + \dots + q_k^2$. Then each $q_i$ has at most the degree $3$, for the highest parts of squares cannot cancel. For $y = 0$ we get $M = 1$. So the polynomials $q_i(x, 0)$ have squares with the sum $1$, and by the same reason they are constant. Hence in the $q_i$ there is no $x$, $x^2$ or $x^3$ alone, and in the same way no $y$, $y^2$, $y^3$ alone. So
+Suppose that $M = q_1^2 + \dots + q_k^2$ with real polynomials. Then each $q_i$ has at most the degree $3$, for the highest parts of squares of real polynomials cannot cancel. For $y = 0$ we get $M = 1$. So the polynomials $q_i(x, 0)$ have squares with the sum $1$, and by the same reason they are constant. Hence in the $q_i$ there is no $x$, $x^2$ or $x^3$ alone, and in the same way no $y$, $y^2$, $y^3$ alone. So
 $$q_i = a_i + b_i\,xy + c_i\,x^2y + d_i\,xy^2 .$$
 In $q_i^2$ the power $x^2y^2$ arises only from $b_ixy$ times itself. On the right its factor is $b_1^2 + \dots + b_k^2 \ge 0$. On the left it is $-3$.
 :::
@@ -689,16 +697,16 @@ In the last two, the power $x^6y^2$ has the factor $\frac14 + \frac34 = 1$, and 
 $x^2 + y^2 + 1$ is always positive. If the product with it is never negative, then $M$ is never negative.
 :::
 
-One had to multiply first, and then the squares were there. That something of this kind always works was one of the problems that David Hilbert posed in 1900, his seventeenth. Emil Artin solved it [in 1927](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem): every polynomial that is never negative is [a sum of squares of fractions](A:logic.real.seventeen) of polynomials. The witness always exists. But it can be much larger than the question.
+One had to multiply first, and then the squares were there. That something of this kind always works was one of the problems that David Hilbert posed in 1900, his seventeenth. Emil Artin solved it [in 1927](https://en.wikipedia.org/wiki/Hilbert%27s_seventeenth_problem): every real polynomial that is never negative is [a sum of squares of fractions](A:logic.real.seventeen) of polynomials. Why is this a witness? Multiply by the square of a common denominator $q$, which is not the zero polynomial. Then $q^2p$ is a sum of squares of polynomials, so $p \ge 0$ wherever $q$ is not $0$. The places where $q$ is $0$ fill no open ball. For a polynomial in one unknown that is $0$ on a whole interval has infinitely many roots, so it is the zero polynomial. With more unknowns, sort by the powers of the last one. A ball contains a product of intervals. If the polynomial is $0$ there, each factor of these powers is $0$ on the product of the other intervals, and one goes on with one unknown less. So near each place where $q$ is $0$ there are others, and by continuity $p \ge 0$ there too. So such a witness always exists. But it can be much larger than the question.
 
-The third place is infinity itself. In spaces with infinitely many dimensions two convex sets without a common point need not have any wall between them, not even if one of them is a single point.
+The third place is infinity itself. In spaces with infinitely many dimensions two convex sets without a common point need not have any wall between them, not even one that both may touch, and not even if one of them is a single point.
 
 :::read R:dev.ana.duality.separation.last-entry | Between two sets without a wall
-There one takes all lists that end in zeros and whose last entry is positive. They form a convex set without $0$, and yet every measurement fails.
+There the space consists of all endless lists of real numbers that have only zeros from some place on. Take those that are not the zero list and whose last entry different from $0$ is positive. They form a convex set without the zero list. And yet every linear measurement on this space that is not always $0$ is negative at some of them. In a real space with a length, also in infinitely many dimensions, a closed convex set that is not empty has a wall against each point outside.
 :::
 
 :::found
-The wall belongs to mixing, and to finitely many dimensions. If only whole things are allowed, it answers a softer question. Then one may look for witnesses of another kind, such as fractions, or squares after a multiplication. Whether one always exists must be proved for each kind anew, and for some kinds it is false.
+The wall belongs to mixing. In infinitely many dimensions even that is not enough. In a real space with a length there is a wall between a point and a closed convex set that does not contain it, and also between two convex sets without a common point if one is compact and the other closed. (None of the sets is empty.) If only whole things are allowed, it answers a softer question. Then one may look for witnesses of another kind, such as fractions, or squares after a multiplication. Whether one always exists must be proved for each kind anew, and for some kinds it is false.
 :::
 
 # Your turn
@@ -725,7 +733,7 @@ Finitely many pegs weigh less than $1$. A peg on the goal would weigh $1$. So it
 John Conway found this [in 1961](https://en.wikipedia.org/wiki/Conway%27s_Soldiers). As with the three clones the sum of all places is exactly what one would need, and finitely many are not enough.
 
 :::try teams
-In a league each team has played each other once, and there were no draws. Perhaps every team has lost to somebody. Show that there is a lot over the teams with this property: against *each* team of the league, the team drawn by the lot has won at least as often as it has lost, on average.
+In a league of finitely many teams, at least one, each team has played each other once, and there were no draws. Perhaps every team has lost to somebody. Show that there is a lot over the teams with this property: against *each* team of the league, the team drawn by the lot has won at least as often as it has lost, on average.
 +++ A hint
 Two trainers each choose a team, and whoever has chosen the winner of the match between them gets a coin.
 +++ Another hint
@@ -755,12 +763,12 @@ Show that an endless squared sheet cannot be doubled if one cuts it into finitel
 +++ A hint
 How many squares of a large square of $N$ by $N$ can leave it in a shift?
 +++ Ours
-In a shift by $(g, h)$ at most $|g|N + |h|N$ squares enter or leave a square of $N$ by $N$. As with the whole numbers, the pieces have at most $N^2$ squares in it, and the moved pieces cover it twice. So $N^2 \ge 2N^2 - cN$ with a fixed number $c$. For $N > c$ this is wrong.
+In a shift by $(g, h)$ at most $|g|N + |h|N$ squares enter a square of $N$ by $N$, and at most as many leave it. As with the whole numbers, the pieces have at most $N^2$ squares in it, and the moved pieces cover it twice. So $N^2 \ge 2N^2 - cN$ with a fixed number $c$. For $N > c$ this is wrong.
 
 The rim of a large square is small compared with its inside. In the net without round trips it is not so, however far one goes.
 :::
 
-One question stands behind all of this, and nobody can answer it. Take many conditions like those of the baker, but for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none, one whose length grows at most like a fixed power of the length of the question? Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".
+One question stands behind all of this, and nobody can answer it. Take finitely many conditions like those of the baker, where the factors and the bounds are whole numbers, positive, negative or $0$. But for each thing one may only say yes or no, $1$ or $0$. If there is a solution, one can show it, and everybody can check it quickly. If there is none, one can go through all cases, but with a few hundred things that takes longer than anybody can wait. Must there always be a *short* proof that there is none? This means: a proof that is checked by one fixed method, and both its length and the time for checking it grow at most like a fixed power of the length of the question. Most who work on it believe that there is not always one. [Nobody has proved it](https://en.wikipedia.org/wiki/Co-NP). It is the question whether "no" can be as short as "yes".
 
 :::answer 3
 A last time. **How can one be sure that something cannot be done?**
@@ -769,9 +777,9 @@ A last time. **How can one be sure that something cannot be done?**
 :::ours
 By a witness. One does not look at the attempts, but for something to measure that treats them all alike: a weight that no move changes, a quantity in which no mixture exceeds its parts, arrows or a stream that do not notice where one stands, an average that is the same after each move. If the goal needs a value that none of them can reach, all attempts have failed at once.
 
-If one may mix finitely many things, there always is such a witness. For bottles, inequalities or moves in a game it is a list of numbers, and "no" can be checked as quickly as "yes". It is often the best plan of somebody else: the lot of the other player, the prices of the flour.
+If one may mix finitely many things, there always is such a witness. For bottles, for finitely many inequalities like those of the baker, or for a game with a finite table it is a list of numbers, and "no" can be checked as quickly as "yes". It is often the best plan of somebody else: the lot of the other player, the prices of the flour.
 
-With infinitely many choices one finds it as a limit of approximate ones, and that needs two things: nothing may escape, and what one measures must not jump in the limit. Then it exists, but perhaps nobody can write it down. Otherwise there may be no witness at all.
+With infinitely many choices one often finds it as a limit of approximate ones. For this two things are enough, as in the games on a road: nothing can escape, and what one measures does not jump in the limit. The proof that it exists may give no way to calculate it. Without the two conditions there may be no witness at all, though in some cases there is one.
 
-And if one may not mix, a wall shows only that it does not even work with parts. Its silence is no promise. Then one has to look for witnesses of a richer kind, and whether there always is a short one, nobody knows.
+And if one may not mix, a wall shows only that it does not even work with parts. Its silence is no promise. Then one has to look for witnesses of a richer kind, and whether there always is one that is short and quickly checked, nobody knows.
 :::

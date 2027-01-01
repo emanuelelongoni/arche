@@ -188,7 +188,7 @@ const grow = (l) => {
   }));
   return out;
 };
-/** Three rows and a wanted one that takes exactly three mixings. */
+/** Three rows and a wanted one that takes at least three new rows, and for which three are enough. */
 export const wanted = (any) => {
   for (;;) {
     const l = range(3).map(() => range(4).map(() => any(3)));

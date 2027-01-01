@@ -8,7 +8,7 @@
     2. Suppose that every finite part of the puzzle can be solved. Prove that the whole can. Write one theorem that covers all your puzzles.
     3. Change the puzzle until the theorem fails: infinitely many choices at one place, or one rule that speaks about infinitely many places. Give an example for each.
     4. The proof does not produce a solution. For one of your puzzles find a procedure that does, step by step, and say what one must know to carry it out. Where is the difference between a list of places and a set of places that no list contains?
-    5. Can one read off from the finite parts whether there is exactly one solution of the whole? Whether there is a periodic one?
+    5. Can one tell by tests on all finite collections of rules that the whole has exactly one solution? Is one finite collection ever enough for this? Now let the places be the integers. First let a whole number $p > 0$ be given. Can one tell by such tests whether there is a solution that repeats itself after $p$ places? Then let nobody give a number. Can one tell whether there is a solution that repeats itself after *some* number $p > 0$ of places?
   good:
     - "It is said which topology is used, and why each rule is a closed set."
     - "The theorem has assumptions that a reader can check in a new puzzle within a minute."
@@ -35,16 +35,16 @@
 - id: names-for-points
   title: Names for points
   question: |-
-    An endless list of zeros and ones names a number, a point of a square, or a point of any compact space with a distance. Some points have two names. In such a system of names every list names a point, every point has a name, and lists that agree for long name points that are near to each other.
+    An endless list of zeros and ones names a number, a point of a square, or a point of any compact space with a distance that is not empty. For such a space is made up of finitely many nonempty closed pieces of diameter at most $\frac12$. Let the first few signs name one of them, each piece at least once. Each piece is made up of finitely many nonempty closed pieces of diameter at most $\frac14$, and the next few signs name one of these, and so on. The pieces that a list names have exactly one common point. A point may have several names. In such a system of names every list names a point, every point has a name, and lists that agree for long name points that are near to each other.
 
     1. Invent three ways to name the numbers between $0$ and $1$ by endless lists of two or three signs, and compare them. How many names has each number? Which numbers have most?
     2. Do the same for a triangle and for a circle. Draw the pieces for the first few signs. Is there a way in which neighbouring lists of signs, in the order of a dictionary, always belong to pieces that touch? What does this have to do with a curve?
-    3. Show that for the interval some number must have two names, whatever such a system is. For the square, can one manage with at most two names for each point? Try with three, and explain your drawings.
+    3. Show that for the interval from $0$ to $1$ some number must have at least two names, whatever such a system is. For the square with its border, can one manage with at most two names for each point? Try with three, and explain your drawings.
     4. For which compact parts of the line can one manage with exactly one name for each point?
     5. The lists can also be read as programs, as games, or as walks in a tree. Choose one of these and carry a question about points over to it.
   good:
-    - "Every system is described so exactly that a computer could find the first ten signs of a given point."
+    - "Every system is described so exactly that a computer could find the first ten signs of a name for a given point. It is said how the point is given, for example by two fractions, and which comparisons of numbers are taken for granted."
     - "The number of names of a point is found from the drawing of the pieces, and not only from examples."
     - "It is clear which claims are proved and which are only supported by drawings."
   why: |-
-    *Dimension, seen through names.* How many names some point must have depends on the space, and not on the cleverness of the system. For the line it is two, and for the plane more.
+    *Dimension, seen through names.* How many names some point must have at least depends on the space, and not on the cleverness of the system. For the interval it is two. For the square some point always has at least three. This follows from a theorem of Lebesgue: if finitely many closed sets cover a square, and none of them meets two opposite sides, then some point lies in at least three of them. For the names it is used in this way. The lists form a compact space, so there is a number $n$ such that points whose names agree in the first $n$ signs are always nearer to each other than the side of the square. For each beginning of $n$ signs the points that have a name with this beginning form a closed set. To see this, fix the beginning and let the rest of the list run over all lists. For a point outside the set, its distance to the named point is a positive continuous function of the rest. As the lists form a compact space, this function has a smallest value, and it is positive. So all points nearer than this to the outside point lie outside the set too. These finitely many sets cover the square, and none of them meets two opposite sides. So some point lies in three of them, and it has three names with different beginnings.

@@ -17,7 +17,7 @@ piles:
       load: 1
       belief: Any three letters of the form $sts$ may be turned round.
     form: choice
-    question: Let $1,2$ have the order $3$, let $2,3$ have the order $4$ and $1,3$ the order $2$. Which change is a braid move?
+    question: Let $1$, $2$ and $3$ be reflections. The product of $1$ and $2$ has the order $3$, that of $2$ and $3$ the order $4$, and that of $1$ and $3$ the order $2$. Which change is a braid move?
     options:
     - $2321$ to $2323$
     - $1232$ to $1323$
@@ -25,8 +25,8 @@ piles:
     answer: 2
     notes:
     - This replaces one letter by another one.
-    - The letters $2,3$ have the order $4$, so a move needs four alternating letters.
-    - The letters $1,3$ have the order $2$, so $13$ may be replaced by $31$.
+    - The product of $2$ and $3$ has the order $4$, so a move needs four alternating letters.
+    - The product of $1$ and $3$ has the order $2$, so $13$ may be replaced by $31$.
     explanation: The number of letters in a move is the order of the product.
     lean:
       status: open
@@ -42,12 +42,12 @@ piles:
       load: 3
       belief: An element has one shortest word.
     form: numbers
-    question: Let the orders be those of the shelf with four volumes. How many shortest words has the element of $1,3,2,1$? Use moves.
+    question: Let $1$, $2$, $3$ be the exchanges of neighbours on the shelf with four volumes. How many shortest words has the element of $1,3,2,1$? Use moves.
     rows:
     - words
     answer:
     - 3
-    explanation: From $1321$ one gets $3121$ and then $3212$. To $1321$ and $3212$ no further move applies. So there are $3$.
+    explanation: The word $1321$ turns the order $1234$ into $4213$, which has four wrong pairs. So it is shortest. To $1321$ only one move applies, and it gives $3121$. From there one can go back or on to $3212$, and from $3212$ only back. All shortest words are connected by moves, so there are $3$.
     lean:
       status: open
       scope: To be written.
@@ -107,7 +107,7 @@ piles:
       load: 2
       belief: The relations give only an upper bound.
     form: numbers
-    question: Three walls of a room of a finite group of mirrors in space form angles of $90^\circ$ with each other. How many elements has the group?
+    question: A room of a finite group of mirrors has exactly three walls, and each two of them form a right angle. How many elements has the group?
     rows:
     - elements
     answer:

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { sum, tiles, total } from "./orders.ts";
+import { drawn, sum, tiles, total } from "./orders.ts";
 import "./mirrors.css";
 
 const SETS = [[2, 3, 3], [2, 3, 4], [2, 3, 5], [2, 4, 4], [3, 3, 3], [2, 3, 6], [2, 3, 7], [3, 3, 4]];
@@ -16,7 +16,7 @@ export default function Orders() {
     const all = tiles(p, q, r, s > 0 ? 400 : 700);
     return [s > 0 ? 3.2 : s < 0 ? 1.03 : 4.2, all];
   }, [p, q, r, s]);
-  const d = (k: number) => list.filter((t) => t.word.length % 2 === k && t.edge.every(([x, y]) => Math.hypot(x, y) < 60)).map((t) => `M${t.edge.map((e) => e.map((v) => v.toFixed(3)).join(" ")).join("L")}Z`).join("");
+  const d = (k: number) => list.filter((t) => t.word.length % 2 === k).map((t) => `M${drawn(t.edge).map((e) => e.map((v) => v.toFixed(6)).join(" ")).join("L")}Z`).join("");
   const at = SETS.findIndex((x) => x.join() === [...o].sort((a, b) => a - b).join());
   const deg = 180 / p + 180 / q + 180 / r;
   return (
@@ -27,7 +27,7 @@ export default function Orders() {
           {s < 0 && <circle className="rooms3__rim" r={1} />}
           <path className="rooms3__even" d={d(0)} />
           <path className="rooms3__odd" d={d(1)} />
-          <path className="rooms3__home" d={`M${list[0].edge.map((e) => e.map((v) => v.toFixed(3)).join(" ")).join("L")}Z`} />
+          <path className="rooms3__home" d={`M${list[0].edge.map((e) => e.map((v) => v.toFixed(6)).join(" ")).join("L")}Z`} />
         </svg>
         <div>
           <p>

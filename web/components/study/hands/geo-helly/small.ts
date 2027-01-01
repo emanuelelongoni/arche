@@ -47,19 +47,21 @@ export function smallest(p: readonly P[]): Disc {
   return best!;
 }
 
-/** The fewest points in a closed half-plane that contains c, and the direction in which it lies. */
+/** The fewest points in a closed half-plane that contains c, and a direction in which it lies, in the middle of the widest gap between the directions at which the count changes. */
 export function worst(c: P, p: readonly P[]): { n: number; u: P } {
-  let best = { n: p.length + 1, u: [1, 0] as P };
-  const turn = 1e-5;
-  for (const q of p) {
-    const w = dist2(q, c) ? Math.atan2(q[1] - c[1], q[0] - c[0]) : 0;
-    for (const a of [w + Math.PI / 2 + turn, w + Math.PI / 2 - turn, w - Math.PI / 2 + turn, w - Math.PI / 2 - turn]) {
-      const u: P = [Math.cos(a), Math.sin(a)];
-      const n = p.filter((x) => (x[0] - c[0]) * u[0] + (x[1] - c[1]) * u[1] >= -EPS).length;
-      if (n < best.n) best = { n, u };
-    }
-  }
-  return best;
+  let best = { n: p.length + 1, u: [1, 0] as P, gap: 0 };
+  const turn = 2 * Math.PI;
+  const at = p.filter((q) => dist2(q, c) > 0).flatMap((q) => [1, -1].map((s) => (Math.atan2(q[1] - c[1], q[0] - c[0]) + (s * Math.PI) / 2 + turn) % turn));
+  at.sort((a, b) => a - b);
+  if (!at.length) at.push(0);
+  at.forEach((a, i) => {
+    const gap = (at[i + 1] ?? at[0] + turn) - a;
+    if (gap < EPS) return;
+    const u: P = [Math.cos(a + gap / 2), Math.sin(a + gap / 2)];
+    const n = p.filter((x) => (x[0] - c[0]) * u[0] + (x[1] - c[1]) * u[1] >= -EPS * Math.hypot(x[0] - c[0], x[1] - c[1])).length;
+    if (n < best.n || (n === best.n && gap > best.gap + EPS)) best = { n, u, gap };
+  });
+  return { n: best.n, u: best.u };
 }
 
 /** All places for which every closed half-plane that contains them has at least m of the points: a convex polygon, perhaps flat or empty. */

@@ -21,7 +21,7 @@ The game with the box of balls is known from Raymond Smullyan and Martin Gardner
 
 ## On trust
 
-In the main line: that a form without dents which lies in another one has no longer border is given with a short reason only; that a point outside a closed form without dents can be separated from it by a line is used without proof; and that no procedure decides for two programs whether they agree on all whole numbers is only mentioned. The section "Still open" reports without proof.
+In the main line these are given with a short reason only: that a form without dents which lies in another one has no longer border; that the rope around a form is not longer than its fence; and that no procedure decides for two programs whether they agree on all whole numbers. The section "Still open" reports without proof.
 
 ## Theorems
 
@@ -30,7 +30,7 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | Claim | Atom |
 |---|---|
 | The endless branch | `comb.ramsey.konig` |
-| Compact, and closed and bounded sets | `top.compact.three-forms`, `top.finite.induction` |
+| Compact, and closed and bounded sets | `top.compact.three-forms`, `top.finite.induction`. Neither states the case of $d$ coordinates, which the text gets by cutting into $2^d$ parts |
 | The best one is there | `x.top.finite.best-answer`, part (a) |
 | Selection of forms without dents | `geo.convex-bodies.selection` |
 | The fence | `ana.fourier.isoperimetric`, `geo.integral.isoperimetric` |
@@ -41,11 +41,11 @@ For the others no atom was found by a search through names and words.
 
 ## Neighbours
 
-"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the longest triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
+"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the longest triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves for smooth fences, and is linked.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: random plays with the balls, the bounds 1, 11 and 111, the plays with 4 and 14 steps and the formulas for the larger ones; that the search gives the true answer for its four questions, against all beginnings of twelve places; that the cutting of the street stops and the keepers cover their pieces; the hinge; forms with the same table; the longest waits in the two calm texts up to 20 000 letters; the costs of the roads; the product of ten numbers; the five letters without a forbidden word. None of this proves the general statements.
+`check.mjs` tests by numbers: random plays with the balls, the bounds 1, 11 and 111, the plays with 4 and 14 steps and the formulas for the larger ones; that the search gives the true answer for its four questions, by looking for a stream with the answer yes among the $4096$ beginnings of twelve places, until the first one is found or all have been tried; that the cutting of the street stops for the three choices where everybody has an umbrella, and that the keepers cover their pieces; that in the fourth choice the piece at one third is still without a keeper after 14 rounds; the hinge; forms with the same table; the longest waits in the two calm texts up to 20 000 letters; the costs of the roads; the product of ten numbers; that every word of five letters contains $11$, $00$ or $0101$, and that $1010$ contains none of them. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
 

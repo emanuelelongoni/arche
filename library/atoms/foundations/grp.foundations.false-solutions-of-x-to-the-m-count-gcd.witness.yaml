@@ -13,6 +13,10 @@ source:
 refutes: grp.foundations.false-solutions-of-x-to-the-m-count-gcd
 references:
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The first witness is the Klein four-group cited in the entry, of order $4$, where all four elements satisfy $x^2 = e$ in contrast with $\gcd(2,4) = 2$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.solutionsCountGcd

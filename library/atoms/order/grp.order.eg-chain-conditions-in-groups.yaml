@@ -15,3 +15,25 @@ source:
   last: 401
 references:
 - grp.abelian.subgroups-of-free-abelian
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The example is entirely about the ascending and descending chain conditions on subgroups.
+- atom: grp.order.pair-z-and-prufer
+  capability: apply
+  reason: The first bullet refers to the pair showing that $\mathbb{Z}$ has the ascending and not the descending condition and the Prüfer $2$-group the reverse.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: The last conclusion that $\mathbb{Z}^n$ has the ascending condition because all its subgroups are finitely generated uses the equivalence with Max.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The claim that all subgroups of $\mathbb{Z}^n$ are finitely generated uses the theorem on subgroups of free abelian groups of finite rank.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The phrase that a subgroup is finitely generated in the final bullet uses finite generation.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion that a group with the descending chain condition has no element of infinite order uses infinite order.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: That assertion also uses the subgroups formed by the powers of an element.

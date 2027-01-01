@@ -14,6 +14,19 @@ refutes: grp.foundations.false-prime-exponents-suffice
 references:
 - grp.foundations.eg-square-roots-of-minus-one-in-q8
 - lesson.grp.classification.list-up-to-15
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness is about $Q_8$, so the reader needs the definition of the quaternion group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The witness uses that the element orders in $Q_8$ are $1, 2, 4$, which applies the definition of the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness concludes that $Q_8$ is not cyclic, so the reader needs the definition of a cyclic group.
+- atom: grp.foundations.eg-square-roots-of-minus-one-in-q8
+  capability: read
+  reason: The fact that $Q_8$ is not cyclic is taken from the example of square roots of $-1$ in $Q_8$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.primeExponentsSuffice

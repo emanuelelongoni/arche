@@ -30,7 +30,8 @@ def a_formula_for_two():
     out = [path("h", (12, 74), (248, 74))]
     roots = [-3.048917, 1.356896, 1.692021]
     hop = lambda a, b, h: f'<path class="l" fill="none" d="M{at(a):.1f} {74 - math.copysign(7, h):.1f}Q{at((a + b) / 2):.1f} {74 - h} {at(b):.1f} {74 - math.copysign(7, h):.1f}"/>'
-    for a, b, h in ((roots[0], roots[1], 74), (roots[1], roots[2], 40), (roots[2], roots[0], -80)):
+    # From each root to the value of 3x² + 4x − 14 there.
+    for a, b, h in ((roots[0], roots[2], 74), (roots[2], roots[1], -34), (roots[1], roots[0], -80)):
         out.append(hop(a, b, h))
         s, t = math.copysign(1, b - a), math.copysign(1, h)
         x, y = at(b), 74 - 7 * t

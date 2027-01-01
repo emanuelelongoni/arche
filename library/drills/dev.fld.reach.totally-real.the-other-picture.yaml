@@ -18,7 +18,7 @@ piles:
       load: 1
       belief: A picture changes the sign of the whole number.
     form: numbers
-    question: A picture sends $\sqrt5$ to $-\sqrt5$. Then it sends $(3+\sqrt5)^2$ to $u+v\sqrt5$. Find $u$ and $v$.
+    question: A picture sends $\sqrt5$ to $-\sqrt5$. Then it sends $(3+\sqrt5)^2$ to $u+v\sqrt5$ with rational numbers $u$ and $v$. Find them.
     rows:
     - $u$
     - $v$
@@ -58,8 +58,8 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The conjugates of $\sqrt3+\sqrt7$ are $\pm\sqrt3\pm\sqrt7$. For the third one, $3+\sqrt2$ and $3-\sqrt2$ are both positive. The conjugates
-      of $2\cos40°$ are $2\cos80°$ and $2\cos160°$.
+    explanation: The conjugates of $\sqrt3+\sqrt7$ are among $\pm\sqrt3\pm\sqrt7$, for in every picture the squares $3$ and $7$ stay. For the third one, $3+\sqrt2$ and $3-\sqrt2$ are both positive. From
+      $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $2\cos40°$, $2\cos80°$ and $2\cos160°$ are three different roots of $X^3-3X+1$. So this polynomial has no other roots, and all conjugates of $2\cos40°$ are real.
     lean:
       status: open
   - id: dev.fld.reach.totally-real.the-other-picture/sum-by-polynomials
@@ -103,14 +103,15 @@ piles:
       load: 2
       belief: One needs a stick of another length.
     form: numbers
-    question: To find $\sqrt{8-2\sqrt3}$ one looks for legs $2$ and $m-n\sqrt3$ with whole numbers $m,n>0$. Find $m$ and $n$.
+    question: To find $\sqrt{8-2\sqrt3}$ one looks for legs of the lengths $2$ and $|m-n\sqrt3|$ with whole numbers $m,n>0$. Find $m$ and $n$.
     rows:
     - $m$
     - $n$
     answer:
     - 1
     - 1
-    explanation: $2^2+(1-\sqrt3)^2=4+4-2\sqrt3=8-2\sqrt3$. The leg $1-\sqrt3$ is negative, but only its square matters.
+    explanation: $2^2+(1-\sqrt3)^2=4+4-2\sqrt3=8-2\sqrt3$. The second leg has the length $\sqrt3-1$, and its square is $(1-\sqrt3)^2$. There is no other choice, because
+      the coefficient of $\sqrt3$ gives $mn=1$.
     lean:
       status: open
   - id: dev.fld.reach.totally-real.the-other-picture/one-move
@@ -124,8 +125,8 @@ piles:
       load: 2
       belief: The stick marks the point B again.
     form: numbers
-    question: The stick is laid from $(0,0)$ along the line through $(6,8)$. It marks $\left(\frac pq,\frac rq\right)$ in the first quadrant, in lowest
-      terms. Find $p$, $r$ and $q$.
+    question: The stick is laid from $(0,0)$ along the line through $(6,8)$. It marks $\left(\frac pq,\frac rq\right)$ in the first quadrant, with integers $p,r,q$ without a common
+      divisor greater than $1$ and with $q>0$. Find $p$, $r$ and $q$.
     rows:
     - $p$
     - $r$

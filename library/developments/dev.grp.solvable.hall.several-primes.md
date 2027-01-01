@@ -12,16 +12,18 @@ mathematics-changed: yes
 A group has $60 = 4 \cdot 3 \cdot 5$ elements. By [Sylow's theorem](/read/dev.grp.sylow.existence.full-power-subgroup) it has a subgroup with $4$, one with $3$ and one with $5$ elements, whatever group it is. Now combine two of the primes, and ask for subgroups with $12$, with $15$ and with $20$ elements.
 
 :::write guess line
-There are $13$ groups with $60$ elements, up to their names. In twelve of them all three subgroups exist. Which is the thirteenth, do you think, and which of the three does it have?
+There are [$13$ groups with $60$ elements][^thirteen], up to their names. In twelve of them all three subgroups exist. Which is the thirteenth, do you think, and which of the three does it have?
 :::
 
-The thirteenth is $A_5$, the only one that is not solvable. The permutations that leave one letter alone form a subgroup with $12$ elements. [But there is none with $15$ and none with $20$ elements.][^afive]
+The thirteenth is $A_5$, [the only one that is not solvable](/read/dev.grp.solvable.orders.harmless-numbers). The even permutations that fix the letter $5$ form a subgroup with $12$ elements. [But there is none with $15$ and none with $20$ elements.][^afive]
 
-[^afive]: A group with $15$ elements is cyclic, and no permutation of five letters needs $15$ steps to come back. In a group with $20$ elements the subgroup with $5$ is normal, but in $A_5$ only $10$ elements carry such a subgroup to itself.
+[^thirteen]: They stand in the list of small groups in the program GAP, where `NrSmallGroups(60)` gives $13$.
+
+[^afive]: In a group with $15$ elements there is, by Sylow's theorem, only one subgroup with $3$ and one with $5$ elements. So both are normal, and the group is their product and cyclic. But no permutation of five letters needs $15$ steps to come back. In a group with $20$ elements there is only one subgroup with $5$, because their number divides $4$ and is $1$ more than a multiple of $5$. So all $20$ elements carry it to itself. But $A_5$ has $24$ cycles of five letters, so $6$ subgroups with $5$ elements. They are conjugate, so only $60 / 6 = 10$ elements carry one of them to itself.
 
 ## The parts of a number
 
-Let $\pi$ be a set of primes. Take from $n = |G|$ all prime factors that lie in $\pi$, as often as they occur. Their product $n_\pi$ is the *$\pi$-part* of $n$. A subgroup with $n_\pi$ elements is called a [*Hall subgroup*](/atom/grp.solvable.hall-subgroup) for $\pi$. For one prime this is a Sylow subgroup.
+Let $G$ be a finite group and $\pi$ a set of primes. Take from $n = |G|$ all prime factors that lie in $\pi$, as often as they occur. Their product $n_\pi$ is the *$\pi$-part* of $n$. A subgroup with $n_\pi$ elements is called a [*Hall subgroup*](/atom/grp.solvable.hall-subgroup) for $\pi$. For one prime this is a Sylow subgroup.
 
 Can one just multiply a Sylow subgroup for one prime by one for another? Take the $42$ maps $x \mapsto ax + b$ with $a \ne 0$ on the numbers modulo $7$. A subgroup with two elements and one with three shall give one with six.
 
@@ -30,7 +32,7 @@ How many subgroups with two and with three elements are there? For how many of t
 +++
 A map with $a \ne 1$ has exactly one fixed point. The maps of order two have $a = -1$, so there are seven, one for each fixed point. Those of order three have $a = 2$ or $a = 4$, so again there is one subgroup for each fixed point.
 
-A subgroup with six elements consists of the six maps with one common fixed point. So the two must have the same fixed point. Of the $49$ pairs only $7$ work.
+Let $U$ be a subgroup with six elements. The map that sends $x \mapsto ax + b$ to $a$ is a homomorphism, and only the seven translations go to $1$. $U$ contains none of them except $e$, since $7$ does not divide $6$. So the six elements of $U$ have the six different values of $a$, and $U$ is cyclic, as the numbers $a \ne 0$ modulo $7$ are. A map that generates $U$ has a fixed point, and all its powers fix this point too. So $U$ consists of the six maps with one common fixed point, and $A$ and $B$ must have the same fixed point. If they have, $AB$ consists of these six maps. Of the $49$ pairs only $7$ work.
 :::
 
 [^six]: It always has six elements, since $A$ and $B$ have only $e$ in common.
@@ -48,7 +50,7 @@ Suppose that we have a Hall subgroup of $G/M$, where $M$ is commutative and norm
 :::pause
 Let $p$ belong to $\pi$. What is a Hall subgroup of $G$? What is still missing if $p$ does not belong to $\pi$?
 +++
-If $p$ belongs to $\pi$, then $L$ itself is one: it has $n_\pi$ elements, those of $L/M$ and in addition the full layer $M$.
+If $p$ belongs to $\pi$, then $L$ itself is one. Each element of $L/M$ is a coset with $|M|$ elements, so $|L| = |L/M| \cdot |M|$, and this is $n_\pi$.
 
 If $p$ does not belong to $\pi$, then $L$ is too large by the factor $|M|$. One needs a subgroup of $L$ that contains exactly one element from each coset of $M$.
 :::
@@ -96,7 +98,7 @@ Let $M$ be a commutative normal subgroup of a finite group $L$, and let $|M|$ an
 
 For the second part let $K$ be any complement. Then $K$ itself is a choice, and $kK = K$ for $k$ in $K$. So $K$ lies in the subgroup of those elements that carry the kind of $K$ to itself. Both have $m$ elements, so they are equal. As $M$ carries every kind to every other one, [these subgroups are conjugate][^stab].
 
-[^stab]: If $a$ carries one kind to another, and $H$ belongs to the first, then $aHa^{-1}$ belongs to the second.
+[^stab]: Let $a$ carry one kind to another, and let $H$ consist of all elements that carry the first to itself. Then $aHa^{-1}$ consists of all elements that carry the second to itself.
 
 ## One for every set of primes
 
@@ -106,20 +108,20 @@ Now all steps of the ladder work.
 Let $G$ be a finite solvable group and $\pi$ a set of primes. Then $G$ has a Hall subgroup for $\pi$, and any two of them are conjugate.
 :::
 
-Philip Hall proved it in $1928$. For the second part let $H$ and $K$ be two of them, and let $M$ be the lowest layer. [In $G/M$ their images are Hall subgroups][^image], and we may suppose that they are conjugate there. Replace $H$ by a conjugate, so that $HM = KM$. If the prime of $M$ belongs to $\pi$, then $H = HM = KM = K$, by the number of elements. If not, $H$ and $K$ are complements of $M$ in $HM$, so they are conjugate.
+Philip Hall proved it in $1928$. We go down the ladder and show both parts together, by induction on the number of layers. Without a layer $G = \{e\}$, and there is only one subgroup. Otherwise let $M$ be the lowest layer. Then $G/M$ has one layer less, so the theorem holds for it, and we have seen how to get a Hall subgroup of $G$. For the second part let $H$ and $K$ be two of them. [In $G/M$ their images are Hall subgroups][^image], so they are conjugate there. Replace $H$ by a conjugate, so that $HM = KM$. If the prime of $M$ belongs to $\pi$, then $H = HM = KM = K$, by the number of elements. If not, $H$ and $K$ are complements of $M$ in $HM$, so they are conjugate.
 
 [^image]: $HM/M$ has $|H| / |H \cap M|$ elements, so only primes in $\pi$ occur. Its index in $G/M$ is that of $HM$ in $G$, and it divides the index of $H$, so no prime of $\pi$ occurs in it.
 
-So one can also count. The elements $g$ with $gHg^{-1} = H$ form a subgroup, the *normaliser* $N_G(H)$. [The number of subgroups conjugate to $H$](/read/dev.grp.actions.coset-spaces.conjugate-subgroups) is its index. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements.
+So one can also count. The elements $g$ with $gHg^{-1} = H$ form a subgroup, the *normaliser* $N_G(H)$. [The number of subgroups conjugate to $H$](/read/dev.grp.actions.coset-spaces.conjugate-subgroups) is its index. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements. For such a subgroup contains all seven translations, since they are the only subgroup with seven elements. So it belongs to a subgroup with $2$ or $3$ elements of the quotient, and the quotient is cyclic with six elements.
 
 ::drills hall
 
 What about subgroups that contain only primes from $\pi$, but not all of the part?
 
 :::pause
-Let $K$ be a subgroup of the finite solvable group $G$, and let all prime factors of $|K|$ lie in $\pi$. Let $M$ be the lowest layer, and suppose that $KM/M$ lies in a Hall subgroup $L/M$ of $G/M$. Show that $K$ lies in a Hall subgroup of $G$.
+Let $K$ be a subgroup of the finite solvable group $G$, and let all prime factors of $|K|$ lie in $\pi$. Let $M$ be the lowest layer, and suppose that the claim holds for $G/M$, which has one layer less. Show that $K$ lies in a Hall subgroup of $G$.
 +++
-$K$ lies in $L$. If the prime $p$ of $M$ belongs to $\pi$, then $L$ is a Hall subgroup of $G$.
+The number of elements of $KM/M$ is $|K| / |K \cap M|$, so all its prime factors lie in $\pi$. By assumption $KM/M$ lies in a Hall subgroup $L/M$ of $G/M$. So $K$ lies in $L$. If the prime $p$ of $M$ belongs to $\pi$, then $L$ is a Hall subgroup of $G$.
 
 If not, let $H$ be a complement of $M$ in $L$. Look at the subgroup $KM$ of $L$. In it $K$ is a complement of $M$, and so is $H \cap KM$: [each coset of $M$ in $KM$ contains exactly one element of $H$][^slice]. So there is an $x$ with $K = x(H \cap KM)x^{-1} \subseteq xHx^{-1}$. And $xHx^{-1}$ is a Hall subgroup of $G$.
 :::
@@ -173,11 +175,11 @@ It is $A_5$. It has a subgroup with $12$ elements, and none with $15$ or $20$. T
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a finite solvable group there is a subgroup for every set of primes, with exactly their part of $|G|$. Any two are conjugate.
+- In a finite solvable group there is a subgroup for every set of primes, with exactly their part of $|G|$. Any two for the same set are conjugate.
 - One builds it layer by layer. Each layer is kept or cut off.
-- To cut off a commutative layer, compare choices of one element from each coset. The subgroup consists of the elements that keep a kind.
+- To cut off a commutative layer, compare choices of one element from each coset. Fix one kind. The elements that carry this kind to itself form the complement.
 - Choices for different primes must fit together. Of $49$ pairs only $7$ did.
-- Conjugacy in a normal subgroup $N$ gives $G = N \cdot N_G(H)$.
+- Let $N$ be a normal subgroup of $G$, and let every $gHg^{-1}$ with $g$ in $G$ be conjugate to $H$ by an element of $N$. Then $G = N \cdot N_G(H)$. This is so for a Hall subgroup $H$ of a finite solvable $N$.
 - In $A_5$ the subgroups with $15$ and with $20$ elements are missing.
 :::
 

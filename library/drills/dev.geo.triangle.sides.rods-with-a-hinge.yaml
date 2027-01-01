@@ -50,7 +50,7 @@ piles:
     - Each factor is positive in a triangle.
     - Neither does the area of a square.
     answer: 0
-    explanation: 'The product of four lengths grows with the fourth power. So it must be the square of the area. The wrong formula is symmetric and positive
+    explanation: 'The product of four lengths grows with the fourth power. So it cannot be the area. The square of an area grows in this way, and Heron''s formula says that it is this square. The wrong formula is symmetric and positive
       for each triangle, so these tests do not find the mistake. It is right for areas of $1$ only. Test every formula for a length, an area or a volume
       in this way: it costs a moment.'
     lean:
@@ -79,8 +79,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The largest number must be smaller than the sum of the two others. For $2, 3, 5$ it is equal, and the points are on one line. One is tempted
-      to test only one sum. For $1, 10, 10$ the short side looks suspicious, but a long thin triangle is a triangle. For $3, 4, 8$ the two short sides do
+    explanation: The largest number must be smaller than the sum of the two others. For $2, 3, 5$ it is equal, and the points are on one line. This one
+      test is enough, since a largest number and another positive one together are always more than the third. For $1, 10, 10$ the short side looks suspicious, but a long thin triangle is a triangle. For $3, 4, 8$ the two short sides do
       not reach each other.
     lean:
       status: open
@@ -89,7 +89,8 @@ piles:
     marks: {purpose: decide-existence, capability: explain, about: [geo.shapes.from-sides], needs: [], world: a product of three factors, load: 2, belief: A
         positive product of three numbers means that all three are positive.}
     form: choice
-    question: Let $a, b, c > 0$ and $(-a + b + c)(a - b + c)(a + b - c) > 0$. Why are all three factors positive?
+    question: Let $a, b, c > 0$ and $(-a + b + c)(a - b + c)(a + b - c) > 0$. Which argument shows from the factors alone, without a
+      triangle, that all three are positive?
     options:
     - If not, two of them would be negative, and so would be their sum, which is $2a$, $2b$ or $2c$.
     - A product of three numbers is positive only if all are positive.
@@ -99,7 +100,7 @@ piles:
     - ''
     - $(-1)(-1)(1) = 1$.
     - Three numbers with a positive sum may include two negative ones.
-    - This is what one wants to find out.
+    - That there is a triangle is what one wants to find out in the end.
     answer: 0
     explanation: The number of negative factors is even. Two negative ones are impossible, because the sum of two of the factors is twice a side. For three
       arbitrary numbers the product can be positive with two negative factors, as in $(-1)(-2) \cdot 3$. It is the shape of these factors that excludes

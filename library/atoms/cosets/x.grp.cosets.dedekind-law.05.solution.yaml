@@ -22,6 +22,19 @@ references:
 - grp.cosets.dedekind-intermediate
 - grp.cosets.false-distributive-law-for-products
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The lines manipulate products of subsets such as $HK$, $LK$, $HH$ and $H(K\cap H)$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: They use $HKK=HK$ and the absorptions $HH=H$ and $H=He$ for subgroups.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Line B is the modular law $HK\cap L=H(K\cap L)$ for $H\le L$, the equation that the rest of the proof rewrites.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: The inclusions $H=He\subseteq H(K\cap H)$ and $L=Le\subseteq LK$ use that the subgroups contain the identity.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$, which contains $H$.'

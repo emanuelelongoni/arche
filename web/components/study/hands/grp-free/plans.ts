@@ -8,7 +8,7 @@ const arrow = (from: number, to: number, x: string, bend: number): Arrow => ({ f
 export const PLANS: Plan[] = [
   { name: "Even and odd", says: "Point 1 is “even” and point 2 is “odd”.", points: [[70, 150], [230, 150]], tree: [0], arrows: [arrow(0, 1, "a", 26), arrow(1, 0, "a", 26), arrow(0, 1, "b", 88), arrow(1, 0, "b", 88)] },
   { name: "Three points", points: [[62, 150], [150, 150], [238, 150]], tree: [], arrows: [arrow(0, 0, "a", 180), arrow(1, 2, "a", 34), arrow(2, 1, "a", 34), arrow(0, 1, "b", 34), arrow(1, 0, "b", 34), arrow(2, 2, "b", 0)] },
-  { name: "Remainders by three", first: 0, says: "Each letter raises the remainder by one.", points: [[150, 62], [66, 208], [234, 208]], tree: [], arrows: [arrow(0, 1, "a", -14), arrow(1, 2, "a", -14), arrow(2, 0, "a", -14), arrow(0, 1, "b", 40), arrow(1, 2, "b", 40), arrow(2, 0, "b", 40)] },
+  { name: "Remainders by three", first: 0, says: "The letters a and b add one to the remainder, and after 2 comes 0. Their inverses take one away.", points: [[150, 62], [66, 208], [234, 208]], tree: [], arrows: [arrow(0, 1, "a", -14), arrow(1, 2, "a", -14), arrow(2, 0, "a", -14), arrow(0, 1, "b", 40), arrow(1, 2, "b", 40), arrow(2, 0, "b", 40)] },
 ];
 
 /** The words t of the points that can be reached from the point 0 along the chosen arrows. */

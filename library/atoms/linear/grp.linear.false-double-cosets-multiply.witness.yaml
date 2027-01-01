@@ -13,6 +13,16 @@ source:
 refutes: grp.linear.false-double-cosets-multiply
 references:
 - grp.linear.borel-self-normalising
+requires:
+- atom: grp.linear.bruhat-gl2
+  capability: read
+  reason: For the case $GL_2(\mathbb{F}_2)$ this identifies the adjacent transposition $s_1$ with the permutation matrix used as $w$, and gives the double cosets $BP_sB$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The upper triangular subgroup $B$ is needed to see that the upper triangular shear lies in $B$ while the resulting lower triangular matrix does not.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product $(BP_sB)(BP_sB)$ is a product of two subsets, so the witness uses the definition of a set product.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.doubleCosetsDoNotMultiply

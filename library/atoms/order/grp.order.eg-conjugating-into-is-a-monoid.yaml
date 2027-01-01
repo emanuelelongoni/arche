@@ -13,3 +13,16 @@ source:
 references:
 - grp.order.conjugates-form-antichain
 - grp.order.false-conjugate-inside-is-equal
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The description of $N_G(H)$ as the elements $g$ with $g\in S$ and $g^{-1}\in S$ compares the set $S$ with the normaliser defined there.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Since $e\in S$ and $S$ is closed under products, showing that $S$ need not be a subgroup when inverses fail uses the subgroup tests.
+- atom: grp.cosets.eg-affine-group-of-q
+  capability: apply
+  reason: The doubling map and the translations by rationals witnessing $g\in S$ but $g^{-1}\notin S$ are taken from this affine-group example.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The set $gHg^{-1}$ and its containment in $H$ use the notion of a conjugate subgroup defined there.

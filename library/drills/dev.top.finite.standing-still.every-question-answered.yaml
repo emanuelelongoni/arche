@@ -32,7 +32,9 @@ piles:
     - '12'
     explanation: The first converges to $0$. The second takes the values $1, 0, -1, 0$ again and again, so three values. For
       the last, the two remainders have the same parity, and each such pair occurs infinitely often. These are the $12$ remainders
-      modulo $12$.
+      modulo $12$. So many points are also enough. Draw the number $n$ at the place $\left( \frac1n, v_n \right)$, where $v_n$
+      is the value or the pair of values, and add the limit points $(0, v)$. The result is closed and bounded, so it is compact,
+      and there is one new point for each $v$ that occurs again and again or is a limit.
     lean:
       status: open
       scope: To be written.
@@ -51,8 +53,10 @@ piles:
       again and again. Can it be extended if only finitely many new points are allowed?
     answer: false
     explanation: The value at a new point is one number. For each number $s$ between $-1$ and $1$ there are infinitely many
-      $n$ with $\sin n$ close to $s$. They accumulate at new points, and by choosing better and better ones, one finds a new
-      point with the value $s$. So there must be at least as many new points as numbers between $-1$ and $1$.
+      $n$ with $\sin n$ close to $s$. So one can choose numbers $n_1 < n_2 < \dots$ such that $\sin n_j$ differs from $s$
+      by less than $\frac1j$. The set of these numbers is infinite, so it reaches some new point. Every open set around this
+      point contains $n_j$ with $j$ as large as one likes. So the value there is $s$. So there must be at least as many new
+      points as numbers between $-1$ and $1$.
     lean:
       status: open
       scope: To be written.
@@ -94,8 +98,9 @@ piles:
   title: Between the smallest and the largest
   show: 2
   place: after the theorem on the smallest and the largest space
-  note: '*A map between two such spaces can glue new points. It cannot split them.* What lies behind a set and its complement
-    in one space must be separate in the space from which one comes.'
+  note: '*A map between two such spaces can glue new points. It cannot split them.* Let a continuous map between two such
+    spaces fix every number. If two sets of numbers have disjoint closures in the space to which one goes, they have disjoint
+    closures in the space from which one comes.'
   items:
   - id: dev.top.finite.standing-still.every-question-answered/which-arrows
     marks:
@@ -110,7 +115,8 @@ piles:
     form: choice
     many: true
     question: Let $R_m$ be the numbers $1, 2, 3, \dots$ with $m$ new points, one behind each class of numbers with the same
-      remainder modulo $m$. Between which spaces is there a continuous map that fixes all numbers?
+      remainder modulo $m$. A set is open in $R_m$ if, for each new point in it, it contains all numbers of the class of this
+      point from some place on. Between which spaces is there a continuous map that fixes all numbers?
     options:
     - from $R_4$ to $R_2$
     - from $R_2$ to $R_4$
@@ -119,7 +125,7 @@ piles:
     - from $\beta \mathbb N$ to $R_3$
     notes:
     - ''
-    - One new point would have to be split.
+    - Look at the new point behind the even numbers. Should it go behind $4, 8, 12, \dots$ or behind $2, 6, 10, \dots$?
     - What lies behind the numbers $3, 6, 9, 12, \dots$? Are they even?
     - ''
     - ''
@@ -127,9 +133,14 @@ piles:
     - 0
     - 3
     - 4
-    explanation: There is a map from $R_m$ to $R_k$ exactly if the remainder modulo $m$ determines the remainder modulo $k$,
-      that is, if $k$ divides $m$. It is not enough that $R_m$ has more new points. From $\beta \mathbb N$ there is a map
-      to each of these spaces.
+    explanation: Each class with its new point is a compact Hausdorff space, and $R_m$ consists of $m$ such parts, which are
+      open and have no common points. So $R_m$ is a compact Hausdorff space too, and the numbers are dense in it. There is
+      a map from $R_m$ to $R_k$ exactly if the remainder modulo $m$ determines the remainder modulo $k$, that is, if $k$ divides
+      $m$. If it does, send each new point to the one behind the class that contains its class. This is continuous, because
+      late numbers of the one class are late numbers of the other. If it does not, some class modulo $m$ contains infinitely
+      many numbers of two different classes modulo $k$. These numbers tend to one new point of $R_m$, but in $R_k$ they come
+      near to two different ones. It is not enough that $R_m$ has more new points. From $\beta \mathbb N$ there is a map to
+      each of these spaces, because they are compact Hausdorff spaces.
     lean:
       status: open
       scope: To be written.
@@ -164,7 +175,9 @@ piles:
     - 2
     - 4
     explanation: The value is a limit along the even numbers, if this limit exists. One gets $1$, $1$ and $1$. The remainder
-      modulo $4$ has the value $0$ or $2$, and it depends on whether $\mathcal U$ also contains the multiples of $4$.
+      modulo $4$ has the value $0$ or $2$, and it depends on whether $\mathcal U$ also contains the multiples of $4$. The
+      remainder modulo $3$ can still be $0$, $1$ or $2$. In each of these cases infinitely many even numbers have this remainder,
+      and every infinite set belongs to some free ultrafilter.
     lean:
       status: open
       scope: To be written.
@@ -180,8 +193,8 @@ piles:
       load: 2
       belief: A point in the closure of a set is the limit of a sequence from it.
     form: fault
-    question: Let $\mathcal U$ be a free ultrafilter on the numbers. Someone finds a sequence of numbers that converges to
-      $\mathcal U$ in $\beta \mathbb N$. Which is the first line that does not follow?
+    question: Let $\mathcal U$ be a free ultrafilter on the numbers. Someone claims to have found a sequence of numbers that
+      converges to $\mathcal U$ in $\beta \mathbb N$. Which is the first line that does not follow?
     lines:
     - Every open set around $\mathcal U$ contains numbers.
     - So there is a list $V_1, V_2, \dots$ of open sets around $\mathcal U$ such that each open set around $\mathcal U$ contains
@@ -190,7 +203,9 @@ piles:
     - Then $n_1, n_2, \dots$ converges to $\mathcal U$.
     answer: 1
     explanation: In a space with a distance the balls of radius $\frac1k$ form such a list. Here there is none. The other
-      lines are sound, so such a list would give a convergent sequence of numbers, and there is no such sequence.
+      lines are sound, so such a list would give a sequence of numbers that converges to the free ultrafilter $\mathcal U$.
+      This is impossible, because a sequence in $\beta \mathbb N$ converges only if it finally stands still, and $\mathcal
+      U$ is not a number.
     lean:
       status: open
       scope: To be written.

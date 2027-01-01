@@ -8,6 +8,9 @@ purpose: >-
   For a reader who knows that the points of an orbit correspond to the cosets of a stabiliser: how a group moves the
   cosets of any subgroup, what it means that two actions are the same, and why every action with a single orbit is,
   in this sense, an action on cosets.
+mathematics: dev.grp.actions.coset-action.every-transitive-action/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.actions.transporter-is-coset, capability: apply}
@@ -81,6 +84,8 @@ The stabiliser of the coset $xH$ is $xHx^{-1}$. In particular, the stabiliser of
 The elements of $H$ leave the coset $H$ in its place. That $x$ stands on both sides of $H$ in the other stabilisers has a simple reason: from $xH$ go back to $H$ by $x^{-1}$, apply an element of $H$, and return by $x$.
 
 ::drills stabilisers
+
+::live grp-actions/own-cosets
 
 Again this agrees with the piles. The coset $(1\,3)H$ stands over $1$, and what leaves it in its place is what leaves $1$ in its place.
 
@@ -211,6 +216,8 @@ For left cosets the $g$ went away when we compared two names. What happens to it
 +++
 Now $(ga)(gb)^{-1} = g(ab^{-1})g^{-1}$ has to lie in $H$. The $g$ stands outside and does not go away. A conjugate of an element of $H$ need not lie in $H$.
 :::
+
+::live grp-actions/own-cosets show=right
 
 So $g$ should be written on the other side. But there is a second thing to look out for.
 

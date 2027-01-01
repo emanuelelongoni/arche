@@ -32,6 +32,40 @@ references:
 - grp.zoo.s4
 - tech.act-by-conjugation-on-subgroups
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The first sentence identifies the subgroups of order $3$ as the Sylow $3$-subgroups, which is the case covered by the definition of a Sylow subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number $n_3$ divides $4$ and is $1$ modulo $3$, so it is $1$ or $4$, as the counting theorem says.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The action $g\cdot P=gPg^{-1}$ on the set $\Sigma$ uses the conjugation action on subgroups.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Obtaining the homomorphism $\theta:G\to\mathrm{Sym}(\Sigma)\cong S_4$ from that action uses the permutation representation.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Transitivity of the action on $\Sigma$ follows from the conjugacy of the Sylow $3$-subgroups.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The index $4$ of the stabiliser of $P$ comes from the orbit-size statement for the action on $\Sigma$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: From index $4$ one gets that the stabiliser has order $3$, and equal orders later identify $N_G(P)$ with $P$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The intersection of two distinct subgroups of order $3$ is $e$ by the theorem on subgroups of prime order.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The kernel of $\theta$ is described as the intersection of the normalisers, which is the intersection-of-stabilisers description of an action kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A trivial kernel makes $\theta$ injective and gives $\theta(G)$ order $12$, by the quotient-by-kernel theorem.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: The subgroup $\theta(G)$ of $S_4$ of order $12$ must be $A_4$, so $\theta$ gives the required isomorphism.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: $G$ acts on its Sylow 3-subgroups, with the normaliser as stabiliser.

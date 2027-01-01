@@ -41,18 +41,18 @@ piles:
       load: 1
       belief: Every sequence is an orbit.
     form: choice
-    question: 'Somebody writes down $0, 1, 0, 2, 0, 3, 0, 4, \dots$ and says: this is the orbit of $0$ under some step on the line. What is right?'
+    question: 'Somebody writes down $0, 1, 0, 2, 0, 3, 0, 4, \dots$ and says: this is the orbit of $0$ under some step $T$ on the line. Can this be, and why?'
     options:
-    - The limit set is $\{0\}$.
-    - The limit set is empty, since the orbit is unbounded.
-    - This is the orbit of no map.
+    - Yes, and its limit set is $\{0\}$.
+    - Yes, and its limit set is empty, since the orbit is unbounded.
+    - No, because $0$ would have to go to $1$ the first time and to $2$ the second time.
     notes:
     - What is $T(0)$?
     - Is it an orbit at all?
     - ''
     answer: 2
     explanation: After $0$ comes $T(0)$, and this is always the same number. So a sequence in which $0$ is followed first by $1$ and later by $2$ is no
-      orbit. Before one looks for a limit set one needs a step.
+      orbit. The sequence comes back to $0$ again and again, and to no other place, but it belongs to no step.
     lean:
       status: open
       scope: To be written.
@@ -139,9 +139,8 @@ piles:
     question: A continuous step on a metric space has an orbit whose limit set is not empty. The space need not be compact. Must the step map the limit
       set onto itself?
     answer: false
-    explanation: In the plane take the points $(j, 0)$ for $j = 0, 1, 2, \dots$ and the points $(j, \frac1k)$ for $k \ge 1$ and $0 \le j \le 2k$. The step
-      goes one place to the right, and from the last point of a row, $(2k, \frac1k)$, to the first point $(0, \frac1{k+1})$ of the next row. It is continuous
-      on this set. The orbit of $(0, 1)$ walks through all rows, and its limit set consists of the points $(j, 0)$. But $(0, 0)$ is not the image of a limit
+    explanation: In the plane take the points $(j, 0)$ for $j = 0, 1, 2, \dots$ and the points $(j, \frac1k)$ for all whole numbers $k \ge 1$ and $0 \le j \le 2k$. The step
+      goes one place to the right, and from the last point of a row, $(2k, \frac1k)$, to the first point $(0, \frac1{k+1})$ of the next row. It is continuous on this set. For each point with a positive height has a neighbourhood without other points. And points that tend to $(j, 0)$ have the first coordinate $j$ from some place on, and those of them that lie higher have $k \to \infty$, so $j < 2k$ in the end, and they go to $(j + 1, \frac1k)$. So the images tend to $(j + 1, 0)$. The orbit of $(0, 1)$ walks through every row of positive height and never visits the bottom row. Each $j$ occurs in all late rows, and the heights tend to $0$. So its limit set consists of the points $(j, 0)$. But $(0, 0)$ is not the image of a limit
       point. One step before the orbit comes near to it, it is far to the right.
     lean:
       status: open

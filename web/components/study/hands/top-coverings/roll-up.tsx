@@ -7,7 +7,7 @@ import "./coverings.css";
 
 const SIZES = [2, 3, 4, 5, 6];
 const [NX, NY, U] = [16, 9, 36];
-const [OX, OY] = [32 + 6 * U, 20 + 6 * U];
+const [OX, OY] = [32 + 5 * U, 20 + 7 * U];
 
 /** Squared paper that is rolled up to a torus with n squares. */
 export default function RollUp() {
@@ -18,7 +18,7 @@ export default function RollUp() {
   const way = list[k];
   const { c, d, r } = way;
   const at = (x: number, y: number) => `${OX + x * U} ${OY - y * U}`;
-  const cells = Array.from({ length: NX * NY }, (_, j) => [(j % NX) - 6, Math.floor(j / NX) - 2]);
+  const cells = Array.from({ length: NX * NY }, (_, j) => [(j % NX) - 5, Math.floor(j / NX) - 2]);
   return (
     <>
       <p>Two squares have the same number if they fall on each other. Choose how many squares remain, and look through all ways to roll up.</p>

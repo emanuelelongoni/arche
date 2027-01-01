@@ -59,7 +59,8 @@ lemma sumOfSums (m : ℕ) : ∑ i ∈ range (2 * m), partialSum (i + 1) = 0 ∧
       ring
   exact ⟨even, odd m even⟩
 
-/-- One formula for all averages: half of `1 + 1/n` for odd `n`, and `0` for even `n`. -/
+/-- One formula for all averages. That of the first `N = n + 1` partial sums is half of `1 + 1/N` for odd
+`N`, and `0` for even `N`. -/
 lemma formula (n : ℕ) : average partialSum (n + 1) =
     1 / 4 + (-1) ^ n / 4 + (1 + (-1) ^ n) / 4 * (1 / ((n : ℝ) + 1)) := by
   have pos : (n : ℝ) + 1 ≠ 0 := by positivity

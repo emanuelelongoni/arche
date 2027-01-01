@@ -19,3 +19,19 @@ source_proof_group:
 - grp.foundations.wilson-theorem.proof-powers-of-a-generator
 references:
 - grp.foundations.wilson-theorem.proof-conjugate-p-cycles
+requires:
+- atom: grp.foundations.wilson-theorem.proof-pair-residues-with-inverses
+  capability: apply
+  reason: The comparison identifies this as the unit-group proof, which pairs elements off using the abelian group of units and the fact that $\pm 1$ are the only square roots of $1$.
+- atom: grp.foundations.wilson-theorem.proof-powers-of-a-generator
+  capability: apply
+  reason: The comparison identifies this as the generator proof, which uses a primitive root and adds exponents to compute the product in a finite cyclic group.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: read
+  reason: The generator proof's identified cost is the existence of a primitive root, which this theorem supplies for the units modulo a prime.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The quoted product in a cyclic group is expressed using $|g| = n$ and the power $g^{n(n-1)/2}$, so the order of $g$ is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The generator proof computes the product of all the elements of the finite cyclic group $\langle g \rangle$, so the notion of a cyclic group is used.

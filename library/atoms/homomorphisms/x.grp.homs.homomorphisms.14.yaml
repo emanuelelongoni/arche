@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The power maps in the question are defined by integer powers, so their meaning is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks when a power map is a homomorphism, so the definition of homomorphism is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks to prove that a group whose squaring map is a homomorphism is abelian, so the definition of abelian group is needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) asks about homomorphisms of $S_3$, so the symmetric group must be known.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) tests $D_4$, whose elements and multiplication are given by its definition and data sheet.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) also tests $Q_8$, whose matrix description and multiplication must be known.

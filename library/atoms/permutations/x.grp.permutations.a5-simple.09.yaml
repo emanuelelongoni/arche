@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The set $S$ is a subset of $A_5$, so the reader needs the definition of the alternating group.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The condition on $g$ and $s$ uses conjugation, so the reader needs the definition of conjugate elements.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Parts (a) and (b) ask whether sets generate $A_5$, so the reader needs the definition of a generating set.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) speaks of the elements of order $2$ and of order $5$, so the reader needs the definition of the order of an element.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part (b) speaks of the commutators $a b a^{-1} b^{-1}$, so the reader needs the definition of a commutator.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) speaks of normal subgroups containing an element, so the reader needs the definition of a normal subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks for the centre of $A_5$, so the reader needs the definition of the centre.

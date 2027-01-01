@@ -64,8 +64,8 @@ export const count = (q, n) => (q ** n - range(n).filter((d) => d && n % d === 0
 /* Lamps on a round table. */
 export const tables = [[7, 3], [13, 4], [21, 5], [31, 6]];
 export const distances = (lamps, N) => { const n = Array(N).fill(0); for (const a of lamps) for (const b of lamps) if (a !== b) n[mod(b - a, N)]++; return n; };
-/** The lamps that a plane through 0 in the world with q^3 numbers gives: all i with g^i in the plane of 1 and t. */
-export const singer = (w) => { const q = w.p, N = q * q + q + 1; return [...new Set(w.powers.map((x, i) => (w.list(x)[2] === 0 ? i % N : -1)).filter((i) => i >= 0))].sort((a, b) => a - b); };
+/** The lamps that a plane through 0 gives in a world with p^3 numbers, p prime: all i with g^i in the plane of 1 and t. Only for w.n = 3. */
+export const singer = (w) => { if (w.n !== 3) throw new Error("singer needs a world with p^3 numbers"); const q = w.p, N = q * q + q + 1; return [...new Set(w.powers.map((x, i) => (w.list(x)[2] === 0 ? i % N : -1)).filter((i) => i >= 0))].sort((a, b) => a - b); };
 
 /* Signals: the height of the dot in each column. */
 export const signals = [

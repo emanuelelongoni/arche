@@ -12,6 +12,8 @@ Let us write a number together. It begins with $0.$, and then we write its digit
 
 You have a wish for it. Perhaps you want it to be a fraction. I want to spoil your wish, whatever it is.
 
+Wishes about digits are about the row that we write, even if the same number has a second row. ($0.7999\dots$ and $0.8000\dots$ are the same number, and only one of the two rows has a $7$ in it.)
+
 It looks fair. Each of us has infinitely many turns, nobody has the last word, and you may write a million digits at a time.
 
 :::piece pen
@@ -22,8 +24,8 @@ It looks fair. Each of us has infinitely many turns, nobody has the last word, a
 :::try observe
 Which of the four wishes can I spoil, and which not? Is there a moment at which it is decided?
 +++ Ours
-- "No $7$ in it" is lost at my first turn. I write a $7$, and it stands there for ever.
-- The number that begins with $0.7071$ and whose square is $\frac12$ is lost at my first turn as well. I write one digit that is not the right one.
+- "No $7$ in the written row" is lost at my first turn at the latest. If you have not written a $7$ yourself, I write one, and it stands there for ever.
+- The number that begins with $0.7071$ and whose square is $\frac12$ is lost at my first turn at the latest as well. If all your digits are right, I write one that is not.
 - "A fraction" is not lost at any single turn. After each turn there are still infinitely many fractions that begin like this. And yet it seems to be lost in the end.
 - "The $7$ comes again and again" cannot be spoiled. I may write what I like. At your next turn you write a $7$.
 
@@ -44,14 +46,14 @@ One digit is enough to make sure that the row is not a given row. A few fraction
 Make a list of all rows that belong to fractions: first the row or the two rows of $0$, then those of $1$, then those of $\frac12$, and so on. At my first turn I write one digit that differs from the digit which the first row has at this place. At my second turn I do the same with the second row, and at my turn number $n$ with the row number $n$. In the end the row that we have written differs from every row on the list at some place. So the number is not a fraction.
 :::
 
-Look at what I did *not* do. I never thought about the whole number. At each turn I dealt with one fraction and then forgot it, because a digit that has been written cannot be taken back. *What is settled stays settled.* And there was a turn for each fraction.
+Look at what I did *not* do. I never thought about the whole number. At each turn I ruled out one row of the list and then forgot it, because a digit that has been written cannot be taken back. *What is settled stays settled.* And each fraction had a turn for each of its rows.
 
-The plan did not use anything about fractions except that they fit on a list. The numbers that solve an equation such as $x^5 - 3x + 1 = 0$, with whole numbers as coefficients, [fit on a list too](A:nt.approx.transcendental-count). So I can also prevent the number from solving any such equation. It has been much harder to show this for a number that one knows, for $\pi$ for instance.
+The plan did not use anything about fractions except that they fit on a list. Take the numbers that solve an equation such as $x^5 - 3x + 1 = 0$, with integers as coefficients that are not all $0$. They [fit on a list too](A:nt.approx.transcendental-count). So I can also prevent the number from solving any such equation. It has been much harder to show this for a number that one knows, for $\pi$ for instance.
 
 :::try alone
-Suppose that you always write a single $5$. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
+Suppose that you always write a single $5$. The list has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. At each of my turns I take the first fraction on the list that has a row beginning with the digits already on the page. I do not use that I know your future fives. Then I write the smallest digit that rules this fraction out. (If it has two rows and both begin with these digits, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
 +++ Ours
-Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. It begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
+Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. At my first four turns I find the fractions $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too. What is ruled out stays ruled out, and at each turn I rule out the first fraction that is left. So after my turn number $n$ at least the first $n$ fractions are gone, and the number is not a fraction.
 
 So the plan is more than a proof that there are numbers which are not fractions. It is a recipe for one, although the number will never have a name of its own.
 :::
@@ -63,7 +65,7 @@ Find a wish that sounds much bolder than "the $7$ comes again and again" and tha
 +++ A hint
 You have infinitely many turns too.
 +++ Ours
-For instance: "Every finite row of digits occurs in it." Put all finite rows on a list, $0, 1, \dots, 9, 00, 01, \dots$, and at your turn number $n$ write the row number $n$. Then your birthday occurs in the number, and so does each novel that was ever written, with numbers in place of letters, and I can do nothing about it. Each of them even occurs infinitely often. For with a row $w$ the longer rows $w0$, $w00$, $w000, \dots$ occur too.
+For instance: "Every finite row of digits occurs in it." Put all finite rows on a list, $0, 1, \dots, 9, 00, 01, \dots$, and at your turn number $n$ write the row number $n$. Then your birthday occurs in the number, and so does each novel that was ever written, with numbers in place of letters, and I can do nothing about it. Each of them even occurs infinitely often. For take a row $w$ of at least one digit. For each $m$ the row that consists of $m$ copies of $w$, one after the other, is on the list too. So $w$ occurs at $m$ different places at least, for each $m$.
 :::
 
 So the same trick serves us both. To write more digits is no advantage as such. To begin is one, for you can settle the first digits. Everything else depends on the wish.
@@ -85,7 +87,7 @@ A first answer, however rough. **Two people write one number together. Who decid
 
 Let us go back to the old rules and find out what the spoiled wishes have in common. A wish is a set of rows: all the rows with which you would be content.
 
-The simplest case was "no $7$ in it". Whatever has been written, I can go on in such a way that the wish is lost for ever. Let us give this a name. A set of rows is *thin* if every beginning can be continued to a longer beginning with which no row of the set begins.
+The simplest case was "no $7$ in the written row". Whatever has been written, I can go on in such a way that the wish is lost for ever. Let us give this a name. A set of rows is *thin* if every beginning can be continued to a longer beginning with which no row of the set begins.
 
 :::piece zoom
 :::
@@ -142,7 +144,7 @@ A set $F$ of numbers is *closed* if every number outside $F$ has an interval aro
 
 (The number can be chosen away from the two ends of the interval. For if everything between the ends belonged to $F$, the ends would belong to it too, since $F$ is closed.)
 
-So my plan works against a list of such sets as well. Nothing in it needs the line. Let us say it for any world with distances. A *ball* consists of all points of the world whose distance from some centre is less than some radius $r > 0$.
+So my plan works against a list of such sets as well. Nothing in it needs the line. Let us say it for any world with distances. The distance of two points is the same in both directions, it is $0$ if the two points are the same and positive if they are not, and a way through a third point is never shorter: $d(x, z) \le d(x, y) + d(y, z)$. A *ball* consists of all points of the world whose distance from some centre is less than some radius $r > 0$. A set is *closed* if around every point outside it there is a ball that is free of the set.
 
 The world must keep one promise.
 
@@ -152,7 +154,7 @@ Imagine that only fractions existed, and that a row counts only if it belongs to
 I win, with my plan against the fractions: the rows of the fractions form a small set. And yet the wish is lost at no moment. However many digits stand there, there are fractions that begin like this. Only at the end there is none, and we have written nothing. So in this world *every* wish can be spoiled, and my victory is worth nothing.
 :::
 
-When we have finished, there must *be* a point. A world is called *complete* if points that crowd together always have a point to which they tend. The line is complete, and the world of the fractions is not.
+When we have finished, there must *be* a point. We say that the points $x_1, x_2, x_3, \dots$ *crowd together* if for each $\varepsilon > 0$ any two of them are closer than $\varepsilon$ from some place on. It is not enough that each is close to the next. A world is called *complete* if points that crowd together always have a point to which they tend. The line is complete, and the world of the fractions is not.
 
 :::law Baire's theorem
 In a complete world let $F_1, F_2, F_3, \dots$ be closed sets, none of which contains a ball. Then in every ball there is a point that belongs to none of them.
@@ -165,7 +167,7 @@ If one chooses only a point outside $F_1$, then a point outside $F_2$ near to it
 +++ Another hint
 Each new ball lies in the one before and is free of the next set, together with its rim. How small should it be, so that the centres crowd together?
 +++ Ours
-Let $B_0$ be the given ball. Suppose that $B_{n-1}$ has been chosen. It is not contained in $F_n$, so it has a point $x_n$ outside $F_n$. As $F_n$ is closed, all points within some distance $r$ of $x_n$ are outside $F_n$ and also in $B_{n-1}$. Let $r_n$ be a number less than $r$ and at most $\frac1{2^n}$, and let $B_n$ be the ball round $x_n$ with the radius $r_n$. Then every point whose distance from $x_n$ is at most $r_n$ lies in $B_{n-1}$ and outside $F_n$.
+Let $B_0$ be the given ball. Suppose that $B_{n-1}$ has been chosen. It is not contained in $F_n$, so it has a point $x_n$ outside $F_n$. As $F_n$ is closed, there is an $r > 0$ such that all points closer than $r$ to $x_n$ are outside $F_n$. Take $r$ also at most as large as the radius of $B_{n-1}$ minus the distance of $x_n$ from the centre of $B_{n-1}$. Then all these points are in $B_{n-1}$ too, because a way through $x_n$ is never shorter. Let $r_n$ be a number less than $r$ and at most $\frac1{2^n}$, and let $B_n$ be the ball round $x_n$ with the radius $r_n$. Then every point whose distance from $x_n$ is at most $r_n$ lies in $B_{n-1}$ and outside $F_n$.
 
 All later centres lie in $B_n$. So any two of the centres $x_n, x_{n+1}, \dots$ are closer than $\frac2{2^n}$, and the centres crowd together. As the world is complete, they tend to a point $x$. The distances from $x_n$ to the later centres are less than $r_n$, so the distance from $x_n$ to $x$ is at most $r_n$. Hence $x$ is outside $F_n$, for every $n$, and it lies in $B_0$.
 :::
@@ -181,7 +183,7 @@ The same theorem at a slower pace, in the plane, with a set that surprises every
 
 I can spoil small wishes. Perhaps I can spoil others as well, with a cleverer plan. The plans so far were simple: they went through a list. A plan can be anything. It may look at all the digits that stand there and answer in the most complicated way.
 
-But let us be exact. A *plan* for me is a rule that says for each beginning which digits I write next. For a beginning $q$ let $q^*$ be the longer beginning that stands there after my answer. So $q^*$ is $q$ and then what the plan writes.
+But let us be exact. A *plan* for me is a rule that says for each beginning with at least one digit which digits I write next, at least one and finitely many. (You begin, so I never answer the empty beginning.) For such a beginning $q$ let $q^*$ be the longer beginning that stands there after my answer. So $q^*$ is $q$ and then what the plan writes.
 
 (The plan against a list $T_1, T_2, \dots$ of thin sets can be put into this form. If $k$ digits stand there, I continue so that the row leaves $T_1$, then so that it leaves $T_2$, and so on up to $T_k$. The number of digits grows, so each set has its turn.)
 
@@ -192,7 +194,7 @@ Take the simplest plan of all: *write the last digit once more.* It spoils the w
 :::piece plan
 :::
 
-*Write a row. Under each digit you see what the plan would have answered at this moment, and whether your row goes on in this way.*
+*Write a row of up to 14 digits. Under each digit you see what the plan would have answered at this moment, the first three digits at most. Gold means that your row went on with the whole answer. A dotted line means that there are too few digits to tell, and a solid grey line that your row went on differently.*
 
 :::try miss
 The plan writes the last digit once more. Find a row that never goes on as the plan says. Then find one that does so exactly once. Finally, let the plan be "write once more everything that stands there". Can you avoid it, too?
@@ -202,9 +204,9 @@ $0.12121212\dots$ never repeats a digit at once. $0.1221212\dots$ does so once, 
 For the second plan it is enough to change a digit. After $1$ it says $1$, so go on with $2$. After $12$ it says $12$, so go on with a digit that is not $1$. At each place there is only one digit to avoid.
 :::
 
-A row that never goes on as the plan says can never come out of a game with this plan. That is clear. There are also rows that do so once, or five times, and then never again. They cannot come out either, for I have infinitely many turns.
+A row that never goes on as the plan says can never come out of a game with this plan. That is clear. There can also be rows that do so a few times and then never again. For the plan "the last digit once more", for instance, some do it exactly once, and some exactly five times. Whatever the plan is, such rows cannot come out either, for I have infinitely many turns.
 
-So sort these rows by the *last place* at which everything was still possible. For a beginning $p$, the empty one included, let $M_p$ be the set of all rows $x$ that begin with $p$ and that miss the plan ever after: for no beginning $q$ of $x$ that is longer than $p$ does $x$ begin with $q^*$.
+So let us collect the rows that go on as the plan says only finitely often. For each of them there is a beginning after which it never does so again, and then every longer beginning is of this kind too. For a beginning $p$, the empty one included, let $M_p$ be the set of all rows $x$ that begin with $p$ and that miss the plan ever after: for no beginning $q$ of $x$ that is longer than $p$ does $x$ begin with $q^*$. The same row can lie in many of these sets.
 
 :::try example
 Let the plan be: write a $7$. Which rows belong to $M_p$ if $p$ is empty? And which if $p$ is the beginning $1$?
@@ -240,16 +242,16 @@ I have a plan that always spoils your wish if and only if the rows that you wish
 
 So the simple plans were all there is. Whoever can spoil a wish by some unheard-of cunning could also do it by going through a list. This holds even if a plan looks at who wrote which digit. Then one takes for $p$ the whole record of the game so far. A record is finite, so the records fit on a list too, and the proof goes on as before.
 
-The game is due to Stanisław Mazur. He wrote it into the Scottish Book, a book of problems, with intervals in place of digits, and with a conjecture about who wins. [The prize was a bottle of wine](https://encyclopediaofmath.org/wiki/Banach-Mazur_game). On 4 August 1935 Stefan Banach noted in the same book that the conjecture was true, but his proof was never published. John Oxtoby published one in 1957. [The theorem](A:logic.games.banach-mazur) holds in every space, and there the proof is harder. With digits there are so few beginnings that they fit on a list, and this has made it easy for us.
+The game is due to Stanisław Mazur. He wrote it into the Scottish Book, a book of problems, with intervals in place of digits, and with a conjecture about who wins. [The prize was a bottle of wine](https://encyclopediaofmath.org/wiki/Banach-Mazur_game). On 4 August 1935 Stefan Banach noted in the same book that the conjecture was true, but his proof was never published. John Oxtoby published one in 1957. [The theorem](A:logic.games.banach-mazur) holds in every space that is not empty. There the two choose open sets that are not empty, each inside the one before, and the one who answers wins if no point of the wish lies in all of them. The proof is harder. With digits there are so few beginnings that they fit on a list, and this has made it easy for us.
 
 :::try first
 And you? Show that you have a plan that always fulfils your wish if and only if there is a beginning $p$ with this property: the rows that begin with $p$ and that you do *not* wish for form a small set.
 +++ A hint
 After your first turn the parts are exchanged. Now I am the one who begins, and you are the one who answers.
 +++ Ours
-*If there is such a $p$*, write it at your first turn (and any digit more if $p$ is empty). From now on you play as I did: at each turn you deal with one of the thin sets that contain the bad rows. In the end the row begins with $p$ and is not bad.
+*If there is such a $p$*, write it at your first turn (and any digit more if $p$ is empty). Choose a list of thin sets that together contain all bad rows. From now on you play as I did: at your $n$th turn after this one you deal with the $n$th set on the list. In the end the row begins with $p$ and is not bad.
 
-*If you have a plan*, let $p$ be what it writes at the first turn. From there on I begin, you answer, and by the plan the row is never one of the bad rows, those that begin with $p$ and that you do not wish for. So in the game after $p$ you spoil the wish for a bad row. By the theorem the bad rows form a small set in the game after $p$. They do so in the whole game, for a set of rows that all begin with $p$, and that is thin after $p$, is thin: any beginning can first be continued to $p$, or it already leads away from it.
+*If you have a plan*, let $p$ be what it writes at the first turn. From there on I begin, you answer, and by the plan the row is never one of the bad rows, those that begin with $p$ and that you do not wish for. So in the game after $p$ you spoil the wish for a bad row. By the theorem the bad rows form a small set in the game after $p$. They do so in the whole game, for a set of rows that all begin with $p$, and that is thin after $p$, is thin. For a beginning that does not fit with $p$ already leads out of the set. Any other can be continued, if it is too short, until it begins with $p$, and from there a way leads out.
 :::
 
 :::answer 1
@@ -280,7 +282,7 @@ At my turn number $n$ I do three things. First I close every open chain: I draw 
 So after my turn number $n$ the number $n$ lies in a ring, and a ring never changes any more. In the end each number has its arrows, and everybody comes home. And for each length a new ring was made at all turns from some turn on.
 :::
 
-You could have drawn a million arrows each time. You can decide which numbers stand in which ring. But suppose that somebody rubs out the numbers and leaves only the points and the arrows.
+You could have drawn a million arrows each time. At your first turn you can prescribe as many rings as you like, finitely many, with the numbers that stand in them. But suppose that somebody rubs out the numbers and leaves only the points and the arrows.
 
 :::try same
 Two games have been played, and I have followed my plan both times. Show that after the numbers have been rubbed out, one cannot tell the two drawings apart.
@@ -299,7 +301,7 @@ Walk round a ring of the length $nk$ in steps of $k$. What do you see?
 +++ Ours
 In steps of $k$ a ring of the length $nk$ falls apart into $k$ rings of the length $n$. Read this backwards. Take $k$ rings of the length $n$,
 $$a_1 \to a_2 \to \dots \to a_n, \quad b_1 \to b_2 \to \dots \to b_n, \quad \dots$$
-and make one ring of them: first all the numbers with the index $1$, one from each ring, then in the same order all those with the index $2$, and so on. In this ring $k$ steps lead from $a_1$ to $a_2$, from $b_1$ to $b_2$, and from $a_n$ back to $a_1$. For each $n$ there are infinitely many rings of the length $n$, so they can be divided into groups of $k$, and nobody is left over.
+and make one ring of them: first all the numbers with the index $1$, one from each ring, then in the same order all those with the index $2$, and so on. In this ring $k$ steps lead from each number to the next one in its old ring, and from the last one, with the index $n$, back to the first. (For $n = 1$ they lead from each number to itself.) For each $n$ there are infinitely many rings of the length $n$, so they can be divided into groups of $k$, and nobody is left over.
 :::
 
 ## Lines at will
@@ -328,7 +330,7 @@ So again all our games lead to the same drawing, and it does not matter in the l
 :::piece same
 :::
 
-*Press a point on either side. It gets a partner on the other side, so that lines go with lines.*
+*Press a point on either side. The picture looks for a partner on the other side, so that lines go with lines. It has room for seven pairs, and it looks no further than $400\,000$. If it finds no partner there, a larger one exists all the same, as the next task shows.*
 
 :::try digits
 Show that the drawing with the digits is obliging.
@@ -338,9 +340,9 @@ You need a number in whose sum certain powers of $2$ occur and others do not. An
 Let $N$ be larger than all numbers in $U$ and $W$, and let $z$ be the sum of $2^N$ and of all $2^u$ with $u$ in $U$. Then $z > N$, so $z$ is larger than all points of $U$ and $W$ and is none of them. In the sum of $z$ the power $2^u$ occurs for $u$ in $U$, and $2^w$ does not occur for $w$ in $W$. So $z$ is joined to all of $U$ and to nobody in $W$.
 :::
 
-For the primes one needs a prime that leaves prescribed remainders: when divided by each $u$ in $U$ the remainder $1$, which is that of a square, when divided by each $w$ in $W$ one that no square leaves, and $1$ when divided by $4$. These wishes can be put together to one remainder for the product of all these numbers. And [Dirichlet's theorem](A:nt.analytic.dirichlet) says that infinitely many primes leave this remainder. So the primes are obliging too. Digits and primes make the same drawing!
+For the primes one needs a prime that leaves prescribed remainders: when divided by each $u$ in $U$ the remainder $1$, which is that of a square, when divided by each $w$ in $W$ one that no square leaves, and $1$ when divided by $4$. For each $w$ there is such a remainder. The numbers $a$ and $w - a$ have squares with the same remainder, so the $w - 1$ remainders other than $0$ have at most $\frac{w-1}2$ squares. As $4$ and the different odd primes have no common factors, [these wishes can be put together](A:grp.products.crt-congruences) to one remainder for the product of all these numbers. This remainder is odd and is not divisible by any of the primes, so it has no common factor with the product. And then [Dirichlet's theorem](A:nt.analytic.dirichlet) says that infinitely many primes leave this remainder. So there is one outside $U$ and $W$, and the primes are obliging too. Digits and primes make the same drawing!
 
-In 1937 Wilhelm Ackermann had [a relative of the drawing with the digits](https://en.wikipedia.org/wiki/Rado_graph). Paul Erdős and Alfréd Rényi found in 1963 that chance produces the same drawing: throw a coin for each pair of points, and with probability $1$ the result is obliging.
+In 1937 Wilhelm Ackermann had [a relative of the drawing with the digits](https://en.wikipedia.org/wiki/Rado_graph). Paul Erdős and Alfréd Rényi found in 1963 that chance produces the same drawing: take infinitely many points that fit on a list, throw a fair coin for each pair of them, each throw independent of the others, and join the pair if it shows heads. With probability $1$ the result is obliging.
 
 # One series for everything
 @ What can be forced if there are too many wishes for a list?
@@ -349,12 +351,12 @@ So far there was a turn for each demand. The fractions, the finite rows, the pai
 
 Now we write a row of real numbers $a_1, a_2, a_3, \dots$ in turns, each time finitely many. We read it as a series
 $$a_1x + a_2x^2 + a_3x^3 + \cdots$$
-and look at its sums $s_n(x) = a_1x + \dots + a_nx^n$ on the interval from $0$ to $1$. When a series is made for a function, for the sine say, the curves of the sums come closer and closer to one curve. I want something else. I want them to come close to *every* curve that begins at $0$ and can be drawn without lifting the pen. Close to the sine at one time, then close to a zigzag, then close to the profile of your face, and to each of them again and again, closer each time.
+and look at its sums $s_n(x) = a_1x + \dots + a_nx^n$ on the interval from $0$ to $1$. The well-known series of the sine is made for one function. On our interval its sum up to the power $x^n$ differs from the sine by at most $\frac1{(n+1)!}$, [by Taylor's theorem](A:ana.deriv.taylor), because all derivatives of the sine lie between $-1$ and $1$. So the curves of its sums come closer and closer to the sine on the whole interval, and to nothing else. I want something different. I want the sums to come close to *every* continuous function on the interval that is $0$ at $0$. Close to the sine at one time, then close to a zigzag, then close to the outline of a mountain, and to each of them again and again, closer each time.
 
 There is only one series. And curves do not fit on a list.
 
 :::try one
-Begin with one curve. The numbers $a_1, \dots, a_m$ stand there, written by whomever. Let $f$ be a continuous function on $[0, 1]$ with $f(0) = 0$, and let $\varepsilon > 0$. Show that I can continue the row by finitely many numbers such that a sum comes within $\varepsilon$ of $f$ on the whole interval. You may use a theorem of Weierstrass: [every continuous function on an interval can be approximated by polynomials](A:ana.integral.weierstrass) as closely as one likes.
+Begin with one curve. The numbers $a_1, \dots, a_m$ stand there, written by whomever. Let $f$ be a continuous function on $[0, 1]$ with $f(0) = 0$, and let $\varepsilon > 0$. Show that I can continue the row by finitely many numbers such that a sum comes within $\varepsilon$ of $f$ on the whole interval. You may use a theorem of Weierstrass: [every continuous function on a closed interval from $a$ to $b$ can be approximated by polynomials](A:ana.integral.weierstrass) as closely as one likes, on the whole interval at once.
 +++ A hint
 The sum so far is a polynomial $s_m$ that you cannot change. What is left to do is $g = f - s_m$. But you may use only powers from $x^{m+1}$ on, and Weierstrass does not promise you this.
 +++ Another hint
@@ -386,32 +388,32 @@ There is a row of real numbers $a_1, a_2, \dots$ with this property: for each co
 
 Michael Fekete found such a series, and [Julius Pál reported it in 1914](https://en.wikipedia.org/wiki/Universal_Taylor_series). Many "universal" things of this kind have been found since.
 
-The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because a wish that is fulfilled roughly has room around it.
+The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because the error can be shared. For the error $\varepsilon$ take $k$ with $\frac2k < \varepsilon$. A polynomial on the list is within $\frac1k$ of the curve, and a sum of the series is within $\frac1k$ of the polynomial.
 
 :::read R:dev.top.most.one-bound.hair-wide-targets | Targets as narrow as a hair stand on an endless road. Can equal strides hit infinitely many of them?
-Here a small change of the stride is the room. Many strides hit one target far away, and some of these hit the next one.
+Here a small change of the stride is the room. A whole interval of strides hits a target far away. Inside this interval one can choose a smaller one whose strides also hit some later target, if that is far enough away.
 :::
 
 :::try nowhere
 What does such a series do at a single point, for instance at $x = \frac12$? For which $x$ does it converge?
 +++ Ours
-Let $0 < x_0 \le 1$, and let $c$ be any number. The function $f(x) = c\,\frac x{x_0}$ has the value $c$ at $x_0$. So the sums come as near to $c$ as one likes at $x_0$, again and again, and that for *each* $c$. They do not converge there. And a power series that converged at some positive or negative number of the size $r$ would also converge at all positive numbers below $r$. So it converges only at $x = 0$.
+Let $0 < x_0 \le 1$, and let $c$ be any number. The function $f(x) = c\,\frac x{x_0}$ has the value $c$ at $x_0$. So the sums come as near to $c$ as one likes at $x_0$, again and again, and that for *each* $c$. They do not converge there. And a power series that converged at some number $z$ with $|z| = r > 0$ [would also converge](A:ana.series.radius) at all positive numbers $x$ below $r$. For its terms $a_nz^n$ would tend to $0$, so there would be a number $C$ with $|a_n|r^n \le C$ for all $n$, and then $|a_nx^n| \le C\bigl(\frac xr\bigr)^n$. So it converges only at $x = 0$.
 
 It is the worst power series that one can think of, if one asks for convergence. And it knows more than all the good ones.
 :::
 
 :::try split
-Let any series be given, say $x + x^2 + x^3 + \cdots$ Show that it is the sum of two series of this kind: $1 = a_n + b_n$ for each $n$, and both rows have the property of the law.
+Let any series $c_1x + c_2x^2 + c_3x^3 + \cdots$ with real coefficients be given, for instance the one in which all $c_n$ are $1$. Show that it is the sum of two series of this kind: $c_n = a_n + b_n$ for each $n$, and both rows have the property of the law.
 +++ A hint
 Play against nobody. When you write $a_n$, you have also written $b_n$.
 +++ Ours
 Let $c_1, c_2, \dots$ be the given coefficients. Write the numbers $a_n$ in blocks, and always put $b_n = c_n - a_n$. In the first block choose the $a_n$ so that a sum of the first series fulfils the first demand on the list. In the second block choose the $b_n$ so that a sum of the *second* series fulfils the first demand, and take $a_n = c_n - b_n$. In the third block it is the turn of the first series again, with the second demand, and so on. By the first task each block can be found, whatever stands there before. So both series fulfil all demands.
 :::
 
-Here the two writers have become one person who plays both parts, and both have won. So each series, however tame, is made of two that know every curve.
+Here the two writers have become one person who plays both parts, and both have won. So each series, however tame, is made of two that come near to every continuous curve on $[0, 1]$ which begins at $0$.
 
 :::read R:dev.ana.second-proofs.nowhere.one-more-wish | Can a continuous function have no derivative anywhere?
-Another thing that nobody can draw and that is easy to force: a curve that has no direction at any point. There a turn adds a zigzag that is finer than all before.
+Another thing that nobody can draw and that is easy to force: a continuous function that has no finite derivative at any point. There a turn adds a zigzag that is finer than all before.
 :::
 
 # Cut the stick
@@ -438,7 +440,7 @@ A union of infinitely many closed sets need not be closed. So there is still hop
 :::piece cut
 :::
 
-*Press on a gap and lay a piece into it. Can you close a gap?*
+*Press on a gap and lay a piece into it. Only the eight widest gaps can be pressed one by one. Can you close a gap?*
 
 :::try gap
 What do you see? Why does this not yet prove that it is impossible?
@@ -494,7 +496,7 @@ This is [a theorem of Wacław Sierpiński from 1918](https://www.cambridge.org/c
 
 And it did so where one would expect it least, on a dust. *When you know what is harmless, look at the rest, and begin again in the rest as in a world of its own.*
 
-:::read R:dev.top.most.vanishing-derivative.name-a-point | For each point some derivative is zero. Is one of them zero everywhere?
+:::read R:dev.top.most.vanishing-derivative.name-a-point | A function on the line has derivatives of every order, and at each point one of them is zero. Is one of them zero everywhere?
 The same walk into the dust, with a function in place of the stick. At its end stands a polynomial.
 :::
 
@@ -509,12 +511,12 @@ A rule is understood when one knows where it ends. This one ends in four places.
 
 ## Chance is another writer
 
-Let the digits be thrown with a fair die that has ten sides. Then with probability $1$ [each digit has its fair share](A:prob.limits.normal-numbers): among the first $n$ digits about $\frac n{10}$ are sevens, and the share tends to $\frac1{10}$ as $n$ grows.
+Let the digits be thrown with a fair die that has ten sides, each throw independent of the others. A given beginning of $n$ digits then comes with the probability $\frac1{10^n}$, and this is the length of its interval. So to throw the digits is to choose a number between $0$ and $1$ evenly. (The numbers with two rows do not matter, for they have the probability $0$.) With probability $1$ [each digit has its fair share](A:prob.limits.normal-numbers): among the first $n$ digits about $\frac n{10}$ are sevens, and the share tends to $\frac1{10}$ as $n$ grows.
 
 :::try share
 Now let this be your wish: "the share of the sevens tends to $\frac1{10}$". Show that I can spoil it. What does this say about the word *small*?
 +++ Ours
-At each turn I write sevens until more than half of all the digits are sevens. So the share is above $\frac12$ again and again, and it does not tend to $\frac1{10}$. By our theorem the rows that you wish for form a small set. And yet a row that is thrown with the die belongs to this set with probability $1$.
+At each turn I write at least one seven, and I go on with sevens until more than half of all the digits are sevens. So the share is above $\frac12$ again and again, and it does not tend to $\frac1{10}$. By our theorem the rows that you wish for form a small set. And yet a row that is thrown with the die belongs to this set with probability $1$.
 :::
 
 So *small* does not mean *rare*. Chance asks how often a thing happens. The game asks whether one can still get there. A set can be nearly everything for the one and nearly nothing for the other. Sometimes they agree: the die too writes every finite row at some time, with probability $1$. But one must ask each time.
@@ -534,11 +536,11 @@ Let $S$ be such a wish. Show that I have no plan that always spoils it, and that
 +++ A hint
 Exchange the first digit in all rows: $0$ with $1$, $2$ with $3$, $4$ with $5$, $6$ with $7$, $8$ with $9$. What becomes of $S$? What becomes of a thin set?
 +++ Ours
-This exchange turns each thin set into a thin set: to leave the new set from a beginning, exchange its first digit, leave the old set, and exchange back. So small sets become small sets. And it turns $S$ into the set of all rows outside $S$.
+This exchange turns each thin set into a thin set: take a beginning, with one digit more if it is empty. Exchange its first digit, continue it so that it leaves the old set, and exchange back. So small sets become small sets. And it turns $S$ into the set of all rows outside $S$.
 
 If I had a plan, $S$ would be small. Then the rows outside $S$ would form a small set too, and so would all rows together. But they do not.
 
-If you had a plan, there would be a beginning $p$ such that the rows that begin with $p$ and are outside $S$ form a small set. Now exchange in the same way the digit that comes right after $p$. So the rows that begin with $p$ and lie in $S$ form a small set, too. Then all rows that begin with $p$ form a small set, and they do not.
+If you had a plan, there would be a beginning $p$ such that the rows that begin with $p$ and are outside $S$ form a small set. Now exchange in the same way the digit that comes right after $p$. Again thin sets become thin sets: a beginning that does not reach this place is first continued until it does. So the rows that begin with $p$ and lie in $S$ form a small set, too. Then all rows that begin with $p$ form a small set, and they do not.
 :::
 
 Is there such a wish? Call two rows related if they differ at finitely many places only. Choose from each family of related rows one member. Let $S$ contain a row if its differences from the chosen member of its family, added up over all places, give an even number. This does what we want. But we had to choose one member from each of infinitely many families, without any rule, and more families than fit on a list. This is the *axiom of choice*. Can one also build such a wish step by step, from beginnings?
@@ -557,7 +559,7 @@ For a complement let $V$ be the union of all $B_p$ that have no row in common wi
 Hence each simple wish is nearly open. If $U$ is empty, the wish is small, and I have a plan. If not, $U$ contains some $B_p$, all but a small set of the rows in $B_p$ belong to the wish, and you have a plan.
 :::
 
-So a wish with a switch can never be simple. All the wishes that we had before were.
+So a wish with a switch can never be simple. The wishes with digits in our examples all were. Take the share of the sevens: for each $k$ there is a number $N$ such that for all $n \ge N$ the share among the first $n$ digits is within $\frac1k$ of $\frac1{10}$. For fixed $k$ and $n$ this is a union of finitely many sets $B_p$, and the words "for each" and "there is" stand for lists and complements.
 
 ## Too many wishes
 
@@ -569,16 +571,18 @@ Show that thin sets can fill everything if there are as many of them as there ar
 Take for each row $x$ the set that contains only $x$. It is thin, and together these sets contain all rows. My plan breaks because I would need a turn for each row, and there are more rows than turns.
 :::
 
-And between the two? Are there collections of thin sets that are larger than a list and smaller than the collection of all rows, and can such a collection fill everything? This question has a strange fate. The usual axioms of mathematics [do not decide](A:logic.forcing.not-ch) whether there is any size in between. Kurt Gödel and Paul Cohen showed this, and Cohen's method of 1963 is a relative of our game: a new object is written in finite steps, and each demand is dealt with at one of them. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size fills the line](A:logic.forcing.baire). *How many wishes can be fulfilled at once* is something that mathematics may still choose.
+And between the two? Are there collections of thin sets that are larger than a list and smaller than the collection of all rows, and can such a collection fill everything? This question has a strange fate. The usual axioms of mathematics, if they do not contradict themselves, do not decide whether there is any size in between. Kurt Gödel showed that [one may assume that there is none](A:logic.sets.constructible-gch), and Paul Cohen that [one may assume that there is one](A:logic.forcing.not-ch). Cohen's method of 1963 is a relative of our game: a new object is written in finite steps, and each demand is dealt with at one of them.
+
+If there is no size in between, the question has no object: a smaller collection is a list, and it does not fill everything. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size](A:logic.forcing.baire), made of closed sets without an interval, fills the line, and not even a piece of it. The same is then true for thin sets of rows. For add to the numbers of a thin set all numbers that have some of them as near as you like. This gives a closed set of numbers from $0$ to $1$, and it contains no interval. For an interval in it would lie between $0$ and $1$, so it would contain the interval of some beginning, and in this one that of a longer beginning $p$ with which no row of the thin set begins. Inside the interval of $p$, its ends left out, all rows of a number begin with $p$, so there is no number of the thin set. Now some number between $0$ and $1$ lies in none of these closed sets, and its rows lie in none of the thin sets. So under each of these two assumptions the smaller collections fail. We have not shown that this must be so under others.
 
 ## A given number
 
 The most important limit is the simplest one. I can write a number in which every finite row of digits occurs. Nearly every number, in the sense of the game and in the sense of the die, is of this kind. But show me a number that was not made for the purpose, $\pi$ or $\sqrt2$. Is it of this kind? The theorem is silent. It speaks about what one can force while one is writing, and $\pi$ has been written already.
 
 :::try wrong
-Somebody says: "Most numbers contain my telephone number. So $\pi$ probably does." Somebody else says: "Most numbers contain my telephone number. So there is one that does, does not begin with $0.3$, and solves no equation with whole coefficients." Which of the two has a proof?
+Somebody says: "Most numbers contain my telephone number. So $\pi$ probably does." Somebody else says: "Most numbers contain my telephone number. So there is one that does, does not begin with $0.3$, and is no root of a polynomial with integer coefficients that are not all $0$." Which of the two conclusions follows from what is said about most numbers and from our results, if nobody looks at the digits of $\pi$?
 +++ Ours
-The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them, and one can even calculate its digits. The first has a good guess about $\pi$, and nothing more. From "most" one learns that something exists. One learns nothing about a thing that one already has.
+The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them. The first conclusion does not follow. Perhaps one finds a particular telephone number in $\pi$ by looking, and then one knows it. But what is said about most numbers gives no probability for this one fixed number. From "most" one learns that something exists. If one knows only that most numbers have a property, one does not know whether a given number such as $\pi$ has it.
 :::
 
 # Your turn
@@ -609,7 +613,7 @@ You are looking for one number $x$. What must $x$ avoid?
 +++ Ours
 We want $x$ outside $K$ with $t - x$ outside $K$. So $x$ must avoid $K$ and the set of all $t - k$ with $k$ in $K$. The second set is $K$, turned round and shifted. It is small as well. Together they are small, for two lists make one list. By Baire's theorem the line is not small. So there is such an $x$, and $t = x + (t - x)$.
 
-For the conclusion let $K$ be the set of numbers whose digits after the point, in one of the ways to write the number, lack some finite row $w$. For one $w$ this set contains no interval. It is closed: let numbers $x_1, x_2, \dots$ with such digits tend to $x$. Infinitely many of them have the same whole part, and among these infinitely many have the same first digit, among these infinitely many have the same second digit, and so on. This gives digits of $x$ that lack $w$. And the finite rows $w$ fit on a list.
+For the conclusion let $K$ be the set of numbers whose digits after the point, in one of the ways to write the number, lack some finite row $w$. For one $w$ this set contains no interval. For inside any interval we find all numbers with a certain sign, a certain whole part and certain first digits. Among them take the one that goes on with $w$ and then with $010101\dots$ It can be written in one way only, and $w$ occurs there. The set is also closed: let numbers $x_1, x_2, \dots$ with such digits tend to $x$. Infinitely many of them have the same sign and the same whole part, and among these infinitely many have the same first digit, among these infinitely many have the same second digit, and so on. This gives digits of $x$ that lack $w$. And the finite rows $w$ fit on a list.
 :::
 
 :::try discs
@@ -631,16 +635,16 @@ Take one word. It is enough that one number is not led back.
 +++ Another hint
 Take numbers that nobody has touched, and lay the arrows along the word.
 +++ Ours
-Put all words on a list. At my turn number $n$ I take the word number $n$. It has some number $k \ge 1$ of steps. I take $k + 1$ numbers $x_0, x_1, \dots, x_k$ that nobody has touched, and draw for each $i$ an arrow between $x_{i-1}$ and $x_i$, with the colour of step $i$: from $x_{i-1}$ to $x_i$ for a step forwards, and from $x_i$ to $x_{i-1}$ for a step backwards. Is this allowed? Two arrows of the same colour could leave the same number $x_i$ only if step $i$ goes backwards and step $i + 1$ goes forwards along the same colour. This is a step that is taken back at once, and it does not occur in a word. In the same way no two arrive at the same number. So the word leads $x_0$ to $x_k$, which is another number.
+Put all words except the empty one on a list. At my turn number $n$ I take the word number $n$. It has some number $k \ge 1$ of steps. I take $k + 1$ numbers $x_0, x_1, \dots, x_k$ that nobody has touched, and draw for each $i$ an arrow between $x_{i-1}$ and $x_i$, with the colour of step $i$: from $x_{i-1}$ to $x_i$ for a step forwards, and from $x_i$ to $x_{i-1}$ for a step backwards. Is this allowed? Two arrows of the same colour could leave the same number $x_i$ only if step $i$ goes backwards and step $i + 1$ goes forwards along the same colour. This is a step that is taken back at once, and it does not occur in a word. In the same way no two arrive at the same number. So the word leads $x_0$ to $x_k$, which is another number.
 
 At the same turn I see to it that the number $n$ has a red and a blue arrow that leaves it, and one of each colour that arrives, drawing the missing ones to or from numbers that nobody has touched. So in the end there are two shuffles. They obey no rule at all: together they generate what is called a free group.
 :::
 
 ## Still open
 
-**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For most numbers that one meets](https://arxiv.org/abs/2403.16761) this is not known for a single digit. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
+**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For $\pi$](https://arxiv.org/abs/2403.16761) this is open for every digit that one names, and for $\sqrt2$ too. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
 
-**How many are too many?** Whether a collection of thin sets that is smaller than the collection of all rows can fill everything depends on axioms that one may still choose. Which of them one should choose is a question that no proof from the usual axioms can settle.
+**How many are too many?** Can a collection of thin sets that is smaller than the collection of all rows fill everything? This is left open here, not by mathematics as a whole. We have seen two assumptions under which the answer is no. What other axioms say about it is studied in set theory. And whether one *should* add one of these axioms to the usual ones is a question that no proof from the usual axioms can settle.
 
 :::answer 3
 **Two people write one number together. Who decides what it becomes?** Answer for the last time. Say which wishes can be forced, by whom, what the world must be like, and what one learns from it when nobody plays.
@@ -651,9 +655,9 @@ At the same turn I see to it that the number $n$ has a red and a blue arrow that
 
 What can be forced may be very precise. With rings, with lines or with points in a row, one of the two decides everything but the names. And what cannot be put on a list may still be forced, if each wish lies near to one on a list and being near is enough.
 
-Two things are needed: a turn for each demand, and a world in which what is written step by step is there at the end. In a complete world a list of closed sets that contain no ball never fills a ball. When nobody plays, this is what remains. If a list of closed sets does fill the world, one of them has room, and one can look for this room in every closed part of the world that is not empty, even in a dust.
+Two things are needed: a turn for each demand, and a world in which what is written step by step is there at the end. In a complete world a list of closed sets that contain no ball never fills a ball. When nobody plays, this is what remains. If a list of closed sets does fill a complete world that is not empty, one of them contains a ball. The same holds for every closed part $D$ of the world that is not empty, even for a dust: one of the sets contains a ball *of $D$*, that is, all points of $D$ that are nearer than some distance to a point of $D$. It may be a different set for a different $D$.
 
-One learns in this way that things exist, and often how to calculate one. About a thing that is there already one learns nothing.
+One learns in this way that things exist, and often how to calculate one. But if one knows only that most real numbers have a property, one does not know whether a given number has it.
 :::
 
 :::found
@@ -661,7 +665,7 @@ One learns in this way that things exist, and often how to calculate one. About 
 - What thin and small mean, and why no list of thin sets contains everything
 - Why every plan, however cunning, can be replaced by a list
 - A shuffle and a drawing that one player can force up to the names
-- One series that comes near to every curve, again and again
+- One series whose sums come near to every continuous curve on $[0, 1]$ that begins at $0$, again and again
 - Why a stick cannot be cut into a list of closed pieces, and a floor not covered with round tiles that nowhere touch
 - That small is not the same as rare, and that some wishes are in nobody's hand
 :::

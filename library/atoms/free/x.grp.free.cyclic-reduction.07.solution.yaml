@@ -23,6 +23,19 @@ references:
 - grp.cosets.coset
 - grp.free.centralisers-cyclic
 - grp.free.conjugacy-in-free-groups
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The solution begins with $c = aab$ and $d = aba$ cyclically reduced and uses that $d = pq$ and $c = qp$ as words.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: Statement 1 gives all solutions as $g = (aba)^k ab$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The length calculations say products are reduced and cancel adjacent inverse letters, leaving $(a^{-1} b^{-1} a^{-1})^{|k| - 1} a^{-1}$.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Since $F(a,b)$ is by definition the set of reduced words, the different reduced words obtained for different values of $k$ are different elements of $F(a,b)$.
 annotations:
   technique_note:
   - None from the registry. The solution reads all conjugators off statement 1 of [[grp.free.conjugacy-in-free-groups]]

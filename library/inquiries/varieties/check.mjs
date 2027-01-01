@@ -117,7 +117,6 @@ for (const s of range(2 ** names.length)) {
 }
 for (const s of range(256)) {
   const l = allRows(3).filter((_, i) => (s >> i) & 1);
-  if (!l.length) continue;
   const rules = all3.filter((f) => keep(f, l));
   assert.equal(X.good.some(([, f]) => keep(f, l)), !rules.every(place));
 }
@@ -165,6 +164,6 @@ for (const s of range(16)) {
   const l = allRows(2).filter((_, i) => (s >> i) & 1);
   if (l.length && keep(add, l)) assert([1, 2, 4].includes(l.length));
 }
-// every sentence of the pieces can be formed
+// the verdict on each of the boxes that can be put together from the shelf can be formed
 for (const s of range(2 ** names.length)) X.verdict(names.filter((_, i) => (s >> i) & 1));
 console.log("ok");

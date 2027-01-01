@@ -16,3 +16,16 @@ source_proof_group:
 - grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup
 - grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre
 references: []
+requires:
+- atom: grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup
+  capability: read
+  reason: The comparison describes this proof as computing the lower series for groups with a cyclic subgroup of index $2$.
+- atom: grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre
+  capability: read
+  reason: The comparison describes this proof as computing the upper series and using $D_n / Z(D_n) \cong D_{n/2}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The first proof is compared by its computation of the lower series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The second proof is compared by its computation of the upper series.

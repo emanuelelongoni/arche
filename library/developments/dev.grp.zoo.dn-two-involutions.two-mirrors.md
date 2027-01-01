@@ -36,7 +36,7 @@ A product of many factors $x$ and $y$ looks like $xyyxyxxy\cdots$. But $xx = e$ 
 
 Put $r = xy$. Then $xyxy = r^2$, and so on. The other alternating words are obtained from the inverse, for
 $$r^{-1} = y^{-1}x^{-1} = yx .$$
-So $yxyx = r^{-2}$. If a word has an odd number of letters, one more $x$ is needed. *Every element is a power of $r$, or a power of $r$ times $x$.*
+So $yxyx = r^{-2}$. If a word $w$ has an odd number of letters, write one more $x$ behind it. Then $wx$ has an even number of letters, so it is some $r^k$, and $w = r^kx$. *Every element is a power of $r$, or a power of $r$ times $x$.*
 
 And how does one calculate with them? One rule is enough:
 
@@ -44,7 +44,7 @@ $$x r x = x\,xy\,x = yx = r^{-1} .$$
 
 So $x$ reverses the turn $r$. [This deserves the name of a mirror][^mirror]: in a mirror, a wheel that turns to the right turns to the left.
 
-[^mirror]: Here a mirror is any element of order two. That $x$ reverses $r$ was not assumed. It follows from $xx = yy = e$ alone.
+[^mirror]: We call the two given elements mirrors by analogy. In a regular polygon the word means a reflection in a line. There the half turn, for even $n$, has order two as well and is no mirror. That $x$ reverses $r$ was not assumed. It follows from $xx = yy = e$ alone.
 
 :::pause
 Write $r^2x \cdot r^5x$ as a power of $r$, or as a power of $r$ times $x$.
@@ -73,12 +73,14 @@ So nothing about $x$ and $y$ matters except this one number. For the cards one f
 :::pause
 What is the group if $n = 2$?
 +++
-Then $xyxy = e$, so $xy = yx$. There are the four elements $e$, $x$, $y$, $xy$, and the product of any two of the last three is the third. This is the group of the motions of a rectangle.
+Then $xyxy = e$, so $xy = yx$. There are the four elements $e$, $x$, $y$, $xy$, and the product of any two of the last three is the third. This is the group of the motions of a rectangle that is not a square.
 :::
 
 ## The polygon
 
-Now we can say where the pentagon is. Draw a regular polygon with $n$ corners, and take two of its mirrors that are next to each other. The angle between them is half of $\frac1n$ of a full turn. Reflecting first in one and then in the other gives [a turn by twice the angle][^twice], so by one step of the polygon. This turn has the order $n$.
+Now we can say where the pentagon is. Let $n \ge 3$, and draw a regular polygon with $n$ corners. Number the corners $0, 1, \dots, n-1$ as they follow one another, and count modulo $n$. The reflection in the line that lies half of $j$ steps after the corner $0$ brings each corner $k$ to $j - k$. There is one such line for each $j$, and there is no other mirror. For let a mirror bring the corner $0$ to the corner $j$. If $j \ne 0$, it can only be the line that halves the segment between the two at a right angle. If $j = 0$, it goes through the corner $0$. It also goes through the centre of the polygon, because every motion of the polygon keeps the centre of the circle through all corners. So it is one line again. So there are $n$ mirrors, and from each to the next the angle is half of $\frac1n$ of a full turn.
+
+Take two mirrors that are next to each other. Reflecting first in one and then in the other gives [a turn by twice the angle][^twice] from the first to the second, so by one step of the polygon. This turn has the order $n$.
 
 [^twice]: ![twice]
   A point at the angle $a$ behind the first mirror comes to the angle $a$ before it. In the end it has moved by twice the angle between the mirrors, wherever it was.
@@ -86,18 +88,18 @@ Now we can say where the pentagon is. Draw a regular polygon with $n$ corners, a
 So the two mirrors generate a group with $2n$ elements. The polygon has no more motions than these:
 
 :::atom grp.zoo.dn-order | The motions of a polygon
-A motion of a regular polygon with $n \ge 3$ corners is known if one knows where one corner goes and where one of its neighbours goes. There are $n$ places for the corner, and then two for the neighbour. So there are exactly $2n$ motions.
+A regular polygon with $n \ge 3$ corners has exactly $2n$ motions. A motion carries neighbours to neighbours. If one knows where one corner and one of its neighbours go, the next corner must go to the other neighbour of the last image, and so on all round. So the motion is known. There are $n$ places for the corner, and then two for the neighbour, so there are at most $2n$ motions. The two mirrors have given us $2n$.
 :::
 
 :::atom grp.zoo.dn | The group of a polygon
-For $n \ge 3$ the group of all motions of a regular polygon with $n$ corners is called $D_n$, the *dihedral group*. It has $2n$ elements. For $n = 2$ one takes $D_2$ to be the group of a rectangle, and for $n = 1$ a group with two elements.
+For $n \ge 3$ the group of all motions of a regular polygon with $n$ corners is called $D_n$, the *dihedral group*. It has $2n$ elements. For $n = 2$ one takes $D_2$ to be the group of a rectangle that is not a square, and for $n = 1$ a group with two elements.
 :::
 
 :::atom grp.zoo.dn-normal-form | Calculating in $D_n$
-Let $r$ be the turn by one step and $x$ a reflection. Then $r^n = e$, $x^2 = e$ and $xr = r^{-1}x$. The $2n$ elements are the turns $e, r, \dots, r^{n-1}$ and the reflections $x, rx, \dots, r^{n-1}x$.
+For $n \ge 3$ let $r$ be the turn by one step and $x$ a reflection. For $n = 2$ let $r$ be the half turn of the rectangle and $x$ one of its two reflections. For $n = 1$ let $r = e$, let $x$ be the element other than $e$, and call it the reflection. Then $r^n = e$, $x^2 = e$ and $xr = r^{-1}x$. The $2n$ elements are the turns $e, r, \dots, r^{n-1}$ and the reflections $x, rx, \dots, r^{n-1}x$.
 :::
 
-So whenever two different things that undo themselves meet somewhere in the world, and their product has a finite order $n \ge 3$, there is a polygon with $n$ corners. For $n = 2$ there is a rectangle. What happens if the product never comes back, we shall see at the end.
+So whenever two elements of order two meet somewhere in the world, and their product has a finite order $n \ge 3$, there is a polygon with $n$ corners. For $n = 2$ there is a rectangle that is not a square. What happens if the product never comes back, we shall see at the end.
 
 Two mirrors that stand at an angle show many images of a thing that lies between them. In the plate below the thing is a flag.
 
@@ -105,7 +107,7 @@ Two mirrors that stand at an angle show many images of a thing that lies between
 
 ## Any two mirrors?
 
-A hexagon has six mirrors. Take any two of them. Do they generate the whole group $D_6$?
+A regular hexagon has six mirrors. Take any two of them. Do they generate the whole group $D_6$?
 
 It is tempting to say yes. But only the product counts. If the mirrors are at a right angle, the product is a half turn. It has the order two, so the two generate a group with four elements, and not twelve.
 
@@ -115,24 +117,26 @@ It is tempting to say yes. But only the product counts. If the mirrors are at a 
 No. The reflections of a square in its two diagonals have the half turn as their product. They generate only four elements.
 :::
 
-Number the mirrors of the polygon with $n$ corners by $0, 1, \dots, n - 1$, as they follow one another. The mirrors $i$ and $j$ give the turn by $j - i$ steps. [Its order is $n$ divided by the greatest common divisor of $j - i$ and $n$](/read/dev.grp.foundations.order-of-power.come-back).
+Number the mirrors of the regular polygon with $n$ corners by $0, 1, \dots, n - 1$, as they follow one another. The mirror $i$ and after it the mirror $j$ give the turn by $j - i$ steps, counted modulo $n$. [Its order is $n$ divided by the greatest common divisor of $j - i$ and $n$](/read/dev.grp.foundations.order-of-power.come-back).
 
 :::atom grp.zoo.dn-minimal-generating-sets | Which two are enough
-The mirrors $i$ and $j$ generate a group with $\frac{2n}{d}$ elements, where $d$ is the greatest common divisor of $j - i$ and $n$. So they generate all of $D_n$ exactly if $j - i$ and $n$ have no common divisor except $1$.
+The mirrors $i$ and $j$ generate a group with $\frac{2n}{d}$ elements, where $d$ is the greatest common divisor of $j - i$ and $n$. So they generate all of $D_n$ exactly if this greatest common divisor is $1$.
 :::
 
-If $n$ is a prime number, any two will do.
+If $n$ is a prime number, any two different mirrors will do. And if $i = j$, then $d = n$: one mirror alone makes two motions.
 
 ::drills which-mirrors
 
 ## Two kinds of mirrors
 
-In a square, two mirrors go through corners and two through the middles of sides. In a pentagon every mirror goes through a corner and through the middle of the opposite side. How does [the group](/read/dev.grp.actions.class-equation.conjugating-itself) say this?
+In a square, two mirrors go through corners and two through the middles of sides. In a regular pentagon every mirror goes through a corner and through the middle of the opposite side. How does [the group](/read/dev.grp.actions.class-equation.conjugating-itself) say this?
 
-Carry the mirror $r^kx$ by the turn $r$:
+Let $r$ be the turn by one step in the direction in which we count, and let $x$ now be the reflection in the mirror $0$. It brings the corner $i$ to $-i$, so $r^kx$ brings it to $k - i$. So $r^kx$ is the reflection in the mirror $k$. Carry it by the turn $r$:
 $$r\,(r^kx)\,r^{-1} = r^{k+1}\,(x r^{-1}) = r^{k+1}\,r\,x = r^{k+2}x .$$
 
-So the number of a mirror changes by *two*. If one goes round the polygon by one corner, one passes two mirrors. If $n$ is odd, one reaches all mirrors in this way, since after a full round one arrives at those that were left out. If $n$ is even, the mirrors with even numbers remain among themselves, and so do those with odd numbers.
+So the number of a mirror changes by *two*. If one goes round the polygon by one corner, one passes two mirrors. If $n$ is odd, one reaches all mirrors in this way: after $0, 2, 4, \dots, n - 1$ comes $n + 1$, which is the mirror $1$, and then the other odd numbers follow. If $n$ is even, the mirrors with even numbers remain among themselves, and so do those with odd numbers.
+
+The reflection $x$ cannot mix them either, for $x\,(r^kx)\,x = r^{-k}x$, and $-k$ is even or odd as $k$ is. Every motion is a product of factors $r$ and $x$, so nothing else can happen. And the turn $r^k$? Carried by $r$ it stays as it is, and carried by $x$ it becomes $r^{-k}$.
 
 :::atom grp.zoo.dn-conjugacy-classes | What can be carried to what
 Let $n \ge 3$. In $D_n$ the turn $r^k$ is conjugate only to itself and to $r^{-k}$. If $n$ is odd, all $n$ reflections are conjugate to one another. If $n$ is even, there are two classes of reflections with $\frac n2$ elements each.
@@ -148,9 +152,9 @@ The half turn $r^{n/2}$, since it is its own inverse. It commutes with every mot
 
 ## If it never closes
 
-We have assumed that $xy$ has some order $n$. What if no power of it is $e$?
+We have assumed that $xy$ has some order $n$. What if no power of it with a positive exponent is $e$?
 
-Then nothing in the argument is lost. Every element is $r^k$ or $r^kx$, now for any whole number $k$, and all of these are different. The rule $xrx = r^{-1}$ is still true. So there is again only one such group.
+Then nothing in the argument is lost. Every element is $r^k$ or $r^kx$, now for any integer $k$, and all of these are different. The rule $xrx = r^{-1}$ is still true. So there is again only one such group.
 
 You stand in it at the hairdresser's, [between two parallel mirrors][^parallel]. The product of two reflections in parallel mirrors is a shift by twice their distance. It never comes back. You see yourself in an endless row, now from the front, now from behind.
 
@@ -158,7 +162,7 @@ You stand in it at the hairdresser's, [between two parallel mirrors][^parallel].
   Two mirrors at the places $0$ and $\tfrac12$. The reflections are $k \mapsto -k$ and $k \mapsto 1 - k$. Together they give the step $k \mapsto k + 1$.
 
 :::atom grp.zoo.infinite-dihedral-models | The endless row
-The maps $k \mapsto k + b$ and $k \mapsto -k + b$ of the whole numbers form a group. It is isomorphic to the group that the reflections of a line in two different points generate.
+The maps $k \mapsto k + b$ and $k \mapsto -k + b$ of the integers, with $b$ an integer, form a group. It is isomorphic to the group that the reflections of a line in two different points generate.
 :::
 
 And as for the polygons, it does not matter what the two things are: *every* group that is generated by two elements of order two, whose product has infinite order, is isomorphic to this one.
@@ -166,7 +170,7 @@ And as for the polygons, it does not matter what the two things are: *every* gro
 There is a third possibility for mirrors in the plane. Two mirrors through one point, at an angle that is no rational part of a half turn, give a turn that never closes. As a group this is the endless row again, though everything happens round one point. [Where the images lie](/atom/nt.approx.kronecker) is another question.
 
 :::recall guess
-Two mirrors at an angle make a turn, and the turn and one mirror make a polygon. The shuffles do the same, though there is nothing to be seen there.
+Two mirrors at an angle make a turn. If the turn has the order five, then it and one mirror make the ten motions of a regular pentagon. The product of the two shuffles has the order five, so they do the same, though there is nothing to be seen there.
 :::
 
 :::write whole-proof proof | The theorem from memory
@@ -183,7 +187,7 @@ There are $n$ different powers of $r$, and as many different $r^kx$. If one of t
 
 ## What to take with you
 
-- If two things undo themselves, look at their product. Everything else follows from its order.
+- If two elements have order two, look at their product. Its order determines the group that they generate, up to isomorphism.
 - To count the elements of a group, find a form in which each can be written, and then show that no two forms give the same element.
 - A name like "mirror" proves nothing. That the second kind of elements is really different from the first needed an argument.
 - What a group says about a figure depends on the smallest details of a number: here on whether it is even or odd.
@@ -207,13 +211,13 @@ Let $f$ be a function on the real line whose graph is symmetric about the vertic
 +++ hint
 Which motion of the line is the product of the two reflections?
 +++ hint
-In the second part look at all numbers $a + b\sqrt2$ with whole $a$ and $b$.
+In the second part look at all numbers $a + b\sqrt2$ with integers $a$ and $b$.
 +++
 The symmetries say $f(-t) = f(t)$ and $f(2 - t) = f(t)$. So $f(t + 2) = f(2 - (-t)) = f(-t) = f(t)$. So $f$ has the period $2$. No shorter one can be promised: $\cos \pi t$ has both symmetries, and its shortest period is $2$.
 
-With the line at $\sqrt2$ the function also has the period $2\sqrt2$. So it has all periods $2a + 2b\sqrt2$ with whole numbers $a$ and $b$. Among these there are arbitrarily small positive ones: if $n$ steps of length $\sqrt2$ are laid on a circle of length $1$, two of the $n + 1$ places $0, \sqrt2, \dots, n\sqrt2$ come closer than $\frac1n$ or as close, and they are different because $\sqrt2$ is irrational. So every number is a limit of periods. As $f$ is continuous, $f(t) = f(0)$ for every $t$. So $f$ is constant.
+With the line at $\sqrt2$ the function also has the period $2\sqrt2$. So it has all periods $2a + 2b\sqrt2$ with integers $a$ and $b$. Among these there are arbitrarily small positive ones: if $n$ steps of length $\sqrt2$ are laid on a circle of length $1$, two of the $n + 1$ places $0, \sqrt2, \dots, n\sqrt2$ come closer than $\frac1n$ or as close, and they are different because $\sqrt2$ is irrational. So there are integers $p$ and $q$ with $0 < |q\sqrt2 - p| \le \frac1n$, and twice this number is a positive period of at most $\frac2n$. Its multiples are periods too, and one of them lies as close as $\frac2n$ to any given number. So every number is a limit of periods. As $f$ is continuous, $f(t) = f(0)$ for every $t$. So $f$ is constant.
 :::
 
-Part (a) of the last problem you have seen at the beginning. Begin with (b).
+The first half of part (a) you have seen at the beginning. Go on from the reversed row until the first row comes back, and then turn to (b).
 
 ::problem x.grp.portrait.two-shuffles

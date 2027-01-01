@@ -3,7 +3,7 @@ piles:
 - name: centre
   title: Images and their average
   show: 3
-  note: '*Three steps.* Any choice, all its images, the average.'
+  note: '*Three steps.* Any choice, all its images, the average. For the last one the number of images must not be zero in the field.'
   items:
   - id: dev.grp.averaging.split.centre-of-six/average-line
     marks: {purpose: average-the-images, capability: apply, about: [grp.extensions.maschke], needs: [], world: lists of numbers, load: 1}
@@ -14,7 +14,7 @@ piles:
     - Each entry of the average is
     answer:
     - 1
-    explanation: Each number stands once in each place. So each entry is $\frac{1 + 2 + 0 + 1}4 = 1$.
+    explanation: Each of the four numbers of the list, the two ones counted separately, comes once to each place. So each entry is $\frac{1 + 2 + 0 + 1}4 = 1$.
     lean:
       status: open
       scope: To be written.
@@ -62,7 +62,7 @@ piles:
     form: choice
     question: Why does the proof average projections onto $W$, and not vectors that span a complement?
     options:
-    - The average of projections onto $W$ is again one, while the average of vectors outside $W$ may lie in $W$.
+    - If one may divide by their number, the average of projections onto $W$ is again one, while the average of vectors outside $W$ may lie in $W$.
     - Vectors cannot be added over every field.
     - There are too many vectors in a complement.
     - A projection never changes under the group.
@@ -72,8 +72,8 @@ piles:
     - One vector may be enough, if the complement is a line.
     - If it did not change, one would not have to average.
     answer: 0
-    explanation: If the group contains $-1$, the average of $u$ and $-u$ is zero. With projections this cannot happen, since each of them sends $w \in W$
-      to $w$.
+    explanation: Take the group of the two maps $1$ and $-1$ over the real numbers, and $u$ outside $W$. The average of its images $u$ and $-u$ is zero, and this lies in $W$. The average of projections onto $W$ still sends each $w \in W$ to
+      $w$. So for $W \ne 0$ it cannot be zero.
     lean:
       status: open
       scope: To be written.
@@ -110,10 +110,10 @@ piles:
     form: numbers
     question: Let $g(x, y) = (x + y, \, y)$ on pairs of numbers modulo $3$. It generates a group of order three.
     rows:
-    - How many lines does the group keep?
+    - How many lines through $0$ does the group keep?
     answer:
     - 1
-    explanation: $(x, y)$ with $y \ne 0$ goes to $(x + y, y)$, and this is no multiple. So only the line $y = 0$ is kept, and it has no kept complement.
+    explanation: $(x, y)$ with $y \ne 0$ goes to $(x + y, y)$, and this is no multiple. So among the lines through $0$ only $y = 0$ is kept, and it has no kept complement.
     lean:
       status: open
       scope: To be written.

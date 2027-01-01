@@ -46,7 +46,7 @@ export default function Witness() {
         <Grip svg={svg} x={X(x)} y={Y + 26} now={Math.round(x * 100)} min={0} max={100} says={dec(x)} kind="b" label="The point x" move={(u) => move((u - 70) / 500)} nudge={(d) => move(x + d * 0.01)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
-        <p className="big">{touched ? "Every continuous function that is 0 on A is 0 at x." : `This function is 0 on A and ${dec(v, 4)} at x.`}</p>
+        <p className="big">{touched ? "Every continuous function that is 0 on A is 0 at x." : `This function is 0 on A and ${Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6 ? "" : "about "}${dec(v, 4)} at x.`}</p>
         <p>{touched ? (belongs(set, x) ? "The point x belongs to A." : "The point x is not in A, but A touches it. The ideal of A lies in the ideal of x.") : "So it lies in the ideal of A and not in the ideal of x. The set A does not touch x."}</p>
       </div>
     </>

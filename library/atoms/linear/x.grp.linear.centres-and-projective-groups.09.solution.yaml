@@ -21,6 +21,22 @@ references:
 - grp.linear.points-and-hyperplanes
 - tech.act-on-lines
 - x.grp.linear.gl-and-sl.14
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Since $g \in GL_n(F)$, it is a bijection of $F^n$.
+- atom: lin.coords.between
+  capability: apply
+  reason: The vector $v$ is extended to a basis $v_1=v,v_2,\dots,v_n$ using the completion of an independent set to a basis.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Coordinates in this basis show that $\sum_j c_j v_j$ lies in $H_k$ exactly when $c_k=0$, and give $H_2 \cap H_3 \cap \cdots \cap H_n = L$.
+- atom: grp.homs.image-preimage-set-rules
+  capability: apply
+  reason: For the bijection $g$, the equality $gL = gH_2 \cap \cdots \cap gH_n = H_2 \cap \cdots \cap H_n$ uses the rule for images of an intersection.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: Once $g$ fixes every point of $P^{n-1}(F)$, the theorem that matrices fixing every line are scalar gives the conclusion.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]].'

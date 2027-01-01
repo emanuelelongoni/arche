@@ -81,8 +81,10 @@ piles:
     explanation: With $p = xy$ and $q = \frac yx$ one has $dx\,dy = \frac1{2q}\,dp\,dq$. So the area is $\int_1^3\int_1^{e^2}\frac{dq\,dp}{2q} = 2 \cdot
       \frac12 \cdot 2 = 2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/AreaBetweenCurves.lean
+      declaration: Arche.Lessons.EasyPieces.AreaBetweenCurves.main
+      scope: "The region with closed bounds has Lebesgue area 2; the map from (p,q) takes the rectangle exactly onto it; the determinant of its derivative is 1/(2q); and the area is the integral of 1/(2q) over the rectangle."
   - id: ana.lebesgue.change-of-variables/sign
     marks:
       purpose: absolute-value-of-the-determinant

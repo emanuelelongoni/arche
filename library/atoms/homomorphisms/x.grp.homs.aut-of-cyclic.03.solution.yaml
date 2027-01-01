@@ -18,6 +18,25 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.homs.cyclic-unit-groups
 - grp.homs.inversion-automorphism
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The first step, that $C_n$ is abelian, is the theorem that every cyclic group is abelian.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: The solution uses the theorem that inversion $\iota(x)=x^{-1}$ is an automorphism when the group is abelian.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The statement that the generator $a$ has order $n$ is the link between the cyclic group and the order of its generator.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: From the order $n>2$ the solution gets $a^2\ne e$ and $a^{-1}\ne a$, which uses the meaning of the order of an element.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The identity and $\iota$ are treated as a subgroup of $\operatorname{Aut}(C_n)$, so the group structure of the automorphism group is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The inference that $2$ divides $|\operatorname{Aut}(C_n)|$ from a subgroup of order $2$ is Lagrange's theorem.
 annotations:
   technique_note:
   - None from the registry. The solution exhibits one element of order $2$ and applies Lagrange's theorem.

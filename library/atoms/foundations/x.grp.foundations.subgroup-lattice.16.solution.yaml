@@ -27,6 +27,28 @@ references:
 - grp.foundations.false-infinite-group-infinite-proper-subgroup
 - grp.zoo.q-and-q-mod-z
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.eg-chain-of-roots-of-unity
+  capability: apply
+  reason: The element $\zeta_k$ has order $2^k$ by this example.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The powers $\zeta_k^0, \ldots, \zeta_k^{2^k - 1}$ are $2^k$ different elements.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The polynomial $z^{2^k} - 1$ has at most $2^k$ complex roots, so $\mu_{2^k}$ has no more than $2^k$ elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: If $z^{2^k} = 1$, then the order of $z$ divides $2^k$ and hence is a power of $2$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If $z$ has order $2^j$, then $\langle z\rangle$ has $2^j$ elements, so $\langle z\rangle = \mu_{2^j}$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The subgroups $\langle h\rangle$ and $\langle z\rangle$ are the subgroups of powers of their generators used in the two cases.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The final conclusion that no proper subgroup is maximal compares $\mu_{2^k}$ with $\mu_{2^{k+1}}$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: in the bounded case, an element of largest order.'

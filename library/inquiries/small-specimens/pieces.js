@@ -33,7 +33,7 @@ const toggle = (words, act) => {
 
 export const pieces = {
   box(box) {
-    const svg = picture(box, "0 0 470 470", "Eight letters, and for each two of them how often their product must be repeated until it is nothing"), sheet = picture(box, "-110 -330 440 440", "The sheet of paper, still empty"), says = line();
+    const svg = picture(box, "0 0 470 470", "Eight letters, and for each two of them how often their product must be repeated until it is nothing"), sheet = picture(box, "-110 -330 440 440", "The sheet of paper"), says = line();
     const n = X.box.length, table = X.boxTable(), guess = X.box.map(() => ""), at = (i) => 52 + i * 52;
     let shown = false;
     const draw = () => {
@@ -54,6 +54,7 @@ export const pieces = {
       if (f) svg.querySelector(`[data-at="${f}"]`)?.focus({ preventScroll: true });
       const open = guess.filter((g) => !g).length, wrong = guess.filter((g, i) => g && g !== X.box[i].kind).length;
       sheet.replaceChildren();
+      sheet.setAttribute("aria-label", "The sheet on which the points and lines appear when the letters are sorted rightly and the paper is shown");
       S("rect", { x: -108, y: -328, width: 436, height: 436, class: "sheet" }, sheet);
       if (shown && !open && !wrong) {
         const to = ([x, y]) => [x * 110, -y * 110];
@@ -61,6 +62,7 @@ export const pieces = {
         X.box.forEach((m) => {
           if (m.kind === "point") spot(sheet, to(m.at), 19, "spot"), text(sheet, [to(m.at)[0], to(m.at)[1] + 8], "spot__name", m.letter);
         });
+        sheet.setAttribute("aria-label", "The lines p and z are parallel. The line t meets p in s and z in m. The line k goes through s, r and x, and x lies on z.");
         for (const [l, p] of [["k", [2.55, 2.75]], ["p", [-0.22, 2.7]], ["t", [2.75, -0.3]], ["z", [1.78, 2.7]]]) text(sheet, to(p), "mirror__name", l);
       } else text(sheet, [110, -104], "sheet__ask", "?");
       says.textContent = shown && !open && !wrong ? "This is the paper, up to its place and its size. Only r is not fixed by these numbers: it could stand elsewhere on k. The large table knows more, for example x = rsr, so r is in the middle between s and x." : shown && open ? `Decide for all letters first. ${open === 1 ? "One is" : `${open} are`} still open.` : shown ? "Something does not fit yet. Which products can two half turns have, and which two reflections?" : "Press a letter at the left: once for a point, twice for a line.";
@@ -70,7 +72,7 @@ export const pieces = {
   },
 
   detour(box) {
-    const svg = picture(box, "0 0 760 440", "A flag, two lines a and b, and the way back, over and forward"), says = line();
+    const svg = picture(box, "0 0 760 440", "Two lines a and b, and a flag. Each step adds the next place of the flag"), says = line();
     const Z = [300, 300], u = [Math.cos((50 * Math.PI) / 180), -Math.sin((50 * Math.PI) / 180)], shift = ([x, y]) => [[1, 0], [0, 1], [x, y]];
     const about = (deg) => X.after(shift(Z), X.after(X.turn(deg), shift([-Z[0], -Z[1]]))), a = X.mirror(Z, [1, 0]);
     const flag = [[215, 28], [215, 104], [262, 86], [215, 68]].map(([t, n]) => [Z[0] + t * u[0] + n * u[1], Z[1] + t * u[1] - n * u[0]]);
@@ -94,16 +96,18 @@ export const pieces = {
   },
 
   bisectors(box) {
-    const svg = picture(box, "0 0 720 440", "A triangle and the three lines in the middle between two corners"), under = S("g", {}, svg), says = line();
-    const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [];
+    const svg = picture(box, "0 0 720 440", "A triangle with the folds u of P and Q and v of Q and R. The fold w of P and R can be added"), under = S("g", {}, svg), says = line();
+    const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [], told = svg.getAttribute("aria-label");
     let third = false, way = false;
     const draw = () => {
       under.replaceChildren();
       const { P, Q, R } = at, u = X.middleLine(P, Q), v = X.middleLine(Q, R), O = X.crossing(u, v), apart = Math.min(X.far(P, Q), X.far(Q, R), X.far(P, R)) > 12;
       poly(under, [P, Q, R, P], "tri");
-      const flat = !O || Math.hypot(O[0] - 360, O[1] - 220) > 6000;
+      svg.setAttribute("aria-label", apart ? (third ? "A triangle with the folds u of P and Q, v of Q and R, and w of P and R" : told) : "The corners P, Q and R, without folds");
+      const far = O && Math.hypot(O[0] - 360, O[1] - 220) > 6000, flat = !O || far;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
-      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [O, [P[0] - O[0], P[1] - O[1]]], "mid mid--d"), spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
+      if (apart && O && way && X.far(O, P) > 1) long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d");
+      if (apart && !flat) spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
       const name = (l, w, p, q) => {
         const d = Math.hypot(...l[1]) || 1, s = (l[1][0] * ((p[0] + q[0]) / 2 - 360) + l[1][1] * ((p[1] + q[1]) / 2 - 220)) > 0 ? 1 : -1;
         text(under, [held(l[0][0] + (s * 34 * l[1][0]) / d + 14, 14, 700), held(l[0][1] + (s * 34 * l[1][1]) / d, 24, 430)], "mid__name", w);
@@ -111,7 +115,7 @@ export const pieces = {
       if (apart) name(u, "u", P, Q), name(v, "v", Q, R), third && name(X.middleLine(P, R), "w", P, R);
       grips.forEach((g) => g.draw());
       const out = !flat && (O[0] < 0 || O[0] > 720 || O[1] < 0 || O[1] > 440) ? " O lies outside the picture." : "";
-      says.textContent = !apart ? "Two corners lie almost on each other." : flat ? "The corners lie on one line, or so nearly that the folds meet very far away, if at all." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
+      says.textContent = !apart ? "Two corners lie almost on each other, so no folds are drawn. Move these corners farther apart to see them again." : far ? `The folds meet in a point O very far outside the picture.${way ? " The line through O and P is drawn all the same." : ""}` : flat ? "The corners lie on one line, as far as the computer can tell. So the folds are parallel and do not meet." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
     };
     for (const k of ["P", "Q", "R"]) {
       const g = grip(svg, { cls: "grip--corner", step: 12, label: () => `Corner ${k}`, at: () => at[k], to: ([x, y]) => ((at[k] = [held(x, 20, 700), held(y, 20, 420)]), draw()) });
@@ -138,7 +142,7 @@ export const pieces = {
       list.forEach((m, i) => (spot(under, m, 15, "middle"), text(under, [m[0], m[1] + 6], "middle__num", i + 1)));
       g.draw();
       const out = way.some(([x, y]) => x < 0 || x > 720 || y < 0 || y > 480) ? " Part of the way lies outside the picture." : "";
-      says.textContent = (shut ? "The way closes. All the points are the midpoints of its sides." : list.length === 5 ? "The way does not close. The dashed line shows what is missing." : "The way does not close. Pull the first corner, and look at the dashed line.") + out;
+      says.textContent = (shut ? "The way closes. All the points are the midpoints of its sides." : gap < 48 ? `The way does not close. Its last point is ${X.beside(A, end)} the first corner, so near that the dashed line can hardly be seen.` : list.length === 5 ? "The way does not close. The dashed line shows what is missing." : "The way does not close. Pull the first corner, and look at the dashed line.") + out;
     };
     const kinds = choice([[5, "Five midpoints"], [4, "Four midpoints"]], 5, (k) => ((list = (k === 5 ? five : four).map((p) => [...p])), (A = [120, 248]), (next = 0), draw()));
     box.append(side(says, kinds, buttons([["Another first corner", () => ((A = [...starts[next++ % 4]]), draw())], ["Move the last midpoint into place", () => {
@@ -171,14 +175,14 @@ export const pieces = {
       for (const [p, w] of [[P, "P"], [Q, "Q"]]) spot(under, p, 17, "spot"), text(under, [p[0], p[1] + 8], "spot__name", w);
       spot(under, R, 9, "centre"), text(under, [R[0], 378], "mirror__name", "R");
       g.draw();
-      says.textContent = right ? "The angle at S is a right one. This place is marked." : `The angle at S is ${angle < 90 ? "smaller" : "larger"} than a right one, about ${num(angle, 0)}°.`;
+      says.textContent = right ? "The angle at S is a right one." : `The angle at S is ${angle < 90 ? "smaller" : "larger"} than a right one, about ${num(angle, 0)}°.`;
     };
     box.append(side(says, buttons([["Wipe the marks", () => ((marks = []), draw())]])));
     draw();
   },
 
   caught(box) {
-    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint, and below it the half that was chosen, enlarged"), says = line();
+    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint. After each of the first 18 right choices the chosen half stands below it, enlarged"), says = line();
     let list = [[3, 4]], no = false;
     const put = (x) => num(x, 6).replace(/\.?0+$/, ""), draw = () => {
       svg.replaceChildren();
@@ -192,15 +196,18 @@ export const pieces = {
         for (const [x, at] of [[a, 70], [(a + b) / 2, 380], [b, 690]]) seg(svg, [at, y - 16], [at, y + 16], "tick"), text(svg, [at, y + 48], "tick__name", put(x));
       }
       const room = 2 ** (k - 1);
-      says.textContent = no ? `π = 3.14159265… is not in this half. The midpoint is ${put((now[0] + now[1]) / 2)}.` : `f(π) lies between ${put(now[0])} and ${put(now[1])}. ${k === 1 ? "The room is 1." : `The room is 1/${room}.`}${k === 19 ? " And so on, without end: no room at all is left." : ""}`;
+      says.textContent = no ? `π = 3.14159265… is not in this half. The midpoint is ${put((now[0] + now[1]) / 2)}.` : `f(π) lies between ${put(now[0])} and ${put(now[1])}. ${k === 1 ? "The room is 1." : `The room is 1/${room}.`}${k === 19 ? " The picture stops here, but one can go on halving without end, and no room at all is left." : ""}`;
+      row.children[0].disabled = row.children[1].disabled = k === 19;
+      if (k > 6) says.textContent += " (The numbers are rounded to six places.)";
     };
     const go = (j) => () => {
       const [a, b] = list.at(-1), m = (a + b) / 2;
       no = Math.PI < m ? j === 1 : j === 0;
-      if (!no && list.length < 19) list.push(j ? [m, b] : [a, m]);
+      if (!no) list.push(j ? [m, b] : [a, m]);
       draw();
     };
-    box.append(side(says, buttons([["π is in the left half", go(0)], ["π is in the right half", go(1)], ["Begin again", () => ((list = [[3, 4]]), (no = false), draw())]])));
+    const row = buttons([["π is in the left half", go(0)], ["π is in the right half", go(1)], ["Begin again", () => ((list = [[3, 4]]), (no = false), draw())]]);
+    box.append(side(says, row));
     draw();
   },
 
@@ -226,7 +233,7 @@ export const pieces = {
         text(svg, [c[0], 376], "dial__name", j ? "after the renaming" : "before");
       }
       range.querySelector("input").disabled = !home;
-      says.textContent = home ? "All five are home, and so axis 6 = [0, 1, −1] stays too. The two thin axes on the left are [1, x, 0] and [1, 0, x]. The half turn about axis 6 exchanges them." : `${flips[0] < 0 && flips[1] < 0 ? "Axes 4 and 5 are" : flips[0] < 0 ? "Axis 4 is" : "Axis 5 is"} not yet at home.`;
+      says.textContent = home ? "All five are home, and so axis 6 = [0, 1, −1] stays too. The two thin axes on the left are [1, x, 0] and [1, 0, x]. The half turn about axis 6 " + (Math.abs(x) < 1e-9 ? "keeps both, for with x = 0 both are axis 1." : "exchanges them.") : `${flips[0] < 0 && flips[1] < 0 ? "Axes 4 and 5 are" : flips[0] < 0 ? "Axis 4 is" : "Axis 5 is"} not yet at home.`;
     };
     const range = slider("$x$", -3, 3, 0.1, x, (v) => ((x = v), draw()));
     box.append(side(says, buttons([2, 3].map((i) => [`Half turn about ${i}`, () => ((flips = X.ballTurn(flips, i)), draw())])), buttons([["Another renaming", () => ((flips = [[-1, 1], [1, -1], [-1, -1]][turn++ % 3]), draw())]]), range));
@@ -234,7 +241,7 @@ export const pieces = {
   },
 
   other(box) {
-    const svg = picture(box, "0 0 760 390", "The paper on the left, and on the right the same points after the change of the sign"), says = line(), where = line();
+    const svg = picture(box, "0 0 760 390", "The paper on the left, and on the right the same points after the change of the sign"), says = line(), where = line(), near = line();
     const A = [[0, 0], [0, 0]], B = [[1, 0], [-1, 1]];
     let C = [[0, 1], [2, 0]];
     const to = (k) => ([x, y]) => [k * 380 + 190 + 38 * x, 195 - 38 * y];
@@ -258,20 +265,33 @@ export const pieces = {
       }
       where.textContent = `Left C = (${C.map(X.say).join(", ")}), right C = (${C.map(X.other).map(X.say).join(", ")}).`;
       says.textContent = "The rings are the foot of the perpendicular and the midpoint, carried over from the left. The dots are drawn anew on each side.";
+      const d = X.far(X.see(F), X.see(C));
+      if (d < 1e-9) says.textContent += " Here C lies on the line through A and B, so the foot is C itself.";
+      else {
+        const out = [F, F.map(X.other)].filter((p) => X.see(p).some((v, i) => Math.abs(v) > (i ? 190 : 185) / 38)).length;
+        if (out) says.textContent += out === 2 ? " The foot lies outside the sheet on both sides." : " The foot lies outside one of the two sheets.";
+      }
+      // a mark that falls on A, B or C is hidden under it, on both sides
+      const under = (p) => [[A, "A"], [B, "B"], [C, "C"]].filter(([q]) => X.far(X.see(p), X.see(q)) < 1e-9).map(([, w]) => w).join(" and ");
+      if (d >= 1e-9 && under(F)) says.textContent += ` The foot falls on ${under(F)} on both sides, so it is hidden there.`;
+      if (under(M)) says.textContent += ` The midpoint falls on ${under(M)} on both sides, so it is hidden there.`;
+      // a mark that only lies near A, B or C can be covered on one sheet and free on the other: on a telephone the marks of the points have the radius 21, the ring 12 and its line 3
+      const points = [[A, "A"], [B, "B"], [C, "C"]];
+      near.textContent = [d >= 1e-9 && !under(F) && X.sayCovered("foot", F, points, 35 / 38), !under(M) && X.sayCovered("midpoint", M, points, 35 / 38)].filter(Boolean).join(" ");
     };
     const move = (i, d) => () => {
       const D = C.map((x, j) => (j === i ? X.add(x, d) : x)), ok = [D, D.map(X.other)].every((p) => X.see(p).every((v) => Math.abs(v) < 4.75));
       if (ok) (C = D), draw();
-      else says.textContent = "This step would carry C off one of the two sheets. Try another one.";
+      else says.textContent = "This step would carry C too near to the edge of one of the two sheets, or over it. Try another one.";
     };
     const row = (i, w) => buttons([[`${w} + 1`, move(i, [1, 0])], [`${w} − 1`, move(i, [-1, 0])], [`${w} + √2`, move(i, [0, 1])], [`${w} − √2`, move(i, [0, -1])]]);
     where.classList.add("where");
-    box.append(side(where, says, row(0, "x"), row(1, "y")));
+    box.append(side(where, says, row(0, "x"), row(1, "y"), near));
     draw();
   },
 
   star(box) {
-    const svg = picture(box, "0 0 760 390", "A regular polygon on the left, and on the right where its corners are carried"), says = line();
+    const svg = picture(box, "0 0 760 390", "The corners of a regular polygon on the left, and on the right their images. The sides that are drawn so far join them in the same order"), says = line();
     let n = 5, k = 2, seen = 5;
     const names = { 5: "pentagon", 7: "polygon with seven corners", 9: "polygon with nine corners" };
     const draw = () => {

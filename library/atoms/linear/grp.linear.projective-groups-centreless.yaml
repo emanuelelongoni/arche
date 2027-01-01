@@ -13,6 +13,13 @@ source:
   first: 160
   last: 166
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The statement asks for the centres of $PGL_n(F)$ and $PSL_n(F)$, which that entry defines as quotients of $GL_n(F)$ and $SL_n(F)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Triviality of $Z(PGL_n(F))$ and $Z(PSL_n(F))$ is a claim about the centre of a group, the notion defined there.
 relations:
 - relation: contrasts-with
   target: grp.linear.heisenberg-group

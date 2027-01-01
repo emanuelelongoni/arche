@@ -19,3 +19,10 @@ source_proof_group:
 - grp.free.schreier-basis.proof-the-middle-letter-survives
 - grp.free.schreier-basis.proof-translates-of-the-transversal-tile-the-tree
 references: []
+requires:
+- atom: grp.free.schreier-basis.proof-the-middle-letter-survives
+  capability: read
+  reason: The comparison describes this as the middle-letter proof, a word computation that proves normal forms and uses prefix closure.
+- atom: grp.free.schreier-basis.proof-translates-of-the-transversal-tile-the-tree
+  capability: read
+  reason: The comparison describes this as the tiling proof, which hides cancellation in walks in a tree and identifies generators by moving tiles.

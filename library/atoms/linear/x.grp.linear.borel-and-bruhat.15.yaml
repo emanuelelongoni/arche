@@ -17,3 +17,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question counts Sylow subgroups of several groups $GL_n(\mathbb F_q)$ and uses $GL_3(\mathbb F_2)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: All four parts of the question count Sylow $p$-subgroups of the given finite linear groups.
+- atom: grp.linear.elementary-matrix-relations
+  capability: read
+  reason: Part (b) names the matrix $t=E_{13}(1)$ and asks how many Sylow $p$-subgroups contain it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The auxiliary facts in (c) speak of $21$ elements of order $2$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The auxiliary fact in (c) says that all $21$ elements of order $2$ are conjugate.
+- atom: grp.sylow.eg-gl3-f2
+  capability: read
+  reason: This is the quoted fact that $GL_3(\mathbb F_2)$ has $21$ elements of order $2$, all conjugate.
+- atom: grp.linear.eg-heisenberg-over-f2-is-d4
+  capability: read
+  reason: This is the quoted fact that $U_3(\mathbb F_2)$ is dihedral of order $8$.

@@ -39,12 +39,12 @@ export default function Neighbours() {
         <p className="big">{real}{n === 4 ? " different" : ""} real root{real > 1 ? "s" : ""}. {split || n === 12 ? "There is a formula." : "There is no formula."}</p>
         <p>
           {split
-            ? `The polynomial splits: ${split}.`
+            ? `The polynomial is a product of smaller ones over the rational numbers: ${split}.`
             : n === 12
-              ? "The polynomial does not split, and yet its real root is a sum of four fifth roots."
+              ? "The polynomial is irreducible over the rational numbers, and yet its real root is a sum of four fifth roots."
               : real === 3
-                ? "The polynomial does not split. Conjugation exchanges just two roots, so all 120 permutations are symmetries."
-                : `The polynomial does not split. Conjugation exchanges two pairs, so our proof is silent for t = ${signed(t)}. A computer finds that there is no formula.`}
+                ? "The polynomial is irreducible over the rational numbers. Conjugation exchanges just two roots, so all 120 permutations are symmetries."
+                : `The polynomial is irreducible over the rational numbers. Conjugation exchanges two pairs, so our proof is silent for t = ${signed(t)}. A computer finds that there is no formula.`}
         </p>
       </div>
     </>

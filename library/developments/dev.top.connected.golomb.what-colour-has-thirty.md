@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Paint the positive whole numbers in two colours by the following rule. Each number $a$ chooses a step $b$ [that has no common factor with it][^factor], and then $a$, $a + b$, $a + 2b$ and so on all get the colour of $a$.
+Paint the positive whole numbers in two colours by the following rule. Each number $a$ chooses a positive whole number $b$ as its step, [one that has no common factor with $a$][^factor], and then $a$, $a + b$, $a + 2b$ and so on all get the colour of $a$.
 
 [^factor]: This means that no number greater than $1$ divides both. So $7$ may choose $10$, but $6$ may not. Every number may choose the step $1$.
 
@@ -76,7 +76,7 @@ Now our argument about $30$ says something about the space. A number $m$ *touche
 Let $a$ and $b$ have no common factor, and let $m$ be a multiple of $b$. An open set around $m$ contains a row $B(m, e)$ whose step has no common factor with $m$. So $e$ has none with $b$. Hence the numbers $m + ke$ run through all remainders after division by $b$, and [some of them belong to $B(a, b)$][^thirty].
 
 [^thirty]: ![thirty]
-  Every row that starts at $30$ meets both rows, whatever its step is. Here the step is $7$.
+  Every row that starts at $30$ meets both rows, if its step has no common factor with $30$. Here the step is $7$.
 
 :::atom top.connected.golomb | Multiples of the step
 Every multiple of $b$ touches the row $B(a, b)$, if $a$ and $b$ have no common factor. So for any two nonempty open sets there is a number that touches both.
@@ -84,11 +84,11 @@ Every multiple of $b$ touches the row $B(a, b)$, if $a$ and $b$ have no common f
 
 For the last sentence choose a row $B(a, b)$ in the first set and a row $B(c, d)$ in the second. The number $bd$ touches both.
 
-This is far more than being in one piece. In a space that falls into two open parts no point touches both. But here any two nonempty open sets are touched by a common number, even if they have no number in common. The line is in one piece too, and there the intervals $(0, 1)$ and $(2, 3)$ are touched by no common number.
+For a space with at least one point this is far more than being in one piece. In a space that falls into two nonempty open parts no point touches both. But here any two nonempty open sets are touched by a common number, even if they have no number in common. The line is in one piece too, and there the intervals $(0, 1)$ and $(2, 3)$ are touched by no common number.
 
 ::drills touching
 
-## No function tells two numbers apart
+## No continuous real function tells two numbers apart
 
 Let $f$ be a continuous real function on this space, and suppose that $f(x) \ne f(y)$. We can put a gap between the two values. Let $3r$ be their distance. The numbers $z$ whose value $f(z)$ is nearer to $f(x)$ than $r$ form an open set $U$. Those whose value is nearer to $f(y)$ than $r$ form an open set $V$. Some number $w$ touches both.
 
@@ -98,11 +98,11 @@ But if $w$ touches $U$, then $f(w)$ has [at most the distance $r$ from $f(x)$][^
 
 The argument used only that the values have a distance. They need not be numbers.
 
-:::atom top.connected.golomb | Every continuous function is constant
+:::atom top.connected.golomb | Every continuous map to a space with a distance is constant
 Every continuous map from the space of rows to a space with a distance is constant. In particular the space is connected.
 :::
 
-So we have an answer to the question whether countably many points can hold together. One has to say what makes this difficult. If only the empty set and the whole space are called open, any points hold together, for nothing can keep them apart. We ask for more: *any two points must lie in two open sets without a common point.* The space of rows has this property, and still it is in one piece.
+So we have an answer to the question whether countably many points can hold together. One has to say what makes this difficult. If only the empty set and the whole space are called open, any set of at least one point holds together, for nothing can keep the points apart. We ask for more: *any two points must lie in two open sets without a common point.* The space of rows has this property, and still it is in one piece.
 
 :::recall guess
 There is no such painting. What stops you is not a lack of small steps: however a blue number and a red one choose, the product of their steps would have to have both colours.
@@ -117,9 +117,9 @@ Look from $x$. The distances from $x$ to the points of $X$ are only countably ma
 [^gap]: ![gap]
   Seen from $x$, no point lies on the circle of radius $c$.
 
-The function "distance from $x$" is a continuous real function that is not constant. In the space of rows there is no such function. There are enough open sets to keep any two points apart, and still no continuous function notices a difference between them. What must one ask of the open sets, so that there are functions? This is [a question of its own][^functions].
+The function "distance from $x$" is a continuous real function that is not constant. In the space of rows there is no such function. There are enough open sets to keep any two points apart, and still no continuous real function notices a difference between them. What must one ask of the open sets, so that some continuous real function is not constant? This is [a question of its own][^functions].
 
-[^functions]: There are spaces in between. In some, functions tell points apart, and still there is no distance. For every space with a distance the function "distance from $x$" tells $x$ from all other points.
+[^functions]: There are spaces in between, in which continuous real functions tell any two points apart, and still no distance gives the open sets. For example, take uncountably many points, each of them open by itself, and one more point $p$. Its neighbourhoods are the sets that contain $p$ and all but finitely many of the other points. For each of the other points the function that is $1$ there and $0$ everywhere else is continuous. So any two points are told apart. Suppose that there were a distance. Then each of the balls around $p$ with the radii $1, \frac12, \frac13, \dots$ would leave out only finitely many points, and all together would leave out only countably many. Some point other than $p$ would lie in all of them, at the distance $0$ from $p$. For every space with a distance the function "distance from $x$" tells $x$ from all other points.
 
 ::drills functions
 
@@ -130,9 +130,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "Every point has a neighbourhood in its own colour" makes sense wherever neighbourhoods are given by a rule, also among numbers.
 - Two rows with the steps $b$ and $d$ are both touched by the number $bd$. That is the whole reason.
-- To show that every continuous function is constant, show that any two nonempty open sets are touched by a common point.
+- To show that every continuous real function is constant, show that any two nonempty open sets are touched by a common point.
 - Countably many points with a distance always fall apart, if there are at least two. Without a distance they may hold together.
-- That points can be kept apart by open sets does not mean that they can be kept apart by functions.
+- That points can be kept apart by open sets does not mean that they can be kept apart by continuous real functions.
 :::
 
 ## Problems
@@ -175,7 +175,7 @@ Let $b \ge 2$ be any step. For $n \ge b$ the number $n!$ is a multiple of $b$. I
 The numbers $5 + n!$ for $n \ge b$ lie in $B(5, b)$, for every step $b$. So the second sequence converges to $5$. It converges to nothing else, because two different numbers lie in disjoint open sets.
 :::
 
-:::write squeeze proof | Images of a space without functions
+:::write squeeze proof | Continuous images of such a space
 Let $X$ be a space with at least one point in which any two nonempty open sets are touched by a common point, and let $g : X \to Y$ be continuous and onto. Show that $Y$ has the same property. Which subsets of the plane are images of the space of rows under continuous maps?
 +++ hint
 Carry open sets of $Y$ back to $X$, and a touching point forward.

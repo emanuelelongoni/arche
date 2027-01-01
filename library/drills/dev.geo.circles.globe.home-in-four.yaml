@@ -98,26 +98,27 @@ piles:
     - This is the height.
     - This belongs to $t = -0.6$.
     answer: 0
-    explanation: The circle has the radius $\sqrt{1 - 0.36} = 0.8$, and the shadow is larger by the factor $\frac1{1 - 0.6}$. On the northern half all shadows
-      are larger than what throws them, and on the southern half they are smaller. So a map of the world of this kind makes the north enormous.
+    explanation: The circle has the radius $\sqrt{1 - 0.36} = 0.8$, and the shadow is larger by the factor $\frac1{1 - 0.6}$. For two points at the heights
+      $t$ and $u$ the distance of the shadows is the straight distance of the points times $\frac1{\sqrt{(1 - t)(1 - u)}}$. If both lie on the northern half and not in the pole, this factor is greater than $1$. If both lie on the southern half, it is less than $1$. So a map of the world of this kind makes the north enormous.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.circles.globe.home-in-four/circles-middle
     marks: {purpose: avoid-the-trap, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a circle and its middle, load: 2}
     form: yesno
-    question: A small circle on the globe has a middle, the point of the globe with the same distance from all its points. Is the shadow of this middle
-      always the centre of the shadow?
+    question: A small circle on the globe does not go through the north pole. It cuts a small cap out of the globe, and the cap has a middle point. Is the
+      shadow of this middle point always the centre of the shadow of the circle?
     answer: false
-    explanation: 'The part of the circle that is closer to the lamp is enlarged more. So the shadow of the middle does not lie in the centre, unless the
-      middle is the south pole or the north pole. It is the same trap as for inversions: circles go to circles, but centres do not go to centres.'
+    explanation: 'The part of the circle that is closer to the lamp is enlarged more. Take the circle in the plane $x = \frac35$. The middle of its
+      cap is $(1, 0, 0)$ with the shadow $1$. The shadow of the circle has the equation $\frac{2\operatorname{Re}z}{1 + |z|^2} = \frac35$. This is the circle with the
+      radius $\frac43$ around $\frac53$, and not around $1$. It is the same trap as for inversions: a circle that misses the lamp goes to a circle, but the middle of its cap need not go to the centre.'
     lean:
       status: open
       scope: To be written.
 - name: turns
   title: Turns or not?
   show: 2
-  note: '*The two fixed points must be opposite, and nothing may be pushed from one to the other.*'
+  note: '*If a turn is not the identity, it has just two fixed points. They are opposite, and nothing is pushed from one to the other.*'
   items:
   - id: dev.geo.circles.globe.home-in-four/turns-angle
     marks: {purpose: read-the-angle, capability: apply, about: [geo.circles.turns], needs: [], world: a turn with a = 0.8, load: 2}
@@ -150,8 +151,8 @@ piles:
     - The fixed points $0$ and $\infty$ belong to an axis.
     - One can divide the matrix by $\sqrt2$.
     answer: 0
-    explanation: In every step $|z|$ is doubled, so each point comes closer to the pole that belongs to $\infty$. A turn leaves the distance from the pole
-      as it is. So opposite fixed points are necessary, but they are not enough. The multiplier must have the absolute value $1$.
+    explanation: In every step $|z|$ is doubled, so each point other than the two poles comes closer to the north pole. A turn that leaves the poles
+      in their places also leaves the distance from them as it is. So opposite fixed points are necessary, but they are not enough. The multiplier must have the absolute value $1$.
     lean:
       status: open
       scope: To be written.
@@ -171,7 +172,7 @@ piles:
     - It has only one fixed point.
     answer: 0
     explanation: The rows must have the form $(a, b)$ and $(-\bar b, \bar a)$, up to a common factor. With $a = 1$ and $b = 2$ this gives $(1, 2)$ and $(-2,
-      1)$. Dividing by $\sqrt5$ makes $|a|^2 + |b|^2 = 1$. In the second map only one sign is different, and it pushes everything towards one end.
+      1)$. Dividing by $\sqrt5$ makes $|a|^2 + |b|^2 = 1$. In the second map only one sign is different, and it leaves $1$ and $-1$ in their places and pushes all other points towards $1$.
     lean:
       status: open
       scope: To be written.

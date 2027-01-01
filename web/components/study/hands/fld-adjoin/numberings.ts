@@ -3,7 +3,7 @@
 export type Perm = number[];
 
 const c = (deg: number, r: number): [number, number] => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
-/** `group` generates the automorphisms, as permutations of the roots; `law` holds exactly on the island of 0, 1, 2, …; `at` are the places of the roots. */
+/** `group` generates the automorphisms over ℚ, as permutations of the roots (the reasons are in claim m9 in mathematics.yaml of the reading); `law` holds exactly on the island of 0, 1, 2, …; `at` are the places of the roots. */
 export const EXAMPLES: { name: [string, number, string]; places: [number, number][]; group: Perm[]; law: string }[] = [
   { name: ["X", 3, " − 2"], places: [c(0, 1), c(120, 1), c(240, 1)], group: [[1, 2, 0], [0, 2, 1]], law: "" },
   { name: ["X", 3, " − 3X + 1"], places: [[1.53209, 0], [0.3473, 0], [-1.87939, 0]], group: [[1, 2, 0]], law: "x₂ = x₁² − 2" },

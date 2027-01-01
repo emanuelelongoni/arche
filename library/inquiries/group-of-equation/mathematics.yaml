@@ -9,7 +9,7 @@
   lean: {status: open, scope: To be written.}
 - id: no-arrows-for-twelve
   place: 'Try twelve'
-  claim: 'If the twelve even permutations of four points preserve a set of ordered pairs of points, then all $24$ permutations preserve it.'
+  claim: 'If the twelve even permutations of four points preserve a set of ordered pairs $(i, j)$ of points with $i \ne j$, then all $24$ permutations preserve it.'
   lean: {status: open, scope: To be written.}
 - id: lists-determine
   place: 'Try list'
@@ -29,7 +29,7 @@
   lean: {status: open, scope: To be written.}
 - id: roots-from-one-number
   place: 'Try formula'
-  claim: 'Let $f \in \mathbb{Q}[x]$ be monic with different roots $\alpha_1, \dots, \alpha_n \in \mathbb{C}$, let $c_i \in \mathbb{Q}$ be such that the numbers $V_\pi = \sum c_i\alpha_{\pi(i)}$ with $\pi \in S_n$ are different, and $F = \prod_\pi (y - V_\pi)$. There are $h_1, \dots, h_n \in \mathbb{Q}[y]$ with $\alpha_{\pi(i)}F_1(V_\pi) = h_i(V_\pi)$ for all $\pi$ and $i$, where $F_1$ is the derivative of $F$.'
+  claim: 'Let $f \in \mathbb{Q}[x]$ be monic of degree $n$ with $n$ different roots $\alpha_1, \dots, \alpha_n \in \mathbb{C}$, let $c_i \in \mathbb{Q}$ be such that the numbers $V_\pi = \sum c_i\alpha_{\pi(i)}$ with $\pi \in S_n$ are different, and $F = \prod_\pi (y - V_\pi)$. There are $h_1, \dots, h_n \in \mathbb{Q}[y]$ with $\alpha_{\pi(i)}F_1(V_\pi) = h_i(V_\pi)$ for all $\pi$ and $i$, where $F_1$ is the derivative of $F$.'
   lean: {status: open, scope: To be written.}
 - id: unnoticed-permutations
   place: 'The law "The table of Galois"'
@@ -41,7 +41,7 @@
   lean: {status: open, scope: To be written.}
 - id: prime-by-letters
   place: 'Try letters, Try match and the law "A prime presses the button"'
-  claim: 'Let $f \in \mathbb{Z}[x]$ be monic with different roots $\alpha_1, \dots, \alpha_n \in \mathbb{C}$, $G \le S_n$ the group of the permutations that respect all polynomial relations over $\mathbb{Q}$ between them, and $m = \prod_{\pi \in G}(y - \sum_i u_i\alpha_{\pi(i)})$ with letters $u_i$. Then $m \in \mathbb{Z}[u_1, \dots, u_n, y]$. Let $p$ be a prime for which $f$ has no multiple root modulo $p$. The roots $a_1, \dots, a_n$ of $f$ in an algebraic closure of $\mathbb{F}_p$ can be numbered so that $m \equiv \prod_{\pi \in G}(y - \sum_i u_ia_{\pi(i)})$, and then the permutation $\sigma$ with $a_i^p = a_{\sigma(i)}$ lies in $G$. Its cycles have the degrees of the irreducible factors of $f$ modulo $p$ as their lengths.'
+  claim: 'Let $f \in \mathbb{Z}[x]$ be monic of degree $n$ with $n$ different roots $\alpha_1, \dots, \alpha_n \in \mathbb{C}$, $G \le S_n$ the group of the permutations that respect all polynomial relations over $\mathbb{Q}$ between them, and $m = \prod_{\pi \in G}(y - \sum_i u_i\alpha_{\pi(i)})$ with letters $u_i$. Then $m \in \mathbb{Z}[u_1, \dots, u_n, y]$. Let $p$ be a prime for which $f$ has no multiple root modulo $p$. The roots $a_1, \dots, a_n$ of $f$ in an algebraic closure of $\mathbb{F}_p$ can be numbered so that $m \equiv \prod_{\pi \in G}(y - \sum_i u_ia_{\pi(i)})$, and then the permutation $\sigma$ with $a_i^p = a_{\sigma(i)}$ lies in $G$. Its cycles have the degrees of the irreducible factors of $f$ modulo $p$ as their lengths.'
   lean: {status: open, scope: To be written.}
 - id: full-box-quintic
   place: 'Try mirror and Try enough'
@@ -49,11 +49,15 @@
   lean: {status: open, scope: To be written.}
 - id: six-double-stars
   place: 'Try six'
-  claim: 'The complete graph on five points is in exactly six ways a union of two disjoint cycles of length $5$. $S_5$ permutes them transitively, and the stabiliser of each has $20$ elements. For the division into $i, i+1$ and $i, i+2$ on $\mathbb{Z}/5$ it consists of the maps $i \mapsto ui + w$. A transposition acts on the six as a product of three transpositions.'
+  claim: 'There are exactly six ways to divide the ten edges of the complete graph on five points into two cycles of length $5$ without a common edge. Each cycle goes through all five points. $S_5$ permutes the six divisions transitively, and the stabiliser of each division has $20$ elements. For the division into $i, i+1$ and $i, i+2$ on $\mathbb{Z}/5$ it consists of the maps $i \mapsto ui + w$ with $u \ne 0$. A transposition acts on the six as a product of three transpositions.'
   lean: {status: open, scope: To be written.}
 - id: equation-of-the-stars
-  place: 'The law "The equation of the six stars"'
+  place: 'The law "The equation of the six stars" and Try sextic'
   claim: 'Let $r_0, \dots, r_4$ be the roots of $x^5 + ax + b$ in a field of characteristic $0$, and for a cyclic order let $\Theta = \sum_i r_i^2(r_{i-1}r_{i+1} + r_{i-2}r_{i+2})$. The product of $y - \Theta$ over the six divisions into two cycles is $(y + 2a)^4(y^2 + 16a^2) - 3125b^4(y + 3a)$.'
+  lean: {status: open, scope: To be written.}
+- id: discriminant-of-the-quintic
+  place: 'After the law "Five places"'
+  claim: 'Let $r_1, \dots, r_5$ be the roots of $x^5 + ax + b$. Then $\prod_{i<j}(r_i - r_j)^2 = 256a^5 + 3125b^4$.'
   lean: {status: open, scope: To be written.}
 - id: five-places
   place: 'The law "Five places"'
@@ -66,6 +70,22 @@
 - id: silent-primes
   place: 'Try twins'
   claim: 'For every prime $p > 3$ the irreducible factors modulo $p$ of $(x^2-2)(x^2-3)(x^2-6)$ and of $x(x-1)(x^4-10x^2+1)$ have the same degrees with the same multiplicities. The first polynomial has a root modulo every prime and no rational root.'
+  lean: {status: open, scope: To be written.}
+- id: twins-four
+  place: 'The remark after Try twins'
+  claim: 'The Galois groups over $\mathbb{Q}$ of $(x^2-2)(x^2-3)(x^2-6)$ and of $x(x-1)(x^4-10x^2+1)$ have four elements each. The first one fixes no root, the second one fixes $0$ and $1$.'
+  lean: {status: open, scope: To be written.}
+- id: count-of-sets
+  place: 'Try count'
+  claim: 'Let a group of permutations of $23$ points have one orbit on the sets of four points and at most two on the sets of five points. For a uniformly random element let $X$ and $Y$ be the numbers of fixed sets of five and of four points. Then $E[(X - Y)^2] \le 76153$. So for $k$ independent uniformly random elements the sum of the $k$ differences has a variance of at most $76153k$.'
+  lean: {status: open, scope: To be written.}
+- id: quadratics-without-full-box
+  place: 'After the map, before the four problems'
+  claim: 'For $H \ge 2$ let $N(H)$ be the number of polynomials $x^2 + cx + d$ with integers $|c|, |d| \le H$ that have a rational root. There are constants $0 < A < B$ with $A\,H\log H \le N(H) \le B\,H\log H$ for all large $H$.'
+  lean: {status: open, scope: To be written.}
+- id: irreducible-fifth-root
+  place: 'The map, the dark line at $a = 0$ (reason in notes.md)'
+  claim: 'If the integer $b$ is not the fifth power of an integer, then $x^5 + b$ is irreducible over $\mathbb{Q}$.'
   lean: {status: open, scope: To be written.}
 - id: eleventh-roots
   place: 'Try elven'

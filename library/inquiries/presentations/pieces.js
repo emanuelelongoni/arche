@@ -37,7 +37,9 @@ const NAMES = { bar: "a bar", up: "an upright clover", head: "a clover on its he
 function layTray(box, { mode, sizes, first, tools }) {
   const svg = picture(box, "-195 -32 390 346", "A tray of six-sided cells in the form of a triangle"), says = line();
   let n = first, tiles = [], what = tools[0], did = "";
+  const show = mode === "clovers" ? button("Show one with clovers alone", () => { tiles = X.clovers(n); did = ""; draw(); }) : null;
   const draw = () => {
+    if (show) { show.disabled = ![0, 2, 9, 11].includes(n % 12); show.style.visibility = show.disabled ? "hidden" : ""; }
     svg.replaceChildren();
     const r = 330 / (1.5 * n + 0.6), R = Math.min(r, 30), P = hexAt(R, 0, 140 - R * 0.75 * (n - 1));
     const cells = S("g", {}, svg), laid = S("g", { class: "once__laid" }, svg), on = new Map(tiles.flatMap((t) => t.cells.map((c) => [X.key(c), t])));
@@ -59,7 +61,7 @@ function layTray(box, { mode, sizes, first, tools }) {
   };
   const size = choice(sizes.map((k) => [k, `${k} rows`]), first, (k) => { n = Number(k); tiles = []; did = ""; draw(); });
   const tool = tools.length > 1 ? choice(tools.map((k) => [k, NAMES[k]]), what, (k) => { what = k; did = ""; }) : null;
-  box.append(side(...[size, tool, says, keys(button("Clear the tray", () => { tiles = []; did = ""; draw(); }))].filter(Boolean)));
+  box.append(side(...[size, tool, says, keys(...[button("Clear the tray", () => { tiles = []; did = ""; draw(); }), show].filter(Boolean))].filter(Boolean)));
   draw();
 }
 
@@ -105,18 +107,19 @@ function layFloors(box, names, gold) {
       S("circle", { cx: f1(start[0]), cy: f1(start[1]), r: 9, class: "once__spot" }, two);
       S("circle", { cx: f1(you[0]), cy: f1(you[1]), r: 7, class: "once__me" }, two);
       word.innerHTML = letters.slice(0, t).filter(Boolean).map(show).join(" ") || "&nbsp;";
-      says.textContent = t === 0 ? "Both walkers stand at their beginning." : t < letters.length ? (letters[t - 1] ? `A step ${spoken(letters[t - 1])}.` : "An upright edge: no letter.") : X.key(path[0]) === X.key(path.at(-1)) ? `Once round. The walker on the second floor is back too.${gold ? ` The gold number is ${X.counts(path).b}.` : ""}` : "Once round. The walker on the second floor is not back.";
+      says.textContent = t === 0 ? "Both walkers stand at their beginning." : t < letters.length ? (letters[t - 1] ? `A step ${spoken(letters[t - 1])}.` : "An upright edge: no letter.") : X.key(path[0]) === X.key(path.at(-1)) ? `Once round, and the walk is over. The walker on the second floor is back too.${gold ? ` The gold number is ${X.counts(path).b}.` : ""}` : "Once round, and the walk is over. The walker on the second floor is not back.";
       return letters.length;
     };
     const shapes = choice(names.map((k) => [k, SHAPES[k][1]]), shape, (k) => { shape = k; t = 0; draw(); });
+    // after the last step the next press goes back to the beginning, and does not walk on
     const go = (to) => () => { const n = draw(); t = to(n); draw(); };
-    box.append(side(shapes, says, word, keys(button("One step", go((n) => (t === n ? 1 : t + 1))), button("Once round", go((n) => n)), button("Begin again", go(() => 0)))));
+    box.append(side(shapes, says, word, keys(button("One step", go((n) => (t === n ? 0 : t + 1))), button("Once round", go((n) => n)), button("Begin again", go(() => 0)))));
     draw();
   }
 
 export const pieces = {
   tray(box) { layTray(box, { mode: "bars", sizes: [5, 6, 8, 9], first: 8, tools: ["bar"] }); },
-  clovers(box) { layTray(box, { mode: "clovers", sizes: [3, 5, 8, 9, 11, 12], first: 5, tools: ["bar", "up", "head"] }); },
+  clovers(box) { layTray(box, { mode: "clovers", sizes: [2, 3, 5, 8, 9, 11, 12], first: 5, tools: ["bar", "up", "head"] }); },
   middle(box) { layTray(box, { mode: "middle", sizes: [4, 7, 10], first: 4, tools: ["bar"] }); },
 
   /** Thirteen bars on the tray with eight rows. */
@@ -161,7 +164,7 @@ export const pieces = {
       says.textContent = X.sayWheels(w, h, t);
     };
     const set = (f) => (v) => { f(Math.round(v * 100)); t = 0; draw(); };
-    box.append(side(slider("Width", 0.1, 2.5, 0.05, w / 100, set((v) => (w = v))), slider("Height", 0.1, 2.5, 0.05, h / 100, set((v) => (h = v))), says, keys(button("Next side", () => { t = t === 4 ? 1 : t + 1; draw(); }), button("Begin again", () => { t = 0; draw(); }))));
+    box.append(side(slider("Width", 0.1, 2.5, 0.05, w / 100, set((v) => (w = v))), slider("Height", 0.1, 2.5, 0.05, h / 100, set((v) => (h = v))), says, keys(button("Next side", () => { t = t === 4 ? 0 : t + 1; draw(); }), button("Begin again", () => { t = 0; draw(); }))));
     draw();
   },
 
@@ -201,7 +204,7 @@ export const pieces = {
 
   /** Exchange neighbours until the word is gone. */
   swap(box) {
-    const svg = picture(box, "0 0 280 240", "The walk of the word on a board of squares, with the squares that have been laid"), says = line(), row = el('<div class="once__letters"></div>');
+    const svg = picture(box, "0 0 280 240", "The walk of the word on a board of squares. Shaded are the squares that it goes round a different number of times from the first walk"), says = line(), row = el('<div class="once__letters"></div>');
     let k = 0, w = X.SWAPS[0], cost = 0;
     const draw = () => {
       svg.replaceChildren();
@@ -234,7 +237,7 @@ export const pieces = {
 
   /** The floor of the halving rule. */
   streets(box) {
-    const svg = picture(box, "0 0 640 300", "A floor in two halves, in which each row has twice as many tiles as the one before"), says = line();
+    const svg = picture(box, "0 0 640 300", "A floor in two halves. In each half every row has twice as many tiles as the one next to it on the outer side, and the longest rows meet in the middle"), says = line();
     let n = 3;
     const draw = () => {
       svg.replaceChildren();

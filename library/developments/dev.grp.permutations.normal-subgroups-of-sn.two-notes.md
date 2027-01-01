@@ -41,18 +41,18 @@ Say it in three languages, for they will all be used:
 Two shuffles get the same note exactly if they lie in the same coset of $N$. And [every normal subgroup occurs](/read/dev.grp.homs.kernel.which-subgroups): for the note about $\sigma$ take the coset $\sigma N$.
 
 :::pause no
-Anna and Ben each write down where the first card has gone. Can Clara say where the first card is after both shuffles?
+Anna and Ben each write down to which place the card goes that lies in place $1$ *before their own shuffle*. Can Clara say where the card that was in place $1$ at the very beginning is after both shuffles?
 +++
-If Anna writes that the first card has gone to place $3$, Clara must know what Ben's shuffle does with the card at place $3$. But Ben has only noted what it does with the card at place $1$. The shuffles that leave the first card where it is form a subgroup, but not a normal one. After a renaming they are those that leave another card.
+No. Let Anna have seen $(1\,3)$. She writes "$3$", and Clara must know what Ben's shuffle does with the card in place $3$. But Ben has only noted what it does with the card in place $1$. If he has seen $e$ or $(3\,4)$, he writes "$1$" both times, and the card ends in place $3$ or in place $4$. The shuffles that leave the first card where it is form a subgroup, but not a normal one. After a renaming they are those that leave another card.
 :::
 
 ::drills test-notes
 
 ## As soon as it forgets something
 
-Suppose that a note takes two different shuffles $\sigma$ and $\tau$ for the same. Then it takes $x = \sigma^{-1}\tau$ for "nothing done", and $x \ne e$. So $N$ contains more than $e$. How much more?
+Suppose that a note with which Clara succeeds is the same for two different shuffles $\sigma$ and $\tau$. Then $f(\sigma^{-1}\tau) = f(\sigma)^{-1}f(\tau)$ is the identity. So the note takes $x = \sigma^{-1}\tau$ for "nothing done", and $x \ne e$. So $N$ contains more than $e$. How much more?
 
-Let there be $n \ge 5$ cards. We know [what follows from a single even $x \ne e$](/read/dev.grp.renaming.three-cycle.hundred-cards): with $x$ also its renamed copies and their products lie in $N$, and these are all even shuffles. So if the note forgets the smallest difference between two shuffles of the same sign, it forgets everything except the sign.
+Let there be $n \ge 5$ cards. We know [what follows from a single even $x \ne e$](/read/dev.grp.renaming.three-cycle.hundred-cards): with $x$ also its renamed copies and their products lie in $N$, and these are all even shuffles. So as soon as any two different shuffles of the same sign get the same note, it remembers at most the sign. And if besides it is the same for an odd shuffle and an even one, it remembers nothing.
 
 And if $N$ contains no even permutation besides $e$? Take two odd ones in it, $s$ and $t$. The products $st$ and $s\cdot s$ are even and lie in $N$, so both are $e$, and $s = t$. So $N$ contains at most one odd $s$, and then $N = \lbrace e, s \rbrace$.
 
@@ -98,7 +98,7 @@ If the names of the teams are shuffled, [two matches of one day become two match
 [^days]: ![days]
   The three days, drawn on four points. A shuffle of the points shuffles the three pictures.
 
-For example $(1\,2)$ leaves the first day where it is, for $12\,|\,34$ becomes $21\,|\,43$, which is the same. The other two days it exchanges. And $(1\,2\,3)$ sends the days round in a circle.
+For example $(1\,2)$ leaves the first day where it is, for $12\,|\,34$ becomes $21\,|\,34$, and the order within a match does not matter. The other two days it exchanges. And $(1\,2\,3)$ sends the days round in a circle.
 
 Can Clara work with this note? Yes: if she knows what the first shuffle does with the days, and what the second does, she knows what both do. And it says more than the sign. There are six ways to shuffle three days, and all of them occur. So there are six notes for $24$ shuffles. [Four of these look as if nothing had been done][^kernel].
 
@@ -119,7 +119,7 @@ Is this the only exception? For four points let us ask [once more what a single 
 - If $N$ contains an exchange, it contains all exchanges, and these give all of $S_4$.
 - If it contains a cycle of length four, it contains all of them, and also $(1\,2\,3\,4)(1\,2\,4\,3) = (1\,3\,2)$. So it contains all cycles of length three and with them all of $A_4$. And it contains something odd besides. So it is $S_4$.
 - If it contains neither, everything in it is even. If there is a cycle of length three, all eight are there, and $N = A_4$.
-- If there is none, only the double exchanges are left. They are renamed copies of each other, so $N$ contains all three or none.
+- If there is none, only double exchanges can lie in $N$ besides $e$. They are renamed copies of each other, so $N$ contains all three or none. So $N$ is $V$ or $\lbrace e \rbrace$.
 
 :::atom grp.permutations.normal-subgroups-of-s4 | Four normal subgroups
 The normal subgroups of $S_4$ are exactly $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$.
@@ -137,13 +137,13 @@ From four things we have made three. From three one can make two, by the sign: t
 No. For $n \ge 5$ the image of $S_n$ under a homomorphism has $n!$, $2$ or $1$ elements, and $24$ is none of these for $n = 5$.
 :::
 
-Where does the idea with the teams fail? Among five teams two disjoint matches leave one team out. There are fifteen such pairs of matches, and not four. One can note how they are shuffled. But then one has noted everything: a note about $S_5$ that sees more than the sign sees all.
+Where does the idea with the teams fail? Among five teams two disjoint matches leave one team out. There are $5 \cdot 3 = 15$ such pairs of matches, three for each team that is left out, and not four. One can note how these fifteen are shuffled. But then one has noted everything: a pair that leaves out the team $i$ becomes one that leaves out $\sigma(i)$, so the note tells $\sigma(i)$ for every $i$.
 
 :::recall guess
 Whatever you tried: if Clara succeeds with it, it says nothing at all, or it is the sign in disguise, or it contains the whole shuffle.
 :::
 
-One should not conclude that the sign is behind every homomorphism that forgets something.
+One should not conclude that the sign is behind every homomorphism that forgets something. The note about the four teams forgets $(1\,2)(3\,4)$, and yet it tells $(1\,2\,3)$ from $e$, and both are even.
 
 :::atom grp.permutations.false-every-hom-from-sn-factors-through-the-sign | Only through the sign?
 "Every homomorphism from $S_n$ to a group depends only on the sign."
@@ -151,11 +151,19 @@ One should not conclude that the sign is behind every homomorphism that forgets 
 No. The identity map of $S_3$ gives different values to $e$ and $(1\,2\,3)$, which are both even. It is true if the values lie in a commutative group.
 :::
 
-In the case of four teams the note was worth a great deal. Let $\alpha_1, \alpha_2, \alpha_3, \alpha_4$ be the unknown solutions of an equation of degree four. Whoever shuffles them, shuffles the three numbers
+Here is the reason for the last sentence. For $n = 1$ there is only $e$, and nothing to show. For $n \ge 2$ let $t$ be the value of $(1\,2)$. Then $t^2 = e$. All exchanges are conjugate, and in a commutative group conjugate elements are equal, so all exchanges have the value $t$. A product of $k$ exchanges then has the value $t^k$, and this depends only on whether $k$ is even.
+
+In the case of four teams the note was worth a great deal. Let $\alpha_1, \alpha_2, \alpha_3, \alpha_4$ be the unknown solutions of an equation of degree four with rational coefficients and first coefficient $1$, and let them be different. Whoever shuffles them, shuffles the three numbers
 
 $$\alpha_1\alpha_2 + \alpha_3\alpha_4, \quad \alpha_1\alpha_3 + \alpha_2\alpha_4, \quad \alpha_1\alpha_4 + \alpha_2\alpha_3$$
 
-exactly as the days. So these are [the solutions of an equation of degree three](/atom/fld.inverse-galois.resolvent), which one can write down without knowing the $\alpha_i$. In this way degree four is brought back to degree three. For degree five there is no such note.
+exactly as the days. The three numbers are different too: the first minus the second is $(\alpha_1 - \alpha_4)(\alpha_2 - \alpha_3)$, and the other differences look alike. They are the solutions of an equation of degree three, which one can write down without knowing the $\alpha_i$. For if $e_1, e_2, e_3, e_4$ are the sums of all products of one, two, three and four different $\alpha_i$, which one knows from the coefficients, multiplying out gives
+
+$$y^3 - e_2y^2 + (e_1e_3 - 4e_4)\,y - (e_1^2e_4 - 4e_2e_4 + e_3^2) = 0 .$$
+
+ What it says about the equation of degree four is told [here](/atom/fld.inverse-galois.resolvent), for irreducible ones. Whoever has solved it needs [only quadratic equations][^back] to find the $\alpha_i$. For five unknown solutions, with all their $120$ shuffles, no such step to four numbers is to be had. If the shuffles of the five also shuffle four numbers, so that products go to products, this says at most the sign. For it cannot tell all $120$ shuffles apart, since four numbers have only $24$.
+
+[^back]: Let $e_1, e_2, e_3, e_4$ be as in the text, and let $r = \alpha_1\alpha_2 + \alpha_3\alpha_4$. The sums $s = \alpha_1 + \alpha_2$ and $t = \alpha_3 + \alpha_4$ have the sum $e_1$ and the product $e_2 - r$. The products $p = \alpha_1\alpha_2$ and $q = \alpha_3\alpha_4$ have the sum $r$ and the product $e_4$. So one finds both pairs. Which $p$ belongs to which $s$ is told by $sq + tp = e_3$. If both ways fit, then $s = t$ or $p = q$, and it does not matter. Now solve $X^2 - sX + p = 0$ and $X^2 - tX + q = 0$.
 
 :::write whole-proof proof | Nothing in between, from memory
 Let $n \ge 5$. You may use that the only normal subgroups of $A_n$ are $\lbrace e \rbrace$ and $A_n$. Prove that a normal subgroup $N$ of $S_n$ is $\lbrace e \rbrace$, $A_n$ or $S_n$.
@@ -173,10 +181,10 @@ Let $N \cap A_n = \lbrace e \rbrace$, and suppose that $N$ contains some $s \ne 
 
 ## What to take with you
 
-- A quantity respects products exactly if one can calculate with it alone. Then it is a homomorphism, and what it forgets is a normal subgroup.
+- One can calculate with a quantity alone exactly if its values can be multiplied so that it becomes a homomorphism. There is only one such product. What looks like $e$ is then a normal subgroup.
 - To see whether something respects products, look for two pairs with the same notes and different results.
 - To know all homomorphisms from a group, list its normal subgroups first.
-- To find a subgroup of $S_n$, meet it with $A_n$. What is outside has at most the size of what is inside.
+- To find a subgroup of $S_n$, meet it with $A_n$. If there is an odd $s$ in it, its odd elements are $s$ times its even ones. So there are none, or as many as even ones.
 - A pattern that has worked for two, three and four may have come to its end.
 
 ## Problems
@@ -190,11 +198,11 @@ In the second there are three possible kernels. If the kernel is $V$, any two su
 +++
 From $S_5$ to $S_4$ none is injective, because $120 > 24$. So the homomorphisms correspond to the $t$ in $S_4$ with $t^2 = e$. These are $e$, the six exchanges and the three double exchanges, ten in all. An image has one or two elements, so none is onto.
 
-From $S_4$ to $S_3$ none is injective either. The kernel is $S_4$, $A_4$ or $V$. For $S_4$ there is one homomorphism. For $A_4$ there is one for each element of order $2$ in $S_3$, so there are three. If the kernel is $V$, the image has six elements, so it is all of $S_3$. Let $f$ be the homomorphism of the three days, with the days numbered. Every other $h$ with the kernel $V$ has $h = \alpha f$ with exactly one automorphism $\alpha$ of $S_3$, since $f$ and $h$ take equal values at the same places. And $S_3$ has six automorphisms: an automorphism is known by what it does to the three exchanges, because these generate $S_3$, and the six renamings give six different ones. So there are $1 + 3 + 6 = 10$, and the last six are onto.
+From $S_4$ to $S_3$ none is injective either. The kernel is $S_4$, $A_4$ or $V$. For $S_4$ there is one homomorphism. For $A_4$ there is one for each element of order $2$ in $S_3$, so there are three. If the kernel is $V$, the image has six elements, so it is all of $S_3$. Let $f$ be the homomorphism of the three days, with the days numbered. Every other $h$ with the kernel $V$ has $h = \alpha f$ with exactly one automorphism $\alpha$ of $S_3$. Indeed $f(x) = f(y)$ and $h(x) = h(y)$ both mean that $x^{-1}y$ is in $V$. So $\alpha(f(x)) = h(x)$ defines a map that is one to one and onto, and it respects products because $f$ and $h$ do. As $f$ is onto, there is no other. And every such $\alpha f$ has the kernel $V$. Now $S_3$ has six automorphisms: an automorphism keeps the order of an element, so it permutes the three exchanges, and it is known by what it does to them, because they generate $S_3$. So there are at most six. And the six renamings permute the three exchanges in six different ways. So there are $1 + 3 + 6 = 10$, and the last six are onto.
 :::
 
 :::write matrices proof | A linear note
-Let $n \ge 5$. To every $\sigma$ in $S_n$ let there belong an invertible real matrix $M_\sigma$ with $d$ rows, so that $M_{\sigma\tau} = M_\sigma M_\tau$. Suppose that $M_x = I$ for a single $x \ne e$. Show that $\mathbb{R}^d$ is the direct sum of two subspaces such that every $M_\sigma$ is the identity on the first, and multiplication by the sign of $\sigma$ on the second.
+Let $n \ge 5$. To every $\sigma$ in $S_n$ let there belong an invertible real matrix $M_\sigma$ with $d$ rows, so that $M_{\sigma\tau} = M_\sigma M_\tau$. Suppose that $M_x = I$ for at least one $x \ne e$. Show that $\mathbb{R}^d$ is the direct sum of two subspaces such that every $M_\sigma$ is the identity on the first, and multiplication by the sign of $\sigma$ on the second.
 +++ hint
 How many different matrices are there at most?
 +++ hint

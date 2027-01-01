@@ -46,6 +46,16 @@ references:
 - grp.classification.order-30
 - grp.classification.order-4p
 - grp.classification.orders-16-to-31
+requires:
+- atom: grp.classification.orders-16-to-31
+  capability: state
+  reason: The table's numbers and completeness statement follow the theorem on orders $16$ to $31$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The script's check that named groups are pairwise non-isomorphic uses the definition of isomorphism.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The script builds multiplication tables and checks group axioms, so the table of a finite group must be understood.
 relations:
 - relation: uses
   target: grp.sylow.no-simple-below-60

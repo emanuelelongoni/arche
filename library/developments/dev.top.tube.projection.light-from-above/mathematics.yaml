@@ -3,7 +3,9 @@
   place: The opening and the tool
   claim: For B >= 1 and real a there is x in [-B,B] with ax = 1 iff |a| >= 1/B; with x^2 = a iff 0 <= a <= B^2; with a x^2
     = 1 iff a >= 1/B^2; with a x^2 + x + 1 = 0 iff a <= (B-1)/B^2 in the case B <= 2, and iff a <= 1/4 in the case B >= 2.
-    If x may be any real number, the sets are a != 0, a >= 0, a > 0, a <= 1/4.
+    If x may be any real number, the sets are a != 0, a >= 0, a > 0, a <= 1/4. (For the last condition put x = -t. Then a
+    = (t - 1)/t^2, which has the derivative (2 - t)/t^3. For 0 < t <= B it takes all values up to the one at t = min(B, 2).
+    For x > 0 the values of a are negative.)
   lean:
     scope: To be written.
     status: open
@@ -32,6 +34,13 @@
   place: The drill on lost solutions
   claim: Let C be closed in the plane, (a_n, x_n) in C, a_n -> a, and suppose that no (a,x) lies in C. Then |x_n| tends to
     infinity.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A tube around a line", the pause on the polynomial'
+  claim: The real triples (c_0, c_1, c_2) with c_2 x^2 + c_1 x + c_0 > 0 for all real x contain a neighbourhood of (2, -2,
+    1) and no neighbourhood of (1, 0, 0).
   lean:
     scope: To be written.
     status: open

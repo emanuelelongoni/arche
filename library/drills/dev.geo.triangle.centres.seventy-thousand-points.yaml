@@ -46,14 +46,14 @@ piles:
     - Turn the triangle.
     answer: 0
     explanation: 'This rule needs no names, and similarities keep angles and halves of angles. The three other rules prefer something: a name, a place in
-      the plane, or a direction. Turn or shift the triangle, or call its corners by other names, and the point does not go along.'
+      the plane, or a direction. Exchange the names $A$ and $C$, and the rule with the names gives the middle of another side. Shift the triangle, and $(0, 0)$ does not go along. A half turn carries a single rightmost corner to the leftmost place. And for $(0, 0)$, $(1, 0)$, $(1, 1)$ the last rule does not even say which of two corners it means.'
     lean:
       status: open
       scope: To be written.
 - name: which-rules
   title: Which maps does it respect?
   show: 2
-  note: '*What is it made of?* Averages and lines survive every affine map, distances and right angles do not.'
+  note: '*What is it made of?* Averages survive every affine map, and lines survive every affine bijection. Equal distances and right angles need not.'
   items:
   - id: dev.geo.triangle.centres.seventy-thousand-points/affine-or-not
     marks: {purpose: see-what-a-rule-uses, capability: recognise, about: [geo.shapes.centre], needs: [], world: constructions in a triangle, load: 1}
@@ -74,8 +74,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine maps respect
-      it.) Altitudes and bisectors speak of angles, and a map such as $(x, y) \mapsto (2x, y)$ changes angles. It is tempting to think that whatever is
+    explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine bijections respect
+      it.) For the two others one example is enough. Carry an equilateral triangle to $(0, 0)$, $(4, 0)$, $(0, 3)$. Its orthocentre and
+      its incentre both go to $(\frac43, 1)$. But the orthocentre of the new triangle is $(0, 0)$ and its incentre is $(1, 1)$. It is tempting to think that whatever is
       a centre goes along with every map. A centre has to do so only for similarities.
     lean:
       status: open
@@ -84,7 +85,8 @@ piles:
     marks: {purpose: reduce-to-one-triangle, capability: select, about: [geo.shapes.centre-symmetry, geo.shapes.false-stretch], needs: [], world: theorems
         on triangles, load: 2, belief: One may always assume that a triangle is equilateral.}
     form: choice
-    question: For which theorem is it enough to prove it for the equilateral triangle?
+    question: For which theorem does a proof for the equilateral triangle give the theorem for every triangle, because each bijective affine map carries every
+      word of it along?
     options:
     - The medians divide the triangle into six parts of equal area.
     - The altitudes meet in one point.
@@ -92,33 +94,34 @@ piles:
     - The largest side is opposite to the largest angle.
     notes:
     - ''
-    - Do affine maps carry altitudes to altitudes?
-    - Do affine maps carry bisectors to bisectors?
-    - Do affine maps keep the order of lengths?
+    - Does every affine map carry altitudes to altitudes?
+    - Does every affine map carry bisectors to bisectors?
+    - Does every affine map keep the order of lengths?
     answer: 0
-    explanation: 'Affine maps carry medians to medians and multiply all areas by the same factor. In the equilateral triangle the six parts are congruent.
-      The theorems on altitudes and on bisectors are true, too, but this proof would be wrong for them: an affine map does not carry altitudes to altitudes
-      or bisectors to bisectors. The simple case is enough only if the maps keep every word of the statement.'
+    explanation: 'Affine bijections carry medians to medians. They also multiply all areas by the same factor: a triangle with the edges $u, v$ has the area $\frac12|\det(u, v)|$, and if $L$ is the linear part of the map, its image has the area $\frac12|\det(Lu, Lv)| = |\det L| \cdot \frac12|\det(u, v)|$. In the equilateral triangle the six parts are congruent, so their images have equal areas, too.
+      The theorems on altitudes and on bisectors are true, too, but this proof would be wrong for them: an affine map need not carry altitudes to altitudes
+      or bisectors to bisectors. Before one carries a proof over, one must check that the construction and the claim both survive the map. Single lengths and areas may change.'
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.triangle.centres.seventy-thousand-points/more-maps-fewer-rules
     marks: {purpose: count-the-rules, capability: explain, about: [geo.shapes.centre], needs: [], world: rules and maps, load: 2}
     form: choice
-    question: Suppose one demands less, namely that a rule goes along only with the shifts. What happens to the number of rules?
+    question: Suppose one demands less, namely that a rule goes along only with the shifts. Which statement is
+      right?
     options:
-    - There are more rules, since each centre is still allowed.
-    - There are fewer rules, since shifts are only a part of the similarities.
+    - Each centre is still allowed, and some rules are allowed now that were forbidden.
+    - Some centres are forbidden now, since shifts are only a part of the similarities.
     - Only the centroid is left.
-    - There are none, because a shift has no fixed point.
+    - No rule is allowed, because a shift other than the identity has no fixed point.
     notes:
     - ''
     - A condition for fewer maps is easier to satisfy.
-    - That happens if one demands more.
-    - No shift carries a triangle to itself, except the identity, so nothing is forbidden.
+    - That happens if one demands more, namely all affine bijections.
+    - For one triangle every point is possible. This choice then decides the points for all its shifted copies.
     answer: 0
-    explanation: For example the point one unit to the right of the centroid is allowed now. Turns would not respect it. One expects fewer rules from fewer
-      maps. But each map is a demand on the rule. Fewer demands leave more rules.
+    explanation: For example the point one unit to the right of the centroid is allowed now. It does not go along with all turns. One expects fewer maps to allow less.
+      But each map is a demand on the rule. If one drops demands, no rule is lost, and sometimes new ones come in.
     lean:
       status: open
       scope: To be written.

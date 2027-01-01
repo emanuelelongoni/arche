@@ -2,12 +2,12 @@
 - part: What the promises force
   ask: Which number does a fair rule give to $0, 1, 0, 1, \dots$, and why?
   say: $\frac12$. The sequence and its shift get the same number, and together they are the sequence of ones.
-- part: The largest long average
+- part: The upper bound of the long averages
   ask: Which bound do the averages give?
-  say: $L(x)$ is at most the largest average over windows of length $n$, for every $n$, wherever the windows begin.
+  say: For every $n$, $L(x)$ is at most the supremum of the averages over all windows of length $n$, wherever they begin, and at least the infimum.
 - part: Every number in between
   ask: Which numbers are values of Banach limits at $x$?
-  say: All from the limit of the smallest to the limit of the largest window averages.
+  say: All from the limit of the infima to the limit of the suprema of the window averages, for longer and longer windows. Both ends belong to them.
 - part: A measurement without weights
   ask: Why has a Banach limit no weights?
-  say: The weights would be its values at the $e_n$, and these are $0$.
+  say: The weight at the place $n$ would be its value at $e_n$. This is $0$, since $e_n$ has the usual limit $0$. So with weights the sequence of ones would get $0$, but it gets $1$.

@@ -18,7 +18,7 @@ piles:
       load: 2
       belief: The multiplicity is the characteristic.
     form: numbers
-    question: The polynomial $X^{18}+tX^9+t$ over $\mathbb{F}_3(t)$ is irreducible. How many different roots does it have in a large field, and how often
+    question: The polynomial $X^{18}+tX^9+t$ over $\mathbb{F}_3(t)$ is irreducible. How many different roots does it have in a splitting field, and how often
       is each repeated?
     rows:
     - different roots
@@ -42,7 +42,7 @@ piles:
       belief: Every divisor of the degree can be the number of roots.
     form: choice
     many: true
-    question: An irreducible polynomial of degree $20$ over some field has exactly $m$ different roots. Which values of $m$ can occur, if the field may
+    question: An irreducible polynomial of degree $20$ over some field has exactly $m$ different roots in a splitting field. Which values of $m$ can occur, if the field may
       be chosen?
     options:
     - $20$
@@ -140,7 +140,7 @@ piles:
       load: 3
       belief: A matrix that cannot be made diagonal has only one eigenvector.
     form: numbers
-    question: 'Let $a$ be a root of $X^6-t$ over $\mathbb{F}_3(t)$, and let $A$ be the matrix of the multiplication by $a$, of size $6$. Over a large field:
+    question: 'Let $a$ be a root of $X^6-t$ over $\mathbb{F}_3(t)$, and let $A$ be the matrix of the multiplication by $a$, of size $6$. Over a splitting field of $X^6-t$:
       how many different eigenvalues does $A$ have, and what is the dimension of each eigenspace?'
     rows:
     - eigenvalues
@@ -148,8 +148,8 @@ piles:
     answer:
     - 2
     - 1
-    explanation: The minimal polynomial of $A$ is $X^6-t=(X^2-c)^3$ with $c^3=t$, so there are two eigenvalues. It has the same degree as the characteristic
-      polynomial. So each eigenvalue has only one Jordan block, here of size $3$, and the eigenspaces are lines.
+    explanation: The minimal polynomial of $A$ is $X^6-t=(X^2-c)^3$ with $c^3=t$, so there are two eigenvalues. In the basis
+      $1,a,\dots,a^5$ the matrix sends $(v_0,\dots,v_5)$ to $(tv_5,v_0,\dots,v_4)$. So $Av=\lambda v$ says that $v=v_5\cdot(\lambda^5,\lambda^4,\lambda^3,\lambda^2,\lambda,1)$ and $\lambda^6=t$, if $v\ne0$. For each of the two eigenvalues this is one line.
     lean:
       status: open
   - id: dev.fld.layers.equal-multiplicity.six-three-two/perfect-fields
@@ -180,6 +180,6 @@ piles:
     - 1
     - 3
     explanation: '$\mathbb{Q}(t)$ has the characteristic $0$, and $\mathbb{F}_9$ is finite. In an algebraically closed field only polynomials of degree
-      $1$ are irreducible. The variable alone is not the problem: it matters only in characteristic $p$, and only as long as it has no $p$th root.'
+      $1$ are irreducible. The variable alone is not the problem: in characteristic $0$ it does no harm. In characteristic $p$ a field is perfect only if *every* element has a $p$th root in it.'
     lean:
       status: open

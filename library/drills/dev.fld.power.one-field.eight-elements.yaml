@@ -18,7 +18,7 @@ piles:
       load: 1
       belief: The exponent may be reduced modulo q.
     form: choice
-    question: Let $F$ be a field with $9$ elements and $x\in F$ with $x\ne0$. Which of these is $x^{100}$?
+    question: Let $F$ be a field with $9$ elements and $x\in F$ with $x\ne0$. Which of these is equal to $x^{100}$ for every such $x$?
     options:
     - $x$
     - $x^4$
@@ -46,7 +46,7 @@ piles:
       belief: Every number is the size of some field.
     form: choice
     many: true
-    question: For which of these numbers is there a field with so many elements?
+    question: We know that a finite field has $p^n$ elements, with a prime $p$ and $n\ge1$. Which of these numbers does this *not* exclude as the number of elements of a field?
     options:
     - $27$
     - $36$
@@ -66,7 +66,7 @@ piles:
     - 2
     - 4
     explanation: $27=3^3$, $49=7^2$ and $128=2^7$ are powers of a prime with exponent at least $1$. The numbers $36$ and $1000$ have two different prime divisors.
-      A field has at least the two elements $0$ and $1$.
+      A field has at least the two elements $0$ and $1$. Whether there are fields with $27$, $49$ and $128$ elements is the question of the next part.
     lean:
       status: open
   - id: dev.fld.power.one-field.eight-elements/value-everywhere
@@ -98,8 +98,8 @@ piles:
   title: One field, several descriptions
   show: 2
   place: after the statement and its pause
-  note: '*Look for the other root.* Two descriptions give the same field, as soon as they have the same number of elements. An isomorphism sends a root of a polynomial
-    to a root of the same polynomial.'
+  note: '*Look for the other root.* Two finite fields with the same number of elements are isomorphic. An isomorphism sends a root of a polynomial with coefficients in the smallest
+    subfield to a root of the same polynomial.'
   items:
   - id: dev.fld.power.one-field.eight-elements/sqrt-in-seven
     marks:
@@ -184,7 +184,7 @@ piles:
   title: Calculate with elements
   show: 2
   place: after the two descriptions have been compared
-  note: '*Replace the highest power.* Use the equation of the generator until all powers are small. In a field where $p\cdot1=0$ the $p$th power of a sum can be taken
+  note: '*Replace the highest power.* Use the equation of the generator until all powers are small. For a prime $p$ and a field of characteristic $p$, the $p$th power of a sum can be taken
     term by term.'
   items:
   - id: dev.fld.power.one-field.eight-elements/inverse-in-eight
@@ -233,7 +233,7 @@ piles:
     - So $1+i=0$, although $i\ne-1$.
     answer: 1
     explanation: 'The third power can be taken term by term, because $3\cdot1=0$. The square cannot: $(1+i)^2=1+2i+i^2=2i=-i$, and this is not $0$. The two lines
-      look alike, and this makes the second one tempting. What counts is whether the middle terms vanish, and for this the exponent must be a power of the characteristic
-      $3$.'
+      look alike, and this makes the second one tempting. In the cube the middle coefficients are multiples of $3$, so they are $0$ here. In the square the middle term $2i$ stays. A power of $3$ as exponent is always safe. Another exponent may give the same values in this
+      field: $z^{11}=z^3$ for all $z$, because $z^9=z$.'
     lean:
       status: open

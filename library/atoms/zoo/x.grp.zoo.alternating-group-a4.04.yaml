@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The problem asks about normal subgroups and generating sets of $A_4$, so the definition of $A_4$ is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) concern the normal subgroups of $A_4$, so normality must be understood.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Parts (b) and (c) ask whether proper normal subgroups or proper subgroups taken together generate $A_4$.

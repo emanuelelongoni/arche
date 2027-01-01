@@ -4,8 +4,10 @@ piles:
   title: Where the steps pile up
   show: 2
   place: after the pause on the painted fractions
-  note: '*Short steps are the whole difficulty.* If all stretches had one length, a child could finish the proof by counting.
-    Watch what changes when each point brings its own length, and who lives at the place that the walk never passes.'
+  note: '*Short steps are the whole difficulty.* Take the numbers from $1$ to $2$, or only the fractions among them. If any
+    two points nearer to each other than one fixed distance $\delta > 0$ had the same colour, one could go from $1$ to $2$
+    in $n$ equal steps with $\frac1n < \delta$, and the colour would never change. Watch what changes when each point brings
+    its own length, and who lives at the place that the walk never passes.'
   items:
   - id: dev.top.connected.intervals.nobody-at-a-border/shrinking-steps
     marks:
@@ -18,8 +20,9 @@ piles:
       load: 1
       belief: Infinitely many steps forward get past every number.
     form: numbers
-    question: Each number $t$ with $1 \le t < 2$ gets a stretch of the length $\frac{2 - t}2$ to both sides. A walker starts
-      at $1$ and always goes forward to the end of the stretch of the place where they stand.
+    question: Each number $t$ with $1 \le t < 2$ gets a stretch that reaches from $t$ to both sides, on each side as far as
+      the distance $\frac{2 - t}2$. A walker starts at $1$ and always goes forward to the end of the stretch of the place
+      where they stand.
     rows:
     - The place after three steps, as a fraction
     - The least upper bound of all places reached
@@ -27,8 +30,9 @@ piles:
     - 15/8
     - '2'
     explanation: From $t$ one gets to $t + \frac{2 - t}2$, halfway to $2$. So the places are $1, \frac32, \frac74, \frac{15}8,
-      \dots$ They never reach $2$, and they pile up there. No stretch of a number below $2$ contains $2$. Only the stretch
-      of $2$ itself does, and it reaches back to all places from some step on.
+      \dots$ After $n$ steps the walker is at $2 - \frac1{2^n}$. So $2$ is the least upper bound, and it is never reached.
+      No stretch of a number below $2$ contains $2$. But each neighbourhood of $2$, however short, contains all places from
+      some step on.
     lean:
       status: open
       scope: To be written.
@@ -83,8 +87,8 @@ piles:
   title: Which parts of the line hold together?
   show: 2
   place: after the set of your own
-  note: '*Look for a missing number.* On the line this decides everything. In the plane it does not, and there it is worth
-    drawing the figure before you answer.'
+  note: '*Look for a missing number between two numbers of the set.* On the line this decides everything, as soon as the set
+    is not empty. In the plane there is no such simple test, and there it is worth drawing the figure before you answer.'
   items:
   - id: dev.top.connected.intervals.nobody-at-a-border/which-parts
     marks:
@@ -163,8 +167,11 @@ piles:
     question: Let $A$ and $B$ be connected parts of the plane that have at least one common point. Do their common points
       always form a connected set?
     answer: false
-    explanation: 'Let $A$ be the upper and $B$ the lower half of a circle, both with their ends. They have exactly two common
-      points. On the line the answer would be yes: if $a < b$ lie in both sets, so do all numbers between them.'
+    explanation: 'Let $A$ be the upper and $B$ the lower half of the circle $x^2 + y^2 = 1$, both with their ends. Each is
+      the image of $[-1, 1]$ under a continuous map, $t \mapsto (t, \sqrt{1 - t^2})$ or $t \mapsto (t, -\sqrt{1 - t^2})$,
+      so each is connected. Their common points are $(-1, 0)$ and $(1, 0)$ only. The function $x$ has the values $-1$ and
+      $1$ there and no value between them, so these two points do not form a connected set. On the line the answer would be
+      yes: if $a < b$ lie in both sets, so do all numbers between them.'
     lean:
       status: open
       scope: To be written.
@@ -266,8 +273,9 @@ piles:
     - Has it values on both sides of the value that it skips?
     answer: 2
     explanation: The function $x - y^2$ is continuous, has the value $1$ at $(1, 0)$ and the value $-1$ at $(-1, 0)$, and
-      never the value $0$ on $X$. The last one skips $0$ too, but all its values are greater than $0$. The first two take
-      every real value on $X$.
+      never the value $0$ on $X$. The last one skips $0$ too, but its values are exactly the numbers greater than $0$, since
+      it has the value $u > 0$ at $(\sqrt u, 0)$. The first two take every real value on $X$. At $(t, 0)$ with $t \ne 0$ both
+      have the value $t$. The value $0$ is taken by $x$ at $(0, 1)$ and by $x + y^2$ at $(-1, 1)$.
     lean:
       status: open
       scope: To be written.
@@ -312,7 +320,9 @@ piles:
     - '1'
     - '3'
     explanation: Behind $[1, 4]$ lie $[-2, -1]$ and $[1, 2]$, but behind $[0, 4]$ lies $[-2, 2]$. The cosine is at least $\frac12$
-      near $0$, near $2 \pi$ and near $4 \pi$. So a set in one piece may come from several.
+      exactly at the numbers whose distance from some multiple of $2 \pi$ is at most $\frac{\pi}3$. In $[0, 4 \pi]$ these
+      are $[0, \frac{\pi}3]$, $[\frac{5 \pi}3, \frac{7 \pi}3]$ and $[\frac{11 \pi}3, 4 \pi]$. So a set in one piece may come
+      from several.
     lean:
       status: open
       scope: To be written.
@@ -331,8 +341,10 @@ piles:
       on every interval inside $[0, 1]$. Must it be continuous?
     answer: false
     explanation: Let $f(0) = 0$ and $f(x) = \sin \frac1x$ for $x > 0$. On an interval that contains $0$ and another point
-      it takes all values from $-1$ to $1$, and elsewhere it is continuous. But it is not continuous at $0$. So the theorem
-      on images cannot be turned round.
+      it takes all values from $-1$ to $1$. For if $\sin \theta = u$, then $f$ has the value $u$ at $\frac1{\theta + 2 \pi
+      n}$, and for large $n$ this number lies in the interval. On an interval without $0$ the function is continuous, so there
+      too it takes every value between any two values that it has on this interval. But it is not continuous at $0$, since
+      it takes the value $1$ as near to $0$ as one likes, and $f(0) = 0$. So the theorem on images cannot be turned round.
     lean:
       status: open
       scope: To be written.

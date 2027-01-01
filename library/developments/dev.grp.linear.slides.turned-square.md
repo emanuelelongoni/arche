@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Mark the two sides at one corner of a square as arrows, $u$ to the right and $v$ upwards. You may do one thing: add a multiple of one arrow to the other. The square then leans over and becomes a parallelogram. Its area stays the same, because base and height do.
+Mark the two sides at one corner of a square as arrows, $u$ to the right and $v$ upwards. You may do one thing: add a multiple of one arrow to the other. If the multiple is not zero, the square leans over and becomes a parallelogram. Take the arrow that has not changed as the base. The tip of the other one moves parallel to it, so the height stays the same, and so does the area.
 
 *Can you turn the square by a quarter in this way?* At the end the first arrow should be $v$ and the second $-u$. And can you exchange the two arrows, so that the first is $v$ and the second $u$?
 
@@ -40,9 +40,9 @@ So the sign is one obstacle. Are there others?
 
 Let $F$ be a field and $n \ge 2$. A *slide* adds $c$ times one vector of an ordered basis of $F^n$ to another one, for some $c$ in $F$. All other vectors stay.
 
-Write the vectors as the columns of a matrix $X$. Let $E_{ij}(c)$ be the matrix with ones on the diagonal and one more entry, $c$, in row $i$ and column $j$, where $i \ne j$. Then $XE_{ij}(c)$ is $X$ with [$c$ times column $i$ added to column $j$][^sides]. So a slide multiplies $X$ from the right by one of the matrices $E_{ij}(c)$. We call these matrices slides, too. (Usual names are *shear* or *transvection* for the movement and *elementary matrix* for $E_{ij}(c)$.)
+Write the vectors as the columns of a matrix $X$. Let $E_{ij}(c)$ be the matrix with ones on the diagonal and one more entry, $c$, in row $i$ and column $j$, where $i \ne j$. Then $XE_{ij}(c)$ is $X$ with [$c$ times column $i$ added to column $j$][^sides]. So a slide multiplies $X$ from the right by one of the matrices $E_{ij}(c)$. We call these matrices slides, too. (For $c \ne 0$ the usual names are *shear* or *transvection* for the movement and *elementary matrix* for $E_{ij}(c)$. For $c = 0$ the slide does nothing.)
 
-[^sides]: From the left the same matrix acts on the rows: $E_{ij}(c)X$ is $X$ with $c$ times row $j$ added to row $i$. On the right a slide changes the basis. On the left it changes the coordinates.
+[^sides]: From the left the same matrix acts on the rows: $E_{ij}(c)X$ is $X$ with $c$ times row $j$ added to row $i$. On the right a slide with $c \ne 0$ changes the basis. On the left it changes the coordinates.
   The usual name of $E_{ij}(c)$ with $c \ne 0$ is *elementary transvection*. There is also [a definition without coordinates](/atom/grp.linear.transvection).
 
 What a slide does, a slide undoes: $E_{ij}(c)E_{ij}(-c) = 1$. And $\det E_{ij}(c) = 1$, since the matrix has zeros on one side of the diagonal and ones on it. So a chain of slides from the basis $X$ to the basis $Y$ is an equation $Y = XE$ with a product $E$ of slides, and then $\det Y = \det X$.
@@ -67,7 +67,7 @@ $$\begin{aligned} \begin{pmatrix} 2 & 3 \\ 3 & 5 \end{pmatrix} &\to \begin{pmatr
 So $X \cdot E_{12}(-1)E_{21}(-1)E_{12}(-1)E_{21}(-1) = 1$. Undo the slides, the last one first: $X = E_{21}(1)E_{12}(1)E_{21}(1)E_{12}(1)$.
 :::
 
-This went well because the numbers were kind. What if the matrix is $\begin{pmatrix} 2 & 0 \\ 0 & \frac12 \end{pmatrix}$? When one [solves equations with row operations](/read/dev.lin.pivot.unique.same-form), one divides the first row by $2$. Here this is not allowed, for it changes the determinant. One may only add.
+This went well because the numbers were kind. Stay with the real numbers for one more example. What if the matrix is $\begin{pmatrix} 2 & 0 \\ 0 & \frac12 \end{pmatrix}$? When one [solves equations with row operations](/read/dev.lin.pivot.unique.same-form), one divides the first row by $2$. Here this is not allowed, for it changes the determinant. One may only add.
 
 :::pause
 How does one make the entry $2$ in the corner a $1$, with slides of rows only?
@@ -107,7 +107,7 @@ The exchange changes the determinant from $d$ to $-d$, with $d \ne 0$. So it is 
 Every invertible matrix over a field $F$ is a product of slides.
 :::
 
-This is false as soon as $F$ has an element $d$ other than $0$ and $1$: the diagonal matrix with $d$ and ones is invertible, and its determinant is not $1$. "Row operations generate all invertible matrices" is true, but there one may also multiply a row by a number.
+This is false as soon as $F$ has an element $d$ other than $0$ and $1$: the diagonal matrix with $d$ and ones is invertible, and its determinant is not $1$. "Row operations generate all invertible matrices" is true, but there one may also multiply a row by any number of the field except $0$.
 
 ::drills reach
 
@@ -115,7 +115,7 @@ This is false as soon as $F$ has an element $d$ other than $0$ and $1$: the diag
 
 Suppose somebody gives you a rule that turns every invertible matrix into an element of an *abelian* group $A$, such that products go to products. The determinant is one such rule, with $A = F^\ast$. So is $\det(g)^2$, or, for real matrices, the sign of the determinant. Are there rules that see something else in a matrix?
 
-In an abelian group the order of a product does not matter. So $\varphi(xyx^{-1}y^{-1}) = 1$ for all matrices $x$ and $y$. Such a product $xyx^{-1}y^{-1}$ is called a *commutator*, and $\varphi$ is blind to it. The question becomes: *which matrices are commutators?* Slides are the first candidates.
+In an abelian group the order of a product does not matter. So $\varphi(xyx^{-1}y^{-1}) = 1$ for all invertible matrices $x$ and $y$. Such a product $xyx^{-1}y^{-1}$ is called a *commutator*, and $\varphi$ is blind to it. The question becomes: *which matrices are commutators?* Slides are the first candidates.
 
 :::pause
 Let $D$ be the diagonal matrix with the entries $d, 1$, and $d \ne 0$. Calculate $D\,E_{12}(a)\,D^{-1}$, and then $D\,E_{12}(a)\,D^{-1}E_{12}(a)^{-1}$. Which slides $E_{12}(c)$ does one get?
@@ -131,6 +131,8 @@ This needs an element $d$ other than $0$ and $1$. The field with two elements ha
 Let $i, j, k$ be three different places. Then
 
 $$E_{ij}(a)\,E_{jk}(b)\,E_{ij}(a)^{-1}E_{jk}(b)^{-1} = E_{ik}(ab) .$$
+
+So these two slides fail to commute exactly if $ab \ne 0$.
 :::
 
 So every slide is a commutator, unless $n = 2$ and $F$ has only two elements. Leave this case aside for a moment. Then $\varphi$ sends every slide to $1$, and in $PgQ = \operatorname{diag}(1, \dots, 1, \det g)$ it does not notice $P$ and $Q$:
@@ -156,7 +158,7 @@ There are [six invertible matrices](/read/dev.grp.linear.count.coin-tosses), and
 :::pause
 The plane over this field has three vectors other than $0$. What does an invertible matrix do with them? Find a homomorphism to $\lbrace 1, -1 \rbrace$ that is not constant.
 +++
-It permutes them. A matrix that leaves all three where they are is the identity. So the six matrices are [all six permutations of three things][^three]. And a permutation has a [sign](/read/dev.grp.permutations.sign.twenty-five-exchanges), $1$ or $-1$, which is multiplicative. A slide fixes one of the three vectors and exchanges the other two. *Its sign is $-1$.*
+It permutes them. A matrix that leaves all three where they are is the identity. So the six matrices are [all six permutations of three things][^three]. And a permutation has a [sign](/read/dev.grp.permutations.sign.twenty-five-exchanges), $1$ or $-1$, which is multiplicative. There are two slides other than the identity, $E_{12}(1)$ and $E_{21}(1)$. Each fixes one of the three vectors and exchanges the other two. *So its sign is $-1$.*
 :::
 
 [^three]: ![three]
@@ -184,7 +186,7 @@ The quarter turn is possible, with three slides. The exchange is not, because it
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To add a multiple of one basis vector to another keeps the determinant, and nothing else is kept. Between two bases with the same determinant there is always a chain of slides.
-- A matrix can be cleared away by slides up to its determinant. If a corner entry is wrong, do not divide. Get help from another row.
+- Slides can turn every invertible matrix $X$ into $\operatorname{diag}(1, \dots, 1, \det X)$. If a corner entry is wrong, do not divide. Get help from another row.
 - To find all homomorphisms to abelian groups, look for commutators. What is a product of commutators is invisible.
 - Every homomorphism from the invertible matrices to an abelian group depends only on the determinant, except for two rows over the field with two elements. There one also sees the sign of a permutation.
 :::
@@ -194,23 +196,23 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.grp.invertible.counting-homomorphisms
 
 :::write whole-numbers proof | Slides with whole numbers
-Now all entries are whole numbers, and a slide may add only whole multiples.
+Now all entries are integers, and a slide may add only integer multiples. Negative integers and zero are allowed, too.
 
 (a) Go by slides of the columns from $\begin{pmatrix} 7 & 5 \\ 4 & 3 \end{pmatrix}$ to the identity.
 
-(b) Show that every $2 \times 2$ matrix of whole numbers with determinant $1$ is a product of such slides.
+(b) Show that every $2 \times 2$ matrix of integers with determinant $1$ is a product of such slides.
 
-(c) A parallelogram has its corners at points with whole coordinates, one of them at $0$, and its area is $1$. Show that whole slides lead from its sides to the sides of the unit square, if the sides are taken in the right order.
+(c) A parallelogram has its corners at points with integer coordinates, one of them at $0$, and its area is $1$. Show that such slides lead from its sides to the sides of the unit square, if the sides are taken in the right order.
 +++ hint
-Look only at the first row. What does one do with two whole numbers when one subtracts one from the other again and again?
+Look only at the first row. What does one do with two integers when one subtracts one from the other again and again?
 +++ hint
-Along the way a quarter turn may help. It is made of three slides with the factors $1$ and $-1$.
+Along the way the three slides may help that turned the square at the beginning. What do they do with any two columns?
 +++
 (a) Subtract the second column from the first: $\begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$. Subtract twice the first from the second: $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Subtract the second from the first: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. Subtract the first from the second.
 
-(b) Let the first row be $(a, b)$. As $ad - bc = 1$, the two numbers have no common divisor other than $1$ and $-1$. Division with remainder replaces the larger one, in absolute value, by its remainder: this is a slide of columns. As in Euclid's algorithm one entry becomes $0$ in the end. The common divisors of the row stay the same all the time, so the other entry is $1$ or $-1$. A quarter turn sends the columns $(x, y)$ to $(y, -x)$. By at most three quarter turns the row becomes $(1, 0)$. The determinant is still $1$, so the matrix is $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$, and one more slide gives the identity. All steps were whole slides, and they can be undone by whole slides.
+(b) Let the first row be $(a, b)$. As $ad - bc = 1$, the two numbers have no common divisor other than $1$ and $-1$. While both are different from $0$, choose one with the greatest absolute value (either of them, if there is a tie). Subtract from it the integer multiple of the other one that leaves a remainder of smaller absolute value than the other one. This is a slide of columns. As in Euclid's algorithm one entry becomes $0$ in the end, because the sum of the absolute values gets smaller each time. The common divisors of the row stay the same all the time, so the other entry is $1$ or $-1$. The three slides that turned the square send any two columns $(x, y)$ to $(y, -x)$. If one does this at most three times, the row becomes $(1, 0)$. The determinant is still $1$, so the matrix is $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$, and one more slide gives the identity. All steps were slides with integer multiples, and such slides also undo them.
 
-(c) The sides are the columns of a matrix of whole numbers with determinant $1$ or $-1$. In the second case take them in the other order. By (b) the matrix is a product of slides, and undoing them leads to the identity, whose columns are the sides of the unit square.
+(c) The sides are the columns of a matrix of integers with determinant $1$ or $-1$. In the second case take them in the other order. By (b) the matrix is a product of slides, and undoing them leads to the identity, whose columns are the sides of the unit square.
 :::
 
 :::write by-and-by proof | Without a jump
@@ -220,5 +222,5 @@ How would you do a single slide little by little?
 +++
 Write $g$ as a product of slides $E_{ij}(c)$, one for each of finitely many triples $(i, j, c)$. For $n = 1$ there is nothing to do. Replace each $c$ by $tc$. The product $g(t)$ of the slides $E_{ij}(tc)$ has determinant $1$ for each $t$, its entries are polynomials in $t$, it is $1$ for $t = 0$, and it is $g$ for $t = 1$.
 
-To a matrix of determinant $-1$ there is no such path. The determinant along the path would be a polynomial in $t$ that is $1$ for $t = 0$ and $-1$ for $t = 1$. So it would be $0$ somewhere between, [because a continuous function skips no value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), and there the matrix is not invertible.
+To a matrix of determinant $-1$ there is no such path, even if we ask only that the entries are continuous in $t$. The determinant is a polynomial in the entries, so along the path it would be a continuous function of $t$ that is $1$ for $t = 0$ and $-1$ for $t = 1$. So it would be $0$ somewhere between, [because a continuous function skips no value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), and there the matrix is not invertible.
 :::

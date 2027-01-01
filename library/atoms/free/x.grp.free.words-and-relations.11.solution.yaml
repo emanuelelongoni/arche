@@ -16,6 +16,22 @@ references:
 - grp.foundations.conjugate-power
 - grp.free.eg-q8-from-a-template
 - grp.free.pair-square-and-collapse
+requires:
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The ordering argument uses $a^{-1}$, $z^{-1}$ and $a^{-2}$ when line A computes $a z^{-1}=a^{-1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step $a^2=a^{-2}$ gives $a^4=e$, and line A uses $a\,a^{-2}=a^{-1}$ by the laws of integral exponents.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Line E is valid because cancelling $a$ on the left in $a^2=abab$ produces $a=bab$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Line F uses $(b a b^{-1})^2=b a^2 b^{-1}$, an instance of taking a power of a conjugate.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The quaternion group shows line D is false because $A^2=B^2$ while $AB=C$ and $BA=-C$.
 annotations:
   technique_note:
   - None from the registry. The chain is ordinary algebra with the relations.

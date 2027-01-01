@@ -19,6 +19,34 @@ techniques: []
 references:
 - grp.cosets.normal-subgroup
 - grp.series.subnormal-closure-properties
+requires:
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Part (a) is the intersection clause of the closure theorem and part (c) cites its conjugation clause.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The counterexample says that normality of $H$ in the abelian group $K$ makes $H$ subnormal in $K$, and part (c) works with the defect.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The counterexample is built inside $S_4$ with explicit permutations.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroup $K$ is called a Klein four-group, so the reader needs the definition of this abelian group before applying that all subgroups of an abelian group are normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $K$ is a Klein four-group, so the theorem that every subgroup of an abelian group is normal gives $H$ normal in $K$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The assertion that the normal closure contains all six transpositions uses that two permutations in $S_4$ are conjugate exactly when they have the same cycle type, so every transposition is conjugate to $(1\,2)$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Once the normal closure contains every transposition, the conclusion that it is all of $S_4$ uses that the transpositions generate $S_4$.
+- atom: grp.series.normal-closure-series
+  capability: apply
+  reason: The conclusion that $H$ is not subnormal in $S_4$ uses the criterion that its normal closure series stalls at $S_4$ and never reaches $H$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: For part (c) the proof transports the whole chain by conjugation and uses that conjugation is an automorphism of $G$.
 annotations:
   technique_note:
   - None from the registry. Each part applies [[grp.series.subnormal-closure-properties]] or produces

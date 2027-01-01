@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.geo.circles.vectors.circle-and-line, dev.geo.circles.keeps.chain-of-coins]
 ---
 
-Take a circle of radius $1$ with two circles of radius $\frac12$ in it. Fill every gap with the circle that touches all three sides of it. Now there are new gaps. Fill them, too, and go on for ever.
+Take a circle of radius $1$, and put two circles of radius $\frac12$ side by side into it, so that they touch each other and the large one. Fill every gap with the circle that touches all three sides of it. Now there are new gaps. Fill them, too, and go on for ever.
 
 ::live geo-circles/own-packing
 
@@ -25,7 +25,7 @@ We use the [*curvature*](/read/dev.geo.curves.wheel.three-drivers), one over the
 
 Take three circles that touch each other in three different points. How large is a fourth one that touches all three? With the Pythagorean theorem one gets a quadratic equation, and in each step a square root. That the roots always disappear then looks like luck.
 
-*But a quadratic equation has two solutions, and there are two places for the fourth circle.* One lies in the gap between the three. The other one lies on the other side, or goes around them, or is a line.
+*But there are two places for the fourth circle, and they belong to the two solutions of the equation.* (The places are always different. The sizes can be equal. Then the equation for the size has a double solution.) One lies in the gap between the three. The other one lies on the other side, or goes around them, or is a line.
 
 :::pause
 Look at the first three circles, with the curvatures $-1$, $2$, $2$. Which are the two circles that touch all three? Then take $2$, $2$ and $3$. One circle that touches all three is the large one. Where is the other one?
@@ -58,12 +58,12 @@ $\langle n, v_1\rangle = 1 - 1 - 1 = -1$, and the same for $v_2$ and $v_3$. *So 
 
 So $u = n + e$ with $\langle e, v_i\rangle = 0$ for all three $i$. The space has dimension $4$. So the vectors that are perpendicular to $v_1, v_2, v_3$ form a line. (The three vectors are independent: if $\sum c_iv_i = 0$, multiply by $v_i$. This gives $2c_i = c_1 + c_2 + c_3$ for each $i$. So all $c_i$ are equal to one $c$ with $2c = 3c$, and $c = 0$.)
 
-Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then $d_0$ has a multiple $d$ with $\langle d, d\rangle = 1$.
+Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then $d_0$ has a multiple $d$ with $\langle d, d\rangle = 1$. The vector $-d$ is another one, and we take the one whose first entry is not negative. (If the first entry is $0$, we may take either.)
 
 :::pause
 Find all solutions $u = n + td$ of $\langle u, u\rangle = 1$.
 +++
-$\langle n + td, n + td\rangle = -3 + 0 + t^2$, because $\langle n, d\rangle = 0$. This is $1$ for $t = 2$ and $t = -2$. *So there are exactly two solutions, $n + 2d$ and $n - 2d$.*
+$\langle n + td, n + td\rangle = -3 + 0 + t^2$, because $\langle n, d\rangle = 0$. This is $1$ for $t = 2$ and $t = -2$. *So there are exactly two solutions, $u_+ = n + 2d$ and $u_- = n - 2d$.*
 :::
 
 Now look at their sum. The vector $d$, in which the square root is hidden, has disappeared:
@@ -108,7 +108,7 @@ The vectors $(k, w, -k)$ have the length $|w|^2 + k^2$. How large is the space o
 It has dimension $3$, and all its vectors except $0$ have a positive length. A plane and a space of dimension $3$ in a space of dimension $4$ have a common line, because $2 + 3 > 4$. So every plane contains a vector of positive length. *There is no room for two perpendicular directions with a minus.*
 :::
 
-So $d$ exists, and it is the vector of a circle or line. As it is perpendicular to $v_1, v_2, v_3$, its circle crosses the three at right angles, and it goes through the three points of contact. The reflection $v \mapsto v - 2\langle v, d\rangle d$ leaves the three in their places and exchanges $u_+$ and $u_-$. *So the inversion in this circle exchanges the two places.*
+So $d$ exists, and it is the vector of a circle or line. As it is perpendicular to $v_1, v_2, v_3$, its circle crosses the three at right angles, and it goes through the three points of contact. The reflection $v \mapsto v - 2\langle v, d\rangle d$ leaves the three in their places and exchanges $u_+$ and $u_-$. *So the inversion in this circle exchanges the two places.* (If the first entry of $d$ is $0$, it is a line, and the inversion is the mirror at this line. Then the two places have the same curvature. This is so for the three circles at the beginning.)
 
 *Can a circle touch the three with other signs?* If each of its two sides overlaps at least one of them, one gets the product $1$ with some and $-1$ with others. [One can show](/atom/geo.circles.fourth-circle.proof) that then it is one of the three circles itself.
 
@@ -130,25 +130,27 @@ Every curvature in this figure leaves the remainder $2$, $3$, $6$ or $11$ after 
 
 The large circle fits, too: $-1$ leaves the remainder $11$.
 
-What is excluded does not come. But does everything come that is not excluded? The first numbers are $2, 3, 6, 11, 14, 15, 18, 23, 26, 27, 30, \dots$ and none is missing for a long time. The first one that is missing is $78$. It has the right remainder, and it is no curvature. After it there are more, but they become rare. Summer Haag, Clyde Kertzer, James Rickards and Katherine Stange found by computer that up to $10^{10}$ only $61$ are missing, the largest being $97\,287$. *Whether there are any beyond, nobody knows.* For many other figures of this kind one had believed for twenty years that all large numbers with a good remainder come. In 2023 the same four people proved that this is false for all such figures (with curvatures without a common factor) except two types. Our figure belongs to one of the two, and their reason does not apply to it.
+What is excluded does not come. But does everything come that is not excluded? The first numbers are $2, 3, 6, 11, 14, 15, 18, 23, 26, 27, 30, \dots$ and none is missing for a long time. [The first one that is missing is $78$.][^search] It has the right remainder, and it is no curvature. After it there are more, but they become rare. Summer Haag, Clyde Kertzer, James Rickards and Katherine Stange found by computer that up to $10^{10}$ only $61$ are missing, the largest being $97\,287$. *Whether there are any beyond, nobody knows.* For many other figures of this kind one had believed for twenty years that all large numbers with a good remainder come. In 2023 the same four people proved that this is false for all such figures (with curvatures without a common factor) except two types. Our figure belongs to one of the two, and their reason does not apply to it.
+
+[^search]: *How one sees it.* Let $a \le b \le c \le d$ be the curvatures of four circles of the figure that touch each other. When one goes on filling gaps, one replaces $a$, $b$ or $c$. (To replace $d$ means to go back, or it is the step from $3$ to the other $3$ at the beginning, which gives the same four numbers.) The new number is at least $2(a + b + d) - c$, and this is larger than $d$, because $a + b > 0$ and $d \ge c$. So the largest number grows in each step, and one can stop as soon as it is larger than $78$. There remain $31$ different quadruples, the first one included. They contain all allowed numbers from $1$ to $77$, but not $78$.
 
 ::drills remainders
 
 :::write whole-proof proof | Why the root disappears
-Three circles touch each other in three different points, and $v_1, v_2, v_3$ are their vectors with $\langle v_i, v_j\rangle = -1$. Find without looking back all vectors $u$ with $\langle u, u\rangle = 1$ and $\langle u, v_i\rangle = -1$ for $i = 1, 2, 3$. Then prove that all curvatures of the figure at the beginning are whole numbers. You may use that a vector $d$ with $\langle d, d\rangle = 1$ exists that is perpendicular to the three, and that every other such vector is a multiple of $d$.
+Three circles touch each other in three different points, and $v_1, v_2, v_3$ are their vectors, with $\langle v_i, v_i\rangle = 1$, and $\langle v_i, v_j\rangle = -1$ for $i \ne j$. Find without looking back all vectors $u$ with $\langle u, u\rangle = 1$ and $\langle u, v_i\rangle = -1$ for $i = 1, 2, 3$. Then prove that all curvatures of the figure at the beginning are whole numbers. You may use that a vector $d$ with $\langle d, d\rangle = 1$ exists that is perpendicular to the three, and that every other such vector is a multiple of $d$.
 +++ hint
 One vector that satisfies the linear equations is easy to guess.
 +++
 Let $n = v_1 + v_2 + v_3$. Then $\langle n, v_i\rangle = 1 - 1 - 1 = -1$, and $\langle n, n\rangle = -3$. If $u$ satisfies the three linear equations, then $u - n$ is perpendicular to all $v_i$, so $u = n + td$. Then $\langle u, u\rangle = -3 + t^2$, since $\langle n, d\rangle = 0$. So $u = n \pm 2d$.
 
-The sum of the two solutions is $2n$. The curvature is the first entry, so $k_+ + k_- = 2(k_1 + k_2 + k_3)$. At the beginning there are four circles that touch each other, with the curvatures $-1, 2, 2, 3$. Each new circle touches three circles that touch each other, and the other place next to these three is already taken by a circle of the figure. By induction the four curvatures are whole. So the new curvature $k_- = 2(k_1 + k_2 + k_3) - k_+$ is whole, too.
+The sum of the two solutions is $2n$. The curvature is the first entry, so $k_+ + k_- = 2(k_1 + k_2 + k_3)$. At the beginning there are four circles that touch each other, with the curvatures $-1, 2, 2, 3$. Each new circle touches three circles that touch each other, and the other place next to these three is already taken by a circle of the figure. By induction the four curvatures are whole. If the circle in the other place has the curvature $k$, the new one has $2(k_1 + k_2 + k_3) - k$. So it is whole, too.
 :::
 
 :::recall guess
 The curvatures of the two circles that touch all three add up to twice the sum of the three. So a new one is a whole number if the old ones are. This was your guess:
 :::
 
-If one looks for *one* place, a square root comes. If one looks for both together, it goes. This happens with every quadratic equation, and here the second solution was in the figure from the beginning. The chain with the curvatures $n^2 + 2$ is a part of our figure. [There the whole numbers came from a stack of coins.](/read/dev.geo.circles.keeps.chain-of-coins)
+If one looks for *one* place, a square root comes. If one looks for both together, it goes. The sum of the two solutions of a quadratic equation never needs a root. And here one of the two is always there already: a new circle divides its gap into three new ones, and for each of these the third circle of the old gap is the other place. The chain with the curvatures $n^2 + 2$ is a part of our figure. [There the whole numbers came from a stack of coins.](/read/dev.geo.circles.keeps.chain-of-coins)
 
 In space there is one direction more. Then the vectors perpendicular to three given ones form a plane, and [instead of two places there is a ring of them](/read/dev.geo.circles.balls.always-six).
 
@@ -176,7 +178,7 @@ Use the formula with the root.
 +++
 (a) $k_\pm = 3 \pm 2\sqrt3$. The small one in the middle has the radius $\frac1{3 + 2\sqrt3} = \frac{2\sqrt3 - 3}3 \approx 0.155$. For the other place $3 - 2\sqrt3 \approx -0.464$, so it is a circle around the three with the radius $\frac1{2\sqrt3 - 3} = \frac{2\sqrt3 + 3}3 \approx 2.155$.
 
-(b) No. And no stretching helps: it multiplies all curvatures by the same number, and the quotient of $3 + 2\sqrt3$ and $1$ is not rational. *That the root disappears needs four circles with whole curvatures to begin with.*
+(b) No. And no stretching helps: it multiplies all curvatures by the same number, and the quotient of $3 + 2\sqrt3$ and $1$ is not rational. *In the sum of the two places the root always disappears. But only if the first four curvatures are whole does it follow that all are.*
 :::
 
 :::write fractions-circles proof | A circle over every fraction
@@ -195,7 +197,7 @@ $$\begin{gathered}
 \end{gathered}$$
 As the fractions are different, $ps - qr$ is a whole number other than $0$. So this is never negative, and it is $0$ exactly for $ps - qr = \pm1$.
 
-(b) That of $\frac{p + r}{q + s}$. We have $(p + r)q - (q + s)p = rq - sp = \mp1$ and $(p + r)s - (q + s)r = ps - qr = \pm1$. So the fraction is in lowest terms, and by (a) its circle touches both. It lies between the two others. Between them there is only one circle that touches all three, since the second place is not there. In curvatures: $0 + 2q^2 + 2s^2 \pm 2\sqrt{4q^2s^2} = 2(q \pm s)^2$. *Here the sum of the two places is the equation $(q + s)^2 + (q - s)^2 = 2(q^2 + s^2)$.*
+(b) That of $\frac{p + r}{q + s}$. We have $(p + r)q - (q + s)p = rq - sp = \mp1$ and $(p + r)s - (q + s)r = ps - qr = \pm1$. So the fraction is in lowest terms, and by (a) its circle touches both. It lies between the two others. It is the only one between them. For let a circle of radius $t$ touch the line at a point strictly between the two fractions, and let it touch both circles. Then it lies above the line. And it touches them from outside: if one of two circles on the same side of a line lies in the other and both touch the line, they touch it at the same point. So by the Pythagorean theorem the points where the two touch the line are at the distance $2\sqrt{\frac t{2q^2}} = \frac{\sqrt{2t}}q$. For the other one it is $\frac{\sqrt{2t}}s$. Together this is $\bigl|\frac pq - \frac rs\bigr| = \frac1{qs}$. So $\sqrt{2t} = \frac1{q + s}$, and this fixes the radius and the point. In curvatures: $0 + 2q^2 + 2s^2 \pm 2\sqrt{4q^2s^2} = 2(q \pm s)^2$. *Here the sum of the two places is the equation $(q + s)^2 + (q - s)^2 = 2(q^2 + s^2)$.*
 :::
 
 :::write strip proof | Between two lines

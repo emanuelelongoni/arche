@@ -17,7 +17,7 @@ The proof with the twin of $\sqrt2$ for sheets of paper is the usual one with a 
 
 ## On trust
 
-In the main line only the full price $120$ of $x^5 - x - 1$, which the linked atom proves. For $x^4 - x - 1$ the linked readings contain the tests by a cubic, and the text gives the cubic. The theorem of Artin and Schreier is only reported. The complete answer for all ratios of rectangles and the section "Still open" are reports without proof.
+In the main line only the full price $120$ of $x^5 - x - 1$, which the linked atom proves. For $x^4 - x - 1$ the linked readings contain the tests by a cubic. The text gives the cubic, the price of its roots and the proof that the quartic is irreducible. The theorem of Artin and Schreier is only reported. The complete answer for all ratios of rectangles and the section "Still open" are reports without proof.
 
 ## Theorems
 
@@ -29,7 +29,7 @@ These atoms say something near to a claim of the text. They are on the branch `c
 | Prices multiply | `fld.tower.degree` |
 | All roots at once | `ring.splitting.field` |
 | The full price for $x^5 - x - 1$ | `fld.equation.eg-all-permutations` |
-| $x^4 + x^3 + x^2 + x + 1$ is irreducible | `ring.reduction.prime-sum` |
+| $x^4 + x^3 + x^2 + x + 1$ is irreducible | `ring.reduction.prime-sum` over the integers, `ring.content.transfer` for the step to $\mathbb{Q}$ |
 | Numbers without a price; $\pi$ | `set.size.algebraic`, `nt.transc.values` |
 | Rectangles cut into squares | `comb.tilings.squares` |
 | Pieces on both sides | `fld.adjoin.reciprocity` |

@@ -14,3 +14,19 @@ refutes: grp.abelian.false-unique-subgroup-of-order-p-nonabelian
 references:
 - grp.pgroups.false-unique-subgroup-of-order-p-cyclic
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness takes $Q_8$ as its counterexample, so the definition of that group is needed to identify it.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The quoted orders of the elements of $Q_8$, and its unique element of order $2$, follow from the multiplication rules of this theorem.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness lists the orders of the elements of $Q_8$ as $1$, $2$ and $4$ and uses its unique element of order $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness concludes that $Q_8$ is not cyclic, which is stated using the definition of a cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since no element of $Q_8$ has order $8$, a cyclic group of order $8$ would need a generator whose order is $8$, so $Q_8$ is not cyclic.

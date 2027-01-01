@@ -36,7 +36,7 @@ $h$ is lost exactly if $n$ divides $mh$, that is, if $N=mh$ is a common multiple
 In this description $m$ and $n$ play the same part. So for the clock with $m$ hours, multiplied by $n$, one gets the same list.
 
 :::recall guess
-The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ only $0$ and $24$ are there between $0$ and $47$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one between $0$ and $48$ that stands at the top of both clocks.
+The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\frac Nn$. It respects sums. For $6$ and $8$ the common multiples $N$ with $0\le N<48$ are $0$ and $24$. So $4$ goes to $24$ and then to $3$. [The number 24][^wound] is the only one with $0<N<48$ that stands at the top of both clocks.
 :::
 
 [^wound]: ![wound]
@@ -44,7 +44,7 @@ The way from one clock to the other is: from $h$ to $N=mh$, and from $N$ to $\fr
 
 ::live mod-glue/wind
 
-How many are there? The common multiples are the multiples of the smallest one, $l$, and up to $mn$ there are $\frac{mn}l$ of them. This is the greatest common divisor.
+How many are there? Let $g$ be the greatest common divisor of $m$ and $n$. As $\frac mg$ and $\frac ng$ are coprime, $n$ divides $mh$ exactly if $\frac ng$ divides $h$. So the common multiples are the multiples of $l=\frac{mn}g$, the smallest positive one. From $0$ to $mn-1$ these are $0,l,2l,\ldots,(g-1)l$. *There are $g$ of them.* For $6$ and $8$ they are $0$ and $24$.
 
 ::drills lost
 
@@ -58,9 +58,9 @@ Take $A=6\mathbb Z$ in $B=\mathbb Z$ and $M=\mathbb Z/8$. What are $M\otimes A$ 
 Both groups $A$ and $B$ have a basis with one element, so both tensor products are $\mathbb Z/8$. The generator $6$ of $A$ becomes $6\cdot1$. So the map is the multiplication by $6$ on $\mathbb Z/8$. It loses the hour $4$.
 :::
 
-The clock with $6$ hours is $B/A$. So we have *two* modules, $\mathbb Z/8$ and $\mathbb Z/6$, and one asks what the first one loses at the relations of the second one. The opening says that one may exchange the two. This is always so.
+The clock with $6$ hours is $B/A$. So we have *two* modules, $\mathbb Z/8$ and $\mathbb Z/6$, and one asks what the first one loses at the relations of the second one. The opening says that one may exchange the two. This is always so, if one describes the modules by generators and relations.
 
-First take two ideals $I$ and $J$ of $R$. What does $R/J$ lose at the relations $I$ of $R/I$? The product $(R/J)\otimes I$ is $I/IJ$, since an element of $J$ on the left kills everything. It goes to $(R/J)\otimes R=R/J$.
+First take two ideals $I$ and $J$ of $R$. What does $R/J$ lose at the relations $I$ of $R/I$? [Tensoring $J\to R\to R/J\to0$ with $I$](/atom/mod.exact.tensor) gives an exact sequence. So $(R/J)\otimes I$ is $I$ modulo the image of $J\otimes I$, and this image is $IJ$. It goes to $(R/J)\otimes R=R/J$.
 
 :::pause
 Which elements of $I/IJ$ go to $0$ in $R/J$? What do you get for $I=6\mathbb Z$ and $J=8\mathbb Z$?
@@ -81,9 +81,9 @@ and so also to the kernel of $M\otimes L\to M\otimes Q$. This module is called $
 For ideals $I$ and $J$ one gets $\operatorname{Tor}_1(R/I,R/J)\cong(I\cap J)/IJ$.
 :::
 
-The word comes from *torsion*, [an old name][^torsion] for elements that a multiple kills.
+The word comes from *torsion*, [an old name][^torsion] for the elements of an abelian group that some positive whole number kills.
 
-[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist, such as the Klein bottle.
+[^torsion]: Torsion means twisting. The name comes from topology, where such elements occur for closed surfaces with a twist. An example is the Klein bottle. One gets it from a square by gluing its sides in pairs. Round the square one reads $a,b,a^{-1},b$. All four corners become one point, so $a$ and $b$ are closed ways. The first homology group consists of the sums $ma+nb$ with integers $m,n$, modulo the borders of the faces. There is only one face, and its border is $a+b-a+b=2b$. So the group is $\mathbb Z\oplus\mathbb Z/2$, and $b$ has the order $2$.
 
 :::write tor-symmetric proof | Why both sides lose the same
 Tensoring has one good property: [if $L\to Q\to N\to0$ is exact, then so is $K\otimes L\to K\otimes Q\to K\otimes N\to0$](/atom/mod.exact.tensor). So $K\otimes N$ is $K\otimes Q$ modulo the image of $K\otimes L$. Use this to prove the theorem.
@@ -111,7 +111,7 @@ No. It measures what the *relations* have in common, beyond the products. $\math
 
 ## Two lines and one point
 
-Let $R=k[x,y]$ be the ring of polynomials in two variables over a field $k$. An ideal belongs to a place where all its elements are $0$. Take $I=(x)$ and $J=(y)$, two lines. If $x$ and $y$ divide a polynomial, then $xy$ does. So $I\cap J=IJ$, and $\operatorname{Tor}_1(R/I,R/J)=0$.
+Let $R=k[x,y]$ be the ring of polynomials in two variables over a field $k$. To an ideal belongs the set of the points of $k^2$ at which all its polynomials are $0$. Take $I=(x)$ and $J=(y)$. Their sets are two lines, the axes. If $x$ and $y$ divide a polynomial, then $xy$ does. So $I\cap J=IJ$, and $\operatorname{Tor}_1(R/I,R/J)=0$.
 
 :::pause
 Now let both be the origin, $I=J=(x,y)$. What do you get?
@@ -119,11 +119,11 @@ Now let both be the origin, $I=J=(x,y)$. What do you get?
 $I\cap J=I$, and $IJ=I^2$ consists of the polynomials without constant and linear terms. So $I/I^2$ has the basis $x,y$ over $k$, and the dimension is $2$.
 :::
 
-Two lines in the plane meet at a point, and this is what one expects. Two points in the plane should not meet at all. If they do, there is a surplus. *Here Tor counts it: the two directions in which one could have moved one of them away.* We only mention that this is the beginning of a theory of intersections.
+The two axes meet at one point, and this is what one expects of two lines. Two points in the plane should not meet at all. If they do, there is a surplus. *Here it is the two-dimensional space of the linear terms at the origin.* They are the two coordinates by which one could move one of the points away from the other. We only mention that this is the beginning of a theory of intersections.
 
 ## The sequence goes on to the left
 
-If $A\to B\to C\to0$ is exact, then so is $M\otimes A\to M\otimes B\to M\otimes C\to0$. On the left something may be lost. [For the maps from a module](/read/dev.mod.glue.six.spiral-staircase) the sequence broke off on the right and could be continued. Here one can continue it to the left.
+If $A\to B\to C\to0$ is exact, then so is $M\otimes A\to M\otimes B\to M\otimes C\to0$. On the left something may be lost. [For the maps from a module](/read/dev.mod.glue.six.spiral-staircase) the sequence broke off on the right and could be continued. Here one can continue it to the left, if the map $A\to B$ is injective.
 
 :::atom mod.glue.six-left | The sequence goes on to the left
 Let $A$ be a submodule of $B$ and $C=B/A$, and let $M$ be a module over the same commutative ring. This sequence is exact:
@@ -132,7 +132,7 @@ $$\begin{aligned}\operatorname{Tor}_1(M,A)&\to\operatorname{Tor}_1(M,B)\\ &\to\o
 
 So what $M\otimes A$ loses in $M\otimes B$ is $\operatorname{Tor}_1(M,C)$, up to what already comes from $\operatorname{Tor}_1(M,B)$. For $B=\mathbb Z$ and $A=6\mathbb Z$ this is the opening.
 
-The proof is again a walk through [a diagram with two rows][^rows]. Let $M=P/K$. In the upper row stand $K\otimes A$, $K\otimes B$ and $K\otimes C$, and in the lower row $P\otimes A$, $P\otimes B$ and $P\otimes C$. The kernels of the vertical maps are the three modules $\operatorname{Tor}_1$, and what they do not reach are $M\otimes A$, $M\otimes B$ and $M\otimes C$.
+The proof is again a walk through [a diagram with two rows][^rows]. Let $M=P/K$, where $P$ has a basis. In the upper row stand $K\otimes A$, $K\otimes B$ and $K\otimes C$, and in the lower row $P\otimes A$, $P\otimes B$ and $P\otimes C$. The upper row is exact up to $K\otimes C\to0$. The lower one is exact with $0$ at both ends, because $P$ has a basis. The kernels of the vertical maps are the three modules $\operatorname{Tor}_1$. The lower modules modulo the images of the vertical maps are $M\otimes A$, $M\otimes B$ and $M\otimes C$. So [the snake lemma](/atom/mod.exact.snake) gives the whole sequence. It also says that for these $P$ and $K$ the map $\delta$ does not depend on which element over the given one one takes. Here is one place by hand.
 
 [^rows]: ![rows]
   The way of $\delta$: begin at the upper right with an element that goes to $0$ below, take something over it, go down, and find it on the left.
@@ -194,9 +194,17 @@ For (4) build a group of fractions $\frac bd$ with $b\in B$, and a bilinear map 
 
 2. Let $A\subseteq B$. An element of $\mathbb Q\otimes A$ is a finite sum of some $\frac{p_i}{q_i}\otimes a_i$. With a common denominator $d$ it is $\sum\frac{r_i}d\otimes a_i=\frac1d\otimes\sum r_ia_i=\frac1d\otimes a$. If it goes to $0$ in $\mathbb Q\otimes B$, then $ka=0$ for some $k\ge1$. So $\frac1d\otimes a=\frac k{kd}\otimes a=\frac1{kd}\otimes ka=0$ in $\mathbb Q\otimes A$.
 
-3. The sequence for $M=N$, $A=\mathbb Z$ and $B=\mathbb Q$ begins with $\operatorname{Tor}_1(N,\mathbb Q)$, which is $0$, since $\mathbb Q$ is flat. So $\operatorname{Tor}_1(N,\mathbb Q/\mathbb Z)$ is the kernel of $N\otimes\mathbb Z\to N\otimes\mathbb Q$, that is, of $n\mapsto n\otimes1$. By the claim $n\otimes1=0$ only if $kn=0$ for some $k\ge1$. And if $kn=0$, then $n\otimes1=n\otimes\frac kk=kn\otimes\frac1k=0$. By the symmetry this is also $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,N)$.
+3. The sequence for $M=N$, $A=\mathbb Z$ and $B=\mathbb Q$ begins with $\operatorname{Tor}_1(N,\mathbb Z)$, $\operatorname{Tor}_1(N,\mathbb Q)$ and $\operatorname{Tor}_1(N,\mathbb Q/\mathbb Z)$. The first two are $0$, since $\mathbb Z$ and $\mathbb Q$ are flat. So $\operatorname{Tor}_1(N,\mathbb Q/\mathbb Z)$ is the kernel of $N\otimes\mathbb Z\to N\otimes\mathbb Q$, that is, of $n\mapsto n\otimes1$. By the claim $n\otimes1=0$ only if $kn=0$ for some $k\ge1$. And if $kn=0$, then $n\otimes1=n\otimes\frac kk=kn\otimes\frac1k=0$. By the symmetry this is also $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,N)$.
 
-4. Consider pairs $(b,d)$ with $b\in B$ and $d\ge1$, and let $(b,d)$ and $(b',d')$ count as equal if $k(d'b-db')=0$ for some $k\ge1$. This is [the usual calculation with fractions](/read/dev.ring.points.fractions.in-a-denominator), with one more factor $k$, and the classes $\frac bd$ form a group. The map $(\frac pd,b)\mapsto\frac{pb}d$ is well defined and bilinear. So there is a homomorphism from $\mathbb Q\otimes B$ to this group that sends $\frac1d\otimes b$ to $\frac bd$. If $\frac1d\otimes b=0$, then $\frac bd=0=\frac01$. So $kb=0$ for some $k\ge1$.
+4. Consider pairs $(b,d)$ with $b\in B$ and $d\ge1$, and let $(b,d)$ and $(b',d')$ count as equal if $k(d'b-db')=0$ for some $k\ge1$. This is [the usual calculation with fractions](/read/dev.ring.points.fractions.in-a-denominator), now with numerators in $B$.
+
+*What the rule says.* Call $D$ a common denominator if $D$ is a positive multiple of $d$ and of $d'$. The two pairs count as equal exactly if $\frac Ddb=\frac D{d'}b'$ for some common denominator $D$. For one may take $D=kdd'$, and conversely this equation gives $k(d'b-db')=0$ with $k=D$, after multiplying by $dd'$. If the equation holds for $D$, it holds for each positive multiple of $D$.
+
+*It is an equivalence.* If $(b,d)$ and $(b',d')$ agree at $D$, and $(b',d')$ and $(b'',d'')$ at $D'$, then all three agree at $DD'$.
+
+*One can add.* Let $\frac bd+\frac{b'}{d'}=\frac{d'b+db'}{dd'}$. At a common denominator $D$ of the sum one adds $\frac Ddb$ and $\frac D{d'}b'$. If one replaces the two pairs by equal ones, the numerators agree at a common multiple of all denominators that occur. So the sum is well defined, and the laws of a group follow from those in $B$.
+
+The map $(\frac pd,b)\mapsto\frac{pb}d$ is well defined, for if $\frac pd=\frac{p'}{d'}$, then $d'pb=dp'b$. With a common denominator one sees that it is additive in each variable. So there is a homomorphism from $\mathbb Q\otimes B$ to this group that sends $\frac1d\otimes b$ to $\frac bd$. If $\frac1d\otimes b=0$, then $\frac bd=0=\frac01$. So $kb=0$ for some $k\ge1$.
 :::
 
 :::write greatest-divisor proof | The common divisor kills
@@ -212,5 +220,5 @@ $I\cdot(I\cap J)$ lies in $IJ$. Why?
 
 2. $m\mathbb Z+n\mathbb Z=g\mathbb Z$, where $g$ is the greatest common divisor. So $g$ kills all classes. For $6$ and $8$ we have $g=2$, and on the clock with $8$ hours $2\cdot4=0$, on the clock with $6$ hours $2\cdot3=0$.
 
-3. $I\cap J=(x)$, because $(x)\subseteq(x,y)$. And $IJ=(x^2,xy)$. In $(x)$ each element is $x\,f$, and it lies in $IJ$ exactly if $f\in(x,y)$, that is, if $f$ has no constant term. So the quotient is spanned by the class of $x$, and it has the dimension $1$. A line and a point on it have the surplus $1$, two lines have $0$, and a point taken twice has $2$.
+3. $I\cap J=(x)$, because $(x)\subseteq(x,y)$. And $IJ=(x^2,xy)$. In $(x)$ each element is $x\,f$, and it lies in $IJ$ exactly if $f\in(x,y)$, that is, if $f$ has no constant term. So the quotient is spanned by the class of $x$, and it has the dimension $1$. So this line and the origin on it have the surplus $1$, the two axes have $0$, and the origin taken twice has $2$.
 :::

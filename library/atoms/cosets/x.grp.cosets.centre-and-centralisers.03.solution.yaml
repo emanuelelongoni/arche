@@ -22,6 +22,16 @@ references:
 - grp.cosets.false-abelian-central-quotient
 - grp.linear.heisenberg-group
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The element $M(a,b,c)$ is central exactly when it commutes with every $M(a',b',c')$, which is the definition of the centre.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiplying out $M(a,b,c)\,M(a',b',c')=M(a+a',\,b+b'+ac',\,c+c')$ uses the rule that the rows of the first factor combine the rows of the second.
+- atom: ring.witt.field
+  capability: read
+  reason: The computation cancels $b+b'$ and uses the elements $1$ and $0$ of $F$, so it works with the field operations of $F$.
 annotations:
   technique_note:
   - None from the registry. The solution writes the commuting condition in coordinates and specialises it to two

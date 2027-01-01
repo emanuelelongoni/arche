@@ -5,7 +5,7 @@ export const step = (s, [x, y], m = 1) => (s === "a" ? [x + m * y, y] : s === "A
 /** Histories are written from the last step back, so the last letter acts first. */
 export const run = (word, p, m = 1) => [...word].reverse().reduce((q, s) => step(s, q, m), p);
 export const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-/** The only history of two positive numbers without a common divisor, from (1, 1), the last step first. */
+/** The only history of two positive whole numbers whose greatest common divisor is 1, from (1, 1), the last step first. */
 export const past = (x, y) => {
   let w = "";
   while (x !== y) if (x > y) ((x -= y), (w += "a")); else ((y -= x), (w += "b"));
@@ -17,10 +17,10 @@ export const goalSays = ([x, y], [u, v]) => (x === u && y === v ? "There it is."
 // ---- Bricks: two rows built from the same bricks
 /** What sticks out of the longer row, or null if the rows disagree somewhere. */
 export const over = (top, low) => (top.startsWith(low) ? top.slice(low.length) : low.startsWith(top) ? low.slice(top.length) : null);
-/** A shortest text that can be read in two ways, as two lists of numbers of bricks, or null. */
+/** A shortest text that can be read in two ways, as two lists of numbers of bricks, or null. The first two bricks are different words, so a brick that is given twice counts once. */
 export const twice = (bricks) => {
   const seen = new Set(), row = [];
-  bricks.forEach((u, i) => bricks.forEach((v, j) => { if (i < j && over(u, v) !== null) row.push([[i], [j]]); }));
+  bricks.forEach((u, i) => bricks.forEach((v, j) => { if (i < j && u !== v && over(u, v) !== null) row.push([[i], [j]]); }));
   const text = (l) => l.map((i) => bricks[i]).join("");
   while (row.length) {
     row.sort((p, q) => Math.max(...p.map((l) => text(l).length)) - Math.max(...q.map((l) => text(l).length)));
@@ -32,15 +32,15 @@ export const twice = (bricks) => {
   }
   return null;
 };
-/** The remnants that can ever stick out (Sardinas and Patterson). */
+/** The remnants that can stick out if the first two bricks are different and the shorter row always gets the next brick (Sardinas and Patterson). */
 export const remnants = (bricks) => {
   const out = new Set(), todo = [];
   const add = (r) => { if (r !== null && !out.has(r)) (out.add(r), todo.push(r)); };
-  bricks.forEach((u, i) => bricks.forEach((v, j) => i !== j && add(over(u, v))));
+  bricks.forEach((u) => bricks.forEach((v) => u !== v && add(over(u, v))));
   while (todo.length) { const r = todo.pop(); if (r) for (const b of bricks) add(over(r, b)); }
   return [...out];
 };
-/** The word of which both u and v are repetitions, or null. */
+/** For two bricks that are not empty: the longest word of which both are repetitions, of length gcd(|u|, |v|), or null if there is none. */
 export const root = (u, v) => { const w = u.slice(0, gcd(u.length, v.length)); return u + v === v + u ? w : null; };
 
 // ---- Two machines on the line: D multiplies by l, T multiplies by m and adds 1
@@ -56,7 +56,7 @@ export const machine = (word, l, m) => {
   }
   return [s, c];
 };
-/** The same with ordinary numbers: where the piece [0, p] of the line goes. */
+/** The same with ordinary numbers: the two ends of the image of 0 <= x < p, where p = 1/(1 - m). The left end belongs to it, the right end does not. */
 export const bar = (word, l, m) => {
   let s = 1, c = 0;
   for (const t of [...word].reverse()) t === "D" ? ((s *= l), (c *= l)) : ((s *= m), (c = c * m + 1));
@@ -116,7 +116,7 @@ export const smallSays = (word, p) => {
 };
 export const fooledSay = (word) => { const l = word ? worlds.filter((p) => fooled(word, p)) : []; return word ? (l.length ? `Of the worlds with 3, 5, 7 and 11 it fools: ${l.join(", ")}.` : "It fools none of the worlds with 3, 5, 7 and 11.") : ""; };
 
-// ---- Rounds: x grows by m y, then y falls by m x
+// ---- Rounds: add m y to x, then subtract m times the new x from y
 export const round = ([x, y], m) => { const u = x + m * y; return [u, y - m * u]; };
 export const kept = ([x, y], m) => x * x + y * y + m * x * y;
 export const closing = (k, j = 1) => 2 * Math.sin((Math.PI * j) / k);
@@ -125,7 +125,7 @@ export const shears = (m) => ({ a: [1, m, 0, 1], A: [1, -m, 0, 1], b: [1, 0, m, 
 export const matrix = (word, m) => [...word].reduce((M, s) => mul(M, shears(m)[s]), [1, 0, 0, 1]);
 /** Where one stands after each half round. */
 export const walk = (m, rounds, start = [0, 1]) => { const l = [start]; let p = start; for (let i = 0; i < rounds; i++) { const u = [p[0] + m * p[1], p[1]]; p = [u[0], u[1] - m * u[0]]; l.push(u, p); } return l; };
-/** How near the pair (0, 1) comes to its place in the first rounds: the first round that is best, and how far it is away. */
+/** The first of the rounds 1 to `most` after which the pair (0, 1) is less than 0.02 away from its place, and how far it is away then. Null if it is none of these. */
 export const nearest = (m, most = 40) => {
   const l = walk(m, most).filter((_, i) => i && i % 2 === 0), far = l.map(([x, y]) => Math.hypot(x, y - 1));
   const k = far.findIndex((d) => d < 0.02);
@@ -134,14 +134,24 @@ export const nearest = (m, most = 40) => {
 export const roundsSays = (m) => {
   if (m >= 2) return "The points run away and do not come back.";
   const n = nearest(m);
-  if (!n) return "The points stay on an ellipse. In the first 40 rounds none comes back to the beginning.";
-  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001" : n.far.toFixed(4)} away.`;
+  if (!n) return "The points stay on an ellipse. After none of the first 40 rounds is the point closer than 0.02 to the beginning.";
+  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001 away" : `less than 0.02 away, about ${n.far.toFixed(5)}`}.`;
+};
+/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. If there is none, the end of the slider.
+    m is a setting of the slider or the value √2 − 1 of the button: a value within 5e-10 of a setting counts as this setting. */
+export const nudge = (m, d) => {
+  const q = (m - 0.1) / 0.0005, on = Math.abs(q - Math.round(q)) < 1e-6, k = on ? Math.round(q) + d : d > 0 ? Math.ceil(q) : Math.floor(q);
+  return +(0.1 + 0.0005 * Math.max(0, Math.min(4400, k))).toFixed(4);
 };
 // ---- what the other pieces say
 export const lists = [["a", "aaba", "baab"], ["ab", "abb"], ["aba", "bab", "abab"], ["a", "ab", "bb"]];
-export const bricksSay = (top, low) => {
+/** Whether one of the bricks of the list can be the first one of the empty row, beside a row that is not empty. */
+export const canBegin = (row, list) => list.some((b) => b !== row[0] && over(row.join(""), b) !== null);
+/** `list` holds the bricks that there are. Without it, nothing is said about whether one of them fits. */
+export const bricksSay = (top, low, list) => {
   if (!top.length && !low.length) return "Lay a brick above and a different one below.";
   const s = top.join(""), t = low.join(""), o = over(s, t);
+  if ((!s || !t) && list && !canBegin(s ? top : low, list)) return "No other brick fits at the beginning of the empty row. Take a brick back or begin again.";
   if (!s || !t) return `Now lay another brick ${s ? "below" : "above"}.`;
   return o === "" ? `Both rows are ${s}. It can be read in two ways.` : `${o} sticks out ${s.length > t.length ? "above" : "below"}.`;
 };

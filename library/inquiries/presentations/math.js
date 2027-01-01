@@ -76,9 +76,10 @@ export function cover(n, shapes, cells = tray(n)) {
 
 // ---------- The second floor ----------
 // Triangles and hexagons. The corners are the points x·(1, 0) + y·(1/2, √3/2) with whole x, y
-// that are not both even. The triangles that stand on a tip have the corners (1, 0), (1, 1),
-// (0, 1), moved by even numbers, and a goes round them to the left. Those on a base have the
-// corners (1, 0), (2, -1), (1, -1), and b goes round them to the right.
+// that are not both even. The triangles of a have the corners (1, 0), (1, 1), (0, 1), moved by
+// even numbers, those of b the corners (1, 0), (2, -1), (1, -1). With y upwards, as in a book,
+// a turns left round its triangles and b right. The pieces draw y downwards, and there, as the
+// text says, a turns right and b turns left. `round` counts for the picture with y downwards.
 export function step([x, y], c) {
   const kind = `${x & 1}${y & 1}`; // which of the three corners of its triangle
   const A = { "10": [0, 1], "11": [-1, 0], "01": [1, -1] }, Ai = { "11": [0, -1], "01": [1, 0], "10": [-1, 1] };
@@ -89,7 +90,7 @@ export function step([x, y], c) {
 export const flat = ([x, y]) => [x + y / 2, (y * Math.sqrt(3)) / 2];
 export const walk = (w, p = [1, 0]) => [...w].reduce((l, c) => [...l, step(l.at(-1), c)], [p]);
 
-/** The middles of the triangles and hexagons near a place, in threefold coordinates. */
+/** The triangles and hexagons near a place, each as the list of its corners in the coordinates of `step`. `middle` finds their middles. */
 export function fields(r) {
   const out = [];
   for (let m = -r; m <= r; m += 1) for (let n = -r; n <= r; n += 1) {
@@ -161,6 +162,12 @@ export function sayThirteen(lifted) {
   return `${some(13 - lifted.size, "bar lies", "bars lie")} there. Covered once: ${by[1]}. Covered twice: ${by[2]}. Free: ${by[0]}.`;
 }
 
+/** One filling with clovers alone, for the trays that have one, as places for pressCell. */
+export function clovers(n) {
+  const c = [0, 2, 9, 11].includes(n % 12) ? cover(n, CLOVERS) : null;
+  return c && c.map((cells) => { const up = cells[0][0] !== cells[1][0]; return { what: up ? "up" : "head", place: cells[up ? 0 : 2], turn: 0, cells }; });
+}
+
 // ---------- Two wheels ----------
 /** Where the mark is after each of the four turns, for a rectangle w by h in hundredths. wheel 0 is both. */
 export function mark(w, h) {
@@ -176,7 +183,7 @@ export const TURNS = ["The mark sits where the wheels touch.", "To the right: th
 export function sayWheels(w, h, t) {
   const m = mark(w, h)[t];
   if (t < 4) return TURNS[t];
-  return m.wheel ? "Down: the second wheel has turned back. The mark is not where it was." : "Down: the second wheel has turned back. The mark is back at its place.";
+  return m.wheel ? "Down: the second wheel has turned back. The mark is not where it was. The round is over." : "Down: the second wheel has turned back. The mark is back at its place. The round is over.";
 }
 
 // ---------- Exchanging neighbours ----------
@@ -193,6 +200,8 @@ export function squares(path) {
   }
   return n;
 }
+/** At least so many squares are needed, for each of them changes one of these numbers by 1. In general this
+ * is only a lower bound: for abABaabABAbaaBAA it is 0. For the words in SWAPS it is reached: see check.mjs. */
 export const least = (w) => [...squares(board(w)).values()].reduce((s, k) => s + Math.abs(k), 0);
 export function saySwap(first, w, cost) {
   const n = least(first), so = `${some(cost, "square")} laid.`;

@@ -4,8 +4,7 @@ piles:
   title: Can one still get there?
   show: 2
   place: after the comparison of chance and the game
-  note: '*Think of the next move.* In the space of sequences a property holds for most if, after any beginning, one can go on so that one more step towards
-    it is secured for good.'
+  note: '*Think of the next move.* In the space of sequences a property holds for most if it follows from countably many goals such that, after any beginning, each of them can be reached for good by finitely many more entries.'
   items:
   - id: dev.top.most.two-mosts.halving-the-umbrellas/how-many-heads
     marks:
@@ -90,7 +89,7 @@ piles:
   title: Which heap?
   show: 2
   place: after the theorem on the two heaps
-  note: '*Two questions for each set.* Can it be covered by intervals of a small total length? Does it fit into countably many closed sets without an interval?
+  note: '*Two questions for each set.* Can it be covered, for every $\varepsilon > 0$, by countably many open intervals of a total length less than $\varepsilon$? Does it fit into countably many closed sets without an interval of positive length?
     Do not let the answer to one decide the other.'
   items:
   - id: dev.top.most.two-mosts.halving-the-umbrellas/total-width
@@ -138,8 +137,7 @@ piles:
     - So there is a $k$ with $|x - q_k| < \frac1{2^{k+m}}$ for every $m$.
     - This distance is less than every positive number, so $x = q_k$.
     answer: 2
-    explanation: The number $k$ belongs to the stage $m$, and it may change from stage to stage. Then $x$ is very close to $q_{k_1}$, closer to $q_{k_2}$,
-      and so on, and need not be equal to any of them. By Baire’s theorem most numbers are of this kind.
+    explanation: The number $k$ belongs to the stage $m$, and it may change from stage to stage. Then $x$ has a distance of less than $\frac1{2^m}$ from the fraction that belongs to the stage $m$. These distances tend to $0$, and still $x$ need not be equal to any of the fractions. By Baire’s theorem most numbers are of this kind.
     lean:
       status: open
       scope: To be written.
@@ -194,9 +192,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The fractions are countably many points. Cantor’s set is closed, contains no interval, and is covered by $2^n$ intervals of a total length
+    explanation: The fractions are countably many points. Cantor’s set is closed, contains no interval of positive length, and is covered by $2^n$ intervals of a total length
       a little above $(\frac23)^n$. The numbers with the share $\frac12$ are almost all numbers in the sense of length. And they are meagre, since most
-      numbers have no share at all. A dense open set is never meagre in the line, since its complement is closed without an interval.
+      numbers have no share at all. A dense open set is never meagre in the line, since its complement is closed and contains no interval of positive length.
     lean:
       status: open
       scope: To be written.

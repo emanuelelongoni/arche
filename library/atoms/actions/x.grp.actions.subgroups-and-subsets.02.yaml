@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The question asks for the stabiliser of the coset $gH$ under left translation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The symbols $gH$ and $(g^{-1}xg)H$ are left cosets of $H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The set $gHg^{-1}$ in the assertion is a conjugate subgroup of $H$.

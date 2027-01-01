@@ -51,6 +51,17 @@ for (const d of [2.05, 2.5, 3, 4]) {
   near(w(y)[1], w(x)[1]);
 }
 
+// The centre goes to ∞ and back, and nothing is lost on the way.
+{
+  const d = 1.19, l = X.chain(X.twoMirrors(d), [d / (d * d - 1), 0], 12, 0);
+  l.forEach((p) => assert(X.finite(p) || p === X.INFINITY));
+  assert(l.some(X.finite) && l.slice(3).some(X.finite));
+  const m = X.circle(1, 2, 3);
+  assert.equal(X.reflect(m, [1, 2]), X.INFINITY);
+  at(X.reflect(m, X.INFINITY), [1, 2]);
+  assert.equal(X.reflect(X.wall([1, 0], 1), X.INFINITY), X.INFINITY);
+}
+
 // Charges.
 at(X.charges(3, 5).map(([, q]) => 1 / q), [1, -3, 8, -21, 55, -144]);
 at(X.charges(2, 5).map(([, q]) => 1 / q), [1, -2, 3, -4, 5, -6]);
@@ -62,6 +73,12 @@ for (const D of [2.2, 2.7, 3, 4.5]) {
   for (let i = 0; i < 20; i++) { const w = rnd(0, 6.283), u = [Math.cos(w), Math.sin(w)]; near(X.potential(D, l, u), 1); near(X.potential(D, l, [D - u[0], u[1]]), 1); }
 }
 assert(Math.abs(X.total(X.charges(3, 10)) - X.limit(3)) < 1e-4);
+assert.equal(X.limit(2), Math.LN2);
+assert.throws(() => X.limit(Math.SQRT2), RangeError);
+for (const D of [2.1, 3, 5]) { // the powers in the charges
+  const l = (D + Math.sqrt(D * D - 4)) / 2;
+  X.charges(D, 12).forEach(([, q], k) => near((Math.abs(q) * (l ** (k + 1) - l ** (-k - 1))) / (l - 1 / l), 1));
+}
 assert(Math.abs(X.total(X.charges(2, 10)) - Math.LN2) > 0.04);
 { // crossing at right angles: three charges
   const D = Math.SQRT2, l = X.charges(D, 2);
@@ -71,6 +88,17 @@ assert(Math.abs(X.total(X.charges(2, 10)) - Math.LN2) > 0.04);
   near(1 / X.far(u, [0, 0]) + 1 / X.far(u, [D, 0]) - 1 / D / X.far(u, [D / 2, 0]), 1);
   near(2 - 1 / D, 1.293, 1e-3);
 }
+for (const n of [2, 3, 4, 7]) { // crossing with the angle 180°/n outside: the chain ends in the other centre
+  const t = Math.PI / (2 * n), D = 2 * Math.cos(t), l = X.charges(D, 2 * n - 2);
+  l.forEach(([, q], k) => near(1 / Math.abs(q), Math.sin((k + 1) * t) / Math.sin(t)));
+  at(l.at(-1), [D, 1], 1e-6);
+  l.forEach(([x], k) => { near(x, Math.sin(k * t) / Math.sin((k + 1) * t)); assert(!k || x > l[k - 1][0]); });
+  // one chain holds all charges; on the outer part of both spheres they give 1
+  const V = (u) => l.reduce((s, [x, q], k) => s + q / X.far(u, [k % 2 ? D - x : x, 0]), 0);
+  for (const w of [2, 3, 4]) { near(V([Math.cos(w), Math.sin(w)]), 1); near(V([D - Math.cos(w), Math.sin(w)]), 1); }
+}
+near(X.charges(6 / 5, 2)[2][0], 30 / 11);
+{ const S = X.total(X.charges(2, 10)); assert(S > 0.7365 && S < 0.737 && S - 1 / 12 > 0.653 && S - 1 / 12 < 0.7); }
 
 // Three touching mirrors: ways home, heights, whole coefficients.
 const STEP = [[[-1, 0], [0, 1]], [[-1, 2], [0, 1]], [[1, 0], [2, -1]]], mul = (A, B) => A.map((r) => [0, 1].map((j) => r[0] * B[0][j] + r[1] * B[1][j]));
@@ -90,7 +118,37 @@ for (let i = 0; i < 400; i++) {
   near(w[1], z[1] / ((c * x[0] + d) ** 2 + (c * x[1]) ** 2), 1e-5);
 }
 
+assert.equal(X.rise(2, [0.5, 0.49999]), 1);
+assert.equal(X.rise(2, [0.5, 0.5]), 0);
+assert.equal(X.rise(2, [0.5, 0.50001]), -1);
+assert.equal(X.rise(0, [0.3, 0.2]), 0);
+
+{ // there and back: the same mirrors in the other order lead to the very first point
+  const first = [0.311, 0.013];
+  let way = [{ z: first }];
+  for (let i = 0; i < 14; i++) for (const k of [1, 0, 2]) (assert(X.behind(way.at(-1).z) >= 0), (way = X.go(way, k)));
+  assert.equal(way.length, 43);
+  for (let i = 0; i < 14; i++) for (const k of [2, 0, 1]) way = X.go(way, k);
+  assert.deepEqual(way, [{ z: first }]);
+}
+
 // Addresses.
+// Fractions: the last digit is at least 2, and the last run is one letter shorter.
+assert.deepEqual(X.euclid(13, 31), [2, 2, 1, 1, 2]);
+for (let q = 2; q < 60; q++) for (let p = 1; p < q; p++) {
+  if (X.euclid(p, q).reduceRight((x, a) => [x[1], a * x[1] + x[0]], [0, 1])[1] !== q) continue; // not in lowest terms
+  const a = X.euclid(p, q), { word, at: i } = X.address(p / q, 200);
+  assert(a.at(-1) >= 2);
+  assert.deepEqual(X.corner(i), [p, q]);
+  const rule = a.map((n, k) => (k % 2 ? "R" : "L").repeat(n - (k ? 0 : 1))).join("");
+  assert.equal(word, rule.slice(0, -1));
+}
+// 7/5 lies in strip 1: its address is the one of 3/5, and the exchange of L and R gives the one of 2/5.
+assert.equal(X.address(3 / 5, 9).word, "RL");
+assert.equal(X.address(2 / 5, 9).word, "LR");
+assert.equal(X.address(5 / 6, 9).word, "RRRR");
+assert.equal(X.address(1 / 6, 9).word, "LLLL");
+assert.deepEqual(X.walls(1), [[0, 1, 1, 1]]);
 for (const [p, q, r, s] of X.walls(0.0005)) {
   assert.equal(q * r - p * s, 1);
   // the room above and the room below are images in the wall: the corner of the upper one goes to the mediant
@@ -103,6 +161,8 @@ for (let i = 0; i < 300; i++) {
 }
 assert(X.sayWord(X.address(Math.PI - 3, 318).word).startsWith("6 × L, 15 × R, L, 292 × R"));
 assert.deepEqual(X.digits(Math.PI - 3, 5), [7, 15, 1, 292, 1]);
+assert(X.address(2 - Math.SQRT2, 12).word.startsWith("RLLRR") && X.address(Math.SQRT2 - 1, 12).word.startsWith("LRRLL"));
+assert.equal(X.address((3 - Math.sqrt(5)) / 2, 12).word, "LRLRLRLRLRLR");
 assert.equal(X.address((Math.sqrt(5) - 1) / 2, 12).word, "RLRLRLRLRLRL");
 assert(Math.abs(Math.PI - 355 / 113) < 1 / (292 * 113 ** 2) && 1 / (292 * 113 ** 2) < 3e-7);
 for (let q = 1; q <= 7; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) assert.equal(p / q > 0.7 && p / q < 0.72, p === 5 && q === 7);
@@ -122,6 +182,11 @@ assert(3 * Math.sqrt(8) * 100 < 1200);
 {
   const m = X.trio(2.4), z = [0.05, 0.02], t = [0, 1, 1, 2, 0, 2, 2, 1];
   at(X.back(m, t, z), X.front(m, [...t].reverse(), z));
+  // there and back again: nothing is left of the word, and both raisins are at the start
+  const there = X.range(15).flatMap(() => [0, 1]), home = [...there, ...[...there].reverse()];
+  assert.deepEqual(X.reduce(home), []);
+  at(X.front(m, home, z), z);
+  at(X.back(m, home, z), z);
   let hits = 0, far = 0;
   const N = 40000;
   for (let i = 0; i < N; i++) { const l = X.range(120).map(() => Math.floor(rnd(0, 3))), w = X.reduce(l); hits += w[0] === l[0]; far += w.length / 120; }
@@ -147,7 +212,7 @@ assert(3 * Math.sqrt(8) * 100 < 1200);
   assert(l.every((_, j) => !j || X.left(l.slice(0, j + 1)) < X.left(l.slice(0, j))));
 }
 
-// Zaremba: all denominators up to 5000 with the digits at most 5.
+// Zaremba: for each denominator from 2 to 5000 a fraction between 0 and 1 in lowest terms with all digits at most 5.
 for (let q = 2; q <= 5000; q++) {
   let ok = false;
   for (let p = 1; p < q && !ok; p++) if (gcd(p, q) === 1) { let a = q, b = p; ok = true; while (b) { if (Math.floor(a / b) > 5) { ok = false; break; } [a, b] = [b, a % b]; } }
@@ -169,6 +234,17 @@ for (let q = 2; q <= 5000; q++) {
 // The sentences of the pieces.
 assert.match(X.sayWedge(100, 30, 1), /are 3 raisins/);
 assert.match(X.sayTwo(2, [1, 1], 0), /touch/);
+assert.match(X.sayTwo(2.04, [1.2, 1.1], 40), /is less than 0\.0000001 away/);
+assert.match(X.sayTwo(2.13, [1.0662033496096854, 0.3663653495064758], 23), /is less than 0\.0000001 away/);
+for (const x of [0, 4.9e-8, 5e-8, 5.0001e-8, 9.99e-8]) assert.equal(X.small(x), "less than 0.0000001");
+assert.equal(X.small(1e-7), "0.0000001");
+{ // six steps to a very small height, which is not 0
+  let z = [0.311, 0.013];
+  for (const k of [1, 0, 2, 1, 0, 2]) z = X.reflect(X.THREE[k], z);
+  assert(z[1] > 3.79e-5 && z[1] < 3.8e-5);
+  assert.match(X.sayRoom(z, 6, ""), /its height is greater than 0 and less than 0\.0001\./);
+  assert.equal(X.sayHeight(1e-4), "0.0001");
+}
 assert.match(X.sayTwo(1.5, [1, 1.3], 5), /82\.8°/);
 assert.match(X.sayDust(3, 1), /There are 3 discs/);
 console.log("circles: all numbers agree");

@@ -27,6 +27,22 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.primitive-root-mod-p
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: It supplies the choices $m'=4$, $n'=9$ and the element $a^3b^2$ in part (a), and later the split giving $ab^2$ in part (b).
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It gives the divisibility by $30$ and the lower multiple $15$ for the product in part (b).
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It verifies the displayed order calculations for $3$, $2$, $a^3$ and $b^2$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It lets the power computations modulo $31$ certify the exact orders $6$, $10$ and $15$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive group modulo $36$ in which the numerical example and its order check are made.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], with the two elements first cut down to coprime orders.'

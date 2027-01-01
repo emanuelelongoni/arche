@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The first step applies the counting conditions to the subgroups of order $3$ in a group of order $30$.
+- atom: grp.foundations.even-order-has-involution
+  capability: read
+  reason: The fourth step uses the assertion that a group of even order has an element of order $2$.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: The last step uses that a Sylow subgroup which is the only one of its order is normal.

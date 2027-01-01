@@ -11,3 +11,10 @@ source:
   first: 434
   last: 442
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The false formula concerns invertible $n \times n$ matrices over $\mathbb{Z}/m$, where the coefficients form a commutative ring rather than a field.
+- atom: ring.residues.classes
+  capability: read
+  reason: The claim counts elements of the residue ring $\mathbb{Z}/m$, whose least non-negative representatives supply its $m$ elements.

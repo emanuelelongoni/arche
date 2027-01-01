@@ -87,7 +87,7 @@ piles:
   title: Which group?
   show: 2
   place: after the table of five quartics
-  note: '*Count the rational roots of the cubic: none, one or three.* With one root a second question is needed.'
+  note: '*For an irreducible quartic over $\mathbb{Q}$, count the rational roots of the cubic: none, one or three.* With one root a second question is needed.'
   items:
   - id: dev.fld.inverse-galois.resolvent.three-colours/x4-x-1
     marks:
@@ -100,7 +100,7 @@ piles:
       load: 3
       belief: Without a calculation one can assume the full group.
     form: choice
-    question: $x^4+x+1$ is irreducible over $\mathbb{Q}$. Its cubic is $y^3-4y-1$ with the discriminant $229$. How many elements has its group?
+    question: $x^4+x+1$ is irreducible over $\mathbb{Q}$. Its cubic is $y^3-4y-1$ with the discriminant $229$. How many elements has the group of the quartic over $\mathbb{Q}$?
     options:
     - $4$
     - $8$
@@ -126,7 +126,7 @@ piles:
       load: 2
       belief: The cubic always tells the group.
     form: choice
-    question: The cubic of an irreducible rational quartic has exactly one rational root. What can the number of symmetries be?
+    question: The cubic of an irreducible quartic over $\mathbb{Q}$ has exactly one rational root. How many elements can the group of the quartic over $\mathbb{Q}$ have?
     options:
     - Only $8$
     - $4$ or $8$
@@ -159,7 +159,8 @@ piles:
     answer:
     - 4
     - 8
-    explanation: For $z=\sqrt{2+\sqrt2}$ the other pair of roots is $\pm\frac{\sqrt2}z$, and $\sqrt2=z^2-2$. So one root generates all. The second polynomial has
+    explanation: Both polynomials are irreducible by Eisenstein's criterion for the prime $2$, the second one if one puts $x+1$ for $x$ and gets $x^4+4x^3+4x^2-2$. So each root
+      has the degree $4$. For $z=\sqrt{2+\sqrt2}$ the other pair of roots is $\pm\frac{\sqrt2}z$, and $\sqrt2=z^2-2$. So one root generates all, and there are $4$. The second polynomial has
       two real roots and two that are not real. So a real root does not generate all, and there are more than $4$. The cubic has the rational root $-2$, so there
       are at most $8$, and the number is divisible by $4$.
     lean:

@@ -24,6 +24,22 @@ references:
 - grp.products.product-commutative-associative
 - grp.products.wreath-product
 - grp.series.unique-decomposition-without-central-automorphisms
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem is stated for the direct power $G^n = G \times \dots \times G$ and its coordinate copies $G_i$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts 1 and 2 concern $\operatorname{Aut}(G)$ and $\operatorname{Aut}(G^n)$ and maps assembled from automorphisms of $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 2 is restricted to a non-abelian simple group $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 3 assumes $Z(G)=1$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Part 3 excludes the case where $G$ is the internal direct product of two non-trivial normal subgroups.
 relations:
 - relation: uses
   target: grp.series.unique-decomposition-without-central-automorphisms

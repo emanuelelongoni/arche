@@ -28,6 +28,10 @@ references:
 - grp.linear.orders-of-simple-psl
 - grp.linear.same-order-not-isomorphic
 - x.grp.linear.psl-simple.01
+requires:
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: The quotient-order result gives $|PSL_2(\mathbb{F}_q)|$ as $q^3-q$ for even $q$ and $(q^3-q)/2$ for odd $q$.
 annotations:
   technique_note:
   - None from the registry. The solution brackets the root of an increasing function between consecutive integers.

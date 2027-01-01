@@ -176,7 +176,7 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   // The caret goes back into the formula: it opens, and closes again.
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowLeft");
   await expect(formulas).toHaveCount(0);
-  await page.keyboard.press("Control+End");
+  await page.keyboard.press("ControlOrMeta+End");
   await expect(formulas).toHaveCount(1);
   await page.keyboard.type("k \\in H, and ");
   await expect(formulas).toHaveCount(2);
@@ -188,8 +188,8 @@ test("an answer: typed with formulas set in place, by keyboard and by hand, and 
   await page.keyboard.press("Tab");
   await page.getByRole("group", { name: "Sets" }).getByRole("button", { name: "∩" }).click();
   const source = "If $h^{-1}k \\in H$ then k ∈ H, and $\\frac{m}{n}$∩";
-  await page.keyboard.press("Control+z");
-  await page.keyboard.press("Control+y");
+  await page.keyboard.press("ControlOrMeta+z");
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+Shift+z" : "Control+y");
   await page.getByRole("button", { name: "By hand" }).click();
   const pad = (await page.locator(".pad svg").boundingBox())!;
   await page.mouse.move(pad.x + 40, pad.y + 60);

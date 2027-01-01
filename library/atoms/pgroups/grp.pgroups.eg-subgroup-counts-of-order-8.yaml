@@ -22,3 +22,16 @@ references:
 - grp.pgroups.elementary-abelian-subgroup-count
 - grp.pgroups.pair-subgroup-counts-of-d4-and-q8
 - grp.zoo.cn-subgroup-lattice
+requires:
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It gives exactly one subgroup of each dividing order in the cyclic group $C_8$, producing the first row of the table.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It counts the lines and planes of $C_2^3=\mathbb{F}_2^3$, giving $7$ subgroups of each of orders $2$ and $4$.
+- atom: grp.pgroups.pair-subgroup-counts-of-d4-and-q8
+  capability: apply
+  reason: The table entries for the rows of $D_4$ and $Q_8$ are taken from this comparison of their subgroups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It explains why the subgroup and normal-subgroup columns agree in the three abelian groups.

@@ -9,7 +9,9 @@ mathematics-changed: yes
 assumes: []
 ---
 
-*Task one.* For each point $z$ of the circle $|z| = 1$ in the complex numbers choose a number $w$ with $w^2 = z$, so that $w$ changes continuously with $z$. Near each point this can be done, in two ways. Now start at $z = 1$ with $w = 1$ and go round once. You come back with $w = -1$.
+*Task one.* For each point $z$ of the circle $|z| = 1$ in the complex numbers choose a number $w$ with $w^2 = z$, so that $w$ changes continuously with $z$. Near each point this can be done, [in two ways][^near]. Now start at $z = 1$ with $w = 1$ and go round once. When $z$ has turned by the angle $t$, your $w$ has turned by $\frac t2$. So you come back with $w = -1$.
+
+[^near]: For $u \ne -1$ on the circle let $F(u) = \frac{1 + u}{|1 + u|}$. Then $F(u)^2 = \frac{1 + u}{1 + \overline u} = u$. Near $-1$ take $i F(-u)$. On an arc, and also along a walk, the quotient of two continuous choices is $1$ or $-1$ and continuous, so it is constant. Hence there are exactly two choices, $w$ and $-w$, and the value at the start decides which one it is.
 
 *Task two.* Walk round the circle in a corridor. At the point $z$ the floor has the height $g(z)$ and the ceiling the height $h(z)$. Both have steps at irregular places. Your head has to stay strictly between them, [at a height that changes continuously][^corridor]. Near each point some constant height will do.
 
@@ -24,11 +26,9 @@ The first task fails, and the second always succeeds. What could be the reason? 
 
 ## Why there is no root on the circle
 
-First let us make sure that no clever choice helps in task one. Suppose that $w(z)$ is continuous on the whole circle with $w(z)^2 = z$. Compare the values at [two opposite points][^opposite], and let $q(z) = \frac{w(-z)}{w(z)}$. Then
+First let us make sure that no clever choice helps in task one. Suppose that $w(z)$ is continuous on the whole circle with $w(z)^2 = z$. Compare the values at two opposite points, and let $q(z) = \frac{w(-z)}{w(z)}$. Then
 $$q(z)^2 = \frac{-z}z = -1.$$
 So $q(z)$ is $i$ or $-i$. It is continuous, and the circle is in one piece. So $q$ is *constant*. But $q(-z) = \frac{w(z)}{w(-z)} = \frac1{q(z)}$. If $q$ is constant, then $q^2 = 1$. This is a contradiction.
-
-[^opposite]: Near one point there is no problem. For $u \ne -1$ on the circle the number $1 + u$ is the diagonal of a rhombus with the sides $1$ and $u$, so it halves the angle. Divide it by its length. This is a root of $u$ that changes continuously, as long as $u$ stays away from $-1$.
 
 :::atom top.functions.false-local-choice | Not true
 "If a continuous choice is possible near each point, it is possible on the whole space."
@@ -36,15 +36,15 @@ So $q(z)$ is $i$ or $-i$. It is continuous, and the circle is in one piece. So $
 
 ## Averages
 
-What does one do with several heights in the corridor? Near $p$ the height $1$ fits, and near $p'$ the height $2$. Where both fit, every height *between* them fits too. So on the way from $p$ to $p'$ one can go up gradually. With roots this is hopeless. The mean of $w$ and $-w$ is $0$, and $0$ is a root of nothing on the circle.
+What does one do with several heights in the corridor? Near $p$ the height $1$ fits, and near $p'$ the height $2$. Where both fit, every height *between* them fits too. So on a stretch where both fit, one can go up gradually from $1$ to $2$. With roots this is hopeless. The mean of $w$ and $-w$ is $0$, and $0$ is a root of nothing on the circle.
 
 Call a set of allowed values *convex* if with any two points it contains the segment between them. Then it contains [every average of finitely many of its points][^mean], with any positive weights whose sum is $1$. *This is the difference between the two tasks.*
 
-[^mean]: For three points $a, b, c$ with the weights $\alpha, \beta, \gamma$ first take the average of $a$ and $b$ with the weights $\frac\alpha{\alpha + \beta}$ and $\frac\beta{\alpha + \beta}$. The average of all three lies on the segment from it to $c$.
+[^mean]: For three points $a, b, c$ with the weights $\alpha, \beta, \gamma$ first take the average of $a$ and $b$ with the weights $\frac\alpha{\alpha + \beta}$ and $\frac\beta{\alpha + \beta}$. The average of all three lies on the segment from it to $c$. In the same way one goes on from three points to four, and so on.
 
 So we want to average local choices, with weights that change from place to place. Let open sets $U_1, U_2, \dots$ cover the space, with a choice $s_i$ on each $U_i$. We need continuous functions $\rho_i \ge 0$ with $\rho_1 + \rho_2 + \dots = 1$ everywhere, and [each $\rho_i$ must be $0$ outside $U_i$][^outside], for there $s_i$ is not defined.
 
-[^outside]: The average is then $\rho_1 s_1 + \rho_2 s_2 + \cdots$, where a term counts as $0$ outside its set $U_i$.
+[^outside]: The average is then $\rho_1 s_1 + \rho_2 s_2 + \cdots$, where a term counts as $0$ outside its set $U_i$. If there are infinitely many sets, only finitely many weights may be positive at each point. For the average to be continuous we shall ask for more: around each point there has to be an open set on which only finitely many are at work.
 
 ## A hat for each set
 
@@ -54,7 +54,7 @@ Take the line and the three open sets $x < 1$, $0 < x < 3$ and $x > 2$. How deep
 
 Let us test this at the first two sets. For $0 < x < 1$ we get $a_1 = 1 - x$ and $a_2 = x$, with the sum $1$. Suppose that the choice on the second set is $s_2(x) = \frac1x$. This is allowed, for $s_2$ is defined only for $0 < x < 3$. Its share is $x \cdot \frac1x = 1$, up to the border $0$. And at $0$ it is gone at once. *The average jumps.*
 
-The weight was too large near the border. It must be $0$ not only outside $U_i$, but already some way before.
+The weight was too large near the border for this choice. And we do not know how fast the choices grow. We are safe with *every* continuous choice if the weight is $0$ not only outside $U_i$, but already some way before the border.
 
 :::pause
 How can one change the functions $a_i$, so that each becomes $0$ before it reaches the border of its set, and at each point one of them is still positive?
@@ -80,7 +80,7 @@ Let open sets $U_i$ cover a space with a distance. There are continuous function
 
 Such weights are called a *partition of unity*. Here it is *subordinate* to the covering by the sets $U_i$.
 
-If there are finitely many sets, we have just proved it. If the space is compact, finitely many of the $U_i$ already cover it, and the others get the weight $0$. For all other spaces with a distance one first needs [smaller open sets of which only finitely many come near each point](/atom/top.metrisation.paracompact). They exist for every covering, and we use this without a proof.
+If there are finitely many sets, we have just proved it. If the space is compact, finitely many of the $U_i$ already cover it, and the others get the weight $0$. For all other spaces with a distance one first needs [smaller open sets of which only finitely many come near each point](/atom/top.metrisation.paracompact). They exist for every covering, and we use this without a proof. For each $i$ unite those of the smaller sets that were assigned to $U_i$, and call the union $V_i$. The sets $V_i \subseteq U_i$ are open and cover the space, and still only finitely many of them come near each point. For the $V_i$ the construction above works as it stands, since near each point the greatest depth and the sum are taken over finitely many functions.
 
 ::drills weights-at-a-point
 
@@ -99,13 +99,13 @@ Each term is continuous on all of $X$: [inside $U_p$ this is clear, and around a
 In the corridor the allowed heights at $z$ are the numbers strictly between $g(z)$ and $h(z)$. They form an interval, and an interval is convex. *So one can always walk all the way round*, however irregular the steps are, if only near each point some constant height fits.
 
 :::pause
-Why is it important that near each *point* only finitely many weights are at work, and not only at each point? Take the interval from $0$ to $1$ with the weight $1 - x$, and $x$ times a row of hats with peaks at $1, \frac12, \frac13, \dots$ that add up to $1$ for $x > 0$. On the hat at $\frac1n$ let the choice be $n$.
+Why is it important that near each *point* only finitely many weights are at work, and not only at each point? Take the interval from $0$ to $1$ and a row of hats with the height $1$ at $1, \frac12, \frac13, \dots$ Between $\frac1{n + 1}$ and $\frac1n$ one hat falls in a straight line from $1$ to $0$ and the next one rises from $0$ to $1$, and all others are $0$. At $0$ all hats are $0$. The weights are $1 - x$, with the choice $0$, and $x$ times each hat, with the choice $n$ for the hat at $\frac1n$.
 +++
-At each $x$ at most three weights are positive, and the sum of all is $1$. At $\frac1n$ the average is $\frac1n \cdot n = 1$ if the first choice is $0$. At $0$ it is $0$. So the average jumps, though every single term is continuous. Near $0$ infinitely many hats are at work.
+At each $x$ at most three weights are positive, and the sum of all is $1$. At $\frac1n$ the average is $\frac1n \cdot n = 1$. At $0$ it is $0$. So the average jumps, though every single term is continuous. Near $0$ infinitely many hats are at work.
 :::
 
 :::recall guess
-It is not the shape of the corridor and not the shape of the circle that decides. The average of two allowed heights is allowed, and the average of two roots is not.
+The second task succeeds because the average of two allowed heights is allowed. The average of two different roots is not a root, so this way is closed for the first task. Whether there is a continuous root then depends on the space. On the whole circle there is none, but on the circle without one point there is.
 :::
 
 ::drills may-one-average
@@ -115,10 +115,10 @@ It is not the shape of the corridor and not the shape of the circle that decides
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Local choices can be averaged to one choice for the whole space if averages of allowed values are allowed. This means that the sets of allowed values are convex.
+- On a space with a distance, continuous local choices in $\mathbb R^m$ can be averaged to one continuous choice for the whole space if the sets of allowed values are convex.
 - For every open covering of a space with a distance there are continuous weights with the sum $1$, each inside its own set.
-- A weight has to end before the border of its set. Take the distance from the outside, and keep only what exceeds half of the greatest one.
-- Square roots cannot be averaged, and on the circle there is no continuous choice of them.
+- A weight that ends before the border of its set is safe for every local choice. If only finitely many sets come near each point, take the distance from the outside, at most $1$, and keep only what exceeds half of the greatest one. Then divide by the sum. For other coverings first choose smaller sets.
+- Two different square roots of a number cannot be averaged to a root, and on the whole circle there is no continuous choice of roots.
 :::
 
 ## Problems

@@ -22,6 +22,10 @@ references:
 - grp.order.well-defined-map
 - tech.check-well-definedness
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The proof compares the conditions $f(x)=f(x')$ and $g(x)=g(x')$, which says that the two kernels agree.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

@@ -38,6 +38,34 @@ references:
 - grp.solvable.an-perfect
 - grp.solvable.derived-subgroup
 - grp.zoo.dn-derived-subgroup-and-quotients
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Every part uses that a normal subgroup with abelian quotient contains $G'$.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: Part (a) uses the relation $s r s^{-1} r^{-1}=r^{-2}$ and the orders of $r$ and $D_n$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: The subgroup $\langle r^2\rangle$ is normal because every subgroup of the rotations is normal in $D_n$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The upper bound in part (a) uses that a group of order $4$ is abelian.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: Part (b) uses the translations $t_b$, the affine maps $f_{a,b}$ and the quotient by the translations.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Part (c) uses that $A_n$ has index $2$ in $S_n$ and that $A_2$ is trivial.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Every conjugate of the $3$-cycle obtained as a commutator is again a $3$-cycle.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Once $G'$ contains all $3$-cycles, this theorem gives $A_n\le G'$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms quotient groups and uses the formula for their orders, notably for the quotient by the rotation subgroup in part (a).
 annotations:
   technique_note:
   - 'None from the registry beyond the definition: a commutator is computed for the lower bound, and an

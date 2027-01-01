@@ -25,7 +25,7 @@ export default function Generate() {
   return (
     <>
       <Choose names={["In S₄", "In A₄"]} at={c} on={(i) => (choose(i), set([]), find([1]))} label="In which group" />
-      <p>Choose permutations. What they generate is coloured.</p>
+      <p>Choose permutations. The coloured ones lie in the subgroup that they generate. So does e, which has no button and is counted too.</p>
       <div className="gs-list" role="group" aria-label="Permutations">
         {list.map((a) => (
           <button key={show(a)} type="button" aria-pressed={on.includes(show(a))} data-in={contains(h, a) || undefined} onClick={() => press(show(a))}>

@@ -12,6 +12,31 @@ source:
   last: 481
 refutes: grp.linear.false-iwasawa-without-perfect
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness uses the elements and multiplication of $S_3$ on $\lbrace 1, 2, 3 \rbrace$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The assertion that the action is $2$-transitive is read through the definition of that property on ordered pairs.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The $2$-transitive action of $S_3$ is primitive by this theorem.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $A = \langle (1\,2) \rangle$ is identified as the stabiliser of $3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness uses that $A$ is normal in itself and that $A_3$ is a normal subgroup of $S_3$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The normal subgroup $A_3$ of order $3$ shows that $S_3$ is not simple.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The three conjugate transposition subgroups generate $S_3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A_3$ has index two and is therefore normal.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B21.lean
   declaration: Arche.Lessons.Sol.L4.B21.iwasawaWithoutPerfect

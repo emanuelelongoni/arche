@@ -18,6 +18,22 @@ references:
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.dn-subgroup-count
 - grp.zoo.eg-subgroups-of-d4
+requires:
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: It gives the total $6 + 28 = 34$ and identifies the two kinds of subgroups to be counted.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The forms $R_d$ and $H_{d,k}$ and their orders $12/d$ and $24/d$ identify the subgroups of order $4$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It says that $H_{d,k}$ is normal only for $d \le 2$, so none of the six order-$4$ reflection subgroups is normal while all rotation subgroups are.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The group $\lbrace e, r^6, s r^k, s r^{k+6} \rbrace$ has three elements of order $2$ and no element of order $4$, so it cannot be cyclic of order $4$.
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: The values $\tau(12)=6$ and $\sigma(12)=28$ used in the counts come from the divisor-count and divisor-sum functions.
 annotations:
   technique_note:
   - None from the registry. The answers are read off the subgroup theorem and the theorem on normal subgroups.

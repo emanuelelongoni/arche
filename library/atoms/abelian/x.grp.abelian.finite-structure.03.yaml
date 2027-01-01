@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The hypothesis says that $P$ is the internal direct product of cyclic subgroups with orders $p^{e_1}, \dots, p^{e_m}$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The displayed expression contains the subgroups $P[p^k]$ and $P[p^{k-1}]$.

@@ -30,6 +30,31 @@ references:
 - grp.linear.transvections-generate
 - grp.permutations.generators-of-sn
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points
+  capability: apply
+  reason: Step 2 of the proof supplies the equation $x\cdot p=|p|^2/2$ for the line of points equidistant from $0$ and $p$.
+- atom: grp.linear.eg-reflection-in-a-line-off-the-origin
+  capability: apply
+  reason: It converts the reflection in that line into $t_{p/2}\,\mathrm{Ref}(\psi)\,t_{-p/2}$, the form used in coordinates.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: It says an isometry fixing $0$ is $\mathrm{Ref}(\varphi)$ or $\mathrm{Rot}(\theta)$, reducing $\rho f$ to a rotation or reflection.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Rule (R2) gives $\mathrm{Rot}(\theta)=\mathrm{Ref}(\theta/2)\mathrm{Ref}(0)$, so a rotation fixing $0$ is a composite of two reflections.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Once every element of $E_2$ is a composite of reflections, the definition of generated subgroup gives that the reflections generate $E_2$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: It says the linear part of a composite is the composite of the linear parts, which is what lets the parity be read from the linear part.
+- atom: grp.linear.eg-glide-reflection
+  capability: apply
+  reason: It supplies the form $t_{\lambda u_\varphi+2\beta v_\varphi}\,\mathrm{Ref}(\varphi)$ of a glide reflection, whose linear part is a reflection and which has no fixed point.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It defines determinant and its multiplicativity, so a composite of $k$ reflections has linear part of determinant $(-1)^k$.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]].'

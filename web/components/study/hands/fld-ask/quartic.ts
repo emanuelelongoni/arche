@@ -1,6 +1,7 @@
 /** What the theorems on the group of an equation give for x⁴ + px² + qx + r with whole coefficients. */
 import { cubic, wholeRoots } from "../fld-draw/draw.ts";
 import { type C, roots as solve } from "../fld-adjoin/quartic-roots.ts";
+import { bunches } from "../fld-between/between.ts";
 import { GROUPS, PERMUTATIONS, pairing } from "./ask.ts";
 
 export type Own = { p: number; q: number; r: number };
@@ -54,6 +55,72 @@ export const size = (g: number) => PERMUTATIONS.filter(GROUPS[g].has).length;
 
 const near = (a: C, b: C) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const roots = ({ p, q, r }: Own): C[] => solve(p, q, r);
+
+const words = (list: number[]) => list.map((k) => k + 1).join(", ").replace(/, (\d+)$/, " and $1");
+
+/** Which roots are equal, in words. The roots are found by approximation, so whether two are equal at all is asked of the discriminant. */
+export function equal(f: Own, at: C[]): string[] {
+  if (discriminant(f)) return [];
+  const left = [0, 1, 2, 3], out: string[] = [];
+  while (left.length) {
+    const [k] = left, all = left.filter((i) => near(at[i], at[k]) < 1e-3);
+    for (const i of all) left.splice(left.indexOf(i), 1);
+    if (all.length > 1) out.push(`The roots ${words(all)} are equal.`);
+  }
+  return out;
+}
+
+/** Half of the width of a label, a little more than it takes in the browser. */
+export const half = (text: string) => 11 * text.split(", ").length - 5;
+type Label = { text: string; x: number; y: number };
+/** How far a point is from the box that a label fills. */
+export const away = ([a, b]: number[], { text, x, y }: Label) => Math.hypot(Math.max(0, Math.abs(a - x) - half(text)), Math.max(0, y - 12 - b, b - y - 2));
+
+/** The places that a label can take beside its points: first on the side away from the axis, then on the other side, to the right and to the left. */
+const places = (b: number[][], axis: number, middle: number, points: number[][]): Label[] => {
+  const list = [...b].sort((u, v) => Math.round(u[0] - v[0]) || points.indexOf(u) - points.indexOf(v)), text = list.map((p) => points.indexOf(p) + 1).join(", ");
+  const xs = b.map((p) => p[0]), ys = b.map((p) => p[1]), mean = (l: number[]) => l.reduce((s, a) => s + a, 0) / l.length;
+  const [x, y] = [mean(xs), mean(ys)], above = { text, x, y: Math.min(...ys) - 11 }, below = { text, x, y: Math.max(...ys) + 21 };
+  const beside = [{ text, x: Math.max(...xs) + 9 + half(text), y: y + 5 }, { text, x: Math.min(...xs) - 9 - half(text), y: y + 5 }];
+  // A label on one of the two axes is hard to read, so these places come last.
+  const crosses = (l: Label) => +(Math.abs(l.x - middle) < half(text) || (l.y > axis && l.y < axis + 12));
+  return [...(y > axis + 0.5 ? [below, above] : [above, below]), ...beside].sort((l, m) => crosses(l) - crosses(m));
+};
+
+/** The numbers of the roots beside their points in the picture, from left to right, where the axes cross at (middle, axis). Points that touch get one place with all their numbers. A label meets no other label, and no mark is nearer to it than its own. Where this is not possible, the two nearest bunches share a label. */
+export function numbers(points: number[][], axis: number, middle: number): Label[] {
+  const free = (l: Label, b: number[][]) => {
+    const own = Math.min(...b.map((p) => away(p, l)));
+    return l.y >= 12 && l.y <= 2 * axis - 2 && points.every((p) => b.includes(p) || away(p, l) > own + 2);
+  };
+  const meet = (l: Label, m: Label) => Math.abs(l.y - m.y) < 17 && Math.abs(l.x - m.x) < half(l.text) + half(m.text);
+  const put = (choices: Label[][], done: Label[]): Label[] | undefined => {
+    if (done.length === choices.length) return done;
+    for (const l of choices[done.length]) {
+      const all = done.some((m) => meet(l, m)) ? undefined : put(choices, [...done, l]);
+      if (all) return all;
+    }
+  };
+  let all = bunches(points, 14);
+  for (;;) {
+    const found = put(all.map((b) => places(b, axis, middle, points).filter((l) => free(l, b))), []);
+    if (found) return found;
+    if (all.length === 1) return [places(all[0], axis, middle, points)[0]];
+    const far = (b: number[][], c: number[][]) => Math.min(...b.flatMap((p) => c.map((r) => Math.hypot(p[0] - r[0], p[1] - r[1]))));
+    const [b, c] = all.flatMap((b, i) => all.slice(i + 1).map((c) => [b, c])).sort((u, v) => far(u[0], u[1]) - far(v[0], v[1]))[0];
+    all = [...all.filter((d) => d !== b && d !== c), [...b, ...c]];
+  }
+}
+
+const three = (x: number) => Math.abs(x).toFixed(3);
+/** A root with three decimals, such as 0.577 + 0.021i. */
+export const decimals = ([x, y]: C) => {
+  const re = `${x <= -0.0005 ? "−" : ""}${three(x)}`;
+  return Math.abs(y) < 0.0005 ? re : `${re} ${y < 0 ? "−" : "+"} ${three(y)}i`;
+};
+/** The roots whose numbers stand together at one place of the picture, each with its value. */
+export const together = (labels: { text: string }[], at: C[]) =>
+  labels.filter(({ text }) => text.includes(",")).flatMap(({ text }) => text.split(", ").map((n) => ({ n: +n, value: decimals(at[+n - 1]) })));
 
 /** The permutations s of the four roots in the group: the symmetry carries the root i to the root s[i]. */
 export function symmetries(f: Own, at: C[]) {

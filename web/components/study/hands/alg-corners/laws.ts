@@ -4,9 +4,9 @@ export type Term = { v: string } | { n: number } | { op: "+" | "-" | "*"; a: Ter
 export type Law = { left: Term; right: Term; letters: string[] };
 export type World<T> = { all: readonly T[]; mul: (a: T, b: T) => T; inv: (a: T) => T; num: (n: number) => T; add?: (a: T, b: T) => T; neg?: (a: T) => T; same: (a: T, b: T) => boolean };
 
-/** Reads "x x' x = x". With `ring` the signs + and − and every whole number are allowed, without it only the neutral element e or 1. Says in words what it cannot read. */
+/** Reads "x x' x = x". With `ring` the signs + and − and the numbers 0, 1, 2, … are allowed, without it the only constant is the neutral element, e or 1. Numbers and exponents have at most three digits, and two powers may not follow each other. Says in words what it cannot read. */
 export function read(text: string, ring: boolean): Law | string {
-  const s = text.replace(/[\s·*]+/g, " ").replace(/−/g, "-").replace(/⁻¹/g, "'").trim();
+  const s = text.replace(/\s+/g, " ").replace(/·/g, "*").replace(/−/g, "-").replace(/⁻¹/g, "'").trim();
   const sides = s.split("=");
   if (sides.length !== 2) return "A law has two sides with one = between them.";
   const letters = new Set<string>();
@@ -38,7 +38,8 @@ export function read(text: string, ring: boolean): Law | string {
       return { n: 1 };
     }
     if (ring && /\d/.test(c ?? "")) {
-      const m = /^\d{1,3}/.exec(src.slice(at))![0];
+      const m = /^\d+/.exec(src.slice(at))![0];
+      if (m.length > 3) fail("A number may have at most three digits here.");
       at += m.length;
       return { n: +m };
     }
@@ -46,16 +47,20 @@ export function read(text: string, ring: boolean): Law | string {
   };
   const power = (): Term => {
     let t = atom();
+    let raised = false;
     for (;;) {
       const c = skip();
       if (c === "'") {
         at++;
         t = { op: "^", a: t, k: -1 };
       } else if (c === "^") {
+        if (raised) fail("Two powers follow each other. Write (x^2)^3, or x^8 if you mean x to the power 2^3.");
+        raised = true;
         at++;
         skip();
-        const m = /^(?:\(\s*(-?\d{1,3})\s*\)|(-?\d{1,3}))/.exec(src.slice(at));
+        const m = /^(?:\(\s*(-?\d+)\s*\)|(-?\d+))/.exec(src.slice(at));
         if (!m) return fail(src[at] === "(" ? "After ^( there must be a whole number and a closing bracket." : "After ^ there must be a whole number.");
+        if ((m[1] ?? m[2]).replace("-", "").length > 3) fail("An exponent may have at most three digits here.");
         at += m[0].length;
         t = { op: "^", a: t, k: +(m[1] ?? m[2]) };
       } else return t;
@@ -67,7 +72,17 @@ export function read(text: string, ring: boolean): Law | string {
       return { op: "-", a: { n: 0 }, b: product() };
     }
     let t = power();
-    for (let c = skip(); c && /[xyz(e\d]/.test(c); c = skip()) t = { op: "*", a: t, b: power() };
+    for (let c = skip(); c && /[xyz(e\d*]/.test(c); c = skip()) {
+      if (c !== "*") t = { op: "*", a: t, b: power() };
+      else {
+        at++;
+        // after a written sign for the product a factor may begin with a minus: x · -1
+        if (ring && skip() === "-") {
+          at++;
+          t = { op: "*", a: t, b: { op: "-", a: { n: 0 }, b: power() } };
+        } else t = { op: "*", a: t, b: power() };
+      }
+    }
     return t;
   };
   const sum = (): Term => {

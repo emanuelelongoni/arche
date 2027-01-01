@@ -74,7 +74,7 @@ piles:
     form: yesno
     question: Let $U$ be open, positive and not bounded. Must one of the strides $1, 2, 3, \dots$ hit $U$ infinitely often?
     answer: false
-    explanation: Let $U$ consist of the intervals from $n + \frac14$ to $n + \frac34$. A walker with a whole number as stride only steps on whole numbers.
+    explanation: Let $U$ consist of all $t$ with $n + \frac14 < t < n + \frac34$ for some whole number $n \ge 1$. This set is open and not bounded. A walker with a whole number as stride only steps on whole numbers.
       Most strides hit infinitely often, but the exceptions are allowed to be your favourite numbers.
     lean:
       status: open
@@ -139,7 +139,7 @@ piles:
     - 3/2
     - 21/8
     - '2'
-    explanation: To the left of its top $f_n(x) = n^2x$, to the right $f_n(x) = 2n - n^2x$. So $f_2 = \frac{4 \cdot 3}8$, $f_3 = 6 - \frac{27}8$ and $f_4
+    explanation: To the left of its top $f_n(x) = n^2x$, to the right $f_n(x) = 2n - n^2x$ as far as $\frac2n$, and from there on it is $0$. So $f_2 = \frac{4 \cdot 3}8$, $f_3 = 6 - \frac{27}8$ and $f_4
       = 8 - 6$. From $n = 6$ on all tents are $0$ at $\frac38$. The largest value there is $\frac{21}8$, and one bound serves for all points near it too.
       Near $0$ none does.
     lean:

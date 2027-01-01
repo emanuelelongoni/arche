@@ -1,0 +1,19 @@
+id: ana.exp.false-power-of-power.witness
+kind: witness
+cluster: ana-exp
+status: draft
+title: One number, two exponents
+gist: The number one is a power of e in many ways, and the rule would give it many powers.
+body: |-
+  We have $e^0=1$ and $e^{2\pi i}=1$ by [[ana.exp.euler]]. Take $b=i$. With $a=0$ the rule says $1^i=e^0=1$. With $a=2\pi i$ it says $1^i=e^{2\pi i\cdot i}=e^{-2\pi}$, which is less than $1$. So $1^i$ would have two values.
+
+  For real $a$ and $b$ this cannot happen, because $e^a$ then determines $a$. In the plane $e^a$ determines $a$ only up to multiples of $2\pi i$, and after multiplying with $b$ the difference may show. If $b$ is an integer, it does not, and the rule holds.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+refutes: ana.exp.false-power-of-power
+requires:
+- atom: ana.exp.euler
+  capability: apply
+  reason: The exponential function has the period $2\pi i$.

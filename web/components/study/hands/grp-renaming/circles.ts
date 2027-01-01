@@ -11,7 +11,7 @@ export function unnoticed(l: number[]): { one: number } | { two: [number, number
   }
   return null;
 }
-/** Exchanges needed to turn each circle round, one point staying. */
+/** Exchanges that turn each circle round by the reflection that fixes its first point, and on a circle of even length the opposite point too. */
 export const exchanges = (l: number[]) => sum(l.map((k) => Math.ceil(k / 2) - 1));
 const factorial = (n: number): number => (n < 2 ? 1 : n * factorial(n - 1));
 /** How many permutations have this shape. */

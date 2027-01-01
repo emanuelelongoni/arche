@@ -12,3 +12,10 @@ source:
   last: 530
 refutes: grp.pgroups.false-automorphisms-preserve-factors
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $V_4$ is taken as $\mathbb{F}_2 \times \mathbb{F}_2$, and the map is checked to move an element of one factor out of it.
+- atom: grp.homs.automorphism-group
+  capability: recognise
+  reason: You must see that $(x, y) \mapsto (x, x + y)$, a homomorphism that is its own inverse, is an automorphism.

@@ -50,7 +50,7 @@ A ring with $1\ne0$ in which every element except $0$ has an inverse is called a
 :::pause no
 "The elements of $D$ other than $0$ form a finite group under multiplication. A finite group of elements of a field is cyclic. In a cyclic group $ab=ba$." Is this a proof?
 +++
-No. That finite groups of nonzero elements [are cyclic][^cyclic] was proved for fields. The proof uses that $X^d-1$ has at most $d$ roots. In a division ring this is wrong. In Hamilton's quaternions $X^2+1$ has the roots $i,-i,j,-j,k,-k$ and infinitely many others. And there the eight elements $\pm1,\pm i,\pm j,\pm k$ form a group that is not cyclic.
+No. That finite groups of nonzero elements [are cyclic][^cyclic] was proved for fields. The proof uses that $X^d-1$ has at most $d$ roots. In a division ring this is wrong. In Hamilton's quaternions $\pm i,\pm j,\pm k$ have the square $-1$. So these six and $\pm1$ are roots of $X^4-1$, and that is more than four. There are even infinitely many: for each real $t$ the element $(i+tj)/\sqrt{1+t^2}$ has the square $-1$, since $ij+ji=0$. And there the eight elements $\pm1,\pm i,\pm j,\pm k$ form a group that is not cyclic.
 :::
 
 [^cyclic]: [Why are the units modulo a prime cyclic?](/read/dev.grp.foundations.primitive-root-mod-p.units-of-a-prime) The line that breaks is the one that puts a second root into $(X-i)(X+i)$. One may put in $j$ only if $j$ commutes with $i$.
@@ -117,7 +117,7 @@ So that is the pattern. *Find a number that divides all sizes and also $q^n-1$, 
 
 $$\begin{aligned}q^4+q^2+1&=(q^2-q+1)(q^2+q+1),\\q^3+1&=(q^2-q+1)(q+1) .\end{aligned}$$
 
-For $q=2$ this is the $3$ of the last pause. For $q\ge2$ it is larger than $q-1$, since $q^2-q+1-(q-1)=(q-1)^2+1$. So $n=6$ is excluded too.
+For $q=2$ this is the $3$ that divides $21$ and $9$. For $q\ge2$ it is larger than $q-1$, since $q^2-q+1-(q-1)=(q-1)^2+1$. So $n=6$ is excluded too.
 
 And for $n=12$, or $n=60$? Where do the numbers $q^2+1$ and $q^2-q+1$ come from?
 
@@ -148,7 +148,7 @@ Each solution of $z^n=1$ has some order $e$, and $e$ divides $n$. So we can sort
 For each $n\ge1$ the polynomial $X^n-1$ is the product of the $\Phi_e$, where $e$ runs through the divisors of $n$.
 :::
 
-But we want to divide *whole numbers*. For this the complex numbers $\zeta$ must disappear. In $\Phi_4$ and $\Phi_6$ they did. They always do:
+But we want to divide *whole numbers*, that is, integers. They may be negative. For this the complex numbers $\zeta$ must disappear. In $\Phi_4$ and $\Phi_6$ they did. They always do:
 
 :::atom ring.witt.integral | Whole coefficients
 All coefficients of $\Phi_n$ are whole numbers.
@@ -179,12 +179,12 @@ The number $\Phi_n(q)$ divides the left side and each term of the sum. So it div
 :::pause
 Let $n\ge2$. Show that $\Phi_n(q)$ has an absolute value larger than $q-1$. Look at the point $q$ and at the unit circle.
 +++
-$|\Phi_n(q)|$ is the product of the distances $|q-\zeta|$, where $\zeta$ runs through the numbers of order $n$. None of these is $1$, as $n\ge2$. The point of the unit circle that is nearest to $q$ is $1$, at the distance $q-1$. All others are farther away. So each distance is larger than $q-1$, and $q-1\ge1$. So the product is larger than $q-1$ too.
+$|\Phi_n(q)|$ is the product of the distances $|q-\zeta|$, where $\zeta$ runs through the numbers of order $n$. There is at least one, the first corner after $1$: its powers go round through all $n$ corners. And $1$ is not of order $n$, as it has the order $1$ and $n\ge2$. The point of the unit circle that is nearest to $q$ is $1$, at the distance $q-1$. All others are farther away. So each distance is larger than $q-1$, and $q-1\ge1$. So the product is larger than $q-1$ too.
 :::
 
 A whole number whose absolute value is larger than $q-1$ does not divide $q-1$, because $q-1$ is not $0$. So $n\ge2$ is impossible. We have $n=1$ and $D=Z$.
 
-:::atom ring.witt.wedderburn | No finite quaternions
+:::atom ring.witt.wedderburn | Finite division rings commute
 Every finite division ring is a field: if in a finite ring with $1\ne0$ every element except $0$ has an inverse, then $ab=ba$ for all elements.
 :::
 
@@ -195,8 +195,10 @@ Look back at the way. The question was about a system in which $ab$ and $ba$ may
 :::pause
 Where was it used that $D$ is finite? What happens at these places for Hamilton's quaternions?
 +++
-At every count. Hamilton's quaternions have the centre $\mathbb{R}$ and the dimension $4$ over it. The element $i$ commutes with the $x+yi$, which have the dimension $2$. So $n=4$ and $d=2$ do occur. But each class outside the centre has infinitely many elements, there are infinitely many classes, and the equation says nothing.
+At every count. Hamilton's quaternions have the centre $\mathbb{R}$ and the dimension $4$ over it. The element $i$ commutes with the $x+yi$, which have the dimension $2$. So $n=4$ and $d=2$ do occur. But the classes cannot be counted. Each class outside the centre has [infinitely many elements][^infinite], there are infinitely many classes, and there is no equation of whole numbers.
 :::
+
+[^infinite]: Let $x$ be outside the centre. Then one of $i,j,k$ does not commute with $x$. Call it $u$. For real $s\ne t$ we have $(1+su)^{-1}(1+tu)=\frac{1+st+(t-s)u}{1+s^2}$, and this does not commute with $x$. So $1+su$ and $1+tu$ give different conjugates of $x$. And the elements $ri$ with real $r>0$ lie in different classes. For $(ri)^2=-r^2$ is in the centre, so all conjugates of $ri$ have the same square.
 
 ::drills whole
 
@@ -209,7 +211,7 @@ Let $D$ be a finite division ring with the centre $Z$, let $Z$ have $q$ elements
 
 You may use: for $x\notin Z$ the elements that commute with $x$ are $q^d$ many, where $d$ divides $n$ and $d<n$. The polynomials $\Phi_e$ have whole coefficients, and $X^m-1=\prod_{e\mid m}\Phi_e$ for every $m\ge1$.
 +++ hint
-Count the nonzero elements by conjugacy classes. Which number divides every summand?
+Count the nonzero elements by conjugacy classes, and keep the $q-1$ in the centre apart. Which factor of $q^n-1$ divides the size of every other class?
 +++ hint
 How far is $q$ from a point of the unit circle?
 +++
@@ -219,7 +221,7 @@ with divisors $d_i<n$ of $n$.
 
 For a divisor $d<n$ of $n$, every divisor of $d$ divides $n$ and is different from $n$. So $X^n-1=(X^d-1)\,\Phi_n\,R$, where $R$ is the product of the $\Phi_e$ with $e\mid n$, $e\nmid d$, $e\ne n$. All these polynomials have whole coefficients. With $X=q$ we see that $\Phi_n(q)$ divides $\frac{q^n-1}{q^d-1}$. It also divides $q^n-1$. So it divides $q-1$.
 
-But $|\Phi_n(q)|=\prod|q-\zeta|$ over the complex numbers $\zeta$ of order $n$. For such a $\zeta$ we have $|\zeta|=1$ and $\zeta\ne1$, so its real part is less than $1$, and $|q-\zeta|\ge q-\operatorname{Re}\zeta>q-1\ge1$. So $|\Phi_n(q)|>q-1>0$, and $\Phi_n(q)$ cannot divide $q-1$. This is a contradiction, and $n=1$.
+But $|\Phi_n(q)|=\prod|q-\zeta|$ over the complex numbers $\zeta$ of order $n$. There is at least one, $e^{2\pi i/n}$. For such a $\zeta$ we have $|\zeta|=1$ and $\zeta\ne1$, so its real part is less than $1$, and $|q-\zeta|\ge q-\operatorname{Re}\zeta>q-1\ge1$. So $|\Phi_n(q)|>q-1>0$, and $\Phi_n(q)$ cannot divide $q-1$. This is a contradiction, and $n=1$.
 :::
 
 ## What to take with you
@@ -227,10 +229,10 @@ But $|\Phi_n(q)|=\prod|q-\zeta|$ over the complex numbers $\zeta$ of order $n$. 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a finite ring one can divide by everything except $0$ only if $ab=ba$ for all elements. No finite quaternions exist.
-- The centre is a field, and all the sizes are powers of its size. This turns the structure into arithmetic.
-- $\Phi_n$ is the part of $X^n-1$ that no $X^d-1$ with a smaller $d$ contains. So $\Phi_n(q)$ divides each class size.
-- To exclude an equation of whole numbers, look for a number that divides all terms but one, and is too large for that one.
+- In a finite ring one can divide by everything except $0$ only if $ab=ba$ for all elements. There are finite rings of quaternions, but in each of them some elements other than $0$ have no inverse.
+- The centre of a finite division ring is a field, say with $q$ elements. The whole ring, and the ring of the elements that commute with a given one, are vector spaces over it. So their sizes are powers of $q$. This turns the structure into arithmetic.
+- $\Phi_n$ is the part of $X^n-1$ that no $X^d-1$ with a smaller $d$ contains. So $\Phi_n(q)$ divides the size of each class that has more than one element.
+- To exclude an equation of whole numbers, look for a number that divides all terms but one, if that one is not $0$ and has a smaller absolute value.
 :::
 
 ## Problems

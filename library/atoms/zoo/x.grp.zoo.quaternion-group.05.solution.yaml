@@ -21,6 +21,28 @@ references:
 - grp.products.semidirect-product
 - grp.zoo.q8-classes-and-centre
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: This theorem gives $N=Z(Q_8)=\lbrace\pm I\rbrace$ and the identification of $Q_8/N$ as a Klein four-group.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The assertion that $Q_8$ has one element of order $2$ while $D_4$ has five uses the square and power data of $Q_8$ supplied there.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: From $r^4=e$, $s^2=e$, $sr=r^{-1}s$ and the normal form $r^is^j$, one sees that every element squares to $e$ or $r^2$, that five elements have order $2$, and that only $e$ and $r^2$ commute with both $r$ and $s$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The subgroups $N$ and $M$ are central exactly because they are written as $Z(Q_8)$ and $Z(D_4)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient groups $Q_8/N$ and $D_4/M$ are formed and have order $4$, as supplied by the quotient group construction.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Because $D_4/M$ has order $4$ and every element squares to the identity, this characterisation identifies it as the Klein four-group.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The conclusion $Q_8 \not\cong D_4$ from the different numbers of elements of order $2$ uses the notion of isomorphism of groups.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$ separates the two groups.'

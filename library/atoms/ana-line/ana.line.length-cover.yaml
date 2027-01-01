@@ -2,10 +2,10 @@ id: ana.line.length-cover
 kind: statement
 cluster: ana-line
 status: draft
-title: Short intervals cannot cover a long one
-gist: To cover an interval, the total length of the covering intervals must exceed its length.
+title: Open intervals that cover a closed interval have a larger total length
+gist: If open intervals cover a closed bounded interval, the sum of their lengths is larger than its length.
 body: |-
-  Let $a<b$, and let $(u_1,v_1),(u_2,v_2),\ldots$ be finitely or infinitely many open intervals with $u_n<v_n$ whose union contains $[a,b]$. Then
+  Let $a<b$, and let $(u_1,v_1),(u_2,v_2),\ldots$ be a finite or infinite list of open intervals with real $u_n<v_n$ whose union contains $[a,b]$. Then
   $$\sum_n(v_n-u_n)>b-a.$$
   If the series diverges, its sum is regarded as infinite.
 source:

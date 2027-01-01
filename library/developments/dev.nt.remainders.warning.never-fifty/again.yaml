@@ -1,13 +1,13 @@
 - part: A polynomial that counts
-  ask: How does one count the zeros of a polynomial $f$ modulo $p$ with another polynomial?
+  ask: How does one count the zeros of a polynomial $f$ modulo a prime $p$ with another polynomial?
   say: $1 - f^{p-1}$ is $1$ at each zero of $f$ and $0$ at all other points, by Fermat's theorem. So the sum of its values
     over all points is the number of zeros, taken modulo $p$.
 - part: Too few exponents to go round
-  ask: Why is the number of zeros a multiple of $p$ if the degree is smaller than the number of unknowns?
+  ask: Why is the number of zeros modulo a prime $p$ a multiple of $p$ if the degree is smaller than the number of unknowns?
   say: The sum of $x_1^{k_1} \cdots x_n^{k_n}$ over all points is a product of $n$ sums, one for each unknown. It is $0$ as
     soon as some $k_i < p - 1$. In $1 - f^{p-1}$ the degree is smaller than $n(p-1)$, so this happens in every term.
 - part: Known one, there is another
-  ask: What does the theorem give for equations without constant term?
+  ask: What does the theorem give for equations without constant term modulo a prime $p$?
   say: If their degrees add up to less than the number of unknowns, the number of common solutions is a multiple of $p$. It
     is not $0$, since the origin is one. So there are at least $p - 1$ others. Without a known solution there may be none.
 - part: As many unknowns as the degree

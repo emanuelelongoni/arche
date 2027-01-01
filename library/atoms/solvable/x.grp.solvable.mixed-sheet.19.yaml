@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The objects to be counted are homomorphisms from $S_4$ and $SL_2(\mathbb{F}_3)$ to $S_3$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The domain $SL_2(\mathbb{F}_3)$ must be known to count its homomorphisms.

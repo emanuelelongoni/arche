@@ -12,3 +12,13 @@ source:
   last: 446
 refutes: grp.solvable.false-one-p-complement-implies-solvable
 references: []
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: The witness checks that the subgroup of order $12$ and index $5$ is a $5$-complement of $A_5$, using the defining condition of a $5$-complement.
+- atom: grp.solvable.eg-maximal-subgroups-of-a5
+  capability: apply
+  reason: The example records that a point stabiliser of $A_5$ is isomorphic to $A_4$ and has index $5$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: The witness needs $A_5$ not to be solvable, which this theorem gives for alternating groups in degree at least five.

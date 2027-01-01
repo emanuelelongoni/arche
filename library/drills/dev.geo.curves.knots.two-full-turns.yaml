@@ -76,11 +76,11 @@ piles:
     - A line shows the true angles
     notes:
     - ''
-    - They can be larger, too. Hold a flat angle so that you look along its plane.
+    - They can be larger, too. If one arrives in the direction $u$, leaves at a right angle in the direction $v$ and looks along $u + v$, the shadow turns by $180^\circ$.
     - Outer angles exist with crossings, too.
-    - It shows none of them. Only the mean over all directions is right.
+    - It shows only $0^\circ$ or $180^\circ$. What always gives the true angle is the mean over all directions.
     answer: 0
-    explanation: 'The mean over all plane shadows would also give the right angle, but one would have to add up complicated angles. On the line nothing
+    explanation: 'The mean over all plane shadows would also give the right angle. For choose a plane by chance and in it a line by chance, all directions equally likely. Then the line has a chance direction in space. The shadow of the plane shadow on this line is the shadow on the line itself. In each plane the mean over its lines is the angle of the plane shadow, by the same count with two sectors, and the mean over all lines in space is the true angle. But one would have to add up complicated angles. On the line nothing
       is left but a yes or no. This is a pattern worth remembering: replace a quantity by the mean of the simplest possible question, and answer the question
       for all cases at once.'
     lean:
@@ -127,7 +127,7 @@ piles:
     marks: {purpose: read-the-bound, capability: recognise, about: [geo.roads.knot], needs: [], world: four sums, load: 1, belief: A large total curvature
         proves that a polygon is knotted}
     form: choice
-    question: For a closed polygon without crossings one finds $K = 800^\circ$. What follows?
+    question: For a closed polygon without crossings one finds $K = 800^\circ$. What does the theorem of Fáry and Milnor alone tell about it?
     options:
     - Nothing about whether it is knotted
     - It is knotted, because $800^\circ > 720^\circ$
@@ -137,7 +137,7 @@ piles:
     - ''
     - The plus sign has even $1080^\circ$ and is not knotted.
     - The bound is passed, so the theorem says nothing.
-    - The mean is $2.2$, so in some positions there are at least three.
+    - The mean is $\frac{800}{360} \approx 2.2$, so in some positions there are at least three.
     answer: 0
     explanation: 'The theorem says: knotted implies $K \ge 720^\circ$. It excludes knots below the bound and is silent above it. The converse is tempting,
       because a knot looks like much bending. But a ring that is crumpled in a plane bends as much as one likes. One needs other means to prove that something
@@ -148,10 +148,10 @@ piles:
   - id: dev.geo.curves.knots.two-full-turns/knots-levels
     marks: {purpose: untangle-by-levels, capability: reconstruct, about: [geo.roads.knot.proof], needs: [], world: two arms, load: 2}
     form: choice
-    question: Two arms of a polygon rise from the lowest corner to the highest one and wind around each other twenty times. Why can one untwist them, although
+    question: Two arms of a polygon without crossings rise strictly from the lowest corner to the highest one and wind around each other twenty times. Why can one untwist them, although
       a real rope would be hard to untangle?
     options:
-    - Each level holds only two points, and each level may be turned by itself.
+    - Each level strictly between the ends holds just two points, and each level may be shifted and turned by itself.
     - Because twenty is an even number
     - Because the arms may pass through each other
     - Because one may pull the arms tight
@@ -159,17 +159,17 @@ piles:
     - ''
     - The number of windings does not matter.
     - They may not. On each level the two points stay different all the time.
-    - This is not allowed, and it is not needed.
+    - One may pull, but this alone does not untwist them. And no piece may vanish in a point.
     answer: 0
-    explanation: On one level there are two points, and a turn of the level brings them into a fixed plane. Neighbouring levels are turned by almost the
-      same angle, so nothing tears. With three or more points on a level a turn would not be enough. This is why one summit is so much better than two.
+    explanation: On a level between the ends there are two different points. A shift of the level brings their middle to a fixed upright line, and then a turn brings them into a fixed upright plane. At the ends the two arms meet. Neighbouring levels are turned by almost the
+      same angle, so nothing tears. Three or more points on a level need not lie on one line, and then no turn brings them all into one upright plane. This is why one summit is so much better than two.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.curves.knots.two-full-turns/knots-corners
     marks: {purpose: count-corners, capability: apply, about: [x.geo.roads.four-sides], needs: [], world: polygons with few corners, load: 2}
     form: numbers
-    question: A closed polygon with $n$ corners has at most $\lfloor\frac n2\rfloor$ summits in any position. How large can $K$ be at most for $n = 7$,
+    question: A closed polygon with $n$ corners has at most $\lfloor\frac n2\rfloor$ summits in any position. Which upper bound for $K$ does this give for $n = 7$,
       in full turns? What is the least $n$ for which this bound allows more than two full turns?
     rows:
     - for $n = 7$
@@ -177,7 +177,7 @@ piles:
     answer:
     - 3
     - 6
-    explanation: Two neighbours cannot both be summits, so among $7$ corners there are at most $3$. The mean is at most $3$, too, and $K \le 3 \cdot 360^\circ$.
+    explanation: Two neighbours cannot both be summits, so among $7$ corners there are at most $3$. The mean is at most $3$, too, and $K \le 3 \cdot 360^\circ$. (With crossings this is reached. Go to every third corner of a regular polygon with seven corners.)
       For $n = 5$ the bound is $2$ and for $n = 6$ it is $3$. The knotted polygon on this page has six corners, and its sum is only a little above two full
       turns.
     lean:

@@ -12,6 +12,13 @@ source:
   last: 684
 references:
 - grp.extensions.character-determines-representation
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The definition of having the same character table matches conjugacy classes by a bijection, so conjugacy classes are required.
+- atom: grp.extensions.character
+  capability: read
+  reason: The table entries are values of irreducible characters on conjugacy classes, so the notion of character is used.
 relations:
 - relation: contrasts-with
   target: grp.extensions.character-determines-representation

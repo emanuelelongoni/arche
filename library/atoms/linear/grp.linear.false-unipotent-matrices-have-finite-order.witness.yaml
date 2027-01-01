@@ -13,6 +13,19 @@ source:
 refutes: grp.linear.false-unipotent-matrices-have-finite-order
 references:
 - grp.linear.orders-of-unipotent-matrices
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The witness reads the eigenvalues of $E_{12}(1)$ from its characteristic polynomial $(t-1)^2$.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The refutation concerns matrices whose eigenvalues are all $1$, so the eigenvalue notion is used.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: It uses the product rule $E_{12}(1)^k=E_{12}(k)$ to see that no positive power is the identity.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrix $E_{12}(1)$ is an elementary transvection, whose form is defined there and determines its characteristic polynomial and powers.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.unipotent_infinite_order

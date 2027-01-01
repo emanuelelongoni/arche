@@ -1,12 +1,13 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: What three does to two squares
   ask: What happens if a prime $q \equiv 3$ modulo $4$ divides $x^2 + y^2$?
-  say: It divides $x$ and $y$. Otherwise one could divide by $y$ modulo $q$, and $-1$ would be a square. So $q^2$ divides the sum, and $q$ occurs an even
-    number of times.
+  say: It divides $x$ and $y$. Otherwise one could divide by $y$ modulo $q$, and $-1$ would be a square. So $q^2$ divides the sum. If the sum is
+    positive, one divides $x$ and $y$ by $q$ as long as $q$ divides the sum of their squares. Each time two factors $q$ go away, and at the end none is left. So $q$ occurs in the sum an even number of times.
 - part: Nothing else can go wrong
-  ask: What is the rule for sums of two squares, and how does one build one?
-  say: Each prime that is $3$ modulo $4$ must occur an even number of times. Then one builds the number from $2 = 1+1$, the primes that are $1$ modulo $4$,
-    and the squares $q^2 + 0^2$ of the others. The rule for products puts them together.
+  ask: Which positive integers are sums of two squares, and how does one build such a sum?
+  say: Those in which each prime that is $3$ modulo $4$ occurs an even number of times. One begins with $1 = 1^2 + 0^2$ and multiplies by $2 = 1^2 + 1^2$,
+    by primes that are $1$ modulo $4$, and by the squares $q^2 + 0^2$ of the others. The rule for products puts them together.
 - part: With fractions it is no easier
   ask: Why do fractions not help?
-  say: In $x^2 + y^2 = nz^2$ the square $z^2$ does not change whether a prime occurs an even number of times.
+  say: Let $n$ be a positive integer and $x^2 + y^2 = nz^2$ with $z \ne 0$. The square $z^2$ does not change whether a prime occurs an even number of times.
+    So if $nz^2$ passes the test, $n$ passes it too.

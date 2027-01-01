@@ -35,6 +35,19 @@ references:
 - grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point
 - grp.zoo.euclidean-plane-classification
 - tech.work-in-a-quotient
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The identity $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$ is used to compute the determinant of $I-R_\theta$.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The proof concludes that $I-R_\theta$ is invertible, so the matrix equation has a unique solution.
+- atom: lin.maps.linear
+  capability: apply
+  reason: The computation $R_\theta(x-c)+c=R_\theta x+(I-R_\theta)c$ uses the linearity of the map $R_\theta$.
+- atom: grp.products.euclidean-group
+  capability: apply
+  reason: Part (c) uses that taking the linear part is a homomorphism and that the kernel consists of the translations.
 annotations:
   technique_note:
   - None from the registry for (a) and (b). In (c) the question is pushed through the homomorphism to

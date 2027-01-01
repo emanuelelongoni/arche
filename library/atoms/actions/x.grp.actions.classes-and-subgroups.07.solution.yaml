@@ -18,6 +18,37 @@ references:
 - grp.actions.transitive-subgroup-factorisation
 - grp.cosets.index-multiplicative
 - grp.sylow.frattini-argument
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Line **A** relies on the tower law for indices along the chain from $H$ to $G$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Line **C** needs that $HC$ is a subgroup because $H$ is normal in $G$.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The product used in line **C** requires the centraliser $C_G(x)$ to be a subgroup.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The final counterexample about line **H** uses $C_{S_4}(x)$ of order $8$, and line **D** uses that $d$ commutes with $x$, so the meaning of the centraliser is needed.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The final line of the reordered proof concludes equality of the two classes, so conjugacy classes in $H$ and $G$ are the objects compared.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counterexample in $S_4$ uses the cycle notation $(1\,2)$, $(1\,2\,3)$ and $(1\,2)(3\,4)$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The choice $H = A_4$ inside $S_4$ uses the alternating group as the normal subgroup of index $2$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: To see that $c = (1\,2)$ lies outside $A_4$ while $x = (1\,2)(3\,4)$ lies inside, the parities of these cycles are needed.
+- atom: grp.permutations.centraliser-order-from-cycle-type
+  capability: apply
+  reason: The statement that $C_{S_4}(x)$ has order $8$ follows from the cycle type of $x$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The claim that $c = (1\,2)$ commutes with $x = (1\,2)(3\,4)$ uses that disjoint cycles commute together with the visible common factor.
 annotations:
   technique_note:
   - None from the registry. The exercise orders the centraliser-product proof of the prime-index theorem.

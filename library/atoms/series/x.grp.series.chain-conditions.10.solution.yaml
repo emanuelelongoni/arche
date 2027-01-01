@@ -24,6 +24,16 @@ references:
 - grp.series.eg-two-generator-group-of-maps-of-q
 - grp.series.endomorphisms-under-chain-conditions
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The opening step uses that conjugating subgroups by $u$ and $u^{-1}$ are inverse maps preserving inclusion.
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Parts (a) and (b) use the defining stabilization properties of Max and Min for the chains $H_k$.
+- atom: grp.series.eg-two-generator-group-of-maps-of-q
+  capability: apply
+  reason: Part (c) quotes point 3 to compute $a \tau_s a^{-1} = \tau_{2s}$, and identifies $H = \langle b \rangle = \tau_{\mathbb{Z}}$.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]].'

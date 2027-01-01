@@ -28,6 +28,31 @@ references:
 - tech.extend-from-a-free-basis
 - tech.rule-out-a-complement-by-element-orders
 - tech.split-with-a-section.false-elementwise-coprime-kernel-splits
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: The universal property of the free group $F$ gives the homomorphism $\varphi:F\to S_3$ with $\varphi(a)=(1\,2)$ and $\varphi(b)=(1\,2\,3)$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The transposition $(1\,2)$ and the $3$-cycle $(1\,2\,3)$ appearing in the definition of $\varphi$ have orders $2$ and $3$ in $S_3$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The image of $\varphi$ contains elements of orders $2$ and $3$, so its order is divisible by $6$ and, since $S_3$ has six elements, $\varphi$ is onto.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The subgroup $N=\ker\varphi$ is normal because every kernel is normal.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $F/N\cong S_3$ from the surjection $\varphi$.
+- atom: grp.homs.complement-copies-quotient
+  capability: apply
+  reason: A complement of $N$ would be isomorphic to the quotient $F/N\cong S_3$, so it would have order $6$ and contain an element of order $2$.
+- atom: grp.products.complement
+  capability: apply
+  reason: A complement of $N$ meets $N$ trivially, so its element of order $2$ would be a non-identity torsion element of $F$.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: A free group has no element of finite order other than the identity, ruling out the required element of order $2$.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]] to build $\varphi$; [[tech.rule-out-a-complement-by-element-orders]]

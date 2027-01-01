@@ -21,6 +21,13 @@ references:
 - grp.order.eg-topologies-and-sigma-algebras
 - grp.order.generated-equivalence
 - tech.generate-from-above-and-from-below
+requires:
+- atom: grp.order.eg-topologies-and-sigma-algebras
+  capability: apply
+  reason: Part (a) follows the construction from below in this example, taking finite intersections and then unions of the members of $\mathcal{S}$.
+- atom: grp.order.topology-and-sigma-algebra
+  capability: apply
+  reason: The checks that the five sets form a topology and that the closure properties of a $\sigma$-algebra give every singleton use the defining axioms for topology and $\sigma$-algebra.
 annotations:
   technique_note:
   - '[[tech.generate-from-above-and-from-below]]: in (a) the topology is built in two stages and checked

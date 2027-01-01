@@ -24,7 +24,7 @@ Before you calculate anything, a first answer. **Which worlds look the same from
 Light also goes through the doors. So you see yourself again and again, and each picture stands where a walk without any trick would lead you. What you see looks like an endless field with a copy of the hall at every place. We call this field the *unfolded* hall.
 
 :::try seen
-The hall is $3$ metres wide and $4$ metres long, and the walls are of glass, so that they do not hide anything. Where do you see pictures of yourself? How many of them are at most $10$ metres away? And how many of these can you really see, if a nearer picture hides a farther one exactly behind it?
+For this task take the first rule for the doors again, without the mirror. The hall is $3$ metres wide and $4$ metres long, and the walls are of glass, so that they do not hide anything. Where do you see pictures of yourself? How many of them are at most $10$ metres away? And how many of these can you really see, if a nearer picture hides a farther one exactly behind it?
 +++ A hint
 Go $a$ times through the door on the right and $b$ times through the door in front. How far have you gone, as the crow flies?
 +++ Another hint
@@ -34,50 +34,52 @@ The picture $(a, b)$ stands $3a$ metres to the right and $4b$ metres ahead, for 
 
 For $b = 0$ this holds for $a = \pm1, \pm2, \pm3$. For $b = \pm1$ we need $9a^2 \le 84$, so $|a| \le 3$, and these are $7$ pictures each. For $b = \pm2$ we need $9a^2 \le 36$, so $|a| \le 2$, and these are $5$ each. For $|b| \ge 3$ there is none. Together there are $6 + 14 + 10 = 30$ pictures.
 
-The picture $(a, b)$ is hidden if $a$ and $b$ have a common factor $d > 1$. Then $(\frac ad, \frac bd)$ stands nearer in the same direction. For $b = 0$ only $a = \pm1$ remains, for $b = \pm1$ all $14$ remain, and for $b = \pm2$ only the odd $a$, that is $\pm1$. So you see $2 + 14 + 4 = 20$ pictures.
+The picture $(a, b)$ is hidden if $a$ and $b$ have a common factor $d > 1$. Then $(\frac ad, \frac bd)$ stands nearer in the same direction. Otherwise it is not hidden: there are then integers $u$ and $v$ with $ua + vb = 1$, and if a picture stood at $(ta, tb)$ with $0 < t < 1$, then $t = u \cdot ta + v \cdot tb$ would be an integer. For $b = 0$ only $a = \pm1$ remains, for $b = \pm1$ all $14$ remain, and for $b = \pm2$ only the odd $a$, that is $\pm1$. So you see $2 + 14 + 4 = 20$ pictures.
 :::
 
 :::try size
-You do not see any walls, and you do not know the size of the hall. But a lamp hangs in it, and you see all pictures of the lamp up to a great distance. How do you find out the area of the hall?
+Keep the first rule for the doors, without the mirror. You do not see any walls, and you do not know the size of the hall. But exactly one lamp hangs in it, and you can see all pictures of the lamp up to every distance that you like. How do you find out the area of the hall as exactly as you want?
 +++ A hint
 Give to each lamp one copy of the hall.
 +++ Ours
-Count the lamps up to the distance $R$, say there are $N(R)$. Put round each of these lamps the copy of the hall in which it hangs. The copies do not overlap. If $d$ is the largest distance between two points of the hall, all these copies lie in the disc with the radius $R + d$, and they cover the disc with the radius $R - d$. So with the area $A$ of the hall
+Count the lamps up to the distance $R$, say there are $N(R)$. Put round each of these lamps the copy of the hall in which it hangs. The copies do not overlap. Let $d$ be the largest distance between two points of the hall, and let $R \ge d$. Then all these copies lie in the disc with the radius $R + d$, and they cover the disc with the radius $R - d$. So with the area $A$ of the hall
 $$\pi(R - d)^2 \le A \cdot N(R) \le \pi(R + d)^2 .$$
 So $\dfrac{\pi R^2}{N(R)}$ comes as near to $A$ as you like, if $R$ is large enough.
+
+When may you stop? You do not know $d$, but you can find a number $D \ge d$. Take two arrows $u$ and $v$ from lamps to other lamps that do not point along the same line. At least one of them goes at least one width to the side, and at least one goes at least one length ahead or back. So $D = \sqrt{|u|^2 + |v|^2}$ is at least as large as the diagonal $d$. For $R \ge D$ the area lies between $\frac{\pi(R - D)^2}{N(R)}$ and $\frac{\pi(R + D)^2}{N(R)}$. Stop when these two numbers are as near to each other as you want.
 :::
 
 So one can learn the size of a world from the pictures of a lamp, if one knows that there is only one. And if there are no lamps, and no light? This is the question from now on. In the unfolded hall somebody who only looks at near things would live just as in the hall itself. The two worlds are different, and from inside they look the same.
 
 :::try mirror
-Now the rule is another one. The doors on the left and on the right are as before. But whoever leaves in front comes in again from behind *mirrored*: what was at the left wall is now at the right wall. Which of your pictures raise the left hand? Show that there is a hall of the first kind, with twice the length, that cannot be told from this one by looking.
+Now the rule is another one. The doors on the left and on the right are as before. But whoever leaves in front comes in again from behind *mirrored*: what was at the left wall is now at the right wall. Which of your pictures raise the left hand? Show that there is a hall of the first kind, with twice the length, in which one sees just the same. For this each lamp and each person of the short hall must stand in it twice, once as before and once mirrored, and both must always move together.
 +++ A hint
 Go through the front door twice.
 +++ Ours
 Let the hall be $3$ wide and $4$ long, and measure from the middle line, so that you stand at the place $(x, y)$. The picture $(a, b)$ stands at $(x + 3a,\, y + 4b)$ if $b$ is even, and at $(-x + 3a,\, y + 4b)$ if $b$ is odd. For each passage through the front door mirrors once. So the pictures with even $b$ raise the same hand as you, and those with odd $b$ the other one.
 
-Take a hall that is $3$ wide and $8$ long, with the first rule. Its rear half is the old hall, and its front half is the old hall in the mirror. Whoever walks through both halves has been mirrored twice, and that is not at all. So all pictures come out the same, if the lamps and the persons in the front half are the mirrored ones of the rear half. Over each place of the short hall lie two places of the long one.
+Take a hall that is $3$ wide and $8$ long, with the first rule. Its rear half is the old hall, and its front half is the old hall in the mirror. Whoever walks through both halves has been mirrored twice, and that is not at all. So all pictures come out the same, if the lamps and the persons in the front half are the mirrored ones of the rear half and move with them. Over each place of the short hall lie two places of the long one.
 :::
 
-Could our own universe be such a hall? One would see the same region of the sky in different directions. In 2003 Jean-Pierre Luminet and others [proposed a world](https://en.wikipedia.org/wiki/Homology_sphere) in the form of a dodecahedron, in which whoever leaves through one of the twelve faces comes in again through the opposite one, a little turned. Others searched the oldest light in the sky for pairs of equal circles. [They found none](https://www.quantamagazine.org/cosmologists-try-a-new-way-to-measure-the-shape-of-the-universe-20250127/). So if our world is such a hall, no short straight way leads from us back to us. Elsewhere in it there could still be shorter ways round.
+Could our own universe be such a hall? One would see the same region of the sky in different directions. In 2003 Jean-Pierre Luminet and others [proposed a world](https://en.wikipedia.org/wiki/Homology_sphere) in the form of a dodecahedron, in which whoever leaves through one of the twelve faces comes in again through the opposite one, a little turned. Others searched the oldest light in the sky for pairs of equal circles. [They found none](https://www.quantamagazine.org/cosmologists-try-a-new-way-to-measure-the-shape-of-the-universe-20250127/). This does not exclude every such world. A search finds only circles of the sizes and at the places for which it looks, and only if they are clear enough. In the world with the dodecahedron the shortest way round is equally long from every place. For one gets this world from the quaternions of length $1$, if one counts two of them as one place when a certain group of $120$ such quaternions carries one to the other by multiplication from the left. Multiplication from the right respects this and keeps all distances, and it carries each place to each other one. In some other worlds the shortest way round depends on the place. Take the hall with the mirror, but $10$ metres wide and $1$ metre long. On its middle line your nearest picture is $1$ metre away, and one metre beside the middle line it is $2$ metres away.
 
 # Evenly above
 @ How does a walk below become a walk above?
 
-Take away everything that is not needed. A *net* consists of at least one room, and of corridors. Each corridor has two ends, and each end is a door in a room. A corridor may lead back into the room where it begins, and two rooms may be joined by several corridors. Each room has finitely many doors.
+Take away everything that is not needed. A *net* consists of at least one room, and of corridors. Each corridor has two ends, and each end is a door in a room. A corridor may lead back into the room where it begins, and two rooms may be joined by several corridors. Each room has finitely many doors. If we say that each room of some group is joined to each other one, we mean by exactly one corridor, and that there are no further corridors. If we say that each room of one group is joined to each room of another group, we also mean by exactly one corridor for each such pair, and that there are no further corridors, not even within a group.
 
-A net $M$ lies *evenly over* a net $N$ if each room and each corridor of $M$ belongs to one of $N$, so that corridors join above what they join below, and so that the following holds: **the doors of each room above belong one to one to the doors of the room below.** So somebody above, who opens a door, finds just what somebody below finds who opens the corresponding door.
+A net $M$ lies *evenly over* a net $N$ if each room and each corridor of $M$ belongs to one of $N$ in the following way. The two ends of a corridor above belong one to one to the two ends of the corridor below, even if these are two doors of the same room. A door above is in a room that lies over the room of the door below. And **the doors of each room above belong one to one to the doors of the room below.** So somebody above, who opens a door, finds just what somebody below finds who opens the corresponding door.
 
 :::piece walk
 :::
 
-*Send the walker below into another room.* The walker above goes with them. Below there are four rooms, and each is joined to each other one. Above there are eight, and those with the same colour lie over the same room. Go below once round a triangle. Where is the walker above?
+*Send the walker below into another room.* The walker above goes with them. Below there are four rooms, and each is joined to each other one by one corridor. Above there are eight, and those with the same colour lie over the same room. Go below once round a triangle. Where is the walker above?
 
 :::law Walks go up in one way
 Let $M$ lie evenly over $N$. Choose a room above the room in which a walk begins. Then there is exactly one walk above that begins in the chosen room and lies over the walk below.
 :::
 
-There is nothing to do but to go door by door. Behind each door below there is exactly one door above. The same is true for maps between surfaces and other spaces, if one takes small steps in the place of doors.
+There is nothing to do but to go door by door. In the room above in which the walker stands there is exactly one door over the door that is chosen below. For coverings of surfaces and other spaces, that is, maps that lie evenly in the same sense, it is true as well. There one cuts the path below into finitely many pieces, each so short that over the place where it runs there are only separate copies of this place.
 
 :::read R:dev.top.coverings.homotopy-lifting.ant-and-shadow | What can be lifted?
 How a path below is followed by an ant above, and how the ant may fall off if the wire has an end.
@@ -92,13 +94,13 @@ Take a walk below from $x$ to $y$. Each person in a room over $x$ follows it abo
 :::
 
 :::try return
-A closed walk below begins and ends in the room $x$. The walkers above $x$ all follow it. Show that they only change places. After how many repetitions is everybody back at the old place for certain, if there are $n$ sheets?
+A closed walk below begins and ends in the room $x$. The walkers above $x$ all follow it. Show that they only change places. Let the number $n$ of sheets be finite. Find a number of repetitions after which everybody is back at the old place for certain.
 +++ A hint
-Follow one walker. When does this walker first come back into their room?
+Follow one walker, and write down their room only at the end of each repetition. When does the old room appear again?
 +++ Ours
 By the pairing of the last task, now with $y = x$, no two walkers arrive in the same room, and each room over $x$ is reached. So the walk shuffles the $n$ rooms over $x$.
 
-One walker comes through different rooms, until they are for the first time in a room where they have been before. This must be the first one, for otherwise two walkers would have come into the same room from two different ones. So each walker is back after $k$ repetitions with some $k \le n$, and also after each multiple of $k$. The number $1 \cdot 2 \cdots n$ is a multiple of all these $k$. After so many repetitions everybody is back.
+Look at one walker only at the end of each repetition. They are in different rooms over $x$, until they are for the first time in one where they have been before. This must be the first one, for otherwise two walkers would have come into the same room from two different ones. So each walker is back after $k$ repetitions with some $k \le n$, and also after each multiple of $k$. The number $1 \cdot 2 \cdots n$ is a multiple of all these $k$. After so many repetitions everybody is back.
 :::
 
 :::read R:dev.top.coverings.criterion.two-impossible-roots | What does a loop do to the points above it?
@@ -112,20 +114,20 @@ The corners and edges of a dodecahedron form a net with $20$ rooms and $30$ corr
 :::piece solid
 :::
 
-*Turn the solid.* Corners with the same number are opposite. Choose a number, and look at the rooms next to it. You find the same three numbers at the opposite corner.
+*Turn the solid.* Corners with the same number are opposite. Choose a number, and look at the rooms next to it. At the opposite corner you find the same numbers, three on the dodecahedron and five on the icosahedron.
 
 :::try flat
-The net of the dodecahedron can be drawn on a sheet of paper without crossings: put it on a ball and prick the ball in one face. Show that the net with $10$ rooms below it cannot. You may use Euler's rule. If a net in one piece is drawn on a sheet without crossings, then $V - E + F = 2$, for $V$ rooms, $E$ corridors and $F$ regions, the outer one included.
+The net of the dodecahedron can be drawn on a sheet of paper without crossings: put it on a ball and prick the ball in one face. Show that the net with $10$ rooms below it cannot. You may use Euler's rule. If a finite net in one piece is drawn on a sheet without crossings, then $V - E + F = 2$, for $V$ rooms, $E$ corridors and $F$ regions, the outer one included.
 +++ A hint
-How long is a closed walk below at least, if it never turns back on the spot?
+How long is a closed walk below at least, if it has at least one corridor and never turns back on the spot?
 +++ Another hint
 On the dodecahedron a corner and its opposite one are $5$ edges apart.
 +++ Ours
-Take a closed walk below that never turns back on the spot. Above it a walk leads from a corner to the same corner or to the opposite one, and it does not turn back either.
+Take a closed walk below with at least one corridor that never turns back on the spot. Above it a walk leads from a corner to the same corner or to the opposite one, and it does not turn back either.
 
 From a corner one comes with one step to $3$ corners and with two steps to $6$ others, all different, as one can see on the solid. A way round with at most $4$ edges would lead in two ways to a corner at most two steps away. So there is none. These $1 + 3 + 6 = 10$ corners carry ten different numbers on the solid. So no two of them are opposite, and the corners opposite to them are the other ten. These are the corners at most two steps away from the opposite corner. So the opposite corner is at least $2 + 1 + 2 = 5$ steps away. In both cases the walk above has at least $5$ edges. So below, too, each way round has at least $5$ corridors.
 
-If the net below were drawn without crossings, there would be $F = 2 - 10 + 15 = 7$ regions. Each region would have at least $5$ corridors at its border, and each corridor has two sides. So $2 \cdot 15 \ge 5 \cdot 7$, that is $30 \ge 35$. This is wrong.
+If the net below were drawn without crossings, there would be $F = 2 - 10 + 15 = 7$ regions. If one walks along the border of a region, one never turns back on the spot, since each room has three doors, and the next corridor of the border belongs to another door than the last one. So each region would have at least $5$ corridors at its border, and each corridor has two sides. So $2 \cdot 15 \ge 5 \cdot 7$, that is $30 \ge 35$. This is wrong.
 :::
 
 So somebody can live in a flat world and see nothing else, at each step, than somebody in a world that cannot be drawn flat.
@@ -136,7 +138,7 @@ So somebody can live in a flat world and see nothing else, at each step, than so
 A net is large and hard to survey. But some numbers can be carried from below to above without any drawing. If there are $n$ sheets, there are $n$ rooms over each room and $n$ corridors over each corridor.
 
 :::try loops
-In a finite net in one piece one may close corridors as long as the net stays in one piece. How many corridors can be closed? Call this number $L$, the number of independent ways round. Show: if a net in one piece with the number $L'$ lies evenly over it with $n$ sheets, then
+In a finite net in one piece one may close corridors as long as the net stays in one piece. How many corridors can be closed? Call this number $L$, the number of independent ways round. Show: if a net in one piece with the number $L'$ lies evenly over it with a finite number $n$ of sheets, then
 $$L' - 1 = n\,(L - 1) .$$
 +++ A hint
 When no further corridor can be closed, how many are left?
@@ -144,12 +146,12 @@ When no further corridor can be closed, how many are left?
 Close corridors until each further one would tear the net. Then there is no way round any more, and what remains is a tree. A tree with $V$ rooms has $V - 1$ corridors, for if one builds it up room by room, each new room comes with one corridor. So $L = E - (V - 1)$ in every order of closing, and $L - 1 = E - V$. Above there are $nE$ corridors and $nV$ rooms. So $L' - 1 = nE - nV = n(L - 1)$.
 :::
 
-So for $L \ge 2$ the world above always has *more* ways round than the one below, if there are at least two sheets. This seems strange, for unfolding was meant to undo ways round. It does undo those that one takes, and it makes new ones out of several sheets. If one takes out every turning back on the spot, the closed walks of a net from a given room [are words in $L$ letters](R:dev.top.coverings.graph-free.spider-on-a-cube). Only nets with $L = 1$, such as a ring, have as many above as below when there are two or more sheets. For $L = 0$, that is for a tree, only one sheet is possible, since the number above cannot be negative.
+So let $L \ge 2$. If the world above is in one piece and has finitely many sheets, but at least two, it always has *more* ways round than the one below. This seems strange, for unfolding was meant to undo ways round. It undoes some of them: a closed walk below is no longer closed above if it leads from the chosen sheet into another one. Others remain closed, and out of several sheets new ones are made. If one takes out every turning back on the spot, the closed walks of a net from a given room [are words in $L$ letters](R:dev.top.coverings.graph-free.spider-on-a-cube). Only nets with $L = 1$, such as a ring, have as many above as below when there are two or more sheets. For $L = 0$, that is for a tree, only one sheet is possible, since the number above cannot be negative.
 
-Surfaces can be counted in the same way. Divide a surface into countries, borders and corners, each country so that it could be spread out as a disc. Over a country lie $n$ copies of it. For every closed walk in a disc can be pulled together to a point, so nothing in it can shuffle the sheets.
+Surfaces can be counted in the same way. From here on a surface is in one piece, it has no rim, and it is closed, that is, it can be put together from finitely many triangles. Divide a surface into finitely many countries, borders and corners. Each border leads from a corner to a corner, and each country could be spread out as a disc, with borders and corners round it. Over a country lie $n$ copies of it. For every closed walk in a disc can be pulled together to a point, so nothing in it can shuffle the sheets.
 
 :::law What multiplies
-If a surface lies evenly over another one with $n$ sheets, then the number
+If a surface lies evenly over another one with a finite number $n$ of sheets, then the number
 $$\chi = \text{corners} - \text{borders} + \text{countries}$$
 above is $n$ times as large as below.
 :::
@@ -161,15 +163,15 @@ The surface of a ball lies evenly over another surface. How many sheets can ther
 +++ A hint
 All points that are moved into each other form one point of a new surface.
 +++ Ours
-We have $2 = n\chi$ with a whole number $\chi$. So $n$ divides $2$, and there are at most two sheets.
+There are only finitely many sheets. For infinitely many points over one place would crowd together somewhere on the ball, and near that point the map would not be even. The surface below is the image of the ball, so it is closed too. So $2 = n\chi$ with an integer $\chi$. So $n$ divides $2$, and there are at most two sheets.
 
-For the second question count all points as the same that are moved into each other. If there are $m$ motions, each point below comes from $m$ different points of the ball. As the motions are finitely many, and none of them leaves the point in its place, a small enough disc round the point is moved off itself by all of them except rest. So the ball lies evenly over the new surface with $m$ sheets, and $m \le 2$. Two motions are possible: rest, and the map that sends each point to the opposite one.
+For the second question count all points as the same that are moved into each other. If there are $m$ motions, each point below comes from $m$ different points of the ball. As the motions are finitely many, and none of them except rest leaves the point in its place, a small enough disc round the point is moved off itself by all of them except rest. So the ball lies evenly over the new surface with $m$ sheets, and $m \le 2$. Two motions are possible: rest, and the map that sends each point to the opposite one. There is no other choice. If there are two motions, the second one done twice is rest. So it exchanges a point $v$ with its image $v'$. If $v'$ were not opposite to $v$, the point of the ball in the middle between them would stay in its place.
 :::
 
 So the opposite points of the dodecahedron were no accident. A ball can hardly be folded in any other way.
 
 :::try holes
-Which surfaces with holes can lie evenly over a ring with two holes? Show also that all that the numbers allow really occur.
+For which $g$ can a ring with $g$ holes lie evenly over a ring with two holes, and with how many sheets? Show also that all that the numbers allow really occur.
 +++ A hint
 What does $2 - 2g = n \cdot (2 - 2 \cdot 2)$ say?
 +++ Another hint
@@ -203,26 +205,26 @@ Let them put everything that they could learn into one large picture. They begin
 :::try tree
 Show that the unfolded net lies evenly over the old one, and that in it there is no way round.
 +++ A hint
-Which doors has the new room $w$? One of them leads back.
+Which doors has the new room $w$? If $w$ is not the empty walk, one of them leads back.
 +++ Another hint
-Suppose that there is a way round. Look at the longest walk among its rooms.
+Suppose that there is a way round. Take one that is as short as possible, and look at the longest walk among its rooms.
 +++ Ours
 *Evenly.* Let the walk $w$ end in the room $y$, and let it be not the empty walk. Through each door of $y$ except the one through which it came it can be made one corridor longer. The last door belongs to the shorter walk from which $w$ was made. So the doors of $w$ belong one to one to the doors of $y$. For the empty walk all doors of $x$ lead to longer walks.
 
-*No way round.* Suppose that there is one that never turns back on the spot. Among its finitely many rooms let $w$ be a longest walk. On the way round one comes to $w$ and leaves it through another corridor. Both of them lead to shorter walks, as no room on the way is longer, and two joined walks never have the same length. But from $w$ only one corridor leads to a shorter walk. This is a contradiction.
+*No way round.* Suppose that there is a closed walk with at least one corridor that never turns back on the spot. Take one that is as short as possible. Then its last corridor is not its first one, walked backwards, for otherwise one could leave out both. So it does not turn back at its beginning either. Among its finitely many rooms let $w$ be a longest walk. On the way round one comes to $w$ and leaves it through another corridor. Both of them lead to shorter walks, as no room on the way is longer, and two joined walks never have the same length. But from $w$ only one corridor leads to a shorter walk. This is a contradiction.
 :::
 
 :::try above
-Let $M$ be a net in one piece that lies evenly over $N$. Show that the unfolded net of $N$ also lies evenly over $M$, and that $M$ and $N$ have the same unfolded net.
+Let $M$ and $N$ be nets in one piece, and let $M$ lie evenly over $N$. Show that the unfolded net of $N$ also lies evenly over $M$, and that $M$ and $N$ have the same unfolded net.
 +++ A hint
 Walks go up in one way.
 +++ Ours
 Choose a room $\tilde x$ of $M$ over $x$. Each walk from $x$ belongs to exactly one walk from $\tilde x$ above it, and one of them turns back on the spot exactly if the other one does. So the two unfolded nets are the same: their rooms are the same walks, and "one corridor further" means the same. The unfolded net of $M$ lies evenly over $M$ by the last task.
 :::
 
-The choice of the first room does not matter, if $N$ is in one piece. Unfold $N$ from $x$, and unfold the result once more, from a room over another room $x'$. By the last task this is the unfolded net of $N$ from $x'$. But a net in one piece without a way round is its own unfolded net, since exactly one walk that never turns back leads from its first room to each room. So nothing has changed.
+The choice of the first room does not matter, if one forgets which room was the first. Unfold $N$ from $x$, and unfold the result once more, from a room over another room $x'$. By the last task this is the unfolded net of $N$ from $x'$. But a net in one piece without a way round is its own unfolded net, since exactly one walk that never turns back leads from its first room to each room. So nothing has changed.
 
-So the unfolded net is the largest of all worlds in one piece that lie evenly over $N$, and it lies over all of them. The explorer cannot know more than it. What they see within $r$ steps is a piece of the unfolded net. Two of its rooms that look different lie over different rooms below. But nothing in it ever proves that two of its rooms lie over the same one, for the unfolded net is itself a possible world.
+So the unfolded net is the largest of all worlds in one piece that lie evenly over $N$, and it lies over all of them. The explorer cannot know more than it. What they see within $r$ steps is a piece of the unfolded net. To compare two of its rooms, one has to begin afresh in each of them and look equally far. If the two views differ, the rooms lie over different rooms below. But nothing in the unfolded net alone ever proves that two of its rooms lie over the same one, for it is itself a possible world.
 
 :::read R:dev.top.coverings.universal.map-of-walks | Can one unfold a space until no loop is left?
 The same construction for a space without corridors, and a space for which it fails.
@@ -238,7 +240,7 @@ No. In each of the three worlds each room has three doors. The unfolded net is a
 
 ## How long must one look?
 
-If the rooms do not all have the same number of doors, the explorer learns something. After no step all rooms are alike. After one step they know the number of doors of their room. After two steps they know how many doors the rooms behind these doors have. In general the *kind* of a room after $r + 1$ steps is the list of the kinds after $r$ steps of the rooms behind its doors, without any order.
+If the rooms do not all have the same number of doors, the explorer learns something. We now count how far they look, and not how many corridors they walk. With each step one sees through every door what was seen from the room behind it one step before, and one sees all doors at once. An explorer who walks alone may have to go through many more corridors for this, for example if a room has very many doors. After no step all rooms are alike. After one step they know the number of doors of their room. After two steps they know how many doors the rooms behind these doors have. In general the *kind* of a room after $r + 1$ steps is the list of the kinds after $r$ steps of the rooms behind its doors, without any order.
 
 :::piece kinds
 :::
@@ -264,25 +266,25 @@ After finitely many steps no kind is divided any more. Work with these last kind
 +++ Ours
 Let us call these last kinds simply the kinds. If two rooms are of the same kind, the lists of the kinds behind their doors are the same, since no further step divides anything.
 
-Now begin with the two rooms $x$ and $u$. Pair the doors of $x$ with those of $u$, so that rooms of the same kind stand behind paired doors. This gives a correspondence up to one step. Suppose that it has been built up to some walk that ends in $y$, and that the corresponding walk ends in a room $v$ of the same kind. The rooms from which one came are also of the same kind. Take the door back away from both lists. The lists are still the same, and the other doors can be paired again. In this way the correspondence grows for ever.
+Now begin with the two rooms $x$ and $u$. Pair the doors of $x$ with those of $u$, so that rooms of the same kind stand behind paired doors. This gives a correspondence up to one step. Suppose that it has been built up to some walk that ends in $y$, and that the corresponding walk ends in a room $v$ of the same kind. The rooms from which one came are also of the same kind. Take the door back away from both lists. The lists are still the same, and the other doors can be paired again. In this way the correspondence grows, as long as there are doors that have not been paired. So in the end each walk from $x$ that never turns back has its partner.
 
 For the reverse note that a net and a net that lies evenly over it have the same kinds, room by room, after every number of steps. This is clear after no step, and each further step only looks through the doors. So a room has the same kind as the first room of its unfolded net. If the unfolded nets are the same, with first room over first room, so are the kinds.
 :::
 
-When may the explorer stop? Suppose that somebody has told them that the world has at most $m$ rooms. Then they know after $2m - 1$ steps all that they will ever know. For their world and any other possible one have at most $2m$ rooms together. Without such a bound this moment never comes. In a ring of three rooms one sees after $r$ steps just what somebody sees in the middle of a row of $2r + 1$ rooms. Only the next step tells the two apart.
+When may the explorer stop? Suppose that somebody has told them that the world has at most $m$ rooms. Then they know after $2m - 1$ steps all that they will ever know. For their world and any other possible one have at most $2m$ rooms together. Without such a bound there is no number of steps that is enough for every world. In a ring of three rooms one sees after $r$ steps just what somebody sees in the middle of a row of $2r + 1$ rooms. Only the next step tells the two apart.
 
 :::try chalk
-For this task let the explorer also tell the doors of a room apart, by their place round the room, counted from the door through which they came. Give them a single piece of chalk and a sponge, so that at each time one room can be marked. Show that they can now draw the whole net, if it is finite.
+For this task let the doors of each room have a fixed order round the room, and let the explorer count them from the door through which they came. Give them a single piece of chalk and a sponge, so that at each time one room can be marked. The net is finite and in one piece. Show that they can now draw it, with all its corridors. The drawing has to show which rooms are joined and by how many corridors, also those that lead from a room back into it. It need not show the order of the doors.
 +++ A hint
 How do they find out whether a walk has led them back into a room that is already on their map?
 +++ Ours
-They keep a map of the rooms that they know, with a walk to each of them. When they go through a new door, they have to decide whether the room $y$ behind it is one of the known rooms $z$. They mark $y$, walk back to the known part, and follow the known walk to $z$. If they find the mark there, $y$ is the room $z$. If not, they try the next known room. In the end they go back to $y$ and wipe the mark away. So they can say of each door where it leads. As the net is finite and in one piece, the map is complete when no door is left without a corridor.
+For each walk they write down in every room how many doors they went on from the one through which they came. So they can walk it again, and also backwards. They keep a map of the rooms that they know, with a walk to each of them. When they go through a new door, they have to decide whether the room $y$ behind it is one of the known rooms $z$. They mark $y$, walk back to the known part, and follow the known walk to $z$. If they find the mark there, $y$ is the room $z$. If not, they try the next known room. In the end they go back to $y$ and wipe the mark away. So they can say of each door into which room it leads. As the net is finite and in one piece, at some time no door of a known room is left to be tried, and then all rooms are known. Now the net can be drawn, apart from the order of the doors. Between two different rooms there are as many corridors as doors of the one that lead to the other. And the doors of a room that lead back into it belong to corridors with two such doors each.
 :::
 
 # One world above both
 @ Can two finite worlds hide in a third one?
 
-Two worlds with the same unfolded net cannot be told apart. This is a strange statement, for the unfolded net is nearly always endless. Is there also a reason within finite worlds? If a finite net lies evenly over both, the two look the same, since both have the unfolded net of the third one. Is this always the reason?
+Two worlds in one piece with the same unfolded net cannot be told apart. More exactly: to each room of the one belongs a room of the other from which everything looks the same. (Within one world the rooms may well look different, such as the middle and the end of a row.) This is a strange statement, for the unfolded net is nearly always endless. Is there also a reason within finite worlds? If a finite net lies evenly over both, the two look the same. For each of its pieces lies evenly over both too, since walks go up, and so both have the unfolded net of this piece. Is this always the reason?
 
 Take four rooms that are all joined to each other, $K_4$, and the two groups of three, $K_{3,3}$. Somewhere above them there would have to be a finite net that lies evenly over both. We build it in three steps, and more generally for any two finite nets in one piece in which each room has $k$ doors, for a number $k \ge 1$.
 
@@ -313,7 +315,7 @@ Send one walker into $M$ and one into $N$, and let both always go through a door
 +++ Ours
 The rooms of the new net are the pairs $(x, u)$ of a room $x$ of $M$ and a room $u$ of $N$, both by day or both by night. For each colour one corridor leads from $(x, u)$ to $(x', u')$, where $x'$ stands behind the door of this colour in $x$, and $u'$ behind the door of this colour in $u$. If one goes through a door of the same colour again, one is back. So these are really corridors, and each pair has exactly one door for each colour.
 
-Now forget the second walker. Then the doors of $(x, u)$ belong one to one to the doors of $x$, colour by colour. So the new net lies evenly over $M$, and in the same way over $N$. If it is not in one piece, take one of its pieces.
+Now forget the second walker. Then the doors of $(x, u)$ belong one to one to the doors of $x$, colour by colour. So the new net lies evenly over $M$, and in the same way over $N$. It need not be in one piece. If $M$ and $N$ were made by day and night from two nets in one piece, go on down to these. Every piece of the new net lies evenly over both of them, since every walk below goes up.
 :::
 
 :::piece both
@@ -353,7 +355,7 @@ A closed walk is *caught* if it cannot be pulled together to a point, and otherw
 A closed walk with at least one corridor that never turns back on the spot is not closed in the unfolded net. There it leads from one room to another one. But the unfolded net is endless. Is it enough to go up into a finite world?
 
 :::try finite
-A finite net in one piece is given, and in it a closed walk with at least one corridor that never turns back on the spot. Construct a finite net evenly above it in which a walk over this one is not closed. You may use the following. *Take a word made of letters and reversed letters in which no letter stands beside its own reverse, and which is not empty. Then there are finitely many cards and a shuffle for each letter, such that the word moves a card.* (This is proved by [prescribing the way of one card](A:grp.letters.row-of-points).)
+A finite net in one piece is given, and in it a closed walk with at least one corridor that never turns back on the spot. Construct a finite net evenly above it in which a walk over this one is not closed. You may use the following. *Take a word made of letters and reversed letters in which no letter stands beside its own reverse, and which is not empty. Then there are finitely many cards and a shuffle for each letter, such that a card is moved if one does the shuffles one after the other in the order of the word, from left to right.* (This is proved by [prescribing the way of one card](A:grp.letters.row-of-points). There the last letter acts first. So take there the word with its letters in the reverse order.)
 +++ A hint
 Close corridors until a tree remains. Give a letter to each corridor that was closed.
 +++ Another hint
@@ -366,28 +368,28 @@ In this word no letter stands beside its own reverse. For between the two passag
 Now take the cards and the shuffles. Take one copy of the tree for each card $i$. If the closed corridor with the letter $a$ leads below from $y$ to $z$, then above let it lead from $y$ in the copy $i$ to $z$ in the copy into which the shuffle $a$ carries the card $i$. As a shuffle carries each card to one place and each place gets one card, each room above has just the doors that it needs. So the new net lies evenly over the old one. A walk above the given one ends in the same room of the tree, but in the copy that the word gives. For the card that is moved it is not closed. If the new net is not in one piece, take the piece in which this walk runs.
 :::
 
-So for finite nets finite worlds are enough. Whatever the unfolded net tells about one walk, some finite world tells too.
+So for finite nets finite worlds are enough: for each closed walk that is caught there is a finite world above and a room in it from which the walk above ends in another room.
 
-For surfaces and spaces this may fail completely. Bend a wire into four rings $a$, $b$, $c$, $d$ that begin at the same point. Sew in four discs, so that the closed lines on their rims become loose. The rims are chosen so that
+For more general spaces this may fail completely. Here is one that is made of rings and discs. Bend a wire into four rings $a$, $b$, $c$, $d$ that begin at the same point. Sew in four discs, one for each of the following rules. Its rim runs along the left side and then backwards along the right side. So these closed lines become loose, and
 $$a\,b\,a^{-1} = b\,b, \quad b\,c\,b^{-1} = c\,c, \quad c\,d\,c^{-1} = d\,d, \quad d\,a\,d^{-1} = a\,a$$
-holds for closed lines that may be moved. Graham Higman proved [two things about these rules](A:grp.trees.higman). Infinitely many closed lines remain that cannot be moved into each other. And four shuffles of finitely many cards that obey the rules must all do nothing.
+holds for closed lines that begin and end at the common point and may be moved with their ends held. By a theorem of van Kampen every such closed line can be moved into a word in the four rings and their reverses. Two words give lines that can be moved into each other exactly if finitely many steps of two kinds lead from one word to the other. One may replace one side of a rule by its other side anywhere in the word. And one may put in or take out a letter together with its reverse beside it. Graham Higman proved [two things about these rules](A:grp.trees.higman). There are infinitely many closed lines from the common point of which no two can be moved into each other with the ends held. And four shuffles of finitely many cards that obey the rules must all do nothing.
 
 :::try hide
-Show that no finite world in one piece lies evenly over this space, except with a single sheet.
+A space with at least one point is in one piece, and it lies evenly over this space with finitely many sheets. Show that it has exactly one sheet.
 +++ A hint
 What do the four rings do to the points over their common point?
 +++ Ours
-Let $n$ points lie over the common point $p$. Each closed line from $p$ shuffles them, as walks did with rooms. A line along the rim of a disc is loose, and it does nothing to them, since over a disc there are only separate copies of it. So the shuffles that belong to $a$, $b$, $c$ and $d$ obey the four rules. By Higman's theorem they do nothing.
+Let $n \ge 1$ points lie over the common point $p$. Each closed line from $p$ shuffles them, as walks did with rooms. A line along the rim of a disc does nothing to them. For it can be pulled together over the disc, with its ends held at $p$. While it is pulled, the line above it from a given point moves without a jump, and its end is always one of the $n$ separate points. So the end stays where it is, and at last it is the beginning. So the shuffles that belong to $a$, $b$, $c$ and $d$ obey the four rules, if one does shuffles in the order in which one walks. With this way of putting them together the shuffles of $n$ points are a finite group too. By Higman's theorem they do nothing.
 
 So whoever sets out above from one of the $n$ points and follows any closed line below comes back to the same point. As the world above is in one piece, one can walk from each of the $n$ points to each other one. Below this is a closed line, which can be moved into the four rings. So $n = 1$.
 :::
 
-Many spaces can be unfolded like nets, and this one is among them: a place above is a way to a place below, and two ways count as one if one can be moved into the other with its ends held. Over this space the unfolded world has endlessly many sheets, and no finite one lies between, except the space itself. Here an explorer who only knows finite worlds would never find out that something is caught.
+Many spaces can be unfolded like nets, and this one is among them. For it is in one piece, and round each point there are neighbourhoods as small as one likes that can be pulled together to this point: a small disc inside one of the four discs, some half discs that meet along a piece of wire, or some sectors that meet at the common point. A place above is a way from the common point to a place below, and two ways count as one if one can be moved into the other with its ends held. Over this space the unfolded world has infinitely many sheets, and a world in one piece that lies evenly over it, and that has at least one point, has either infinitely many sheets or just one. Here an explorer who only knows worlds with finitely many sheets would never find out by a change of sheet that something is caught.
 
-Between a world and its unfolded world there are usually many others. Which ones they are is told by the closed walks that remain closed.
+Take a world that can be unfolded. Between it and its unfolded world there are usually many others in one piece. Choose a room below, and in such a world in between a room above it. The closed walks from the room below that are closed above, too, if one begins in the chosen room, tell which of the worlds in one piece it is.
 
 :::read R:dev.top.coverings.classification.twelve-ways | How do coverings match subgroups?
-Which worlds lie between. Over the hall with four doors there are twelve in one piece with six sheets.
+Which worlds lie between. Over the hall with four doors, with the first rule and without a mirror, there are twelve in one piece with six sheets.
 :::
 
 :::read R:dev.top.coverings.deck.no-rule-for-the-roots | Are the sheets of a covering alike?
@@ -401,12 +403,12 @@ Unfolded worlds, kinds, a finite world above two others. **Which worlds look the
 # Where the sheets meet
 @ What if a few points have too few above them?
 
-Many maps are nearly even. Send each complex number $z$ to $w = z^n$. Over each $w \ne 0$ lie $n$ numbers. But over $0$ there is only one. The sheets grow together there. If one adds one point $\infty$ to the plane of the complex numbers, one gets the surface of a ball, and over $\infty$ there is also only one point.
+Many maps are nearly even. Let $n \ge 2$ be an integer, and send each complex number $z$ to $w = z^n$. Over each $w \ne 0$ lie $n$ numbers. But over $0$ there is only one. The sheets grow together there. If one adds one point $\infty$ to the plane of the complex numbers, one gets the surface of a ball, and over $\infty$ there is also only one point.
 
 In such cases the law of multiplying can be repaired. Divide the surface below into countries, borders and corners, and let all exceptional points be corners. Over each country and each border there are $n$ copies, just as before. Only corners are missing. If a corner has only $m$ points above it, write down $n - m$ missing ones.
 
 :::law What is missing
-Let a surface lie over another one with $n$ sheets, evenly except over finitely many points, where some sheets grow together. Then
+Let a closed surface lie over another one with a finite number $n \ge 1$ of sheets, evenly except over finitely many points. Near *every* point above one of these, let the map look in suitable coordinates like $z \mapsto z^e$ near $0$, with an integer $e \ge 1$. So $e$ sheets grow together there, and $e = 1$ means that nothing special happens. Then only finitely many points lie above each point, and
 $$\chi_{\text{above}} = n \cdot \chi_{\text{below}} - (\text{number of missing points}) .$$
 :::
 
@@ -421,6 +423,8 @@ Count each two points of the ring as one that the half turn exchanges. What surf
 How many points are missing?
 +++ Ours
 The ring lies over the new surface with two sheets. Over each of the four points on the skewer there is only one point, so four points are missing. So $0 = 2\chi - 4$, and $\chi = 2$. From $2 - 2g = 2$ we get $g = 0$. *It is the surface of a ball.*
+
+The question supposed that the new surface is a ring with $g$ holes. This can be seen as follows. Near one of the four points the half turn is a half turn of a small disc, and $z \mapsto z^2$ makes a disc again out of it. Every other point has a small disc that is moved off itself. So the new surface has no rim, and it is closed and in one piece, as the image of the ring. The half turn does not mirror small pieces of the ring. So on the new surface, too, left and right can be told apart everywhere. By the classification of surfaces it is a ring with $g$ holes for some $g \ge 0$.
 :::
 
 :::try poly
@@ -432,7 +436,7 @@ Above and below $\chi = 2$. So $2 = 2n - (\text{missing})$, and $2n - 2$ points 
 
 The number $n - 1$ is reached for each $n \ge 2$, for example by $z^n - nz$. Its derivative is $0$ at the $n - 1$ numbers $\zeta$ with $\zeta^{n-1} = 1$. There its values are $(1 - n)\zeta$, and they are all different. For $n = 1$ there is no such $w$.
 
-One can also see it like this. A missing point over $w$ is a double root of $p(z) - w$. There the derivative of $p$ is $0$, and the derivative has $n - 1$ roots if one counts them often enough.
+One can also see it like this. If a root of $p(z) - w$ has the multiplicity $e$, then $e - 1$ points are missing there. If $e > 1$, the derivative of $p$ has at the same place a root of the multiplicity $e - 1$. And the derivative has $n - 1$ roots in all, counted with multiplicity.
 :::
 
 :::try fermat
@@ -444,7 +448,7 @@ Look at $f = \left(\frac xz\right)^n$ as a map from ball to ball. How many point
 +++ Another hint
 Let $\frac xz$ have $D$ sheets. Then $f$ has $nD$ sheets. But over $0$, over $\infty$ and over $1$ there are at most $D$ points each.
 +++ Ours
-Suppose that the equation holds. The quotient $\frac xz$ is not constant. For if $x = cz$ with a number $c$, then $y^n = (1 - c^n)z^n$, and $y$ would also be a constant multiple of $z$. So $\frac xz$ is a map from the ball to the ball with a certain number $D \ge 1$ of sheets. The map $w \mapsto w^n$ has $n$ sheets, so $f = \left(\frac xz\right)^n$ has $nD$ sheets.
+Suppose that the equation holds. The quotient $\frac xz$ is not constant. For if $x = cz$ with a number $c$, then $y^n = (1 - c^n)z^n$, and $y$ would also be a constant multiple of $z$. Cancel all common factors of $x$ and $z$. Then $\frac xz$ has a value at each number, and it is $\infty$ where the denominator is $0$. At $\infty$ it has a limit, a number or $\infty$. So it is a map from the ball to the ball. Near every point it is given by a quotient of polynomials whose denominator is not $0$ there, if one looks at $\frac zx$ where the value is $\infty$, and near $\infty$ puts $\frac1s$ for the variable, with $s$ near $0$, and cancels the powers of $s$. We use here [a theorem on such maps](A:geo.riemann-surfaces.degree): if it is not constant, it looks near each point like $z \mapsto z^e$, and it has a certain number $D \ge 1$ of sheets. If one does two such maps one after the other, the numbers of sheets multiply, as one sees over a point where nothing is missing. The map $w \mapsto w^n$ has $n$ sheets, so $f = \left(\frac xz\right)^n$ has $nD$ sheets.
 
 Over $0$ lie the points at which $\frac xz = 0$. These are at most $D$. Over $\infty$ lie the points at which $\frac xz = \infty$, again at most $D$. Over $1$ lie the points at which $\left(\frac yz\right)^n = 1 - f = 0$, that is, at which $\frac yz = 0$. How many sheets has $\frac yz$? The map $1 - f$ has as many sheets as $f$, that is $nD$, and it is the $n$th power of $\frac yz$. So $\frac yz$ has $D$ sheets, and there are at most $D$ such points.
 
@@ -453,7 +457,7 @@ $$3nD - 3D \le 2nD - 2, \qquad \text{that is} \qquad (n - 3)D \le -2 .$$
 So $n < 3$.
 :::
 
-For $n = 2$ there are solutions, for example $x = t^2 - 1$, $y = 2t$, $z = t^2 + 1$. For numbers in the place of polynomials the same sentence is Fermat's last theorem, and it took more than three hundred years. For polynomials the reason is that over three places at once too many points are missing.
+For $n = 2$ there are solutions, for example $x = t^2 - 1$, $y = 2t$, $z = t^2 + 1$. Fermat's last theorem says that $x^n + y^n = z^n$ has no solution in integers different from $0$ for $n \ge 3$. Its proof took more than three hundred years. For polynomials the reason is that over three places at once too many points are missing.
 
 # Your turn
 @ What would you ask an inhabitant?
@@ -473,13 +477,13 @@ Switch the lamp in your carriage on. Go forward and count, until you come to a c
 :::
 
 :::try six
-**Six rooms.** Each of six rooms is joined to each other one. Show that this net cannot be drawn on a sheet without crossings. Show nevertheless that an explorer in it cannot tell it from a net that is drawn on a sheet without crossings and has only twelve rooms.
+**Six rooms.** Each of six rooms is joined to each other one by exactly one corridor, and there are no other corridors. Show that this net cannot be drawn on a sheet without crossings. Show nevertheless that an explorer in it cannot tell it from a net that is drawn on a sheet without crossings and has only twelve rooms.
 +++ A hint
 There is a solid with twelve corners at each of which five triangles meet.
 +++ Another hint
 In an icosahedron each corner is joined either to a given corner or to the opposite one, unless it is one of these two.
 +++ Ours
-There are $6$ rooms and $15$ corridors. Drawn without crossings they would give $F = 2 - 6 + 15 = 11$ regions. Each region has at least $3$ corridors at its border, as no two rooms are joined twice. So $30 \ge 33$, and this is wrong.
+There are $6$ rooms and $15$ corridors. Drawn without crossings they would give $F = 2 - 6 + 15 = 11$ regions. Each region has at least $3$ corridors at its border, as no two rooms are joined twice and no corridor leads back into its room. So $30 \ge 33$, and this is wrong.
 
 Take the net of the icosahedron. It has $12$ rooms, and it can be drawn on a sheet, like that of every such solid. Let opposite corners lie over the same room. Let $v$ be a corner and $-v$ its opposite one. The five neighbours of $v$ and the five neighbours of $-v$ are different corners, and together they are all ten others. The neighbours of $-v$ are opposite to those of $v$. So among the five neighbours of $v$ there is exactly one from each of the five other pairs. So the doors of $v$ belong one to one to the five corridors that lead below to the five other rooms. So the net of the icosahedron lies evenly over the net with six rooms, and the unfolded nets are the same.
 :::
@@ -491,7 +495,7 @@ How long is a ring road that lies over the first one with $n$ sheets?
 +++ Ours
 Both unfolded roads are an endless straight road. A finite road in one piece over a ring is again a ring, and with $n$ sheets it has $n$ times the length. So one needs $n \cdot 1 = m \cdot \sqrt2$ with whole numbers $n, m \ge 1$. This is impossible, since $\sqrt2$ is not a fraction. For the lengths $a$ and $b$ one needs $na = mb$. And if $na = mb$, the ring road of the length $na$ lies over both. So there is a common road exactly if $\frac ab$ is a fraction of whole numbers.
 
-So for nets with lengths the theorem of Leighton is not true.
+So for roads with lengths, on which no place is marked as a room, there is no theorem like that of Leighton. The unfolded roads are the same, and there need not be a finite road above both.
 :::
 
 :::try fourdoors
@@ -510,19 +514,19 @@ Below let the two corridors be $a$ and $b$, each with a direction. The single ro
 
 ## New, and still open
 
-*Is a flat world above enough?* If a net can be drawn without crossings on the surface that one gets from a ball by counting opposite points as one, then a finite flat net lies evenly over it, with two sheets. The dodecahedron and the icosahedron were examples. In 1988 Seiya Negami supposed the reverse for finite nets: [if any finite flat net lies evenly over a net in one piece](https://en.wikipedia.org/wiki/Planar_cover), it can be drawn on this surface. By the work of several people only one net with seven rooms was left to be examined. In December 2026 Rishikesh Gajjala [reported a proof](https://mathworld.wolfram.com/NegamisPlanarCoverConjecture.html) for this last case that was found and checked with much help from computers. At the end of December it had been checked by people only in part. Until others have done so, the question counts as open.
+*Is a flat world above enough?* If a finite net can be drawn without crossings on the surface that one gets from a ball by counting opposite points as one, then a finite flat net lies evenly over it, with two sheets: take on the ball all points over the drawing. (It may be in two pieces.) The dodecahedron and the icosahedron were examples. In 1988 Seiya Negami supposed the reverse for finite nets: [if any finite flat net lies evenly over a net in one piece](https://en.wikipedia.org/wiki/Planar_cover), it can be drawn on this surface. By the work of several people only one net with seven rooms was left to be examined. In December 2026 Rishikesh Gajjala [reported a proof](https://mathworld.wolfram.com/NegamisPlanarCoverConjecture.html) for this last case that was found and checked with much help from computers. At the end of December it had been checked by people only in part. Until others have done so, the question counts as open.
 
-*Our own world.* There are [18 forms](https://arxiv.org/abs/2606.24886) that a space can have in which the geometry of school holds near each point, and most of them contain ways round. Whether our universe has one of them, or another form with ways round, is not known. If the nearest picture of ourselves is farther away than the places from which the oldest light reaches us, we cannot see it. Equal circles would betray it up to about twice this distance.
+*Our own world.* Take a space of three dimensions in one piece, in which the geometry of school holds near each point, and which has no edge and no gap: every straight way can be continued without end. There are [18 forms](https://arxiv.org/abs/2606.24886) of such spaces, if one does not count different lengths and angles as different forms. Most of them contain ways round. Whether our universe has one of them, or another form with ways round, is not known. If the nearest picture of ourselves is farther away than the places from which the oldest light reaches us, we cannot see it. If space is flat, equal circles exist in the sky as long as it is nearer than twice this distance. For let the oldest light come from the distance $R$, and let the picture be at the distance $d$ with $0 < d < 2R$. In the unfolded space let $g$ be the motion that carries us to this picture and each place to one of its own pictures. It keeps all distances, and it leaves no point where it is. The surfaces of the two balls with the radius $R$ round us and round the picture meet in a circle with the radius $\sqrt{R^2 - \frac{d^2}4}$. We see this circle in the direction of the picture. Now undo $g$. It carries the picture back to us and the circle to a second one of the same size on the surface round us, and this one consists of the same places of our world. We see it in the direction of the point that $g$ carries to us. That is another direction. For this point, too, is at the distance $d$. If the direction were the same, it would be the picture itself. Then $g$ would exchange us and the picture, and the point halfway between would stay where it is. But a search finds them only if it is made for their size and place, and if they are clear enough.
 
 :::found
-- Whoever only looks at near things cannot tell a world from one that lies evenly over it
+- From a room above and from the room below it one sees the same, however far one looks. If the net below is in one piece and the net above has at least one room, each room below has such a partner
 - A walk below has exactly one walk above it, if the first room is chosen
 - With the number of sheets the numbers of rooms and corridors multiply, and so does $\chi$
 - A ball lies evenly over another surface with at most two sheets
-- The unfolded net is all that an explorer without a mark can know. If they know a bound for the number of rooms, finitely many steps are enough
-- Two finite nets look the same exactly if a finite net lies evenly over both
-- For finite nets each caught walk is seen in a finite world, and there are spaces for which finite worlds show nothing
-- Where sheets grow together, points are missing, and their number is fixed. So for $n \ge 3$ the equation $x^n + y^n = z^n$ holds for polynomials only if one of them is $0$ or all three are constant multiples of one polynomial
+- The unfolded net is all that an explorer without a mark can know. If they know a bound for the number of rooms, finitely many steps of looking are enough
+- Two finite nets in one piece look the same exactly if a finite net lies evenly over both
+- For finite nets each caught walk is seen in a finite world, and there are spaces with caught walks for which worlds with finitely many sheets show nothing
+- Where sheets grow together, points are missing, and their number is fixed. So for $n \ge 3$ the equation $x^n + y^n = z^n$ holds for polynomials with complex coefficients only if one of them is $0$ or all three are constant multiples of one polynomial
 :::
 
 :::answer 3
@@ -530,9 +534,9 @@ Below let the two corridors be $a$ and $b$, each with a direction. The single ro
 :::
 
 :::ours
-From inside one sees what is near, and one sees it again after every step. Whoever cannot mark anything finds out nothing else than the unfolded world, in which each walk that is caught leads to a new place. So two finite nets in one piece look the same exactly if they have the same unfolded net. Other spaces, too, look the same to somebody who only sees near things, if they have the same unfolded world. This is so whenever one of them lies evenly over the other, or a third one over both.
+From inside one sees what is near, and one sees it again after every step. Whoever cannot mark anything finds out nothing else than the unfolded world, in which each closed walk that is caught ends at another place than the one where it began. So two finite nets in one piece look the same exactly if they have the same unfolded net. Then to each room of the one belongs a room of the other with the same view. Other spaces, too, look the same to somebody who only sees near things, if they have the same unfolded world. Suppose that two spaces can be unfolded, that they are in one piece, also near each of their points, and that they are not empty. Then they have the same unfolded world whenever one of them lies evenly over the other, or a third one, not empty, over both. The reason for the third one is as for nets. Take one piece of it. Ways go up, so this piece lies evenly over both spaces. The map from the unfolded world of each space can be lifted to the piece. The lift lies evenly over the piece, too. For round each place below there is a small neighbourhood in one piece over which the unfolded world and the third world both consist of separate copies of it. A copy in the third world that meets the piece lies wholly in it. The lift carries each copy in the unfolded world into a single copy in the piece, and one to one onto it, for both belong one to one to the neighbourhood below. So over each copy in the piece lie separate copies again. As every closed way in them can be pulled together, each can be lifted to the other one, with chosen points over the same point. The two lifts undo each other, because two lifts that agree at one point are equal.
 
-For finite nets a third one can always be found that is finite too. One can decide after finitely many steps whether two of them look the same, if one knows how many rooms there are. For ring roads with lengths a finite world above both need not exist. And there are spaces over which no finite world in one piece lies, except with a single sheet.
+For finite nets a third one can always be found that is finite too. If one knows a bound for the number of rooms, one can decide after finitely many steps of looking whether two of them look the same. For ring roads with lengths a finite world above both need not exist. And there is a space, made of four rings and four discs, that has an infinite unfolded world, though every world in one piece that lies evenly over it with finitely many sheets, and that has at least one point, has exactly one sheet.
 
-What cannot be found out by looking can often be calculated. Sheets multiply the numbers of rooms and corridors, and this forbids most worlds above and below. And a single mark that one can set and wipe away again tells each room of a finite net from its pictures. Then one can say *here I have been before*, and draw the whole map.
+What cannot be found out by looking can often be calculated. Sheets multiply the numbers of rooms and corridors, and this forbids most worlds above and below. And let a finite net be in one piece, and let the explorer count the doors of each room in a fixed order round the room, from the one through which they came. Then a single mark that one can set and wipe away again is enough to say *here I have been before*, and to draw the whole net, apart from the order of the doors.
 :::

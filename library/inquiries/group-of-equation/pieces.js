@@ -82,7 +82,7 @@ export const pieces = {
       else X.pairing(q, s).forEach(([a, b], k) => { const [m, n] = X.lineThrough(r[a], r[b]); S("path", { d: d((x, y) => y - m * x - n), class: `lines__pair lines__pair--${k}` }, svg); });
       r.forEach((x) => dot(svg, at([x, x * x]), 8, "lines__root"));
       say(says, X.saysCurve(q, t));
-      say(shown, `$t = ${t.toFixed(1)}$`);
+      say(shown, X.saysValue(q, t));
     };
     const s = slider("$t$", -16, 4, 0.1, t, (v) => ((t = +v.toFixed(1)), draw()));
     box.append(side(says, shown, s, choice(X.quartics.map((e) => [e, `$${e.name}$`]), q, (e) => ((q = e), draw()))));
@@ -94,11 +94,11 @@ export const pieces = {
     const says = line(), shown = el('<p class="number"></p>'), row = el('<div class="rows__row"></div>'), grid = el('<div class="rows__grid"></div>'), names = el('<div class="rows__row rows__row--names"></div>');
     const near = (x) => T.roots.findIndex((r) => Math.abs(r - x) < 1e-4);
     const draw = () => {
-      grid.replaceChildren(...T.list.map((v, i) => { const b = el(`<button type="button" aria-label="V = ${v.V.toFixed(3)}" aria-pressed="${k === i}">${X.short(v.V)}</button>`); b.addEventListener("click", () => ((k = i), keep(grid, draw))); return b; }));
+      grid.replaceChildren(...T.list.map((v, i) => { const b = el(`<button type="button" aria-label="V is about ${v.V.toFixed(3)}" aria-pressed="${k === i}">${X.short(v.V)}</button>`); b.addEventListener("click", () => ((k = i), keep(grid, draw))); return b; }));
       names.replaceChildren(...T.roots.map((r, i) => { const s = el(`<span class="root--${i}">${inline(`$\\alpha_${i + 1}$`)}<small>${X.short(r)}</small></span>`); return s; }));
       const out = k === undefined ? T.roots.map(() => undefined) : X.formulas(e, T, T.list[k].V);
       row.replaceChildren(...out.map((x) => el(`<span class="${x === undefined || near(x) < 0 ? "root--none" : `root--${near(x)}`}">${x === undefined ? "?" : X.short(x)}</span>`)));
-      say(shown, k === undefined ? "Press a number." : `$V = ${X.short(T.list[k].V).replace("−", "-")}$`);
+      say(shown, k === undefined ? "Press a number." : `$V \\approx ${X.short(T.list[k].V).replace("−", "-")}$. The formulas use more digits.`);
       say(says, k === undefined ? "Here is what the formulas give." : X.saysRow(e, T, k));
     };
     box.append(side(choice(X.known.map((v) => [v, `$${v.name}$`]), e, (v) => ((e = v), (T = X.table(v)), (k = undefined), draw())), el('<p class="quiet">The roots</p>'), names, shown, row, says, el('<p class="quiet">The possible numbers</p>'), grid));
@@ -106,7 +106,7 @@ export const pieces = {
   },
 
   clock(box) {
-    let e = X.clocks[0], p = 0, d = [], t = new Map();
+    let e = X.clocks[0], p = 0, d = [], t = new Map(), k = 0, wanted = 0;
     const svg = picture(box, "-200 -70 400 140", "The rounds that this prime shows"), says = line(), list = el('<ul class="clock__list"></ul>');
     const draw = () => {
       svg.replaceChildren();
@@ -120,10 +120,10 @@ export const pieces = {
       if (!d.length) text(svg, [0, 6], "clock__wait", `${n} roots, not yet moved`);
       const total = [...t.values()].reduce((a, b) => a + b, 0);
       list.replaceChildren(...[...t].sort((a, b) => b[1] - a[1]).map(([z, m]) => { const li = el(`<li><b>${z.split(",").join(" + ")}</b><i></i><span>${m}</span></li>`); li.querySelector("i").style.setProperty("--w", `${(100 * m) / total}%`); return li; }));
-      say(says, X.saysClock(p, d));
+      say(says, X.saysClock(p, d, k, wanted));
     };
-    const go = (n) => { for (const _ of range(n)) { const q = X.nextPrime(e.f, p); if (!q) break; (p = q), (d = X.degrees(e.f, p)), t.set(d.join(), (t.get(d.join()) ?? 0) + 1); } draw(); };
-    box.append(side(choice(X.clocks.map((v) => [v, `$${v.name}$`]), e, (v) => ((e = v), (p = 0), (d = []), (t = new Map()), draw())), buttons([["Next prime", () => go(1)], ["Fifty primes", () => go(50)]]), says, el('<p class="quiet">How often each pattern has come</p>'), list));
+    const go = (n) => { (k = 0), (wanted = n); for (const _ of range(n)) { const q = X.nextPrime(e.f, p); if (!q) break; k++, (p = q), (d = X.degrees(e.f, p)), t.set(d.join(), (t.get(d.join()) ?? 0) + 1); } draw(); };
+    box.append(side(choice(X.clocks.map((v) => [v, `$${v.name}$`]), e, (v) => ((e = v), (p = 0), (d = []), (t = new Map()), (k = wanted = 0), draw())), buttons([["Next prime", () => go(1)], ["Fifty primes", () => go(50)]]), says, el('<p class="quiet">How often each pattern has come</p>'), list));
     draw();
   },
 

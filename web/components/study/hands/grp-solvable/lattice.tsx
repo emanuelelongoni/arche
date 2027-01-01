@@ -39,7 +39,7 @@ export default function Lattice() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "10em" } as CSSProperties}>
         <div className="gs-row">
-          <span>It has one with</span>
+          <span>Divisors of its number of elements</span>
           <div className="gs-list">
             {divisors(h.all.length).map((d) => (
               <span key={d} data-in={!none.includes(d) || undefined} data-miss={none.includes(d) || undefined}>

@@ -20,6 +20,19 @@ references:
 - grp.cosets.product-formula
 - grp.foundations.cancellation-left
 - grp.foundations.inverse-of-product
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The equality $gb^{-1}=gc^{-1}$ is cancelled on the left to obtain $b^{-1}=c^{-1}$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Taking inverses of $b^{-1}=c^{-1}$ uses the rule for the inverse of an inverse, which gives $b=c$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: If $A$ and $B$ were disjoint, the count of a disjoint union would give more than $n/2+n/2=n$ elements inside $G$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The sharp example uses the group of residues modulo $2$ under addition and the subset $A=\lbrace 0\rbrace$.
 annotations:
   technique_note:
   - None from the registry. The solution uses that a translate of the set of inverses of $A$ has the size of $A$,

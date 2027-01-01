@@ -17,6 +17,16 @@ source:
 references:
 - grp.solvable.false-hall-subgroups-conjugate-in-every-group
 - grp.solvable.false-hall-subgroups-exist-in-every-group
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem is about finite solvable groups.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Both parts speak of Hall $\pi$-subgroups for a set of primes $\pi$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) says that any two Hall $\pi$-subgroups are conjugate in $G$.
 relations:
 - relation: uses
   target: grp.solvable.schur-zassenhaus

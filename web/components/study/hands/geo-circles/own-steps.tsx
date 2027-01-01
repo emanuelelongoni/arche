@@ -37,12 +37,12 @@ export default function OwnSteps() {
           {list.map((x, j) => <circle key={j} className={j ? "crumb" : "tick"} cx={v.x(place(x))} cy={v.y(place(x))} r={j ? 4 : 6.5} />)}
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          {det === 0 ? <p>The determinant is 0. This is no map of this kind, because all points would go to one.</p> : (
+          {det === 0 ? <p>The determinant is 0, so this is no fractional linear map. With four zeros no point has an image. In all other cases one point has none, and all the others go to the same place.</p> : (
             <>
               <p>{shown.map(say).join(" → ")} → …</p>
-              <p>Trace {tr}, determinant {det}. The square of the trace over the determinant is {dec(tau, 2)}.</p>
-              <p>{period ? (period === 1 ? "This is the identity." : `It is home after ${period} steps.`) : tau === 4 ? "It is a shift in another coordinate, with one fixed point. It never comes home." : tau > 0 && tau < 4 ? "It turns, but not by a rational part of a full turn. It never comes home." : "It pushes all points except one towards a fixed point. It never comes home."}</p>
-              {!!tau && tau < 0 && <p>Here κ is negative, so the points jump from one side to the other.</p>}
+              <p>Trace {tr}, determinant {det}. The square of the trace over the determinant is {(100 * tr * tr) % det === 0 ? "" : "about "}{dec(tau, 2)}.</p>
+              <p>{period ? (period === 1 ? "This is the identity." : `It is home after ${period} steps.`) : tau === 4 ? "It is a shift in another coordinate, with one fixed point. It never comes home." : tau > 0 && tau < 4 ? "It turns, but not by a rational part of a full turn. It never comes home." : "Two points stay fixed. All others come closer and closer to one of these two. It never comes home."}</p>
+              {!!tau && tau < 0 && <p>Here κ is negative. The two fixed points cut the circle into two arcs, and each point that is not fixed jumps from one arc to the other at each step.</p>}
             </>
           )}
         </div>

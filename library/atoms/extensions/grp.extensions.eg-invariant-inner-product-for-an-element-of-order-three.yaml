@@ -17,3 +17,16 @@ source:
   first: 395
   last: 405
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The passage from $C_3 = \langle c \rangle$ to $c \mapsto M$ is a linear representation on $\mathbb{R}^2$.
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: The expression $\langle u, v \rangle = u^{\mathsf{T}} S v$ and the verification that it is positive concern this notion of inner product.
+- atom: grp.extensions.maschke.proof-average-an-inner-product
+  capability: apply
+  reason: The matrix $S = I + M^{\mathsf{T}} M + (M^2)^{\mathsf{T}} M^2$ is obtained by the averaging of the dot product carried out in this proof.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The final identification of the matrix preserving the dot product, of determinant $1$ and order $3$, as a rotation by a third of a turn uses this description of the plane isometries fixing the origin.

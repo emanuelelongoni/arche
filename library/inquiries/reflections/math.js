@@ -64,8 +64,15 @@ export const parkSay = (apart, home, steps, change) => {
 export const between = (t) => t.reduce((s, x) => s + (x > 0 ? Math.max(0, Math.ceil(x - 1e-9) - 1) : Math.max(0, Math.ceil(-x - 1e-9))), 0);
 export const fold = (t, i) => t.map((x, j) => (j === i ? -x : x + t[i]));
 export const foldSay = (t, n) => {
-  const w = between(t), at = t.every((x) => x >= -1e-9);
-  return at ? (n ? `You are at home after ${many(n, "reflection")}.` : "The point is at home. Pull it away.") : `${many(w, "wall", "walls")} between the point and home. ${n ? many(n, "reflection") + " so far." : "Which walls of home separate it from home?"}`;
+  const w = between(t), at = t.every((x) => x >= -1e-9), where = t.some((x) => Math.abs(x) <= 1e-9) ? "on the edge of home" : "at home";
+  return at ? (n ? `You are ${where} after ${many(n, "reflection")}.` : `The point is ${where}. Pull it away.`) : `${many(w, "wall", "walls")} between the point and home. ${n ? many(n, "reflection") + " so far." : "Which walls of home separate it from home?"}`;
+};
+/** A distance with two digits. What is not zero is not shown as zero. */
+export const distance = (v) => (Math.abs(v) <= 1e-9 ? "0" : Math.abs(v) < 0.005 ? (v < 0 ? "a little less than 0" : "a little more than 0") : v.toFixed(2).replace("-", "−"));
+/** The part of the plane that shows all given points, at least 640 by 480 around the middle. */
+export const view = (points) => {
+  const w = Math.max(320, ...points.map(([x, y]) => Math.max(Math.abs(x - 320) + 24, ((Math.abs(y - 240) + 24) * 4) / 3)));
+  return [320 - w, 240 - 0.75 * w, 2 * w, 1.5 * w].map((v) => +v.toFixed(1)).join(" ");
 };
 // Pancakes, from top to bottom.
 export const turn = (s, k) => [...s.slice(0, k).reverse(), ...s.slice(k)];
@@ -91,7 +98,7 @@ export const armSay = (x, n, lost) => (!bad(x).length ? `The game is over after 
 export const orders = [["a < b < c", [1, 1]], ["b < a < c", [-1, 2]], ["b < c < a", [-2, 1]], ["c < b < a", [-1, -1]], ["c < a < b", [1, -2]], ["a < c < b", [2, -1]]];
 export const planeSay = ([x, y]) => {
   const w = (x < 0) + (y < 0) + (x + y < 0), h = [0, x, x + y].map((v) => String(v).replace("-", "−"));
-  return `The heights are ${h.join(", ")}. ${x < 0 || y < 0 ? `${many(w, "wall separates", "walls separate")} the point from home.` : x && y ? "The point is at home." : "The point is on the edge of home."}`;
+  return `Counted from the first one, the heights are ${h.join(", ")}. ${x < 0 || y < 0 ? `${many(w, "wall separates", "walls separate")} the point from home.` : x && y ? "The point is at home." : "The point is on the edge of home."}`;
 };
 // The pictures with weights: places [x, y, weight], lines [i, j], and dots where more places may stand.
 const arm = (n, [x, y], [dx, dy], z, step) => Array.from({ length: n }, (_, i) => [x + dx * (i + 1), y + dy * (i + 1), z - step * (i + 1)]);

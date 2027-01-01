@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The group is nilpotent of class $c$, and line (D) uses $Z_c = G$, so nilpotency of class $c$ must be understood.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: Lines (A) to (H) are about the subgroups $Z_i$ and $Z_{i+1}$, so the upper central series and its element criterion must be known.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines (E), (H) and (B) use normal subgroups, so the meaning of normality is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Lines (A), (F) and (G) speak of the normaliser of $H Z_i$, so the definition of normaliser is needed.
+- atom: grp.nilpotent.normaliser-condition
+  capability: read
+  reason: Line (F) quotes the normaliser condition for $H Z_i$, so the reader must know that theorem as stated.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Lines (C) and (H) use $[h,z]$, so the commutator of two elements must be defined.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: Lines (E) and (A) treat $H Z_i$ and $H Z_{i+1}$ as subgroups built from $H$ and a normal subgroup, which is the product result stated there.

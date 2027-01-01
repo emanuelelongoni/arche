@@ -24,6 +24,25 @@ references:
 - grp.linear.sl-perfect
 - grp.zoo.sl2-f3-quaternion-subgroup
 - tech.ask-what-the-proof-used
+requires:
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In $\mathbb{F}_3$ the element $3$ is $0$, so $E_{12}(3b) = I$ for every $b$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The commutator identity quoted in Step 4 is an elementary matrix relation, and only the value of its scalar factor is wrong.
+- atom: grp.linear.eg-where-the-proofs-stop-for-f2-and-f3
+  capability: apply
+  reason: The assertion that steps 1, 2 and 3 are true is checked in this example for $\mathbb{F}_2$ and $\mathbb{F}_3$.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: Step 5 would follow from steps 1 to 4 by Iwasawa's criterion.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: A proper non-trivial normal subgroup shows that $PSL_2(\mathbb{F}_3)$ is not simple.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Statement 4 states that $PSL_2(\mathbb{F}_3)$ has a normal subgroup of order $4$, so it is not simple.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: the step is checked against what it needs, an element $a$ with $a^2 \ne 1$.'

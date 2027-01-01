@@ -11,6 +11,13 @@ source:
   first: 150
   last: 154
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem asserts that a group of order $p^n$ is nilpotent and bounds its class.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The sharper claim $Z_{i+1} \neq Z_i$ and the bound $\lvert Z_i \rvert \ge p^i$ are about the terms of the upper central series.
 relations:
 - relation: uses
   target: grp.nilpotent.upper-central-series

@@ -29,8 +29,9 @@ piles:
     - 0
     - 2
     - 3
-    explanation: The determinants are $1, -1, 1, 1, 2$. Exactly the pairs with the determinant $1$ can be reached. For $(2u, \frac12v)$ one needs a few
-      moves, although no single arrow may be stretched.
+    explanation: The determinants are $1, -1, 1, 1, 2$. Exactly the pairs with the determinant $1$ can be reached. A slide can make an arrow
+      longer, but one slide alone cannot replace an arrow by another multiple of itself, because the two arrows are independent. So $(2u, \frac12v)$ needs
+      several moves.
     lean:
       status: open
       scope: To be written.
@@ -70,8 +71,10 @@ piles:
     explanation: To make the corner $1$ one needs a second row. The last entry has none. It is the determinant $d$, so what is left is a diagonal matrix
       with ones and $d$. Only for $d = 1$ is this the identity.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/RowsThatGenerate.lean
+      declaration: Arche.Lessons.EasyPieces.RowsThatGenerate.main
+      scope: "Over every field and for every size from two on, the first three lines hold; the fourth fails, since diag(2,1) over the rationals cannot be brought to the identity by adding rows; the last line holds if the identity is reached; and the identity is reached exactly for determinant 1."
   - id: dev.grp.linear.slides.turned-square/undo-numbers
     marks: {purpose: slides-by-hand, capability: apply, about: [grp.linear.transvections-generate], needs: [], world: rational numbers, load: 2}
     form: numbers
@@ -95,7 +98,7 @@ piles:
   title: What an abelian group sees
   show: 2
   place: before "The one exception"
-  note: '*First the determinant.* A homomorphism to an abelian group can be found from its values at diagonal matrices with one entry that is not $1$.'
+  note: '*First the determinant.* Over a field, a homomorphism from the invertible matrices to an abelian group is known from its values at the matrices $\operatorname{diag}(1, \dots, 1, d)$ with $d \ne 0$. The one exception are the $2 \times 2$ matrices over the field with two elements.'
   items:
   - id: dev.grp.linear.slides.turned-square/value-from-one-value
     marks: {purpose: only-the-determinant, capability: apply, about: [grp.invertible.abelian-image], needs: [], world: the field with five elements, load: 2,

@@ -61,6 +61,8 @@ for (const v of box(3, 3)) { const w = image(v); assert.equal(w.every((x) => X.m
 { // copper: corners and middles of faces, that is, the dots with an even sum if the cube has the edge 2
   const f = box(4, 3).filter((v) => (v[0] + v[1] + v[2]) % 2 === 0);
   for (const v of f) { const w = image(v); if (w.every((x) => x % 3 === 0)) assert(Math.abs((w[0] + w[1] + w[2]) / 3) % 2 === 0); }
+  const all = range(216).map((m) => [m % 6, Math.floor(m / 6) % 6, Math.floor(m / 36)]).filter((v) => (v[0] + v[1] + v[2]) % 2 === 0);
+  eq([all.length, all.filter((v) => image(v).every((x) => X.mod(x, 3) === 0)).length], [108, 36]);
 }
 
 // chapter 4: four directions

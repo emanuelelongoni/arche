@@ -16,7 +16,7 @@ The sequence $0, 1, 0, 1, \dots$ does not converge. It needs *two* new points, o
 ::live top-compact/questions
 
 :::write guess line | All at once
-Is there a compact space in which *every* bounded sequence gets values at the new points, and nothing jumps? If there is, how many new points does it need at least?
+Is there a compact space in which *every* bounded sequence gets values at the new points, and nothing jumps? If there is, can it have only a list of new points, or must there be more?
 :::
 
 ## Not by a list
@@ -29,12 +29,12 @@ One could begin with the sequence $0, 1, 0, 1, \dots$ and add its two points. Th
 
 Here is a way to count without knowing the space. Take a set $A$ of numbers, and look at the sequence that is $1$ on $A$ and $0$ elsewhere.
 
-- If $A$ is infinite, [some new point $y$ is reached by $A$][^accumulate], in the sense that each open set around $y$ contains numbers of $A$. There the extended sequence has the value $1$.
-- Let $A$ and $B$ be two infinite sets that have only *finitely many* numbers in common. The product of the two sequences is $0$ from some place on. So its extension is $0$ at all new points. Hence no new point has the value $1$ for both sets.
+- If $A$ is infinite, [some new point $y$ is reached by $A$][^accumulate], in the sense that each open set around $y$ contains numbers of $A$. There the extended sequence, if there is one, has the value $1$.
+- Let $A$ and $B$ be two infinite sets that have only *finitely many* numbers in common. The product of the two sequences is $0$ from some place on. If both sequences extend, the product of the extensions is $0$ at all new points, for there are late numbers in every open set around a new point. Hence no new point has the value $1$ for both sets.
 
 [^accumulate]: Otherwise each point of $Y$ would have an open set around it with only finitely many numbers of $A$, for a number is an open set by itself. Finitely many of these sets cover $Y$, and $A$ would be finite.
 
-So if we find many infinite sets, any two of which have only finitely many numbers in common, then there are *at least as many new points as sets*.
+So suppose that we find many infinite sets, any two of which have only finitely many numbers in common. If the sequences of all these sets extend, there are *at least as many new points as sets*.
 
 :::pause
 How many such sets can there be? Pairs without *any* common number: at most a list of them, for each set can be named by its first number. Now a few common numbers are allowed.
@@ -46,18 +46,18 @@ As many as there are real numbers. This is a surprise, and the next lines show i
 There are as many infinite sets of natural numbers as there are real numbers, such that any two of them have only finitely many numbers in common.
 :::
 
-It does not matter which list of things we use in place of $1, 2, 3, \dots$ Take the fractions. For each real number $x$ choose a sequence of different fractions that [tends to $x$][^tends], and let $A_x$ be the set of these fractions. If $x \ne y$, the sets $A_x$ and $A_y$ have only finitely many common elements, since a sequence cannot come close to both. Now number the fractions.
+It does not matter which list of things we use in place of $1, 2, 3, \dots$ Take the fractions. For each real number $x$ choose a sequence of different fractions that [tends to $x$][^tends], and let $A_x$ be the set of these fractions. If $x \ne y$, the sets $A_x$ and $A_y$ have only finitely many common elements. For there are two disjoint intervals around $x$ and $y$, and each of the two sequences finally stays in its own interval. So a common element is among the first terms of one sequence or of the other. Now number the fractions.
 
 [^tends]: ![approach]
   Two sequences of fractions with different limits. From some place on they are separate.
 
-**If every bounded sequence extends to $Y$, there are at least as many new points as real numbers.** In particular no list contains them all.
+**If every bounded sequence extends to $Y$, there are at least as many new points as real numbers.** In particular no list contains them all. This is only a lower bound, and how many new points there are exactly we leave open here.
 
 ::drills how-many-points
 
 ## When all splitting is done
 
-Now we look for such a space. What *is* a new point when all splitting has been done? For every set $A$ of numbers its value for the sequence of $A$ is $0$ or $1$. So it has decided about every set of numbers, whether it lies behind this set or not. These decisions fit together:
+Now we look for such a space. What *is* a new point when all splitting has been done, so that the sequence of every set extends? The numbers are dense, and at the numbers the sequence of a set $A$ is $0$ or $1$. So its value at a new point is $0$ or $1$ too. The new point has decided about every set of numbers, whether it lies behind this set or not. These decisions fit together, because an equation or an inequality $\le$ between continuous functions that holds at all numbers holds everywhere:
 
 - It lies behind the set of all numbers, and not behind the empty set.
 - If it lies behind $A$ and behind $B$, it lies behind $A \cap B$. If it lies behind $A$, then behind every larger set.
@@ -69,7 +69,7 @@ $$\widehat A = \lbrace \mathcal U : A \in \mathcal U \rbrace.$$
 [^hat]: ![hat]
   $\widehat A$ contains the numbers of $A$ and all new points that have chosen $A$. The complement of $A$ gives the other part.
 
-Since each $\mathcal U$ contains exactly one of the sets $A$ and $D \setminus A$, the space is cut into two open parts by each question. The same works for any set $D$ in place of the numbers.
+Since each $\mathcal U$ contains exactly one of the sets $A$ and $D \setminus A$, each question cuts the space into two open parts without common points. (One of them is empty if $A$ is empty or all of $D$.) The same works for any set $D$ in place of the numbers.
 
 :::atom top.metrisation.ultrafilters | The space of all ultrafilters
 Let $D$ be a set, and let $\beta D$ be the set of all ultrafilters on $D$, with the unions of sets $\widehat A$ as open sets. Then $\beta D$ is a compact Hausdorff space. The points of $D$ are open in it, and they are dense.
@@ -97,9 +97,11 @@ Take for $K$ a closed interval that contains all $a_n$. The sequence extends to 
 
 ## The largest and the smallest
 
-Let $Y$ be any compact Hausdorff space in which $D$ is dense and has its usual topology, with every subset open. Take for $f$ the inclusion of $D$ in $Y$. It extends to a continuous map $\beta D \to Y$ that fixes the points of $D$. Its image is compact, so it is closed, and it contains the dense set $D$. *So it is all of $Y$.* Each such space arises from $\beta D$ by gluing new points together.
+Let $Y$ be any compact Hausdorff space in which $D$ is dense and has its usual topology, with every subset open. Take for $f$ the inclusion of $D$ in $Y$. It extends to a continuous map $\beta D \to Y$ that fixes the points of $D$. Its image is compact, so it is closed, and it contains the dense set $D$. *So it is all of $Y$.*
 
-And if one glues *all* new points of $Y$ together, one gets the space $D^*$ with one new point.
+Each such space arises from $\beta D$ by gluing new points together. For no new point goes to a point $d$ of $D$: the set $\lbrace d \rbrace$ is open in $Y$, and what goes there is an open set that contains no point of $D$ except $d$. Since $D$ is dense, it contains nothing else. And the open sets of $Y$ are those whose preimages are open. For the map sends closed sets to closed sets, as every continuous map from a compact space to a Hausdorff space does.
+
+Now let $D$ be infinite. Then there are new points, since $D$ alone is not compact. If one glues *all* new points of $Y$ together, one gets the space $D^*$ with one new point.
 
 :::note
 ![stages]
@@ -128,14 +130,14 @@ Look at the sequence $1, 2, 3, \dots$ in $\beta \mathbb N$. If it had a limit $\
 A sequence of ultrafilters $\mathcal U_1, \mathcal U_2, \dots$ converges to $\mathcal U$ in $\beta D$ if and only if $\mathcal U_k = \mathcal U$ for all large $k$.
 :::
 
-Suppose that $\mathcal U_k \to \mathcal U$ and that infinitely many $\mathcal U_k$ are different from $\mathcal U$. Keep only these. We want a question that late terms answer *alternately* with yes and no. For this we choose [sets that tell the terms apart][^apart].
+Suppose that $\mathcal U_k \to \mathcal U$ and that infinitely many $\mathcal U_k$ are different from $\mathcal U$. Keep only these. We want a question to which infinitely many terms answer yes, and infinitely many no. For this we choose [sets that tell the terms apart][^apart].
 
 [^apart]: ![apart]
   Some of the terms lie behind disjoint sets. The union of every second set is a question whose answers do not settle.
 
 Let $\mathcal U_{k_1}, \dots, \mathcal U_{k_{j-1}}$ and disjoint sets $A_1, \dots, A_{j-1}$ be found that do not belong to $\mathcal U$. Their complements belong to $\mathcal U$, and so does the set $B$ of all points outside $A_1 \cup \dots \cup A_{j-1}$. So $B$ belongs to all late terms. Choose a late term $\mathcal U_{k_j}$. It is different from $\mathcal U$, so some set $C$ belongs to it and not to $\mathcal U$. Let $A_j = B \cap C$. This set belongs to $\mathcal U_{k_j}$, not to $\mathcal U$, and it is disjoint from the earlier ones.
 
-Now let $E = A_2 \cup A_4 \cup A_6 \cup \cdots$. The terms $\mathcal U_{k_2}, \mathcal U_{k_4}, \dots$ contain $E$. The terms $\mathcal U_{k_1}, \mathcal U_{k_3}, \dots$ contain a set disjoint from $E$, so they do not contain $E$. But $\mathcal U$ contains $E$ or its complement, and all late terms would have to agree. This is a contradiction.
+Now let $E = A_2 \cup A_4 \cup A_6 \cup \cdots$. The terms $\mathcal U_{k_2}, \mathcal U_{k_4}, \dots$ contain $E$. The terms $\mathcal U_{k_1}, \mathcal U_{k_3}, \dots$ contain a set disjoint from $E$, so they do not contain $E$. But $\mathcal U$ contains $E$ or its complement, and all late terms would have to agree with it. This is a contradiction.
 
 :::pause
 The space $\beta \mathbb N$ is compact. In the interval $[0, 1]$ each sequence has a convergent subsequence. Has the sequence $1, 2, 3, \dots$ one in $\beta \mathbb N$?
@@ -144,7 +146,7 @@ No. A subsequence consists of different points, so it never stands still. In spa
 :::
 
 :::recall guess
-There is such a space, and it needs at least as many new points as there are real numbers. No list of new points is enough. If you said "infinitely many", you were right, and it was not enough yet.
+There is such a space, and it has at least as many new points as there are real numbers. No list of new points is enough. If you said "infinitely many", you were right, and it was not enough yet.
 :::
 
 ## What to take with you
@@ -154,8 +156,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If every bounded sequence is to extend, there must be at least as many new points as real numbers. For there are so many infinite sets of which any two hardly meet.
 - A new point after all splitting is a decision about every set, so an ultrafilter. The space of all ultrafilters is compact, and every map to a compact Hausdorff space extends to it, by limits.
-- Every other space of this kind arises from it by gluing new points. If all are glued to one, one gets the smallest.
-- In this space a sequence converges only if it finally stands still.
+- Every other space of this kind arises from it by gluing new points. If the set is infinite and all new points are glued to one, one gets the smallest. A finite set is compact already and has no new points.
+- In the largest space, the space of all ultrafilters, a sequence converges only if it finally stands still.
 :::
 
 ## Problems
@@ -196,7 +198,7 @@ Let $Y$ and $Z$ be compact Hausdorff spaces that both contain the set $D$ as a d
 1. There is a continuous map $Y \to Z$ that fixes the points of $D$.
 2. If the closures of two subsets $A$ and $B$ of $D$ are disjoint in $Z$, they are disjoint in $Y$.
 
-Which spaces between $D^*$ and $\beta D$ can be reached from which? Say in one sentence what (2) means in terms of splitting.
+Say in one sentence what (2) means in terms of splitting.
 +++ hint
 From 1 to 2: where does a continuous map send the closure of $A$?
 +++ hint

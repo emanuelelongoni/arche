@@ -34,7 +34,7 @@ But the accounts of the club are some other column $z$, and not $x$. This does n
 
 *The ten numbers are a certificate.* It may have been hard to find them, but it is easy to check them, and nobody has to trust the treasurer.
 
-In the same way $Ax \ge 1.04\,x$ proves a growth of at least $4$ percent.
+In the same way $Ax \ge 1.04\,x$ with positive $x$ proves a growth of at least $4$ percent, if there is any money at the beginning. One account of $z$ may be empty at first. But all numbers in the table are positive, so after one year no account is empty. Then there is a number $c > 0$ with $Az \ge c\,x$, and so $A^{k+1}z \ge c \cdot 1.04^k\,x$.
 
 ## Every guess is a proof
 
@@ -46,11 +46,11 @@ So in the long run the accounts grow by a factor between $5$ and $6$ in each ste
 :::pause
 Find better bounds. Which column would you try next?
 +++
-The column $(6, 6, 5)$, because [the matrix itself turns every column towards its own direction](/read/dev.lin.positive.direction.any-fraction). It is sent to $(35, 33, 28)$. The ratios are $\frac{35}6 \approx 5.83$, $\frac{33}6 = 5.5$ and $\frac{28}5 = 5.6$. *So the growth lies between $5.5$ and $5.83$.* [The next step][^enclose] gives $5.571$ and $5.667$.
+The column $(6, 6, 5)$, because [a matrix with positive entries turns every positive column towards its own direction](/read/dev.lin.positive.direction.any-fraction). It is sent to $(35, 33, 28)$. The ratios are $\frac{35}6 = 5.833\ldots$, $\frac{33}6 = 5.5$ and $\frac{28}5 = 5.6$. *So the growth lies between $5.5$ and $\frac{35}6 < 5.84$.* [The next step][^enclose] gives $5.571$ and $5.667$.
 :::
 
 [^enclose]: ![enclose]
-  The three ratios, for four guesses one after another. The growth, 5.6208…, always lies between the least and the greatest.
+  The three ratios, for four guesses one after another. The growth, 5.6208…, always lies between the least and the greatest. The guess $(1556, 1485, 1250)$ goes to $(8746, 8347, 7026)$, and this shows that the growth lies between $5.6208$ and $5.6209$.
 
 :::atom lin.positive.collatz-wielandt | A guess encloses the growth
 Let $A$ be an irreducible matrix without negative entries, with the Perron number $\rho$. For every column $x$ with positive entries
@@ -80,7 +80,7 @@ Read this formula. What are the numbers $\frac{u_ix_i}{ux}$?
 They are positive, and their sum is $1$. So *$\rho$ is an average of the ratios, with positive weights.* An average lies between the least and the greatest value, and it is equal to one of them only if all are equal.
 :::
 
-What does the row $u$ mean? For every column $x$ the number $ux$ is multiplied by exactly $\rho$ in each step, because $u(Ax) = \rho\,ux$. The coordinates of $x$ go up and down, but this one combination grows evenly from the first step on. So $u_i$ is what a unit in the coordinate $i$ is *worth for the future*.
+What does the row $u$ mean? For every column $x$ the number $ux$ is multiplied by exactly $\rho$ in each step, because $u(Ax) = \rho\,ux$. The single coordinates of $x$ may be multiplied by different numbers in different steps, but this one combination is multiplied by $\rho$ from the first step on. So $u_i$ is what a unit in the coordinate $i$ is *worth for the future*.
 
 For [the beetles](/read/dev.lin.positive.zeros.three-year-beetles) $\rho = 1$ and $u = (1, 2, 6)$. A young beetle is worth $1$. One of the second age is worth $2$, because it has already survived what half of the young ones do not survive. One in its last year is worth $6$, the number of its young ones. The total value never changes: $600$ young beetles are worth as much as $100$ old ones.
 
@@ -98,10 +98,10 @@ $uy = ux - (ux)(uv) = 0$. This stays so, because $uAy = \rho\,uy = 0$. The colum
 :::
 
 :::atom lin.positive.growth | What is left of the beginning
-Let $A$ be primitive, and let $u$ and $v$ be the positive row and column with $uA = \rho u$, $Av = \rho v$ and $uv = 1$. Then $\rho^{-k}A^k$ tends to the matrix $vu$. So $A^kx$ is approximately $\rho^k\,(ux)\,v$.
+Let $A$ be primitive, and let $u$ and $v$ be the positive row and column with $uA = \rho u$, $Av = \rho v$ and $uv = 1$. Then $\rho^{-k}A^k$ tends to the matrix $vu$. So for every column $x$ the columns $\rho^{-k}A^kx$ tend to $(ux)\,v$.
 :::
 
-*Of the whole beginning only one number is left, $ux$.* Everything else belongs to the matrix: the growth $\rho$ and the shares $v$.
+*After division by $\rho^k$ only one number is left of the whole beginning, $ux$.* Everything else belongs to the matrix: the growth $\rho$ and the proportions, which are those of $v$. If the beginning is not $0$ and has no negative entries, the share of the coordinate $i$ in the whole tends to $\frac{v_i}{v_1 + \cdots + v_n}$.
 
 :::pause
 The rule $\frac pq \mapsto \frac{p + 2q}{p + q}$ has the matrix $\begin{pmatrix}1 & 2\\ 1 & 1\end{pmatrix}$. One person begins with $17, 3$, and another with $5, 12$. The first one has the larger sum. Who has the larger numbers in the end?
@@ -117,7 +117,7 @@ Last, a question of the club: does the growth become larger if one single entry 
 Let $A$ be irreducible without negative entries. If one or more entries are raised, the Perron number becomes strictly larger.
 :::
 
-*In a connected system no improvement is lost.* The raised entry may stand in the smallest account.
+*If every place can be reached from every other along the arrows, no improvement is lost.* The raised entry may stand in the smallest account.
 
 ::drills raise
 
@@ -134,7 +134,7 @@ If $\rho = M$, then $\sum_i u_ix_i(M - r_i) = 0$. No term is negative, so all ar
 :::
 
 :::recall guess
-One multiplies the table by the ten numbers and looks at each coordinate. If none has grown by more than $5$ percent, this is repeated in every year, because a table without negative numbers keeps inequalities. Ten numbers of which each grows by at least $4$ percent prove the bound from below. The best ten numbers do both at once. This was your guess:
+One multiplies the table by the ten numbers and looks at each coordinate. If none has grown by more than $5$ percent, this is repeated in every year, because a table without negative numbers keeps inequalities. Ten numbers of which each grows by at least $4$ percent prove the bound from below. The best ten numbers are a positive eigenvector. They prove both bounds at once, and both bounds are the growth itself. So a proof of $4$ percent from below exists exactly if the money really grows by at least $4$ percent. This was your guess:
 :::
 
 ## What to take with you
@@ -142,9 +142,9 @@ One multiplies the table by the ten numbers and looks at each coordinate. If non
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Good certificates are hard to find and easy to check.
+- A certificate can be easy to check even if it was hard to find.
 - Matrices without negative entries keep inequalities. So one inequality holds for all times.
-- The column $v$ says what the system looks like in the end. The row $u$ says what each part is worth for it.
+- If the matrix is primitive, the column $v$ says in which proportions the parts of the system stand in the end. The row $u$ says what each part is worth for its size.
 - A bound is best if somebody can reach it from the other side as well.
 :::
 
@@ -159,13 +159,13 @@ Let $A$ be irreducible with the Perron number $\rho$ and the row $u$, $uA = \rho
 
 (a) Show that $\rho' - \rho = \varepsilon\,\dfrac{u_i\,v'_j}{uv'}$ exactly.
 
-(b) The club can raise only one entry by a small amount. As $\varepsilon$ tends to $0$, $v'$ tends to $v$ (you may use this). Which entry should it choose?
+(b) The club can raise only one entry by a small amount. Choose the lengths of $v$ and $v'$ such that $uv = uv' = 1$. Then $v'$ tends to $v$ as $\varepsilon$ tends to $0$ (you may use this). For which entries is the limit of $\frac{\rho' - \rho}\varepsilon$ greatest?
 +++ hint
 Calculate $uA'v'$ in two ways.
 +++
 (a) We have $uA'v' = \rho'\,uv'$. On the other hand $A'v' = Av' + \varepsilon v'_j e_i$, where $e_i$ is a column of the unit matrix. So $uA'v' = \rho\,uv' + \varepsilon\,u_iv'_j$. Compare, and divide by $uv' > 0$.
 
-(b) For small $\varepsilon$ the gain is nearly $\varepsilon\,\frac{u_iv_j}{uv}$. So choose the row $i$ with the greatest $u_i$ and the column $j$ with the greatest $v_j$. *Take from the account that is largest in the long run, and give to the one that is worth most for the future.*
+(b) The quotient is $u_iv'_j$, and it tends to $u_iv_j$. So choose a row $i$ with the greatest $u_i$ and a column $j$ with the greatest $v_j$. If there is only one such entry, it gives the greatest gain for all small $\varepsilon$. If there are several, the gains can still differ a little. For example, let all $n^2$ entries be equal to $a > 0$, with $n \ge 2$. Then the limit is the same for all entries. But let the sum of the $v'_l$ be $1$ now. The rows of $A'v' = \rho'v'$ add up to $\rho' = na + \varepsilon v'_j$. Every coordinate of $v'$ except $v'_i$ is $\frac a{\rho'} < \frac1n$, so $v'_i > \frac1n$. So the gain $\varepsilon v'_j$ is greater than $\frac\varepsilon n$ on the diagonal, where $j = i$, and less outside of it. For the club, whose table is positive, this says: *take from the account that has the largest share in the long run, and give to the one that is worth most for the future.* (If the table has zeros, the shares may go round for ever without a limit. Then only the entries of $u$ and $v$ count.)
 :::
 
 :::write scaling proof | Better bounds from the sums of the rows
@@ -197,5 +197,5 @@ In (b) use the row $u$, or the argument with $A^kz \le C\,q^{k/2}x$.
 
 (b) Multiply by the positive row $u$: $\rho^2\,ux = uA^2x \le q\,ux$. So $\rho^2 \le q$.
 
-(c) $Ax = \left(6, \frac12, \frac13\right)$, so $M(x) = 6$. For the beetles $A^3 = I$, so $A^3x = x$. In the same way as in (b), $\rho^3\,ux = uA^3x = ux$, and $\rho = 1$. *If a matrix has a clock, one single step can look very uneven, and a full round is even.*
+(c) $Ax = \left(6, \frac12, \frac13\right)$, so $M(x) = 6$. For the beetles $A^3 = I$, so $A^3x = x$. In the same way as in (b), $\rho^3\,ux = uA^3x = ux$, and $\rho = 1$. *One single step can look very uneven. For these beetles a full round brings every column back, because $A^3 = I$.* A clock alone does not do this. The matrix with the rows $(0, 0, 1)$, $(0, 0, 2)$ and $(1, 1, 0)$ has the period $2$, and two steps take $(1, 1, 1)$ to $(2, 4, 3)$.
 :::

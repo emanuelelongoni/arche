@@ -47,7 +47,7 @@ $$p(x + y) \le p(x) + p(y), \qquad p(tx) = t\,p(x) \text{ for } t \ge 0 .$$
 
 One can get $x + y$ by getting first $x$ and then $y$, and perhaps there is a cheaper way. Such a function is called *sublinear*. It need not be symmetric: getting a pear from the dealer costs $p(v) = 3.90$, and for giving one away one receives only $2.80$, so $p(-v) = -2.80$.
 
-[^parts]: A pear is three fifths of the second basket without one fifth of the first. This costs $\frac35 \cdot 9.50 - \frac15 \cdot 9 = 3.90$. For the opposite deal one pays $\frac15 \cdot 10$ and receives $\frac35 \cdot 8$.
+[^parts]: A pear is three fifths of the second basket without one fifth of the first. This costs $\frac35 \cdot 9.50 - \frac15 \cdot 9 = 3.90$. For the opposite deal one pays $\frac15 \cdot 10$ and receives $\frac35 \cdot 8$. Nothing cheaper is possible. For to get the heap of $a$ apples and $b$ pears one needs, all in all, $\frac{2a - b}5$ of the first basket and $\frac{3b - a}5$ of the second, where a negative number means giving back. Whoever buys more of a basket and returns the rest pays the margin for nothing.
 
 Your prices are a *linear* function $F$ on the heaps: the price of a heap is the sum of the prices of its fruit. If $F(x) \le p(x)$ for every heap $x$, nobody can earn, and otherwise somebody can. [For $-x$ this contains the other direction][^other].
 
@@ -77,12 +77,12 @@ That is a crowd of conditions, one from above and one from below for each heap o
 
 $$\begin{aligned}f(u) + f(w) = f(u + w) &\le p\bigl((u - v) + (w + v)\bigr) \\ &\le p(u - v) + p(w + v) .\end{aligned}$$
 
-Move two terms to the other side, and you read: *every lower bound is at most every upper bound.* The pear has cancelled. Whoever could earn with the help of a pear that is bought here and sold there could have earned without any pear.
+Move two terms to the other side, and you read: *every lower bound is at most every upper bound.* The pear has cancelled. Suppose that a lower bound, from $u$, were greater than an upper one, from $w$. Then the dealer would give $u - v$ and $w + v$ together for less than $f(u + w)$. That is the heap $u + w$, with no pear in it, and somebody could earn with apples alone.
 
 [^crowd]: ![crowd]
   Lower bounds, drawn from below, and upper bounds, drawn from above, for the price of a pear. Each pair belongs to one number $a$ of apples, here from $-8.5$ to $8.5$. The two lines are at the prices $3$ and $3.75$.
 
-So the supremum of all lower bounds is at most the infimum of all upper bounds. Between them is an interval, perhaps a single point. Take any $c$ in it. For $u + v$ and $u - v$ the condition holds, and [stretching gives all $u + tv$][^stretch].
+So the supremum of all lower bounds is at most the infimum of all upper bounds. Between them is an interval, perhaps a single point. Take any $c$ from $m$ to $M$, where these are the two ends. For $u + v$ and $u - v$ the condition holds, and [stretching gives all $u + tv$][^stretch].
 
 [^stretch]: For $t > 0$ the vector $u + tv$ is $t$ times $\frac ut + v$, and both $p$ and the linear function get the factor $t$. For $t < 0$ take $\frac u{|t|} - v$.
 
@@ -115,33 +115,33 @@ All points at which $F$ shows $1$ form a line that does not enter the inside of 
 
 ## To the end
 
-If the space has a finite basis, a finite number of steps is enough. If there is a sequence $v_1, v_2, \dots$ such that $U$ and these vectors together span a *dense* part of a normed space, one takes one after the other, and [the rest follows by continuity][^dense]. But there are spaces that no sequence reaches in this way, such as [the space of all bounded sequences][^big].
+If the space has a finite basis, a finite number of steps is enough. If there is a sequence $v_1, v_2, \dots$ such that $U$ and these vectors together span a *dense* part of a normed space, one takes one after the other, and [the rest follows by continuity][^dense]. But this is not always so. In [the space of all bounded real sequences][^big] with the supremum norm, and with $U = \{0\}$, no sequence of vectors spans a dense part.
 
 [^dense]: This needs a bound $p(x) \le C\|x\|$. Then $F$ is continuous on the dense part and has exactly one continuous extension. The function $p$ is continuous too, so the bound $F \le p$ survives the limit.
 
 [^big]: To every set of whole numbers belongs a sequence of zeros and ones, and any two of these have the distance $1$. There are more of them than a sequence can hold, so no sequence of vectors comes near to all. And if a sequence spanned a dense part, its finite combinations with fractions as factors, which again form a sequence, would come near to all.
 
-Then one step after another does not come to an end, and one has to argue in one stroke. Look at *all* honest extensions of $f$, to all possible subspaces that contain $U$. Some of them continue others. Suppose that we have one, $(W, g)$, that cannot be continued any more. Then $W$ is the whole space. For if some $v$ were missing, our one step would continue $g$ to $W + \mathbb Rv$.
+There even a whole sequence of steps does not reach a dense part. One could go on after it, with more steps than fit into a sequence. We rather deal with all directions in one stroke. Look at *all* honest extensions of $f$, to all possible subspaces that contain $U$. Some of them continue others. Suppose that we have one, $(W, g)$, that cannot be continued any more. Then $W$ is the whole space. For if some $v$ were missing, our one step would continue $g$ to $W + \mathbb Rv$.
 
 So everything hangs on the existence of an extension that cannot be continued. This is what [Zorn's lemma][^zorn] gives.
 
-[^zorn]: It says: if in an ordered set every chain has an upper bound, some element has nothing above it. The lemma is a form of the axiom of choice.
+[^zorn]: It says: if a set with an order is not empty, and if every chain in it that is not empty has an upper bound, some element has nothing above it. (Two elements of the set need not be comparable.) The lemma is a form of the axiom of choice.
 
 :::pause chain
 What is a chain here, and what is its upper bound?
 +++
-A chain is a set of extensions of which any two are comparable: one of them continues the other. Their domains are subspaces, one inside the other, so their union $W$ is again a subspace. [Two vectors of $W$ lie together in one of the domains.][^two] There we use the values that the extension has. Where two of them are defined, they agree. The function on $W$ is linear and at most $p$, since each of these claims concerns only finitely many vectors at a time. And there is something to begin with: $f$ itself, on $U$.
+A chain is here a set of extensions that is not empty and of which any two are comparable: one of them continues the other. Their domains are subspaces, one inside the other, so their union $W$ is again a subspace. [Two vectors of $W$ lie together in one of the domains.][^two] There we use the values that the extension has. Where two of them are defined, they agree. The function on $W$ is linear and at most $p$, since each of these claims concerns only finitely many vectors at a time. And the set of all honest extensions is not empty: $f$ itself, on $U$, belongs to it.
 :::
 
-[^two]: For a union of subspaces that are not nested this is false. The union of two lines in the plane is no subspace.
+[^two]: If the subspaces are not nested, this can fail. Of the two axes in the plane one contains $(1, 0)$ and the other $(0, 1)$, but their union does not contain the sum $(1, 1)$.
 
 :::atom ana.measure.hahn-banach | The theorem of Hahn and Banach
 Let $V$ be a real vector space and $p : V \to \mathbb R$ a function with $p(x + y) \le p(x) + p(y)$ and $p(tx) = t\,p(x)$ for $t \ge 0$. Let $U$ be a subspace and $f : U \to \mathbb R$ linear with $f(x) \le p(x)$ for $x \in U$. Then there is a linear $F : V \to \mathbb R$ with $F = f$ on $U$ and $F(x) \le p(x)$ for all $x \in V$.
 :::
 
-This also closes the gap that was left. For any $c$ from $m$ to $M$ apply the theorem to $U + \mathbb Rv$ and the extension with $F(v) = c$. So each of these values is reached on the whole space.
+This also closes the gap that was left. If $v$ is not in $U$, apply the theorem for any $c$ from $m$ to $M$ to $U + \mathbb Rv$ and the extension with $F(v) = c$. So each of these values is reached on the whole space. If $v$ is in $U$, only the value $f(v)$ is possible. And $u = v$ in the lower bound and $u = -v$ in the upper one show $f(v) \le m \le M \le f(v)$, so the interval is this one point.
 
-What did we pay? The one step is honest work, and it even tells you all possible values. The lemma of Zorn only says that some extension exists. In the space of bounded sequences there are $f$ for which nobody will write one down for you. [The ordinary limit](/read/dev.ana.duality.banach-limit.never-settles) is one of them.
+What did we pay? The one step is honest work, and it even tells you all possible values. The lemma of Zorn only says that some extension exists. Take for example [the ordinary limit](/read/dev.ana.duality.banach-limit.never-settles) on the convergent sequences. The theorem extends it to all bounded sequences, but its proof gives no rule for calculating the new value at a given bounded sequence.
 
 ::drills zorn
 
@@ -153,7 +153,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A sublinear bound is enough to extend a linear function step by step. It need be neither symmetric nor positive.
 - For one new vector there is an interval of possible values. Its ends come from what is already known, and they are reached.
 - Lower bounds never exceed upper ones, because the new vector cancels in the sum.
-- Zorn's lemma turns "one can always go on" into "there is one that is defined everywhere".
+- The union of a chain of honest extensions that is not empty is an honest extension, and $f$ itself is one. So Zorn's lemma gives one that cannot be continued, and by the one step it is defined everywhere.
 :::
 
 ## Problems
@@ -167,7 +167,7 @@ Let $v$ be perpendicular to $e$. For $t > 0$
 $$\|te + v\| - t = \sqrt{t^2 + \|v\|^2} - t = \frac{\|v\|^2}{\sqrt{t^2 + \|v\|^2} + t} .$$
 For $t \to \infty$ this tends to $0$, so $M \le 0$. For $-v$ the same calculation gives $m \ge 0$. Since $m \le M$, both are $0$.
 
-A general $v$ is $\langle v, e\rangle e$ and a perpendicular part. So $F(v) = \langle v, e\rangle$. A round ball has only one tangent line, or tangent plane, at each point.
+A general $v$ is $\langle v, e\rangle e$ and a perpendicular part. So $F(v) = \langle v, e\rangle$. The equation $F = 1$ describes the points $v$ with $\langle v, e\rangle = 1$. So through each vector $e$ of length $1$ there is exactly one set of this kind, $F = 1$ for a linear $F$, that leaves the whole round ball on one side. In the plane it is a line, in the space of three dimensions a plane.
 :::
 
 :::write cone proof | Bounds below a slanted roof
@@ -183,4 +183,4 @@ For the second part begin with $U = \{0\}$, and ask for the largest possible val
 2. No $F \le p$ shows more than $p(x)$ at $x$. Take $U = \{0\}$ and $f = 0$, which is allowed because $p(0) = 0$. For $v = x$ the upper end is $M = p(0 + x) - 0 = p(x)$. By the theorem on the freedom this value is reached by some $F$. So every sublinear function is a roof made of linear functions, and at every point one of them touches it.
 :::
 
-If the measurement must show $0$ on the whole of $U$, [what is the most that it can show at a new point](/read/dev.ana.duality.distance.cart-in-one-second)?
+Take $p(x) = \|x\|$. If an honest measurement must show $0$ on the whole of $U$, [what is the most that it can show at a new point](/read/dev.ana.duality.distance.cart-in-one-second)?

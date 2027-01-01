@@ -38,8 +38,8 @@ piles:
     - 0
     - 1
     - 3
-    explanation: The torus is a product of circles. On the surface of a ball every loop can be pulled to a point. The complex
-      numbers without $0$ form a group with the multiplication.
+    explanation: The torus is a product of circles. On the surface of a ball every loop can be pulled to a point, by [the
+      theorem on loops on spheres](/atom/top.loops.sphere). The complex numbers without $0$ form a group with the multiplication.
     lean:
       status: open
       scope: To be written.
@@ -176,8 +176,10 @@ piles:
     question: A loop at $0$ around the two nails brings all three roots back to their places, and it makes no turns around
       either nail. Is it certain that it can be pulled off?
     answer: false
-    explanation: The witnesses are silent, and this proves nothing. The loop $a^2 \, b \, a^{-2} b^{-1}$ is an example that
-      is caught, as finer witnesses show. A witness can prove that a loop is caught, but not that it is free.
+    explanation: Both tests are silent, and this does not decide. The loop $a^2 \, b \, a^{-2} b^{-1}$ is an example that
+      is caught. It is a word in $a$ and $b$ in which nothing can be cancelled, and by the theorem on free groups such a word
+      can be pulled to a point only if it is empty. With these two tests, a turn or a moved root proves that a loop is caught,
+      but their silence does not prove that it is free.
     lean:
       status: open
       scope: To be written.
@@ -195,8 +197,11 @@ piles:
     question: In the equation $z^3 - 3z = w$ let $w$ run once around a circle of radius $5$ with the centre $0$. Do two of
       the three roots meet on the way?
     answer: false
-    explanation: 'Two roots meet only for $w = 2$ and $w = -2$, and the circle does not pass through these points. It goes
-      around both. The three roots move in a circle of three: they are large, and $z^3$ is about $w$.'
+    explanation: Two roots meet only for $w = 2$ and $w = -2$, and the circle does not pass through these points. It goes
+      around both. In fact no root comes back to its place after one round. For real $z$ between $-\sqrt 3$ and $\sqrt 3$
+      the value $z^3 - 3z$ lies between $-2$ and $2$, so the roots never meet this segment. If a root came back, its way would
+      be a loop that turns equally often, say $k$ times, around $-\sqrt 3$, $0$ and $\sqrt 3$. Then $w = z(z - \sqrt 3)(z
+      + \sqrt 3)$ would turn $3k$ times around $0$, but it turns once. So the three roots move in a circle of three.
     lean:
       status: open
       scope: To be written.

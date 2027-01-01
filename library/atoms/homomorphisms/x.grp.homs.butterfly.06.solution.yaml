@@ -25,6 +25,28 @@ references:
 - grp.cosets.normal-lattice-modular
 - grp.series.chief-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The witness $V_4 = {e, a, b, ab}$ with $A=B=V_4$ is used to refute part (a).
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: All subgroups in the witness are normal because $V_4$ is abelian.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The calculations $C=V_4$, $K=A_0B_0=V_4$ and $L_0=A_0B_0=V_4=L$ use the butterfly configuration definitions.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Intersections and products of normal subgroups are normal, which gives all twelve normal in part (b).
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness $G=S_3$ with $A={e,(1 2)}$ supplies part (c).
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate $(1 3)(1 2)(1 3)^{-1}=(2 3)$ lies outside $A$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since a conjugate of $(1 2)$ is $(2 3) \notin A$, the subgroup $A$ is not normal.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]. The witnesses in (a) and (c) were found in the two smallest

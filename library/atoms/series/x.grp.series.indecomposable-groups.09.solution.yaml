@@ -31,6 +31,31 @@ references:
 - grp.zoo.s3-times-c2
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of $S_3$ must be trivial before the direct-factor theorem can be applied to the normal copy $N$.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The fact that every automorphism of $S_3$ is inner is used together with the trivial centre to split off $C_G(N)$.
+- atom: grp.series.complete-normal-subgroup-is-a-direct-factor
+  capability: apply
+  reason: The displayed decomposition $G = N \times C$ comes directly from the theorem that a complete normal subgroup is a direct factor.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: In the case $|G| = 24$ the complement has order $4$, so it is one of $C_4$ and $V_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The cases $|C| = 2$ and $|C| = 3$ give cyclic complements because groups of prime order are cyclic.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centres $1 \times C_4$ and $1 \times V_4$ of the two order-$24$ candidates are computed from the centre of a direct product.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: To check the converse, the factor $S_3 \times 1$ is normal in $S_3 \times C$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism would carry the cyclic centre $1 \times C_4$ to the non-cyclic centre $1 \times V_4$, so the two groups cannot be isomorphic.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] (the centre)

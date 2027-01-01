@@ -15,3 +15,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: Atoms and coatoms are defined through one subgroup covering $\lbrace e \rbrace$ and one being covered by the whole group.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The counts concern the poset of subgroups ordered by inclusion.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final sentence asks whether the five groups are isomorphic, so the definition of a group isomorphism is required.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The list includes $D_4$, whose elements and multiplication must be known to enumerate its subgroups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The list includes $Q_8$, whose elements and multiplication must be known to enumerate its subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$ use cyclic groups and their orders.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$ are direct products, so their formation must be understood.

@@ -44,6 +44,40 @@ references:
 - tech.normalise-a-sylow-intersection
 - tech.sieve-the-orders
 - x.grp.classification.simple-groups-up-to-200.06
+requires:
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: The four cheap tests that only $240$ and $252$ pass, and the later exclusion of indices $2$ and $4$, are the restrictions this theorem places on the order of a non-abelian simple group.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The assumption that $G$ is simple turns the unique normal Sylow $2$-subgroup at $240$ and the normal subgroup $N$ of order $36$ into contradictions.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisor and congruence restrictions on $n_p$ give the admissible Sylow numbers at $240$ and $252$, and $n_5=[G:N_G(P)]$ gives $|N_G(P)|=15$ at $240$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The subgroups of order $3$ at order $240$ are Sylow $3$-subgroups and hence all conjugate, so each lies in the same number $f$ of counted pairs.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: A group of order $15$ is cyclic, so each normaliser $N_G(P)$ at order $240$ is cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic normalisers have a unique subgroup of order $5$ and a unique subgroup of order $3$, which identifies the normalisers and counts the pairs.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Each of the $16$ cyclic normalisers has $8$ generators, giving $16\cdot8=128$ elements of order $15$.
+- atom: grp.classification.eg-order-144
+  capability: apply
+  reason: The step that $P$ and $Q$ are abelian and normalise $D$, forcing $N_G(D)$ to have at least $27$ elements, repeats the order-$144$ argument.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that two different subgroups of order $9$ meet in order $3$, that $|N|$ is a multiple of $9$ dividing $252$, and that a group of order $36$ has no element of order $7$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The set $Y$ is a union of conjugacy classes because conjugate elements have the same order, so the subgroup $N=Y$ is closed under conjugation.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A subgroup closed under conjugation is normal, so $N$ of order $36$ contradicts the simplicity of $G$.
 annotations:
   technique_note:
   - '[[tech.sieve-the-orders]], [[tech.count-two-ways]], [[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'

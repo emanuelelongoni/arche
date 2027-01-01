@@ -18,3 +18,19 @@ source_proof_group:
 - grp.order.height-and-levels.proof-heights-rise-along-the-order
 - grp.order.height-and-levels.proof-peel-off-the-maximal-elements
 references: []
+requires:
+- atom: grp.order.height-and-levels.proof-heights-rise-along-the-order
+  capability: read
+  reason: The height side of the comparison grades $P$ from the bottom by a height function that rises along the order.
+- atom: grp.order.height-and-levels.proof-peel-off-the-maximal-elements
+  capability: read
+  reason: The layer-peeling side removes maximal elements in stages and builds the antichains one by one.
+- atom: grp.order.height-and-levels
+  capability: read
+  reason: The comparison refers to the levels $L_0$ and $L_1$, to the height $h$, and to the determined number $h+1$ of antichains.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The comparison uses antichains, bounded lengths of chains below an element and the height of a finite poset.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The layer-peeling proof and the phrase removing what is maximal require the definition of a maximal element.

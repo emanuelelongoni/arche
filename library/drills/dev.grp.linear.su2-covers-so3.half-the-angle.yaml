@@ -70,7 +70,7 @@ piles:
       load: 2
       belief: The product of two half turns is a half turn.
     form: choice
-    question: Two half turns have axes $u$ and $v$ with an angle of $45°$ between them. What is their product?
+    question: Let $u$ and $v$ be arrows of length $1$ with an angle of $45°$ between them. First do the half turn about $v$, then the one about $u$. What is the result?
     options:
     - a half turn about the axis in the middle
     - a turn by $45°$ about $u \times v$
@@ -78,9 +78,9 @@ piles:
     answer: 2
     notes:
     - ''
-    - The half angle is $45°$, up to the sign.
+    - The quaternion $-uv$ has the angle $45°$, but the rotation turns by twice this angle.
     - ''
-    explanation: $uv = -\cos 45° + \sin 45°\, w$ with $w$ perpendicular to both. So the half angle is $135°$, and the turn is one by $270°$ about $w$, or by $90°$ in the other direction.
+    explanation: Let $w$ be the arrow of length $1$ in the direction of $u \times v$. Then $uv = -\cos 45° + \sin 45°\, w = \cos 135° + \sin 135°\, w$, a turn by $270°$ about $w$. The opposite quaternion $\cos 45° - \sin 45°\, w$ belongs to the same rotation. It shows a turn by $90°$ about $-w$.
     lean:
       status: open
       scope: To be written.
@@ -125,7 +125,7 @@ piles:
     form: yesno
     question: The four rotations of a brick form a group in which every element is its own inverse. Is there a group of four quaternions of length $1$ that is a copy of it?
     answer: false
-    explanation: It has three elements of order $2$, and there is only one such quaternion. The four rotations need all eight quaternions $\pm1, \pm i, \pm j, \pm k$.
+    explanation: It has three elements of order $2$, and there is only one such quaternion. If a group of quaternions of length $1$ gives all four rotations, it contains a quaternion $q$ of a half turn, so also $q^2 = -1$, and with each quaternion the opposite one. So it contains both quaternions of each of the four rotations. If it gives no other rotations, it has exactly eight elements. If the edges of the brick lie along the axes, they are $\pm1, \pm i, \pm j, \pm k$.
     lean:
       status: open
       scope: To be written.
@@ -155,7 +155,7 @@ piles:
     - It contains a half turn.
     - They contain half turns.
     - ''
-    explanation: A half turn has no quaternion with the square $1$. If the number of elements is odd, there are no half turns, and the powers of a quaternion of this odd order do it.
+    explanation: 'A half turn has no quaternion with the square $1$. For the turns by multiples of $\frac{360°}n$ about $u$ with $n = 3$ or $n = 5$ take $q = -\bigl(\cos\frac{180°}n + \sin\frac{180°}n\, u\bigr)$. It belongs to the turn by $\frac{360°}n$. And $q^n = (-1)^n \cdot (-1) = 1$, because $n$ is odd. So its first $n$ powers are one quaternion for each turn, and their products fit.'
     lean:
       status: open
       scope: To be written.

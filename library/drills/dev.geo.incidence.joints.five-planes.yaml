@@ -10,7 +10,7 @@ piles:
         lines through one point always make a joint.}
     form: choice
     many: true
-    question: Three lines pass through $0$ and have the directions given. In which cases is $0$ a joint?
+    question: Three lines in $\mathbb{R}^3$ pass through $0$ and have the directions given. In which cases is $0$ a joint?
     options:
     - $(1, 0, 0)$, $(1, 1, 0)$, $(1, 1, 1)$
     - $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 0)$
@@ -89,7 +89,7 @@ piles:
     marks: {purpose: more-zeros-than-degree, capability: apply, about: [comb.incidence.joints.proof], needs: [], world: a polynomial and a line, load: 2,
       belief: A polynomial with many zeros is zero.}
     form: choice
-    question: The polynomial $f(x, y, z)$ has the degree $4$ and is zero in five points of the line $\ell$. What follows?
+    question: The polynomial $f(x, y, z)$ with real coefficients has the degree $4$ and is zero in five points of the line $\ell$ in $\mathbb{R}^3$. What follows?
     options:
     - $f$ is zero on all of $\ell$.
     - $f$ is the zero polynomial.
@@ -99,7 +99,7 @@ piles:
     - ''
     - Take $f = x^4$. Where is it zero?
     - How many zeros has a polynomial in one variable of degree at most $4$?
-    - Only the derivative along $\ell$ is. Take $f = x\,(1 + y^3)$ and a line in the plane $x = 0$.
+    - Only the derivative along $\ell$ must be. Take $f = x\,(1 + y^3)$ and the third axis. What is $f_x$ there?
     answer: 0
     explanation: On the line $f$ is a polynomial in one variable of degree at most $4$. With five zeros it is zero there. In other directions it may change.
     lean:
@@ -109,15 +109,16 @@ piles:
     marks: {purpose: take-the-smallest, capability: explain, about: [comb.incidence.joints.proof], needs: [], world: polynomials that vanish in given points,
       load: 2, belief: Any polynomial of small degree would do.}
     form: choice
-    question: In the proof, why does one take a polynomial of the *smallest* degree among those that vanish in all joints?
+    question: In the proof one supposes that each line contains more joints than the degree of $f$. Why does one take for $f$ a polynomial of the *smallest*
+      degree among those other than zero that vanish in all joints?
     options:
-    - Because its derivatives vanish in all joints, too, and have a smaller degree. So they must be zero.
+    - Because then its derivatives vanish in all joints, too, and have a smaller degree. So they must be zero.
     - Because only it is zero on the lines.
     - Because there would otherwise be infinitely many polynomials.
     - Because its coefficients are whole numbers.
     notes:
     - ''
-    - Every one of small degree is zero on the lines.
+    - If each line contains more joints than the degree, every such polynomial is zero on the lines.
     - Would this disturb the proof?
     - They need not be.
     answer: 0
@@ -129,7 +130,7 @@ piles:
   - id: dev.geo.incidence.joints.five-planes/removing-lines
     marks: {purpose: remove-and-repeat, capability: explain, about: [comb.incidence.joints.proof], needs: [], world: sets of lines, load: 3}
     form: fault
-    question: Someone ends the proof in another way. Which is the first line that does not follow?
+    question: Let there be $J \ge 1$ joints. Someone ends the proof in another way. Which is the first line that does not follow?
     lines:
     - Some line contains at most $2J^{1/3}$ of the $J$ joints.
     - Remove it. The remaining lines have at least $J - 2J^{1/3}$ joints.

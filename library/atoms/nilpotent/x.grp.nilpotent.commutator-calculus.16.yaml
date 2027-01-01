@@ -21,3 +21,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) asks to list the six subgroups of $S_3$ and compute commutators between them.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (c) asks to test the normal-subgroup statement on the normal subgroups of $S_4$.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The operation $(H,K)\mapsto[H,K]$ and its iterates $[H,K,L]$ are used throughout.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b), (c) and (d) distinguish normal from non-normal subgroups.

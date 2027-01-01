@@ -14,3 +14,13 @@ source:
   last: 450
 references:
 - grp.series.false-every-group-has-a-composition-series
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The example shows that $\mathbb{Z}$ has no series with all factors simple.
+- atom: grp.series.refinement
+  capability: read
+  reason: Two series of $\mathbb{Z}$ are refined to equivalent series, and the infinite factor can always be refined again.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Knowing that the subgroups are the $n\mathbb{Z}$ shows that the bottom non-zero term is a copy of $\mathbb{Z}$.

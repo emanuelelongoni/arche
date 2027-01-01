@@ -20,3 +20,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the order of the centre of each listed group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question asks for the order of the derived subgroup of each group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The question asks for the class of each group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Item 3 uses the quaternion group $Q_8$, whose definition is given there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Item 3 asks about the direct product $Q_8\times C_2$.

@@ -4,7 +4,7 @@ piles:
   title: Walks of slopes
   show: 2
   place: after the argument with both ends
-  note: '*Each digit is a step.* The slope of a chord can be read off from the binary digits of the point. Then ask why one looks at chords over intervals
+  note: '*Each digit is a step.* Begin with the interval from $\lfloor x\rfloor$ to $\lfloor x\rfloor + 1$ and halve, always keeping the half that contains the point $x$, and the right one if the point is in the middle. The slope of the chord over it can be read off from the binary digits of $x - \lfloor x\rfloor$. If there are two expansions, take the one that ends in zeros. Then ask why one looks at chords over intervals
     that contain the point.'
   items:
   - id: dev.ana.second-proofs.nowhere.one-more-wish/digits-to-slopes
@@ -18,8 +18,7 @@ piles:
       load: 2
       belief: The chords become steeper and steeper.
     form: numbers
-    question: Let $s(u)$ be the distance from $u$ to the nearest whole number and $T(x) = s(x) + \frac12s(2x) + \frac14s(4x) + \cdots$ For a number $x$
-      whose binary digits begin $0.00101\dots$, take the interval of length $\frac1{2^n}$ between neighbouring multiples of $\frac1{2^n}$ that contains
+    question: Let $s(u)$ be the distance from $u$ to the nearest integer and $T(x) = s(x) + \frac12s(2x) + \frac14s(4x) + \cdots$ Let $x$ be a number whose binary digits begin $0.00101\dots$ and that is not a multiple of any $\frac1{2^n}$. Take the interval of length $\frac1{2^n}$ between neighbouring multiples of $\frac1{2^n}$ that contains
       $x$. What is the slope of the chord of $T$ over it?
     rows:
     - $n = 1$
@@ -92,9 +91,7 @@ piles:
     - 0
     - 3
     explanation: The functions with $f(0) = 0$ form a closed set without a ribbon. The functions with $f > 0$ everywhere contain a ribbon around the constant
-      $1$, but the functions near the constant $-1$ do not have the property. The polynomials of degree at most $n$ form, for each $n$, a subspace of finite
-      dimension, which is closed and contains no ribbon. So most functions are no polynomials, although there is a polynomial in every ribbon. A derivative
-      at $\frac12$ is a derivative somewhere, and few functions have that.
+      $1$, but the functions near the constant $-1$ do not have the property. A derivative at $\frac12$ is a derivative somewhere, and the functions with a derivative somewhere form a meagre set. Every polynomial belongs to it as well. So most functions are no polynomials, although there is a polynomial in every ribbon.
     lean:
       status: open
       scope: To be written.
@@ -109,17 +106,15 @@ piles:
       load: 1
       belief: A steep function must leave a narrow ribbon.
     form: numbers
-    question: A polynomial $p$ on $[0, 1]$ has slopes between $-3$ and $3$. Let $s(u)$ be the distance from $u$ to the nearest whole number and $g(x) =
-      p(x) + \frac1{10}s(Kx)$. How large must the whole number $K$ be at least, so that the estimate “slope of the zigzag minus slope of $p$” is greater
-      than $5$ at each point? And how far apart are $g$ and $p$ at most?
+    question: A polynomial $p$ on $[0, 1]$ has slopes between $-3$ and $3$. Let $s(u)$ be the distance from $u$ to the nearest integer and $g(x) = p(x) + \frac1{10}s(Kx)$ with a whole number $K \ge 1$. Over a straight piece of the zigzag each chord of $g$ has a slope of absolute value at least $\frac K{10} - 3$. What is the least $K$ for which this bound is greater than $5$? And what is the greatest value of $|g(x) - p(x)|$ on $[0, 1]$?
     rows:
-    - $K$ is at least
-    - The gap between $g$ and $p$ is at most
+    - The least $K$
+    - The greatest value of $|g(x) - p(x)|$
     answer:
     - 81
     - 1/20
     explanation: The pieces of $\frac1{10}s(Kx)$ have the slopes $\pm\frac K{10}$. We need $\frac K{10} - 3 > 5$, that is, $K > 80$. And $s$ is at most
-      $\frac12$, so the gap is at most $\frac1{20}$, whatever $K$ is. Steepness costs no height.
+      $\frac12$, so the gap is at most $\frac1{20}$, whatever $K$ is, and it is $\frac1{20}$ at $x = \frac1{2K}$. Steepness costs no height.
     lean:
       status: open
       scope: To be written.
@@ -142,8 +137,7 @@ piles:
     - There is a number $n$ with $|f_k(y) - f_k(x_k)| \le n|y - x_k|$ for all $y$ and all $k$.
     - For $k \to \infty$ this gives $|f(y) - f(x)| \le n|y - x|$ for all $y$.
     answer: 2
-    explanation: 'Each $f_k$ has a number $n_k$ of its own, and these may grow without bound. For one fixed $n$ the argument is right. This is why one needs
-      infinitely many sets $F_n$. And $E$ is not closed: every continuous function is a uniform limit of polynomials.'
+    explanation: 'Each $f_k$ has a number $n_k$ of its own, and there may be no common $n$. Take $f_k(x) = \frac1k s(k^2x)$ with the distance $s$ to the nearest integer. These functions tend uniformly to $0$ and have slopes inside their straight pieces, but from every point there is a chord with the slope $k$ or $-k$. With one fixed $n$ the last line does follow, and it says that $f$ lies in $F_n$. Even this does not give $f$ a derivative at $x$, as $|x - \frac12|$ shows at $\frac12$. And $E$ is not closed: polynomials tend uniformly to $T$ on $[0, 1]$, the sum of the zigzags, which has no derivative at any point.'
     lean:
       status: open
       scope: To be written.
@@ -151,8 +145,7 @@ piles:
   title: Granted, or not?
   show: 2
   place: after the wish for all points
-  note: '*Count the conditions, not the words.* A wish can sound like one condition and be uncountably many. Then either one packs it into countably many
-    closed sets, or the theorem is silent.'
+  note: '*Count the conditions, not the words.* A wish can sound like one condition and be uncountably many. Then try to pack the functions that fail one of them into countably many closed sets without a ribbon. If this cannot be done, the theorem is silent.'
   items:
   - id: dev.ana.second-proofs.nowhere.one-more-wish/no-zero
     marks:
@@ -169,8 +162,7 @@ piles:
     question: For each single point $x$ of $[0, 1]$, most continuous functions $f$ on $[0, 1]$ have $f(x) \ne 0$. Do most of them have no zero at all?
     answer: false
     explanation: The function $x - \frac12$ has a zero, and so has every continuous function closer than $\frac12$ to it, for it is negative at $0$ and
-      positive at $1$. This is a whole ribbon of functions with zeros. There are more points in $[0, 1]$ than fit on a list, so the single conditions cannot
-      be put together.
+      positive at $1$. This is a whole ribbon of functions with zeros. So the functions without a zero are not most. Baire’s theorem does not contradict this, for it speaks of a list of conditions, and the points of $[0, 1]$ do not fit on a list.
     lean:
       status: open
       scope: To be written.
@@ -188,7 +180,7 @@ piles:
     question: Do most continuous functions $f$ on $[0, 1]$ have $f(x) \ne 0$ for all *fractions* $x$ at once?
     answer: true
     explanation: For a single $x$ the functions with $f(x) = 0$ form a closed set, and it contains no ribbon, since one can add a small constant. The fractions
-      can be put on a list. So together these sets are meagre. Many of these functions have zeros, but only at other numbers.
+      can be put on a list. So together these sets are meagre. So most functions are not $0$ at any fraction. They may have zeros at other numbers. Every function closer than $\frac12$ to $x - \frac12$ has a zero, and most of these have their zeros only at numbers that are not fractions.
     lean:
       status: open
       scope: To be written.

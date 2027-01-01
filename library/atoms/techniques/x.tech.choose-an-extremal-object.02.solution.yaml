@@ -30,6 +30,19 @@ references:
 - grp.order.maximal-subgroup-exists
 - tech.choose-an-extremal-object
 - tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup.witness
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: In part (a), a subgroup $K$ of largest order is maximal because a subgroup strictly between $K$ and $G$ would be a subgroup of larger order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (b) uses that the subgroups of $\mathbb{Z}$ are exactly the $n\mathbb{Z}$ with $n\ge 0$, and then compares them by divisibility.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: For $n\ge 2$ it supplies a prime $p$ dividing $n$, which gives $n\mathbb{Z}\le p\mathbb{Z}$ in the last step of part (b).
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: Part (c) concludes that $\lbrace 0\rbrace$ cannot lie in a maximal subgroup because $(\mathbb{Q},+)$ has no maximal subgroup at all.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry: (b) lists

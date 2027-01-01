@@ -17,3 +17,22 @@ source_proof_group:
 - grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
 - grp.linear.iwasawa.proof-pass-to-the-quotient
 references: []
+requires:
+- atom: grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+  capability: read
+  reason: The comparison sets the normal-product proof beside the quotient proof of the criterion.
+- atom: grp.linear.iwasawa.proof-pass-to-the-quotient
+  capability: read
+  reason: This is the quotient proof whose packaging of the same idea is compared.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The comparison identifies normality of the image in $G/N$ with normality of $NA$ through the subgroup correspondence.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: It notes that the normal-product proof needs the second isomorphism theorem to name the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison reads the quotient proof inside the quotient group $G/N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The equivalence compared is between a normal image and the normal subgroup $NA$.

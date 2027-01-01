@@ -1,9 +1,11 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Socks
   ask: How does Tychonoff's theorem choose an element of each of infinitely many nonempty sets?
-  say: Add to each set a point with a name, and let only four sets be open. The enlarged sets are compact, so their product
-    is. The condition that the entry at $i$ lies in the old set is closed. Any finitely many of these conditions can be satisfied,
-    with the new points at all other places. So all can be.
+  say: Add to each set $X_i$ a point $*_i$ with a name, and call four sets open, namely the empty set, $\lbrace *_i \rbrace$,
+    $X_i$ and the enlarged set. The enlarged sets are compact, since they have only finitely many open sets, so their product
+    is compact. The condition that the entry at $i$ lies in $X_i$ is closed, for its complement is the open strip of the lists
+    with the entry $*_i$ at $i$. Any finitely many of these conditions can be satisfied, with the new points at all other
+    places. So all can be.
 - part: Strips
   ask: Strips cover a product of compact spaces. Why are finitely many of them enough?
   say: If the strips of one direction cover their factor, finitely many of them do. If in no direction they do, take in each
@@ -11,13 +13,13 @@
 - part: As bad as possible
   ask: What is the idea of the proof of Alexander's lemma?
   say: Enlarge a bad covering until nothing can be added. Then each open set outside of it covers the space together with
-    finitely many of its members. If a point lies in $S_1 \cap \dots \cap S_k \subseteq U$ with $U$ in the covering, some
-    $S_j$ must belong to it. So its members from the subbase cover already.
+    finitely many of its members. If a point lies in $S_1 \cap \dots \cap S_k \subseteq U$, with each $S_j$ in the subbase
+    and $U$ in the covering, some $S_j$ must belong to the covering. So its members from the subbase cover already.
 - part: The theorem
   ask: Where does the proof use the axiom of choice?
   say: For a covering that is as large as possible, by Zorn's lemma, and for a point in each factor that the strips leave
     out.
 - part: Rays
   ask: Which ordered sets are compact?
-  say: Those in which every subset has a least upper bound, the empty subset included. For a covering by rays two rays are
-    enough.
+  say: The empty one, and those nonempty ones in which every subset has a least upper bound, the empty subset included. For
+    a covering by rays two rays are enough.

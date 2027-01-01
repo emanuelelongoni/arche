@@ -25,6 +25,16 @@ techniques: []
 references:
 - grp.linear.bruhat
 - grp.linear.bruhat-cell-size
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The choices in one pivot set multiply to give $q^{\lambda_1+\cdots+\lambda_k}$, and the terms are later counted by their exponent.
+- atom: comb.count.binomial
+  capability: apply
+  reason: At $q=1$ the number of terms is the number of pivot sets, the $k$-element subsets of $\{1,\dots,n\}$, namely $\binom{n}{k}$.
+- atom: ring.content.polynomials
+  capability: read
+  reason: The deduction that the sum of powers of $q$ is a polynomial with non-negative coefficients needs the formal notion of polynomial and its degree.
 annotations:
   technique_note:
   - None from the registry. Each subspace is given one normal form, and the normal forms are counted by their shape.

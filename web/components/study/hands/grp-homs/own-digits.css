@@ -1,0 +1,24 @@
+/* The last digits of some powers, one under the other. */
+.lastdigits {
+  min-height: 220px;
+}
+.page .plate .lastdigits__row {
+  display: grid;
+  grid-template-columns: 3.4em repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-feature-settings: "lnum", "tnum";
+}
+.lastdigits b {
+  min-height: 1.9em;
+  font-weight: 400;
+  line-height: 1.9em;
+  text-align: center;
+  background: var(--air-2);
+  border-radius: 6px;
+}
+.lastdigits b[data-look="on"] {
+  color: var(--air);
+  background: var(--canopy);
+}

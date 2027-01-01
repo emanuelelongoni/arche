@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem concerns the set of homomorphisms from the residue group modulo $m$ to the residue group modulo $n$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The domain and codomain are additive residue groups modulo $m$ and modulo $n$, and homomorphisms are added pointwise.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim is that the set of homomorphisms, with pointwise addition, is a cyclic group of order $g$.

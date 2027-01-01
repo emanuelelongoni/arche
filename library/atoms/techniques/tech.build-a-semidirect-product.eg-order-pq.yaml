@@ -23,3 +23,22 @@ references:
 - grp.actions.cauchy
 - grp.products.order-pq-semidirect-nonabelian-criterion
 - grp.sylow.order-pq
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives that $\operatorname{Aut}(\mathbb{Z}/q)$ has $q-1$ elements with automorphisms $\mu_t$, and that $\operatorname{Aut}(\mathbb{Z}/p)$ has order $p-1$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $p$ divides $q-1$, Cauchy's theorem gives an element of order $p$ in $\operatorname{Aut}(\mathbb{Z}/q)$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It turns $b\mapsto\mu_t$ into a homomorphism $C_p\to\operatorname{Aut}(\mathbb{Z}/q)$ when $t^p\equiv1\pmod q$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It shows that when $p$ does not divide $q-1$ no element of order $p$ can occur in $\operatorname{Aut}(\mathbb{Z}/q)$, and similarly for $q$ and $\operatorname{Aut}(\mathbb{Z}/p)$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: A non-trivial action gives a non-abelian $\mathbb{Z}/q\rtimes C_p$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: When the action is trivial, the product is the direct product $C_q\times C_p$.

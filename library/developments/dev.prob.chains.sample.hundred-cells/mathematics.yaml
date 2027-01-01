@@ -1,8 +1,8 @@
 # The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
 - id: naive
   place: '"Two methods that fail"'
-  claim: A colouring of 4 cells in a square with 9 colours chosen independently is right with the chance (8^4 + 8)/9^4, and the 25th power of this is less
-    than 1/100000.
+  claim: A colouring of 4 cells in a square with 9 colours chosen independently and uniformly is right with the chance (8^4 + 8)/9^4, and the 25th power of this is less
+    than 1/100000. For the whole grid the chance is at most this power times (8/9)^24.
   lean:
     status: open
     scope: To be written.
@@ -12,22 +12,42 @@
   lean:
     status: open
     scope: To be written.
+- id: any-order
+  place: '"Two methods that fail"'
+  claim: If the cells of the 10 x 10 grid are coloured in any fixed order, each with a uniformly chosen allowed colour out of 9, the right colourings do
+    not all have the same chance.
+  lean:
+    status: open
+    scope: To be written.
 - id: seven
   place: The opening
   claim: The 10 x 10 grid has more than 7^100 right colourings with 9 colours, and 7^100 has 85 digits.
   lean:
     status: open
     scope: To be written.
+- id: formula
+  place: The opening
+  claim: The number of right colourings with 9 colours is the sum over all sets F of common sides of (-1)^|F| 9^k(F), where k(F) is the number of components
+    of the graph on all cells with the edges F.
+  lean:
+    status: open
+    scope: To be written.
 - id: steps
   place: '"From neighbours to all pairs"'
-  claim: 100 (1 - 1/900)^8290 < 1/100.
+  claim: 100 (1 - 1/900)^t < 1/100 for every whole number t >= 8285, and not for t = 8284.
   lean:
     status: open
     scope: To be written.
 - id: same
   place: '"Two walkers who come closer"'
-  claim: If two colourings of the grid differ in one cell and get the same instruction, the mean number of differences after one step is at most 1 + 3/900.
+  claim: If two colourings of the grid with 9 colours differ in one cell and get the same uniform instruction (cell, colour), the mean number of differences after one step is at most 1 + 3/900.
     With the exchange it is at most 1 - 1/900.
+  lean:
+    status: open
+    scope: To be written.
+- id: some-day
+  place: '"Two walkers who come closer"'
+  claim: With 9 colours, two colourings of the grid that get the same independent uniform instructions are equal after finitely many steps with probability 1.
   lean:
     status: open
     scope: To be written.
@@ -39,14 +59,22 @@
     scope: To be written.
 - id: ratio
   place: The problem "From drawing to counting"
-  claim: If each point of G has at most Delta neighbours, q > Delta, and uv is an edge, then among the right q-colourings of G without uv the share of those
+  claim: Let G be a finite simple graph. If each point of G has at most Delta neighbours, q > Delta, and uv is an edge, then among the right q-colourings of G without uv the share of those
     with different colours at u and v is at least (q - Delta)/(q - Delta + 1).
+  lean:
+    status: open
+    scope: To be written.
+- id: draws
+  place: The problem "From drawing to counting"
+  claim: Let 0 < delta < 1, m >= 1 and L >= 1. If each of m shares p_i >= 1/2 is estimated by the mean of L independent draws that are 1 with the chance p_i and 0 otherwise, the product of the estimates is within the relative error delta
+    of the true product with a chance of at least 1 - 4m^3/(L delta^2).
   lean:
     status: open
     scope: To be written.
 - id: cards
   place: The problem "Name a card and a place"
-  claim: Two decks of n cards that get the same instruction (card, place) have D differing places. D does not grow and falls with a chance of at least (D/n)^2.
+  claim: Two decks of n cards get the same instruction, chosen uniformly from all n^2 pairs (card, place) and independently of the past. The number D of
+    differing places does not grow, and given the two orders it falls with a chance of at least (D/n)^2.
   lean:
     status: open
     scope: To be written.

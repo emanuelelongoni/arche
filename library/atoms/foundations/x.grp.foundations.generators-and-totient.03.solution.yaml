@@ -24,6 +24,16 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.totient
 - x.grp.foundations.group-axioms.12
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The count of integers coprime to $n$ gives $\varphi(1) = 1$ and the observation that leaving $n$ out of the range changes nothing for $n \ge 2$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part 1 gives that a cyclic group of order $n$ has exactly $\varphi(n)$ generators, which settles (c) also for $n = 1$.
+- atom: x.grp.foundations.group-axioms.12
+  capability: apply
+  reason: 'Exercise 12 states the assertion in (d) for $n \ge 2$: the integers $1 \le a < n$ coprime to $n$ form an abelian group of order $\varphi(n)$ under multiplication modulo $n$.'
 annotations:
   technique_note:
   - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge case $n

@@ -254,6 +254,7 @@
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
         text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓"), text.look?.length > 0 && h("i", { title: "What to look at" }, ` ${text.look.length} to look at`)),
+        this.page.verify && h("button.word", { "aria-expanded": String(this.panel === "verify"), title: "What this text lacks as it is online", onclick: () => this.show("verify") }, "Online", h("i", {}, this.page.verify.gaps.length)),
         comment, list, judge, h("span.line"),
         text ? [go(before, "←", "Previous", "⌥←"), go(next, "→", "Next", "⌥→")] : next && h("a.word", { href: next.path, style: "display:grid;place-items:center;text-decoration:none" }, "Next text to read"),
         toggle,
@@ -284,6 +285,10 @@
         text.rests && h("p.small", { style: "margin-top:12px" }, `${text.trust ? "" : "Being reworked. "}${text.rests}`),
         text.changes && h("h3.sub", {}, "What changed since it went online"), text.changes && !text.changes.length && h("p.small", {}, "Only links or marks changed, no words."),
         (text.changes ?? []).map((p) => h("p.change", {}, p.map(([how, w]) => h(how === "+" ? "ins" : how === "-" ? "del" : "span", {}, rich(w)))))));
+      else if (this.panel === "verify" && this.page.verify) { const v = this.page.verify; side.replaceChildren(h("section.panel", { "aria-label": "Still to verify" }, top("Still to verify"),
+        h("p.small.why", {}, "What this text lacks as it is online now."), v.words.map((w, i) => h("div.check.check--open", {}, h("b", {}, "!"), h("div", {}, h("h3", {}, w), v.mends.includes(v.gaps[i]) && h("p.small", {}, "Closed with the next release.")))),
+        v.matters.map((m) => h("p.change", {}, rich(m.say))),
+        h("div.acts", { style: "margin-top:16px" }, h("button.go", { onclick: async () => { if (await this.send("wish", { items: [{ id: v.id, title: v.title }], wish: v.wish ? null : "first" })) this.say(v.wish ? "Taken back." : "Noted for Claude. Hand it over at the desk."); } }, v.wish ? "No longer first" : "Ask Claude to do it first"), /^https:/.test(v.said ?? "") && h("a.plain", { href: v.said, target: "_blank", rel: "noopener" }, "Astra's last review")))); }
       else if (this.panel === "comments" && this.page.comments.length) side.replaceChildren(h("section.panel", { "aria-label": "Comments" }, top("Comments"), this.page.comments.map((c) => this.one(c)),
         this.page.text?.standing === "open" && h("div.last", {}, this.reject())));
       else side.replaceChildren();

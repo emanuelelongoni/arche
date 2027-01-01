@@ -14,24 +14,24 @@
     status: open
     scope: To be written.
 - id: m3
-  place: '"Only the last columns are in danger"'
+  place: '"Most of the danger lies in the last columns"'
   claim: If the first k columns of an n by n matrix over a field with q elements are independent, 0 <= k < n, and the next column is chosen uniformly, it
     lies in the span of the first k with the chance q^(k-n). The shares P_n(2) are 0.5, 0.375, 0.328, 0.308, 0.298, 0.293 to three places for n = 1,...,6,
-    P_n(2) >= 9/32 for n >= 2, P_100(2) = 0.2888 to four places, and P_n(101) lies between 0.98 and 0.991 for every n.
+    P_n(2) >= 9/32 for n >= 2, P_100(2) = 0.2888 to four places, and P_n(101) lies between 0.98 and 0.991 for every n >= 1.
   lean:
     status: open
     scope: To be written.
 - id: m4
   place: '"One danger on the average"'
   claim: For an n by n matrix m over the field with two elements the number of non-empty sets of columns with the sum zero is 2^d - 1, where d is the dimension
-    of the space of the x with mx = 0. For n = 100 and uniformly chosen m the chances of d = 0, 1, 2, 3 are 0.289, 0.578, 0.128, 0.005 to three places.
-    For N = 2^100 - 1 the number (1 - 1/(N+1))^N is 1/e to more than ten places.
+    of the space of the x with mx = 0, and every d with 0 <= d <= n occurs. With N(n,k) the product of the 2^n - 2^i for 0 <= i < k, exactly N(n,d) N(n,n-d) / N(d,d) matrices belong to d. For n = 100 and uniformly chosen m the chances of d = 0, 1, 2, 3 are 0.289, 0.578, 0.128, 0.005 to three places.
+    For N = 2^100 - 1 the number (1 - 1/(N+1))^N is larger than 1/e by less than 1/N.
   lean:
     status: open
     scope: To be written.
 - id: m5
   place: '"The matrices of determinant one"'
-  claim: Over a field with q elements, for every d other than 0 the number of n by n matrices of determinant d is |GL_n| / (q-1).
+  claim: Over a field with q elements and for n >= 1, for every d other than 0 the number of n by n matrices of determinant d is |GL_n| / (q-1).
   lean:
     status: open
     scope: To be written.

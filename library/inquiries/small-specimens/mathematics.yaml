@@ -1,7 +1,7 @@
 # What the text states in its own words. The certificates are still to be written.
 - id: dictionary
   place: 'The law "The dictionary"'
-  claim: 'In the group $E$ of the isometries of the Euclidean plane the elements of order $2$ are the half turns and the line reflections. Such an element $s$ is a line reflection exactly if there is a $g \in E$ with $gsg^{-1} \ne s$ that commutes with $s$. The half turn about $P$ commutes with the reflection in $a$ exactly if $P \in a$. The reflections in two different lines commute exactly if the lines are perpendicular, and then their product is the half turn about the common point. The half turn about $M$ carries $P$ to $Q$ by conjugation exactly if $M$ is the midpoint of $P$ and $Q$, and the reflection in $a$ does so exactly if $P$ and $Q$ are mirror images in $a$. Two different lines are parallel exactly if no half turn commutes with both reflections.'
+  claim: 'In the group $E$ of the isometries of the Euclidean plane the elements of order $2$ are the half turns and the line reflections. Such an element $s$ is a line reflection exactly if some $g \in E$ gives a conjugate $t = gsg^{-1}$ with $t \ne s$ and $ts = st$. The half turn about $P$ commutes with the reflection in $a$ exactly if $P \in a$. The reflections in two different lines commute exactly if the lines are perpendicular, and then their product is the half turn about the common point. The half turn about $M$ carries $P$ to $Q$ by conjugation exactly if $M$ is the midpoint of $P$ and $Q$, and the reflection in $a$ does so exactly if $P$ and $Q$ are mirror images in $a$. Two different lines are parallel exactly if no half turn commutes with both reflections.'
   lean: {status: open, scope: To be written.}
 - id: three-mirrors
   place: 'The law "Three mirrors"'
@@ -13,7 +13,7 @@
   lean: {status: open, scope: To be written.}
 - id: three-half-turns
   place: 'Try threepoints, try midpoints'
-  claim: 'The product of the half turns about $P$, $Q$, $R$ is the half turn about $P - Q + R$. For an odd number of points $M_1, \dots, M_n$ there is exactly one closed polygon $A_1, \dots, A_n$ such that $M_i$ is the midpoint of $A_i$ and $A_{i+1}$ (indices modulo $n$). For $n = 4$ there is one exactly if $M_1 - M_2 + M_3 = M_4$, and then every point is a possible $A_1$.'
+  claim: 'The product of the half turns about $P$, $Q$, $R$ is the half turn about $P - Q + R$. For a list of an odd number of points $M_1, \dots, M_n$ there is exactly one list of points $A_1, \dots, A_n$, in which points may be repeated, such that $M_i$ is the midpoint of $A_i$ and $A_{i+1}$ (indices modulo $n$). For $n = 4$ there is one exactly if $M_1 - M_2 + M_3 = M_4$, and then every point is a possible $A_1$.'
   lean: {status: open, scope: To be written.}
 - id: between
   place: 'The law "Between"'
@@ -26,6 +26,10 @@
 - id: only-the-size
   place: 'The law "Only the size"'
   claim: 'Every automorphism of the group of the isometries of the Euclidean plane is $g \mapsto sgs^{-1}$ for exactly one similarity $s$ of the plane.'
+  lean: {status: open, scope: To be written.}
+- id: small-paper
+  place: 'Try smallpaper'
+  claim: 'Let $K$ be a subfield of $\mathbb R$. An isometry of the plane carries $K^2$ to itself exactly if it has the form $v \mapsto Av + b$ with entries of $A$ and $b$ in $K$. The elements of order $2$ among these are the half turns about the points of $K^2$ and the reflections in the lines through two points of $K^2$. If two pairs of points of $K^2$ have the same distance, one of these isometries carries the first pair to the second.'
   lean: {status: open, scope: To be written.}
 - id: fractions-plane
   place: 'Try fractions'
@@ -41,11 +45,15 @@
   lean: {status: open, scope: To be written.}
 - id: pentagon-to-star
   place: 'Try star'
-  claim: 'Let $w = 2\sin 72^\circ$. The field $\mathbb Q(w)$ has an automorphism with $w \mapsto 2\sin 144^\circ$. It carries $\cos 72^\circ k$ to $\cos 144^\circ k$ and $\sin 72^\circ k$ to $\sin 144^\circ k$ for every whole number $k$. Applied to both coordinates it gives an automorphism of the group of the maps $v \mapsto Av + b$ of $\mathbb Q(w)^2$ with $A^TA = 1$.'
+  claim: 'For $\theta = 72^\circ$ and for $\theta = 144^\circ$ the number $z = 2\sin\theta$ satisfies $z^4 = 5z^2 - 5$ and $2\cos\theta = z^2 - 3$. Let $w = 2\sin 72^\circ$. The field $\mathbb Q(w)$ has an automorphism with $w \mapsto 2\sin 144^\circ$. It carries $\cos 72^\circ k$ to $\cos 144^\circ k$ and $\sin 72^\circ k$ to $\sin 144^\circ k$ for every whole number $k$. Applied to both coordinates it gives an automorphism of the group of the maps $v \mapsto Av + b$ of $\mathbb Q(w)^2$ with $A^TA = 1$.'
   lean: {status: open, scope: To be written.}
 - id: pinned
   place: 'Try hold, try fifths'
   claim: 'Every additive bijection $f$ of $\mathbb R$ with $f(1) = \pm1$ gives an automorphism of the orthogonal group $O(2)$, in which the turn by $x$ full turns goes to the turn by $f(x)$ full turns. With the axiom of choice there is one that exchanges the turns by $\sqrt2$ and $\sqrt3$ full turns. The numbers $1, \sqrt2, \sqrt3$ are linearly independent over $\mathbb Q$. With the axiom of choice there is also an automorphism of $O(2)$ that carries the turn by $72^\circ$ to the turn by $144^\circ$.'
+  lean: {status: open, scope: To be written.}
+- id: single-turns
+  place: 'Try single'
+  claim: 'With the axiom of choice, for any two rotations about the origin that have the same order, finite or infinite, there is an automorphism of $O(2)$ that carries the first to the second.'
   lean: {status: open, scope: To be written.}
 - id: pinned-in-ball
   place: 'One point in space'

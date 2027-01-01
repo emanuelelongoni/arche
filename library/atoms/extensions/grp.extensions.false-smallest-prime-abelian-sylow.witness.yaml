@@ -13,3 +13,19 @@ source:
 refutes: grp.extensions.false-smallest-prime-abelian-sylow
 references:
 - grp.extensions.cyclic-sylow-smallest-prime
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The witness takes $A_4$ of order $12$, whose elements and order are recorded in this data sheet.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list supplies the Sylow $2$-subgroup $V_4$ and the four Sylow $3$-subgroups used in the witness.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Sylow $2$-subgroup is $V_4$, and its abelian nature comes from the definition of the Klein four-group.
+- atom: grp.extensions.normal-p-complement
+  capability: recognise
+  reason: A normal $2$-complement in a group of order $12$ would be a normal subgroup of order $3$, which is recognized from its definition.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The four Sylow $3$-subgroups exclude a normal subgroup of order $3$ because a normal Sylow subgroup would be unique.

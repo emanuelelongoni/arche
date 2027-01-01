@@ -24,7 +24,7 @@ How can a double twist be less than a single one? Try it with a belt, and note w
 
 The space above and the space below are often connected by a group. Let a group $G$ move the points of a space $E$: each $g$ in $G$ is a homeomorphism of $E$, and products of elements are motions one after the other. Regard two points as one if some $g$ moves the one to the other. This gives [the space of orbits](/read/dev.top.built.orbit-space.when-orbits-stay-apart) $E/G$. *Is the map from $E$ to $E/G$ a covering?*
 
-For the shifts of the line by whole numbers it is: the orbits form a circle, and the line lies over it like an endless wire. For $z \mapsto -z$ on the plane it is not, for $0$ stays where it is, and over its orbit there is only one point.
+For the shifts of the line by whole numbers it is: the orbits form a circle, and the line lies over it like an endless wire. For $z \mapsto -z$ on the plane it is not. Every open set around $0$ contains two different points $z$ and $-z$ of one orbit, so the map is not injective on any sheet that contains $0$.
 
 :::atom top.sheets.false-no-fixed-points | Is it true?
 "Let a group act on a space by homeomorphisms such that no element except $1$ has a fixed point. Then the map to the space of orbits is a covering."
@@ -33,22 +33,22 @@ For the shifts of the line by whole numbers it is: the orbits form a circle, and
 :::pause
 Turn a circle by an irrational part of a full turn, again and again, forwards and backwards. No turn except the trivial one has a fixed point. Why is the map to the space of orbits not a covering?
 +++
-The points of each orbit [come near every place](/atom/nt.approx.kronecker) of the circle. So every nonempty open arc, however short, meets one of its own images. Over a small open set below there would have to lie disjoint copies. But a nonempty open set of orbits contains an orbit that comes near everything, so it contains *all* orbits. Such a space, in which no two points can be told apart by open sets, is no arc of a circle.
+The points of each orbit [come near every place](/atom/nt.approx.kronecker) of the circle. So every nonempty open arc, however short, contains two different points of one orbit. On such an arc the map to the space of orbits is not injective. But a sheet would be a nonempty open set on which it is injective, and it would contain an arc. (The space of orbits is strange: the inverse image of a nonempty open set of orbits is open, so *every* orbit meets it. So the only nonempty open set is the whole space.)
 :::
 
-What was missing? For each single motion $g$ there is a neighbourhood of $e$ that $g$ moves off itself. But for infinitely many motions these neighbourhoods may shrink. *We need one neighbourhood that is good for all motions at once.*
+What was missing? On the circle there is, for each single turn $g \ne 1$, a neighbourhood of $e$ that $g$ moves off itself: take disjoint open sets $U$ around $e$ and $W$ around $ge$, and then the points of $U$ that $g$ sends into $W$. But for infinitely many motions these neighbourhoods may shrink. *We need one neighbourhood that is good for all motions at once.*
 
 :::atom top.coverings.free-quotient | The spaces of orbits
 Let a group $G$ act on a space $E$ by homeomorphisms. Let every point have an open neighbourhood $V$ such that $gV$ and $V$ are disjoint [for all $g \ne 1$][^finite].
 
 (a) The map from $E$ to $E/G$ is a covering.
 
-(b) If $E$ is simply connected, the group of loops of $E/G$ is isomorphic to $G$. To the class of a loop belongs the $g$ such that its lift from $e$ ends at $ge$.
+(b) Let $E$ be simply connected and $e$ a point of $E$. Then the group of loops of $E/G$ at the orbit of $e$ is isomorphic to $G$. To the class of a loop belongs the $g$ such that its lift from $e$ ends at $ge$.
 :::
 
 [^finite]: If $G$ is finite, $E$ is a Hausdorff space, and no $g \ne 1$ has a fixed point, there is always such a $V$. Separate the finitely many points $ge$ by disjoint open sets, and pull these back to $e$.
 
-Part (a) is easy: over the image of $V$ lie the sets $gV$, one for each $g$, and they are disjoint. Part (b) is the reward.
+Part (a) is short. Over the image of $V$ lie the sets $gV$, one for each $g$, and they are disjoint. The map to $E/G$ sends open sets to open sets, for over the image of an open set $W$ lie all the $gW$, and their union is open. On each $gV$ it is injective, for an orbit meets $gV$ at most once. So it maps each $gV$ homeomorphically onto the image of $V$. Part (b) is the reward.
 
 :::pause
 Let the lift of $\gamma$ from $e$ end at $ge$, and that of $\delta$ from $e$ at $he$. Where does the lift of $\gamma \cdot \delta$ from $e$ end?
@@ -71,16 +71,16 @@ If the lift of $\gamma$ ends at $e$, it is a loop in $E$. There it can be pulled
 
 ## The belt
 
-A belt with fixed ends is a *path of rotations*. At each place along the belt read how it is turned there, compared with its beginning. At the beginning this is no rotation at all. At the other end it is a full turn, which is again no rotation. So the belt gives a loop in the space $\mathrm{SO}(3)$ of all rotations around axes through $0$. If one moves the belt and keeps the directions at the ends, the loop is deformed. *So we ask for the loops in the space of rotations.*
+A belt with fixed ends is a *path of rotations*. At each place along the belt take three directions at right angles: along the belt, across it, and the one that stands on both. Read how they are turned compared with the beginning. At the beginning this is no rotation at all. In our experiment the buckle has made a whole number of full turns, so at the other end the three directions are again those of the beginning. So the belt gives a loop in the space $\mathrm{SO}(3)$ of all rotations around axes through $0$. If one moves the belt and keeps the directions at the ends, the loop is deformed. *So we ask for the loops in the space of rotations.*
 
 What lies over this space? [Quaternions of length $1$ describe rotations](/atom/geo.quaternions.rotation). The quaternion
 $$q = \cos \tfrac\theta2 + \sin \tfrac\theta2 \, n$$
-gives the rotation by $\theta$ around the axis $n$. Every rotation comes from exactly two quaternions, $q$ and $-q$. The quaternions of length $1$ form a sphere $S^3$ of dimension three, and on it every loop can be pulled to a point. The group with the elements $1$ and $-1$ acts on it, and each small piece is moved off itself. The space of its orbits [is the space of rotations][^homeo].
+gives the rotation by $\theta$ around the axis with the direction $n$. Here $n$ is a vector of length $1$, read as a quaternion with the real part $0$. Every rotation comes from exactly two quaternions, $q$ and $-q$. The quaternions of length $1$ form a sphere $S^3$ of dimension three, and on it every loop can be pulled to a point. The group with the elements $1$ and $-1$ acts on it, and each small piece is moved off itself. The space of its orbits [is the space of rotations][^homeo].
 
 [^homeo]: The map from the pairs $\{q, -q\}$ to the rotations is bijective and continuous. The pairs form a compact space, and the rotations, as matrices, a Hausdorff space. So [it is a homeomorphism](/read/dev.top.finite.new-point.over-the-top).
 
 :::pause
-Turn slowly around the axis $n$, from $\theta = 0$ to $\theta = 360^\circ$. Where does the path of quaternions above it end? And for $720^\circ$?
+Turn slowly around the axis $n$, from $\theta = 0$ to $\theta = 360^\circ$. Where does the path of quaternions above it end if it begins at $1$? And for $720^\circ$?
 +++
 At $\cos 180^\circ + \sin 180^\circ \, n = -1$. *After one full turn the path above has only got from $1$ to $-1$.* It is not closed, so the loop below cannot be pulled to a point. After two full turns the path has come to $1$. It is closed, and on the sphere $S^3$ it can be pulled to a point.
 :::
@@ -93,7 +93,7 @@ At $\cos 180^\circ + \sin 180^\circ \, n = -1$. *After one full turn the path ab
 
 ::live top-coverings/belt
 
-The theorem proves the word *never*: a belt with one full twist cannot be made straight while the directions at its ends are kept. For two twists it gives a deformation of the directions along the belt. *That a real belt can follow it in space, one sees by trying.*
+The theorem proves the word *never*: a belt with one full twist cannot be made straight while the directions at its ends are kept. For two twists it gives a deformation of the directions, place by place along the belt. The picture shows only these directions. It does not tell how the middle of a real belt moves through space. *That a real belt can be made straight, one sees by trying.*
 
 :::recall guess
 This was your guess. The double twist is not smaller. But it is a closed path one floor higher up, and the single twist is only half of one.
@@ -118,7 +118,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If every point has a neighbourhood that all motions except the identity move off itself, the space lies evenly over the space of its orbits.
 - That no motion except the identity has a fixed point is not always enough for this, if there are infinitely many motions.
-- If the space above is simply connected, the loops below form the group of motions itself.
+- Let every point have such a neighbourhood, as in the first line, let the space above be simply connected, and let $e$ be a point of it. Then the group of loops below at the orbit of $e$ is isomorphic to the group of motions.
 - The rotations of space have two sheets of quaternions above them. A full turn leads from the one sheet to the other.
 - So a full turn cannot be deformed to rest with fixed ends, and two full turns can.
 :::
@@ -140,7 +140,7 @@ In (b) count the points over a number near $1$ that are near $0$.
 +++
 (a) *It is a covering with infinitely many sheets.* We have $e^z = e^{z'}$ exactly if $z' = z + 2 \pi i k$ with a whole number $k$. So the fibres are the orbits of the group of these shifts, and a disc of radius $1$ is moved off itself. By the theorem the plane covers the space of orbits. The exponential map sends open sets to open sets, so the bijection from the space of orbits to the plane without $0$ is a homeomorphism.
 
-(b) *It is not a covering*, although every fibre is infinite. Suppose that the open set $U$ around $1$ is evenly covered. Let $D$ be the open disc with centre $0$ and radius $1$. The set $U$ contains a small open disc $A$ around $1$ that lies in the image of $D$, and $A$ is evenly covered too. Let $a \ne 1$ be in $A$, and $z \in D$ with $e^z = a$. The sheet $V$ over $A$ that contains $z$ is homeomorphic to $A$, so it is connected. The part of the plane over $A$ lies in the discs $D + 2 \pi i k$, which are open and disjoint. So $V$ lies in $D$. But the only point of $D$ over $1$ is $0$, and it has been taken out. So $V$ is not mapped onto $A$.
+(b) *It is not a covering*, although every fibre is infinite. Suppose that the open set $U$ around $1$ is evenly covered. Let $D$ be the open disc with centre $0$ and radius $1$. The full exponential map of (a) sends $D$ to an open set around $1$. So $U$ contains a small open disc $A$ around $1$ that lies in this set, and $A$ is evenly covered by the map of (b) too. Let $a \ne 1$ be in $A$, and $z \in D$ with $e^z = a$. The sheet $V$ over $A$ that contains $z$ is homeomorphic to $A$, so it is connected. The part of the plane over $A$ lies in the discs $D + 2 \pi i k$, which are open and disjoint. So $V$ lies in $D$. But the only point of $D$ over $1$ is $0$, and it has been taken out. So $V$ is not mapped onto $A$.
 
 (c) *It is a covering with infinitely many sheets.* From $\cos z - \cos w = -2 \sin \frac{z + w}2 \sin \frac{z - w}2$ we see that $\cos z = \cos w$ exactly if $w = \pm z + 2 \pi k$. These motions form a group. A motion $z \mapsto -z + 2 \pi k$ fixes only $\pi k$, which has been taken out. The points of an orbit lie apart from each other: only finitely many lie in a given disc. So for each $z$ there is $r > 0$ such that all other points of its orbit have a distance of at least $2r$ from $z$. The motions keep distances, so the part of the disc of radius $r$ around $z$ that belongs to our set is moved off itself. The cosine sends open sets to open sets here, so we conclude as in (a).
 :::

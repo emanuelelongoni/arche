@@ -22,3 +22,37 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lines speak of Sylow $3$-subgroups and Sylow $5$-subgroups, so the term must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Several proposed lines assert or test that a subgroup is normal in $H$ or in $G$, so the defining condition of a normal subgroup must be understood.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The counting line and the discarded congruence line both use that a Sylow subgroup number divides the index and is $1$ modulo the prime.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: The count $6\times4=24$ and $10\times2=20$ relies on distinct subgroups of prime order meeting only in the identity.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: The statement that $P_3$ or $P_5$ is normal once its Sylow number is $1$ uses that a unique Sylow subgroup is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The lines speak of a subgroup of index $2$, so the meaning of index is required.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: The move from $H$ having index $2$ to $H$ being normal in $G$ rests on the theorem for subgroups of index $2$.
+- atom: grp.sylow.order-pq-structure
+  capability: read
+  reason: The assertion that a group of order $15$ is cyclic because $3$ does not divide $5-1$ is the order-$pq$ structure theorem.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The lines work with a cyclic group $H$ and with automorphisms of it.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: The uniqueness of the subgroup of order $5$ and of order $3$ in cyclic $H$ is used in the proposed lines.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The lines discuss every automorphism of $H$, so automorphisms and their mapping of subgroups must be understood.

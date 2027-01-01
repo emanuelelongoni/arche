@@ -13,3 +13,16 @@ source:
 refutes: grp.abelian.false-converse-infinite
 references:
 - grp.abelian.divisible-group
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: '$\mathbb{Q}$ has no subgroup of order $2$ because each of its non-zero elements has infinite order.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The witness shows that no proper subgroup of $\mathbb{Q}$ has finite index.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: One passes to $\mathbb{Q}/H$, a group of order $n$ when $H$ has index $n$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the group $\mathbb{Q}/H$ of order $n$ it gives $n(x + H) = H$, so that $nx \in H$.

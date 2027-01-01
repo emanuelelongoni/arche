@@ -14,3 +14,10 @@ source:
   last: 94
 references:
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: state
+  reason: The cycle type lists the lengths of the disjoint cycles of $\sigma$, and it is well defined because that decomposition is unique up to order.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The lengths include a $1$ for each fixed point of $\sigma$, besides the lengths of the cycles that move points.

@@ -49,6 +49,28 @@ references:
 - grp.zoo.dn
 - tech.search-the-small-groups-first
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: x.grp.foundations.first-consequences.05
+  capability: apply
+  reason: The identities $\varphi(x^k)=\varphi(x)^k$ and $ab^ma=b^{-m}$ come from the conjugation formulas in the cited exercise.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The evaluation of $\varphi(b^{mn})$ rewrites $(b^m)^n$ and $(b^n)^m$ by the power-of-power law.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The calculations use zero and negative integer powers such as $b^0=e$ and $b^{-m^2}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $a=(1\,2)$ and $b=(1\,2\,3)$ are written and multiplied in cycle notation in the witness for $b^3=e$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The rotation and reflection examples, where $a^2=e$, $aba=b^{-1}$ and $b^5=e$, use the symmetry structure of regular polygons.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The construction in part (d) uses the residues $0,1,\dots,k-1$ modulo $k$ and their arithmetic modulo $k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions that $b$ has order $k$ on the residues and infinite order on the integers use the definition of order.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]], in the form the registry gives for conjugation: $\varphi(x)

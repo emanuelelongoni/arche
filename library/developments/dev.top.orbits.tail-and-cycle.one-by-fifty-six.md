@@ -27,12 +27,12 @@ Look at the last sentence again. How do we know? The digit $3$ came twice. Is th
 :::pause digits
 The digits of $\frac1{56}$ begin with $0.017857\dots$ The digit $7$ has come twice. Does it follow that the block $785$ will now be repeated?
 +++
-No. The next digit is $1$, and after the first $7$ there was an $8$. A digit that comes back says nothing.
+No. The next digit is $1$, and after the first $7$ there was an $8$. A digit that comes back need not bring back the digits that followed it. Here the first $7$ comes from $440 = 7 \cdot 56 + 48$ and the second from $400 = 7 \cdot 56 + 8$, and different remainders are left.
 :::
 
 What comes back in the division by $12$ is the *remainder* $4$. The rest of the work depends only on the remainder, on nothing that was before. So the same remainder is followed by the same digits. With $56$ the remainders are
 $$1,\ 10,\ 44,\ 48,\ 32,\ 40,\ 8,\ 24,\ 16,\ 48,\ \dots$$
-and there it is: [$48$ has come back][^rho]. The digits from this place on are $857142$, for ever. Before them stand $017$, which never return. The remainders $1, 10, 44$ are the *tail* of this walk, three of them, and the six from $48$ to $16$ are its *cycle*. (If a division comes out even, as with $\frac18 = 0.125$, the remainder $0$ follows itself for ever: a cycle of one.)
+and there it is: [$48$ has come back][^rho]. From the fourth place on the digits are $857142$, for ever. The first three places hold $017$ and belong to no block. The remainders $1, 10, 44$ are the *tail* of this walk, three of them, and the six from $48$ to $16$ are its *cycle*. (If a division comes out even, as with $\frac18 = 0.125$, the remainder $0$ follows itself for ever: a cycle of one.)
 
 [^rho]: ![rho]
   The remainders of the division of $1$ by $56$. Each step multiplies by $10$ and takes the remainder.
@@ -64,7 +64,7 @@ But have we seen all repetitions? Perhaps the orbit meets some point a third tim
 :::write tail-cycle proof | No other repetition
 Let $t$ and $p$ be as above, and let $i < j$ be two times with $T^i(x) = T^j(x)$. Show that $i \ge t$ and that $j - i$ is a multiple of $p$.
 +++ hint
-The first part is one line. For the second, one would like to compare with the time $t$. But $i$ is later than $t$, and one cannot walk backwards.
+The first part is one line. For the second, one would like to compare with the time $t$. But $i$ may be later than $t$, and one cannot always walk backwards.
 +++ hint
 Walk forwards instead, along the cycle, until you stand on the point of the time $t$ again.
 +++
@@ -135,9 +135,13 @@ In this way every factor of the denominator gets its task. The twos are responsi
 A point $x$ of the circle has an orbit that repeats under doubling exactly if $x$ is a fraction. If $x = \frac km$ in lowest terms and $m = 2^sq$ with $q$ odd, the tail has the length $s$. The length of the cycle is the least $p \ge 1$ for which $q$ divides $2^p - 1$.
 :::
 
-Why is there such a $p$? The remainders of $1, 2, 4, 8, \dots$ after division by $q$ are an orbit in a finite set. The step $r \mapsto 2r$ joins no two remainders, since $q$ is odd: if $q$ divides $2r - 2r'$, it divides $r - r'$. So there is no tail, and $1$ comes back. *The theorem on orbits proves that the theorem on fractions speaks about something.*
+Why is there such a $p$? The remainders of $1, 2, 4, 8, \dots$ after division by $q$ are an orbit in a finite set. The step $r \mapsto 2r$ joins no two remainders, since $q$ is odd: if $q$ divides $2r - 2r'$, it divides $r - r'$. So there is no tail, and the orbit comes back to the remainder of $1$. (For $q = 1$ the only remainder is $0$, and $p = 1$.) *The theorem on orbits proves that the theorem on fractions speaks about something.*
 
-And a number that is not a fraction? If two times $i < j$ show the same point, $2^i(2^{j-i} - 1)\,x$ is whole, and $x$ is a fraction. So the points of its orbit are all different. Then its digits cannot become periodic either. For if the digits from two times on were the same for ever, the two points would have the same digits, and they would be the same point. The binary digits of $\sqrt2$ never become periodic, although nobody has seen all of them.
+And a number that is not a fraction? If two times $i < j$ show the same point, $2^i(2^{j-i} - 1)\,x$ is whole, and $x$ is a fraction. So the points of its orbit are all different. Then its digits cannot become periodic either. For if the digits from two times on were the same for ever, the two points would have the same digits, and [they would be the same point][^same]. [The number $\sqrt2$ is no fraction][^root]. So its binary digits never become periodic, although nobody has seen all of them.
+
+[^same]: Write each point as a number $y$ with $0 \le y < 1$, and let $b$ be the base. The next digit is the whole part of $by$, and the next point is $by$ minus this digit. If two points have the same first $N$ digits, both lie in the same interval of the length $\frac1{b^N}$. If this is so for every $N$, they are equal.
+
+[^root]: Suppose that $\sqrt2 = \frac uv$ in lowest terms. Then $u^2 = 2v^2$, so $u$ is even, $u = 2w$. Then $v^2 = 2w^2$, so $v$ is even as well. This contradicts the lowest terms.
 
 ::drills predict
 
@@ -145,7 +149,7 @@ And a number that is not a fraction? If two times $i < j$ show the same point, $
 This was your guess about $\frac1{56}$. Compare:
 :::
 
-For decimal digits the step is $x \mapsto 10x$. Now both $2$ and $5$ can cause a tail, and $56 = 2^3 \cdot 7$. The factor $2^3$ needs three multiplications by $10$ before it is used up. After that only the $7$ is left, and $\frac1{56}$ goes round in the cycle of the sevenths. As $7$ divides $999999$ and none of $9, 99, 999, 9999, 99999$, this cycle has the length $6$. So there are three digits that come once, and then a block of six for ever. The proof is yours.
+For decimal digits the step is $x \mapsto 10x$. Now both $2$ and $5$ can cause a tail, and $56 = 2^3 \cdot 7$. The factor $2^3$ needs three multiplications by $10$ before it is used up. After that only the $7$ is left, and $\frac1{56}$ goes round in the cycle of the sevenths. As $7$ divides $999999$ and none of $9, 99, 999, 9999, 99999$, this cycle has the length $6$. So there are three digits in front, and then a block of six for ever. The proof is yours.
 
 :::write base-ten proof | Decimal digits, with nothing in front of you
 Let $m = 2^a5^bq$, where $q$ has no common factor with $10$, and let $\frac km$ be in lowest terms, between $0$ and $1$. Prove that the orbit of $\frac km$ under $x \mapsto 10x$ modulo $1$ has a tail of the length $\max(a, b)$, and that the length of its cycle is the least $p \ge 1$ for which $q$ divides $10^p - 1$. What does this say about the digits?
@@ -154,9 +158,11 @@ When is $10^jx - 10^ix$ a whole number?
 +++
 Let $i < j$. The times $i$ and $j$ show the same point exactly if $10^i(10^{j-i} - 1)\frac km$ is whole, that is, if $m$ divides $10^i(10^{j-i} - 1)$, because $k$ and $m$ have no common factor. The three factors $2^a$, $5^b$ and $q$ have no common factors with each other, so each of them must divide the product. The number $10^{j-i} - 1$ ends with the digit $9$, so it is divisible neither by $2$ nor by $5$. Hence $2^a$ and $5^b$ must divide $10^i$, which says $i \ge a$ and $i \ge b$. And $q$ has no common factor with $10^i$, so it must divide $10^{j-i} - 1$.
 
-The multiples of $q$ among the numbers $10^n - 1$: the step $r \mapsto 10r$ on the remainders modulo $q$ joins no two remainders, so $1$ is periodic. Let $p$ be its least period. Then $10^n$ has the remainder $1$ exactly if $p$ divides $n$. So the times $i < j$ show the same point exactly if $i \ge \max(a, b)$ and $p$ divides $j - i$. By the theorem on tail and cycle these are the two lengths.
+The multiples of $q$ among the numbers $10^n - 1$: the step $r \mapsto 10r$ on the remainders modulo $q$ joins no two remainders, because $q$ has no common factor with $10$. So the remainder of $1$ is periodic. (For $q = 1$ it is $0$, the only one.) Let $p$ be its least period. Then $10^n$ and $1$ have the same remainder exactly if $p$ divides $n$, that is, $q$ divides $10^n - 1$ exactly for these $n$. So the times $i < j$ show the same point exactly if $i \ge \max(a, b)$ and $p$ divides $j - i$. By the theorem on tail and cycle these are the two lengths.
 
-The digit number $n + 1$ is the whole part of $10$ times the point at the time $n$. So the digits repeat with blocks of $p$ digits after the first $\max(a, b)$ digits. Two different points of the cycle have different digits at some later place, for the digits determine the point. (A row of nines only does not occur, because the points are smaller than $1$.) So the block does not begin earlier, and it has no shorter period.
+Write the points as numbers from $0$ on that are smaller than $1$. The digit number $n + 1$ is the whole part of $10$ times the point at the time $n$. So the digits repeat with blocks of $p$ digits after the first $\max(a, b)$ digits.
+
+Can the blocks begin earlier or be shorter? Suppose that the digits from the place $i + 1$ on repeat with blocks of $h \ge 1$ digits. Then the points at the times $i$ and $i + h$ have the same digits for ever. If the first $N$ digits agree, the two points lie in the same interval of the length $\frac1{10^N}$. So they are the same point. By the theorem on tail and cycle $i \ge \max(a, b)$, and $p$ divides $h$. So neither is possible.
 :::
 
 ## What to take with you
@@ -175,7 +181,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write once-is-enough proof | A power that is enough
 Let $X$ be a finite set and $T : X \to X$ any map. Show that there is a number $n \ge 1$ for which $T^n$, done twice, is the same map as $T^n$ done once. What does this map do to a point?
 +++ hint
-At which times has every tail been walked, and every cycle an exact number of times?
+How large must $n$ be so that every tail is over at the time $n$? And how can the next $n$ steps be a whole number of rounds on each cycle?
 +++
 Let $n \ge 1$ be a common multiple of the lengths of all cycles that is at least as large as the length of every tail. There are finitely many points, so there is such an $n$. Let $x$ be a point. At the time $n$ its tail is over, and $n$ is a multiple of the length of its cycle. By the theorem $T^{n}(x) = T^{2n}(x)$. So $T^n \circ T^n = T^n$.
 

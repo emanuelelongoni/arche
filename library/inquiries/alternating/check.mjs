@@ -26,7 +26,7 @@ for (let k = 0; k < 4000; k++) {
   if (M === 1 && X.rings(a).length === 1 && X.rings(b).length === 1) assert.equal(X.shape(X.after(b, a))[0], X.moved(a).length + X.moved(b).length - 1);
 }
 
-// one shuffle: for every x of five and six things, the choice of c in the text, and then a ring of three
+// one shuffle: for every x of five, six or seven things that moves something, the choice of c in the text, and then a ring of three
 for (const n of [5, 6, 7]) for (const x of all(n)) {
   const a = X.moved(x)[0];
   if (a === undefined) continue;
@@ -87,6 +87,13 @@ const ico = (Math.atan(2) * 180) / Math.PI;
 near(ico, 63.4, 0.05);
 for (const r of X.shrink(72, 72, ico)) near(r.angle, 72, 1e-6);
 near(X.size(72), 1.18, 0.005);
+near(2 * Math.sin(Math.PI / 5) ** 2, Math.sqrt(5) * Math.sin(Math.PI / 10));
+// a half turn has an axis, too: it is left alone
+for (let k = 0; k < 200; k++) {
+  const l = X.shrink(180, 180, 1 + 88 * rnd(), 0)[0].axis, A = X.turn(l, 180), u = X.axis(A);
+  near(Math.abs(u[0] * l[0] + u[1] * l[1] + u[2] * l[2]), 1);
+}
+assert(X.shrink(180, 180, 45, 1)[1].axis);
 assert(X.factorial(13) / 2n <= 13n ** 9n && X.factorial(14) / 2n > 13n ** 9n);
 
 // the four moves of two turns of the ball: the formula, and that below 60 degrees less is left; what the ball says
@@ -95,8 +102,12 @@ for (let a = 5; a <= 180; a += 5) for (let b = 5; b <= 180; b += 5) for (let c =
   near(list[1].angle, w > 180 ? 360 - w : w, 1e-5);
   const words = X.sayBall(list);
   if (a <= 60 && !words.startsWith("Now")) for (let k = 0; k < 5; k++) assert(list[k + 1].angle < list[k].angle && list[k + 1].angle > 0, `${a} ${b} ${c}`);
+  const from = list.findIndex((r) => r.nothing); // where a step is called nothing, the turn before it says so too: the formula gives 0, and nothing stays nothing
+  if (from > 0) assert(list.slice(from).every((r) => r.nothing && r.angle === 0)), near(X.angle(X.fourTurns(X.turn([0, 0, 1], a), X.turn(list[from - 1].axis, list[from - 1].angle))), 0, 1e-4);
   if (words.startsWith("Now")) assert(c === 0 || (c === 90 && (a === 180 || b === 180)) || a === 180 || b === 180, `${a} ${b} ${c}`);
 }
+// an axis that is missing in the picture is spoken of, and only then
+for (const [a, b, c, some] of [[5, 5, 1, true], [5, 5, 0.001, true], [25, 25, 90, false], [25, 25, 0, false], [180, 180, 45, false], [5, 180, 90, false]]) assert.equal(X.sayMissing(X.shrink(a, b, c, 5)) !== "", some, `${a} ${b} ${c}`);
 assert(X.shrink(61, 1, 90, 1)[1].angle > 1);
 { const l = X.shrink(180, 72, 90, 2); assert(l[1].angle > 1); }
 // two uses in the hotel without end, seen on the rooms from -10 to 30: the numbers 0 and 1 stand on the rooms 2 and 3
@@ -113,7 +124,7 @@ for (let k = 0; k < 200; k++) {
 }
 // six swaps, by hand
 assert.deepEqual(X.rings(left(X.pairs(12), X.ring(12, [0, 1, 2]))), [[0, 3], [1, 2]]);
-// the law of the smallest share, for the partners among 8 things: all products of the two riffles of 8 cards with one swap of partners
+// the law of the smallest share, for the partners among 8 things: all products of the two riffles of 8 cards, a swap inside one pair of partners and an exchange of two pairs
 {
   const n = 8, gens = [X.outer(n), X.inner(n), X.ring(n, [0, 7]), X.after(X.ring(n, [0, 1]), X.ring(n, [7, 6]))], G = new Map([[X.still(n).join(), X.still(n)]]);
   for (const g of G.values()) for (const h of gens) { const p = X.after(h, g); if (!G.has(p.join())) G.set(p.join(), p); }
@@ -131,6 +142,7 @@ assert.equal(X.after([2, 3, 0, 1], X.pairs(4)).join(), "3,2,1,0");
 for (const [m, n] of [[2, 2], [2, 3], [3, 3], [3, 4]]) {
   const N = m * n, at = (i, j) => ((i + m) % m) * n + ((j + n) % n), R = (i) => X.ring(N, Array.from({ length: n }, (_, j) => at(i, j))), C = (j) => X.ring(N, Array.from({ length: m }, (_, i) => at(i, j)));
   assert.deepEqual(X.moved(left(R(0), C(1))).sort((a, b) => a - b), [at(0, 1), at(0, 0), at(-1, 1)].sort((a, b) => a - b));
+  assert.equal(left(R(0), C(1)).join(), X.ring(N, [at(0, 1), at(-1, 1), at(0, 0)]).join()); // the crossing goes to its upper neighbour, that one to the left neighbour
   const g = [...Array(m).keys()].map(R).concat([...Array(n).keys()].map(C));
   assert.equal(X.count(g), X.factorial(N) / (m % 2 && n % 2 ? 2n : 1n));
 }
@@ -150,5 +162,23 @@ for (const [m, n] of [[2, 2], [2, 3], [3, 3], [3, 4]]) {
 for (const p of [5, 7, 11]) {
   const f = (r, t) => X.still(p).map((i) => (r * i + t) % p);
   for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let t = 0; t < p; t++) { const w = left(f(r, t), f(q, 1)), d = (w[0] + p) % p; assert(w.every((j, i) => j === (i + d) % p)); }
+}
+assert.equal(X.sayUses(2n ** 55n).split(" ")[0], "36028797018963968"); assert(X.sayBall(X.shrink(5, 5, 0.001, 5)).includes("less than 0.1°"));
+// the number of steps comes from the list, and a rounded input says so
+assert.equal(X.sayBall(X.shrink(25, 25, 90)), "After six times about 0.2° are left."); assert(X.sayBall(X.shrink(25, 25, 90, 1)).startsWith("After one time "));
+assert.deepEqual([45, 44.96, 44.999, 89.96, 0.05, 0].map(X.showInput), ["45°", "44.96°", "about 45°", "89.96°", "less than 0.1°", "0°"]);
+// at the border the angles change slowly, and the numbers show it; for the icosahedron they do not change
+{
+  const slow = X.shrink(60, 5, 90, 5), same = X.shrink(72, 72, (Math.atan(2) * 180) / Math.PI, 5), shown = (l) => l.map((r) => X.showAngle(r.angle, r.nothing, X.places(l)));
+  assert.equal(new Set(shown(slow)).size, 6); assert.equal(X.sayBall(slow), "After five times about 4.980° are left.");
+  assert.deepEqual([...new Set(shown(same))], ["72.0°"]);
+}
+// five and six things: both shapes of w occur, by the choice of the text (a = 1, b = 2)
+for (const n of [5, 6]) assert.equal(X.four(X.ring(n, [0, 1, 2, 3, 4]), X.ring(n, [0, 1, 3])).join(), X.ring(n, [0, 2, 4, 3, 1]).join());
+{ const x = X.after(X.ring(5, [0, 1]), X.ring(5, [2, 3])); assert.equal(X.four(x, X.ring(5, [0, 1, 2])).join(), X.after(X.ring(5, [0, 3]), X.ring(5, [1, 2])).join()); }
+// the slides: the push that is left, from the formula in the text
+for (const p of [5, 7]) for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let s = 0; s < p; s++) for (let t = 0; t < p; t++) {
+  const w = left(X.still(p).map((i) => (r * i + s) % p), X.still(p).map((i) => (q * i + t) % p));
+  for (let i = 0; i < p; i++) assert((r * q * (w[i] - i) - (q - 1) * s - (1 - r) * t) % p === 0);
 }
 console.log("alternating: all numbers agree");

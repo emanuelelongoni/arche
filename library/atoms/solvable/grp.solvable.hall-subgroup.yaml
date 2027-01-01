@@ -17,3 +17,13 @@ source:
   last: 164
 references:
 - grp.solvable.p-complement
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: A $\pi$-group is defined by the order of a finite group, and $|H|$ is the order of the subgroup $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conditions defining a Hall subgroup restrict the index $[G:H]$ as well as $|H|$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A normal Hall subgroup is a Hall subgroup that is also normal in $G$.

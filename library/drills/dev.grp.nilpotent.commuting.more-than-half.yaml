@@ -28,7 +28,7 @@ piles:
     - ''
     - This is the share of the elements that commute with all.
     - Each class contributes $|G|$ pairs, whatever its size.
-    - Then half of all rows would have to be full on average.
+    - Then a row would have to have six filled squares on average. With four classes there are only four.
     answer: 0
     explanation: 'There are four classes. Each contributes $12$ commuting pairs, so the chance is $\frac4{12} = \frac13$. Also by rows: $\frac1{12}(1 +
       3 \cdot \frac13 + 8 \cdot \frac14) = \frac13$. When you know the classes, just divide their number by $|G|$.'
@@ -60,7 +60,7 @@ piles:
   title: What is possible?
   show: 2
   place: before "What to take with you"
-  note: '*Above one half* the list is short.'
+  note: '*Above one half* there are infinitely many numbers, but a short formula for all of them.'
   items:
   - id: dev.grp.nilpotent.commuting.more-than-half/possible
     marks:
@@ -117,15 +117,15 @@ piles:
     notes:
     - ''
     - ''
-    - Take the direct product of the group of the square with a commutative group. The centre becomes larger.
+    - Take the direct product of the group of the square with $C_2$. Its centre has four elements, and the chance is still $\frac58$.
     - ''
     answer:
     - 0
     - 1
     - 3
     explanation: 'There is exactly one commutator $t$ other than $e$, and it lies in the centre. But the centre may contain more: a commutative factor changes
-      neither the chance nor the commutators. The other way round is false. The group of the symmetries of a polygon with $8$ corners is nilpotent, and
-      its chance is $\frac7{16}$.'
+      neither the chance nor the number of the commutators. For the other way round one needs that there is exactly one commutator other than $e$. Class $2$ and
+      a power of $4$ are not enough, not even together. The direct product of two groups of the square has class $2$, its centre has $16$ cosets, and its chance is $\frac{25}{64}$.'
     lean:
       status: open
   - id: dev.grp.nilpotent.commuting.more-than-half/centre-index
@@ -142,11 +142,11 @@ piles:
     question: In a finite group exactly one commutator is different from $e$, and the centre has $n$ cosets. The chance that two elements commute is $\frac{65}{128}$.
     rows:
     - What is $n$?
-    - With how many elements of each hundred does an element outside the centre commute?
+    - What percentage of all elements of the group commutes with a given element outside the centre?
     answer:
     - 64
     - 50
     explanation: $\frac12(1 + \frac1n) = \frac{65}{128}$ gives $\frac1n = \frac1{64}$, and $64 = 4^3$. Every element outside the centre has exactly two
-      conjugates, so it commutes with half of the group. Only the size of the centre changes the chance.
+      conjugates, so it commutes with half of the group. So for such groups the chance depends only on the number of cosets of the centre.
     lean:
       status: open

@@ -45,7 +45,7 @@ piles:
       load: 2
       belief: Entries of the other subgroup undo the depth.
     form: numbers
-    question: $H$ and $K$ are normal subgroups. Look at $[[[[H, K], K], H], K]$. What is the largest number that is sure in each case?
+    question: $H$ and $K$ are normal subgroups of a group. Look at $[[[[H, K], K], H], K]$. What is the largest number that is sure in each case, whatever the groups are?
     rows:
     - It lies in $\gamma_m(H)$ with $m = $
     - It lies in $\gamma_m(K)$ with $m = $
@@ -53,7 +53,11 @@ piles:
     - 2
     - 3
     explanation: There are two entries $H$ and three entries $K$. Each entry $H$ sinks one step in $H$, and an entry $K$ brings nothing up again, because
-      $H$ is normal. So if $H$ is commutative, or $K$ has class at most $2$, this commutator is $\{e\}$.
+      $H$ is normal. So if $H$ is commutative, or $K$ has class at most $2$, this commutator is $\{e\}$. More is not sure. Take the $6 \times 6$ matrices
+      modulo $2$ with ones on the diagonal and zeros below it. Let $H$ consist of those whose diagonal blocks of sizes $1, 3, 2$ are unit matrices, and $K$
+      in the same way with the sizes $2, 1, 2, 1$. A product of three matrices $h - 1$ with $h \in H$ is $0$, so $\gamma_3(H) = \{e\}$, and in the same way
+      $\gamma_4(K) = \{e\}$. Let $x_i$ be the matrix with one more $1$, at the place $(i, i + 1)$. Then $x_1, x_4 \in H$ and $x_2, x_3, x_5 \in K$, and
+      $[[[[x_1, x_2], x_3], x_4], x_5]$ has a $1$ in the upper right corner. So it is not $e$.
     lean:
       status: open
 - name: bound
@@ -83,8 +87,16 @@ piles:
     - 432
     - 48
     explanation: 'The bound is $|Z(F)| \cdot |\operatorname{Aut}(F)|$. The first two groups are commutative, so the factor is $5$ and $9$. The quaternion
-      group has a centre with two elements. All three bounds are reached: by the $20$ maps $x \mapsto ax + b$ modulo $5$, by the maps $v \mapsto Av + b$
-      of the plane modulo $3$, and by the invertible matrices with two rows modulo $3$. If $F$ is not commutative, take its centre and not $F$ for the first
+      group has a centre with two elements. All three bounds are reached. The first two are reached by the maps $x \mapsto ax + b$ modulo $5$ with $a \ne 0$
+      and by the maps $v \mapsto Av + b$ of the plane modulo $3$ with an invertible matrix $A$. The third one is reached by the group $GL_2(3)$ of these $48$ matrices.
+
+      Why is $F$ right there? $GL_2(3)$ permutes the four lines through $0$ in the plane modulo $3$. Only $1$ and $-1$ keep all four, so the image has
+      $24$ elements, and it is $S_4$. So $GL_2(3)$ is solvable. A nilpotent normal subgroup goes to one of $S_4$, so into $V$. The matrices that go to $V$ are
+      a normal subgroup with $8$ elements, so it is nilpotent, and it is $F$. The matrices $i = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and
+      $j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ satisfy $i^2 = j^2 = -1$ and $ij = -ji$, so they generate a quaternion group. Each of $i$, $j$, $ij$
+      keeps no line and exchanges the lines in pairs. So this group is $F$. In the first two groups the shifts $T$ are a commutative normal subgroup, and the
+      quotient is solvable. A normal subgroup of $G$ inside $T$ is $\{e\}$ or $T$, because the linear parts take each vector other than $0$ to each other one.
+      So $T$ is a layer, and $F$ does nothing on it, as the last part of the reading shows. But only shifts commute with all shifts. So $F = T$. If $F$ is not commutative, take its centre and not $F$ for the first
       factor.'
     lean:
       status: open
@@ -173,7 +185,10 @@ piles:
     explanation: A group with two elements has only one automorphism, and $A_4/V$ is commutative and contains the coset of the cycle itself. But on $V$
       the cycle moves something. So it is not in the Fitting subgroup, and this is $V$. One layer on which something moves is enough to be outside.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/LayersOfS4.lean
+      declaration: Arche.Lessons.EasyPieces.LayersOfS4.main
+      scope: "With points numbered from 0: the chain S4 > A4 > V > 1 with layers of orders 2, 3 and 4; conjugation by the 3-cycle is trivial on the first two layers and moves the elements of V in a circle; V is nilpotent, normal, and contains every nilpotent normal subgroup of S4. The Fitting subgroup is described in this way, not by a definition of its own."
   - id: dev.grp.nilpotent.fitting.four-elements/what-follows
     marks:
       purpose: what-the-fitting-subgroup-decides

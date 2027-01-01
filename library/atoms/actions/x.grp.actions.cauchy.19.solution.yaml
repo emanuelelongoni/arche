@@ -23,6 +23,34 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.sylow.order-pq
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.actions.order-pq-normal-subgroup
+  capability: apply
+  reason: Applied with $3 < 5$, it yields the unique normal subgroup $N$ of order $5$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies the element $y$ of order $3$ because $3$ divides $|G| = 15$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It tells us that normality of $N$ means conjugation by every $g \in G$ maps $N$ to itself.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces a non-identity $x$ in the subgroup of order $5$ to generate it and makes the order of $\varphi_y$ divide $4$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $\varphi_y^3 = \varphi_{y^3} = \varphi_e$ into the statement that the order of $\varphi_y$ divides $3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\mathrm{Aut}(N)| = 4$ for the cyclic group $N$ of order $5$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It gives that $xy$ has order $15$ from the commuting elements of coprime orders $5$ and $3$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Once $xy$ has order $15$ and $|G| = 15$, it makes the subgroup $\langle xy \rangle$ have all $15$ elements and hence equal $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It defines cyclicity as $G = \langle xy \rangle$ for a single element, which is what the order $15$ of $xy$ yields.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]].'

@@ -23,3 +23,25 @@ references:
 - grp.abelian.finite-structure
 - grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
 - tech.split-off-an-element-of-maximal-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the element order $|u|$ used in choosing an element of the largest order and comparing $|\bar u|$ with $|u|$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It gives the subgroups $\langle u\rangle$, $\langle\bar u\rangle$ and $\langle\bar y\rangle$ whose intersections and containment are tested.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: It states that $\langle u\rangle X=A$ with trivial intersection makes the product $A=\langle u\rangle\times X$ a direct product.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The improvement step passes to $\bar A=A/X$ and uses the image $\bar u$ in the quotient.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: It gives that every $\bar z$ has order dividing $|z|\le|u|$, so $\bar u$ still has the largest order.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: apply
+  reason: It produces some $\bar y$ of order $p$ outside $\langle\bar u\rangle$ in $\bar A$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $A$ is abelian, $X$ and $\langle y\rangle$ are normal and $X\langle y\rangle$ is the subgroup whose image is $\langle\bar y\rangle$.

@@ -27,14 +27,14 @@ test("two signs cancel", async ({ page }) => {
   await expect(plate).toContainText("But this walk crosses the segment.");
 });
 
-test("two full turns of a belt can be pulled straight", async ({ page }) => {
+test("the directions along two full turns can be pulled together", async ({ page }) => {
   await open(page, read("sheets.rotations.belt"));
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("The quaternion ends at −1.");
   await plate.getByRole("button", { name: "two full turns" }).click();
-  await plate.getByRole("slider", { name: "Pull the belt straight" }).focus();
+  await plate.getByRole("slider", { name: "Pull the way of the directions together" }).focus();
   for (let i = 0; i < 30; i++) await page.keyboard.press("ArrowRight");
-  await expect(plate).toContainText("The belt is straight");
+  await expect(plate).toContainText("All plates have the same directions, and those at the ends were never turned.");
 });
 
 test("counts say that you are back, the map says that you are not", async ({ page }) => {

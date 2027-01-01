@@ -29,17 +29,17 @@ Can one use it again and again? Take sixteen crumbs, in four fours. Each four gi
 :::pause
 What do you get for the sixteen crumbs?
 +++
-The $z_i$ are divided into two sets whose hulls have a common point $z$. Say $z$ is an average of $z_1, z_2, z_3$, and also equal to $z_4$. Each $z_i$ lies in the hull of a first and of a second group of its four crumbs. Put the first groups of $z_1, z_2, z_3$ together, and then their second groups. Both hulls contain $z$. The two groups of $z_4$ also have $z$ in their hulls. So there are four groups around $z$.
+The $z_i$ are divided into two sets whose hulls have a common point $z$. Each $z_i$ lies in the hull of a first and of a second group of its four crumbs. Take one of the two sets. Put the first groups of its $z_i$ together, and then their second groups. Both hulls contain all $z_i$ of this set, and so they contain $z$. The other set gives two more groups in the same way. So there are four groups around $z$.
 :::
 
-Nothing is wrong with this, but it is wasteful. For four groups it takes $16$ crumbs, and we shall see that $10$ are enough. Each step forgets everything about the crumbs except for one point. *To do better, all groups must be found at once.*
+Nothing is wrong with this, but it is wasteful. For four groups it takes $16$ crumbs, and we shall see that $10$ are enough. Each step forgets everything about the crumbs except for one point. *We shall do better by choosing all groups at once.*
 
 Why are six crumbs too few for three groups? Put them at the corners of a triangle, two at each corner. If they are divided into three groups, each corner is missing in one of the groups, since it has only two crumbs. A common point would be an average without the first corner, and also one without the second and one without the third. In a triangle [the weights of a point are determined](/read/dev.geo.affine.determined.three-points). So all three would be $0$, and their sum is $1$.
 
 :::pause
 You may object that two crumbs cannot lie at the same place. Does it help to move them a little apart?
 +++
-No. There are finitely many ways to divide six crumbs into three groups. In each of them the three hulls have no common point, and this remains so if the crumbs are moved by a small enough distance: compact sets without a common point do not get one by a tiny change.
+No. Write every point of the plane with its three weights in the old triangle, which may be negative now. Move the crumbs so little that each of the weights changes by less than $\frac13$. Divide them into three groups. There is still a group without a crumb from the first corner. All its crumbs have a first weight less than $\frac13$, and so has every point of its hull. The same holds for the second and the third corner. So a common point would have three weights less than $\frac13$, and their sum would not be $1$.
 :::
 
 ## Three colours
@@ -61,7 +61,7 @@ The nearest point lies on the edge of the triangle, on a side or at a corner. So
 More exactly, the wall through $z$ perpendicular to the direction from $0$ to $z$ has the whole triangle behind it. The corners that are needed for $z$ lie in this wall.
 :::
 
-Say the blue corner is not needed. Then it may be exchanged. Let the *wall* be the line through $z$ perpendicular to the direction from $0$ to $z$. As $z$ is the nearest point, the whole chosen triangle lies on the wall or behind it. So the wall separates $0$ from the chosen triangle. But the blue *triangle* contains $0$. So it is not entirely behind the wall, and one of its corners $y$ lies on the side of $0$. We need a little more: $y \cdot z \le 0$. If all three blue corners had $y \cdot z > 0$, then so would every average of them, and $0$ would not be one.
+Say the blue corner is not needed. Then it may be exchanged. Let the *wall* be the line through $z$ perpendicular to the direction from $0$ to $z$. As $z$ is the nearest point, the whole chosen triangle lies on the wall or behind it. So the wall separates $0$ from the chosen triangle. But the blue *triangle* contains $0$. So it is not entirely behind the wall, and one of its corners $y$ lies on the side of $0$. Any such corner will do. We can even choose one with $y \cdot z \le 0$, and this makes the calculation short. If all three blue corners had $y \cdot z > 0$, then so would every average of them, and $0$ would not be one.
 
 :::pause
 Take $y$ in place of the old blue corner. Why does the new triangle come nearer to $0$?
@@ -92,7 +92,7 @@ Take three vectors $v_1, v_2, v_3$ of the plane that have the sum $0$ and do not
 :::pause
 For which numbers $\alpha_1, \alpha_2, \alpha_3$ is $\alpha_1v_1 + \alpha_2v_2 + \alpha_3v_3 = 0$?
 +++
-For our example the sum is $(\alpha_1 - \alpha_3,\ \alpha_2 - \alpha_3)$. It is $0$ exactly if all three numbers are *equal*. For other vectors of this kind it is the same.
+For our example the sum is $(\alpha_1 - \alpha_3,\ \alpha_2 - \alpha_3)$. It is $0$ exactly if all three numbers are *equal*. For other vectors of this kind it is the same. Since $v_3 = -v_1 - v_2$, the sum is $(\alpha_1 - \alpha_3)v_1 + (\alpha_2 - \alpha_3)v_2$. And $v_1$ and $v_2$ are independent, since otherwise all three would lie on one line.
 :::
 
 This is the point of the whole trick: a sum that vanishes says that three things are equal. We want three averages to be equal, one for each group.
@@ -123,7 +123,7 @@ The first two entries of $3w_j$ are then the average of the crumbs of the group 
 Let $d \ge 1$, $r \ge 2$ and $N = (r - 1)(d + 1) + 1$. Any points $x_1, \dots, x_N$ in $\mathbb{R}^d$ can be divided into $r$ groups, none of them empty, such that the hulls of the groups have a common point.
 :::
 
-For $r$ groups one takes $r$ vectors in $\mathbb{R}^{r-1}$ that have the sum $0$ and span the space. Then the only relations between them have equal coefficients, and nothing else changes. For four groups in the plane this gives $3 \cdot 3 + 1 = 10$ crumbs.
+For $r$ groups one takes $r$ vectors in $\mathbb{R}^{r-1}$ that have the sum $0$ and span the space. Then $v_1, \dots, v_{r-1}$ span it, too, since $v_r = -v_1 - \dots - v_{r-1}$. So these $r - 1$ vectors are independent, and as above the only relations between all $r$ have equal coefficients. Nothing else changes. For four groups in the plane this gives $3 \cdot 3 + 1 = 10$ crumbs.
 
 [Helge Tverberg][^tverberg] found the first proof in 1964, on a cold morning in a hotel room in Manchester. The way through the colours is due to Karanbir Sarkaria, and Imre Bárány found the theorem on colours.
 
@@ -173,8 +173,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a step is repeated and each time only one point is kept, much is lost. Look for a way to decide everything at once.
 - Take the choice that is best in some measure, and show that a bad one can be improved.
 - If something is not needed for the nearest point, it is free to be exchanged.
-- A decision for one of $r$ groups can be written as a choice of one of $r$ vectors with the sum $0$. That a sum of them vanishes then means that all groups agree.
-- Many separate groups around one point are many separate witnesses for its being in the middle.
+- A decision for one of $r$ groups can be written as a choice of one of $r$ vectors that have the sum $0$ and span a space of dimension $r - 1$. That a weighted sum of them vanishes then means that all groups have the same weight.
+- Separate groups around one point are separate witnesses: every closed half-plane through the point takes one crumb from each. If there are at least a third as many groups as crumbs, the point is a middle.
 :::
 
 ## Problems
@@ -192,7 +192,7 @@ Suppose that you turn by more than $180^\circ$ from $p_i$ to $p_{i+3}$, where th
 
 So the three turns from $p_1$ to $p_4$, to $p_7$ and back to $p_1$ are at most $180^\circ$ each, and together they are $360^\circ$. If $c$ were not in the hull of $p_1, p_4, p_7$, there would be a line through $c$ with all three strictly on one side. Then they would be seen within less than $180^\circ$, and the turn over the empty rest would be more than $180^\circ$. So $c$ lies in the triangle. For the other two it is the same.
 
-*With $3r$ crumbs one gets $r$ triangles around one point in this way.* If one insists on triangles, two crumbs more than in Tverberg's theorem are needed.
+*With $3r$ crumbs one gets $r$ triangles around $c$ in this way, if $c$ is not one of the crumbs.* Tverberg's theorem needs two crumbs fewer for $r$ groups, but its groups need not be triangles.
 :::
 
 :::write two-groups proof | Two groups from two signs
@@ -200,5 +200,5 @@ Carry out the proof through the colours for two groups in the plane. Which vecto
 +++
 Two vectors of $\mathbb{R}^1$ with the sum $0$ and no other relation than its multiples: $v_1 = 1$ and $v_2 = -1$. The crumb $x_i$ becomes $y_i = (x_i, 1) \in \mathbb{R}^3$, and its colour is $S_i = \lbrace y_i, -y_i \rbrace$. The mean of the two is $0$. The space has dimension $3$, so there must be four colours, that is, four crumbs.
 
-The theorem gives signs $\varepsilon_i$ and weights $\lambda_i \ge 0$ with the sum $1$ and $\sum \lambda_i\varepsilon_iy_i = 0$. So with $c_i = \lambda_i\varepsilon_i$ we have $\sum c_i = 0$ and $\sum c_ix_i = 0$, and not all $c_i$ are $0$. This is the relation from which Radon's theorem was proved. Its positive and its negative part give the two groups. *There the relation came from counting equations. For two groups the signs of a relation do the choosing, and for more groups one needs more than two signs.*
+The theorem gives signs $\varepsilon_i$ and weights $\lambda_i \ge 0$ with the sum $1$ and $\sum \lambda_i\varepsilon_iy_i = 0$. So with $c_i = \lambda_i\varepsilon_i$ we have $\sum c_i = 0$ and $\sum c_ix_i = 0$, and not all $c_i$ are $0$. This is the relation from which Radon's theorem was proved. Put the crumbs with $c_i > 0$ into one group and all others into the other. *There the relation came from counting equations. For two groups the signs of a relation do the choosing, and for more groups one needs more than two signs.*
 :::

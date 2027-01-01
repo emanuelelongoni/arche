@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question works with a quotient group by a normal subgroup and with the coset $gA$.
+- atom: grp.actions.action
+  capability: read
+  reason: The displayed rule is proposed as an action of $G/A$ on the set $A$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The further requirement is that each coset act by an automorphism of $A$.

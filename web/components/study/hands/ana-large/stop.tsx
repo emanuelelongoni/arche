@@ -26,21 +26,21 @@ export default function Stop() {
         We want <i>F</i>(<i>λ</i>) for <i>λ</i> = <Scrub value={lam} min={1} max={16} px={18} label="The large number" on={setLam} />, and add the first <Scrub value={n} min={1} max={N} px={12} label="How many terms are added" on={setN} /> {n === 1 ? "term" : "terms"} of the series.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 400" className="art art--square" role="img" aria-label={`For each number of terms how near the sum comes. With ${n} terms the error is ${dec(100 * err, 2)} per cent.`}>
+        <svg viewBox="0 0 460 400" className="art art--square" role="img" aria-label={`For each number of terms how near the sum comes. With ${n} ${n === 1 ? "term" : "terms"} the error is ${100 * err < 0.005 ? "positive and below 0.005" : `about ${dec(100 * err, 2)}`} per cent.`}>
           <path className="axis" d={`M30 ${Y(0)}H456`} />
           {good.map((d, i) => (
-            <path key={i} className={i + 1 === n ? "rl-b" : "rl-a"} style={{ strokeWidth: i + 1 === n ? 9 : 6 }} d={`M${X(i + 1)} ${Y(0)}V${round(Y(d) === Y(0) ? Y(0) - 1 : Y(d))}`} />
+            <path key={i} className={i + 1 === n ? "rl-b" : "rl-a"} style={{ strokeWidth: i + 1 === n ? 9 : 6 }} d={Math.abs(d) < 1e-9 ? `M${X(i + 1) - 5} ${Y(0)}h10` : `M${X(i + 1)} ${Y(0)}V${round(Y(d))}`} />
           ))}
         </svg>
         <Said tall="15em">
           <p className="big">
             The sum is {Math.abs(all[n - 1]) < 1000 ? dec(all[n - 1], 7) : "larger than 1000 in size"}.
           </p>
-          <p>The true value is {dec(F, 7)}.</p>
+          <p>The true value is {dec(F, 7)}. The sum and the true value are never equal, even where the rounded numbers agree. Numbers with seven places are rounded.</p>
           <p>
-            Each column stands for a number of terms. Up means a small error: each step of the same height divides it by the same number. Below the line the error is larger than the value itself.
+            Each column stands for a number of terms. On the line the error is as large as the value itself. Above it the error is smaller, below it larger. Where one column ends a tenth of the picture higher than another, its error is about ten times smaller. At the bottom end the picture is cut: there the error is a thousand times the value or more.
           </p>
-          <p>{n === best ? "No other number of terms does better here." : n < best ? "One can do better with more terms." : "You have gone too far. The terms are growing now."}</p>
+          <p>{n === best ? "No other number of terms does better here." : n < best ? "One can do better with more terms." : "You have gone too far. The errors are growing now."}</p>
         </Said>
       </div>
     </>

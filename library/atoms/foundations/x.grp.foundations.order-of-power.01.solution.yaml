@@ -17,6 +17,16 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.powers-of-a-power
 - lesson.grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $|g^k|=60/\gcd(60,k)$ computes the five orders in the first question.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 2 gives $\langle g^k\rangle=\langle g^{25}\rangle$ exactly when $\gcd(60,k)=5$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: The identity (S), $\gcd(60,5r)=5\gcd(12,r)$, is the scaling property of the greatest common divisor.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.foundations.order-of-power]] and part 2 of [[grp.foundations.powers-of-a-power]]

@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: An expression in four letters has 24 forms.
     form: numbers
-    question: How many different expressions arise by permuting four letters in $x_1x_2x_3$, in $x_1-x_2$ and in $(x_1-x_2)^2$?
+    question: Let the coefficients lie in a field with $2\ne0$. How many different expressions arise by permuting four letters in $x_1x_2x_3$, in $x_1-x_2$ and in $(x_1-x_2)^2$?
     rows:
     - $x_1x_2x_3$
     - $x_1-x_2$
@@ -81,7 +81,8 @@ piles:
   title: Read the answer
   show: 2
   place: after the sums of two roots
-  note: '*Are the values different?* Only then does a value in the small field say that the group keeps the expression.'
+  note: '*Does another expression have the same value?* If not, a value in the small field says that the group keeps the expression. If so, the group only permutes
+    the expressions with this value.'
   items:
   - id: dev.fld.equation.resolvent.three-out-of-four/value-zero
     marks:
@@ -94,14 +95,14 @@ piles:
       load: 2
       belief: A rational value shows that the group keeps the expression.
     form: fault
-    question: $x^4-10x^2+1$ has the roots $\alpha_1=-\alpha_3$ and $\alpha_2=-\alpha_4$, all different. Which line contains the mistake?
+    question: Over $\mathbb{Q}$ the polynomial $x^4-10x^2+1$ has the roots $\alpha_1=-\alpha_3$ and $\alpha_2=-\alpha_4$, all different. Which line contains the mistake?
     lines:
     - The value of $x_1+x_3$ is $0$.
     - $0$ is rational, so each symmetry fixes this value.
     - So each symmetry carries the set $\{\alpha_1,\alpha_3\}$ to itself.
     answer: 2
-    explanation: $x_2+x_4$ has the value $0$ too, so nothing follows. The roots are $\pm\sqrt2\pm\sqrt3$. The symmetry that changes only the sign of $\sqrt2$ carries
-      $\sqrt3+\sqrt2$ to $\sqrt3-\sqrt2$, so it exchanges the two sets.
+    explanation: $x_2+x_4$ has the value $0$ too. So one only knows that each symmetry keeps the two sets $\{\alpha_1,\alpha_3\}$ and $\{\alpha_2,\alpha_4\}$ or exchanges them. The roots are
+      $\pm\sqrt2\pm\sqrt3$. As $\sqrt2$ does not lie in $\mathbb{Q}(\sqrt3)$, there is a symmetry that changes only the sign of $\sqrt2$. It carries $\sqrt3+\sqrt2$ to $\sqrt3-\sqrt2$, so it exchanges the two sets.
     lean:
       status: open
   - id: dev.fld.equation.resolvent.three-out-of-four/rational-pairing

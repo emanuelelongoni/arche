@@ -4,7 +4,7 @@ piles:
   title: In or out?
   show: 2
   place: after the theorem on the multiplier
-  note: '*Two things to find.* First the point that stays put, then the slope there. The slope anywhere else does not matter.'
+  note: '*Two things to find.* First the point that stays put, then the slope there. Only this slope enters the theorem. If its size is above $1$, there is a neighbourhood that every start in it except the fixed point itself has to leave at least once. Some may come back later, and the theorem does not say which.'
   items:
   - id: dev.top.fixed.multiplier.cosine-key/which-attract
     marks:
@@ -32,8 +32,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: The slopes at $0$ are $\frac12$, $2$, $-\frac32$ and $0$. Those with a size less than $1$ attract. For $x^2$ the slope is $0$, and the
-      errors are squared.
+    explanation: The slopes at $0$ are $\frac12$, $2$, $-\frac32$ and $0$. Where the size is less than $1$, the point attracts. For $x^2$ the slope is $0$, and the errors are squared. The other two do not attract. Under $2x - x^2$ a negative number becomes at least twice as large in size at each step, and under $-\frac32x$ every number other than $0$ becomes $\frac32$ times as large.
     lean:
       status: open
       scope: To be written.
@@ -56,8 +55,7 @@ piles:
     answer:
     - 0
     - -1
-    explanation: $f'(x) = \frac12 - \frac1{x^2}$ is $0$ at $\sqrt2$. $g'(x) = -\frac2{x^2}$ is $-1$ there. The first step finds $\sqrt2$ with fast growing
-      accuracy. The second only exchanges $x$ and $\frac2x$ for ever.
+    explanation: $f'(x) = \frac12 - \frac1{x^2}$ is $0$ at $\sqrt2$. $g'(x) = -\frac2{x^2}$ is $-1$ there. From every positive start near $\sqrt2$ the first step finds $\sqrt2$ with fast growing accuracy, since $f(x) - \sqrt2 = \frac{(x - \sqrt2)^2}{2x}$. The second exchanges $x$ and $\frac2x$ for ever, for every $x \ne 0$. Only $\sqrt2$ and $-\sqrt2$ stay put.
     lean:
       status: open
       scope: To be written.
@@ -99,14 +97,14 @@ piles:
       load: 1
       belief: An attracting point attracts everything.
     form: choice
-    question: 'Somebody says: "$f''(p) = \frac12$, so for *every* start $x$ the orbit tends to $p$." What is wrong?'
+    question: 'Somebody says: "$f(p) = p$ and $f''(p) = \frac12$, so for *every* start $x$ the orbit tends to $p$." What is wrong?'
     options:
     - Nothing, this is the theorem.
     - The orbit tends to $p$ only if $f$ is linear.
     - The theorem speaks only about starts near $p$.
     notes:
     - Try $\frac x2 + x^2$ and the start $1$.
-    - It suffices that $f$ is differentiable at $p$.
+    - For starts near enough to $p$ it is true for every such $f$, linear or not.
     - ''
     answer: 2
     explanation: The slope at $p$ speaks about points near $p$, and nobody says how near. For $f(x) = \frac x2 + x^2$ and $p = 0$ the point $\frac12$ stays
@@ -175,7 +173,7 @@ piles:
     question: '"The slopes along my cycle are $-3$ and $1$. Their mean has the size $1$, so nothing is decided." Where is the mistake?'
     options:
     - The slopes must be multiplied, not averaged.
-    - One must take the largest slope.
+    - One must take the slope of the largest size.
     - There is no mistake.
     notes:
     - ''
@@ -190,7 +188,7 @@ piles:
   title: When the number is silent
   show: 2
   place: after the three functions with the slope one
-  note: '*Look at the next term.* Is $|f(x)|$ smaller or larger than $|x|$ near $0$?'
+  note: '*Look at what is left without the linear part.* Is $|f(x)|$ smaller or larger than $|x|$ near $0$?'
   items:
   - id: dev.top.fixed.multiplier.cosine-key/four-fates
     marks:
@@ -204,7 +202,7 @@ piles:
       load: 2
       belief: With the slope one the point repels.
     form: choice
-    question: Which of these steps, each with the slope $1$ at $0$, brings every near point to $0$?
+    question: Which of these steps, each with the slope $1$ at $0$, makes the orbit of every point near enough to $0$ tend to $0$?
     many: true
     options:
     - $x + x^3$
@@ -219,8 +217,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: '$\sin x$ and $x - x^5$ make every small number other than $0$ smaller in size and keep its sign. $x + x^3$ makes it larger. $x - x^2$
-      moves everything to the left: towards $0$ from the right, away from $0$ on the left.'
+    explanation: '$\sin x$ and $x - x^5$ make every small number other than $0$ smaller in size and keep its sign. So the orbit has a limit. The limit is a fixed point, and near $0$ there is no other than $0$. $x + x^3$ makes every number other than $0$ larger in size. $x - x^2$ moves everything but $0$ to the left: small positive numbers towards $0$, negative ones away from it.'
     lean:
       status: open
       scope: To be written.

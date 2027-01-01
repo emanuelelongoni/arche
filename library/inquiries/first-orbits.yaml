@@ -2,12 +2,12 @@
 - id: random-step
   title: A step chosen at random
   question: |-
-    Take a set with $N$ points. For each point choose at random where the step leads, every point with the same chance. Then start somewhere and walk. The orbit has a tail of $t$ points and a cycle of $p$ points.
+    Take a set with $N \ge 1$ points. For each point choose at random where the step leads, every point with the same chance, and without looking at the choices for the other points. Several points may be sent to the same one. Then walk, beginning at a point that was fixed before the choices were made. The orbit has a tail of $t$ points and a cycle of $p$ points.
 
     1. Let a computer do this for several $N$, many times each. How large is $t + p$ on average, compared with $N$? How are $t$ and $p$ related?
     2. What is the chance that the first $k$ points of the orbit are all different? Use this to explain the size that you have seen.
     3. If $t + p$ is known, what are the chances for the different values of $p$? Prove your answer.
-    4. Now look at the whole set. How many points lie on cycles, and how many are reached from no point? Make an experiment first, and then prove at least one of the two.
+    4. Now look at the whole set. Both the number of points on cycles and the number of points that are reached from no point depend on chance. How large are they on average? Estimate the two expected values by an experiment, find formulas, and prove at least one of them.
     5. Choose instead a step that is not random: squaring modulo $N$, or doubling modulo $N$. For which $N$ does it look like a random step, and for which does it not? Say what you compare.
   good:
     - "It is said exactly what was chosen at random, and the size of the error of each experiment is estimated."
@@ -20,32 +20,32 @@
 - id: stubborn-neighbours
   title: Opinions round a table
   question: |-
-    Some people sit in a circle, or more generally each of them knows some of the others. Everyone has the opinion $0$ or $1$. Each day all of them change *at the same time*: everyone takes the opinion that most of their acquaintances had the day before, and keeps their own if these were divided equally.
+    Take a finite group of $n$ people. They sit in a circle, with $n \ge 3$, or more generally each of them knows some of the others. Everyone has the opinion $0$ or $1$. Each day all of them change *at the same time*: everyone takes the opinion that most of their acquaintances had the day before, and keeps their own if these were divided equally.
 
     1. Try circles in which everyone knows the two neighbours. Which cycles do you find? Can you find a state that comes back only after three days?
     2. Try other ways in which people can know each other, always such that if one knows the other, the other knows the one. How long are the cycles?
     3. Look for a number that can be calculated from the opinions of *two days in a row* and that never grows. A good start is to count the pairs of acquaintances of whom one disagrees today with what the other thought yesterday. What has to be done about those who are divided equally?
-    4. Conclude how long a cycle can be. How long can the tail be, at most?
-    5. Which of this remains true if knowing is not mutual? If some opinions count more than others? If only one person changes each day?
+    4. Conclude how long a cycle can be. Give a bound for the length of the tail, in terms of the number of people or of the pairs that know each other.
+    5. Which of this remains true if knowing is not mutual? If the opinion of each person has a fixed positive weight, the same for all who listen? If the weight depends also on who listens? If only one person changes each day?
   good:
     - "The quantity is written down exactly, and it is shown who makes it fall."
     - "The case of an equal division is treated and not forgotten."
-    - "For the last part there is a proof or an example for each of the three changes."
+    - "For the last part there is a proof or an example for each of the changes."
   why: |-
-    *Dynamics and society.* Nobody decides that the opinions should settle. A quantity that falls does it, and one has to look for it in two days at once.
+    *Dynamics and society.* A quantity that is calculated from two days in a row stops falling at some time. One has to find out what this means for the opinions, which may still go on changing.
 - id: computer-pictures
   title: What a computer shows of a motion
   question: |-
     Let $T(x) = 4x(1 - x)$ on the interval from $0$ to $1$. A computer calculates an orbit and rounds after each step.
 
-    1. Calculate the orbit of $0.1$ with $8$, with $16$ and with $32$ correct digits. After how many steps do two of the calculations have nothing more to do with each other? Compare with what you expect from doubling on the circle.
-    2. The computer has only finitely many numbers. So its orbit has a tail and a cycle. Find them for calculations with few digits. How do their lengths grow with the number of digits?
-    3. Draw how often the orbit visits each part of the interval, once from the calculation with $8$ and once from the one with $32$ digits. Why do the pictures agree although the orbits do not? Find the curve that they come near to, with the help of $x = \sin^2(\pi u)$.
-    4. For doubling itself a computer with binary digits ends at $0$. For $T$ it does not. Where is the difference, if both are the same motion with other names?
+    1. Calculate the orbit of $0.1$ with $8$, with $16$ and with $32$ digits. Choose how you round, and say what the number of digits means. Choose also a distance from which on you call two calculations separated. For each two of the three predict the first step at which their distance is greater than this, or predict that it never is, from what you know about doubling on the circle. Then test it. If you have not seen them separate, say whether you can prove that they never will, or have only looked at finitely many steps.
+    2. For each number of digits fix one way of rounding, such that a number is always rounded to the same result. Then the computer has only finitely many numbers from $0$ to $1$, and each of them has one successor. So its orbit has a tail and a cycle. Find them for calculations with few digits. How do their lengths change with the number of digits?
+    3. Draw how often the orbit visits each part of the interval, once from the calculation with $8$ and once from the one with $32$ digits. Say how you round, which steps you count, and how wide the parts are. When do the pictures agree although the orbits do not, and when do they differ? If $u$ is chosen evenly between $0$ and $1$, how is $x = \sin^2(\pi u)$ distributed? Find the curve and compare. Why need a rounded orbit not follow it?
+    4. For doubling itself a computer with finitely many binary digits must end at $0$. For $T$ the rounded orbit may end at $0$ or in another cycle. Find examples. With $h(u) = \sin^2(\pi u)$ we have $T(h(u)) = h(2u)$, but $u$ and $1 - u$ give the same point $h(u)$. Where does the difference come from?
     5. Which statements about the true motion would you now believe if they rest on a calculation? Which not? For at least one statement of each kind give a reason that is more than experience.
   good:
-    - "The number of steps until two calculations separate is predicted before it is measured."
+    - "The number of steps until two calculations separate, or that they never do, is predicted before it is tested."
     - "It is said which results depend on the way of rounding."
-    - "The curve of the third part is derived, and it is said what is still missing for a proof that the pictures come near to it."
+    - "The curve of the third part is derived, and it is said for which way of rounding and counting the pictures come near to it, and what is missing for a proof."
   why: |-
-    *Dynamics and computing.* The single prediction fails after a short time. Something else survives, and one can say what.
+    *Dynamics and computing.* When does a single prediction fail, if one has said how large an error is allowed? And which counts, if any, stay near to the true ones during the time in which one has looked?

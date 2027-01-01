@@ -17,7 +17,7 @@ Whoever cannot strike out anything any more has finished. Play the first game wi
 $$a\,b\,b^{-1}\,b\,a^{-1}\,a\,b^{-1}\,a^{-1}\,b .$$
 
 :::write guess line | Two players
-Two people play the same game with the same word, each as they like. Can one of them end with a shorter word than the other, or with a different one? Say it for both games.
+Two people play the same game with the same word, each as they like. Is there a word with which they can end differently? Is there one with which they can even end with words of different lengths? Say it for both games. You may choose the word.
 :::
 
 ## The first game
@@ -30,9 +30,9 @@ In the game with $aba$ the word $ababa$ can end as $ab$ and as $ba$.
 
 What went wrong? The two blocks share the $a$ in the middle. Whoever takes the one block destroys the other.
 
-In the second game two pairs can share a letter too, as in $a\,a^{-1}\,a$. But here it does not matter which pair one takes, for $a$ is left in both cases. This gives some hope. But a long word offers many moves, and each move opens new ones. Must one compare all of them? [One can do it that way][^diamond]. There is a view of the game in which nothing has to be compared.
+In the second game two pairs can share a letter too, as in $a\,a^{-1}\,a$. But here it does not matter which pair one takes, for $a$ is left in both cases. This gives some hope. But a long word can offer many moves, and a move can bring a new pair together. Must one compare all of them? [One can do it that way][^diamond]. There is a view of the game in which nothing has to be compared.
 
-[^diamond]: *Comparing moves.* Suppose that after any two different moves the two players can always come to the same word again by further moves, and that each game ends. Then the end does not depend on the way. This is known as the *diamond lemma*. In the first game the two moves in $ababa$ lead to $ba$ and $ab$, and there both games are over.
+[^diamond]: *Comparing moves.* Suppose that each game ends, and that after any two first moves the two players can come to the same word by further moves, or have it already. Then the end does not depend on the way. This is known as [the *diamond lemma*](/atom/grp.free.confluence-lemma). For the second game it goes by induction on the number of letters. If there is no move, nothing is to be shown. Let two games begin with different first moves. If the two pairs share a letter, the same word is left, as in $a\,a^{-1}\,a$. If they do not, each player can strike out the other pair next, and both have the same word $w'$. Finish $w'$ in some way. The words after the first moves are shorter, so by induction every way to finish them leads to the same end as the way through $w'$. In the first game the two moves in $ababa$ lead to $ba$ and $ab$, and there both games are over.
 
 ## A town without round trips
 
@@ -41,7 +41,7 @@ Think of a town in which four roads meet at each crossing. They are called $a$, 
 [Such a town is easy to build][^tree]. Its crossings are the words that are finished in the second game, which we call *reduced words*. We begin at the empty word, which we write $\epsilon$. Let $r$ be such a word and $y$ one of the four letters. If $ry$ is reduced, the road $y$ leads from $r$ to $ry$. If it is not, then $r$ ends with the partner of $y$, and the road $y$ leads to $r$ without this last letter. For example, from $ab$ the road $a$ leads to $aba$, and the road $b^{-1}$ leads back to $a$.
 
 [^tree]: ![tree]
-  The crossings that can be reached with three steps. To the right is $a$, up is $b$. The word $ab^{-1}a$ is marked.
+  The crossings that can be reached from $\epsilon$ with at most three steps. To the right is $a$, up is $b$. The word $ab^{-1}a$ is marked.
 
 :::pause
 Why does the road $y^{-1}$ lead back from the end of the road $y$ to its beginning?
@@ -62,7 +62,7 @@ Now read any word as a walk. Begin at $\epsilon$, and with each letter go along 
 ::live grp-free/walk
 
 :::write order proof | The end of the walk
-Show with this picture that each word can be finished in only one way.
+Show with this picture that all ways to finish a word leave the same reduced word.
 +++ hint
 What happens to the end of the walk if a pair is struck out?
 +++ hint
@@ -72,7 +72,7 @@ Let the word be $p\,y\,y^{-1}q$. After $p$ the walk stands at some crossing $v$.
 
 If a word is reduced, no road is walked back, and its walk ends at the crossing with the name of this word. For after the letters $y_1 \cdots y_{i-1}$ it stands at the word $y_1 \cdots y_{i-1}$, which does not end with $y_i^{-1}$, so the next letter is added.
 
-So if a word $w$ has been finished as $r$, the walk of $w$ ends at $r$. It has only one end. So $r$ does not depend on the moves.
+Each move takes away two letters, so every game ends, and what is left is a reduced word. If a word $w$ has been finished as $r$, the walk of $w$ ends at $r$. It has only one end. So $r$ does not depend on the moves.
 :::
 
 :::atom grp.free.reduced-words | One end for each word
@@ -82,7 +82,7 @@ From every word one gets exactly one reduced word by striking out pairs, whateve
 The walk also shows how to finish a word fast. Go through it once from left to right and write down the crossing at which you stand. If the next letter is the partner of the last letter written, take this one away. Otherwise add the next letter. For $a\,b\,b^{-1}\,b\,a^{-1}\,a\,b^{-1}\,a^{-1}\,b$ this gives $a$, $ab$, $a$, $ab$, $aba^{-1}$, $ab$, $a$, $\epsilon$ and $b$. So only $b$ is left.
 
 :::recall guess
-In the first game two players can end with different words, and even with words of different lengths. From $aababa$ one player comes to the empty word, by way of $aba$, and the other one is stuck at $aab$. In the second game neither can happen.
+In the first game two players can end with different words, as with $ababa$, and even with words of different lengths. From $aababa$ one player comes to the empty word, by way of $aba$, and the other one is stuck at $aab$. In the second game neither can happen.
 :::
 
 ::drills reduce
@@ -101,7 +101,7 @@ Is this argument right?
 No. Take $u = ab$, $v = b^{-1}$, $w = a^{-1}$. From $v$ nothing is left. Then $a$ meets $a^{-1}$, two letters that were not neighbours at first. The two places have become one.
 :::
 
-The argument has a gap, for $v$ may vanish completely, and then $u$ and $w$ meet. But we need not look at the places any more.
+The argument has a gap. For $v$ may vanish completely while letters of $u$ and of $w$ are left, and then these meet. But we need not look at the places any more.
 
 :::write associative short | Without looking at places
 Show $(u \ast v) \ast w = u \ast (v \ast w)$ with the theorem on the reduced form.
@@ -111,13 +111,15 @@ Write all three words one after the other. How can one finish this long word?
 Look at the word $uvw$. If one first plays only in the part $uv$ until it is finished, one has $(u \ast v)w$, and if one goes on, one ends with $(u \ast v) \ast w$. If one plays first in the part $vw$, one ends with $u \ast (v \ast w)$. Both are the reduced form of the *same* word $uvw$, and there is only one.
 :::
 
+*Nothing here depends on the two letters $a$ and $b$.* Let $X$ be any set, and give each $x$ in $X$ a new partner $x^{-1}$, whose partner is $x$. The town, the walk and the argument above need only that the partner of the partner is the letter itself. The inverse of a reduced word is the word read backwards with the partner of each letter. This is reduced too, for a pair in it would give a pair in the first word. If one writes the two one after the other, in either order, everything vanishes from the middle outwards. And each reduced word is the product of its letters. So we have shown:
+
 :::atom grp.free.reduced-words-form-a-group | The free group
 The reduced words in the letters of a set $X$ and their partners form a group. The product is the reduced form of the one word after the other. The letters generate it, and $x^{-1}$ is the inverse of $x$.
 :::
 
 It is called [the *free group* on $X$][^loud], and we write $F(X)$. With $n$ letters it is also called $F_n$. From now on we write $uv$ for the product again.
 
-[^loud]: *Why free?* Between the letters no equation holds except those that hold in every group. So $aa^{-1} = e$ holds, but $ab = ba$ does not. Two different reduced words are two different elements.
+[^loud]: *Why free?* Between the letters no equation holds except those that hold in every group, whatever elements one takes for the letters. For let two words be equal in $F(X)$. Then they have the same reduced form. Put any elements of any group in the place of the letters, and their inverses in the place of the partners. Striking out a pair does not change the value of the product, so the two words have the same value there too. So $aa^{-1} = e$ holds, but $ab = ba$ does not, since two different reduced words are two different elements.
 
 So in $F(a,b)$ one can see at once whether two products are equal. Finish both words and compare them letter by letter. In [other groups](/read/dev.grp.portrait.false-same-group-same-figure.different-roads) this can be hard.
 
@@ -125,7 +127,7 @@ So in $F(a,b)$ one can see at once whether two products are equal. Finish both w
 
 ## How often does everything vanish?
 
-Write down four letters by chance, each of the four letters $a, a^{-1}, b, b^{-1}$ with the same probability. How often can the whole word be struck out? In the town this means that a walk with four steps ends where it began.
+Write down four letters by chance. Each time choose one of $a, a^{-1}, b, b^{-1}$ with the probability $\frac14$, independently of what stands there already. Then all words with four letters are equally likely. How often can the whole word be struck out? In the town this means that a walk with four steps ends where it began.
 
 :::pause
 How many of the $4^4 = 256$ words are these?
@@ -133,9 +135,13 @@ How many of the $4^4 = 256$ words are these?
 $28$. After two steps the walk either is back, in $4$ of the $16$ cases, or it is at a crossing at distance two, in $12$ cases. In the first case it must go out and back once more, and there are $4 \cdot 4 = 16$ such words. In the second case the last two steps must be the way back, and this gives $12$ words.
 :::
 
-With eight letters it is only $2092$ of $65536$, about three in a hundred. At each crossing except the first, three of the four roads lead further away and only one leads back. So the walker gets lost. In [a town with streets like squared paper][^grid] they would come back much more often.
+With eight letters it is only [$2092$ of $65536$][^eight], about three in a hundred. At each crossing except the first, three of the four roads lead further away and only one leads back. A return is always possible, but the walker [gets lost in the end][^lost], with probability $1$. In [a town with streets like squared paper][^grid] they would come back much more often.
 
-[^grid]: There $a$ and $b$ may be exchanged. With four steps $36$ of $256$ walks come back, and a walker who never stops comes back again and again with certainty. In the tree the certainty is gone. Both facts are known from the theory of random walks.
+[^eight]: Cut the walk in the middle, and read the second half backwards. Then two walks with four steps lead from the beginning to the same crossing. There are $28$ walks with four steps to the beginning. There is one to each of the $4\cdot3^3 = 108$ crossings at distance four. The other $256 - 28 - 108 = 120$ end at the $12$ crossings at distance two. No such crossing is preferred, because the town looks the same from the beginning if one exchanges the four roads there, or the three further roads at a neighbour. So there are $10$ to each. This gives $28^2 + 12\cdot10^2 + 108\cdot1^2 = 2092$.
+
+[^lost]: Give a walk that ends at the distance $d$ the weight $3^{-d/2}$. It can be continued in four ways. If $d \ge 1$, the weights of these four have the sum $3\cdot3^{-(d+1)/2} + 3^{-(d-1)/2} = 2\sqrt3\cdot3^{-d/2}$. If $d = 0$, the sum is $\frac4{\sqrt3}$, which is less than $2\sqrt3$. So all walks with $n$ steps have together at most the weight $(2\sqrt3)^n$. A walk that ends at a distance of at most $R$ has at least the weight $3^{-R/2}$. So among the $4^n$ walks the part of these is at most $3^{R/2}\bigl(\frac{\sqrt3}2\bigr)^n$. The sum of these numbers over all $n \ge N$ tends to $0$ as $N$ grows. So with probability $1$ the walker leaves each distance $R$ behind for good at some time.
+
+[^grid]: There $a$ and $b$ may be exchanged. With four steps $36$ of $256$ walks come back: $6$ go twice right and twice left in some order, $6$ go twice up and twice down, and $4! = 24$ go once in each direction. If a walker never stops, then with probability $1$ they come back infinitely often. This is *Pólya's theorem*. Here is the reason. The numbers $x+y$ and $x-y$ each change by $1$ or $-1$ with every step, independently of each other. So after $2n$ steps the probability to be back is $\bigl(\binom{2n}n 4^{-n}\bigr)^2$, and by Stirling's formula this is about $\frac1{\pi n}$. The sum over all $n$ is infinite, so the expected number of visits to the beginning is infinite. If the probability $p$ of ever coming back were less than $1$, the expected number would be $1 + p + p^2 + \cdots$, which is finite. So $p = 1$, and after each return the same holds again.
 
 ::drills walks
 
@@ -152,9 +158,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::
 
 :::write from-memory proof | One end, from memory
-Show without looking back that from each word in $a$, $b$ and their partners only one reduced word can be reached by striking out pairs.
+Show without looking back that from each word in $a$, $b$ and their partners exactly one reduced word can be reached by striking out pairs.
 +++
-Build the town whose crossings are the reduced words. The road $y$ leads from $r$ to $ry$, or, if $r$ ends with $y^{-1}$, to $r$ without this letter. The road $y^{-1}$ leads back. Read a word as a walk from $\epsilon$. If a pair $y\,y^{-1}$ is struck out, a step out and straight back is left out, and the end of the walk stays the same. The walk of a reduced word $r$ ends at the crossing $r$, since each letter is only added. So every reduced word that can be reached from $w$ is the end of the one walk of $w$.
+Build the town whose crossings are the reduced words. The road $y$ leads from $r$ to $ry$, or, if $r$ ends with $y^{-1}$, to $r$ without this letter. The road $y^{-1}$ leads back. Read a word as a walk from $\epsilon$. If a pair $y\,y^{-1}$ is struck out, a step out and straight back is left out, and the end of the walk stays the same. The walk of a reduced word $r$ ends at the crossing $r$, since each letter is only added. So every reduced word that can be reached from $w$ is the end of the one walk of $w$. And one is reached, since each move takes away two letters and the game must stop.
 :::
 
 ## Problems

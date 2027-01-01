@@ -17,19 +17,22 @@ piles:
       load: 1
       belief: An entry follows because all other numbers are used up.
     form: numbers
-    question: Let $a^2 = b^3 = (ab)^2 = e$, and let $H$ consist of the powers of $ab$. Make the table as above.
+    question: Let $G = \langle a, b \mid a^2, \; b^3, \; (ab)^2 \rangle$, and let $H$ consist of the powers of $ab$. Make
+      the table as above.
     rows:
     - To which row does $a$ lead from row $3$?
     - How many rows has the closed table?
-    - How many elements has the group?
+    - How many elements has $G$?
     answer:
     - '3'
     - '3'
     - '6'
     explanation: After two inventions the only gap is $a$ in row $3$. As $a$ permutes the rows and exchanges $1$ and $2$,
       only $3$ would be left, but one has to see that it is forced. Follow $(ab)^2$ from the row $3$ backwards. The letter
-      $b$ leads to $3$ from $1$, $a$ leads to $1$ from $2$, and $b$ leads to $2$ from $3$. So $a$ leads from $3$ to $3$. As
-      $ab$ moves the row $3$, it is not $e$, so $H$ has two elements. There are three cosets with two elements each.
+      $b$ leads to $3$ from $1$, $a$ leads to $1$ from $2$, and $b$ leads to $2$ from $3$. So $a$ leads from $3$ to $3$. In
+      the finished table $a$ exchanges $1$ and $2$, and $b$ leads from $1$ to $3$, to $2$ and back to $1$. These two permutations
+      obey all three rules, so the rows are different cosets. As $ab$ moves the row $3$, it is not $e$, so $H$ has two elements.
+      There are three cosets with two elements each.
     lean:
       status: open
       scope: To be written.
@@ -87,7 +90,7 @@ piles:
   title: What does the table prove?
   show: 2
   place: after the warning
-  note: '*Two questions for each table.* Are the entries true? And do all rules close?'
+  note: '*Three questions for each table.* Are the entries true? Can every row be reached from the first? And do all rules close in every row, and the words of $H$ at row $1$?'
   items:
   - id: dev.grp.presentations.table.twelve-rows/guessed-table
     marks:
@@ -118,7 +121,9 @@ piles:
     - 2
     explanation: The rules hold for the permutations, so $G$ moves the rows. All elements of $H$ leave the row $1$ where it
       is, so two elements of the same coset lead from $1$ to the same row. As all $8$ rows are reached, there are at least
-      $8$ cosets. For "at most" the entries must be true.
+      $8$ cosets. For "at most" the entries must be true. For example, let $G$ be cyclic with $16$ elements, let $H$ have
+      one element, and let the generator lead round through $8$ rows. Then all rules close, but there are $16$ cosets, and
+      $G$ has $16$ times as many elements as $H$.
     lean:
       status: open
       scope: To be written.
@@ -142,8 +147,9 @@ piles:
     - The three rows are three different elements of the group.
     answer: 3
     explanation: The rule $a^3$ leads $1 \to 2 \to 1 \to 2$ and must end in $1$. So the rows $1$ and $2$ are the same, and
-      $a = e$. Only $e$ and $b$ are left. That rows are different is known only when all rules have been asked in a table
-      without gaps.
+      $a = e$. Only $e$ and $b$ are left. In a table with gaps rows may still fall together. That two of them are different
+      has to be shown, for example by a model. Here $a \mapsto e$, $b \mapsto (1\,2)$ shows that $1$ and $3$ are different.
+      So the group has exactly two elements.
     lean:
       status: open
       scope: To be written.
@@ -162,8 +168,10 @@ piles:
     question: Somebody has used a million rows, and the table is still open. Does it follow that the group is infinite?
     answer: false
     explanation: It does not even follow that it is large. The table can close later, and many rows can fall together before
-      that. If the number of cosets is finite and no gap and no rule is put off for ever, it does close. But nobody can say
-      beforehand when.
+      that. If the number of cosets is finite and the lists of letters, rules and words of $H$ are finite, it does close,
+      if every gap is filled at some time, and if every rule from every row that remains and every word of $H$ from row $1$
+      is followed again and again, until it closes, fills in an entry or shows that two rows are the same. But this does not
+      say when.
     lean:
       status: open
       scope: To be written.

@@ -62,6 +62,7 @@ for (let i = 0; i < 300; i++) {
 }
 // the clock with 36 hours
 assert(range(4).every((i) => (9 * i) % 4 === i) && (4 * 28) % 36 === 4 && mod(1 - 28, 36) === 9);
+for (const k of range(4)) assert(range(4).reduce((s, u) => s + k + u - ((k + u) % 4), 0) === 4 * k && mod(4 * 28 * k - 4 * k, 36) === 0 && mod(k - 28 * k - 9 * k, 36) === 0);
 
 // two ninths
 for (let i = 0; i < 3000; i++) {
@@ -82,10 +83,36 @@ for (let i = 0; i < 3000; i++) {
 { // -1, 0, 1 for three places: as screws, the choice over place 2 is 2x - e
   const t = [0, 0, -1];
   assert.equal(X.bad(t, 1), 2);
-  assert.deepEqual([1, 2].map((c) => X.poll(t, 1, c)[1]), [2, 2]);
+  assert.deepEqual([0, 1, 2].map((c) => X.poll(t, 1, c)[1]), [3, 2, 2]);
   assert.deepEqual(X.vote(t, 1).map((x) => x[0]), t);
 }
+{ // the same heights again and again in a flat column with 24 places
+  const t = range(24).map((i) => [0, 1, -1][i % 3]);
+  assert.equal(X.bad(t, 0), 128);
+  assert.equal(9 * 128, 2 * 576);
+  assert.deepEqual(X.vote(t, 0).map((x) => x[0]), t);
+  assert(X.vote(t, 0).every((x) => x[1] >= 16 && !x[2]));
+  const tied = range(24).map((i) => i % 2);
+  assert.deepEqual(X.vote(t, 0).map((x) => x[1]), range(24).map((i) => (i % 3 ? 16 : 24)));
+  // ties: the smallest offset wins, and then the opinion that is read first
+  assert.deepEqual(X.poll(tied, 0, 1), [1, 12, true]);
+  assert.deepEqual(X.poll(range(24).map((i) => +(i % 3 > 0)), 0, 1), [0, 8, true]);
+  assert(/equally frequent/.test(X.voteWords(tied, 0)) && !/equally frequent/.test(X.voteWords(t, 0)));
+}
 assert(9 * 22 < 200 && 9 * 23 > 200);
+{ // pairs of digits: base four, and the hexagon
+  const inside = (s) => {
+    const all = new Set(s.map(String));
+    return s.reduce((n, [a, b]) => n + s.filter(([c, d]) => all.has(String([a + c, b + d]))).length, 0);
+  };
+  const four = [-1, 0, 1, 2].flatMap((x) => [-1, 0, 1, 2].map((y) => [x, y]));
+  const other = four.map((p) => (String(p) === "2,-1" ? [-2, -1] : String(p) === "-1,2" ? [-1, -2] : p));
+  assert.equal(new Set(other.map((p) => String(p.map((x) => mod(x, 4))))).size, 16);
+  assert.deepEqual([inside(four), inside(other)], [144, 150]);
+  const b = 20, size = ([x, y]) => x * x + x * y + y * y;
+  const hexagon = range(b).flatMap((x) => range(b).map((y) => [-b, 0, b].flatMap((i) => [-b, 0, b].map((j) => [x + i, y + j])).reduce((p, q) => (size(q) < size(p) ? q : p))));
+  assert(Math.abs(inside(hexagon) / b ** 4 - 7 / 12) < 0.002);
+}
 
 // ribbons: all sets of motions give seven kinds
 {
@@ -111,7 +138,7 @@ assert.equal(X.game(-3, X.lists[0][1], 40).length, 41);
 assert.equal(X.game(1, X.lists[2][1], 40).length, 41);
 for (const b of range(4001)) assert(X.game(b - 2000, X.lists[1][1], 40).length < 41);
 for (const l of X.lists) for (const b of range(9000)) {
-  // who is told that nothing changes any more lasts for ever, and nobody else does
+  // for the lists that are known to stay constant: who is told that nothing changes any more lasts for ever, and nobody else does; for the others nothing is said
   const ever = X.game(b - 4500, l[1], 60).length === 61, words = X.gameWords(b - 4500, l);
   if (l[2] === undefined) assert(!/any more/.test(words));
   else assert.equal(/any more/.test(words), ever);
@@ -126,7 +153,7 @@ for (const [, gift] of X.lists) for (const k of range(20).slice(1)) {
 for (const m of range(30).slice(1)) for (const a of range(m)) for (const b of range(m)) assert.equal(range(m).some((v) => gcd(v, m) === 1 && mod(v * b - a, m) === 0), X.common(a, m) === X.common(b, m));
 assert.deepEqual([1, 3, 5, 7].map((a) => X.higher(8, a)), [1, 3, 5, 7]);
 
-// the problems at the end
+// the problems at the end: helix, fifths and gear
 assert.equal(range(19).slice(1).find((k) => (5 * k) % 18 === 0), 18);
 assert.equal((5 * 11) % 18, 1);
 assert(12 * 7 === 84 && 84 / 12 === 7 && gcd(7, 12) === 1);

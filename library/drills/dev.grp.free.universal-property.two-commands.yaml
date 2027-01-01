@@ -64,9 +64,9 @@ piles:
     answer: 0
     notes:
     - If $a \mapsto g$ and $ab \mapsto h$ are wanted, send $b$ to $g^{-1}h$. This is always possible.
-    - These two do not generate the group. Strike out $a$ everywhere, and both become empty, but $b$ does not. (Of the subgroup that they generate they are a free basis.)
+    - These two do not generate the group. Strike out $a$ everywhere, and both become empty, but $b$ does not. (They are a free basis of the subgroup that they generate. For in a reduced word in the two, not empty, powers of $a$ alternate with $(bab^{-1})^k = ba^kb^{-1}$, all exponents different from $0$, and nothing cancels.)
     - The image of the second one must have the square $e$, and the two images must commute.
-    explanation: A choice of generators is free if one can come from their images back to images of the letters. With $a$ and $ab$ this works, since $b = a^{-1}(ab)$.
+    explanation: For a free basis each choice of images must extend to exactly one homomorphism. For $a \mapsto g$ and $ab \mapsto h$ the choice $b \mapsto g^{-1}h$ does it, and no other one, since $b = a^{-1}(ab)$.
     lean:
       status: open
       scope: To be written.
@@ -125,7 +125,7 @@ piles:
   title: Words that say nothing
   show: 2
   place: after the free basis
-  note: '*A relation is a word in the kernel.*'
+  note: '*A word is a relation exactly if its reduced form lies in the kernel.* For a free basis the empty word is the only reduced word in the kernel.'
   items:
   - id: dev.grp.free.universal-property.two-commands/basis-power
     marks:
@@ -151,18 +151,18 @@ piles:
       about:
       - grp.free.every-group-a-quotient
       needs: []
-      world: proof on maps to a free group
+      world: proof on maps onto the free abelian group of rank two
       load: 3
       belief: Maps from any group can be defined on generators.
     form: fault
-    question: Let $f \colon G \to \mathbb Z^2$ be surjective. Somebody wants to find a copy of $\mathbb Z^2$ in $G$. Which line is the first that is wrong?
+    question: Let $f \colon G \to \mathbb Z^2$ be a surjective homomorphism. Somebody wants to find a copy of $\mathbb Z^2$ in $G$. Which line is the first that is wrong?
     options:
     - Choose $g$ and $h$ in $G$ with $f(g) = (1,0)$ and $f(h) = (0,1)$.
     - There is a homomorphism $s \colon \mathbb Z^2 \to G$ with $(1,0) \mapsto g$ and $(0,1) \mapsto h$.
     - Then $f \circ s$ is the identity, because it keeps $(1,0)$ and $(0,1)$.
     - So $s$ is injective.
     answer: 1
-    explanation: $g$ and $h$ need not commute. For $G = F(a,b)$ and $f(a) = (1,0)$, $f(b) = (0,1)$ they never do, whichever preimages one takes, because two elements of a free group commute only if they are powers of one element. With a free group in place of $\mathbb Z^2$ the proof is right.
+    explanation: $g$ and $h$ need not commute. For $G = F(a,b)$ and $f(a) = (1,0)$, $f(b) = (0,1)$ one can take $g = a$ and $h = b$, and $ab \ne ba$. Other preimages do not help. [Two elements of a free group commute only if they are powers of one element](/atom/grp.free.commuting-elements), and then their images are multiples of one vector, which $(1,0)$ and $(0,1)$ are not. With a free group in place of $\mathbb Z^2$ the proof is right.
     lean:
       status: open
       scope: To be written.

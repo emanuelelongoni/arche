@@ -72,16 +72,16 @@ piles:
     - the usual one of $\mathbb R^3$
     - the one in which all sets are open
     - there is none
-    - that of the least distance of the three coordinates
+    - the one whose open sets restrict only the first of the three numbers
     notes:
     - ''
     - The list $(t, t, t)$ is a film with the time $t$. Does it pass?
     - Each point of $X$ is a compact neighbourhood of itself.
-    - Two different lists may agree at one place.
+    - Then the other two numbers could jump.
     answer: 0
     explanation: A film is a family $(a(z), b(z), c(z))$ whose three entries are continuous, for on a discrete space nothing
-      else has to be checked. This is what continuity into $\mathbb R^3$ means. For finitely many places the greatest difference,
-      place by place, and compact sets all give the same.
+      else has to be checked. This is what continuity into $\mathbb R^3$ means. For a finite set of places that is not empty
+      the greatest difference, place by place, and compact sets all give the same topology.
     lean:
       status: open
       scope: To be written.
@@ -146,9 +146,11 @@ piles:
     - 0
     - 1
     - 3
-    explanation: On $[-r, r]$ the first is at most $\frac rk$. A compact subset of $[0, 1)$ has a greatest element $r < 1$
-      if it is not empty, and there $x^k \le r^k$. Each compact set of numbers is left by the tents, however high they are.
-      Ask each time what a compact set of this space can contain.
+    explanation: On $[-r, r]$ we have $\left| \frac xk \right| \le \frac rk$, and this tends to $0$. A compact subset of $[0,
+      1)$ has a greatest element $r < 1$ if it is not empty, and there $x^k \le r^k$. Each compact set of numbers is left
+      by the tents, however high they are. The function $\sin(kx)$ has the value $1$ at $\frac\pi{2k}$, and this place lies
+      in $[0, 4]$ for each $k \ge 1$. So the greatest value there does not tend to $0$. Ask each time what a compact set of
+      this space can contain.
     lean:
       status: open
       scope: To be written.
@@ -223,9 +225,10 @@ piles:
     question: Is the set of all $f$ in $C(\mathbb R, \mathbb R)$ with $|f(x)| < 1$ for *all* $x$ open in the compact-open
       topology?
     answer: false
-    explanation: 'The function $0$ belongs to it. Each neighbourhood of $0$ prescribes something on a compact set only, so
-      it contains functions that are large far away. The turning line shows the same: it is in this set at the time $0$ only,
-      and the set of these times is not open. A wish needs a compact set.'
+    explanation: 'The function $0$ belongs to it. Each neighbourhood of $0$ contains a basic one, which prescribes something
+      on a compact set only. So it contains functions that are large far away. The turning line shows the same: it is in this
+      set at the time $0$ only, and the set of these times is not open. Without a compact set of places, the functions that
+      grant a wish need not form an open set.'
     lean:
       status: open
       scope: To be written.

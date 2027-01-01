@@ -15,7 +15,7 @@ export function made(...gens: P[]): Map<string, P> {
 }
 type Group = Map<string, P>;
 export const meet = (a: Group, b: Group) => [...a.keys()].filter((k) => b.has(k)).length;
-export const isNormal = (n: Group, g: Group) => [...g.values()].every((x) => { const y = x.slice(); x.forEach((v, i) => (y[v] = i)); return [...n.values()].every((h) => n.has(key(mul(mul(x, h), y)))); });
+export const isNormal = (n: Group, g: Group) => [...n.keys()].every((k) => g.has(k)) && [...g.values()].every((x) => { const y = x.slice(); x.forEach((v, i) => (y[v] = i)); return [...n.values()].every((h) => n.has(key(mul(mul(x, h), y)))); });
 
 /** For two routes: the sizes of the meetings, and of the quotients Q between them. */
 export function table(a: Group[], b: Group[]) {

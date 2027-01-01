@@ -8,20 +8,20 @@ export const fractions = (n) => {
   for (let q = 2; out.length < n; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) out.push([p, q]);
   return out.slice(0, n);
 };
-/** All rows of digits of a fraction, as functions of the place 0, 1, 2, … */
+/** All rows of digits of a reduced fraction p/q with safe integers 0 <= p <= q and q > 0, as functions of the place 0, 1, 2, … */
 export const rowsOf = ([p, q]) => {
   if (p === q) return [() => 9];
-  const known = [];
-  let rest = p;
+  const known = [], Q = BigInt(q);
+  let rest = BigInt(p); // whole numbers of any size, so that no division is rounded
   const at = (k) => {
-    while (known.length <= k) known.push(Math.floor((rest * 10) / q)), (rest = (rest * 10) % q);
+    while (known.length <= k) known.push(Number((rest * 10n) / Q)), (rest = (rest * 10n) % Q);
     return known[k];
   };
   let d = q;
   for (const f of [2, 5]) while (d % f === 0) d /= f;
   if (p === 0 || d > 1) return [at];
   let last = 0; // the place of the last digit that is not 0
-  for (let k = 0, r = p; r; k++) (r = (r * 10) % q), (last = k);
+  for (let k = 0, r = BigInt(p); r; k++) (r = (r * 10n) % Q), (last = k);
   return [at, (k) => (k < last ? at(k) : k === last ? at(k) - 1 : 9)];
 };
 /** The simplest fraction between n/d and m/e, ends included: the smallest denominator, and then the smallest numerator. */
@@ -37,18 +37,26 @@ export const firstLeft = (digits) => {
   const a = BigInt(`0${digits.join("")}`), t = 10n ** BigInt(digits.length);
   return simplest(a, t, a + 1n, t);
 };
-const HALF = "70710678118654752440084436210484903928483593768847403658833986899536623923105351942519376716382078636750692311545614851246241802792536860632206074854996791570661133296375279637789997525057639103028573505477998580298513726729843100736425870932044459930477616461524215435716072541988130181399762570399484362669827316590441482031030762917619752737287514";
 export const wishes = {
   fraction: "a fraction",
-  seven: "no $7$ in it",
+  seven: "no $7$ in the written row",
   root: "its square is $\\frac12$",
   again: "the $7$ again and again",
+};
+/** The next digit of the root of 1/2 after `digits`, or null if these are not its first digits. Exact, for any number of digits. */
+const nextOfRoot = (digits) => {
+  const n = BigInt(`0${digits.join("")}`), one = 100n ** BigInt(digits.length), below = (x, whole) => 2n * x * x < whole;
+  if (!below(n, one) || below(n + 1n, one)) return null;
+  return [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].find((d) => below(10n * n + BigInt(d), 100n * one));
 };
 /** What I write after `digits`, as a list of digits. */
 export const reply = (wish, digits) => {
   const k = digits.length;
   if (wish === "seven") return [7];
-  if (wish === "root") return [digits.every((d, i) => d === +HALF[i]) ? (+HALF[k] + 1) % 10 : 0];
+  if (wish === "root") {
+    const next = nextOfRoot(digits);
+    return [next === null ? 0 : (next + 1) % 10];
+  }
   if (wish === "again") return [3, 3, 3];
   const [p, q] = firstLeft(digits), a = BigInt(`0${digits.join("")}`), t = p * 10n ** BigInt(k + 1), one = t / q;
   // the one or two rows of p/q, one place further than the digits that stand there
@@ -75,10 +83,13 @@ export const sets = {
   two: { name: "at most two sevens", state: (d) => (d.filter((x) => x === 7).length > 2 ? "out" : "in") },
   four: { name: "a $4$ first, or no $7$", state: (d) => (d[0] === 4 ? "never" : d.includes(7) ? "out" : "in") },
 };
+/** So many digits the picture of the boxes takes. */
+export const DEEP = 60;
 export const zoomWords = (set, d) => {
   const s = sets[set].state(d), here = d.length ? `$0.${d.join("")}$` : "The empty beginning";
   if (s === "out") return `No row of the set begins with $0.${d.join("")}$. You are out, for good.`;
   if (s === "never") return `Every row that begins with ${here} belongs to the set. From here no way leads out. So the set is not thin.`;
+  if (d.length >= DEEP) return `The picture stops at ${DEEP} digits. Go one digit back, or begin again. The row itself could go on.`;
   const ways = [...Array(10).keys()].filter((x) => sets[set].state([...d, x]) === "out").length;
   return `${here}: ${ways ? `${ways === 1 ? "one digit leads" : `${ways} digits lead`} out of the set at once.` : "no single digit leads out. Go on."}`;
 };
@@ -88,7 +99,7 @@ export const plans = {
   last: { name: "the last digit once more", says: (q) => [q.at(-1)] },
   all: { name: "everything once more", says: (q) => [...q] },
   seven: { name: "a $7$", says: () => [7] },
-  next: { name: "the last digit plus $1$", says: (q) => [(q.at(-1) + 1) % 10] },
+  next: { name: "the next digit, and $0$ after $9$", says: (q) => [(q.at(-1) + 1) % 10] },
 };
 /** For each beginning of the row: has the row gone on as the plan says? "yes", "no" or "open" (too early to say). */
 export const followed = (plan, row) =>
@@ -119,14 +130,16 @@ export const walks = (to) => {
   }
   return { rings, chains };
 };
-/** My turn: close the chains, give number `n` an arrow, and make one ring of new numbers with the length `n`. */
+/** My turn: close the chains, give number `n` an arrow, and make one ring of new numbers of each length 1, …, n, as long as there is room. */
 export const myArrows = (to, n, most) => {
   const t = new Map(to);
   for (const w of walks(t).chains) t.set(w.at(-1), w[0]);
   if (!t.has(n)) t.set(n, n);
-  const fresh = [];
-  for (let x = 1; x <= most && fresh.length < n; x++) if (!t.has(x)) fresh.push(x);
-  if (fresh.length === n) fresh.forEach((x, i) => t.set(x, fresh[(i + 1) % n]));
+  for (let l = 1; l <= n; l++) {
+    const fresh = [];
+    for (let x = 1; x <= most && fresh.length < l; x++) if (!t.has(x)) fresh.push(x);
+    if (fresh.length === l) fresh.forEach((x, i) => t.set(x, fresh[(i + 1) % l]));
+  }
   return t;
 };
 export const arrowWords = (to) => {
@@ -151,8 +164,10 @@ export const drawings = {
   digits: { joined: byDigits, points: function* () { for (let n = 0; ; n++) yield n; } },
   primes: { joined: bySquares, points: function* () { for (let n = 5; ; n += 4) if (isPrime(n)) yield n; } },
 };
+/** The first `n` points of a drawing, for a whole number n from 0 on. */
 export const firstPoints = (side, n) => {
   const out = [];
+  if (n === 0) return out;
   for (const p of drawings[side].points()) if (out.push(p) === n) return out;
 };
 /** The first partner on the other side for `x`; `pairs` is a list of [digits, prime]. */
@@ -180,12 +195,13 @@ export const curve = (h) => {
 };
 /**
  * Continue a sum that uses the powers up to x^m, with the values `s` on the points `at`, by powers from x^(m+1) on,
- * until it is within `eps` of the values `f`. In exact numbers this is the best mean square approximation by
- * x^(m+1) times a polynomial, written with the polynomials that are perpendicular for the weight x^(2m+2).
+ * until it is within `eps` of the values `f` at all these points. With exact integrals the coefficients would be those of
+ * the best mean square approximation by x^(m+1) times a polynomial, written with the polynomials that are perpendicular
+ * for the weight x^(2m+2). Here the integrals are estimated by sums. Between the points nothing is checked.
  */
 export const follow = (at, wt, s, f, m, eps, most) => {
   const b = 2 * m + 2, n = at.length, g = f.map((v, i) => v - s[i]), out = [...s];
-  const L = at.map((x) => (m + 1) * Math.log(x || 1e-300)), v0 = Array(n).fill(0), v1 = Array(n).fill(1);
+  const L = at.map((x) => (x ? (m + 1) * Math.log(x) : -Infinity)), v0 = Array(n).fill(0), v1 = Array(n).fill(1);
   for (let j = 0; m + 1 + j <= most; j++) {
     const val = v1.map((v, i) => (L[i] < -700 ? 0 : v * Math.exp(L[i])));
     let c = 0;
@@ -205,7 +221,7 @@ export const follow = (at, wt, s, f, m, eps, most) => {
   }
   return null;
 };
-/** Gauss points would be exact; many points that crowd at both ends are enough. */
+/** Points and weights for estimating integrals over [0, 1]: n points that crowd at both ends, and the ends themselves with the weight 0, so that the sums are looked at there too. */
 export const points = (n) => {
   const at = [], wt = [];
   for (let i = 0; i < n; i++) at.push((1 - Math.cos((Math.PI * (i + 0.5)) / n)) / 2), wt.push(0);
@@ -216,17 +232,18 @@ export const points = (n) => {
     for (let k = 1; k <= n / 2; k++) w -= (2 * Math.cos(2 * k * th)) / (4 * k * k - 1);
     wt[i] = w / n;
   }
-  return { at, wt };
+  return { at: [0, ...at, 1], wt: [0, ...wt, 0] };
 };
 export const EPS = 0.1, MOST = 4000;
 export const seriesWords = (stages, failed) => {
-  if (failed) return `I stopped looking at the power $x^{${MOST}}$. The series could follow this curve too, but with very many more terms. Begin again with an empty series.`;
+  if (failed) return `I stopped looking at the power $x^{${MOST}}$. By the theorem finitely many further terms can follow this curve too, but this search has not found them. Begin again with an empty series, or try another curve.`;
   if (!stages.length) return "Shape the curve, then let the series follow it.";
   const [a, b] = stages.at(-1);
-  return `The powers from $x^{${a}}$ to $x^{${b}}$ were added. Now the sum is within $\\frac1{10}$ of your curve everywhere. ${stages.length > 1 ? "The terms before them are still what they were." : "Shape another curve."}`;
+  return `The powers from $x^{${a}}$ to $x^{${b}}$ were added. I looked at more than two thousand points, both ends among them. There the sum is now within $\\frac1{10}$ of your curve. ${stages.length > 1 ? "The terms before them are still what they were." : "Shape another curve."}`;
 };
 
 // ---- the stick ----
+export const LIMIT = 600;
 export const firstPieces = [[0, 0.18], [0.8, 1]];
 export const gaps = (list) => list.slice(1).map((p, i) => [list[i][1], p[0]]);
 /** A gap narrower than a thousand-millionth stays as it is: the picture and the computer's numbers end there. */
@@ -237,10 +254,24 @@ export const lay = (list, g, part) => {
   return [...list.slice(0, g + 1), [a + r, b - r], ...list.slice(g + 1)];
 };
 export const open = (list) => gaps(list).reduce((s, [a, b]) => s + b - a, 0);
-export const cutWords = (list, touched, narrow) => {
+/** A piece into every gap, as far as the picture goes: the new list, why not all gaps got one, and how many were too narrow. */
+export const layAll = (list, part) => {
+  const old = list;
+  let i = gaps(list).length - 1, thin = 0;
+  for (; i >= 0 && list.length < LIMIT; i--) {
+    const next = lay(list, i, part);
+    if (next === list) thin++;
+    list = next;
+  }
+  return { list, why: i >= 0 ? "full" : old === list ? "narrow" : thin ? "some" : "", thin };
+};
+/** `why` tells why not everything was laid: "narrow", "some" (`thin` gaps were too narrow) or "full". */
+export const cutWords = (list, touched, why, thin) => {
   const n = list.length;
   if (touched) return "This piece would touch its neighbours. Then each end of the gap would belong to two pieces.";
-  if (narrow) return `${n} pieces, and ${n - 1} gaps between them. They have become too narrow for this picture, but not one is closed.`;
+  if (why === "narrow") return `${n} pieces, and ${n - 1} gaps between them. What you pressed has become too narrow for this picture, but no gap is closed.`;
+  if (why === "some") return `${n} pieces, and ${n - 1} gaps between them. ${thin === 1 ? "One gap was" : `${thin} gaps were`} too narrow for this picture and got no new piece. ${thin === 1 ? "It stays" : "They stay"} open.`;
+  if (why === "full") return `This picture has reached its limit of ${n} pieces. There are ${n - 1} gaps, and not all of them got a new piece.`;
   const left = open(list) * 100;
   return `${n} pieces, and ${n - 1} ${n === 2 ? "gap" : "gaps"} between them. ${left < 0.01 ? "Less than $0.01$" : `About $${left.toFixed(left < 10 ? 2 : 0)}$`} hundredths of the stick are uncovered.`;
 };

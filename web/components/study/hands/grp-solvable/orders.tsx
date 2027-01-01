@@ -48,7 +48,7 @@ export default function Orders() {
       </div>
       <div className="choose">
         <button type="button" aria-pressed={open} onClick={() => lift(!open)}>
-          Mark all numbers of this kind
+          Mark all numbers that allow a group that is not solvable
         </button>
       </div>
     </>

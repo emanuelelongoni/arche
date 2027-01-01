@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: The hypothesis that $h$ has zero Fourier coefficients is used to make the integral of $h$ against every trigonometric polynomial vanish.
+- atom: ana.integral.parts
+  capability: apply
+  reason: A shift $x$ to $x+a$ in the defining integral changes a Fourier coefficient only by the factor $e_n(a)$, so the zero coefficients survive the shift.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Continuity of $h$ at $0$ gives the interval on which $h(x)$ is at least $c/2$.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: The maximum of $|h|$ on the period interval bounds the negative part of the integral away from the small interval around $0$.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Splitting the integral of $hp^k$ into the part near $0$ and the rest, and estimating both pieces, uses the rules for integrals.
+- atom: ring.circle.ring
+  capability: read
+  reason: The statement that every power $p^k$ is a trigonometric polynomial uses that trigonometric polynomials form a ring.
 proves: ana.fourier.unique
 parts:
 - id: idea

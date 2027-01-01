@@ -16,3 +16,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis is a subnormal series with specified factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors named $C_2$, $C_3$ and $C_5$ are cyclic groups of those orders.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) asks for the order $|G|$ of the group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for groups that are pairwise non-isomorphic.

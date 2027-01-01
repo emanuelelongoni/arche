@@ -2,12 +2,12 @@
 - id: weakest-motor
   title: The weakest motor for your own task
   question: |-
-    The cart had to stand one metre further after one second. Invent a task of your own for a cart, a crane or a rocket on a straight track: a time, and two or three conditions that it has to meet. For example it may have to be at a given place half-way.
+    The cart had to stand one metre further after one second. Invent a task of your own for a cart, a crane or a rocket on a straight track: a time, and two or three conditions on its places and velocities at certain moments after the start. A velocity has a sign: it is negative on the way back. For example it may have to be at a given place half-way. As with the cart, the place and the velocity at the start are given, the mass is $1$ all the time, and nothing rubs. So the force changes the velocity, and nothing else does: take a bounded measurable function $w$ of the time as the force, and let $v(t) = v(0) + \int_0^t w(s)\,ds$ and $x(t) = x(0) + \int_0^t v(s)\,ds$. Some such force must be able to meet all the conditions. To be sure of this, think of a trial run and take over its places and velocities.
 
     1. Write each condition as $\int g_i(t)\,w(t)\,dt = c_i$, where $w$ is the force.
     2. Look for a plan whose strongest force is as small as you can make it, by hand or with a computer that divides the time into short pieces.
-    3. For any numbers $a_i$ let $h = \sum a_ig_i$. Show that every plan needs at least the force $\frac{|\sum a_ic_i|}{\int|h|}$. Which $a_i$ give the best bound for your task?
-    4. Compare the two numbers. What does your best plan do at the times at which the best $h$ changes its sign?
+    3. For numbers $a_i$ let $h = \sum a_ig_i$, and take only those $a_i$ with $\int|h| > 0$. Show that every plan needs at least the force $\frac{|\sum a_ic_i|}{\int|h|}$. Which $a_i$ give the best bound for your task?
+    4. Compare the two numbers. Suppose that they are equal, and choose the sign of $h$ so that $\sum a_ic_i \ge 0$. Which force must your plan have, at almost all times, where $h > 0$, and which where $h < 0$?
     5. Now the fuel counts, that is $\int|w|$, and not the strongest force. What do good plans look like then? Is there a best one among the functions?
   good:
     - "A plan and a lower bound are given, and they are close to each other or equal."
@@ -24,13 +24,13 @@
 
     1. Write down the least cost $p(x)$ of a heap $x$ that one can put together from these offers. You decide whether parts of packs are allowed. Is $p(x + y) \le p(x) + p(y)$? Is $p(2x) = 2p(x)$?
     2. Which prices for single things are honest, that is, never above $p$ for any heap? Draw them, as points in the plane or in space.
-    3. The set that you have drawn has corners. Which offers meet in a corner?
-    4. A new offer comes along. When does it change the set, and when does nobody need it?
+    3. Say whether prices below $0$ are allowed. Has the set that you have drawn corners? For each corner, which offers, or which conditions that a price is not below $0$, meet in it?
+    4. A new offer comes along. When does it change the set that you have drawn? When does it make some heap cheaper, or possible for the first time? If only whole packs are allowed, can the picture alone answer the second question?
     5. The shop does not buy anything back. What does this change, compared with the dealer of the text?
   good:
     - "The offers are real, with place and date, and the calculation can be repeated."
     - "It is said clearly whether parts of packs are allowed, and what fails if they are not."
-    - "The picture is used to answer the question about the new offer."
+    - "The picture is used to say when a new offer changes the honest prices, and it is said separately when the offer helps somebody who buys."
   why: |-
     *Mathematics and trade.* In the markets for money the same question is asked every second, with contracts in place of fruit.
 - id: portrait-of-a-space
@@ -42,7 +42,7 @@
     2. What are its measurements? Describe as many as you can, and all of them if you can.
     3. Find a sequence of vectors of length $1$ that converges weakly to $0$, or show that there is none.
     4. Which corners has its unit ball? Could the space be the space of the measurements of another one?
-    5. Is there a nearest point in every closed convex set? If not, give an example.
+    5. Let $C$ be a closed convex set that is not empty, and $x$ a vector. Is there always a point of $C$ nearest to $x$? If not, give an example.
   good:
     - "Each answer has a proof, or it is marked as a guess with a reason."
     - "Two of the answers are connected: one of them follows from another by a theorem of the inquiry."

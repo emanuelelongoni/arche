@@ -54,7 +54,7 @@ assert.equal(X.degree([8]), null);
 const best = (n, m = {}) => (n < 2 ? 2 : (m[n] ??= 1 + Math.min(...range(n - 1).map((i) => Math.max(best(i + 1, m), best(n - 1 - i, m))))));
 assert.equal(best(16), 6);
 
-// the ghost of seven people, and of five: every condition, for products of three pairs in all
+// the ghost of seven people, and of five: the sums over all partners, and that two pairs with one common person give 0, each multiplied by products of pairs, up to k pairs in all
 for (const n of [5, 7]) {
   const k = (n - 1) / 2, E = range(n).flatMap((i) => range(n).filter((j) => j > i).map((j) => [i, j])), v = [1];
   range(k).forEach((s) => v.push(v[s] / (2 * k - 2 * s)));
@@ -66,6 +66,7 @@ for (const n of [5, 7]) {
   let ms = [[]];
   for (const d of range(k)) {
     for (const m of ms) for (const i of range(n)) near(range(n).filter((j) => j !== i).reduce((s, j) => s + L([...m, id(i, j)]), 0), L(m));
+    if (d < k - 1) for (const m of ms) for (const e of range(E.length)) for (const f of range(e)) if (E[e].some((i) => E[f].includes(i))) near(L([...m, e, f]), 0);
     if (d < k - 1) ms = ms.flatMap((m) => range(E.length).map((e) => [...m, e]));
   }
   if (n === 7) near(v[1] - 1 / 6), near(v[2] - 1 / 24), near(v[3] - 1 / 48);
@@ -99,6 +100,12 @@ for (const x of [-2, 0.4, 1, 3]) {
 }
 for (const t of [0.3, 1, 1.8]) near(X.rest(t, 1 / t), X.lowest(t));
 assert(X.lowest(0.3) < 0 && X.lowest(1) > 0 && X.lowest(0.1) < 0 && X.lowest(2) < 0);
+// a product of two sums of two squares, and three people who all want different sides
+for (const [a, b, c, d] of [[1, 2, 3, 4], [-2, 0.5, 3, -1], [0, 1, -1, 2]]) {
+  near((a * a + b * b) * (c * c + d * d), (a * c - b * d) ** 2 + (a * d + b * c) ** 2);
+  const list = [a * a - 1, b * b - 1, c * c - 1, 2 * (a * b + 1), 2 * (b * c + 1), 2 * (c * a + 1)];
+  near(((a + b + c) ** 2 - list.reduce((s, x) => s + x, 0)) / 3, -1);
+}
 
 // four letters and four numbers on the places of the cards
 const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), lin = (...l) => range(4).map((i) => range(4).map((j) => l.reduce((s, [c, M]) => s + c * M[i][j], 0)));

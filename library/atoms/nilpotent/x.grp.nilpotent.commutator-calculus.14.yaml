@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis and part (b) concern a nilpotent group and its class.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Both parts use the derived subgroup $G'$ and the finite quotient $G/G'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assumption that $G/G'$ is finite requires the quotient group construction.

@@ -19,6 +19,19 @@ techniques: []
 references:
 - grp.foundations.false-order-of-root
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The applications give $n=15\gcd(n,4)$ and $n=10\gcd(n,6)$ from the two given orders.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $g^{60}=e$, the criterion shows that $n=|g|$ is finite and divides $60$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equality $g^{60}=(g^4)^{15}$ is an application of the exponent laws.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The element $1$ in the residue groups modulo $60$, $15$ and $20$ shows that $n=60$ occurs and that neither condition alone forces it.
 annotations:
   technique_note:
   - None from the registry. The solution inverts the formula for the order of a power case by case.

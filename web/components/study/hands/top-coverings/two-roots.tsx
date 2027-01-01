@@ -59,10 +59,10 @@ export default function TwoRoots() {
           );
         })}
         <path className="guide" d={`M${L} ${Y}H${L + W}`} />
-        <Grip svg={svg} x={L + (W * at) / PART} y={Y} now={at} min={0} max={PART} says={`${dec(s)} of the walk`} kind="b" label="The walk of z" move={(v) => move(((v - L) * PART) / W)} nudge={(d) => move(at + d)} />
+        <Grip svg={svg} x={L + (W * at) / PART} y={Y} now={at} min={0} max={PART} says={`${dec(s)} of the time`} kind="b" label="The walk of z" move={(v) => move(((v - L) * PART) / W)} nudge={(d) => move(at + d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.6em" } as React.CSSProperties}>
-        <p className="big">{done ? HANDS.map((h, k) => `${h}: ${back[k] ? "back" : "other sign"}`).join("; ") : `z has walked ${dec(s)} of the way.`}</p>
+        <p className="big">{done ? HANDS.map((h, k) => `${h}: ${back[k] ? "back" : "other sign"}`).join("; ") : `${dec(s)} of the time of the walk has passed.`}</p>
         <p>{done ? `Turns around 2: ${dec(p, 0)}, around −2: ${dec(q, 0)}. ${walk.cuts ? "But this walk crosses the segment. If the segment is taken out, it is not allowed." : "This walk avoids the segment, so it goes equally often around both ends."}` : "Go to the end of the walk and compare the arrows."}</p>
       </div>
     </>

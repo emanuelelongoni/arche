@@ -4,8 +4,7 @@ piles:
   title: Ask the cubic
   show: 2
   place: after the test for degree four
-  note: '*Write the cubic down with care, and then look only for rational roots.* If its coefficients are whole numbers, a rational root is a whole number that divides
-    the last one. The degree of the original number is not needed.'
+  note: '*Write the cubic down with care, and then look only for rational roots.* Let its coefficients be integers and the first one $1$. If the last one is $0$, then $0$ is a root. If not, each rational root is an integer that divides the last one, positive or negative. For fractions as coefficients this rule does not hold. The degree of the original number is not needed.'
   items:
   - id: dev.fld.reach.quartic-test.two-ladders/write-the-cubic
     marks:
@@ -47,7 +46,7 @@ piles:
     - No, because the cubic has no rational root and the real roots are irrational.
     - No, because the polynomial is irreducible.
     notes:
-    - The ladder has degree $4$ as well.
+    - The height $A$ of the ladder has degree $4$ as well, and it cannot be drawn.
     - Try the numbers between $2$ and $3$, where the sign changes.
     - ''
     - $X^4-2$ is irreducible too, and $\sqrt[4]2$ can be drawn.
@@ -84,7 +83,7 @@ piles:
   title: From the number to its group
   show: 2
   place: after the way back in the criterion
-  note: '*Which field is meant?* $\mathbb{Q}(z)$ belongs to one root, $N$ to all of them. The test asks for the degree of $N$, and the drawing takes place in $\mathbb{Q}(z)$.'
+  note: '*Which field is meant?* $\mathbb{Q}(z)$ belongs to one root, $N$ to all of them. The test asks whether the degree of $N$ is a power of $2$. If it is, there is a tower with steps of degree $2$ from $\mathbb{Q}$ to $\mathbb{Q}(z)$, inside $\mathbb{Q}(z)$. If not, there is no such tower for $z$.'
   items:
   - id: dev.fld.reach.quartic-test.two-ladders/degree-of-n
     marks:
@@ -104,7 +103,7 @@ piles:
     answer:
     - 4
     - 8
-    explanation: The roots are $\pm z$ and $\pm iz$. So $N=\mathbb{Q}(z,i)$, and $i$ is not in the real field $\mathbb{Q}(z)$. The field of one root is enough only
+    explanation: By Eisenstein with the prime $3$ the polynomial $X^4-3$ is irreducible, so $z$ has degree $4$. The roots are $\pm z$ and $\pm iz$. So $N=\mathbb{Q}(z,i)$, and $i$ is not in the real field $\mathbb{Q}(z)$. The field of one root is enough only
       if it contains the others. Here $\mathbb{Q}(z)$ lies in the real numbers, and two of the four roots are not real. The step with $i$ doubles the degree.
     lean:
       status: open
@@ -134,7 +133,7 @@ piles:
     answer:
     - 0
     - 1
-    explanation: All four occur for numbers of degree $4$. Only $4$ and $8$ are powers of $2$.
+    explanation: Only $4$ and $8$ are powers of $2$.
     lean:
       status: open
   - id: dev.fld.reach.quartic-test.two-ladders/why-from-h
@@ -148,7 +147,7 @@ piles:
       load: 2
       belief: One climbs from the trivial group because it is the simplest one.
     form: choice
-    question: In the proof that $z$ can be drawn, the chain of subgroups ends at the group $H$ that fixes $z$, and not at the trivial group. What for?
+    question: In the proof that $z$ can be drawn, the chain of subgroups goes down to the group $H$ that fixes $z$, and not further, even if $H$ has more than one element. What for?
     options:
     - Otherwise there would be no chain with steps of index $2$.
     - So that all fields lie in $\mathbb{Q}(z)$ and are therefore real.

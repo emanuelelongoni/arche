@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It defines $D_4$ and its action on the square, which is the group whose transitive actions are to be listed.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: It fixes what a transitive action of $D_4$ is.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It defines isomorphism of actions, so listing the actions up to isomorphism is meaningful.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It says what it means for one of the actions of $D_4$ to be faithful.

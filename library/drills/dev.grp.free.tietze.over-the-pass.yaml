@@ -63,8 +63,10 @@ piles:
     - 0
     - 2
     explanation: The relation $(aba)^2 = ab\,a^2\,ba = ab\,ba = a\,b^2\,a = a^2 = e$ follows from the two. But $(ab)^2$ does
-      not follow, since for two reflections of a line at different points $ab$ is a shift. A letter without a definition is
-      a new free generator.
+      not follow, since for two reflections of a line at different points $ab$ is a shift. This also shows that the old group
+      is infinite. With $(ab)^2 = e$ the letters commute, and at most four elements remain, so the new group is not isomorphic
+      to the old one. With a letter $c$ without a relation there is a homomorphism onto $\mathbb Z$ that sends $c$ to $1$
+      and $a$, $b$ to $0$. The old group has none, since $a$ and $b$ have to go to $0$.
     lean:
       status: open
       scope: To be written.
@@ -83,12 +85,13 @@ piles:
       the first line that is wrong?
     lines:
     - In neither relation does a letter occur only once.
-    - So no letter can be expressed at once by the other.
+    - So no letter can be struck out from this list by a single Tietze move.
     - If a group is trivial, one gets to the empty list by only leaving out letters and relations.
     - So the group is not trivial.
     answer: 2
     explanation: Tietze's theorem allows the adding of relations and letters as well, and here it is needed. From the two
-      relations follows $ba = e$, which is not in the list. After it has been added, one can strike out.
+      relations follows $ba = e$, which is not in the list. After $b = a^{-1}$ has been added, one puts it into the two old
+      relations and then strikes out $b$.
     lean:
       status: open
       scope: To be written.
@@ -138,7 +141,8 @@ piles:
       of homomorphisms onto $D_3$, and the same shadow. Are they isomorphic?
     answer: false
     explanation: By the theorem on odd powers the second has a homomorphism onto the dihedral group with $18$ elements, since
-      $9$ divides $9$. The first has none, since $9$ does not divide $3$. Equal numbers for one finite group prove nothing.
+      $9$ divides $9$. The first has none, since $9$ does not divide $3$. So equal numbers for one finite group do not prove
+      in general that two groups are isomorphic.
     lean:
       status: open
       scope: To be written.
@@ -165,13 +169,13 @@ piles:
     - ''
     - May one add a letter?
     - ''
-    - Does the theorem say how long the chain is?
+    - How long can the words in one single move be?
     answer:
     - 0
     - 2
     explanation: The number of homomorphisms onto a group and the shadow are kept by every isomorphism. The number of letters
-      depends only on the list. And a search without a result says nothing, since no bound for the length of the chain is
-      known beforehand.
+      depends only on the list. And a search without a result does not prove it. The number of moves can be bounded, but the
+      proof gives no bound for the lengths of the words in them.
     lean:
       status: open
       scope: To be written.

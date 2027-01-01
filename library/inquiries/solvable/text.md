@@ -92,7 +92,7 @@ Prove it.
 +++ A hint
 Count the moves: $p \cdot p^p \cdot p^{p^2} \cdots$. Then count how often $p$ divides the numbers from $1$ to $p^k$.
 +++ Ours
-There are $p^e$ moves with $e = 1 + p + p^2 + \dots + p^{k-1}$.
+For $k = 0$ there is one setting and one move, and $1! = 1$. Now let $k \ge 1$. There are $p^e$ moves with $e = 1 + p + p^2 + \dots + p^{k-1}$.
 
 Among the numbers from $1$ to $p^k$ there are $p^{k-1}$ multiples of $p$, then $p^{k-2}$ multiples of $p^2$, and so on, up to a single multiple of $p^k$. A number that $p$ divides exactly $j$ times is counted $j$ times here. So $p$ divides the product of all of them exactly $p^{k-1} + p^{k-2} + \dots + 1 = e$ times.
 :::
@@ -106,7 +106,9 @@ Do one after the other.
 +++ Ours
 No. The exchange $1 \leftrightarrow 2$ and then $2 \leftrightarrow 3$ together pass three things round, and one is back only after three times. But the group of all moves has $8$ elements, and in a group with $8$ elements no element has order $3$.
 
-That does not say that these two exchanges do not run on *any* wheels. They do, as we shall see.
+The same holds on any wheels, also if more things are added that both exchanges leave where they are. A move that exchanges just two settings must turn a wheel of size $2$, at one setting of the wheels above, and no wheel below it may have more than one setting. So two different moves of this kind exchange two pairs without a common setting.
+
+But the *group* that the two exchanges generate does run on wheels, as we shall see. There it acts on six settings, and each of the two exchanges swaps three pairs of them.
 :::
 
 # Rounds
@@ -125,9 +127,9 @@ Prove it. Where does one need that the first $j$ wheels are not turned?
 +++ A hint
 By how much does $a$ turn the wheel $j + 1$? What does this depend on?
 +++ Ours
-The first $j$ wheels stand still with $a$ and with $b$, so also with the remainder. By how much $a$ turns the next wheel depends only on what the first $j$ wheels show. These show the same all the time. So $a$ turns it by the same number $c$ when it is done as when it is undone, and $b$ does so with a number $d$. Together it is $c + d - c - d = 0$.
+The first $j$ wheels stand still with $a$ and with $b$, so also with the remainder. By how much $a$ turns the next wheel depends only on what the first $j$ wheels show. These show the same all the time. So doing $a$ turns it by a fixed number $c$, and undoing $a$ turns it by $-c$. For $b$ these numbers are $d$ and $-d$. Together it is $c + d - c - d = 0$.
 
-If an upper wheel turned in between, undoing $a$ would see something else there, and it could turn the wheel by another number than doing $a$.
+If an upper wheel turned in between, undoing $a$ could see something else there than doing $a$ did. Then the two numbers need not cancel.
 :::
 
 So let us play in rounds. Choose $16$ moves, for example, and write them in a row. In the first round form the remainder of the first and the second, of the third and the fourth, and so on. That leaves $8$ moves. In the second round do the same with these $8$. And so on, until one move is left.
@@ -160,7 +162,7 @@ From $(a, b)$ go with $A$ to $(0, b)$. There $B$ turns the lower wheel by $3^0 =
 The remainder: begin with $(a, b)$. After $A$ we are at $(a + 1, b)$, after $B$ at $(a + 1, b + 3^{a+1})$. Undoing $A$ leads to $(a, b + 3^{a+1})$, and undoing $B$ to $(a, b + 3^{a+1} - 3^a)$. So it turns the lower wheel by $3^{a+1} - 3^a = 2 \cdot 3^a$, and the upper one not at all. It does the same as $B$ done twice.
 :::
 
-So one opens such a lock from the top. When a wheel stands right, one goes on only with moves that no longer turn it. Remainders are such moves, and so is each button used as often as the size of the wheel.
+So one opens such a lock from the top. When the upper wheels stand right, one goes on with moves that leave them where they are now. At other settings such a move may turn them. How does one find moves that also leave the next wheel alone, as it stands now? If it has the size $m$, two kinds are certain: the remainder of any two of these moves, and each of them done $m$ times. In the lock all moves that leave the upper wheel alone are of these kinds. Elsewhere there can be others. Take two wheels of size $2$ and two buttons, each of which turns only its own wheel. Then every move done twice and every remainder of two moves does nothing. But the button of the lower wheel leaves the upper wheel alone, and one needs it.
 
 :::read R:dev.grp.solvable.commutators.order-of-factors | Does the order of the factors matter, and how much?
 What remainders know about a group as a whole, and why one can divide by them.
@@ -195,7 +197,7 @@ Let $G = G_0 \supset G_1 \supset \dots \supset G_k = \{e\}$ be a chain of subgro
 :::
 
 :::try digits
-Do it first for three books. Let $t_1$ exchange the places $1$ and $2$, and let $t_2$ carry each book one place on, from $3$ to $1$. Write $gh$ for "first $h$, then $g$". Show that each of the six rearrangements is $t_1^{a_1}t_2^{a_2}$ in exactly one way. Now exchange the places $2$ and $3$ in addition, that is, multiply from the left by this exchange $h$. What happens to $(a_1, a_2)$?
+Do it first for three books. Let $t_1$ exchange the places $1$ and $2$, and let $t_2$ carry each book one place on, from $3$ to $1$. Write $gh$ for "first $h$, then $g$". Show that each of the six rearrangements is $t_1^{a_1}t_2^{a_2}$ for exactly one pair with $a_1$ from $0, 1$ and $a_2$ from $0, 1, 2$. Now exchange the places $2$ and $3$ in addition, that is, multiply from the left by this exchange $h$. What happens to $(a_1, a_2)$?
 +++ A hint
 The three powers of $t_2$ are the even rearrangements. How does one get the odd ones?
 +++ Another hint
@@ -326,7 +328,7 @@ For if it ran on $k$ wheels, after $k$ rounds nothing could be left. But we can 
 
 With four books this trick fails, for one needs two onlookers, and there is only one.
 
-Chance does not see this. If one lets chance choose the rearrangements, five books are back after five rounds [in $83$ of $100$ cases](R:dev.grp.solvable.rounds.four-books), and after seven rounds in more than $999$ of $1000$. Somebody who only tries will believe that ten rounds are always enough. For a statement about *all* choices, chance is a poor adviser.
+Chance does not see this. If one chooses the rearrangements independently, each of the $120$ with the same chance, five books are back after five rounds [in about $83$ of $100$ cases](R:dev.grp.solvable.rounds.four-books), and after seven rounds in more than $999$ of $1000$. Somebody who only tries will believe that ten rounds are always enough. For a statement about *all* choices, chance is a poor adviser.
 
 ## Five books that do run
 
@@ -344,7 +346,7 @@ The rearrangements $x \mapsto 2^a(x + b)$ with $a$ on the clock $4$ and $b$ on t
 If one doubles afterwards, one has $2^{a+1}(x + b)$. So $(a, b)$ becomes $(a + 1, b)$. If one turns afterwards, one has $2^a(x + b) + 1 = 2^a(x + b + 2^{-a})$. So $b$ becomes $b + 2^{-a} = b + 3^a$, for $2 \cdot 3 = 1$ on the clock $5$. These are the buttons $A$ and $B$ of the lock. From $(0, 0)$ they lead to every setting, so they generate all $20$.
 :::
 
-If a group *that runs on wheels* brings every book to every place, it has at most these $20$ elements, up to the numbering of the books. That goes back to Évariste Galois: if a group of rearrangements of $p$ things, with a prime $p$, is solvable and brings each thing to each place, then after a suitable numbering all its elements have the form $x \mapsto cx + d$ on the clock $p$. He needed it for equations, and [for them it says](A:fld.inverse-galois.prime-degree) which equations of prime degree can be solved with roots. An equation with rational coefficients can be solved with roots exactly if the group that belongs to it runs on wheels. That is where the word solvable comes from. If one already has the numbers $z$ with $z^m = 1$ that one needs, then each wheel of a prime size $m$ is one $m$-th root that has to be drawn.
+If a group *that runs on wheels* brings every book to every place, it has at most these $20$ elements, up to the numbering of the books. That goes back to Évariste Galois: if a group of rearrangements of $p$ things, with a prime $p$, is solvable and brings each thing to each place, then after a suitable numbering all its elements have the form $x \mapsto cx + d$ on the clock $p$. He needed it for equations. For an irreducible polynomial of prime degree with rational coefficients it says: [it can be solved with roots](A:fld.inverse-galois.prime-degree) exactly if its roots can be numbered in such a way. In general a polynomial with rational coefficients that is not constant can be solved with roots [exactly if its group runs on wheels](A:fld.galois.radicals). That is where the word solvable comes from. And the wheels tell which roots to draw. First add the numbers $z$ with $z^m = 1$ that one needs. The group over this larger field may be smaller. Take a chain for it whose quotients are clocks of prime sizes. Then each quotient with $m$ elements belongs to a step that [one $m$-th root](A:fld.galois.kummer) can make.
 
 :::answer 2
 **What can be built from wheels if each one is moved only by those above it?** What is it about five books that four do not have?
@@ -383,18 +385,22 @@ If one multiplies from the left by the matrix with $u, v, w$, then $a$ becomes $
 As $a$ and $b$ do not influence each other, both stand still after the first round. Then only $c$ is left, and after the second round nothing. So two rounds suffice, although there are three wheels. One round does not, for the matrices do not all commute.
 :::
 
-So wheels that lie side by side may be counted as one *layer*. The number of rounds is at most the number of layers. For the sheet and for these matrices it is $2$.
+For larger matrices of this kind, of any fixed size, take the entries above the diagonal in the order of their distance from it, the nearest first. If one multiplies $X$ from the left by $U$, the entry $X_{ij}$ grows by
+$$U_{ij} + \sum_{i < r < j} U_{ir}X_{rj} .$$
+The entries $X_{rj}$ in this sum are nearer to the diagonal, so they stand further up. So this is a move.
+
+So wheels that lie side by side may be counted as one *layer*. The number of rounds is at most the number of layers. For the sheet and for the matrices of the task there are two layers, and two rounds are needed. For matrices with $n \ge 1$ rows the entries at the same distance from the diagonal form a layer, so there are $n - 1$ layers.
 
 What about a ball, held at its centre? There are no wheels for its turns. It can be turned like a [dodecahedron](A:grp.actions.dodecahedron-is-a5) that sits in it. Each of the $60$ turns of the dodecahedron rearranges five cubes that are inscribed in it, and all even rearrangements occur, the rings of three as well. So the turns of a ball contain a group that never comes to rest. *A sheet of paper runs on wheels, and a ball does not.*
 
 :::try sub
-The last conclusion used something: if a group runs on wheels, so does each of its subgroups. Why is that clear? Show also that a quotient $G/N$ of a finite group $G$ that runs on wheels does so too. Why is that not clear?
+The last conclusion used something: if a group runs on wheels, so does each of its subgroups. Why is that clear? Show also that a quotient $G/N$ of a finite group $G$ that runs on wheels does so too. Why does one need an argument for that?
 +++ A hint
 For the quotient use the rounds and not the wheels.
 +++ Ours
 A subgroup consists of some of the moves, and they are moves of the same clockwork.
 
-A quotient does not consist of moves. A class $gN$ contains many moves, and they may turn a wheel by different numbers. But rounds are no problem: a remainder of classes is the class of the remainder. If in $G$ nothing is left after $k$ rounds, then nothing is left in $G/N$. So $G/N$ is solvable, and as it is finite, it has wheels, though quite different ones.
+The elements of a quotient are classes and not moves. If $N \ne \{e\}$, a class $gN$ contains several moves, and they need not agree on the settings. So if one lets a class act as one of its moves, the result can depend on the move, and this need not give an action of the quotient on the old clockwork. But rounds are no problem: a remainder of classes is the class of the remainder. If in $G$ nothing is left after $k$ rounds, then nothing is left in $G/N$. So $G/N$ is solvable, and as it is finite, it has wheels, possibly different ones.
 :::
 
 # Machines that forget
@@ -402,9 +408,9 @@ A quotient does not consist of moves. A class $gN$ contains many moves, and they
 
 So far every move could be undone. The machines around us are not like that. A door that is pushed shut is shut, whether it was open before or not. How can one build *any* machine from simple parts?
 
-A **machine** here has finitely many states and finitely many buttons. In each state each button leads to a certain state. We build it again from parts, one under another. When a button is pressed, each part gets an order that depends on the button and on what the parts above show. But now we allow a second kind of part next to the wheels: a **switch**. It shows $0$ or $1$, and there are three orders for it: *leave*, *set to $0$*, *set to $1$*. The last two forget what was there before.
+A **machine** here has finitely many states, at least one, and finitely many buttons. In each state each button leads to a certain state. We build it again from parts, one under another. When a button is pressed, each part gets an order that depends on the button and on what the parts above show. But now we allow a second kind of part next to the wheels: a **switch**. It shows $0$ or $1$, and there are three orders for it: *leave*, *set to $0$*, *set to $1$*. The last two forget what was there before. From now on we build with finitely many parts, and every part has only finitely many settings. So the endless wheels are not allowed any more.
 
-Our machine may have more settings than are needed. It is enough if one can read from them in which state the original machine is.
+Our machine may have more settings than are needed. We use a set of settings that no button leaves. From each of them one can read a state of the original machine, every state can be read from at least one, and each button changes the settings in such a way that the state changes as it should.
 
 :::try door
 A counter counts visitors, but only up to $3$: it has the states $0, 1, 2, 3$, a button *one more*, which leads from $3$ to $3$, and a button *clear*, which leads to $0$. Build it from switches alone.
@@ -464,13 +470,13 @@ So the upper part is only rearranged, and the lower one is only left or set. The
 The upper parts show rearrangements of $n$, of $n - 1$, and so on down to $2$ things. And up to four things these run on wheels.
 
 :::law Four states and five
-Every machine with at most four states can be built from wheels and switches. There is a machine with five states that cannot.
+Every machine with at most four states can be built from wheels and switches. There is a machine with five states that cannot. (There are finitely many parts, each with finitely many settings.)
 :::
 
 For the second half take five books of which one looks only at a single one: the state is its place. The buttons are the $20$ rings of three.
 
 :::try switches
-Suppose that this machine has been built from $k$ parts, wheels and switches. A *row* of buttons is pressed one after the other. We count only settings that really occur, so that from each of them one can read the place. For each row look at the set of all settings that are possible after it, whichever of these settings one begins with. Choose a row $z$ for which this set has as few elements as possible, and call the set $X$.
+Suppose that this machine has been built from $k$ parts, wheels and switches. A *row* of buttons is pressed one after the other. Here $k$ is finite, and so is the number of settings of each part. We count only the settings that are used: no button leads out of them, and from each of them one can read the place. For each row look at the set of all settings that are possible after it, whichever of these settings one begins with. Choose a row $z$ for which this set has as few elements as possible, and call the set $X$.
 
 (a) Show: for each row $w$ there is a row that begins with $w$, moves the books like $w$, and rearranges the settings in $X$ among themselves.
 
@@ -510,7 +516,7 @@ So there are switches, wheels, and those simple groups that do not run on wheels
 So five books are not a curiosity. They are the first building stone that wheels and switches cannot replace.
 
 :::read R:dev.grp.solvable.five-objects.four-switches | What can five objects compute?
-What five books can do because they never come to rest: they can tell whether any number of switches are all on.
+For any number $n \ge 1$ of switches, five books can tell in fewer than $4n^2$ steps whether all are on. One joins two halves by a remainder, again and again. With five books one can choose the halves so that a ring of three is left each time if all switches in them are on, and nothing if one is off.
 :::
 
 # How common are wheels?
@@ -543,11 +549,11 @@ The second one took $255$ pages. It is remarkable what it says: to find a finite
 By the first two theorems the size of a group that does not run on wheels must be even and have at least three different primes. Below $100$ these are $30, 42, 60, 66, 70, 78, 84, 90$, and of them [only $60$ occurs](R:dev.grp.solvable.orders.harmless-numbers).
 
 :::read R:dev.grp.solvable.maximal.friends-and-layers | How large can the step to a maximal subgroup be?
-If the layers are chosen as thick as possible, each is a space over a clock of prime size. What this says about the largest subgroups.
+In a finite solvable group, refine a chain of subgroups that are normal in the whole group until no more of them can be put in between. Then each quotient is a vector space over a clock of prime size. What this says about the largest subgroups.
 :::
 
 :::read R:dev.grp.solvable.hall.several-primes | May one ask for the parts of several primes at once?
-In a group that runs on wheels one can keep the wheels of some primes and stop the others.
+Choose some primes. A finite solvable group has a subgroup whose size is exactly the part of the group's size that belongs to these primes.
 :::
 
 # Your turn
@@ -562,7 +568,9 @@ The turns that send each axis to itself are four. The three axes can be rearrang
 +++ Ours
 A turn rearranges the three axes, and all $6$ rearrangements occur. The turns that leave each axis in its place are the half turns about the axes and the one that does nothing, four together, and they commute.
 
-So the first wheel, of size $2$, says whether the rearrangement of the axes is even. The second one, of size $3$, says by how much the axes have been passed round. Two wheels of size $2$ below say which of the four turns is still to be added. These are the wheels of the four books. For the cube has four diagonals, and each turn rearranges them like books.
+Fix a quarter turn $A$ that exchanges the first two axes, and a turn $B$ that passes the three axes round. The six rearrangements of the axes are those of $A^iB^j$ with $i$ from $0, 1$ and $j$ from $0, 1, 2$. So for a turn $R$ the first wheel, of size $2$, shows $i$: whether the rearrangement of the axes is even. The second one, of size $3$, shows $j$. What is left is $(A^iB^j)^{-1}R$, and it leaves each axis in its place. Two wheels of size $2$ say whether it reverses the first axis and whether it reverses the second one. The third axis is then settled, since a turn that leaves each axis in its place reverses none or two of them.
+
+These are digits as in the law, for the chain of sizes $24, 12, 4, 2, 1$. Below the four turns stand the two that do not reverse the first axis. So the wheels have the same sizes as those of the four books. For the cube has four diagonals, and each turn rearranges them like books.
 :::
 
 :::try order
@@ -582,13 +590,13 @@ For the second part follow the wheels from the top. After $m_1$ times wheel $1$ 
 +++ A hint
 With at most $5$ settings there are few possibilities for the sizes.
 +++ Ours
-No. We need not count wheels of size $1$, for they do not move. With at most $5$ settings there is one wheel, or there are two of size $2$. The moves of one wheel commute, but the rearrangements of three books do not. The two wheels of size $2$ have $8$ moves, and $6$ does not divide $8$.
+No. We need not count wheels of size $1$, for they do not move. With at most $5$ settings there is no wheel, or one, or there are two of size $2$. Without a wheel there is only one move. The moves of one wheel commute, but the rearrangements of three books do not. The two wheels of size $2$ have $8$ moves, and $6$ does not divide $8$.
 
 So a machine for a group may need more settings than the group has things to move. Here the wheels show more than the places: they show the element of the group.
 :::
 
 :::try needed
-**No round too many.** Take all moves of a clockwork with $k$ wheels of size $2$. We know that $k$ rounds always suffice. Show that $k - 1$ rounds do not always suffice.
+**No round too many.** Let $k \ge 1$, and take all moves of a clockwork with $k$ wheels of size $2$. We know that $k$ rounds always suffice. Show that $k - 1$ rounds do not always suffice.
 +++ A hint
 Below the first wheel there are two clockworks with $k - 1$ wheels: the one that is used when the first wheel shows $0$, and the one that is used when it shows $1$.
 +++ Another hint
@@ -605,7 +613,7 @@ So the first round can leave moves that do *whatever we like* where the first wh
 
 **Almost all?** Among the groups with at most $2000$ elements nearly all have $1024$. Many believe that this goes on: if one counts all groups with at most $n$ elements, the share of those whose size is a power of $2$ comes closer and closer to $1$. Nobody has proved it.
 
-**How many layers?** For a machine that forgets one may ask how often layers of wheels and books must alternate with layers of switches. Is there a method that finds the smallest number for every machine? The question was open for more than fifty years. In June 2024 Stuart Margolis, John Rhodes and Anne Schilling [announced a proof](https://arxiv.org/abs/2406.18477) that there is one.
+**How many layers?** Build a machine from finitely many blocks, one under another, each with finitely many settings. In some blocks all parts are switches, and in the others every part only rearranges its settings. What is the least number of blocks of the second kind, if blocks of switches may stand before, between and after them? This number is called the *complexity* of the machine, after Krohn and Rhodes. Is there a method that finds it for every machine? The question was open for more than fifty years. In June 2024 Stuart Margolis, John Rhodes and Anne Schilling [announced a proof](https://arxiv.org/abs/2406.18477) that there is one.
 
 :::answer 3
 **What can be built from wheels if each one is moved only by those above it?** Answer for the last time. How does one recognise it, how does one build it, and what is the smallest thing that cannot be built?
@@ -616,7 +624,7 @@ So the first round can leave moves that do *whatever we like* where the first wh
 
 Many groups are of this kind: all whose size is a power of a prime, all of odd size, and more than $99$ of $100$ among the small ones. The motions of a sheet of paper are of this kind too, with endless wheels.
 
-The smallest group that cannot be built are the even rearrangements of five books. There a ring of three is what is left of two rings of three, and so something is left for ever. No clockwork, however large, can do what five books do, and switches that forget do not help. With them one can build every machine that has at most four states. From five states on there are machines that also need such building stones as the five books.
+The smallest group that cannot be built are the even rearrangements of five books. There a ring of three is what is left of two rings of three, and so something is left for ever. No clockwork, however large, can do what five books do, and switches that forget do not help. From wheels and switches one can build every machine that has at most four states. If one uses finitely many parts, each with finitely many settings, then from five states on there are machines that also need such building stones as the five books.
 :::
 
 :::found
@@ -627,6 +635,6 @@ The smallest group that cannot be built are the even rearrangements of five book
 - A finite group runs on wheels exactly if it is solvable
 - Five books run on no wheels, and neither do the turns of a ball
 - Every machine with at most four states, built from wheels that never forget and switches that never turn
-- A machine with five states that cannot be built so
+- A machine with five states that cannot be built so from finitely many parts with finitely many settings
 - Every group with $p^k$ elements runs on $k$ wheels of size $p$
 :::

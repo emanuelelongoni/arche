@@ -30,6 +30,8 @@ python3 tools/render_development.py library/developments/<id>.md
 
 This writes `<id>.html` beside the source. The page loads its typesetting from a CDN, so it needs a network connection; with `--assets DIR` (holding marked 12.0.2 and KaTeX 0.16.11 files, see the tool's docstring) it inlines them and works offline. The HTML is a build product and is not committed.
 
+**How good it has to be, and how it gets there.** Three passes by three sessions, draft, lift and spark, and then a check: [docs/quality](../../docs/quality/README.md). Its checklist is the bar. This file describes the form.
+
 ## The new form (prototype)
 
 The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first two are `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A reading"; read it in the web app, since `tools/render_development.py` does not know these forms.
@@ -75,7 +77,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 
 **Check the reading, not only the mathematics.**
 
-1. `python3 tools/lint_readings.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, lists that run along a line, a guess that is not answered, Yes and No under a question that they do not answer, and a page that no other page links to.
+1. `python3 tools/form.py` names the file and line of each mark that the site does not know; it must find none before a merge. `python3 tools/lint_readings.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, lists that run along a line, a guess that is not answered, Yes and No under a question that they do not answer, and a page that no other page links to.
 2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. Tell it what a reader of this page knows. It reports each word used before it is explained, each place where it was lost, each question with a second honest meaning, each sentence that it can refute, the name under which it would look the subject up, and what stuck. One such reading of three merged pages found six sentences to repair, and all three pages lacked a standard name. If an inquiry has many readings, do this at least for its first and its hardest, and look for the same faults in the others.
 3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways. A displayed formula wider than the column hides its end, often the part that the next sentence uses: `node scripts/wide.mjs http://localhost:3190 <id>`, in `web/` with the site running, finds these at 1280 px. Break them over two lines.
 4. In a map of proofs, read each strut as a claim: what stands lower must suffice for what stands on it. "The products agree when" does not carry a count that needs "exactly when".

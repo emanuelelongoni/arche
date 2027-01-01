@@ -23,3 +23,16 @@ references:
 - grp.nilpotent.maximal-subgroups-normal
 - grp.nilpotent.p-groups-nilpotent
 - grp.zoo.f20
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The witness is the group $F_{20}$ of maps $x \mapsto ax+b$ of $\mathbb{F}_5$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Both $\Phi(G)$ and $\Phi(H)$ are computed as intersections of maximal subgroups.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Each point stabiliser has index $5$ and is therefore a maximal subgroup of $F_{20}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of the cyclic group $H$ of order $4$ show that its only maximal subgroup has order $2$.

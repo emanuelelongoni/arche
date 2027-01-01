@@ -161,7 +161,7 @@ export const pieces = {
       kName.setAttribute("x", f1(k[0] * (1 + 26 / Math.hypot(...k))));
       kName.setAttribute("y", f1(k[1] * (1 + 26 / Math.hypot(...k)) + 7));
       hand.draw();
-      says.innerHTML = inline(`The distance from $p$ to $q$ is $\\varepsilon$, and $\\varepsilon$ is ${Math.round((100 * eps) / R)} % of $r$. The point $q$ divides the segment from $k$ to $d$ in the ratio $\\varepsilon : (r - \\varepsilon)$.`);
+      says.innerHTML = inline(`The distance from $p$ to $q$ is $\\varepsilon$, and $\\varepsilon$ is ${X.partWords(eps)} of $r$. The point $q$ divides the segment from $k$ to $d$ in the ratio $\\varepsilon : (r - \\varepsilon)$.`);
     };
     box.append(side(slider("Direction of the blue line", -85, 85, 1, tilt, (v) => ((tilt = v), draw())), slider("Size of ε", 6, 50, 1, eps, (v) => ((eps = v), draw())), says));
     draw();
@@ -174,7 +174,7 @@ export const pieces = {
     const grid = S("g", {}, svg), one = S("path", { class: "cells__form cells__form--one" }, svg), two = S("path", { class: "cells__form cells__form--two" }, svg);
     const big = (form) => join(form.map((p) => p.map((v) => v * K)), "Z");
     one.setAttribute("d", big(fixed));
-    const hand = grip(svg, { label: () => "Second form", cls: "cells__hand", step: 6, at: () => at.map((v) => v * K), to: ([x, y]) => ((at = [Math.max(0.33, Math.min(0.67, x / K)), Math.max(0.27, Math.min(0.73, y / K))]), draw()) });
+    const hand = grip(svg, { label: () => "Second form", cls: "cells__hand", step: 6, at: () => at.map((v) => v * K), to: ([x, y]) => ((at = [Math.max(0.335, Math.min(0.665, x / K)), Math.max(0.27, Math.min(0.73, y / K))]), draw()) });
     const draw = () => {
       const second = X.moved(X.egg, at, size), a = X.table(fixed, n), b = X.table(second, n), h = K / n;
       grid.replaceChildren();

@@ -34,7 +34,7 @@ Every element $g$ gives a symmetry, the [conjugation](/read/dev.grp.self.no-thre
 :::pause
 Is this so for the square? Let $G$ be the group of its eight motions. The group of the symmetries of $G$ also has eight elements, and the two groups are even isomorphic.
 +++
-No. The half turn $r^2$ commutes with everything. So conjugation by $r^2$ is the identity, and $g \mapsto c_g$ is not injective. The two groups are isomorphic by chance, by another map.
+No. The half turn $r^2$ commutes with everything. So conjugation by $r^2$ is the identity, and $g \mapsto c_g$ is not injective. The two groups are isomorphic by another map. [Send the quarter turn $r$](/atom/grp.zoo.d4-automorphisms) to the symmetry that leaves $r$ alone and carries a reflection $s$ to $rs$, and send $s$ to the symmetry that carries $r$ to $r^{-1}$ and leaves $s$ alone. The first has order four, the second has order two, and conjugation by the second turns the first into its inverse.
 :::
 
 :::atom grp.permutations.complete-group | Complete groups
@@ -122,7 +122,7 @@ So they have something in common. The common part is normal in both, and both ar
 ::live grp-aut/towers
 
 :::recall own
-This was your group. If only $e$ commutes with all its elements, the step to its symmetries keeps this property. If some other element does, too, nothing that we have shown says how its row goes on.
+This was your group. If only $e$ commutes with all its elements, the step to its symmetries keeps this property. If some other element does, too, the map $g \mapsto c_g$ is not injective already at the first step, and the theorem says nothing about the groups that follow.
 :::
 
 ::drills repair
@@ -134,7 +134,7 @@ For the octagon the theorem says nothing. In its group the half turn commutes wi
 For finite groups in which only $e$ commutes with everything, more is known. Wielandt proved in 1939 that the sequence [always reaches a complete group](/atom/grp.self.eg-towers) after finitely many steps. We only report this. For infinite groups it can take longer than all finite steps, and the last problem has an example.
 
 :::recall guess
-The rows of the pentagon and of $A_5$ stand still because every symmetry there is a conjugation from inside, by exactly one element. For the square only the numbers stand still.
+After one step the pentagon has reached a group with $20$ elements and $A_5$ one with $120$. Every symmetry of these new groups is conjugation by exactly one of their elements. So from there on the rows stand still. For the square every group in the row is a copy of the first one, but at every step the half turn goes to the identity. So the row never comes to rest.
 :::
 
 :::write whole-proof proof | A complete group splits off
@@ -158,7 +158,7 @@ This, too, is [a theorem with a name of its own: a complete normal subgroup is a
 - Equal numbers do not mean that a process has stopped. Ask for the map.
 - Complete: only $e$ commutes with everything, and every symmetry comes from inside.
 - The rule $fc_gf^{-1} = c_{f(g)}$ turns symmetries into conjugations, one floor higher.
-- *Correct and compare.* If an unknown map agrees with a known one on a part, take the known one away. What is left does nothing on this part. Often it then does nothing at all.
+- *Correct and compare.* If an unknown map agrees on a part with a known one that can be undone, undo the known one afterwards. What is left does nothing on this part. Often it then does nothing at all.
 
 ## Problems
 

@@ -37,8 +37,11 @@ piles:
     - 0
     - 2
     - 4
-    explanation: Three separate copies are a covering too, for nothing was said about being in one piece. For $t > 0$ every
-      fibre is infinite, but over an arc around $1$ lies a piece that ends at $0$.
+    explanation: Over the arc of all $e(t)$ with $a < t < b$, where $b - a < 1$, the map $z \mapsto z^3$ has three separate
+      arcs, from $e(\frac{a + k}{3})$ to $e(\frac{b + k}{3})$ for $k = 0, 1, 2$, and it maps each homeomorphically onto the
+      arc. Three separate copies are a covering too, for nothing was said about being in one piece. On $0 < t < 3$ there are
+      two points over $1$ and three over $-1$. For $t > 0$ every fibre is infinite, but over an arc around $1$ lies a piece
+      that ends at $0$.
     lean:
       status: open
       scope: To be written.
@@ -83,8 +86,9 @@ piles:
   title: Follow the path
   show: 2
   place: after the theorem on polynomials
-  note: '*Begin above, and go to the nearest point over the shadow each time.* The end above depends on the beginning above
-    and on the path below, up to deformation.'
+  note: '*For a covering, begin at the chosen point above. Cut the path into pieces that lie in evenly covered sets, and stay
+    in one sheet during each piece.* If the beginning above is fixed, the end above does not change when the path below is
+    deformed with both ends fixed. A map that is not a covering may lose the path.'
   items:
   - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/end-of-lift
     marks:
@@ -123,8 +127,8 @@ piles:
       load: 1
       belief: A closed path has a closed lift.
     form: numbers
-    question: Let $p(z) = z^2$, from the plane without $0$ to itself. Let $\gamma$ go once around $0$ from $4$ to $4$, counterclockwise
-      on a circle.
+    question: Let $p(z) = z^2$, from the plane without $0$ to itself. Let $\gamma(s) = 4 e(s)$ for $0 \le s \le 1$, with $e(s)
+      = \cos 2 \pi s + i \sin 2 \pi s$.
     rows:
     - How many points lie over $4$?
     - Where does the lift end that begins at $2$?
@@ -133,8 +137,7 @@ piles:
     - '2'
     - '-2'
     - '2'
-    explanation: The lift moves on the circle of radius $2$ with half the angular speed. After one round below it has made
-      half a round above.
+    explanation: The lift from $2$ is $2 e(\frac s2)$. After one round below it has made half a round above.
     lean:
       status: open
       scope: To be written.
@@ -150,7 +153,8 @@ piles:
       belief: The exceptional values are the zeros of the derivative.
     form: choice
     many: true
-    question: For which numbers $w$ has the equation $z^4 - 2 z^2 = w$ fewer than four solutions?
+    question: Let $f(z) = z^4 - 2 z^2$. For which numbers $w$ has the equation $f(z) = w$ fewer than four different complex
+      solutions?
     options:
     - $w = 0$
     - $w = -1$
@@ -188,8 +192,8 @@ piles:
     - The lift has a value at the time $\tau$, by continuity.
     - Near this value $p$ can be inverted. So the lift goes on beyond $\tau$, unless $\tau = 1$.
     answer: 2
-    explanation: For times before $\tau$ the lift exists. But its points above may run off without a limit in $E$, like the
-      ant that comes to the end of the wire.
+    explanation: For each $s < \tau$ there is a lift on $[0, s]$. Even if all these lifts agree where they are both defined,
+      the points above may run off without a limit in $E$, like the ant that comes to the end of the wire.
     lean:
       status: open
       scope: To be written.

@@ -12,6 +12,8 @@ export interface Space {
   matrix(key: string): Matrix | null;
   toLayer(x: number, y: number): [number, number];
   watch(f: () => void): () => void;
+  /** How often the page has changed since: what was found on it before may be gone. */
+  turn?(): number;
   /** For a space one can move about in. */
   pan?(dx: number, dy: number): void;
   zoom?(x: number, y: number, by: number): void;
@@ -38,7 +40,9 @@ export const titleOf = (h: Element | null) => (h ? (h.getAttribute("data-plain")
 export function pageSpace(box: HTMLElement): Space {
   let index = new Map<string, HTMLElement>();
   let keys = new Map<HTMLElement, string>();
+  let turn = 0;
   const read = () => {
+    turn++;
     index = new Map();
     keys = new Map();
     const seen = new Map<string, number>();
@@ -56,10 +60,13 @@ export function pageSpace(box: HTMLElement): Space {
   };
   read();
   return {
+    turn: () => turn,
     anchorAt(_, y) {
       let best: HTMLElement | null = null;
       let near = Infinity;
       for (const el of index.values()) {
+        // To ask for the place of something in a shut fold has the whole fold laid out, and a page may have dozens.
+        if (el.checkVisibility?.() === false) continue;
         const r = el.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         // The nearest passage up or down, and of several the smallest.

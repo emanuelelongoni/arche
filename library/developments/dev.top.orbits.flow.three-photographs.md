@@ -20,7 +20,9 @@ What did the lamp do between the photographs? Would you say the same if the thir
 
 Let $\varphi_t(x)$ be the place at which the lamp is $t$ seconds after it was at $x$. If one lets it move for $t$ seconds and then for another $s$ seconds, this is the same as $s + t$ seconds at once. So
 $$\varphi_0(x) = x, \qquad \varphi_s\bigl(\varphi_t(x)\bigr) = \varphi_{s+t}(x).$$
-If this holds for all times $s$ and $t$, negative ones as well, and if $\varphi_t(x)$ depends continuously on $t$ and $x$ together, we call $\varphi$ a *flow*. The motions given by differential equations $x' = f(x)$ are of this kind, provided that each start has exactly one solution and that this solution lasts for all times.
+If this holds for all times $s$ and $t$, negative ones as well, and if $\varphi_t(x)$ depends continuously on $t$ and $x$ together, we call $\varphi$ a *flow*. A differential equation $x' = f(x)$ gives a motion of this kind if every start has exactly one solution, if this solution lasts for all times, and if it depends continuously on the time and the start together. The law then holds because a solution that starts later is again a solution.
+
+From here on the lamp moves in a *Hausdorff space*. This means that two different places have neighbourhoods without a common point. In a metric space this is always so.
 
 :::pause examples
 Which flows are these: $\varphi_t(x) = x + t$ on the circle of the length $1$, and $\varphi_t(x) = e^tx$ on the line? What do the single points do?
@@ -72,7 +74,7 @@ The numbers $m + \frac32n$ are the multiples of $\frac12$. The smallest one that
 
 ## Three kinds of motion, and no more
 
-What did we use about the numbers $1$ and $\sqrt2$? The set $G$ is a subgroup of $\mathbb R$, and it is closed: if the times $t_n$ belong to $G$ and converge to $t$, then $\varphi_t(x) = \lim \varphi_{t_n}(x) = x$. There are not many such sets.
+What did we use about the numbers $1$ and $\sqrt2$? The set $G$ is a subgroup of $\mathbb R$, and it is closed: if the times $t_n$ belong to $G$ and converge to $t$, then $\varphi_{t_n}(x) = x$ converges to $\varphi_t(x)$ and to $x$. In a Hausdorff space a sequence has at most one limit, so $\varphi_t(x) = x$. There are not many such sets.
 
 :::write closed-groups proof | The closed groups of numbers
 Let $G$ be a closed subgroup of $\mathbb R$. Show that $G$ is $\{0\}$, or all of $\mathbb R$, or consists of the multiples of one number $p > 0$.
@@ -97,9 +99,10 @@ In the second case the orbit is a circle. More exactly, going along the orbit fo
 Let $\varphi$ be a flow on a Hausdorff space and $x$ a point. Exactly one of these is true: $x$ is fixed; or there is a $p > 0$ such that $\varphi_s(x) = \varphi_t(x)$ exactly if $s - t$ is a multiple of $p$, and the orbit is homeomorphic to a circle; or $\varphi_s(x) \ne \varphi_t(x)$ for all $s \ne t$.
 :::
 
-That the space is a *Hausdorff space* means that two different places have neighbourhoods without a common point. We need it so that a sequence cannot have two limits. In a metric space this is always so.
+In the third case the lamp never comes back *exactly*. It may still come as close as one likes, again and again. For example, on the surface of a ring one can go round in both directions at once, with speeds whose quotient is not a fraction. [Such a way never closes, and it comes near every place of the surface.][^winding]
 
-In the third case the lamp never comes back *exactly*. It may still come as close as one likes, again and again. For example, on the surface of a ring one can go round in both directions at once, with speeds whose quotient is not a fraction. Such a way comes near every place of the surface.
+[^winding]: Measure both directions in turns, up to whole turns, and let the lamp be at $(t, \alpha t)$ at the time $t$, with $\alpha$ irrational. If it were back at a time $t \ne 0$, then $t$ and $\alpha t$ would both be whole, and $\alpha$ would be a fraction.
+  Now let $(u, v)$ be any place. At the times $t = u + n$ with whole $n$ the first number is exactly right. The second is $\alpha u + \alpha n$. The numbers $\alpha n + m$ with whole $n$ and $m$ form a group. It is not made of the multiples of one number, since $1$ and $\alpha$ have an irrational quotient. So it has positive members as small as one likes, and its members come as near to $v - \alpha u$ as one likes.
 
 ## Which steps are photographs of a flow?
 
@@ -159,7 +162,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two return times whose quotient is not a fraction mean rest.
 - A flow has no tails, and two points never meet.
 - The steps of a flow have roots, and their cycles with two or more points come in whole circles.
-- To show that something is *not* the step of a flow, look for a cycle that stands alone or for two points that would have to meet.
+- To show that something is *not* the step of a flow, look for a cycle of two or more points that stands alone among the cycles of its length, or for two points that would have to meet.
 :::
 
 ## Problems

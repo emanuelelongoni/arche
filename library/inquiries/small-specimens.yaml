@@ -2,12 +2,12 @@
 - id: bells
   title: Ringing the changes
   question: |-
-    Four bells hang in a tower. They are rung in some order, then in another order, and so on. A bell is heavy, so from one row to the next each bell may only stay where it is or change places with its neighbour. No row may come twice.
+    Four bells hang in a tower. They are rung in some order, then in another order, and so on. A bell is heavy, so from one row to the next each bell may only stay where it is or change places with its neighbour. No row may come twice, except that at the end the first row returns.
 
     1. Exchange first and second, and at the same time third and fourth. Then exchange only second and third. Go on in turn. How many rows come before the first row returns? Write them down and draw the path of one bell.
-    2. Do the same with five bells, and with $n$ bells. How long does it take? Prove it. Which regular polygon is hidden here, and what are its corners?
+    2. Do the same with five bells, and with $n \ge 3$ bells: exchange first and second, third and fourth, and so on, all at once, and then second and third, fourth and fifth, and so on. A bell without a partner stays. Go on in turn. How long does it take? Prove it. Which regular polygon is hidden here, and what are its corners?
     3. The ringers want to ring all $24$ rows of four bells. Whenever your pattern would return, they make another exchange in place of the usual one. Find a way to ring all $24$ rows and return to the beginning. Explain it with cosets.
-    4. Which of the reachable rows can one tell apart if one hears only where the heaviest bell comes? If one hears only which two bells are neighbours?
+    4. Which of the $24$ rows can one tell apart if one hears only at which place the heaviest bell comes? And if one is told only which bells are neighbours, all pairs of them, but not in which order?
     5. How far do you get with five bells and $120$ rows?
   good:
     - "The number of rows in the second part is proved for every $n$, odd and even."
@@ -49,6 +49,6 @@
     - "The pieces that replace the arrows cannot be mixed up, and it is said why."
     - "The last part is a theorem with a proof, or it says exactly what is still missing."
   note: |-
-    In the plane and in space there is no figure whose motions form the quaternion group. A network is not bound to a space.
+    In the plane and in space there is no figure whose motions form the quaternion group $\{\pm1, \pm i, \pm j, \pm k\}$. For a finite group of motions leaves some point alone. Measure from this point. The motion $-1$ is not "nothing" and is its own inverse, so it turns some vector $v \ne 0$ into $-v$. Let $c$ be any of $\pm i, \pm j, \pm k$. Then $c^2v = -v$. As $c$ keeps lengths and angles, $v \cdot cv = cv \cdot c^2v = -(cv \cdot v)$, and this is $0$. The motion $-1$ also turns $iv$, $jv$ and $kv$ into their opposites, because it commutes with $i$, $j$ and $k$. So the same holds with each of these in place of $v$. And from each of the four vectors $v, iv, jv, kv$ to each other one leads such a $c$. So they stand at right angles to one another in pairs. That needs four dimensions. A network is not bound to a space.
   why: |-
     *Every group is the group of something.* The readings asked what a figure tells about its group. Here the figure is made to order.

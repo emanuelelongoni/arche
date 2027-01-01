@@ -2,7 +2,7 @@ id: x.grp.sylow.sylow-subgroups.14
 kind: problem
 cluster: sylow
 status: draft
-body: 'Let $N$ be a normal subgroup of a finite group $G$ such that $p$ does not divide $[G : N]$. Prove
+body: 'Let $p$ be a prime and $N$ a normal subgroup of a finite group $G$ such that $p$ does not divide $[G : N]$. Prove
   that every $p$-element of $G$ lies in $N$, and that $\mathrm{Syl}_p(N) = \mathrm{Syl}_p(G)$; in particular
   $n_p(N) = n_p(G)$.'
 source:
@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: It defines the $p$-elements whose containment in $N$ is claimed and the $p$-subgroups in the Sylow sets.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement compares $\mathrm{Syl}_p(N)$ and $\mathrm{Syl}_p(G)$ and their numbers.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $p$ does not divide the index $[G:N]$.

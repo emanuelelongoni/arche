@@ -17,3 +17,19 @@ source_proof_group:
 - grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-the-translations
 references:
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.products.centre-of-holomorph.proof-read-off-the-three-conditions
+  capability: reconstruct
+  reason: The comparison calls this the direct proof, working with pairs and the three conditions on a central element.
+- atom: grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-the-translations
+  capability: reconstruct
+  reason: The comparison calls this the centralising proof, which shows that the centre must lie in $\widehat{G}$.
+- atom: grp.products.semidirect-centre
+  capability: read
+  reason: The comparison describes the direct proof as an application of the general formula for the centre of a semidirect product.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: The centralising proof relies on the fact that what centralises the translations is itself a translation.
+- atom: tech.interpret-the-fixed-points
+  capability: apply
+  reason: The comparison identifies the move that rewrites commuting with a subgroup as being fixed under conjugation by it.

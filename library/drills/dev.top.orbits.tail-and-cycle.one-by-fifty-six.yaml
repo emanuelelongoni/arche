@@ -4,8 +4,7 @@ piles:
   title: Digits and remainders
   show: 2
   place: after the tool with the division
-  note: '*Follow the remainder.* Each step multiplies the remainder by $10$ and divides again. The digits begin to repeat exactly when a remainder comes
-    back.'
+  note: '*Follow the remainder.* Each step multiplies the remainder by $10$ and divides again. Find the first remainder that comes back. The block that repeats begins with the digit that belongs to its first visit, and the next copy begins with its return.'
   items:
   - id: dev.top.orbits.tail-and-cycle.one-by-fifty-six/divide-forty-four
     marks:
@@ -42,8 +41,7 @@ piles:
     form: yesno
     question: In the decimal digits of a fraction the digit $3$ stands at the places $4$ and $9$. Must the digits at the places $5$ and $10$ be equal?
     answer: false
-    explanation: The next digit depends on the remainder, not on the digit. In $\frac1{56} = 0.017857142\dots$ the $7$ is followed by an $8$ the first time
-      and by a $1$ the second time. Many remainders give the same digit.
+    explanation: The next digit depends on the remainder, not on the digit, and different remainders can give the same digit. In $\frac1{158} = 0.006329113924\dots$ the $3$ stands at the places $4$ and $9$. After the first comes a $2$ and after the second a $9$.
     lean:
       status: open
       scope: To be written.
@@ -58,19 +56,18 @@ piles:
       load: 2
       belief: A prime denominator always gives the longest block.
     form: choice
-    question: The decimal digits of $\frac1{97}$ repeat with a block of $p$ digits. Without a division, what is sure?
+    question: Let $p$ be the length of the shortest block with which the decimal digits of $\frac1{97}$ repeat. Which of these follows if one only counts the possible remainders?
     options:
     - $p = 96$
     - $p \le 96$
     - $p = 97$
     notes:
-    - 'There the block has only three digits: $\frac1{37} = 0.027027\dots$'
+    - Counting says how many remainders are possible. Does it say that all of them occur?
     - ''
     - How many remainders are possible?
     answer: 1
     explanation: 'The remainder $0$ does not occur, since the division never ends: $97$ divides no power of $10$. So there are at most $96$ different remainders,
-      and $t + p \le 96$. That $p$ is really $96$ is true, but one has to calculate to see it. A shorter block would be possible as well, as $\frac1{37}
-      = 0.027027\dots$ shows.'
+      and $t + p \le 96$. The count gives only this bound. That $p$ is really $96$ is true, but it needs a calculation. Square again and again and take remainders: $10^2, 10^4, 10^8, 10^{16}, 10^{32}$ have the remainders $3, 9, 81, 62, 61$. So $10^{48}$ has the remainder of $61 \cdot 62 = 3782$, which is one less than $39 \cdot 97$, and $10^{96}$ has the remainder $1$. Hence $p$ divides $96$. Every smaller divisor of $96$ divides $48$ or $32$, and neither $10^{48}$ nor $10^{32}$ has the remainder $1$. So $p = 96$. For $\frac1{37} = 0.027027\dots$ the same count gives $p \le 36$, and the block has three digits.'
     lean:
       status: open
       scope: To be written.
@@ -154,8 +151,7 @@ piles:
   title: Before one calculates
   show: 2
   place: after the theorem on fractions
-  note: '*Split the denominator.* The factors that the base contains make the tail. The rest makes the cycle: look for the first power of the base that
-    leaves the remainder $1$.'
+  note: '*Reduce the fraction, then split the denominator.* The prime factors that divide the base make the tail. The rest $q$ makes the cycle: look for the least $p \ge 1$ for which $q$ divides $b^p - 1$, where $b$ is the base.'
   items:
   - id: dev.top.orbits.tail-and-cycle.one-by-fifty-six/doubling-orbit
     marks:
@@ -191,11 +187,11 @@ piles:
       load: 2
       belief: The exponents of $2$ and $5$ are added.
     form: numbers
-    question: How many digits of $\frac1{550}$ stand before the block that repeats, and how long is the block? Do not divide. The denominator is $2 \cdot
+    question: How many decimal places of $\frac1{550}$ come before the earliest place from which the digits repeat in blocks for ever? And how long is the shortest block? Do not divide. The denominator is $2 \cdot
       5^2 \cdot 11$.
     rows:
-    - before the block
-    - length of the block
+    - places before the blocks
+    - length of the shortest block
     answer:
     - 2
     - 2
@@ -230,7 +226,7 @@ piles:
     - 0
     - 2
     explanation: 'A fraction in lowest terms has no tail exactly if its denominator is odd. $\frac3{10}$ has a tail of the length $1$: it goes to $\frac35$
-      and never comes back. For $\frac{\sqrt2}2$ all points of the orbit are different.'
+      and never comes back. The number $\frac{\sqrt2}2$ is no fraction, since $\sqrt2$ is none: from $u^2 = 2v^2$ it would follow that $u$ and $v$ are both even, also in lowest terms. So all points of its orbit are different.'
     lean:
       status: open
       scope: To be written.

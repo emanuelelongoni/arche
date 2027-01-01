@@ -27,3 +27,16 @@ source:
   last: 508
 references:
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The labels of order $2$ and order $3$, and the absence of an element of order $6$, use the order of an element.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: The initial description of all elements of finite order in the free product as conjugates of $a$, $b$ or $b^2$ comes from the theorem on torsion in free products.
+- atom: grp.free.free-product
+  capability: read
+  reason: Adding and merging entries at the ends of a sequence, as in $[b, a, b]$, uses multiplication of reduced sequences in a free product.
+- atom: grp.free.cyclically-reduced-sequence
+  capability: read
+  reason: The tests that even sequences have mixed ends and odd ones have equal-factor ends use the definition of a cyclically reduced sequence.

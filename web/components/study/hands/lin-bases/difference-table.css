@@ -1,0 +1,47 @@
+.diffs {
+  --w: 4.6em;
+  display: grid;
+  gap: 12px;
+  width: calc(4 * var(--w));
+  max-width: 100%;
+  margin: 0 auto;
+  font-size: 1.15em;
+  font-feature-settings: "tnum", "lnum";
+}
+.diffs > div {
+  display: flex;
+  margin-left: calc(var(--in) * var(--w) / 2);
+}
+.diffs > div > span {
+  flex: 0 0 var(--w);
+  text-align: center;
+}
+.diffs [data-edge] {
+  font-weight: 600;
+  color: var(--canopy-deep);
+}
+.diffs .scrub {
+  min-width: 2em;
+  padding-block: 7px;
+}
+.binom {
+  display: inline-grid;
+  margin: 0 0.05em;
+  padding: 0 0.32em;
+  font-size: 0.72em;
+  line-height: 1.05;
+  text-align: center;
+  vertical-align: middle;
+  border-inline: 1.3px solid currentColor;
+  border-radius: 50% / 45%;
+}
+@media (max-width: 720px) {
+  .diffs {
+    --w: 25%;
+    width: 100%;
+    font-size: 1.05em;
+  }
+  .diffs > div {
+    margin-left: calc(var(--in) * 12.5%);
+  }
+}

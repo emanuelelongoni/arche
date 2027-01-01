@@ -30,7 +30,7 @@ Repeat a symmetry of this space again and again. Is there a number $N$ such that
 
 One would like to argue like this. Each single point comes back near its place at some time. So one only has to wait for all of them.
 
-But there are infinitely many points, and each has its own times. When the one is at home, another is away. In the disc this did no harm, since all points turn together. *We need one time that is good for all points*, and then we should not look at the points at all.
+But there are infinitely many points, and a time that is good for one point may be bad for another. For example, change the second digit of exactly those lists that begin with $1$. This is a symmetry. After one step all lists that begin with $0$ are at home, and all others are $\frac14$ away. In the disc this did no harm, since all points turn together. *We need one time that is good for all points*, and then we should not look at the points at all.
 
 :::pause
 Try it with the lists. If two lists agree at the first $n$ places, what can you say about their images under a symmetry $f$? What does $f$ do with the $2^n$ possible beginnings of length $n$?
@@ -87,7 +87,7 @@ Yes, there is such a number. For the lists it can even be written down, $2^n$ fo
 :::pause
 To take a symmetry back one needs its inverse. Show that instead one can simply go on: some power $f^m$ with $m \ge 1$ is as near to $f^{-1}$ as you like.
 +++
-Take $n \ge 2$ with $D(f^n, \mathrm{id}) < \varepsilon$. If (b) gives only $n = 1$, then $n = 2$ is good for the error $2 \varepsilon$, since $D(f^2, \mathrm{id}) \le D(f^2, f) + D(f, \mathrm{id})$. Apply $f^{-1}$ to both maps. The distance stays the same, so $D(f^{n-1}, f^{-1}) = D(f^n, \mathrm{id})$ is small.
+Apply (b) to the symmetry $f^2$. This gives $k \ge 1$ with $D(f^{2k}, \mathrm{id}) < \varepsilon$. Let $m = 2k - 1$, so $m \ge 1$. Apply $f^{-1}$ to both maps. The distance stays the same, so $D(f^m, f^{-1}) = D(f^{2k}, \mathrm{id}) < \varepsilon$. With $f$ in the place of $f^2$ one might get the power $1$, and then $m$ would be $0$.
 :::
 
 ## Who does run away?
@@ -103,10 +103,10 @@ Take $n \ge 2$ with $D(f^n, \mathrm{id}) < \varepsilon$. If (b) gives only $n = 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To say that all points come back at once, regard the map as one point of a space of maps.
+- To say that all points are nearly back at once, regard the map as one point of a space of maps.
 - Maps that keep distances have a common margin for nothing: for the error $\varepsilon$ take all points closer than $\varepsilon$. So the symmetries of a compact metric space form a compact group.
 - Finitely many small sets cover this group. Two of the first powers lie in the same set, and because distances are kept one can take the common part back.
-- The number of repetitions that suffices is the same for all symmetries.
+- For each error $\varepsilon$ there is one bound $N$ for all symmetries. Each symmetry has its own number $n$ between $1$ and $N$, after which all points are closer than $\varepsilon$ to their starts.
 :::
 
 ## Problems
@@ -124,15 +124,15 @@ for all $x$. And $1 \le n \le N$.
 :::write clocks proof | Several clocks at once
 Let $\alpha_1, \dots, \alpha_m$ be real numbers, and let $q \ge 1$ be a whole number.
 
-(a) Show that there is a whole number $n$ with $1 \le n \le q^m$ such that each of the numbers $n \alpha_1, \dots, n \alpha_m$ differs from a whole number by less than $\frac1q$.
+(a) Show that there is a whole number $n$ with $1 \le n \le q^m$ such that each of the numbers $n \alpha_1, \dots, n \alpha_m$ differs from an integer by less than $\frac1q$.
 
-(b) A room has three clocks, each with one hand. They go round in $1$ hour, in $\sqrt2$ hours and in $\sqrt3$ hours. All hands stand at the top. Show that within the next $10000$ hours there is a time, at least one hour later, at which all three are less than $\frac1{100}$ of a round away from the top again.
+(b) A room has three clocks, each with one hand. Each hand turns with a constant speed, and they go round in $1$ hour, in $\sqrt2$ hours and in $\sqrt3$ hours. All hands stand at the top. Show that within the next $10000$ hours there is a time, at least one hour later, at which all three are less than $\frac1{100}$ of a round away from the top again.
 +++ hint
 Cut the cube of all lists of $m$ numbers from $0$ up to but without $1$ into $q^m$ small cubes.
 +++ hint
 In (b) look only at the full hours.
 +++
-(a) For $j = 0, 1, \dots, q^m$ let $p_j$ be the list of the numbers $j \alpha_i$ without their whole parts. Cut the cube of all lists with $0 \le y_i < 1$ into $q^m$ cubes with the side $\frac1q$. Two of the $q^m + 1$ lists lie in the same small cube, say $p_j$ and $p_k$ with $j < k$. For each $i$ the numbers $j \alpha_i$ and $k \alpha_i$ then differ by a whole number up to an error less than $\frac1q$. So $n = k - j$ is as required.
+(a) For $j = 0, 1, \dots, q^m$ let $p_j$ be the list of the numbers $j \alpha_i - \lfloor j \alpha_i \rfloor$, where $\lfloor y \rfloor$ is the greatest integer that is at most $y$. Cut the cube of all lists with $0 \le y_i < 1$ into $q^m$ cubes with the side $\frac1q$. Two of the $q^m + 1$ lists lie in the same small cube, say $p_j$ and $p_k$ with $j < k$. For each $i$ the numbers $j \alpha_i$ and $k \alpha_i$ then differ by an integer up to an error less than $\frac1q$. So $n = k - j$ is as required.
 
 (b) After $n$ full hours the first hand is exactly at the top. The others have made $\frac n{\sqrt2}$ and $\frac n{\sqrt3}$ rounds. By (a) with $m = 2$ and $q = 100$ there is such an $n$ with $1 \le n \le 10000$.
 

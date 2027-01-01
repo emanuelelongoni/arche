@@ -22,7 +22,7 @@ export const pieces = {
       table.innerHTML = `<div><span></span>${letters(6)}</div>${rows.map((r, i) => `<div><span>Solution ${i + 1}</span>${lamps(r)}</div>`).join("")}<div class="made"><span>New row</span>${lamps(made)}</div>`;
       cards.innerHTML = b.cards.map((c, i) => `<li class="${fine[i] ? "" : "bad"}">${inline(X.words(c))}</li>`).join("");
       if (all) won = true;
-      say(says, all ? `All cards are content with the new row.${rows.some((r) => r.join() === made.join()) ? " But it is one of the three old ones." : ""} Does your rule also work with three other solutions?` : `${fine.filter((x) => !x).length === 1 ? "One card is" : `${fine.filter((x) => !x).length} cards are`} not content with the new row.`);
+      say(says, all ? `All cards are content with the new row.${rows.some((r) => r.join() === made.join()) ? " But it is one of the three old ones." : ""} Does your rule also work if you draw three solutions again?` : `${fine.filter((x) => !x).length === 1 ? "One card is" : `${fine.filter((x) => !x).length} cards are`} not content with the new row.`);
     };
     const load = (i) => {
       k = i;
@@ -37,7 +37,7 @@ export const pieces = {
     rule.prepend(el("<span>The new lamp burns if it burns in</span>"));
     const body = el('<div class="two"></div>');
     body.append(table, cards);
-    box.append(choice(X.boxes.map((b, i) => [i, b.name]), 0, load), rule, says, body, buttons([["Three other solutions", () => {
+    box.append(choice(X.boxes.map((b, i) => [i, b.name]), 0, load), rule, says, body, buttons([["Draw three solutions again", () => {
       rows = X.three(X.boxes[k].cards, 6, any);
       draw();
     }]]));
@@ -279,7 +279,7 @@ export const pieces = {
         else {
           l.push(r);
           n++;
-          say(says, r.join() === task.goal.join() ? `There it is, after $${n}$ mixings.${n > 3 ? " It can be done with $3$." : " Fewer are not enough."}` : `Mixings so far: $${n}$. Not yet the row that is wanted.`);
+          say(says, r.join() === task.goal.join() ? `There it is, after $${n}$ new rows.${n > 3 ? " It can be done with $3$." : " Fewer are not enough."}` : `New rows so far: $${n}$. Not yet the row that is wanted.`);
         }
       }
       draw();

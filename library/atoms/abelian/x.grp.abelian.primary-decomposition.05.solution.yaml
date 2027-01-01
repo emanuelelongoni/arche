@@ -21,6 +21,25 @@ references:
 - grp.abelian.false-pairwise-trivial-intersections
 - grp.sylow.counting
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: The proof works inside the primary components, whose elements are exactly those of prime-power order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof passes repeatedly between an element's power being $e$ and divisibility of its order, which is the criterion for the order of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Raising the commuting factors to the exponent $q_j$ and reducing later powers uses the laws of integer exponents.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The power of a product used to produce the product of $q_j$-th powers is distributed over the factors because the ambient group is abelian.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof uses that the order of each $a_i$ divides the order $n$ of the finite group, which is the order-divisibility theorem.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The passage from a prime-power order dividing the group order to its dividing the corresponding prime power uses unique factorisation of the integer.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]].'

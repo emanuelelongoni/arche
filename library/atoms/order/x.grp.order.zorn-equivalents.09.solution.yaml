@@ -23,6 +23,19 @@ references:
 - grp.order.zorn
 - grp.order.zorn.proof-transfinite-climb
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: The solution says the successive choices are allowed by a choice function on the subsets of $P$, which is then used to pick the next element above $x_n$.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The witness has the sequence $x_n$ increasing strictly so that $C$ is a chain, and it checks the hypothesis for every chain of the interval.
+- atom: grp.order.supremum
+  capability: read
+  reason: The witness uses $u$ as an upper bound of $C$, so the notion of upper bound is applied.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The witness shows that $u$ is not maximal because it lies strictly below $1$, so the definition of maximal element is applied.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by producing a poset where the step's conclusion fails.

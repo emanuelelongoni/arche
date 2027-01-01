@@ -22,7 +22,7 @@ function thrower(box, words) {
     last.forEach((c, i) => dot(g, at(c), at.k * r, i === last.length - 1 ? "si-ring" : "si-thin"));
     say(says, words(name, r, l));
   };
-  const go = (k) => { for (let i = 0; i < k; i++) { const c = X.thrown(land(), r); l.push(X.hits(land(), c, r)); last.push(c); } last = last.slice(-12); show(); };
+  const go = (k) => { for (let i = 0; i < k; i++) { const c = X.thrown(name, r); l.push(X.hits(name, c, r)); last.push(c); } last = last.slice(-12); show(); };
   const clear = () => ((l = []), (last = []), show());
   box.append(says, buttons([["Throw one", () => go(1)], ["Throw a hundred", () => go(100)]]), choice([["disc", "Disc"], ["oval", "Oval"], ["track", "Running track"]], name, (v) => ((name = v), clear())), slider("Radius of the ring", 0.2, 2, 0.05, r, (v) => ((r = v), clear())));
   show();
@@ -36,7 +36,7 @@ export const pieces = {
     const g = S("g", {}, svg);
     const show = (on) => {
       g.replaceChildren();
-      if (on) both.forEach(([z, at], f) => X.speeds(z, f ? 20 : 12).forEach(([p, q]) => { seg(g, at(p), at(q), "si-go"); dot(g, at(q), 3, "si-tip"); }));
+      if (on) both.forEach(([, at], f) => X.speeds(f ? X.starRadius : () => [1, 0, 0], f ? 20 : 12).forEach(({ p, to: q }) => { seg(g, at(p), at(q), "si-go"); dot(g, at(q), 3, "si-tip"); }));
       say(says, on ? "Each stroke begins at the coast and goes the way that the coast would go in a very short time at this speed. At the capes it is long and points inland. In the narrow bays it is longer still and points to the sea." : X.sayIslands(0, X.STAR));
     };
     box.append(says, choice([[false, "The coasts"], [true, "The speeds"]], false, show));
@@ -72,7 +72,7 @@ export const pieces = {
       if (k) shape(g, z, at, "si-old");
       shape(g, k ? film[k] : z, at, "si-land");
       grips.forEach((h) => (h.draw(), (h.style.visibility = k ? "hidden" : "visible")));
-      say(says, X.sayPull(k ? film[k] : z, k ? (X.area(z) - X.area(film[k])) / X.TAU : 0));
+      say(says, X.sayPull(k ? film[k] : z, k ? (X.area(z) - X.area(film[k])) / X.TAU : 0, r.every((x) => x === r[0]) ? r[0] : 0));
     };
     box.append(says, time, buttons([["As at the beginning", () => ((r = [...START]), (film = null), (k = 0), (time.querySelector("input").value = 0), show())], ["A disc", () => ((r = r.map(() => 1.2)), (film = null), (k = 0), (time.querySelector("input").value = 0), show())]]));
     show();

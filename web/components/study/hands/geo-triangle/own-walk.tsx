@@ -29,7 +29,7 @@ export default function OwnWalk() {
   const r = far(j, foot(j, b, c));
   return (
     <div className="duo duo--even">
-      <Sheet says={`A triangle on a circle, a point and a circle around it that touches the three side lines. ${says}`}>
+      <Sheet says={none ? says : `A triangle on a circle, a point and a circle around it that touches the three side lines. ${says}`}>
         <circle className="hair" cx={v.x([0, 0])} cy={v.y([0, 0])} r={v.s} />
         {lines.map(([p, q], k) => { const u = sub(q, p); return len(u) > 1e-9 && <path key={k} className="hair hair--dash" d={v.d([add(p, by(-9 / len(u), u)), add(p, by(9 / len(u), u))], false)} />; })}
         <path className="tri-side" d={v.d(ps)} />

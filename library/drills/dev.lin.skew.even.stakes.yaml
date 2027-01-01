@@ -18,8 +18,7 @@ piles:
       load: 2
       belief: The larger the stake of a move, the more often one plays it.
     form: numbers
-    question: Rock against scissors is worth $4$, scissors against paper $1$, paper against rock $7$. In $12$ rounds, how
-      often does one play the move so that no reply gains?
+    question: Rock against scissors is worth $4$, scissors against paper $1$, paper against rock $7$. How often does one play each move in $12$ rounds, if each of the three constant replies gains $0$ in total?
     rows:
     - rock
     - scissors
@@ -80,7 +79,7 @@ piles:
     - $2\det A=0$.
     - $\det A=0$.
     answer: 3
-    explanation: $2=0$ in this field. The claim is true, but it needs the other proof.
+    explanation: In this field $2d=0$ holds also for $d=1$, so the line before does not give $d=0$. The claim is true, for the terms of a permutation and its inverse cancel.
     lean:
       scope: To be written.
       status: open
@@ -88,7 +87,7 @@ piles:
   title: Pairs and the rest
   show: 2
   place: before "Do it with a graph"
-  note: '*One partner for each, and look at what is left.*'
+  note: '*Split off partners as long as there are some, and look at what is left.*'
   items:
   - id: dev.lin.skew.even.stakes/rank-by-hand
     marks:
@@ -156,7 +155,7 @@ piles:
       load: 3
       belief: The coordinate at $e$ is the value $b(v,e)$.
     form: choice
-    question: Let $b(e,f)=1$, and let $v=xe+yf$. What is $x$?
+    question: Let $b$ be alternating with $b(e,f)=1$. Which expression is $x$ for each $v=xe+yf$, over every field?
     options:
     - $b(v,e)$
     - $b(v,f)$
@@ -164,7 +163,7 @@ piles:
     notes:
     - This is $-y$.
     - ''
-    - This is $-x$.
+    - This is $-x$, which is $x$ only if $2=0$ in the field or $x=0$.
     answer: 1
     explanation: $b(v,f)=x\,b(e,f)+y\,b(f,f)=x$. And $b(v,e)=y\,b(f,e)=-y$.
     lean:
@@ -174,7 +173,7 @@ piles:
   title: Graphs
   show: 1
   place: before "Who sees nobody"
-  note: '*Split off a line, and switch between different kinds.*'
+  note: '*Split off a line $ef$. Switch the connection of two other points exactly if both are joined to $e$ or $f$, but not to the same ones.*'
   items:
   - id: dev.lin.skew.even.stakes/graph-ranks
     marks:
@@ -216,7 +215,7 @@ piles:
       load: 2
       belief: A graph with many lines has an invertible matrix.
     form: yesno
-    question: Is there a graph with $7$ points whose matrix over the field with two elements is invertible?
+    question: Is there a graph with $7$ points, without loops and directions, whose matrix over the field with two elements is invertible?
     answer: false
     explanation: The rank is even, so it is at most $6$.
     lean:
@@ -226,7 +225,7 @@ piles:
   title: Who sees nobody
   show: 2
   place: before "What to take with you"
-  note: '*Half the dimension, and no more.*'
+  note: '*Half the rank, and all that see nobody.*'
   items:
   - id: dev.lin.skew.even.stakes/largest-blind
     marks:
@@ -240,7 +239,7 @@ piles:
       load: 2
       belief: Blind subspaces are lines.
     form: numbers
-    question: What is the largest dimension of a subspace on which the form is $0$?
+    question: What is the largest dimension of a subspace on which the alternating form is $0$?
     rows:
     - nondegenerate, dimension $6$
     - rank $2$, dimension $5$
@@ -249,9 +248,7 @@ piles:
     - 3
     - 4
     - 3
-    explanation: 'For a nondegenerate form it is half the dimension. If the rank is $2r$ and $s$ vectors see nothing, it is
-      $r+s$: these $s$ vectors are perpendicular to everything, so they can be added to every blind subspace. And in the rest,
-      of dimension $2r$, half is the limit.'
+    explanation: 'For a nondegenerate form it is half the dimension. In general let the rank be $2r$, and let $R$ be the space of the vectors that see nobody, of dimension $s$. Then it is $r+s$. Project a blind subspace along $R$ to a complement of $R$, where the form is nondegenerate of dimension $2r$. The image is blind, so it has at most the dimension $r$, and what goes to $0$ lies in $R$. And $R$ together with one vector from each pair reaches $r+s$.'
     lean:
       scope: To be written.
       status: open
@@ -267,8 +264,7 @@ piles:
       belief: A plane is never blind.
     form: choice
     many: true
-    question: On $K^4$ let $b(e_1,f_1)=b(e_2,f_2)=1$ and otherwise $0$ between basis vectors, up to the order. Which planes
-      are blind?
+    question: On $K^4$ let $b$ be the alternating form with $b(e_1,f_1)=b(e_2,f_2)=1$, $b(f_1,e_1)=b(f_2,e_2)=-1$ and $0$ for all other pairs of basis vectors. Which planes are blind?
     options:
     - the plane of $e_1$ and $e_2$
     - the plane of $e_1$ and $f_1$

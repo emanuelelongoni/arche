@@ -17,16 +17,14 @@ piles:
       load: 2
       belief: The factor is the eigenvalue.
     form: numbers
-    question: Let $B(x, y) = \bigl(\frac x2 + 3y, \frac y2\bigr)$. With the length $\max(|x|, w|y|)$ and $w = 12$, by which factor does $B$ multiply a length
-      at most? What is the smallest $w$ for which the factor is at most $\frac9{10}$? (Decimals or fractions.)
+    question: Let $B(x, y) = \bigl(\frac x2 + 3y, \frac y2\bigr)$. With the length $\max(|x|, w|y|)$ and $w = 12$, what is the greatest factor by which $B$ multiplies the length of a vector? What is the smallest $w > 0$ for which this greatest factor is at most $\frac9{10}$? (Decimals or fractions.)
     rows:
     - factor for $w = 12$
     - smallest $w$
     answer:
     - 3/4
     - 15/2
-    explanation: With $|x| \le 1$ and $|y| \le \frac1w$ the first coordinate is at most $\frac12 + \frac3w$, and the second one counts $\frac12$. For $w
-      = 12$ this is $\frac34$. And $\frac12 + \frac3w \le \frac9{10}$ says $w \ge \frac{30}4$.
+    explanation: With $|x| \le 1$ and $|y| \le \frac1w$ we have $\bigl|\frac x2 + 3y\bigr| \le \frac12 + \frac3w$ and $w\bigl|\frac y2\bigr| \le \frac12$. At $\bigl(1, \frac1w\bigr)$ the bound $\frac12 + \frac3w$ is reached, so it is the greatest factor. For $w = 12$ this is $\frac34$. And $\frac12 + \frac3w \le \frac9{10}$ says $w \ge \frac{30}4$.
     lean:
       status: open
       scope: To be written.
@@ -65,8 +63,8 @@ piles:
     - No vector becomes more than ten times as long.
     - The vectors $B^kx$ tend to $0$ for each $x$.
     notes:
-    - Look at the beginning of the page.
-    - Replace $100$ by $1000$ there.
+    - Try $\bigl(\frac x{10} + 1000y, \frac y{10}\bigr)$ and the vector $(0, 1)$.
+    - Try $\bigl(\frac x{10} + 1000y, \frac y{10}\bigr)$ and the vector $(0, 1)$.
     - ''
     answer: 2
     explanation: A single step may enlarge a vector as much as you like, if an entry beside the diagonal is large. Certain is only $|B^kx| \le C\,s^k|x|$
@@ -85,7 +83,7 @@ piles:
       load: 2
       belief: One step always halves the future.
     form: choice
-    question: With $|v|' = \sum_k|A^kv|$ one has $|Av|' = |v|' - |v|$. Why does this not give $|Av|' \le \frac12|v|'$?
+    question: Suppose that $|v|' = \sum_k|A^kv|$ is finite for every $v$. Then $|Av|' = |v|' - |v|$. Why does this not give $|Av|' \le \frac12|v|'$ for every $v$?
     options:
     - Because the sum may be infinite.
     - Because the first summand may be only a small part of the sum.
@@ -95,8 +93,7 @@ piles:
     - ''
     - This plays no role.
     answer: 1
-    explanation: What is lost is $|v|$, and $|v|'$ may be much larger than $|v|$. The factor is $1 - \frac{|v|}{|v|'}$, and this is only known to be at
-      most $1 - \frac1C$.
+    explanation: What is lost is $|v|$, and $|v|'$ may be much larger than $|v|$. For $v \ne 0$ the factor is $1 - \frac{|v|}{|v|'}$. For $A = \frac34$ on the line it is $\frac34$. In a space of finite dimension, as here, there is one $C \ge 1$ with $|v|' \le C|v|$ for all $v$, since any two norms can be compared there. So the factor is at most $1 - \frac1C$, and this may be close to $1$.
     lean:
       status: open
       scope: To be written.
@@ -173,11 +170,10 @@ piles:
     - Nothing, unless one knows how far the theorem reaches.
     notes:
     - How large is $\delta$?
-    - Not even for a linear map.
+    - Not even for a linear map. Try $\bigl(\frac x{10} + y, \frac y{20}\bigr)$ and the start $(0, 1)$.
     - ''
     answer: 2
-    explanation: It speaks about starts closer than some $\delta$, and $\delta$ depends on the map. For $\frac x{10} + 1000x^2$ on the line the start $1$
-      runs away, although the multiplier at $0$ is $\frac1{10}$.
+    explanation: It speaks about starts closer than some $\delta$, and $\delta$ depends on the map. The map $(x, y) \mapsto \bigl(\frac x{10} + 1000x^2, \frac y{20}\bigr)$ has just these eigenvalues at $(0, 0)$, and the start $(1, 0)$ runs away. Without the square the same start tends to $(0, 0)$.
     lean:
       status: open
       scope: To be written.
@@ -222,7 +218,7 @@ piles:
     form: yesno
     question: Can a cycle with two points in the plane be asymptotically stable by the eigenvalues at one of its points and not stable by those at the other?
     answer: false
-    explanation: For one point the matrix is $BA$ and for the other $AB$. They have the same characteristic polynomial, so the same eigenvalues.
+    explanation: For one point the matrix is $BA$ and for the other $AB$. These have the same determinant $\det A\det B$. They have the same trace too, since both traces are the sum of all products $a_{ij}b_{ji}$. For a $2 \times 2$ matrix trace and determinant fix the eigenvalues.
     lean:
       status: open
       scope: To be written.
@@ -238,7 +234,7 @@ piles:
       load: 2
       belief: It suffices that both matrices have a fitting norm.
     form: choice
-    question: Which additional fact would make the claim "small eigenvalues at both points, so the cycle attracts" true?
+    question: A cycle has two points, and both derivatives have only eigenvalues of absolute value less than $1$. Which additional fact makes sure that the cycle is asymptotically stable?
     options:
     - One norm shrinks under both matrices by a fixed factor.
     - Each matrix has a fitting norm.
@@ -246,10 +242,9 @@ piles:
     notes:
     - ''
     - That is always so if the eigenvalues are small.
-    - One can change the example a little so that they are.
+    - $\begin{pmatrix}\frac12&2\\0&\frac12\end{pmatrix}$ and $\begin{pmatrix}\frac12&0\\2&\frac12\end{pmatrix}$ are. Compute trace and determinant of their product.
     answer: 0
-    explanation: If one and the same norm shrinks under both matrices by a factor $s < 1$, the product shrinks by $s^2$. In the example each matrix has
-      a ruler of its own, but none fits both.
+    explanation: If one and the same norm shrinks under both matrices by a factor $s < 1$, the product shrinks by $s^2$. To be invertible is not enough. The two matrices in the hint have only the eigenvalue $\frac12$. Their product has the trace $\frac92$ and the determinant $\frac1{16}$, so it has an eigenvalue larger than $4$, since $4^2 - \frac92 \cdot 4 + \frac1{16} < 0$. There is such a cycle. The map $(x, y) \mapsto \bigl(1 - 3x^2 + 2x^3 + 2(1 - x)y + \frac12x(x - 1)(2x - 1),\ 2x^2(x - 1) + \frac y2\bigr)$ exchanges $(0, 0)$ and $(1, 0)$ and has these two derivatives there. So this cycle is not stable. Each of them has a ruler of its own, but none fits both.
     lean:
       status: open
       scope: To be written.

@@ -37,7 +37,7 @@ piles:
     - This is its length.
     - On which side of the line are the foci?
     answer: 0
-    explanation: $u = 0$, $v = 1$, $w = 1$, so $k = 1$. The short half axis is $1$. The line touches the ellipse at the end of its short axis.
+    explanation: The line is $y = 1$ or $y = -1$. So $u = 0$, $v = 1$, $w^2 = 1$, and $k = 1$. The short half axis is $1$. The line touches the ellipse at the end of its short axis.
     lean:
       status: open
       scope: To be written.
@@ -78,8 +78,9 @@ piles:
     - The foci stay where they are, and the line moves.
     - Take a line that has both foci on the same side.
     answer: 0
-    explanation: After the reflection the distances are $d_1\langle f_2, n\rangle$ and $d_2\langle f_1, n\rangle$. The product has the same four factors
-      as before. The sum has other terms, unless for example $d_1 = d_2$.
+    explanation: Let the mirror carry the normal $n$ to the new normal, too. Then the new distances are $d_1\langle f_2, n\rangle$ and $d_2\langle f_1,
+      n\rangle$. The product has the same four factors as before. The old sum minus the new one is $(d_1 - d_2)(\langle f_1, n\rangle - \langle f_2, n\rangle)$,
+      and in general this is not $0$.
     lean:
       status: open
       scope: To be written.

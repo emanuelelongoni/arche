@@ -51,6 +51,20 @@ for (let i = 0; i < 100; i++) {
 same(X.returning("OA"), [36, 72, 72]);
 same(X.returning("AO"), [108, 36, 36]);
 assert.equal(X.wordOf([36, 72, 72], 6), "OAOAOA");
+// What the pieces say about rounded angles
+assert.equal(X.told([89.99999999999999, 45, 45], 1), "about $89.99999999999999^\\circ,\\ 45^\\circ,\\ 45^\\circ$");
+assert.equal(X.told([81.25, 33.75, 65], 2), "$81.25^\\circ,\\ 33.75^\\circ,\\ 65^\\circ$");
+assert.equal(X.told([89.98481145, 61.70159, 28.31359855], 1), "about $89.98^\\circ,\\ 61.7^\\circ,\\ 28.31^\\circ$");
+assert.equal(X.stop([89.99999999999999, 45, 45], 1e-7), "The angle at $A$ is just under $90^\\circ$, and so the drawing stops here.");
+assert.equal(X.apart(0.0024), "about $0.0024^\\circ$");
+assert.equal(X.apart(0), "$0^\\circ$");
+assert.equal(X.say(-0.001, 1), "0");
+// The letter is exact: an angle near 90 has one, and only the drawing stops there.
+assert.equal(X.letter([89.99999995, 50.00000005, 40]), "O");
+assert.equal(X.letter([89.99999995, 50.00000005, 40], 1e-7), "");
+assert.equal(X.letter([90, 50, 40]), "");
+assert.equal(X.wordOf([45, 67.5, 67.5], 6), "O");
+assert.equal(X.wordOf([45, 70, 65], 6), "O");
 const h = [180 / 7, 360 / 7, 720 / 7];
 same([...X.feet(h)].sort((a, b) => a - b), h);
 same(X.feet(h), [h[1], h[2], h[0]]);
@@ -91,7 +105,7 @@ same(X.turn(1 / 4), [11 / 14, (-5 * Math.sqrt(3)) / 14]);
 same(X.turn(1 / 2), X.dir((-2 * Math.PI) / 3));
 same(X.turn(1 / 3), X.dir(-Math.PI / 3));
 { let [a, b] = [2n, 11n]; for (let n = 1; n < 400; n++) { assert(b % 7n !== 0n); [a, b] = [b, 11n * b - 49n * a]; } }
-// the skaters: no angular momentum on the way, for a loop of any form, and half the area
+// the skaters: no angular momentum on the way, for circles about the equilateral shape, and half the area
 for (const rho of [0.2, 0.5, 0.9]) {
   const at = (x) => X.fromNumber(X.by(rho, X.dir(x))).map((p) => X.mul(X.dir(X.cat(rho, x)), p)), e = 1e-5;
   for (const x of [0.3, 2, 5]) near(at(x).reduce((s, p, k) => s + X.area(p, X.sub(at(x + e)[k], at(x - e)[k])) / (2 * e), 0), 0, 1e-7);
@@ -109,7 +123,24 @@ for (let i = 0; i < 100; i++) {
 // Your turn and Still open
 for (const [i, d] of [[30, 0.9375], [-60, -1.875]]) near(i / 32, d);
 { let s = [90, 30, 60]; for (let k = 0; k < 5; k++) s = X.arcs(s); assert.equal(X.wordOf(s, 9), "OOOOO"); }
+{ let s = [90, 45, 45]; for (let k = 0; k < 5; k++) s = X.arcs(s); same(s, [59.0625, 60.46875, 60.46875]); }
+// the nearest whole angles
+assert.deepEqual(X.whole([100.1, 50.43, 29.47]), [100, 50, 30]);
+for (let i = 0; i < 300; i++) { const s = shape(), t = X.whole(s), off = (r) => r.reduce((o, x, k) => o + (x - s[k]) ** 2, 0); assert.equal(t[0] + t[1] + t[2], 180); for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) { const r = [t[0] + a, t[1] + b, t[2] - a - b]; if (Math.min(...r) >= 1) assert(off(r) >= off(t) - 1e-9); } }
 const round = (p, s) => { let t = s.map((x) => (x * 180) / p), n = 0; do { t = X.feet(t).map((x) => (Math.round((x * p) / 180) * 180) / p); n++; } while (t.some((x, k) => Math.abs(x - (s[k] * 180) / p) > 1e-6)); return n; };
 assert.equal(round(7, [1, 2, 4]), 3);
 assert.equal(round(5, [1, 2, 2]), 2);
+{ // the share of the primes for which the powers of −2 run through all remainders except 0
+  const N = 300000, least = new Uint32Array(N + 1);
+  for (let i = 2; i <= N; i++) if (!least[i]) for (let j = i; j <= N; j += i) least[j] ||= i;
+  const power = (b, e, p) => { let r = 1; for (b = ((b % p) + p) % p; e; e = Math.floor(e / 2)) { if (e % 2) r = (r * b) % p; b = (b * b) % p; } return r; };
+  let all = 0, full = 0;
+  for (let p = 5; p <= N; p++) if (least[p] === p) {
+    all++;
+    let m = p - 1, ok = true;
+    while (m > 1 && ok) { const l = least[m]; ok = power(-2, (p - 1) / l, p) !== 1; while (m % l === 0) m /= l; }
+    if (ok) full++;
+  }
+  assert.deepEqual([full, all], [9792, 25995]);
+}
 for (const p of [11, 13, 17, 19, 23]) assert(((p - 1) / 2) % round(p, [1, 2, p - 3]) === 0);

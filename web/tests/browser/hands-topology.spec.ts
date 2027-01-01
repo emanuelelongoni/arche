@@ -28,7 +28,7 @@ test("beside the wall the curve has every height", async ({ page }) => {
   await page.keyboard.press("ArrowUp");
   await expect(wall).toContainText("Your height is 0.55");
   await wall.getByRole("button", { name: "up to 0.02" }).click();
-  await expect(wall).toContainText("first at x = 0.0");
+  await expect(wall).toContainText("first at about x = 0.0");
 });
 
 test("on a line nobody overtakes, and in a field anybody can", async ({ page }) => {
@@ -40,7 +40,7 @@ test("on a line nobody overtakes, and in a field anybody can", async ({ page }) 
   await people.getByRole("button", { name: "Let Anna and Ben jump" }).click();
   await expect(people).toContainText("Ben, Anna, Clara.");
   await people.getByRole("button", { name: "in a field" }).click();
-  await expect(people).toContainText("Nothing stops them.");
+  await expect(people).toContainText("In the plane nothing stops them.");
 });
 
 test("one number would need both colours", async ({ page }) => {

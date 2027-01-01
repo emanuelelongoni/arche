@@ -25,7 +25,7 @@ with Fig("square", 232) as f:
     for b in (.35, .6, .85):
         m = (1 - math.sqrt(1 - b * b)) / b
         a, c, d, o = P(1, m), P(1, 1), P(m, 1), P(0, 0)
-        f.path("M" + "L".join(f"{n1(u)} {n1(v)}" for u, v in (o, a, c, d)) + "Z", "wash")
+        f.path("M" + "L".join(f"{n1(u)} {n1(v)}" for u, v in (o, a, c, d)) + "Z", "wash", ' fill-opacity="0.45"')
     f.box(x0, y0 - s, s, s, "h", 0)
     f.line(*P(0, 0), *P(1, 1))
     f.line(*P(0, .55), *P(1, .55), "h"); f.line(*P(.55, 0), *P(.55, 1), "h")

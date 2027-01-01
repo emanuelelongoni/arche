@@ -35,6 +35,28 @@ references:
 - x.grp.abelian.characters.17
 - x.grp.abelian.exponent.02
 - x.grp.abelian.exponent.10
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: In (a) the congruence $x^2\equiv 1$ is rewritten as $p^k\mid(x-1)(x+1)$, and the four classes modulo $2^k$ are compared.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: In (a), since $p$ is odd and does not divide both $x-1$ and $x+1$, the prime-power divisor $p^k$ must divide one factor.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Part (b) forms the finite abelian group $G=(\mathbb Z/n)^\times$ of invertible classes.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part (b) identifies the solutions of $x^2\equiv1$ with the subgroup $G[2]$.
+- atom: grp.abelian.product-of-all-elements-sharp
+  capability: apply
+  reason: The sharp product theorem turns the cases $N(n)=2$ and $N(n)>2$ into $W_n=-1$ and $W_n=1$.
+- atom: grp.products.crt
+  capability: apply
+  reason: Part (b) uses the Chinese remainder theorem to identify classes modulo $n$ with tuples modulo its prime-power factors.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The notation $n=2^a p_1^{k_1}\cdots p_s^{k_s}$ with distinct odd primes uses unique factorisation of the integer $n$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]], through the theorem; [[tech.count-elements-by-order]], for

@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: The sum of the roots is a good choice.
     form: choice
-    question: The roots of $(x^2-2)(x^2-3)$ are $\sqrt2,-\sqrt2,\sqrt3,-\sqrt3$. For which choice are the $24$ values $V_\pi$ all different?
+    question: Let $K=\mathbb{Q}$. The roots of $(x^2-2)(x^2-3)$ are $\sqrt2,-\sqrt2,\sqrt3,-\sqrt3$. For which choice are the $24$ values $V_\pi$ all different?
     options:
     - $c=(1,1,1,1)$
     - $c=(1,0,1,0)$
@@ -27,8 +27,9 @@ piles:
     - The exchange of the first and the third place changes nothing.
     - ''
     answer: 2
-    explanation: A value is $u\sqrt2+v\sqrt3$, where $u$ and $v$ are differences of two of the numbers $1,2,4,8$. Such a difference shows which two numbers
-      were taken and in which order.
+    explanation: A value is $u\sqrt2+v\sqrt3$, where $u$ and $v$ are differences of two of the numbers $1,2,4,8$. As $\sqrt2$ and $\sqrt3$ are linearly
+      independent over $\mathbb{Q}$, the value determines $u$ and $v$. The positive differences are $1,2,3,4,6,7$, each once. So $u$ and $v$ show which two
+      numbers were taken and in which order.
     lean:
       status: open
   - id: dev.fld.equation.galois-table.six-orders/how-many-rows
@@ -64,14 +65,13 @@ piles:
       load: 2
       belief: The factors of the large polynomial have different degrees.
     form: numbers
-    question: For an equation of degree $4$ the polynomial with the $24$ values $V_\pi$ as its roots is a product of three irreducible polynomials over
+    question: For an equation of degree $4$ with four different roots let the $24$ values $V_\pi$ be different. The polynomial with these roots is a product of three irreducible polynomials over
       $K$. How many symmetries are there?
     rows:
     - symmetries
     answer:
     - 8
-    explanation: All factors have the same degree, the number of the symmetries. $24=3\cdot8$. It is tempting to say that the degrees cannot be known from
-      the number of factors alone. For most polynomials this is right. But here the group moves the $24$ values as it moves the $24$ orders of the roots,
+    explanation: All factors have the same degree, the number of the symmetries. $24=3\cdot8$. In general the number of factors does not tell their degrees. Over $\mathbb{Q}$ both $(x^8-2)(x^8-3)(x^8-5)$ and $(x^4-2)(x^8-3)(x^{12}-5)$ have the degree $24$ and three irreducible factors. But here the group moves the $24$ values as it moves the $24$ orders of the roots,
       and each orbit has as many elements as the group.
     lean:
       status: open
@@ -111,16 +111,20 @@ piles:
       needs: []
       world: differences of roots
       load: 3
-      belief: Every value of the chosen expression may be put in.
+      belief: If each of the six values gives an order of the roots, there are six symmetries.
     form: fault
-    question: The equation is $x^3-7x+7$ over $\mathbb{Q}$, and $V=\alpha_2-\alpha_3$. Which line contains the mistake?
+    question: The equation is $x^3-7x+7=0$ over $\mathbb{Q}$. Let $A_1=\frac1{63}(35y^2-y^4-196)$, $A_2=\frac12(y-A_1)$ and $A_3=\frac12(-y-A_1)$. Which
+      line contains the mistake?
     lines:
     - The six differences of two roots are the roots of $(y^3-21y-7)(y^3-21y+7)$.
-    - Each root is a polynomial in $V$ with rational coefficients.
-    - If one puts any of the six differences into these polynomials, one gets the three roots in some order.
+    - If one puts any of the six differences into $A_1,A_2,A_3$, one gets the three roots in some order.
+    - So the equation has six symmetries over $\mathbb{Q}$.
     answer: 2
-    explanation: Only the roots of the factor with the root $V$ may be put in. If $V$ is a root of $y^3-21y-7$, then $\alpha_1=\frac19(2V^2-V-28)$. For
-      the largest root $4.74$ this gives $1.357$, a root of the equation. For $-4.74$, a root of the other factor, it gives $2.41$, and this is no root.
+    explanation: Both factors are irreducible over $\mathbb{Q}$, by the criterion of Eisenstein for $7$. So only the three roots of the factor with the root
+      $V$ give rows of the table, and there are three symmetries. The second line is right. If $d=b-c$ and $a$ is the third root, then $d^2=28-3a^2$ and
+      $a(d^2-7)=21$, and from this $A_1(d)=a$ follows. It depends on the choice of the polynomials. At the roots of $y^3-21y-7$ the polynomial
+      $P=\frac19(2y^2-y-28)$ has the same values as $A_1$. But $P^3-7P+7$ has the remainder $\frac{14}{729}(12y^2-6y-83)$ on division by $y^3-21y+7$. So at
+      the roots of this factor $P$ gives no root of the equation.
     lean:
       status: open
   - id: dev.fld.equation.galois-table.six-orders/who-knows-order

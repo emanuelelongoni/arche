@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-There are two groups with $8$ elements that are not commutative. One consists of the symmetries of a square, and we call it $D$. The other one is the quaternion group, and we call it $H$. Its elements are $\pm1,\pm i,\pm j,\pm k$ with $i^2=j^2=k^2=-1$ and $ij=k=-ji$.
+Up to isomorphism there are [exactly two groups with $8$ elements](/atom/grp.classification.nonabelian-order-8) that are not commutative. One consists of the symmetries of a square, and we call it $D$. The other one is the quaternion group, and we call it $H$. Its elements are $\pm1,\pm i,\pm j,\pm k$ with $i^2=j^2=k^2=-1$ and $ij=k=-ji$.
 
 Both have the same structure from far away. In the middle there is a centre with two elements. In $D$ these are the identity and the half turn, and in $H$ they are $1$ and $-1$. If one does not distinguish elements that differ by the centre, four elements are left, and there every square is trivial. So both groups are extensions of the same group $Q=\mathbb Z/2\oplus\mathbb Z/2$ by the same centre with two elements.
 
@@ -21,7 +21,7 @@ The result is a *commutative* group. And $H$ added to itself gives the group in 
 
 ## Three signs
 
-Let us write the centre as $\{1,z\}$ in every case. Let $E$ be a group with $z$ in its centre, $z^2=1\ne z$, and let $E/\{1,z\}$ be $Q$. Call the two generators of $Q$ the first and the second one. Choose $a\in E$ over the first and $b\in E$ over the second.
+From now on we fix a subgroup $\{1,z\}$ with two elements in the centre. For $D$ and $H$ it is the whole centre, but in a commutative group the centre is larger. Let $E$ be a group with $z$ in its centre, $z^2=1\ne z$, and let $E/\{1,z\}$ be $Q$. Call the two generators of $Q$ the first and the second one. Choose $a\in E$ over the first and $b\in E$ over the second.
 
 :::pause
 Where do $a^2$, $b^2$ and the commutator $[a,b]=aba^{-1}b^{-1}$ lie? What happens to them if one takes $az$ in place of $a$?
@@ -36,7 +36,7 @@ Find a group for each choice of the three signs. Which one is $H$, and which one
 +++
 $(ab)^2=a\,(ba)\,b$, and $ba=ab$ or $ba=z\,ab$. So $(ab)^2=a^2b^2[a,b]$.
 
-If $[a,b]=1$, the group is commutative. For $a^2=b^2=1$ all squares are trivial, and it is $\mathbb Z/2\oplus\mathbb Z/2\oplus\mathbb Z/2$. In the other three cases some square is $z$, and it is $\mathbb Z/4\oplus\mathbb Z/2$.
+If $[a,b]=1$, the group is commutative. For $a^2=b^2=1$ all squares are trivial, and it is $\mathbb Z/2\oplus\mathbb Z/2\oplus\mathbb Z/2$. In the other three cases some square is $z$, and it is $\mathbb Z/4\oplus\mathbb Z/2$. All three cases occur there. Write this group additively, and let $u=(1,0)$, $v=(0,1)$ and $z=2u$. Take $u,v$ for $a,b$, or $v,u$, or $u,u+v$. Modulo $z$ each of these pairs generates four elements, and the doubles are $z,0$, then $0,z$, and then $z,z$.
 
 If $[a,b]=z$ and $a^2=b^2=z$, then $(ab)^2=z$ too, and this is $H$ with $a=i$, $b=j$. If $a^2=b^2=1$, take two reflections of the square whose product is a quarter turn. This is $D$. If exactly one of the squares is $z$, then $(ab)^2=1$, and it is $D$ again, with a quarter turn and a reflection.
 :::
@@ -46,7 +46,7 @@ So there are exactly eight, and we can think of them as [the corners of a cube][
 [^cube]: ![cube]
   The eight extensions. To the right $a^2$ changes, upwards $b^2$ changes, and to the back $[a,b]$ changes. Full dots: the group is commutative. At the corner behind, above on the right stands $H$.
 
-Now add. In the sum the pair $(a,a')$ lies over the first generator, and its square is $(a^2,a'^2)$. As the centre counts the same in both places, this is the product of the two signs. The same holds for the commutator, because it too is calculated in each place alone.
+Now add. In the sum the pair $(a,a')$ lies over the first generator, and its square is $(a^2,a'^2)$. As the two copies of $\{1,z\}$ count as one, this is the product of the two signs. The same holds for the commutator, because it too is calculated in each place alone.
 
 :::recall guess
 The commutators are added as well. In $D$ and in $H$ the commutator of $a$ and $b$ is $z$. In the sum it is $z\cdot z=1$. *Two times "not commutative" cancels.* And $H+H$ has all three signs equal to $z^2=1$.
@@ -90,7 +90,7 @@ Let $g,g',h\in E$, and let all commutators lie in the centre. Show that $[gg',h]
 $gg'h=g\,[g',h]\,hg'=[g',h]\,gh\,g'=[g',h]\,[g,h]\,hgg'$. In the second step $[g',h]$ was moved to the front, because it lies in the centre. So $[gg',h]=[g',h][g,h]$, and both factors commute.
 :::
 
-A map $\beta$ with these three properties is called *alternating*. From $\beta(x+y,x+y)=0$ one gets $\beta(y,x)=-\beta(x,y)$. So a central extension contains two kinds of information: how far the *orders* do not fit, as for modules, and how far the *sequence* of the factors matters.
+A map $\beta$ with these three properties is called *alternating*. From $\beta(x+y,x+y)=0$ one gets $\beta(y,x)=-\beta(x,y)$. So a central extension contains two kinds of information. The map $\beta$ says how far the *sequence* of the factors matters. And two extensions with the same $\beta$ differ by an extension of modules, which says [what becomes of the relations](/read/dev.mod.glue.one-rule.sixfold-is-two) of $Q$.
 
 :::pause no
 "If the table is symmetric, $f(x,y)=f(y,x)$, then nothing is wrong with the extension. So it splits." Is this right?
@@ -104,14 +104,14 @@ No. If the table is symmetric, $E$ is commutative, and that is all. The remainde
 
 Every commutative extension comes from the world of modules, since abelian groups are modules over $\mathbb Z$. The other ones are seen by $\beta$. Does each alternating map $\beta$ occur?
 
-One needs a table $f$ with $f(x,y)-f(y,x)=\beta(x,y)$. A bilinear $f$ is always allowed as a table of errors, for the equation that a table has to satisfy says only that $f(x,y)+f(x+y,z)=f(y,z)+f(x,y+z)$.
+One needs a table $f$ with $f(x,y)-f(y,x)=\beta(x,y)$. A bilinear $f$ is always allowed as a table of errors, for a table has to satisfy only two things: $f(0,y)=f(x,0)=0$, and $f(x,y)+f(x+y,z)=f(y,z)+f(x,y+z)$.
 
 :::pause
 Check this. Then try $f=\frac12\beta$. When does it work?
 +++
-For bilinear $f$ both sides are $f(x,y)+f(x,z)+f(y,z)$.
+For bilinear $f$ we have $f(0,y)=f(x,0)=0$, and both sides of the equation are $f(x,y)+f(x,z)+f(y,z)$.
 
-$\frac12\beta(x,y)-\frac12\beta(y,x)=\beta(x,y)$, since $\beta$ is alternating. So it works if each element of $A$ has exactly one half, for then $\frac12\beta$ is again bilinear. This is so, for example, if $A$ is finite with an odd number of elements. In $\mathbb Z/2$ one cannot, and $D$ and $H$ are just there.
+Let $h$ be bilinear with $2h=\beta$. Then $h(x,y)-h(y,x)=\beta(x,y)=2h(x,y)$ holds exactly if $h(y,x)=-h(x,y)$. If each element of $A$ has exactly one half, then there is such an $h$ for *every* $\beta$, namely $\frac12\beta$, which is again bilinear, and $\beta(y,x)=-\beta(x,y)$. This is so, for example, if $A$ is finite with an odd number of elements. In other groups it may work for some $\beta$, such as $\beta=2h$ with an alternating $h$. In $\mathbb Z/2$ all doubles are $0$, so no $\beta\ne0$ has a half, and $D$ and $H$ are just there.
 :::
 
 What can one do without dividing? Do not take half of every value. *Take all of one half of the values.*
@@ -121,7 +121,7 @@ Let $Q=Q_1\oplus Q_2$ with cyclic groups $Q_1$ and $Q_2$, and let $\beta$ be alt
 
 1. Show that $\beta(x_1,y_1)=0$ for $x_1,y_1\in Q_1$.
 2. Show that $f(x,y)-f(y,x)=\beta(x,y)$.
-3. What would you do for three or more cyclic summands?
+3. What would you do if $Q$ is a direct sum of three or more cyclic groups?
 +++ hint
 In a cyclic group both elements are multiples of the same one.
 +++
@@ -136,11 +136,11 @@ In a cyclic group both elements are multiples of the same one.
 Let $Q$ and $A$ be abelian groups. Let $H^2(Q,A)$ be the group of the central extensions of $Q$ by $A$, up to equivalence.
 
 - The extensions as modules over $\mathbb Z$ form the subgroup $\operatorname{Ext}(Q,A)$ of $H^2(Q,A)$. It consists of the classes with $\beta=0$.
-- If $Q$ is a sum of cyclic groups, each alternating map $\beta:Q\times Q\to A$ occurs.
+- If $Q$ is a direct sum of cyclic groups, each alternating map $\beta:Q\times Q\to A$ occurs.
 - So for finite $Q$ and $A$ the number of the central extensions is $|\operatorname{Ext}(Q,A)|$ times the number of alternating maps $Q\times Q\to A$.
 :::
 
-The last claim uses that [a finite abelian group is a sum of cyclic groups](/atom/mod.pid.structure), and that all $\beta$ are hit equally often, because the map from the class to $\beta$ respects sums.
+The last claim uses that [a finite abelian group is a direct sum of cyclic groups](/atom/mod.pid.structure), and that all $\beta$ are hit equally often, because the map from the class to $\beta$ respects sums.
 
 :::pause
 Check the number for our eight extensions. Then count the central extensions of $\mathbb Z/n$ by any $A$ that are not commutative.
@@ -172,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In a central extension of an abelian group the commutators of lifts depend only on the elements below. They form an alternating map $\beta$, and it is $0$ exactly if the group is commutative.
 - If one adds extensions, the maps $\beta$ are added. So two groups that are not commutative may have a commutative sum.
 - The extensions with $\beta=0$ are those of modules over $\mathbb Z$. They need not split.
-- If $Q$ is a sum of cyclic groups, every alternating map occurs. One takes all values below the diagonal, where one would like to take half of all.
+- If $Q$ is a direct sum of cyclic groups, every alternating map occurs. Put the summands in an order, and let $f(x,y)$ be the sum of the $\beta(x_i,y_j)$ with $i>j$ for the components of $x$ and $y$.
 - The sum uses that the lower group is commutative.
 :::
 
@@ -181,7 +181,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.mod.glue.groups
 
 :::write integer-grid proof | Where modules have nothing to say
-Let $Q=\mathbb Z\oplus\mathbb Z$ and $A=\mathbb Z$. For a whole number $n$ let $H_n$ be the set of all triples $(c;x_1,x_2)$ of whole numbers with
+Let $Q=\mathbb Z\oplus\mathbb Z$ and $A=\mathbb Z$. For $n\in\mathbb Z$ let $H_n$ be the set of all triples $(c;x_1,x_2)$ with $c,x_1,x_2\in\mathbb Z$ and the multiplication
 $$\begin{aligned}(c;x_1,x_2)\,&(d;y_1,y_2)=\\ (c+d&+n\,x_2y_1;\\ &x_1+y_1,\,x_2+y_2) .\end{aligned}$$
 
 1. Show that $H_n$ is a central extension of $Q$ by $A$, and find its map $\beta$.

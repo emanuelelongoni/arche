@@ -35,7 +35,7 @@ const friends = (box, parts) => {
   };
   const set = (Q) => ((first = P = Q), (n = 0), draw());
   const ring = (k) => [0, 1, 2, 3, 4].map((i) => [190 + 130 * Math.sin((2 * Math.PI * k * i) / 5), 215 - 130 * Math.cos((2 * Math.PI * k * i) / 5)]);
-  box.append(words, buttons([["Signal", () => (n > 19 ? says(words, "Twenty signals. They stand so close that nobody can walk any more.") : ((P = X.walk(P)), n++, draw()))], ["Back to the beginning", () => set(first)], ["A new tangle", () => set(first.map(() => [40 + 300 * Math.random(), 50 + 320 * Math.random()]))], ...(parts ? [["A regular star", () => set(ring(2))]] : [])]));
+  box.append(words, buttons([["Signal", () => (n > 19 ? says(words, "This picture stops after twenty signals.") : ((P = X.walk(P)), n++, draw()))], ["Back to the beginning", () => set(first)], ["A new tangle", () => set(first.map(() => [40 + 300 * Math.random(), 50 + 320 * Math.random()]))], ...(parts ? [["A regular star", () => set(ring(2))]] : [])]));
   if (parts) box.append(el('<p class="quiet"><span class="field__key"></span>the slanted pentagon <span class="field__key field__key--star"></span>the slanted star</p>'));
   draw();
 };
@@ -51,7 +51,8 @@ const triangle = (box, more) => {
   S("path", { d: `${path(K)}Z`, class: "game__field" }, svg);
   for (const [k, x, y] of [["rock", 440, 40], ["paper", 104, 396], ["scissors", 664, 396]]) text(svg, [x, y], "game__num", k);
   const back = S("g", {}, svg), hand = grip(svg, { label: () => "The population", cls: "game__grip", step: 10, at: () => at(way.at(-1)), to: (q) => {
-    const s = from(q);
+    // on the cross the three shares are exactly equal
+    const c = at([1 / 3, 1 / 3, 1 / 3]), s = Math.hypot(q[0] - c[0], q[1] - c[1]) < 7.2 ? [1 / 3, 1 / 3, 1 / 3] : from(q);
     if (Math.min(...s) < 0.02) return;
     (p = s), (way = [p]), draw();
   } });
@@ -64,7 +65,12 @@ const triangle = (box, more) => {
   };
   const years = (k) => {
     if (way.length > 1000) return says(words, "A thousand years have gone by. Begin again.");
-    for (let i = 0; i < k; i++) way.push(X.year(way.at(-1), w, h));
+    for (let i = 0; i < k; i++) {
+      const next = X.year(way.at(-1), w, h);
+      // a border chosen well above the smallest number of the computer
+      if (Math.min(...next) < 1e-300) return draw(), says(words, `Year ${way.length - 1}. Next year a share would be smaller than one divided by a one with $300$ zeros. Here this picture stops. In the model the share is still more than $0$.`);
+      way.push(next);
+    }
     draw();
   };
   const start = () => ((way = [p]), draw());
@@ -102,10 +108,14 @@ export const pieces = {
     const start = () => ((n = 0), draw());
     const draw = () => {
       const all = X.ladder(first, n), from = Math.max(0, all.length - 9), last = all.at(-1);
-      list.innerHTML = '<li class="ladder__head"><span>step</span><span>number</span><span>distance</span><span>factor</span></li>' + all.slice(from).map((r, i) => `<li><span>${from + i}</span><span>${X.show(r.x, 7)}</span><span>${X.show(r.x - X.PHI, 7)}</span><span>${r.factor === null ? "" : X.show(r.factor)}</span></li>`).join("");
-      says(words, last.x === 0 ? "This is $0$, and one over $0$ does not exist. The walk ends here." : n ? `After ${n === 1 ? "one step" : `${n} steps`} the number is $${X.show(last.x, 7)}$.` : `The beginning is $${X.show(first, 2)}$.`);
+      list.innerHTML = '<li class="ladder__head"><span>step</span><span>number</span><span>error</span><span>factor</span></li>' + all.slice(from).map((r, i) => `<li><span>${from + i}</span><span>${X.show(r.x, 7)}</span><span>${X.errorWords(r.x - X.PHI)}</span><span>${r.factor === null ? "" : X.show(r.factor)}</span></li>`).join("");
+      says(words, last.x === 0 ? `After ${all.length === 2 ? "one step" : `${all.length - 1} steps`} the number is $0$, and one over $0$ does not exist. The walk ends here.` : n ? `After ${n === 1 ? "one step" : `${n} steps`} the number is $${X.show(last.x, 7)}$.` : `The beginning is $${X.show(first, 2)}$.`);
     };
-    const go = (k) => (n + k > 40 ? says(words, "Forty steps. All the digits of the calculator stand still.") : ((n += k), draw()));
+    const go = (k) => {
+      if (n >= 40) return says(words, "This table stops after forty steps.");
+      // a walk that has met 0 has no further steps
+      (n = Math.min(40, n + k, X.ladder(first, 40).length - 1)), draw();
+    };
     box.append(words, buttons([["One step", () => go(1)], ["Five steps", () => go(5)], ["Begin again", start]]), list, quiet("The beginning:"), choice([1, 100, 0.01, -0.5, -0.62, -3].map((v) => [v, `$${v}$`]), 1, (v) => ((first = v), start())));
     draw();
   },
@@ -151,7 +161,8 @@ export const pieces = {
         const b = place[i];
         if (b && b[0] > 395 && b[0] < 750) S("circle", { cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: i === n ? 10 : 7, class: cls, opacity: fade.toFixed(2) }, svg);
       });
-      says(words, X.millWords(A, way));
+      const b = place[n], seen = b && b[0] > 395 && b[0] < 750;
+      says(words, X.millWords(A, way) + (seen ? "" : " Its new name lies outside the picture on the right."));
       label.innerHTML = inline(SPECIAL.some(([k]) => k === a10) && a10 !== 10 ? `Now $a = ${(Math.floor(A * 1e6) / 1e6).toFixed(6)}\\dots$.` : `Now $a = ${(a10 / 10).toFixed(1)}$.`.replace("-", "−"));
     };
     const label = el('<p class="quiet"></p>'), go = () => (way.length > 60 ? says(words, "Sixty steps. Begin again, or change $a$.") : (way.push(clean(X.mill(a(), way.at(-1)))), draw()));
@@ -174,11 +185,11 @@ export const pieces = {
     let digits = 8, n = 3, all;
     const draw = () => {
       const some = all.slice(0, n), from = Math.max(0, n - 10);
-      list.innerHTML = '<li class="machine__head"><span>number</span><span>with digits</span><span>exact</span></li>' + some.slice(from).map(([a, b], i) => `<li><span>${from + i}</span><span class="machine__a">${X.decimal(a, 8)}</span><span>${X.decimal(b, 8)}</span></li>`).join("");
+      list.innerHTML = '<li class="machine__head"><span>number</span><span>with digits</span><span>exact fractions</span></li>' + some.slice(from).map(([a, b], i) => `<li><span>${from + i}</span><span class="machine__a">${X.decimal(a, 8)}</span><span>${X.decimal(b, 8)}</span></li>`).join("");
       says(words, X.machineWords(some, digits));
     };
-    const start = () => ((n = 3), (all = X.rows(digits, 46)), draw());
-    const go = (k) => (n >= 46 ? says(words, "Nothing new will come any more.") : ((n = Math.min(46, n + k)), draw()));
+    const start = () => ((n = 3), (all = X.rows(digits, 61)), draw());
+    const go = (k) => (n >= 61 ? says(words, "This table stops at the number 60.") : ((n = Math.min(61, n + k)), draw()));
     box.append(words, buttons([["Next number", () => go(1)], ["Five more", () => go(5)], ["Begin again", start]]), list, quiet("How many digits does the computer keep?"), choice([8, 16, 30].map((v) => [v, `$${v}$`]), 8, (v) => ((digits = v), start())));
     start();
   },

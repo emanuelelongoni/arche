@@ -22,6 +22,22 @@ references:
 - grp.series.chain-conditions-closure
 - grp.series.max-iff-subgroups-finitely-generated
 - grp.zoo.q-finitely-generated-subgroups-cyclic
+requires:
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: The forward implication uses part 1 that every subgroup inherits Max or Min.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The converse arguments negate Max or Min and use strictly ascending or descending chains.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The constructed subgroup $K = \langle x_1, x_2, \dots \rangle$ consists of finite products of the $x_i$ and their inverses.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The countability of $K$ uses that each length contributes countably many products and that a countable union of countable sets is countable.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The sets $K \cap H_i$ used in the proof are subgroups of $K$.
 annotations:
   technique_note:
   - None from the registry. The argument cuts a given infinite sequence down to a countable subgroup that

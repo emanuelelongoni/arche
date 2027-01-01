@@ -33,6 +33,15 @@ for (const m of [X.four, [3, 2, 2], [2, 2, 2, 2]]) for (let go = 0; go < 40; go+
   }
   assert.equal(list.length, 1);
 }
+// the sentence counts only the wheels above the first one that turns
+{
+  const e = [[0], [0, 0], Array(6).fill(0), Array(12).fill(0)], a = structuredClone(e), b = structuredClone(e);
+  a[0][0] = 1;
+  b[1][1] = 1;
+  const list = range(8).map((i) => (i ? e : X.remainder(X.four, a, b)));
+  assert.deepEqual(X.turns(list[0]), [false, true, false, false]);
+  assert.match(X.roundWords(1, list), /The first wheel stands still/);
+}
 // k - 1 rounds do not suffice for k wheels of size 2: the construction of the last chapter, for k = 2 and 3
 {
   const flip = (k) => range(k).map((i) => range(2 ** i).map(() => (i ? 0 : 1)));

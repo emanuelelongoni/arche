@@ -30,21 +30,21 @@ Let $X$ be a space, and suppose that we want to add one new point $\infty$. The 
 We need not decide this. It has already been decided. Suppose that there is such a space, and let $V$ be [an open set around $\infty$][^hood]. What is left, $K = X^* \setminus V$, is a closed subset of a compact space, so it is compact. And it lies in $X$. Conversely, let $K$ be any compact subset of $X$. In a Hausdorff space [compact subsets are closed](/read/dev.top.separation.compact.enough-opens). So $X^* \setminus K$ is open, and it contains $\infty$.
 
 [^hood]: ![hood]
-  The upper arc is a neighbourhood of the new point. What it leaves of the line is a closed bounded interval.
+  The upper arc without its ends is an open set around the new point. What it leaves of the line is a closed bounded interval.
 
 So the open sets around $\infty$ are exactly the complements of the compact subsets of $X$. *There is no choice.* A point is near $\infty$ if it is outside a large compact set.
 
 :::pause
 Which open sets around $\infty$ belong to the line? And to an open interval such as $(0, 1)$?
 +++
-Every compact set of the line lies in some $[-R, R]$. So a set around $\infty$ contains all numbers greater than some $R$ and all numbers less than $-R$. In $(0, 1)$ every compact set lies in some $[\delta, 1 - \delta]$. So the numbers near $0$ and the numbers near $1$ are near $\infty$. Both spaces become circles.
+Every compact set of the line lies in some $[-R, R]$. So the open sets around $\infty$ consist of $\infty$ and an open set of numbers that contains all numbers greater than some $R$ and all numbers less than $-R$. In $(0, 1)$ every compact set lies in some $[\delta, 1 - \delta]$ with $0 < \delta < \frac12$. So here the open set has to contain all numbers less than some $\delta$ and all numbers greater than $1 - \delta$. Conversely, what such an open set leaves is closed and lies in a compact interval, so it is compact. Both spaces become circles.
 :::
 
 ## Does it work?
 
 Now let us begin with a Hausdorff space $X$, and *define* the open sets of $X^*$ in this way: the open sets of $X$, and the complements in $X^*$ of the compact subsets of $X$. Did we get what we wanted?
 
-*It is a topology.* The main point is that a union of two compact sets is compact, so the intersection of two of the new open sets is one of them again. The other cases are [as quick][^cases].
+*It is a topology.* The main point is that a union of two compact sets $K$ and $L$ is compact. So the intersection of $X^* \setminus K$ and $X^* \setminus L$, which is $X^* \setminus (K \cup L)$, is again the complement of a compact set. The other cases are [as quick][^cases].
 
 [^cases]: Compact sets are closed in $X$, so $U \cap (X^* \setminus K) = U \setminus K$ is open in $X$. A union in which some $X^* \setminus K$ occurs has as complement a closed subset of $K$, and this is compact.
 
@@ -99,6 +99,8 @@ So to find $X^*$, *one needs only one compact Hausdorff space that becomes $X$ i
 - A sphere without its north pole is a plane, by the same projection.
 - An interval $[0, 1]$ without the end $1$ is $[0, 1)$.
 
+The circle and the sphere are compact because they are closed and bounded. For the line we know this from the intervals. In the plane and in space [closed balls are compact too](/atom/top.compact.riesz-ball), and a closed bounded set is a closed part of such a ball. Conversely, compact sets are bounded, since finitely many of the balls around $0$ with the radii $1, 2, 3, \dots$ cover them, and they are closed.
+
 [^project]: ![project]
   Each line through the top point that is not horizontal meets the circle in one more point, and it meets the horizontal line in one point. Far away on the line means near the top.
 
@@ -108,12 +110,14 @@ $$\frac{1}{1 + |z|^2} \left( 2 z_1, \; 2 z_2, \; |z|^2 - 1 \right),$$
 and its distance from $N$ is $\frac{2}{\sqrt{1 + |z|^2}}$.
 :::
 
-Both maps are given by continuous formulas, so the sphere without $N$ is homeomorphic to the plane. A point at the distance $1000$ from the middle of the plane lies about $0.002$ from the pole.
+Both maps are given by continuous formulas, so the sphere without $N$ is homeomorphic to the plane. If a point of the plane has the distance $1000$ from the middle, the point of the sphere that belongs to it lies about $0.002$ from the pole.
 
 :::pause
 In the tool at the beginning the second solution goes over the top. Which formula shows this without a picture? Put $u = \frac1x$ in the equation.
 +++
-Divide $\varepsilon x^2 - x + 1 = 0$ by $x^2$. This gives $u^2 - u + \varepsilon = 0$. For $\varepsilon = 0$ the solutions are $u = 1$ and $u = 0$. The second is the missing one, and it belongs to $x = \infty$. It changes continuously with $\varepsilon$, and it is about $\varepsilon$.
+Divide $\varepsilon x^2 - x + 1 = 0$ by $x^2$. This gives $u^2 - u + \varepsilon = 0$. For $\varepsilon = 0$ the solutions are $u = 1$ and $u = 0$. No number $x$ has $\frac1x = 0$, so the second is the missing one. We let $u = 0$ belong to $x = \infty$, and the new equation makes sense there too. For all $\varepsilon \le \frac14$ its second solution is
+$$u = \frac{1 - \sqrt{1 - 4 \varepsilon}}2 = \frac{2 \varepsilon}{1 + \sqrt{1 - 4 \varepsilon}}.$$
+It changes continuously with $\varepsilon$ and has the same sign as $\varepsilon$. For small $\varepsilon$ it is about $\varepsilon$, since the denominator is about $2$. So $u$ walks through $0$, and $x$ walks over the top.
 :::
 
 ## Who goes there?
@@ -124,7 +128,7 @@ A sequence in $X$ converges to $\infty$ if it finally stays in each open set aro
 "A sequence of natural numbers without a limit among the natural numbers converges to $\infty$." The sequence $0, 1, 0, 3, 0, 5, \dots$ returns to $0$ again and again. It converges neither to $0$ nor to $\infty$.
 :::
 
-And which functions can be continued to the new point? Let $f$ be a continuous real function on $X$, and let us give it the value $L$ at $\infty$. The result is continuous if and only if for each $\varepsilon > 0$ there is a compact set outside of which $|f - L| < \varepsilon$. On the line $\frac1{1 + x^2}$ can be continued by $0$. The function $\arctan x$ cannot, for it tends to different numbers on the two sides. For this function one would have to add *two* points.
+And which functions can be continued to the new point? Let $f$ be a continuous real function on $X$, and let us give it the value $L$ at $\infty$. The result is continuous if and only if for each $\varepsilon > 0$ there is a compact set outside of which $|f - L| < \varepsilon$. On the line $\frac1{1 + x^2}$ can be continued by $0$. The function $\arctan x$ cannot, for it tends to different numbers on the two sides. For this function at least *two* points are needed, and two are enough: $\arctan$ itself makes the line an open interval from $-\frac{\pi}2$ to $\frac{\pi}2$, and one adds its two ends.
 
 For the numbers $1, 2, 3, \dots$, each of them open by itself, the compact sets are the finite ones. So a sequence of real numbers $f(1), f(2), \dots$ can be continued to $\infty$ exactly if it converges, and its value there is its limit. *A convergent sequence is a continuous function on a compact space.*
 
@@ -139,11 +143,11 @@ Near the new point means outside a large compact set. If you wrote "far away", t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If one new point is to make a space compact and Hausdorff, there is no choice. A set around it is what remains outside a compact set.
-- This gives a Hausdorff space exactly if every point has a compact set around it. The fractions fail.
+- If one new point is to make a space compact and Hausdorff, there is no choice. The open sets around it are what remains outside the compact sets.
+- If one begins with a Hausdorff space, the new space is always compact. It is a Hausdorff space exactly if every old point has a compact neighbourhood. The fractions fail.
 - To find the new space, look for a compact Hausdorff space that loses one point. The line gives a circle, the plane a sphere.
 - To show that a compact space and a Hausdorff space are the same, one continuous bijection from the first to the second is enough.
-- A sequence tends to $\infty$ if it leaves every compact set for good. A function continues to $\infty$ if it has a limit there, the same from all sides.
+- A sequence tends to $\infty$ if it leaves every compact set for good. A continuous function on a space that is not compact can be continued to $\infty$ exactly if it has a limit there, the same from all sides.
 :::
 
 ## Problems
@@ -165,11 +169,13 @@ In (d) begin with a sphere without *two* points, and glue these two together.
 +++
 (a) $[0, 1]$ is compact, and without $1$ it is $[0, 1)$. So one gets a closed interval.
 
-(b) Two circles that touch in one point $p$ form a closed and bounded set in the plane, so it is compact. Without $p$ each circle is a line, and the two are open and separate, for a line through $p$ divides them. So one gets a figure eight.
+(b) Take the two circles of radius $1$ around $(-1, 0)$ and $(1, 0)$. Together they form a closed and bounded set in the plane, so it is compact. Their only common point is $p = (0, 0)$. Without $p$ each circle is a line. One of these lines lies where $x < 0$ and the other where $x > 0$, so both are open in what is left. So one gets a figure eight.
 
 (c) The set of the numbers $0$ and $1, \frac12, \frac13, \dots$ is closed and bounded. Without $0$ each point is open by itself. So one gets a sequence with its limit.
 
-(d) An open disc is homeomorphic to a plane, by stretching along the radii, and so to a sphere without a point. So the space is a sphere without two points. Take the sphere and glue the two points to one point $p$. The result is an image of a compact space, so it is compact. It is a Hausdorff space: around $p$ take the images of two small caps, and two other points can be separated outside of small caps. Without $p$ it is the given space. So one gets a sphere whose two poles are glued together. (Equally one may think of a ring-shaped surface in which one circle around the tube has been drawn together to a point.)
+(d) An open disc is homeomorphic to a plane, by stretching along the radii, and so to a sphere without a point. Move the plane such that the missing point is $0$. It belongs to the south pole. So the space is a sphere without its two poles.
+
+Now glue the two poles to one point $p$, and call a set of the new space open if the points of the sphere that belong to it form an open set. Then the map from the sphere to the new space is continuous, so the new space is compact. It is a Hausdorff space. For two points different from $p$ take small disjoint open discs on the sphere that contain no pole. For $p$ and another point let $U$ be the union of two small open caps, one around each pole, and let $V$ be an open disc around the other point that does not meet $U$. The set $U$ contains both poles, and $V$ contains none. So the points of the sphere that go to the image of $U$ are exactly those of $U$, and the same holds for $V$. Hence the two images are open, and they are disjoint. Without $p$ the open sets are those of the sphere without its poles. So one gets a sphere whose two poles are glued together. (Equally one may take a piece of a tube with its two boundary circles. If one draws each of them together to a point of its own, one gets the sphere, and the two points are the poles. Then one glues the poles together. In all, both boundary circles have become one single point. One may also first glue each point of one boundary circle to the point straight opposite on the other. This gives a ring-shaped surface with a seam, and then one draws the seam together to a point. Both ways glue the same points of the tube together, so they give the same space.)
 :::
 
 :::write memory proof | From memory

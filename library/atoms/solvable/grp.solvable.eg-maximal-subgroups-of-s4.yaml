@@ -17,3 +17,25 @@ source:
 references:
 - grp.cosets.prime-index-maximal
 - grp.solvable.maximal-subgroup-complements-minimal-normal
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The example lists all subgroups of $S_4$ that are maximal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup strictly containing a point stabiliser $S_3$ can only have order $12$ or $24$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: '$A_4$ and the three copies of $D_4$ have index $2$ or $3$, so they are maximal.'
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of order $12$ contains all squares, hence is $A_4$, which holds no transposition.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: Four conjugate subgroups of order $3$ each have a normaliser of order $6$, which identifies the subgroups of order $6$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three subgroups of order $8$ as the symmetries of three squares.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: A product of two transpositions lies in $V_4$, which lies in every Sylow $2$-subgroup.

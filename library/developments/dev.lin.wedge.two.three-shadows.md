@@ -18,7 +18,7 @@ Hold a flat sheet of paper in a room. Light falls on it straight from above, and
 How large is the sheet? Nobody has told you its shape. And how many shadows would one need in a space with four directions? Guess.
 :::
 
-The shape does not matter. If one square centimetre of the sheet has a shadow of half a square centimetre, then so has every other square centimetre of the sheet, for the shadow comes from the plane of the sheet by one linear map. So let us take the simplest shape, a parallelogram with the sides $v$ and $w$.
+The shape does not matter. If one square centimetre of the sheet has a shadow of half a square centimetre, then so has every other square centimetre of the sheet, for the shadow comes from the plane of the sheet by one linear map, if one takes a point of the sheet and its shadow as the two origins. In each of the two planes choose axes of length $1$ that are perpendicular to each other. In these coordinates the map is a matrix with two rows and two columns, and it multiplies the areas of all parallelograms by the absolute value of its determinant, and so those of all triangles. A figure with straight edges is made of triangles. For a sheet with curved edges we suppose that such figures inside it and around it can be chosen with areas that differ as little as one likes. Then the areas of their shadows differ by the same factor times this, and the shadow of the sheet lies between them. So let us take the simplest shape, a parallelogram with the sides $v$ and $w$.
 
 ## The numbers of a parallelogram
 
@@ -48,7 +48,7 @@ One can also multiply out. On the right $v_i^2w_j^2$ occurs once for each $i\ne 
 :::
 
 :::recall guess
-The sheet has the area $\sqrt{4+9+36}=7$. In four dimensions there are six pairs of directions, so there are *six* shadows, and their squares add up to the square of the area as well.
+The sheet has the area $\sqrt{4+9+36}=7$. In four dimensions there are six pairs of directions, so there are *six* shadows, and their squares add up to the square of the area as well. One needs all six, if the same shadows are to be enough for every sheet: the shadows of the rectangle with the sides $e_i$ and $te_j$, $t>0$, are $0$ on the five planes other than that of $i$ and $j$, whatever its area $t$ is.
 :::
 
 ::live lin-wedge/shadows
@@ -113,7 +113,7 @@ The coordinates of $v_1\wedge\dots\wedge v_k$ are the determinants that one gets
 A product of numbers forgets its factors: from $12$ one cannot find out whether it was $3\cdot4$ or $2\cdot6$. What does $v\wedge w$ forget?
 
 :::pause
-Find several other pairs of vectors with the product $v\wedge w$.
+Let $v$ and $w$ be independent. Find several other pairs of vectors with the product $v\wedge w$.
 +++
 $v\wedge(w+cv)=v\wedge w+c\,v\wedge v=v\wedge w$ for each number $c$. This is a *slide*. Also $(cv)\wedge(\tfrac1cw)=v\wedge w$ for $c\ne0$, and $w\wedge(-v)=v\wedge w$. And one can do such things one after the other.
 :::
@@ -130,7 +130,11 @@ If $x=av+bw$, the product is $0$, because in each term a vector occurs twice. If
 
 Does this use only $v\wedge w$, or $v$ and $w$ themselves? For a fixed $x$ the map $(v,w)\mapsto x\wedge v\wedge w$ is linear in each argument and $0$ for $v=w$. So it comes from a linear map on $\Lambda^2V$, and we may write $x\wedge\omega$ for each $\omega\in\Lambda^2V$.
 
-So the plane consists of the vectors $x$ whose product with $v\wedge w$ is $0$. *The product remembers the plane.* The same argument works for $k$ vectors.
+So the plane consists of the vectors $x$ whose product with $v\wedge w$ is $0$. *The product remembers the plane.* The same argument works for $k$ independent vectors $v_1,\dots,v_k$: their product remembers the subspace that they span.
+
+And conversely the subspace determines the product up to a factor. Extend $v_1,\dots,v_k$ to a basis. If the vectors $w_1,\dots,w_k$ are combinations of $v_1,\dots,v_k$ and $C$ is the matrix of their coefficients, then the rows of their coordinates have zeros behind the first $k$ places. So only the first $k$ columns give a determinant that need not be $0$, and
+$$w_1\wedge\dots\wedge w_k=\det C\cdot v_1\wedge\dots\wedge v_k .$$
+If $w_1,\dots,w_k$ is another basis of the same subspace, then $\det C\ne0$.
 
 :::atom lin.exterior.decomposable | What a product of vectors remembers
 Let $v_1,\dots,v_k$ and $w_1,\dots,w_k$ be vectors in a space of finite dimension.
@@ -139,9 +143,9 @@ Let $v_1,\dots,v_k$ and $w_1,\dots,w_k$ be vectors in a space of finite dimensio
 - If both products are not $0$, then one of them is a multiple of the other exactly if the two lists span the same subspace.
 :::
 
-What else does it remember, if the plane is known? Let $w_1=av+bw$ and $w_2=cv+dw$. Then
+What else does it remember, if the plane is known? For two vectors $w_1=av+bw$ and $w_2=cv+dw$ the formula says
 $$w_1\wedge w_2=(ad-bc)\,v\wedge w .$$
-So inside the plane only the determinant of the change counts. It says by which factor the area is multiplied, and whether the sense of turning is reversed.
+So inside the plane only the determinant of the change counts. For real vectors its absolute value says by which factor the area is multiplied. If it is positive, the sense of turning stays, and if it is negative, it is reversed. If it is $0$, the new vectors span no plane, and the area is $0$.
 
 :::atom lin.wedge.same-product | When two lists have the same product
 Let $v_1,\dots,v_k$ be independent, and let $w_1,\dots,w_k$ be any vectors. The following say the same.
@@ -154,12 +158,12 @@ Let $v_1,\dots,v_k$ be independent, and let $w_1,\dots,w_k$ be any vectors. The 
 :::pause
 Why do slides suffice? And how do slides lead from $v,w$ to $w,-v$?
 +++
-[Every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square). A shear is a matrix that adds a multiple of one row to another one. For the coefficients this is a slide of the vectors.
+If the lists have at most one vector, a matrix with the determinant $1$ changes nothing, and no slide is needed. From two rows on, [every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square). A shear is a matrix that adds a multiple of one row to another one. For the coefficients this is a slide of the vectors.
 
 $(v,w)\to(v+w,w)\to(v+w,-v)\to(w,-v)$.
 :::
 
-So a product of two vectors knows a plane, an area in it, and a sense of turning in it. It does not know a shape. *This is why nobody had to tell us the shape of the sheet.*
+So a product of two real vectors that is not $0$ knows a plane, an area in it, and a sense of turning in it. It does not know a shape. *This is why nobody had to tell us the shape of the sheet.*
 
 ::drills remember
 
@@ -173,7 +177,7 @@ $$v\times w=(p_{23},\,-p_{13},\,p_{12}) .$$
 Then $u\cdot(v\times w)$ is the determinant with the rows $u,v,w$. So $v\times w$ is perpendicular to $v$ and $w$, and its length is the area of the parallelogram.
 :::
 
-For our sheet it is $(6,-3,2)$. This is practical, and it is dangerous, for one forgets that a plane was meant.
+For our pair $(1,2,0)$ and $(0,2,3)$ it is $(6,-3,2)$. This is practical, and it is dangerous, for one forgets that a plane was meant.
 
 :::pause no
 "If a linear map $A$ carries $v$ and $w$ to $Av$ and $Aw$, it carries $v\times w$ to a multiple of $Av\times Aw$." Is this right? Try $v=(1,0,0)$, $w=(0,1,1)$, and let $A$ double the third coordinate.
@@ -184,7 +188,11 @@ No. $v\times w=(0,-1,1)$, and $A$ sends it to $(0,-1,2)$. But $Av\times Aw=(1,0,
 [^arrow]: ![arrow]
   Seen from the side, along $v$. The plane is a line in this picture. If the height is doubled, the plane becomes steeper, and so does the old arrow. But the new arrow would have to become flatter.
 
-The plane goes along with an invertible $A$: $v\wedge w$ becomes $Av\wedge Aw$. The arrow stands perpendicular to the plane, and $A$ does not respect angles. If $A$ is a rotation, it does, and then the arrow goes along too.
+The plane goes along with an invertible $A$: $v\wedge w$ becomes $Av\wedge Aw$. The arrow stands perpendicular to the plane, and $A$ need not respect angles.
+
+If $A$ is a rotation, the arrow does go along. For every $u$ the number $Au\cdot(Av\times Aw)$ is the determinant with the rows $Au,Av,Aw$, and this is $\det A$ times $u\cdot(v\times w)$. For a rotation $\det A=1$, and $u\cdot(v\times w)=Au\cdot A(v\times w)$. So $Av\times Aw$ and $A(v\times w)$ have the same inner product with every vector $Au$, and these are all vectors. So they are equal. To keep all angles is not enough: $v\mapsto-v$ and $v\mapsto2v$ do so, and do not take the arrow along in this way.
+
+Among the invertible $A$ only the rotations do. For suppose that $Av\times Aw=A(v\times w)$ for all $v,w$. Then $Au\cdot A(v\times w)=\det A\;u\cdot(v\times w)$. The products $e_2\times e_3$, $e_3\times e_1$ and $e_1\times e_2$ are $e_1$, $e_2$ and $e_3$. Both sides are linear in $v\times w$, so any vector may stand in its place. This says $A^{\mathsf T}A=(\det A)\,1$. Take determinants: $(\det A)^2=(\det A)^3$. So $\det A=1$ and $A^{\mathsf T}A=1$.
 
 :::pause
 For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vector?
@@ -192,7 +200,7 @@ For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vect
 $\binom n2=\frac{n(n-1)}2=n$ holds only for $n=3$. In the plane one number is enough, and in four dimensions one needs six.
 :::
 
-In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product of two vectors exists in every dimension. That it can be written as an arrow is an accident of dimension three.*
+In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product $v\wedge w$ exists in every dimension. That the space $\Lambda^2V$ of all sums of such products has the same dimension as $V$, so that an arrow can carry everything that $v\wedge w$ knows, is an accident of dimension three.*
 
 ::drills arrow
 
@@ -201,11 +209,11 @@ In four dimensions the vectors that are perpendicular to a plane form a plane ag
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- $v\wedge w$ is made by two rules: linear in each factor, and $v\wedge v=0$. Its coordinates are the determinants with two rows, the areas of the shadows.
+- $v\wedge w$ is linear in each factor, and $v\wedge v=0$. Every product with these two rules comes from it by exactly one linear map. Its coordinates are the determinants with two rows. For vectors in $\mathbb R^n$ with the usual lengths and angles they are the areas of the shadows on the coordinate planes, with a sign.
 - The squares of the shadows add up to the square of the area. This holds in every dimension.
-- The product is $0$ exactly if the vectors are dependent. Otherwise it knows their plane, the area and the sense of turning, and nothing more.
-- Two pairs have the same product exactly if slides lead from one to the other.
-- Only in three dimensions can one write the product as a vector, and this vector goes along with rotations, but not with every linear map.
+- The product is $0$ exactly if the vectors are dependent. Otherwise, for real vectors, it knows their plane, the area and the sense of turning, and nothing more.
+- Two pairs of independent vectors have the same product exactly if slides lead from one to the other.
+- Only in three dimensions, among all $n\ge1$, are there as many coordinates $p_{ij}$ as coordinates of a vector. There one can write the product as a vector, and this vector goes along with rotations, but not with every linear map.
 :::
 
 ## Problems
@@ -221,7 +229,7 @@ A force $F\in\mathbb R^3$, $F\ne0$, pulls at the point $a\in\mathbb R^3$. Write 
 +++ hint
 For the second part subtract the two products.
 +++
-1. Number the coordinates $0,1,2,3$. Then $p_{0i}=F_i$ and $p_{ij}=a_iF_j-a_jF_i$. The first three are the force, and the others are, up to a sign, the coordinates of $a\times F$. In mechanics this is called the moment of the force.
+1. Number the coordinates $0,1,2,3$. Then $p_{0i}=F_i$ and $p_{ij}=a_iF_j-a_jF_i$. The first three are the force, and the others give $a\times F=(p_{23},-p_{13},p_{12})$. In mechanics this is called the moment of the force.
 
 2. The difference is $(0,b-a)\wedge(0,F)$. It is $0$ exactly if $b-a$ is a multiple of $F$. *So a force may be moved along its line, and nowhere else.*
 

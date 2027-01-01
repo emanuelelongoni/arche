@@ -30,6 +30,25 @@ references:
 - grp.linear.psl-inside-pgl
 - tech.bezout-on-exponents
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies $Z(SL_n(F))$ with the kernel of $\rho$, which turns triviality of the centre into injectivity of the power map.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It turns $\pi(SL_n(F))=PGL_n(F)$ into surjectivity of $\rho$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The equality $\pi(SL_n(F))=PGL_n(F)$ refers to the projective group defined there.
+- atom: lin.turn.fields
+  capability: read
+  reason: The example $F=\mathbb{C}$ and the notations used there are based on this description of complex numbers.
+- atom: grp.cosets.eg-every-element-a-square
+  capability: apply
+  reason: It supplies the fact that every complex number is a square.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Part (c) uses that a map from the finite set $F^\ast$ to itself is injective exactly when it is surjective.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (c).'

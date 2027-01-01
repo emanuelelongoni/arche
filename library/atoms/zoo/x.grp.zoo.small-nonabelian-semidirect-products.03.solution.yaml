@@ -15,6 +15,10 @@ techniques: []
 references:
 - grp.zoo.heisenberg-p-data-sheet
 - grp.zoo.pair-matrices-and-unitriangular
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: Every multiplication of the matrices, such as $U(1,0,2)U(2,0,1)=U(0,0,3+1\cdot0)$, uses the product rule of the Heisenberg group defined there.
 annotations:
   technique_note:
   - None from the registry. The products and the commutator are multiplied out with (H1), and the commutator is

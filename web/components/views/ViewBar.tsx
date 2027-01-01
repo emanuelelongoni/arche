@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { VIEWS, viewNames } from "../../lib/views/types";
 
-const PLACES = [["/map", "Map"], ...viewNames.map((v) => [`/views/${v}`, VIEWS[v].tab]), ["/library", "By name"]];
-/** Where the bar has a line of its own beneath the header, and how high that is: viewbar.css. */
-export const BAR_BENEATH = "(max-width: 1239px)";
-export const BAR = 46;
+const PLACES = [["/map", "Map"], ...viewNames.map((v) => [`/views/${v}`, VIEWS[v].tab]), ["/library", "Reference"]];
+/** The part of the picture covered by the masthead and the view links. */
+export function viewTop() {
+  return document.querySelector(".viewbar")?.getBoundingClientRect().bottom ?? 0;
+}
 
 /** The ways to look at the whole catalogue. */
 export function ViewBar({ here }: { here: string }) {

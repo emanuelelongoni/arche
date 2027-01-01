@@ -9,11 +9,13 @@ import "../geo-helly/helly.css";
 import "../geo-conics/conics.css";
 import "./triangle.css";
 
-const v = seen(40, [0, 0.6]);
+const v = seen(40, [0, -0.5]);
+/** The gallows stay in this frame, so that both stakes and their middle stay in the picture for both letters. */
+const [LEFT, RIGHT, LOW, HIGH] = [-2.5, 2.5, -3, 2];
 const OAK: P = [-2, -0.5];
 const PINE: P = [2, -0.5];
 
-/** The letter from the island. The gallows can stand anywhere. */
+/** The letter from the island. */
 export default function OwnTreasure() {
   const [g, put] = useState<P>([-0.5, -2.5]);
   const [k, choose] = useState(0);
@@ -33,12 +35,13 @@ export default function OwnTreasure() {
     if (!old.some((q) => q[0] === g[0] && q[1] === g[1])) keep([...old.slice(-7), g]);
     put(p);
   };
-  const dots: [string, P][] = [["S", s], ["T", t]];
+  const dots: [string, P][] = Math.hypot(...sub(s, t)) < 1e-9 ? [["S = T", s]] : [["S", s], ["T", t]];
   return (
     <>
       <Choose names={["right at the oak, left at the pine", "right at both trees"]} at={k} on={(i) => { choose(i); keep([]); }} label="What the letter says" />
       <div className="duo duo--even">
-        <Field v={v} points={[g]} names="G" step={0.5} move={(_, p) => move(p)} says="An island with two trees. The gallows can be moved.">
+        <Field v={v} points={[g]} names="G" step={0.5} reach={[(RIGHT - LEFT) / 2, (HIGH - LOW) / 2]} move={(_, p) => move(p)} says="An island with two trees. The gallows can be moved.">
+          <path className="hair hair--dash" style={{ opacity: 0.4 }} d={v.d([[LEFT, LOW], [RIGHT, LOW], [RIGHT, HIGH], [LEFT, HIGH]])} />
           <path className="hair" d={v.d([g, OAK, s], false)} />
           <path className="hair" d={v.d([g, PINE, t], false)} />
           <path className="hair hair--dash" d={v.d([s, t], false)} />
@@ -59,6 +62,7 @@ export default function OwnTreasure() {
         </Field>
         <div className="duo__say" aria-live="polite">
           <p>{says}</p>
+          <p>The gallows move in steps of one half within the dashed frame.</p>
         </div>
       </div>
     </>

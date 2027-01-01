@@ -49,6 +49,52 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.count-by-successive-choices
 - tech.read-invariants-of-a-product-factorwise
+requires:
+- atom: grp.zoo.a5
+  capability: apply
+  reason: It gives that $A$ is simple and that $Z(A)=1$ in $C_G(A)=B\times Z(A)$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: When $N\cap A=A$, it gives $N=N\cap BA=(N\cap B)A$.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Part 4 gives $N\le C_G(A)=B\times Z(A)=B$ when $N\cap A=1$.
+- atom: grp.series.length-inequalities
+  capability: apply
+  reason: For the direct product of four simple groups it gives $r=\operatorname{cl}=l=4$.
+- atom: x.grp.series.mixed-sheet.20.solution
+  capability: apply
+  reason: It supplies that every subnormal subgroup here is normal, so there are also $20$ subnormal subgroups.
+- atom: x.grp.series.mixed-sheet.03.solution
+  capability: apply
+  reason: It supplies that every composition series here is a chief series and conversely, so the two series counts agree.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: The recursion gives $c(G)=3\cdot6+9+9=36$ from the maximal normal subgroups.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It gives $c(C_6)=2$ in the computation $c(C_2\times C_3\times A_5)=2+2+2=6$.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: It forces a Remak decomposition to use indecomposable normal subgroups of orders $2,2,3,60$.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: It makes the derived subgroup $A$ of $G$ characteristic.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It makes $Z(G)=B$ characteristic, so the descriptions of $V$ and $T$ as elements of $Z(G)$ with $x^2=e$ or $x^3=e$ give characteristic subgroups.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: An automorphism of $V$ can move a subgroup $X$ of order $2$, and extension by the identity on $T\times A$ shows that such an $X$ is not characteristic.
+- atom: grp.series.characteristic-series
+  capability: apply
+  reason: It gives $\operatorname{ch}(G)=3$ from the eight characteristic subgroups and the six longest chains.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Since $|V|$ and $|T|$ are coprime, it gives that every subgroup of $B=V\times T$ is a subgroup of $V$ times a subgroup of $T$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It lists the five subgroups of $V_4$, giving the factor $5$ in $5\cdot2=10$.
 annotations:
   technique_note:
   - '[[tech.read-invariants-of-a-product-factorwise]]; [[tech.count-by-successive-choices]]; [[tech.apply-dedekind-modular-law]]

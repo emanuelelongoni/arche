@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.tukey-finite-character
+  capability: read
+  reason: The task assumes Tukey's lemma, so its hypothesis of finite character and its maximal-member conclusion must be known.
+- atom: grp.order.hausdorff-maximality
+  capability: read
+  reason: The task is to prove Hausdorff's maximality principle, so the statement about extending a chain $C_0$ to a maximal chain must be known.
+- atom: grp.order.finite-character
+  capability: read
+  reason: The parenthetical says that the set of chains containing $C_0$ is not of finite character, so the definition of finite character is required.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question refers to the set of chains containing the given chain $C_0$, so the definition of a chain is needed.

@@ -33,6 +33,25 @@ references:
 - grp.zoo.units-mod-n
 - tech.bezout-on-exponents
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: It sets up the group $U$ of units modulo $n$ on which the cubing map is studied.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It identifies the order of $U$ with $\varphi(n)$, the number of residues coprime to $n$, which decides whether $3$ divides the group order.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that every element $x\in U$ has order dividing $\varphi(n)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns the conclusion that the order of $x$ divides $\varphi(n)$ into the exponent equation needed for $x=(x^3)^a$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The proof picks integers $a$ and $b$ with $3a+\varphi(n)b=1$ by Bézout's identity.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: When $3\mid\varphi(n)$, it yields an $x\in U$ of order $3$ with $x^3=1$, so cubing is not injective.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.bezout-on-exponents]].'

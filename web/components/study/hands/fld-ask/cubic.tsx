@@ -35,10 +35,11 @@ export default function Cubic() {
       <p>
         <i>x</i>³ + <i>px</i> + <i>q</i> = 0 with <i>p</i> = <Scrub value={p} min={-13} max={6} label="The coefficient p" on={setP} /> and <i>q</i> = <Scrub value={q} min={-13} max={13} label="The coefficient q" on={setQ} />.
       </p>
-      <svg viewBox="0 0 340 160" className="art" role="img" aria-label={good ? "The three roots, with arrows that lead round from each to the next" : "The three roots"}>
+      <svg viewBox="0 0 340 160" className="art" role="img" aria-label={good ? "The three roots. An arrow leads from each to the value of the first formula there" : "The three roots"}>
         <path d="M8 80H332" className="btw__axis" />
         <path d="M170 8V152" className="btw__line" style={{ opacity: 0.5 }} />
-        {good && at.length === 3 && [[0, 1], [1, 2], [2, 0]].map(([i, k]) => {
+        {/* From each root to the value of the first formula there. */}
+        {good && at.length === 3 && [[0, 2], [2, 1], [1, 0]].map(([i, k]) => {
           const [[x, y], [u]] = [px(at[i]), px(at[k])];
           const s = u > x ? 1 : -1;
           const h = s * (18 + Math.abs(u - x) * 0.3);
@@ -52,11 +53,11 @@ export default function Cubic() {
         </p>
         <p>
           {D === 0
-            ? "Two roots are equal. Take another equation."
+            ? <>{p || q ? "Two roots are equal." : "All three roots are 0."} Take another equation.</>
             : whole.length
               ? <>The equation has the whole root {signed(whole[0])}, so the polynomial is reducible.</>
               : square
-                ? <>If <i>a</i> is one root, the others are <Show c={b[0]} /> and <Show c={b[1]} />.</>
+                ? <>If <i>a</i> is one root, the others are <Show c={b[0]} /> and <Show c={b[1]} />. The arrows follow the first formula.</>
                 : <>{D > 0 ? "All three roots are real" : "Only one root is real"}. No root is a polynomial in another one with rational coefficients.</>}
         </p>
       </div>

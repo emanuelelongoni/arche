@@ -13,3 +13,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for the derived length of each group.
+- atom: grp.solvable.metabelian-group
+  capability: read
+  reason: It asks which of the groups are metabelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_6$ is the cyclic group of order six.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and $S_4$ are symmetric groups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ is an alternating group.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The symbol $D_4$ names the dihedral group of order eight.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The symbol $Q_8$ names the quaternion group.

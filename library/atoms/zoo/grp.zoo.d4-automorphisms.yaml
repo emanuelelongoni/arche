@@ -13,6 +13,31 @@ source:
   first: 207
   last: 213
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part 1 uses the elements $r^i s^j$ and the reflections of $D_4$, which come from the definition of $D_4$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem concerns automorphisms of $D_4$ and the group $\mathrm{Aut}(D_4)$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The uniqueness of an automorphism with prescribed images of $r$ and $s$ uses that a homomorphism is determined on the generating pair $r,s$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The quotient $\mathrm{Aut}(D_4)/\mathrm{Inn}(D_4)$ and the order of the inner automorphisms use the theorem on inner automorphisms.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The inner automorphisms form a Klein four-group because they are isomorphic to $D_4/Z$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The subgroups $K_1$ and $K_2$ exchanged by $\alpha$ are named in the subgroup lattice of $D_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The two classes of reflections exchanged by $\alpha$ are the conjugacy classes of $D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $2$ of $\mathrm{Aut}(D_4)/\mathrm{Inn}(D_4)$ follows from the orders $8$ and $4$ by Lagrange's theorem.
 relations:
 - relation: uses
   target: grp.homs.inner-automorphisms

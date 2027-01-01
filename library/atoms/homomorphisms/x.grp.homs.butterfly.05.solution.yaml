@@ -19,6 +19,19 @@ techniques: []
 references:
 - grp.homs.butterfly
 - grp.homs.eg-butterfly-two-sylows-in-s4
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The equalities $C=A_0\cap C=A_0\cap B$ and the subgroups $C$, $K$, $A_0(A\cap B)$, $B_0(A\cap B)$ use the butterfly configuration notation.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: The wings are isomorphic to the body $C/K$ by the butterfly lemma, so both are trivial exactly when $C=K$.
+- atom: grp.homs.pair-butterflies-in-z-and-s4
+  capability: apply
+  reason: Case 2 of the opening pair gives subgroups $A_0(A \cap B)=A$ and $B_0(A \cap B)=B$ of orders $8$ and $6$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Groups of different orders are not isomorphic because an isomorphism preserves the number of elements.
 annotations:
   technique_note:
   - None from the registry. Each part applies the lemma or reads a witness off the opening pair.

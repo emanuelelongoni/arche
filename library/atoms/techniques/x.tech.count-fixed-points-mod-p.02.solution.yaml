@@ -29,6 +29,10 @@ references:
 - grp.foundations.even-order-has-involution
 - tech.count-fixed-points-mod-p
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument verifies that $x^{-1}=x^2$ has order $3$ and that $x^{-1}=x$ would force $x^2=e$, contradicting $3 \nmid 2$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]], [[tech.count-fixed-points-mod-p]]. The same argument in the

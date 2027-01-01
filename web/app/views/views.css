@@ -1,5 +1,4 @@
-/* The five views (DESIGN.md, "The views"). Each has the paper and the ink of its picture; the names are those of the
-   rest of the site, so that the line at the top follows. */
+/* Each view keeps its own colours below the shared masthead. */
 .view {
   --hot: #a86f0c;
   --soft: #f3e3bd;
@@ -68,12 +67,6 @@
   --hot: #ffd27a;
   --soft: #93393a;
 }
-.view .top {
-  position: absolute;
-  left: 0;
-  right: 0;
-  color: var(--ink);
-}
 .view .quiet {
   color: var(--ink-4);
   font-size: 15.5px;
@@ -105,9 +98,9 @@
   position: absolute;
   z-index: 4;
   left: 16px;
-  top: 72px;
+  top: 126px;
   width: 368px;
-  max-height: calc(100% - 88px);
+  max-height: calc(100% - 142px);
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
@@ -257,7 +250,7 @@
 .loom {
   --warp: linear-gradient(90deg, transparent calc(50% - 1px), #fff3e238 0 calc(50% + 1px), transparent 0);
   position: absolute;
-  inset: 56px 0 0;
+  inset: 112px 0 0;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0 24px 60px 404px;
@@ -342,16 +335,6 @@
   color: var(--hot);
 }
 
-/* The bar has a line of its own. */
-@media (max-width: 1239px) {
-  .view__side {
-    top: 114px;
-    max-height: calc(100% - 130px);
-  }
-  .loom {
-    top: 102px;
-  }
-}
 @media (max-width: 760px) {
   .view {
     font-size: 16px;

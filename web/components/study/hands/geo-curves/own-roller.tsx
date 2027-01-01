@@ -9,7 +9,7 @@ import type { P } from "../geo-triangle/plane";
 import "../geo-triangle/triangle.css";
 import { roller, rolled } from "./road";
 
-const SHAPES: [string, P[]][] = [["round", roller(0, true)], ["three arcs", roller(3, true)], ["five arcs", roller(5, true)], ["smooth, third wave", roller(3, false)], ["smooth, fifth wave", roller(5, false)]];
+const SHAPES: [string, P[]][] = [["round", roller(0, true)], ["three arcs", roller(3, true)], ["five arcs", roller(5, true, 72)], ["smooth, third wave", roller(3, false)], ["smooth, fifth wave", roller(5, false)]];
 const v = seen(110, [0, 1]);
 /** A roller between the floor and a board. */
 export default function OwnRoller() {

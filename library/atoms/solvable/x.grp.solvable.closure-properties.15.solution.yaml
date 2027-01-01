@@ -28,6 +28,19 @@ references:
 - grp.solvable.solvable-residual
 - tech.iterate-until-the-chain-stabilises
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The non-trivial subgroup $H$ is solvable by part 1 of the closure theorem.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: If $H'=H$ then $H^{(i)}=H$ for every $i$, so the definition of the derived series is used.
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: apply
+  reason: The contradiction with solvability from an all-constant derived series uses the theorem that solvability is equivalent to the derived series reaching $1$.
+- atom: grp.solvable.solvable-residual
+  capability: apply
+  reason: The converse takes the residual $G^{(\infty)}$ and uses that it is non-trivial and perfect, hence satisfies $H'=H$.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]], [[tech.test-against-infinite-groups]] (the last paragraph

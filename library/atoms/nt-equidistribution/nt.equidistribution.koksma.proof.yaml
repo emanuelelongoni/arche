@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The identity $f(x_n)=f(1)-\int_{x_n}^1f'(x)dx$ is the fundamental theorem of calculus.
+- atom: ana.integral.parts
+  capability: apply
+  reason: The identity $\int_0^1f=f(1)-\int_0^1xf'(x)dx$ is integration by parts.
+- atom: ana.integral.rules
+  capability: apply
+  reason: The bound on the difference after writing it as $-\int_0^1f'(x)\Delta(x)dx$ uses that integrals respect inequalities and sums.
+- atom: ana.line.supremum
+  capability: read
+  reason: The bound $|\Delta(x)|=|\Delta(x)-\Delta(0)|\le D_N$ and the passage from $D_N\to0$ to the interval shares use the definition of supremum and limit.
 proves: nt.equidistribution.koksma
 parts:
 - id: idea

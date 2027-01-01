@@ -23,9 +23,9 @@ test("five arrows give a shorter one again and again", async ({ page }) => {
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("Nothing speaks against this order.");
   await plate.getByRole("button", { name: "Order 5" }).click();
-  await expect(plate).toContainText("It has the length 0.618.");
+  await expect(plate).toContainText("Its length is about 0.618.");
   await plate.getByRole("button", { name: "Turn the thick arrow" }).click();
-  await expect(plate).toContainText("It has the length 0.382.");
+  await expect(plate).toContainText("Its length is about 0.382.");
 });
 
 test("four moves carry the sheet three times as far as the marks", async ({ page }) => {

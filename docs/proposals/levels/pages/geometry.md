@@ -263,6 +263,7 @@ Three points of the plane are their mean plus the corners of two equilateral tri
    - *Afterwards the reader can* find the two parts of a given triangle, and tell its orientation from their sizes
    - *Afterwards the reader can* compute the area and the sum of the squares of the sides from the two parts
    - *Afterwards the reader can* see at once what a construction on the sides does, by its effect on each part
+   - *Needs* [Which numbers come back to $1$?](logic.md#quarter-turns): The three cube roots of $1$ and their sum.
    - *Needs* [What can one do with points when none of them is zero?](#affine): The mean of the corners, and arrows from it.
    - *Needs* [Why do strange triangles come out equilateral?](#triangle): Napoleon's theorem, which is explained here a second time.
    - *Helped by* [What do the three sides know?](#triangle): Heron's formula and the round cone of the squares of the sides.
@@ -828,7 +829,7 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 2. **What does not change when a surface is bent?** 2 atoms.
    - *Needs, traced:* [How is bending measured?](#inside-surface)
 3. **What is a straight path, and when is it shortest?** 4 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
 4. **What does the total curvature know?** 4 atoms.
    - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
 
@@ -852,13 +853,14 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 ### What if there is more than one parallel?
 
 1. **What does the hyperbolic plane look like from inside?** 4 atoms.
-   - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles)
+   - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 2. **What do angles determine?** 4 atoms.
    - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic)
 3. **What are its motions?** 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are the integer matrices of determinant one made of?](groups.md#integer-matrices) · [What is a good basis of a lattice?](#lattice-points) · [What does volume force?](#lattice-points)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
    - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
+   - *For the writer:* Show the triangle of geo.tilings.eg-smallest before the bound of top.surfaces.symmetries. Its area is $\frac\pi{42}$, and a surface of genus $g\ge2$ has the hyperbolic area $4\pi(g-1)$. So the bound $84(g-1)$ is half the number of such triangles that have this area together. Half, because symmetries that reflect are not counted.
 
 ## Convexity
 
@@ -983,10 +985,11 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### When must a convex body contain a lattice point?
 
 1. **What does volume force?** 6 atoms.
+   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [What fits into a list?](logic.md#sizes)
 2. **What is a good basis of a lattice?** 3 atoms.
-   - *Needs, traced:* [What does volume force?](#lattice-points)
+   - *Needs, traced:* [What are the integer matrices of determinant one made of?](groups.md#integer-matrices) · [What does volume force?](#lattice-points)
 3. **How many lattice points are there?** 7 atoms.
-   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points)
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points) · [What is length for a complicated set?](analysis.md#measure)
 4. **Can a set without lattice points be thick?** *(tangent)* 4 atoms.
    - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does volume force?](#lattice-points) · [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
    - *Missing, construction:* The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time. Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it.
@@ -1077,9 +1080,9 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
 ### When can one solid be cut up and made into another?
 
 1. **Is equal area enough?** 2 atoms.
-   - *Needs, traced:* [Is a solid given by its corners or by its walls?](#polytopes)
+   - *Needs, traced:* [What may a linear map do on a basis?](linear.md#basis) · [Why is there always a basis?](linear.md#basis) · [Which maps keep distances?](#plane-motions) · [Is a solid given by its corners or by its walls?](#polytopes) · [What is a face?](#polytopes) · [How many patterns can fill the plane?](groups.md#rotations)
 2. **When does a frame stand still?** 4 atoms.
-   - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
+   - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank) · [Must a pattern with two centres repeat?](groups.md#rotations)
 3. **Can a closed surface move?** 3 atoms.
    - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What is a face?](#polytopes)
 
@@ -1107,8 +1110,9 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [Why must an area have a sign?](linear.md#determinant) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 2. **Which lattices are best?** 5 atoms.
+   - *Needs, traced:* [What does a determinant do to volume?](analysis.md#measure)
 
 ## Equations
 
@@ -1121,10 +1125,11 @@ Shapes given by polynomials.
 1. **What is a variety?** 6 atoms.
    - *Needs, traced:* [What do the zeros remember of an equation?](rings.md#nullstellensatz)
 2. **What do fibres and projections do?** 2 atoms.
-   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What do invariants know about a point?](rings.md#integral) · [Can a field be made from finitely many numbers?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What do invariants know about a point?](rings.md#integral) · [How many free coordinates has a set of solutions?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
 3. **What space do all the lines form?** 2 atoms.
+   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why are all volumes multiples of one?](linear.md#determinant) · [How does the rank show without any choice?](linear.md#rank)
 4. **Why are there twenty-seven lines?** 4 atoms.
-   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
+   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [How is a determinant computed cleverly?](linear.md#determinant) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [What does one root sign look like in the group?](fields.md#radicals)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
    - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How much of a matrix can be read off from lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 
@@ -1133,6 +1138,7 @@ Shapes given by polynomials.
 ### In how many points do two curves meet?
 
 1. **How does one count a meeting point?** 5 atoms.
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)
 2. **What do many common points force?** 3 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout)
 3. **What does a curve look like at a bad point?** 5 atoms.
@@ -1147,7 +1153,7 @@ Shapes given by polynomials.
 2. **What do doubly periodic functions have to do with it?** *(bridge)* 5 atoms.
    - Joins: [Which functions repeat in two directions?](analysis.md#elliptic-functions)
 3. **Which curves can be drawn by a formula?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
+   - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
 
 <a id="riemann-surfaces"></a>
 
@@ -1219,7 +1225,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
    - *Needs, traced:* [Can an element be put together from fractions?](rings.md#spectrum)
    - *Missing, statement:* The cohomology of the line bundles on projective space over a field. The calculation on which all finiteness theorems rest.
 2. **Why is it always finite?** 1 atoms.
-   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [Can a part need more generators than the whole?](rings.md#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](rings.md#noetherian) · [Can infinitely many equations say more than finitely many?](rings.md#noetherian)
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [Can a part need more generators than the whole?](rings.md#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](rings.md#noetherian) · [Can infinitely many equations say more than finitely many?](rings.md#noetherian) · [How many free coordinates has a set of solutions?](rings.md#nullstellensatz)
    - *Missing, statement:* Serre's theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite dimension and vanishes after enough twisting. It gives the Hilbert polynomial its meaning.
 
 <a id="curves-on-surface"></a>

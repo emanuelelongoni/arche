@@ -29,7 +29,7 @@ On $\ell$ there are $k_\ell(k_\ell - 1)$ ordered pairs. No pair is counted for t
 $$\sum_\ell k_\ell(k_\ell - 1) \le n(n - 1) \le n^2 .$$
 :::
 
-The mean of the $k_\ell$ is $\frac Im$. *The square of a mean is at most the mean of the squares*: the mean of the numbers $\left(k_\ell - \frac Im\right)^2$ is not negative, and it is the mean of the $k_\ell^2$ minus $\left(\frac Im\right)^2$. So
+If there is no line, then $I = 0$. So let $m \ge 1$. The mean of the $k_\ell$ is $\frac Im$. *The square of a mean is at most the mean of the squares*: the mean of the numbers $\left(k_\ell - \frac Im\right)^2$ is not negative, and it is the mean of the $k_\ell^2$ minus $\left(\frac Im\right)^2$. So
 
 $$\frac{I^2}{m} \le \sum_\ell k_\ell^2 \le n^2 + I .$$
 
@@ -45,10 +45,12 @@ One tends to go on from here and look for a sharper estimate. Perhaps one lost s
 :::pause
 Test it modulo a prime $q$, with *all* points and all lines. There are $q^2$ points and $q^2 + q$ lines with $q$ points each. Compare the number of meetings with the second bound.
 +++
-There are $q(q^2 + q) = q^3 + q^2$ meetings. The bound is $q^2 + (q^2 + q)\,q = q^3 + 2q^2$. For large $q$ the two are nearly equal.
+(The lines are the $q^2$ lines $y = ax + b$ and the $q$ lines $x = c$. On each of them one coordinate can be chosen freely, and it determines the other. So there are $q$ points.)
+
+There are $q(q^2 + q) = q^3 + q^2$ meetings. The bound is $q^2 + (q^2 + q)\,q = q^3 + 2q^2$. For large $q$ their quotient is nearly $1$.
 :::
 
-*So nothing was lost.* As long as we use only that two points have one line, there is nothing better, because the small plane obeys this rule, too. For paper we need something that paper has and the small plane has not.
+*So nearly nothing was lost.* As long as we use only that two points have one line, the main term cannot be made smaller, because the small plane obeys this rule, too. For paper we need something that paper has and the small plane has not.
 
 :::atom comb.incidence.false-real | One bound for all fields
 There is a number $C$ such that for every field $F$ and all finite sets $P$ of points and $\mathcal{L}$ of lines in $F^2$ the number of incidences is at most $C\bigl(|P|^{2/3}|\mathcal{L}|^{2/3} + |P| + |\mathcal{L}|\bigr)$.
@@ -71,14 +73,16 @@ It gives $k - 1$ edges, and so there are $I - m$ edges together. Two lines cross
 
 *Many meetings mean many edges, but there are only few crossings.* Can this be? We need to know how many crossings a drawing with many edges must have.
 
-There is a famous beginning. By Euler's formula a drawing *without* crossings, in which no two vertices are joined twice, has at most $3n - 6$ edges for $n \ge 3$ vertices. This is quoted here. It is attained if all faces are triangles.
+From now on, each edge of a graph joins two different vertices, and no two vertices are joined twice. In a drawing no edge passes through other vertices, no two edges have a whole piece in common, and edges with a common end do not cross. For pieces of straight lines the last rule holds by itself. We count the *pairs of edges* that cross.
+
+There is a famous beginning. By Euler's formula a drawing *without* crossings has at most $3n - 6$ edges for $n \ge 3$ vertices. This is quoted here. It is attained if all faces are triangles.
 
 So if there are $e$ edges, more than $3n$, some of them must cross. How many crossings? Take away one edge of each crossing pair. Then no crossing is left, and at least $e - \mathrm{cr}$ edges are. So $e - \mathrm{cr} \le 3n$, or
 
 $$\mathrm{cr} \ge e - 3n .$$
 
 :::pause
-Join $100$ points in all ways. What does this bound say? Do you believe that it is near the truth?
+Take $100$ points, no three of them on one line, and join them in all ways by segments. What does this bound say? Do you believe that it is near the truth?
 +++
 There are $4950$ edges, so there are at least $4650$ crossings, about one for each edge.
 
@@ -89,12 +93,12 @@ But look at any *five* of the points. They have ten edges among them, and withou
 
 The bound counts each edge once, and an edge may have a thousand crossings. It is good only if there are few edges more than $3n$. *So make the drawing smaller until it is good.* With the hundred points one could take five at a time. In a general drawing five points may have no edge at all. Which part should one take? Take a random one, of the right size.
 
-Throw a coin for each vertex. If the coin shows heads, keep the vertex. An edge stays if both its ends stay. A crossing stays if both of its edges do.
+Throw a coin for each vertex, and let no throw depend on the others. If the coin shows heads, keep the vertex. An edge stays if both its ends stay. A crossing stays if both of its edges do.
 
 :::pause
 Let the coin show heads with the probability $p$. With what probability does an edge stay? A crossing?
 +++
-An edge has two ends, so it stays with the probability $p^2$. The two edges of a crossing have *four* different ends. (We may assume that edges with a common end do not cross. For pieces of straight lines this is clear.) So a crossing stays only with the probability $p^4$.
+An edge has two ends, so it stays with the probability $p^2$. The two edges of a crossing have *four* different ends. For edges with a common end do not cross, as we have agreed. So a crossing stays only with the probability $p^4$.
 :::
 
 ::live geo-incidence/own-coins
@@ -103,10 +107,10 @@ An edge has two ends, so it stays with the probability $p^2$. The two edges of a
 
 $$p^4\,\mathrm{cr} \ge p^2 e - 3\,p\,n .$$
 
-Divide by $p^4$. Now you may choose $p$. If $p$ is too large, there is nothing new, and if it is too small, the right side becomes negative.
+Let $p > 0$, and divide by $p^4$. Now you may choose $p$. If $p$ is too large, there is nothing new, and if it is too small, the right side becomes negative.
 
 :::pause
-Take $p = \frac{4n}e$. When is this allowed? What comes out?
+Let $n \ge 1$ and $e \ge 1$. Take $p = \frac{4n}e$. When is this allowed? What comes out?
 +++
 It has to be at most $1$, so $e \ge 4n$. Then
 
@@ -121,7 +125,7 @@ Consider drawings of a finite graph in the plane in which the vertices are diffe
 (b) If $e \ge 4n$ and $n \ge 1$, then $\operatorname{cr} \ge \dfrac{e^3}{64n^2}$.
 :::
 
-For the $100$ points joined in all ways this gives more than $189\,000$ crossings instead of $4650$. The count by fives was better there, but this one works for every drawing. [Nothing was put in but the weak bound and some coins.][^ajtai]
+For the $100$ points joined in all ways this gives more than $189\,000$ crossings instead of $4650$. The count by fives was better there, but this one works for every drawing with $n \ge 1$ and $e \ge 4n$. [Nothing was put in but the weak bound and some coins.][^ajtai]
 
 [^ajtai]: The lemma was found by Ajtai, Chvátal, Newborn and Szemerédi, and by Leighton. The proof with coins came later. It is one of the favourite examples of what chance can do in a proof that is not about chance.
 
@@ -129,7 +133,7 @@ For the $100$ points joined in all ways this gives more than $189\,000$ crossing
 
 ## Back to the lines
 
-Now everything is there. There are $n$ points and $m$ lines, $e = I - m$ edges and at most $\frac{m^2}2$ crossings. (Lines without points can be left out. No two points are joined twice, since they have only one line.)
+Now everything is there. There are $n \ge 1$ points and $m$ lines, $e = I - m$ edges and at most $\frac{m^2}2$ crossings. (Lines without points can be left out. No two points are joined twice, since they have only one line.)
 
 :::pause
 Finish it. Treat the cases $e < 4n$ and $e \ge 4n$ one after the other.
@@ -151,14 +155,14 @@ Szemerédi and Trotter proved this in 1983 with much work. [The proof that you h
 [^szekely]: L. Székely, *Crossing numbers and hard Erdős problems in discrete geometry*, Combinatorics, Probability and Computing 6 (1997).
 
 :::pause
-With as many points as lines the bound in every plane is about $n^{3/2}$, and on paper it is about $4\,n^{4/3}$. For which $n$ is the new one smaller? What does it give for the plane of the beginning?
+With as many points as lines the bound in every plane is about $n^{3/2}$, and on paper it is about $4\,n^{4/3}$. For which $n$ is the new main term smaller? What does the bound give for the plane of the beginning?
 +++
-$4\,n^{4/3} < n^{3/2}$ means $4 < n^{1/6}$, or $n > 4^6 = 4096$. The terms $m + 4n$ move this a little. *For small numbers the simple count is better.* The new bound is about growth.
+$4\,n^{4/3} < n^{3/2}$ means $4 < n^{1/6}$, or $n > 4^6 = 4096$. With all terms one compares $4\,n^{4/3} + 5n$ and $n^{3/2} + n$, and then the new bound is smaller from $n = 5682$ on. (Put $x = n^{1/6}$. Then the comparison says $x^2(x - 4) > 4$. The left side is not positive up to $x = 4$, and from there on it grows. For $n = 5681$ it is a little less than $4$, about $3.9993$, and for $n = 5682$ a little more, about $4.0017$.) *For small numbers the simple count is better.* The new bound is about growth.
 
 For $n = 1\,018\,081$ points and $m = 1\,019\,090$ lines $4(mn)^{2/3} + m + 4n$ is about $415$ million.
 :::
 
-Can one do still better with another idea? Not in the exponent. Take the points $(x, y)$ with $1 \le x \le k$ and $1 \le y \le 2k^2$, and [the lines $y = sx + t$][^grid] with $1 \le s \le k$ and $1 \le t \le k^2$. For $x$ from $1$ to $k$ the number $sx + t$ is whole and at most $2k^2$. So each line passes through $k$ of the points.
+Can one do still better with another idea? Not in the exponent. Let $k \ge 1$ be a whole number. Take the points $(x, y)$ with whole coordinates, $1 \le x \le k$ and $1 \le y \le 2k^2$, and [the lines $y = sx + t$][^grid] with whole numbers $1 \le s \le k$ and $1 \le t \le k^2$. For $x$ from $1$ to $k$ the number $sx + t$ is whole and at most $2k^2$. So each line passes through $k$ of the points.
 
 [^grid]: ![rich]
   The case $k = 3$: $54$ points and a few of the $27$ lines. Each of them contains three of the points.
@@ -166,13 +170,13 @@ Can one do still better with another idea? Not in the exponent. Take the points 
 :::pause
 Count points, lines and meetings, and compare with the theorem.
 +++
-There are $n = 2k^3$ points, $m = k^3$ lines and $k^4$ meetings. And $(mn)^{2/3} = (2k^6)^{2/3} = 2^{2/3}k^4$. So the true number can be about a sixth of the first term, however large $k$ is. The exponent $\frac23$ is right, and only the factor $4$ can be improved.
+There are $n = 2k^3$ points, $m = k^3$ lines and $k^4$ meetings. And $(mn)^{2/3} = (2k^6)^{2/3} = 2^{2/3}k^4$. So the true number can be about a sixth of the first term, however large $k$ is. The exponent $\frac23$ cannot be made smaller. Whether the factor $4$ can be, the example does not say.
 :::
 
 :::write whole-proof proof | From the weak bound to the strong one
-You know that a drawing with $n$ vertices and $e$ edges, in which nothing crosses and no two vertices are joined twice, has at most $3n$ edges. Prove without looking back that $n \ge 1$ points and $m \ge 1$ lines of the real plane meet at most $4(mn)^{2/3} + m + 4n$ times.
+You know that a drawing with $n$ vertices and $e$ edges, in which nothing crosses, each edge joins two different vertices and no two vertices are joined twice, has at most $3n$ edges. Prove without looking back that $n \ge 1$ points and $m \ge 1$ lines of the real plane meet at most $4(mn)^{2/3} + m + 4n$ times.
 +++ hint
-First show $\mathrm{cr} \ge e - 3n$. Then keep each vertex with the probability $\frac{4n}e$.
+First show $\mathrm{cr} \ge e - 3n$. Then, if $e \ge 4n$, keep each vertex with the probability $\frac{4n}e$.
 +++ hint
 The edges are the pieces of the lines between neighbouring points.
 +++
@@ -186,7 +190,7 @@ If $e < 4n$, then $I < m + 4n$. Otherwise $\frac{e^3}{64n^2} \le \frac{m^2}2$, s
 :::
 
 :::recall guess
-On paper the lines are a drawing, and a drawing with many edges must have many crossings. Modulo $1009$ there is no 'between', and so no crossing. This was your guess about the difference between paper and the small plane:
+On paper the lines are a drawing. A drawing with many edges must have many crossings, but two lines cross at most once. The lines modulo $1009$ meet the points so often that no drawing on paper can show them in this way. This was your guess about the difference between paper and the small plane:
 :::
 
 The bound is used where nobody sees points and lines at first. If one draws numbers as points, it says something about [sets of numbers with few sums and few products](/read/dev.geo.incidence.sums.nineteen-and-forty-two). With circles in place of lines it bounds [how often the same distance can occur](/read/dev.geo.incidence.distance.root-sixty-five). And in space, [where lines meet in three directions](/read/dev.geo.incidence.joints.five-planes), one needs another idea.
@@ -198,8 +202,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To bound meetings, count pairs of points on common lines. This uses only that two points have one line, and it holds in every plane.
 - If a bound is reached somewhere, better arithmetic will not help. Look for a property that this example does not have.
-- Lines on paper are a drawing. Many edges must cross, and two lines cross only once.
-- A weak bound for all parts of a thing becomes a strong one for the whole. Take a random part, of the size for which the weak bound is best.
+- Lines on paper are a drawing. If there are many edges, many must cross, but two lines cross at most once.
+- A weak bound for all parts of a thing becomes a strong one for the whole. Take a random part, and choose its size such that the weak bound still says something about it.
 :::
 
 ## Problems
@@ -209,7 +213,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write equal-triangles proof | Triangles of equal area
 Let $n \ge 3$ points be given in the plane. Show that at most $5\,n^{7/3}$ triangles with corners among them have the area $1$.
 
-(There are about $\frac{n^3}6$ triangles altogether.)
+(There are about $\frac{n^3}6$ choices of three points altogether.)
 +++ hint
 Hold one corner $p$. For another corner $q$, where can the third one be?
 +++ hint

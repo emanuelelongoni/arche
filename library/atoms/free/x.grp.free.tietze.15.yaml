@@ -16,3 +16,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $B=\langle x, y \mid xyx = yxy \rangle$ is given by a presentation, so its generators and relator must be understood.
+- atom: grp.zoo.s3
+  capability: read
+  reason: '$S_3$ is the target group whose homomorphisms and quotient types are counted.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) counts homomorphisms from $B$ to $S_3$ and asks how many are onto.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for normal subgroups $N$ of $B$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $B/N$ in part (b) are quotient groups by those normal subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_2$ and $C_3$ denote cyclic groups in the quotient questions.'
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conditions $B/N \cong C_2$, $B/N \cong C_3$ and $B/N \cong S_3$ use isomorphism of groups.

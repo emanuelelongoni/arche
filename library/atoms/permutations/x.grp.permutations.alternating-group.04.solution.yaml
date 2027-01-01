@@ -20,6 +20,16 @@ references:
 - grp.cosets.normal-subgroup
 - grp.homs.kernel-normal
 - grp.linear.order-of-gl
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The displayed computation uses multiplicativity of the sign and the fact that its values commute.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It states that $A_n$ is a subgroup consisting of the permutations of sign $1$, so the conjugate lying in $A_n$ finishes the proof.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The solution matches the verified conjugate condition, together with $A_n$ being a subgroup, with the definition of a normal subgroup.
 annotations:
   technique_note:
   - None from the registry. The definition of normality is checked directly, using that the sign is a

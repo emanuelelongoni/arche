@@ -34,13 +34,13 @@ export default function Expression() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
           <p className="big">{list.length} expressions, {values} different {values === 1 ? "value" : "values"}.</p>
-          {i === 0 && e < 2 && list.every((v) => Math.abs(v.at[1]) < 1e-6) && <p>They are {list.map((v) => v.at[0].toFixed(3).replace("-", "−")).join(", ")}.</p>}
+          {i === 0 && e < 2 && list.every((v) => Math.abs(v.at[1]) < 1e-6) && <p>They are approximately {list.map((v) => v.at[0].toFixed(3).replace("-", "−")).join(", ")}.</p>}
           <p>
             {clear
               ? orbits.length === 1
                 ? `Their polynomial of degree ${list.length} is irreducible over ℚ: the ${size} symmetries carry each expression to every other one.`
                 : `Their polynomial of degree ${list.length} has factors of the degrees ${orbits.join(" and ")} over ℚ. These are the orbits of the ${size} symmetries.`
-              : `Different expressions have the same value. So a value that lies in ℚ does not show that the ${size} symmetries keep the expression.`}
+              : `Some different expressions have the same value. If such a value lies in ℚ, the ${size} symmetries permute the expressions with this value among themselves, but need not keep each one.`}
           </p>
         </div>
       </div>

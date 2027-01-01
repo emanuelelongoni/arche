@@ -77,14 +77,16 @@ piles:
     rows:
     - For how many $t$ does the vector lie in the plane $2x - 3y + z = 0$?
     - For how many $t$ does it lie in the plane $x + z = 0$?
-    - Ten planes through $0$ are given. What is the smallest number of different values of $t$ that is certainly enough, whatever
-      the ten planes are, so that one of the vectors lies in none of them?
+    - 'What is the smallest $m$ with this property: for every list of $m$ different values of $t$ and for every ten planes
+      through $0$, at least one of the $m$ vectors lies in none of the planes?'
     answer:
     - '2'
     - '0'
     - '21'
-    explanation: The first condition is $t^2 - 3t + 2 = 0$ with the roots $1$ and $2$, and the second $1 + t^2 = 0$. Each
-      plane excludes at most two values, so ten planes exclude at most $20$, and some ten planes do exclude $20$.
+    explanation: 'The first condition is $t^2 - 3t + 2 = 0$ with the roots $1$ and $2$, and the second $1 + t^2 = 0$. Each
+      plane excludes at most two values, so ten planes exclude at most $20$, and $21$ values are enough. Twenty are not: divide
+      them into ten pairs $r, s$ and take the ten planes $rsx - (r + s)y + z = 0$. At $(1, t, t^2)$ the left side is $(t -
+      r)(t - s)$.'
     lean:
       status: open
       scope: To be written.
@@ -92,8 +94,8 @@ piles:
   title: What is missing?
   show: 2
   place: after the theorem on what is taken out
-  note: '*Look only at right angles to what is missing.* There a single point is missing. One dimension there stops a walker,
-    two catch a loop, and three catch nothing.'
+  note: '*Is a whole linear subspace missing? Then look only at right angles to it.* There a single point is missing. One
+    dimension there stops a walker, two catch a loop, and three catch nothing.'
   items:
   - id: dev.top.loops.sphere.touch-everything/dimension-to-catch
     marks:
@@ -143,14 +145,15 @@ piles:
     - ''
     - Go around it.
     - ''
-    - Pull it to the equator.
+    - Look from one of the two points.
     - ''
     answer:
     - 0
     - 2
     - 4
     explanation: Space without a closed ball can be pulled to a larger sphere around it. Without a half line, one can first
-      pull everything to the sphere without one point. The sphere without two points can be pulled to a circle.
+      pull everything to the sphere without one point. Look at the sphere without two points from one of them. One sees the
+      plane without one point, and this can be pulled to a circle around that point.
     lean:
       status: open
       scope: To be written.
@@ -186,8 +189,8 @@ piles:
     form: yesno
     question: Can one show with loops in the same way that $\mathbb R^3$ and $\mathbb R^4$ are not homeomorphic?
     answer: false
-    explanation: Without a point both are simply connected, so loops see no difference. They are not homeomorphic, but one
-      needs spheres in place of loops, or homology.
+    explanation: 'Without a point both are simply connected, so loops see no difference. The two spaces are not homeomorphic,
+      but this needs another proof: it is a case of the theorem on the invariance of dimension.'
     lean:
       status: open
       scope: To be written.

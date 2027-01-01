@@ -32,15 +32,18 @@ export default function OwnCircles() {
     return [Math.round((cx[c] + r[c] * Math.sin(a)) * 100) / 100, Math.round((110 / s - r[c] * Math.cos(a)) * 100) / 100];
   };
   const lookers = !!free && "two" in free && l[free.two[0]] === 1;
+  // The two onlookers change places only where the circles alone take an odd number of exchanges.
+  const mend = lookers && e % 2 === 1;
+  const alike = free && "two" in free ? l.filter((k) => k === l[free.two[0]]).length : 0;
   const why = !free
     ? "All lengths are odd and different, so nothing odd goes unnoticed."
     : "one" in free
       ? `The circle of ${l[free.one]} has even length. Turned by one seat it looks the same, and this is odd.`
       : lookers
-        ? "Two look on. They can change places, and nobody in a circle notices."
-        : `Two circles have the length ${l[free.two[0]]}. They can change places, point by point, and this is odd.`;
+        ? `${alike === 2 ? "Two look on. They" : `${alike} look on. Two of them`} can change places, and nobody in a circle notices.`
+        : `${alike === 2 ? `Two circles have the length ${l[free.two[0]]}. They` : `${alike} circles have the length ${l[free.two[0]]}. Two of them`} can change places, point by point as one goes round, and this is odd.`;
   const all = shapes(l);
-  const round = n < 2 ? "" : free ? `To turn everything round takes ${many(e, "exchange", "exchanges")}. ${e % 2 ? "This is odd, but it can be repaired." : "This is even already."}` : `To turn everything round takes ${many(e, "exchange", "exchanges")}, and any other way has the same sign. So an even renaming ${e % 2 ? "cannot do it" : "does it"}.`;
+  const round = n < 2 ? "" : mend ? `The circles take ${many(e, "exchange", "exchanges")}. The two onlookers that are joined in the drawing change places too, and that makes ${e + 1} exchanges, an even number.` : free ? `To turn everything round takes ${many(e, "exchange", "exchanges")}. ${e % 2 ? "This is odd, but it can be repaired." : "This is even already."}` : `To turn everything round takes ${many(e, "exchange", "exchanges")}, and any other way has the same sign. So an even renaming ${e % 2 ? "cannot do it" : "does it"}.`;
   const change = (i: number, k: number) => set(l.map((x, j) => (j === i ? k : x)));
   return (
     <>
@@ -61,7 +64,8 @@ export default function OwnCircles() {
                 })}
               </g>
             ))}
-            {lookers && free && "two" in free && <path d={`M${cx[free.two[0]]} ${110 / s - 11 / s}Q${(cx[free.two[0]] + cx[free.two[1]]) / 2} ${110 / s - 50 / s} ${cx[free.two[1]]} ${110 / s - 11 / s}`} className="swap" />}
+            {/* this way runs above all circles, so that it touches no other point */}
+            {mend && free && "two" in free && <path d={`M${cx[free.two[0]]} ${99 / s}V${6 / s}H${cx[free.two[1]]}V${99 / s}`} className="swap" />}
           </g>
         </svg>
         <div>

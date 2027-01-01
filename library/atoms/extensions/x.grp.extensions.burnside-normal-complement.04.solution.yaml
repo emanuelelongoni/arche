@@ -20,6 +20,25 @@ references:
 - grp.extensions.eg-transfer-from-s4-to-d4
 - grp.extensions.focal-subgroup
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.extensions.focal-subgroup
+  capability: apply
+  reason: The computations of $\mathrm{Foc}(P)$ and $\mathrm{Foc}(Q)$, and the statement that the transfer image is $P/V$ or $Q/\mathrm{Foc}(Q)$, use the focal subgroup theorem.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The pairs of elements of $P$ and of $Q$ that are conjugate in $S_4$ are read off by cycle type.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The three double transpositions together with $e$ form the Klein group $V$, and their products run over the same set.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The claim $P' = \langle (1\,3)(2\,4) \rangle$ and $P/P'$ of order $4$ for the dihedral group $P$ uses the derived subgroup and quotient of $D_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ is the alternating group of even permutations, used in $P \cap A_4$ and in seeing that $Q \le A_4$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The notations $P'$ and $S_4'$ denote derived subgroups throughout.
 annotations:
   technique_note:
   - None from the registry. The solution reads off the classes of $S_4$ by cycle type and applies the

@@ -13,7 +13,8 @@ const NAMES = [
   [[2, 5, 4, 0, 3, 1], [3, 0, 2, 1]],
   [[5, 0, 2, 3, 4, 1], [2, 3, 1, 0]],
 ];
-const AT = [[150, 38], [250, 200], [50, 200]];
+// all sides are equal, so that every exchange of two corners is a mirror of the triangle that is drawn
+const AT = [[150, 206 - 100 * Math.sqrt(3)], [250, 206], [50, 206]];
 
 /** Nothing but a table with invented names. The reader picks an element and sees what it does to the elements of order two. */
 export default function OnlyTable() {
@@ -99,7 +100,7 @@ export default function OnlyTable() {
               The three elements of order two are <b>{threes.map(say).join(", ")}</b>. Take the element <b>{say(at)}</b>, whose inverse is {say(inverse(t, at))}.
             </p>
             <p>{threes.map((k, i) => `${say(at)}${say(k)}${say(inverse(t, at))} = ${say(threes[to[i]])}`).join(", ")}.</p>
-            <p>{at === 0 ? "This is the identity. Nothing moves." : moved === 0 ? "Nothing moves, and it is the same for each of the four elements. These three are not the corners of anything that the group moves." : moved === 2 ? "One corner stays and two change places: a mirror." : "All three go round: a turn."}</p>
+            <p>{at === 0 ? "This is the identity. Nothing moves." : moved === 0 ? "Nothing moves, and it is the same for each of the four elements. So conjugation does not move these three as the corners of a triangle move." : moved === 2 ? "One corner stays and two change places: a mirror." : "All three go round: a turn."}</p>
           </div>
         </div>
       </div>

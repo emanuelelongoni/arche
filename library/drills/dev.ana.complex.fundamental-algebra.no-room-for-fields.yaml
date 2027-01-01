@@ -100,17 +100,17 @@ piles:
     - the real algebraic numbers
     - $\mathbb{C}$
     - $\mathbb{Q}(i)$
-    - the numbers that one can draw with ruler and compass
+    - the real numbers that one can draw with ruler and compass from $0$ and $1$
     notes:
     - $X^3-2$
     - ''
     - ''
     - '$X^3-2$ again: its roots have the degree $3$ over $\mathbb{Q}$.'
-    - $\sqrt[3]2$ is missing.
+    - The degree of such a number over $\mathbb{Q}$ is a power of $2$. What about $\sqrt[3]2$?
     answer:
     - 1
     - 2
-    explanation: A real root of a polynomial with real algebraic coefficients is algebraic. In $\mathbb{C}$ every polynomial that is not constant has a
+    explanation: A real root of a polynomial other than $0$ with real algebraic coefficients is algebraic. For the coefficients lie in a field of finite degree over $\mathbb{Q}$, and so does the root. The polynomial $X^3-2$ is irreducible over $\mathbb{Q}$ by Eisenstein's criterion, so its roots have the degree $3$. This excludes $\mathbb{Q}$, $\mathbb{Q}(i)$ and the numbers that one can draw. In $\mathbb{C}$ every polynomial that is not constant has a
       root.
     lean:
       status: open
@@ -125,7 +125,7 @@ piles:
       load: 2
       belief: Without square roots nothing follows.
     form: choice
-    question: In $K$, of characteristic $0$, each polynomial of odd degree has a root. Which number can be the degree of a finite Galois extension of $K$?
+    question: In $K$, of characteristic $0$, each polynomial of odd degree has a root. What we know about the degree of a finite Galois extension of $K$ excludes three of these numbers. Which one does it not exclude?
     options:
     - $6$
     - $8$
@@ -137,7 +137,7 @@ piles:
     - $3$ divides $12$.
     - Then a primitive element would have the odd degree $15$.
     answer: 1
-    explanation: The degree is a power of $2$. For the subgroup that Sylow gives has an odd index, and its field would be a proper extension of odd degree.
+    explanation: The degree is a power of $2$. For let it be $2^km$ with an odd $m$. The subgroup that Sylow gives has the index $m$. If $m>1$, its field would be an extension of odd degree larger than $1$, and there is none. This does not say that $8$ occurs. For $K=\mathbb{R}$ only $1$ and $2$ do.
     lean:
       status: open
   - id: dev.ana.complex.fundamental-algebra.no-room-for-fields/pairs-count
@@ -151,7 +151,7 @@ piles:
       load: 2
       belief: The number of pairs of n roots is odd whenever n is even.
     form: numbers
-    question: In the other proof one passes from $n$ roots to the $\frac{n(n-1)}2$ pairs until the number is odd. How many passages are needed for each
+    question: In the other proof one writes the $n$ roots of a polynomial in a list, each as often as its multiplicity says. One passes to the $\frac{n(n-1)}2$ pairs of places in the list, makes one new number from each, and keeps equal ones as often as they come. This is repeated as long as the number is even. How many passages are needed for each
       degree?
     rows:
     - $n=6$

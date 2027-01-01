@@ -6,11 +6,12 @@
 - part: A vector that leaves its line
   ask: Which basis does a $2 \times 2$ matrix choose for itself, and what does the matrix look like in it?
   say: If $g$ is not scalar, it moves some vector $v$ off its line, for otherwise all factors would be equal. In the basis $v, gv$ its matrix is $\begin{pmatrix}
-    0 & -\delta \\ 1 & s \end{pmatrix}$ with the trace $s$ and the determinant $\delta$, whichever such $v$ one takes.
+    0 & -\delta \\ 1 & s \end{pmatrix}$ with the trace $s$ and the determinant $\delta$, whichever such $v$ one takes. If $g$ is scalar,
+    no pair $v, gv$ is a basis, and $g$ looks the same in every basis.
 - part: All the ways to translate
   ask: Two $2 \times 2$ matrices over a field are not scalar and have the same trace and determinant. How many matrices conjugate the first to the second?
-  say: As many as there are vectors that the second one moves off their line. A vector $v$ that the first one moves off its line may be sent to any of them,
-    and then the matrix is determined, because $v$ and its image are a basis.
+  say: As many as there are vectors that the second one moves off their line. Call the matrices $g$ and $g'$, and fix a vector $v$ that $g$ moves off its line. For each $v'$ that $g'$ moves off its
+    line there is exactly one $P$ that conjugates $g$ to $g'$ and sends $v$ to $v'$. It must send $gv$ to $g'v'$, and $v$ and $gv$ are a basis.
 - part: How many kinds are there?
   ask: Why is the number of conjugacy classes of invertible $2 \times 2$ matrices over a field with $q$ elements equal to $q^2 - 1$?
   say: 'Each pair of a trace and a determinant other than $0$ gives one class of matrices that are not scalar: $q(q - 1)$ classes. The $q - 1$ scalar matrices

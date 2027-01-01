@@ -49,19 +49,19 @@ piles:
       load: 1
       belief: One drifts to where one turns fast.
     form: choice
-    question: You turn to the left all the time, fast when heading north and slowly when heading south. Where do you drift?
+    question: Turn the rule of the driver who escapes by a quarter turn to the right. A small turn $dx$ in the direction $x$, measured from the east to the left, now takes the time $\frac{2 - \sin x}3\,dx$. Where do you drift?
     options:
     - nowhere
     - north
     - east
     - south
     notes:
-    - Do north and south take equally much time?
-    - How long do you head north in each turn?
-    - East and west take equally long, if the rate is the same there.
+    - Compute $\int_0^{2\pi}e^{ix}\,\frac{2 - \sin x}3\,dx$.
+    - For which $x$ do you head north, and is the time long or short there?
+    - The time is the same for $x$ and $\pi - x$. What does this say about east and west?
     - ''
     answer: 3
-    explanation: The directions in which you turn slowly take more time. So you spend more time heading south than north, and drift south.
+    explanation: Each full turn brings you $\int_0^{2\pi}e^{ix}\,\frac{2 - \sin x}3\,dx = -\frac{i\pi}3$, that is $\frac\pi3$ to the south. The way of the first driver is turned with the rule.
     lean:
       status: open
       scope: To be written.
@@ -76,8 +76,7 @@ piles:
       load: 2
       belief: The three parts are three pieces of the interval.
     form: numbers
-    question: 'In the bound $\frac3\mu$: how many of the three parts come from the ends of the interval? If $\varphi''$ is even *constant*, which number
-      can replace $3$?'
+    question: 'In the bound $\frac3\mu$: how many of the three parts come from the ends of the interval? If $\varphi''$ is even *constant*, which is the smallest number that can replace $3$ for all $\mu$ and all intervals?'
     rows:
     - from the ends
     - for a constant rate
@@ -85,7 +84,7 @@ piles:
     - 2
     - 2
     explanation: Each end gives at most $\frac1\mu$. The third part is the total change of $\frac1{\varphi'}$, and it is $0$ for a constant rate. A circle
-      of the radius $\frac1\mu$ has the diameter $\frac2\mu$, so $2$ is reached.
+      of the radius $\frac1\mu$ has the diameter $\frac2\mu$, so $2$ is reached after half a circle, and no smaller number will do.
     lean:
       status: open
       scope: To be written.
@@ -114,9 +113,9 @@ piles:
     notes:
     - This would be so in the first bound, with $\varphi' \ge \mu$.
     - ''
-    - Turning more must bring you less far.
+    - Does $\sqrt{4\mu}$ equal $\sqrt\mu$?
     answer: 1
-    explanation: It is halved.
+    explanation: As $\sqrt{4\mu} = 2\sqrt\mu$, it is halved. This is said of the bound. Two upper bounds alone do not tell which of the two distances is larger.
     lean:
       status: open
       scope: To be written.

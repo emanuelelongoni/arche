@@ -21,7 +21,7 @@ Looked up on 30 December 2026. "Search" means that only the summary of a search 
 
 ## On trust
 
-Nothing in the main line. Told as history or as news, and no argument leans on it: the count $4^n - 2^n$ (tested by numbers for $n \le 4$), the feet of the bisectors for all triangles, everything under "Still open" but its task.
+Used in the main line with a link to the library: the strong law of large numbers, for the share of the acute triangles in almost every sequence; the circle through the feet of the heights and the middles of the sides, and that the inner circle has at most half the radius of the outer one, for the sizes at the beginning; the signed area by the two parts; the height on the sphere of shapes; Morley's theorem and one angle from its proof. The area of a cap of the sphere is quoted from Archimedes without a link. Told as history or as news, and no argument leans on it: the feet of the bisectors for all triangles, everything under "Still open" but its task.
 
 ## Theorems
 
@@ -29,14 +29,16 @@ Nothing in the main line. Told as history or as news, and no argument leans on i
 |---|---|
 | Every triangle is the sum of two equilateral ones, and its area | `geo.shapes.parts` |
 | The sphere of shapes and its height | `geo.shapes.sphere` |
+| The averages of independent letters | `ana.measure.strong-law` |
+| The circle through the feet and the middles; the inner circle is at most half as large | `geo.plane.euler-line`, `geo.triangles.euler-distance` |
 | Morley's theorem, and the angles of the triangles beside the inner one | `geo.plane.morley`, `geo.plane.morley.proof-from-the-inside` |
 
-Everything else that the text states and proves is in `mathematics.yaml`, without a certificate.
+`mathematics.yaml` lists the main further claims, without certificates. The text also proves consequences that are not listed there, for example that the shapes that return and the shapes that end with a right angle come close to every shape.
 
 ## Neighbours
 
-The fourteen readings of `triangle` study one triangle at a time: its sides, centres, circles, thirds of angles, parts, and the sphere of all shapes. Repetition stands there in two problems only: `walk-the-sides` in `parts.two-that-run-round` (the part $t$ of each side, the two factors, and the constant quotient) and `middles-again` in `rounds.crooked-quadrilateral` (the middles of the sides for more corners). The problem `x.geo.shapes.circle-points` in `sphere.three-darts` has the three points on a circle, too. The feet of the heights appear there as the three points that a point sees, and the four centres of the touching circles in a problem. The probability of an acute triangle is found there on the sphere, here on the other map, with three points on a circle.
+The fourteen readings of `triangle` study one triangle at a time: its sides, centres, circles, thirds of angles, parts, and the sphere of all shapes. Repetition stands there in two problems only: `walk-the-sides` in `parts.two-that-run-round` (the part $t$ of each side, the two factors, and that the size of the smaller part divided by the size of the larger one stays the same) and `middles-again` in `rounds.crooked-quadrilateral` (the middles of the sides for more corners). The problem `x.geo.shapes.circle-points` in `sphere.three-darts` has the three points on a circle, too. The feet of the heights appear there as the three points that a point sees, and the four centres of the touching circles in a problem. The probability of an acute triangle is found there on the sphere, here on the other map, with three points on a circle.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the map, both steps on the angles and on drawn triangles, the directions, the four ways back, the resting place, the parallel sides, the words, both counts for $n \le 4$, the cuts of the sides, the numbers $s_n$ modulo $7$, the skaters and the half area for circles, the bisectors, and the numbers under "Your turn" and "Still open".
+`check.mjs` tests by numbers: the map, both steps on the angles and on drawn triangles, the directions, the four ways back, the resting place, the parallel sides, the words, both counts for $n \le 4$, the cuts of the sides, the numbers $s_n$ modulo $7$, the skaters and the half area for circles, the bisectors, the five steps back under "Your turn", the periods for $p = 5$ and $p = 7$, that the period of one triangle divides $\frac{p-1}2$ for $p = 11, 13, 17, 19, 23$, and that $-2$ has the full period $p - 1$ for 9792 of the 25995 prime numbers from 5 to 300 000, which is 37.7 of every hundred.

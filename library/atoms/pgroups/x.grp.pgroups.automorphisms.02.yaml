@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.order-8
+  capability: read
+  reason: The five groups named are $C_8$, $C_4\times C_2$, $C_2^3$, $D_4$ and $Q_8$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The question asks for $d(G)$ and for generating $d(G)$-tuples.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The question counts tuples that generate $G$ and describes their orbits.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks for the number of automorphisms and for orbits of $\operatorname{Aut}(G)$.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: The question asks for the order of the image of $\operatorname{Aut}(G)$ in $GL_{d}(\mathbb{F}_2)$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The last two parts ask for the number of orbits of $\operatorname{Aut}(G)$ on generating $d(G)$-tuples.

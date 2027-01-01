@@ -16,13 +16,15 @@ Take a quantity that follows the bell curve: the chance for a value between $a$ 
 Give a number, and a reason. And if the border is $10$ instead of $5$?
 :::
 
-The answers are $0.187$ for the border $5$, and $0.098$ for the border $10$. Whoever is beyond the border has hardly crossed it. Both numbers are a little less than one over the border. Why?
+[To three places][^means] the answers are $0.187$ for the border $5$, and $0.098$ for the border $10$. Whoever is beyond the border has, on average, hardly crossed it. Both numbers are a little less than one over the border. Why?
+
+[^means]: Let $x$ be the border and $I_j = \int_0^\infty h^je^{-xh - h^2/2}\,dh$. The average excess is $r_1$, where $r_j = \frac{I_j}{I_{j - 1}}$. Integration by parts gives $jI_{j - 1} = xI_j + I_{j + 1}$, that is, $r_j = \frac j{x + r_{j + 1}}$. Begin with $0 < r_6 < \frac6x$ and go back to $r_1$. For $x = 5$ one finds $0.1865 < r_1 < 0.1866$, and for $x = 10$ in the same way $0.0980 < r_1 < 0.0982$.
 
 ## Only one side
 
 We need the area to the right of a large number $x$,
 $$Q(x) = \int_x^\infty e^{-t^2/2}\,dt .$$
-The highest point of the integrand is at the edge, $t = x$. [Inside an interval][^inside] a highest point has the slope $0$, and the neighbourhood that counts has the width $\frac1{\sqrt\lambda}$. But here the exponent $-\frac{t^2}2$ has the slope $-x$ at the edge. It falls at once, and steeply.
+The highest point of the integrand is at the edge, $t = x$. [Inside an interval][^inside] a highest point has the slope $0$, if there is a slope at all. If the second derivative $\varphi''$ is below $0$ there, the neighbourhood that counts has a width of the size $\frac1{\sqrt\lambda}$. But here the exponent $-\frac{t^2}2$ has the slope $-x$ at the edge. It falls at once, and steeply.
 
 [^inside]: There one enlarges by the root of the large number and sees a bell. [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)
 
@@ -37,7 +39,7 @@ $$Q(x) = \frac{e^{-x^2/2}}x\int_0^\infty e^{-s}\,e^{-s^2/(2x^2)}\,ds .$$
 $$Q(x) \sim \frac{e^{-x^2/2}}x .$$
 
 [^glass]: ![edges]
-  Three highest points under the glass: in the middle, at an edge with a slope, at an edge without one. A bell, an exponential function, half a bell.
+  Three highest points under the glass: in the middle, at an edge with a slope, at an edge without one. In the first and the last case $\varphi'' < 0$. A bell, an exponential function, half a bell.
 
 ::live ana-large/edge
 
@@ -59,7 +61,7 @@ The excess is about $\frac1x$, that is $0.2$ and $0.1$. The true numbers are a l
 
 ## Slope or no slope
 
-What the edge does depends on the slope there.
+What the edge does depends first on the slope there.
 
 :::atom ana.asymptotics.edge | The highest point at the edge
 Let $\varphi, g : [a, b] \to \mathbb R$ be continuous, with $\varphi(t) < \varphi(a)$ for all $t > a$.
@@ -70,14 +72,14 @@ If $\varphi$ is twice continuously differentiable near $a$, with $\varphi'(a) = 
 $$\sqrt\lambda\,e^{-\lambda\varphi(a)}\int_a^b g\,e^{\lambda\varphi}\,dt \to \frac{g(a)}2\sqrt{\frac{2\pi}{|\varphi''(a)|}} .$$
 :::
 
-One might have guessed "half of the middle" for every edge. This is right only where the exponent begins level. With a slope the result is much smaller: of the size $\frac1\lambda$ and not $\frac1{\sqrt\lambda}$.
+One might have guessed "half of the middle" for every edge. This is right where the exponent begins level and $\varphi''(a) < 0$. With a slope the result is much smaller. Divide by the height $e^{\lambda\varphi(a)}$, and let $g(a) \ne 0$. Then the size is $\frac1\lambda$ and not $\frac1{\sqrt\lambda}$. (If $g(a) = 0$, the theorem says only that the limits are $0$.)
 
 :::write slope proof | The edge with a slope
 Prove the first part. Let $\kappa = |\varphi'(a)|$.
 +++ hint
 Far from $a$ everything is as before. Near $a$ put $t = a + \frac u\lambda$ and use the mean value theorem.
 +++
-As in the middle, the part with $t \ge a + \delta$ is at most $(b - a)\max|g|\,e^{\lambda(\varphi(a) - \eta)}$ with some $\eta > 0$. Multiplied by $\lambda e^{-\lambda\varphi(a)}$ it tends to $0$.
+As in the middle, the part with $t \ge a + \delta$ has at most the size $(b - a)\max|g|\,e^{\lambda(\varphi(a) - \eta)}$ with some $\eta > 0$. Multiplied by $\lambda e^{-\lambda\varphi(a)}$ it tends to $0$.
 
 Choose $\delta$ such that $\varphi' \le -\frac\kappa2$ on $[a, a + \delta]$. With $t = a + \frac u\lambda$ the other part, multiplied by $\lambda e^{-\lambda\varphi(a)}$, is
 $$\int_0^{\delta\lambda}g\Bigl(a + \frac u\lambda\Bigr)\,e^{\varphi'(\xi)u}\,du$$
@@ -90,7 +92,7 @@ with $\xi$ between $a$ and $a + \frac u\lambda$, by the mean value theorem. For 
 
 For the tail of the bell curve we want more than the first term. After the substitution $t = x + h$ it is
 $$Q(x) = e^{-x^2/2}\int_0^\infty e^{-h^2/2}\,e^{-xh}\,dh .$$
-This is an integral of the form $\int_0^\infty f(t)\,e^{-\lambda t}\,dt$, with $f(t) = e^{-t^2/2}$ and $\lambda = x$. Such an integral is called the *Laplace transform* of $f$. Only small $t$ count, and for small $t$ we know $f$ well:
+So $e^{x^2/2}Q(x)$ is an integral of the form $\int_0^\infty f(t)\,e^{-\lambda t}\,dt$, with $f(t) = e^{-t^2/2}$ and $\lambda = x$. Such an integral is called the *Laplace transform* of $f$. Only small $t$ count, and for small $t$ we know $f$ well:
 $$f(t) = 1 - \frac{t^2}2 + \frac{t^4}8 - \cdots$$
 
 :::pause terms
@@ -104,12 +106,12 @@ Q(x) &\approx e^{-x^2/2}\Bigl(\frac1x - \frac12\cdot\frac2{x^3} + \frac18\cdot\f
 
 This is what we wanted. But may one do this? Usually the expansion of $f$ is good only near $0$, and we have integrated its terms to infinity. The answer is a theorem, and its proof is a small surprise. We need a word first.
 
-One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$, with exponents $\alpha_0 < \alpha_1 < \cdots$, if for every $N$ the difference between $F(\lambda)$ and the first $N$ terms is at most a constant times $\lambda^{-\alpha_N}$, for all large $\lambda$. So the error is never larger in size than the first power left out, up to a constant factor. This is called an [asymptotic expansion][^expansion]. Nobody says that the series converges.
+One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$, with exponents $\alpha_0 < \alpha_1 < \cdots$, if for every $N$ the difference between $F(\lambda)$ and the first $N$ terms is in size at most a constant times $\lambda^{-\alpha_N}$, for all large $\lambda$. So the error is never larger in size than the first power left out, up to a constant factor. This is called an [asymptotic expansion][^expansion]. Nobody says that the series converges.
 
-[^expansion]: :::embed ana.asymptotics.expansion
+[^expansion]: The word has a page of its own: [asymptotic expansions](/atom/ana.asymptotics.expansion).
 
 :::atom ana.asymptotics.watson | Watson's lemma
-Let $f : (0, \infty) \to \mathbb C$ be integrable on $(0, 1)$, and at most $Ke^{\beta t}$ in size for $t \ge 1$. Let $-1 < \alpha_0 < \alpha_1 < \cdots$, and suppose that for every $N$
+Let $f : (0, \infty) \to \mathbb C$ be measurable, integrable on $(0, 1)$, and at most $Ke^{\beta t}$ in size for $t \ge 1$. Let $-1 < \alpha_0 < \alpha_1 < \cdots$, and suppose that for every $N$
 $$f(t) = \sum_{k < N}c_kt^{\alpha_k} + O(t^{\alpha_N}) \qquad (t \to 0) .$$
 Then for $\lambda \to \infty$
 $$\int_0^\infty f(t)\,e^{-\lambda t}\,dt \sim \sum_{k \ge 0}c_k\,\frac{\Gamma(\alpha_k + 1)}{\lambda^{\alpha_k + 1}} .$$
@@ -131,7 +133,7 @@ that is, at most a constant times $e^{-\lambda\delta}$ for large $\lambda$. This
 *Together.* The first $N$ terms, integrated from $0$ to $\infty$, give exactly the first $N$ terms of the claim. The rest $r$ gives at most a constant times $\lambda^{-\alpha_N - 1}$. This is what the sign $\sim$ means.
 :::
 
-The surprise is this: beyond $\delta$ the terms $c_kt^{\alpha_k}$ have nothing to do with $f$. They are wrong there. But they are wrong in a place where nothing counts. So one makes a mistake that is exponentially small, and gains integrals that one can calculate.
+The surprise is this: beyond $\delta$ the sum of the terms $c_kt^{\alpha_k}$ need not be near to $f$ at all. But if it is wrong, it is wrong in a place where little counts. For each fixed number of terms the mistake beyond $\delta$ is exponentially small in the integral, and one gains integrals that one can calculate.
 
 ::drills watson
 
@@ -140,10 +142,10 @@ The surprise is this: beyond $\delta$ the terms $c_kt^{\alpha_k}$ have nothing t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- At an edge with a slope the width is $\frac1\lambda$, and one sees $e^{-\kappa u}$ under the glass. At a level edge one sees half a bell.
-- Rare values lie just past the border: beyond $x$ the bell curve goes on for about $\frac1x$.
+- At an edge with a slope the width is $\frac1\lambda$, and one sees $e^{-\kappa u}$ under the glass. At a level edge with $\varphi'' < 0$ one sees half a bell.
+- For the bell curve $e^{-t^2/2}$ the values beyond a high border $x$ lie, on average, just past it: the average excess is about $\frac1x$. Single values can lie much farther out.
 - For $\int_0^\infty f(t)e^{-\lambda t}\,dt$ the behaviour of $f$ at $0$ gives all terms: $t^\alpha$ becomes $\frac{\Gamma(\alpha + 1)}{\lambda^{\alpha + 1}}$.
-- One may integrate wrong terms where nothing counts.
+- One may integrate wrong terms where the mistake is exponentially small.
 :::
 
 ## Problems
@@ -159,7 +161,9 @@ Cut the integral at $0$, and put $s = \sqrt t$ in the right half and $s = -\sqrt
 $$\frac{g(\sqrt t) + g(-\sqrt t)}{2\sqrt t} = g(0)\,t^{-1/2} + \frac{g''(0)}2\,t^{1/2} + O(t^{3/2}) .$$
 Watson's lemma, with the exponents $-\frac12, \frac12, \frac32, \dots$, gives
 $$\sqrt{\frac\pi\lambda}\,\Bigl(g(0) + \frac{g''(0)}{4\lambda} + \cdots\Bigr) .$$
-So in the middle the corrections go in steps of $\frac1\lambda$, and the slope of $g$ does not appear in the first one.
+So the corrections go in steps of $\frac1\lambda$. The first one contains only $g''(0)$ and not the slope of $g$, because the weight $e^{-\lambda s^2}$ is the same on both sides and the odd part of $g$ gives $0$. If the exponent is not symmetric, the slope of $g$ can appear. Take $-s^2 + s^3$ on $[-\frac12, \frac12]$, and let $J$ be what the term $g'(0)s$ of $g$ gives there. Put $s = \frac u{\sqrt\lambda}$ and subtract the odd function $ue^{-u^2}$, whose integral is $0$:
+$$\lambda^{3/2}J = g'(0)\int_{|u| \le \sqrt\lambda/2}u\,e^{-u^2}\,\sqrt\lambda\,\bigl(e^{u^3/\sqrt\lambda} - 1\bigr)\,du .$$
+Here $\frac{|u|^3}{\sqrt\lambda} \le \frac{u^2}2$. So by the mean value theorem the function under the integral has at most the size $u^4e^{-u^2/2}$, and for fixed $u$ it tends to $u^4e^{-u^2}$. By dominated convergence $\lambda^{3/2}J$ tends to $g'(0)\int_{-\infty}^\infty u^4e^{-u^2}\,du = \frac{3\sqrt\pi}4\,g'(0)$. So the slope can count as much as the first correction, which is of the order $\lambda^{-3/2}$ too.
 :::
 
 :::write layers proof | Where the light stays
@@ -167,11 +171,11 @@ In a block of glass light is swallowed: at the depth $t$ the brightness is $e^{-
 +++ hint
 Continue $g$ by $0$ beyond $1$. Does Watson's lemma mind?
 +++
-Watson's lemma asks for nothing beyond $1$ except a bound, so we may put $g(t) = 0$ there. With $g(t) = g(0) + g'(0)t + O(t^2)$ the colour is
+Beyond $1$ Watson's lemma asks only that the function is measurable and has a bound, so we may put $g(t) = 0$ there. With $g(t) = g(0) + g'(0)t + O(t^2)$ the colour is
 $$\frac{g(0)}\lambda + \frac{g'(0)}{\lambda^2} + O\Bigl(\frac1{\lambda^3}\Bigr) .$$
-One learns the density at the surface, and from the correction how it begins to change below it. What lies deeper gives only a contribution that is exponentially small.
+Call the colour $C(\lambda)$. Then $g(0)$ is the limit of $\lambda\,C(\lambda)$ for $\lambda \to \infty$, the density at the surface. And $g'(0)$ is the limit of $\lambda\bigl(\lambda\,C(\lambda) - g(0)\bigr)$, which says how the density begins to change below it. Several strongly absorbed colours give approximations of these limits, not the exact numbers. What lies deeper than a fixed depth gives only a contribution that is exponentially small.
 :::
 
 ::problem x.ana.asymptotics.normal-tail
 
-The series for the tail is $\frac1x - \frac1{x^3} + \frac{3}{x^5} - \frac{15}{x^7} + \cdots$. The numbers above grow like factorials, and so the series converges for no $x$ at all. Is it worth anything then? [Can a series that converges nowhere calculate a number?](/read/dev.ana.asymptotics.watson.stop-in-time)
+The expansion of $e^{x^2/2}\,Q(x)$ is $\frac1x - \frac1{x^3} + \frac{3}{x^5} - \frac{15}{x^7} + \cdots$. From the term with $\frac1{x^{2k + 1}}$ to the next one the size changes by the factor $\frac{2k + 1}{x^2}$, which grows beyond all bounds with $k$. So the series converges for no $x > 0$ at all. Is it worth anything then? [Can a series that converges nowhere calculate a number?](/read/dev.ana.asymptotics.watson.stop-in-time)

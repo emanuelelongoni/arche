@@ -71,7 +71,7 @@ piles:
   title: Windows
   show: 2
   place: after the theorem on the values
-  note: '*Ask for the largest and the smallest average over long windows, wherever they begin.*'
+  note: '*Ask for the supremum and the infimum of the averages over long windows, wherever they begin.*'
   items:
   - id: dev.ana.duality.banach-limit.never-settles/squares
     marks:
@@ -86,8 +86,7 @@ piles:
     form: numbers
     question: A lamp is on exactly at the seconds $1, 4, 9, 16, 25, \dots$ Which number does every Banach limit give to it?
     answer: 0
-    explanation: The squares lie farther and farther apart. A window of length $n$ contains at most about $\sqrt n + 1$ of them, wherever it begins, and
-      divided by $n$ this goes to $0$. So the largest window average tends to $0$, although the lamp never stays off for good.
+    explanation: Suppose that a window of length $n$ contains $r \ge 1$ squares, and that $a^2$ is the first one. Then $n - 1 \ge (a + r - 1)^2 - a^2 \ge (r - 1)^2$. So $r \le 1 + \sqrt{n - 1}$, wherever the window begins, and divided by $n$ this goes to $0$. All Banach limits give $0$, although the lamp never stays off for good.
     lean:
       status: open
       scope: To be written.
@@ -110,8 +109,7 @@ piles:
     answer:
     - 0.5
     - 1
-    explanation: Windows that lie in an off block have light in every other second, so their average tends to $\frac12$. In an on block there is always
-      light. All values between are possible.
+    explanation: Every window of length $n$ contains at least $\frac{n - 1}2$ odd seconds, and they all have light. So no long window has much less than one half. Windows that lie in an off block have no other light, so the infimum tends to $\frac12$. In an on block there is always light, so the supremum is $1$. All values between are possible.
     lean:
       status: open
       scope: To be written.
@@ -126,18 +124,17 @@ piles:
       load: 2
       belief: Averages from the beginning decide everything.
     form: choice
-    question: For a sequence $x$ the averages $\frac1n(x_1 + \dots + x_n)$ from the beginning tend to $0.3$. What do we know about Banach limits?
+    question: For a bounded real sequence $x$ the averages $\frac1n(x_1 + \dots + x_n)$ from the beginning tend to $0.3$. What follows from this alone for the Banach limits?
     options:
-    - All of them give $0.3$.
-    - Some Banach limit gives $0.3$, others may differ.
+    - All of them give $0.3$ to $x$.
+    - Some Banach limit gives $0.3$ to $x$, others may differ.
     - Nothing.
     notes:
     - A window may begin late. Think of rare long blocks.
     - ''
     - The windows from the beginning are windows too.
     answer: 1
-    explanation: If the interval did not contain $0.3$, all long windows would have averages on the same side of $0.3$, and so would the averages from the
-      beginning. But the interval may be larger, because late windows can behave differently.
+    explanation: For each length the average from the beginning lies between the infimum and the supremum of the window averages. In the limit $-p(-x) \le 0.3 \le p(x)$, so some Banach limit gives $0.3$. But the interval may be larger. Add to the constant $0.3$ the lamp of the problem "Rare, but long", which is on during the $k$ seconds after the second $10^k$. Its averages from the beginning tend to $0$, so those of the sum still tend to $0.3$. But there are windows of any length with the average $1.3$.
     lean:
       status: open
       scope: To be written.
@@ -172,8 +169,7 @@ piles:
     - Try the ones.
     answer:
     - 0
-    explanation: 'All weights are $1$. This is a bounded sequence, so it is a measurement of $\ell^1$. For $\ell^2$ the weights would need a finite sum
-      of squares: for $x_n = \frac1n$ the sum is infinite. For $c_0$ and $\ell^\infty$ the weights would need a finite sum.'
+    explanation: 'All weights are $1$. This is a bounded sequence, so it is a measurement of $\ell^1$. For $\ell^2$ the squares of the weights would need a finite sum, and $1 + 1 + \dots$ has none. Indeed $x_n = \frac1n$ lies in $\ell^2$ and in $c_0$, and there $f(x) = 1 + \frac12 + \frac13 + \cdots$ has no finite value. For $c_0$ and $\ell^\infty$ the absolute values of the weights would need a finite sum.'
     lean:
       status: open
       scope: To be written.
@@ -197,8 +193,7 @@ piles:
     - 4
     - 5
     - 7
-    explanation: The weights are $(3, -4, 0, \dots)$. Their length is the largest entry on $\ell^1$, the root of the sum of squares on $\ell^2$, and the
-      sum of sizes on $c_0$. The larger the ball, the more a measurement can show on it.
+    explanation: The weights are $(3, -4, 0, \dots)$. The norm is the supremum of the absolute values of the weights on $\ell^1$, here $4$, the root of the sum of their squares on $\ell^2$, and the sum of their absolute values on $c_0$. On a larger unit ball the norm cannot be smaller. (It can stay the same, as for the measurement $x_1$, which has the norm $1$ on all three.)
     lean:
       status: open
       scope: To be written.

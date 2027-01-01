@@ -13,3 +13,13 @@ source:
 references:
 - grp.actions.normal-subgroup-orbits-equal-size
 - x.grp.actions.transitive-and-regular.13
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The claim says the group and its normal subgroup are transitive, so the definition in terms of carrying any point to any other is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a non-trivial normal subgroup of the acting group, so normality must be understood.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It defines a faithful action as one in which no element other than the identity fixes every point, which is the faithfulness the claim requires.

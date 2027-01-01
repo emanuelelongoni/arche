@@ -29,7 +29,7 @@ export default function Belt() {
   const lift = (s: number) => q(s)[0];
   return (
     <>
-      <p>Each plate of the belt is turned by a rotation, and the two end plates are held. The curve below shows the first coordinate of the quaternion that is carried along.</p>
+      <p>Each plate shows the directions at one place along the belt, and those at the two ends are held. How a real belt moves through space is not shown. The curve below shows the first coordinate of the quaternion that is carried along.</p>
       <Choose names={["one full turn", "two full turns"]} at={two} on={(i) => (setTwo(i), setAt(0))} label="How many turns" />
       <svg ref={svg} viewBox="0 0 640 330" className="art cov" role="group" aria-label="A belt between two held ends">
         {plates.map((p, k) => (
@@ -47,10 +47,10 @@ export default function Belt() {
           {two ? "1" : "−1"}
         </text>
         {two === 1 && <path className="guide" d={`M${L} ${Y}H${L + W}`} />}
-        {two === 1 && <Grip svg={svg} x={L + (W * at) / 30} y={Y} now={at} min={0} max={30} says={at === 30 ? "straight" : `step ${at} of 30`} kind="b" label="Pull the belt straight" move={(x) => move(((x - L) * 30) / W)} nudge={(d) => move(at + d)} />}
+        {two === 1 && <Grip svg={svg} x={L + (W * at) / 30} y={Y} now={at} min={0} max={30} says={at === 30 ? "pulled together" : `step ${at} of 30`} kind="b" label="Pull the way of the directions together" move={(x) => move(((x - L) * 30) / W)} nudge={(d) => move(at + d)} />}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
-        <p className="big">{two ? (at === 30 ? "The belt is straight, and its ends were never turned." : "The quaternion comes back to 1.") : "The quaternion ends at −1."}</p>
+        <p className="big">{two ? (at === 30 ? "All plates have the same directions, and those at the ends were never turned." : "The quaternion comes back to 1.") : "The quaternion ends at −1."}</p>
         <p>{two ? "So the way in the group of rotations can be pulled together. Pull at the point." : "While the ends are held, it cannot change to 1. So one full turn stays in the belt."}</p>
       </div>
     </>

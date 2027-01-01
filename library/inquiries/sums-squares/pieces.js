@@ -154,7 +154,7 @@ export const pieces = {
       act.children[0].disabled = done === 4 || !X.allowed(Y, done, 1), act.children[1].disabled = done === 4 || !X.allowed(Y, done, -1);
       now.replaceChildren(...(done === 4 ? [4, 5] : [done]).map((j) => { const row = el('<div class="exchange__line"></div>'); row.append(...X.terms(n, Y, j).map((t, i) => el(`<span>${inline(`$${i ? "" : `y_${j + 1} = `}${t}$`)}</span>`))); return row; }));
       say(says, X.saysExchange(X.sixes[k], Y, done));
-      got.replaceChildren(el(`<p class="quiet">${sums.size ? "Found so far" : "The sums that you find are kept here."}</p>`), ...[...sums.keys()].slice(-4).map((t) => el(`<span>${inline(`$${t}$`)}</span>`)));
+      got.replaceChildren(el(`<p class="quiet">${sums.size ? "Found so far, in the order in which the two squares came" : "The sums that you find are kept here."}</p>`), ...[...sums.keys()].map((t) => el(`<span>${inline(`$${t}$`)}</span>`)));
     };
     box.append(side(choice(X.sixes.map((c, i) => [i, `$n = ${c.n}$`]), 0, load), table), side(left, el('<p class="exchange__is">is equal to</p>'), right, now, act, says, got));
     draw();

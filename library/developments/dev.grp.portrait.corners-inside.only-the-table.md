@@ -61,7 +61,7 @@ So the group moves its three elements of order two, by $s \mapsto gsg^{-1}$, exa
 
 And $gsg^{-1}$ can be calculated from the table. For $p$ and $r$ we need $p^{-1} = q$. Then $pr = v$ and $vq = w$. So $prp^{-1} = w$: the turn $p$ carries the corner $r$ to the corner $w$. In the same way $w$ goes to $v$, and $v$ to $r$.
 
-We have the triangle back. It has the corners $r$, $v$, $w$, and we know for each of the six elements what it does.
+We have the triangle back, as far as its motions know it. It has the corners $r$, $v$, $w$, and we know for each of the six elements what it does with them. How large the triangle was, the table does not say.
 
 ::live grp-portrait/only-table
 
@@ -91,7 +91,7 @@ An automorphism does not change the order of an element. So it exchanges $r$, $v
 Let $G$ be the group of the six motions of the triangle. Every automorphism of $G$ is $x \mapsto gxg^{-1}$ for exactly one $g$ in $G$. So $G$ has exactly six automorphisms, and they form a group isomorphic to $G$.
 :::
 
-So one can recover the triangle from the table, up to the names of its corners. What the table cannot say is which of the two turns goes to the left. But it does not permit anything that the triangle would not permit.
+So one can recover from the table how the motions move the three corners, up to the names of the corners. What the table cannot say is which of the two turns goes to the left, or how large the triangle is. But every renaming that it permits comes from a motion of the triangle.
 
 ::drills renamings
 
@@ -106,7 +106,7 @@ A rectangle that is not a square has [four motions][^rectangle]: $e$, two reflec
 
 So there are again three elements of order two. Are they the corners of a triangle that is hidden in the rectangle?
 
-Take the bench above and choose the rectangle. Whatever $g$ you take, nothing moves. For the four motions commute, so $gsg^{-1} = s$. There are three things, but the group does not move them.
+Take the bench above and choose the rectangle. Whatever $g$ you take, nothing moves. For the four motions commute, so $gsg^{-1} = s$. There are three things, but conjugation does not move them.
 
 And yet the table does not know any difference between the three. Any exchange of them is an automorphism, because the rule "the product of two is the third" mentions no names. So there are six automorphisms, as for the triangle. But only one of them, the one that does nothing, is a conjugation.
 
@@ -116,10 +116,10 @@ The group of the four motions of a rectangle has six automorphisms, one for each
 A box with three different edges can be turned into itself in four ways, by $e$ and by the half turns about its three axes. This is the same group. Here the three are of the same kind.
 :::
 
-So this is what the triangle had and the rectangle lacks: *the group moves the three elements itself*. What the table shows of a figure, it shows by conjugation.
+So this is what the triangle had and the rectangle lacks: *by conjugation the group moves the three elements itself*. In the triangle they move exactly as the corners do. In the rectangle conjugation moves nothing, although every motion except $e$ moves all four corners.
 
 :::recall guess
-A corner is found by asking what stays in its place there. This question can be put to a table: not "which point?", but "which motions leave it alone?"
+In the triangle a corner can be told by the motions that leave it alone: $e$ and one reflection, a different one for each corner. So one can ask a table for it: not "which point?", but "which element of order two?"
 :::
 
 ## Other triangles
@@ -134,7 +134,7 @@ These three groups are isomorphic: the group of the motions of an equilateral tr
 
 So the three vectors are the corners. Each of them belongs to a matrix of order two, the one that leaves this vector alone.
 
-Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.eg-cubics) exchange the three solutions in all six ways. Whoever knows only the table of these symmetries can find the three solutions in it, as the three elements of order two.
+Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.eg-cubics) exchange the three solutions in all six ways. Each of the three symmetries of order two leaves exactly one solution alone. So whoever knows only the table finds three things in it that move as the solutions do. Which numbers the solutions are, the table does not say. For the equation $x^3 = 3$ gives the same table, with suitable names. This polynomial $x^3 - 3$ has no rational zero, so it is irreducible over $\mathbb Q$. Its discriminant is $-27 \cdot 3^2 = -243$, and this is not the square of a rational number. So by [the test for cubic equations](/atom/fld.galois.cubic) its three solutions, too, are exchanged in all six ways.
 
 :::write whole-proof proof | All automorphisms, from memory
 Let $G$ be the group of all permutations of three points. Show that every automorphism of $G$ is a conjugation, and that different elements of $G$ give different conjugations.
@@ -152,9 +152,9 @@ For $g$ in $G$ the element $gt_ig^{-1}$ has order two and leaves the point $g(i)
 
 ## What to take with you
 
-- To find a thing in a group, ask which elements leave it alone.
-- What moves under $x \mapsto gxg^{-1}$ in the group moves as the thing that $x$ leaves alone moves in the figure.
-- To list all automorphisms, choose a few elements that generate the group, ask where they can go, and compare with those you know already.
+- To find a thing in a group, ask which elements leave it alone. This can tell two things apart only if the answers are different.
+- The points that $gxg^{-1}$ leaves alone are exactly the images under $g$ of the points that $x$ leaves alone. For $gxg^{-1}(d) = d$ says the same as $x(g^{-1}(d)) = g^{-1}(d)$: apply $g^{-1}$ to the first equation, or $g$ to the second. In the triangle each reflection leaves exactly one corner alone, and each corner has its own reflection. So the reflections move as the corners do.
+- To list all automorphisms of a finite group, choose a few elements that generate it, ask where they can go, and compare with those you know already.
 - Equal numbers are no proof. Three elements of order two are three corners only if the group moves them in this way.
 
 ## Problems
@@ -182,7 +182,7 @@ Let $T$ be the set of the three elements of order two. If $t$ is in $T$, so is $
 
 If $g$ leaves all three alone, then $g$ commutes with each of them, and so with every product of them. So $g$ commutes with everything, and $g = e$. So the homomorphism is injective, and $G$ is isomorphic to a subgroup of $S_3$. This subgroup contains three elements of order two. With $e$ there are at least four, and the number of elements divides six. So it is all of $S_3$.
 
-In the group of the rectangle everything commutes. So the last condition fails, and it fails for every element.
+In the group of the rectangle everything commutes. So the last condition fails: each of the three elements different from $e$ commutes with all elements.
 :::
 
 ::problem x.grp.zoo.symmetric-group-s3.15

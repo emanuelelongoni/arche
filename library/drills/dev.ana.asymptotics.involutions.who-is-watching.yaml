@@ -25,7 +25,7 @@ piles:
     answer:
     - 5
     - -4
-    explanation: $\frac nx = 2x$ gives $x^2 = \frac n2 = 25$. And $-\frac n{x^2} - 2 = -2 - 2 = -4$, for every $n$.
+    explanation: $\frac nx = 2x$ gives $x^2 = \frac n2 = 25$. And $-\frac n{x^2} - 2 = -2 - 2 = -4$. At the place $x = \sqrt{\frac n2}$ this comes out for every $n > 0$.
     lean:
       status: open
       scope: To be written.
@@ -41,17 +41,17 @@ piles:
       load: 1
       belief: A larger exponent makes every hill narrower.
     form: choice
-    question: At the top of the exponent $h_n$ the second derivative is $-\frac1n$. How does the width of the hill behave?
+    question: At the top of the exponent $h_n$ the second derivative is $-\frac1n$. Replace the exponent by its quadratic approximation there. How does the width of this hill behave?
     options:
     - It shrinks like $\frac1{\sqrt n}$.
     - It stays the same.
     - It grows like $\sqrt n$.
     notes:
     - This is the case $-n$.
-    - This is the case of a fixed number, as with the dancers.
+    - This would need a fixed number. With the dancers the second derivative tends to one, to $-2$.
     - ''
     answer: 2
-    explanation: The hill is about $e^{-u^2/(2n)}$, and this is a bell with a width proportional to $\sqrt n$.
+    explanation: The quadratic approximation gives a multiple of $e^{-u^2/(2n)}$, and this is a bell with a width proportional to $\sqrt n$. Whether the true hill is like this must be checked, as it was for the dancers.
     lean:
       status: open
       scope: To be written.
@@ -121,7 +121,7 @@ piles:
       load: 1
       belief: A small mistake in the place gives a mistake of the same size in the exponent.
     form: numbers
-    question: Near its top $r$ an exponent looks like $h(r) - 2(x - r)^2$. You miss the place by $\frac1{10}$. By how much is your exponent too small?
+    question: Near its top $r$ replace an exponent by the quadratic approximation $h(r) - 2(x - r)^2$. You miss the place by $\frac1{10}$. By how much is your exponent too small, according to this approximation?
     answer: 1/50
     explanation: By $2 \cdot \frac1{100} = \frac1{50}$. The value is then wrong by about two per cent.
     lean:
@@ -138,18 +138,17 @@ piles:
       load: 3
       belief: Small in proportion means harmless.
     form: choice
-    question: '"$r = \sqrt n - \frac12 + \cdots$, and for large $n$ the $\frac12$ is nothing compared with $\sqrt n$. So I leave it out." When is this harmless?'
+    question: 'An exponent $h_n$ has its highest point at $r_n$, and $r_n - \sqrt n \to -\frac12$. Somebody says "for large $n$ the $\frac12$ is nothing compared with $\sqrt n$" and takes $h_n(\sqrt n)$ in place of $h_n(r_n)$. Which condition makes sure that $e^{h_n(\sqrt n)}$ divided by $e^{h_n(r_n)}$ tends to $1$?'
     options:
-    - always
-    - never
-    - if the hill becomes wider and wider
+    - None is needed. It is always so.
+    - None helps. It is never so.
+    - $h_n(r_n) - h_n(\sqrt n) \to 0$
     notes:
     - With the dancers it gives the wrong factor $e^{-1/4}$.
-    - Think of $n! = \int x^ne^{-x}\,dx$, where the width is $\sqrt n$.
+    - Try $h_n(x) = -\frac{(x - r_n)^2}{2n}$.
     - ''
     answer: 2
-    explanation: What counts is the distance to the top, measured in widths of the hill. The dancers' hill has a fixed width, so $\frac12$ matters. If the
-      width grows like $\sqrt n$, a fixed distance becomes harmless.
+    explanation: The error of the exponent becomes a factor, so it must tend to $0$. With the dancers it tends to $\frac14$, so $\frac12$ matters. It is harmless, for example, if the second derivative tends to $0$ everywhere on the way between the two places, by one bound for the whole way. This follows from Taylor's formula.
     lean:
       status: open
       scope: To be written.

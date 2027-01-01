@@ -26,3 +26,22 @@ source:
   first: 94
   last: 113
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Both cases ask which homomorphisms start at $\mathbb{Z}$ and at $\mathbb{Z} \times \mathbb{Z}$.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The law $g^{m+n} = g^m g^n$ shows that $n \mapsto g^n$ is a homomorphism.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: For commuting $g$ and $h$ it lets you rearrange $g^m h^n g^{m'} h^{n'}$, so that $(m, n) \mapsto g^m h^n$ is a homomorphism.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second case is about the group $\mathbb{Z} \times \mathbb{Z}$ with componentwise addition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The examples in $S_3$ multiply transpositions and $3$-cycles written in cycle notation.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The comparison rests on a homomorphism being fixed by the images of a set of generators.

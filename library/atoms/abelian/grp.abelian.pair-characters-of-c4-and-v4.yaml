@@ -50,3 +50,10 @@ references:
 - grp.abelian.dual-group
 - grp.abelian.eg-characters-of-c4
 - grp.abelian.orthogonality-relations
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The tables list characters of $C_4$ and $V_4$, so the definition of a character as a homomorphism into $\mathbb{C}^\times$ is needed.
+- atom: lin.turn.fields
+  capability: read
+  reason: The entries $1$, $i$, $-1$ and $-i$ and their multiplication in the tables use the complex numbers as defined there.

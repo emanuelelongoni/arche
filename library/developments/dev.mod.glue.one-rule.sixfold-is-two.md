@@ -54,7 +54,7 @@ To say this exactly, let $A$ be an abelian group and $m\ge1$. Let $E_a$ be the g
 
 $$0\to A\to E_a\to\mathbb Z/m\to0 .$$
 
-Such a sequence is called [an *extension* of $\mathbb Z/m$ by $A$][^by]. The group $A$ lies below, and $\mathbb Z/m$ stands on top. *Two extensions are called equivalent if there is an isomorphism between the groups in the middle that leaves each old element where it is and does not change what an element stands over.*
+Such a sequence is called [an *extension* of $\mathbb Z/m$ by $A$][^by]. The group $A$ lies below, and $\mathbb Z/m$ stands on top. *On this page the group in the middle is always commutative too*, and extensions are counted up to equivalence, as follows. *Two extensions are called equivalent if there is an isomorphism between the groups in the middle that leaves each old element where it is and does not change what an element stands over.*
 
 [^by]: Some authors name the two groups the other way round and say "extension of $A$ by $\mathbb Z/m$". For groups that are not commutative this is common, and some pages here do so too. What lies below is always the subgroup.
 
@@ -78,7 +78,7 @@ No. Both groups are $\mathbb Z$, and in both the old numbers are the multiples o
 Let $A$ be an abelian group, $m\ge1$ and $a\in A$. Let $E_a$ arise from $A$ by a new element $x$ with the only rule $mx=a$.
 
 - $E_a$ is an extension of $\mathbb Z/m$ by $A$.
-- Every extension of $\mathbb Z/m$ by $A$ is equivalent to some $E_a$. Two of them, $E_a$ and $E_b$, are equivalent exactly if $a-b=mc$ for some $c\in A$.
+- Every extension of $\mathbb Z/m$ by $A$ with an abelian group in the middle is equivalent to some $E_a$. Two of them, $E_a$ and $E_b$, are equivalent exactly if $a-b=mc$ for some $c\in A$.
 - If $A=\mathbb Z$, then $E_a\cong\mathbb Z\oplus\mathbb Z/g$, where $g$ is the greatest common divisor of $a$ and $m$, with $g=m$ for $a=0$.
 :::
 
@@ -89,7 +89,7 @@ Take an element of $E$ over $1$. What is $m$ times this element?
 +++ hint
 Call this element $e$. Every element of $E$ can be written as an old element plus $ke$ with $0\le k<m$. In how many ways?
 +++
-Let $e\in E$ stand over $1$. Then $me$ stands over $m\cdot1=0$, so $me$ lies in $A$. Call it $a$. Send $c+kx$ to $c+ke$. This is well defined, because $mx-a$, the only thing that counts as $0$ in $E_a$, goes to $me-a=0$. So we have a homomorphism $E_a\to E$ that leaves $A$ alone and sends $x$ to $e$. It does not change what an element is over.
+Let $e\in E$ stand over $1$. Then $me$ stands over $m\cdot1=0$, so $me$ lies in $A$. Call it $a$. Send $c+kx$ to $c+ke$. This is well defined, because exactly the multiples of $mx-a$ count as $0$ in $E_a$, and $mx-a$ goes to $me-a=0$. So we have a homomorphism $E_a\to E$ that leaves $A$ alone and sends $x$ to $e$. It does not change what an element is over.
 
 It is bijective. For let an element of $E$ stand over $k$ with $0\le k<m$. Then it differs from $ke$ by an old element. So it is $c+ke$ with exactly one $k$ and exactly one $c\in A$. In $E_a$ the elements are written as $c+kx$ in the same way.
 :::
@@ -123,7 +123,7 @@ What if there are more new elements, and more rules? And what if one may multipl
 
 On top stands $C=\mathbb Z/6$. It has one generator, so we send $P=\mathbb Z$ onto it. What goes to $0$ are the *relations*, and here they are $K=6\mathbb Z$. Over the generator $1$ we have chosen $x$, so over $k$ we have $w(k)=kx$. In $C$ the relation $6$ is $0$. In $E$ it is $w(6)=6x=a$. *This need not be $0$, but it lies in $A$.*
 
-Now let $R$ be any ring, and let $C$ be a module that is to stand on top of a module $A$. Again [there are two rows][^rows].
+Now let $R$ be any ring, and let $C$ be an $R$-module that is to stand on top of an $R$-module $A$. An extension is now a short exact sequence of $R$-modules, and all its maps are linear. For an equivalence the isomorphism between the modules in the middle has to be linear too: it also respects multiplication by the elements of $R$. Again [there are two rows][^rows].
 
 - *The upper row.* Take a module $P$ [with a basis](/read/dev.mod.free.basis.exactly-one-way), one basis element for each generator of $C$. It is mapped onto $C$. The relations are what goes to $0$. They form a submodule $K$ of $P$.
 - *The way down.* Let $E$ be any extension of $C$ by $A$. For each generator of $C$ choose an element of $E$ over it, a *lift*. As $P$ has a basis, this gives a linear map $w:P\to E$.
@@ -147,7 +147,7 @@ The extension that belongs to $0$ is the one that [splits](/read/dev.mod.sequenc
 
 The name $\operatorname{Ext}$ comes from *extension*. Linear maps can be added, so $\operatorname{Ext}(C,A)$ is a group. That $E$ splits means that $C$ stands in it a second time, as a submodule beside $A$, so that $E$ consists of the pairs.
 
-The proof uses only one property of $P$: every linear map from $P$ to $C$ can be lifted along a surjective map $E\to C$. Modules with this property are called *projective*, and the theorem holds for them too.
+The proof uses only one property of $P$: whenever $M\to N$ is a surjective linear map between any two modules, every linear map $P\to N$ can be lifted to a linear map $P\to M$. Modules with this property are called *projective*, and the theorem holds for them too.
 
 :::write back proof | From the relations back to an extension
 Let $u:K\to A$ be linear. In $A\oplus P$ let $U$ be the set of all $(u(k),-k)$ with $k\in K$, and let $E_u=(A\oplus P)/U$.
@@ -161,17 +161,17 @@ For the second part send $(a,p)$ to $a+w(p)$. Which pairs go to $0$?
 +++
 1. If $(a,0)=(u(k),-k)$, then $k=0$ and $a=0$. So $A\to E_u$, $a\mapsto[(a,0)]$, is injective. The map $[(a,p)]\mapsto$ (class of $p$ in $C$) is well defined, as each $k\in K$ goes to $0$, and it is surjective. If $p$ goes to $0$, then $p\in K$, and $[(a,p)]=[(a+u(p),0)]$ comes from $A$. So $E_u$ is an extension. The lifts $p\mapsto[(0,p)]$ send $k\in K$ to $[(0,k)]=[(u(k),0)]$, that is, to $u(k)$.
 
-2. Let $w:P\to E$ be the lifts. The map $A\oplus P\to E$, $(a,p)\mapsto a+w(p)$, leaves $A$ alone and does not change what an element is over. If $a+w(p)=0$, then $p$ goes to $0$ in $C$, so $p\in K$ and $a=-u(p)$. This says that $(a,p)$ lies in $U$. Conversely each element of $U$ goes to $u(k)-w(k)=0$. So we get an injective map $E_u\to E$. It is surjective: for $e\in E$ choose $p$ over the same element of $C$. Then $e-w(p)$ lies in $A$.
+2. Let $w:P\to E$ be the lifts. The map $A\oplus P\to E$, $(a,p)\mapsto a+w(p)$, leaves $A$ alone and does not change what an element is over. If $a+w(p)=0$, then $p$ goes to $0$ in $C$, so $p\in K$ and $a=-u(p)$. This says that $(a,p)$ lies in $U$. Conversely each element of $U$ goes to $u(k)-w(k)=0$. So we get an injective linear map $E_u\to E$. It is surjective: for $e\in E$ choose $p$ over the same element of $C$. Then $e-w(p)$ lies in $A$.
 :::
 
-The theorem follows. Two extensions with the same $u$ are equivalent. If their maps differ by some $v|_K$, one changes the lifts in one of them, and then the maps are the same. Conversely, an equivalence carries lifts to lifts and does not change $u$. And $u=0$ for some choice of the lifts means that all relations of $C$ hold for the lifts. *Then $C$ itself is there inside $E$.*
+The theorem follows. Two extensions with the same $u$ are equivalent. If their maps differ by some $v|_K$, one changes the lifts in one of them, and then the maps are the same. Conversely, an equivalence carries lifts to lifts and, as it is linear and leaves $A$ alone, it does not change $u$. And $u=0$ for some choice of the lifts means that all relations of $C$ hold for the lifts. *Then $C$ itself is there inside $E$.*
 
 :::pause
 Let $C=\mathbb Z/4\oplus\mathbb Z/6$ and let $A$ be any abelian group. Describe $\operatorname{Ext}(C,A)$. And what comes out if $C$ has a basis?
 +++
 The relations are $4e_1$ and $6e_2$, and they form a basis of $K$. So $u$ is a pair $(a,b)$ of elements of $A$, two rules $4x=a$ and $6y=b$. New lifts change $a$ by some $4c$ and $b$ by some $6d$. So $\operatorname{Ext}(C,A)\cong A/4A\oplus A/6A$.
 
-If $C$ has a basis, there are no relations. So $K=0$, and every extension splits.
+If $C$ has a basis, take this basis as the generators. Then there are no relations, that is $P=C$ and $K=0$. So every extension splits.
 :::
 
 ::drills lifts
@@ -189,7 +189,7 @@ The ways are the elements of $A/mA$. A homomorphism sends $1$ to an element $a$ 
 *For a homomorphism from a finite abelian group to itself, the kernel is as large as the group modulo the image.* The general case is the same.
 
 :::atom mod.glue.as-many | As many extensions as maps
-Let $C$ and $A$ be finite abelian groups. Then there are as many extensions of $C$ by $A$, up to equivalence, as homomorphisms $C\to A$.
+Let $C$ and $A$ be finite abelian groups. Then there are as many extensions of $C$ by $A$ with an abelian group in the middle, up to equivalence, as homomorphisms $C\to A$.
 :::
 
 For let $C$ have $n$ generators. Then $P=\mathbb Z^n$, and $K$ [has a basis with $n$ elements as well][^rank]. So the linear maps from $P$ to $A$ and those from $K$ to $A$ are both given by $n$ elements of $A$. Restricting from $P$ to $K$ is a map between two groups with $|A|^n$ elements. It kills the maps that vanish on $K$, that is, the maps from $C$. So its image has $|A|^n:|\operatorname{Hom}(C,A)|$ elements, where $\operatorname{Hom}(C,A)$ is the group of these maps. And $\operatorname{Ext}(C,A)$ is the target modulo the image. So it has $|\operatorname{Hom}(C,A)|$ elements.
@@ -205,7 +205,7 @@ But one cannot leave out that $A$ is finite. For $\mathbb Z/6$ on top of $\mathb
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A new element obeys the rule that one gives it, and nothing else. From $6x=2$ one cannot conclude $3x=1$.
+- A new element obeys the rule that one gives it, the laws of adding and what follows from these, and nothing else. From $6x=2$ one cannot conclude $3x=1$.
 - To know an extension, lift the generators of the top and write down what the relations have become. They have become elements of the bottom.
 - Only the choice of the lifts may change them. For one rule $mx=a$ this changes $a$ by multiples of $m$ in $A$.
 - Extensions are counted with their maps. Different ways may have the same group in the middle.
@@ -220,7 +220,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 Add to $\mathbb Z$ two new elements $x$ and $y$ with $2x=1$ and $2y=1$, and nothing else.
 
 1. Is $x=y$? Which group do you get?
-2. Find all extensions of $\mathbb Z/2\oplus\mathbb Z/2$ by $\mathbb Z$ up to equivalence, and the groups in the middle.
+2. Find all extensions of $\mathbb Z/2\oplus\mathbb Z/2$ by $\mathbb Z$ with a commutative group in the middle, up to equivalence, and the groups in the middle.
 3. Conclude that no subgroup of $\mathbb Q$ that contains $\mathbb Z$ has a quotient by $\mathbb Z$ that is isomorphic to $\mathbb Z/2\oplus\mathbb Z/2$.
 +++ hint
 Look at $x-y$.

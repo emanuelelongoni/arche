@@ -62,6 +62,10 @@ for (const n of [100, 1000]) { const c = run(20).map((s) => X.evening(n, 5 + 7 *
   assert(X.meet(X.ASKS));
   const ring = (n, self) => run(n).map((i) => [...(self ? [i] : []), (i + 1) % n, (i + n - 1) % n]); assert.deepEqual([ring(4, 0), ring(4, 1), ring(5, 0)].map(X.meet), [false, true, true]);
 }
+// A small range is said as a range: with one more arrow the numbers stand on both sides of 19.65 after twelve evenings.
+{ const a = X.ASKS.map((l, i) => (i === 2 ? [0, ...l] : l)); let x = X.FIRST; for (const _ of run(12)) x = X.listen(a, x); const s = X.sayListen(a, x, 12, -1); assert(s.includes("between $19.64$ and $19.69$"), s); near(sum(X.voices(a).map((v, i) => v * X.FIRST[i])), 1160 / 59); }
+// Three people: exactly equal by some list if and only if one has the mean.
+{ const can = (x, k) => x.every((v) => v === x[0]) || (k > 0 && [[0, 1], [0, 2], [1, 2]].some(([i, j]) => can(X.share(x, i, j), k - 1))); for (const a of run(6)) for (const b of run(6)) for (const c of run(6)) assert.equal(can([a, b, c], 6), [a, b, c].some((v) => 3 * v === a + b + c)); }
 // Copying: the average time until one ancestor is left.
 for (const n of [3, 8]) near(sum(run(n - 1).map((k) => (n * (n - 1)) / ((k + 2) * (k + 1)))), (n - 1) ** 2);
 

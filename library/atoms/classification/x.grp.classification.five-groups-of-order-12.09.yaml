@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The question is about whether the dicyclic group $\mathrm{Dic}_3$ is a direct product, so its definition is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The phrase internal direct product of two subgroups is the notion defined for a pair of subgroups forming the whole group.

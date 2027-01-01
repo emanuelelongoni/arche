@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-From infinitely many pairs of shoes one can take one shoe each: take all the left ones. From infinitely many pairs of socks nobody can say which to take, for the two socks of a pair look alike. That one *can* choose, although no rule is given, has to be assumed. It is called [the axiom of choice](/read/dev.set.maps.choice.hats-in-a-line).
+From infinitely many pairs of shoes one can take one shoe each: take all the left ones. From infinitely many pairs of socks nobody can say which to take, for the two socks of a pair look alike. That one *can* choose, although no rule is given, has to be assumed. [The axiom of choice](/read/dev.set.maps.choice.hats-in-a-line) says so for every family of nonempty sets, not only for pairs: one can take one element from each.
 
 Here is a theorem that seems to have nothing to do with socks: *every product of compact spaces is compact.* It speaks of open sets and finite coverings.
 
@@ -33,7 +33,7 @@ Let $X_i$ be nonempty sets, one for each $i$ in some set $I$. Let $Y_i$ be the s
 :::pause
 Why is $Y_i$ compact, however large $X_i$ is? And why is $X_i$ a *closed* subset?
 +++
-A covering of $Y_i$ by open sets consists of at most four different sets, so it is finite. The complement of $X_i$ is $\lbrace *_i \rbrace$, and this set is open.
+Among the sets of an open covering of $Y_i$ there are at most four different ones. Keep each of them once, and finitely many sets cover. The complement of $X_i$ is $\lbrace *_i \rbrace$, and this set is open.
 :::
 
 A point of the product of all $Y_i$ is a list $y$ with an entry $y_i$ in each $Y_i$. By the theorem the product is compact. Now we state wishes. For each $i$ we wish that *the entry $y_i$ lies in the old set $X_i$*. This is a closed condition.
@@ -46,7 +46,7 @@ In a compact space [closed sets have a common point if any finitely many of them
 If every product of compact spaces is compact, then the axiom of choice holds: from any family of nonempty sets one can choose an element of each.
 :::
 
-So whoever wants the theorem has to pay with the axiom of choice. (This proof is due to John Kelley, 1950.) Is this enough? Does the axiom give the theorem?
+So whoever wants the theorem has to pay with the axiom of choice. (John Kelley [published this in 1950](https://scispace.com/pdf/the-tychonoff-product-theorem-implies-the-axiom-of-choice-tsldyp4jo0.pdf), with the new points and the wishes. His open sets were the empty set and the sets that miss only finitely many points. But then an infinite $X_i$ is not closed in $Y_i$, [a small gap](https://www.impan.pl/shop/publication/transaction/download/product/89205) that was soon noticed and is easy to repair. With our four open sets it does not arise.) Is this enough? Does the axiom give the theorem?
 
 :::recall guess
 The theorem never goes through the sets one after another. It gives one point of the product that grants all wishes together, and the elements are its coordinates. Was this your line?
@@ -92,7 +92,7 @@ Call a covering of $X$ by open sets *bad* if no finite part of it covers $X$. Su
 
 Among all bad coverings there is one, $\mathcal M$, to which no further open set can be added without making it good. For this we use the axiom of choice once more, in the form of [Zorn's lemma][^zorn]. What does it give? If an open set $V$ does not belong to $\mathcal M$, then $V$ together with finitely many sets of $\mathcal M$ covers $X$. So for each open set there are only two possibilities. It belongs to $\mathcal M$, or finitely many sets of $\mathcal M$ cover everything outside of it.
 
-[^zorn]: A *chain* consists here of bad coverings such that of any two of them one contains the other. The union of the members of a chain is a bad covering again, for a finite part of the union lies already in one member of the chain. *Zorn's lemma* says: if for each nonempty chain there is a bad covering that contains all its members, and if there is a bad covering at all, then there is one to which nothing can be added.
+[^zorn]: A *chain* consists here of bad coverings such that of any two of them one contains the other. The union of the members of a nonempty chain is a bad covering again. It covers $X$, since a single member does. And a finite part of the union lies already in one member of the chain, so it does not cover $X$. *Zorn's lemma* says: if for each nonempty chain there is a bad covering that contains all its members, and if there is a bad covering at all, then there is one to which nothing can be added.
 
 Now let us show that *those sets of $\mathcal M$ that belong to $\mathcal S$ already cover $X$.* Let $x$ be a point. It lies in some set $U$ of $\mathcal M$. As $\mathcal S$ is a subbase, there are finitely many sets of $\mathcal S$ with
 $$x \in S_1 \cap \dots \cap S_k \subseteq U.$$
@@ -114,10 +114,10 @@ The strips are a subbase of the product, and we have seen that coverings by stri
 Every product of compact spaces is compact, however many factors there are.
 :::
 
-The axiom of choice was used in two places: for a covering that is as large as possible, and for a point $x_i$ in each factor. There is another proof, with [limits of ultrafilters](/read/dev.top.filters.compact-tests.every-set-decided). It is as short as the proof with subsequences for two factors, and it uses the axiom in the same two places: for the ultrafilters, and for a limit in each factor.
+The axiom of choice was used in two places: for a covering that is as large as possible, and for a point $x_i$ in each factor. There is another proof, with [limits of ultrafilters](/read/dev.top.filters.compact-tests.every-set-decided). It is as short as the proof with subsequences for two compact metric spaces, and it uses the axiom in the same two places: for the ultrafilters, and for a limit in each factor.
 
 :::note
-*What if one called more sets open?* Take infinitely many factors $\lbrace 0, 1 \rbrace$ with all subsets open. If conditions on infinitely many coordinates at once were allowed, every single point of the product would be an open set. These sets cover the product, and no finite part of them does. So the product would not be compact.
+*What if one called more sets open?* Take infinitely many factors $\lbrace 0, 1 \rbrace$ with all subsets open. If every product of open sets of the factors were called open, with conditions on all coordinates at once, then every single point of the product would form an open set, the product of the sets $\lbrace x_i \rbrace$. These sets cover the product, and no finite part of them does. So the product would not be compact.
 :::
 
 ## Rays
@@ -128,10 +128,10 @@ Alexander's lemma is useful also where no product is in sight. Let $X$ be a set 
 A nonempty set with a total order is compact if and only if every subset has a least upper bound in it.
 :::
 
-"Every subset" includes the empty one. Its least upper bound is the smallest element of all. So $[a, b]$ is compact, and here is the reason in one line: *the real numbers have least upper bounds.* The fractions from $0$ to $1$ are not compact, for the set of those with $x^2 < \frac12$ has no least upper bound among the fractions. The proof is the last problem below, and [two rays][^rays] are all one needs.
+"Every subset" includes the empty one. Its least upper bound is the smallest element of all. So $[a, b]$ with $a \le b$ is compact, and here is the reason: *every nonempty set of real numbers that is bounded above has a least upper bound.* For a nonempty subset of $[a, b]$ it lies in $[a, b]$, and for the empty subset one takes $a$. The fractions from $0$ to $1$ are not compact, for the set of those with $x^2 < \frac12$ has no least upper bound among the fractions. The proof is the last problem below, and [two rays][^rays] are all one needs.
 
 [^rays]: ![rays]
-  The rays to the left reach up to $s$ and leave $s$ out. The ray that contains $s$ overlaps one of them.
+  Only some of the rays $x < a$ are drawn. The least upper bound of all their ends $a$ is $s$, so none of them contains $s$. Some ray $x > b$ contains $s$, and then $b < a$ for one of the $a$. These two rays cover everything, also if no element lies between $b$ and $a$.
 
 ::drills orders
 
@@ -144,7 +144,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A theorem can choose. One adds points with names, writes down the wrong list, and lets compactness pass from finitely many right entries to all.
 - To test whether a space is compact, coverings by the sets of a subbase are enough.
 - If you want to know more about a bad thing, make it as large as possible. Then everything outside of it helps you.
-- In a product, open sets restrict finitely many coordinates. If they could restrict all, the theorem would be false.
+- In a product, an open set contains around each of its points a smaller one that restricts only finitely many coordinates. If all coordinates could be restricted at once, the theorem would be false.
 :::
 
 ## Problems
@@ -170,13 +170,13 @@ An assignment is a point of the product of intervals $[0, 1]$, one for each set 
 +++ hint
 Let $F_n$ be the smallest closed set that contains $m_n, m_{n+1}, m_{n+2}, \dots$ What do all points of $F_n$ have in common?
 +++
-(a) Let $A$ contain the numbers with an even number of decimal digits. After all numbers with $2k$ digits at least $\frac9{10}$ of the numbers so far belong to $A$. After all numbers with $2k + 1$ digits at most $\frac1{10}$ do.
+(a) Let $A$ consist of the numbers with an even number of decimal digits, and of no others. After all numbers with $2k$ digits at least $\frac9{10}$ of the numbers so far belong to $A$. After all numbers with $2k + 1$ digits at most $\frac1{10}$ do.
 
 (b) Let $X$ be the product of intervals $[0, 1]$, one for each set $A$. It is compact by Tychonoff's theorem. The closed sets $F_1 \supseteq F_2 \supseteq \dots$ are not empty. So any finitely many of them have a common point, and there is a point $m$ in all of them.
 
 *A closed condition that holds for all $m_k$ with $k \ge n$ holds on $F_n$, and so for $m$.* The condition $x(A \cup B) = x(A) + x(B)$ looks at three coordinates of $x$ only, and is an equation between continuous functions, so it is closed. It holds for all $m_k$ if $A$ and $B$ have no common element. If $m_k(A)$ tends to $L$, then for every $\varepsilon > 0$ the closed condition $|x(A) - L| \le \varepsilon$ holds for all $m_k$ with large $k$. So $|m(A) - L| \le \varepsilon$ for all $\varepsilon$, and $m(A) = L$. If $A'$ consists of all $a + 1$ with $a \in A$, then the number of elements up to $k$ differs by at most $1$ for $A$ and $A'$. So $|m_k(A') - m_k(A)| \le \frac1k \le \frac1n$ for all $k \ge n$. Hence $|m(A') - m(A)| \le \frac1n$ for all $n$, and $m(A') = m(A)$.
 
-Nobody can say what $m(A)$ is for the set in (a). The theorem has chosen.
+The proof does not say what $m(A)$ is for the set in (a), and it cannot. Look only at the $n$ at which the numbers with $2k$ digits end. Up to $n = 10^{2k} - 1$ the set $A$ has $90 \, (1 + 100 + \dots + 100^{k-1}) = \frac{10}{11} (100^k - 1)$ elements, so there $m_n(A)$ is exactly $\frac{10}{11}$. Take for $F_n$ the smallest closed set that contains the later $m_k$ with such $k$ only, and the same proof gives an $m$ with $m(A) = \frac{10}{11}$. Up to $n = 10^{2k+1} - 1$ no further element is added, so at the ends of the numbers with $2k + 1$ digits $m_n(A)$ tends to $\frac1{11}$, and from these ends one gets an $m$ with $m(A) = \frac1{11}$. Which $m$ one gets, the theorem has chosen.
 :::
 
 :::write rays-proof proof | Two rays are enough

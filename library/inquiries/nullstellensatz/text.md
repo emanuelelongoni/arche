@@ -26,7 +26,7 @@ Multiply all nine signs, first row by row and then column by column.
 +++ Ours
 Row by row the nine signs give $1 \cdot 1 \cdot 1 = 1$. Column by column they give $1 \cdot 1 \cdot (-1) = -1$. But it is the same product. So the six wishes contradict each other.
 
-Five are always possible. Leave out one row, say the last. Put $+$ in the first two rows. The third row has to repair the columns, one sign for each: $+$, $+$, $-$. In the same way one can leave out another row, or a column.
+Five are always possible. Leave out one row, say the last. Put $+$ in the first two rows. The third row has to repair the columns, one sign for each: $+$, $+$, $-$. In the same way one can leave out another row. If the third column is left out, put $+$ everywhere. If the first or the second one is left out, put $-$ in the first row, in this column and in the third one, and $+$ everywhere else.
 :::
 
 There are $2^9 = 512$ ways to fill the boxes. One could try them all. But nobody who has seen the two products will do that. *The reason is shorter than the search*, and it convinces somebody who was not there.
@@ -86,7 +86,7 @@ Let the letters stand for the amounts. The first and the third equation give $a 
 :::
 
 :::found
-Equations that are only added either have a solution or have a reason, and one finds it by removing the unknowns one by one. The reason is a sum of multiples of the given equations, and it says $0 = 1$.
+Linear equations over a field either have a solution in this field or have a reason, and one finds it by removing the unknowns one by one. The reason is a sum of the given equations, each multiplied by a number from the field, and it says $0 = 1$.
 :::
 
 # The search that fails
@@ -101,7 +101,7 @@ Most wishes are not sums. Three people are invited, and there are six conditions
 - If Clara comes, Ben comes.
 - Ada and Ben do not both come.
 
-One can add nothing here. But one can ask. *Does Clara come?* Suppose not. Then Ada does not come either, by the second condition, and Ben does not, by the third. This violates the first one. And so on.
+None of these conditions alone is an equation between sums. Here one could still be lucky: the first and the last one together say $a + b = 1$ modulo $2$, if $a$ is $1$ when Ada comes and $0$ when not, and so on. The four others say $a + c = 0$ and $b + c = 0$, and the sum of the three equations is $0 = 1$. But usually conditions with "or" do not fit together like this. So let us look for a way that always works. One can ask. *Does Clara come?* Suppose not. Then Ada does not come either, by the second condition, and Ben does not, by the third. This violates the first one. And so on.
 
 :::piece search
 :::
@@ -154,13 +154,13 @@ What about puzzles with more than two values? The numbers from $1$ to $9$ go int
 $$\prod_{s \in S}(x - s) = 0 .$$
 
 :::try values
-Find for each $s \in S$ a polynomial $\ell_s(x)$ that is $1$ at $s$ and $0$ at the other values. Show that $\sum_{s} \ell_s(x) = 1$, for all $x$ and not only for the values in $S$.
+Let $S$ have $k$ elements, $k \ge 1$. Find for each $s \in S$ a polynomial $\ell_s(x)$ of degree less than $k$ that is $1$ at $s$ and $0$ at the other values. Show that $\sum_{s} \ell_s(x)$ is the constant polynomial $1$, and so is $1$ for all $x$ and not only for the values in $S$.
 +++ A hint
 A product of factors $x - t$ vanishes at many places.
 +++ Another hint
 How many zeros can the polynomial $\sum_s \ell_s(x) - 1$ have, and how many does it have?
 +++ Ours
-Let $\ell_s(x)$ be the product of the $\frac{x-t}{s-t}$ over all $t \in S$ with $t \ne s$. If $S$ has $k$ elements, its degree is $k - 1$. The difference $\sum_s \ell_s - 1$ has at most the degree $k - 1$. But it is $0$ at all $k$ elements of $S$. So it is the polynomial $0$.
+Let $\ell_s(x)$ be the product of the $\frac{x-t}{s-t}$ over all $t \in S$ with $t \ne s$. Its degree is $k - 1$. The difference $\sum_s \ell_s - 1$ has at most the degree $k - 1$. But it is $0$ at all $k$ elements of $S$. So it is the polynomial $0$.
 :::
 
 For two values $0$ and $1$ these are our $1 - x$ and $x$.
@@ -176,7 +176,7 @@ Now let $s = (s_1, \dots, s_n)$ be a whole list of values, one for each unknown.
 +++ Another hint
 Show that $(x_i - s_i)\,\ell_s$ is a multiple of one of the added polynomials. So in front of $\ell_s$ one may replace each $x_i$ by the number $s_i$.
 +++ Ours
-A common zero has all its coordinates in $S$. Suppose that there is none. If $S$ is empty and there is an unknown, an added polynomial is the empty product $1$, and this is a reason. So let $S$ not be empty. Then for each list $s$ of values some $f_j$ has $f_j(s) \ne 0$.
+A common zero has all its coordinates in $S$. Suppose that there is none. If there are no unknowns, the $f_j$ are numbers and one of them is not $0$. Divide by it, and there is the reason. So let there be an unknown. If $S$ is empty, an added polynomial is the empty product $1$, and this is a reason. So let $S$ not be empty either. Then for each list $s$ of values some $f_j$ has $f_j(s) \ne 0$.
 
 The sum of all $\ell_s$ is $1$, for it is the product of the $n$ sums $\sum_{t\in S} \ell_t(x_i)$. So it is enough to write each $\ell_s$ as a sum of multiples of our polynomials.
 
@@ -184,11 +184,11 @@ The product $(x_i - s_i)\,\ell_{s_i}(x_i)$ is a number times $\prod_{t\in S}(x_i
 :::
 
 :::answer 1
-Every puzzle with finitely many possibilities has a solution or a reason, even if the reason is only the list of all failures. But there are infinitely many numbers. **If there is no solution, is there always a reason?**
+Every puzzle with finitely many possibilities has a solution or a reason, if the possible values are written down as equations too. Perhaps the reason is only the list of all failures. But there are infinitely many numbers. **If there is no solution, is there always a reason?**
 :::
 
 :::found
-A reason is a sum of multiples of the equations that is equal to $1$. If each unknown has only finitely many possible values, then the search that fails is a reason, written as a sum of products.
+A reason is a sum of multiples of the equations that is equal to $1$. If each unknown has only finitely many possible values, add for each one the equation that allows only these. Then the search that fails is a reason, written as a sum of products.
 :::
 
 # Too many to try
@@ -211,7 +211,7 @@ and the first and the last bracket are sums of multiples of $x + y - 1$ and $xy 
 But there are fields in which $3 = 0$. Calculate with remainders modulo $3$, and take $x = y = 2$. Then $x + y = 4 = 1$, $xy = 4 = 1$, and $x^3 + y^3 = 16 = 1$.
 :::
 
-A reason speaks about all fields at once in which one can write it down. This one has a denominator $3$. So it says two things. Among all numbers with $3 \ne 0$ there is nothing to find. And if there is a solution somewhere, one must look where $3 = 0$.
+A reason stays a reason in every larger field. And this one can do more. Its coefficients are whole numbers divided by $3$, so one can calculate with them in every field in which $3 \ne 0$, and the equation stays true there. So it says two things. Among all numbers with $3 \ne 0$ there is nothing to find. And if there is a solution somewhere, one must look where $3 = 0$.
 
 This has another side. If one likes only *some* numbers, a reason may be missing although there is no solution.
 
@@ -234,7 +234,7 @@ For this a small rule helps. The polynomial $x^k - a^k$ is a multiple of $x - a$
 :::piece plane
 :::
 
-*Pull the point $a$.* The equations are $x + y = 1$ and $xy = 1$. The piece adds $x = a$ and looks for a reason. Can you find a number for which it finds none?
+*Pull the point $a$.* The equations are $x + y = 1$ and $xy = 1$. The piece adds $x = a$ and looks for a reason. Can you come near to a number for which there is none?
 
 :::try where
 For which $a$ is the list $x + y - 1$, $xy - 1$, $x - a$ open? Give the reason for all others.
@@ -320,7 +320,7 @@ Among complex numbers there is always a solution or a reason. A reason counts fo
 # Seven people
 @ How long must a reason be?
 
-It is good to know that there is a reason. But one would like to read it. The **degree** of a reason $\sum g_jf_j = 1$ is the largest degree of the products $g_jf_j$ in it. It tells how many unknowns one has to look at together.
+It is good to know that there is a reason. But one would like to read it. The **degree** of a reason $\sum g_jf_j = 1$ is the largest degree of the products $g_jf_j$ in it. The degree of a product of unknowns is the number of its factors, and an unknown that occurs several times counts several times.
 
 A long row of dominoes stands on a table, the numbers $0$ to $n$. If one falls, the next one falls. The first one falls. The last one stands. This is impossible, and everybody sees why. Let $x_i$ be $1$ if domino $i$ falls and $0$ if it stands. The equations are
 $$x_0 = 1, \qquad x_i\,(1 - x_{i+1}) = 0, \qquad x_n = 0 .$$
@@ -336,7 +336,7 @@ We have
 $$\begin{aligned} x_i(1-x_k) ={}& (1-x_k)\cdot x_i(1-x_j) \\ &+ x_i\cdot x_j(1-x_k) . \end{aligned}$$
 Each part was multiplied by a polynomial of degree $1$. So if both parts have a degree of at most $e$, the result has at most the degree $e + 1$.
 
-One step has the degree $2$. Two steps need $3$, four steps $4$, and $1024 = 2^{10}$ steps need $12$. Then
+One step has the degree $2$. In this way two steps get the degree $3$, four steps $4$, and $1024 = 2^{10}$ steps $12$. Then
 $$1 = (1 - x_0) + x_0(1 - x_n) + x_0x_n$$
 is a reason of degree $12$.
 :::
@@ -344,7 +344,7 @@ is a reason of degree $12$.
 :::piece dominoes
 :::
 
-*Press a domino to cut the row there*, until all parts have only one step. The order of the cuts counts. The piece shows the degree that comes out. The best one for sixteen steps is $6$.
+*Press a domino to cut the row there*, until all parts have only one step. The order of the cuts counts. The piece shows the degree that comes out. The degree is $2$ plus the largest number of cuts that lie one inside the other, for each of them multiplies by one more factor. Three cuts one inside the other give at most $8$ parts. So sixteen steps need four, and the best degree among all orders of the cuts is $6$. (Other reasons, which are not made by such cuts, can have a slightly smaller degree. For two steps there is one of degree $2$: $1 = (1-x_0)(1-x_1) + x_0(1-x_1) + x_1(1-x_2) + x_1x_2$.)
 
 So one should not walk along the row but ask in the middle. Samuel Buss and Toniann Pitassi showed in the 1990s that [this is nearly the best possible](https://doi.org/10.1006/jcss.1998.1585).
 
@@ -380,7 +380,7 @@ To show that there is *no short reason*, we have to be cunning. What would someb
 :::piece ghost
 :::
 
-*Seven people, and a rumour.* Somebody claims to have seen them in pairs, and that all people were treated alike. How often were Ada and Ben a pair? How often were Ada and Ben a pair *and at the same time* Clara and Dan? And how often three pairs that one names? Choose three numbers. The rumour must agree with itself. When Ada and Ben were a pair, Clara was paired with one of the others. So the chances of "Ada with Ben and Clara with this one", for all possible partners of Clara, must add up to the chance of "Ada with Ben".
+*Seven people, and a rumour.* Somebody claims to have seen them in pairs, and that all people were treated alike. How often were Ada and Ben a pair? How often were Ada and Ben a pair *and at the same time* Clara and Dan? And how often were three pairs there together that one names, if nobody is in two of them? Choose three numbers. The rumour must agree with itself. When Ada and Ben were a pair, Clara was paired with one of the others. So the chances of "Ada with Ben and Clara with this one", for all possible partners of Clara, must add up to the chance of "Ada with Ben".
 
 :::try rumour
 Find the three numbers. What happens with four pairs?
@@ -392,7 +392,7 @@ The first person has six possible partners. So $6v_1 = 1$, and $v_1 = \frac16$. 
 If three pairs are given, one person is alone. There is nobody left, and the empty sum $0$ would have to be $\frac1{48}$. There the rumour ends.
 :::
 
-Nothing in the world has these chances, for there is no way to pair seven people. But whoever asks only about three pairs at a time will never notice. The rumour gives numbers to products of unknowns: to $x_{12}$ the number $\frac16$, to $x_{12}x_{34}$ the number $\frac1{24}$. Let us make this exact.
+Nothing in the world has these chances, for there is no way to pair seven people. But whoever only multiplies the equations by polynomials and adds, with at most three unknowns in each product, will never notice. The rumour gives numbers to products of unknowns: to $x_{12}$ the number $\frac16$, to $x_{12}x_{34}$ the number $\frac1{24}$. Let us make this exact.
 
 **A ghost of degree $d$** for equations $f_1 = \dots = f_m = 0$ gives a number $L(p)$ to each polynomial $p$ of degree at most $d$. It respects sums and multiples by numbers, $L(1) = 1$, and $L(gf_j) = 0$ for each $j$ and each $g$ for which $gf_j$ has at most the degree $d$.
 
@@ -407,7 +407,7 @@ For the second part, take the numbers $L(m)$ for the products $m$ of unknowns, u
 +++ Ours
 If $1 = \sum g_jf_j$ with products of degree at most $d$, then $1 = L(1) = \sum L(g_jf_j) = 0$. This is wrong.
 
-Because $L$ respects sums and multiples, it is known if one knows the numbers $L(m)$ for all products $m$ of unknowns with a degree of at most $d$, also for the empty product $1$. These are finitely many unknown numbers. The conditions are $L(1) = 1$ and $L(mf_j) = 0$ for all $m$ and $j$ for which the degree of $mf_j$ is at most $d$. These are linear equations.
+Because $L$ respects sums and multiples, it is known if one knows the numbers $L(m)$ for all products $m$ of unknowns with a degree of at most $d$, also for the empty product $1$. These are finitely many unknown numbers. An $f_j$ that is the polynomial $0$ gives no condition, so leave it out. The conditions are $L(1) = 1$ and $L(mf_j) = 0$ for all $m$ and $j$ for which the degree of $mf_j$ is at most $d$. These are finitely many linear equations. They are enough, for the degree of $gf_j$ is the sum of the two degrees. So if $gf_j$ has at most the degree $d$, then $gf_j$ is a sum of multiples of such $mf_j$.
 
 If they have a solution, it is a ghost. If not, the law about adding up says that a sum of multiples of them says $0 = 1$. In this sum the unknown numbers cancel. All equations except $L(1) = 1$ have $0$ on the right side. So $L(1) = 1$ occurs in the sum, with the factor $1$. Let the factor of $L(mf_j) = 0$ be $\mu_{mj}$. That everything cancels says $1 + \sum \mu_{mj}\,mf_j = 0$ as polynomials. So $1 = \sum(-\mu_{mj}m)\,f_j$, and this is a reason of degree at most $d$.
 :::
@@ -419,7 +419,7 @@ Let $f_1, \dots, f_m$ be polynomials with coefficients in a field, and let $d \g
 This is a second answer to our question, and it is exact for each length. If you are told that there is no short reason, you can demand to see the ghost.
 
 :::try seven
-Turn the rumour into a ghost of degree $3$ for the seven people, over the complex numbers. So every reason has at least the degree $4$. What happens for $2k + 1$ people?
+Turn the rumour into a ghost of degree $3$ for the seven people, over the complex numbers. So every reason has at least the degree $4$. What happens for $2k + 1$ people with $k \ge 1$?
 +++ A hint
 What should $L$ be for a product in which somebody has two partners? And for a product in which one unknown occurs several times?
 +++ Another hint
@@ -429,19 +429,19 @@ Let $m$ be a product of at most three unknowns. If two different pairs in it hav
 
 The products with $x_{ij}x_{ik}$ have a person with two partners, so $L$ is $0$ for them. Now let $m$ have at most the degree $2$. If two pairs in $m$ have a person in common, everything is $0$. Otherwise $m$ names $s \le 2$ separate pairs. Suppose that $i$ is in one of them, with the partner $j$. Then $L(x_{ij}m) = L(m)$, and the other products $x_{ik}m$ give $0$. So the sum is $L(m)$. If $i$ is in none of them, there are $6 - 2s$ people left for $i$, and the sum is $(6 - 2s)\,v_{s+1} = v_s$. This is right again.
 
-For $2k + 1$ people take $v_{s+1} = \frac{v_s}{2k - 2s}$. The denominators are $2k, 2k - 2, \dots, 2$. This gives a ghost of degree $k$. So every reason has at least the degree $k + 1$.
+For $2k + 1$ people with $k \ge 1$ take $v_{s+1} = \frac{v_s}{2k - 2s}$. The denominators are $2k, 2k - 2, \dots, 2$. This gives a ghost of degree $k$. So every reason has at least the degree $k + 1$.
 :::
 
 Look at the denominators: all of them are even. Modulo $2$ the ghost does not exist. It cannot, for there we found a reason of degree $1$.
 
-So the world in which one calculates decides how long a reason is. That seven is odd can be said in one line modulo $2$. A calculation over the complex numbers with $2k + 1$ people has to multiply more than $k$ unknowns.
+So the world in which one calculates decides how long a reason is. That seven is odd can be said in one line modulo $2$. Over the complex numbers each reason for $2k + 1$ people with $k \ge 1$ needs a product of more than $k$ unknowns, where each counts as often as it occurs.
 
 :::answer 2
 If there is no solution among the complex numbers, there is always a reason, and if there is no short one, a ghost shows it. But we have only looked for numbers. What if one may also use things that are no numbers? **If there is no solution, is there always a reason?**
 :::
 
 :::read R:dev.ring.zeros.reason.eight-and-nine | How long can it get?
-Two equations of degree $3$ can need a reason of degree $9$. And there is a bound that holds for all equations. So a computer can decide, in principle, whether there is a complex solution.
+Two equations of degree $3$ can need a reason of degree $9$. And there is a bound that holds for all equations. So if the coefficients are fractions, a computer can decide, in principle, whether there is a complex solution.
 :::
 
 :::found
@@ -467,6 +467,8 @@ In each row the three actions together do nothing: all cards are where they were
 
 Within a row and within a column the order does not matter. Take the first column. One can exchange the rows and turn over the right side in either order, for a card on the right stays on the right. The third action does both.
 
+In the last row, take a card at any corner. The first action moves it to the other row and turns it over if it is on the right. The second one moves it to the other column and turns it over if it is at the bottom. In both orders it ends at the opposite corner. If it began at the top left or at the bottom right, it is turned over exactly once, in both orders. If it began at one of the two other corners, it is turned over twice or not at all, depending on the order, and this is the same. The third action does both, and doing it twice does nothing.
+
 Now the last column. The first action moves every card to the opposite corner. The second one turns over the cards at the top right and at the bottom left, and these two corners are opposite, so the order does not matter. The third one moves every card to the opposite corner and turns over the two others. So at the end each card is back and was turned over once.
 :::
 
@@ -491,7 +493,7 @@ So the reason was right, and it said more than it seemed to say. It did not say 
 Let us be exact. **Actions** are here ways to move the elements of some set, finite or infinite, such that each action done twice does nothing. One special action $J$ takes the place of $-1$: it moves at least one element, and its order with the others does not matter. Actions *fulfil* a list of wishes if those that occur in one wish can be done in any order, and if they give together nothing or $J$, as the wish demands.
 
 :::try thin
-Take a table with two rows and any number of columns. Show that actions do not help: if the wishes can be fulfilled by actions, then also by signs.
+Take a table with two rows and any number of columns, at least one. Show that actions do not help: if the wishes can be fulfilled by actions, then also by signs.
 +++ A hint
 Let $A$ and $B$ stand under each other. What does the wish of this column say about $B$?
 +++ Ours
@@ -509,16 +511,16 @@ Alex Arkhipov found in 2012 that [this makes the whole difference](https://arxiv
 The nine actions are not only a trick with cards. Two players sit in two rooms and cannot talk to each other. A judge names a row to Ada and a column to Ben. Ada writes three signs into her row with the product $1$. Ben writes three signs into his column with the product that is demanded there. They win if they have the same sign in the box where row and column meet.
 
 :::try rooms
-Ada and Ben may agree on a plan before. Show that there is no plan for all nine questions. Find one for eight of them.
+Ada and Ben may agree on a plan before. A plan is a list for each of them that says which three signs to write for each of the three questions. Show that there is no plan for all nine pairs of questions. Find one for eight of them.
 +++ A hint
-A plan tells each of them what to write for each question. Suppose that it always works.
+Suppose that a plan always works. What do the two lists say about one box?
 +++ Ours
 A plan that always works gives each box one sign, the same for both. This is a solution of the six wishes, and there is none.
 
 For eight, fill the table so that five wishes are fulfilled and only the last column is wrong. Ada follows this table. Ben does so too in the first two columns. In the last column he changes the bottom sign. Then only the question "last row, last column" goes wrong.
 :::
 
-David Mermin used such a table in 1990 to show how different the world of atoms is. Ada and Ben may take particles along that were prepared together. Instead of reading signs from a list each of them measures. Every measurement has one of two results, $+$ or $-$, and the measurements follow the rules of our nine actions. How this works is a matter of physics, and we leave it there. [Then they win every time](https://arxiv.org/abs/1209.3819), although neither knows what the other was asked.
+David Mermin used such a table in 1990 to show how different the world of atoms is. Ada and Ben may take particles along that were prepared together. Instead of reading signs from a list each of them measures. Every measurement has one of two results, $+$ or $-$, and the measurements follow the rules of our nine actions. This gives each of them the right product. That the two signs in the common box agree does not follow from these rules. It depends on how the particles were prepared together. How this works is a matter of physics, and we leave it there. But [there is a preparation with which they win every time](https://arxiv.org/abs/1209.3819), although neither knows what the other was asked.
 
 :::found
 A reason uses rules, for example that the order does not matter. Where these rules do not hold, there can be a solution after all. The nine boxes can be filled, not with signs but with nine actions on four cards.
@@ -565,9 +567,9 @@ If $p = 0$, this is clear. Otherwise a real zero of $p$ must have an even multip
 :::try nozero
 Let the polynomial $f(x)$ have no real zero. Find a real reason.
 +++ A hint
-Can $f$ have both signs? How near does it come to $0$?
+Can $f$ have both signs? What do its factors look like, and how small can they be?
 +++ Ours
-A polynomial without a real zero is always positive or always negative. If it is negative, take $-f$. So let $f$ be positive. It has a smallest value $e > 0$, because it is a constant or grows beyond all bounds on both sides. So $f - e$ is nowhere negative, and $f - e = p^2 + q^2$. Divide by $e$. Then
+A polynomial without a real zero is always positive or always negative. If it is negative, take $-f$. So let $f$ be positive. By the last task it is a number $c > 0$ times a product of factors $(x - u)^2 + v^2$, and here no $v$ is $0$, since $f$ has no real zero. Each factor is at least $v^2$. Let $e > 0$ be the product of $c$ and all these $v^2$, or just $c$ if there are no factors. Then $f$ is nowhere smaller than $e$. So $f - e$ is nowhere negative, and $f - e = p^2 + q^2$. Divide by $e$. Then
 $$-1 = \Big(\frac{p}{\sqrt e}\Big)^2 + \Big(\frac{q}{\sqrt e}\Big)^2 - \frac1e f .$$
 :::
 
@@ -577,7 +579,7 @@ With several unknowns this way is blocked. [There are polynomials that are nowhe
 Let $f_1, \dots, f_m$ be polynomials in $n$ unknowns with real coefficients. Either they have a common real zero, or there is a real reason: $-1$ is a sum of squares and of multiples of the $f_j$.
 :::
 
-[It was found by Krivine and by Stengle](A:logic.real.positivstellensatz), also for inequalities. The proof makes a larger field in which there is a solution. Its numbers have an order, and one must then come back to the real numbers.
+[It was found by Krivine and by Stengle](A:logic.real.positivstellensatz), also for inequalities. The proof supposes that there is no real reason, and makes a larger field in which there is a solution. Its numbers have an order. Then one must come back to a solution in the real numbers.
 
 ## Squares and actions
 
@@ -606,10 +608,10 @@ $$\tfrac2{\sqrt2}\big(a(b+b') + a'(b-b')\big) = \sqrt2\,S .$$
 So the right side is $\frac1{\sqrt2}(4 - \sqrt2\,S) = 2\sqrt2 - S$. Nobody asked whether $bb' = b'b$ or $aa' = a'a$.
 :::
 
-What can a square say here? Let the four actions also be symmetric, that is $v \cdot Aw = Av \cdot w$ for all vectors. Then $v \cdot M^2v = Mv \cdot Mv \ge 0$ for every sum $M$ of multiples of them. So $v \cdot Sv \le 2\sqrt2\,(v \cdot v)$ for every vector $v$, and $Sv = 3v$ is impossible for $v \ne 0$. For signs the bound was $2$. Between $2$ and $2\sqrt2 = 2.828\dots$ there is room. Is it used?
+What can a square say here? Let the four actions also be symmetric, that is $v \cdot Aw = Av \cdot w$ for all vectors. Let $M$ be a sum of these four actions, each multiplied by a real number. Then $M$ is symmetric too, and $v \cdot M^2v = Mv \cdot Mv \ge 0$. So $v \cdot Sv \le 2\sqrt2\,(v \cdot v)$ for every vector $v$, and $Sv = 3v$ is impossible for $v \ne 0$. For signs the bound was $2$. Between $2$ and $2\sqrt2 = 2.828\dots$ there is room. Is it used?
 
 :::try reach
-Write a number on each of the four places of the cards. Let $a$ exchange the rows, $a'$ change the signs in the bottom row, $p$ exchange the columns, and $q$ change the signs on the right. Take $b = \frac{p + q}{\sqrt2}$ and $b' = \frac{p - q}{\sqrt2}$. Show that $b^2 = b'^2 = 1$, and find $v$ with $Sv = 2\sqrt2\,v$.
+Write a number on each of the four places of the cards. Let $a$ exchange the rows, $a'$ change the signs in the bottom row, $p$ exchange the columns, and $q$ change the signs on the right. Take $b = \frac{p + q}{\sqrt2}$ and $b' = \frac{p - q}{\sqrt2}$. Show that $b^2 = b'^2 = 1$, and find a vector $v \ne 0$ with $Sv = 2\sqrt2\,v$.
 +++ A hint
 What is $pq + qp$? And what is $S$ in terms of $a, a', p, q$?
 +++ Another hint
@@ -620,7 +622,7 @@ To exchange the columns and then change the signs on the right is the opposite o
 We have $b + b' = \sqrt2\,p$ and $b - b' = \sqrt2\,q$. So $S = \sqrt2\,(ap + a'q)$. The action $ap$ moves each number to the opposite corner. The action $a'q$ changes the signs at the top right and at the bottom left, and twice at the bottom right. Let $v$ have $1$ at the top left and at the bottom right and $0$ at the two other places. Neither of the two actions changes it. So $Sv = \sqrt2\,(v + v) = 2\sqrt2\,v$.
 :::
 
-So the bound from the squares cannot be made smaller. In physics [the bound $2$ is due to John Bell](A:ana.quantum.bell), in this form to Clauser, Horne, Shimony and Holt, and [the bound $2\sqrt2$ to Boris Tsirelson](A:ana.quantum.tsirelson). Measurements exceed the first one. So it cannot be that each particle carries signs that were fixed in advance and that what is measured far away does not matter.
+So the bound from the squares cannot be made smaller. In physics [the bound $2$ is due to John Bell](A:ana.quantum.bell), in this form to Clauser, Horne, Shimony and Holt, and [the bound $2\sqrt2$ to Boris Tsirelson](A:ana.quantum.tsirelson). There $S$ is put together from four expected values, one for each pair of measurements. For suitable measurements quantum mechanics predicts $2\sqrt2$. So if it is right, it cannot be that the particles carry signs that were fixed in advance, that what is measured far away does not matter, *and* that the signs have nothing to do with the choice of what is measured. For then the expected value is at most $2$. An experiment estimates each of the four expected values by an average of finitely many measurements. The sum of the first three averages minus the fourth can exceed $2$ by chance too, and one has to take this into account.
 
 :::found
 Each world has its own reasons. Among real numbers they may use squares, and then there is again always a solution or a reason. Some reasons with squares also hold for symmetric linear actions. In them one may change the order only where this is allowed.
@@ -642,7 +644,7 @@ Write $m = 2^k n$ with an odd number $n$. One may prescribe the remainder of $x$
 +++ Ours
 The solutions are $-\frac12$ and $-\frac13$, and they are not whole.
 
-Let $m = 2^kn$ with $n$ odd. As $2$ and $n$ have no common divisor, there is $x$ for which $2x + 1$ is divisible by $n$. In the same way there is $x$ for which $3x + 1$ is divisible by $2^k$. By [the Chinese remainder theorem](A:ring.crt.family) one $x$ does both. Then the product is divisible by $m$.
+Let $m = 2^kn$ with $n$ odd. As $2$ and $n$ have no common divisor except $1$ and $-1$, there is $x$ for which $2x + 1$ is divisible by $n$. In the same way there is $x$ for which $3x + 1$ is divisible by $2^k$. By [the Chinese remainder theorem](A:ring.crt.family) one $x$ does both. Then the product is divisible by $m$.
 :::
 
 Here it is easy to find another reason. But we look for *one kind* of reason that is enough for all equations. How could one know that there is none?
@@ -650,7 +652,7 @@ Here it is easy to find another reason. But we look for *one kind* of reason tha
 What do we expect of a reason, whatever it is? It is a finite text. Somebody can check it without having any ideas, so a program can do it. And if there is a solution, there is no reason. We ask no more than this.
 
 :::try two
-Suppose that there is a kind of reason for whole numbers such that every polynomial equation without a solution has one. Describe a program that decides for every polynomial equation whether it has a solution in whole numbers.
+Take polynomial equations whose coefficients are whole numbers, written as a finite list of terms. We look for whole numbers as values of all unknowns. Suppose that there is a kind of reason such that every one of these equations without a solution has one. Describe a program that decides for each of these equations whether it has a solution.
 +++ A hint
 A program can go through all lists of whole numbers, one after another. What else can it go through?
 +++ Another hint
@@ -662,12 +664,12 @@ All lists of $n$ whole numbers can be put in one sequence, and so can all finite
 David Hilbert asked for such a program in 1900. It was the tenth of his famous problems. In 1970 Yuri Matiyasevich completed a proof on which Martin Davis, Hilary Putnam and Julia Robinson had worked for many years: [there is no such program](A:logic.diagonal.mrdp).
 
 :::law No reasons for whole numbers
-Whatever one calls a reason: if a program can check it, and if no equation with a solution has one, then some polynomial equation has no solution in whole numbers and has no reason either.
+Whatever one calls a reason: if a program can check it, and if no equation with a solution has one, then some polynomial equation with whole numbers as coefficients has no solution in whole numbers and has no reason either.
 :::
 
 This is not a remark about our patience. There is an equation with nothing to find, and with nothing to say about it in the language that was chosen. If one takes a larger language, this equation may get a reason. But then there is another one.
 
-The two searches also tell what was good about the complex numbers. Let the coefficients be fractions. Then one can look for solutions among the zeros of polynomials with fractions as coefficients. These numbers can be put in a list, and [if there is any complex solution, there is one among them](R:dev.ring.zeros.denominators.one-denominator). A reason can have fractions as coefficients too: for a fixed degree its coefficients only have to satisfy linear equations with fractions, and such equations have a solution among the fractions if they have one among the complex numbers. So here both searches together always come to an end. *That there is always a solution or a reason, and that one can decide, belong together*, at least if a program can check the solutions as well. Can it always?
+The two searches also tell what was good about the complex numbers. Let the coefficients be fractions. Then one can look for solutions among the zeros of polynomials in one unknown with fractions as coefficients, where the polynomial $0$ is not allowed. These numbers can be put in a list, and [if there is any complex solution, there is one among them](R:dev.ring.zeros.denominators.one-denominator). A reason can have fractions as coefficients too: for a fixed degree its coefficients only have to satisfy linear equations with fractions, and such equations have a solution among the fractions if they have one among the complex numbers. And how does a program see that it has found a solution? It goes through all lists $h_1(x_1), \dots, h_n(x_n)$ of such polynomials that are not constant, and adds them to the equations. If the longer list is open, there is a solution. This can be calculated. Divide by $h_1, \dots, h_n$ one after the other, each time in its own unknown, and keep the remainder. This is a linear operation. It gives $0$ for every multiple of an $h_i$, and it changes a polynomial only by a sum of such multiples. Let $f_1, \dots, f_r$ be the given polynomials. Take the finitely many products $m$ of unknowns in which the exponent of each $x_i$ is less than the degree of $h_i$, and calculate the remainders of all $m f_j$. Then $1$ is a sum of multiples of the $f_j$ and the $h_i$ exactly if it is a sum of these remainders, each multiplied by a fraction. For in a sum of multiples one may first replace the factor of each $f_j$ by its remainder, and then take remainders on both sides. In the other direction one adds the multiples of the $h_i$ again. So linear equations with fractions decide. So here both searches together always come to an end. *That there is always a solution or a reason, and that one can decide, belong together*, at least if a program can check the solutions as well. Can it always?
 
 :::try unequal
 Go back to the actions. Write a letter for each sign of the list. From the wishes $ab = 1$ and $ab = J$, for example, follows $J = 1$. Suppose now that some list of wishes cannot be fulfilled by actions on any set. Show that there is always a finite calculation that says $J = 1$. It changes words made of letters, step by step. It may use only the wishes, that a letter twice, or $J$ twice, can be put in or taken out, that letters of one wish may change places, and that $J$ may change places with every letter.
@@ -681,7 +683,7 @@ Suppose that no such calculation leads from $J$ to the empty word. We make a set
 Each letter twice does nothing. Letters of one wish may change places, and together they do what the wish demands, for a calculation says so. $J$ may change places with all others. And $J$ moves the empty word, because $J$ and the empty word are not the same. So the wishes are fulfilled, against the assumption.
 :::
 
-So for actions there is always a reason if there is no solution. The trouble is on the other side. The set that we made may be infinite, and nobody can check it by looking at all of it. William Slofstra proved in 2016 that [no program decides whether wishes can be fulfilled by actions](https://arxiv.org/abs/1606.03140), and a year later the same for actions that are linear on [a space of finite dimension](https://arxiv.org/abs/1703.08618). So here a "no" always has a reason. What about a "yes"?
+So for actions on arbitrary sets there is always a reason if there is no solution. The trouble is on the other side. The set that we made may be infinite, and nobody can check it by looking at all of it. William Slofstra proved in 2016 that [no program decides whether wishes can be fulfilled by actions](https://arxiv.org/abs/1606.03140), and a year later the same for actions that are linear on [a space of finite dimension](https://arxiv.org/abs/1703.08618). From now on let the actions again move the elements of any set. Then a "no" always has a reason, as we have just seen. What about a "yes"?
 
 :::try mirror
 Choose a kind of text that shall show that a list of wishes *can* be fulfilled by actions. A program must be able to check it, and no list that cannot be fulfilled may have one. Suppose that no program decides which lists can be fulfilled. Show that some list can be fulfilled and has no such text.
@@ -691,7 +693,7 @@ Use the two searches again.
 Suppose that each list that can be fulfilled had such a text. Every list that cannot be fulfilled has a reason, by the last task, and a program can check a calculation. So the program with the two searches would always stop, and it would decide which lists can be fulfilled. We supposed that there is no such program.
 :::
 
-Whole numbers and actions are mirror images. For whole numbers a solution can always be shown, but no kind of reason that a program can check explains every "nothing to find". For actions "nothing to find" can always be explained, but no kind of proof that a program can check shows every solution.
+Whole numbers and actions on arbitrary sets are mirror images. For whole numbers a solution can always be shown, but no kind of reason that a program can check explains every "nothing to find". For actions "nothing to find" can always be explained, but no kind of proof that a program can check shows every solution.
 
 :::answer 3
 Signs, finite puzzles, complex numbers, real numbers, actions, whole numbers. **If there is no solution, is there always a reason?**
@@ -700,13 +702,13 @@ Signs, finite puzzles, complex numbers, real numbers, actions, whole numbers. **
 :::ours
 It depends on where one looks for solutions, and a reason must use the rules of this place.
 
-- If one may only add, a sum of multiples of the equations says $0 = 1$. Always a solution or a reason.
-- For finite puzzles and for complex numbers the multiples are formed with polynomials. Always a solution or a reason.
+- Linear equations over a field have a solution in the field, or else a sum of the equations, each multiplied by a number from the field, says $0 = 1$.
+- For finite puzzles and for complex numbers the multiples are formed with polynomials. Always a solution or a reason, if for a finite puzzle the equations that allow only the possible values are in the list.
 - Among real numbers one needs squares, and with them there is again always a solution or a reason.
-- For actions there is always a reason if there is no solution. But no kind of proof that a program can check shows every solution.
-- Among whole numbers no kind of reason that a program can check is enough.
+- For actions on arbitrary sets there is always a reason if there is no solution. But no kind of proof that a program can check shows every solution.
+- Among whole numbers, for polynomial equations with whole numbers as coefficients, no kind of reason that a program can check is enough.
 
-A reason that was found in one world need not hold in another one. The table with nine signs is impossible and can be laid with four cards. And where there is no reason up to a given degree, there is a ghost, which passes every test up to this degree.
+A reason that was found in one world need not hold in another one. The table with nine signs is impossible and can be laid with four cards. And where there is no reason up to a given degree, there is a ghost, which passes every test by sums of multiples up to this degree.
 :::
 
 :::found
@@ -768,7 +770,7 @@ The two do not contradict each other, because $L\big((a+b+c)^2\big) = -3$. Our g
 :::
 
 :::try pigeons
-There are $n + 1$ pigeons and $n$ holes. Each pigeon sits in exactly one hole, and no two in the same. Let $x_{ph}$ be $1$ if pigeon $p$ sits in hole $h$. The equations are $\sum_h x_{ph} = 1$ for each pigeon, $x_{ph}x_{qh} = 0$ for two pigeons and a hole, and $x_{ph}^2 = x_{ph}$. Everybody knows that this is impossible. Find a reason of degree $2$. In which world does it lie?
+There are $n + 1$ pigeons and $n$ holes, with $n \ge 1$. Each pigeon sits in exactly one hole, and no two in the same. Let $x_{ph}$ be $1$ if pigeon $p$ sits in hole $h$. The equations are $\sum_h x_{ph} = 1$ for each pigeon, $x_{ph}x_{qh} = 0$ for two pigeons and a hole, and $x_{ph}^2 = x_{ph}$. Everybody knows that this is impossible. Find a reason of degree $2$. In which world does it lie?
 +++ A hint
 In each hole there is at most one pigeon. Try squares, one for each hole.
 +++ Another hint
@@ -778,11 +780,11 @@ We write $\sim$ again for "equal up to a sum of multiples of the equations". For
 $$(1 - s_h)^2 \sim 1 - 2s_h + s_h = 1 - s_h .$$
 The sum of all $s_h$ is the sum over all pigeons of $\sum_h x_{ph} \sim 1$, so it is $\sim n + 1$. Together
 $$\sum_h (1 - s_h)^2 \sim n - (n + 1) = -1 .$$
-This is a real reason, and its degree is $2$ for every $n$. The left side counts the empty holes, and it says that there are $-1$ of them.
+This is a real reason, and its degree is $2$ for every $n \ge 1$. The left side counts the empty holes, and it says that there are $-1$ of them.
 :::
 
 ## Still open
 
-A finite puzzle always has a reason, but it may be as long as the search. Is there a kind of reason that is always *short*? Say: a program checks reasons quickly. Every puzzle without a solution has a reason, and no other puzzle has one. The length of the shortest reason grows no faster than some power of the size of the puzzle. Sums of multiples over the complex numbers do not always do it, if one writes down all products up to the degree: with $2k + 1$ people who want to form pairs their number grows faster than any power of $k$. For all kinds of reason together nobody knows. It is one of the great questions about computers, a sister of [the question whether finding is harder than checking](A:logic.complexity.np).
+A finite puzzle without a solution always has a reason, but it may be as long as the search. Is there a kind of reason that is always *short*? Let us say exactly what we ask. The puzzles are lists of conditions like those for the party: each one is a list of statements of the form "this person comes" or "this person does not come", and asks that at least one of them is true. All conditions have to hold together. The size of a puzzle is the length of its list, letter by letter. One program checks reasons, and its time grows no faster than some power of the size of the puzzle and the length of the reason. Every puzzle without a solution has a reason, and no other puzzle has one. The length of the shortest reason grows no faster than some power of the size of the puzzle. Take sums of multiples over the complex numbers, and $2k + 1$ people who want to form pairs. A search that writes down all products of unknowns up to the degree that is needed has too much to write, for their number grows faster than any power of $k$. How many terms one reason needs, this does not say. Whether some kind of reason is always short, nobody knows. [The questions for which a "yes" has a short text that can be checked quickly](A:logic.complexity.np) are called NP. Here one asks for such texts for the "no". [Every question in NP can be translated quickly into a puzzle of our kind](A:logic.complexity.cook-levin). So short reasons for all these puzzles without a solution would give short texts for the "no" to every question in NP, and the other way round. This is the question whether NP and coNP are the same.
 
 For whole numbers there is no program. For fractions the same question was open for half a century. In 2026 a preprint claimed that there is none for them either. [A paper by Zhi-Wei Sun](https://arxiv.org/abs/2610.20691), in its version of December 2026, builds on it and says that this is so already for $27$ unknowns. This is new and has not been examined for long.

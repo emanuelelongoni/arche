@@ -12,6 +12,13 @@ source:
   last: 442
 references:
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim speaks of a finite $p$-group, so the reader needs the definition of a $p$-group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim says the group is cyclic, so the reader needs the definition of a cyclic group.
 relations:
 - relation: contrasts-with
   target: grp.pgroups.unique-subgroup-of-order-p

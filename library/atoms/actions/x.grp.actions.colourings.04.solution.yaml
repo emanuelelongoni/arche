@@ -16,6 +16,19 @@ references:
 - grp.actions.necklace-count
 - grp.foundations.order-of-power
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: In additive notation it gives the order of $j$, as a multiple of an element of order $n$, equal to $n/\gcd(n,j)$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The order of an element is the size of the cyclic subgroup it generates, so $\langle j\rangle$ has order $n/\gcd(n,j)$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: In $\mathbb{Z}/n\mathbb{Z}$ the element $1$ has order $n$, which is the order inserted into the power formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Once each coset has size $n/\gcd(n,j)$, Lagrange's count gives $\gcd(n,j)$ cosets.
 annotations:
   technique_note:
   - None from the registry. The step is a known theorem applied to the element $j$ of $\mathbb{Z}/n\mathbb{Z}$.

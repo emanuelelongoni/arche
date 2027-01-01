@@ -1,17 +1,14 @@
-import Link from "next/link";
+import { sheet } from "../lib/sheets";
 import type { Treatise } from "../lib/treatises";
+import { ReadingBar } from "./study/ReadingBar";
 import { Header } from "./Mark";
 import { Scene, Signs } from "./Scene";
 
 /** A page of the higher levels: one argument, or one history, beside one scene that the text moves. */
 export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" | "arc" | "turn" }) {
   return (
-    <div className="treatise" data-style={t.name}>
-      <Header>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={kind === "treatise" ? `/plan/${t.tree}#${t.plan}` : "/plan"}>{t.subject}</Link>
-        </nav>
-      </Header>
+    <div className={`treatise ${sheet("treatise", t.name)}`} data-style={t.name}>
+      <Header immersive />
       <main>
         <Signs>
           <Scene name={t.name}>
@@ -34,6 +31,7 @@ export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" 
             ))}
           </Scene>
         </Signs>
+        <ReadingBar />
       </main>
     </div>
   );

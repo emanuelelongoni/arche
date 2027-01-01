@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Because $K$ is algebraically closed, a nonconstant polynomial over $K$ factors into linear factors, so an element $t\notin K$ is not a root and $p(t)\ne0$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The values at $t$ and at $a_i$ of $\sum c_i\prod_{j\ne i}(X-a_j)$ are polynomial evaluations used to force every $c_i$ to vanish.
+- atom: lin.coords.basis
+  capability: apply
+  reason: The proof speaks of linear combinations of finitely many spanning elements and of a linearly independent set in $L$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The countably many spanning elements have countably many finite subsets, so all finite combinations form a countable union.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: A space spanned by $n$ elements cannot contain more than $n$ linearly independent vectors, which rules out infinitely many of the set in one finite span.
 proves: ring.comm.countable-dimension
 parts:
 - id: idea

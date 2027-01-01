@@ -13,6 +13,19 @@ source:
 refutes: grp.linear.false-sl2-f5-is-s5
 references:
 - grp.linear.sl2-f3-structure
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The witness describes the unique element of order $2$ in $SL_2(\mathbb{F}_5)$ as the matrix $-I$.
+- atom: grp.linear.sl2-f3-structure
+  capability: apply
+  reason: The lemma cited from the proof of this theorem gives the count of one element of order $2$ in $SL_2(\mathbb{F}_5)$.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: The quoted number $25$ of elements of order $2$ in $S_5$ is obtained from the two involution classes supplied there.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The difference between one element of order $2$ and $25$ rules out an isomorphism only because isomorphisms preserve element orders.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B13.lean
   declaration: Arche.Lessons.Sol.L4.B13.slTwoFiveNotS5

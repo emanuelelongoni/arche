@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question asks for an irreducible representation of $G$ over a field $F$ of dimension at least $2$.
+- atom: ring.characteristic
+  capability: read
+  reason: The condition on $F$ is that its characteristic divides $|G|$.

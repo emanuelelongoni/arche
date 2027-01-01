@@ -27,6 +27,37 @@ references:
 - grp.permutations.landau-function
 - grp.permutations.order-from-cycle-type
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions $(1\,2)$, $(2\,3)$ and the cycle lengths $k_1,\dots,k_c$ are read from the cycle definition.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: For $n=3$ the connected graph of $(1\,2)$ and $(2\,3)$ shows that these two transpositions generate $S_3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The assumption that $x$ and $y$ have order $2$ allows the two adjacent $x$'s in $x\,x\,y\,x$ to collapse and similarly for $y$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Since $r=xy$ and $x$ and $y$ are involutions, the rule for an inverse of a product gives $r^{-1}=yx$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $x r x^{-1}=r^{-1}$ the conjugation rule for powers yields $x r^i=r^{-i}x$ for every $i$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Every product of $x$'s and $y$'s can be rewritten as $r^i$ or $r^i x$, so the subgroup they generate has at most those products.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: There are $|r|$ possible powers $r^i$, which turns the rewriting into $|\langle x,y\rangle|\le2|r|$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order $|r|$ is the least common multiple of the cycle lengths of $r$, and the estimate bounds this by $(n-1)!$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The estimate uses $\binom{n}{k_1}\ge n$ for $1\le k_1\le n-1$, read from the combinatorial meaning of a binomial coefficient.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The final comparison $2(n-1)!<n\cdot(n-1)!=n!$ uses the count $n!$ of elements of $S_n$ to rule out generation.
 annotations:
   technique_note:
   - None from the registry. The proof bounds the subgroup by the rewriting rule of dihedral groups and

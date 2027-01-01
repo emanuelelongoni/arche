@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof concerns $N_G(H)$ and the claim that $H$ is normal in it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $H$ in $K$ and in $N_G(H)$ is the main conclusion of the lines.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line G speaks of the indices $[G:N_G(H)]$ and $[G:H]$ and of finite index.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Line F refers to conjugates of $H$ and whether they lie in $N_G(H)$.

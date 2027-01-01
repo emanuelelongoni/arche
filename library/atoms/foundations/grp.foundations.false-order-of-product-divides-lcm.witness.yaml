@@ -14,6 +14,16 @@ refutes: grp.foundations.false-order-of-product-divides-lcm
 references:
 - grp.foundations.commuting-powers
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness works in $S_3$ with composition from right to left, so the reader needs the group of permutations described there.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The witness checks that $a = (1\,2)$ and $b = (2\,3)$ have order $2$ while $ab = (1\,2\,3)$ has order $3$, which applies the definition of element order.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The witness compares the divisor $3$ with the least common multiple $2$, so the reader needs the meaning of a least common multiple.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B07.lean
   declaration: Arche.Lessons.Sol.L1.B07.product_lcm_witness

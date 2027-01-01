@@ -19,7 +19,7 @@ This is no accident. For every equation $x^3+px+q=0$ with rational or real numbe
 
 $$\begin{aligned}x=\;&\sqrt[3]{-\tfrac q2+\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}}\\ &{}+\sqrt[3]{-\tfrac q2-\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}} .\end{aligned}$$
 
-For $p=-3$ and $q=-18$ it gives the first line. Nobody finds such a thing by trying.
+For $p=-3$ and $q=-18$ it gives the first line. Among the complex numbers a cube root has up to three values. The formula gives a root if the two cube roots are chosen together, so that their product is $-\frac p3$. We shall see why. Nobody finds such a thing by trying.
 
 :::write guess line
 The equation has three roots, and one looks for them all at once. Why might a *square* root come first, and then *cube* roots? Write down any reason that you can think of.
@@ -72,14 +72,14 @@ $x_2+\omega x_3+\omega^2x_1=\omega^2(x_1+\omega x_2+\omega^2x_3)=\omega^2u$. Her
 If $x_2$ and $x_3$ change places, $u$ becomes $v$, and $v$ becomes $u$.
 :::
 
-So $u$ has the six values $u,\ \omega u,\ \omega^2u,\ v,\ \omega v,\ \omega^2v$. They form [two triangles][^triangles]. The third power folds each triangle into one point.
+So $u$ has the six values $u,\ \omega u,\ \omega^2u,\ v,\ \omega v,\ \omega^2v$. In general they form [two triangles][^triangles], and the third power folds each triangle into one point. For special roots some of these points coincide. If two roots are equal, the two triangles are the same. If $u$ or $v$ is $0$, its triangle is a single point.
 
 [^triangles]: ![triangles]
   The six values of $u$ in the plane, for $x^3-3x-18$. Two triangles lie around $0$. With the third powers only two points would be left.
 
 ::live fld-radical/six
 
-*Six orders, but only two values of $u^3$.* And two unknown numbers are found from a quadratic equation, if one knows their sum and their product. The sum $u^3+v^3$ and the product $u^3v^3$ do not change when the roots change places. So they can be calculated from $p$ and $q$.
+*Six orders, but at most two values of $u^3$.* And two unknown numbers are found from a quadratic equation, if one knows their sum and their product. The sum $u^3+v^3$ and the product $u^3v^3$ do not change when the roots change places. So they can be calculated from $p$ and $q$.
 
 :::write two-invariants proof | The sum and the product
 Show that $uv=-3p$ and $u^3+v^3=-27q$.
@@ -102,11 +102,11 @@ $$\begin{aligned}x_1&=\tfrac13(u+v),\\ x_2&=\tfrac13(\omega^2u+\omega v),\\ x_3&
 (b) If $u'$ and $v'$ are *any* two numbers with $u'v'=-3p$ and $u'^3+v'^3=-27q$, the same three expressions with $u'$ and $v'$ give the three roots in some order.
 :::
 
-If one puts $U=\frac u3$ and $V=\frac v3$, one gets the old formula: $x=U+V$, where $U^3$ and $V^3$ are the two expressions under the cube roots. That (b) holds for any such pair, and not only for the $u$ and $v$ that we began with, is what makes the formula useful. We shall see the reason in the next section. To solve the quadratic equation with a square root one also needs that the characteristic is not $2$.
+If one puts $U=\frac u3$ and $V=\frac v3$, one gets the old formula: $x=U+V$, where $U^3$ and $V^3$ are the two expressions under the cube roots. That (b) holds for any such pair, and not only for the $u$ and $v$ that we began with, is what makes the formula useful. We shall see the reason in the next section. The usual formula for the quadratic equation, which the opening uses, divides by $2$. So there the characteristic must not be $2$ either. But (a) and (b) hold in characteristic $2$ as well.
 
 ## Which cube roots?
 
-There are three cube roots $U$ and three cube roots $V$. That makes nine sums $U+V$. The equation has three roots. Something is left over.
+Let $p\ne0$, and calculate with complex numbers. Then there are three cube roots $U$ and three cube roots $V$. That makes nine pairs, each with a sum $U+V$. The equation has three roots. Something is left over.
 
 :::pause no
 "Take any cube root of the first number and any cube root of the second one. Their sum is a root." For $x^3-3x-18$ we have $U^3=9+4\sqrt5=\left(\frac{3+\sqrt5}2\right)^3$ and $V^3=9-4\sqrt5$. Try it there. Is the sentence right?
@@ -118,7 +118,9 @@ $$(\omega U)^3+V^3+3\,\omega UV(\omega U+V)=18+3\omega(\omega U+V),$$
 since $UV=\frac{9-5}4=1$. For a root of the equation it should be $18+3(\omega U+V)$. As $\omega\ne1$ and $\omega U+V\ne0$, this is not so.
 :::
 
-*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So exactly three of the nine pairs have the right product, and their sums are the three roots. (Another pair can give a root only by accident, namely $0$ if $q=0$.) If $p=0$ and $q\ne0$, exactly one of $U$ and $V$ is $0$, and there are only three sums, the three roots. The formula with its two cube root signs does not say this. One has to know it.
+*The product decides.* We found $uv=-3p$, so $UV=-\frac p3$. If $p\ne0$, each $U$ has exactly one partner $V=-\frac p{3U}$. So exactly three of the nine pairs have the right product, and their sums are the three roots, each as often as it occurs. ([Another pair can give a root only by accident][^accident], namely $0$ if $q=0$.) If $p=0$ and $q\ne0$, exactly one of $U$ and $V$ is $0$, and there are only three pairs, whose sums are the three roots. If $p=q=0$, there is only the pair $U=V=0$, and $0$ is the root three times. The formula with its two cube root signs does not say this. One has to know it.
+
+[^accident]: Put $f(x)=x^3+px+q$. As $U^3+V^3=-q$, we get $f(U+V)=(3UV+p)(U+V)$. If $3UV\ne-p$, this is $0$ only if $U+V=0$, and then $q=0$.
 
 With this rule one can even begin at the end. Put $x=U+V$. Then
 
@@ -127,10 +129,12 @@ $$x^3=3UV\,x+U^3+V^3 .$$
 :::pause
 Compare with $x^3=-px-q$. Which two conditions on $U$ and $V$ are enough? Finish the solution without any permutation.
 +++
-It is enough that $3UV=-p$ and $U^3+V^3=-q$. Then $U^3$ and $V^3$ have the sum $-q$ and the product $-\frac{p^3}{27}$, so they are the roots of $y^2+qy-\frac{p^3}{27}$. With $U,V$ also $\omega U,\omega^2V$ and $\omega^2U,\omega V$ satisfy the two conditions. This gives the three roots.
+It is enough that $3UV=-p$ and $U^3+V^3=-q$. Then $U^3$ and $V^3$ have the sum $-q$ and the product $-\frac{p^3}{27}$, so they are the roots of $y^2+qy-\frac{p^3}{27}$. With $U,V$ also $\omega U,\omega^2V$ and $\omega^2U,\omega V$ satisfy the two conditions. So each of the three sums is a root. That they are all the roots, each as often as it occurs, one sees by multiplying out:
+
+$$\begin{aligned}&(t-U-V)(t-\omega U-\omega^2V)(t-\omega^2U-\omega V)\\ &\quad=t^3-3UV\,t-(U^3+V^3)=t^3+pt+q .\end{aligned}$$
 :::
 
-This is how it was found in Italy in the first half of the sixteenth century, by Scipione del Ferro and again by Niccolò Tartaglia. Gerolamo Cardano printed it in 1545. The way is short, but it does not say why one should put $x=U+V$, why just two cube roots, and what to put for four roots or five. Joseph-Louis Lagrange asked this around 1770. His answer is the sum $u$.
+Rules for some kinds of these equations were found in Italy in the early sixteenth century, by Scipione del Ferro and again by Niccolò Tartaglia. Gerolamo Cardano printed the rule in 1545. What you have just read is a modern derivation. It is short, but it does not say why one should put $x=U+V$, why just two cube roots, and what to put for four roots or five. Joseph-Louis Lagrange asked this around 1770. His answer is the sum $u$.
 
 ::drills pairs
 
@@ -146,7 +150,7 @@ Multiply the three lines. On the left use $(u-v)(u-\omega v)(u-\omega^2v)=u^3-v^
 $$\begin{aligned}&u^3-v^3=\\ &\;3\sqrt{-3}\,(x_1-x_2)(x_1-x_3)(x_2-x_3) .\end{aligned}$$
 :::
 
-So the square root in the formula is the product of the three differences, times a fixed number. Let us call this product $\delta$. [It only sees whether an order of the roots is even or odd](/read/dev.grp.renaming.values.three-values). So this is the answer to the question at the beginning. *The square root belongs to the exchange of two roots, and the cube root to the round of three.* The square root tells $u^3$ from $v^3$, and these change places if two roots do. The cube root tells $u$ from $\omega u$ and $\omega^2u$, and these change places if the roots move round.
+So the square root in the formula is the product of the three differences, times a fixed number. Let us call this product $\delta$. [It only sees whether an order of the roots is even or odd](/read/dev.grp.renaming.values.three-values). So this is the answer to the question at the beginning. *The square root belongs to the exchange of two roots, and the cube root to the round of three.* If the three roots are different, the square root tells $u^3$ from $v^3$, and these change places if two roots do. If $u\ne0$, the cube root tells $u$ from $\omega u$ and $\omega^2u$, and these change places if the roots move round.
 
 And there is a surprise. Let $p$ and $q$ be real.
 
@@ -177,15 +181,15 @@ Let $n\ge2$, and let $\zeta$ in the field $K$ have the order $n$. The polynomial
 :::pause
 How many are there for $n=3$, $4$ and $5$? Why is the number $n!$ divided by $n$?
 +++
-$2$, $6$ and $24$. Exactly the $n$ permutations that move the letters round keep the power the same. So the $n!$ orders fall into groups of $n$ with the same value.
+$2$, $6$ and $24$. The $n$ permutations that move the letters round keep the power the same. No others do: if a permutation makes $L'$ from the sum $L$ and $L'^n=L^n$, then $L'=\zeta^kL$ for some $k$. Compare the factors of each letter. Then all letters have moved by the same number of places. So the $n!$ orders fall into groups of $n$ with the same value.
 :::
 
 For three roots the number has fallen from three to two. For four roots it has grown from four to six. There one is lucky in another way: $x_1x_2+x_3x_4$ has [three values](/read/dev.grp.renaming.values.three-values), and an equation of degree four comes down to one of degree three.
 
-For five roots the sum leads to an equation of degree $24$. Is there a better expression? The product of the differences has two values, so a square root can be the first step here too. After it one may use only the even permutations. But [these are stubborn](/atom/grp.permutations.small-index-in-an): if they give an expression more than one value, they give it at least five.
+For five letters the sum has $120$ values and its fifth power has $24$. So this way leads to an equation of degree $24$. Is there a better expression? Take complex coefficients again. The product of the differences has two values, which differ in the sign, so a square root can be the first step here too. When the sign is fixed, exactly the even permutations are left. But [these are stubborn](/atom/grp.permutations.small-index-in-an): if they give a polynomial in five independent letters more than one value, they give it at least five. (For special numbers in the place of the letters some values can coincide.)
 
 :::pause
-So five roots have no expression that brings the degree down as $u^3$ did for three roots. Have we proved that there is no formula?
+So after the first step no polynomial in five letters leads to an equation of degree $2$, $3$ or $4$. Have we proved that there is no formula?
 +++
 No. We have seen that *this method* stops. Somebody could still find a root by another way, perhaps with strange root signs that do not come from such expressions. To exclude this one has to look at [what a root sign can do at all](/read/dev.fld.radical.step.more-symmetries).
 :::
@@ -193,7 +197,7 @@ No. We have seen that *this method* stops. Somebody could still find a root by a
 ::drills values
 
 :::recall guess
-This was your reason for the square root and the cube roots. Compare it with two and three values: first one finds $u^3$, one of *two* numbers, then $u$, one of *three*.
+This was your reason for the square root and the cube roots. Compare it with two and three values: first one finds $u^3$, one of *two* numbers, then $u$, one of *three*. (For special roots some of them coincide.)
 :::
 
 ## What to take with you
@@ -201,8 +205,8 @@ This was your reason for the square root and the cube roots. Compare it with two
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look for an expression in the roots that changes little when the roots change places. The fewer values it has, the easier it is to find.
-- $x_1+\omega x_2+\omega^2x_3$ is multiplied by a cube root of $1$ if the roots move round. So its cube has only two values.
+- Look for an expression in the roots that changes little when the roots change places. If it has few values as a polynomial in letters, it is a root of an equation of small degree.
+- $x_1+\omega x_2+\omega^2x_3$ is multiplied by a cube root of $1$ if the roots move round. So its cube has at most two values.
 - The cube roots $U$ and $V$ belong together by $UV=-\frac p3$. If $p\ne0$, exactly three of the nine pairs have this product.
 - The square root in the formula is the product of the differences of the roots, up to a factor.
 - For five roots the method stops. This alone does not prove that there is no formula.

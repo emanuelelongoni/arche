@@ -2,7 +2,7 @@
 - part: A small change, far away
   ask: Why can a target far away be hit by a tiny change of the stride, however narrow it is?
   say: The strides between $a$ and $b$ cover after $n$ steps the places from $na$ to $nb$. For $n > \frac a{b-a}$ these pieces overlap, so together they
-    reach everything far away. The hit survives a still smaller change, and so infinitely many hits can be arranged one after the other.
+    reach everything far away. If the target is open, the hit survives a still smaller change. Now let the targets be open and their union not bounded. Then between any $a$ and $b$ some stride hits after the first $N$ steps, because there is a target beyond $Nb$ and beyond the place where the covering begins. So for each $N$ these strides form an open dense set in the positive numbers. Add the negative numbers to each set, and Baire’s theorem on the line gives strides in every interval $(a, b)$ that lie in all these sets.
 - part: Fading along every stride
   ask: A continuous $f$ fades along each stride. Which sets of strides does one look at, and why are they closed?
   say: For fixed $\varepsilon$ and $N$, all $x$ in $[1, 2]$ with $|f(nx)| \le \varepsilon$ for *all* $n \ge N$. For each $n$ this is a closed condition,
@@ -10,7 +10,7 @@
 - part: One bound, somewhere
   ask: What is the difference between what compactness gives and what completeness gives?
   say: If each point has a bound that is good near it, then in a compact space one bound serves everywhere. If each point has a bound only for itself, the
-    functions are continuous and the space is complete, then every ball contains a smaller ball on which one bound serves. The tents over $\frac1n$ of height
+    functions are continuous and the space is complete, then every ball contains a ball on which one bound serves. The tents over $\frac1n$ of height
     $n$ show that one cannot have more, even on $[0, 1]$.
 - part: What is one ball good for?
   ask: Why is a subspace that contains a ball the whole space?

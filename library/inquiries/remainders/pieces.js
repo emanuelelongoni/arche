@@ -13,7 +13,11 @@ export const pieces = {
     const show = () => say(says, X.huntWords(k, x));
     const tell = () => say(far, begun ? X.closeWords(seen, hits, near) : "The machine has not begun.");
     const clear = () => (going++, (begun = false), (hits = []), (near = []), (seen = X.least(k) - 1), tell());
-    const move = (d) => () => ((x += d), show());
+    const move = (d) => () => {
+      if (Math.abs(x + d) > X.LIMIT) return say(says, "By hand one can go from $-100\\,000$ to $100\\,000$ here.");
+      x += d;
+      show();
+    };
     const run = async (to) => {
       if (to < seen) clear();
       const me = ++going;
@@ -121,7 +125,7 @@ export const pieces = {
           b.addEventListener("click", () => {
             if (c.rest) {
               b.classList.add("no");
-              return say(after, `$${c.y}^2$ and $${a}$ differ on the clock $${q * p}$ by $${c.rest * q}$.`);
+              return say(after, X.stepWords(a, p, e, c));
             }
             e++;
             y = c.y;
@@ -171,6 +175,7 @@ export const pieces = {
     });
     const draw = () => cells.forEach((c, i) => c.classList.toggle("on", seen.has(ps[i])));
     const go = (times) => () => {
+      if (n + times > X.LIMIT) return say(says, "We stop at $100\\,000$ here.");
       let f, v;
       for (let i = 0; i < times; i++) {
         n++;

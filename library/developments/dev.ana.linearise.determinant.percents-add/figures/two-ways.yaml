@@ -1,0 +1,30 @@
+# Two proofs of the law for the volume in a stream. Every strut is a true dependence.
+alt: >-
+  At the top the law that at every time the slope of u is the trace of A times u. Two proofs lead there. On the left the derivative of the determinant at every invertible map is used along the way of e to the t A. On the right u at t plus s is u at t times u at s, so the slope at every time is u times the slope at time 0. Both rest on the same ground: the derivative at 1 is the trace, and determinants of products are multiplied.
+caption: 'Two proofs of the second part, from the same ground. The left one carries the derivative at $1$ to every place, the right one to every time.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 375, narrow: 412}
+rooms:
+  goal:
+    text: 'At every time<br>$u'' = \operatorname{tr}(A)\,u$'
+    wide: [50, 78, 32, 96]
+    narrow: [50, 80, 54, 106]
+    tone: goal
+  place:
+    text: 'The derivative at<br>every invertible map'
+    wide: [23, 252, 34, 96]
+    narrow: [25, 272, 45, 118]
+  wait:
+    text: '$u(t + s) = u(t)\,u(s)$,<br>so $u''(t) = u(t)\,u''(0)$'
+    wide: [77, 252, 34, 96]
+    narrow: [76, 272, 45, 112]
+  one:
+    text: 'The derivative at $1$ is the trace,<br>and determinants are multiplied'
+    wide: [50, 460, 50, 106]
+    narrow: [50, 506, 80, 124]
+    tone: ground
+struts:
+  - [one, place, 14, 0]
+  - [one, wait, 14, 0]
+  - [place, goal, 14, 0]
+  - [wait, goal, 14, 0]

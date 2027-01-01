@@ -18,6 +18,16 @@ references:
 - grp.free.false-unipotent-pair-is-free
 - grp.free.sanov-subgroup
 - x.grp.free.reduced-words.16
+requires:
+- atom: grp.free.pair-shears-by-two-and-by-one
+  capability: apply
+  reason: The comparison records that $T L^{-1} T$ has order $4$, so the claimed conclusion is false, and explains the correct shear by $2$.
+- atom: grp.free.sanov-subgroup.proof-two-regions-of-the-plane
+  capability: apply
+  reason: The corrected estimate $2|n||y|-|x|\ge 2|y|-|x|>|y|$ is the two-region argument for shears by $2$.
+- atom: grp.free.ping-pong.proof-follow-a-point-through-the-word
+  capability: apply
+  reason: The proof that follows a point through the word shows that step (6) is the valid ping-pong argument from the inclusions in (2) and (5).
 annotations:
   technique_note:
   - None from the registry. Each inequality is tested against the definition of the sets, and one fails

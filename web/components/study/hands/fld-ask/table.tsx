@@ -13,7 +13,7 @@ const ROUND = [[0, 1, 2], [1, 2, 0], [2, 0, 1]];
 const BACK = [[0, 2, 1], [1, 0, 2], [2, 1, 0]];
 const CASES = [
   { name: <><i>x</i>³ − 2 over ℚ</>, roots: CUBE, rows: [...ROUND, ...BACK], says: "The equation for V of degree 6 is irreducible. So all six orders are allowed." },
-  { name: <><i>x</i>³ − 2 over ℚ(√−3)</>, roots: CUBE, rows: ROUND, says: "The equation for V falls into two factors of degree 3. Only the roots of the factor with the root V may be put in." },
+  { name: <><i>x</i>³ − 2 over ℚ(√−3)</>, roots: CUBE, rows: ROUND, says: "The equation for V falls into two factors of degree 3. Only the roots of the factor with the root V give rows of the table." },
   { name: <><i>x</i>³ − 7<i>x</i> + 7 over ℚ</>, roots: THREE, rows: ROUND, says: "Here the six differences are the roots of two cubic equations already over ℚ." },
 ];
 const TONE = ["ask__a", "ask__b", "ask__c"];

@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The rounds choose probabilities $p_t$ on finitely many experts and take means of their losses, so finite probability weights are used.
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: The estimate for the exponential uses the second-order Taylor upper bound on $e^{-x}$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The step to exponential form uses the inequality between $1+y$ and $e^y$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The minimax statement forms products of a probability row with the matrix and a column, so matrix multiplication is used.
 proves: ana.optimisation.weights
 parts:
 - id: idea

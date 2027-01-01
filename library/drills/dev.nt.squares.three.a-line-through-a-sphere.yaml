@@ -64,14 +64,14 @@ piles:
     - 1
     - 2
     explanation: $15$, $39$ and $28$ are not sums of three squares, but $3, 5, 13, 2$ and $14 = 9 + 4 + 1$ are. One such example is enough to exclude a
-      rule. $3 \cdot 3$ proves nothing.
+      rule. $3 \cdot 3 = 9$ is a sum of three squares itself, so it does not exclude one.
     lean:
       status: open
 - name: line
   title: Down the line
   show: 2
   place: before "Three parts make a theorem"
-  note: '*The new denominator is the old one times the square of the distance.*'
+  note: '*As new denominator one can take the old one times the square of the distance.* After cancelling it may be still smaller.'
   items:
   - id: dev.nt.squares.three.a-line-through-a-sphere/line-in-plane
     marks:
@@ -108,7 +108,8 @@ piles:
       load: 2
       belief: The line works only in dimensions up to three.
     form: choice
-    question: Why does the proof stop at three coordinates?
+    question: The estimate for the distance to a nearest integer point shows that the denominator falls. Why does this estimate alone do it only for up to
+      three coordinates?
     options:
     - In four dimensions a point can have the distance $1$ from all nearest integer points.
     - In four dimensions a line may miss the sphere.
@@ -153,7 +154,8 @@ piles:
     - 0
     - 10
     explanation: $7, 15, \dots, 63$ are eight numbers. $28$ and $60$ are two. $16 \cdot 7 = 112$ is too large. In the long run the share is $\frac18 + \frac1{32}
-      + \cdots = \frac16$.
+      + \cdots = \frac16$. For each fixed $a$ the numbers $4^a(8b + 7)$ are one in $8 \cdot 4^a$, and no number has two such forms. Those with $a \ge A$ are all multiples of $4^A$,
+      so they are at most one in $4^A$, and for large $A$ this does not matter.
     lean:
       status: open
   - id: dev.nt.squares.three.a-line-through-a-sphere/order-of-parts
@@ -174,7 +176,7 @@ piles:
     - So there is one with the smallest common denominator $t$.
     - If $t > 1$, the line through a nearest integer point gives a smaller denominator. So $t = 1$.
     answer: 1
-    explanation: 'The line needs a fractional point to begin with. That there is one comes from the theorem on equations that are solvable modulo all powers
-      of primes and in real numbers. The conclusion is true: $22 = 9 + 9 + 4$. But the reason given does not prove it.'
+    explanation: 'The line needs a fractional point to begin with. That there is one comes from the theorem of Hasse and Minkowski: a positive integer that is not
+      of the form $4^a(8b + 7)$ is a sum of three squares of fractions. The conclusion is true: $22 = 9 + 9 + 4$. But the reason given does not prove it.'
     lean:
       status: open

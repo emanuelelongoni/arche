@@ -29,16 +29,17 @@ piles:
     - the positive numbers, with the maps $x \mapsto 2^k x$, $k$ a whole number
     notes:
     - ''
-    - How far does the smallest shift go?
+    - How short can a shift by a positive rational number be?
     - ''
-    - Is there a point that stays?
+    - Is the map injective on some open set around $0$?
     - ''
     answer:
     - 0
     - 2
     - 4
     explanation: In the last case the interval from $\frac45 x$ to $\frac65 x$ is moved off itself, since $2 \cdot \frac45
-      > \frac65$. For the shifts by rational numbers no interval is moved off itself.
+      > \frac65$. For the shifts by rational numbers every open interval contains two different points of one orbit. So the
+      map is not injective on any nonempty open set, and it has no sheets.
     lean:
       status: open
       scope: To be written.
@@ -82,8 +83,9 @@ piles:
     question: The group with two elements acts on the circle by $z \mapsto -z$. Has the group of loops of the space of orbits
       two elements?
     answer: false
-    explanation: The circle is not simply connected, so the theorem says nothing here. The space of orbits is a circle, by
-      $z \mapsto z^2$, and its group is $\mathbb Z$.
+    explanation: The map to the space of orbits is a covering with two sheets, by part (a) of the theorem. But the circle
+      is not simply connected, so part (b) does not give the group. The space of orbits is a circle, by $z \mapsto z^2$, and
+      its group is $\mathbb Z$.
     lean:
       status: open
       scope: To be written.
@@ -141,9 +143,10 @@ piles:
       load: 1
       belief: After a full turn the quaternion is back.
     form: numbers
-    question: A rotation by the angle $\theta$ around the axis $n$ belongs to $q = \cos \frac\theta2 + \sin \frac\theta2 \,
-      n$, and to $-q$. A path of rotations goes from $\theta = 0$ to the given angle, and the path above begins at $1$. What
-      is the real part of its end?
+    question: Let $n$ be a vector of length $1$, read as a quaternion with the real part $0$. The rotation by the angle $\theta$
+      around the axis with the direction $n$ belongs to $q = \cos \frac\theta2 + \sin \frac\theta2 \, n$, and to $-q$. In
+      a path of rotations $n$ stays the same and $\theta$ grows from $0$ to the given angle, and the path above begins at
+      $1$. What is the real part of its end?
     rows:
     - $\theta = 180^\circ$
     - $\theta = 360^\circ$
@@ -167,13 +170,14 @@ piles:
       load: 2
       belief: On a simply connected space every path can be pulled to its beginning.
     form: fault
-    question: Someone shows that a belt with one full twist can be made straight. Which is the first line that does not follow?
+    question: A belt has one full twist. Someone argues that the directions along it can be deformed until they are the same
+      everywhere, while the directions at the ends are kept. Which is the first line that does not follow?
     lines:
     - The belt gives a loop $\gamma$ in the space of rotations.
     - Its lift to the quaternions of length $1$, from $1$, is a path on the sphere $S^3$.
     - The sphere $S^3$ is simply connected. So this path can be deformed on it, with fixed ends, into the path that stands
       still at $1$.
-    - The image of this deformation makes the belt straight.
+    - The image of this deformation makes the directions the same everywhere.
     answer: 2
     explanation: The path from $1$ ends at $-1$. With fixed ends it can never become a path that stands still. Simply connected
       means something about closed paths, and about two paths with the same ends.
@@ -191,11 +195,14 @@ piles:
       load: 2
       belief: Because no choice exists for all rotations, none exists for a part.
     form: yesno
-    question: Take only the rotations by an angle of less than $180^\circ$, around all axes. Can one choose for each of them
-      one of its two quaternions without a jump?
+    question: Every rotation can be described by an axis with a direction and an angle $\theta$ with $0^\circ \le \theta \le
+      180^\circ$. Take only those with $\theta < 180^\circ$, around all axes. Can one choose for each of them one of its two
+      quaternions without a jump?
     answer: true
-    explanation: Take the one with a positive real part. $\cos \frac\theta2 > 0$ for angles below $180^\circ$, and the quaternion
-      $-q$ has a negative real part. Only the rotations by $180^\circ$ make trouble.
+    explanation: 'Take the one with a positive real part. $\cos \frac\theta2 > 0$ for $0^\circ \le \theta < 180^\circ$, and
+      the quaternion $-q$ has a negative real part. So the quaternions with a positive real part are mapped bijectively onto
+      these rotations. A covering sends open sets to open sets, so this is a homeomorphism, and its inverse is the choice.
+      This choice cannot be continued to a rotation by $180^\circ$: from the two sides it tends to $n$ and to $-n$.'
     lean:
       status: open
       scope: To be written.

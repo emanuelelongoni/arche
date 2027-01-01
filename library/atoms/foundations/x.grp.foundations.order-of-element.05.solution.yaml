@@ -18,6 +18,22 @@ solves: x.grp.foundations.order-of-element.05
 techniques: []
 references:
 - grp.foundations.order-of-conjugate
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equality $(ba)^k = (ba)^{k-1}(ba)$ is a law of exponents, and the case $k = 1$ is checked through $ab = a e b$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The marking rule and the alternative line use the rule for the inverse of a product when passing from $a^{-1} b^{-1}$ to $(ba)^{-1}$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The computation cancels $b^{-1} b$ and $a^{-1} a$ and regroups a product using the associative law and inverses of a group.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The formula $(ba)^k = (ba)^{k-1}(ba)$ and the special case $k = 1$, where line (1) reads $ab = a e b$, use the definition of integer powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The closing sentence about infinite orders and equal sets of positive exponents relies on the definition of the order of an element, finite or infinite.
 annotations:
   technique_note:
   - None from the registry. The missing line is a law of exponents followed by a substitution and two cancellations.

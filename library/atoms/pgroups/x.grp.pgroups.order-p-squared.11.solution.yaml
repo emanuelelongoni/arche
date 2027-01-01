@@ -26,6 +26,25 @@ references:
 - grp.pgroups.class-sizes-powers-of-p
 - grp.pgroups.order-p-squared.proof-centraliser-too-big
 - tech.squeeze-a-centraliser
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) uses the element $x \notin Z(G)$ and the inclusion $Z(G) \subseteq C_G(x)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Parts (a), (c) and (d) compute $C_G(x)$ as the set of elements commuting with $x$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Part (a) uses $\lvert C_G(x) \rvert = [C_G(x) : Z(G)] \cdot \lvert Z(G) \rvert \ge 2 \lvert Z(G) \rvert$, and part (d) uses divisibility of the order of $C_G(x)$ by $p^2$ and into $p^4$.'
+- atom: grp.pgroups.centraliser-sandwich
+  capability: apply
+  reason: Parts (b) and (d) use that a centraliser of an element outside $Z(G)$ lies strictly between $Z(G)$ and the whole group.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Part (b) obtains the class size as $p^3 / p^2 = p$.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Part (c) expands the elements of $D_8$ as $r^k$ and $r^k s$ and uses $s r s^{-1} = r^{-1}$.
 annotations:
   technique_note:
   - '[[tech.squeeze-a-centraliser]].'

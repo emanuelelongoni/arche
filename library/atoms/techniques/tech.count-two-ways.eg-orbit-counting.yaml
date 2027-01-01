@@ -18,3 +18,19 @@ source:
   last: 146
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Sorting the set $F$ by $g$ produces the sum $\sum_{g\in G}|\operatorname{fix}(g)|$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The second count uses the orbit $G\cdot x$ and then groups the points of $X$ into orbits.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|G_x|=|G|/|G\cdot x|$, so each point of an orbit $O$ contributes $|G|/|O|$ to the second sum.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Grouping the points by orbit is legitimate because the orbits partition $X$, so each orbit contributes $|G|$ in all.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: In the $S_3$ example, transpositions and three-cycles and the pairs they fix are read using the cycle and fixed-point notation.

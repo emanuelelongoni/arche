@@ -79,11 +79,13 @@ piles:
       load: 2
       belief: An extension of degree three always has three automorphisms.
     form: yesno
-    question: Do the automorphisms of the field $\mathbb C(u + \frac1u)$ that leave $\mathbb C(w)$ fixed lead from each root
-      of $z^3 - 3z = w$ to each other one?
+    question: The equation $T^3 - 3T = w$ has three roots in $\mathbb C(u)$, and one of them is $z = u + \frac1u$. Is there
+      an automorphism of the field $\mathbb C(z)$ that leaves each element of $\mathbb C(w)$ fixed and sends $z$ to another
+      of the three roots?
     answer: false
-    explanation: The subgroup of this field is not normal in $G$, so the extension is not normal. On the other side the covering
-      by the plane of $z$ has only the identity as a symmetry.
+    explanation: The other two roots do not lie in $\mathbb C(z)$, because $u \mapsto \frac1u$ fixes $\mathbb C(z)$ and exchanges
+      them. The subgroup of this field is not normal in $G$. On the other side the covering by the plane of $z$ has only the
+      identity as a symmetry.
     lean:
       status: open
       scope: To be written.
@@ -133,18 +135,21 @@ piles:
       belief: Every algebra over the real numbers is split by the complex numbers.
     form: numbers
     question: How many algebras over $\mathbb R$ that are split by $\mathbb C$ have the given dimension, up to isomorphism?
-      And how many of them are fields?
+      And how many of these are fields?
     rows:
     - dimension $4$
     - fields among those with dimension $4$
     - dimension $5$
+    - fields among those with dimension $5$
     answer:
     - '3'
     - '0'
     - '3'
+    - '0'
     explanation: 'The group has two elements, and a finite set with its action consists of single points and exchanged pairs.
-      In dimension $4$ there are $0$, $1$ or $2$ pairs: $\mathbb R^4$, $\mathbb R^2 \times \mathbb C$, $\mathbb C^2$. An orbit
-      has at most two points, so a field has the dimension $1$ or $2$.'
+      In dimension $4$ there are $0$, $1$ or $2$ pairs: $\mathbb R^4$, $\mathbb R^2 \times \mathbb C$, $\mathbb C^2$. In dimension
+      $5$ one gets $\mathbb R^5$, $\mathbb R^3 \times \mathbb C$ and $\mathbb R \times \mathbb C^2$. An orbit has at most
+      two points, so a field has the dimension $1$ or $2$.'
     lean:
       status: open
       scope: To be written.
@@ -188,7 +193,7 @@ piles:
     - So the automorphisms of the field with all roots $z^{1/n}$ form the group of loops, $\mathbb Z$.
     answer: 2
     explanation: An automorphism chooses a root of $1$ for each $n$, and the choices only have to fit together. There are
-      uncountably many ways. Each whole number gives one, but most ways come from no whole number.
+      uncountably many ways. Each integer gives one, but most ways come from no integer.
     lean:
       status: open
       scope: To be written.

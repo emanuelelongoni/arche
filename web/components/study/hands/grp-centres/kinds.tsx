@@ -7,7 +7,8 @@ import "./centres.css";
 
 const [W, H, S] = [480, 320, 105];
 const RANGE = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
-const inside = ([x, y]: P2) => x > 12 && x < W - 12 && y > 12 && y < H - 12;
+/** Is some part of the mark of this centre on the picture? */
+const inside = ([x, y]: P2) => x > -7.5 && x < W + 7.5 && y > -7.5 && y < H + 7.5;
 
 /** All centres of a pattern. Touch one, and all that a motion carries to it take its colour. */
 export default function Kinds() {
@@ -28,7 +29,7 @@ export default function Kinds() {
         {cells.flatMap(([m, n]) =>
           p.sides.map(([a, b], k) => {
             const [u, v] = [put(a, m, n), put(b, m, n)];
-            return inside([Math.min(Math.max(u[0], 13), W - 13), Math.min(Math.max(u[1], 13), H - 13)]) && <path key={`${m} ${n} ${k}`} d={`M${u.map((x) => x.toFixed(1)).join(" ")}L${v.map((x) => x.toFixed(1)).join(" ")}`} />;
+            return <path key={`${m} ${n} ${k}`} d={`M${u.map((x) => x.toFixed(1)).join(" ")}L${v.map((x) => x.toFixed(1)).join(" ")}`} />;
           }),
         )}
         {spots.map((s, m) => {
@@ -56,7 +57,7 @@ export default function Kinds() {
         })}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
-        <p>{found.length ? `Orders found: ${found.map((j) => p.kinds[j].order).join(", ")}.` : "Touch a centre. All centres of its kind take the same colour."}</p>
+        <p>{found.length ? `Orders found: ${found.map((j) => p.kinds[j].order).join(", ")}.` : "Touch a centre. All centres of its kind on the picture take the same colour."}</p>
         {found.length > 0 && (
           <p>
             {found.map((j) => `(1 − 1/${p.kinds[j].order})`).join(" + ")} {done ? `= ${Math.round(sum * 1e6) / 1e6}. These are all kinds.` : `is about ${sum.toFixed(2)}. There are more kinds.`}

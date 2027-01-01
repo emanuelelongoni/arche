@@ -258,7 +258,7 @@ export const pieces = {
       whole.textContent = s ? "odd" : "even";
       wheel.textContent = p[0];
       sw.textContent = p[1];
-      past.textContent = keys ? `Pressed: ${keys.slice(-24).split("").join(" ")}` : "Nothing has been pressed yet.";
+      past.textContent = keys ? `${keys.length > 24 ? "The last 24 presses" : "Pressed"}: ${keys.slice(-24).split("").join(" ")}` : "Nothing has been pressed yet.";
       say(says, X.forgetWords(s, p));
     };
     const go = (key) => () => {

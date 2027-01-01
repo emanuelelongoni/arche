@@ -27,3 +27,28 @@ source:
   first: 170
   last: 190
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The elements of $S_4$ are sorted into five cycle types.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The table records for each cycle type whether its permutations are even or odd.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 counts the elements of $S_4$ of each order.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The exponent of $S_4$ is claimed to be $12$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The five cycle types are claimed to be the conjugacy classes.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The class equation is stated as $24 = 1 + 6 + 3 + 8 + 6$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 4 gives the centraliser of one example of each cycle type.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 5 says that the centre $Z(S_4)$ is trivial.

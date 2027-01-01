@@ -18,6 +18,19 @@ references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.psl-inside-pgl
 - grp.linear.psl2-two-transitive
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The only element of $PGL_2(F)$ sending $(0,1,\infty)$ to $(0,2,\infty)$ is $z\mapsto 2z$.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: The triples share a $PSL_2$-orbit exactly when $2$ is a square, and this theorem also gives the orbit counts for ordered triples over $\mathbb{F}_q$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The identification of a matrix such as the one with rows $(2,0),(0,1)$ with the map $z\mapsto 2z$, and of scalar multiples with the same projective map, is used throughout.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: For the scalar multiple $\nu$ of a representative, the determinant is $2\nu^2$, and it is $1$ exactly when $\nu^2=4$.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies the determinant test of [[grp.linear.psl2-two-transitive]]; part (b)

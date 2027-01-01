@@ -24,7 +24,7 @@ export default function Correct() {
   const line = (a: number, b: number, v: (i: number) => number) => Array.from({ length: b - a + 1 }, (_, k) => `${X(a + k).toFixed(1)} ${Y(v(a + k)).toFixed(1)}`).join("L");
   return (
     <>
-      <p>The function is given only on the green set. The other line is the sum of the corrections so far, and it is defined everywhere.</p>
+      <p>The function is given only on the green set. The other line is the sum of the corrections so far, and it is defined everywhere. It is calculated at 401 points, which are joined by straight lines.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={which} on={setWhich} label="The given function" />
       <Choose names={ROUNDS.map((r) => (r === 1 ? "1 round" : `${r} rounds`))} at={at} on={setAt} label="How many rounds" />
       <svg viewBox="0 0 640 290" className="art correct" role="group" aria-label="The given function and the sum of the corrections">
@@ -53,9 +53,9 @@ export default function Correct() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">
-          Largest error on the set {dec(worst, 3)}, allowed {dec(band, 3)}
+          Largest error at the calculated points ≈ {dec(worst, 5)}. The error is at most (2/3)<sup>{n}</sup> ≈ {dec(band, 5)}.
         </p>
-        <p>{n === 0 ? "Nothing is done yet. All values lie between −1 and 1." : `The pale band shows the bound after ${n === 1 ? "one round" : `${n} rounds`}. Each round makes it narrower by one third.`}</p>
+        <p>{n === 0 ? "Nothing is done yet. All values lie between −1 and 1." : `The pale band shows the bound after ${n === 1 ? "one round" : `${n} rounds`}. Each round makes the bound smaller by one third. The picture cuts the band off at 1.15 and −1.15.`}</p>
       </div>
     </>
   );

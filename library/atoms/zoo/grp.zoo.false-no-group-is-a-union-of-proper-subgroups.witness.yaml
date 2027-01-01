@@ -13,6 +13,10 @@ source:
 refutes: grp.zoo.false-no-group-is-a-union-of-proper-subgroups
 references:
 - grp.zoo.v4-subgroup-lattice
+requires:
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The equality $V_4 = \langle a \rangle \cup \langle b \rangle \cup \langle ab \rangle$ is a union of three proper subgroups because this theorem lists those three order-$2$ subgroups of $V_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B3.lean
   declaration: Arche.Lessons.Sol.L8.B3.union_of_proper_subgroups

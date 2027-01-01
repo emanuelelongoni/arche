@@ -15,3 +15,10 @@ source_proof_group:
 - grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain
 references:
 - grp.nilpotent.action-on-frattini-quotient
+requires:
+- atom: grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples
+  capability: read
+  reason: The comparison describes the free-action proof as counting from lifted bases and getting the bound in one step.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain
+  capability: read
+  reason: The comparison describes the central-layer proof as examining successive central elementary abelian sections inside the Frattini subgroup.

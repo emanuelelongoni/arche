@@ -27,6 +27,28 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.identify-a-quotient-by-a-surjection
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law gives $[G:N]=[G:M]\,[M:N]$, with $[M:N]\ge 2$ when $[G:N]$ is finite.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It identifies the order of each quotient with its index, so $|G/N|=[G:N]$ and $|G/M|=[G:M]$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have the same number of elements, which rules out the strict inequality $|G/N|>|G/M|$ of finite orders.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The witness $G$ consists of sequences of integers with only finitely many non-zero terms under termwise addition.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The sequence group is abelian, so every subgroup, including $N$ and $M$, is normal.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\sigma(a_1,a_2,a_3,\dots)=(a_2,a_3,a_4,\dots)$ is checked to be a homomorphism with kernel $M$ using these definitions.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It yields $G/M\cong G=G/N$ from the surjective homomorphism $\sigma$ with kernel $M$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], [[tech.identify-a-quotient-by-a-surjection]] (the shift is

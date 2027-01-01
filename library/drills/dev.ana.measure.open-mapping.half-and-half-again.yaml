@@ -17,11 +17,9 @@ piles:
       load: 1
       belief: The errors add up.
     form: numbers
-    question: A machine solves $Tx = y$ up to an error of one tenth of $\|y\|$. How many times must one ask, at least, to be sure that the error is at most
-      one millionth of $\|y\|$?
+    question: A machine solves $Tx = y$ up to an error of one tenth of $\|y\|$. The error is asked again each time. What is the smallest number of questions after which one can be sure that the error is at most one millionth of $\|y\|$?
     answer: 6
-    explanation: After $k$ questions the error is at most $10^{-k}\|y\|$. The number of correct digits grows by one each time. A better machine needs fewer
-      questions, but any fixed share below $1$ would do.
+    explanation: After $k$ questions the error is at most $10^{-k}\|y\|$. So $6$ questions are enough. With $5$ one cannot be sure. If $T(x) = x$ and the machine always answers $0.9$ times what one asks, the error is exactly $10^{-5}\|y\|$. With any fixed share below $1$ some number of questions would do.
     lean:
       status: open
       scope: To be written.
@@ -36,11 +34,9 @@ piles:
       load: 1
       belief: The price of the first answer is the whole price.
     form: numbers
-    question: Rough answers cost at most $\|x\| \le 6\|y\|$ and leave an error of at most $\frac13\|y\|$. For which $C$ does the procedure promise $\|x\|
-      \le C\|y\|$?
+    question: Rough answers cost at most $\|x\| \le 6\|y\|$ and leave an error of at most $\frac13\|y\|$. What is the smallest $C$ for which this guarantees $\|x\| \le C\|y\|$ for the exact solution that the procedure finds?
     answer: 9
-    explanation: The prices are at most $6, 6 \cdot \frac13, 6 \cdot \frac19, \dots$ times $\|y\|$, with the sum $\frac6{1 - 1/3} = 9$. In general $C =
-      \frac c{1 - q}$. If $q$ comes near to $1$, the price explodes.
+    explanation: The prices are at most $6, 6 \cdot \frac13, 6 \cdot \frac19, \dots$ times $\|y\|$, with the sum $\frac6{1 - 1/3} = 9$. This price can really occur, as for $T(x) = \frac x9$ on the line the answer $6y$ leaves $\frac13y$, and the only solution is $9y$. In general $C = \frac c{1 - q}$. For a fixed $c > 0$ this bound grows beyond every number as $q$ comes near to $1$.
     lean:
       status: open
       scope: To be written.
@@ -55,7 +51,7 @@ piles:
       load: 2
       belief: If the error always falls, it falls to zero.
     form: choice
-    question: A machine leaves the errors $\|y - Tx\| < \|y\|$, always strictly less, but without a fixed factor. Is this enough?
+    question: For each $y \ne 0$ a machine gives an $x$ with $\|y - Tx\| < \|y\|$, but there is no fixed factor. One asks again about each error that is not $0$. Must the errors tend to $0$?
     options:
     - Yes, since the errors fall for ever.
     - No, they may fall and stay above some positive number.
@@ -63,10 +59,9 @@ piles:
     notes:
     - So do the numbers $1 + \frac1k$.
     - ''
-    - Completeness gives a limit of the errors, but not the limit $0$.
+    - The *lengths* of the errors have a limit anyway, since they fall. Completeness of $Y$ does not make it $0$.
     answer: 1
-    explanation: The shares may tend to $1$. If the $k$th question leaves the share $1 - 2^{-k}$ of the error, then more than a quarter of the task remains
-      after all questions, since $\frac12 \cdot \frac34 \cdot \frac78 \cdots \approx 0.289$.
+    explanation: The shares may tend to $1$. If the $k$th question leaves the share $1 - 2^{-k}$ of the error, then more than a quarter of the task remains after all questions. For the first two shares give $\frac12 \cdot \frac34 = \frac38$. The product of all later ones is at least $1 - \frac18 - \frac1{16} - \dots = \frac34$, since $(1 - a)(1 - b) \ge 1 - a - b$ for $a, b \ge 0$. So at least $\frac38 \cdot \frac34 = \frac9{32}$ remains. There is such a machine. On the line let $T(x) = x$, begin with $r_0 = 1$, and let $r_k = (1 - 2^{-k})r_{k - 1}$. Asked about $r_{k - 1}$, the machine answers $2^{-k}r_{k - 1}$, and asked about any other $y \ne 0$ it answers $y$. The $r_k$ fall, so they are all different, and the rule is clear.
     lean:
       status: open
       scope: To be written.
@@ -74,7 +69,7 @@ piles:
   title: Baire, then halving
   show: 2
   place: after the question where completeness is used
-  note: '*First one ball with a common price. Then exact solutions.*'
+  note: '*First one ball that is solved at a common price up to small errors. Then exact solutions.*'
   items:
   - id: dev.ana.measure.open-mapping.half-and-half-again/closure
     marks:
@@ -117,14 +112,13 @@ piles:
     options:
     - Nothing, since $z$ lies elsewhere.
     - It can be solved at the price $2n$, up to small errors.
-    - It can be solved at the price $n$ exactly.
+    - It can always be solved exactly at the price $\frac n4$.
     notes:
     - $T$ is linear. Can $z$ be written with points of the ball?
     - ''
-    - Two solutions are subtracted, and errors remain.
+    - Take $T(x) = x$ on the line, $y_0 = 0$, $n = 2$ and $r = z = 1$.
     answer: 1
-    explanation: $z = (y_0 + z) - y_0$, and both points lie in the ball. Solutions of length at most $n$ for both give a solution of length at most $2n$
-      for the difference. That $y_0$ may be far from $0$ does not matter.
+    explanation: $z = (y_0 + z) - y_0$, and both points lie in the ball. Take answers of length at most $n$ for both, each with an error of at most $\frac\varepsilon2$. Their difference has a length of at most $2n$ and solves for $z$ with an error of at most $\varepsilon$. That $y_0$ may be far from $0$ does not matter. (With a little more care one gets a better price than $2n$, but we need only some price.)
     lean:
       status: open
       scope: To be written.
@@ -145,8 +139,7 @@ piles:
       load: 1
       belief: As every tested right side has a solution, all have.
     form: choice
-    question: '$T : X \to Y$ is bounded and linear between complete spaces. There are $y_n$ with $\|y_n\| = 1$ whose shortest solutions have lengths that
-      grow without bound. What follows?'
+    question: '$T : X \to Y$ is bounded and linear between complete spaces. There are $y_n$ with $\|y_n\| = 1$ that have solutions, but every solution of $Tx = y_n$ has a length of at least $n$. What follows?'
     options:
     - Some $y$ has no solution.
     - One of the $y_n$ has no solution.
@@ -154,7 +147,7 @@ piles:
     notes:
     - ''
     - All $y_n$ were supposed to have solutions.
-    - Injective or not, the price is about the shortest solutions.
+    - On $\ell^2$ let $T$ divide the $j$th entry by $j$. This map is bounded and injective, and $ne_n$, of the length $n$, is the only solution for $e_n$.
     answer: 0
     explanation: If $T$ were surjective, one $C$ would do for all $y$ of length $1$. So some $y$ is not reached. Every single $y_n$ has a solution, and
       the $y$ that has none is named by nobody.
@@ -172,8 +165,7 @@ piles:
       load: 2
       belief: Integration reaches every continuous function.
     form: choice
-    question: Let $T$ map a continuous $h$ on $[0, 1]$ to $H(t) = \int_0^th$, into the continuous functions $H$ with $H(0) = 0$, both with the maximum as
-      length. Is $T$ surjective, and how does the price show it?
+    question: Let $T$ map a continuous $h$ on $[0, 1]$ to $H(t) = \int_0^th$, into the continuous functions $H$ with $H(0) = 0$, both with the maximum of the absolute value as length. Is $T$ surjective, and how does the price show it?
     options:
     - Surjective, since every $H$ can be differentiated.
     - Surjective, with the price $1$.
@@ -183,8 +175,7 @@ piles:
     - Compute the cause of $\sin nt$.
     - ''
     answer: 2
-    explanation: 'Fast oscillations are cheap as results and dear as causes: for $H(t) = \sin nt$ the cause is $h(t) = n\cos nt$, with the maximum $n$.
-      So some continuous $H$ has no continuous derivative, which we know anyway.'
+    explanation: 'Fast oscillations are cheap as results and dear as causes: for $H(t) = \sin nt$ with $n \ge 2$ the length is $1$, and the only cause is the derivative $h(t) = n\cos nt$, of the length $n$. Both spaces are complete, since a uniform limit of functions with $H(0) = 0$ has this property too, and $T$ is bounded, since $\max|H| \le \max|h|$. If $T$ were surjective, one $C$ would bound all these lengths. So some continuous $H$ with $H(0) = 0$ has no continuous derivative, which we know anyway.'
     lean:
       status: open
       scope: To be written.

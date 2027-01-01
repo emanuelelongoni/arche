@@ -4,7 +4,7 @@ piles:
   title: Same list or not
   show: 2
   place: after the bench with the names
-  note: '*Only the list counts.* Two figures have the same list if every motion of one is a motion of the other, corner by corner.'
+  note: '*Only the list counts.* Two figures have the same list if every permutation that carries joined corners to joined corners in the one does so in the other, and conversely.'
   items:
   - id: dev.grp.portrait.star-polygons.every-second-corner/orbits-of-pairs
     marks:
@@ -39,7 +39,7 @@ piles:
       load: 3
       belief: A figure with other lines has other symmetries.
     form: yesno
-    question: Take the hexagon together with its three longest diagonals. Do the same twelve permutations of the corners carry this figure to itself, and no others?
+    question: Take the hexagon together with its three longest diagonals. Sides and diagonals count alike, as lines that join two corners. Are the twelve motions of the hexagon the only permutations of the corners that carry joined corners to joined corners?
     answer: false
     explanation: The twelve do, but there are more. Every corner is now joined to its two neighbours and to the opposite one. So the corners $0, 2, 4$ are joined to all of $1, 3, 5$. One may permute $0, 2, 4$ freely and leave the others alone.
     lean:
@@ -109,7 +109,7 @@ piles:
   title: Stars in one line
   show: 2
   place: after the theorem on the stars
-  note: '*Steps of one length.* The step must have no common divisor with the number of points.'
+  note: '*Steps of one length.* The greatest common divisor of the step and the number of points must be $1$.'
   items:
   - id: dev.grp.portrait.star-polygons.every-second-corner/stars-eleven
     marks:
@@ -122,11 +122,11 @@ piles:
       load: 2
       belief: Every step length from $2$ on gives a star.
     form: numbers
-    question: How many stars, the regular polygon not counted, can be drawn in one line through
+    question: How many closed trips along straight lines pass through each point exactly once and are kept by the turn by one step? Trips along the same lines count as one, and the regular polygon is not counted.
     rows:
-    - eleven points?
-    - ten points?
-    - fourteen points?
+    - eleven points
+    - ten points
+    - fourteen points
     answer:
     - 4
     - 1
@@ -146,7 +146,7 @@ piles:
       load: 3
       belief: For large even numbers of points there may be no star.
     form: yesno
-    question: Is there, for every odd number $n \ge 5$ of points, a star that is drawn in one line and that a turn by one step leaves alone?
+    question: Is there, for every odd number $n \ge 5$ of points, a closed trip along straight lines, other than the regular polygon, that passes through each point exactly once and that the turn by one step carries to itself?
     answer: true
     explanation: Take steps of length two. As $n$ is odd, $2$ has an inverse modulo $n$, and as $n \ge 5$, $2$ is not $\pm1$.
     lean:

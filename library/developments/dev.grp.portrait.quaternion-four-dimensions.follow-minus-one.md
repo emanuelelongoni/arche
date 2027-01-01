@@ -24,7 +24,7 @@ Try it with $-1$. What does it do with the six cosets? And how many different pe
 
 ## Minus one is everywhere
 
-The coset $g\lbrace \pm1, \pm i \rbrace$ contains with every element also its negative. So $-1$ carries each of the six cosets to itself. Then $i$ and $-i$ do the same thing. We see only four different permutations. The six cosets show [a smaller group, in which $-1$ counts as $1$](/read/dev.grp.actions.coset-spaces.kernel-is-the-core).
+The coset $g\lbrace \pm1, \pm i \rbrace$ contains with every element also its negative. So $-1$ carries each of the six cosets to itself. Then $i$ and $-i$ do the same thing, and so do $j$ and $-j$, and $k$ and $-k$. That leaves at most four permutations, those of $1$, $i$, $j$ and $k$. And these four are different: $1$ leaves all six cosets alone, while each of $i, j, k$ leaves only the two cosets of its own subgroup alone and exchanges the two cosets of each other subgroup. The six cosets show [a smaller group, in which $-1$ counts as $1$](/read/dev.grp.actions.coset-spaces.kernel-is-the-core).
 
 :::atom grp.zoo.q8-multiplication | The rules
 The eight elements $\pm1, \pm i, \pm j, \pm k$ form a group. The element $-1$ commutes with all others. Write $i, j, k$ round a circle in this order. The product of two different ones, taken in the order of the circle, is the third, and taken against it, minus the third. The square of each of them is $-1$.
@@ -75,13 +75,13 @@ So we know what this group moves, when it moves as little as possible: a copy of
 
 ::drills count-the-points
 
-## Four right angles
+## Four perpendicular directions
 
 Now we ask for a body in space. A motion of the plane or of space is here any map that keeps all distances, so reflections are allowed. Is there a figure whose motions form the quaternion group?
 
 The same idea helps again. Now $-1$ must move a *vector*.
 
-First the group has a fixed point. Take any point and the eight points to which the group carries it. The group permutes these eight, so it leaves their centre of gravity alone. We take this centre as the origin. [Then all eight motions are linear maps](/read/dev.geo.motions.isometry.seven-trees), and they keep lengths and the product $\langle v, w \rangle$.
+First the group has a fixed point. Take any point $p$ and its eight images $gp$, one for each $g$ in the group. Some of them may be the same point. Then it counts as often as it occurs. Each motion of the group only permutes the eight images, so it leaves their centre of gravity alone. We take this centre as the origin. [Then all eight motions are linear maps](/read/dev.geo.motions.isometry.seven-trees), and they keep lengths and the product $\langle v, w \rangle$.
 
 The motion $-1$ is not the identity, so there is a vector $u$ with $(-1)u \ne u$. Be careful: we do not know yet that the motion called $-1$ turns every vector into its negative. This is only its name. Let $v = u - (-1)u$. If we apply the motion $-1$ to $v$, we get $(-1)u - u$, which is $-v$. So there *is* a vector $v \ne 0$ that is reversed.
 
@@ -111,21 +111,21 @@ No group of motions of the line, the plane or the space is isomorphic to the qua
 The second half we get as a present, since the proof tells us what to do. In four dimensions call the four unit vectors $1, i, j, k$, and multiply from the left. So $i$ carries $e_1$ to $e_2$, $e_2$ to $-e_1$, $e_3$ to $e_4$ and $e_4$ to $-e_3$, and $j$ carries $e_1$ to $e_3$, $e_3$ to $-e_1$, $e_2$ to $-e_4$ and $e_4$ to $e_2$. These maps keep all lengths, because they only exchange coordinates and change signs.
 
 :::recall guess
-$-1$ does nothing on the six cosets. As soon as it does something, to a point or to a vector, everything else is forced: eight points, or four right angles.
+$-1$ does nothing on the six cosets. If it moves a point, this point is carried to eight different points. If it moves a vector, there is also a vector that it reverses, and from this one we get four perpendicular directions.
 :::
 
 ::drills right-angles
 
 ## What we have shown, and what not
 
-The eight points $\pm e_1, \dots, \pm e_4$ in four dimensions are carried to one another by the quaternion group. But this figure has many more motions. One may permute the four axes and turn round each of them, which gives $24 \cdot 16 = 384$ motions.
+The eight points $\pm e_1, \dots, \pm e_4$ in four dimensions are carried to one another by the quaternion group. But this figure has many more motions. One may permute the four axes and turn round each of them, which gives $24 \cdot 16 = 384$ motions. There are no others. For a motion of the figure keeps its centre of gravity, the origin, so it is linear. It carries $e_1, \dots, e_4$ to four of the eight points, any two of them perpendicular, so to one point on each axis.
 
 So we have a group of motions that is a copy of the quaternion group. It is not yet a figure that has *only* these eight motions. In the plane and in space there is none, because there is not even a group of motions of this kind.
 
 :::pause
 And in four dimensions? Let $P$ be the figure of the eight points $\pm e_1, \dots, \pm e_4$. Add a second set of eight points, farther away from the origin, so that only the eight motions are left.
 +++
-Let $M$ be the group of the $384$ motions of $P$. Each of them except the identity leaves alone only a subspace that is not the whole space. Finitely many such subspaces do not fill the space, so there is a point $x$ that no motion in $M$ except the identity leaves alone, and we can choose it farther away than the points of $P$. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
+Let $M$ be the group of the $384$ motions of $P$. Each of them permutes the four coordinates and then keeps or changes the sign of each one. Take the point $x = (1, 2, 3, 4)$. It is farther from the origin than the points of $P$. Its coordinates are positive and all different, so a motion in $M$ that leaves $x$ alone can change no sign and exchange no coordinates. It is the identity. Add the eight points $gx$, where $g$ runs through the quaternion group. The eight motions of this group keep the new figure, because they keep $P$ and permute the points $gx$.
 
 Now let $f$ be a motion of the new figure. It keeps the centre of gravity, which is the origin, so it keeps the distances from it. So it carries $P$ to $P$ and lies in $M$. And it carries $x$ to some $gx$. Then $g^{-1}f$ lies in $M$ and leaves $x$ alone, so it is the identity, and $f = g$. *So there is a figure with sixteen points that has only these eight motions.*
 :::
@@ -150,9 +150,9 @@ So $v, av, bv, cv$ are four vectors different from $0$, and any two are perpendi
 
 ## What to take with you
 
-- To find where a group can act, follow an element other than $e$ that lies in as many subgroups as possible. If it moves something, little else can stand still.
-- An action on small sets is made of cosets, and a subgroup that contains a normal subgroup hides it.
-- From $w^2 = -1$ and "$w$ keeps lengths" it follows that $wv$ is perpendicular to $v$.
+- To find where a finite group with more than one element can act, try to follow an element other than $e$ that lies in as many subgroups as possible. If it moves a point, the stabiliser of this point is none of these subgroups. For the quaternion group and $-1$ only $\lbrace 1 \rbrace$ is left.
+- Every orbit looks like the cosets of a subgroup $H$ of $G$. If $N$ is a normal subgroup of the whole group $G$ and lies in $H$, then $N$ leaves every point of this orbit alone.
+- In a real space with an inner product, if $w$ is a linear map that keeps lengths, and $w^2v = -v$, then $wv$ is perpendicular to $v$.
 - A name such as $-1$ says nothing about what the element does. That must be proved.
 
 ## Problems
@@ -174,7 +174,7 @@ What is the determinant of the transposed matrix, and what is the determinant of
 
 For odd $m$ there is none. Let $A$ be the matrix. From $\langle v, Av \rangle = 0$ for all $v$ of length one, and so for all $v$, we get $0 = \langle v + w, A(v + w) \rangle = \langle v, Aw \rangle + \langle w, Av \rangle$ for all $v$ and $w$. So the transposed matrix is $-A$. Hence $\det A = \det(-A) = (-1)^m\det A = -\det A$, and $\det A = 0$. So there is a $v$ of length one with $Av = 0$, and this is no vector of length one.
 
-That for odd $m \ge 3$ there is no field at all, linear or not, is a deeper theorem of topology.
+For odd $m \ge 3$ there is not even a field that is only continuous, linear or not. The vectors of length one in $\mathbb R^m$ form a sphere of the even dimension $m - 1$, and this is what the [hairy ball theorem](/atom/top.degree.hairy-ball) says about it.
 :::
 
 ::problem x.grp.portrait.four-at-a-time

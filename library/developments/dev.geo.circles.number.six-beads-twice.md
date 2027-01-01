@@ -22,18 +22,18 @@ From the numbers $10, 3, 3$ and $9, 3, 0$ (two radii and the distance of the cen
 
 ## What we want
 
-An inversion carries the first figure to the second. (Its centre is $30$ and its radius is $12\sqrt5$, if the ring has the centre $0$ and the coin the centre $3$.) An inversion changes the radii and the distance of the centres. *We look for something that it does not change.*
+An inversion carries the first figure to the second. (Its centre is $30$ and its radius is $12\sqrt5$, if the ring has the centre $0$ and the coin the centre $3$.) An inversion can change the radii and the distance of the centres. *We look for something that it does not change.*
 
 If both circles have one centre, there is a natural candidate. A stretching does not change the quotient $\rho$ of the radii. But an inversion in a circle with the same centre exchanges what is inside and outside. It turns $\rho$ into $\frac1\rho$. So the number should be the same for $\rho$ and $\frac1\rho$, and the simplest choice is
 
 $$\frac12\Bigl(\rho + \frac1\rho\Bigr) = \frac{s^2 + s'^2}{2ss'} \qquad\text{for the radii } s \text{ and } s' .$$
 
 :::pause
-Now let the centres be at a distance $\delta$. Try $g = \dfrac{s^2 + s'^2 - c\,\delta^2}{2ss'}$ with a fixed number $c$. Touching survives an inversion, so all pairs that touch from inside should have the same number. Which $c$ does this force? What do pairs that touch from outside get then?
+Now let the centres be at a distance $\delta$. Try $g = \dfrac{s^2 + s'^2 - c\,\delta^2}{2ss'}$ with a fixed number $c$. Touching survives an inversion. So let us try to give all pairs that touch from inside the same number. This is a wish and not yet a proof. Which $c$ does it force? What do pairs that touch from outside get then?
 +++
-From inside $\delta = |s - s'|$. For $s' \to 0$, or by a try with $s = 2$, $s' = 1$, $\delta = 1$ and $s = 3$, $s' = 1$, $\delta = 2$, we need $\frac{5 - c}4 = \frac{10 - 4c}6$. This gives $c = 1$, and then the value is $\frac{s^2 + s'^2 - (s - s')^2}{2ss'} = 1$ for all such pairs.
+From inside $\delta = |s - s'|$. For $s' \to 0$, or by a try with $s = 2$, $s' = 1$, $\delta = 1$ and $s = 3$, $s' = 1$, $\delta = 2$, we need $\frac{5 - c}4 = \frac{10 - 4c}6$. This gives $c = 1$, and then the value is really $\frac{s^2 + s'^2 - (s - s')^2}{2ss'} = 1$ for all such pairs.
 
-From outside $\delta = s + s'$, and one gets $-1$ for all such pairs, without having asked for it.
+From outside $\delta = s + s'$, and one gets $-1$ for all such pairs, without having asked for it. So $|g| = 1$ for all pairs that touch.
 :::
 
 So here is the candidate for two circles with the radii $s$, $s'$ and the distance $\delta$ of the centres:
@@ -48,11 +48,11 @@ For the two figures of the beginning it is $\frac{100 + 9 - 9}{60} = \frac53$ an
 
 That it works in one example proves nothing. How does one prove that a number is kept? One calculates it for the image.
 
-Let $o$ be the centre of the inversion and $\varrho$ its radius. Write $u$ and $u'$ for the arrows from $o$ to the two centres. We know [where the centres and the radii go](/read/dev.geo.circles.keeps.chain-of-coins): with
+Let $o$ be the centre of the inversion and $\varrho$ its radius. Suppose that $o$ lies on neither circle, so that both images are circles. Write $u$ and $u'$ for the arrows from $o$ to the two centres. We know [where the centres and the radii go](/read/dev.geo.circles.keeps.chain-of-coins): with
 
 $$p = |u|^2 - s^2, \qquad p' = |u'|^2 - s'^2$$
 
-(the number $p$ is called the *power of the point* $o$ with respect to the circle) the arrow $u$ becomes $\frac{\varrho^2}p u$, and the radius $s$ becomes $\frac{\varrho^2}{|p|}s$.
+(the number $p$ is called the *power of the point* $o$ with respect to the circle) where $p \ne 0$ and $p' \ne 0$, the arrow from $o$ to the centre of the image circle is $\frac{\varrho^2}p u$, and the radius $s$ becomes $\frac{\varrho^2}{|p|}s$.
 
 :::pause
 First rewrite the numerator $s^2 + s'^2 - \delta^2$ with $u$, $u'$, $p$, $p'$, where $\delta^2 = |u - u'|^2$.
@@ -77,9 +77,9 @@ An inversion whose centre lies on neither circle turns $g$ into $-g$ if its cent
 ::live geo-circles/own-number
 
 :::pause
-Take a coin in a ring and let the centre of the inversion walk into the coin. What happens to the figure when it crosses the edge of the coin, and to the number?
+Take a coin that lies in a ring and does not touch it. Let the centre of the inversion walk from the gap into the coin. What happens to the figure when it crosses the edge of the coin, and to the number?
 +++
-Outside of both circles, or inside of both, the image is again a coin in a ring. When the centre crosses the edge of the coin, the image of the coin becomes a line for a moment and then a circle beside the other one. The coin has been turned inside out. The number jumps from $g$ to $-g$. *The sign says on which side of a circle the other one lies, and an inversion can change this. The size says how they lie to each other.*
+In the gap the centre is inside the ring and outside the coin. The two image circles lie beside each other, and their number is $-g$. On the edge of the coin the image of the coin is a line, and the formula has no meaning. Inside the coin the centre is inside both circles. The image of the coin is now a circle that surrounds the image of the ring, and the number jumps from $-g$ to $g$. (If one comes from outside of the ring, there is a first jump from $g$ to $-g$ at its edge.) *The sign says on which side of a circle the other one lies, and an inversion can change this. The size says how they lie to each other.*
 :::
 
 ## What the number tells
@@ -88,7 +88,7 @@ By the definition
 
 $$2ss'(g - 1) = (s - s')^2 - \delta^2, \qquad 2ss'(g + 1) = (s + s')^2 - \delta^2 .$$
 
-So $g > 1$ means that one circle lies inside the other, $g < -1$ that each lies outside of the other, and for $-1 < g < 1$ they cross in two points. For $g = \pm1$ they touch.
+Let the two circles be different. Then $g > 1$ means that one circle lies inside the other without touching it, $g < -1$ that each lies outside of the other without touching it, and for $-1 < g < 1$ they cross in two points. For $g = \pm1$ they touch.
 
 :::pause
 Let the circles cross in $x$. The two centres and $x$ form a triangle with the sides $s$, $s'$, $\delta$. What is $g$ in this triangle?
@@ -102,12 +102,14 @@ So for circles that cross, we knew before that $|g|$ is kept, because angles are
 
 ## How many beads?
 
-[A ring of beads](/read/dev.geo.circles.beads.four-in-a-ring) closes after $n$ steps and $q$ rounds if, after an inversion to one centre, $\sin\frac{\pi q}n = \frac{\rho - 1}{\rho + 1}$ for the quotient $\rho > 1$ of the radii. We want to say this with $g = \frac12\bigl(\rho + \frac1\rho\bigr)$, because $g$ can be read off *before* the inversion.
+[A ring of beads](/read/dev.geo.circles.beads.four-in-a-ring) closes after $n$ steps and $q$ rounds, with whole numbers $0 < q < \frac n2$, exactly if, after an inversion to one centre, $\sin\frac{\pi q}n = \frac{\rho - 1}{\rho + 1}$ for the quotient $\rho > 1$ of the radii. We want to say this with $g = \frac12\bigl(\rho + \frac1\rho\bigr)$, because $g$ can be read off *before* the inversion.
 
 :::pause
-Write $\alpha = \frac{\pi q}n$. Compute $\sin^2\alpha$ with $g$, and then $\tan^2\alpha$.
+Write $\alpha = \frac{\pi q}n$. Compute $\sin^2\alpha$ with $g$, and then $\tan^2\alpha$. Can one go back from $\tan^2\alpha$ to the condition?
 +++
 $\sin^2\alpha = \frac{\rho^2 - 2\rho + 1}{\rho^2 + 2\rho + 1} = \frac{2g - 2}{2g + 2} = \frac{g - 1}{g + 1}$, if one divides above and below by $\rho$. So $\cos^2\alpha = \frac2{g + 1}$ and $\tan^2\alpha = \frac{g - 1}2$.
+
+One can go back, because $0 < \alpha < 90^\circ$. So the sine and the cosine are positive, and so is $\frac{\rho - 1}{\rho + 1}$, and nothing is lost when one squares.
 :::
 
 :::atom geo.circles.closing-number | The number of beads
@@ -129,14 +131,14 @@ Let $u, u'$ be the arrows from the centre of the inversion to the two centres, $
 
 The images have the arrows $\frac{\varrho^2}pu$, $\frac{\varrho^2}{p'}u'$ and the radii $\frac{\varrho^2s}{|p|}$, $\frac{\varrho^2s'}{|p'|}$. The number $p$ of the first image is $\frac{\varrho^4}{p^2}(|u|^2 - s^2) = \frac{\varrho^4}p$. So the numerator of the images is $\frac{2\varrho^4u\cdot u'}{pp'} - \frac{\varrho^4}p - \frac{\varrho^4}{p'} = \frac{\varrho^4}{pp'}(2u\cdot u' - p' - p)$. Divide by $\frac{2\varrho^4ss'}{|p||p'|}$. The new quotient is the old one times $\frac{|p||p'|}{pp'}$.
 
-This factor is $1$ or $-1$. It is $-1$ exactly if $p$ and $p'$ have different signs. As $p < 0$ says that the centre of the inversion lies inside the first circle, this is the case exactly if it lies inside one circle and outside the other.
+This factor is $1$ or $-1$. It is $-1$ exactly if $p$ and $p'$ have different signs. As $p < 0$ says that the centre of the inversion lies inside the first circle, this is the case exactly if it lies inside one circle and outside the other. So the number changes its sign exactly in this case, and if it is not $0$. The number $0$ stays $0$.
 :::
 
 :::recall guess
 The number $\frac{s^2 + s'^2 - \delta^2}{2ss'}$ is $\frac53$ for both. For two circles with one centre it is made of the quotient of the radii, for two that cross it is the cosine of an angle, and an inversion changes at most its sign. This was your guess:
 :::
 
-For a triangle between two circles there is also [one equation between $R$, $r$ and $\delta$](/read/dev.geo.triangle.arcs.ring-and-coin), $\delta^2 = R^2 - 2Rr$. But it is not an equation for $g$. An inversion would bend the sides of the triangle.
+For a triangle between two circles there is also [one equation between $R$, $r$ and $\delta$](/read/dev.geo.triangle.arcs.ring-and-coin), $\delta^2 = R^2 - 2Rr$. It says $g = 1 + \frac r{2R}$, so $g$ alone does not decide it. For example $R, r, \delta = 2, 1, 0$ and $16, 5, 9$ both have $g = \frac54$. The first pair satisfies the equation, and an equilateral triangle fits. The second does not, since $9^2 = 81$ and $16^2 - 2 \cdot 16 \cdot 5 = 96$. An inversion keeps $g$ up to its sign, but it bends the sides of a triangle.
 
 If one of the circles is a line, it has no radius and no centre, and $g$ says nothing. Still an inversion may turn it into a circle, and then there is a number. [One needs a formula that does not know the difference](/read/dev.geo.circles.vectors.circle-and-line).
 
@@ -147,7 +149,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If a group of maps moves figures, ask for the numbers that it does not change. Guess them in the simplest position, and fix the formula with special cases.
 - To prove that a number is kept, calculate it for the image and take the factors out.
-- Two circles have one such number. It is $\cos\theta$ if they cross, and $\frac12\bigl(\rho + \frac1\rho\bigr)$ if they have one centre.
+- Two different circles have a number $g$ that every inversion keeps up to its sign, as long as both images are circles. So $|g|$ stays the same. It is $|\cos\theta|$ if they cross at the angle $\theta$, and $\frac12\bigl(\rho + \frac1\rho\bigr)$ if they have one centre and the quotient $\rho$ of the radii.
 - A number that is kept lets one decide in the hard position what one has understood in the easy one.
 :::
 

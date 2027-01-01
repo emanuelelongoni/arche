@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Draw a square of a hundred rows and a hundred columns, and toss a coin for each of its ten thousand places. Heads is $1$, tails is $0$. Then calculate with these numbers modulo $2$, so that $1 + 1 = 0$. Can the matrix be inverted?
+Draw a square of a hundred rows and a hundred columns, and toss a fair coin for each of its ten thousand places, each time independently of the others. Heads is $1$, tails is $0$. Then calculate with these numbers modulo $2$, so that $1 + 1 = 0$. Can the matrix be inverted?
 
 It can, unless [some of its columns add up to zero][^sums]. There are $2^{100} - 1$ ways to choose one column or more. For each choice the sum is zero with the chance $2^{-100}$, because the last column of the choice would have to be exactly the sum of the others, in all hundred places. So there are $2^{100} - 1$ dangers, and each has the chance $2^{-100}$. *On the average about one of them comes true, and one is enough to spoil the matrix.*
 
@@ -39,7 +39,7 @@ Let $F$ be a field and $n \ge 1$. For every two ordered bases $(v_1, \dots, v_n)
 If one starts from the standard basis, $g$ is the matrix with the columns $w_1, \dots, w_n$.
 :::
 
-A set whose elements are [carried to one another in exactly one way][^torsor] by a group has as many elements as the group. No basis is the first one. But as soon as we choose one, and in $F^n$ we have chosen it by writing coordinates, the bases and the matrices are the same thing.
+If the elements of a set that is not empty are [carried to one another in exactly one way][^torsor] by a group, the set has as many elements as the group: fix an element $x$, and each element is $gx$ for exactly one $g$. In general the group gives no reason to prefer one basis. But as soon as we choose one, and in $F^n$ we have chosen it by writing coordinates, the bases and the matrices are the same thing.
 
 [^torsor]: Such a set is called a *torsor*. The hours on a clock are one for the group of the turns: [What is a set without an origin?](/read/dev.grp.actions.torsors.fibre-of-multiplication)
 
@@ -66,7 +66,9 @@ So let us ask again what the old vectors forbid. If $v_1, \dots, v_k$ are indepe
 :::atom grp.linear.count-independent-tuples | How many independent lists there are
 Let $F$ be a field with $q$ elements and $0 \le k \le n$. The number of independent lists $(v_1, \dots, v_k)$ of vectors of $F^n$ is
 
-$$(q^n - 1)(q^n - q)(q^n - q^2) \cdots (q^n - q^{k-1}) .$$
+$$\prod_{0 \le i < k} (q^n - q^i) = (q^n - 1)(q^n - q)(q^n - q^2) \cdots (q^n - q^{k-1}) .$$
+
+For $k = 0$ the product has no factor and is $1$. This counts the empty list.
 :::
 
 In a space of dimension $n$ [a list of $n$ independent vectors is a basis](/read/dev.lin.dimension.size.changing-places). So we take $k = n$.
@@ -81,12 +83,12 @@ The group of these matrices is written $GL_n(F)$. Over the field with two elemen
 
 ::drills count
 
-## Only the last columns are in danger
+## Most of the danger lies in the last columns
 
 Back to the coins. Suppose that the first $k$ columns are independent. The next column spoils everything if it falls into their span, and that happens with the chance $\frac{2^k}{2^{100}}$. For the first column this is $2^{-100}$. It stays tiny for a long time. The last column but one falls with the chance $\frac14$, and the last with the chance $\frac12$. [So nearly the whole danger lies in the last few columns][^danger], and there are always only a few of these, however large the matrix is.
 
 [^danger]: ![danger]
-  The chance that the next column of a square with ten columns spoils everything, if the columns before it are independent.
+  The chance that the next column of a square with ten columns spoils everything, if the columns before it are independent. It doubles at each step, and the first bars are so low that one can hardly see them.
 
 For a field with $q$ elements divide the number of invertible matrices by the number $q^{n^2}$ of all matrices, one factor $q^n$ for each column. The factor for the column after $k$ others becomes $1 - q^{k-n}$. So the share of the invertible matrices is
 
@@ -117,13 +119,13 @@ Let $F$ be a field with $q$ elements. The share $P_n(q)$ of the invertible matri
 $$1 - \frac1q - \frac1{q^2} < P_\infty(q) < \Bigl(1 - \frac1q\Bigr)\Bigl(1 - \frac1{q^2}\Bigr) .$$
 :::
 
-For $q = 2$ the bounds are $\frac14$ and $\frac38$. The product itself, calculated for $n = 100$, is $0.2888$ to four places. *So about $29$ of a hundred matrices can be inverted.* If you take $q = 101$ in place of $2$, about $99$ of a hundred can.
+For $q = 2$ the bounds are $\frac14$ and $\frac38$. The product itself, calculated for $n = 100$, is $0.2888$ to four places. The limit is hardly smaller: all factors after the hundredth together are at least $1 - \sum_{j > 100}2^{-j} = 1 - 2^{-100}$. *So about $29$ of a hundred matrices can be inverted.* If you take $q = 101$ in place of $2$, about $99$ of a hundred can.
 
 ::live grp-linear/own-coins
 
 ## One danger on the average
 
-But on the average one sum of columns is zero. How can $29$ matrices in a hundred have none?
+But on the average $1 - 2^{-100}$ sums of columns are zero, so almost one. How can $29$ matrices in a hundred have none?
 
 Look at a matrix in which two choices of columns have the sum zero. Add the two sums. The columns that stand in both cancel, and there is [a third choice with the sum zero][^third]. So the number of vanishing sums can be $0$ or $1$ or $3$, but never $2$.
 
@@ -132,12 +134,16 @@ Look at a matrix in which two choices of columns have the sum zero. Add the two 
 :::pause
 Which numbers of vanishing sums are possible? And what does this do to the average?
 +++
-The vectors $x$ with $mx = 0$ form a space with $2^d$ elements, and one of them is $0$. So the number is $2^d - 1$: it is $0, 1, 3, 7$, and so on.
+The vectors $x$ with $mx = 0$ form a space with $2^d$ elements, and one of them is $0$. So the number is $2^d - 1$ with $0 \le d \le n$, and each of these numbers $0, 1, 3, 7, \dots, 2^n - 1$ occurs: take a diagonal matrix with $d$ zeros and $n - d$ ones.
 
-For $n = 100$ the shares are $0.289$ for none, $0.578$ for one, $0.128$ for three, $0.005$ for seven, and nearly nothing for more. The average is about $0.578 + 3 \cdot 0.128 + 7 \cdot 0.005 \approx 1$. The matrices with three or seven make up for those with none.
+For $n = 100$ the [shares][^nullity] are $0.289$ for none, $0.578$ for one, $0.128$ for three, $0.005$ for seven, and nearly nothing for more. The average is about $0.578 + 3 \cdot 0.128 + 7 \cdot 0.005 \approx 1$. The matrices with three or seven make up for almost all that is missing in those with none.
 :::
 
-*An average says how much there is, and not how it is spread.* If the $N = 2^{100} - 1$ dangers had nothing to do with each other, all of them would be avoided with the chance $\bigl(1 - \frac1{N+1}\bigr)^N$, which is about $\frac1e$ or $37$ in a hundred. Here $2$, $4$, $5$ or $6$ vanishing sums never occur, and the shares are others: about $29$ of a hundred matrices have none, and $58$ have exactly one.
+[^nullity]: Let $N(n, k)$ be the number of independent lists of $k$ vectors in $F^n$, for $q = 2$. A space of dimension $d$ has $N(d, d)$ ordered bases, so $F^n$ has $\frac{N(n, d)}{N(d, d)}$ subspaces of dimension $d$. How many matrices have such a subspace as the set of all $x$ with $mx = 0$? Extend a basis of it to a basis of $F^n$. The $n - d$ new vectors must have independent images, which gives $N(n, n - d)$ matrices. So the share is $\frac{N(n, d)\,N(n, n - d)}{N(d, d)\,2^{n^2}}$. For $n = 100$ all $d \ge 4$ together have the share $0.00005$.
+
+*An average says how much there is, and not how it is spread.* If the $N = 2^{100} - 1$ dangers were independent of each other, all of them would be avoided with the chance $\bigl(1 - \frac1{N+1}\bigr)^N$, which is [about $\frac1e$][^euler] or $37$ in a hundred. Here $2$, $4$, $5$ or $6$ vanishing sums never occur, and the shares are others: about $29$ of a hundred matrices have none, and $58$ have exactly one.
+
+[^euler]: The chance is $\bigl(1 + \frac1N\bigr)^{-N}$. The integral of $\frac1t$ from $1$ to $1 + \frac1N$ is $\log\bigl(1 + \frac1N\bigr)$ and lies between $\frac1{N+1}$ and $\frac1N$. So the chance lies between $e^{-1}$ and $e^{-N/(N+1)} = e^{-1}e^{1/(N+1)} < e^{-1}\bigl(1 + \frac1N\bigr)$, and it differs from $\frac1e$ by less than $\frac1N$.
 
 ## The matrices of determinant one
 
@@ -151,7 +157,7 @@ Let $F$ be a field with $q$ elements and $n \ge 1$. For every $d \ne 0$ in $F$ t
 $$\frac{(q^n - 1)(q^n - q) \cdots (q^n - q^{n-1})}{q - 1} .$$
 :::
 
-So the determinant of a random *invertible* matrix is a fair choice among the $q - 1$ numbers. The value $0$ does not join in this.
+So if one chooses fairly among all *invertible* matrices, the determinant is a fair choice among the $q - 1$ numbers. The value $0$ does not join in this.
 
 ::drills determinants
 
@@ -178,9 +184,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - An invertible matrix is an ordered basis, written as a list of columns. Exactly one invertible matrix carries a given basis to another given one.
 - Count a basis vector by vector. The next vector has to avoid the span of the old ones, and the size of this span depends only on their number.
-- Over a finite field a random large matrix is invertible with a chance that has a positive limit. The danger lies in the last few columns.
+- Over a finite field a large matrix, with all entries chosen uniformly and independently, is invertible with a chance that has a positive limit. Most of the danger lies in the last few columns.
 - An average of one does not mean that it happens nearly always. Ask how the number is spread. Some matrices have three vanishing sums or more, and others have none.
-- Each determinant other than $0$ belongs to equally many matrices.
+- Over a finite field each determinant other than $0$ belongs to equally many matrices.
 :::
 
 ## Problems
@@ -194,13 +200,13 @@ Let $F$ be a field with $q$ elements and $n \ge 1$. We count the $n \times n$ ma
 
 (b) Fix a line $\ell$. How many matrices $m$ have $\ell$ as the set of all $x$ with $mx = 0$?
 
-(c) Compare the result with the number of invertible matrices. For coins, $q = 2$, what happens to the quotient when $n$ is large?
+(c) Multiply (a) by (b) to count all matrices of rank $n - 1$. Divide this number by the number of invertible matrices. For coins, $q = 2$, what happens to the quotient when $n$ is large?
 +++ hint
 (b) Take a basis of $F^n$ that begins with a vector of $\ell$. Where may its other vectors go?
 +++
 (a) Each line has $q - 1$ vectors other than $0$, and two different lines share only $0$. So there are $\frac{q^n - 1}{q - 1}$ lines.
 
-(b) Let $b_1, \dots, b_n$ be a basis with $b_1$ on $\ell$. A linear map is given by the images of the $b_i$. We need $mb_1 = 0$, and the images of $b_2, \dots, b_n$ must be independent. Otherwise some $c_2b_2 + \dots + c_nb_n \ne 0$ would go to $0$ too, and it is not on $\ell$. Conversely, if they are independent, only the multiples of $b_1$ go to $0$. So there are $(q^n - 1)(q^n - q) \cdots (q^n - q^{n-2})$ such matrices, the number of independent lists of length $n - 1$.
+(b) Let $b_1, \dots, b_n$ be a basis with $b_1$ on $\ell$. A linear map is given by the images of the $b_i$. We need $mb_1 = 0$, and the images of $b_2, \dots, b_n$ must be independent. Otherwise some $c_2b_2 + \dots + c_nb_n \ne 0$ would go to $0$ too, and it is not on $\ell$. Conversely, if they are independent, only the multiples of $b_1$ go to $0$. So there are $(q^n - 1)(q^n - q) \cdots (q^n - q^{n-2})$ such matrices, the number of independent lists of length $n - 1$. (For $n = 1$ this is $1$, for the empty list: only the zero matrix.)
 
 (c) Together there are $\frac{q^n - 1}{q - 1}(q^n - 1) \cdots (q^n - q^{n-2})$ matrices. The number of invertible ones has one more factor $q^n - q^{n-1} = q^{n-1}(q - 1)$ in place of the first fraction. So the quotient is
 $$\frac{q^n - 1}{q^{n-1}(q - 1)^2} .$$
@@ -208,7 +214,7 @@ For $q = 2$ it is $2 - 2^{1-n}$, and this tends to $2$. *A large square of coins
 :::
 
 :::write not-a-field proof | When not every number can be divided by
-A square matrix of whole numbers modulo $m$ can be inverted, modulo $m$, exactly if its determinant has an inverse modulo $m$. (For the field case this is familiar. In general it follows from the formula for the inverse, and you may use it.)
+A square matrix of whole numbers modulo $m$ can be inverted, modulo $m$, exactly if its determinant has an inverse modulo $m$. (For the field case this is familiar. In general, if the determinant has an inverse, the formula for the inverse matrix works. And if $AB = 1$ modulo $m$, then $\det A \cdot \det B = 1$ modulo $m$. You may use this.)
 
 (a) How many invertible $2 \times 2$ matrices are there modulo $4$? Compare them with the matrices modulo $2$.
 
@@ -222,5 +228,5 @@ A square matrix of whole numbers modulo $m$ can be inverted, modulo $m$, exactly
 
 (b) A remainder modulo $6$ is known from its remainders modulo $2$ and modulo $3$, and every pair of these occurs. This is compatible with sums and products, so also with determinants. A determinant is invertible modulo $6$ exactly if it is neither $0$ modulo $2$ nor $0$ modulo $3$. So there are $6 \cdot 48 = 288$, because there are $(9 - 1)(9 - 3) = 48$ modulo $3$. The share of $288$ in $6^4 = 1296$ is $\frac29 = \frac38 \cdot \frac{16}{27}$.
 
-(c) As in (a), for a power $p^k$ a number is invertible modulo $p^k$ exactly if $p$ does not divide it. Every matrix modulo $p$ comes from equally many modulo $p^k$. So the share is the same as modulo $p$, that is $\bigl(1 - \frac1p\bigr)\bigl(1 - \frac1{p^2}\bigr)$. As in (b), a matrix modulo $m$ is the same as a choice of one matrix modulo each of the prime powers that make up $m$, and it is invertible exactly if all of them are. So the shares are multiplied.
+(c) First let $m = p^k$ be a power of a prime. If $p$ divides $a$, then $p$ divides every multiple of $a$, and no multiple is $1$ modulo $p^k$. If $p$ does not divide $a$, then $p^k$ divides $a(x - y)$ only if it divides $x - y$. So the products $ax$ are different for different $x$ modulo $p^k$, and one of them is $1$. Hence a number is invertible modulo $p^k$ exactly if $p$ does not divide it, and a matrix is invertible modulo $p^k$ exactly if it is invertible modulo $p$. Every matrix modulo $p$ comes from equally many modulo $p^k$. So the share is the same as modulo $p$, that is $\bigl(1 - \frac1p\bigr)\bigl(1 - \frac1{p^2}\bigr)$. Now let $m$ be the product of powers $p_i^{k_i}$ of different primes. Send a number modulo $m$ to its remainders modulo all the $p_i^{k_i}$. Two numbers with the same remainders have a difference that all $p_i^{k_i}$ divide, and so $m$ divides it. Hence different numbers have different lists of remainders. There are $m$ numbers and $m$ lists, so every list occurs exactly once. This is compatible with sums and products. So a matrix modulo $m$ is the same as a choice of one matrix modulo each $p_i^{k_i}$. Its determinant is invertible exactly if it is invertible modulo each $p_i^{k_i}$, so the matrix is invertible exactly if all the chosen ones are. So the shares are multiplied.
 :::

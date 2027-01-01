@@ -69,6 +69,13 @@ references:
 - prob.chains.reversible
 - tech.dualise-the-statement
 - tech.exchange-the-order
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: For an operator on a real or complex inner product space it is the matching operation that moves the operator to the other partner.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Under an integral it moves a derivative to the other factor, with the opposite sign and the boundary terms needed later.
 grain: tactic
 parts:
 - id: cue

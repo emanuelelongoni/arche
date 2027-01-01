@@ -18,3 +18,10 @@ source_proof_group:
 - grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group
 references:
 - grp.permutations.class-splitting-in-an
+requires:
+- atom: grp.zoo.a4-elements-and-classes.proof-centraliser-of-a-three-cycle
+  capability: read
+  reason: The comparison uses the centraliser proof's count of class sizes from $S_4$ and its subsequent naming of the elements.
+- atom: grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group
+  capability: read
+  reason: The comparison uses the decomposition $A_4 = V\langle x\rangle$ by which this proof cuts the conjugating elements down to four.

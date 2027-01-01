@@ -16,3 +16,10 @@ source:
 references:
 - grp.linear.order-of-gl
 - grp.pgroups.burnside-basis
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: The criterion that $(x, y)$ generates $D_4$ exactly when $(\pi(x), \pi(y))$ is an ordered basis of $D_4/\Phi(D_4)$ is Burnside's basis theorem.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The number $(4-1)(4-2)=6$ of ordered bases and $|GL_2(\mathbb{F}_2)|=6$ use the order formula for $GL_n(\mathbb{F}_q)$.

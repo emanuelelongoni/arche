@@ -9,7 +9,7 @@ import "./solids.css";
 export default function Sums() {
   const [i, go] = useState(0);
   const [taken, take] = useState<number[]>([]);
-  const [found, find] = useState<number[]>([]);
+  const [found, find] = useState<number[]>([1]);
   const g = CLASSES[i];
   const count = (t: number[]) => 1 + t.reduce((s, j) => s + g.classes[j].size, 0);
   const sum = count(taken);
@@ -21,7 +21,7 @@ export default function Sums() {
   };
   return (
     <>
-      <Choose names={CLASSES.map((x) => x.name)} at={i} on={(j) => (go(j), take([]), find([]))} label="Solid" />
+      <Choose names={CLASSES.map((x) => x.name)} at={i} on={(j) => (go(j), take([]), find([1]))} label="Solid" />
       <p>The identity is always in. Add whole classes.</p>
       <div className="choose" role="group" aria-label="Classes">
         {g.classes.map((c, j) => (

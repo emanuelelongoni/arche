@@ -21,6 +21,34 @@ references:
 - grp.cosets.lagrange
 - grp.zoo.order-two-forced
 - x.grp.zoo.cyclic-groups-and-integers.03
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness builds $G$ as a direct product, so the coordinatewise addition is needed to see that adding any element of $K$ to itself gives $(0,0)$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The factors $\mathbb{Z}/4$ and $\mathbb{Z}/2$ are groups of orders $4$ and $2$, which fixes the residues and the order $8$ of $G$.
+- atom: grp.products.product-abelian-iff
+  capability: recognise
+  reason: Because both factors are abelian, the product criterion gives that $G$ is abelian, which the witness uses to declare every subgroup normal.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The check that $K$ contains $(0,0)$, is closed under addition and has every element as its own inverse uses the subgroup tests.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction between $H$ and $K$ turns on $(1,0)$ having order $4$ while every element of $K$ has order at most $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem converts the listed sizes of $H$ and $K$ and the order of $G$ into the stated index $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness forms $G/H$ and $G/K$ as coset groups of normal subgroups, so the quotient-group construction is needed.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: Both quotient groups have order $2$, so the forced table of a group of order $2$ shows that $G/H$ and $G/K$ are isomorphic.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The conclusion $H \not\cong K$ uses that an isomorphism preserves element orders, since $(1,0)$ has order $4$ in $H$ while $K$ has no element of order $4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B3.lean
   declaration: Arche.Lessons.Sol.L8.B3.quotients_not_subgroups

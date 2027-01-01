@@ -23,7 +23,7 @@ export default function OwnHinge() {
   const F = Math.sqrt(sixteen(at)) / 4;
   const other = Math.sqrt(Math.max(0, 2 * (a * a + b * b) - at * at));
   const v = seen(34, [0, 1.6]);
-  /** The hinge above the middle of the thread, and the free ends on the line below. */
+  /** The middle of the thread is at 0, and the hinge is not below the thread. */
   const bent = (x: number): [P, P, P] => {
     if (x < 1e-9) return [[0, 0], [0, 0], [0, a]];
     const p = (x * x + a * a - b * b) / (2 * x);
@@ -34,11 +34,21 @@ export default function OwnHinge() {
   const same = Math.abs(other - at) < 0.05;
   const right = Math.abs(at * at - a * a - b * b) < 0.05 * at;
   const none = F < 1e-6;
+  /** A number that is exact with two decimals, or its rounded value with a word that says so. */
+  const about = (x: number) => `${Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? "" : "about "}${dec(x, 2)}`;
+  /** The root of a number that has at most two decimals. */
+  const root = (x: number) => {
+    const y = Math.sqrt(x);
+    return Math.abs(y * 10 - Math.round(y * 10)) < 1e-6 ? dec(y, 1) : `√${dec(x, 2)}`;
+  };
+  const best = Math.abs(at * at - a * a - b * b) < 1e-6;
   const says = none
     ? "The rods lie in one line. There is no area."
     : right
-      ? `The angle is right${Math.abs(at * at - a * a - b * b) < 1e-6 ? "" : ", or nearly so"}. No opening gives a larger area.`
-      : `The ends are ${dec(at, 1)} apart. The area is ${dec(F, 2)}, and with the ends ${dec(other, 2)} apart it would be the same.`;
+      ? best
+        ? "The angle is right. No opening gives a larger area."
+        : `The angle is nearly right. The area is largest if the ends are ${root(a * a + b * b)} apart.`
+      : `The ends are ${dec(at, 1)} apart. The area is ${about(F)}, and with the ends ${root(2 * (a * a + b * b) - at * at)} apart it would be the same.`;
   return (
     <>
       <Choose names={RODS.map(([p, q]) => `${p} and ${q}`)} at={k} on={(i) => { choose(i); open(i === 0 ? 6 : i === 1 ? 3 : 5); }} label="The lengths of the rods" />
@@ -52,7 +62,7 @@ export default function OwnHinge() {
           <circle className="spot" cx={v.x(h)} cy={v.y(h)} r={6} />
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p className="big">{dec(F, 2)}</p>
+          <p className="big">{about(F)}</p>
           <p>{says}</p>
           <p>
             {a}² + {b}² − {dec(at, 1)}² = {dec(a * a + b * b - at * at, 2)}. {right || none ? "" : `For the other opening the same number has the opposite sign.`}

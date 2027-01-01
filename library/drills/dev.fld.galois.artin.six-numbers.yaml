@@ -54,7 +54,7 @@ piles:
     - 2
     - 4
     - 4
-    explanation: 'The groups have $2$, $4$ and $4$ elements. In the second case $x\mapsto ix$ has the order $4$, since $i^4=1$. It does not matter that
+    explanation: 'The groups have $2$, $4$ and $4$ elements. In the second case the fourth power of $x\mapsto ix$ is the identity, and its square is $x\mapsto-x$, which is not the identity. So the order is $4$. It does not matter that
       the field of functions is infinite over $\mathbb{C}$, or how the fixed functions look. Only the number of elements of the group counts, and not the
       number of the substitutions that are given: in the second case one substitution generates four, and in the third case two do.'
     lean:
@@ -84,7 +84,7 @@ piles:
   title: Add up over the group
   show: 2
   place: after the theorem on orbit sums
-  note: '*An orbit sum is always fixed, but it may be $0$ or a constant.* Try several elements. For a basis at least one sum is not $0$.'
+  note: '*An orbit sum is always fixed, but it may be $0$ or a constant.* Try several elements. For a basis of $L$ over the fixed field $L^G$ at least one sum is not $0$.'
   items:
   - id: dev.fld.galois.artin.six-numbers/sum-values
     marks:
@@ -162,7 +162,7 @@ piles:
     - $T(ka)=kc$.
     - ''
     - $T(a+k-c)=c+|G|(k-c)$.
-    - $T$ does not respect quotients.
+    - There is no such rule for quotients. If $G$ is trivial on $\mathbb{F}_5$, then $T(a)=a$. For $a=2$ and $k=1$ the sum $T(\frac ka)$ is $3$ and not $1$.
     answer: 1
     explanation: $\frac kc$ is fixed, so $T\left(\frac kca\right)=\frac kcT(a)=k$.
     lean:

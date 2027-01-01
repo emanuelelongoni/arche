@@ -6,6 +6,9 @@ commission: colourings in docs/proposals/levels/designs/orbit-counting.yaml
 purpose: >-
   For a reader who can count orbits by averaging fixed points: how the cycles of a symmetry tell how many colourings
   it leaves unchanged, and how one counts necklaces, bracelets and coloured cubes from this without drawing them.
+mathematics: dev.grp.actions.orbit-counting.colourings/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.actions.free-action, capability: read}
@@ -100,6 +103,8 @@ $$\frac{1}{6}\left(1 \cdot 2^6 + 1 \cdot 2^3 + 2 \cdot 2^2 + 2 \cdot 2^1\right) 
 
 ::drills necklaces
 
+::live grp-actions/necklace
+
 The formula for a prime says something else on the side. The number of necklaces is a whole number. So $p$ divides $k^p - k$ for every prime $p$ and every positive integer $k$. This is Fermat's little theorem, and we have proved it with beads.
 
 ## Bracelets
@@ -144,6 +149,8 @@ Go round clockwise, and count the white beads between one black bead and the nex
 :::
 
 ::drills bracelets
+
+::live grp-actions/necklace show=mirror
 
 ## Cubes
 

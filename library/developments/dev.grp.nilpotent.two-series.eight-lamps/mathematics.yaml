@@ -9,11 +9,26 @@
     scope: To be written.
 - id: even-after-one
   place: Twice as far
-  claim: 'For every $f : \mathbb{Z}/n \to \mathbb{F}_2$ the function $Df$ has an even number of values $1$ (for $n = 1$ it is $0$), and each function has
+  claim: 'Let $n \ge 1$. For every $f : \mathbb{Z}/n \to \mathbb{F}_2$ the function $Df$ has an even number of values $1$ (for $n = 1$ it is $0$), and each function has
     at most two preimages under $D$.'
   lean:
     status: open
     scope: To be written.
+- id: six-lamps
+  place: Note on the first two ticks in "Twice as far"
+  claim: For $n = 6$ one has $D^8 = D^2$. The map $D$ is not injective, it is not injective on its image, and it is injective on the image of $D^2$.
+  lean:
+    status: open
+    scope: To be written.
+- id: lamps-commutator
+  place: Note on eight rounds in "Counting from above"
+  claim: 'In the group of the patterns $f : \mathbb{Z}/n \to \mathbb{F}_2$ and the turns, with $Sf = tft^{-1}$, one has $[ft^a, gt^b] = (1 + S^b)f + (1 + S^a)g$.
+    After $m \ge 1$ rounds of nested commutators one has an element of the image of $(1 + S)^m$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/EasyPieces/LampsCommutator.lean
+    declaration: Arche.Lessons.EasyPieces.LampsCommutator.main
+    scope: "For every positive n, with the group as a semidirect product of patterns and turns: the formula for the commutator, that the turn acts as the shift, and that a commutator of m + 1 elements has no turn and a pattern in the image of (1+S)^m."
 - id: triangle-forever
   place: The tick is a commutator
   claim: In the dihedral group with $srs^{-1} = r^{-1}$ one has $[r^k, s] = r^{2k}$, where $[a, b] = aba^{-1}b^{-1}$. If $r^3 = e$, then $[[r, s], s] =

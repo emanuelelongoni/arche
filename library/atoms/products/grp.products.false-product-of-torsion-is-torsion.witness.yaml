@@ -12,3 +12,16 @@ source:
   last: 478
 refutes: grp.products.false-product-of-torsion-is-torsion
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The element $z = (1, 1, 1, \dots)$ lives in the direct product of the groups $G_n$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Each $G_n = \mathbb{Z}/n$ is the cyclic group of residues modulo $n$.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Since every $G_n$ is finite, each element of each factor has finite order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: That $mz \neq 0$ for every $m \ge 1$ is what shows that $z$ has infinite order.

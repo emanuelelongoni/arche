@@ -24,6 +24,19 @@ references:
 - grp.pgroups.normal-of-order-p-central
 - tech.count-fixed-points-mod-p
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.cyclic-over-central
+  capability: apply
+  reason: With $K=N\cap Z(G)$ lying in $Z(N)$, the quoted theorem yields only that $N$ is abelian.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness is the group $D_4$, where $srs^{-1}=r^{-1}\ne r$ while $N=\langle r\rangle$ has order $4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The normality of $N=\langle r\rangle$ in $D_4$ is obtained from its index $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Membership in the centre is used to see $r\notin Z(D_4)$ and to identify the two elements of $N\cap Z(D_4)$.
 annotations:
   technique_note:
   - None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks, are

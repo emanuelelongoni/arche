@@ -26,7 +26,7 @@ Add $1$ again and again: $1$, $1 + 1$, $1 + 1 + 1$. When does one come back to $
 +++ Another hint
 If one comes back after three steps, then $0$, $1$ and $1 + 1$ are three of the signs. What is the fourth sign plus $1$?
 +++ Ours
-The sums $0$, $1$, $1 + 1$, … cannot all be different. If two of them are equal, subtract the shorter from the longer. So some sum of ones is $0$. Take the shortest, with $m$ ones. We have $m \le 4$.
+The sums $0$, $1$, $1 + 1$, … cannot all be different. If two of them are equal, subtract the shorter from the longer. So some sum of at least one $1$ is $0$. Take the shortest of these, with $m$ ones. We have $2 \le m \le 4$, since $1 \ne 0$.
 
 $m = 4$ is impossible: $(1 + 1)(1 + 1) = 0$, but $1 + 1 \ne 0$. If $m = 3$, let $x$ be the sign that is not among $0$, $1$, $1 + 1$. Then $x + 1$ is not $x$, and it is not one of the other three, since $x$ would then be one of them as well. There is no fifth sign. So $m = 2$, and $1 + 1 = 0$. So $x + x = x(1 + 1) = 0$ for each $x$.
 
@@ -35,16 +35,16 @@ Now $a + 1$ is not $a$, not $1$ and not $0$. So $a + 1 = b$, and the whole addit
 For $a \cdot a$ the values $0$ and $a$ are excluded, since one could divide by $a$. If $a \cdot a = 1$, then $(a + 1)(a + 1) = 1 + a + a + 1 = 0$, and so $a + 1 = 0$. This is false. So $aa = b$. Then $ab = a(a + 1) = b + a = 1$, and $bb = b(a + 1) = 1 + b = a$.
 :::
 
-The piece says that these tables do obey all rules. So there is a world with four numbers. We call a set of numbers with all these rules a **field**, and a finite one also a *world*.
+The piece says that these tables do obey all rules. So there is a world with four numbers. We call a set of numbers with all these rules, in which $0 \ne 1$, a **field**, and a finite one also a *world*.
 
 With a prime number $p$ of signs one has the remainders modulo $p$. There is $2$, $3$, $4$, $5$, $7$. And six?
 
 :::try prime
-Let a world be given, and let $m$ be the smallest number of ones whose sum is $0$. Show that $m$ is a prime number.
+Let a world be given, and let $m \ge 1$ be the smallest positive number of ones whose sum is $0$. Show that $m$ is a prime number.
 +++ A hint
 The case $m = 4$ above shows how.
 +++ Ours
-$m = 1$ would say $1 = 0$, and this is excluded, since one can divide by $1$. If $m = rs$ with $1 < r, s < m$, then the sum of $r$ ones times the sum of $s$ ones is the sum of $m$ ones, that is, $0$. Neither factor is $0$. But in a field a product of two such factors is not $0$: divide by one of them.
+$m = 1$ would say $1 = 0$, and this is excluded. If $m = rs$ with $1 < r, s < m$, then the sum of $r$ ones times the sum of $s$ ones is the sum of $m$ ones, that is, $0$. Neither factor is $0$. But in a field a product of two such factors is not $0$: divide by one of them.
 :::
 
 :::try powers
@@ -75,7 +75,7 @@ So we need irreducible polynomials modulo $p$, one of each degree. Numbers witho
 :::piece sieve
 :::
 
-*Here are all polynomials modulo $2$, written by their coefficients:* $1011$ *stands for* $x^3 + x + 1$. *Press one that is not crossed out, and all its proper multiples disappear.* Which ones are left, and how many are there of each degree?
+*Here are all polynomials modulo $2$ of the degrees $1$ to $5$, written by their coefficients:* $1011$ *stands for* $x^3 + x + 1$. *Press one that is not crossed out, and all its proper multiples among them are crossed out.* Which ones are left, and how many are there of each degree?
 
 One finds $2$, $1$, $2$, $3$, $6$ for the degrees $1$ to $5$. So far the sieve has never run dry. But nobody writes down all polynomials of degree $100$. How can one be sure that something is left?
 
@@ -93,7 +93,7 @@ On the left the coefficient of $z^n$ is the number of polynomials of degree $n$ 
 :::
 
 :::try balance
-Derive from it that $q^n$ is the sum of $dN_d$ over all divisors $d$ of $n$.
+Let $n \ge 1$. Derive from it that $q^n$ is the sum of $dN_d$ over all positive divisors $d$ of $n$.
 +++ A hint
 The left side is $\frac1{1 - qz}$, and the bracket is $\frac1{1 - z^d}$. A product becomes a sum if one takes $z\frac{F'}F$ for each series $F$.
 +++ Ours
@@ -107,7 +107,7 @@ The number $dN_d$ contributes to $z^n$ exactly if $d$ divides $n$.
 For $q = 2$ and $n = 6$ this is $64 = 1 \cdot 2 + 2 \cdot 1 + 3 \cdot 2 + 6N_6$. So $N_6 = 9$, and nobody had to sieve.
 
 :::try left
-Show that $N_n \ge 1$ for every $n$ and every $q$.
+Show that $N_n \ge 1$ for every $n \ge 1$ and for every finite field, whatever its number $q$ of elements.
 +++ A hint
 How much can the smaller divisors use up?
 +++ Ours
@@ -115,7 +115,7 @@ For $n = 1$ we have $N_1 = q$. Let $n > 1$. Each summand is at most the whole, s
 $$nN_n \ge q^n - (q + q^2 + \dots + q^{n-1}) = q^n - \frac{q^n - q}{q - 1} \ge q^n - (q^n - q) = q > 0 .$$
 :::
 
-So there is a world with $p^n$ numbers for every prime $p$ and every $n$. And they are not even rare. The smaller divisors of $n$ use up at most $q + q^2 + \dots + q^{\lfloor n/2 \rfloor} < 2q^{n/2}$ of the $q^n$. So of the polynomials of a large degree $n$ about one in $n$ is irreducible. There is also [an exact formula](A:nt.functions.irreducible-count).
+So there is a world with $p^n$ numbers for every prime $p$ and every $n \ge 1$. And irreducible polynomials are not even rare. The smaller divisors of $n$ use up at most $q + q^2 + \dots + q^{\lfloor n/2 \rfloor} < 2q^{n/2}$ of the $q^n$. So of the polynomials of a large degree $n$ about one in $n$ is irreducible. There is also [an exact formula](A:nt.functions.irreducible-count).
 
 There are usually many of them. For $8$ numbers one can take $x^3 + x + 1$ or $x^3 + x^2 + 1$. Are these two worlds, or two descriptions of one? With $8$ numbers one can settle it by trying. With $2^{100}$ one cannot, and a world does not say from which polynomial it was made. One needs something that is true in *every* world with $q$ numbers.
 
@@ -136,7 +136,7 @@ In $K$ one has $t^q = t$ with $q = p^n$. What does this say about $f$ and $x^q -
 +++ Another hint
 If $s$ is a root of $f$ in $L$, send $c_0 + c_1t + \dots$ to $c_0 + c_1s + \dots$.
 +++ Ours
-$t^q - t = 0$ in $K$ means that the remainder of $x^q - x$ on division by $f$ is $0$. So $f$ divides $x^q - x$. In $L$ the polynomial $x^q - x$ is a product of factors $x - c$. So $f$ is a product of some of them, and it has a root $s$ in $L$.
+$t^q - t = 0$ in $K$ means that the remainder of $x^q - x$ on division by $f$ is $0$. So $f$ divides $x^q - x$. In $L$ the polynomial $x^q - x$ is a product of factors $x - c$. So $f$ is a number times a product of some of them, at least one, and it has a root $s$ in $L$.
 
 The map $c_0 + c_1t + \dots + c_{n-1}t^{n-1} \mapsto c_0 + c_1s + \dots + c_{n-1}s^{n-1}$ keeps sums. It keeps products, because $f(s) = 0$, so that replacing by the remainder does no harm. Two different elements have different images: if $u \ne 0$ went to $0$, then $1 = u \cdot \frac1u$ would go to $0$, but it goes to $1$. Both sides have $p^n$ elements. So every element of $L$ is reached.
 :::
@@ -145,10 +145,10 @@ The map $c_0 + c_1t + \dots + c_{n-1}t^{n-1} \mapsto c_0 + c_1s + \dots + c_{n-1
 For every prime $p$ and every $n \ge 1$ there is a field with $p^n$ elements, and any two of them differ only in the names of their numbers.
 :::
 
-One writes $\mathbb{F}_q$ for [the field with $q$ elements](A:fld.power.one-field). It is *the* field, although nobody has to say which polynomial was used. For infinite fields the number of elements says very little: the fractions and the numbers $u + v\sqrt2$ with fractions $u$ and $v$ can both be put in a list, and they are different fields.
+One writes $\mathbb{F}_q$ for [the field with $q$ elements](A:fld.power.one-field). It is *the* field, although nobody has to say which polynomial was used. For infinite fields the number of elements says very little: the fractions and the numbers $u + v\sqrt2$ with fractions $u$ and $v$ can both be put in a list. For each $N = 1, 2, 3, \dots$ write down the finitely many $u + v\sqrt2$ in which the numerators and denominators of $u$ and $v$ have at most the size $N$, and leave out what is there already. With $v = 0$ this lists the fractions. But no change of names turns one field into the other. It would keep $1$ and so $2 = 1 + 1$, and only the second field contains a solution of $x^2 = 2$. For if a fraction $\frac ab$ in lowest terms were one, then $a^2 = 2b^2$. So $a$ would be even, then $b$ too, and the fraction would not be in lowest terms.
 
 :::read R:dev.fld.power.one-field.eight-elements | Is there a field with $8$ elements, and is there only one?
-Here the same is done the other way round: one does not look for a polynomial at all, but takes all solutions of $x^q = x$ and finds that they are a field by themselves.
+Here the same is done the other way round: one does not look for an irreducible polynomial at all. One takes a field in which $x^q - x$ falls into factors of degree $1$, with $q = p^n$ and where $p$ ones are $0$, and finds that the solutions of $x^q = x$ in it are a field by themselves.
 :::
 
 :::answer 1
@@ -167,20 +167,20 @@ All twelve numbers other than $0$ have come, each once. Write them round a circl
 
 *Turn the inner ring until its $1$ stands at your first number. Look for the second number on the inner ring, and read the product outside.* Then change the world. What must one do to divide?
 
-Turn back: division subtracts the places. The worlds with $8$ and $9$ numbers are not worlds of remainders, and it works there as well. Is that always so? In the world modulo $13$ not every number visits all the others: $3$ gives only $1, 3, 9$. One has to choose the right one. Why is there always a right one?
+Turn back: division subtracts the places. The worlds with $8$ and $9$ numbers are not the clocks with $8$ and $9$ hours, where $2 \cdot 4 = 0$ and $3 \cdot 3 = 0$, and it works there as well. Is that always so? In the world modulo $13$ not every number visits all the others: $3$ gives only $1, 3, 9$. One has to choose the right one. Why is there always a right one?
 
 For $x \ne 0$ let the **order** of $x$ be the smallest $m \ge 1$ with $x^m = 1$. It says how many different places the walk $1, x, x^2, \dots$ visits.
 
 :::try orders
 Let $x$ have the order $m$.
-(a) Show that $x^k = 1$ exactly if $m$ divides $k$. What order has $x^r$, if $r$ divides $m$?
-(b) Let $y$ have the order $n$, and let $m$ and $n$ have no common divisor. Show that $xy$ has the order $mn$.
+(a) Show that $x^k = 1$ exactly if $m$ divides $k$. What order has $x^r$, if $r \ge 1$ divides $m$?
+(b) Let $y$ have the order $n$, and let $\gcd(m, n) = 1$. Show that $xy$ has the order $mn$.
 +++ A hint
 For (b): let $(xy)^k = 1$. Take the $m$th power.
 +++ Ours
-(a) Let $k = sm + e$ with $0 \le e < m$. Then $x^k = x^e$, and this is $1$ only for $e = 0$. If $r$ divides $m$, then $(x^r)^k = 1$ exactly if $m$ divides $rk$, that is, if $\frac mr$ divides $k$. So $x^r$ has the order $\frac mr$.
+(a) Let $k = sm + e$ with $0 \le e < m$. Then $x^k = x^e$, and this is $1$ only for $e = 0$. If $r \ge 1$ divides $m$, then $(x^r)^k = 1$ exactly if $m$ divides $rk$, that is, if $\frac mr$ divides $k$. So $x^r$ has the order $\frac mr$.
 
-(b) $(xy)^{mn} = 1$. Let $(xy)^k = 1$. The $m$th power gives $y^{km} = 1$, so $n$ divides $km$. As $n$ and $m$ have no common divisor, $n$ divides $k$. In the same way $m$ divides $k$. So $mn$ divides $k$.
+(b) $(xy)^{mn} = 1$. Let $(xy)^k = 1$. The $m$th power gives $y^{km} = 1$, so $n$ divides $km$. As $\gcd(m, n) = 1$, $n$ divides $k$. In the same way $m$ divides $k$. So $mn$ divides $k$, again because $\gcd(m, n) = 1$.
 :::
 
 :::try visitall
@@ -196,10 +196,10 @@ So $x^m = 1$ for all $q - 1$ numbers other than $0$. The polynomial $x^m - 1$ ha
 :::
 
 :::law The walk
-In every field with $q$ elements there is a number $g$ whose powers $1, g, g^2, \dots, g^{q-2}$ are all numbers other than $0$, each once.
+In every field with $q$ elements there is a number $g \ne 0$ whose powers $1, g, g^2, \dots, g^{q-2}$ are all numbers other than $0$, each once.
 :::
 
-[Such a $g$](A:grp.abelian.finite-subgroup-of-field-cyclic) is called a primitive element. The law does not say which number it is. One has to try. But if $g$ is one, the others are the $g^k$ for which $k$ and $q - 1$ have no common divisor. Modulo $13$ the walkers are $2$, $2^5 = 6$, $2^7 = 11$ and $2^{11} = 7$.
+[Such a $g$](A:grp.abelian.finite-subgroup-of-field-cyclic) is called a primitive element. The law does not say which number it is. One has to try. But if $g$ is one, then all of them, $g$ included, are the $g^k$ with $\gcd(k, q - 1) = 1$. For $(g^k)^s = 1$ says that $q - 1$ divides $ks$, and the smallest such $s \ge 1$ is $\frac{q-1}{\gcd(k,\,q-1)}$. Modulo $13$ the walkers are $2$, $2^5 = 6$, $2^7 = 11$ and $2^{11} = 7$.
 
 So the products of a world with $q$ numbers are no secret. They are the turns of a circle with $q - 1$ places. But this circle has forgotten the sums. Where on the circle is the sum of $g^i$ and $g^j$?
 
@@ -214,7 +214,7 @@ $g^i + g^j = g^i\,(1 + \dots)$.
 +++ Ours
 (a) For the $k$ with $g^k = -1$, since there is no place for $0$. If $q$ is odd, this is the place opposite to $1$: let $h = g^{(q-1)/2}$, then $h^2 = 1$ and $h \ne 1$, so $h = -1$. If $q$ is a power of $2$, then $-1 = 1$, and it is the place $0$.
 
-(b) $g^i + g^j = g^i(1 + g^{j-i}) = g^{\,i + Z(j-i)}$. One goes from $i$ to $j$, looks up the distance in the list, and turns $i$ by the number that stands there. Where the list is silent, the sum is $0$.
+(b) If one of the two numbers is $0$, the sum is the other one. For all others $g^i + g^j = g^i(1 + g^{j-i})$. One goes from $i$ to $j$ and looks up the distance $j - i$ in the list. If the list is silent there, then $1 + g^{j-i} = 0$, and the sum is $0$. Otherwise the sum is $g^{\,i + Z(j-i)}$: one turns $i$ by the number that stands there.
 :::
 
 *So a whole world is a circle and one list.* For the world with $9$ numbers and a $g$ with $g^2 = g + 1$ this is all:
@@ -228,7 +228,7 @@ At $4$ the list is silent, for $1 + g^4 = 0$.
 
 *Press two numbers on the circle. The piece adds them and shows the triangle that it uses.* Press other pairs with the same distance. What happens to the triangle?
 
-It is turned, and nothing else. For each distance $k$ there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums with this distance are this one in another place. (For $k = 0$, or where the list is silent, only a line or a single point is left of it.) The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* Among the rules of the beginning this is the only one in which both operations occur.
+It is turned, and nothing else. For each distance $k$ there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums of two numbers other than $0$ with this distance are this one in another place. (For $k = 0$, or where the list is silent, only a line or a single point is left of it.) The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* Among the rules of the beginning this is the only one in which both operations occur.
 
 :::try shortlist
 The list has much less in it than it seems. Show for all $k$ for which it is not silent
@@ -266,7 +266,7 @@ There are $k(k - 1)$ pairs of a first and a different second lamp. Each has one 
 
 Finding $5$ lamps on $21$ seats by trying takes a while, and $6$ on $31$ is a test of patience. With a world the solution is written down at once, also for $10$ lamps on $91$ seats. What has a table to do with a field? A table is a circle, and a circle is a walk.
 
-But why should something in the walk happen *exactly once*? What does meet exactly once are two lines in a plane, or two planes through $0$ in a space.
+But why should something in the walk happen *exactly once*? Two different planes through $0$ in a space of dimension $3$ have exactly one line in common.
 
 Let $F$ be a world with $q$ numbers. Take an irreducible polynomial of degree $3$ over $F$, and let $K$ be the field with $q^3$ elements that it makes. It is a space of dimension $3$ over $F$. Let $g$ be a number that visits all of $K$ except $0$.
 
@@ -300,19 +300,21 @@ Suppose that they are equal, and let $h = g^s$. Then $hE = E$. So with each $v$ 
 Let $q$ be a power of a prime. On a round table with $q^2 + q + 1$ seats one can put $q + 1$ lamps such that each distance from $1$ to $q^2 + q$ occurs exactly once.
 :::
 
-James Singer published this in 1938. The library has it among the [difference sets](A:comb.designs.difference-sets). For $q = 2$, with $t^3 = t + 1$ and $g = t$, the plane of $1$ and $t$ contains $1 = g^0$, $t = g^1$ and $t + 1 = g^3$. So the lamps stand at $0$, $1$, $3$. One does not even have to know the world. A plane is where one coordinate is $0$, and for the coordinate a simple rule is enough.
+James Singer published this in 1938. The library has it among the [difference sets](A:comb.designs.difference-sets). For $q = 2$, with $t^3 = t + 1$ and $g = t$, the plane of $1$ and $t$ contains $1 = g^0$, $t = g^1$ and $t + 1 = g^3$. So the lamps stand at $0$, $1$, $3$. One does not even have to know the world. We may choose the plane where the last coordinate is $0$, and for this coordinate a simple rule is enough.
 
 :::try rule
-Let $F$ be the remainders modulo $3$ and $g^3 = g + 2$. (This $g$ visits all $26$ numbers.) Each number of $K$ is $c_0 + c_1g + c_2g^2$. Let $u_k$ be the coefficient $c_2$ of $g^k$. Find a rule that gives $u_{k+3}$ from the numbers before it. Then write down $u_0, \dots, u_{12}$ and put the lamps.
+Let $F$ be the remainders modulo $3$ and $g^3 = g + 2$. Show first that $x^3 - x - 2$ is irreducible and that $g$ visits all $26$ numbers other than $0$. Each number of $K$ is $c_0 + c_1g + c_2g^2$. Let $u_k$ be the coefficient $c_2$ of $g^k$. Find a rule that gives $u_{k+3}$ from the numbers before it. Then write down $u_0, \dots, u_{12}$ and put the lamps.
 +++ A hint
-Multiply $g^3 = g + 2$ by $g^k$ and look at the coefficient $c_2$.
+For the first part calculate $g^9$ and then $g^{13}$. For the rule multiply $g^3 = g + 2$ by $g^k$ and look at the coefficient $c_2$.
 +++ Ours
+For $x = 0, 1, 2$ the value of $x^3 - x - 2$ is $-2 \ne 0$. So this polynomial of degree $3$ has no factor of degree $1$ and is irreducible. We have $g^9 = (g + 2)^3 = g^3 + 8 = g + 1$, so $g^{13} = g^9 g^3 g = (g + 1)(g + 2)g = g^3 - g = 2$. The order of $g$ divides $26$. It does not divide $13$, and it is not $2$, since $g$ is neither $1$ nor $-1$. So it is $26$.
+
 $g^{k+3} = g^{k+1} + 2g^k$, and the coefficient $c_2$ of a sum is the sum of the coefficients. So $u_{k+3} = u_{k+1} + 2u_k$. The beginning is $0, 0, 1$, for the numbers $1$, $g$, $g^2$. So modulo $3$
 $$0,\ 0,\ 1,\ 0,\ 1,\ 2,\ 1,\ 1,\ 2,\ 0,\ 1,\ 1,\ 1 .$$
 The plane of $1$ and $g$ contains $g^k$ exactly if $u_k = 0$. So the lamps stand at $0$, $1$, $3$, $9$.
 :::
 
-Four lamps on thirteen seats, and all one needs is to add and to double. Because this $g$ visits all $26$ numbers, the sequence runs through every pattern of three remainders except $0, 0, 0$ before it repeats. [With such a sequence one can perform a card trick](R:dev.fld.power.longest-sequence.five-cards).
+Four lamps on thirteen seats, and all one needs is to add and to double. Because this $g$ visits all $26$ numbers, the sequence runs through every pattern of three remainders except $0, 0, 0$ before it repeats. For if $g^k = c_0 + c_1g + c_2g^2$, then $u_k, u_{k+1}, u_{k+2}$ are $c_2$, $c_1$, $c_0 + c_2$, and these determine $g^k$. [With such a sequence one can perform a card trick](R:dev.fld.power.longest-sequence.five-cards).
 
 :::try shifts
 Turn the lamps together by $1, 2, \dots, N - 1$ places. Call each of the $N$ positions a *line* and each seat a *point*. Show that two different points lie on exactly one line, and that two different lines have exactly one point in common.
@@ -324,16 +326,16 @@ Let $D$ be the set of lamps, and let $x$ and $x + s$ be two seats, $0 < s < N$. 
 A seat $x$ lies on $D + a$ and on $D + b$ exactly if $x - a$ and $x - b$ are lamps. Their distance is $a - b \ne 0$. There is exactly one pair of lamps with this distance, and so exactly one $x$.
 :::
 
-So a round ruler with at least three lamps is a plane geometry with finitely many points in which all lines meet, and it is so regular that one turn of the table shows all its lines. For seven lamps one would need $43$ seats and a geometry with seven points on each line. [There is none](A:geo.projective.bruck-ryser). The proof uses that $6$ is no sum of two squares. It says nothing about eleven lamps, since $10 = 1 + 9$. *Must the number of lamps be one more than a power of a prime, as soon as there are three of them?* Nobody knows.
+So a round ruler with at least three lamps is a plane geometry with finitely many points in which all lines meet, and it is so regular that one turn of the table shows all its lines. (It is a *projective plane*. For this one also needs four points of which no three are on a line: take two different lines, and on each of them two points that are not their common point.) For seven lamps one would need $43$ seats and a geometry with seven points on each line. [There is none](A:geo.projective.bruck-ryser). The proof uses that $6$ is no sum of two squares. It says nothing about eleven lamps, since $10 = 1 + 9$. *Must the number of lamps be one more than a power of a prime, as soon as there are three of them?* Nobody knows.
 
 # Echoes
 @ How does one hear two things at once?
 
 The lamps measure one shift, round a circle. What if two things are shifted at the same time?
 
-A ship sends twelve short tones into the water, one after the other, each of another height. The echo of a submarine comes back later, and the delay tells how far away it is. If the submarine is moving, all heights are shifted a little, and this tells its speed. The ship wants *both*. So it compares what it hears with copies of its own signal, shifted in time and in height, and asks which copy fits.
+A ship sends twelve short tones into the water, one after the other, each of another height. The echo of a submarine comes back later, and the delay tells how far away it is. If the submarine comes nearer or goes away, all heights are shifted a little, by nearly the same amount if they are close together. This tells how fast the distance changes. The ship wants *both*. So it compares what it hears with copies of its own signal, shifted in time and in height, and asks which copy fits.
 
-Draw the signal as twelve dots on a board, one in each column (time) and one in each row (height). The trouble comes from false copies. If the tones simply climb, one after the other, there is a shifted copy that nearly covers the original. In the noise of the sea nobody can tell the two apart.
+Draw the signal as twelve dots on a board, one in each column (time) and one in each row (height). The trouble comes from false copies. If the tones simply climb, one after the other, there is a shifted copy that nearly covers the original: shift all dots by one column and one row, and eleven of the twelve lie on dots of the original. If there is much noise in the sea, it can be hard to tell the two apart.
 
 :::piece echo
 :::
@@ -352,7 +354,7 @@ $$g^{i+a} = g^i + b , \quad\text{so}\quad g^i\,(g^a - 1) = b .$$
 Let first $a \ne 0$. The columns $i$ and $i + a$ lie between $1$ and $p - 1$. So $|a| < p - 1$, and $g^a \ne 1$. So $g^i$ is determined, and with it $i$, since the powers $g^1, \dots, g^{p-1}$ are different. If $a = 0$, then $b = 0$ modulo $p$. The heights also lie between $1$ and $p - 1$, so $|b| < p - 1$ and $b = 0$. This is not a shift.
 :::
 
-What was needed? A shift in time multiplies the heights by $g^a$, a shift in height adds $b$. Together they ask for a number with $g^i(g^a - 1) = b$, and for $a \ne 0$ at most one $i$ satisfies this. The ladder uses addition for both shifts. There the equation says $a = b$ and does not contain $i$ at all. So either no column fits, or every one that is still on the board after the shift.
+What was needed? A shift in time multiplies the heights by $g^a$, a shift in height adds $b$. Together they ask for a number with $g^i(g^a - 1) = b$, and for $0 < |a| < p - 1$ at most one column $i$ satisfies this. (For larger shifts no column is left on the board.) The ladder uses addition for both shifts. There the equation says $a = b$ and does not contain $i$ at all. So either no column fits, or every one that is still on the board after the shift.
 
 Such patterns are called Costas arrays. John Costas wrote about them in 1965 for sonar, and in the same year Edgar Gilbert published patterns of this kind. The construction with one walker gives boards with $p - 1$ columns. With two walkers one gets other sizes.
 
@@ -370,7 +372,7 @@ Subtract $A$ times the first equation from the second: $(B - A)Y = 1 - A$. If $A
 
 With $q = 9$ this gives a board with $7$ columns, with $q = 32$ one with $30$. Here also the worlds that are no clocks are put to work.
 
-So one can now draw such a world. It is a circle on which a single number walks. Multiplication turns the circle, and addition is a list that says for each place except one where the number stands that is one more. On the circle the sums look like chance. But one rule ties them to the products, and one can divide. So an equation $ax = b$ with $a \ne 0$ has exactly one solution. *That is why the lamps, the tones and the lines of the plane meet once and not twice.*
+So one can now draw such a world. It is a circle on which a single number walks. Multiplication turns the circle, and addition is a list that says for each place except one where the number stands that is one more. On the circle the sums look like chance. But one rule ties them to the products, and one can divide. So an equation $ax = b$ with $a \ne 0$ has exactly one solution. *That is why two different lines of our plane meet exactly once, and why a signal made by one walker or by two meets a copy of itself that is really shifted at most once.*
 
 :::found
 - A circle and one list, and in them a whole world
@@ -425,7 +427,7 @@ The numbers of Fibonacci do not know that they are walking in a world with $p^2$
 
 *The circle shows the places: $k$ stands for $g^k$. Press one. Its number jumps to its $p$th power, from $g^k$ to $g^{pk}$, again and again, until it is back.* Which numbers are back after one jump, which after two? Change the world and watch which lengths occur.
 
-Let the world have $p^n$ numbers. After $n$ jumps every number is back, for $x^{p^n} = x$. Some are back sooner.
+Let the world have $p^n$ numbers. After $n$ jumps every number is back, for $x^{p^n} = x$. If $n > 1$, some are back sooner.
 
 :::try gcd
 Show: if a number is back after $n$ jumps and also after $d$ jumps, then it is back after $\gcd(n, d)$ jumps. Conclude that each number of the world with $p^n$ numbers returns for the first time after a divisor of $n$.
@@ -436,7 +438,7 @@ One can write $\gcd(n, d) = un + vd$ with whole numbers $u$ and $v$. Jumping $un
 :::
 
 :::try inside
-Let $d$ divide $n$. Show that the numbers that are back after $d$ jumps form a world with $p^d$ numbers, and that there is no other world with $p^d$ numbers in the large one.
+Let $d \ge 1$ divide $n$. Take all numbers that stand in their own place again after $d$ jumps, also $0$, and also those that have been back before, if they are back at the $d$th jump too. Show that they form a world with $p^d$ numbers, and that there is no other world with $p^d$ numbers in the large one.
 +++ A hint
 They satisfy $x^{p^d} = x$. Why is the set closed under addition?
 +++ Another hint
@@ -456,21 +458,23 @@ The field with $p^n$ elements contains a field with $p^d$ elements exactly if $d
 If $M$ is a world inside, the large one is a space over it, so $p^n$ is a power of its number of elements $p^d$. So the condition is necessary. $4 < 8$, but there is no world with four numbers in the one with eight. A world with $64$ numbers contains worlds with $2$, $4$ and $8$. The numbers of these three together are only $10$. The other $54$ need six jumps, and they form nine rings. Nine rings, and nine is also the number of irreducible polynomials of degree $6$ that the account has promised. *That is no accident.*
 
 :::try rings
-Let $x$ be back after exactly $d$ jumps. Show that $(z - x)(z - x^p) \cdots (z - x^{p^{d-1}})$ has its coefficients in $\mathbb{F}_p$ and is irreducible there.
+Let $x$ be back after $d$ jumps for the first time, $d \ge 1$. Show that $(z - x)(z - x^p) \cdots (z - x^{p^{d-1}})$ has its coefficients in $\mathbb{F}_p$ and is irreducible there.
 +++ A hint
 Let $\varphi$ act on the coefficients.
 +++ Ours
+The numbers $x, x^p, \dots, x^{p^{d-1}}$ are different. For if two of them were equal, one could take back jumps, and $x$ would be back after fewer than $d$.
+
 Applied to all coefficients, $\varphi$ turns the product into the one with $x^p, x^{p^2}, \dots, x^{p^d} = x$. These are the same factors in another order. So $\varphi$ leaves each coefficient in its place, and the coefficients are in $\mathbb{F}_p$.
 
 Let $f$ be a factor with coefficients in $\mathbb{F}_p$ that is not constant. It has one of the numbers of the ring as a root. If $f(y) = 0$, then $f(y^p) = \varphi(f(y)) = 0$. So all numbers of the ring are roots of $f$, and $f$ has the degree $d$.
 :::
 
-Conversely, let $f$ be irreducible with leading coefficient $1$ and of a degree $d$ that divides $n$. As for the worlds with the same number of numbers, $f$ divides $x^{p^d} - x$. All roots of this are in our world. So $f$ has a root there, and its ring gives a polynomial that divides $f$, that is, $f$ itself. So the rings and the irreducible polynomials whose degree divides $n$ correspond to each other, together with $x$ for the number $0$. *The sieve and the circle count the same things.* [The same rings are necklaces](R:dev.fld.power.digits.beads-on-a-ring): write the place $k$ with $n$ digits in base $p$, and the jump moves the digits round by one.
+Conversely, let $f$ be irreducible over $\mathbb{F}_p$ with leading coefficient $1$ and of a degree $d$ that divides $n$. As for the worlds with the same number of numbers, $f$ divides $x^{p^d} - x$. All roots of this are in our world. So $f$ has a root there, and its ring gives a polynomial that divides $f$, that is, $f$ itself. So the rings correspond to the irreducible polynomials over $\mathbb{F}_p$ with leading coefficient $1$ whose degree divides $n$. The polynomial $x$ belongs to the number $0$, which is a ring by itself. *The sieve and the circle count the same things.* [The same rings are necklaces](R:dev.fld.power.digits.beads-on-a-ring): write the place $k$ with $n$ digits in base $p$, but $p^n - 1$ for the place $0$, and write $n$ zeros for the number $0$. Then the jump moves the digits round by one.
 
 # What a finite world cannot do
 @ Which habits of the ordinary numbers does one lose?
 
-*There is no "larger".* Among the fractions a sum of squares is $0$ only if all of them are $0$. That is why one can speak of positive numbers. In a finite world there is nothing of the kind. If $0 < 1$, then $0 < 1 < 1 + 1 < \dots$, and after $p$ steps the sum is $0$ again. If $1 < 0$, one falls instead of climbing. Sums of squares already show it.
+*There is no "larger" that goes together with addition.* Among the fractions a sum of squares is $0$ only if all of them are $0$. That is why one can speak of positive numbers. In a finite world there is nothing of the kind. Suppose that one could add the same number on both sides of $x < y$. If $0 < 1$, then $0 < 1 < 1 + 1 < \dots$, and after $p$ steps the sum is $0$ again. If $1 < 0$, one falls instead of climbing. Sums of squares already show it.
 
 :::try twosquares
 Let a world have an odd number $q$ of numbers. Show that there are $a$ and $b$ in it with $a^2 + b^2 = -1$.
@@ -480,7 +484,7 @@ How many squares are there? How many numbers have the form $-1 - b^2$?
 Only $x$ and $-x$ have the same square, and they are different for $x \ne 0$. So there are $\frac{q-1}2$ squares other than $0$, and with $0$ there are $\frac{q+1}2$. There are just as many numbers $-1 - b^2$. Together these are $q + 1$ numbers, more than there are. So the two sets have a number in common: $a^2 = -1 - b^2$.
 :::
 
-*The order of the factors cannot be made to matter.* Beyond the complex numbers come the quaternions $x + yi + zj + wk$ with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. One can divide by each of them except $0$, but $ij \ne ji$. Can one take $x, y, z, w$ from a finite world?
+*The order of the factors cannot be made to matter.* Beyond the complex numbers come the quaternions $x + yi + zj + wk$ with real $x, y, z, w$ and $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$. One can divide by each of them except $0$, for the product with $x - yi - zj - wk$ is $x^2 + y^2 + z^2 + w^2 > 0$. But $ij \ne ji$. Can one take $x, y, z, w$ from a finite world?
 
 :::try quaternions
 Show that there are quaternions over a world with an odd number of numbers that are not $0$ and by which one cannot divide.
@@ -492,7 +496,7 @@ In the product the terms with $i$ and with $j$ cancel. The terms with $ij$ and $
 
 With a power of $2$ it is no better. Then $-1 = 1$, so $ij = ji$, and $(1 + i)^2 = 1 + i^2 = 0$.
 
-This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, and also $(y + z)x = yx + zx$, then it has $xy = yx$ too* ([with a proof](A:ring.witt.wedderburn)). So where both rules for brackets hold and one can divide, a finite system cannot make the order of the factors matter.
+This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, and also $(y + z)x = yx + zx$, then it has $xy = yx$ too* ([with a proof](A:ring.witt.wedderburn)). So as long as all the other rules hold, $(xy)z = x(yz)$ and both rules for $y + z$ among them, a finite system cannot make the order of the factors matter.
 
 *A formula is more than its values.* Over the real numbers two polynomials with the same values are the same polynomial. Here $x^q - x$ has the value $0$ everywhere and is not the polynomial $0$. In return every function has a formula.
 
@@ -510,14 +514,14 @@ In an infinite field this is false: a polynomial that is $0$ everywhere except a
 
 *No finite world is complete.* Take the product of all $x - c$ and add $1$. This polynomial has the value $1$ everywhere. So in each finite world there is an equation without a solution. One can always go on to a larger one, and the largest does not exist.
 
-*Nearly the same is not the same.* What if one also gives up the second rule for brackets? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no field describes](R:dev.geo.affine.coordinates.nine-players).
+*Nearly the same is not the same.* What if one also gives up the rule $(y + z)x = yx + zx$? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no field describes](R:dev.geo.affine.coordinates.nine-players).
 
 ## Your own worlds
 
 Here nobody says which world to use.
 
 :::try straight
-**A straight ruler.** A ruler of length $L$ shall have $k$ marks, two of them at the ends, such that all distances between two marks are different. Not every distance has to occur. Get from the round tables such rulers with $4$, $5$ and $6$ marks and lengths of at most $7$, $11$ and $18$. The lamps can stand at $0, 1, 3, 9$ (of $13$), at $0, 1, 4, 14, 16$ (of $21$) and at $5, 6, 8, 13, 17, 23$ (of $31$).
+**A straight ruler.** A ruler of length $L$ shall have $k$ marks at whole numbers from $0$ to $L$, two of them at the ends, such that all distances between two marks are different. Not every distance has to occur. Get from the round tables such rulers with $4$, $5$ and $6$ marks and lengths of at most $7$, $11$ and $18$. The lamps can stand at $0, 1, 3, 9$ (of $13$), at $0, 1, 4, 14, 16$ (of $21$) and at $5, 6, 8, 13, 17, 23$ (of $31$).
 +++ A hint
 Cut the table open somewhere.
 +++ Another hint
@@ -537,11 +541,11 @@ Its roots are the $x \ne 1$ with $x^7 = 1$. In which worlds are there such numbe
 +++ Another hint
 Such an $x$ goes to $x^p$ in a jump. When is it back?
 +++ Ours
-Modulo $p \ne 7$ the number $1$ is no root, since $7 \ne 0$. So the roots are the numbers $x$ of order $7$ in some world with $p^n$ numbers. There are six of them as soon as $7$ divides $p^n - 1$, namely the powers of one of them.
+Modulo $p \ne 7$ the number $1$ is no root, since $7 \ne 0$. So the roots are the numbers $x$ of order $7$ in some world with $p^n$ numbers. There are six of them as soon as $7$ divides $p^n - 1$, namely the powers of one of them other than $1$.
 
-The jump takes $x$ to $x^p$. It is back after $d$ jumps if $p^d$ leaves the remainder $1$ modulo $7$. So all six numbers lie in rings of the same length $d$, where $d$ is the smallest number with $7 \mid p^d - 1$. Each ring gives an irreducible factor of degree $d$. So there are $\frac6d$ factors of degree $d$.
+The jump takes $x$ to $x^p$. It is back after $d$ jumps if $p^d$ leaves the remainder $1$ modulo $7$. So all six numbers lie in rings of the same length $d$, where $d$ is the smallest number $\ge 1$ with $7 \mid p^d - 1$. Each ring gives an irreducible factor of degree $d$. So there are $\frac6d$ factors of degree $d$.
 
-Modulo $2$: $2^3 = 8$, so $d = 3$, and there are two factors of degree $3$: $x^3 + x + 1$ and $x^3 + x^2 + 1$. Modulo $3$: the powers of $3$ modulo $7$ are $3, 2, 6, 4, 5, 1$, so $d = 6$, and it stays irreducible. Modulo $13$: $13 = -1$ modulo $7$, so $d = 2$, and there are three factors of degree $2$. Modulo $29$: $29 = 1$, so there are six factors of degree $1$.
+Modulo $2$: $2^3 = 8$, so $d = 3$, and there are two factors of degree $3$: $x^3 + x + 1$ and $x^3 + x^2 + 1$. Modulo $3$: the powers of $3$ modulo $7$ are $3, 2, 6, 4, 5, 1$, so $d = 6$, and it stays irreducible. (This also shows that it is irreducible over $\mathbb{Q}$. By [a lemma of Gauss](A:ring.content.criterion) a factorisation over $\mathbb{Q}$ would give one with integer coefficients and leading coefficients $1$, and modulo $3$ the factors would keep their degrees.) Modulo $13$: $13 = -1$ modulo $7$, so $d = 2$, and there are three factors of degree $2$. Modulo $29$: $29 = 1$ modulo $7$, so $d = 1$, and there are six factors of degree $1$.
 
 It stays irreducible exactly if $d = 6$, that is, if $p$ visits all of $1, \dots, 6$ modulo $7$. These are the primes with the remainders $3$ and $5$ modulo $7$.
 :::
@@ -583,9 +587,9 @@ Is there a signal with $32$ tones whose shifted copies have at most one dot in c
 :::ours
 **Our answer.** The number of its numbers is a power $q = p^n$ of a prime, and each power occurs once. All worlds with $q$ numbers are the same. In each of them the numbers are all the solutions of the single equation $x^q = x$, so the polynomial from which one of them is made has a root in every other.
 
-Without $0$ it is a circle. One number walks round it and visits all the others, and multiplying is turning. Addition cannot be seen on this circle. One needs a list that says for each place except one where the number stands that is one more. Then each sum is a triangle from this list, turned. Because one can divide, $ax = b$ with $a \ne 0$ has exactly one solution. This makes rulers that measure each distance once, and signals that agree with a shifted copy in at most one tone.
+Without $0$ it is a circle. One number walks round it and visits all the others, and multiplying is turning. Addition cannot be seen on this circle. One needs a list that says for each place except one where the number stands that is one more. Then each sum of two numbers other than $0$ is a triangle from this list, turned. Because one can divide, $ax = b$ with $a \ne 0$ has exactly one solution. This makes rulers that measure each distance once, and signals that agree with a shifted copy in at most one tone.
 
-The numbers on the circle can also change places without disturbing any calculation: $x \mapsto x^p$ keeps sums and products. After $n$ jumps everything is back. What is back sooner, after $d$ jumps, is a smaller world with $p^d$ numbers, for each divisor $d$ of $n$ exactly one. The rings of the others are the irreducible polynomials.
+The numbers on the circle can also change places without disturbing any calculation: $x \mapsto x^p$ keeps sums and products. After $n$ jumps everything is back. For each positive divisor $d$ of $n$ the numbers that are back after $d$ jumps, with $0$ among them, are the only world with $p^d$ numbers inside. It is smaller if $d < n$. The rings are the irreducible polynomials over the remainders modulo $p$ with leading coefficient $1$ whose degree divides $n$.
 
-There is no larger and smaller in such a world, there is always an equation without a solution, and one cannot make the order of the factors matter. But each map is a polynomial. And still nobody knows whether round tables have to obey the primes as well.
+There is no larger and smaller in such a world that goes together with addition, there is always an equation without a solution, and one cannot make the order of the factors matter. But each map is a polynomial. And still nobody knows whether round tables have to obey the primes as well.
 :::

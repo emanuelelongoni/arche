@@ -14,3 +14,16 @@ source:
   first: 400
   last: 402
 references: []
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The subgroup theorem supplies the rotational subgroups and the subgroups $H_{2,0}$, $H_{2,1}$ and reflection subgroups for the divisors $1,2,4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators $r,s$ and the eight elements of the square let one identify the listed subgroups and their products.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It distinguishes the six normal subgroups from the four reflection subgroups of order $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The check $r(s r^k)r^{-1}=s r^{k-2}\ne s r^k$ shows that such a reflection subgroup is not normal.

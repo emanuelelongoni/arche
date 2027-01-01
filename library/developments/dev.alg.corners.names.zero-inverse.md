@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 There is a field with $2$ elements, one with $3$, one with $4$ and one with $5$. There is none with $6$.
 
-Nobody has ever described the fields by equations. The trouble seems to be that $0$ has no inverse. So let us give it one, by convention: $0^{-1} = 0$. Now every element has an inverse, and one can write down laws, for example
+Nobody has ever described the fields by equations. The trouble seems to be that $0$ has no inverse. So let us give it one, by convention: $0^{-1} = 0$. Now $x^{-1}$ is defined for every $x$. (It is only a convention. For $0$ the product $0 \cdot 0^{-1}$ is $0$ and not $1$.) And one can write down laws, for example
 
 $$x \cdot x^{-1} \cdot x = x .$$
 
@@ -85,10 +85,10 @@ What is $(1, 0)^{-1}$? And what is $(1, 0) \cdot (1, 0)^{-1}$? Say in one senten
 +++
 $(1, 0)^{-1} = (1, 0)$, since $1^{-1} = 1$ and $0^{-1} = 0$. The product is $(1, 0)$, which is neither $0$ nor $1$.
 
-The axiom does not say "there is exactly one". It says "$x = 0$ *or* $x$ has an inverse". In a product each place may choose for itself, one the first and the other the second.
+The axiom does not say "there is exactly one". It says "$x = 0$ *or* there is $y$ with $xy = 1$". In the pair $(1, 0)$ the first place fulfils only the second half, and the second place only the first half. So the pair fulfils neither.
 :::
 
-*A name can take the place of "exists". It cannot take the place of an "or" between which two places of a product choose differently.*
+*A name can take the place of "exists". It cannot take the place of an "or" between two equations, if in one place of a product only the first is true and in another place only the second.*
 
 ## No name at all
 
@@ -120,7 +120,7 @@ If $1 + 1 = 0$, then $x + x = 0$ for all $x$. [In a finite group in which this h
 So the missing field with $6$ elements is not a detail. *It proves that no choice of operations will ever help.*
 :::
 
-Fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers of primes. A class that is described by laws and contains a member with $2$ elements and one with $3$ also has one with $6$ and one with $12$. And which sets of sizes do occur? [Exactly those that (a) allows.][^gratzer]
+The finite fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers $p^k$ of primes with $k \ge 1$. No other size is possible, by the same argument with Cauchy's theorem. And [each of these occurs](/atom/fld.power.one-field), which we only quote. A class that is described by laws and contains a member with $2$ elements and one with $3$ also has one with $6$ and one with $12$. And which sets of sizes do occur? [Exactly those that (a) allows.][^gratzer]
 
 [^gratzer]: That is, for every set $S$ of whole numbers $n \ge 1$ that contains $1$ and with $m$ and $n$ also $mn$, there are operations and laws for which $S$ is the set of the finite sizes. George Grätzer proved this in $1967$. It is not proved here.
 
@@ -131,7 +131,7 @@ Fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers of pr
 :::pause
 A law passes to parts, images and products. [Other sentences lose one of the three](/read/dev.alg.laws.preserved.none-and-some): "there is" can be lost in a part, "if" in an image, "or" in a product. Which of these losses can a new name prevent?
 +++
-The first. If the partner has a name, a part must contain it. The second sometimes: from $yy = zz$ follows $y = z$ as soon as the root has a name. The third not, if two places of a product choose differently. For a product works in each place, whatever is named.
+The first. If the partner has a name, a part must contain it. The second sometimes: with a name $r$ for the root the law $r(yy) = y$ says that from $yy = zz$ follows $y = z$. The third not, if the "or" stands between two equations, and in one place of a product only the first is true and in another only the second. For insert elements of the product for the letters. Then an equation is true for them exactly if it is true in each place, whatever is named.
 :::
 
 So one can sort the axioms.
@@ -139,8 +139,8 @@ So one can sort the axioms.
 - *Always the same.* This is a law already.
 - *For each $x$ there is exactly one $y$ with $t(y) = x$*, where $t$ is a term, such as $yy$ above. The term may contain further letters, and then the name gets them too, as in $u y = x$ with $y = r(u, x)$. Give it a name $r(x)$ and write two laws: $t(r(x)) = x$ and $r(t(y)) = y$. If the condition on $y$ has another form, "every solution is equal to it" is in general a sentence with "if".
 - *There is at least one $y$ with …* One can give a name to a chosen solution. But then the choice belongs to the algebra. The same group with two different choices counts as two algebras.
-- *If …, then …*, with one equation on each side. Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name turns it into a law, as with $r$: from $yy = zz$ follows $y = z$.
-- *… or …* In a product two places can choose differently. Often one sees this already in the sizes.
+- *If …, then …*, with one equation on each side. Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name and a law replace it, as with $r$: from $r(yy) = y$ one gets that $yy = zz$ implies $y = z$.
+- *… or …*, with one equation on each side. If in one place of a product only the first is true and in another only the second, then neither is true in the product. Often one sees this already in the sizes.
 
 :::pause
 In a *chain* any two elements can be compared. Name the smaller of two elements $x \wedge y$ and the larger one $x \vee y$. There are chains of every size, so the sizes forbid nothing. Can some more names help to describe the chains by laws?
@@ -168,8 +168,8 @@ A class of algebras that is described by laws is called a *variety*.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Whether laws describe a class depends on which operations have a name.
-- "For each $x$ there is exactly one $y$ with $t(y) = x$" can be replaced by a name and two laws. Then some parts and images are no longer parts and images.
-- "Or" cannot be replaced, if two places of a product can choose differently.
+- "For each $x$ there is exactly one $y$ with $t(y) = x$" can be replaced by a name and two laws. The new operation can exclude some parts and images, as $r$ does with $\mathbb{Z}$ and $\mathbb{Q}/\mathbb{Z}$.
+- An "or" between two equations cannot be replaced, if in one place of a product only the first can be true and in another only the second.
 - The finite sizes of a class that is described by laws can be multiplied. The sizes of the fields cannot, so no operations help.
 :::
 
@@ -196,11 +196,11 @@ Consider the sets with one operation $f$ such that $f(f(x)) = x$ for all $x$ and
 
 1. Which finite sizes occur?
 2. Show that no further operations help to describe this class by laws, even though the product of two sizes is again a size.
-3. Which of the three ways lead out of the class of these sets, if they are not empty: parts, images, products? Name every guilty one.
+3. Now take only the sets that are not empty. Which of these lead out of the class: parts that are not empty, images, products of at least one set, the product of no sets? Name every guilty one.
 +++ hint
 Which size belongs to every class that laws describe?
 +++
 1. The elements come in pairs $x, f(x)$. So the size is even, and every even size occurs. (The empty set would have size $0$.)
 2. In an algebra with one element all laws hold, since any two terms have the same value. So an algebra with one element belongs to every class that laws describe. In it $f(x) = x$ for the only $x$. So the class cannot be described, whatever is named besides $f$.
-3. Only images. A part that is not empty inherits both properties. In a product $f(x) = x$ would mean that no place changes, but in each place something does. (For the product of no algebras, which has one element, there is no place. So it leads out too, if one counts it.) An image can lead out: identify all elements, and one element is left.
+3. The images and the product of no sets. A part that is not empty inherits both properties. In a product of at least one set $f(x) = x$ would mean that no place changes, but in each place something does. The product of no sets has one element, and $f$ leaves it where it is. So it leads out. An image can lead out: identify all elements, and one element is left.
 :::

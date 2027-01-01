@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the theorem on loops and fibres
   note: '*Lift the loop from each point and note where it ends.* First $\gamma$, then $\delta$: from left to right. A loop
-    above is a loop below that brings its point back.'
+    below brings the point $e$ back exactly if its lift from $e$ is a loop.'
   items:
   - id: dev.top.coverings.criterion.two-impossible-roots/index-of-powers
     marks:
@@ -23,7 +23,8 @@ piles:
     rows:
     - How many sheets has $p$?
     - What is the least number of turns $k \ge 1$ such that the loop with $k$ turns has a closed lift from $1$?
-    - The loop with $4$ turns moves the six points over $1$. After how many repetitions are they all back for the first time?
+    - The loop with $4$ turns moves the six points over $1$. What is the least number of times, at least one, that one has
+      to run through this loop in all, so that all six points are back?
     answer:
     - '6'
     - '6'
@@ -139,10 +140,11 @@ piles:
       load: 1
       belief: Logarithms exist only on parts of the plane.
     form: yesno
-    question: $f$ is a continuous complex function without zeros on the surface of a ball. Has it a continuous logarithm?
+    question: $f$ is a continuous complex function without zeros on the sphere $S^2$, the surface of a ball in space. Must
+      it have a continuous logarithm?
     answer: true
-    explanation: The surface of a ball is simply connected and locally path connected. So every loop has an image that makes
-      no turns.
+    explanation: The sphere $S^2$ is [simply connected](/atom/top.loops.sphere), and it is locally path connected. So every
+      loop has an image that makes no turns.
     lean:
       status: open
       scope: To be written.
@@ -157,8 +159,8 @@ piles:
       load: 2
       belief: Infinitely many roots do not give a logarithm.
     form: yesno
-    question: $f$ has a continuous $n$-th root for every $n \ge 1$ on a path connected and locally path connected space. Has
-      it a continuous logarithm?
+    question: A complex function $f$ without zeros on a path connected and locally path connected space has a continuous $n$-th
+      root for every $n \ge 1$. Must it have a continuous logarithm?
     answer: true
     explanation: Along each loop the number of turns is divisible by every $n$. Only $0$ has this property. So the theorem
       gives a logarithm.

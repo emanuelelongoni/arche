@@ -29,6 +29,22 @@ references:
 - grp.zoo.dn
 - tech.check-on-generators
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The identity map chosen for $\alpha$ is an automorphism, and an automorphism carries products to products.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The opening test computes $(gh)^{-1}=h^{-1}g^{-1}$ and compares it with $g^{-1}h^{-1}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion that the two products agree only when $g$ and $h$ commute uses the definition of commuting elements.
+- atom: grp.zoo.s3
+  capability: read
+  reason: In $S_3$ the transpositions $(1 2)$ and $(2 3)$ are their own inverses, while $(1 2 3)^{-1}=(1 3 2)$.
+- atom: grp.foundations.eg-two-generator-groups
+  capability: recognise
+  reason: The chosen set consisting of $(1 2)$ and $(2 3)$ is exactly the displayed generating pair for $S_3$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question

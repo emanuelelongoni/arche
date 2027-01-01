@@ -26,6 +26,28 @@ references:
 - grp.zoo.gl2-f3-not-a-direct-product
 - grp.zoo.pair-q8-and-d4
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Centres and the number of elements of order $2$ are preserved by an isomorphism, so differences in them rule out an isomorphism.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre $Z(S_5)$ is trivial.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre of $SL_2(\mathbb F_5)$ is $\lbrace I,-I\rbrace$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $A_5\times C_2$ the element $(e,c)$ is central, so the direct product has a nontrivial centre.
+- atom: grp.linear.sl2-f3-structure.proof-count-elements-of-order-two
+  capability: apply
+  reason: The lemma in this proof shows that $SL_2(\mathbb F_5)$ has exactly one element of order $2$, namely $-I$.
+- atom: grp.zoo.a5
+  capability: apply
+  reason: In $A_5$ there are the identity and the $15$ products of two disjoint transpositions satisfying $a^2=e$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: An element $(a,c^j)$ of $A_5\times C_2$ has order $2$ exactly when $a^2=e$ and $(a,c^j)\ne(e,e)$, giving $31$ such elements.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

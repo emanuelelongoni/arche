@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The group $PGL_2(\mathbb{F}_q)$ is acting on $P^1(\mathbb{F}_{q^2})$, and the question concerns the stabiliser of the point $z$ in that action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (a) asks for the subgroup of elements fixing $z$, which is the point stabiliser in this action.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (b) separates elements with no fixed point on $P^1(\mathbb{F}_q)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks us to prove that the stabiliser is cyclic of order $q+1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks that the order of an element divide $q+1$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: read
+  reason: The problem allows the known fact that $\mathbb{F}_{q^2}^\ast$ is cyclic.

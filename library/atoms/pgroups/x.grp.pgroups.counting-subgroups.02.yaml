@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equations $x^2=e$ and $x^3=e$ use integer powers of group elements.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks for the solutions in the dihedral group $D_n$ of order $2n$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question asks for the solutions in the quaternion group $Q_8$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The symmetric group $S_4$ is among the groups in which the solutions are counted.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The alternating group $A_4$ is one of the groups in which solutions of $x^3=e$ are counted.

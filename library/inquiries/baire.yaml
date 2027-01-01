@@ -15,7 +15,7 @@
     - "The example over the rational numbers is written down, and it is shown that each value is a finite sum."
     - "The last part separates what is proved from what is a guess."
   why: |-
-    *Algebra and analysis.* The question speaks of polynomials only. The answer depends on whether the numbers fit on a list.
+    *Algebra and analysis.* The question speaks of polynomials only. For an infinite field the answer depends on whether its elements fit on a list. Finite fields are a case of their own.
 - id: two-verdicts
   title: Two verdicts on the same numbers
   question: |-
@@ -23,7 +23,7 @@
 
     1. Choose at least eight properties of a number between $0$ and $1$. Some should speak of its decimal digits: a digit is missing, a digit has a certain share, some block of digits occurs, longer and longer blocks of zeros occur. Some should speak of how well fractions come near to the number. Decide each of them in both senses. Prove what you can, and say what you take from elsewhere.
     2. When do the two verdicts agree? Look for a rule that decides it from the form of the property, and test it on your table.
-    3. Let a computer choose numbers at random and look at their first thousand digits. Which of the two verdicts does it confirm? Could any experiment confirm the other one?
+    3. Let a computer choose a thousand decimal digits at random, independently and each digit with the probability $\frac1{10}$, and repeat this many times. Which predictions about the first thousand digits can this experiment test? Why can it establish neither what holds for almost all infinite rows nor what holds for most of them?
     4. A friend proves that numbers with some property exist, because most numbers have it. Another friend proves it because almost all have it. What does each of them know that the other does not? Give an example in which only one of the two proofs is possible.
   good:
     - "For each property the open dense sets, or the covers by short intervals, are written down."
@@ -37,19 +37,19 @@
 - id: ruler
   title: A game with a ruler
   question: |-
-    Two players choose closed intervals of real numbers in turn, each inside the one before. The first interval may have any length. After that each interval must have *exactly one third* of the length of the one before. In the end one number lies in all the intervals. The first player wants it to lie in a set $A$, the second does not.
+    Two players choose closed intervals of real numbers in turn, each inside the one before. The first interval may have any finite length greater than $0$. After that each interval must have *exactly one third* of the length of the one before. In the end one number lies in all the intervals. The first player wants it to lie in a set $A$, the second does not.
 
     1. Let $A$ be a single point, and then a set whose points fit on a list. Find a plan for the second player.
-    2. In the game without a ruler the second player can avoid every meagre set. Look at the proof and find the line that breaks here.
+    2. Now take the ruler away. Each closed interval may have any length that is greater than $0$ and smaller than that of the one before, and the second player wins if no point of $A$ lies in all the intervals. (Each player can take care alone that only one number does.) In this game the second player can avoid every meagre set. Look at the proof and find the line that breaks with the ruler.
     3. Let $A$ be the set of those numbers in whose decimal digits no very long block of sevens occurs: for each number of $A$ there is a bound $k$ such that $k$ sevens never stand side by side. Show that $A$ is meagre and that the *first* player can force the number into $A$. Which places on the line are dangerous when the interval has the length $10^{-n}$, and how many of them are near?
     4. Now let the ruler be another one: each interval has the share $c$ of the one before, with a fixed $c$ between $0$ and $1$. For which $c$ can you prove that the second player can avoid Cantor's dust? For which $c$ does your plan of the third part still work?
-    5. Suppose that the first player can force the number into $A$, and also into $B$. Can they force it into both at once? In the game without a ruler one deals with $A$ and $B$ at different turns. What does the ruler do to this idea? Find a condition on $A$ and $B$ that is enough.
+    5. Suppose that the first player can force the number into $A$ whatever first interval is prescribed to them, and the same for $B$. Why would it not be enough here that they can do each of the two from some first interval of their own choice? Can they now force the number into both sets at once? Now suppose that also in the game without a ruler the first player has a plan for $A$ and one for $B$ from the same first interval. There they can use the two plans in turn, one at every other move. Why does this work? With the ruler the interval is shortened three times between a move by one plan and the next move that this plan has to answer. What does this do to the idea? Find a condition on $A$ and $B$ that is enough.
   good:
     - "A plan is written down as a rule that gives an answer to every position."
     - "In the third part it is calculated how far the number stays away from each dangerous place, and at which turn this is settled."
     - "In the fourth part it is said which values of the share are proved and which are left open."
     - "The last part names what a player must be able to do against slower and faster rulers."
   note: |-
-    The first three parts need only patience and a drawing of the scales. Games of this kind were studied by Wolfgang Schmidt in the 1960s. Look him up only after the third part.
+    The first three parts need only patience and a drawing of the scales. In the game without a ruler the second player can avoid the meagre sets and no others. For the "no others" there is a theorem about the same game with open sets. A plan for closed intervals gives one for open sets: put a closed interval of positive length into the open set that the other player has chosen, shorter than your last closed interval, ask your plan, and answer with its interval without the two ends. Games of this kind were studied by Wolfgang Schmidt in the 1960s. Look him up only after the third part.
   why: |-
-    *Games and numbers.* Without a ruler the game says exactly which sets are meagre. With a ruler a meagre set may be impossible to avoid, and one learns that there is more than one way for a set to be large.
+    *Games and numbers.* Without a ruler the game says exactly which sets are meagre: those that the second player can avoid. With a ruler a meagre set may be impossible to avoid, and one learns that there is more than one way for a set to be large.

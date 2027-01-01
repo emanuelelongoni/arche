@@ -59,7 +59,7 @@ Exchange two neighbours in a word: $a\,b$ becomes $b\,a$. One pair "$a$ before $
 :::piece swaps
 :::
 
-*Press two neighbours to exchange them. Reach the lower word. Each exchange costs or brings one pair, and the balance may never be more than one away from the beginning.*
+*Press the arrow between two neighbouring letters to exchange them. Reach the lower word. Each exchange costs or brings one pair, and the balance may never be more than one away from the beginning.*
 
 Can one reach *every* word with the same numbers in this way? One would expect some word with the right numbers to lie out of reach.
 
@@ -108,7 +108,7 @@ For $n = 8$ this is $84 + 9 = 93$. There are $256$ words.
 For long words the triples are a vanishing part. $\binom{n+1}3 + n + 1$ grows like $\frac{n^3}6$, and $2^n$ leaves every power of $n$ behind. So the three numbers forget nearly everything about the order.
 
 :::found
-Words with the same three numbers are connected by double exchanges. So counting pairs sees each single exchange, but no double one that is balanced.
+Words with the same three numbers are connected by double exchanges. So counting pairs sees each single exchange of two different neighbours, but no double one that is balanced.
 :::
 
 # Longer pieces
@@ -121,7 +121,7 @@ Instead of pairs, count longer **pieces**. The piece $a\,b\,b$ occurs in a word 
 :::piece ledger
 :::
 
-*Press a letter to change it. The table counts all pieces of the two words. Find two different words with four letters whose pieces with one and two letters agree. Then look for two words that also agree in all pieces with three letters. For this you need more letters.*
+*Press a letter to change it. The table counts every piece with one, two or three letters in both words. The line above it also looks at pieces with four letters. Find two different words with four letters whose pieces with one and two letters agree. Then look for two words that also agree in all pieces with three letters. For this you need more letters.*
 
 Let us say that two words **agree up to length $k$** if each piece with at most $k$ letters occurs equally often in both.
 
@@ -179,7 +179,7 @@ In $D(V - 1)$ it arises only as $ab^k \cdot b$, for in $D$ all products have at 
 :::
 
 :::law Fair for many prices
-Let $2^k$ things be shared in the order $U_k$, and let the thing at the turn $i$ be worth $P(i)$, with a polynomial $P$ of degree at most $k - 1$. Then both get the same.
+Let $k \ge 1$, let $2^k$ things be shared in the order $U_k$, and let the thing at the turn $i$ be worth $P(i)$, with a polynomial $P$ of degree at most $k - 1$. Then both get the same.
 :::
 
 For $k = 3$ the prices may be squares. The turns of $a$ are $1, 4, 6, 7$ and those of $b$ are $2, 3, 5, 8$, and
@@ -197,9 +197,9 @@ $$\sum_{i \text{ with } a} \binom{i-1}j = \sum_{i \text{ with } b} \binom{i-1}j 
 The polynomial $\binom{x-1}j$ has the degree $j$. So one can write each $P$ of degree at most $k - 1$ as a sum of multiples of these. One begins with the highest power and takes away the right multiple each time.
 :::
 
-Eugène Prouhet studied this division of the whole numbers in $1851$. The endless word $a\,b\,b\,a\,b\,a\,a\,b\dots$ itself was written down by Axel Thue in $1906$, who studied words for their own sake, and again by Marston Morse in $1921$, in geometry. [It is called after the last two](https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence). [In it no word stands three times in a row](A:top.symbolic.thue-morse).
+Eugène Prouhet studied this division of the positive integers in $1851$. The endless word $a\,b\,b\,a\,b\,a\,a\,b\dots$ itself was written down by Axel Thue in $1906$, who studied words for their own sake, and again by Marston Morse in $1921$, in geometry. [It is called after the last two](https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence). [In it no word with at least one letter stands three times in a row](A:top.symbolic.thue-morse).
 
-Is this the shortest way to agree? For lengths up to $1$ and $2$ it is: $a\,b$ with $b\,a$, and $a\,b\,b\,a$ with $b\,a\,a\,b$. For $3$ one letter can be saved. A search through all words finds $a\,b\,b\,a\,a\,a\,b$ and $b\,a\,a\,a\,b\,b\,a$ with seven letters. For $4$ twelve letters are enough, instead of sixteen.
+Are these the shortest pairs of *different* words that agree? For lengths up to $1$ and $2$ they are: $a\,b$ with $b\,a$, and $a\,b\,b\,a$ with $b\,a\,a\,b$. For $3$ one letter can be saved. A search through all words finds $a\,b\,b\,a\,a\,a\,b$ and $b\,a\,a\,a\,b\,b\,a$ with seven letters. For $4$ twelve letters are enough, instead of sixteen.
 
 :::answer 1
 **How much does the order matter?** You now have a whole row of measuring instruments, for pieces with one letter, with two, with three and so on. What do they measure, and what do they need in order to see it?
@@ -225,7 +225,7 @@ So $U_1 = x\,z_1\,y$ and $V_1 = y\,z_1\,x$. Then $U_2 = x\,z_1\,y\;z_2\;y\,z_1\,
 
 The first picture shows the polygon at rest. The others show where the two marked corners go. A filled polygon has been turned over.
 
-*Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which group can you do this for ever?*
+*Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which of these groups can you do this for ever, if you choose well?*
 
 For example, take the square, with a reflection $s$ for $x$ and a quarter turn $r$ for $y$, and let nothing happen in between (press the first picture). Then $U_1 = s\,r$ and $V_1 = r\,s$. These are two different reflections. But $U_2 = s\,r\,r\,s$ and $V_2 = r\,s\,s\,r$ are both the half turn $r^2$. After two rounds the two sides are equal, and then they stay equal: if $U = V$, then also $U\,z\,V = V\,z\,U$.
 
@@ -279,7 +279,7 @@ So $D_4$ has class $2$, $D_8$ class $3$, and $D_{16}$ class $4$. In general a po
 The centre of $D_3$ is $\{e\}$. So $D_3/Z(D_3)$ is $D_3$ again. If $D_3$ had class $k + 1$, it would also have class $k$. This cannot be. So $D_3$ is not nilpotent. For $D_{12}$ one gets to $D_6$, then to $D_3$, and there one is stuck.
 :::
 
-With the triangle and with the hexagon the two sides can stay different for ever. For the triangle this is easy to see now. As long as $U \ne V$, the element $UV^{-1}$ is not in the centre $\{e\}$. So there is a $g$ that does not commute with it, and $z = V^{-1}g$ keeps the two sides different in the next round.
+With the triangle and with the hexagon the two sides can stay different for ever. For the triangle this is easy to see now. As long as $U \ne V$, the element $UV^{-1}$ is not in the centre $\{e\}$. So there is a $g$ that does not commute with it, and $z = V^{-1}g$ keeps the two sides different in the next round. The group of the hexagon contains a copy of the group of the triangle: a turn by $120°$ and a reflection generate it. So one can do the same there.
 
 ## What is different when the order is different
 
@@ -306,7 +306,7 @@ Now go from $k$ to $k + 1$. Sentence (b) for $k + 1$ says that each nested commu
 So the class counts three things at once: rounds of turns, centres that one has to divide out one after the other, and commutators in one another. [How far the subgroups on these ways differ although the numbers agree](R:dev.grp.nilpotent.two-series.eight-lamps) is a question of its own.
 
 :::found
-Where the letters are actions, one can ask whether the two orders do the same. The class is the number of rounds after which taking turns has made up for every advantage, whatever happens in between. Each round costs one centre.
+Where the letters are actions, one can ask whether the two orders do the same. If some number of rounds always makes the two sides equal, whatever one begins with and whatever happens in between, then the least such number is the class. Each round costs one centre.
 :::
 
 # When things can be undone
@@ -326,7 +326,7 @@ The **depth** of a word is the smallest number of letters in a product, other th
 :::piece undo
 :::
 
-*Build a word from $a$, $b$ and their inverses. The line shows its depth and the products of this length. Find a word of depth $2$, and then one of depth $3$ that is as short as possible.*
+*Build a word from $a$, $b$ and their inverses. The lines show its depth and all products of this length. Find a word of depth $2$, and then one of depth $3$ that is as short as possible.*
 
 :::try add
 Let $u$ have at least the depth $i$, and $v$ at least the depth $j$. Show that $u\,v\,u^{-1}v^{-1}$ has at least the depth $i + j$.
@@ -375,7 +375,7 @@ If one leaves out the letter $a$ in the word, then in the expression $1 + a$ bec
 This holds for each of the $n$ letters. So each product except $1$ contains all of them, and has at least $n$ letters.
 :::
 
-So such a puzzle can only be solved with words that lie deep. How long must a deep word be? Take only two letters $a$ and $b$ again, whatever the number of nails. A search through all short words gives the following. The shortest words of depth at least $1, 2, 3, 4$ have
+So such a puzzle can only be solved with words that lie deep. How long must a deep word be? Take only two letters $a$ and $b$ again, whatever the number of nails. The empty word lies infinitely deep, so leave it out, and look only at reduced words. A search through all short ones gives the following. The shortest reduced words with at least one letter and with depth at least $1, 2, 3, 4$ have
 $$1, \quad 4, \quad 8, \quad 14$$
 letters. For the depth $3$ the word with its two rounds of turns is one of the shortest. For the depth $4$ three rounds would need $16$ letters, and one can do better.
 
@@ -407,7 +407,7 @@ Let $p$ be a prime number. Count modulo $p$, and only pieces with at most $k$ le
 :::piece clock
 :::
 
-*The number of pieces $aa \cdots a$ with $j$ letters in $n$ presses is $\binom nj$. Choose the prime and the length $k$. Then find the smallest $n \ge 1$ for which all counts are $0$. Can you make a rule?*
+*The number of pieces $aa \cdots a$ with $j$ letters in $n$ presses is $\binom nj$. Choose the prime and the length $k$. Then find the smallest $n \ge 1$ for which all counts for $j = 1, \dots, k$ are $0$. Can you make a rule?*
 
 :::try power
 Let $p^m > k$. Show that after $p^m$ presses nothing can be seen. Show more: if $w$ is *any* word, then $w$ written $p^m$ times in a row cannot be seen.
@@ -421,7 +421,11 @@ $$(1 + P)^p = 1 + \binom p1P + \binom p2P^2 + \dots + P^p = 1 + P^p \quad \text{
 For $\binom pi$ with $0 < i < p$ is divisible by $p$. If one does this $m$ times, one gets $(1 + P)^{p^m} = 1 + P^{p^m}$. In $P^{p^m}$ each product has at least $p^m > k$ letters. So it is not looked at.
 :::
 
-So if one counts modulo $p$ and up to the length $k$, the expressions of all words form a finite group, and in it each element has a power of $p$ as its order. [Then the number of its elements is a power of $p$, too](A:grp.actions.cauchy). It is nilpotent, since $U_k$ and $V_k$ always agree in it.
+For the presses of $a$ this gives the rule. Write $n = p^s t$, where $p$ does not divide $t$. Modulo $p$ one has
+$$(1 + a)^n = (1 + a^{p^s})^t = 1 + t\,a^{p^s} + \cdots ,$$
+and $t$ is not $0$ modulo $p$. So the first piece that can be seen after $n$ presses has $p^s$ letters. Nothing is seen up to the length $k$ exactly if $p^s > k$. *So the smallest $n$ is the smallest power of $p$ that is larger than $k$.*
+
+So if one counts modulo $p$ and up to the length $k$, the expressions of all words in $a$ and $b$ form a finite group, and in it each element has a power of $p$ as its order. [Then the number of its elements is a power of $p$, too](A:grp.actions.cauchy). It is nilpotent, since $U_k$ and $V_k$ always agree in it.
 
 :::try spacers
 Check the last sentence. Why does it not matter that something happens between the turns?
@@ -473,7 +477,7 @@ Conjugate again: $x^2yx^{-2} = x\,(ty)\,x^{-1} = t \cdot ty = t^2y$. After $m$ t
 
 For *finite* groups this is not only a consequence but a test. [If in a finite group any two elements commute whose orders have no common prime factor, then the group is nilpotent](A:grp.nilpotent.finite-characterisation). It is then a direct product of groups, one for each prime, whose numbers of elements are powers of these primes. And [each group with $p^n$ elements is nilpotent](A:grp.nilpotent.p-groups-nilpotent). [How one gets around in this circle](R:dev.grp.nilpotent.finite.orders-that-multiply) can be read elsewhere.
 
-So for a finite group it is enough to try pairs. In the group of the triangle one takes a turn of order $3$ and a reflection of order $2$. They do not commute. So taking turns will never make up for the first advantage.
+So for a finite group it is enough to try pairs. In the group of the triangle one takes a turn of order $3$ and a reflection of order $2$. They do not commute. So no number of rounds is enough for all choices. If one chooses well what happens in between, the two sides stay different for ever.
 
 :::try hours
 Which of the groups $D_n$ with $n \ge 3$ are nilpotent? Use only the law on coprime orders and the class of the polygons with $2^m$ corners.
@@ -504,13 +508,13 @@ So at most a quarter of all $x$ commute with everything, and each other one with
 :::
 
 :::found
-Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
+Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is a direct product of groups, one for each prime that divides its order, and the number of elements of each is a power of its prime. So its elements of coprime orders commute, and for finite groups this is also a test.
 :::
 
 # What stays silent
 @ Where do the instruments fail?
 
-Our measure has three weak points. It asks for *one* number for all choices. It needs something between the turns. And it can say nothing about a group in which the order matters for ever.
+Our measure has three weak points. It asks for *one* number for all choices. It needs something between the turns. And there are groups with elements other than $e$ that lie at every depth. About these it can say nothing.
 
 ## No common number
 
@@ -519,9 +523,9 @@ Take motions of infinitely many polygons at once: one motion for each polygon wi
 +++ A hint
 If $x$ and $y$ both have $e$ at some polygon, what are $U_1$ and $V_1$ there?
 +++ Ours
-At a polygon at which $x$ and $y$ are both $e$, one has $U_1 = z_1 = V_1$. From then on both stay equal, for if $U = V$, then $UzV = VzU$. Only finitely many polygons are left. Let the largest of them have $2^m$ corners. Its class is $m$, and those of the smaller ones are smaller. So $U_m = V_m$ at all of them.
+At a polygon at which $x$ and $y$ are both $e$, one has $U_1 = z_1 = V_1$. From then on both stay equal, for if $U = V$, then $UzV = VzU$. Only finitely many polygons are left. If there are none, then $x = y = e$, and the two sides are equal from the beginning. Otherwise let the largest of them have $2^m$ corners. Its class is $m$, and those of the smaller ones are smaller. So $U_m = V_m$ at all of them.
 
-But no $k$ is enough for all $x$ and $y$. For in the polygon with $2^{k+1}$ corners, which has class $k + 1$, there is a choice with $U_k \ne V_k$, and one can put $e$ at all others.
+But no $k$ is enough for all $x$ and $y$. If some $k$ were enough, each larger one would be, too. So let $k \ge 1$. In the polygon with $2^{k+1}$ corners, which has class $k + 1$, there is a choice with $U_k \ne V_k$, and one can put $e$ at all others.
 :::
 
 So each quarrel comes to an end, but there is no time after which all of them have ended.
@@ -554,7 +558,7 @@ So $u_1u_2u_0 = e$. If one puts $u^{-1}$ for $u$, one gets $u_1^{-1}u_2^{-1}u_0^
 From the first equation $u_2 = u_1^{-1}u_0^{-1}$, from the second $u_2 = u_0^{-1}u_1^{-1}$. So $u_1^{-1}$ and $u_0^{-1}$ commute, and then $u_0$ and $u_1$ do, too. As $x$ was any element, $u$ commutes with all its conjugates.
 :::
 
-So in such groups two rounds without anything in between are enough. But they need not have class $2$.
+So in such groups two rounds without anything in between are enough. But their class can be larger than $2$.
 
 Here is one of class $3$. Take three letters $a, b, c$, replace them by $1 + a$, $1 + b$, $1 + c$, count modulo $3$, and forget all products with more than three letters. Then make one more rule: for any three letters, equal or not, the sum of their products in all six orders, such as $abc + acb + bac + bca + cab + cba$, counts as $0$, and so do $aaa$, $bbb$ and $ccc$. Modulo $3$ one has $(1 + P)^3 = 1 + P^3$. Of $P^3$ only the cube of the part with single letters is left, and by the rule it is $0$. So each element has the cube $1$. But $[[a, b], c]$ begins with
 $$1 + abc - bac - cab + cba ,$$
@@ -564,9 +568,11 @@ So without something in between one is easily deceived. Not by much, though: Fri
 
 ## Two ways to be deep
 
-In a group whose elements are words with additional rules, one can define depth in two ways. One way is by nested commutators. The other way is by counting, with an expression in which each element $g$ is written as $1 + (g - 1)$, and the differences $g - 1$ play the role of the letters. An element is deep in the second sense if $g - 1$ can be written as a sum of products of many such differences.
+In a group whose elements are words with additional rules, one can define depth in two ways. One way is by nested commutators. The other way is by counting, now with integers again and not on a clock. Take finite sums of elements of the group with integers before them, such as $3g - 2h$, and multiply them as the group says. Here each element is $g = 1 + (g - 1)$, where $1$ stands for $e$, and the differences $g - 1$ play the role of the letters. For $n \ge 1$ an element $g$ has at least the depth $n$ in the second sense if $g - 1$ is a sum of products of $n$ such differences, with integers before the products.
 
-A nested commutator with $n$ entries is deep in both senses. This is the task on depths again. The converse seems plausible: whatever counting cannot see up to the length $n - 1$ should be made of commutators with $n$ entries. For words without additional rules this is true, and more than once it was claimed for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [a group in which the two differ by an element of order $3$, for $n = 7$](https://arxiv.org/abs/1805.10894). So the two instruments do not always show the same.
+A nested commutator with $n$ entries has at least the depth $n$ in both senses. For the second one the calculation is that of the task on depths:
+$$[u, v] - 1 = \bigl((u - 1)(v - 1) - (v - 1)(u - 1)\bigr)(vu)^{-1} .$$
+The factor $(vu)^{-1}$ at the end does no harm. For $(g - 1)h = (gh - 1) - (h - 1)$, so a product of $n \ge 1$ differences times an element $h$ is a difference of two such products: one changes only the last factor. So if $u$ has at least the depth $i \ge 1$ and $v$ at least the depth $j \ge 1$, then $[u, v]$ has at least the depth $i + j$. The converse seems plausible: whatever has at least the depth $n$ by counting should be a product of nested commutators with $n$ entries and their inverses. For words without additional rules this is true, and more than once it was claimed for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [another one for $n = 7$](https://arxiv.org/abs/1805.10894). In it there is an element that has at least the depth $7$ by counting and is no product of nested commutators with $7$ entries and their inverses, while its third power is one. So the two instruments do not always show the same.
 
 ## The order that matters for ever
 
@@ -626,11 +632,11 @@ Compare the words $(xy)^m$ and $x^my^m$. How many exchanges of neighbours lie be
 +++ Another hint
 In a group of class at most $2$ one has $yx = xy \cdot c$ with a fixed $c$ in the centre.
 +++ Ours
-Let $c = [y^{-1}, x^{-1}] = y^{-1}x^{-1}yx$. Then $yx = xy \cdot c$. By the law on centres $G/Z(G)$ has class at most $1$. So it is commutative, and $c$ lies in the centre. So each exchange of a neighbouring $y\,x$ for $x\,y$ in a word brings a factor $c$, which can be moved to the end.
+As $g^m = e$ says the same as $g^{-m} = e$, we may take $m > 0$. Let $c = [y^{-1}, x^{-1}] = y^{-1}x^{-1}yx$. Then $yx = xy \cdot c$. If $G$ has only one element, there is nothing to show. Otherwise $G/Z(G)$ has class at most $1$ by the law on centres. So it is commutative, and $c$ lies in the centre. So each exchange of a neighbouring $y\,x$ for $x\,y$ in a word brings a factor $c$, which can be moved to the end.
 
 In $(xy)^m$ the pairs "$y$ before $x$" are $0 + 1 + \dots + (m - 1) = \frac{m(m-1)}2$, and in $x^my^m$ there are none. So
 $$(xy)^m = x^my^m\,c^{m(m-1)/2} .$$
-Let $x^m = y^m = e$. As in the law on coprime orders $c^m = e$: conjugating $y$ by $x$ again and again multiplies it by a power of $c$ each time, and after $m$ times one is back. For odd $m$ the number $\frac{m-1}2$ is whole. So $c^{m(m-1)/2} = e$, and $(xy)^m = e$. The inverse of $x$ and the element $e$ also belong to the set.
+Let $x^m = y^m = e$. As in the law on coprime orders $c^m = e$: conjugating $y$ by $x$ again and again multiplies it by a power of $c$ each time, and after $m$ times one is back. For odd $m$ the number $\frac{m-1}2$ is an integer. So $c^{m(m-1)/2} = e$, and $(xy)^m = e$. The inverse of $x$ and the element $e$ also belong to the set.
 
 For $m = 2$ take the symmetries of a square, which have class $2$. The product of two reflections whose axes are neighbours is a quarter turn, and its square is not $e$.
 :::
@@ -647,9 +653,13 @@ Take $x \ne e$ in $N$. If $x$ is not in the centre, there is a $g_1$ with $[x, g
 
 *How closely must one look at a word in order to know it?* Words with $n$ letters are given, and one learns how often each piece with $k$ letters occurs. How large must $k$ be, so that no two words are confused? Our turns show that $k$ has to grow with $n$: the words $U_k$ and $V_k$ with $2^k$ letters agree up to length $k$. Ilia Krasikov and Yehuda Roditty showed that about $\frac{16}7\sqrt n$ is enough. Miroslav Dudík and Leonard Schulman found words which show that $k$ must grow faster than any power of $\log n$. But their bound itself grows more slowly than any power of $n$. [Where the truth lies between these two is open](https://arxiv.org/abs/2610.41110), also in the newest paper on it that we found, from October $2026$.
 
-*How short can a word of depth $n$ be?* For two letters we had $1, 4, 8, 14$. For large $n$ nobody knows how fast these numbers grow. [Abdelrhman Elkasapy](https://arxiv.org/abs/1610.09725) built words whose length grows hardly faster than $n^{1.44}$. By the law on blocks it cannot be less than $n$.
+*How short can a reduced word with at least one letter be, if its depth is at least $n$?* For two letters we had $1, 4, 8, 14$. For large $n$ nobody knows how fast these numbers grow. [Abdelrhman Elkasapy](https://arxiv.org/abs/1610.09725) built words whose length grows hardly faster than $n^{1.44}$. By the law on blocks it cannot be less than $n$.
 
-*How few things can one share fairly?* With $2^k$ things one is fair for all polynomials of degree less than $k$. Often far fewer whole numbers are enough, if one may choose the prices. For degree $1$ up to $m - 1$ one needs at least $m$ numbers on each side. [Whether $m$ can be reached is known only for few $m$](https://en.wikipedia.org/wiki/Prouhet%E2%80%93Tarry%E2%80%93Escott_problem). Such solutions are known for $m \le 10$ and for $m = 12$, and for no other.
+*How few things can one share fairly?* With $2^k$ things one is fair for all polynomials of degree less than $k$. Often far fewer things are enough, if one may choose the integers. Let $m \ge 2$. Look for two different lists with equally many integers, where the order in a list does not count, such that for each $j$ from $1$ to $m - 1$ the $j$th powers have the same sum in both. Each list needs at least $m$ integers. For the sums of the first $r$ powers determine a list of $r$ numbers up to the order, as we show below. [For which $m$ are $m$ integers in each list enough?](https://en.wikipedia.org/wiki/Prouhet%E2%80%93Tarry%E2%80%93Escott_problem) Such lists are known for $m \le 10$ and for $m = 12$, and for no other $m$.
+
+Here is the reason for the bound. Let $p_j$ be the sum of the $j$th powers of $a_1, \dots, a_r$, and write $(1 + a_1t) \cdots (1 + a_rt) = 1 + e_1t + \dots + e_rt^r$. Call this polynomial $E$. By the product rule its derivative is the sum of the $E \cdot \frac{a_i}{1 + a_it}$, and $\frac{a_it}{1 + a_it} = a_it - a_i^2t^2 + a_i^3t^3 - \dots$ So
+$$t\,E' = E \cdot (p_1t - p_2t^2 + p_3t^3 - \dots) .$$
+Compare the coefficients of $t^i$ for $1 \le i \le r$. This gives $i\,e_i = e_{i-1}p_1 - e_{i-2}p_2 + \dots \pm e_0p_i$, with $e_0 = 1$. So $p_1, \dots, p_r$ determine first $e_1$, then $e_2$, and so on up to $e_r$. And these are, up to signs, the coefficients of $(X - a_1) \cdots (X - a_r)$, whose zeros are the numbers of the list, each as often as it occurs there. So two lists with $r \le m - 1$ integers and with the same sums would be the same up to the order.
 
 :::answer 3
 **How much does the order matter?** Say it now in your own words, and say what one can measure and what not.
@@ -658,7 +668,7 @@ Take $x \ne e$ in $N$. If $x$ is not in the centre, there is a $g_1$ with $[x, g
 :::ours
 If one counts only what is done, the order is lost. If one counts pieces with two, three or more steps, more and more of it appears. Taking turns at taking turns hides it one step deeper each time.
 
-In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. This number is the class. It is at most $1$ exactly if everything commutes. All groups of class at most $k$ together see exactly the pieces with at most $k$ letters. The class also says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
+In a group the actions themselves decide whether it matters. In some groups every difference in the order has disappeared after a fixed number of rounds. The smallest such number is the class. It is at most $1$ exactly if everything commutes. All groups of class at most $k$ together see exactly the pieces with at most $k$ letters. The class also says how many centres one has to take away, one after the other, until nothing is left. For finite groups it exists exactly if different primes do not disturb each other.
 
-There are groups in which each difference disappears, but no number of rounds is enough for all. In others, such as that of the triangle, some differences survive any number of rounds. There the order matters for ever, and no counting of this kind sees by how much.
+There are groups in which each difference disappears, but no number of rounds is enough for all. In others, such as that of the triangle, some differences survive any number of rounds, if one chooses well what happens in between. And in the group of the triangle a single turn lies at every depth. No counting of this kind sees it, however long the pieces are.
 :::

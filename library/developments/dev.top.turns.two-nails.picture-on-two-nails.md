@@ -96,7 +96,7 @@ $b$ is the loop $a$ with the opposite sign, and if $z$ is a root for $w$, then $
 
 ## The verdict
 
-Follow the root $\sqrt 3$ along $a \, b \, a^{-1} b^{-1}$. After $a$ it is at $\sqrt 3$. After $b$ it is at $0$. After $a^{-1}$ it is at $-\sqrt 3$. Along $b^{-1}$ it stays there. *It does not come back.*
+Follow the root $\sqrt 3$ along $a \, b \, a^{-1} b^{-1}$. After $a$ it is at $\sqrt 3$. After $b$ it is at $0$. After $a^{-1}$ it is at $-\sqrt 3$. Along $b^{-1}$ it moves, but it returns to $-\sqrt 3$. *It does not come back.*
 
 Suppose that the cord could be pulled off. Then there would be a homotopy $H$ from the cord to standing still at $0$, a map from the square to $X$. Follow the root $\sqrt 3$ on the whole square. On three sides, left, above and right, $H$ is $0$. There the root cannot move, for it would have to jump from one of the three numbers to another. So at the right lower corner it is still $\sqrt 3$. But the lower side is the cord, and we have seen that along the cord it goes to $-\sqrt 3$. This is a contradiction.
 
@@ -104,7 +104,9 @@ Suppose that the cord could be pulled off. Then there would be a homotopy $H$ fr
 The loop $a \, b \, a^{-1} b^{-1}$ can be pulled to a point in the plane without $2$, and in the plane without $-2$, but not in the plane without both. So the group of the plane without two points is not commutative. And this plane is not homeomorphic to any topological group.
 :::
 
-The product $a \, b \, a^{-1} b^{-1}$ is called the *commutator* of $a$ and $b$. It is the neutral element exactly if $ab = ba$. In fact no word in $a$ and $b$ can be pulled to a point, unless it can be cancelled letter by letter: they generate a *free group*. We do not prove this here. The plane without two points can be pulled to a figure eight, and for such nets the proof is in the next link. [How many loops does a net of wires have?](/read/dev.top.coverings.graph-free.spider-on-a-cube)
+The product $a \, b \, a^{-1} b^{-1}$ is called the *commutator* of $a$ and $b$. It is the neutral element exactly if $ab = ba$. In fact no word in $a$ and $b$ can be pulled to a point, unless it can be cancelled letter by letter: they generate a *free group*. We do not prove this here. The plane without two points [can be pulled to a figure eight][^eight] whose two loops are $a$ and $b$, and for such nets the proof is in the next link. [How many loops does a net of wires have?](/read/dev.top.coverings.graph-free.spider-on-a-cube)
+
+[^eight]: Take the two circles of radius $2$ around $2$ and $-2$. Move the points inside each circle radially to the circle. Move the points outside with $|x| \le 4$ straight up or down to the circle, on the same side of the real axis, and all points with $x > 4$ or $x < -4$ straight to $4$ or $-4$. These rules agree at the borders, the points of the circles stay, and nobody crosses a nail. So a loop on the two circles that can be pulled to a point in $X$ can also be pulled to a point on the circles.
 
 *No number of attempts was needed.* One witness is enough, if no deformation can deceive it.
 
@@ -131,7 +133,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Around two nails the order matters. The cord $a \, b \, a^{-1} b^{-1}$ makes zero turns around each nail, and still it holds.
 - To show that something is impossible, find a witness that no deformation can deceive. Here these are the three roots of a cubic equation.
 - The two loops exchange different pairs of roots, and the order of these exchanges matters.
-- Each witness overlooks something: the numbers of turns the order, and the roots two rounds of the same loop.
+- Each witness overlooks something: the numbers of turns the order, and the roots two rounds of $a$ or two rounds of $b$.
 :::
 
 ## Problems
@@ -155,7 +157,7 @@ For (b) and (c), count the turns around $2$.
 
 (b) The exchange made twice moves nothing. Around $2$ the loop $a$ turns once, so $a \cdot a$ turns twice. A loop that is homotopic to standing still in $X$ makes no turns around $2$.
 
-(c) Along $a \cdot b \cdot a$ the root $0$ goes to $-\sqrt 3$, stays there, and goes to $0$. The root $\sqrt 3$ stays, goes to $0$, and then to $-\sqrt 3$. So $-\sqrt 3$ ends at $\sqrt 3$. Along $b \cdot a \cdot b$ the root $0$ goes to $\sqrt 3$, stays, and goes to $0$. The root $\sqrt 3$ goes to $0$, then to $-\sqrt 3$, and stays. This is the same permutation. But around $2$ the first loop turns twice and the second one once, for $b$ makes no turns around $2$. So they are not homotopic.
+(c) We say where each root is after each letter. Along $a \cdot b \cdot a$ the root $0$ is at $-\sqrt 3$, again at $-\sqrt 3$, and at $0$. The root $\sqrt 3$ is at $\sqrt 3$, at $0$, and at $-\sqrt 3$. So $-\sqrt 3$ ends at $\sqrt 3$. Along $b \cdot a \cdot b$ the root $0$ is at $\sqrt 3$, again at $\sqrt 3$, and at $0$. The root $\sqrt 3$ is at $0$, at $-\sqrt 3$, and again at $-\sqrt 3$. This is the same permutation. But around $2$ the first loop turns twice and the second one once, for $b$ makes no turns around $2$. So they are not homotopic.
 
 (d) The torus is a topological group, so its loops at $1$ commute. The group at another point is isomorphic, so it is commutative too. So the image of $a \, b \, a^{-1} b^{-1}$ is the neutral element there. The homomorphism $f_*$ sends an element that is not neutral to the neutral one. It keeps the numbers of turns and loses the order.
 :::
@@ -181,9 +183,9 @@ For two nails the answer has the form $x \, y \, x^{-1} y^{-1}$. What could $x$ 
 +++
 (a) Let $x = a \, b \, a^{-1} b^{-1}$ and take $x \, c \, x^{-1} c^{-1}$. If the nail of $a$ or of $b$ is taken out, $x$ can be pulled to a point, and $c \, c^{-1}$ is left. If the nail of $c$ is taken out, $c$ can be pulled to a point, and $x \, x^{-1}$ is left.
 
-(b) If $y$ is a product for $n$ nails, take $y \, d \, y^{-1} d^{-1}$ with a loop $d$ at the same point that runs once around the next nail, inside a disc that contains none of the others. If one of the first $n$ nails is taken out, $y$ disappears. If the new one is taken out, $d$ disappears.
+(b) Choose the loops for all $n + 1$ nails together, all at one common point. Each runs once around its own nail, inside a disc that contains none of the other nails. Let $y$ be the product for $n$ nails, made of the first $n$ loops, and let $d$ be the last loop. Take $y \, d \, y^{-1} d^{-1}$. If one of the first $n$ nails is taken out, its loop can be pulled to a point inside its disc, where the new nail is not either. So $y$ disappears as before. If the new one is taken out, $d$ disappears.
 
-(c) For two nails there are $4$ letters. If there are $L$ letters for $n$ nails, there are $2L + 2$ for $n + 1$. So the numbers are $4, 10, 22, 46, \dots$, that is $3 \cdot 2^{n - 1} - 2$. (With more care one can do it with fewer letters: divide the nails into two halves and take the products of both halves for $x$ and $y$.)
+(c) For two nails there are $4$ letters. If there are $L$ letters for $n$ nails, there are $2L + 2$ for $n + 1$. So the numbers are $4, 10, 22, 46, \dots$, that is $3 \cdot 2^{n - 1} - 2$. (From four nails on one can do it with fewer letters: divide the nails into two groups, as nearly equal as possible, and take the products of both groups for $x$ and $y$. For four nails this gives $2 (4 + 4) = 16$ letters in place of $22$.)
 
 That the picture really hangs as long as all nails are there, needs a witness again. This is not shown here.
 :::

@@ -47,7 +47,7 @@ We have not shown yet that $X^6+108$ is irreducible over $\mathbb{Q}$. What do $
 $X^3-2$ has no rational root, so it is irreducible, and $c$ has degree $3$ over $\mathbb{Q}$. The number $s$ has degree $2$. [Both degrees divide][^divide] the degree of $\mathbb{Q}(a)$, and so $6$ divides it. But $a$ is a root of a polynomial of degree $6$. So $[\mathbb{Q}(a):\mathbb{Q}]=6$, and $X^6+108$ is the minimal polynomial of $a$.
 :::
 
-[^divide]: If $K\subseteq M\subseteq L$, products of two bases are a basis, so $[L:K]=[L:M]\,[M:K]$. [What does a small field see in a larger one?](/read/dev.fld.extensions.finite-domain.room-to-divide)
+[^divide]: If $K\subseteq M\subseteq L$ and $[L:K]$ is finite, both steps are finite, and the products of their basis elements form a basis of $L$ over $K$. So $[L:K]=[L:M]\,[M:K]$. [What does a small field see in a larger one?](/read/dev.fld.extensions.finite-domain.room-to-divide)
 
 Now compare the two sides. A root of $X^6+108$ breaks $X^3-2$ into *three* factors, of degrees $1,1,1$. A root of $X^3-2$ breaks $X^6+108$ into *three* factors, of degrees $2,2,2$.
 
@@ -65,7 +65,7 @@ Let $f$ and $g$ be two irreducible polynomials over $\mathbb{Q}$, of degrees $m$
 
 [^different]: An irreducible polynomial over a field of characteristic $0$ has no multiple root in any extension. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
-Two people who can write down only rational equations look at the table. They cannot tell the rows apart, since all roots of $f$ satisfy the same rational equations. Nor can they tell the columns apart. But some *pairs* they can tell apart: for one pair $18\,b=a^4$ is true, and for another it is false. Give two pairs [the same colour][^colours] if they satisfy the same equations $h(a,b)=0$, where $h$ is a polynomial in two letters with rational coefficients.
+Two people who can write down only rational equations look at the table. They cannot tell the rows apart, since all roots of $f$ satisfy the same rational equations. Nor can they tell the columns apart. But they may be able to tell some *pairs* apart. For $X^6+108$ and $X^3-2$ the equation $18\,b=a^4$ is true for exactly one $b$ in each row, and false for the two others. Give two pairs [the same colour][^colours] if they satisfy the same equations $h(a,b)=0$, where $h$ is a polynomial in two letters with rational coefficients.
 
 [^colours]: ![colours]
   Six rows for the roots of $X^6+108$, three columns for the cube roots of $2$. In each row each colour stands once, in each column twice.
@@ -76,7 +76,7 @@ What does one see along a row? There $a$ stays the same. An equation $h(a,b)=0$ 
 - and the colour that belongs to $g_i$ stands $\deg g_i$ times in this row.
 
 :::pause
-Does every colour occur in every row, and equally often? Let $a'$ be another root of $f$. How can one get from the row of $a$ to that of $a'$?
+Take one colour. Does it occur in every row, and the same number of times in each? Let $a'$ be another root of $f$. How can one get from the row of $a$ to that of $a'$?
 +++
 There is an embedding of $\mathbb{Q}(a)$ into $\mathbb{C}$ with $a\mapsto a'$. It sends the coefficients of $g_i$ to those of a polynomial $g_i'$ over $\mathbb{Q}(a')$. The $g_i'$ are the irreducible factors of $g$ over $\mathbb{Q}(a')$, with the same degrees.
 
@@ -115,7 +115,7 @@ This is all the help that there can be: *the greatest common divisor of the degr
 If $m$ and $n$ have no common divisor except $1$, then $g$ stays irreducible over $\mathbb{Q}(a)$, and $f$ stays irreducible over $\mathbb{Q}(b)$.
 :::
 
-A common divisor greater than $1$ makes help possible, and nothing more. For $X^2-2$ and $X^2-3$ we have $d=2$, but $\sqrt3$ is not in $\mathbb{Q}(\sqrt2)$. So here $2$ is written as the sum with the one summand $2$.
+A common divisor greater than $1$ does not exclude help, but it does not promise it either. For $X^2-2$ and $X^2-3$ we have $d=2$, but $\sqrt3$ is not in $\mathbb{Q}(\sqrt2)$. So here $2$ is written as the sum with the one summand $2$.
 
 ::drills divisor
 
@@ -123,17 +123,19 @@ A common divisor greater than $1$ makes help possible, and nothing more. For $X^
 
 Is $X^{10}-6X+3$ irreducible over $\mathbb{Q}(i)$? Over $\mathbb{Q}$ it is, [by Eisenstein's criterion][^eisenstein] for the prime $3$. But over $\mathbb{Q}(i)$ there could be two factors of degree $5$, and one would have to look for them among polynomials with complex coefficients.
 
-[^eisenstein]: A monic polynomial with integer coefficients is irreducible over $\mathbb{Q}$ if a prime $p$ divides all its coefficients except the first, and $p^2$ does not divide the last one. [The criterion](/atom/ring.reduction.eisenstein)
+[^eisenstein]: A nonconstant monic polynomial with integer coefficients is irreducible over $\mathbb{Q}$ if a prime $p$ divides all its coefficients except the first, and $p^2$ does not divide the constant one. [The criterion](/atom/ring.reduction.eisenstein) excludes factors of smaller degree over $\mathbb{Z}$. Since the polynomial is monic, [the lemma of Gauss](/atom/ring.content.transfer) carries this over to $\mathbb{Q}$.
 
 Exchange the roles. Over $\mathbb{Q}(i)$ the polynomial has as many factors as $X^2+1$ has over $\mathbb{Q}(a)$, where $a$ is a root of our polynomial, *any* root. Its value at $0$ is $3$ and at $1$ it is $-2$. So it has a real root, and we take this one for $a$. Then $\mathbb{Q}(a)$ consists of real numbers. No real number has the square $-1$, so $X^2+1$ has one factor there. Hence $X^{10}-6X+3$ has one factor over $\mathbb{Q}(i)$.
 
 [A question about degree ten][^exchange] has become a question about degree two.
 
-[^exchange]: *The habit.* If you are to factor $f$ over $\mathbb{Q}(b)$, take the minimal polynomial $g$ of $b$ over $\mathbb{Q}$ and look first how $g$ breaks over $\mathbb{Q}(a)$, where $a$ is a root of $f$. The number of pieces is the same. Often one of the two questions is easy.
+[^exchange]: *The habit.* Let $b$ be algebraic over $\mathbb{Q}$, and let $f$ be irreducible over $\mathbb{Q}$. If you are to factor $f$ over $\mathbb{Q}(b)$, look first how the minimal polynomial of $b$ over $\mathbb{Q}$ breaks over $\mathbb{Q}(a)$, where $a$ is a root of $f$. The number of pieces is the same. Often one of the two questions is easy.
 
-It works in the other direction too. Let $z$ be a root of $X^4+1$, so $z^4=-1$. The field $\mathbb{Q}(z)$ contains $z^2$, whose square is $-1$. It contains $z+z^{-1}$ with the square $z^2+2+z^{-2}=2$, since $z^{-2}=-z^2$. And it contains $z-z^{-1}$ with the square $-2$. So $X^2+1$, $X^2-2$ and $X^2+2$ all fall into two pieces over $\mathbb{Q}(z)$. Therefore $X^4+1$, which is irreducible over $\mathbb{Q}$, must fall into two pieces of degree $2$ over each of the three small fields. Knowing this, one finds them soon:
+It works in the other direction too. Let $z$ be a root of $X^4+1$, so $z^4=-1$. The field $\mathbb{Q}(z)$ contains $z^2$, whose square is $-1$. It contains $z+z^{-1}$ with the square $z^2+2+z^{-2}=2$, since $z^{-2}=-z^2$. And it contains $z-z^{-1}$ with the square $-2$. So $X^2+1$, $X^2-2$ and $X^2+2$ all fall into two pieces over $\mathbb{Q}(z)$. Now $X^4+1$ is irreducible over $\mathbb{Q}$, [as one sees after a shift][^shift]. Therefore it must fall into two pieces of degree $2$ over each of the three small fields. Knowing this, one finds them soon:
 
 $$\begin{aligned}X^4+1&=(X^2+i)(X^2-i)\\&=(X^2+\sqrt2X+1)(X^2-\sqrt2X+1)\\&=(X^2+\sqrt{-2}X-1)(X^2-\sqrt{-2}X-1) .\end{aligned}$$
+
+[^shift]: With $X+1$ in the place of $X$ it becomes $X^4+4X^3+6X^2+4X+2$, and Eisenstein's criterion applies with the prime $2$. A factorisation of $X^4+1$ would give one of the shifted polynomial.
 
 ::drills exchange
 
@@ -168,7 +170,7 @@ In the opening, $R$ has dimension $18$, and it has three maximal ideals. Each $R
 
 This is the same argument as before. A colour was a list of all equations $h(a,b)=0$ that hold for a pair, and [such a list is a maximal ideal][^ideal]. But now nobody needs to have seen the roots.
 
-[^ideal]: Let $a,b$ be complex roots of $f$ and $g$. The map $R\to\mathbb{C}$ with $X\mapsto a$ and $Y\mapsto b$ has the image $\mathbb{Q}(a,b)$, a field. So its kernel, the set of all $h$ with $h(a,b)=0$, is maximal. Two pairs have the same colour exactly if they have the same kernel.
+[^ideal]: For the table we have $K=\mathbb{Q}$ again. Let $a,b$ be complex roots of $f$ and $g$. The map $R\to\mathbb{C}$ with $X\mapsto a$ and $Y\mapsto b$ has the image $\mathbb{Q}(a,b)$, a field. So its kernel, the set of all $h$ with $h(a,b)=0$, is maximal. Two pairs have the same colour exactly if they have the same kernel.
 
 ::proofs cells-or-dimensions
 
@@ -211,8 +213,8 @@ Then $R/M_i\cong K(a)[Y]/(g_i)$ has dimension $\deg g_i$ over $K(a)$, and so dim
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To factor $f$ over the field of a root of $g$, ask first how $g$ factors over the field of a root of $f$. The number of pieces is the same.
-- The degrees decide what is possible: their greatest common divisor is written as a sum. If it is $1$, nothing falls apart.
+- Let $f$ and $g$ be irreducible over the same field. To factor $f$ over the field of a root of $g$, ask first how $g$ factors over the field of a root of $f$. The number of different pieces is the same.
+- The degrees exclude many patterns: their greatest common divisor is written as a sum. They do not say which of the other patterns occur. If the greatest common divisor is $1$, nothing falls apart.
 - "Mutual" does not mean that each field contains a root of the other polynomial. A large field may hold what a small one has no room for.
 - If two things are to be treated alike, look for a place that holds both and prefers neither. Then read it twice.
 - Not every such place is a field. A ring that is no field can be the better home.
@@ -227,7 +229,7 @@ Let $p$ be a prime number, and let $f$ be an irreducible polynomial of degree $p
 
 $$K=K_0\subseteq K_1\subseteq\dots\subseteq K_t$$
 
-be fields such that $K_j$ is generated over $K_{j-1}$ by a root of a polynomial of degree less than $p$ over $K_{j-1}$.
+be fields such that $K_j$ is generated over $K_{j-1}$ by a root of a nonconstant polynomial of degree less than $p$ over $K_{j-1}$.
 
 (a) Show that $f$ is irreducible over $K_t$.
 
@@ -241,7 +243,7 @@ In one step, the root that is adjoined has a minimal polynomial. What is its deg
 
 (b) A number that can be written in this way lies in the last field $K_t$ of such a chain with $K=\mathbb{Q}$, where in each step a root of some $X^2-u$ with $u\in K_{j-1}$ is adjoined. The polynomial $X^3-2$ has no rational root, so it is irreducible over $\mathbb{Q}$. By (a) with $p=3$ it is irreducible over $K_t$. As its degree is greater than $1$, it has no root in $K_t$.
 
-(c) No. Take $n=4$ and $f=X^4+1$ over $\mathbb{Q}$. After a root of $X^2+1$ has been adjoined, $f$ falls into two factors.
+(c) No. Take $n=4$ and $f=X^4+1$ over $\mathbb{Q}$, which is irreducible. After a root of $X^2+1$ has been adjoined, $f$ falls into two factors.
 :::
 
 :::write two-cubics proof | Two cubics
@@ -253,7 +255,7 @@ Let $f$ and $g$ be irreducible polynomials of degree $3$ over $\mathbb{Q}$, let 
 
 (c) Suppose that $g$ is not irreducible over $\mathbb{Q}(a)$. Show that $\mathbb{Q}(a)=\mathbb{Q}(b')$ for some root $b'$ of $g$.
 +++ hint
-For the possibility that nothing falls apart, compare $\mathbb{Q}(\sqrt[3]2)$ with the field of a root of $X^3-3X+1$. In which of the two does a cubic with one root have all three?
+For the possibility that nothing falls apart, compare $\mathbb{Q}(\sqrt[3]2)$ with the field of a root of $X^3-3X+1$. Which of the two polynomials $X^3-2$ and $X^3-3X+1$ has all its three roots in the field that one of its roots generates over $\mathbb{Q}$?
 +++
 (a) Here $m=n=d=3$, and $3$ is to be written as a sum: $3$, or $1+2$, or $1+1+1$. As $m=n$, the equation $m\deg g_i=n\deg f_i$ says $\deg g_i=\deg f_i$.
 

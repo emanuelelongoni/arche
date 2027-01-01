@@ -37,6 +37,31 @@ references:
 - grp.homs.false-primitive-root-lifts
 - tech.tabulate-and-guess
 - x.grp.foundations.generators-and-totient.16
+requires:
+- atom: grp.homs.primitive-root
+  capability: apply
+  reason: It supplies the meaning of a primitive root $g$ modulo $p$, so modulo $p$ the element $u$ has order $p-1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof works in the unit group $(\mathbb{Z}/p^2)^\times$ and uses that $u$ is a unit because $p$ does not divide it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The number $t$ is the order of $u$ modulo $p^2$, and the argument distinguishes $t=p-1$ from $t=p(p-1)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $u^t \equiv 1 \pmod{p^2}$ into the divisibility of $t$ by $p-1$, and it separates $t=p-1$ from $u^{p-1} \equiv 1 \pmod{p^2}$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It gives that $t$ divides the order $p(p-1)$ of the group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It shows that an element such as $g+jp$ of order $p(p-1)$ generates the whole group, so a primitive root modulo $p^2$ exists.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion of $(g+jp)^{p-1}$ modulo $p^2$ is what determines the unique lift of order $p-1$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (d) concludes that $(\mathbb{Z}/p^2)^\times$ is cyclic, so the definition of a cyclic group is needed.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b). The proof in (c) reduces mod $p$ to pin the order down to two values

@@ -35,6 +35,28 @@ references:
 - grp.zoo.s4
 - tech.act-by-conjugation-on-subgroups
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The list of subgroups as $R_d$ and $H_{d,k}$ comes from this theorem, including that there are $d$ subgroups $H_{d,k}$ for each $d$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: Each $R_d$ is normal, hence a conjugacy class on its own, as the proof uses.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The conjugacy classes of subgroups are the orbits under conjugation, so they can be counted by the action on the indices $k$.
+- atom: grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form
+  capability: apply
+  reason: This computation supplies the rules sending $s r^k$ to $s r^{k-2j}$ and $H_{d,k}$ to $H_{d,2j-k}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (c) uses that $\langle r \rangle$ has one subgroup of each order, so two rotation subgroups of the same order are equal.
+- atom: nt.functions.divisor-functions
+  capability: apply
+  reason: The count of even divisors by $\tau(n/2)$ and the displayed formula in $\tau(n)$ use the divisor-counting function.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The small cases $n \le 2$ are abelian, so every subgroup forms a class by itself.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it is proved.

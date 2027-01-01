@@ -15,11 +15,11 @@ Opened on 29 December 2026. The original papers of Stothers, Mason, Katz and Luc
 | Lucas 1878 | [Lucas's theorem](https://en.wikipedia.org/wiki/Lucas%27s_theorem) |
 | Grothendieck 1969; Katz 1972; a proof of all cases announced on 29 December 2026 | [Grothendieck–Katz p-curvature conjecture](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture). The article says that somebody without a name posted a proof with a Lean formalization, and that Andrew Sutherland verified this. The posting was not opened, and no other source was found. Look again before release |
 
-The proof of the law on three polynomials is Snyder's, with derivatives allowed to vanish. The test for $y' = ay$ is the simplest case of the $p$-curvature. The proof here shows $\nabla^p = \psi$ from the product rule and then uses only that a nilpotent map has a kernel. That a first-order equation with an algebraic solution can be solved modulo nearly every prime is the easy direction of the question of Grothendieck, proved here with the product of all conjugates. The way back for one equation uses `x.nt.dedekind-zeta.roots` (b); it was written for this text after a reviewer asked for it.
+The proof of the law on three polynomials is Snyder's, with derivatives allowed to vanish. The test for $y' = ay$ is the simplest case of the $p$-curvature. The proof here shows $\nabla^p = \psi$ from the product rule and then uses only that a nilpotent map has a kernel. That an equation $y' = ay$ with an algebraic solution other than $0$ has a solution other than $0$ in $\mathbb{F}_p(x)$ for nearly every prime $p$ is the easy direction of the question of Grothendieck, proved here with the product of all conjugates. To get from the function $y$ to an irreducible polynomial the proof makes the interval smaller and uses only continuity, no power series. The way back for one equation uses `x.nt.dedekind-zeta.roots` (b); it was written for this text after a reviewer asked for it.
 
 ## On trust
 
-Nothing in the main line. Reported without proof: the staircase of Cantor (linked), one element for every separable extension (linked), polynomials without a root modulo infinitely many primes (linked and proved there, used in the task `wayhome`), which primes are sums of two squares (linked), the history of the abc conjecture and of the question of Grothendieck.
+Nothing in the main line. Reported without proof: the staircase of Cantor (linked), one element for every finite separable extension (linked), polynomials without a root modulo infinitely many primes (linked and proved there, used in the task `wayhome`), which primes are sums of two squares (linked), the history of the abc conjecture and of the question of Grothendieck.
 
 ## Theorems
 

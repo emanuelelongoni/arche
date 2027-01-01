@@ -198,3 +198,94 @@ def test_so_is_a_link_to_a_treatise():
     page, there = "library/subjects/groups.md", "library/treatises/table.md"
     target = Commit("new", {page: "[This](/treatise/table) begins here.", there: ""})
     assert release_tree.wants(Commit("made", {page: target.files[page]}), target, {"subject:groups": ""}) == ([], {"treatise table": ["subject:groups"]})
+
+
+# ---- a target that loses nothing that is online ----
+
+ENTRY = "kind: proof\nbody: |-\n  {}\nsource: here\n"
+CERT = "lean:\n  path: lean/A.lean\n  scope: all of it\n"
+
+
+def target(ours, live, base, here=None, there=None):
+    files, notes = release_tree.joined(*({p: ("100644", t) for p, t in side.items()} for side in (ours, live, base)), here, there)
+    return words(files), notes
+
+
+def test_the_target_keeps_what_only_the_site_has():
+    hand, web = "web/components/study/hands/wheel.tsx", "web/lib/a.ts"
+    files, notes = target({web: "2"}, {web: "1", hand: "h"}, {web: "1"})
+    assert files == {web: "2", hand: "h"} and notes["kept"] == [hand]
+    assert target({}, {web: "1"}, {web: "1"})[0] == {}  # taken away on the working branch
+    assert target({web: "1"}, {web: "2"}, {web: "1"})[0] == {web: "2"}
+    assert release_tree.lost_tools({web: "2"}, {web: "1", hand: "h"}) == [hand]
+
+
+def test_the_side_that_went_on_from_the_other_counts():
+    path = ATOM.format("a")
+    was, one, two = (ENTRY.format(w) for w in ("old", "one", "two"))
+    assert target({path: two}, {path: one}, {path: was}, here={path: {one}})[0] == {path: two}
+    assert target({path: one}, {path: two}, {path: was}, there={path: {one}})[0] == {path: two}
+    assert target({path: one}, {path: two}, {path: was})[0] == {path: two}  # apart, on the same line: as it is online
+
+
+def test_the_site_goes_on_from_the_later_version():
+    path = "web/app/next/page.tsx"
+    files, notes = target({path: "2"}, {path: "3"}, {path: "1"}, there={path: {"2"}})
+    assert files == {path: "3"} and notes["site"] == [path]
+    assert target({path: "3"}, {path: "2"}, {path: "1"}, here={path: {"2"}})[0] == {path: "3"}
+
+
+def test_a_certificate_that_is_online_stays_with_its_words():
+    path, was, new = ATOM.format("a"), ENTRY.format("old"), ENTRY.format("new")
+    files, notes = target({path: new}, {path: was + CERT}, {path: was})
+    assert files == {path: was + CERT} and notes["look"] == [path]
+    sides = [{path: ("100644", t)} for t in (new, was + CERT, was)]
+    assert words(release_tree.joined(*sides, chosen=[path])[0]) == {path: new}
+    assert not target({path: new}, {path: new + CERT}, {path: was})[1]["look"]
+
+
+def test_what_was_changed_online_in_the_site_is_named():
+    path = "web/app/page.tsx"
+    files, notes = target({path: "2"}, {path: "3"}, {path: "1"})
+    assert files == {path: "2"} and notes["site"] == [path]
+    assert release_tree.lost_files({}, {path: "3", "web/components/study/hands/a.tsx": "h"}) == [path]
+
+
+def test_a_reading_stays_as_it_is_online_with_all_that_is_its_own():
+    text, figure, drill = READING.format("a"), "library/developments/a/figure.yaml", DRILLS.format("a")
+    ours, live = {text: "2", figure: "2", drill: "2", READING.format("a.b"): "2"}, {text: "3", figure: "1", drill: "1", READING.format("a.b"): "1"}
+    files, notes = target(ours, live, {p: "1" for p in ours})
+    assert files == {**live, READING.format("a.b"): "2"} and notes["online"] == [text]
+
+
+def test_certificates_go_with_the_version_of_their_text():
+    text, sheet = "library/atlas/lists.md", "library/atlas/certificates/lists.json"
+    assert target({text: "2", sheet: "2"}, {sheet: "3"}, {sheet: "1"})[0] == {text: "2", sheet: "2"}
+    assert target({text: "2", sheet: "2"}, {text: "3", sheet: "3"}, {text: "1", sheet: "1"})[0] == {text: "3", sheet: "3"}
+
+
+def test_an_entry_that_links_to_nothing_gives_way():
+    path = ATOM.format("a")
+    assert target({path: "x: 1"}, {path: "x: '[[gone.away]]'"}, {path: "x: 1"})[0] == {path: "x: 1"}
+
+
+def test_the_list_of_the_things_that_compute_keeps_those_of_both():
+    head, end = 'import { Lamp } from "./Lamp";\n\nexport const OBJECTS = {\n', "};\n"
+    lamp, wheel = "  lamp: {\n    view: Lamp,\n  },\n", "  wheel: {\n    view: Wheel,\n  },\n"
+    found = release_tree.register_of_both(head + lamp + end, 'import { Lamp, Wheel } from "./Wheel";\n' + head + lamp + wheel + end)
+    assert found == 'import { Wheel } from "./Wheel";\n' + head + lamp + wheel + end
+
+
+def test_a_reading_that_only_the_site_has_keeps_its_place():
+    plan = lambda readings: yaml.safe_dump({"treatises": [{"id": "t", "inquiries": [{"id": "loops", "question": "?", "readings": readings}]}]})  # noqa: E731
+    live = {UNIT: plan([{"id": "one", "question": "1", "exists": "a", "note": "n"}, {"id": "two", "question": "2", "exists": "b"}]), READING.format("a"): "a"}
+    files = {UNIT: plan([]), DESIGN: yaml.safe_dump({"readings": [{"id": "one", "question": "1"}]}), READING.format("a"): "a", READING.format("b"): "b"}
+    made = release_tree.placed(files, files.get, live, live.get)
+    assert yaml.safe_load(made[DESIGN])["readings"] == [{"id": "one", "question": "1", "exists": "a"}, {"id": "two", "question": "2", "exists": "b"}]
+
+
+def test_the_owner_can_let_atoms_without_a_certificate_through():
+    old, new = Commit("old", {}), Commit("new", {ATOM.format("s"): "kind: statement"})
+    group = release_tree.mark(release_tree.grouped(*(release_tree.listing(c) for c in ("old", "new", "new")), set())["entries:top"])
+    files, held, atoms, faults = release_tree.compose(old, new, {"entries:top": group}, unproved=True)
+    assert words(files) == new.files and not (held or atoms or faults)

@@ -372,7 +372,7 @@ An orientation-preserving homeomorphism of the circle has one average speed, up 
 ### How does a simple family of maps pass from order to chaos?
 
 1. **What does period three imply?** 4 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity)
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How can one see whether an infinite sum has a value?](analysis.md#series)
    - *Missing, statement:* Period doubling in a one-parameter family of interval maps (the bifurcation theorem). The library has the start and the end of the passage.
    - *Missing, statement:* The kneading sequence decides the order of the quadratic family (statement, first cases). Links intervals to symbols.
 
@@ -798,6 +798,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 2. **What does the critical point decide?** 4 atoms.
    - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [What can be said with distances alone?](analysis.md#nearness) · [How can one see whether an infinite sum has a value?](analysis.md#series)
 4. **What does the map of all the parameters look like?** 0 atoms.
    - *Missing, statement:* The Mandelbrot set is connected (Douady and Hubbard). The family has the dichotomy and the definition; this is the theorem of the picture.
 
@@ -806,6 +807,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 ### What dimension has a set that repeats itself?
 
 1. **How are boxes counted?** 3 atoms.
+   - *Needs, traced:* [What does a determinant do to volume?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure)
 2. **What does self-similarity give?** 4 atoms.
    - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [How few sets decide a measure?](analysis.md#measure)
 
@@ -814,7 +816,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 ### What can a flow on a space of lattices say about numbers?
 
 1. **What is the space of lattices?** 4 atoms.
-   - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic)
+   - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic) · [What are the integer matrices of determinant one made of?](groups.md#integer-matrices) · [What is a good basis of a lattice?](geometry.md#lattice-points) · [What does volume force?](geometry.md#lattice-points)
    - *Missing, statement:* Mahler's compactness criterion. The first theorem on the space of lattices.
    - *Missing, statement:* Dani's correspondence: a number is badly approximable exactly when an orbit is bounded. The answer to the question; nt-continued-fractions/2 is the other side.
 

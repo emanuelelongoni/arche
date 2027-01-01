@@ -19,7 +19,7 @@ A first idea is to count. Put the books in a circle, and move them one step on f
 
 ## Undo what you have done
 
-If the books shall be back when a switch is off, each step must be undone later. So visit the first room twice, once for a rearrangement $\alpha$ and once for $\alpha^{-1}$. In between visit the second room, for $\beta$, and after that again, for $\beta^{-1}$.
+If only one switch is on, the books shall be back. So all the visits to its room together must do nothing, and at least one of them has to do something. With four visits this leaves two for each room, and the second one undoes the first. So visit the first room twice, once for a rearrangement $\alpha$ and once for $\alpha^{-1}$. In between visit the second room, for $\beta$, and after that again, for $\beta^{-1}$.
 
 :::pause
 The plan is $\alpha, \beta, \alpha^{-1}, \beta^{-1}$ for the rooms $1, 2, 1, 2$. Where do the books stand in the four cases?
@@ -27,10 +27,10 @@ The plan is $\alpha, \beta, \alpha^{-1}, \beta^{-1}$ for the rooms $1, 2, 1, 2$.
 If both switches are off, nothing happens. If only the first is on, one does $\alpha$ and undoes it. If only the second is on, one does $\beta$ and undoes it. If both are on, all four rearrangements are carried out, and this is a commutator. The books have moved exactly if $\alpha$ and $\beta$ do not commute.
 :::
 
-*The commutator is an “and”.* [It is $e$ as soon as one of its entries is $e$][^and]. Two rearrangements that do not commute exist already with three books, for example two exchanges with one book in common.
+*So the commutator of two rearrangements that do not commute is an “and”.* [It is $e$ as soon as one of its entries is $e$][^and], and only then in this plan. Two rearrangements that do not commute exist already with three books, for example two exchanges with one book in common.
 
 [^and]: ![and]
-  The plan for two rooms, in the four cases.
+  The plan for two rooms, in the four cases, if $\alpha$ and $\beta$ do not commute.
 
 A note on the order. We write products so that the factor on the right acts first. So a tour carries out a product from its last factor to its first. In what follows a *list* is a product written down, and [who walks takes it from the end][^walk].
 
@@ -74,14 +74,14 @@ If all switches are on, the four blocks rearrange the books by $(1\,5\,3)$, $(1\
 :::
 
 :::pause
-Why $n^2$ steps? And what does one do for five switches?
+Why does joining give $n^2$ steps? And what does one do for five switches?
 +++
-Each join doubles the number of switches and makes the list four times as long. So $2^k$ switches need $4^k = (2^k)^2$ steps.
+Each join doubles the number of switches and makes the list four times as long. One begins with one step for one switch. So for $2^k$ switches one gets $4^k = (2^k)^2$ steps.
 
 For five switches take the plan for eight, and let three of the eight be copies of the first switch. In general let $2^k$ be the smallest power of two with $2^k \ge n$. Then $2^k < 2n$, so $4^k < 4n^2$.
 :::
 
-Whether shorter lists exist is left open here.
+There are shorter lists. For four switches $14$ steps are enough. Let the switches stand for $x = (2\,3)(4\,5)$, $b = (1\,3\,2)$, $c = (1\,4\,5)$ and $d = (1\,3\,4)$, and take the product $\bigl[x[b, c]x^{-1},\, d\bigr]$. If all are on, then $[b, c] = (1\,3\,4)$, and $x$ turns it into $(1\,2\,5)$, and the result is $(1\,2\,3)$. If only $x$ is off, one has the commutator of $d$ with itself, which is $e$. If $b$ or $c$ is off, then $[b, c] = e$, so the first entry of the outer commutator is $e$. If $d$ is off, its second entry is $e$. How short a list can be is not a question for us here.
 
 ::drills lists
 
@@ -109,17 +109,17 @@ A friend has a plan with rearrangements that all commute. The books are back if 
 
 ## How much can one do in this way?
 
-With the plan for “and” one also gets “or”: some switch is on exactly if not all are off. So one asks for off instead of on. At the end one undoes the cycle in any case, whatever the switches say. Then the books have moved exactly if some switch is on. So one can build up more complicated questions. David Barrington found in $1989$ [what one gets in the end][^barr].
+With the plan for “and” one also gets “or”: some switch is on exactly if not all are off. So one asks for off instead of on. At the end one undoes the cycle in any case, whatever the switches say. Then the books have moved exactly if some switch is on. So one can build up more complicated questions. David Barrington found [what one gets in the end][^barr]. He presented it in $1986$, and the full article appeared in $1989$.
 
 [^barr]: The yes-or-no questions that lists with five letters answer, if the length may grow like a power of $n$, are the same as those that circuits answer whose depth grows like the logarithm of $n$ and whose gates have two inputs. For each $n$ one may choose a list or a circuit. This is quoted and not proved here.
 
 And smaller groups? One must not say that they fail altogether.
 
 :::write four-books line
-With four books there are also two rearrangements that do not commute, and their commutators need not commute either. For how many switches would you expect that joining halves works? Recall how many rounds of commutators one needs until all four books are back.
+With four books there are also rearrangements that do not commute. And the commutators of two such pairs need not commute either: $[(1\,2), (1\,3)] = (1\,2\,3)$ and $[(1\,2), (1\,4)] = (1\,2\,4)$, and the commutator of these two is $(1\,2)(3\,4)$. For how many switches would you expect that joining halves works? Recall how many rounds of commutators one needs until all four books are back.
 :::
 
-It works for four switches, but not for eight. For with four books three rounds of commutators always give $e$. *What the group of the four books lacks is not the “and” but the possibility to nest it without end.* Every solvable group lacks this. With four books one can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
+It works for four switches, but not for eight. For with four books the third round of joining two halves always gives $e$. *What the group of the four books lacks is not the “and” but the possibility to join halves again and again.* Every solvable group lacks this: after a fixed number of such rounds the result is always $e$. With four books one can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
 
 ::problem x.grp.layers.three-books
 
@@ -139,16 +139,16 @@ If all switches are on, its product is $\alpha\beta\alpha^{-1}\beta^{-1} = \sigm
 This was your plan for two switches:
 :::
 
-If it works, both switches occur in it twice. For a switch that you ask only once would move the books alone, or do nothing at all. Three books would have been enough. Take it as the plan $P$ for the first two switches, and look for a plan $Q$ for the other two. When can you join them?
+If it works, both switches occur in it, and with four visits each of them twice. For a switch that you ask only once would move the books alone, or do nothing at all. Three books would have been enough. Take it as the plan $P$ for the first two switches, and look for a plan $Q$ for the other two. When can you join them?
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- $\alpha\beta\alpha^{-1}\beta^{-1}$ is $e$ as soon as $\alpha$ or $\beta$ is $e$. So a commutator says “and”.
+- $\alpha\beta\alpha^{-1}\beta^{-1}$ is $e$ as soon as $\alpha$ or $\beta$ is $e$. If they do not commute, it is $e$ only then. So it says “and”.
 - Plans can be joined like single steps. This needs values that do not commute, again and again.
 - With five letters it goes on for ever, because a cycle of three is a commutator of two such cycles.
-- For $n$ switches fewer than $4n^2$ steps are enough.
+- For $n$ switches fewer than $4n^2$ steps are enough. Joining halves need not give the shortest list. For four switches it gives $16$ steps, and $14$ are enough.
 - In a commutative group it is impossible for two switches, because one equation ties the four results together.
 :::

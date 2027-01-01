@@ -1,14 +1,14 @@
 # For somebody who comes back: one question for each part, and what to compare with.
 - part: A walk is an integral
-  ask: Which walk belongs to $\int e^{i\varphi(t)}\,dt$?
-  say: The walk with the speed $1$ in the direction $\varphi(t)$. The integral is the way from its start to its end.
+  ask: Let $\varphi$ be continuous and real. Which walk belongs to $\int e^{i\varphi(t)}\,dt$?
+  say: The walk with the speed $1$ in the direction $\varphi(t)$. The integral is the arrow from its start to its end. If one integrates only up to each time in between, one gets the whole walk.
 - part: Where the phase moves, waves cancel
-  ask: Why is the contribution small where $\varphi' \ne 0$?
+  ask: Let $\varphi$ and $g$ be smooth, $\varphi$ real, $g = 0$ outside a closed bounded interval, and $\varphi' \ne 0$ on this whole interval. Why is $\int g\,e^{i\lambda\varphi}\,dt$ small?
   say: Integrate by parts with $e^{i\lambda\varphi} = \frac1{i\lambda\varphi'}(e^{i\lambda\varphi})'$. Each time one gains a factor $\frac1\lambda$.
 - part: Near a stationary point
   ask: Where does the eighth of a turn come from?
   say: From $\sqrt i$. The walk is the bell $\sqrt{\frac{2\pi}A}$ with $A = -ia$.
 - part: The theorem
-  ask: What does a stationary point $c$ contribute?
+  ask: Let $\varphi$ and $g$ be smooth, $\varphi$ real, and $g = 0$ outside a closed bounded interval. What does a single stationary point $c$ in it with $\varphi''(c) \ne 0$ contribute?
   say: $g(c)\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}\,e^{i\lambda\varphi(c)}$, turned by $45$ degrees to the left if $\varphi''(c) > 0$ and to the right
-    if $\varphi''(c) < 0$.
+    if $\varphi''(c) < 0$. The rest is $O(\frac1\lambda)$. For $g(c) = 0$ the first part is $0$.

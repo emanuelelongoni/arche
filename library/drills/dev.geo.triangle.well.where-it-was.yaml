@@ -16,8 +16,8 @@ piles:
     answer:
     - 25
     explanation: The directions at the old well have not changed, so it is still the best place, with $14 + 5 + 6$. A town that moves away seems to pull
-      harder. But only the direction of the road counts, not its length, because a step of the well changes the length of a long road as much as that of
-      a short one.
+      harder. But only the direction of the road counts, not its length. The sum is smallest where the three arrows of length $1$ to the towns have the sum
+      $0$, and moving a town along its road does not change its arrow.
     lean:
       status: open
       scope: To be written.
@@ -34,10 +34,14 @@ piles:
     - ''
     - Perhaps another one has $20.1$.
     - If one angle is larger than $120^\circ$, the bound is not reached.
-    - The bound speaks of lengths of roads, not of places.
+    - For an equilateral triangle with $3|Q| = 20$ there are places more than two kilometres from the best one with the total length $20.5$.
     answer: 0
     explanation: Every sum is at least $20$. That is all that the bound says. If an angle is larger than $120^\circ$, no place has the total length $20$,
-      and the place found may be even better than it looks. Nor does a small difference in length say that the best place is near.
+      and the place found may even be the best one. This happens for two roads of $10.25$ kilometres with the angle $120^\circ + 2\alpha$, where $\cos\alpha
+      = \frac{40}{41}$. Nor does a small difference in length say that the best place is near. For instance, take an equilateral
+      triangle whose corners have the distance $R = \frac{20}3$ from the centre. The centre gives the smallest sum, $3R = 20$. At the distance $d$ from the centre towards a corner the sum is
+      $R - d + 2\sqrt{R^2 + Rd + d^2}$. For $d = 2$ this is about $20.39$, and for $d = R$ it is $2\sqrt3R \approx 23.09$. So somewhere between them, more than two kilometres from the centre, it is
+      exactly $20.5$.
     lean:
       status: open
       scope: To be written.
@@ -52,13 +56,14 @@ piles:
     - The three distances should be equal.
     notes:
     - ''
-    - Move one town far away.
-    - Move one town far away.
-    - This is another centre.
+    - In the example of the reading the centroid gives about $41.2$, and the old well gives $33$.
+    - Try the towns $(0, 0)$, $(3, 0)$, $(0, 4)$ and the middle of the longest side.
+    - This is another centre, the circumcentre.
     answer: 0
     explanation: The sum of the squares at $p$ exceeds that at the centroid $g$ by $3|p - g|^2$. For the sum of the distances the centroid is best only
-      in special triangles. Squares punish long roads harder, so the best place moves towards a town far away. The smallest *largest* distance is a third
-      task with a third answer.
+      in equilateral triangles. Squares punish long roads harder, so the best place moves towards a town far away. For the towns $(0, 0)$, $(3, 0)$, $(0, 4)$ the centroid $\bigl(1, \frac43\bigr)$ has the distance
+      $\frac{\sqrt{73}}3 \approx 2.85$ from the last town. The middle $\bigl(\frac32, 2\bigr)$ of the longest side has the distance $\frac52$ from all three. So the centroid need not have equal distances,
+      and it need not make the largest distance as small as possible.
     lean:
       status: open
       scope: To be written.
@@ -81,10 +86,13 @@ piles:
     - ''
     - Obtuse is not enough.
     - Compute the cosine.
-    - This is the place for the squares.
+    - From the centroid the three arrows to the towns have the sum $0$. Do the arrows of length $1$ have it, too?
     answer: 0
     explanation: $\cos\angle A = \frac{25 + 36 - 81}{60} = -\frac13 > -\frac12$. So the angle at $A$ is obtuse but smaller than $120^\circ$. One hears "obtuse"
-      and gives the well to the town. The border is not at $90^\circ$, but at $120^\circ$. There the two other pulls together have exactly the size $1$.
+      and gives the well to the town. The border is not at $90^\circ$, but at $120^\circ$. There the two other pulls together have exactly the size $1$. And the centroid is not the well. If it were,
+      the arrows $u_a, u_b, u_c$ of length $1$ from it to the towns would have the sum $0$. The arrows $r_au_a, r_bu_b, r_cu_c$ to the towns have the sum $0$ as well. With $u_c = -u_a - u_b$ this gives
+      $(r_a - r_c)u_a + (r_b - r_c)u_b = 0$. The two directions make an angle of $120^\circ$, so both factors are $0$, and the three distances are equal. Equal distances under equal angles
+      belong to an equilateral triangle, and this one has the sides $9, 5, 6$.
     lean:
       status: open
       scope: To be written.
@@ -201,7 +209,8 @@ piles:
     - 2
     - 3
     explanation: Seen from the centres, the three sides appear under $120^\circ$ each, a full turn together, and this is Napoleon's theorem. For the tips
-      themselves the turns do not cancel. But each segment from a tip to the opposite corner is as long as the three shortest roads together, and all pass
+      this is false in general. The towns $1$, $2\omega$, $3\omega^2$ of the reading have the tips $-5$, $-4\omega$, $-3\omega^2$, and the squares of their distances
+      are $61$, $37$, $49$. But each segment from a tip to the opposite corner is as long as the three shortest roads together, and all pass
       through the well. One easily mixes up the two theorems, because the same three triangles are drawn.
     lean:
       status: open

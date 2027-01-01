@@ -111,7 +111,7 @@ piles:
     form: choice
     question: What does the proof use about the set $S$ of words?
     options:
-    - Only that all words are written with finitely many letters.
+    - Only that one finite alphabet contains all letters of all words in $S$.
     - That there is a rule for the words in $S$.
     - That the words in $S$ do not become too long.
     - That $S$ is finite.
@@ -122,7 +122,7 @@ piles:
     - Then nothing would have to be proved.
     answer: 0
     explanation: 'Each word gives four equations in the same finitely many unknowns, and any set of such equations has a finite
-      part with the same solutions. For the last answer: the letters and not the words must be finitely many.'
+      part with the same solutions. For the last answer: the letters of all words together must be finitely many, and not the words.'
     lean:
       scope: To be written.
       status: open
@@ -138,7 +138,7 @@ piles:
       belief: Two words never determine the codes.
     form: choice
     many: true
-    question: Two codes agree on $ab$ and on $aab$. On which words must they agree?
+    question: Two codes for the letters $a$ and $b$ agree on $ab$ and on $aab$. On which words must they agree?
     options:
     - $a$
     - $b$
@@ -156,7 +156,7 @@ piles:
     - 3
     explanation: 'The code of $aab$ is the code of $a$ followed by the code of $ab$. Both codes write the same for $aab$,
       and the same for $ab$ at its end. So they write the same in front of it, for $a$. Now take $a$ away from the beginning
-      of $ab$: they agree on $b$. So they agree on every word. With $ab$ and $ba$ it was different.'
+      of $ab$: they agree on $b$. So they agree on every word in $a$ and $b$. With $ab$ and $ba$ it was different.'
     lean:
       scope: To be written.
       status: open

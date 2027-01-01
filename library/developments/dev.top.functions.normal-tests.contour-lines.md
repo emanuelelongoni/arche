@@ -38,14 +38,14 @@ The distance from $A$ is continuous, since [it changes by at most $d(x, y)$][^li
 :::pause
 Let $A$ be the horizontal axis in the plane, and $B$ the curve $y = \frac1x$ for $x > 0$. The two come as near to each other as one likes. Is the formula still good?
 +++
-Yes. No *point* has the distance $0$ from both sets. Far to the right the mountain becomes steeper and steeper, since the height climbs from $0$ to $1$ on a shorter and shorter way. But it is continuous at each point.
+Yes. The set $B$ is closed in the plane, for it consists of the points with $xy = 1$ and $x \ge 0$, and both conditions give closed sets. It has no point on the axis. So no *point* has the distance $0$ from both sets. Far to the right the mountain becomes steeper and steeper, since the height climbs from $0$ to $1$ on a shorter and shorter way. But it is continuous at each point.
 :::
 
 Now take the distance away. There are only open sets. What is left of the formula?
 
 ## Lines that never touch
 
-Every contour line has two sides. Let $U(r)$ be the set of all points on the side of the sea of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. Now the line $0$ does not run along the shore itself. Draw it a little way up from the sea, below all the other lines, so that all of $A$ lies in the open set $U(0)$. And $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$.
+In the drawing each line has the sea on one side. Let $U(r)$ be the set of all points on this side of the line $r$, without the line itself. This is an open set, and there is one for each fraction $r = \frac k{2^n}$ from $0$ to $1$. Now the line $0$ does not run along the shore itself. Draw it a little way up from the sea, below all the other lines, so that all of $A$ lies in the open set $U(0)$. And $U(1)$ consists of all points outside $B$. If $r < s$, then $U(r)$ lies in $U(s)$. In a general space there are no lines, and we begin with such open sets $U(r)$.
 
 And the height of a point $x$ can be read off from these sets. It is the greatest lower bound of all $r$ with $x \in U(r)$. If there is no such $r$, it is $1$.
 
@@ -58,23 +58,23 @@ And the height of a point $x$ can be read off from these sets. It is the greates
 "If the open sets $U(r)$ are nested, the height is continuous."
 :::
 
-What went wrong? The lines lie on top of each other, or, said with open sets, a point can touch $U(r)$ without belonging to the next set $U(s)$. We must ask for more: *neighbouring lines never touch.* The set $U(r)$ together with all the points that it touches, its closure $\overline{U(r)}$, must lie in $U(s)$ if $r < s$. Such a family of open sets is called a *scale*.
+What went wrong? The lines lie on top of each other, or, said with open sets, there are $r < s$ and a point $x$ that touches $U(r)$ without belonging to $U(s)$. Then the height is not continuous at $x$. For $x$ has at least the height $s$, and in every open set around it there are points of $U(r)$, whose heights are at most $r$. So we must ask for more: *no two lines touch.* The set $U(r)$ together with all the points that touch it, its closure $\overline{U(r)}$, must lie in the open set $U(s)$ for all $r < s$. Such a family of open sets is called a *scale*.
 
 :::pause
 In the tool, let each new line lie very near to the left end of its gap, but not at the end. Is there a cliff?
 +++
-No. The mountain is very steep near the left end, but it does not jump. The closures are nested. Only if the new lines lie *at* the end, there is a cliff.
+No. The mountain is very steep near the left end, but it does not jump. Each new line lies strictly between its two neighbours. So for $r < s$ the line $r$ stands to the left of the line $s$, and the closure of $U(r)$ lies in $U(s)$. Only if the new lines lie *at* the end, there is a cliff.
 :::
 
 ## Why there is no cliff now
 
-A function to the numbers is continuous if for each $t$ the points with $f(x) < t$ form an open set, and those with $f(x) > t$ too. So let us describe these two sets by the lines.
+A function to the numbers is continuous if for each $t$ the points with $f(x) < t$ form an open set, and those with $f(x) > t$ too. For then the points with $a < f(x) < b$ form an open set, and every open set of numbers is a union of intervals. So let us describe these two sets by the lines.
 
 *Lower than $t$.* Let $0 < t \le 1$. For all other $t$ the set is empty or the whole space. The height of $x$ is less than $t$ exactly if $x$ lies in some $U(r)$ with $r < t$. This is what greatest lower bound means. So the set is a union of open sets.
 
 *Higher than $t$.* Let $0 \le t < 1$. For all other $t$ the set is again empty or the whole space. We claim that $f(x) > t$ holds exactly if $x$ lies [outside the *closure* of some $U(r)$ with $r > t$][^two-steps]. The points outside a closure form an open set. So this set is a union of open sets too.
 
-- If $f(x) > t$, choose two fractions $r$ and $s$ with $t < r < s < f(x)$. The point $x$ is not in $U(s)$. And $\overline{U(r)}$ lies in $U(s)$. So $x$ is not in $\overline{U(r)}$.
+- If $f(x) > t$, choose two fractions $r$ and $s$ of the scale with $t < r < s < f(x)$. They exist: if $n$ is so large that $\frac2{2^n} < f(x) - t$, take the first two multiples of $\frac1{2^n}$ that are greater than $t$. The point $x$ is not in $U(s)$. And $\overline{U(r)}$ lies in $U(s)$. So $x$ is not in $\overline{U(r)}$.
 - If $x$ is not in $\overline{U(r)}$, where $r > t$, then it lies in no $U(q)$ with $q \le r$. So its height is at least $r$, and more than $t$.
 
 [^two-steps]: ![steps]
@@ -108,24 +108,24 @@ For a space $X$ the following say the same. If they hold, $X$ is called *normal*
 
 We have seen that 1 and 2 are the same, and that 3 follows from 2. From 3 one gets 1 back with the sets where $f < \frac12$ and where $f > \frac12$. [How functions extend](/read/dev.top.compact.tietze.two-thirds) is another story, with the same mountain in it.
 
-The equivalence of 1 and 3 is a small wonder. *The first speaks of two open sets, the third of a function with infinitely many values.* It is called Urysohn's lemma.
+The equivalence of 1 and 3 is a small wonder. *The first speaks of two open sets, the third of a continuous function to the numbers.* It is called Urysohn's lemma.
 
-:::pause yes
+:::pause no
 Must the function be different from $0$ outside of $A$?
 +++
-No. The theorem says nothing about the other points. All of $U(0)$ gets the height $0$, and this set is open and contains $A$. When one can have $f = 0$ *only* on $A$ is the first problem below.
+No. On $B$ the value must be $1$, but elsewhere outside of $A$ there can be more zeros. All of $U(0)$ gets the height $0$, and this set is open and contains $A$. For example, let $A = \lbrace 0 \rbrace$ and $B = \lbrace 1 \rbrace$ on the line. Every open set around $0$ contains other points too, and at those in $U(0)$ our function is $0$. When one can have $f = 0$ *only* on $A$ is the first problem below.
 :::
 
 ## Where there is room, and where there is none
 
-*Spaces with a distance* are normal, by the formula.
+*Spaces with a distance* are normal, by the formula. (If one of the two closed sets is empty, a constant function will do.)
 
-*Compact Hausdorff spaces* are normal. There [a point can be separated from a compact set, and then a compact set from another one](/read/dev.top.separation.compact.enough-opens), by a choice of finitely many open sets. In such a space there may be no distance at all. But there are always continuous functions.
+*Compact Hausdorff spaces* are normal. There [a point can be separated from a compact set that does not contain it, and then two disjoint compact sets from each other](/read/dev.top.separation.compact.enough-opens), by a choice of finitely many open sets. In such a space there may be no distance that gives its open sets. For example, add [one new point](/read/dev.top.finite.new-point.over-the-top) to an uncountable set in which every subset is open. Each open set around the new point leaves out only finitely many points. So countably many of them always have further points in common, but the balls with the radii $1, \frac12, \frac13, \dots$ around a point have only this point in common. The formula is of no use here, and the scale is.
 
-*And a space without functions.* On the positive whole numbers there is a choice of open sets such that [the space is in one piece, and any two points have disjoint open sets around them](/read/dev.top.connected.golomb.what-colour-has-thirty). Let $f$ be a continuous real function on it. Its values form one piece too, so with two values it takes all values between them. But these are too many: the points can be put in a list, and an interval cannot. *So every continuous function is constant.* Single points are closed sets here, and no continuous function is $0$ at one point and $1$ at another one. So the space is not normal. Between two of its points one can find a first set of a scale, but nobody will ever finish the scale.
+*And a space whose only continuous real functions are the constant ones.* On the positive whole numbers there is a choice of open sets such that [the space is in one piece, and any two points have disjoint open sets around them](/read/dev.top.connected.golomb.what-colour-has-thirty). Let $f$ be a continuous real function on it. Its values form one piece too, so with two values it takes all values between them. But these are too many: the points can be put in a list, and an interval cannot. *So every continuous real function is constant.* Single points are closed sets here, and no continuous real function is $0$ at one point and $1$ at another one. So the space is not normal. Between two of its points one can find a first set of a scale, but nobody will ever finish the scale.
 
 :::recall guess
-Did you ask that the lines do not cross? This is not enough. They must not touch either: the closure of each set lies inside the next larger one. Then the height has no cliff.
+Did you ask that the lines do not cross? This is not enough. They must not touch either: for all $r < s$ the closure of $U(r)$ lies in the open set $U(s)$. Then the height has no cliff.
 :::
 
 ::drills room
@@ -136,7 +136,7 @@ Did you ask that the lines do not cross? This is not enough. They must not touch
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A function can be made from open sets only. It is the height on a mountain whose contour lines are given.
-- The lines must not touch: the closure of each set lies in the next one. Nested sets alone may give cliffs.
+- The lines must not touch: for $r < s$ the closure of $U(r)$ lies in the open set $U(s)$. Nested sets alone may give cliffs.
 - To get all the lines one needs only room for one more, again and again. This is the same as separating disjoint closed sets by open ones.
 - Spaces with a distance and compact Hausdorff spaces have this room. A countable Hausdorff space in one piece with at least two points does not.
 :::
@@ -172,11 +172,11 @@ Let there always be room for one more open set in the space $X$, and let $A$ and
 +++ hint
 Describe the points with $f(x) < t$ and those with $f(x) > t$ by the sets of the scale.
 +++
-Let $U(1)$ be the set of the points outside $B$. Choose an open $U(0)$ with $A \subseteq U(0)$ and $\overline{U(0)} \subseteq U(1)$. If the sets for all $\frac k{2^n}$ are chosen, such that the closure of each lies in the next one, choose for each $k$ an open set $U(\frac{2k + 1}{2^{n + 1}})$ that contains $\overline{U(\frac k{2^n})}$ and whose closure lies in $U(\frac{k + 1}{2^n})$. In the end $\overline{U(r)} \subseteq U(s)$ for all $r < s$.
+Let $U(1)$ be the set of the points outside $B$. Choose an open $U(0)$ with $A \subseteq U(0)$ and $\overline{U(0)} \subseteq U(1)$. If the sets for all $\frac k{2^n}$ with $0 \le k \le 2^n$ are chosen, such that the closure of each lies in the next one, choose for each $k$ with $0 \le k < 2^n$ an open set $U(\frac{2k + 1}{2^{n + 1}})$ that contains $\overline{U(\frac k{2^n})}$ and whose closure lies in $U(\frac{k + 1}{2^n})$. In the end $\overline{U(r)} \subseteq U(s)$ for all $r < s$.
 
 Let $f(x)$ be the greatest lower bound of the number $1$ and all $r$ with $x \in U(r)$. On $A$ this is $0$. A point of $B$ lies in no $U(r)$, so there it is $1$.
 
-For $0 < t \le 1$ we have $f(x) < t$ exactly if $x \in U(r)$ for some $r < t$. For $0 \le t < 1$ we have $f(x) > t$ exactly if $x \notin \overline{U(r)}$ for some $r > t$. Indeed, if $t < r < s < f(x)$, then $x \notin U(s)$, and $U(s)$ contains the closure $\overline{U(r)}$. This is the place. Conversely, if $x \notin \overline{U(r)}$, then $x \notin U(q)$ for all $q \le r$, so $f(x) \ge r > t$. Both sets are open. For all other $t$ they are empty or the whole space. So $f$ is continuous.
+For $0 < t \le 1$ we have $f(x) < t$ exactly if $x \in U(r)$ for some $r < t$. For $0 \le t < 1$ we have $f(x) > t$ exactly if $x \notin \overline{U(r)}$ for some $r > t$. Indeed, if $f(x) > t$, there are fractions $r$ and $s$ of the scale with $t < r < s < f(x)$, because the multiples of $\frac1{2^n}$ are as close together as one likes. Then $x \notin U(s)$, and $U(s)$ contains the closure $\overline{U(r)}$. This is the place. Conversely, if $x \notin \overline{U(r)}$, then $x \notin U(q)$ for all $q \le r$, so $f(x) \ge r > t$. Both sets are open. For all other $t$ they are empty or the whole space. So the points with $a < f(x) < b$ always form an open set, and $f$ is continuous.
 :::
 
 :::write two-weights proof | Two sets that cover

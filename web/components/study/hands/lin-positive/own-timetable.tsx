@@ -11,7 +11,7 @@ export default function OwnTimetable() {
   const [b, set] = useState([[2, 5], [3, 3]]);
   const [late, delay] = useState(0);
   const runs = [[Math.max(0, -late), Math.max(0, late)]];
-  while (runs.length < 12) runs.push(wait(b, runs.at(-1)!));
+  while (runs.length < 9 || Math.min(...runs.at(-1)!) <= 38) runs.push(wait(b, runs.at(-1)!));
   const means: [string, number][] = [["round at A", b[0][0]], ["round at B", b[1][1]], ["from A to B and back", (b[0][1] + b[1][0]) / 2]];
   const pace = Math.max(...means.map((m) => m[1])), at = (t: number) => (30 + t * 10).toFixed(1);
   const pull = (i: number, j: number, label: string) => <Scrub value={b[i][j]} min={1} max={9} label={label} on={(v) => set(b.map((r, k) => (k === i ? r.map((a, l) => (l === j ? v : a)) : r)))} />;
@@ -24,7 +24,7 @@ export default function OwnTimetable() {
         <span className="head">to B</span>{pull(1, 0, "from A to B")}{pull(1, 1, "round at B")}
       </div>
       <p className="line-of">The first train at B leaves <Scrub value={late} min={-6} max={6} label="minutes after the first train at A" on={delay} /> minutes after the first one at A.</p>
-      <svg viewBox="0 0 420 130" className="art" role="img" aria-label={`Departures at A: ${runs.map((r) => r[0]).join(", ")}. Departures at B: ${runs.map((r) => r[1]).join(", ")}.`}>
+      <svg viewBox="0 0 420 130" className="art" role="img" aria-label={`Departures at A: ${runs.map((r) => r[0]).filter((t) => t <= 38).join(", ")}. Departures at B: ${runs.map((r) => r[1]).filter((t) => t <= 38).join(", ")}.`}>
         {["A", "B"].map((s, i) => (
           <g key={s}>
             <text className="pos-text pos-text--wide" x={12} y={38 + i * 50}>{s}</text>

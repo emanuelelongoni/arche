@@ -15,3 +15,19 @@ references:
 - grp.order.join-of-subgroups
 - grp.permutations.finitary-alternating-group-simple
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The definition of $A_n$ gives the even finite permutations that form each member of the chain $A_3 \le A_4 \le A_5 \le \cdots$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation explains that the permutations $(0\,1\,k)$ for every $k \ge 2$ are distinct $3$-cycles and hence make $A$ infinite.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Statement 5 of the theorem on joins of subgroups shows that the union of the chain $A_3 \le A_4 \le A_5 \le \cdots$ is a subgroup.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: The theorem on the finitary alternating group gives that the subgroup $A$ of even finitary permutations is simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The definition of a simple group says that once $A$ is simple its only normal subgroups are the trivial subgroup and $A$, so it has exactly two normal subgroups.

@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $H = \langle a,\ bab^{-1},\ b^2ab^{-2} \rangle$ is given by generators.
+- atom: grp.cosets.index
+  capability: read
+  reason: Steps 2 to 5 discuss the index $k$ of $H$ and index $2$.
+- atom: grp.free.free-group
+  capability: read
+  reason: Step 1 speaks of a free basis of a subgroup of $F(a, b)$.
+- atom: grp.free.rank
+  capability: read
+  reason: Steps 1 to 4 use free rank and the number $k + 1$.
+- atom: grp.free.schreier-index-formula
+  capability: read
+  reason: Step 2 states its consequence that a subgroup of finite index $k$ is free of rank $k + 1$.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: Step 5 uses that a subgroup of index $2$ is normal.

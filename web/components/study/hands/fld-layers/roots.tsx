@@ -45,7 +45,7 @@ export default function Roots() {
               ? `${e} is the largest power of ${p} that divides all exponents.`
               : p
                 ? `Not all exponents are divisible by ${p}. So the derivative is not 0.`
-                : "With rational coefficients the derivative is never 0."}
+                : "With rational coefficients the derivative of a polynomial that is not constant is never 0."}
           </p>
         </div>
       </div>

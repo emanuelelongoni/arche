@@ -27,6 +27,16 @@ techniques: []
 references:
 - grp.foundations.false-left-neutral-element-is-unique
 - grp.foundations.neutral-element-unique
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The associativity check compares $(x\ast y)\ast z$ with $x\ast(y\ast z)$ for the three possible values of $x$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The rows of $p$ and $q$ repeat the column labels, showing that exactly those two elements are left neutral.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: A right neutral element $r$ would satisfy $l=r$ and $l'=r$ for two different left neutral elements $l\ne l'$, which is impossible.
 annotations:
   technique_note:
   - None from the registry. The example is built by giving two rows the left-neutral pattern and making the third

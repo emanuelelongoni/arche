@@ -21,7 +21,7 @@
 - id: m4
   place: '"The sizes of the classes"'
   claim: Let F have q elements and let g be an invertible 2 by 2 matrix over F that is not scalar and maps exactly r lines through 0 into themselves. Then
-    r is 0, 1 or 2, and the conjugacy class of g has q(q-1), q^2 - 1, q(q+1) elements in these cases. For q = 3 the class sizes are 1, 1, 8, 8, 12, 6, 6,
+    r is 0, 1 or 2, the values 0 and 1 occur for every q, the value 2 occurs if and only if q > 2, and the conjugacy class of g has q(q-1), q^2 - 1, q(q+1) elements in these cases. For q = 3 the class sizes are 1, 1, 8, 8, 12, 6, 6,
     6.
   lean:
     status: open
@@ -36,7 +36,7 @@
     scope: To be written.
 - id: m6
   place: The problem "When no single vector is enough"
-  claim: Let F have q > 2 elements and a in F with a not 0 and not 1. Then diag(1,1,a) has no cyclic vector, exactly q^5 matrices commute with it, and (q^2
+  claim: Let F have q > 2 elements and a in F with a not 0 and not 1. Then diag(1,1,a) has no cyclic vector, exactly q^5 matrices commute with it, among them the matrix units E_12 and E_21, which do not commute with each other, and (q^2
     - 1)(q^2 - q)(q - 1) of them are invertible. If an n by n matrix over F has a cyclic vector, exactly q^n matrices commute with it.
   lean:
     status: open
@@ -44,7 +44,8 @@
 - id: m7
   place: The tool with the lamps
   claim: Let g(a,b,c) = (b, c, r a + s b + t c) over the field with two elements. Then (0,0,1) is a cyclic vector of g. The number of cyclic vectors, for
-    (r,s,t) = 110, 101, 111, 100, 000, 010, 001, 011 is 7, 7, 4, 3, 4, 2, 2, 3, and as many invertible matrices commute with g.
+    (r,s,t) = 110, 101, 111, 100, 000, 010, 001, 011 is 7, 7, 4, 3, 4, 2, 2, 3, and as many invertible matrices commute with g. If v is not a cyclic vector of g, some matrix other than 0 commutes with g
+    and sends v to 0.
   lean:
     status: open
     scope: To be written.

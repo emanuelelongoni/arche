@@ -17,3 +17,19 @@ source:
   last: 224
 references:
 - grp.free.schreier-transversal
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: Spanning trees are sets of edges in an $X$-graph, described by walks from the base vertex and their labels.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The labels $t_v$ of tree walks in a folded graph are claimed to be reduced words.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The set $T_Y$ of labels is claimed to be closed under prefixes.
+- atom: grp.free.coset-graph
+  capability: read
+  reason: Part 4 takes spanning trees in the coset graph $\Gamma_H$, whose vertices are the right cosets of $H$.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: Part 4 says that the sets $T_Y$ are exactly the Schreier transversals of $H$.

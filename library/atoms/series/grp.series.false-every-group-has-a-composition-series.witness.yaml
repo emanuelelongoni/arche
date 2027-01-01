@@ -13,3 +13,16 @@ source:
 refutes: grp.series.false-every-group-has-a-composition-series
 references:
 - grp.foundations.subgroups-of-infinite-cyclic
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The supposed series ends with $G_{n-1}\cong G_{n-1}/G_n$ simple, so the definition of a composition series applies.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The contradiction is that $G_{n-1}$ has a proper non-trivial normal subgroup and so is not simple.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: Every non-zero subgroup of $\mathbb{Z}$ is $m\mathbb{Z}$ for some $m\ge 1$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $2m\mathbb{Z}$ is proper, non-trivial and normal in $m\mathbb{Z}$ because this group is abelian.

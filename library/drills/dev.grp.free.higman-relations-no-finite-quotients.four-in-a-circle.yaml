@@ -53,8 +53,9 @@ piles:
     - 0
     - 3
     explanation: The order $k$ of $a$ must be such that $15$ divides $2^k - 1$. The powers of $2$ leave the remainders $2,
-      4, 8, 1$ on division by $15$, so $k$ is a multiple of $4$. Both $4$ and $12$ are possible. Conjugation by $a$ squares
-      $b$, and one can let a cyclic group with $4$ or $12$ elements act in this way.
+      4, 8, 1$ on division by $15$, so $k$ is a multiple of $4$. Both $4$ and $12$ are possible. On the remainders modulo
+      $15$ let $b(x) = x + 1$ and $a(x) = 2x$. Then $aba^{-1} = b^2$, and $a$ has the order $4$. For the order $12$ add three
+      new points, which $b$ leaves alone and $a$ moves round in a cycle.
     lean:
       status: open
       scope: To be written.
@@ -85,7 +86,8 @@ piles:
   title: Beyond the finite
   show: 2
   place: after the limits of finite models
-  note: '*No finite model is not the same as no model.* Higman''s group is the example.'
+  note: '*Even if $w$ is $e$ in every finite model, it need not be $e$ in every model.* In Higman''s group $a \ne e$, but
+    in every finite model $a = e$.'
   items:
   - id: dev.grp.free.higman-relations-no-finite-quotients.four-in-a-circle/no-model
     marks:
@@ -148,7 +150,7 @@ piles:
       needs: []
       world: presentations
       load: 1
-      belief: Every infinite group has finite images.
+      belief: Every infinite group has a finite image with more than one element.
     form: yesno
     question: Is there a homomorphism from Higman's group onto a finite group with more than one element?
     answer: false

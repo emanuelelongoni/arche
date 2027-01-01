@@ -25,6 +25,25 @@ references:
 - grp.foundations.order-of-power
 - tech.study-the-nth-power-map
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: It writes $G$ as $\mathbb{Z}^s\times C_{d_1}\times\cdots\times C_{d_r}$, the decomposition on which the coordinate analysis of $2G=G$ rests.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the coordinatewise operation, so $2G=G$ splits into $2\mathbb{Z}=\mathbb{Z}$ and $2C_{d_i}=C_{d_i}$ in the corresponding coordinates.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order $d/\gcd(2,d)$ of twice a generator of $C_d$, so $2C_d=C_d$ exactly when $d$ is odd.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $2x=0$ it forces the order of $x$ to divide $2$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It forces the order of $x$ also to divide the odd order $n$ of $G$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: It turns injectivity of doubling on the finite group into surjectivity, which is $2G=G$.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]], [[tech.test-against-infinite-groups]].'

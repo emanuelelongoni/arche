@@ -7,9 +7,10 @@ import { dec } from "../numbers";
 import { seen } from "../geo-triangle/seen";
 import type { P } from "../geo-triangle/plane";
 import "../geo-triangle/triangle.css";
-import { bends, direction, dot, frame, summits, WAYS } from "./road";
+import { bends, dot, frame, held, summits, WAYS } from "./road";
 
 const N = 1000;
+const NUMBER = ["no", "one", "two", "three", "four", "five"];
 /** A closed way in space, held in different ways, and its summits. */
 export default function OwnSummits() {
   const [i, choose] = useState(0);
@@ -22,9 +23,10 @@ export default function OwnSummits() {
   const xs = flat.map((p) => p[0]), ys = flat.map((p) => p[1]);
   const size = Math.max(...xs) - Math.min(...xs), high = Math.max(...ys) - Math.min(...ys);
   const v = seen(Math.min(380 / Math.max(size, 0.01), 320 / Math.max(high, 0.01), 150), [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2]);
-  const top = summits(way, up), K = bends(way).reduce((s, x) => s + x, 0);
-  let sum = 0;
-  for (let k = 0; k < n; k++) sum += summits(way, direction(k, N)).length;
+  const h = way.map((p) => dot(p, up)), level = h.some((x, k) => Math.abs(x - h.at(k - 1)!) < 1e-6);
+  const top = level ? [] : summits(way, up), K = bends(way).reduce((s, x) => s + x, 0);
+  const mean = held(way, n, N);
+  const places = new Set(top.map((k) => flat[k].map((x) => x.toFixed(3)).join())).size;
   return (
     <>
       <Choose names={WAYS.map((x) => x[0])} at={i} on={choose} label="The way" />
@@ -37,8 +39,8 @@ export default function OwnSummits() {
           {flat.map((p, k) => <circle key={k} className={top.includes(k) ? "tick" : "crumb"} cx={v.x(p)} cy={v.y(p)} r={top.includes(k) ? 7 : 3.5} />)}
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p>Held like this it has {top.length} {top.length === 1 ? "summit" : "summits"}, the large {top.length === 1 ? "point" : "points"}.</p>
-          <p>Over {n} ways to hold it the mean number of summits is {dec(sum / n, 3)}. Times 360° this is {dec((360 * sum) / n, 0)}°.</p>
+          <p>{level ? "Held like this a side is level. Turn it a little to count the summits." : `Held like this it has ${top.length} ${top.length === 1 ? "summit" : "summits"}, the large ${top.length === 1 ? "point" : "points"}.${places < top.length ? ` In this view one sees only ${NUMBER[places]} of them, because some lie behind each other.` : ""}`}</p>
+          <p>Over {n} ways to hold it, all without a level side, the mean number of summits is {dec(mean, 3)}. Times 360° this is {dec(360 * mean, 0)}°.</p>
           <p>The outer angles add up to {dec(K, 1)}°.</p>
         </div>
       </div>

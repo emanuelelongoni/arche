@@ -34,7 +34,7 @@ Let us write it down. The parcel's way is the cycle $x = (1\,2\,\cdots\,k)$. If 
 
 [^names]: See [When are two permutations conjugate?](/read/dev.grp.permutations.conjugacy-is-cycle-type.other-names). In all of $S_k$ the answer to our question is yes, since $x$ and $x^{-1}$ have the same shape. What is new here is that the renaming shall be even.
 
-Suppose that $\rho$ and $\sigma$ both do it, so $\rho x\rho^{-1} = \sigma x\sigma^{-1}$. Then $\rho^{-1}\sigma$ commutes with $x$. It is a reseating after which the parcel goes exactly as before. And for a parcel that goes round *all* the people there are only few of these. If the person after you is still the person after you, then everybody has moved on by the same number of seats.
+Suppose that $\rho$ and $\sigma$ both do it, so $\rho x\rho^{-1} = \sigma x\sigma^{-1}$. Then $\rho^{-1}\sigma$ commutes with $x$. It is a reseating after which the parcel goes exactly as before. And for a parcel that goes round *all* the people there are only few of these. If everybody still passes to the same person as before, then the new seat of one person determines the new seats of all the others, one after the other. So everybody has moved on by the same number of seats.
 
 :::pause
 So $\sigma = \rho x^j$ for some $j$. What does this say about the number of exchanges, if $k$ is odd?
@@ -59,7 +59,7 @@ You have [seen these two before](/read/dev.grp.renaming.three-cycle.hundred-card
 
 ## What goes unnoticed
 
-Let $x$ and $y$ be even permutations of $n$ points with the same shape. Some renaming carries $x$ to $y$. Is there an even one?
+Let $n \ge 2$, and let $x$ and $y$ be even permutations of $n$ points with the same shape. Some renaming carries $x$ to $y$. Is there an even one?
 
 It all depends on the renamings that $x$ does not notice, those $c$ with $cxc^{-1} = x$, that is, with $cx = xc$. If one of them is odd, any renaming can be repaired: $\sigma c$ carries $x$ to the same $y$ as $\sigma$ and has the other sign. If all of them are even, nothing can be repaired. Then $\rho^{-1}\sigma$ is even whenever $\rho$ and $\sigma$ carry $x$ to the same $y$. So [the permutations of the shape of $x$ fall into two parts][^halves]: those that one reaches by even renamings, and those that one reaches by odd ones.
 
@@ -78,7 +78,7 @@ This is the theorem on [classes in a normal subgroup](/read/dev.grp.actions.orbi
 Look for an odd renaming that $x$ does not notice.
 
 - *A cycle of even length.* Take this cycle alone, and let the others rest. It commutes with $x$, and a cycle of even length is odd.
-- *Two cycles of the same odd length $k$.* Exchange them, point by point. These are $k$ exchanges, an odd number. Two points that stay are two cycles of length $1$, and we are back at the two who look on.
+- *Two cycles of the same odd length $k$.* Exchange a point of the first with a point of the second, then the points that follow these two, and so on in the direction of the arrows. The two cycles change places, and $x$ stays as it is. These are $k$ exchanges, an odd number. Two points that stay are two cycles of length $1$, and we are back at the two who look on.
 - *Otherwise* all lengths are odd and different. An unnoticed renaming carries each cycle of $x$ to a cycle of $x$ of the same length. So it must carry each to itself, and there it can only turn it. A turn of a circle of odd length is even. So there is no odd one.
 
 :::atom grp.permutations.class-splitting-in-an | Seen from the shape
@@ -149,7 +149,9 @@ The number of exchanges matters only up to an even number. What decided was not 
 
 ## What the count could not see
 
-For $n = 5, 6, 7, 8$ one can prove that $A_n$ is simple by [adding up class sizes](/read/dev.grp.renaming.three-cycle.hundred-cards). A normal subgroup consists of whole classes, and no sum of sizes that contains the $1$ of $e$ divides the order, except $1$ and the order itself. Now you can write down all sizes for nine points yourself. The only shapes that fall into two are $9$ and $5, 3, 1$. And here the method ends.
+For $n = 5, 6, 7, 8$ one can prove that $A_n$ is simple by [adding up class sizes](/read/dev.grp.renaming.three-cycle.hundred-cards). A normal subgroup consists of whole classes, and no sum of sizes that contains the $1$ of $e$ divides the order, [except $1$ and the order itself][^all-sums]. Now you can write down all sizes for nine points yourself. The only shapes that fall into two are $9$ and $5, 3, 1$. And here the method ends.
+
+[^all-sums]: You can check this with a short program. Start with the list that holds only $1$. For each class other than that of $e$, with $c$ elements, add to the list all numbers $t + c$ with $t$ in the list so far. A shape that falls into two counts as two classes. For $5, 6, 7, 8$ points the list ends with $12$, $36$, $168$ and $2736$ different numbers, and each time only $1$ and $\frac{n!}2$ divide $\frac{n!}2$.
 
 :::atom grp.renaming.false-class-sums | Is counting always enough?
 "Let $n \ge 5$. If a union of classes of $A_n$ contains $e$, and its number of elements divides the order of $A_n$, then it is $\lbrace e \rbrace$ or $A_n$."
@@ -162,7 +164,7 @@ and one of the two halves of the shape $5, 3, 1$, which has $12\,096$ elements. 
 $A_9$ is simple all the same. The third is not a subgroup, but this one does not see from the number.
 
 :::note
-*Left and right.* Number the four corners of a tetrahedron. Its rotations are [the twelve even permutations](/atom/grp.actions.eg-tetrahedron) of the corners. A third of a turn to the left about the corner $4$ is a circle of three with one onlooker. So no rotation carries it to the same turn to the right. A mirror does.
+*Left and right.* Number the four corners of a regular tetrahedron. Its rotations are [the twelve even permutations](/atom/grp.actions.eg-tetrahedron) of the corners. A third of a turn to the left about the corner $4$ is a circle of three with one onlooker. So no rotation carries it to the same turn to the right. A mirror does, the plane through the corners $4$ and $1$ that exchanges $2$ and $3$.
 :::
 
 :::write whole-proof proof | Without looking
@@ -215,6 +217,6 @@ Let $g$ be a primitive root. The multiplication $\mu_g$ leaves $0$ alone and run
 The number $2$ is a square modulo $7$ ($3^2 = 9$) and modulo $17$ ($6^2 = 36$), and not modulo $3, 5, 11, 13$, as one sees from the list of squares. So the star lies in the same half as the circle for $7$ and $17$ people.
 :::
 
-That the sign of a multiplication tells the squares was found by Zolotarev in 1872, and one can [prove the law of quadratic reciprocity](/atom/nt.reciprocity.zolotarev) with it.
+That the sign of a multiplication tells the squares was found by Zolotarev in 1872, and from [his formula](/atom/nt.reciprocity.zolotarev) one can [prove the law of quadratic reciprocity by dealing cards](/atom/nt.reciprocity.reciprocity.proof-dealing-cards).
 
 ::problem x.grp.permutations.class-splitting.20

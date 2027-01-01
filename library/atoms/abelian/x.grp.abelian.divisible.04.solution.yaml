@@ -26,6 +26,25 @@ references:
 - grp.abelian.generators-and-invariant-factors
 - grp.abelian.unique-subgroup-of-order-p-cyclic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The theorem gives the order of $\overline{1/n}$ as $n$ and describes the elements of order $2$ in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Classification identifies every finite cyclic group of order $n$ with $\langle \overline{1/n}\rangle$ in (a).
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group is $C_2 \times C_2$, whose three elements of order $2$ serve as the witness in (b).
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The structure theorem writes a finite abelian group as $C_{n_1} \times \cdots \times C_{n_k}$ in (c).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $H_1 \times \cdots \times H_k$ is recognised as a subgroup of $(\mathbb{Q}/\mathbb{Z})^k$ in (c).
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The proposition says a quotient of a divisible group is divisible, while $C_2$ is a finite non-zero group and so is not, as used in (d).
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (b), where the number of elements of order $2$ is compared;

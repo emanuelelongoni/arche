@@ -5,6 +5,8 @@ status: draft
 commission: the reading "universes" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.universes.bound-into-itself/checks/
 mathematics: dev.logic.objects.universes.bound-into-itself/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -85,6 +87,8 @@ Prove it. Which tree do you look at?
 +++
 At $R = \operatorname{node}(t, i)$, the book of all books. Every tree $x$ is a branch of $R$: take $e = j \, x$, then $i(e) = x$. But $R$ is a tree too. So $R$ is a branch of $R$. And no tree is a branch of itself. This gives an element of $\mathbf{0}$.
 :::
+
+::live log-objects/bookbinder
 
 And now the type of all types? Suppose that $\mathsf{U}$ had a name in $\mathsf{U}$. The type $T$ is formed from $\mathsf{U}$ and the types $\operatorname{El}(a)$, which would all have names, and $\mathsf{U}$ is closed under forming types of trees. So $T$ would have a name in $\mathsf{U}$, too. This is impossible. *There is no type of all types. Every universe leaves out at least itself.*
 

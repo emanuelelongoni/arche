@@ -179,8 +179,10 @@ piles:
   show: 2
   place: after the recall on the two tasks
   note: >-
-    *Who stays in place?* Look for renamings that respect every vote. What they move cannot be named. If one thing
-    is left in place by all of them, a rule can name it. A symmetry moves things in circles of $3,5,7,\dots$
+    *Who stays in place?* Look for renamings that respect every vote. What they move cannot
+    be named from the votes. If one thing is left in place by all of them, it can be named for *this* vote and for
+    all votes that arise from it by renaming: carry it along. Two ways to carry it give the same thing, since one
+    way and then the other backwards is a symmetry. This says nothing about other votes. A symmetry moves things in circles of $3,5,7,\dots$
   items:
   - id: dev.set.choice.fair-rule.rock-paper-scissors/which-circles
     marks:
@@ -236,9 +238,12 @@ piles:
     answer: false
     explanation: >-
       No. The numbers of votes are only one thing that a rule can look at. It can also ask how those who beat $x$
-      have fared among themselves. There is a vote on seven things, with three votes for each, which only the identity
-      and two other renamings respect, and these leave one thing in place. So this one is different from all others.
-      (A computer finds such a vote quickly.) What the numbers do not tell apart, something else may.
+      have fared among themselves. Let $A_1,A_2,A_3$ sit at one round table and $B_1,B_2,B_3$ at another,
+      and let each be taken against the next one, $1$ against $2$, $2$ against $3$, $3$ against $1$. Let $z$ be taken
+      against every $A$, and every $B$ against $z$. And let $A_i$ be taken against every $B$ except $B_i$, which is
+      taken against $A_i$. Now each thing has three votes. But only for $z$ do the three against which it is taken
+      form a circle among themselves, and the three that are taken against it too. So a rule can name $z$. What the
+      numbers do not tell apart, something else may.
     lean:
       status: open
       scope: To be written.
@@ -302,9 +307,10 @@ piles:
     - Who is taken from two that sit opposite each other?
     answer: 1
     explanation: >-
-      Each table needs an odd number of seats, and at least three, so that it can be turned and everybody at it
-      moves. With four seats there are pairs that sit opposite each other, and for them “one of the next on the
-      left” does not decide. At a table with one seat nobody moves.
+      At a table with three or with five seats the votes can fall in such a way that it can be turned by one seat,
+      and then everybody moves. Turning a table with four or eight seats does not help, by one seat or by more: if
+      one repeats the turn, at some moment two things that sit opposite each other are exchanged, and the vote of
+      this pair cannot survive that. At a table with one seat nobody moves.
     lean:
       status: open
       scope: To be written.

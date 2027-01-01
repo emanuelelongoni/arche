@@ -28,8 +28,8 @@ export default function Nobody() {
             {names.length === 0
               ? `So no fair rule can name anybody here, and there is no fair rule for ${n} things.`
               : many === 1
-                ? "So each thing differs from all others, and a rule could name any of them. Make the votes more alike."
-                : `A rule could name ${names.length === 1 ? "the marked one" : "a marked one"}.${n === 4 ? " Can you lose every mark?" : ""}`}
+                ? "So in this vote each thing differs from all others, and can be named. Make the votes more alike."
+                : `In this vote one can name ${names.length === 1 ? "the marked one" : "a marked one"}.${n === 4 ? " Can you lose every mark?" : ""}`}
           </p>
         </div>
       </div>

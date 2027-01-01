@@ -1,0 +1,344 @@
+owner: dev.set.choice.dependent.town-without-dead-ends
+piles:
+- name: lengths
+  title: How far, and when must one say it?
+  show: 2
+  place: after the part on walks of every length
+  note: >-
+    *For every length a walk, or a walk for all lengths?* Ask whether the walks continue each other. If one has
+    to name the length before the first step, there need not be an endless walk.
+  items:
+  - id: dev.set.choice.dependent.town-without-dead-ends/which-towns
+    marks:
+      purpose: endless-walk
+      capability: recognise
+      about:
+      - set.choice.false-long-walks
+      needs: []
+      world: towns of numbers
+      load: 2
+      belief: Walks of every length give an endless walk.
+    form: choice
+    many: true
+    question: In which of these towns is there an endless walk that begins at $0$?
+    options:
+    - Squares $0,1,2,\dots$ Streets from each $n$ to $n+1$.
+    - Squares $0,1,2,\dots$ Streets from $0$ to all $n\ge1$, and from each $n\ge2$ to $n-1$.
+    - Squares $0,1,2$. Streets from $0$ to $1$, from $1$ to $0$, and from $1$ to $2$.
+    - 'Squares: the real numbers from $0$ to $1$. Streets from each square to all larger ones.'
+    notes:
+    - ''
+    - After the first step you can only go down.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: >-
+      In the first town one goes $0,1,2,3,\dots$ In the second one only goes down after the first step, and a walk
+      that leaves $0$ for $n$ ends after $n$ more steps at the latest. In the third one can go from $0$ to $1$ and
+      back again and again. An endless walk may come to a square more than once. In the last one goes on by halves
+      of the distance, $0,\frac12,\frac34,\frac78,\dots$, and never comes to $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/finitely-many-streets
+    marks:
+      purpose: koenig
+      capability: explain
+      about:
+      - set.choice.false-long-walks
+      needs: []
+      world: a town with dead ends
+      load: 3
+      belief: If there are dead ends, walks of every length never give an endless one.
+    form: yesno
+    question: >-
+      Another town may have dead ends, but from every square lead only *finitely many* streets. From $a$ there are
+      walks of every length. Is there an endless walk from $a$? You may use any axiom of choice.
+    answer: true
+    explanation: >-
+      Yes. Call a square *good* if walks of every length begin on it. So $a$ is good. And from a good square a street
+      leads to another good one, or to itself. Otherwise each of the finitely many next squares would have a greatest
+      length, and the greatest of these, plus $1$, would bound the walks from the good square. So among the good squares
+      that one reaches from $a$ there is no dead end, and dependent choice gives an endless walk. If it does not begin at $a$, put a finite walk from $a$ to its first square in front. This is *König's lemma*. In the town with the lanes
+      infinitely many streets leave $a$, and there is no greatest among infinitely many lengths. So look at how many
+      streets leave a square, and not only at the dead ends.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/fault-limit
+    marks:
+      purpose: walks-limit
+      capability: explain
+      about:
+      - set.choice.dependent
+      needs: []
+      world: towns
+      load: 2
+      belief: If every walk can be continued, induction gives an endless one.
+    form: fault
+    question: >-
+      A town without dead ends, and its squares are any set that is not empty. Somebody wants to prove without any axiom of
+      choice that there is an endless walk. Which is the first line that does not follow?
+    lines:
+    - There is a walk with $0$ steps.
+    - Every walk with $n$ steps can be continued by one step.
+    - So for every $n$ there is a walk with $n$ steps.
+    - Let $x_n$ be the $n$-th square of the walk. Then $x_0,x_1,x_2,\dots$ is an endless walk.
+    answer: 3
+    explanation: >-
+      The first three lines are right, and the third is the induction. It speaks of one $n$ at a time, and for different
+      $n$ the walks may be quite different. So “the $n$-th square of the walk” has no meaning as long as nobody
+      has chosen walks that continue each other. That this can be done is the axiom of dependent choice.
+    lean:
+      status: open
+      scope: To be written.
+- name: axioms
+  title: Rule, countable or dependent?
+  show: 2
+  place: after the recall on the map
+  note: >-
+    *Is there a rule?* Then nothing is needed. Look for it first, for it is easily overlooked. Otherwise ask whether
+    the sets from which one chooses are given beforehand, one for each natural number. Then countable choice is enough.
+    If each step only has to follow the one before, and there is always a next one, dependent choice is enough.
+  items:
+  - id: dev.set.choice.dependent.town-without-dead-ends/which-need-none
+    marks:
+      purpose: find-rule
+      capability: select
+      about:
+      - set.choice.dependent
+      needs: []
+      world: sets of numbers
+      load: 2
+      belief: Infinitely many choices always need an axiom.
+    form: choice
+    many: true
+    question: >-
+      Infinitely many sets $X_0,X_1,X_2,\dots$ are given, and none is empty. For which kinds of sets can you choose
+      from all of them by a rule?
+    options:
+    - sets of natural numbers
+    - sets of fractions
+    - finite sets of real numbers
+    - arbitrary sets of real numbers
+    notes:
+    - ''
+    - ''
+    - ''
+    - Has each of them a smallest number?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: >-
+      From sets of natural numbers take the smallest one. From sets of fractions take the one that comes first in
+      a fixed list of all fractions. From a finite set of real numbers take the smallest. But for arbitrary sets
+      of real numbers there is no smallest one in general, and no list of all real numbers. No rule is known, and
+      it is quoted that an axiom is needed here.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/countable-or-dependent
+    marks:
+      purpose: tell-apart
+      capability: recognise
+      about:
+      - set.choice.dependent
+      needs: []
+      world: proofs in analysis
+      load: 2
+      belief: Every sequence of choices is a case of dependent choice only.
+    form: choice
+    many: true
+    question: >-
+      Let $A$ be a set of real numbers, $a$ a number outside $A$, and let there be points of $A$ as near to $a$ as
+      you like. In which of these instructions are the sets from which one chooses given beforehand, one for each
+      number, so that countable choice can be used as it stands?
+    options:
+    - For each $n\ge1$ choose a point $x_n\in A$ with $|x_n-a|<\frac1n$.
+    - >-
+      Choose $x_0\in A$, and then, for each $n$, some $x_{n+1}\in A$ with $|x_{n+1}-a|<\frac12|x_n-a|$.
+    - Countable sets $A_0,A_1,A_2,\dots$ are given. For each $n$ choose a list of all elements of $A_n$.
+    - In a town without dead ends, of which nothing else is known, choose a square, then a next one, and so on.
+    notes:
+    - ''
+    - Which $x_{n+1}$ are allowed?
+    - ''
+    - Which squares are allowed?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      In the first and the third all choices can be made at the same moment, for what is allowed for $n$ does not
+      depend on the other choices. In the second $x_{n+1}$ has to know $x_n$, and in the last each square has to follow
+      the one before. These are dependent choices as they stand. (For the second the next question shows a detour that
+      needs countable choice only.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/halving-at-once
+    marks:
+      purpose: replace-dependent
+      capability: reconstruct
+      about:
+      - set.choice.dependent
+      needs: []
+      world: sequences near a point
+      load: 3
+      belief: If a proof makes choices one after the other, it needs dependent choice.
+    form: choice
+    question: >-
+      Let $a$ not lie in $A\subseteq\mathbb R$, and let there be points of $A$ as near to $a$ as you like. One wants
+      points $x_0,x_1,x_2,\dots$ of $A$ with $|x_{n+1}-a|<\frac12|x_n-a|$. How does one manage with countable choice?
+    options:
+    - The points $y_n\in A$ with $|y_n-a|<\frac1{n+1}$, chosen at once, do it themselves.
+    - Choose such $y_n$ at once, and then pick from this list by a rule.
+    - It is not possible, since each choice depends on the one before.
+    notes:
+    - Is $|y_1-a|<\frac12|y_0-a|$?
+    - ''
+    - Could a list be made first?
+    answer: 1
+    explanation: >-
+      Choose $y_n\in A$ with $|y_n-a|<\frac1{n+1}$, all at once. Then go through this *list* with a rule: let $x_0=y_0$,
+      and let $x_{n+1}$ be the first $y_k$ with $|y_k-a|<\frac12|x_n-a|$. There is one, since $x_n\ne a$ and the
+      distances of the $y_k$ become as small as one likes. The points $y_n$ themselves need not do it: the bounds
+      $\frac1{n+1}$ only say how large the distances may be at most. With $a=0$ and $y_0=\frac1{10}$, $y_1=\frac14$
+      both bounds are kept, and $y_1$ is farther from $a$ than $y_0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/squares-remember
+    marks:
+      purpose: remember-way
+      capability: reconstruct
+      about:
+      - set.choice.between
+      needs: []
+      world: lists as squares
+      load: 2
+      belief: A walk through the sets themselves is enough.
+    form: choice
+    question: >-
+      Somebody wants to get countable choice from dependent choice and takes as squares all pairs $(n,x)$ with $x\in
+      X_n$, and as streets all those from $(n,x)$ to $(n+1,y)$. What can be said about this town?
+    options:
+    - It does not work, because the choices do not depend on each other.
+    - It has dead ends.
+    - >-
+      An endless walk gives a choice from all sets, up to finitely many at the beginning, and these need no axiom.
+    notes:
+    - They need not.
+    - Which set would have to be empty?
+    - ''
+    answer: 2
+    explanation: >-
+      It works as well. There is no dead end, as no $X_{n+1}$ is empty. An endless walk begins at some $(m,x)$ and
+      from then on gives an element of $X_m,X_{m+1},\dots$ Only the first $m$ sets are missing, and finitely many
+      choices need no axiom. With the lists nothing is missing, because each list contains the whole way. That is
+      all the difference.
+    lean:
+      status: open
+      scope: To be written.
+- name: lists
+  title: Lists chosen at once
+  show: 2
+  place: after the note on Dedekind-infinite sets
+  note: >-
+    *Strike out what has occurred.* What remains is at least as long as the longest list. So look at the longest
+    list and not at all of them.
+  items:
+  - id: dev.set.choice.dependent.town-without-dead-ends/strike-out
+    marks:
+      purpose: strike-out
+      capability: apply
+      about:
+      - set.choice.list-inside
+      needs: []
+      world: lists of letters
+      load: 1
+      belief: Every list adds a new element.
+    form: numbers
+    question: >-
+      Four people have chosen the lists $c$ | $a,c$ | $c,a,b$ | $b,d,a,c$. Write them one behind the other and strike
+      out every letter that has occurred before. At which places, counted from $1$ among all ten, do the letters
+      stand that remain?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 1
+    - 2
+    - 6
+    - 8
+    explanation: >-
+      The ten letters are $c,a,c,c,a,b,b,d,a,c$. New are $c$ at place $1$, $a$ at place $2$, $b$ at place $6$ and
+      $d$ at place $8$. These are four letters, as many as the last list has. The second list adds one, the third
+      one, the fourth one. But it may happen that a list adds nothing, namely if all its letters have occurred in earlier lists.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/fewest
+    marks:
+      purpose: longest-list
+      capability: apply
+      about:
+      - set.choice.list-inside
+      needs: []
+      world: lists of elements
+      load: 2
+      belief: The number of elements that remain is the sum of the lengths.
+    form: choice
+    question: >-
+      The lists have $1,2,3,\dots,20$ different elements. At least how many different elements are there together,
+      and can it be exactly so many?
+    options:
+    - at least $20$, and exactly $20$ is possible
+    - at least $210$
+    - at least $20$, but always more
+    notes:
+    - ''
+    - That is the sum of the lengths. May a letter occur twice?
+    - Let the short lists be beginnings of the long one.
+    answer: 0
+    explanation: >-
+      The last list alone has $20$ different ones. And if every list consists of the first elements of this last
+      one, no others come in. So $20$ is the least number, and it occurs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.dependent.town-without-dead-ends/union-of-finite
+    marks:
+      purpose: finite-sets-lists
+      capability: explain
+      about:
+      - set.choice.list-inside
+      needs: []
+      world: finite sets
+      load: 3
+      belief: A sequence of finite sets is as good as a sequence of finite lists.
+    form: fault
+    question: >-
+      Let $X$ be an infinite set. Somebody wants to save even more and chooses *sets* in place of lists. Which is
+      the first line that is not true in general without a further choice?
+    lines:
+    - For each $n\ge1$ there is a subset of $X$ with $n$ elements.
+    - >-
+      By countable choice there is a sequence $S_1,S_2,S_3,\dots$ of subsets in which $S_n$ has $n$ elements.
+    - The union of all $S_n$ is infinite.
+    - >-
+      Writing down first the elements of $S_1$, then those of $S_2$, and so on, we get a list of all its elements.
+    answer: 3
+    explanation: >-
+      A *set* with $n\ge2$ elements does not say which of them is the first, and nobody has said in which order they
+      are to be written. To order infinitely many finite sets is again an infinite number of choices. For finite sets of numbers
+      the usual order would do it. With lists the order has been chosen together with the elements. (Countable choice
+      pays for this as well. So the proof can be saved, but not the payment.)
+    lean:
+      status: open
+      scope: To be written.

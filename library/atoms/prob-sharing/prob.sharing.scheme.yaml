@@ -17,7 +17,7 @@ body: |-
 
   We measure shares by their entropy, compared with that of the secret:
   $$f(A)=\frac{H(X_A)}{H(S)}\quad\text{for }A\subseteq P,\qquad f(p)=f(\{p\}).$$
-  If the share of $p$ is always written with $d$ binary digits, then $X_p$ takes at most $2^d$ values and $H(X_p)\le d$. So a lower bound for $f(p)$ is also one for the number of digits. If all values of $S$ are equally likely, $H(S)$ is the number of digits of the secret, up to rounding.
+  If the share of $p$ is always written with $d$ binary digits, then $X_p$ takes at most $2^d$ values and $H(X_p)\le d$. So if $f(p)\ge r$, the share needs at least $r\,H(S)$ digits. This is $r$ or more as soon as $H(S)\ge1$. If all values of $S$ are equally likely, $H(S)$ is the number of digits of the secret, up to rounding.
 source:
   path: docs/commissions/trust-2026-12/11-hard-questions.md
   original: true

@@ -3,8 +3,8 @@ kind: proof
 cluster: comb-corridors
 status: draft
 title: Corridors have two ends
-gist: Each room has at most two doors, so the rooms lie along corridors, and each corridor that ends somewhere has two
-  ends.
+gist: Each room has at most two doors, so the rooms lie along corridors, and each corridor that ends somewhere has
+  two ends.
 body: |-
   *The idea*
 
@@ -69,3 +69,10 @@ techniques:
   distance: 1
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/CombCorridorsHardQuestions2/Second.lean
+  declaration: Arche.Lessons.Astra.CombCorridorsHardQuestions2.Second.certificate
+  scope: For every edge of any finite cubic simple graph, counts the one or two doors, distinguishes their destinations
+    and identifies one-door rooms with Hamilton cycles through the edge by undirected edge sets. A fresh-room argument
+    yields a forced terminating walk from every one-door room. The reverse walk pairs the endpoints without fixed
+    points, proving evenness and a distinct second cycle.

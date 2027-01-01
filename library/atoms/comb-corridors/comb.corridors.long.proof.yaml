@@ -95,8 +95,15 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.strengthen-the-statement-to-induct
-  citation: A statement about Hamilton cycles alone could not be used again inside. The statement about passing a piece
-    can.
+  citation: A statement about Hamilton cycles alone could not be used again inside. The statement about passing
+    a piece can.
   distance: 2
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/CombCorridorsHardQuestions2/Long.lean
+  declaration: Arche.Lessons.Astra.CombCorridorsHardQuestions2.Long.certificate
+  scope: For every n including zero, a cubic simple graph of order 6n+4 has precisely three undirected Hamilton
+    cycles, two through the chosen edge. The forced walk and its reverse between those two have length at least
+    2^n, eventually exceeding every real polynomial of the order. The proof checks the three crossings and all ten
+    doors, then uses the certified insertion rule under nesting.

@@ -11,7 +11,7 @@ Certificate for the claim `m4` of `dev.ana.line.supremum.the-missing-border`, st
 
 /-- The claim `m4`, in any ordered field, so for fractions and for real numbers. -/
 theorem certificate {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    -- growing a sheet of `p` by `q`
+    -- growing a sheet of `p` by `q`; the identity holds for `p < q` too
     (∀ p q : K, 0 < p → 0 < q → (p + 2 * q) / (p + q) = (p / q + 2) / (p / q + 1)) ∧
     ∀ r : K, 0 < r →
       -- and then halving it

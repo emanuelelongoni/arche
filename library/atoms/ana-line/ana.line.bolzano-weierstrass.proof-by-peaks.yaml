@@ -13,9 +13,9 @@ body: |-
 
   Call $n$ a *peak* if $x_m\le x_n$ for all $m>n$.
 
-  *Step 1.* Every sequence of real numbers has a monotone subsequence. If there are infinitely many peaks $n_1<n_2<\cdots$, then $x_{n_1}\ge x_{n_2}\ge\cdots$. If there are finitely many, let $n_1$ be larger than all of them. Since $n_1$ is not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is not a peak, there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$, and so on.
+  *Step 1.* Every sequence of real numbers has a monotone subsequence. If there are infinitely many peaks $n_1<n_2<\cdots$, then $x_{n_1}\ge x_{n_2}\ge\cdots$. If there are finitely many, let $n_1$ be larger than all of them, or $n_1=1$ if there is none. Since $n_1$ is not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is not a peak, there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$, and so on.
 
-  *Step 2.* A monotone subsequence of a bounded sequence converges to a number in $[a,b]$. It is bounded, so it converges by [[ana.line.monotone]]. Its limit is the supremum or the infimum of numbers in $[a,b]$. $\blacksquare$
+  *Step 2.* A monotone subsequence of a bounded sequence converges to a number in $[a,b]$. It is bounded, so it converges by [[ana.line.monotone]]. Its limit is the supremum of its terms if it increases and their infimum if it decreases, and this lies in $[a,b]$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

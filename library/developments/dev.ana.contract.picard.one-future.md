@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-law-change-fix-future" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.contract.picard.one-future/checks/
 mathematics: dev.ana.contract.picard.one-future/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -72,6 +74,8 @@ And [$k!$ wins against the powers of every fixed number][^hump]. However long th
   $\frac{10^k}{k!}$ for $k = 0, 1, 2, \dots$ It grows to more than $2700$ before it falls. From $k = 25$ on it is less than $1$. In general, once $k$ is larger than $2LT$, each new factor $\frac{LT}k$ at least halves the term.
 
 ::drills step
+
+::live ana-contract/correct-film
 
 ## The space of films
 
@@ -160,6 +164,8 @@ Played backwards, the bound also says how close two true films can come: at a la
 
 ::drills part
 
+::live ana-contract/two-films
+
 ::proofs one-estimate
 
 In all three arguments the unknown stands on both sides of an equation or an inequality, and is put into itself again and again. Each time one integrates, and each time the factorial gets a new factor. That there is *at most* one true film needs nothing else, not even that the space of films is complete. That there *is* one does.
@@ -202,7 +208,7 @@ This was your guess about the tea and the bucket. Can you now say it with one nu
 :::
 
 :::write whole-proof proof | Only one film, with nothing in front of you
-Let $|F(p) - F(q)| \le L\,|p - q|$ for all states $p$ and $q$, with $F$ continuous. Let $x$ and $y$ obey $x' = F(x)$ for $0 \le t \le T$, with $x(0) = y(0)$. Prove that $x = y$, without using the theorems of this page. Where does your proof break down for the backward bucket?
+Let $|F(p) - F(q)| \le L\,|p - q|$ for all states $p$ and $q$, with $F$ continuous. Let $x$ and $y$ obey $x' = F(x)$ for $0 \le t \le T$, with $x(0) = y(0)$. Prove that $x = y$, without using the theorems above. Where does your proof break down for the backward bucket?
 +++ hint
 Let $u(t) = |x(t) - y(t)|$. Bound $u(t)$ by an integral of $u$.
 +++ hint
@@ -232,7 +238,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 The first one uses only that there is only one.
 
 :::write addition proof | Addition formulas for nothing
-Use the theorem of this page, and of $\sin$ and $\cos$ only that they have the derivatives $\cos$ and $-\sin$, and $\sin 0 = 0$ and $\cos 0 = 1$. Prove that $\sin(s + t) = \sin s\cos t + \cos s\sin t$ for all real $s$ and $t$. How does one get $e^{s + t} = e^s e^t$ in the same way?
+Use the theorem above, and of $\sin$ and $\cos$ only that they have the derivatives $\cos$ and $-\sin$, and $\sin 0 = 0$ and $\cos 0 = 1$. Prove that $\sin(s + t) = \sin s\cos t + \cos s\sin t$ for all real $s$ and $t$. How does one get $e^{s + t} = e^s e^t$ in the same way?
 +++ hint
 Keep $s$ fixed. Both sides are functions of $t$. Which law do they obey?
 +++

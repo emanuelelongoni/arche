@@ -9,12 +9,12 @@ mathematics-changed: yes
 assumes: []
 ---
 
-To say where a point of a square lies, one needs two numbers. For a point of its side, one is enough. So the square seems to have far more points than the side.
+To say where a point of a square lies, one usually gives two numbers, its coordinates. For a point of its side, one is enough. So the square seems to have far more points than the side.
 
 Now take two numbers between $0$ and $1$, for example $\frac13$ and $\frac17$, and *weave* their decimals. Take one digit from the first, one from the second, one from the first, and so on. From $0.3333\dots$ and $0.1428\dots$ one gets
 $$0.31343238\dots$$
 
-Move the point of the square. Then take hold of the mark on the segment below it, and pull it slowly from $0$ to $1$.
+Move the point of the square. Then take hold of the mark on the segment below it, and pull it slowly from $0$ towards $1$. (The picture calculates with three digits for each of the two numbers.)
 
 ::live set-size/weave
 
@@ -48,11 +48,11 @@ And the whole line? By $x\mapsto\frac{x}{1+|x|}$ it is squeezed [between $-1$ an
   The numbers $0,\pm1,\pm2,\dots$ and their places between $-1$ and $1$. If $x$ is positive, its place is $1-\frac1{1+x}$, so it grows with $x$ and never reaches $1$.
 
 :::recall guess
-Both numbers can be read off, so the square has no more points than its side. The price is *nearness*. When you pulled the mark a little further, the point jumped from the top of one column to the foot of the next. And the small square around a point was torn into pieces, and some of them lie far apart on the segment.
+Both numbers can be read off, so the square has no more points than its side. The price is *nearness*. When you pulled the mark a little further, the point jumped from the top of one column to the foot of the next. And where the coloured patch around a point lay in more than one field, it was torn into pieces, and some of them may lie far apart on the segment.
 :::
 
 :::note
-*And what is kept?* In the picture of the square above, pull the mark to $0.37$, and $37$ of the hundred fields are filled. To each hundredth of the segment belongs one field, a hundredth of the square. With more digits the pieces are smaller, and the same is true. So weaving tears neighbours apart, but it turns length into area.
+*And what is kept?* In the picture of the square above, pull the mark to $0.37$ or a little further, and $37$ of the hundred fields are filled. If the first two digits of the woven number are fixed, then the first digit of $x$ and the first digit of $y$ are fixed, and the point may lie anywhere in one field, a hundredth of the square. In the same way the first $2n$ digits fix a small square with the area $10^{-2n}$. So if $t$ has a finite decimal, the points whose woven number is less than $t$ fill a part of the square with the area $t$: write $t$ with $2n$ digits and count the small squares. Weaving tears neighbours apart, but it respects these areas.
 :::
 
 ::drills weaving
@@ -64,19 +64,19 @@ Can one weave *endlessly many* numbers into one? Taking turns does not work, sin
 A real number $x$ is known if one knows for each fraction $q$ whether $q<x$. For between two different numbers there is a fraction. So $x$ is known from [a list of yes-or-no answers][^list], and such a list is the same as a subset of $\mathbb N$. This gives an injective map from $\mathbb R$ to $\mathcal P(\mathbb N)$. In the other direction we have seen that [rows of zeros and ones are numbers](/read/dev.set.match.missing-set.never-on-the-list), if they are read in base ten. So
 $$|\mathbb R|=|\mathcal P(\mathbb N)|.$$
 
-[^list]: One question for each fraction, and the fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). So the answers form an endless row of yes and no.
+[^list]: One question for each fraction, positive or not. The positive fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). Put $0$ in front, and after each positive fraction the negative one, and all fractions are in one list. So the answers form an endless row of yes and no.
 
-Now this is a test. *A set of things is not larger than the line if each thing is known from a list of yes-or-no answers.* Think of the game in which one has to guess a thing by twenty questions, and let it go on for ever.
+Now this is a test. *A set of things is not larger than the line if one fixed rule gives each thing a list of yes-or-no answers, and different things different lists.* We say then that each thing is *known from* its list. Think of the game in which one has to guess a thing by twenty questions, and let it go on for ever.
 
 Take the sequences $(x_0,x_1,x_2,\dots)$ of real numbers. Each member is known from a list of answers. So the sequence is known from a list of lists, that is, from [a table][^table]. And the places of a table fit into one list. So one list of answers is enough for the whole sequence, and there are no more sequences of real numbers than real numbers.
 
 [^table]: ![table]
-  Row $m$ holds the answers about $x_m$. Walk through the table along the slanting lines, and write down all answers in this order. From this list one can fill in the table again.
+  Row $m$ holds the answers about $x_m$. Here the questions are asked for the fractions $0, 1, -1, -\frac12, 2$ first, and then for all others. The four rows can begin like this for $x_0=\frac12$, $x_1=-\frac34$, $x_2=\frac32$ and $x_3=-\frac14$. Walk through the table along the slanting lines, and write down all answers in this order. From this list one can fill in the table again.
 
 :::pause
 Did the numbers $x_m$ have to be real numbers?
 +++
-No. It was only used that each $x_m$ is known from a list of answers. So the same holds for sequences of points of space, for sequences of sets of natural numbers, and even for sequences of sequences of real numbers.
+No. It was only used that a fixed rule gives a list of answers to each thing that may occur as a member, and different lists to different things. So the same holds for sequences of points of space, for sequences of sets of natural numbers, and even for sequences of sequences of real numbers.
 :::
 
 ::drills codes
@@ -121,7 +121,7 @@ Take any height that changes continuously, for example this one. Each curve join
 
 ::live set-size/walkers
 
-At the beginning one walker is higher than the other. At the end, when they have changed places, it is the other way round. Let $h$ be the height of the second minus the height of the first. It changes continuously, [without skipping a value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), and at the end it is the negative of what it was. So at some moment it was $0$. Then both were equally high, *and they stood at two different points*, if they never met.
+If both are equally high at the beginning, there is nothing left to show. Otherwise one walker is higher than the other. At the end, when they have changed places, it is the other way round. Let $h$ be the height of the second minus the height of the first. It changes continuously, [without skipping a value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), and at the end it is the negative of what it was. So at some moment it was $0$. Then both were equally high, *and they stood at two different points*, if they never met.
 
 (For the space $X$ think of a part of the plane, such as our square.)
 
@@ -135,9 +135,9 @@ In a square two points can change places without meeting: let both run [half way
   Two opposite points of a circle change places. They are at opposite points all the time. So every continuous function on a circle has the same value at some two *opposite* points. If the temperature along the equator changes continuously, there are at every moment two opposite places on it that are equally warm.
 
 :::pause
-There is a continuous map from the segment that [reaches every point of the square](/read/dev.top.compact.peano-curve.yes-and-no). Does this contradict what we have found?
+For once, let the segment have both its ends, and let the square have all its edges. Then there is a continuous map from the segment that [reaches every point of the square](/read/dev.top.compact.peano-curve.yes-and-no). Does this contradict what we have found?
 +++
-No. That map goes in the other direction, and it comes to some points of the square more than once. If it came to each point only once, its inverse would be a bijection from the square to the segment. This inverse would even be continuous. (That is a theorem about maps from a segment with its two ends, which we quote.) And that we have just excluded.
+No. That map goes in the other direction, and it comes to some points of the square more than once. If it came to each point only once, its inverse would be a bijection from the square to the segment. This inverse would even be continuous. (That is a theorem about continuous bijections from a segment with both its ends, which we quote. Without the ends it would be false.) And that we have just excluded, since a circle has room in this square too.
 :::
 
 That counting is not all was Dedekind's answer to Cantor in 1877. The matching of the segment with the square must be discontinuous, he wrote, and he expected that a bijection which is continuous in both directions never leads from one dimension to another. He was right. For the dimensions $1$ and $2$ we have proved it. For all dimensions it was first proved by L. E. J. Brouwer in 1911, and this is much harder.
@@ -151,7 +151,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Two numbers can be woven into one. So line, segment, square, plane and space have the same number of points.
 - A code need not be a bijection. An injective map in each direction is enough.
-- A set is not larger than the line if each of its things is known from a list of yes-or-no answers.
+- A set is not larger than the line if a fixed rule gives each of its things a list of yes-or-no answers, and different things different lists.
 - A continuous function is known from its values at the fractions. So the continuous functions on the line are as many as the real numbers, and all functions are more.
 - A continuous function from a square to the line takes some value twice, because two points of a square can change places without meeting.
 :::

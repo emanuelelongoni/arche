@@ -10,7 +10,7 @@ import "./chance.css";
 const NAMES: [keyof Trust, string][] = [
   ["red", "turn the red die"],
   ["green", "turn the green die"],
-  ["both", "turn both together, glued to each other"],
+  ["both", "turn both as if glued, equal numbers to the same side"],
   ["swap", "exchange the two dice"],
 ];
 const part = (o: { in: number; all: number }) => {
@@ -93,7 +93,7 @@ export default function OwnSymmetries() {
                   ? `There are ${k} orbits, and you do not know how likely each is. But the ${what} takes the same share of all of them.`
                   : `There are ${k} orbits. The ${what} takes the largest share in the dark one, ${s[high].in} of ${s[high].all}, and the smallest in the ${s.filter((o) => o.in * s[low].all === s[low].in * o.all).length > 1 ? "outlined one, among others" : "outlined one"}, ${s[low].in} of ${s[low].all}.`}
           </p>
-          {trust.both && !trust.red && !trust.green && <p>Equal sides, opposite sides (their sum is 7), sides that share an edge: glued dice keep these {NUMBERS[3]} apart.</p>}
+          {trust.both && !trust.red && !trust.green && <p>Equal numbers, opposite ones (their sum is 7), numbers on sides that share an edge: the glued dice keep these {NUMBERS[3]} apart.</p>}
         </Say>
       </div>
     </>

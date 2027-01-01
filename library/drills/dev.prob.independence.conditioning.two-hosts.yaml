@@ -20,7 +20,7 @@ piles:
   - id: dev.prob.independence.conditioning.two-hosts/die
     marks: {purpose: cross-out-and-enlarge, capability: apply, about: [prob.independence.conditioning], needs: [], world: one die, load: 1}
     form: numbers
-    question: 'A fair die is thrown out of your sight. You ask "Is it more than $3$?" and hear a truthful yes. How likely is now an even number? How likely is a six?'
+    question: 'A fair die is thrown out of your sight. Somebody sees it and answers your question truthfully with yes or no, whatever came. You ask "Is it more than $3$?" and hear yes. How likely is now an even number? How likely is a six?'
     rows:
     - even
     - six
@@ -46,7 +46,7 @@ piles:
     - 'This would be right for door $3$ if the host had gone to door $2$. Then something must have been in the way.'
     - 'The chance before the news was $\frac13$. Now door $3$ is out.'
     answer: 0
-    explanation: 'If the prize is behind door $1$ or behind door $2$, this host opens door $3$ in any case. So the news speaks for both alike. Over many games whoever always changes still wins in two of three, because the games in which the host opens door $2$ are all won.'
+    explanation: 'If the prize is behind door $1$ or behind door $2$, this host opens door $3$ in any case. So the news speaks for both alike. Before one sees which door is opened, the plan to change wins with the chance $\frac23$, as with every host who never shows the prize. It wins exactly if the first choice was wrong.'
     lean:
       status: open
       scope: To be written.
@@ -58,7 +58,7 @@ piles:
   - id: dev.prob.independence.conditioning.two-hosts/two-coins
     marks: {purpose: multiply-the-proportions, capability: apply, about: [prob.finite.bayes], needs: [], world: a coin with two heads, load: 2}
     form: numbers
-    question: 'In a bag there are $32$ coins. One of them has heads on both sides, and the others are fair. You draw a coin at random and toss it five times, and no toss influences another one. It shows heads each time. How likely is it that you have the coin with two heads?'
+    question: 'In a bag there are $32$ coins. One of them has heads on both sides, and the others are fair. You draw one of them, each with the same chance, and toss it five times. Whichever coin you have drawn, its tosses are independent of each other. It shows heads each time. How likely is it that you have the coin with two heads?'
     rows:
     - chance
     answer:
@@ -70,7 +70,7 @@ piles:
   - id: dev.prob.independence.conditioning.two-hosts/turned
     marks: {purpose: do-not-turn-round, capability: recognise, about: [prob.finite.bayes], needs: [], world: a wrong conclusion, load: 2, belief: The chance of the news given the cause is the chance of the cause given the news.}
     form: fault
-    question: 'A burglar alarm rings with the chance $\frac{99}{100}$ if there is a burglar. It rings with the chance $\frac1{100}$ on a night without one. Burglars come on one night in a thousand. Which is the first line that does not follow?'
+    question: 'A burglar alarm rings with the chance $\frac{99}{100}$ if there is a burglar. It rings with the chance $\frac1{100}$ on a night without one. Burglars come on one night in a thousand. The first line says what is observed. Which is the first line after it that does not follow?'
     lines:
     - Tonight the alarm rings.
     - For a burglar this was $99$ times as likely as for no burglar.

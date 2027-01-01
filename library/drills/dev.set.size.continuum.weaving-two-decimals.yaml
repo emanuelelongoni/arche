@@ -5,8 +5,8 @@ piles:
   show: 2
   place: after the part on two maps instead of one
   note: >-
-    *Read the odd places, then the even ones.* A number comes from a pair unless one of its two rows of digits, at the odd or at the even places,
-    ends in nines for ever. Only then something is wrong.
+    *Read the odd places, then the even ones.* Write the number with the decimals that the question allows. It comes from a pair exactly
+    if neither of the two rows ends in the way that is forbidden, in nines for ever or in zeros for ever.
   items:
   - id: dev.set.size.continuum.weaving-two-decimals/weave-two
     marks:
@@ -103,8 +103,8 @@ piles:
   show: 2
   place: after the pause on sequences
   note: >-
-    *Count answers, not things.* Ask how many yes-or-no answers fix one of the things completely. If a list of answers
-    is enough, the set is not larger than the line.
+    *Count answers, not things.* Ask how many yes-or-no answers fix one of the things completely. If one fixed rule
+    gives each thing a list of answers, and different things different lists, the set is not larger than the line.
   items:
   - id: dev.set.size.continuum.weaving-two-decimals/size-of-line
     marks:
@@ -136,8 +136,9 @@ piles:
     explanation: >-
       A finite set of real numbers is known from the sequence of its elements in order of size, followed by its
       last element again and again. (The empty set gets a code of its own.) A sequence of fractions is a sequence
-      of real numbers, and there are at least as many as rows of zeros and ones. All straight lines of the plane
-      are known from two of their points. The finite sets are not fewer than the numbers, because of the sets $\lbrace x\rbrace$, and the lines are not, because of those parallel to one axis. The subsets of $\mathbb R$ are more than the real numbers, since every set is smaller than the set of its subsets.
+      of real numbers, and there are at least as many as rows of zeros and ones. For a straight line
+      that is not vertical take its heights at $x=0$ and $x=1$, and for a vertical line the one number $x$ at which
+      it stands. Say by one more answer which of the two it is. The finite sets are not fewer than the numbers, because of the sets $\lbrace x\rbrace$, and the lines are not, because of those parallel to one axis. The subsets of $\mathbb R$ are more than the real numbers, since every set is smaller than the set of its subsets.
     lean:
       status: open
       scope: To be written.
@@ -164,7 +165,7 @@ piles:
     answer: 2
     explanation: >-
       The first row is endless. If one writes it down first, one never comes to the second row, and the answers
-      about $x_1$ have no place in the list. One has to walk through the table along slanting lines. Then the conclusion
+      about $x_1$ have no place in the list. One can walk through the table along slanting lines, a short one first and then longer and longer ones. Then the conclusion
       is right.
     lean:
       status: open
@@ -200,8 +201,9 @@ piles:
     - 2
     explanation: >-
       Two numbers are told apart only by a $q$ that is the smaller one or lies between the two. So in every interval
-      there must be some $q$. Between any two real numbers there are finite decimals, and there are fractions with
-      odd denominators. Whole numbers do not tell $\frac13$ from $\frac12$. The fractions between $0$ and $1$ do
+      there must be some $q$. Let $x<y$, and choose $d$ so large that $d(y-x)>1$. Then $\frac{\lfloor dx\rfloor+1}d$ lies
+      between $x$ and $y$. For $d$ one can take a power of ten, and then this is a finite decimal. Or one takes an
+      odd $d$, and then the denominator is odd, also in lowest terms. Whole numbers do not tell $\frac13$ from $\frac12$. The fractions between $0$ and $1$ do
       not tell $5$ from $6$.
     lean:
       status: open
@@ -242,8 +244,8 @@ piles:
     - 3
     explanation: >-
       A function $\mathbb N\to\mathbb R$ is a sequence, and there are as many as real numbers. A function on $\mathbb
-      R$ with the values $0$ and $1$ is a subset of $\mathbb R$, so there are more. The functions that are $0$ outside of the interval from $0$ to $1$ are more as well. Those with the values $0$ and $1$ alone are as many as the subsets of the interval, and the interval is as large as the line. Polynomials are known from finitely many coefficients. Where a function is defined counts
-      more than where its values lie.
+      R$ with the values $0$ and $1$ is a subset of $\mathbb R$, so there are more. The functions that are $0$ outside of the interval from $0$ to $1$ are more as well. Those with the values $0$ and $1$ alone are as many as the subsets of the interval, and the interval is as large as the line. Polynomials are known from finitely many coefficients. So two possible values at each real number already
+      give more functions than all real values at the natural numbers.
     lean:
       status: open
       scope: To be written.
@@ -263,9 +265,10 @@ piles:
       may be a different one for each function. Are there more of them than real numbers?
     answer: false
     explanation: >-
-      Let $f$ be not continuous at $a$. The function is known from the number $a$, the value $f(a)$, and the values
-      at all fractions, since every other point is a limit of fractions, and $f$ is continuous there. This is a
-      sequence of real numbers. So there are as many such functions as real numbers.
+      If $f$ has a point at which it is not continuous, let $a$ be this point, and otherwise let $a=0$. The function
+      is known from the number $a$, the value $f(a)$, and the values at all fractions, since every other point is
+      a limit of fractions, and $f$ is continuous there. This is a sequence of real numbers. So there are not more
+      such functions than real numbers. There are not fewer either, because of the constants.
     lean:
       status: open
       scope: To be written.

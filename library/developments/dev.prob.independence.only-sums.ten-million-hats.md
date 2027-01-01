@@ -36,13 +36,13 @@ The average number of right hats is the sum of the last column, divided by $6$. 
 Count the ones by columns. Each guest gets their own hat in two of the six orders. So there are $2 + 2 + 2 = 6$ ones, and the average is $1$.
 :::
 
-By rows this soon becomes hopeless. By columns there is almost nothing to know. With $n$ guests, guest $i$ gets each of the $n$ hats equally often. So it is their own with the chance $\frac1n$, and there are $n$ guests: $n \cdot \frac1n = 1$.
+By rows this soon becomes hopeless. By columns there is almost nothing to know. With $n \ge 1$ guests, guest $i$ gets each of the $n$ hats equally often. So it is their own with the chance $\frac1n$, and there are $n$ guests: $n \cdot \frac1n = 1$.
 
 *One hat, for ten guests and for ten million.*
 
 ## But the hats know of each other
 
-Here somebody should protest. The guests are not independent. If all but one have their own hat, the last one has it, too. May one add their chances as if they had nothing to do with each other?
+Here somebody should protest. The guests are not independent, as soon as there are two of them. If all but one have their own hat, the last one has it, too. May one add their chances as if they had nothing to do with each other?
 
 :::pause
 Look at the table again. Where did we use anything about how the three columns hang together?
@@ -70,7 +70,7 @@ How many guests have their own hat in front of them, on average? And how many ar
 Each guest gets each hat with the same chance, so again the average is $10\,000\,000 \cdot \frac1{10\,000\,000} = 1$. But now either all hats are right, or none is. On nearly every evening there is none, and once in ten million evenings there are ten million.
 :::
 
-*The same average, and nothing else in common.* In both games each hat reaches each guest equally often, and the average sees only this. If you know groups acting on sets, you have met the general law: [the average number of points that an element leaves in place is the number of orbits](/read/dev.grp.actions.burnside.counting-orbits). Here there is one orbit.
+*The same average, and quite another game.* In both games each hat reaches each guest equally often, and the average sees only this. If you know groups acting on sets, you have met the general law: [if a finite group acts on a finite set and one draws an element, all with the same chance, then the average number of points that it leaves in place is the number of orbits](/read/dev.grp.actions.burnside.counting-orbits). Here there is one orbit.
 
 ::drills ones
 
@@ -92,9 +92,9 @@ Two hats are fixed, and the other $n - 2$ may be in any order. So the chance is 
 So $E(X^2) = n \cdot \frac1n + n(n-1) \cdot \frac1{n(n-1)} = 2$, and the variance is $2 - 1 = 1$.
 :::
 
-The number of right hats hardly ever goes far from $1$. In [about $37$ of $100$ evenings][^none] nobody has the right one. At the round table $X^2$ is $n^2$ with the chance $\frac1n$ and $0$ otherwise. So the variance is $n - 1$, and that is enormous.
+The number of right hats hardly ever goes far from $1$. With ten guests, and with ten million, nobody has the right one [with a chance of about $37$ per cent][^none]. At the round table $X^2$ is $n^2$ with the chance $\frac1n$ and $0$ otherwise. So the variance is $n - 1$, and that is enormous.
 
-[^none]: The chance that nobody gets their own hat is $1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!}$. This comes very fast to $\frac1e \approx 0.368$. For ten guests it is already right to seven decimal places.
+[^none]: The product $(1 - X_1)(1 - X_2)\cdots(1 - X_n)$ is $1$ if nobody has the right hat, and $0$ otherwise. Multiply it out. A product of $k$ different $X_i$ has the average $\frac{(n-k)!}{n!}$, and there are $\frac{n!}{k!\,(n-k)!}$ such products. So together they give $\frac1{k!}$, with the sign $(-1)^k$, and the chance is $1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!}$. This is the beginning of the series for $\frac1e \approx 0.368$, and it differs from $\frac1e$ by less than the next term $\frac1{(n+1)!}$. For ten guests this is less than $0.00000003$.
 
 If every two of the variables are independent, then $E(X_iX_j) = E(X_i)E(X_j)$ for $i \ne j$, and everything mixed cancels. So the variances may be added, and this needs only the pairs. [Are pairs always enough?](/read/dev.prob.independence.room.the-lamp)
 
@@ -131,20 +131,20 @@ We have (a) implies (b), by moving weight round four corners. Why does (b) imply
 Fix $s_0 \in S$ and $t_0 \in T$, and solve (b) with $s' = s_0$, $t' = t_0$ for the first term: $g(s,t) = g(s,t_0) + g(s_0,t) - g(s_0,t_0)$. The first number depends only on $s$, and the rest depends only on $t$. And (c) implies (a) by adding expectations.
 :::
 
-Compare this with [the four corners of independence](/read/dev.prob.independence.product.sum-seven). There one multiplies along the corners, and here one adds. *Averages of the form $E(a(X) + b(Y))$ need no independence, and no other averages have this freedom.*
+Compare this with [the four corners of independence](/read/dev.prob.independence.product.sum-seven). There one multiplies along the corners, and here one adds. *The average of $a(X) + b(Y)$ is known from the two laws alone, however $X$ and $Y$ hang together. For functions of any other form the two laws are not enough.*
 
 ::drills corners
 
 ## A needle and a bent wire
 
-Parallel lines are drawn on a wide floor, each at the distance $d$ from the next. A thin needle of the length $d$ falls on it at random. All directions are equally likely, and so are all distances from the lines, whatever the direction is. How likely is it that the needle lies across a line?
+Parallel lines are drawn on a wide floor, each at the distance $d$ from the next. A thin needle of the length $d$ falls on it at random. All directions are equally likely. Mark one point of the needle. Its height above the next line below is a number from $0$ to $d$, all equally likely, whatever the direction is. How likely is it that the needle lies across a line?
 
 This looks like a calculation with angles. But let us ask for the average *number of crossings*, and throw any wire made of straight pieces, bent as you like.
 
 :::pause
 Bend the same wire in another way. Why does the average number of its crossings stay the same?
 +++
-Cut the wire in thought into its straight pieces. The crossings of the wire are the sum of the crossings of the pieces. Each piece alone falls like a needle of its own length, wherever it sits in the wire. The bends decide only how the pieces hang together, and the average does not ask for this.
+Cut the wire in thought into its straight pieces. We count each passage of the wire across a line, also if it comes twice through the same point. Then the crossings of the wire are the sum of the crossings of the pieces, for a corner lies on a line only with the chance $0$. And each piece alone falls like a needle of its own length, wherever it sits in the wire. For in each direction the height of any other point differs from that of the marked point by a fixed number, where one begins again at $0$ when $d$ is reached. So all its heights are equally likely, too. The bends decide only how the pieces hang together, and the average does not ask for this.
 :::
 
 So only the length $L$ counts. Twice the length has twice the average, and altogether the average is $cL$, with [one number $c$ for all wires][^monotone]. It is enough to find $c$ for a single one.
@@ -152,7 +152,7 @@ So only the length $L$ counts. Twice the length has twice the average, and altog
 :::pause
 Choose a shape for which chance has nothing left to decide.
 +++
-A ring with the diameter $d$. Wherever it falls, it meets the lines in exactly two points. Its length is $\pi d$. So $2 = c \cdot \pi d$, and $c = \frac2{\pi d}$.
+A ring with the diameter $d$. Wherever it falls, it meets the lines in exactly two points. (If it only touches two lines, these are no crossings. But this has the chance $0$.) Its length is $\pi d$. So $2 = c \cdot \pi d$, and $c = \frac2{\pi d}$.
 :::
 
 [The ring is not made of straight pieces][^ring], but it may be used here as well. [The needle][^needle] of the length $d$ crosses at most one line, except with the chance $0$. So its average is a chance, and it is $\frac2\pi \approx 0.64$. *Throw a needle often enough, and it will tell you $\pi$, roughly.* This is *Buffon's needle*, and [the bent wires](/atom/geo.integral.buffon) are an idea of Barbier.
@@ -162,7 +162,7 @@ A ring with the diameter $d$. Wherever it falls, it meets the lines in exactly t
 
 [^ring]: The ring lies between two polygons with many sides. The inner one meets the lines at most twice, except with the chance $0$, and the outer one at least twice. Both lengths come as near to $\pi d$ as one likes. The throws cannot be listed, but averages may be added here as well.
 
-[^monotone]: The average for a straight piece does not fall when it gets longer, and for two pieces the averages add up. Only multiples of the length do this.
+[^monotone]: Let $F(L)$ be the average for a straight piece of the length $L$, and $c = F(1)$. For two pieces the averages add up. So $q\,F(\frac pq) = F(p) = p\,F(1)$, and $F(L) = cL$ for each fraction $L = \frac pq$. And $F$ does not fall when $L$ grows. So for any $L$ the number $F(L)$ lies between $cr$ and $cs$ for all fractions $r < L < s$, and only $cL$ does.
 
 ## An average that proves something
 
@@ -205,10 +205,10 @@ Independence was never used, and it would be false: $\frac1{n(n-1)} \ne \frac1{n
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The expectation of a sum is the sum of the expectations, whether the variables are independent or not. One adds the same table by rows and by columns.
+- For finitely many variables with finite expectations, the expectation of the sum is the sum of the expectations, whether they are independent or not. With finitely many outcomes, as for the hats, one adds the same table by rows and by columns. In general an integral takes the place of the table, and it respects sums as well.
 - To find an average number, give a $0$ or a $1$ to each place where something may happen, and add the chances.
 - For functions of two variables with finitely many values, only those of the form $a(x) + b(y)$ have this freedom. The variance of a sum needs the pairs.
-- The average does not see how things hang together. So you may choose the way in which it is easiest to find, as with the ring.
+- The average of a sum does not see how its parts hang together. So you may choose the way in which it is easiest to find, as with the ring.
 - If the average of a whole number is below $1$, then for some outcome it is at most $0$. So an average can prove that something exists.
 :::
 

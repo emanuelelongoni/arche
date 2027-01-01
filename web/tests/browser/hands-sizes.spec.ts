@@ -56,8 +56,8 @@ test("a small square across a line of the board is torn into parts", async ({ pa
   for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("39 of 100 fields");
   await page.keyboard.press("ArrowRight");
-  await expect(plate.locator(".weave__both")).toHaveText("0.405402");
-  await expect(plate.locator(".weave__digits")).toContainText("x = 0.450");
+  await expect(plate.locator(".weave__both")).toHaveText("0.400000");
+  await expect(plate.locator(".weave__digits")).toContainText("x = 0.400");
 });
 
 test("the walkers are equally high before they have changed places", async ({ page }) => {

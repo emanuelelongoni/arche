@@ -83,14 +83,14 @@ piles:
       belief: Finite for each pair means bounded for all pairs.
     form: fault
     question: >-
-      Any two different sets of a collection of infinite sets of numbers have only finitely many common members.
+      Any two different sets of a collection of infinite sets of natural numbers have only finitely many common members.
       Which is the first line that does not follow?
     lines:
     - >-
       For any two different sets $A$ and $B$ of the collection the number of common members is finite.
     - So there is a number $n$ such that any two different sets have at most $n$ common members.
     - So different sets have different $n+1$ smallest members.
-    - The finite sets of numbers fit into a list, so the collection is countable.
+    - The finite sets of natural numbers fit into a list, so the collection is countable.
     answer: 1
     explanation: >-
       For each pair there is a number, but these numbers may be larger and larger for other pairs. Nothing says
@@ -103,8 +103,9 @@ piles:
   show: 2
   place: after the pause on bounds
   note: >-
-    *Only one way back.* To find out where two branches part, go back from any member. Halve and round down until
-    you come to a common member. All earlier ones are common too.
+    *Only one way back.* To find out where two branches part, take a member of the one that the other has not.
+    Halve and round down until you come to a common member for the first time. This is the last one that they share,
+    and all earlier ones are common too.
   items:
   - id: dev.set.size.almost-disjoint.room-for-one-more-club/common-members
     marks:
@@ -180,11 +181,12 @@ piles:
       belief: The proof needs exactly two ways on at each place.
     form: yesno
     question: >-
-      In another tree each place has *ten* ways on, one for each digit, and still only one way back. A club consists
+      In another tree each place has *ten* ways on, one for each digit, and still only one way back to the top. A club consists
       of the places on one endless branch. Do different clubs still have only finitely many common members?
     answer: true
     explanation: >-
-      It was used that every place has only one way back. So if two branches meet at a place, they agree up to it,
+      It was used that every place except the top has only one place before it, and that one comes back to the top
+      after finitely many steps. So if two branches meet at a place, they agree up to it,
       and after they have parted they never meet again. How many ways lead on does not matter for this. The branches
       are the endless rows of digits, and there are again as many as real numbers.
     lean:
@@ -195,8 +197,8 @@ piles:
   show: 2
   place: after the part on chains
   note: >-
-    *Look for the next one.* A proof that assigns something new to each step needs a next step. Among fractions
-    and among real numbers there is none.
+    *Look for the next one.* Whoever wants to take a new member from the next set must first show that there is a next set. In a
+    chain with one set for each fraction, or for each real number, there is none.
   items:
   - id: dev.set.size.almost-disjoint.room-for-one-more-club/which-chains
     marks:
@@ -225,8 +227,9 @@ piles:
     - 0
     - 3
     explanation: >-
-      There is one set for each real number in the first and in the last, and different numbers give different sets,
-      since there is a fraction between them. In the second there is one set for each natural number. In the third
+      In the first there is one set for each real number, and in the last one for each positive real number. Both
+      are uncountably many. Different numbers give different sets, since a fraction between two of the numbers belongs
+      only to the larger set. In the second there is one set for each natural number. In the third
       there is one for each fraction, and the fractions fit into a list, although no set of this chain has a next
       one.
     lean:

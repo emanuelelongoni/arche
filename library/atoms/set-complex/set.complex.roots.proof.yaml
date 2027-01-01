@@ -3,8 +3,8 @@ kind: proof
 cluster: set-complex
 status: draft
 title: Divide the angle
-gist: Lengths and angles can be divided separately, and an angle can be divided in several ways because whole turns
-  do not show.
+gist: For $w\ne0$ take the positive $n$-th root of its length, and divide each possible angle of $w$ by $n$. This gives exactly $n$
+  different directions.
 body: |-
   *The argument*
 
@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* Every $w\ne0$ has exactly $n$ roots. The number $z_0$ has $|z_0|^n=|w|$, and $n$ times its angle is $\varphi$. So $z_0^n=w$. For $z\ne0$ we have $z^n=w$ exactly if $\bigl(\frac z{z_0}\bigr)^n=1$, and $0$ is no solution. So the solutions are the $\zeta^kz_0$. Each arises from the one before by an $n$-th of a whole turn about $0$. So for $n\ge3$ they are the corners of a regular polygon.
 
-  *Step 3.* The roots of unity have the sum $0$. Let $s=1+\zeta+\cdots+\zeta^{n-1}$ with $n\ge2$. Multiplying by $\zeta$ only moves each term to the next place, and the last one to the first. So $\zeta s=s$, that is $(\zeta-1)s=0$. As $\zeta\ne1$, we have $s=0$.
+  *Step 3.* For $n\ge2$ the $n$-th roots of unity have the sum $0$. Let $s=1+\zeta+\cdots+\zeta^{n-1}$ with $n\ge2$. Multiplying by $\zeta$ only moves each term to the next place, and the last one to the first. So $\zeta s=s$, that is $(\zeta-1)s=0$. As $\zeta\ne1$, we have $s=0$.
 
   *Step 4.* The number $\zeta^k$ needs $\frac n{\gcd(k,n)}$ steps. By Step 1 $\zeta^{km}=1$ exactly if $n$ divides $km$. Divide by $g=\gcd(k,n)$. Then $\frac ng$ has to divide $\frac kg\,m$, and because $\frac ng$ and $\frac kg$ have no common divisor greater than $1$, it has to divide $m$.
 
@@ -43,7 +43,7 @@ steps:
   - s1
 - id: s3
   title: The sum
-  output: The roots of unity have the sum $0$.
+  output: For $n\ge2$ the $n$-th roots of unity have the sum $0$.
   after:
   - s1
 - id: s4

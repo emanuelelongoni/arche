@@ -15,9 +15,11 @@ Lilies grow on a pond. At midnight they cover one square metre. The area doubles
 How much do they cover at noon of the first day? And what could be meant by the area after $\sqrt2$ days? Guess the first answer before you read on.
 :::
 
-One and a half square metres, somebody says, because noon is the middle between $1$ and $2$. Let us test this. From midnight to noon the lilies would then have grown by the factor $1.5$. The second half of the day is as long as the first one, and lilies do not know what time it is. So they should grow by the factor $1.5$ again. That makes $2.25$, and not $2$.
+One and a half square metres, somebody says, because noon is the middle between $1$ and $2$. The measurements at midnight alone cannot refute this. But lilies do not know what time it is. So let us suppose that *equal spans of time bring equal factors*, at every hour and not only from midnight to midnight.
 
-*Equal spans of time bring equal factors.* If the factor for half a day is $h$, then $h\cdot h=2$. So at noon they cover $\sqrt2=1.41\ldots$ square metres.
+Now test the guess. From midnight to noon the lilies would have grown by the factor $1.5$. The second half of the day is as long as the first one, so they would grow by the factor $1.5$ again. That makes $2.25$, and not $2$.
+
+If the factor for half a day is $h$, then $h\cdot h=2$. So at noon they cover $\sqrt2=1.41\ldots$ square metres.
 
 ## One rule
 
@@ -36,7 +38,7 @@ $f(3)=f(1)f(1)f(1)=8$. From $f(1)=f(1+0)=f(1)f(0)$ we get $f(0)=1$, and so $f(-1
 
 Every value is a square, $f(x)=f\!\left(\frac x2\right)^2$, so none is negative. None is $0$ either, because $f(x)f(1-x)=2$.
 
-Three thirds make a day: $f\!\left(\frac13\right)^3=2$. So $f\!\left(\frac13\right)=\sqrt[3]2$, and here one uses that the value is positive. Then $f\!\left(\frac53\right)=\left(\sqrt[3]2\right)^5$.
+Three thirds make a day: $f\!\left(\frac13\right)^3=2$. So $f\!\left(\frac13\right)=\sqrt[3]2$, because there is only one real number with the cube $2$. (For $\frac12$ one has to use that the value is positive: $-\sqrt2$ has the square $2$, too.) Then $f\!\left(\frac53\right)=\left(\sqrt[3]2\right)^5$.
 :::
 
 In the same way *every* fraction $\frac pq$ has exactly one possible value, $\left(\sqrt[q]2\right)^p$. This is why one writes $2^{p/q}$ for this number. It is not an agreement that one has to learn. The rule forces it.
@@ -61,9 +63,11 @@ So the rule has no objection to $3$, and none to any other positive number. But 
 
 ::live ana-exp/cloud
 
-Every wrong claim is caught, sooner or later. For $1.41$ days are less than $\sqrt2$ days, and $1.42$ days are more. So
+Every wrong claim is caught, [sooner or later][^caught]. For $1.41$ days are less than $\sqrt2$ days, and $1.42$ days are more. So
 $$2^{1.41}\le f(\sqrt2)\le2^{1.42} ,$$
 that is, the area lies between $2.657$ and $2.676$. With more digits one gets closer bounds. Do they close in on one number?
+
+[^caught]: Even by the dots alone. Let the claim be $2^d$ with $d\ne\sqrt2$, and take a fraction $\frac pq$ between $d$ and $\sqrt2$. Look at the time $t=q\sqrt2-p$. The rule gives it the area $2^{qd-p}$, and $t$ and $qd-p$ have different signs. Now take away the whole days of $t$, so that a time between $0$ and $1$ is left. If $t>0$, the area there is less than $1$, the area at the beginning. If $t<0$, it is more than $2$, the area after one day.
 
 :::pause
 The bounds belong to times that differ by $\frac1n$ of a day. By which factor do the areas differ? Show that this factor tends to $1$ for $n\to\infty$. *(Bernoulli's inequality says $(1+u)^n\ge1+nu$ for $u\ge0$.)*
@@ -80,7 +84,7 @@ Let $a>0$. There is exactly one function $f$ on the real line that never falls o
 $$f(x+y)=f(x)f(y)\quad\text{for all }x,y .$$
 Its values are written $a^x$. They are positive, and $a^{p/q}=\left(\sqrt[q]a\right)^p$. The function is continuous, and if $a\ne1$, every positive number is a value. One may also demand "continuous" instead of "never falls or never rises".
 
-Further $(ab)^x=a^xb^x$ and $(a^x)^y=a^{xy}$.
+Further $(ab)^x=a^xb^x$ and $(a^x)^y=a^{xy}$ for every $b>0$ and all real $x$ and $y$.
 :::
 
 The two last laws need no new work. As a function of $x$, the product $a^xb^x$ is continuous, obeys the rule, and is $ab$ at $x=1$. There is only one such function, and it is called $(ab)^x$. *It is a convenient way to prove an equation: show that both sides do the same job, if only one thing can do it.*
@@ -105,16 +109,20 @@ To see this, put a function $g$ with $g(x+y)=g(x)+g(y)$ into the exponent, $f(x)
 The claim "three square metres after √2 days", drawn for many of the times *m* + *n*√2. The line is $2^x$. The cloud obeys the rule as faithfully as the line does.
 :::
 
-Nobody can draw the whole of such a function. Near every point it comes as close as one likes to every positive height. To get it one needs an infinite number of choices for which there is no rule. This is what the harmless words "never retreats" have done: *they excluded monsters.*
+Nobody can draw the whole of such a function. [Near every point it comes as close as one likes to every positive height.][^dense] To get it, the construction linked above uses the axiom of choice. This is what the harmless words "never retreats" have done: *they excluded monsters.*
+
+[^dense]: Let $f(c)=2^d$ with $d\ne c$. For fractions $r$ and $s$ the value at $r+sc$ is $2^{r+sd}$. The map that takes $(r,s)$ to $(r+sc,\,r+sd)$ has the determinant $d-c\ne0$. So it takes the plane onto the plane, and the pairs of fractions to points that come close to every point.
 
 :::write wild proof | How wild it must be
-Let $f$ obey the rule with $f(1)=2$, and suppose that $f(c)\ne2^c$ for some $c$. Show that in every interval, however short, $f$ takes values larger than one million.
+Let $f$ obey the rule with $f(1)=2$, and suppose that $f(c)\ne2^c$ for some $c$. Show that in every interval of positive length, however short, $f$ takes values larger than one million.
 +++ hint
 The quotient $q(x)=\frac{f(x)}{2^x}$ obeys the rule, too, and is $1$ at every fraction $r$. So $q(x+r)=q(x)$. Suppose $q(c)=1.1$. What are $q(2c)$ and $q(100c)$? Then move $100c$ by a fraction into the interval.
 +++
 The quotient $q$ obeys the rule, and $q(r)=1$ for all fractions $r$. But $q(c)\ne1$. If $q(c)<1$, take $-c$ in place of $c$. So we may suppose $q(c)>1$. Then $q(nc)=q(c)^n$ becomes as large as one likes.
 
-Now let an interval be given, and let $2^x\ge m>0$ on it. Choose $n$ with $q(nc)\cdot m>10^6$. There is a fraction $r$ such that $nc+r$ lies in the interval. There $q(nc+r)=q(nc)q(r)=q(nc)$, and $f(nc+r)=q(nc)\,2^{nc+r}>10^6$.
+Now let an interval of positive length be given. Take two numbers $u<v$ in it, and put $m=2^u$. Then $2^x\ge m>0$ for $u\le x\le v$. Choose $n$ with $q(nc)\cdot m>10^6$. There is a fraction $r$ such that $nc+r$ lies between $u$ and $v$. There $q(nc+r)=q(nc)q(r)=q(nc)$, and $f(nc+r)=q(nc)\,2^{nc+r}>10^6$.
+
+Nothing depends on the value $2$ at $1$. If $f(1)=a>0$ and $f(c)\ne a^c$ for some $c$, take $q(x)=\frac{f(x)}{a^x}$. It is again $1$ at every fraction, and between $u$ and $v$ we have $a^x\ge m$ with the smaller one of $a^u$ and $a^v$ as $m>0$.
 :::
 
 ::drills monsters
@@ -125,7 +133,7 @@ There is quite another way to get a function that turns sums into products. In t
 $$E(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$$
 Here $2!=1\cdot2$, $3!=1\cdot2\cdot3$ and so on.
 
-On that page it was taken for granted that this is a power of the number $e$. Now we can prove it. We only have to show that $E$ obeys the rule.
+On that page it was taken for granted that this is a power of the number $e$. Now we can prove it. We have to show that $E$ obeys the rule and that it never falls. (The rule alone is not enough, as the monsters have shown.)
 
 Multiply $E(x)$ by $E(y)$. Every term of the first sum meets every term of the second one:
 
@@ -162,7 +170,9 @@ For every complex number $z$ the series $E(z)=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+
 One writes $e^z$ for $E(z)$, also for complex $z$.
 :::
 
-Part (c) follows from the rule as well. We have $\frac{E(z+h)-E(z)}h=E(z)\cdot\frac{E(h)-1}h$, so one only has to know the slope at $0$. And there $\frac{E(h)-1}h=1+\frac h2+\frac{h^2}6+\cdots$ tends to $1$. *A power $a^x$ changes at each moment in proportion to what is there.*
+Part (c) follows from the rule as well. We have $\frac{E(z+h)-E(z)}h=E(z)\cdot\frac{E(h)-1}h$, so one only has to know the slope at $0$. And there $\frac{E(h)-1}h=1+\frac h2+\frac{h^2}6+\cdots$ tends to $1$. *Every power $a^x$ changes at each moment in [proportion to what is there][^everybase].*
+
+[^everybase]: Let $a>0$. On the real line $E$ is strictly increasing and takes every positive value, so there is exactly one *real* number $c$ with $E(c)=a$. It is called $\log a$. By the rules for real powers $a^x=E(cx)$. For $c\ne0$ we have $\frac{E(c(x+h))-E(cx)}h=c\,E(cx)\cdot\frac{E(ch)-1}{ch}$, and this tends to $c\,E(cx)=c\,a^x$. For $c=0$ the function is constant and its slope is $0$.
 
 ::drills series
 
@@ -175,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Equal spans bring equal factors: $f(x+y)=f(x)f(y)$. The value at $1$ then decides the values at all fractions.
 - At $\sqrt2$ the rule alone allows every positive value. Only one of them fits if $f$ never falls or never rises, or if it is continuous. This is what $a^x$ means for a real number $x$.
-- All other solutions with a positive value at $1$ are wild in every interval.
+- All other solutions with a positive value at $1$ are unbounded in every interval of positive length.
 - The series $1+z+\frac{z^2}{2!}+\cdots$ obeys the rule, because the binomial theorem adds up the table of products along its slanting lines. On the real line it is $e^x$.
 - To show that two expressions are equal, show that both do what only one thing can do.
 :::
@@ -199,7 +209,7 @@ In the second part use $2^{10}=1024$ and $2^3=8$.
 :::write bank proof | Which laws fit a savings book?
 A function $f$ is continuous on the real line and never $0$, and for all $x$ and $y$
 $$f\!\left(\frac{x+y}2\right)^2=f(x)\,f(y) .$$
-In words: at half-time there is the geometric mean. Which functions are these?
+In words: at half-time the size $|f|$ is the geometric mean of the two sizes. Which functions are these?
 +++ hint
 Divide by $f(0)$ and put $y=0$.
 +++

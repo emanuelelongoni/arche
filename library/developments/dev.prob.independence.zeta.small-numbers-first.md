@@ -29,7 +29,7 @@ From $1$ to $8$ there are four even numbers and two multiples of $3$, and only $
 From $1$ to $9$ there are four even numbers, three multiples of $3$, and again only $6$ is both. $\frac49 \cdot \frac39 = \frac4{27}$, and this is not $\frac19$. They are not independent.
 :::
 
-If $N$ is a multiple of $pq$, all is well, since exactly $\frac N{pq}$ of the numbers are multiples of both. This explains the $30$. But from $N = 3$ on, no list is long enough for all its primes.
+If $N$ is a multiple of $pq$, all is well, since exactly $\frac N{pq}$ of the numbers are multiples of both. And for the $30$ all three questions together are independent: for any of the primes $2$, $3$, $5$ their product $d$ divides $30$, so exactly $\frac{30}d$ of the numbers are multiples of all of them. For all three this is only the number $30$ itself. But from $N = 3$ on, no list is long enough for all its primes.
 
 :::atom prob.independence.false-primes | Not every list treats the primes as strangers
 *It is false* that for a uniform draw from $1, \dots, N$ and two different primes $p$ and $q$ the events "$p$ divides the number" and "$q$ divides the number" are always independent.
@@ -148,7 +148,7 @@ There remains part (c). The weight of the number $1$ is $\frac1{\zeta(s)}$. And 
 :::pause
 Let $c_r = \prod_{i=1}^r(1 - p_i^{-s})$ be the chance that none of the first $r$ primes divides the number. Which numbers except $1$ have this property? What does this say about $c_r$?
 +++
-They have a prime factor larger than $p_r$, so they are larger than $p_r$ themselves. Hence $c_r$ lies between $P(1)$ and $P(1) + P(n > p_r)$. Since $p_r$ grows beyond all bounds, the last chance tends to zero. So $c_r \to P(1) = \frac1{\zeta(s)}$.
+Those of which every prime factor is larger than $p_r$. So they are larger than $p_r$ themselves. Hence $c_r$ lies between $P(1)$ and $P(1) + P(n > p_r)$. Since $p_r$ grows beyond all bounds, the last chance tends to zero. So $c_r \to P(1) = \frac1{\zeta(s)}$.
 :::
 
 Written without chance, this is *Euler's product* of 1737:

@@ -7,7 +7,7 @@ gist: The waves are the shadows of equal arrows, and the arrows form a geometric
 body: |-
   *The answer*
 
-  (a) If $t$ is an integer multiple of $2\pi$, then $R=n$. (b) Exactly if $t=\frac{2\pi k}n$ with an integer $k$ that is not a multiple of $n$. (c) One tone $\cos\frac{a+b}2t$, with $\frac{a+b}{4\pi}$ vibrations in a unit of time. Its strength swells and fades $\frac{|a-b|}{2\pi}$ times in a unit of time.
+  (a) If $t$ is an integer multiple of $2\pi$, then $R=n$. (b) Exactly if $t=\frac{2\pi k}n$ with an integer $k$ that is not a multiple of $n$. (c) The sum is $2\cos\frac{a-b}2t\cdot\cos\frac{a+b}2t$. The quick wave makes $\frac{a+b}{4\pi}$ vibrations in a unit of time. The sound swells and fades $\frac{|a-b|}{2\pi}$ times in a unit of time.
 
   *The argument*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* The waves cancel exactly if $R=0$. This means that $\frac{nt}2$ is a multiple of $\pi$ and $t$ is not a multiple of $2\pi$. For $n\ge2$ and $t=\frac{2\pi}n$ the arrows are the corners of a regular polygon, or two opposite points.
 
-  *Step 4.* Two tones make one that swells. With $m=\frac{a+b}2$ and $d=\frac{a-b}2$ we have $e^{iat}+e^{ibt}=e^{imt}\bigl(e^{idt}+e^{-idt}\bigr)=2\cos dt\;e^{imt}$. The real part is $2\cos dt\,\cos mt$. The factor $2\cos dt$ changes slowly. Its size is largest twice in each of its periods, so the tone swells $\frac{|a-b|}{2\pi}$ times in a unit of time. $\blacksquare$
+  *Step 4.* The sum is a quick wave times a factor that changes slowly, and the size of this factor is largest $\frac{|a-b|}{2\pi}$ times in a unit of time. With $m=\frac{a+b}2$ and $d=\frac{a-b}2$ we have $e^{iat}+e^{ibt}=e^{imt}\bigl(e^{idt}+e^{-idt}\bigr)=2\cos dt\;e^{imt}$. The real part is $2\cos dt\,\cos mt$. As $a$ and $b$ are positive and nearly equal, $|d|$ is small in comparison with $m$, and the factor $2\cos dt$ changes slowly. It has the period $\frac{2\pi}{|d|}$, because $d\ne0$, and its size is largest twice in each period. So the sound swells $\frac{|d|}\pi=\frac{|a-b|}{2\pi}$ times in a unit of time. (For $a=b$ it would be one tone that never fades.) $\blacksquare$
 source:
   path: docs/proposals/levels/designs/growing.yaml
   original: true
@@ -48,6 +48,6 @@ steps:
   - s2
 - id: s4
   title: Beats
-  output: Two tones make one that swells.
+  output: The sum is a quick wave times a factor that changes slowly, and the size of this factor is largest $\frac{|a-b|}{2\pi}$ times in a unit of time.
   after:
   - s1

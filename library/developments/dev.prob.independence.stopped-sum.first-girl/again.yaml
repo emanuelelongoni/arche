@@ -4,13 +4,13 @@
   say: Count all first children, all second children, and so on. Whether a couple has another child is decided before one knows what it will be. So in each round there are as many girls as boys on average.
 - part: What the rule may know
   ask: What is a stopping time, and what does it give for a sum of rounds with the same average $\mu$?
-  say: After each round one can tell from the rounds so far whether one stops now or has stopped before. If there is a last round, and each round is independent of all earlier ones together, the average total is $\mu$ times the average number of rounds.
+  say: At each moment, also before the first round, one can tell from the rounds so far whether one stops now or has stopped before. If the number of rounds has a bound that is fixed beforehand, and each round is independent of all earlier ones together, the average total is $\mu$ times the average number of rounds.
 - part: A goal, and ruin
   ask: You play a fair game for one coin in each round, and begin with $a$ coins. How likely is it that you reach $N$ coins before you have none, for $0 < a < N$?
   say: The chance is $\frac aN$. The average fortune stays $a$, and in the end it is $N$ or $0$.
 - part: Fair, given the past
   ask: What is a martingale, and what does the theorem on stopping say?
-  say: A sequence of numbers, each determined by the observations so far, in which the average of the next one, given these observations, is always the present one. With a last round its average at a stopping time is its average at the beginning.
+  say: On a finite probability space it is a sequence of real random variables, each determined by the observations so far, in which the average of the next one, given any such observations of positive chance, is the present one. If the number of rounds has a bound that is fixed beforehand, its average at a stopping time is its average at the beginning.
 - part: Gamblers as a clock
-  ask: Why does one wait longer for $HH$ than for $HT$, on average, with a fair coin?
+  ask: Why does one wait longer for $HH$ than for $HT$, on average, with independent tosses of a fair coin?
   say: Let a new gambler with one coin come before each toss and bet everything on the letters of the word. At the end the gamblers own on average as much as the number of tosses. At $HH$ this is $4 + 2$, since the last $H$ is also a beginning. At $HT$ it is $4$. Still each of the two words comes before the other with the chance $\frac12$.

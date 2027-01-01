@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.prob.chance.no-equal-weights.mine-or-yours, dev.prob.chance.tail-sum.double-until-you-win]
 ---
 
-Three friends have one piece of cake and one fair coin. They want to choose one of them, each with the same chance. It is late, so before the first toss they want to agree on how many tosses there will be.
+Three friends have one piece of cake and one fair coin. They want to choose one of them, each with the same chance. Its tosses are independent of each other, heads and tails are equally likely each time, and nothing else is left to chance. It is late, so before the first toss they want to agree on how many tosses there will be.
 
 :::write guess line | Your guess
 What is the smallest number of tosses with which it can be done?
@@ -45,7 +45,7 @@ How long does it take? The first round takes place for certain, the second one w
 
 Now somebody asks for more. You are to say yes with the chance $p$ and no otherwise, where $p$ is any number from $0$ to $1$, say $p = \frac1\pi$. You have only the coin. The way of the three friends doesn't help here. They chose some of several equally likely results, and this only gives fractions, which $\frac1\pi$ is not.
 
-Here is a thought from another side. If you could throw a dart at the stick from $0$ to $1$, with the same chance for all pieces of the same length, you would say yes if it lands to the left of $p$. Let the coin throw the dart. [The first toss says in which half it lands, the second in which half of this half, and so on.][^halves]
+Here is a thought from another side. If you could throw a dart at the stick from $0$ to $1$, with the same chance for all pieces of the same length, you would say yes if it lands to the left of $p$. Let the coin throw the dart. [The first toss says in which half it lands, the second in which half of this half, and so on.][^halves] (A dart exactly on the border of two pieces might be counted to either of them. This has the chance $0$, as we shall see, and we leave it aside.)
 
 [^halves]: ![halves]
   The stick and the mark at $p = \frac13$. Heads takes the right half of what is left, tails the left one. As soon as $p$ is not in the piece, one can stop.
@@ -58,7 +58,7 @@ When can you stop?
 As soon as the piece in which the dart lies does not contain $p$ any more. If the piece is to the left of $p$, say yes, and if it is to the right, say no. Let the middle of a piece belong to its right half, and let $p < 1$. Then after each toss exactly one of the two halves contains $p$. So each toss ends the matter with the chance $\frac12$. (For $p = 1$ always say yes.)
 :::
 
-So you need only two tosses on average, and it doesn't matter which $p$ you were given. You need not even know $\frac1\pi$. Each toss asks for one more of its binary digits, and on average two are enough.
+So for $p < 1$ you need two tosses on average, and it doesn't matter which $p$ you were given. You need not even know $\frac1\pi$. Each toss asks for one more of its binary digits, and on average two are enough.
 
 ::live prob-chance/own-dart
 
@@ -66,7 +66,7 @@ To write this down, use binary digits. Every $p$ from $0$ to $1$ is a sum
 
 $$p = \frac{b_1}2 + \frac{b_2}4 + \frac{b_3}8 + \cdots \qquad \text{with digits } b_k = 0 \text{ or } 1 .$$
 
-For $\frac13$ the digits are $0, 1, 0, 1, 0, 1, \dots$, and it was the friends who showed us this, with their sum $\frac14 + \frac1{16} + \frac1{64} + \cdots$. The digits of $p$ say in which half $p$ lies each time, and the tosses say where the dart lies. *Stop at the first place where the two differ.*
+For $\frac13$ the digits are $0, 1, 0, 1, 0, 1, \dots$, and it was the friends who showed us this, with their sum $\frac14 + \frac1{16} + \frac1{64} + \cdots$. Every $p$ has such digits. For $p < 1$ halve the stick again and again, and write $0$ if $p$ lies in the left half of the piece and $1$ if it lies in the right one, where the middle belongs to the right half. After $n$ steps the left end of the piece is $\frac{b_1}2 + \dots + \frac{b_n}{2^n}$, and $p$ is less than $\frac1{2^n}$ away from it. So the sum is $p$. For $p = 1$ take only ones. The digits say where $p$ lies, and the tosses say where the dart lies. *Stop at the first place where the two differ.*
 
 :::atom prob.chance.one-coin | One coin is enough
 Let $p$ be a number from $0$ to $1$, with binary digits $b_1, b_2, b_3, \dots$ Toss a fair coin, and write $1$ for heads and $0$ for tails. Stop at the first toss that differs from the digit at its place. If this digit is $1$, say yes, and if it is $0$, say no.
@@ -76,7 +76,7 @@ Then you say yes with the chance $p$, and you need two tosses on average, whatev
 But if at most $n$ tosses are allowed, the chance of yes is always a fraction $\frac a{2^n}$ with a whole number $a$.
 :::
 
-This is the dart again. If the digit is $1$ and the toss shows $0$, then the dart lies to the left of $p$, and the answer is yes.
+This is the dart again. Let it lie at $\frac{c_1}2 + \frac{c_2}4 + \cdots$, where $c_k$ is the toss number $k$, written as $1$ or $0$. If the first difference is a digit $1$ and a toss $0$, the dart does not lie to the right of $p$, and the answer is yes. If it is a digit $0$ and a toss $1$, the dart does not lie to the left of $p$, and the answer is no. (That it lies exactly at $p$ has the chance $0$. For if two different rows of tosses lead to the same place, then after the first difference the smaller one has only heads and the larger one only tails. So at most two rows lead to $p$. And a single row has at most the chance $\frac1{2^n}$ for every $n$, so it has the chance $0$.)
 
 :::pause
 Prove it by counting words. For how many words of $k$ tosses does one stop exactly at toss $k$? What is the sum of the chances of all words that end with yes?
@@ -140,21 +140,23 @@ A coin shows heads with an unknown chance $p$, where $0 < p < 1$, and its tosses
 :::pause
 Prove it. With which chance does a round end the matter? What is the average for $p = \frac12$, and what for $p = \frac1{10}$?
 +++
-A round gives two equal results with the chance $r = p^2 + q^2$, and two different ones with $2pq = 1 - r > 0$. The procedure ends in round $m$ with $HT$ if $m - 1$ rounds failed before. The chance is $r^{m-1}pq$, and for $TH$ it is the same. The sum over all $m$ is $\frac{pq}{1 - r} = \frac12$ for each.
+A round gives two equal results with the chance $r = p^2 + q^2$, and two different ones with $2pq = 1 - r > 0$. The procedure ends in round $m$ with $HT$ exactly if the first $m - 1$ rounds failed and round $m$ is $HT$. The chance is $r^{m-1}pq$, and for $TH$ it is the same. The sum over all $m$ is $\frac{pq}{1 - r} = \frac12$ for each.
 
 Round $m$ takes place with the chance $r^{m-1}$. So there are $1 + r + r^2 + \cdots = \frac1{1 - r} = \frac1{2pq}$ rounds on average, each with two tosses.
 
 For $p = \frac12$ this is $4$, and for $p = \frac1{10}$ it is $\frac{100}9$, about $11$. Unfair coins are slow, but never wrong.
 :::
 
-So a bent coin makes fair tosses, and fair tosses make every chance. *A coin that nobody knows can say yes with the chance $\frac1\pi$ exactly.*
+For the next fair toss begin anew with tosses that have not been used. Whatever has come so far, they are independent of it. So the next result is again $HT$ or $TH$ with the chance $\frac12$ each, whatever the results before were, and all words of $k$ results are equally likely. So a bent coin makes independent fair tosses, and fair tosses make every chance. *A coin that nobody knows can say yes with the chance $\frac1\pi$ exactly.*
 
 For a fair result it is enough that in each round $HT$ and $TH$ are equally likely, whatever came in the rounds before, and that a round with two different results comes at last with the chance $1$. A coin whose tosses influence one another can break this.
 
 :::pause no
 A machine tosses. Heads and tails are equally frequent in the long run. But each result has the chance $\frac9{10}$ to be the same as the one before, whatever came earlier, and the first result is heads. Is the trick still fair if one uses the results in pairs, first with second, third with fourth?
 +++
-No. The first pair begins with $H$, so it can never be $TH$. And after $HH$ the next pair most probably begins with $H$ again. If one works it out, the trick ends with $HT$ with the chance $\frac{19}{28}$, about two thirds.
+No. The first pair begins with $H$, so it can never be $TH$. And after $HH$ the next pair most probably begins with $H$ again. Let $x$ be the chance that the trick ends with $HT$ if the next pair begins with $H$, and $y$ the same if it begins with $T$. If it begins with $H$, it is $HT$ with the chance $\frac1{10}$. Otherwise it is $HH$, and the pair after it begins with $H$ or $T$ with the chances $\frac9{10}$ and $\frac1{10}$. In the same way one goes on from $T$. So
+$$x = \tfrac1{10} + \tfrac{81}{100}x + \tfrac9{100}y , \qquad y = \tfrac9{100}x + \tfrac{81}{100}y .$$
+The second equation gives $y = \frac9{19}x$, and then the first one gives $x = \frac{19}{28}$, about two thirds.
 :::
 
 Is the machine useless, then? No. There is a bent coin in it, in another place.
@@ -195,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - With at most $n$ tosses of a fair coin one gets only chances of the form $\frac a{2^n}$. If one may go on as long as needed, one gets every chance, with two tosses on average.
 - Do not find out more than you need. Ask on which side of $p$ the dart lies, and not where.
 - If something is impossible, look for the word in the wish that makes it so. Here it was "in advance". Without it, the same proof tells the price.
-- From an unfair source take two results that a symmetry makes equally likely, and throw the rest away. If the tosses influence one another, look for something in them that does not.
+- From an unfair source take two results that are equally likely in each round, whatever the rounds before have shown, and throw the rest away. One of the two must come at last with the chance $1$. If the tosses influence one another, look for something in them that does not.
 :::
 
 ## Problems
@@ -215,7 +217,7 @@ The three friends need $\frac83$ tosses on average with their rounds of two toss
 +++
 (a) At least $n + 1$ tosses are needed exactly if nothing is decided after $n$. So the average is $r_0 + r_1 + r_2 + \cdots$, as for every waiting time.
 
-(b) Whoever is chosen stays chosen, so $d_n \le \frac13$. Whether the first friend is already chosen depends only on the first $n$ tosses, and $2^nd_n$ counts the words for which it is so. This whole number is at most $\frac{2^n}3$. The powers $1, 2, 4, 8, \dots$ have the remainders $1, 2, 1, 2, \dots$ after division by $3$. So $2^nd_n \le \frac{2^n - 1}3$ for even $n$, and $2^nd_n \le \frac{2^n - 2}3$ for odd $n$.
+(b) Whoever is chosen stays chosen, so $d_n \le \frac13$. Whether the first friend is already chosen depends only on the first $n$ tosses, and $2^nd_n$ counts the words for which it is so. This whole number is at most $\frac{2^n}3$. The powers $1, 2, 4, 8, \dots$ have the remainders $1, 2, 1, 2, \dots$ after division by $3$. So $2^nd_n \le \frac{2^n - 1}3$ for even $n$, and $2^nd_n \le \frac{2^n - 2}3$ for odd $n$. The rounds of two tosses reach both bounds. After $2m$ tosses, and also after $2m + 1$, exactly $m$ rounds are over, and $d_{2m} = d_{2m+1} = \frac13\left(1 - \frac1{4^m}\right)$. So the largest values are $\frac13\left(1 - \frac1{2^n}\right)$ for even $n$ and $\frac13\left(1 - \frac2{2^n}\right)$ for odd $n$.
 
 (c) The same holds for the other two friends. So $r_n \ge 1 - 3 \cdot \frac{2^n - 1}{3 \cdot 2^n} = \frac1{2^n}$ for even $n$, and $r_n \ge \frac2{2^n}$ for odd $n$. The average is at least
 $$\left(1 + \tfrac14 + \tfrac1{16} + \cdots\right) + \left(\tfrac22 + \tfrac28 + \tfrac2{32} + \cdots\right) = \tfrac43 + \tfrac43 = \tfrac83 .$$

@@ -509,7 +509,7 @@ $$\begin{aligned} Q_{00} &= \mathbb Z/(6\mathbb Z + 10\mathbb Z) = \mathbb Z/2\m
 The first row cuts the piece $\mathbb Z/6$ into $2$ and $3$, and the first column cuts the piece $\mathbb Z/10$ into $2$ and $5$. So both people can go on until each has the pieces with $2$, $3$ and $5$ elements and the infinite piece $\mathbb Z$.
 :::
 
-If the group is $1$, there is no step and nothing to compare. So let it have more than one element. If the pieces of both ways are already simple, nothing can be cut any more. Then in each row all places but one hold the group $1$, and in each column as well. So two ways that come to $1$ in such steps have the same pieces. And the table says which piece belongs to which.
+Now let both ways have only simple pieces. Then no group is repeated on them, since the piece $1$ is not simple. If the group is $1$, such a way has no step, and there is nothing to compare. So let it have more than one element. A step with a simple piece can only be cut by repeating a group. So in each row all places but one hold the group $1$, and in each column as well. So two ways that come to $1$ in such steps have the same pieces. And the table says which piece belongs to which.
 
 This is the theorem of Jordan and Hölder again, with a second proof, except for one point: we have only compared ways that come to $1$. But the table gives the rest, too. Let the first way come to $1$ in $n$ steps with simple pieces. Take the beginning of any other way, $r$ steps with simple pieces, and go from there to $1$ in one large step, if it is not there yet. In the table exactly $n$ places are not $1$, one in each row. Each of the $r$ steps has one of them in its column. So $r \le n$, and no way goes on for ever. And if the other way has not yet come to $1$, look at the last column. It cuts the rest into smaller steps. Leave out those in which nothing is taken off. At least one is left, and each piece that is left is the only one in its row that is not $1$, so it is simple. So one can go on.
 
@@ -520,7 +520,7 @@ In each of the three tables the *first* piece with two elements belongs to the *
 :::
 
 :::read R:dev.grp.series.schreier-refinement.four-and-six | What can be compared if the pieces are not the last ones?
-If all pieces of a way are clocks $\mathbb Z/n$ or copies of $\mathbb Z$, the number of the infinite ones is the same for all such ways of the group. It behaves like a dimension.
+Take a group and all its ways that come to $1$ after finitely many steps, each group normal in the one before, and with clocks $\mathbb Z/n$ or copies of $\mathbb Z$ as pieces. The number of the infinite pieces is the same for all these ways. It behaves like a dimension.
 :::
 
 :::answer 2
@@ -680,7 +680,7 @@ On an endless row of places $n$ coins lie on the place $0$, and nothing anywhere
 +++ A hint
 Try $n = 1, 2, 3, 4, 5$. Then put one coin after the other on the place $0$, and let everything come to rest each time.
 +++ Another hint
-Let one coin lie on each of the places $-k, \dots, k$, and put one more on the place $0$. Push at $0$, then at the two places that are too high, and so on towards the middle.
+Let one coin lie on each of the places $-k, \dots, k$, and put one more on the place $0$. Push at $0$. If $k = 0$, all is at rest. Otherwise push at $1$ and $-1$, and then look for the pushes that bring coins back towards the middle.
 +++ A third hint
 For the number of steps look at the sum of the squares of the places, one for each coin.
 +++ Ours

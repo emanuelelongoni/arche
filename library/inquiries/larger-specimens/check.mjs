@@ -75,7 +75,8 @@ assert.deepEqual([far(0), far(1)], [10, 13]);
   assert.deepEqual(table.D.map((v, i) => v + 2 * table.A[i]), table.C.map((v, i) => v + 2 * table.B[i]));
   { const [a, b, c] = [..."abc"].map((s) => id.map((i) => X.step(0, s, i))); assert.deepEqual([mul(b, a), mul(c, a), mul(c, mul(b, a))].map(order), [3, 4, 7]); }
   assert.equal(keepers.A.length, 24); assert(X.committees.every((c) => keepers.A.some((g) => !c.every((i) => c.includes(g[i - 1] + 1))))); }
-{ // fewer than seven things in one piece: all subgroups of S_n, and in each transitive one the subgroups of index n with the fingerprint of a keeper
+{ // fewer than seven things in one piece: all subgroups of S_n, and in one transitive G of each conjugacy class the subgroups K of index n with the fingerprint of a keeper
+  // an element of the class C leaves n |K ∩ C| / |C| cosets of K alone (the reason is in notes.md), so `print` compares fingerprints by the numbers |K ∩ C|
   const every = (l) => (l.length ? l.flatMap((x, i) => every([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])) : [[]]), found = [];
   for (let n = 1; n <= 6; n++) {
     const P = every(Array.from({ length: n }, (_, i) => i)), at = new Map(P.map((p, i) => [p.join(), i])), M = P.map((p) => Int16Array.from(P, (q) => at.get(q.map((v) => p[v]).join()))), one = 0, back = P.map((_, i) => M[i].indexOf(one));

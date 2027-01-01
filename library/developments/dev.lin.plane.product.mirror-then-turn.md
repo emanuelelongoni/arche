@@ -85,7 +85,7 @@ $$AB=\begin{pmatrix}9000&11000\\1400&2100\end{pmatrix}.$$
 
 $B$ turns the numbers of days for which the two shops are supplied into numbers of rolls, plaits and cakes. $A$ turns these into grams of flour and butter. So $AB$ turns days into grams: the first shop needs $9000$ grams of flour and $1400$ of butter a day. One entry is the sum over all products of the bakery, for instance $5\cdot100+40\cdot10+100\cdot5=1400$.
 
-$BA$ is a table too, with three rows and three columns. It adds up orders and grams without a meaning.
+$BA$ is a table too, with three rows and three columns. But it has no meaning here: its first entry $100\cdot50+60\cdot5$ pairs the first shop with the flour and the second shop with the butter.
 :::
 
 Who calculates the $1400$ goes along the *row* "butter" of the one table and down the *column* "first shop" of the other one. The output of the one table must be the input of the other one. Here both are amounts of rolls, plaits and cakes. So the number of columns of $A$ must be the number of rows of $B$, and no more is needed.
@@ -118,16 +118,16 @@ Or one asks first for the amounts. The shop needs $9000$ grams of flour and $140
 
 It is the same bill. *The law $(PA)B=P(AB)$ says that it does not matter which two of three steps one takes together.* Whoever wants to check it with entries fills half a page with sums. But both sides do the same with every list: first $B$, then $A$, then $P$.
 
-In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. If $A^{-1}$ is the table that undoes $A$, then $(AB)^{-1}=B^{-1}A^{-1}$, and [the same is true for all maps](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. The signs fit as well, since a sheet that is turned over twice shows its front again. Written with entries, this says
+In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. If $A$ and $B$ are square tables of the same size, and $A^{-1}$ and $B^{-1}$ undo them, then $(AB)^{-1}=B^{-1}A^{-1}$. [The same is true for all maps that can be undone](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. The signs fit as well, since a sheet that is turned over twice shows its front again. Written with entries, this says
 $$\begin{aligned}&(ad-bc)(ps-qr)\\&\quad=(ap+br)(cq+ds)\\&\qquad-(aq+bs)(cp+dr),\end{aligned}$$
 and who would have seen that?
 
 :::pause
-The brackets do not change the result, but they change the work. Let $A$ and $B$ have a thousand rows and a thousand columns, and let $x$ be a list of a thousand numbers. How many products of two numbers does $(AB)x$ need, and how many $A(Bx)$?
+The brackets do not change the result, but they change the work. Let $A$ and $B$ have a thousand rows and a thousand columns, and let $x$ be a list of a thousand numbers. Calculate by the rule row times column, without any short cut. How many products of two numbers does one calculate for $(AB)x$, and how many for $A(Bx)$?
 +++
 To apply a table to a list takes one product for each entry, so a million. For $A(Bx)$ one does this twice: two million.
 
-To get $AB$ one applies $A$ to each of the thousand columns of $B$. That is a thousand million, and after that comes another million. *The same result for five hundred times the work.*
+To get $AB$ one applies $A$ to each of the thousand columns of $B$. That is a thousand million, and after that comes another million. *The same result for about five hundred times as many products.*
 :::
 
 ## When does the order matter?
@@ -173,9 +173,9 @@ $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ and $\sin(\alpha+\b
 
 ## The same move again and again
 
-If a rule is a table, then to follow the rule ten times is to take the tenth power $A^{10}$ of the table, the product of ten tables $A$. So whoever can calculate powers can look ahead without going through every day between. [Which web page comes first](/read/dev.lin.positive.links.thousand-pages) is found in this way, and the first problem below does it with the numbers of Fibonacci.
+If a rule is given by a square table $A$, then to follow the rule ten times is to take the tenth power $A^{10}$ of the table, the product of ten tables $A$. So whoever can calculate powers can look ahead without going through every day between. [Which web page comes first](/read/dev.lin.positive.links.thousand-pages) is found in this way, and the first problem below does it with the numbers of Fibonacci.
 
-To look a thousand steps ahead one does not need a thousand products. Squaring ten times gives $A^{1024}$.
+To look a thousand steps ahead one does not need a thousand products. Square nine times, from $A$ to $A^2$, $A^4$ and so on up to $A^{512}$, and keep what you get. Since $1000=512+256+128+64+32+8$, five more products give $A^{1000}$. That makes fourteen.
 
 And sometimes a power is a surprise.
 

@@ -7,7 +7,7 @@
   say: Chances add along sequences of events that exclude one another, and the total is $1$. A weight above zero gives more than $1$ for finitely many outcomes already. The weight zero gives the sum zero.
 - part: Heaps that halve
   ask: Give a draw in which every positive whole number can come up.
-  say: Toss a fair coin until heads comes, and count the tosses. The number $n$ has the chance $\frac1{2^n}$, and the sum of all these is $1$.
+  say: Toss a fair coin until heads comes, each toss independent of the others, and count the tosses. The number $n$ has the chance $\frac1{2^n}$, and the sum of all these is $1$.
 - part: Shifts
   ask: A group acts on a set that can be listed. When is there a probability that it does not change?
   say: Exactly if there is a finite orbit. Then one spreads the weight equally over it. If all orbits are infinite, all weights would have to be zero. The shifts of the integers have only one orbit, and it is infinite.
@@ -18,5 +18,5 @@
   ask: Each of two players is sure that the other one has the larger number. What was wrong with the game?
   say: It assumes a draw from all positive whole numbers with equal chances, and chances that add along sequences do not allow this. If each player were sure whatever number they find, then, adding over all numbers, each would be sure before looking, and both cannot win.
 - part: A game that does exist
-  ask: Two different whole numbers lie face down, and you may look at one that a fair coin chooses. How can you say with a chance above one half whether the other one is larger?
-  say: Draw a number $T$ of your own in which every positive whole number has a positive chance, and say "larger" if the number that you see is at most $T$. If $T$ falls between the two numbers, or on the smaller one, you are right for both cards. Otherwise you are right for one of the two.
+  ask: Two different positive whole numbers lie face down, and you may look at one that a fair coin chooses. How can you say with a chance above one half whether the other one is larger?
+  say: Draw a number $T$ of your own, independently of the coin, in which every positive whole number has a positive chance, and say "larger" if the number that you see is at most $T$. If $T$ falls between the two numbers, or on the smaller one, you are right for both cards. Otherwise you are right for one of the two.

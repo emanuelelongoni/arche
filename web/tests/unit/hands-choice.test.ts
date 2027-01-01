@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { believed, enemy, forecasts, told } from "../../components/study/hands/choice/belief.ts";
 import { climb, first } from "../../components/study/hands/choice/climbing.ts";
-import { decide, levels, open, order } from "../../components/study/hands/choice/ordering.ts";
+import { decide, direct, lane, levels, open, order, places } from "../../components/study/hands/choice/ordering.ts";
 import { both, full, press, state } from "../../components/study/hands/choice/rails.ts";
 import { has, leap, named, RULES, step, type Place } from "../../components/study/hands/choice/rows.ts";
 import { leads, N, NUMBERS, residue } from "../../components/study/hands/choice/socks.ts";
@@ -47,6 +47,19 @@ test("whatever is decided, the five things come into one line", () => {
     for (const [a, b] of left) [decide(o, a, b), decide(o, b, a)].forEach(go);
   };
   go(order(5, [[1, 4], [2, 4], [2, 3]]));
+});
+
+test("an arrow passes no thing that stands between its ends", () => {
+  const go = (o: ReturnType<typeof order>): void => {
+    const [at, level] = [places(o), levels(o)];
+    for (const [a, b] of direct(o)) {
+      const h = lane(o, a, b);
+      assert.ok(h >= 2 && h <= 208);
+      at.forEach(([, y], i) => assert.ok(level[i] <= level[a] || level[i] >= level[b] || Math.abs(h - y) >= 33));
+    }
+    for (const [a, b] of open(o)) [decide(o, a, b), decide(o, b, a)].forEach(go);
+  };
+  go(order(5, [[1, 4], [2, 4], [1, 3]]));
 });
 
 test("a railway without round trips that joins everything has one chosen station in each town", () => {
@@ -98,9 +111,14 @@ test("each of the three rules names for what has been collected what its words s
     for (const at of walk.filter((p) => p.rows <= r.rows && (p.rows < r.rows || i === 2 || p.more === 0))) {
       const missing = Array.from({ length: 400 }, (_, x) => x).filter((x) => !has(r, at, x));
       const best = missing.sort((x, y) => (rank[i](x) === rank[i](y) ? x - y : rank[i](x) - rank[i](y)))[0] ?? 0;
-      assert.deepEqual(named(r, at), { x: best, known: !missing.length }, `${r.name} ${JSON.stringify(at)}`);
+      assert.deepEqual(named(r, at), { x: BigInt(best), known: !missing.length }, `${r.name} ${JSON.stringify(at)}`);
     }
   });
+});
+
+test("the third rule names exact numbers, also after many rows", () => {
+  assert.equal(String(named(RULES[2], { rows: 60, more: 0 }).x), "1152921504606846976");
+  assert.equal(named(RULES[2], { rows: 1100, more: 1 }).x, 3n * 2n ** 1100n);
 });
 
 test("the enemy is right about every moment, and the refuted beliefs never become shorter", () => {

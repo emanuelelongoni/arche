@@ -7,7 +7,7 @@
     status: open
 - id: m2
   place: Without the demand
-  claim: Let f(x + y) = f(x) f(y) for all real x, y, let f(1) = 2 and f(c) ≠ 2^c for some c. Then f is unbounded above on
+  claim: Let f(x + y) = f(x) f(y) for all real x, y, let f(1) = a > 0 and f(c) ≠ a^c for some c. Then f is unbounded above on
     every interval of positive length.
   lean:
     scope: To be written.
@@ -41,7 +41,7 @@
 - id: m7
   place: Between the fractions
   claim: >-
-    For the tool. If b > 0 and b ≠ 2^√2, there are integers m, n, m′, n′ with 0 ≤ m + n√2 < m′ + n′√2 ≤ 3 and 2^m b^n > 2^m′ b^n′. For b = 2^√2 there are none. Among the multiples of 0.005 from 1 to 5 only b = 2.665 has no such pair of neighbours with |n|, |n′| ≤ N, for N = 9, 10, 11, 12 and 20, and for N = 50 none of them is without such a pair.
+    For the tool. If b > 0 and b ≠ 2^√2, there are integers m, n, m′, n′ with 0 ≤ m + n√2 < m′ + n′√2 ≤ 3 and 2^m b^n > 2^m′ b^n′. For b = 2^√2 there are none. Among the multiples of 0.005 from 1 to 5 only b = 2.665 has no such pair of neighbours with |n|, |n′| ≤ N, for N = 9, 10, 11, 12 and 20, and for N = 50 none of them is without such a pair. (First part: the note "sooner or later" in the reading. Grid: for each N sort the times between 0 and 3, and for each b = k/200 with 200 ≤ k ≤ 1000 test Δm + Δn log₂ b ≥ 0 for all neighbours. Done again on 1 January 2027 with 40 digits.)
   lean:
     scope: To be written.
     status: open
@@ -55,7 +55,7 @@
 - id: m8
   place: Without the demand
   claim: >-
-    If f obeys the rule, f(1) = 2 and f(c) ≠ 2^c for some c, then the points (x, f(x)) are dense in the set of all (x, y) with y > 0.
+    If f obeys the rule, f(1) = 2 and f(c) ≠ 2^c for some c, then the points (x, f(x)) are dense in the set of all (x, y) with y > 0. (Let f(c) = 2^d. At r + sc with fractions r and s the value is 2^(r + sd), and (r, s) ↦ (r + sc, r + sd) has the determinant d − c ≠ 0.)
   lean:
     scope: To be written.
     status: open

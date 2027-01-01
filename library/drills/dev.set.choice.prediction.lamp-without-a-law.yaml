@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the recall on the errors
   note: >-
-    *With each error the belief moves on in the row.* So look for the first belief among the errors. And on the
+    *After an error every later belief stands later in the row.* So look for the first belief among the errors. And on the
     line: after each error comes a stretch without any.
   items:
   - id: dev.set.choice.prediction.lamp-without-a-law/run-forecaster
@@ -50,8 +50,8 @@ piles:
     form: choice
     many: true
     question: >-
-      Which of these sets of moments can never be the set of all errors of the forecaster of the theorem, whatever
-      the history is?
+      The moments are the real numbers, and there are two colours. Which of these sets can never be the set of all errors
+      of the forecaster who believes the first history that fits, whatever the true history is?
     options:
     - all fractions between $0$ and $1$
     - all numbers $\frac1n$ with $n=1,2,3,\dots$
@@ -66,9 +66,12 @@ piles:
     - 0
     - 1
     explanation: >-
-      The set of the errors has a first element, if it is not empty, and so has every part of it. Among the fractions
+      Every non-empty part of the set of the errors has a first element. Among the fractions
       between $0$ and $1$ there is no first one, and among the numbers $\frac1n$ neither. So these two are excluded,
-      although they are countable. The other two are well-ordered, and the theorem does not exclude them.
+      although they are countable. The other two do occur. Let the lamp follow the first history of the row
+      up to the first moment of the set, and there take the other colour. From then on let it follow the first history
+      that fits what has happened, up to the next moment of the set, and so on, and in the same way after all of them.
+      While the lamp follows such a history, this is the first one that fits, and the forecaster is right.
     lean:
       status: open
       scope: To be written.
@@ -100,7 +103,7 @@ piles:
   place: after the part on the coins
   note: >-
     *For each history, or for each moment?* Read the order of the words. And do not forget what the forecaster needs:
-    a row of all histories, which is there and which nobody has.
+    a well-ordered row of all histories. The axiom says that there is one, and not which.
   items:
   - id: dev.set.choice.prediction.lamp-without-a-law/enemy-four
     marks:
@@ -158,9 +161,8 @@ piles:
     - May the exceptions depend on the history?
     answer: 1
     explanation: >-
-      The theorem says: for every history there are only countably many errors. The set of errors depends on the
-      history. So there need not be any moment that is safe for all histories, and there is none if there are two
-      colours: a history can be made wrong at any single moment. About chances the theorem does not speak.
+      The theorem says: for every history there are only countably many errors. The set of errors may depend on
+      the history. If there are at least two colours, no moment is safe for all histories: a history can be made wrong at any single moment. About chances the theorem does not speak.
     lean:
       status: open
       scope: To be written.
@@ -177,7 +179,8 @@ piles:
     form: choice
     many: true
     question: >-
-      For which lamps can one carry out a method of this kind by a rule, *without* an axiom of choice?
+      The method needs a well-ordered row of all histories that are allowed. In which cases can one prove *without* an
+      axiom of choice that there is one? (Take for granted that the other axioms are free of contradictions.)
     options:
     - ten moments, two colours
     - all real moments, two colours, all histories
@@ -186,16 +189,18 @@ piles:
       on the stretches between
     notes:
     - ''
-    - Who has a row of them?
+    - Would this also put the real numbers in a well-ordered row?
     - ''
     answer:
     - 0
     - 2
     explanation: >-
-      One needs a well-ordered row of all histories. For ten moments and two colours there are $2^{10}$ histories,
-      and one writes them down one after the other. If the lamp changes its colour at most finitely often, at fractions,
-      and then keeps it on each stretch between two changes, its histories fit into a list. For all histories on
-      the line no row is known.
+      For ten moments and two colours there are $2^{10}$ histories,
+      and one writes them down one after the other. In the third case a history is given by finitely many fractions, the colours at
+      these, and the colours on the stretches between. Such descriptions are finite, so they fit into a list. Among all
+      histories on the line there is one for each real number $x$: on at $x$ and off at all other moments. So a
+      well-ordered row of all histories would give one of the real numbers, and it is quoted that without an axiom of
+      choice one cannot prove that there is one.
     lean:
       status: open
       scope: To be written.

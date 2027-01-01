@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { Say, about } from "../prob-shared/parts";
-import { views } from "./buses";
+import { stack, views } from "./buses";
 import "./chance.css";
 
 const GIVEN = [
@@ -26,23 +26,21 @@ export default function OwnBuses() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.n.join() === n.join())} on={(i) => put(GIVEN[i].n)} label="Buses to begin with" />
       <div className="duo">
-        <svg viewBox="0 0 320 236" className="art" role="img" aria-label={`The company balances at ${about(mean)}${inside === null ? "" : `, the children at ${about(inside)}`}`}>
+        <svg viewBox="0 0 320 280" className="art" role="img" aria-label={`The company balances at ${about(mean)}${inside === null ? "" : `, the children at ${about(inside)}`}`}>
           {([["the company", mean, () => 1 / 3], ["the children", inside, (v: number) => (all ? v / all : 0)]] as const).map(([name, at, weight], r) => {
-            const y = 74 + 112 * r;
-            // Equal numbers stand on each other.
-            const seen = new Map<number, number>();
+            const y = 100 + 140 * r;
+            const wide = n.map((v) => 44 * Math.sqrt(weight(v)));
+            const low = stack(n.map(X), wide);
             return (
               <g key={name}>
                 <path className="pc-floor" d={`M${X(0)} ${y}H${X(90)}`} />
                 {n.map((v, i) => {
-                  const h = 44 * Math.sqrt(weight(v));
-                  const below = seen.get(v) ?? 0;
-                  seen.set(v, below + h + 1);
-                  return h > 0 && <rect key={i} className={r ? "pc-heap" : "pc-cell pc-cell--high"} x={X(v) - h / 2} y={y - below - h - 1} width={h} height={h} rx={2} />;
+                  const h = wide[i];
+                  return h > 0 && <rect key={i} className={r ? "pc-heap" : "pc-cell pc-cell--high"} x={X(v) - h / 2} y={y - low[i] - h - 1} width={h} height={h} rx={2} />;
                 })}
                 {at !== null && <path className="pc-foot" d={`M${X(at)} ${y + 2}l-8 15h16z`} />}
                 {at !== null && <text className="pc-tick pc-tick--on" x={X(at)} y={y + 34}>{about(at, 1).replace("about ", "")}</text>}
-                <text className="pc-name" x={2} y={y - 58}>{name}</text>
+                <text className="pc-name" x={2} y={y - 84}>{name}</text>
               </g>
             );
           })}
@@ -52,7 +50,7 @@ export default function OwnBuses() {
             <p className="big">Nobody is on a bus, so there is nobody to ask.</p>
           ) : (
             <>
-              <p className="big">{variance < 1e-9 ? "Both say the same." : `The children report ${about(inside - mean, 1)} more.`}</p>
+              <p className="big">{variance < 1e-9 ? "Both say the same." : inside - mean < 0.05 ? "The children report a little more, by less than 0.05." : `The children report ${about(inside - mean, 1)} more.`}</p>
               <p>
                 {variance < 1e-9
                   ? `Each bus carries ${mean} children, so it does not matter who is asked.`

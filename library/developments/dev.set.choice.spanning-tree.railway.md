@@ -60,12 +60,12 @@ In the usual proof about spanning trees Zorn's lemma occurs. Is this alone a pro
 :::pause no
 Somebody proves a theorem with Zorn's lemma. Does it follow that it cannot be proved without the axiom of choice?
 +++
-No. Perhaps the proof is only more lavish than necessary. For instance one shows with Zorn's lemma that in a finitely generated group every proper subgroup lies in a maximal one. But such a group has a list of all its elements. One goes through the list and takes in each element with which the subgroup remains proper. This is a rule, and [no axiom of choice is used](/atom/grp.order.finitely-generated-maximal-subgroup-in-zf).
+No. Perhaps the proof is only more lavish than necessary. For instance one shows with Zorn's lemma that in a finitely generated group every proper subgroup lies in a maximal one. But such a group has a list of all its elements. One goes through the list and takes in each element with which the subgroup remains proper. The union of all these subgroups is proper too. Otherwise the finitely many generators would all lie in one of them, and this one would be the whole group. And it is maximal: an element outside it was passed over, because with it one already got the whole group. All this follows a rule, and [no axiom of choice is used](/atom/grp.order.finitely-generated-maximal-subgroup-in-zf).
 :::
 
-There are two ways to show that a theorem does need some choice. The first is the one you have just seen. *Prove the axiom from the theorem.* For the axiom itself [cannot be had from the others][^cohen], and so neither can the theorem. The second is to build a world of sets in which all the other axioms hold and the theorem fails. This is the work of set theory, and we only quote its results.
+There are two ways to show that a theorem does need some choice. The first is the one you have just seen. *Prove the axiom from the theorem.* For the axiom itself [cannot be had from the others][^cohen], and so neither can the theorem. A weaker axiom does as well, if it cannot be had from the others either. Dependent choice is one. The second is to build a world of sets in which all the other axioms hold and the theorem fails. This is the work of set theory, and we only quote its results.
 
-[^cohen]: This was shown by Paul Cohen in 1963. It is quoted, and it holds if the other axioms are free of contradictions.
+[^cohen]: This was shown by Paul Cohen in 1963. It is quoted, and it holds if the other axioms are free of contradictions. The same is true of dependent choice.
 
 For the first way one needs an idea each time. One looks for one object that is so built that *every* solution contains the choices. The railway is such an object. Here is another one.
 
@@ -91,15 +91,15 @@ In this space the words are easy. A set of sequences is *open* if for each seque
 
 For each $n$ let $U_n$ be the set of all sequences in which *at some place there stands a square to which a street leads from $s_n$*. It does not matter at which place.
 
-- $U_n$ is open. Whether $s$ lies in it is seen at two places. All sequences that agree with $s$ up to there lie in it too.
-- $U_n$ is dense. Let any sequence be given, and change it at a place as far out as you like: write there a square to which a street leads from $s_n$. There is one, because $s_n$ is no dead end. The new sequence lies in $U_n$, and it is as near to the old one as you like.
+- $U_n$ is open. If $s$ lies in it, two places show this: the place $n$ and a place $m$ with a street from $s_n$ to $s_m$. All sequences that agree with $s$ up to the later of the two lie in $U_n$ too.
+- $U_n$ is dense. Let any sequence be given. Take a place after the place $n$, as far out as you like, and write there a square to which a street leads from $s_n$. There is one, because $s_n$ is no dead end. Perhaps it stood there already. The sequence that you have now lies in $U_n$, and it is as near to the old one as you like.
 
 By Baire's theorem there is a sequence $s$ that lies in all $U_n$.
 
 :::pause no
-Is such a sequence $s$ an endless walk?
+Must such a sequence $s$ be an endless walk?
 +++
-Not itself. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$.
+Not in every town. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$. Take a town with two squares and only the streets $0\to1$ and $1\to0$. The sequence $0,0,1,0,0,1,\dots$ lies in all $U_n$, and already its first step is no street. (The other direction holds: every endless walk lies in all $U_n$, because one can take the place $n+1$.)
 :::
 
 But [a walk is hidden in it][^hidden]. Begin with $s_0$. Somewhere in the sequence stands a square to which a street leads from there. Go to the first place of this kind. From that square a street leads again to some square of the sequence, and so on. "The first place" is a rule, so nothing more has to be chosen. *Baire's theorem has given us an endless walk.*
@@ -115,7 +115,7 @@ The following two statements are equivalent, and this is proved without the axio
 (b) In every complete metric space the intersection of countably many dense open sets is dense.
 :::
 
-That Baire's theorem gives back dependent choice was noticed by Charles Blair, and only in 1977. It is a statement about *all* complete spaces. On the real line, and in each space in which a countable set is dense, one need not pay anything. There one fixes a list of balls and takes each time the first one that fits.
+That Baire's theorem gives back dependent choice was noticed by Charles Blair, and only in 1977. It is a statement about *all* complete metric spaces. On the real line, and in each complete metric space in which a countable set is dense, one need not pay anything. There one fixes a list of the balls that have their centres in this set and rational radii. Each time one takes the first ball in the list that is small enough and lies, with its boundary, where it should.
 
 ::drills baire
 
@@ -144,7 +144,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - "Proved with Zorn's lemma" does not mean "not to be had without it".
 - That every connected graph has a spanning tree is equivalent to the axiom of choice. So is Tychonoff's theorem.
 - Baire's theorem for all complete metric spaces is equivalent to dependent choice. The space for the proof consists of all sequences of squares.
-- For single graphs or spaces there is often a rule, for example if there is a list of the vertices, or of sufficiently many balls.
+- For single connected graphs or complete metric spaces there is often a rule, for example if there is a list of the vertices, or of sufficiently many balls.
 :::
 
 ## Problems

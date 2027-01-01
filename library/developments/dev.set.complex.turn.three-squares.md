@@ -27,7 +27,7 @@ What have three numbers to do with three angles? This page is about that.
 
 ## The turned cross
 
-[We have said what multiplying by a complex number means][^before]. $w=a+bi$ says to an arrow $z$: take $a$ times the arrow, and add $b$ times the arrow turned by a quarter to the left. So
+[We have said what multiplying by a complex number means][^before]. Let $z$ and $w=a+bi$ be numbers other than $0$. Then $w$ says to the arrow $z$: take $a$ times the arrow, and add $b$ times the arrow turned by a quarter to the left. So
 $$wz=a\cdot z+b\cdot iz .$$
 
 [^before]: [What is a number that turns the plane?](/read/dev.set.complex.field.two-quarter-turns) There it is also shown that lengths are multiplied, $|wz|=|w||z|$.
@@ -91,12 +91,12 @@ Now that the reason is known, one can see it on squared paper. The first angle i
 Walk three steps with the arrow $2+i$. Then turn to the left by a right angle and walk one step of the same length. Seen from the slanted way, you have gone three along and one up. So you have added the angle of $3+i$. And you stand on the diagonal.
 :::
 
-A protractor could never have told us this. It knows angles only nearly. But the product of whole numbers is known exactly, and a number lies on the upright axis only if its real part *is* zero and not merely small.
+A protractor could never have told us this. It knows angles only nearly. But if the coordinates of the factors are whole numbers, the coordinates of the product are known exactly, and a number lies on the upright axis only if its real part *is* zero and not merely small.
 
 ::live set-complex/protractor
 
 :::pause
-The angles of $6+5i$, $7+4i$ and $8+3i$ add up to almost $90°$. What does the product say?
+The angles of $6+5i$, $7+4i$ and $8+3i$, each taken between $0°$ and $90°$, add up to almost $90°$. What does the product say?
 +++
 $(6+5i)(7+4i)=22+59i$, and $(22+59i)(8+3i)=-1+538i$. The real part is $-1$ and not $0$. So the sum is a little more than a right angle, by about a tenth of a degree. No drawing on this paper would show it.
 :::
@@ -135,7 +135,7 @@ $$\begin{aligned}\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\\
 For every whole number $n$ we have $(\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi$.
 :::
 
-The minus sign, which one likes to put into the wrong line, comes from $i\cdot i=-1$. The formula with $n$ is the same thing many times: $n$ equal turns are one turn by the $n$-fold angle. It is called after de Moivre. For a negative $n$ one turns back. [Read backwards](/read/dev.set.complex.roots.five-steps-home), it finds all numbers whose $n$-th power is $1$.
+The minus sign, which one likes to put into the wrong line, comes from $i\cdot i=-1$. The formula with $n$ is the same thing many times: $n$ equal turns are one turn by the $n$-fold angle. It is called after de Moivre. For a negative $n$ one turns back. If $n\ge1$ and $z^n=1$, then $|z|=1$, and the formula, [read backwards](/read/dev.set.complex.roots.five-steps-home), finds all such numbers $z$.
 
 :::pause
 Find a formula for $\cos3\varphi$ that contains only $\cos\varphi$.
@@ -147,12 +147,12 @@ Write $c=\cos\varphi$ and $s=\sin\varphi$. The real part of $(c+is)^3$ is $c^3-3
 
 ## Turns about other points
 
-Until now everything turned about $0$. To turn about another point $c$, look at the arrow from $c$ to $z$. It is $z-c$. Turn this arrow, and go in its new direction from $c$:
+Until now everything turned about $0$. To turn about another point $c$, leave $c$ where it is. For every other point $z$ look at the arrow from $c$ to $z$. It is $z-c$. Turn this arrow, and let it begin at $c$ again:
 $$z\longmapsto c+u(z-c),\qquad|u|=1 .$$
 
 Multiplied out, this is $uz+b$ with $b=c-uc$. So if $u\ne1$, each map $z\mapsto uz+b$ is a turn: its centre is the point that it leaves in its place, and $c=\frac b{1-u}$. If $u=1$, it is a shift by $b$.
 
-With this the plane can be calculated. If one turns first about one point and then about another one, $z\mapsto u(vz+b)+d$, there is the factor $uv$ in front of $z$. So the angles add, wherever the centres are. If $uv\ne1$, the result is one turn about a third point. If $uv=1$, nothing is left of the turning and only a shift remains.
+With this the plane can be calculated. If one turns first about one point and then about another one, $z\mapsto u(vz+b)+d$, there is the factor $uv$ in front of $z$. So the angles add, wherever the centres are. If $uv\ne1$, the result is one turn about the point $\frac{ub+d}{1-uv}$. If $uv=1$, nothing is left of the turning and only a shift remains.
 
 :::pause
 A pirate's letter says: walk from the gallows $g$ to the oak $p$, turn right by a right angle, walk as far again, and put in a stake. Do the same with the pine $q$, but turn left. The treasure lies half way between the stakes. The gallows is gone. Write down both stakes as numbers and find the treasure.
@@ -171,9 +171,9 @@ The calculation is short, and it says *that* it is so. [Why it must be so](/read
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The point $wz$ lies in the cross of $z$ and $iz$ as $w$ lies in the cross of $1$ and $i$. So multiplying by $w$ turns by the angle of $w$ and stretches by $|w|$.
+- For $z,w\ne0$ the point $wz$ lies in the cross of $z$ and $iz$ as $w$ lies in the cross of $1$ and $i$. So multiplying by $w$ turns by the angle of $w$ and stretches by $|w|$.
 - Angles are added, up to whole turns. Whoever wants an equality of angles must exclude the whole turns.
-- With points on squared paper this is exact: a direction is known from a product of whole numbers.
+- With points on squared paper this is exact: the coordinates of the factors are whole numbers, and so are those of the product.
 - The formulas for $\cos(\alpha+\beta)$ and $\sin(\alpha+\beta)$ are one product of two numbers of length $1$.
 - $z\mapsto c+u(z-c)$ with $|u|=1$ is the turn about $c$.
 :::
@@ -187,15 +187,15 @@ Machin used this in 1706 to calculate a hundred decimal places of $\pi$. The two
 :::write halfway proof | Half of an angle
 1. Let $z$ be a number of length $1$ other than $-1$. Show that $1+z$ points in the direction that halves the angle between $1$ and $z$.
 2. Let $p$ and $q$ be two different points of the circle round $0$ with the radius $1$, and let $r$ be a third point of it. How does $\left(\frac{q-r}{p-r}\right)^2$ depend on $r$?
-3. What does this say about the angle under which one sees the chord $pq$ from a point of the circle?
+3. Stand at a point $r$ of the circle and turn to the left from the direction of $p$ to that of $q$. What does the second part say about this angle?
 +++ hint
-For the first part look at the parallelogram with the corners $0,1,1+z,z$. For the second part use $\bar p=\frac1p$, and calculate $\frac w{\bar w}$ for $w=\frac{q-r}{p-r}$.
+For the first part let $z\ne1$, and look at the parallelogram with the corners $0,1,1+z,z$. For the second part use $\bar p=\frac1p$, and calculate $\frac w{\bar w}$ for $w=\frac{q-r}{p-r}$.
 +++
-1. The sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation: $(1+z)^2=z\,(\bar z+2+z)$, and the bracket is $2+2x$, where $x$ is the real part of $z$. Since $x>-1$, this is a positive real number. So the square of $1+z$ has the direction of $z$. Take the angle of $z$ between $-180°$ and $180°$. Then $1+z$ has half of it, up to a half turn. This half lies between $-90°$ and $90°$, and the real part $1+x$ is positive, so there is no half turn.
+1. For $z=1$ the angle is $0°$, and $1+z=2$ has the direction of $1$. Otherwise the sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation, for every $z\ne-1$ of length $1$: $(1+z)^2=z\,(\bar z+2+z)$, and the bracket is $2+2x$, where $x$ is the real part of $z$. Since $x>-1$, this is a positive real number. So the square of $1+z$ has the direction of $z$. Take the angle of $z$ between $-180°$ and $180°$. Then $1+z$ has half of it, up to a half turn. This half lies between $-90°$ and $90°$, and the real part $1+x$ is positive, so there is no half turn.
 
 2. Put $w=\frac{q-r}{p-r}$. For points of the circle $\bar p=\frac1p$, so
 $$\bar w=\frac{\frac1q-\frac1r}{\frac1p-\frac1r}=\frac{(r-q)\,p}{(r-p)\,q}=\frac pq\,w .$$
 Hence $\frac w{\bar w}=\frac qp$, and $w^2=\frac w{\bar w}\,w\bar w=\frac qp\,|w|^2$. So the *direction* of $w^2$ is that of $\frac qp$, whatever $r$ is. Only the length depends on $r$.
 
-3. The angle of $w$ is the angle by which one turns, at $r$, from the direction of $p$ to that of $q$. Twice this angle is the angle from $p$ to $q$ at the centre, up to whole turns. So the angle at $r$ is the same for all points $r$ of the circle, up to half turns: it is half the angle at the centre. If $r$ passes to the other side of the chord, the angle jumps by a half turn.
+3. The angle of $w$ is the angle by which one turns to the left, at $r$, from the direction of $p$ to that of $q$. Twice this angle is the angle from $p$ to $q$ at the centre, up to whole turns. So the angle at $r$ is the same for all points $r$ of the circle, up to half turns: it is half the angle at the centre. So for $w$ there are only two directions, which are opposite to each other. The imaginary part of $w$ is positive if $q$ lies on the left for somebody who looks from $r$ to $p$, and negative if it lies on the right. This is different on the two sides of the chord. *So on each side of the chord the angle is always the same, and if $r$ passes to the other side, it jumps by a half turn.*
 :::

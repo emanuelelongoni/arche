@@ -47,7 +47,7 @@ export default function Shadow() {
   return (
     <>
       <p>
-        Pull the basket <i>q</i>. Each basket leaves its price behind. Find two more that cost as much as the first one. Then pull the prices <i>p</i>, and look again. Negative numbers are allowed: whoever gives back apples gets money.
+        Pull the basket <i>q</i>. Each basket leaves its price behind. Find two more that cost as much as the first one. Then pull the prices <i>p</i>, and look again. Negative numbers are allowed: if apples have a positive price, whoever gives them back gets money.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square ln-clip" role="group" aria-label="The basket q, the prices p, the lines of equal cost and the shadow">
@@ -84,7 +84,7 @@ export default function Shadow() {
           </p>
           <p>
             {dot
-              ? `Length of p: ${dec(long, 3)}. Shadow of q: ${dec(length, 3)}. The product of the two is ${plain(dot)}.`
+              ? `Length of p: about ${dec(long, 3)}. Shadow of q: about ${dec(length, 3)}. Without rounding, the product of the two is ${plain(dot)}.`
               : q[0] || q[1]
                 ? "The shadow is a single point. The two arrows stand at a right angle."
                 : "The basket is empty."}

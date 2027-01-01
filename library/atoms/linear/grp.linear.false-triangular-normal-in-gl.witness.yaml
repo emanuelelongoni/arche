@@ -17,6 +17,16 @@ source:
 refutes: grp.linear.false-triangular-normal-in-gl
 references:
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The conjugate $w_0 E_{12}(1) w_0^{-1} = E_{21}(1)$ is shown not to lie in $B_2(F)$ because the latter consists of upper triangular matrices.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The permutation matrix $w_0$ and the conjugated matrices are elements of $GL_n(F)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A subgroup is normal only if it contains such conjugates of its elements.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.triangular_not_normal

@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Lines D and B use a decomposition $\mathbb{Q}=H\oplus K$ with $H\cap K=0$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Line C speaks of a direct summand of a divisible group and of its being divisible.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line G concludes that $H+K$ is cyclic.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Line G uses the generated subgroup $\langle \tfrac{1}{bd}\rangle$.

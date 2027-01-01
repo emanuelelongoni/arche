@@ -18,6 +18,19 @@ references:
 - grp.permutations.classes-of-small-an
 - grp.permutations.number-of-classes-of-an
 - grp.permutations.number-of-classes-of-sn
+requires:
+- atom: grp.permutations.number-of-classes-of-an
+  capability: apply
+  reason: The solution uses the theorem's formula $e(n) + d(n)$ and its split-type description to pass from the partitions of $8$ to the fourteen classes of $A_8$.
+- atom: grp.permutations.number-of-classes-of-sn
+  capability: apply
+  reason: The count $p(n-1) = 1, 2, 3, 5, 7, 11, 15$ for $S_{n-1}$ comes from identifying the classes of $S_m$ with partitions of $m$.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: The counts $3, 4, 7, 9$ for $A_3$, $A_4$, $A_6$ and $A_7$ are quoted from this theorem.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: The solution uses this theorem's value $5$ for the number of classes of $A_5$.
 annotations:
   technique_note:
   - None from the registry. The count is the formula of the theorem, with the partitions of $8$ listed

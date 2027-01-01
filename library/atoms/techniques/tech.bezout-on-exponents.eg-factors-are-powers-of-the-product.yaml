@@ -23,3 +23,19 @@ references:
 - grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors
 - grp.foundations.coprime-factorisation.proof-bezout-split
 - grp.foundations.order-of-power
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: The choice of integers with $um+vn=1$ from $\gcd(m,n)=1$ is Bézout's identity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|a|=m$ and $|b|=n$ are read through the definition of the order of an element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rearrangements $(ab)^{vn}=a^{vn}(b^n)^v$ and $(ab)^{um}=(a^m)^u b^{um}$ are applications of the laws of exponents.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The conclusion that $m$ and $n$ both divide $|ab|$ uses that the order of a power divides the order of the element.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Because $m$ and $n$ are coprime and both divide $|ab|$, Euclid's lemma gives that $mn$ divides $|ab|$.

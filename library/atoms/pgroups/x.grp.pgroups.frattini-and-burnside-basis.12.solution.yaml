@@ -20,6 +20,19 @@ references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.elementary-abelian-automorphisms
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The explanation says that $x\notin\Phi(G)$ merely means that some maximal subgroup misses $x$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The counterexample contrasts being outside $\Phi(D_4)$ with lying in the maximal subgroup $\langle r\rangle$.
+- atom: grp.pgroups.eg-frattini-of-small-p-groups
+  capability: apply
+  reason: It gives $\Phi(D_4)=\{e,r^2\}$, so the element $r$ is indeed outside $\Phi(D_4)$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It shows that $\langle r\rangle$ is a maximal subgroup of $D_4$ containing $r$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

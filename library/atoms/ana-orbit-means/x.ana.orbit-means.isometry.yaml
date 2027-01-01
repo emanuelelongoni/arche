@@ -16,6 +16,25 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: The space $X$ is assumed to be a nonempty compact metric space.
+- atom: top.base.dense
+  capability: read
+  reason: The hypothesis says that the orbit $x_0,T(x_0),T^2(x_0),\ldots$ is dense in $X$.
+- atom: ana.near.maps
+  capability: read
+  reason: The function $f:X\to\mathbb R$ in part (a) is continuous between metric spaces.
+- atom: ana.exchange.uniform
+  capability: read
+  reason: Parts (a) and (b) concern uniform convergence of subsequences or of the averages $A_nf$.
+- atom: ana.ergodic.invariant-mean
+  capability: read
+  reason: Part (c) asks for infinitely many invariant means of doubling on the circle.
+- atom: top.dynamics.doubling
+  capability: read
+  reason: Part (c) uses the doubling map of the circle and its dense orbit.
 exercises:
 - atom: ana.ergodic.invariant-mean
   capability: apply

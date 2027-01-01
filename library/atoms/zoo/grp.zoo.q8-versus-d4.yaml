@@ -10,6 +10,31 @@ source:
   first: 182
   last: 184
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the two groups of order $8$ compared is the quaternion group $Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The other group is $D_4$, the symmetry group of a square.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Both groups are claimed to have class sizes $1, 1, 2, 2, 2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Each group is claimed to have a centre of order $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The central quotient of each group is the quotient by its centre.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Both central quotients are isomorphic to the Klein four-group $V_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The groups are told apart by their numbers of elements of order $2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that $Q_8$ and $D_4$ are not isomorphic despite the shared data.
 relations:
 - relation: contrasts-with
   target: grp.zoo.d4

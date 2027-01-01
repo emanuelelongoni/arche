@@ -12,6 +12,13 @@ source:
   last: 460
 references:
 - grp.homs.simple-abelian
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The assertion concerns simple groups, so the reader must know that the definition excludes only proper normal subgroups and not arbitrary subgroups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claims speak of subgroups of a simple group and of a non-trivial subgroup being simple.
 relations:
 - relation: contrasts-with
   target: grp.homs.simple-abelian

@@ -18,3 +18,28 @@ references:
 - grp.linear.transvections-generate
 - grp.nilpotent.series-terms-characteristic
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The computations with $t_1$ and $u_1$ multiply matrices explicitly, so the construction of the general linear group and its matrices is needed.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The witness names $SL_2(\mathbb{F}_5)$ and its matrices of determinant $1$, so the definition of the special linear group is needed.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted value $|GL_2(\mathbb{F}_5)| = 24 \cdot 20 = 480$ comes from the order formula for $GL_2(\mathbb{F}_5)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step from $|GL_2(\mathbb{F}_5)| = 24 \cdot 20 = 480$ to order $120$ uses the four cosets of the determinant-one subgroup, hence the index formula for a subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof computes the centre of $SL_2(\mathbb{F}_5)$ as ${I, -I}$ by commuting with $t_1$ and $u_1$, so the centre must be defined.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The perfection computation evaluates commutators such as $[d,t_b]$ and $[d^{-1},u_b]$, so the commutator definition is needed.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The witness concludes that the group is perfect from exhibiting the matrices as commutators, so the definition of a perfect group is needed.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: The final step that every $t_b$ and every $u_b$ generate $SL_2(\mathbb{F}_5)$ uses the theorem that transvections generate the special linear group.

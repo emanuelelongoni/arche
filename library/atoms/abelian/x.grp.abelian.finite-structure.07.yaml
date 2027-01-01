@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question concerns a finite abelian $p$-group and its decomposition into cyclic factors.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The displayed decompositions $P = Z_1 \times \cdots \times Z_m = W_1 \times \cdots \times W_n$ are internal direct products into cyclic subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step (1) discusses the order of $z_1 \cdots z_m$ and the orders $|z_i|$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step (5) uses the quotient groups $P / Z_1$ and $P / W_1$.

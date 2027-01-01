@@ -18,7 +18,7 @@ piles:
       belief: A map that does nothing on each layer is the identity.
     form: choice
     many: true
-    question: The automorphism $a$ of $H$ does nothing on each layer of a chain. In which cases is it the identity for certain?
+    question: A chain of subgroups leads from $\{e\} = H_0$ up to $H_k = H$, and the automorphism $a$ of $H$ maps each coset of $H_{i-1}$ in $H_i$ to itself, for every $i$. In which cases is $a$ the identity for certain?
     options:
     - $|H| = 9$, and $a$ has order $1$ or $2$
     - $|H| = 9$, and $a$ has order $1$ or $3$
@@ -49,7 +49,7 @@ piles:
       load: 2
       belief: Repeating the map changes nothing.
     form: choice
-    question: $a(x) = xz$ and $a(z) = z$. What is $a^5(x)$?
+    question: Let $a$ be an automorphism of a group with $a(x) = xz$ and $a(z) = z$. Which formula for $a^5(x)$ always holds?
     options:
     - $xz^5$
     - $x^5z^5$
@@ -59,7 +59,7 @@ piles:
     - $a^5$ is the map repeated, not the power of $x$.
     - One step gives this.
     answer: 0
-    explanation: Each step multiplies by one more $z$, since $a(xz^k) = xz \cdot z^k$.
+    explanation: Each step multiplies by one more $z$, since $a(xz^k) = a(x)a(z)^k = xz \cdot z^k$.
     lean:
       scope: To be written.
       status: open
@@ -95,7 +95,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Every index must be a prime. With the indices $7, 8$ the group may even be simple.
+    explanation: Every index must be a prime. The list $7, 7, 8$ occurs for the group of the invertible $3 \times 3$ matrices over the field with two elements, and this group is even simple.
     lean:
       scope: To be written.
       status: open
@@ -110,19 +110,17 @@ piles:
       load: 3
       belief: Every minimal normal subgroup can be measured by an index.
     form: choice
-    question: $N$ is a minimal normal subgroup of a finite solvable group, and it lies in every maximal subgroup. What do
-      the indices of the maximal subgroups say directly about $|N|$?
+    question: $N$ is a minimal normal subgroup of a finite solvable group, and it lies in every maximal subgroup. What can one say about $|N|$ if one knows only the indices of the maximal subgroups?
     options:
-    - Nothing. $N$ is hidden.
-    - $|N|$ is the smallest of them.
-    - $|N|$ is their product.
+    - In general one cannot find $|N|$ from them.
+    - $|N|$ is always the smallest of them.
+    - $|N|$ is always their product.
     notes:
     - ''
     - Look at the group with $48$ elements.
     - Look at the quaternion group.
     answer: 0
-    explanation: An index is $|N|$ only if the subgroup does not contain $N$. In the quaternion group all indices are $2$,
-      and in the group with $48$ elements of the text they are $3$ and $4$.
+    explanation: If a maximal subgroup does not contain $N$, its index is $|N|$. But here all of them contain $N$. The group with $48$ elements of the text has one maximal subgroup of index $3$ and four of index $4$, and $|N| = 4$. The $24$ matrices with two rows, entries modulo $3$ and determinant $1$ have the same indices, but there $N = \{1, -1\}$. An index can still be equal to $|N|$ by chance, as in the quaternion group, where $|N| = 2$ and all indices are $2$.
     lean:
       scope: To be written.
       status: open

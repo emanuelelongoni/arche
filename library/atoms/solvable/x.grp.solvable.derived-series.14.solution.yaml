@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.solvable.eg-derived-series-of-gl2-f3
 - grp.solvable.eg-triangular-matrices-2x2
+requires:
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The stated relation $u_x^{-1} = u_{-x}$, needed for Step 3, is one of the elementary transvection relations.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The supplied step uses the entrywise product rule $(AB)_{ij}=\sum_k a_{ik}b_{kj}$ to multiply out $h u_x h^{-1}$ and check the inverse diagonal matrix.
 annotations:
   technique_note:
   - None from the registry. The missing step is a product of three matrices.

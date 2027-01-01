@@ -24,6 +24,13 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.products.centraliser-of-regular-representation
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Line E uses transitivity to find $t\in T$ with $t(x_0)=y$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Membership in $C$ says that an element commutes with every element of $T$, and $C$ being a subgroup supplies $\pi\in C$.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], in the form: a property that holds at one point of an orbit is carried

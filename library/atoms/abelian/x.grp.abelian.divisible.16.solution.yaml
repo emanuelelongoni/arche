@@ -29,6 +29,22 @@ references:
 - grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
 - tech.extend-a-homomorphism-one-element-at-a-time
 - tech.split-with-a-section
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The integers $m$ with $m g_j \in K_j$ form a subgroup of $\mathbb{Z}$, so they are exactly $n_j\mathbb{Z}$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: When $n_j\ge1$, divisibility of $D$ supplies an element $d\in D$ with $n_jd=r_j(n_jg_j)$, from which $d_j$ is chosen.
+- atom: grp.abelian.extend-by-one-element
+  capability: apply
+  reason: The equality $n_jd_j=r_j(n_jg_j)$ lets the lemma extend $r_j$ uniquely to $r_{j+1}:K_{j+1}\to D$ with $r_{j+1}(g_j)=d_j$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $r_j$ and the union map $r$ are homomorphisms, and the complement is $\ker r$, so the definition of homomorphism and kernel is used.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The final identities $y=r(y)+(y-r(y))$ and the triviality of $D\cap C$ exhibit $G=D\oplus C$ as an internal direct product.
 annotations:
   technique_note:
   - '[[tech.extend-a-homomorphism-one-element-at-a-time]], with an enumeration in place of Zorn''s lemma;

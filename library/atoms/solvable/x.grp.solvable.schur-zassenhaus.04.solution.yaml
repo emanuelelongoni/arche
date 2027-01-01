@@ -29,6 +29,31 @@ references:
 - grp.sylow.order-pq
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count of Sylow $7$-subgroups divides $6$ and is $1$ modulo $7$, so in every group considered the subgroup $P$ is the unique Sylow $7$-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since the Sylow $7$-subgroup is unique, uniqueness makes $P$ normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of prime order $7$ is cyclic and hence abelian.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Since $P$ is an abelian normal Hall subgroup, its complements exist and are all conjugate.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: An automorphism of the cyclic group of order $7$ is multiplication by a unit modulo $7$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In the dihedral cases, the reflection inverts the rotation subgroup, so the chosen complement contains an element acting as a non-identity automorphism on $P$.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: In the affine case, the point stabiliser of $0$ contains multiplication by $3$, which acts nontrivially by conjugation on the translations.
+- atom: grp.products.conjugates-of-a-complement
+  capability: apply
+  reason: For a complement $H$ of $P$ it identifies the conjugates of $H$ with the cosets of $C_P(H)$ in $P$, so their number is $[P:C_P(H)]$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]].'

@@ -53,6 +53,34 @@ references:
 - tech.narrow-the-sylow-count
 - tech.use-the-smallest-prime-divisor
 - x.grp.extensions.mixed-sheet.06
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The terms Z-group and the group $G(7, 3, 2)$ used in the solution come from this definition.
+- atom: grp.extensions.cyclic-numbers
+  capability: apply
+  reason: Part 1 supplies that the square-free order $210$ puts $G$ among the Z-groups.
+- atom: grp.extensions.z-group-is-solvable
+  capability: apply
+  reason: It gives that the Z-group $G$ is solvable, answering part (a).
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: It gives a normal $2$-complement $K$ because the Sylow $2$-subgroups are cyclic and $2$ is the smallest prime dividing $210$.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: Item 2 describes $K$ as the elements of odd order and gives its order $105$ and the subgroup of index $2$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: Item 2 says every subgroup of index $2$ contains every element of odd order, so it contains $K$.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: It provides the form $G = \langle a \rangle \langle b \rangle$ with $\langle a \rangle = G'$ and the relation $b a b^{-1} = a^r$ used to locate the prime $7$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In the case $7 \mid m$ it gives the unique subgroup $S$ of order $7$ inside $\langle a \rangle$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the order $\varphi(m)$ of the automorphism group of $\langle a \rangle$, used to force the conjugation by $c$ to be trivial.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]

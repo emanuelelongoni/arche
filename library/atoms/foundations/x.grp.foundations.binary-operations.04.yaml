@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The question counts binary operations on $A$, so it uses the notion of an operation as an assignment of a value to each pair of elements.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The second asked number is that of the operations satisfying the defining condition for commutativity.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The third asked number counts operations with a two-sided neutral element, so the defining left and right neutrality conditions are needed.

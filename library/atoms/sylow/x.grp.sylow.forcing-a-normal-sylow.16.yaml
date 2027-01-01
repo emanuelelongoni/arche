@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The question compares having a normal Sylow $p$-subgroup with $p^a q^b$ being forced at $p$, so the definition of forced at a prime is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion and the counterexample concern a normal Sylow $p$-subgroup, which uses the definition of a Sylow $p$-subgroup.

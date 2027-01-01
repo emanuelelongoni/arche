@@ -17,6 +17,13 @@ references:
 - grp.homs.false-aut-of-product
 - grp.products.aut-of-product-factorwise
 - grp.products.eg-aut-of-klein
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $G=H=C_2$, the automorphism group $\operatorname{Aut}(C_2)$ is trivial and hence abelian.
+- atom: grp.products.eg-aut-of-klein
+  capability: apply
+  reason: It supplies $\operatorname{Aut}(C_2\times C_2)\cong S_3$, which is not abelian, refuting the implication.
 annotations:
   technique_note:
   - None from the registry; the smallest case is a witness.

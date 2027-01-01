@@ -20,3 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.bisector
+  capability: read
+  reason: Folding along $\ell$ sends each point to its reflection in $\ell$, which is how $P$ is brought onto $g$ and $Q$ onto $h$.
+- atom: fld.draw.rules
+  capability: read
+  reason: The statement says that $P$, $Q$, $g$ and $h$ can be found with ruler and compass, so you need to know which moves these allow.

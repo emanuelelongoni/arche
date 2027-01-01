@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question takes $u$ and $v$ to be reduced and asks for the cancellation of inverse pairs when forming $\rho(uv)$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The requested expressions $\rho(uv)$, $\rho(u^{-1} v)$ and $\rho(w^n)$ are reduced forms of the respective words.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The question asks for lengths, speaks of what $u$ ends with and $v$ begins with, and compares those suffix and prefix lengths.
+- atom: grp.free.word
+  capability: read
+  reason: The inverse words $u^{-1}$ and $v^{-1}$ occurring in part (b) are formed by inverting and reversing the letters.

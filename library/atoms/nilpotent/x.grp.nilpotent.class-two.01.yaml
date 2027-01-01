@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The computation is in $Q_8$, so the reader needs its definition and the elements $i$ and $j$ used in the powers.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The quantities $[i, j]$ and $[i^3, j]$ in the question require the definition of a commutator.

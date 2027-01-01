@@ -32,6 +32,22 @@ references:
 - grp.solvable.false-power-of-product-without-centrality
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: Every step rewrites $c = [x,y] = x y x^{-1} y^{-1}$, for instance as $xy = c\,yx$.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation by $x$ is an automorphism, so it sends $y^n$ to the $n$-th power of $x y x^{-1}$ for every integer $n$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: When $c$ and $y$ commute it gives $(cy)^n = c^n y^n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witnesses in $S_3$ and $A_4$ are written and multiplied in cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugates in the witnesses are computed by renaming the entries of the cycles.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'

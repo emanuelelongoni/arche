@@ -14,3 +14,22 @@ source:
   last: 257
 references:
 - grp.actions.quotient-acts-faithfully
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example begins with the symmetries of a regular $n$-gon and names them $D_n$, $r$ and $s$, so their dihedral-group definition is needed.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The proof that $r^a$ and $r^a s$ give $2n$ different permutations uses the normal form of elements of $D_n$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The text speaks of the permutation representation $D_n \to S_n$ and its being injective, so the representation attached to an action must be known.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: The step concluding from faithfulness that $2n$ divides $n!$ cites the quotient by the kernel acting faithfully.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The section on fixed points asks which vertices are fixed by a rotation or reflection, so fixed points of an action must be understood.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The count of fixed vertices of $r^a s$ turns on solving $2i \equiv a+2$ modulo $n$, so the linear congruence theorem is applied.

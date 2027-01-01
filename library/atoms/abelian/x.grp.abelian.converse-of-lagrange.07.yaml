@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.abelian.cauchy-abelian
+  capability: read
+  reason: The quoted argument claims to prove Cauchy's theorem for abelian groups, so the exact assertion being debated is needed to identify the faulty step.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the meaning of $|a|$ and of the order $p$ of the element $bN$ used in the proposed proof.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Steps (3) to (5) work in $G/N$ and use its identity coset $N$, so the quotient construction must be understood.

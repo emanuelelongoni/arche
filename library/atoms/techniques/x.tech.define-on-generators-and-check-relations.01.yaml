@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks how many homomorphisms exist out of $D_5$ and $D_6$, so the reader must know how the dihedral group $D_n$ is defined.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Counting homomorphisms from $D_5$ and $D_6$ to $\lbrace 1, -1 \rbrace$ requires the definition of a group homomorphism.

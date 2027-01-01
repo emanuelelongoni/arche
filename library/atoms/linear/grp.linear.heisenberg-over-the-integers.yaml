@@ -14,6 +14,28 @@ source:
   first: 244
   last: 251
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $H(\mathbb{Z})$ and its elements $x = (1, 0, 0)$, $y = (0, 1, 0)$ and $z = (0, 0, 1)$ are those of this definition.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The statement uses $z = [x, y]$ and the relators $[x, [x, y]] = [y, [x, y]] = e$.
+- atom: grp.free.presentation
+  capability: read
+  reason: Part 2 gives the presentation $\langle x, y \mid [x, [x, y]] = [y, [x, y]] = e \rangle$ of $H(\mathbb{Z})$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part 3 says that $H(\mathbb{Z})$ is nilpotent of class $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 says that no element other than the identity has finite order.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 4 speaks of a surjective homomorphism $H(\mathbb{Z}) \to H(\mathbb{Z}/m)$ and of its kernel.
+- atom: ring.residues.classes
+  capability: read
+  reason: Part 4 reduces the entries modulo $m$, in the ring $\mathbb{Z}/m$ over which $H(\mathbb{Z}/m)$ is formed.
 relations:
 - relation: uses
   target: grp.free.von-dyck

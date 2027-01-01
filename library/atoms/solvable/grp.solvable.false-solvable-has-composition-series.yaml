@@ -11,3 +11,10 @@ source:
   first: 393
   last: 401
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The false assertion starts from an arbitrary solvable group, so its definition is needed to understand the class being quantified over.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim says every such group has a composition series, so the definition of a composition series is required.

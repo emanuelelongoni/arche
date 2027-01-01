@@ -21,3 +21,13 @@ source_proof_group:
 references:
 - grp.free.eg-maps-onto-z-by-linear-algebra
 - grp.free.homs-out-of-a-presentation
+requires:
+- atom: grp.free.positive-deficiency-infinite.proof-solve-linear-equations-over-q
+  capability: read
+  reason: The comparison attributes to this proof work over $\mathbb{Q}$ by elimination and production of an explicit homomorphism.
+- atom: grp.free.positive-deficiency-infinite.proof-rank-of-the-abelianised-presentation
+  capability: read
+  reason: The comparison attributes to this proof work over $\mathbb{Z}$, Smith normal form and computation of the whole group $A$, torsion included.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The comparison uses the theorem that the abelianised presentation is the largest abelian quotient to explain what the abelian-quotient proof shows.

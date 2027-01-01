@@ -22,3 +22,19 @@ source_proof_group:
 references:
 - grp.foundations.distinct-powers
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.foundations.cyclic-classification.proof-exponent-map
+  capability: read
+  reason: The comparison's description of treating the two cases apart and using the order of $g$ from the start refers to this proof.
+- atom: grp.foundations.cyclic-classification.proof-exponents-of-e-form-a-subgroup
+  capability: read
+  reason: The comparison's description of first finding the exponents of $e$ as a subgroup refers to this proof.
+- atom: grp.foundations.distinct-powers
+  capability: read
+  reason: The exponent-map proof is said to rest on the proposition that the distinct powers of an element repeat modulo its order, stated there.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The other proof is said to use the description of the subgroups of the integers given there.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The residue classes modulo $n$ contrasted with $\mathbb{Z}$ in the comparison are the classes described there.

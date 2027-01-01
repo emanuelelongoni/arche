@@ -11,3 +11,10 @@ source:
   first: 370
   last: 378
 references: []
+requires:
+- atom: grp.sylow.order-pq-presentation
+  capability: read
+  reason: The groups of order $pq$ attached to the solutions of $t^p \equiv 1 \pmod q$ are the presented groups defined there.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asserts that different twists give non-isomorphic groups, so the definition of isomorphic groups is required.

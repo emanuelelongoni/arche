@@ -24,6 +24,22 @@ references:
 - grp.products.internal-direct-product
 - grp.zoo.v4
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (a) uses that the order of each element divides $|G|=4$, and part (b) uses it to see that $H\cap K$ has order $1$ or $p$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: When every non-identity element has order $2$, the theorem gives that $G$ is abelian, so the subgroups $\langle a\rangle$ and $\langle b\rangle$ are normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $|HK|=|H||K|/|H\cap K|$ shows that $HK=G$ in both parts once the intersection is trivial.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognising the internal direct product gives $G\cong H\times K$, hence the forms $C_2\times C_2$ and $C_p\times C_p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In part (b) the two subgroups of order $p$ are cyclic, hence copies of $C_p$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

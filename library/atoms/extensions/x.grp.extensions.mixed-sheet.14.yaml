@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_6$ in parts (a) and (b) is the dihedral group of order $12$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The group $\mathrm{Dic}_3$ is the dicyclic group of order $12$ defined by its standard generators.
+- atom: grp.extensions.character
+  capability: read
+  reason: Part (a) compares the degrees of irreducible characters of the two groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (c) and (d) use the centre $Z(G)$ of a group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: They also use the quotient group $G/Z(G)$.

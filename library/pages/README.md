@@ -79,4 +79,4 @@ Each kind has `items`, and perhaps a `note` for the margin. An item has a `name`
 
 What a page states in its own words and no atom holds goes into `<atom id>.mathematics.yaml`, with `id`, `place`, `claim` and `lean`, as for a reading (R16). A claim that still waits for its certificate has only `scope: To be written.` and `status: open`, without a path. A claim that other pages would want to quote should become an atom.
 
-Before the pull request run `python3 tools/pages.py`, which checks the files, and `python3 tools/drills.py`.
+Before the pull request run `python3 tools/pages.py`, which checks the files, `python3 tools/form.py`, which checks the marks in them, and `python3 tools/drills.py`.

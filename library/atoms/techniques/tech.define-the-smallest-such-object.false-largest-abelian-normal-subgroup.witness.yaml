@@ -15,6 +15,13 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.index-two-normal
 - grp.order.false-join-of-normal-abelian
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The definition and data of $D_4$ show that the three displayed order-$4$ sets are subgroups and that $r$ and $s$ together give a non-abelian group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Being of index $2$ makes each of the three order-$4$ subgroups normal in $D_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B39.lean
   declaration: Arche.Lessons.Sol.L8.B39.no_largest_abelian_normal

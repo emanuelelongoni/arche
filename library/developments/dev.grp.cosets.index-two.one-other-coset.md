@@ -16,7 +16,7 @@ mathematics: dev.grp.cosets.index-two.one-other-coset/mathematics.yaml
 Take a square card, white on one side and dark on the other. It can be put back into its place in eight ways. In four of them the white side is up, as it was, and in the other four the card has been [turned over][^card].
 
 [^card]: ![card]
-  Four ways with the white side up, four with the dark side up, shown shaded. The dot marks one corner of the card.
+  Four ways with the same side up as before, four with the card turned over, shown shaded. The dot marks one corner of the card.
 
 Turn it over twice, in whatever way, and the white side is up again. Turn it over once and rotate it as you like, before or after, and the dark side is up. So "up" and "down" combine like even and odd numbers under addition.
 
@@ -176,7 +176,7 @@ Let $H \neq K$ have index $2$ in $G$. Then $H \cap K$ has index $4$. The element
 :::
 
 [^third]: ![third]
-  The rows are $H$ and the rest, the columns $K$ and the rest. The dark part is $L$.
+  The rows are $H$ and the rest, the columns $K$ and the rest. The filled part is $L$.
 
 :::pause
 Why does the product of the two signs take the value $-1$, why has $H \cap K$ index $4$, and why is $L$ neither $H$ nor $K$?

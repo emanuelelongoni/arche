@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim assumes that the centre of $G$ has index $6$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase index $6$ refers to the index of $Z(G)$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim concerns the elements of the derived subgroup $G'$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion is about the order of every element of $G'$ other than $e$.

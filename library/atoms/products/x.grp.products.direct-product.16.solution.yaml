@@ -26,6 +26,13 @@ references:
 - grp.products.direct-sum
 - grp.products.false-cancellation-for-infinite-groups
 - grp.products.product-commutative-associative
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The constructions $\mathbb{Z}\times K$ and $1\times K$ use the direct-product operation in the map $(a,(k_1,k_2,\dots))\mapsto(a,k_1,k_2,\dots)$.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The identification $1\times K\cong K$ uses part 3 together with part 1 of the product theorem.
 annotations:
   technique_note:
   - None from the registry. The example is built by shifting the terms of a sequence, which makes room

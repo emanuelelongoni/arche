@@ -40,6 +40,31 @@ references:
 - grp.free.basis-criterion
 - grp.free.free-subgroup-of-so3.proof-reduce-mod-3
 - tech.reduce-mod-p
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The opening says the two matrices are orthogonal of determinant $1$, which is used to replace $\alpha'^{-1}$ and $\beta'^{-1}$ by their transposes.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The reduction of a product of the matrices $c(\gamma)r(\gamma)$ uses the ordinary associativity and multiplication laws for matrix products.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The entries of $c(\alpha'^{\epsilon})r(\alpha'^{\epsilon})$ and of the products of $r(\gamma)$ with $c(\gamma')$ are read by the row-by-column rule for a matrix product.
+- atom: grp.free.word
+  capability: read
+  reason: The proof speaks of a word $\gamma_1\cdots\gamma_k$ in the four letters and of its value being $I$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The argument only excludes adjacent inverse letters, so it uses the definition of a reduced word.
+- atom: nt.division.congruence
+  capability: apply
+  reason: All matrix entries are then reduced modulo $5$, using $-4\equiv1$ and $4\equiv-1$ and congruence arithmetic.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $5$ is prime, a product of factors none of which is divisible by $5$ is not divisible by $5$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The final step concludes from the absence of a nonempty reduced word with value $I$ that $\alpha'$ and $\beta'$ are a free basis.
 annotations:
   technique_note:
   - '[[tech.reduce-mod-p]].'

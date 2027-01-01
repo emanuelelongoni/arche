@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The group $G$ consists of the residue classes modulo $15$ coprime to $15$, under multiplication.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The elements to list in part (a) are residue classes modulo $15$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the order of each element of $G$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part (b) asks for $\langle 2\rangle$, $\langle 4,11\rangle$ and $\langle 2,14\rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether $G$ is cyclic.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Part (c) asks for $d(G)$, whose meaning is the least number of generators.

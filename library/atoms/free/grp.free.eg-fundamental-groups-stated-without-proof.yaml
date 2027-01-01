@@ -12,3 +12,13 @@ source:
   last: 436
 references:
 - grp.free.false-z-squared-is-free
+requires:
+- atom: top.loops.paths
+  capability: read
+  reason: The description of loops at a base point that are equal under deformation and form the fundamental group uses the definition through homotopy classes of paths.
+- atom: grp.free.free-group
+  capability: read
+  reason: Calling the fundamental group of the annulus free on one element and that of the twice-holed plane free on two elements uses free groups and free bases.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group of the torus and its two commuting generators are read as a product of two copies of the integers.

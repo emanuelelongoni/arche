@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The problem concerns the subgroup $N$ of the cyclic group $C_n$ and asks about a complement in that group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: state
+  reason: To speak of the subgroup of order $d$ when $d\mid n$, the reader uses that a cyclic group of order $n$ has one subgroup of each order dividing $n$.
+- atom: grp.products.complement
+  capability: read
+  reason: The condition to be decided is whether the normal subgroup $N$ has a complement in $C_n$.

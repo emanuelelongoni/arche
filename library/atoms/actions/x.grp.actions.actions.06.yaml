@@ -16,3 +16,10 @@ task:
   form: example-hunt
 references:
 - grp.actions.eg-permuting-variables
+requires:
+- atom: grp.actions.eg-permuting-variables
+  capability: read
+  reason: The question uses the action of $S_4$ on polynomials in $x_1,x_2,x_3,x_4$ by permuting the variables exactly as in this example.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question refers to $(1\,2\,3\,4)$ and $(1\,3)$ as permutations of the four variables, so cycle notation must be understood.

@@ -24,3 +24,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Cauchy's theorem is quoted to obtain an element $x$ of order $p$ when the prime $p$ divides $|G|$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: It makes $P=\langle x\rangle$ a subgroup of order $p$ once Cauchy gives an element $x$ of order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $P$ is normal and the use of the quotient $G/P$ require the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proposed proof writes $G/P$ and a subgroup $\mathcal{K}=K/P$ of it, so the quotient group construction is used.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The correspondence theorem is quoted to write a subgroup $\mathcal{K}$ of $G/P$ as $K/P$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The final question concerns $A_4$ of order $12$ and the positive divisors of its order.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The displayed order $|G/P|=|G|/p< |G|$ and the equality $|K|=|K/P|\cdot|P|=d$ use Lagrange's order formula.

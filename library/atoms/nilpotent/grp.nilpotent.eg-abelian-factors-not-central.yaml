@@ -13,3 +13,16 @@ source:
 references:
 - grp.nilpotent.central-series
 - grp.solvable.solvable-group
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The example checks that $[A_3, S_3] = A_3$ and $[V_4, A_4] = V_4$ violate the requirement for a central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: Both computations of $[A_3, S_3]$ and $[V_4, A_4]$ use the commutator of subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The example first notes that $1 < A_3 < S_3$ and $1 < V_4 < A_4$ consist of normal subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factor $S_3/A_3$ of order $2$ is a quotient group used to show the factors are abelian.

@@ -40,7 +40,7 @@ A subgroup with index two is the kernel of a homomorphism from $\mathbb Z \times
 
 One would like to name a covering by the group of the space above. For all three tori this is $\mathbb Z \times \mathbb Z$. *So this name does not tell them apart.*
 
-What counts is not the group but [where it lies in the group below](/read/dev.top.turns.moebius-rim.which-strip). A loop above has a shadow below, and the shadows form a subgroup. For the columns this subgroup consists of the loops $(a, b)$ with even $a$.
+What counts is not the group but [where it lies in the group below](/read/dev.top.turns.moebius-rim.which-strip). Mark a point $e$ above. The loops at $e$ have shadows below, and the classes of these shadows form a subgroup. For the columns this subgroup consists of the loops $(a, b)$ with even $a$.
 
 First we have to say what *the same* means. Let $p$ from $E$ to $X$ and $p'$ from $E'$ to $X$ be coverings. They are *isomorphic* if there is a homeomorphism $\varphi$ from $E$ to $E'$ with $p' \circ \varphi = p$. So $\varphi$ carries each point to a point *over the same place*.
 
@@ -52,7 +52,7 @@ No. The reflection carries the big torus to the other big torus. But it moves th
 
 ## From a subgroup to a covering
 
-Let $X$ be a space that [can be unfolded](/read/dev.top.coverings.universal.map-of-walks). The points of the unfolded space are the walks from $x$, up to deformation. Now let $H$ be any subgroup of the group of loops at $x$. *Count two walks to the same place as one if they differ by a loop in $H$*: go out along the one and back along the other, and require that this loop belongs to $H$.
+Let $X$ be path connected and locally path connected, let $x$ be a point of it, and let every point have a neighbourhood whose loops can be pulled to a point in $X$. Then $X$ [can be unfolded](/read/dev.top.coverings.universal.map-of-walks). The points of the unfolded space are the walks from $x$, up to deformation. Now let $H$ be any subgroup of the group of loops at $x$. *Count two walks to the same place as one if they differ by a loop in $H$*: go out along the one and back along the other, and require that the class of this loop belongs to $H$.
 
 :::pause
 What do you get if $H$ contains only the neutral element? And if $H$ is the whole group?
@@ -60,7 +60,11 @@ What do you get if $H$ contains only the neutral element? And if $H$ is the whol
 In the first case two walks count as one only if they are homotopic. This is the unfolded space. In the second case all walks to the same place count as one. A point is then just a place, and one gets $X$ itself.
 :::
 
-Which walks from $x$ have a closed lift now? Those that count as standing still, and these are the loops in $H$. *So every subgroup occurs.* The number of sheets [is the index of $H$](/read/dev.top.coverings.criterion.two-impossible-roots).
+Is this a covering of $X$? The points of the new space are classes of points of the unfolded space, and its open sets are those whose inverse images are open. Let $U$ be a small open set below in which any two points are joined by a path and whose loops can be pulled to a point in $X$. If two walks end at one place of $U$, one may add the same path in $U$ to both of them: they count as one before exactly if they do so after it, for in the loop out and back the added piece cancels. *So whole sheets over $U$ are made one, or nothing of them.* Each group of such sheets gives one copy of $U$. And the new space is path connected, for the unfolded space is.
+
+Let $e$ be the class of standing still. Which loops at $x$ have a closed lift from $e$? Those that count as standing still, and these are the loops whose class lies in $H$. *So every subgroup occurs.* The number of sheets [is the index of $H$](/read/dev.top.coverings.criterion.two-impossible-roots).
+
+What if $H$ lies in another subgroup $K$? Send each class of walks for $H$ to the class for $K$ that contains it. Every class for $K$ is reached. Over a small $U$ as above whole sheets go to whole sheets, each as a copy, for the place below stays the same. *So the space for $H$ is a covering of the space for $K$*, and over each place of $X$ it has at least as many points.
 
 ## From a covering to a subgroup
 
@@ -84,10 +88,10 @@ Let $X$ be path connected and locally path connected, and let every point have a
 
 (a) For every subgroup $H$ of $\pi_1(X, x)$ there are a covering $p$ from a path connected $E$ to $X$ and a point $e$ over $x$ such that $H$ consists of the loops whose lift from $e$ is closed.
 
-(b) Two coverings with path connected spaces above are isomorphic exactly if their subgroups are conjugate, for any choice of the points over $x$.
+(b) Take two coverings with nonempty path connected spaces above, and choose a point over $x$ in each of them. The coverings are isomorphic exactly if the subgroups of these two points are conjugate.
 :::
 
-The interesting half of (b) is this: *conjugate subgroups give the same covering.* By choosing another point over $x$ we may assume that the subgroups are equal. Then [the criterion for lifting maps](/read/dev.top.coverings.criterion.two-impossible-roots) applies twice. The map $p$ has a lift $\varphi$ from $E$ to $E'$ with $\varphi(e) = e'$. And $p'$ has a lift $\psi$ back, with $\psi(e') = e$.
+One half of (b) is short. An isomorphism $\varphi$ carries lifts from $e$ to lifts from $\varphi(e)$, and its inverse carries them back. So $H_e = H_{\varphi(e)}$, and this is conjugate to $H_{e'}$ for every other point $e'$ over $x$ in the same space. The interesting half is this: *conjugate subgroups give the same covering.* By choosing another point over $x$ we may assume that the subgroups are equal. Then [the criterion for lifting maps](/read/dev.top.coverings.criterion.two-impossible-roots) applies twice. The map $p$ has a lift $\varphi$ from $E$ to $E'$ with $\varphi(e) = e'$. And $p'$ has a lift $\psi$ back, with $\psi(e') = e$.
 
 :::pause
 Why is $\psi \circ \varphi$ the identity?
@@ -114,7 +118,7 @@ This was your guess. Did you find twelve?
 :::
 
 :::note
-*The circle.* Its loops form the group $\mathbb Z$, and the subgroups are the multiples of $n$. For $n \ge 1$ one gets the circle that goes $n$ times around, and for the subgroup with the only element $0$ the endless line. There are no other coverings in one piece.
+*The circle.* Its loops form the group $\mathbb Z$, and the subgroups are the multiples of $n$. For $n \ge 1$ one gets the circle that goes $n$ times around, and for the subgroup with the only element $0$ the endless line. Up to isomorphism there are no other coverings with a nonempty space above in one piece.
 :::
 
 ::drills count-the-coverings
@@ -124,11 +128,11 @@ This was your guess. Did you find twelve?
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A covering in one piece with a marked point above is named by a subgroup, the loops below with a closed lift. Every subgroup occurs, if the space can be unfolded.
+- A covering in one piece with a marked point $e$ over $x$ is named by a subgroup: the classes of the loops at $x$ whose lift from $e$ is closed. If the space below is as in the theorem, every subgroup occurs.
 - The number of sheets is the index.
-- Another marked point gives a conjugate subgroup. So without a marked point conjugate subgroups mean the same covering.
-- The space above alone does not name the covering. All coverings of a torus with finitely many sheets in one piece are tori.
-- Large coverings belong to small subgroups.
+- Another marked point gives a conjugate subgroup. Let the space below be path connected and locally path connected. Then two coverings with nonempty path connected spaces above are isomorphic exactly if their subgroups for points over the same $x$ are conjugate.
+- The space above alone does not name the covering. If a covering of a torus is in one piece and has a finite number $n \ge 1$ of sheets, the space above is a torus.
+- If $H$ is a part of $K$, the space that belongs to $H$ is a covering of the one that belongs to $K$. Over the space below it has at least as many sheets.
 :::
 
 ## Problems
@@ -150,7 +154,7 @@ Write $(m, n)$ for the motion. First $(m', n')$ and then $(m, n)$ gives $(m + m'
 
 (b) *There are three, and one of them is a torus.* A homomorphism from $K$ to the group with two elements is determined by its values at $(1, 0)$ and $(0, 1)$. The three nontrivial choices occur: $m$, $n$ and $m + n$ modulo $2$ are homomorphisms, since $(-1)^m n'$ and $n'$ have the same remainder. So there are three subgroups of index two. They are normal, so each is conjugate only to itself.
 
-For a subgroup $H$ the covering is the plane modulo $H$. If $H$ consists of the motions with even $m$, these are the shifts by $(m, n)$ with even $m$, and one gets a torus. The other two subgroups contain $(1, 0)$ and $(0, 2)$, or $(1, 1)$ and $(0, 2)$. In both cases the two products differ in the second coordinate, by $4$. So these subgroups are not commutative. They are the groups of loops of the spaces above, so these are no tori. (They are Klein bottles again.)
+For a subgroup $H$ the covering is the plane modulo $H$. For the same small discs give the sheets, and a loop whose lift to the plane leads from $u$ to $k u$ has a closed lift from the class of $u$ exactly if $k \in H$. If $H$ consists of the motions with even $m$, these are the shifts by $(m, n)$ with even $m$, and one gets a torus. The other two subgroups contain $(1, 0)$ and $(0, 2)$, or $(1, 1)$ and $(0, 2)$. In both cases the two products differ in the second coordinate, by $4$. So these subgroups are not commutative. They are the groups of loops of the spaces above, so these are no tori. (They are Klein bottles again. If $n$ is even for all motions of $H$, the map $(x, y) \mapsto (x, \frac y2)$ carries the motions of $H$ to those of $K$. If $m + n$ is even, $(x, y) \mapsto (x, \frac{y - 1/2}2)$ does so. Hence the spaces of orbits are homeomorphic.)
 
 (c) No. The group of loops of the space above is isomorphic to a subgroup of that below. But $\mathbb Z \times \mathbb Z$ is commutative and $K$ is not.
 :::
@@ -162,7 +166,7 @@ Let $\ell$ be a prime number.
 
 (b) Conclude that there are exactly $\ell + 1$ such subgroups, without using $\sigma(\ell)$. Describe them by one equation each.
 
-(c) Let $\ell = 3$. Draw the four ways to paint the squared paper with three colours.
+(c) Let $\ell = 3$. For each of the four subgroups paint the squared paper with three colours, so that two squares have the same colour exactly if a shift of the subgroup leads from one to the other. Draw the four patterns. Patterns that differ only by an exchange of the colours count as one.
 +++ hint
 For (a), what is the order of an element in a group with $\ell$ elements?
 +++ hint

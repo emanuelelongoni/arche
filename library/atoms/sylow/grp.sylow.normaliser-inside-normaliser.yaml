@@ -13,6 +13,16 @@ source:
   first: 185
   last: 191
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The lemma deals with Sylow $p$- and $q$-subgroups of $G$ and of the normaliser of one of them.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_G(P)$ and the conclusion $N_G(P)\le N_G(Q)$ use the definition of the normaliser of a subgroup.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The integers $n_q(G)$ and $n_p(G)$ are the numbers of Sylow subgroups to which the counting theorem's divisibility and congruence restrictions apply.
 relations:
 - relation: same-idea-as
   target: grp.sylow.false-every-allowed-count-occurs

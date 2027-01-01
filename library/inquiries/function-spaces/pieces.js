@@ -29,7 +29,7 @@ export const pieces = {
     const draw = () => {
       copy.setAttribute("d", join(X.teeth(n, h, p).map(at)));
       const r = X.toothed(n, h, p), m = X.moods(r);
-      [r.gap.toFixed(2), r.area.toFixed(3), r.length.toFixed(2)].forEach((v, i) => {
+      X.judgeNumbers(r).forEach((v, i) => {
         card[i].querySelector("b").textContent = v;
         card[i].querySelector("i").textContent = mood[m[i]];
         card[i].dataset.mood = m[i];
@@ -45,7 +45,7 @@ export const pieces = {
     box.append(pair);
     const land = picture(pair, "0 0 340 280", "The line of the person, the line of the dog, and the leash"), svg = picture(pair, "0 0 350 335", "The square of all pairs of places"), says = line();
     let leash = 1.2, pos = [0, 0];
-    const at = ([x, y]) => [12 + 39 * x, 210 - 50 * y], Q = 290, sq = ([s, t]) => [44 + Q * s, 306 - Q * t];
+    const at = ([x, y]) => [12 + 39 * x, 198 - 39 * y], Q = 290, sq = ([s, t]) => [44 + Q * s, 306 - Q * t];
     S("path", { d: join(X.lines.person.map(at)), class: "leash__line" }, land);
     S("path", { d: join(X.lines.dog.map(at)), class: "leash__line leash__line--dog" }, land);
     const rope = S("line", { class: "leash__rope" }, land), A = dot(land, [0, 0], 9, "leash__person"), B = dot(land, [0, 0], 9, "leash__dog");
@@ -71,13 +71,12 @@ export const pieces = {
       });
       dark.setAttribute("d", d);
     };
-    const hand = grip(svg, { label: () => `Person at ${Math.round(100 * pos[0])} percent, dog at ${Math.round(100 * pos[1])} percent of the way`, cls: "leash__hand", step: 6, at: () => sq(pos), to: ([x, y]) => {
+    const hand = grip(svg, { label: () => `Person ${X.shareWords(pos[0])}, dog ${X.shareWords(pos[1])}`, cls: "leash__hand", step: 6, at: () => sq(pos), to: ([x, y]) => {
       const goal = [(x - 44) / Q, (306 - y) / Q];
       // In several short pulls, so that the trail shows the way.
       for (let k = 0; k < 12; k++) {
-        const next = X.pull(pos, [pos[0] + (goal[0] - pos[0]) / (12 - k), pos[1] + (goal[1] - pos[1]) / (12 - k)], leash);
-        if (next[0] === pos[0] && next[1] === pos[1]) continue;
-        way.push((pos = next));
+        const next = X.pull(pos, [pos[0] + (goal[0] - pos[0]) / (12 - k), pos[1] + (goal[1] - pos[1]) / (12 - k)], leash, way);
+        pos = next;
       }
       draw();
     } });
@@ -137,12 +136,12 @@ export const pieces = {
       if (pos[0]) (turns++, course.push([pos[0] / 200, pos[1]]));
       draw();
     };
-    box.append(side(buttons([["Sail a little", go(8)], ["Sail to the bank", go(200)], ["Turn", turn], ["Begin again", again]]), says, choice(Object.entries(X.channels).map(([k, v]) => [k, v.name]), name, (n) => ((name = n), again()))));
+    box.append(side(buttons([["Sail a little", go(8)], ["Sail on as far as you can", go(200)], ["Turn", turn], ["Begin again", again]]), says, choice(Object.entries(X.channels).map(([k, v]) => [k, v.name]), name, (n) => ((name = n), again()))));
     draw();
   },
 
   forest(box) {
-    const svg = picture(box, "0 0 640 380", "A walk with five points, and the narrowest strip into which it fits"), says = line(), U = 200;
+    const svg = picture(box, "0 0 640 380", "A walk with five points, between two parallel lines at its least width"), says = line(), U = 200;
     let P = [[0.5, 0.75], [1.05, 1.15], [1.6, 0.8], [2.1, 1.2], [2.65, 0.85]];
     const at = ([x, y]) => [U * x, U * y], strip = S("path", { class: "forest__strip" }, svg), edges = S("path", { class: "forest__edges" }, svg), way = S("path", { class: "forest__way" }, svg);
     const hands = P.map((_, i) => grip(svg, { label: () => `Point ${i + 1} of 5`, cls: "forest__hand", step: 4, at: () => at(P[i]), to: ([x, y]) => ((P[i] = [clamp(x / U, 0.1, 3.1), clamp(y / U, 0.1, 1.8)]), draw()) }));
@@ -159,7 +158,7 @@ export const pieces = {
   },
 
   late(box) {
-    const svg = picture(box, "-330 -230 660 460", "Signs on the ice, and two movements from the same start"), says = line(), at = ([x, y]) => [105 * x, -105 * y];
+    const svg = picture(box, "-330 -270 660 540", "Signs on the ice, and two movements from the same start"), says = line(), at = ([x, y]) => [105 * x, -105 * y];
     let name = "round", delay = 0.2;
     const signs = S("path", { class: "late__signs" }, svg), tips = S("g", {}, svg), true_ = S("path", { class: "late__true" }, svg), hers = S("path", { class: "late__hers" }, svg), start = dot(svg, [0, 0], 8, "late__start"), end = dot(svg, [0, 0], 8, "late__end");
     const rink = () => {
@@ -187,7 +186,7 @@ export const pieces = {
   },
 
   clocks(box) {
-    const svg = picture(box, "0 0 420 210", "The hour hands of the two clocks at the end of the time"), says = line();
+    const svg = picture(box, "0 0 420 210", "The hour hands of the two clocks at the end of the time, turned so that the right one points to twelve"), says = line();
     let rate = 10, T = 100, allowed = 0.1;
     const R = 80, C = [210, 105], tip = (a) => [C[0] + R * Math.sin(a), C[1] - R * Math.cos(a)];
     S("circle", { cx: C[0], cy: C[1], r: 96, class: "clocks__dial" }, svg);
@@ -219,12 +218,12 @@ export const pieces = {
       return c.querySelector("b");
     });
     const draw = () => {
-      const f = X.families[name], z = X.screwAt(v), times = name === "clock" ? X.range(201).map((k) => k / 20) : [0, z, 2 * z, 10], g = f.gap(z, time);
+      const f = X.families[name], z = X.screwAt(v), times = f.times(z), g = f.gap(z, time);
       curve.setAttribute("d", join(times.map((t) => at([t, f.gap(z, t)]))));
       mark.setAttribute("d", join([at([time, 0]), at([time, 2])]));
       move(end, at([time, g]));
-      [g, f.upTo(z, 10), f.ever()].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
-      says.textContent = `The screw stands at z = ${+z.toPrecision(2)}. Your time is ${time.toFixed(1)}.`;
+      [g, f.upTo(z, 10), f.ever(z)].forEach((x, i) => (out[i].textContent = X.gapWords(x)));
+      says.textContent = `The screw stands at z = ${z}. Your time is ${time.toFixed(1)}.`;
     };
     box.append(side(cards, says, slider("Screw, towards 0", 0, 3, 0.05, v, (x) => ((v = x), draw())), slider("Your time", 0, 10, 0.1, time, (x) => ((time = x), draw())), choice(Object.entries(X.families).map(([k, f]) => [k, f.name]), name, (n) => ((name = n), draw()))));
     draw();

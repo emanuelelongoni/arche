@@ -15,3 +15,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The question starts from the sixteen binary operations on $\lbrace0,1\rbrace$, described by the four values $0\ast0$, $0\ast1$, $1\ast0$ and $1\ast1$.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Part (a) asks which of the sixteen operations satisfy the defining associativity law.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Part (a) also asks which of them satisfy the defining symmetry condition for a commutative operation.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Part (a) asks which operations have a neutral element, and part (b) compares those with the associative operations.

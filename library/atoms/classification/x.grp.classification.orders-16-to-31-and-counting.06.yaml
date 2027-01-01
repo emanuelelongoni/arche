@@ -15,3 +15,10 @@ task:
   form: compute
 references:
 - grp.classification.eg-census-of-small-groups
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The condition to be listed involves Euler's function of each $n$ up to $50$.
+- atom: grp.classification.eg-census-of-small-groups
+  capability: read
+  reason: The comparison uses the census values of the number of groups of each order.

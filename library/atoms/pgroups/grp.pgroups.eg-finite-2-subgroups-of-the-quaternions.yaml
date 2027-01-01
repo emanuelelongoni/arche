@@ -18,3 +18,16 @@ references:
 - grp.abelian.false-finite-subgroup-of-division-ring-cyclic
 - grp.actions.cauchy
 - grp.pgroups.dihedral-quaternion-semidihedral
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The assertion that a finite subgroup of even order contains $-1$ uses Cauchy's theorem for the prime $2$.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: Once $-1$ is the only involution, the main theorem makes a finite $2$-subgroup of $\mathbb{H}^{\times}$ cyclic or generalised quaternion.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The element $\zeta = \cos(2\pi/2^{n-1}) + i \sin(2\pi/2^{n-1})$ and its order $2^{n-1}$ come from the theorem on roots of unity.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: Identifying the constructed subgroup with $Q_{2^n}$ uses the definition by the pair data $(-1,\ 2^{n-2})$.

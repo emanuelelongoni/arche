@@ -43,6 +43,22 @@ references:
 - tech.define-the-smallest-such-object
 - tech.subdirect-embedding
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The proof uses the lower central series $\gamma_i(G)$ and its recurrence in both parts.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The nilpotency of $G/\gamma_k(G)$ and the formula $\gamma_i(G/R)=\gamma_i(G)R/R$ come from this homomorphism theorem.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (a) speaks of the class $d$ of $G/R$, while part (b) concludes that $D_\infty$ is not nilpotent.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The computation of $[r^a,g]$ for $g=r^b s$ and the definition of $\gamma_{i+1}$ use commutators.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The quotient $D_\infty/\langle r^2\rangle$ has every element squaring into the subgroup, so the quotient is abelian.
 annotations:
   technique_note:
   - '[[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]]

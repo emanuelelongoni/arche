@@ -32,3 +32,16 @@ references:
 - grp.extensions.permutation-character
 - grp.pgroups.order-p-squared
 - grp.zoo.q8-versus-d4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first witness is the dihedral group $D_4$, whose elements label the displayed table.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matching group is the quaternion group $Q_8$, whose elements are put beside those of $D_4$ in the table.
+- atom: x.grp.extensions.characters.02.solution
+  capability: state
+  reason: The displayed character values for $D_4$ and $Q_8$ are the ones derived in that exercise solution.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The claim that $D_4$ and $Q_8$ are not isomorphic uses the different numbers of elements of order $2$ given there.

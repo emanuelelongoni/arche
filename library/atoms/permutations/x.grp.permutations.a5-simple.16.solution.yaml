@@ -52,6 +52,28 @@ references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.subgroups-of-a5
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'It gives that the order of each element of $K$ divides $12$, and it yields the quotient $12 / 6 = 2$ for the index $[K : L]$.'
+- atom: grp.permutations.a5-census
+  capability: read
+  reason: The census of $A_5$ identifies the nonidentity elements as double transpositions, $3$-cycles and five-cycles, which explains why $K$ contains no five-cycle and only the first two types.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It says that $A_5$ consists of the even permutations of the five points, so an element proved even lies in the subgroup $L$ defined inside $A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The step recalling that a double transposition fixes exactly one point needs the definition of fixed points and cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The sign rule for cycles lets one read from the listed products which of the six permutations mapping the set with $b$ and $c$ to itself are even.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: 'Since $[K : L] = 2$, this theorem makes $L$ normal in $K$ and gives $h L h^{-1} = L$ for every $h$ in $K$.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It rewrites the conjugate of a cycle by applying $h$ to its entries, and similarly shows that $y s y^{-1}$ fixes $y(i)$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a) h^{-1}$

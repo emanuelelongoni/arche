@@ -15,3 +15,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The group $G$ is assumed finite solvable.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is a minimal normal subgroup of $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Both alternatives speak of whether $N$ lies in every maximal subgroup of $G$.
+- atom: grp.products.complement
+  capability: read
+  reason: The second alternative asks whether $N$ has a complement in $G$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first decision concerns $N = \lbrace \pm 1 \rbrace$ in $Q_8$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The second decision concerns $N = V_4$ in $S_4$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The second decision takes $S_4$ and its subgroup $V_4$.

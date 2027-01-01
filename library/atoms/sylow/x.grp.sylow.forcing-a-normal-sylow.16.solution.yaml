@@ -35,6 +35,31 @@ references:
 - grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
 - tech.ask-for-the-converse
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: The $If$ direction is exactly the theorem that a forced order has a normal Sylow subgroup.
+- atom: grp.sylow.arithmetic-condition
+  capability: apply
+  reason: The assumption that $p^a q^b$ is not forced at $p$ produces a divisor $q^j \equiv 1 \pmod p$ used to choose the field size.
+- atom: fld.power.one-field
+  capability: apply
+  reason: It supplies the field $F$ with $q^j$ elements that the construction needs.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes the multiplicative group of $F$ cyclic of order $q^j - 1$, so a $\zeta$ of order $p$ exists.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It produces an element of multiplicative order $p$ in a cyclic group whose order $q^j - 1$ is divisible by $p$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The pairs $(x, i)$ with multiplication $(x, i)(y, l) = (x + \zeta^i y, i + l)$ form the semidirect product $H = F \rtimes C_{p^a}$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The subgroup $P = \lbrace ((0, i), e) \rbrace$ has order $p^a$, so it is a Sylow $p$-subgroup.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: Every group of order $30$ has a normal Sylow $5$-subgroup, which is the counterexample to replacing $q^b$ by $m = 6$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]], [[tech.build-a-semidirect-product]].'

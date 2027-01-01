@@ -12,3 +12,10 @@ source:
   last: 478
 references:
 - grp.products.order-in-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The claim concerns an element of the infinite product $\prod_i G_i$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis and conclusion speak of every element having finite order.

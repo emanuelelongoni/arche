@@ -8,7 +8,15 @@
     scope: To be written.
 - id: corner
   place: Count the diagonals
-  claim: For $n \ge 2$ and the matrices $e_k = 1 + E_{k,k+1}$ over the integers the commutator $[\dots[[e_1, e_2], e_3], \dots, e_{n-1}]$ is $1 + E_{1,n}$.
+  claim: For $n \ge 2$ and the matrices $e_k = 1 + E_{k,k+1}$ over the integers let $w_1 = e_1$ and $w_k = [w_{k-1}, e_k]$ for $2 \le k < n$. Then
+    $w_{n-1} = 1 + E_{1,n}$. For $n \ge 5$ one has $[[e_1, e_2], [e_3, e_4]] = 1 + E_{1,5}$.
+  lean:
+    status: open
+    scope: To be written.
+- id: equality-of-depths
+  place: Note on equality in "Depths add in every group"
+  claim: For the group of the triangular matrices with $n$ rows, ones on the diagonal and entries in a field one has $[\gamma_i, \gamma_j] = \gamma_{i+j}$
+    for all $i, j \ge 1$.
   lean:
     status: open
     scope: To be written.
@@ -16,6 +24,13 @@
   place: A law with three terms
   claim: With $[a,b] = aba^{-1}b^{-1}$ and ${}^ga = gag^{-1}$ the identity ${}^{y}[[y^{-1}, x], z] \cdot {}^{z}[[z^{-1}, y], x] \cdot {}^{x}[[x^{-1}, z],
     y] = e$ holds in every group.
+  lean:
+    status: open
+    scope: To be written.
+- id: other-convention
+  place: Note on other books in "A law with three terms"
+  claim: With $[a,b]_r = a^{-1}b^{-1}ab$ and $a^b = b^{-1}ab$ the factor $[[x, y^{-1}]_r, z]_r^y$ becomes ${}^{y}[[y^{-1}, x], z]$ if $x^{-1}, y^{-1}, z^{-1}$
+    are put in the places of $x, y, z$, where $[a,b] = aba^{-1}b^{-1}$ and ${}^ga = gag^{-1}$.
   lean:
     status: open
     scope: To be written.

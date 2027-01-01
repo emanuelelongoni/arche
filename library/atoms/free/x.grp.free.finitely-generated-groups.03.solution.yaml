@@ -15,6 +15,22 @@ techniques: []
 references:
 - grp.free.fg-quotients-and-extensions
 - grp.free.schreier-lemma
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: It lets the proof write $k=[G:H]$ and speak of the $k-1$ chosen representatives other than $e$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: It explains that a left coset $tH$ consists of the products $th$ with $h \in H$, so every $g$ can be written $g=th$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: It supplies a set $T$ with exactly one element from each left coset, chosen with $e$ in the coset $H$ itself.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: It defines $d(H)$ and the finite generatedness that the proof establishes for $G$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It identifies $H=\langle Y\rangle$ with the words in $Y$, so every $g=th$ lies in $\langle (T\setminus\lbrace e\rbrace)\cup Y\rangle$.
 annotations:
   technique_note:
   - None from the registry. The solution writes each element as a coset representative times an element

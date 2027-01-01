@@ -26,3 +26,13 @@ references:
 - grp.linear.isometry-determined-by-three-points
 - grp.linear.order-of-gl
 - grp.linear.projective-frames
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line
+  capability: read
+  reason: The basis-rescaling proof is followed for its treatment of $\infty$ and for the explanation that the third line ties the two free scalars together.
+- atom: grp.linear.pgl2-sharply-three-transitive.proof-send-three-points-to-zero-one-infinity
+  capability: read
+  reason: The normalising proof is followed for its reduction to $(\infty, 0, 1)$ and for the formula of statement 2 that it hands over.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The comparison checks the order of $PGL_2(\mathbb{F}_q)$ against the quoted value $(q^2 - 1)(q^2 - q)/(q - 1)$.

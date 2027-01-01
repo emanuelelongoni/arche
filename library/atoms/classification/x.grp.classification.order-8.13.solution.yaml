@@ -44,6 +44,28 @@ references:
 - grp.pgroups.order-p-cubed
 - tech.rule-out-cyclic-central-quotient
 - tech.split-cases-by-largest-element-order
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The whole argument replaces the largest element order by the order of $Z=Z(G)$ and uses the definition of the centre.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement that $|Z|$ divides $8$ is Lagrange's theorem.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre cannot have order $1$ because a group of order $2^3$ has non-trivial centre.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: When $|Z|=4$ the quotient has order $2$, hence is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre forces $G$ to be abelian, so $|Z|=4$ is a dead end.
+- atom: grp.classification.order-8.proof-largest-element-order
+  capability: apply
+  reason: The comparison with the largest-order branches and with the leaves $C_8$, $C_4$ times $C_2$ and $C_2^3$ uses the largest-order proof as the other tree.
+- atom: grp.classification.nonabelian-order-8.proof-through-the-centre
+  capability: apply
+  reason: The branch $|Z|=2$ and the separation of $D_4$ from $Q_8$ by counting cosets that square to $z$ come from the centre proof of the non-abelian classification.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] for the dead end at a centre of order 4; [[tech.split-cases-by-largest-element-order]]

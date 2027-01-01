@@ -24,3 +24,16 @@ source:
 references:
 - grp.actions.number-of-conjugates
 - grp.cosets.centraliser
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: 'The presentation $D_n = \lbrace r^i, r^i s : 0 \le i < n \rbrace$ and the relation $s r s^{-1} = r^{-1}$ come from this definition.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser of $\langle s \rangle$ and of a subgroup $\lbrace e, x \rbrace$ of order $2$ is what is computed in both parities.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: For $n$ odd the single orbit of $n$ reflection subgroups gives normaliser order $2n / n = 2$, and for $n$ even the orbit of size $n/2$ gives $2n / (n/2) = 4$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The last identification uses that the normaliser of $\lbrace e, x \rbrace$ is the centraliser of $x$.

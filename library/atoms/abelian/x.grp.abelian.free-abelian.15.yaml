@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of free on $X$ speaks of extending a map to exactly one homomorphism $G\to Q$, so homomorphisms must be understood.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The groups $\mathbb{Z}$ and $\mathbb{Z}^2$ with their elements $e_1,e_2$ are the free abelian groups under discussion, so their basis notation must be understood.

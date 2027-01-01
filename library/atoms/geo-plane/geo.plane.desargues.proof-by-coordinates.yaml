@@ -23,6 +23,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: It allows solving $ta+(1-t)b=1$ for $t$ and dividing by $1-a$, $1-b$ and $1-c$ in the field $K$.
+- atom: geo.affine.flat
+  capability: read
+  reason: The conclusion reads $P=-\frac{\lambda_2}{\lambda_1}Q-\frac{\lambda_3}{\lambda_1}R$ with coefficients summing to $1$ as saying that $P,Q,R$ lie on one line.
+- atom: geo.affine.independent
+  capability: read
+  reason: The equality of coordinates of $P$ on $AB$ and on $A'B'$ uses that $A$ and $B$ are linearly independent.
 proves: geo.plane.desargues
 parts:
 - id: idea

@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: Both parts ask about subgroups of index $2$ and their number.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (a) is stated according to whether a Sylow $2$-subgroup of $G$ is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two cases in part (a) are that the Sylow $2$-subgroup is cyclic or not.

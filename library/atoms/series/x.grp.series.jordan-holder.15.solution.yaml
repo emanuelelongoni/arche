@@ -27,6 +27,25 @@ references:
 - grp.sylow.normal-iff-unique
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Part (a) uses $KN/N\cong K/(K\cap N)$ for the normal subgroup $N$ and subgroup $K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $|KN/N|$ to divide both $|K|=|N|$ and $[G:N]$.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Part (b) starts from $m_S(G)=m_S(N)+m_S(G/N)$ for every simple group $S$.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: It gives that the orders of the composition factors of $N$ multiply to $|N|$, and similarly for $G/N$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The multiplicities $m_S$ and the composition factors occur throughout the count in part (b).
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A composition factor $S$ is simple and hence not trivial, so $|S|>1$ has a prime factor.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] in (a). [[tech.assemble-from-normal-subgroup-and-quotient]]

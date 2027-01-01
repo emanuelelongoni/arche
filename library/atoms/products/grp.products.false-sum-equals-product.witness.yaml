@@ -13,3 +13,13 @@ source:
 refutes: grp.products.false-sum-equals-product
 references:
 - grp.products.cardinality-of-products
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Membership in the direct sum is exactly what the sequence $(1, 1, 1, \dots)$ fails.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The sequence $(1, 1, 1, \dots)$ lies in the product of countably many copies of $C_2$, so the product of an infinite family must be known.
+- atom: grp.products.support
+  capability: read
+  reason: The sequence lies outside the direct sum because it has infinite support.

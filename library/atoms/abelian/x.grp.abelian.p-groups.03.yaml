@@ -17,3 +17,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $A$ is assumed to be a finite abelian $p$-group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element $u$ and the symbol $|u|$ in part (c) refer to the largest element order.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The statements use the subgroups $\langle v \rangle$ and $\langle u \rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) supposes that $\langle v \rangle$ is a direct factor of $A$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (b) speaks of complements of $\langle u \rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks whether any two complements are isomorphic.

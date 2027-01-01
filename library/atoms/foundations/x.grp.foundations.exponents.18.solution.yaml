@@ -23,6 +23,25 @@ references:
 - grp.foundations.false-squares-form-subgroup
 - grp.zoo.a4
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (a) uses the six elements of $S_3$, the three transpositions of order $2$, and the two $3$-cycles $c$ and $c^2$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: Part (b) takes the permutations $(2\,3\,4)$ and $(1\,2\,4)$ in $A_4$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products $tu=(i\,k\,j)$, $ab=(1\,3\,4)$ and $ba=(1\,2\,3)$ are computed by following points through the cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: A $3$-cycle has order $3$, which gives $(tu)^3=e$ and shows that $a$, $b$ and $ab$ have order $3$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The proof uses powers of a transposition of order $2$ in $t^3u^3=tu$, and the assertion that two powers of one element commute, both through the laws of exponents.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The observation that $ct=t$ would give $c=e$ cancels the transposition $t$ on the right.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

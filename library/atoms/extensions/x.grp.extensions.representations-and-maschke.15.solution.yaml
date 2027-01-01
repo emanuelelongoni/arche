@@ -30,6 +30,19 @@ references:
 - grp.extensions.schur-lemma
 - grp.series.jordan-holder
 - tech.commute-with-an-irreducible-action
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: One checks that each projection $p_i$ commutes with the action, using that every $U_j$ is invariant.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: It shows that the space of homomorphisms $X\to U_i$ is $0$ if $U_i\not\cong X$ and is one-dimensional if $U_i\cong X$.
+- atom: grp.extensions.kernel-and-image-invariant
+  capability: apply
+  reason: Its second item makes $\varphi^{-1}T$ a homomorphism of representations from $X$ to itself.
+- atom: lin.maps.concatenate
+  capability: apply
+  reason: Bases of the summands of a direct sum form a basis, so $\dim H=\sum_i\dim H_i$.
 annotations:
   technique_note:
   - '[[tech.commute-with-an-irreducible-action]].'

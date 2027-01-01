@@ -17,3 +17,16 @@ references:
 - grp.zoo.dn
 - grp.zoo.dn-subgroup-count
 - grp.zoo.dn-subgroups
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example works in $D_n=\langle r,s\rangle$ of order $2n$ for $n\ge 3$.
+- atom: grp.zoo.dn-subgroups
+  capability: read
+  reason: The list of rotation subgroups $\langle r^k\rangle$ and subgroups $\langle r^k,r^i s\rangle$ comes from the subgroup theorem for $D_n$.
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: The totals $d(n)+\sigma(n)$ and the values $3+7=10$, $2+6=8$, $4+12=16$ use the dihedral subgroup count.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: The counts $6$, $3$ and $7$ of normal subgroups come from the list of normal subgroups of $D_n$.

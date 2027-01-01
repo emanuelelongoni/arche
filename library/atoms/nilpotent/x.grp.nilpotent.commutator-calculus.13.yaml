@@ -19,3 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypotheses and conclusions use the derived subgroup $G'$ and the quotient by it.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The claims concern the terms $\gamma_i$ of the lower central series.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/G'$ and the hypothesis that it is cyclic require the quotient group construction.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) assume that $G/G'$ is cyclic.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (c) deduces cyclicity when the group $G$ is nilpotent.

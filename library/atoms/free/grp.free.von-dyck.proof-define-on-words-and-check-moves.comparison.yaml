@@ -23,3 +23,10 @@ source_proof_group:
 references:
 - grp.free.model-gives-lower-bound.proof-define-the-map-on-normal-forms
 - grp.free.presentation-is-largest-model
+requires:
+- atom: grp.free.von-dyck.proof-factor-through-the-quotient
+  capability: read
+  reason: The comparison describes this as the structural factoring proof using universal properties and no inspection of words.
+- atom: grp.free.von-dyck.proof-define-on-words-and-check-moves
+  capability: read
+  reason: The comparison describes this as the word proof, which checks moves and explains why relators suffice.

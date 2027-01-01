@@ -18,6 +18,22 @@ references:
 - grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator
 - grp.foundations.order-of-element
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In discussing line E, the solution uses that normality of $H$ only yields equality of the left and right cosets $g^rH$ and $Hg^r$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equivalence $g^rH=H$ exactly when $g^r \in H$ is the coset equality test with the identity coset.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The product in line B lies in $H$ because $H$ is a subgroup and therefore closed under products.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: In the finite case of the last paragraph, $g^{|g|}=e$ follows from the definition of the order of $g$.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: The discussion of line H and of the finite case refers to the order of the subgroup $H$ as a group.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'

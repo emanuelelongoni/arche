@@ -26,3 +26,19 @@ source:
   last: 414
 references:
 - grp.permutations.conjugation-relabels
+requires:
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: The example writes out explicitly the six, ten and five subgroups whose existence and counts are asserted in the census of $A_5$.
+- atom: grp.permutations.a5-simple
+  capability: read
+  reason: The claim that none of the $21$ subgroups is normal in $A_5$ is referred to the theorem that $A_5$ is simple.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation $gV_ig^{-1}=V_{g(i)}$ conjugates a double transposition by relabelling its points.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The statements that $x,x^2,x^3,x^4$ are five-cycles and that $x^{j-k}$ cannot fix $1$ use the powers of a cycle.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The example writes its elements as cycles and uses fixed points and double transpositions.

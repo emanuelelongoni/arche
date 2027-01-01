@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The argument uses $C_{p^2}$, $C_m$ and the assertion that a direct product of cyclic groups is never cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Step (3) forms $G = C_{p^2} \times C_m$ and step (4) speaks of a direct product of two cyclic groups.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: Step (3) asserts that $G = C_{p^2} \times C_m$ is abelian, which uses that a cyclic group is abelian.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The assertion in step (3) that the direct product is abelian also uses the criterion for when a product of groups is abelian.

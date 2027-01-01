@@ -13,6 +13,19 @@ source:
 refutes: grp.linear.false-pgl2-four-transitive
 references:
 - grp.linear.cross-ratio
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The points $(\infty, 0, 1, w)$ and $(\infty, 0, 1, w^2)$ and their cross-ratios $w$ and $w^2$ are read in the action on $P^1(\mathbb{F}_4)$.
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: The cross-ratio is unchanged by the action, so the values $w$ and $w^2$ distinguish the two ordered quadruples.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity accounts for the stated order $60$ of $PGL_2(\mathbb{F}_4)$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The failed $4$-transitivity would require a single orbit on the $5 \cdot 4 \cdot 3 \cdot 2 = 120$ ordered quadruples, while the group has order $60$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B11.lean
   declaration: Arche.Lessons.Sol.L4.B11.pgl2_not_four_transitive

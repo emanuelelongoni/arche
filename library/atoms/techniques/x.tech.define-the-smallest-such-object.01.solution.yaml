@@ -36,6 +36,34 @@ references:
 - grp.zoo.d4
 - tech.combine-all-conjugates
 - tech.define-the-smallest-such-object
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Intersecting all subgroups that contain $c=(1\,2\,3\,4)$ and $t=(1\,3)$ produces the smallest such subgroup, since an intersection of subgroups is a subgroup.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The same intersection argument works for normal subgroups because an intersection of normal subgroups is again normal.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The calculations $t c t = (1\,4\,3\,2) = c^{-1}$ and the list of powers and products take place inside the symmetric group $S_4$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Once $t c = c^{-1} t$ is known, the description of $\langle c, t \rangle$ by words reduces every element to $c^i$ or $c^i t$ with $0\le i\le 3$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The list $\lbrace e\rbrace$, $V$, $A_4$, $S_4$ of normal subgroups of $S_4$ leaves only $S_4$ once the subgroup contains the odd permutation $(1\,3)$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The alternating group $A_4$ consists of the even permutations, so the transposition $(1\,3)$ is not in $A_4$ and can lie in no normal subgroup inside it.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The normal closure contains every conjugate of $(1\,3)$, which is the inside description of the smallest normal subgroup containing it.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugacy in $S_4$ is determined by cycle type, so the conjugates of $(1\,3)$ are all the transpositions.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate $S_4$, so any normal subgroup containing all of them is all of $S_4$.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]] (both objects are shown to exist as smallest members of

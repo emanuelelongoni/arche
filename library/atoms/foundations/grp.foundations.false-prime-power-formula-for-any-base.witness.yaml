@@ -12,6 +12,10 @@ source:
   last: 427
 refutes: grp.foundations.false-prime-power-formula-for-any-base
 references: []
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The first witness compares $\varphi(1) = 1$ with $1^1 - 1^0 = 0$, so the reader needs Euler's function.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.primePowerFormulaAnyBase

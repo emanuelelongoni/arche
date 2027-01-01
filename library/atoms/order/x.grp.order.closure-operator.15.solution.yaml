@@ -31,6 +31,19 @@ references:
 - grp.order.well-ordering-theorem
 - tech.enumerate-and-build
 - tech.finitely-many-elements-lie-in-one-member
+requires:
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: The proof writes $K=\langle F\rangle$ with $F$ finite and uses that finite generation by finitely many elements is exactly the condition in (a).
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof passes from a subgroup containing a set to one containing what it generates, as from $\langle\bigcup_i H_i\rangle$ to the containment of $\langle F\rangle$, and the converse uses $\langle x_1,\dots,x_n\rangle\le K$.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The union of the directed family of subgroups $H_J$ is known to be a subgroup by this theorem.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: In (b) the proof uses that among finitely many members of a chain one contains all the others, and in (c) that $H_1\le H_2\le\cdots$ is a chain.
 annotations:
   technique_note:
   - '[[tech.finitely-many-elements-lie-in-one-member]] in (a) and (b). [[tech.enumerate-and-build]] in

@@ -14,3 +14,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: state
+  reason: The question quotes statement 4 about the homomorphism $\alpha \mapsto \alpha_\ast$, so the induced maps and their homomorphism property must be known as stated.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The domain $\operatorname{Aut}(G)$ and the automorphisms studied are group automorphisms, so the group-automorphism notion is required.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The codomain $\operatorname{Aut}(\operatorname{Sub}(G))$ consists of automorphisms of the subgroup poset, which are order isomorphisms onto itself.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The poset $\operatorname{Sub}(G)$ on which those automorphisms act is the set of subgroups ordered by inclusion.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The question asks for the kernel and the order of the image of $\alpha \mapsto \alpha_\ast$, so kernel and image as subgroups must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first group is $C_6$, a cyclic group of order $6$.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The second group $V_4$ is the four-group whose definition and multiplication come from the groups of order $4$.

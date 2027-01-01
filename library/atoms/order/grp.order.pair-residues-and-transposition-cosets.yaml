@@ -30,3 +30,19 @@ source:
   first: 76
   last: 99
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The second case lists the left cosets of the two-element subgroup in $S_3$ and uses the coset notation $xH$.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Both cases work with classes named by representatives and with replacing a name by an equivalent one.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final criterion speaks of when a subgroup is normal and why the two classes fail to define a product.
+- atom: grp.order.quotient-operation-from-binary-compatibility
+  capability: read
+  reason: The summary invokes the theorem that compatibility of both arguments with the relation is exactly what makes an operation on the classes exist.
+- atom: grp.order.congruence-on-group
+  capability: read
+  reason: The theorem on congruences is used to say that coset multiplication works exactly when the subgroup is normal.

@@ -29,6 +29,34 @@ references:
 - grp.sylow.simple-of-order-60
 - grp.zoo.a5
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Since $3$ does not divide $5-1$, a group of order $15$ would be cyclic, so its existence would force an element of order $15$ in $A_5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a permutation is the least common multiple of its cycle lengths, which shows no permutation of five points has order $15$ and that $(1\,2\,3)(4\,5\,6\,7\,8)$ has order $15$.
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: The cycle type of a permutation of five points has total length $5$, which gives the list of possible cycle lengths.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of index $4$ in $A_5$ has order $15$, and the group of order $15$ in the alternative argument would have index $4$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The second argument lets $A_5$ act on the four left cosets of a hypothetical subgroup of order $15$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The action on the four cosets produces a homomorphism from $A_5$ to $S_4$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Simplicity of $A_5$ forces the kernel of this homomorphism to be trivial, since the action is not trivial and the kernel cannot be all of $A_5$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The trivial kernel makes the homomorphism $A_5\to S_4$ injective, so $A_5$ embeds in $S_4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The element of order $15$ in $S_8$ generates a subgroup of order $15$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]] in the second argument of (a). The first argument applies

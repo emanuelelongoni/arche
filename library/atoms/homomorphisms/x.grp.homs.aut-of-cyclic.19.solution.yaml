@@ -28,6 +28,34 @@ references:
 - grp.homs.units-mod-n-decomposition
 - grp.homs.units-mod-odd-prime-power
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.homs.primitive-root
+  capability: read
+  reason: The proof uses what it means for $c$ to be a primitive root modulo $p$ and modulo $p^2$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The reduction from the unit group modulo $p^2$ to the unit group modulo $p$ and the order $p(p-1)$ of the former use the group of unit classes.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: The order of $c$ modulo $p^2$ is a multiple of $p-1$ because its image under reduction has order $p-1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $c$ modulo $p^2$ divides $p(p-1)$, so it is one of two possible values, by Lagrange's theorem.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion of $c^{p-1}$ modulo $p^2$ by the binomial theorem drops the terms with $(tp)^i$ for $i$ at least $2$.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Fermat's theorem gives $g^{p-1}=1+ps$ for some integer $s$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The count of primitive roots modulo $p$ and the count of generators of the cyclic group of order given by Euler's function use the description of generators of a cyclic group.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The equality of Euler's function on $p(p-1)$ with the product of its values on $p$ and $p-1$ uses the decomposition of units modulo coprime factors.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The passage from a generator modulo $p^2$ to a generator modulo $p$, and the calculations with powers of $c$, use preservation of powers by a homomorphism.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'

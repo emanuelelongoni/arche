@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: The listed lines change a normalised section $s$ to $s'$, so the meaning of section and normalisation must be understood.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The notation $B^2(Q,A)$, $C^1(Q,A)$ and $dc_0$ refers to coboundaries and cochain classes defined there.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The lines use the factor set $f_s$ of a section and the formula for changing the section.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The final line concludes that the extension splits, so the meaning of a homomorphic section is needed.

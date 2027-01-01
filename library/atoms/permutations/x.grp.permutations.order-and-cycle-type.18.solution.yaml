@@ -30,6 +30,25 @@ references:
 - grp.permutations.power-of-a-cycle
 - grp.permutations.squares-in-sn
 - tech.bezout-on-exponents
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: It gives the cube of a cycle of length $L$ as one $L$-cycle when $3\nmid L$ and as three $(L/3)$-cycles when $3\mid L$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The condition and its proof are stated through the numbers $m_\ell(\sigma)$ of cycles of each length, which are the data of the cycle type.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The construction uses individual cycles, supports, and the cycle notation $(a_0\,\dots\,a_{\ell-1})$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It supplies the integer $u$ with $3u\equiv1\pmod{\ell}$ used when $\gcd(3,\ell)=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies $(c^u)^3=c^{3u}=c$ from $c^\ell=e$ and the power computations in the proof.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Cycles built on disjoint supports commute, so the cube of their product is the product of their cubes.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] (the inverse $u$ of $3$ modulo $\ell$).'

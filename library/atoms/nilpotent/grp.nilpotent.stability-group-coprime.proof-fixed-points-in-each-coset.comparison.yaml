@@ -22,3 +22,16 @@ source_proof_group:
 - grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset
 references:
 - grp.nilpotent.action-on-frattini-quotient
+requires:
+- atom: grp.nilpotent.stability-group-coprime.proof-induct-on-the-length-and-take-powers
+  capability: reconstruct
+  reason: It is the progression proof whose computation of the orbit and whose formula $a^k(x)=x z^k$ are compared.
+- atom: grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset
+  capability: reconstruct
+  reason: It is the fixed-point proof whose finiteness and prime-order hypotheses are compared with the progression method.
+- atom: grp.actions.fixed-point-exists
+  capability: apply
+  reason: The comparison states and relies on the fact that a group of prime order acting on a set of size prime to the order has a fixed point.
+- atom: grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi
+  capability: recognise
+  reason: Its fixed-point proof makes the same move, fixing a point in each coset of $\Phi$ because the coset size is a power of $p$ and the automorphism has prime order $q\ne p$.

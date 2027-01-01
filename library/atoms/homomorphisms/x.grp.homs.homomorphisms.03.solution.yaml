@@ -16,6 +16,16 @@ references:
 - grp.foundations.subgroup
 - grp.homs.hom-preserves-structure
 - grp.homs.kernel-image-subgroups.proof-subgroup-test
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equality after the blank uses the product rule from right to left, so the definition of a homomorphism is applied.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The equality before the blank says that the inverse of $f(b)$ equals $f(b^{-1})$, which is the inverse-preservation part of this result.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The conclusion that the non-empty set $f(L)$ closed under $x y^{-1}$ is a subgroup is exactly the one-step subgroup test.
 annotations:
   technique_note:
   - None from the registry. The step combines the two defining properties of a homomorphism that the proof

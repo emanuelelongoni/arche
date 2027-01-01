@@ -33,6 +33,34 @@ references:
 - grp.linear.sl2-f3-structure
 - grp.linear.small-projective-groups-by-the-line
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.linear.small-projective-groups-by-the-line
+  capability: apply
+  reason: It says $PSL_2(\mathbb{F}_4)$ is the group of all even permutations of the five points and describes the action of $PSL_2(\mathbb{F}_5)$ on six points.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It bounds the fixed points of a non-identity element of $PGL_2(\mathbb{F}_5)$ by two and links them with the roots used for the order-two element.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: It decomposes a permutation into disjoint cycles and counts fixed points as cycles, as used on the five and six point actions.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Evenness rules out a single transposition and makes an order-two element of $PSL_2(\mathbb{F}_4)$ a product of two disjoint transpositions.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It turns order $5$ on six points into a $5$-cycle and excludes cycle types whose lcm of lengths is not the given order.
+- atom: grp.linear.sl2-f3-structure.proof-count-elements-of-order-two
+  capability: apply
+  reason: The cited lemma forces $A^2 = -I$ once $A^2 = \pm I$ and $A \ne \pm I$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: It gives $A^2 = \tau A - I$ and hence $\tau A = 0$ for the order-two element.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: It defines $PSL_2$ as the quotient by scalar matrices, so an order-two class has $A^2 = \pm I$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It determines which scalar matrices lie in $SL_2(\mathbb{F}_5)$ and hence forces $A^2 = \pm I$ for a class of order $2$.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]] for the elements of order $2$ over $\mathbb{F}_5$; the rest reads

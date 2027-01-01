@@ -14,3 +14,13 @@ references:
 - grp.pgroups.central-quotient-of-order-p-squared
 - grp.pgroups.modular-group-properties
 - grp.pgroups.order-p-cubed-models
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: It fixes the generators $x,y$ and the relations defining $M_{27}$ and $M_{81}$ with which the powers are computed.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: Its centre and derived-subgroup data give the centre and derived subgroup of each group, and its formula $(x^a y^b)^3=x^{3a}$ gives their element orders.
+- atom: grp.pgroups.central-quotient-of-order-p-squared
+  capability: apply
+  reason: Because the centre of $M_{81}$ has index $9$, this theorem makes every class outside it have $3$ elements, giving $9+72/3=33$ classes.

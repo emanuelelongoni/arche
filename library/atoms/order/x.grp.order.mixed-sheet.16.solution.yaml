@@ -34,6 +34,22 @@ references:
 - grp.order.one-maximal-subgroup
 - tech.read-the-hasse-diagram
 - x.grp.order.lattice.15
+requires:
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: It gives the $d(n)$ subgroups of $C_n$ and identifies intersection and join with $\gcd$ and $\operatorname{lcm}$.
+- atom: grp.order.one-maximal-subgroup
+  capability: apply
+  reason: It gives that the number of maximal subgroups of $C_n$ is $\omega(n)$.
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: It supplies the divisor-counting function $d(n)$ used to obtain the values $4,6,8,9,12$ in the table.
+- atom: grp.order.boolean-subgroup-lattice
+  capability: apply
+  reason: It makes the subgroup lattice a lattice of subsets exactly when $n$ is squarefree, which among the listed values happens only at $30$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The assertion that the lattice is a chain exactly when $\omega(n)=1$ uses the notion of a chain in the divisor lattice.
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: each lattice is a product of chains read off the factorisation of

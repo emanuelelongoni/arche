@@ -34,6 +34,43 @@ references:
 - grp.free.free-product-unique
 - tech.do-linear-algebra-over-fp
 - tech.retract-onto-a-factor
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: apply
+  reason: The definition of $d(G)$ and of finite generation is used when passing from generating sets of the factors to bounds on $d$.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The universal property induces the homomorphism from $C_2 \ast C_2 \ast C_2$ onto $C_2 \times C_2 \times C_2$ in part (d).
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Statement 2 gives that $\iota_G(G)$ and $\iota_H(H)$ generate $G \ast H$ in part (a).
+- atom: grp.free.free-product-factors-embed
+  capability: apply
+  reason: Part (b) uses the retraction $r_G \colon G \ast H \to G$ from this theorem.
+- atom: grp.free.fg-quotients-and-extensions
+  capability: apply
+  reason: Parts (b) and (d) use that the image of a generating set under a surjective homomorphism generates the image group.
+- atom: grp.free.presentation
+  capability: apply
+  reason: Part (c) starts from finite presentations $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ and concludes another finite presentation.
+- atom: grp.free.free-product-presentation
+  capability: apply
+  reason: It identifies $\langle X \cup Y \mid R \cup S \rangle$ as a free product of the two presented factors.
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: It gives $\langle X \cup Y \mid R \cup S \rangle \cong G \ast H$ in part (c).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $E = C_2 \times C_2 \times C_2$ in part (d) is an external direct product.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The three coordinate homomorphisms from $C_2$ into $C_2 \times C_2 \times C_2$ in part (d) are obtained from the maps into a direct product.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It makes $E = C_2 \times C_2 \times C_2$ a vector space of dimension $3$ over the field with two elements.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: Since a space of dimension $3$ cannot be reached by fewer than $3$ vectors, it gives $d(E) = 3$.
 annotations:
   technique_note:
   - '[[tech.retract-onto-a-factor]] in (b); [[tech.do-linear-algebra-over-fp]] in (d); (c) applies the

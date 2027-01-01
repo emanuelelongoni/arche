@@ -30,6 +30,22 @@ source:
   last: 161
 references:
 - grp.foundations.isomorphic-groups
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The relations of a template are equations $u = v$ between words in the symbols, read in a group by giving each symbol a value.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A condition $\lvert a_i \rvert = n$ asks the element $g_i$ to have order exactly $n$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: A condition $\lvert G \rvert = N$ prescribes the order of the group, and a trivial template is fitted by the trivial group only.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A group fits a template only if the chosen elements $g_1, \dots, g_k$ generate it.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Defining a group uniquely means that every group fitting the template is isomorphic to it.
 relations:
 - relation: contrasts-with
   target: grp.free.presentation

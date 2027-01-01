@@ -23,6 +23,16 @@ references:
 - grp.homs.false-monoid-map-preserves-identity
 - grp.homs.hom-preserves-structure
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Part (a) uses the identity $1$ of $M$ and the computation of its value under a product-preserving map, while part (b) uses multiplication in $N$.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Part (a) needs the inverse of the image of $1$ to exist in $H$, and part (b) uses the trivial group, so group inverses and identities are applied.
+- atom: grp.foundations.eg-trivial-group
+  capability: apply
+  reason: The first counterexample takes a one-element group as the source, so this example of the trivial group must be recognised as a group.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]].'

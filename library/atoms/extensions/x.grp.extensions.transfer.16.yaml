@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question computes values of the transfer $V$ into $H/H'$, so its definition is required.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $H$ is defined as the stabiliser of the point $n$, so the notion of a stabiliser is needed.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The coset in $H/H'$ is determined by the sign, and the computed values are compared with the sign of a permutation.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The quotient $H/H'$ is the abelianisation of $H$, so that notion is used to read the transfer as a map to two values.

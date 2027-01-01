@@ -26,6 +26,28 @@ references:
 - grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
 - tech.apply-dedekind-modular-law
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: The chain condition gives a Remak decomposition $G = G_1 \times \cdots \times G_r$ to start from.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Each factor $G_i$ is indecomposable, so a splitting of it must have one trivial part.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: It shows that a normal subgroup of a direct factor $G_i$ is normal in $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It is used to recognise $G_i = L \times (G_i \cap L')$.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It gives $G_i = L\,(G_i \cap L')$ from $G = L L'$ and $L \le G_i$.
+- atom: grp.homs.simple-group
+  capability: recognise
+  reason: The conclusion is that each $G_i$ has no normal subgroups other than $1$ and itself.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Simple abelian groups are finite, so the infinite group $E$ is not a product of finitely many simple groups.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]; [[tech.test-against-infinite-groups]].'

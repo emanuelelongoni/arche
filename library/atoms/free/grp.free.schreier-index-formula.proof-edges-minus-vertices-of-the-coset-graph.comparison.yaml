@@ -15,3 +15,13 @@ source_proof_group:
 - grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph
 references:
 - grp.free.spanning-tree
+requires:
+- atom: grp.free.schreier-index-formula.proof-count-schreier-generators
+  capability: read
+  reason: The comparison identifies this as the generator-counting proof based on word computations.
+- atom: grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph
+  capability: read
+  reason: The comparison identifies this as the graph-counting proof based on edges minus vertices and spanning trees.
+- atom: grp.free.spanning-tree
+  capability: state
+  reason: The identification of tree edges with non-base vertices is statement 2 of the spanning tree result compared here.

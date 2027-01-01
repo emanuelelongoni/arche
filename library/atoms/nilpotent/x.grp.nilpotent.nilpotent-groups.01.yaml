@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The question asks for each group whether it is nilpotent and, if so, its class.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ appears as a direct factor in part (c).
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral groups $D_4$, $D_6$ and $D_8$ are among the groups whose nilpotence must be decided.

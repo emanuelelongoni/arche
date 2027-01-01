@@ -35,6 +35,31 @@ references:
 - grp.products.crt
 - tech.bound-the-index-of-an-intersection
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.order.map-between-quotients
+  capability: apply
+  reason: The theorem on maps between quotients justifies attaching the pair $(gH,gK)$ to $g(H\cap K)$ and the rule $gN\mapsto gM$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The proof converts $gH=g'H$ and $gK=g'K$ into $g^{-1}g'\in H\cap K$, and $gM=M$ into $g\in M$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The injection into $[G:H][G:K]$ pairs gives the inequality $[G:H\cap K]\le[G:H][G:K]$ for the index.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Part (b) uses the tower law $[G:H\cap K]=[G:H][H:H\cap K]$ for $H\cap K\le H\le G$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Because the coprime numbers $[G:H]$ and $[G:K]$ both divide $[G:H\cap K]$, their product $[G:H][G:K]$ divides it by Euclid's lemma.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The tower law is applied along $H\cap K\le H\le G$, so the intersection is used as a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) forms the quotient groups $G/N$ and $G/M$ and the kernel set $M/N$ inside $G/N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The identity map of $G$ is used as a homomorphism, and $gN\mapsto gM$ is shown to be a homomorphism with kernel $M/N$.
 annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]], [[tech.factor-through-the-quotient]].'

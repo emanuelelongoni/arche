@@ -12,3 +12,13 @@ source:
   last: 586
 references:
 - grp.series.minimal-normal-is-characteristically-simple
+requires:
+- atom: grp.series.characteristically-simple-group
+  capability: read
+  reason: The hypothesis is that a normal subgroup of $G$ is characteristically simple.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The conclusion is that this subgroup is a minimal normal subgroup of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that the subgroup of $G$ is normal and the conclusion about a minimal normal subgroup both use the notion of a normal subgroup.

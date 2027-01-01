@@ -40,20 +40,22 @@ So the attempts are not to blame. The law allows more than one future, and the a
 
 ## What is an attempt?
 
-Let $J$ be the interval from $t_0$ to $t_0 + h$, let $B$ be a closed ball in $\mathbb R^n$ with the centre $x_0$, and let $F(t, x)$ be a continuous law with values in $\mathbb R^n$, for $t \in J$ and $x \in B$. A *solution* is a function $x$ on $J$ with values in $B$, with $x(t_0) = x_0$ and $x'(t) = F(t, x(t))$. This is the same as a continuous function that satisfies [an equation without a derivative](/read/dev.ana.contract.picard.one-future),
+Let $J$ be the interval from $t_0$ to $t_0 + h$ with $h > 0$, let $B$ be a closed ball in $\mathbb R^n$ with the centre $x_0$, and let $F(t, x)$ be a continuous law with values in $\mathbb R^n$, for $t \in J$ and $x \in B$. A *solution* is a function $x$ on $J$ with values in $B$, with $x(t_0) = x_0$ and $x'(t) = F(t, x(t))$, where at the two ends of $J$ the derivative is taken from one side. This is the same as a continuous function that satisfies [an equation without a derivative](/read/dev.ana.contract.picard.one-future),
 
 $$x(t) = x_0 + \int_{t_0}^t F(s, x(s)) \, ds.$$
 
-*Measure an attempt by this equation.* A continuous function $x_k$ from $J$ to $B$ has the error $\varepsilon_k$ if the two sides never differ by more than $\varepsilon_k$. We do not ask how well $x_k'$ agrees with the law. Many methods produce polygons, and a polygon has corners at which there is no speed.
+*Measure an attempt by this equation.* For a continuous function $x_k$ from $J$ to $B$ let the *error* $\varepsilon_k$ be the greatest distance of the two sides on $J$. To show that the errors tend to $0$, it is enough to find larger numbers that do. We do not ask how well $x_k'$ agrees with the law. Many methods produce polygons, and a polygon can have corners, at which it has no derivative.
+
+The law must be given on the whole ball, also where a height is negative. So for the bucket that fills we take $2 \sqrt{|x|}$, and for a bucket that runs out $-2 \sqrt{\max(x, 0)}$. The second law has the speed $0$ at all heights $x \le 0$.
 
 - A solution with a slightly wrong start $a$ has the error $|a - x_0|$.
-- *Euler's polygon* with $k$ steps keeps the speed $F$ of the beginning of each step until its end. Its errors tend to $0$ for $k \to \infty$. This is a problem at the end.
+- *Euler's polygon* with $k$ equal steps begins at $x_0$, and it keeps the speed $F$ of the beginning of each step until its end. (For the bucket that runs out it may cross the height $0$ within a step. Then it finishes this step with the old speed, and it stands still from the next step on.) Suppose that $|F| \le M$ and that $Mh$ is at most the radius of $B$. Then the polygons stay in $B$, and their errors tend to $0$ for $k \to \infty$. This is a problem at the end.
 
 ## Do not compare, choose
 
-The usual plan is to show that each attempt is near the next one, with differences that shrink by a fixed factor. For this one needs a law whose speeds at two places differ by at most $L$ times the distance. At the height $0$ the law $2 \sqrt x$ is not of this kind. And we know that the whole sequence need not converge. *So give up the sequence and keep a subsequence.*
+The usual plan is to show that each attempt is near the next one, with differences that shrink by a fixed factor. One gets this for the usual iteration, on a short time, if the speeds at two places differ by at most $L$ times the distance. At the height $0$ the law $2 \sqrt{|x|}$ is not of this kind. And we know that the whole sequence need not converge. *So give up the sequence and keep a subsequence.*
 
-[For this we need](/read/dev.top.mapping.ascoli.notes-in-a-grid) values in a compact set and common margins. The values lie in the ball $B$. And the margins come for nothing. The set of all $(t, x)$ is compact, so the speed is bounded, $|F| \le M$. For two times $s$ and $t$ the integrals differ by at most $M |t - s|$, and each attempt differs from its integral by at most $\varepsilon_k$. So
+[For this we need](/read/dev.top.mapping.ascoli.notes-in-a-grid) values in a compact set and common margins. The values lie in the ball $B$. And the margins come for nothing. The set of all $(t, x)$ is compact, so the speed is bounded, $|F| \le M$. For two times $s$ and $t$ the integrals differ by at most $M |t - s|$, and the way $x_k(t) - x_0$ differs from its integral by at most $\varepsilon_k$. So
 
 $$|x_k(t) - x_k(s)| \le M |t - s| + 2 \varepsilon_k.$$
 
@@ -89,13 +91,15 @@ Look at part (c). Suppose that $x$ is the only solution, but the attempts do not
 
 *Nobody has estimated how far an attempt is from the solution.* The proof says that the attempts arrive, and it does not say when.
 
-Is there a law where this helps, because no bound $L$ for the speeds is available and still there is only one solution? Play the film forwards. The bucket runs out with the speed $-2 \sqrt x$. Suppose that two buckets with this law begin at the same height. If one were ever higher than the other, it would fall faster.
+Is there a law where this helps? There should be only one solution, although for no $L$ do the speeds at two places always differ by at most $L$ times the distance. Play the film forwards. The bucket runs out with the speed $-2 \sqrt x$. Suppose that two buckets with this law begin at the same height. If one were ever higher than the other, it would fall faster.
 
 :::pause
 Make this a proof. Let $x$ and $y$ be two solutions for the law $-2 \sqrt x$ with the same start. Look at the derivative of $(x - y)^2$.
 +++
 It is $2 (x - y)(x' - y') = -4 (x - y) \left( \sqrt x - \sqrt y \right)$. The two brackets have the same sign or are both $0$. So the derivative is never positive, and $(x - y)^2$ does not increase. It begins at $0$ and is never negative. So it stays $0$.
 :::
+
+Attempts may also come below $0$, so we need the same for the law $-2 \sqrt{\max(x, 0)}$ at all real heights. The proof stays the same. The derivative of $(x - y)^2$ is now $-4 (x - y) \left( \sqrt{\max(x, 0)} - \sqrt{\max(y, 0)} \right)$. The last bracket is $0$ or has the sign of $x - y$, since $\sqrt{\max(x, 0)}$ never decreases when $x$ grows.
 
 So for the bucket that runs out, *every* method converges whose errors tend to $0$. The slope of $-2 \sqrt x$ near $0$ has no bound, and it does not matter.
 
@@ -120,7 +124,7 @@ Let $B$ be the closed ball in $\mathbb R^n$ with the centre $x_0$ and the radius
 
 ## What can be reached?
 
-Part (d) has the same proof as (b). A solution is an attempt with the error $0$. So each sequence of solutions has a subsequence that converges uniformly, and the limit is a solution. For the bucket that fills from the start $0$ the heights that can be reached at the time $1$ are all numbers $(1 - c)^2$ with $0 \le c \le 1$. They fill the interval $[0, 1]$, with both its ends. *There is a greatest height that can be reached.* It is not a limit that is only approached.
+Part (d) follows from (a) and (b). A solution is an attempt with the error $0$. So by (a) each sequence of solutions has a subsequence that converges uniformly, and by (b) the limit is a solution. Hence the set of solutions is compact. The value at the time $t$ depends continuously on the solution, for $|x(t) - y(t)|$ is at most the greatest distance of $x$ and $y$. So the values at the time $t$ form a compact set too. For the bucket that fills from the start $0$ the heights that can be reached at the time $1$ are all numbers $(1 - c)^2$ with $0 \le c \le 1$. They fill the interval $[0, 1]$, with both its ends. *There is a greatest height that can be reached.* It is not a limit that is only approached.
 
 ## Infinitely many buckets
 
@@ -131,12 +135,14 @@ The ball $B$ in $\mathbb R^n$ was compact. In infinite dimension it is not. Is t
 :::
 
 :::pause
-Put infinitely many buckets side by side. The state is the list $x = (x_1, x_2, \dots)$ of their heights. Only lists that tend to $0$ are allowed, with the greatest height as the norm. The $n$th bucket has the speed $\sqrt{|x_n|} + \frac1n$, and all begin empty. How high is the $n$th bucket at least at the time $t$?
+Put infinitely many buckets side by side. The state is the list $x = (x_1, x_2, \dots)$ of their heights. All lists of real numbers that tend to $0$ are allowed, with the greatest $|x_n|$ as the norm. The $n$th bucket has the speed $\sqrt{|x_n|} + \frac1n$, and all begin empty. How high is the $n$th bucket at least at the time $t$?
 +++
 Since the inflow $\frac1n$ is positive, the height $x_n$ is positive for $t > 0$. There $\sqrt{x_n}$ has a derivative greater than $\frac12$. So $x_n(t) \ge \frac{t^2}4$, *for every* $n$. This list does not tend to $0$. So at no time $t > 0$ is there a state that a solution could have.
 :::
 
-The law itself is harmless. The list of the speeds tends to $0$ if the list of the heights does. And if two states differ by at most $\delta$, their speeds differ by at most $\sqrt \delta$. So it is even uniformly continuous, and it is bounded on each ball. Attempts can be made as before. *Only one step breaks:* the values do not lie in a compact set, and no part of the attempts converges. In infinite dimension the claim is false.
+In this space every Cauchy sequence converges. It converges in each place of the list, uniformly for all places, and a uniform limit of lists that tend to $0$ tends to $0$ too. The law itself is harmless. The list of the speeds tends to $0$ if the list of the heights does. And if two states differ by at most $\delta$, their speeds differ by at most $\sqrt \delta$. So it is even uniformly continuous, and it is bounded on each ball. Attempts can be made as before, by acting on old news. On each short interval one integrates a known continuous function whose values are lists that tend to $0$. Take Riemann sums for which the longest piece becomes as short as one likes. Two such sums differ by at most the length of the interval times the greatest difference between values of the function at two times whose distance is at most the sum of the two longest pieces. The function is uniformly continuous, so this is small for late sums. Hence the sums are a Cauchy sequence, and their limit is such a list again.
+
+*Only one step breaks:* the values do not lie in a compact set. At no time $t > 0$ does any part of the states $x_k(t)$ converge. Suppose that a part converges to a list $a$, and look at the $n$th bucket alone. Its heights are attempts for a law on the line, with errors that tend to $0$. So by the theorem a part of this part converges to a solution for the $n$th bucket, and $a_n \ge \frac{t^2}4$. This holds for every $n$, and so $a$ does not tend to $0$. In infinite dimension the claim is false.
 
 ## What to take with you
 
@@ -144,8 +150,8 @@ The law itself is harmless. The list of the speeds tends to $0$ if the list of t
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Measure an attempt by the integral equation. Then methods with corners and delays can be treated together.
-- If the errors tend to $0$, a subsequence converges, and each such limit is a solution. The common margin comes from a bound for the speed.
-- If there is only one solution, all attempts converge to it. No estimate of the distance is needed.
+- Let the law be continuous and let the attempts lie in one closed ball of $\mathbb R^n$. If their errors tend to $0$, a subsequence converges uniformly, and each such limit is a solution. The common margin comes from a bound for the speed.
+- If moreover there is only one solution, the whole sequence converges to it. No estimate of the distance is needed.
 - A law that is only continuous still has a solution for a short time, in finite dimension. In infinite dimension this can fail.
 :::
 
@@ -178,9 +184,9 @@ In (a) compare $F$ at the time $s$ with $F$ at the beginning of the part to whic
 +++ hint
 In (b) you need a large ball. With $r = 20$ one may take $M = 10$.
 +++
-(a) The speed is at most $M$, so $|x_k(t) - x_0| \le Mh \le r$ as long as the polygon is defined, and it never leaves $B$. For $s \in J$ let $\sigma$ be the beginning of its part. Then $|s - \sigma| \le \frac hk$ and $|x_k(s) - x_k(\sigma)| \le \frac{Mh}k$. The law is uniformly continuous. So the greatest difference $\eta_k$ of its values at two points with such distances in time and place tends to $0$. The polygon is the integral of $F(\sigma, x_k(\sigma))$. So its error is at most $h \eta_k$.
+(a) The speed is at most $M$, so $|x_k(t) - x_0| \le Mh \le r$ as long as the polygon is defined, and it never leaves $B$. For $s \in J$ let $\sigma$ be the beginning of its part. Then $|s - \sigma| \le \frac hk$ and $|x_k(s) - x_k(\sigma)| \le \frac{Mh}k$. The law is uniformly continuous. So the greatest difference $\eta_k$ of its values at two points with such distances in time and place tends to $0$. The polygon is $x_0$ plus the integral of $F(\sigma, x_k(\sigma))$ over $s$ from $t_0$ to $t$. So its error is at most $h \eta_k$.
 
-(b) For the ball from $-19$ to $21$ we have $|F| \le 2 \sqrt{21} < 10$, and $10 \cdot 2 \le 20$. So the polygons are attempts. The law does not increase with $x$, and as on this page there is only one solution. It is $(1 - t)^2$ for $t \le 1$ and $0$ after that. So the polygons converge uniformly to it. *They find the moment at which the bucket is empty*, although the law is not tame there.
+(b) For the ball from $-19$ to $21$ we have $|F| \le 2 \sqrt{21} < 10$, and $10 \cdot 2 \le 20$. So the polygons are attempts. The law does not increase with $x$, and as on this page there is only one solution. It is $(1 - t)^2$ for $t \le 1$ and $0$ after that. So the polygons converge uniformly to it. *They also find the moment at which the bucket is empty*, although the law is not tame there. This does not follow from uniform convergence alone. Let $\tau_k$ be the first time at which $x_k$ is $0$. On a step that begins at the height $a > 0$ the square root of $x_k$ has the derivative $-\frac{\sqrt a}{\sqrt{x_k}} \le -1$ as long as $x_k > 0$, since $x_k \le a$. It begins at $1$, so $\tau_k \le 1$. And for each $\delta$ with $0 < \delta < 1$ the solution is at least $\delta^2$ up to the time $1 - \delta$, so late polygons are positive until then. Hence $\tau_k \to 1$.
 
 (c) At the height $0$ the speed is $0$. So every polygon stands still for ever, and they find the solution $0$. That a method converges does not mean that it has found all solutions.
 :::
@@ -192,9 +198,13 @@ Go backwards in time from the height $c$. The solution must not leave the region
 +++ hint
 Let $s$ be the last time at which $x$ and $y$ meet. For a time $t \ge s$ and a height $p$ above $y(t)$ use the speed $F(t, y(t))$, and below $x(t)$ use $F(t, x(t))$.
 +++
+If $c = x(1)$ or $c = y(1)$, take $z = x$ or $z = y$. So let $x(1) < c < y(1)$.
+
 Let $s$ be the last time with $x(s) = y(s)$. Then $x < y$ on $(s, 1]$, for $x(1) < y(1)$. For $s \le t \le 1$ let $G(t, p) = F(t, q)$, where $q$ is the number between $x(t)$ and $y(t)$ that is nearest to $p$. This $G$ is continuous and bounded. By Peano's theorem, used backwards in time and with a large ball, there is a function $z$ on $[s, 1]$ with $z' = G(t, z)$ and $z(1) = c$.
 
-*It stays between.* Suppose that $z(t) > y(t)$ for some $t$. Let $t'$ be the first time after $t$ with $z(t') = y(t')$. It exists, since $z(1) < y(1)$. Between $t$ and $t'$ we have $z > y$, so $z' = F(t, y(t)) = y'$ there, and $z - y$ is constant. But it is $0$ at $t'$ and positive at $t$, a contradiction. In the same way $z$ is never below $x$.
+*It stays between.* Suppose that $z(t) > y(t)$ for some $t$. Let $t'$ be the first time after $t$ with $z(t') = y(t')$. It exists, since $z(1) = c < y(1)$. Between $t$ and $t'$ we have $z > y$, so $z' = F(t, y(t)) = y'$ there, and $z - y$ is constant. But it is $0$ at $t'$ and positive at $t$, a contradiction. In the same way $z$ is never below $x$.
 
-So $z' = F(t, z)$ on $[s, 1]$, and $z(s) = x(s) = y(s)$. Before $s$ let $z = x$. At $s$ the derivatives from both sides are $F(s, x(s))$. So $z$ is a solution on $[0, 1]$ with $z(0) = 0$ and $z(1) = c$.
+So $z' = F(t, z)$ on $[s, 1]$, and $z(s) = x(s) = y(s)$. If $s = 0$, then $z(0) = 0$, and we are done. If $s > 0$, let $z = x$ before $s$. At $s$ the derivatives from both sides are $F(s, x(s))$. So $z$ is a solution on $[0, 1]$ with $z(0) = 0$ and $z(1) = c$.
+
+The same holds for any other common start $a$. Use the law $F(t, a + u)$ for the start $u = 0$, and add $a$ to its solutions. By Peano's theorem with a large ball there is at least one solution on $[0, 1]$. So the heights that can be reached at the time $1$ always form an interval, which may be a single point.
 :::

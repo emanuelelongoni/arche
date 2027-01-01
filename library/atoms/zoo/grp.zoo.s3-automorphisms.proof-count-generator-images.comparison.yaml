@@ -23,3 +23,22 @@ source_proof_group:
 references:
 - grp.permutations.aut-of-sn
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.s3-automorphisms.proof-count-generator-images
+  capability: reconstruct
+  reason: This is the counting proof compared, which needs only the normal form and the centre.
+- atom: grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions
+  capability: reconstruct
+  reason: This is the transposition proof compared, which identifies $\mathrm{Aut}(S_3)$ with the symmetric group of the set of transpositions.
+- atom: grp.zoo.s3-automorphisms
+  capability: read
+  reason: The comparison concerns the proofs of the automorphism theorem for $S_3$ and what $\mathrm{Aut}(S_3)$ looks like as an action.
+- atom: grp.permutations.aut-of-sn
+  capability: apply
+  reason: The comparison uses that for $n \ne 6$ every automorphism of $S_n$ is inner, and that $S_4$ has $24$ automorphisms, all inner.
+- atom: tech.pin-down-a-map-by-generator-images
+  capability: read
+  reason: The counting proof is said to generalise to any group with few generators by the technique of pinning a map down on generator images.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The bound $6\cdot9=54$ for $S_4$ uses the six elements of order $4$ and the nine elements of order $2$ in $S_4$.

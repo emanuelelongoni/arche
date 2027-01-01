@@ -29,6 +29,22 @@ source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The proof checks maps such as $c_\lambda(hv)(x)=\lambda(xhv)=(h\,c_\lambda(v))(x)$ as homomorphisms of representations.
+- atom: lin.maps.functional
+  capability: read
+  reason: Step 4 uses a linear map $\lambda:V\to K$ to test $\eta_Vv$ against $gv$.
+- atom: lin.maps.dual
+  capability: read
+  reason: The conclusion that this holds for all $\lambda$ and hence $\eta_Vv=gv$ uses the functionals that read off coordinates in a basis.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Step 5 shows that products of elements correspond to compositions of the families, which is the assertion that $G$ is isomorphic to these families.
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: The universal property of the tensor product turns the bilinear product $(a,b)\mapsto ab$ into the linear map $\mu:A\otimes A\to A$ with $\mu(a\otimes b)=ab$ used in Step 1.
 proves: grp.chars.tannaka
 parts:
 - id: idea

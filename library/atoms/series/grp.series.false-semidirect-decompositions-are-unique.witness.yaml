@@ -20,3 +20,16 @@ refutes: grp.series.false-semidirect-decompositions-are-unique
 references:
 - grp.series.false-cancellation-in-all-groups
 - grp.series.false-semidirect-decompositions-are-unique
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Both decompositions are written in $D_4$ with generators $r$ and $s$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: You check for each pair that one subgroup is normal, the other meets it only in $e$, and together they give $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle r \rangle$ and $\langle s, r^2 \rangle$ have index $2$, so they are normal.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: You must see that $\lbrace e, s, r^2, sr^2 \rbrace$ is a Klein four-group, hence not isomorphic to $C_4$.

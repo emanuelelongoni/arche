@@ -32,6 +32,46 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.narrow-the-sylow-count
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'E uses the Sylow counting rule: among the divisors of $15$, only $1$ is congruent to $1$ modulo $17$, which singles out the subgroup $P$.'
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $17$ is prime, the subgroup $P$ is cyclic, so its automorphism group is the one covered by the automorphism theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The order $16$ of $\operatorname{Aut}(P)$ is obtained from the theorem on automorphisms of a cyclic group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that the image order divides $16$ as a subgroup of $\operatorname{Aut}(P)$ and divides $255$ as a quotient of $G$, and that $G/P$ has order $15$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: D uses that conjugation gives a homomorphism from $G$ to $\operatorname{Aut}(P)$, so the image is a subgroup of $\operatorname{Aut}(P)$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem is what makes the image of the conjugation homomorphism a quotient of $G$.
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: The example that every group of order $15$ is cyclic shows that $G/P$ is cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Quotients of cyclic groups are cyclic, which is why the quotient $G/Z(G)$ of the cyclic group $G/P$ is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The theorem on a cyclic quotient by the centre turns the cyclicity of $G/Z(G)$ into the abelianness of $G$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies the elements of prime order that are needed for the final line F.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The theorem on commuting elements of coprime orders shows that the product of those elements has the order claimed for it in F.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element whose order equals the group order generates the whole group, so the theorem on the order of a cyclic group completes the proof that $G$ is cyclic.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The explanation that line H does not belong says that the class equation does not single out the largest prime, so its content must be known.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'

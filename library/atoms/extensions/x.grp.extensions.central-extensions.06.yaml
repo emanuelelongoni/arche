@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Part (c) asks about the middle group of an extension, which is the group $G$ in the triple.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Each of the three questions concerns a central extension, whose kernel must lie in the centre of the middle group.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Whether such an extension splits is the property denied in each of (a), (b) and (c).
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Part (c) requires the middle group to have exponent $3$, which is the common bound on its element orders.

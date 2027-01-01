@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The counterexample concerns the presented group $G=\langle a, b \mid a^8, b^2, b a b^{-1} a^{-2} \rangle$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 2 discusses the normality of the subgroup $\langle \bar a\rangle$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 3 constructs a homomorphism from $G$ to $C_2$ and examines its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 3 identifies the quotient $G/\langle \bar a\rangle$ and its number of elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step 4 makes a claim about the order of $\bar a$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Step 5 applies the formula $\lvert G\rvert=\lvert\langle\bar a\rangle\rvert\,[G:\langle\bar a\rangle]$.

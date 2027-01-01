@@ -27,6 +27,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The proof differentiates the polynomial $f$ repeatedly and works with the values $f^{(j)}(0)$ and $f^{(j)}(1)$.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: In $F'+sF$ all members cancel except $s^{2n+1}f$, and the product rule then gives $(Fe^{sx})'=s^{2n+1}fe^{sx}$.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: It certifies the identity $s^{2n+1}\int_0^1f(x)e^{sx}\,dx=F(1)e^s-F(0)$ of Step 3.
 proves: nt.irrational.exponential
 relations:
 - relation: generalises

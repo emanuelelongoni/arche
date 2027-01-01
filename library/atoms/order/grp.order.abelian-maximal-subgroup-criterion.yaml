@@ -16,6 +16,19 @@ source:
   last: 220
 references:
 - grp.order.basis-exists
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem is stated for an abelian group $G$ written additively, and uses subgroups such as $pG$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Parts 1 and 2 characterize when $G$ has a maximal subgroup $M$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition is that the index $[G:M]$ is a prime and $p=[G:M]$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Part 3 concludes that a divisible abelian group, one with $nG=G$ for every positive integer $n$, has no maximal subgroup.
 relations:
 - relation: uses
   target: grp.order.basis-exists

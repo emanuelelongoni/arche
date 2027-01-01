@@ -27,6 +27,40 @@ references:
 - grp.solvable.solvable-orders-reduce-to-simple
 - grp.solvable.solvable-simple-is-prime-order
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Because $G$ is neither trivial nor simple, it has a nontrivial proper normal subgroup $M$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Choosing a maximal normal subgroup $N$ above $M$ makes the quotient $G/N$ simple.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group $G/N$ is used to pass from $G$ to a perfect simple group and to form its order.
+- atom: grp.solvable.perfect-group
+  capability: apply
+  reason: From $G$ perfect one gets $G/N$ perfect, and a perfect abelian group is trivial, so $G/N$ is non-abelian.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The image of a commutator is a commutator under a homomorphism, so every element of $G/N$ is again a product of commutators.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: A non-abelian simple group $G/N$ cannot be solvable by the classification of simple solvable groups.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: Since every group of order less than $60$ is solvable, the simple group $G/N$ has order at least $60$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It supplies the order $120$ of $SL_2(\mathbb{F}_5)$ used to show that the bound occurs.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: It shows that $SL_2(\mathbb{F}_5)$ is perfect, so the order-$120$ example satisfies the hypothesis.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre of $SL_2(\mathbb{F}_5)$ has order $2$, which supplies a nontrivial proper normal subgroup.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is a normal subgroup, so having order $2$ shows that $SL_2(\mathbb{F}_5)$ is not simple.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]].'

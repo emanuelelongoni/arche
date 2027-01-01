@@ -20,3 +20,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies finite order, the order $1$ of $e$, and the orders $m,n$ used in the argument.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: It supplies step (2), that $a^{-1}$ has the same order as $a$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies $a^N=(a^m)^n$ and $b^N=(b^n)^m$ in step (3).
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It states the theorem that $(ab)^N=a^N b^N$ requires $a$ and $b$ to commute, the point of step (4).
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It is the subgroup criterion behind step (6).

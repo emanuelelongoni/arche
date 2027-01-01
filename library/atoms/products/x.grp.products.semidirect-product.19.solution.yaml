@@ -15,6 +15,10 @@ techniques: []
 references:
 - grp.classification.twist-congruence
 - grp.products.commutation-rule-powers
+requires:
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: With $j=m\ge0$ and $k=1$ it yields $b^m a\,b^{-m}=a^{t^m}$, filling the missing step.
 annotations:
   technique_note:
   - None from the registry. The missing step is an application of the theorem on moving powers.

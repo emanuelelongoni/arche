@@ -17,3 +17,28 @@ source:
 references:
 - grp.zoo.d4-quotient-by-centre
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The normality check and coset list work in the square's group $D_4$ with its generators $r$ and $s$ and the displayed multiplication rules.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is what the check of $g r^2 g^{-1}=r^2$ for the generators is meant to establish before $D_4/N$ can be formed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final product $(rN)(sN)=rsN=s r^3 N=srN$ uses that $r^2$ is central.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The four cosets $N$, $sN$, $rN$ and $srN$ are listed as disjoint sets covering the eight elements.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $D_4/N$ is formed and its products use representatives, as in $(sN)^2=s^2N$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The checks of the squares of the three non-identity cosets use the rule for the order of a coset in a quotient group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The multiplication table of $V_4$ is compared with the computed coset products to identify the quotient.
+- atom: grp.zoo.v4-characterisation
+  capability: recognise
+  reason: The quotient has order $4$ and every non-identity element has order $2$, so the characterisation singles out $V_4$.

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The question is set in a poset $P$ and asks about its elements and comparability.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The set $M$ consists of the maximal elements of $P$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Parts (a), (b) and (c) use the notions of an antichain, a maximal chain and a maximal antichain.

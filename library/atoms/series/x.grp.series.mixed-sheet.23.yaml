@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.krull-remak-schmidt
+  capability: read
+  reason: The symbol $r(G)$ counts the factors in a Remak decomposition, whose existence and length are governed by this theorem.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The symbol $\operatorname{cl}(G)$ is the chief length, so chief series and their number of terms must be understood.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The symbol $l(G)$ is the composition length defined through composition factors.
+- atom: grp.classification.order-12
+  capability: read
+  reason: The problem allows the use of the five groups of order $12$, and this theorem identifies them.

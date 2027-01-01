@@ -37,6 +37,52 @@ references:
 - grp.zoo.sl2-f3-quaternion-subgroup
 - tech.recognise-a-product-from-inside
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: All products of the displayed matrices are computed by the row rule for matrix multiplication.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The product list of $Q_8$ is compared with the matrix products to identify $Q$ with $Q_8$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: After closure under multiplication is checked, finiteness makes the eight matrices a subgroup.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of $x$ and the determinant-one condition are checked with the determinant rules over $\mathbb{F}_3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The equalities $x^3=I$ and $x\ne I$ show that the order of $x$ is $3$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It makes the cyclic subgroup $\langle x\rangle$ have order $3$ before Lagrange's theorem is applied.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $\langle x\rangle \cap Q=\lbrace I\rbrace$ because their orders $3$ and $8$ are coprime.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|Q\langle x\rangle|=8\cdot 3=24$, hence $Q\langle x\rangle=SL_2(\mathbb{F}_3)$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $x$ is used as a homomorphism fixing the scalar matrices and permuting $Q$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Mapping $Q$ onto itself by every conjugation is the verification that $Q$ is normal.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: Normality of $Q$ and the count $|Q|\cdot|\langle x\rangle|=24$ give $SL_2(\mathbb{F}_3)=Q \rtimes \langle x\rangle$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling along $Q\cong Q_8$ and $\langle x\rangle\cong C_3$ yields $SL_2(\mathbb{F}_3)\cong Q_8 \rtimes C_3$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup of order $12$ contains an element of order $2$ by Cauchy's theorem, and that element must lie in $Z$.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: In $C_2 \times A_4$, the factor $C_2 \times \lbrace e\rbrace$ is normal with the other factor as complement.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Part 3 of the recognition theorem transfers a normal subgroup with a complement along an isomorphism, producing the required normal order-$2$ subgroup of $SL_2(\mathbb{F}_3)$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]] in (b); [[tech.recognise-a-product-from-inside]]

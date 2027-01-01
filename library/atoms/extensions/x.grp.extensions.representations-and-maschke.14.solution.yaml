@@ -26,6 +26,19 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.pgroups.elementary-abelian-complements
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It turns $A$ with $pa=0$ into a vector space over $\mathbb{F}_p$ whose subgroups are exactly its subspaces.
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: 'It lets the action be written as the representation $\rho : G \to GL(A)$ over $\mathbb{F}_p$ and makes $B$ an invariant subspace.'
+- atom: grp.extensions.maschke
+  capability: apply
+  reason: Because $|G|$ is invertible in $\mathbb{F}_p$, it provides an invariant complement $C$ with $A = B \oplus C$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: It defines an internal direct product as normal subgroups whose product is the whole group and whose intersection is the identity; the proof verifies exactly these conditions for B and C.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

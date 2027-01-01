@@ -33,6 +33,40 @@ references:
 - grp.order.false-maximal-normal-is-maximal
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.sylow.containment
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: A subgroup of prime index is maximal because $p = [G:L][L:M]$ for any intermediate subgroup $L$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Every subgroup of index $2$ listed is normal, including $A_3$ and the order-$4$ subgroups of $Q_8$ and $D_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of subgroups divide the order of the group when subgroups strictly containing $\langle (1\,2) \rangle$ or $V$ are excluded.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of $C_{12}$ are the groups of order $d$ for $d \mid 12$, one containing another by divisibility of orders.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It is used to see that a subgroup of $A_4$ strictly containing a subgroup of order $3$ must be all of $A_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Both maximal subgroups of $C_{12}$ are normal because $C_{12}$ is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of the listed subgroups, and failure of normality for the displayed conjugates, is checked by the conjugate condition for a normal subgroup.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation preserving cycle type makes $V$ normal, and relabelling cycles produces a different conjugate of the order-$8$ subgroup of $S_4$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Every subgroup of order $1$, $2$ or $4$ in $S_4$ is a $2$-group and lies in one of order $8$, so none is maximal.
+- atom: grp.zoo.s4-subgroups-of-order-6
+  capability: apply
+  reason: This identifies the four point stabilisers as all subgroups of order $6$, so no other subgroup of that order is maximal.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: A proper subgroup $M$ is maximal if no subgroup lies strictly between $M$ and $G$; each case is checked by this condition.
 annotations:
   technique_note:
   - None from the registry. The solution reads maximality off orders and indices and checks normality

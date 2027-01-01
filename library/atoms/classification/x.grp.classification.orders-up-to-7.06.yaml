@@ -21,3 +21,34 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Step 1 quotes Cauchy's theorem for the elements $a$ of order $2$ and $b$ of order $3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument speaks of elements of orders $1$, $2$, $3$ and $6$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 2 says that $H$ has order $3$ and index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: Step 2 uses that a subgroup of index $2$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 3 infers $aba^{-1}\in H$ from the normality of $H$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: read
+  reason: Step 4 quotes that conjugation preserves orders.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: read
+  reason: Step 6 uses that commuting elements of coprime orders $2$ and $3$ give an element $ab$ of order $6$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step 7 concludes that $G$ is cyclic, so the definition of a cyclic group is needed.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: Step 7 goes from an element of order $6$ to $G$ being cyclic, which uses the order of a cyclic group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim is that every group of order $6$ is abelian, and the last step says in particular abelian.

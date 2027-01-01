@@ -12,3 +12,13 @@ source:
   last: 458
 refutes: grp.order.false-monotone-is-homomorphism
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: The witness computes the meet $a \wedge b$ in $M$ and $f(a) \wedge f(b)$ in the chain $C$, so the reader needs the meet and join operations of a lattice on $M = \lbrace 0, a, b, 1 \rbrace$ and on $C = \lbrace 0, 1 \rbrace$.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: The map $f$ is shown to preserve the order because $f(x) \le f(y)$ whenever $x \le y$ in $M$, which is the definition of an order-preserving map.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The refutation is that $f(a \wedge b) = f(0) = 0$ while $f(a) \wedge f(b) = 1$, so the reader needs the definition of a lattice homomorphism, which requires the meet to be preserved.

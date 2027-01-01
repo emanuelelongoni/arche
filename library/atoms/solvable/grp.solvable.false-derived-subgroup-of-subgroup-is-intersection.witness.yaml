@@ -12,3 +12,16 @@ source:
   last: 356
 refutes: grp.solvable.false-derived-subgroup-of-subgroup-is-intersection
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The witness computes $H'$ for $H = A_3$ using the fact that the derived subgroup of an abelian group is $\lbrace e \rbrace$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The data for $S_3$ give $G' = A_3$, so $H \cap G' = A_3 \cap A_3 = A_3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The prime-order theorem, applied to the order of $A_3$, makes it cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, which is why $A_3$ satisfies the hypothesis used for $H' = \lbrace e \rbrace$.

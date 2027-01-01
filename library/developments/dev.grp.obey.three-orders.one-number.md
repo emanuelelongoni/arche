@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Two elements $a$ and $b$ obey $a^2 = e$, $b^3 = e$ and $(ab)^n = e$, and nothing more is demanded. How many elements has the largest group that they can generate? By [counting cosets](/read/dev.grp.presentations.table.twelve-rows) one finds:
+Let $n \ge 2$ be an integer. Two elements $a$ and $b$ obey $a^2 = e$, $b^3 = e$ and $(ab)^n = e$, and nothing more is demanded. How many elements has the largest group that they can generate? By [counting cosets](/read/dev.grp.presentations.table.twelve-rows), or [with the solids that belong to them](/atom/grp.free.polyhedral-presentations), one finds:
 
 | $n$ | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- |
@@ -30,10 +30,12 @@ Is there no such group for $n = 7$, because no group has $-84$ elements? There i
 :::pause no
 If $a$, $b$ and $ab$ all have finite order, must then every product of these letters have finite order?
 +++
-No. Take two reflections of a line at two different points. Each has the order two. But one after the other they give a shift, and its powers never return. For $a$, $b$ and $ab$ the question is less easy, since the product must return as well.
+No. Take two reflections of a line at two different points. Each has the order two. But one after the other they give a shift, and its powers never return. But here $ab$ has infinite order. For $a$, $b$ and $ab$ the question is less easy, since the product must return as well.
+
+Take the complex plane, and let $a(z) = -z$ and $b(z) = iz + 1$. These are a half turn about $0$ and a quarter turn about another point. Then $ab(z) = -iz - 1$ is a quarter turn too. So $a$, $b$ and $ab$ have the orders $2$, $4$ and $4$. But $aba^{-1}b^{-1}$ sends $z$ to $z - 2$, and this shift never returns.
 :::
 
-One has to look for a longer word. The shortest one that is not a power of a letter or of $ab$ in disguise is
+For our rules, too, let us look at a word with four letters:
 
 $$c = a\,b\,a^{-1}\,b^{-1} .$$
 
@@ -47,18 +49,18 @@ For $n = 6$ let us look for a model. In the plane let $a$ be the turn by $180$ d
   A turn by a half about $P$ and a turn by a third about $Q$. Doing both and undoing both moves every point by the same arrow.
 
 :::pause
-What kind of motion is $ab$, and what kind is $aba^{-1}b^{-1}$? Use only that the angles are added when two turns are carried out one after the other.
+What kind of motion is $ab$, and what kind is $aba^{-1}b^{-1}$? You may write a motion that does not mirror as $z \mapsto uz + v$ with $|u| = 1$. It turns by the angle of $u$.
 +++
-The angles of $a$ and $b$ add up to $300$ degrees. A motion that turns by an angle other than $0$ is a turn about some point. So $ab$ is a turn by $300$ degrees about some point, and its order is $6$. In $aba^{-1}b^{-1}$ the angles add up to $180 + 120 - 180 - 120 = 0$. So it is a shift. It is not the shift by nothing, since otherwise $ab = ba$. But $ba$ sends $P$ to $b(P)$, and $ab$ sends $P$ to $a(b(P))$. They are different, because $a$ leaves only $P$ where it is, and $b(P) \ne P$.
+If two such motions are carried out one after the other, the numbers $u$ are multiplied, so the angles are added. For $u \ne 1$ the point $\frac v{1 - u}$ stays in its place, and the motion is a turn about it. For $u = 1$ the motion is the shift by $v$. The angles of $a$ and $b$ add up to $300$ degrees. So $ab$ is a turn by $300$ degrees about some point, and its order is $6$. In $aba^{-1}b^{-1}$ the angles add up to $180 + 120 - 180 - 120 = 0$. So it is a shift. It is not the shift by nothing, since otherwise $ab = ba$. But $ba$ sends $P$ to $b(P)$, and $ab$ sends $P$ to $a(b(P))$. They are different, because $a$ leaves only $P$ where it is, and $b(P) \ne P$.
 :::
 
 So all three rules hold, and $c$ is a shift, whose powers never return. *For $n = 6$ the group is infinite.* The infinitely many powers of $c$ are different already in this model.
 
 ## Seven: two matrices
 
-For $n = 7$ the plane fails. The angles $\frac12 + \frac13$ of a full turn add up to $\frac56$, and never to a multiple of $\frac17$. We need a model that works for every $n$.
+For $n = 7$ the plane fails. The angles $\frac12 + \frac13$ of a full turn add up to $\frac56$, and never to a multiple of $\frac17$. We need a model that works for every $n \ge 2$.
 
-*Try matrices with two rows and the determinant $1$.* What we need to know of such a matrix can be read from its [trace](/read/dev.lin.det.maps.same-factor), the sum of the two numbers on the diagonal. If the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$, the trace is $2\cos\theta$. For $\theta = \frac\pi n$ the $n$th power has the eigenvalues $-1$ and $-1$. The two eigenvalues $e^{\pm i\theta}$ are different, so the matrix is similar to a diagonal one, and its $n$th power is the negative of the unit matrix. That is nearly what we want. We write $1$ for the unit matrix and $-1$ for its negative. *So let us not distinguish a matrix from its negative.* This is allowed. The pairs $\pm M$ can be multiplied, because $(\pm M)(\pm N) = \pm MN$, and they form a group.
+*Try matrices with two rows and the determinant $1$.* Nearly everything that we need to know of such a matrix can be read from its [trace](/read/dev.lin.det.maps.same-factor), the sum of the two numbers on the diagonal. For by multiplying out one sees that $M^2 - (\operatorname{tr}M)\,M + 1 = 0$ for every such matrix $M$, where $1$ stands for the unit matrix. Only at the trace $2$ or $-2$ one has to look at the matrix itself. If the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$, the trace is $2\cos\theta$. For $\theta = \frac\pi n$ the $n$th power has the eigenvalues $-1$ and $-1$. The two eigenvalues $e^{\pm i\theta}$ are different, so the matrix is similar to a diagonal one, and its $n$th power is the negative of the unit matrix. That is nearly what we want. We write $-1$ for the negative of the unit matrix. *So let us not distinguish a matrix from its negative.* This is allowed. The pairs $\pm M$ can be multiplied, because $(\pm M)(\pm N) = \pm MN$, and they form a group.
 
 The orders $2$, $3$ and $n$ of $a$, $b$ and $ab$ belong to the traces $2\cos\frac\pi2 = 0$, $2\cos\frac\pi3 = 1$ and $2\cos\frac\pi n$. For the last one the sign does not matter. Take
 
@@ -69,7 +71,7 @@ Both have the determinant $1$. The product is
 $$AB = \begin{pmatrix} w^{-1} & -1 \\ 0 & w \end{pmatrix} .$$
 
 :::pause
-Check that $A^2 = \pm1$, $B^3 = \pm1$ and $(AB)^n = \pm1$. For $B$ use the equation $B^2 = B - 1$, which holds since $B$ has the trace $1$ and the determinant $1$.
+Check that $A^2 = \pm1$, $B^3 = \pm1$ and $(AB)^n = \pm1$. For $B$ use the equation $B^2 = B - 1$, which is the equation above for the trace $1$.
 +++
 We have $A^2 = -1$. From $B^2 = B - 1$ we get $B^3 = B^2 - B = -1$. The matrix $AB$ has the eigenvalues $w^{-1}$ and $w$. They are different, as $w$ is neither $1$ nor $-1$. So $AB$ is similar to the diagonal matrix with these two numbers. The $n$th power of $w$ is $(-1)^n e^{i\pi} = \pm1$, and $w^{-n}$ is the same number. So $(AB)^n = \pm1$.
 :::
@@ -84,7 +86,7 @@ This is one real number for each $n$:
 | --- | --- | --- | --- | --- | --- | --- |
 | trace of $C$ | $-1$ | $0$ | $1$ | $1.618\dots$ | $2$ | $2.246\dots$ |
 
-*And at $2$ something changes.* If the trace of $C$ is greater than $2$, the eigenvalues are two positive numbers $\lambda$ and $\frac1\lambda$ with $\lambda + \frac1\lambda > 2$. So one of them, say $\lambda$, is greater than $1$. Its powers grow without end, and no power of $C$ is $\pm1$. If the trace is exactly $2$, both eigenvalues are $1$. The matrix $AB$ has $0$ in the lower left corner. There $BA$ has the entry $1$. So $AB \ne \pm BA$, and $C$ is not $\pm1$. So $C = 1 + N$ with $N \ne 0$ and $N^2 = 0$. Then $C^k = 1 + kN$, and this does not return either.
+*And at $2$ something changes.* If the trace of $C$ is greater than $2$, the eigenvalues are two positive numbers $\lambda$ and $\frac1\lambda$ with $\lambda + \frac1\lambda > 2$. So one of them, say $\lambda$, is greater than $1$. Its powers grow without end, and no power of $C$ is $\pm1$. If the trace is exactly $2$, both eigenvalues are $1$. The matrix $AB$ has $0$ in the lower left corner. There $BA$ has the entry $1$. So $AB \ne \pm BA$, and $C$ is not $\pm1$. So $C = 1 + N$ with $N \ne 0$. The equation above says $C^2 - 2C + 1 = 0$, and this is $N^2 = 0$. Then $C^k = 1 + kN$, and this does not return either.
 
 :::recall guess
 From $n = 6$ on the group is infinite. The formula breaks at the same place at which the trace of the commutator reaches $2$.
@@ -93,7 +95,7 @@ From $n = 6$ on the group is infinite. The formula breaks at the same place at w
 :::pause
 Why does the table not prove that the groups for $n = 2, 3, 4, 5$ are finite?
 +++
-These traces lie between $-2$ and $2$, and this says only that the powers of the matrix do not grow. The matrices are a model, an image of the group. That an image is small does not say that the group is small. That these four groups are finite was shown by the closed tables of cosets.
+These traces lie between $-2$ and $2$, and this says only that the powers of the matrix do not grow. The matrices are a model, an image of the group. That an image is small does not say that the group is small. That these four groups are finite, and how large they are, [has been shown in another way](/atom/grp.free.polyhedral-presentations): from above by a list of forms or a closed table of cosets, from below by the symmetries of a triangle and the rotations of three solids.
 :::
 
 ::drills seven
@@ -118,7 +120,7 @@ The proof is the same as before. One takes matrices with the traces $2\cos\frac\
 
 $$2 + 16 \, \cos\sigma \, \cos(\sigma - \alpha) \, \cos(\sigma - \beta) \, \cos(\sigma - \gamma) .$$
 
-The last three factors are always positive. *So only $\cos\sigma$ decides*, and it is positive, zero or negative if $\alpha + \beta + \gamma$ is less than, equal to or greater than $\pi$. The calculation is one of the problems.
+The last three factors are always positive. *So only $\cos\sigma$ decides*, and it is positive, zero or negative if $\alpha + \beta + \gamma$ is less than, equal to or greater than $\pi$. The calculation is one of the problems. If $\cos\sigma = 0$, the trace is $2$, and one still has to see that the commutator is not the unit matrix. For the matrices in the problem $AB$ has the number $w^{-1}$ in the upper left corner, and $BA$ has $w$ there, with $w = -e^{i\gamma}$. These are different, since $0 < \gamma \le \frac\pi2$. So $AB \ne BA$, and the powers never return, as for $n = 6$.
 
 If the sum is greater than $1$, there are few cases. Put the numbers in order, $l \le m \le n$. This is allowed, since [the three orders may be exchanged][^exchange].
 
@@ -143,9 +145,9 @@ The first ones are [the dihedral groups](/read/dev.grp.obey.hamilton.lost-minus-
 The angles $\alpha$, $\beta$, $\gamma$ have the sum $\pi$ exactly if [they are the angles of a triangle in the plane][^triangles]. If the sum is greater, there is such a triangle on a sphere, and if it is less, there is one in the hyperbolic plane. We have not drawn any triangle. *The formula for the trace has found it by itself.* That the triangles can be used for a second proof, in which they tile their surface, [is a story of its own](/atom/geo.tilings.poincare).
 
 [^triangles]: ![triangles]
-  The values of the trace for the orders $2, 3, n$. To the left of $2$ the triangles lie on a sphere, at $2$ in the plane, to the right of it in the hyperbolic plane.
+  The values of the trace for the orders $2, 3, n$. To the left of $2$ the triangles lie on a sphere, at $2$ in the plane, to the right of it in the hyperbolic plane. The small triangles show only the kind of surface, and not the true angles.
 
-*One warning remains.* The theorem speaks of the largest group. A finite group may very well contain elements $a$, $b$, $ab$ with the orders $2$, $3$, $7$. It is then an image of the infinite group $T(2, 3, 7)$. In the last problem you find one among the permutations of seven points.
+*One warning remains.* The theorem speaks of the largest group. A finite group may very well contain elements $a$, $b$, $ab$ with the orders $2$, $3$, $7$. The subgroup that $a$ and $b$ generate is then a finite image of the infinite group $T(2, 3, 7)$. In the last problem you find one among the permutations of seven points.
 
 ## What to take with you
 
@@ -154,8 +156,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If $a$, $b$ and $ab$ have finite order, the group need not be finite. For the largest group $\frac1l + \frac1m + \frac1n > 1$ decides.
 - To see that a group is infinite, look for an element of infinite order, and for a model in which one sees it. The commutator is a good candidate.
-- Matrices with the determinant $1$, up to sign, are a flexible model. If the trace is $2\cos\frac\pi n$ with $n \ge 2$, the order up to sign is $n$.
-- A matrix with the determinant $1$ and a trace greater than $2$ never returns. With the trace $2$ it returns only if it is the unit matrix.
+- Complex matrices with two rows and the determinant $1$, up to sign, are a flexible model. If the trace is $2\cos\frac\pi n$ with $n \ge 2$, the order up to sign is $n$.
+- If such a matrix has a real trace greater than $2$, none of its powers is $\pm1$. With the trace $2$ it returns only if it is the unit matrix.
 - The number that decides is the sum of the angles of a triangle, divided by $\pi$.
 :::
 

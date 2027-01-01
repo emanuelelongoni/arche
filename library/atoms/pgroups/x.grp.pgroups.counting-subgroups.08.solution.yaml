@@ -24,6 +24,25 @@ references:
 - grp.pgroups.maximal-subgroups-containing-a-subgroup
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Every maximal subgroup contains $\Phi(G)$, so maximal subgroups containing $H$ are governed by $G/\Phi(G)$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The quotient $V=G/\Phi(G)$ is elementary abelian of order $p^d$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Maximal subgroups of $G$ containing $H$ correspond to subgroups of index $p$ of $V$ containing $W=H\Phi/\Phi$.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Since $H\ne G$, the image $W$ cannot be all of $V$, or $H$ would generate $G$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: It gives $\dim(V/W)=d-w$ and, with $W\ne V$, ensures $d-w\ge1$.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It counts the hyperplanes of $V/W\cong C_p^{d-w}$ as $(p^{d-w}-1)/(p-1)\equiv1\pmod p$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'

@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The question asks for the values of $t$ for which the displayed template is consistent.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The values of $t$ must be sorted into classes that give isomorphic groups.

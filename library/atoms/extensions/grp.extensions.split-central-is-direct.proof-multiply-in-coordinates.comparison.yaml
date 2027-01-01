@@ -20,3 +20,19 @@ source_proof_group:
 references:
 - grp.extensions.group-from-cocycle
 - lesson.grp.extensions.factor-sets
+requires:
+- atom: grp.extensions.split-central-is-direct.proof-complement-is-normal
+  capability: read
+  reason: The comparison's description of conjugating the complement by kernel elements and appealing to normal complements refers to this proof.
+- atom: grp.extensions.split-central-is-direct.proof-multiply-in-coordinates
+  capability: read
+  reason: The comparison's description of the coordinate proof building the isomorphism by hand with multiplication $(a,x)(b,y)=(a+b,xy)$ refers to this proof.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The shared fact that kernel elements commute with everything is the centrality condition of an extension stated there.
+- atom: grp.extensions.group-from-cocycle
+  capability: read
+  reason: The comparison identifies the coordinate proof with the multiplication built from a cocycle in this theorem.
+- atom: grp.sections.cocycle
+  capability: read
+  reason: The function $f_s(x,y)$ in the twisted product quoted by the comparison is the factor attached to a section here.

@@ -14,6 +14,19 @@ source:
   first: 213
   last: 220
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem says which Sylow subgroup of a group of order $12$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both alternatives assert that a certain Sylow subgroup is normal.
+- atom: grp.zoo.v4
+  capability: read
+  reason: In the second case the Sylow $2$-subgroup is isomorphic to $V_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: In the second case the whole group is isomorphic to $A_4$.
 relations:
 - relation: specialises
   target: grp.sylow.order-p2q

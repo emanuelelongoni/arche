@@ -35,6 +35,31 @@ references:
 - grp.solvable.pair-complements-in-d5-and-a4
 - grp.solvable.schur-zassenhaus-conjugacy
 - grp.zoo.s4-subgroups
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The criterion that a complement has order $[G:N]$ uses the product formula $|NH| = |N||H|/|N \cap H|$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The point stabilisers of the four-point action are declared conjugate by the theorem on stabilisers along an orbit.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: In (b) the six transpositions of $S_4$ are counted and seen to form one conjugacy class.
+- atom: grp.solvable.eg-sl2-f3-complement-of-q8
+  capability: apply
+  reason: In (c) this example supplies the four Sylow $3$-subgroups of $SL_2(\mathbb{F}_3)$ as the conjugates of a complement of $Q_8$.
+- atom: grp.solvable.schur-zassenhaus-conjugacy
+  capability: apply
+  reason: The applicability test in (c), where $\gcd(8, 3) = 1$ and $Q$ is a normal Hall subgroup, uses the hypotheses of the theorem on conjugacy of complements.
+- atom: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+  capability: apply
+  reason: In (d) the absence of a subgroup of order $12$ in $SL_2(\mathbb{F}_3)$ rules out a complement of order $12$ to $\lbrace \pm I \rbrace$.
+- atom: grp.products.eg-subgroups-of-c2-times-c4
+  capability: apply
+  reason: The list of subgroups of order $4$ of $C_2 \times C_4$ shows that two avoid $(1,0)$ in (e) and all three contain $(0,2)$ in (f).
+- atom: grp.zoo.s4-subgroups-of-order-6
+  capability: apply
+  reason: It identifies the four subgroups of order $6$ of $S_4$ as the point stabilisers, each isomorphic to $S_3$.
 annotations:
   technique_note:
   - None from the registry. Each part lists the subgroups of the required order and tests the two conditions.

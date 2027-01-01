@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.abelian.false-subgroups-of-n-generated-nonabelian
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The product of the two elements lies in $H$, and $ab$ lies in $G_{n-1}$, because a subgroup is closed under products.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Moving $b$ past $x_n^j$ in $(a x_n^j)(b x_n^{j'})$ uses that $G$ is abelian.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step $x_n^j x_n^{j'}=x_n^{j+j'}$ is the law for adding exponents.
 annotations:
   technique_note:
   - None from the registry. The step is closure of $H$ under products, with one use of commutativity.

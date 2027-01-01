@@ -19,3 +19,16 @@ references:
 - grp.permutations.cayley
 - grp.zoo.false-every-subgroup-is-normal
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: It gives that every group is isomorphic to a group of permutations of its own elements, so a finite group of order $n$ sits in $S_n$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The conclusion about a subgroup of $S_n$ uses the symmetric group on $n$ elements.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: It gives that $S_3$ is the smallest non-abelian group, hence every group of order less than $6$ is abelian.
+- atom: tech.search-the-small-groups-first
+  capability: read
+  reason: The example follows this technique when it recommends $S_3$, then $S_4$ and its subgroups, as the first places to look.

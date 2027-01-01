@@ -13,3 +13,22 @@ source:
 refutes: grp.pgroups.false-aut-determines-group
 references:
 - grp.pgroups.aut-of-small-p-groups
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first witness is $D_4$, which has order $8$ and is not abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The second group is $C_4\times C_2$, formed from the cyclic groups $C_4$ and $C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_4\times C_2$ is the direct product of its two cyclic factors.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: Parts 3 and 4 give $\operatorname{Aut}(D_4)\cong D_4\cong\operatorname{Aut}(C_4\times C_2)$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The factors $C_4$ and $C_2$ are cyclic and therefore abelian.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: That $C_4\times C_2$ is abelian is read from the criterion for a direct product of two abelian groups.

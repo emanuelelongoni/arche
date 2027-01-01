@@ -28,6 +28,25 @@ references:
 - grp.foundations.order-of-element
 - grp.permutations.conjugate-to-coprime-powers
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) writes the order $|\sigma|$ and concludes that $\sigma^6=e$ from the given exponents of $\sigma$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Parts (e) and (f) use cycles of length $4$ and $6$, and part (f) exhibits $(1\,2\,3)(4\,5)$ as a counterexample.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Parts (b), (c) and (d) compare the cycle types $2^1 5^1$, $1^1 5^1$ and $1^6$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In (b), (e) and (g) the order $|\sigma|$ is the least common multiple of the cycle lengths $k_1,\dots,k_r$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Part 3 keeps a $k$-cycle as one $k$-cycle when $\gcd(k,m)=1$ and says that $\sigma^m$ has $\sum_i\gcd(k_i,m)$ cycles.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The equivalence between $\gcd(k_i,m)=1$ for all $i$ and $\gcd(m,\operatorname{lcm}(k_1,\dots,k_r))=1$ is read from prime exponents in gcd and lcm.
 annotations:
   technique_note:
   - None from the registry. Each part applies the order theorem or part 3 of the theorem on powers to

@@ -12,3 +12,13 @@ source:
   last: 386
 refutes: grp.solvable.false-subgroup-without-commutators-central
 references: []
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The theorem states that the commutators of $S_3$ lie in $A_3$ and that the centre of $S_3$ is trivial.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The subgroup $N = \langle (1\,2) \rangle$ meets $A_3$ only in the identity.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $N \not\le Z(S_3)$ uses the meaning of the centre of $S_3$.

@@ -26,6 +26,31 @@ references:
 - grp.permutations.false-split-means-not-conjugate-to-inverse
 - grp.permutations.power-of-a-cycle
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: Part (a) uses that the class of $(1\,2\,3\,4\,5)$ splits in $A_5$, while the witness $(2\,5)(3\,4)$ shows conjugacy to the inverse.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The witness $(2\,5)(3\,4)$ is even because it is a product of two transpositions.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It is checked that $(2\,5)(3\,4)$ carries $(1\,2\,3\,4\,5)$ to its inverse by relabelling the cycle.
+- atom: grp.permutations.conjugate-to-coprime-powers
+  capability: apply
+  reason: Part (b) uses that $x^{-1}$ has the same cycle type as $x$, so it lies in the class of $x$ in $S_n$.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: Part (c) applies the splitting criterion once $C_{S_n}(x) \le A_n$ is inferred from $C_{A_n}(x) = C_{S_n}(x)$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The equality $C_{A_n}(x) = C_{S_n}(x) \cap A_n$ is read from the definition of centraliser inside a subgroup.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Part (d) reads the odd, distinct parts from splitting and concludes that $x^2$, which has the same type, also splits.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Part (d) uses that squaring an odd-length $k$-cycle with $\gcd(2,k) = 1$ gives one $k$-cycle.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by the criterion or by a witness from the lessons' tables.

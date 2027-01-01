@@ -22,6 +22,22 @@ references:
 - grp.order.bourbaki-witt
 - grp.order.hausdorff-maximality
 - grp.order.knaster-tarski
+requires:
+- atom: grp.order.bourbaki-witt
+  capability: apply
+  reason: The theorem is applied to the restriction of $f$ on $Q$ to obtain $m \in Q$ with $f(m) = m$.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The proof checks that the supremum $s$ of a chain $C$ in $P$ is also its supremum in $Q$.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Order preservation turns $x \le f(x)$ into $f(x) \le f(f(x))$ when verifying that $f$ maps $Q$ to $Q$.
+- atom: grp.foundations.poset
+  capability: read
+  reason: In (b) the least element $\bot$ satisfies $\bot \le f(\bot)$ and part (a) applies with $a = \bot$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The verification takes a chain $C \subseteq Q$ and shows it has its supremum in $Q$.
 annotations:
   technique_note:
   - None from the registry. The solution restricts to the part of $P$ where $f$ is inflationary and applies

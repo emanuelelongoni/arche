@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Scrub, kept, signed } from "../kit";
 import { GROUPS, PERMUTATIONS, PRIMES, pattern } from "./ask";
-import { FAR, FIRST, type Own, discriminant, factors, resolvent, roots, size, sums, symmetries, which } from "./quartic";
+import { FAR, FIRST, type Own, discriminant, equal, factors, numbers, resolvent, roots, size, sums, symmetries, together, which } from "./quartic";
 import { wholeRoots } from "../fld-draw/draw";
 import "./ask.css";
 import "../fld-between/between.css";
@@ -118,10 +118,14 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
   useEffect(load, []);
   const put = (change: Partial<Own>) => (save(change), setOpen(false));
   const D = discriminant(f);
-  const split = show === "sums" ? null : factors(f);
+  // The question of the three pairings needs different roots, but no irreducible equation.
+  const split = show === "sums" || show === "three" ? null : factors(f);
   const at = roots(f);
   const far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
   const px = ([x, y]: number[]) => [170 + (62 * x) / far, 80 - (62 * y) / far];
+  const points = at.map(px);
+  const labels = numbers(points, 80, 170);
+  const close = D ? together(labels, at) : [];
   const Say = SHOW[show];
   const bad = show !== "sums" && (D === 0 || split);
   return (
@@ -132,11 +136,11 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
       <svg viewBox="0 0 340 160" className="art" role="img" aria-label="The four roots in the plane of the complex numbers, with their numbers">
         <path d="M8 80H332" className="btw__axis" />
         <path d="M170 8V152" className="btw__axis" />
-        {at.map((z, k) => {
-          const [x, y] = px(z);
-          return <g key={k}><circle cx={x} cy={y} r={6} className="btw__root" /><text x={x} y={y > 80.5 ? y + 21 : y - 11} textAnchor="middle" className="ask__no">{k + 1}</text></g>;
-        })}
+        {points.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={6} className="btw__root" />)}
+        {labels.map(({ text, x, y }) => <text key={text} x={x} y={y} textAnchor="middle" className="ask__no">{text}</text>)}
       </svg>
+      {close.length > 0 && <p>All roots are different, but some lie close together in the picture. About: {list(close.map(({ n, value }) => <><i>α</i><sub>{n}</sub> = {value}</>))}.</p>}
+      {equal(f, at).map((s) => <p key={s}>{s}</p>)}
       <div aria-live="polite">
         {bad ? (
           <p>{split ? <>This one is reducible: ({<Poly c={split[0]} />})({<Poly c={split[1]} />}). Take another.</> : "Two roots are equal. Take another."}</p>

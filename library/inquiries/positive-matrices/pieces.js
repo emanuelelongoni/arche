@@ -83,7 +83,7 @@ export const pieces = {
     let rule = "apart", i = 1;
     S("line", { x1: -250, y1: 90, x2: 250, y2: 90, class: "pm-axis" }, svg);
     const bars = Array.from({ length: n }, (_, k) => { const r = S("rect", { x: -248 + 25 * k, width: 21, rx: 2 }, svg); text(svg, -237.5 + 25 * k, 108, String(k + 1), "pm-small"); return r; });
-    const show = () => { X.ones(X.RULES[rule], n).forEach((p, k) => { bars[k].setAttribute("y", 90 - 380 * p); bars[k].setAttribute("height", 380 * p); bars[k].setAttribute("class", k === i - 1 ? "pm-bar pm-bar--on" : "pm-bar"); }); say(says, X.sayMiddle(X.RULES[rule], n, i)); };
+    const show = () => { X.ones(X.RULES[rule], n).forEach((p, k) => { bars[k].setAttribute("y", 90 - 210 * p); bars[k].setAttribute("height", 210 * p); bars[k].setAttribute("class", k === i - 1 ? "pm-bar pm-bar--on" : "pm-bar"); }); say(says, X.sayMiddle(X.RULES[rule], n, i)); };
     box.append(says, choice([["apart", "no $11$"], ["late", "no $001$"], ["both", "no $000$, no $111$"]], rule, (v) => ((rule = v), show())), slider("Place", 1, n, 1, i, (v) => ((i = v), show())));
     show();
   },
@@ -103,7 +103,7 @@ export const pieces = {
   },
 
   brackets(box) {
-    const svg = picture(box, "-270 -150 540 300", "How many brackets are open, along the row"), says = line(), n = 72;
+    const svg = picture(box, "-270 -150 540 300", "Opening brackets minus closing brackets, along the row, beginning with 0"), says = line(), n = 72;
     let mirror = false, seed = 7;
     const g = S("g", {}, svg);
     const show = () => {
@@ -127,8 +127,8 @@ export const pieces = {
     const g = S("g", {}, svg);
     const show = () => {
       g.replaceChildren();
-      for (let j = 1; j <= k; j++) { const [a, b] = X.between(j).map(x), y = -110 + 38 * (j - 1); S("rect", { x: a - 1.5, y, width: b - a + 3, height: 24, rx: 2, class: j === k ? "pm-bar pm-bar--on" : "pm-bar" }, g); text(g, b + 14, y + 17, String(2 * j), "pm-name"); }
-      say(says, X.saySheet(k) + (k === most ? " This is the last step here." : ""));
+      for (let j = 1; j <= k; j++) { const [a, b] = X.between(j).map(x), y = -108 + 38 * (j - 1), mid = (a + b) / 2; S("rect", { x: a, y, width: b - a, height: 24, class: j === k ? "pm-bar pm-bar--on" : "pm-bar" }, g); if (b - a < 4) S("path", { d: `M${mid - 5} ${y - 10}h10l-5 9z`, class: "pm-tip" }, g); text(g, b + 14, y + 17, String(2 * j), "pm-name"); }
+      say(says, X.saySheet(k) + (X.between(k).map(x).reduce((a, b) => b - a) < 4 ? " A small triangle points to an interval that is too narrow to be seen well." : "") + (k === most ? " This is the last step here." : ""));
     };
     const row = buttons([["Wider by two", () => (k < most && k++, show())], ["Begin again", () => ((k = 1), show())]]);
     box.append(says, row);

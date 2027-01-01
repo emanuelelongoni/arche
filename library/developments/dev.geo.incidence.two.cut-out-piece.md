@@ -87,7 +87,11 @@ The small plane has points and lines, but no lengths. One could still define a f
 The sentence "two of them are on the same side of $Q$". Modulo three no point is between two others: the steps $p, p + v, p + 2v$ go round, and each of the three is as much in the middle as the others. There are no sides, and no "nearer" either.
 :::
 
-*Order is what the real plane has more.* So the theorem holds in every plane over numbers that can be ordered, for example with rational coordinates. For complex coordinates it is false. There one finds nine points with the same lines as our nine points modulo three.
+*Order is what the real plane has more.* The theorem holds in every plane [over numbers that can be ordered][^ordered], for example with rational coordinates. For complex coordinates it is false. There one finds [nine points][^complex] with the same lines as our nine points modulo three.
+
+[^ordered]: The lengths themselves need not be numbers of this kind, but their squares are. The square of the distance of $P$ from the line through $A$ in the direction $v$ is $\frac{\det(v,\ P - A)^2}{v \cdot v}$. So take the pair with the smallest square. The proof is the same, with $h'^2 = h^2 \cdot \frac{|XY|^2}{|PY|^2}$.
+
+[^complex]: Let $w \ne 1$ with $w^3 = 1$. For $i, j, k \in \lbrace 0, 1, 2 \rbrace$ take the vectors $A_i = (0, 1, -w^i)$, $B_j = (-w^j, 0, 1)$ and $C_k = (1, -w^k, 0)$. Multiply each by a number such that it lies in the plane $x + 2y + 3z = 1$. Three of these points lie on a line exactly if their vectors have the determinant $0$. This is so for the three $A_i$, for the three $B_j$ and for the three $C_k$. For $A_i, B_j, C_k$ the determinant is $1 - w^{i+j+k}$, up to a factor that is not $0$, so it vanishes exactly if $i + j + k$ is divisible by $3$. The points $(0, i)$, $(1, j)$, $(2, k)$ modulo three behave in the same way.
 
 ::drills closer
 
@@ -99,9 +103,9 @@ What is left in the small plane? Nine points have twelve lines there. On paper y
   Nine points and nine lines.
 
 :::pause
-Play with a few points in the real plane. If you take away a point, how many lines disappear? Use the theorem to show that $n$ points, not all on one line, always have at least $n$ lines.
+Play with a few points in the real plane. If you take away a point, which lines disappear? Use the theorem to show that $n$ points, not all on one line, always have at least $n$ lines.
 +++
-By the theorem some line contains exactly two of the points, $P$ and $Q$. Take away $P$. Then this line is lost, since only $Q$ is left on it. If the other $n - 1$ points are not all on one line, they still have at least $n - 1$ lines, by induction. Together with the line $PQ$ these are at least $n$.
+Exactly those lines disappear that contain the point and only one other. By the theorem there is a line that contains exactly two of the points, $P$ and $Q$. Take away $P$. Then this line is lost, since only $Q$ is left on it. If the other $n - 1$ points are not all on one line, they still have at least $n - 1$ lines, by induction. Together with the line $PQ$ these are at least $n$.
 
 And if the others are all on one line, there are $n - 1$ lines through $P$ and this one: again $n$. The induction begins with three points and three lines.
 :::
@@ -132,26 +136,26 @@ If $b < n$, each fraction of the first kind is greater than the one of the secon
 Let $V$ be a set of $n \ge 2$ points, and let $\mathcal{L}$ be a set of subsets of $V$, called lines, such that every line has at least two points and is different from $V$, and any two different points lie together in exactly one line. Then $|\mathcal{L}| \ge n$.
 :::
 
-*Two proofs, and each knows something the other does not.* The first needs the real plane, and it shows by the way that a line with two points is there to be removed. The second needs no paper at all. It holds for clubs and members just as well, if there are at least two people: if any two people belong together to exactly one club, and no club has all people, there are at least as many clubs as people.
+*Two proofs, and each knows something the other does not.* The first needs a line with two points again and again, also for the points that are left, as in the real plane. It shows by the way that a line with two points is there to be removed. The second needs no paper at all. It holds for clubs and members just as well, if there are at least two people: if any two people belong together to exactly one club, and no club has all people, there are at least as many clubs as people.
 
 ::drills counting
 
 ## How many lines with two points?
 
-One line with exactly two points is certain. How many are there really? In 2013 Ben Green and Terence Tao proved that [$n$ points have at least $\frac n2$ such lines][^green-tao], if they are not all on one line and $n$ is large enough. For even $n$ this cannot be improved. Their proof is long, and we only quote it.
+Back to the real plane. For finitely many points that do not all lie on one line, one line with exactly two of them is certain. How many are there really? In 2013 Ben Green and Terence Tao proved that [$n$ points of the real plane have at least $\frac n2$ such lines][^green-tao], if they are not all on one line and $n$ is large enough. For even $n$ this cannot be improved. Their proof is long, and we only quote it.
 
 [^green-tao]: B. Green and T. Tao, [*On sets defining few ordinary lines*](https://arxiv.org/abs/1208.4714), Discrete & Computational Geometry 50 (2013).
 
 :::write whole-proof proof | A line through exactly two, from memory
-Let $M$ be a finite set of points in the real plane that do not all lie on one line. Prove without looking back that some line contains exactly two of them. Say in which sentence you use that the plane is real.
+Let $M$ be a finite set of points in the real plane that do not all lie on one line. Prove without looking back that some line contains exactly two of them. Say where you use more than which points lie on which lines.
 +++ hint
 Which pair of a line and a point do you choose?
 +++ hint
 If the line contains three points, two of them are on the same side of a certain point.
 +++
-Look at all pairs $(\ell, P)$, where $\ell$ is a line through at least two points of $M$, and $P \in M$ is not on $\ell$. There are such pairs, because the points do not all lie on one line, and there are finitely many. Choose one with the smallest distance $h > 0$.
+Look at all pairs $(\ell, P)$, where $\ell$ is a line through at least two points of $M$, and $P \in M$ is not on $\ell$. There are such pairs, because the points do not all lie on one line, and there are finitely many. Choose one with the smallest distance $h > 0$. *Here distances are used, and that they can be compared.*
 
-Suppose that $\ell$ contains three points of $M$. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. *Two of the three points are on the same side of $Q$, where $Q$ counts for both sides; here the order on a real line is used.* Let $X$ be the nearer one and $Y$ the other one, so that $|XY| \le |QY|$. The line $PY$ contains two points of $M$. It does not contain $X$, for it meets $\ell$ only in $Y$. For the distance $h'$ of $X$ from $PY$ the area of the triangle $XYP$ gives $|PY| \cdot h' = |XY| \cdot h$. As $|XY| \le |QY| < |PY|$, we have $h' < h$, against the choice of the pair.
+Suppose that $\ell$ contains three points of $M$. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. *Two of the three points are on the same side of $Q$, where $Q$ counts for both sides; here the order on a real line is used.* Let $X$ be the nearer one and $Y$ the other one, so that $|XY| \le |QY|$. The line $PY$ contains two points of $M$. It does not contain $X$, for it meets $\ell$ only in $Y$. For the distance $h'$ of $X$ from $PY$ the area of the triangle $XYP$ gives $|PY| \cdot h' = |XY| \cdot h$. As $|XY| \le |QY| < |PY|$, by the right angle at $Q$, we have $h' < h$, against the choice of the pair.
 
 So $\ell$ contains exactly two points of $M$.
 :::
@@ -169,7 +173,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "There are only finitely many" does not end a walk. Something must get smaller.
 - Then one can also begin at the end: take the smallest one, and show that it has what you want.
-- Test a claim on points and lines modulo three. If it fails there, the proof must use order or distance.
+- Test a claim on points and lines modulo three. If it fails there, a proof must use something that this small plane has not got. Here it was order and distance.
 - Count something in two ways, and choose the weights such that both sums are known.
 :::
 

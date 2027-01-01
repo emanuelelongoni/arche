@@ -48,13 +48,13 @@ export default function OwnMoved() {
           <path className="against" d={pieces(ring)} />
         </Field>
         <Sheet says="The images of the net and of the circle">
-          {net.map((x, j) => <path key={j} className="hair" d={pieces(x.map(f))} />)}
+          {net.map((x, j) => <path key={j} className="hair" d={pieces([null, ...x, null].map(f))} />)}
           <path className="against" d={pieces(ring.map(f))} />
         </Sheet>
       </div>
       <div className="duo__say" aria-live="polite">
         <p>{says}</p>
-        <p>{good ? (i < 2 ? "Every circle and every line goes to a circle or a line. Pull the circle over the point that goes to ∞, and the image opens to a line." : "Every circle goes to a circle of the same size, and every line to a line.") : "The image of the circle is an ellipse. So this map is not on the list."}</p>
+        <p>{good ? (i < 2 ? "Every circle and every line goes to a circle or a line. Pull the circle over the point that goes to ∞, and the image opens to a line." : "Every circle goes to a circle of the same size, and every line to a line.") : "The image of the circle is not a circle: its horizontal diameter has kept its length, and the upright one has become longer. So this map is not on the list."}</p>
       </div>
     </>
   );

@@ -12,3 +12,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The group $G$ is assumed simple, so the definition of simple group is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks to determine the number of Sylow $5$-subgroups of $G$.

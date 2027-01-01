@@ -23,3 +23,19 @@ source:
 references:
 - grp.zoo.affine-group-of-fp
 - grp.zoo.c7-c3
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example works in the symmetric group on $\lbrace 0, 1, \dots, 6 \rbrace$ and composes its permutations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It reads $a = (0\,1\,2\,3\,4\,5\,6)$ and $b = (1\,2\,4)(5\,3\,6)$ as cycles and follows the points through their products.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $3$ of the product $(0\,2\,6)(1\,4\,3)$ from its cycle lengths.
+- atom: grp.zoo.c7-c3
+  capability: state
+  reason: It identifies the permutations as $a(x) = x + 1$ and $b(x) = 2x$ modulo $7$.
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: Part 5 predicts that $f_{2,2}$ fixes $2(1 - 2)^{-1} = -2 = 5$.

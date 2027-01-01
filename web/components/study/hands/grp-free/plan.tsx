@@ -103,7 +103,7 @@ export default function PlanOf() {
             ) : (
               <p>Press arrows until {p.points.length - 1 === 1 ? "one thick arrow joins" : `${p.points.length - 1} thick arrows join`} all points. Press a thick one to take it out.</p>
             )}
-            {no && <p>With this arrow a ring would be closed. There would be two ways to one point.</p>}
+            {no && <p>With this arrow a ring would be closed, so the thick arrows could no longer belong to a spanning tree.</p>}
           </div>
           <p className="wordline">
             <Word w={w} />

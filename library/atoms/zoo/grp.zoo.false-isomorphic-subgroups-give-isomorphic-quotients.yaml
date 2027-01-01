@@ -11,3 +11,13 @@ source:
   first: 461
   last: 473
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion supposes that $H$ and $K$ are normal subgroups of $G$, so the reader needs the defining condition for normality.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/H$ and $G/K$ occur in the assertion, so the reader needs how cosets of a normal subgroup form a group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion assumes $H$ and $K$ are isomorphic and concludes that $G/H$ and $G/K$ are isomorphic, so the meaning of group isomorphism is needed.

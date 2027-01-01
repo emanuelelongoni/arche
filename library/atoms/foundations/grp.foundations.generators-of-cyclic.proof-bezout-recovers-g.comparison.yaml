@@ -25,3 +25,19 @@ references:
 - grp.foundations.order-of-power.proof-divisor-case-then-bezout
 - grp.homs.aut-of-cyclic
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: read
+  reason: The comparison is about two proofs of this theorem describing when a power of a generator generates the cyclic group.
+- atom: grp.foundations.generators-of-cyclic.proof-bezout-recovers-g
+  capability: read
+  reason: This is the generator-recovery proof whose Bézout criterion is described.
+- atom: grp.foundations.generators-of-cyclic.proof-order-of-power
+  capability: read
+  reason: This is the largest-order proof whose dependence on finiteness and on the order of a power is described.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The largest-order proof rests on the formula for the order of a power stated there.
+- atom: tech.bezout-on-exponents
+  capability: apply
+  reason: The generator-recovery proof uses Bézout's identity in the form stated there to produce the exponent $u$ with $(g^k)^u = g$.

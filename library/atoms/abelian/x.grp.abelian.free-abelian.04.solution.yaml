@@ -30,6 +30,28 @@ references:
 - grp.abelian.rank-well-defined
 - grp.abelian.smith-normal-form
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The only-if direction uses that any basis of $\mathbb{Z}^n$ has exactly $n$ elements.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The determinant criterion is used both for a basis containing $v$ and for the constructed columns of $P$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The expansion and the determinant calculations in the proof are read with the definition of determinant.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Expanding $\det M = \sum_i a_i C_i$ along the first column uses the cofactor expansion attached to the adjugate.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The row-operation matrices and the product $E$ have determinant $\pm 1$ because the determinant of a product is the product of determinants.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The reduction of the coordinate tuple by Euclid's algorithm uses its termination with the gcd in one coordinate.
+- atom: lin.wedge.eg-cross
+  capability: apply
+  reason: The shortcut for the basis in $\mathbb{Z}^3$ uses the coordinate formula $u \times w = (u_2 w_3 - u_3 w_2,\ u_3 w_1 - u_1 w_3,\ u_1 w_2 - u_2 w_1)$.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]] (Euclid''s algorithm, division by the smallest coordinate

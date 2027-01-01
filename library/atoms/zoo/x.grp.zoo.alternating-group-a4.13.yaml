@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms out of $A_4$, so the notion of a group homomorphism is required.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The domain is $A_4$, the alternating group on four points.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The codomain $S_3$ is the symmetric group on three points.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The codomains $C_6$ and $C_2$ are cyclic groups, so the meaning of cyclic group is needed.

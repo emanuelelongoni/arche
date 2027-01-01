@@ -16,6 +16,16 @@ source:
   last: 173
 references:
 - grp.extensions.maschke
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: The theorem assumes that the characteristic $p$ divides $|G|$, so the characteristic of a field must be understood.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The statement uses the regular representation $F[G]$, invariant subspaces and invariant complements.
+- atom: lin.maps.direct
+  capability: read
+  reason: An invariant complement is a linear-algebraic complement that the group also carries to itself.
 relations:
 - relation: contrasts-with
   target: grp.extensions.maschke

@@ -21,3 +21,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup is written as $H=\langle ab,\ ba,\ a^3\rangle$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group is $F(a,b)$ and part (a) asks for a free basis.
+- atom: grp.free.rank
+  capability: read
+  reason: Part (a) asks for the rank of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks whether the index of $H$ is finite.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (d) uses the homomorphism $F(a,b)\to C_3$ with $a\mapsto1$, $b\mapsto2$ and its kernel $M$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The image group in part (d) is $C_3$.

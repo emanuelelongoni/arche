@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The ambient group is $P=\prod_{p}\mathbb{Z}/p$, the product over all primes.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The subgroup $T=\bigoplus_p\mathbb{Z}/p$ is the direct sum inside that product.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factors $\mathbb{Z}/p$ are the additive cyclic groups of prime order $p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks which elements of $P$ have finite order.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (c) asks whether $P$ can be the internal direct product of $T$ and a subgroup $D$.

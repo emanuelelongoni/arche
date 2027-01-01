@@ -4,7 +4,7 @@ piles:
   title: How do they stand?
   show: 2
   place: after the example with three groups
-  note: '*On top or below?* What can be taken off first is a quotient. What remains to the end is a normal subgroup.'
+  note: '*On top or below?* If $G > N > \lbrace e \rbrace$ is a composition series with two steps, the lower piece $N$ is a normal subgroup of $G$, and the upper piece is the quotient $G/N$.'
   items:
   - id: dev.grp.pieces.large-lower-piece.two-blocks/normal-of-order-two
     marks:
@@ -51,7 +51,7 @@ piles:
     - 2
     - 1
     - 2
-    explanation: A group with $p^2$ elements is commutative, so it is $C_9$ or $C_3 \times C_3$. For $15$ there is only the cyclic group, and for $21$ also one in which $C_3$ moves $C_7$, since $3$ divides $6$.
+    explanation: A group with $9$ elements is commutative. If one element generates it, it is $C_9$, and otherwise it is $C_3 \times C_3$. For $15$ there is only the cyclic group, and for $21$ also one in which $C_3$ moves $C_7$, since $3$ divides $6$.
     lean:
       status: open
       scope: To be written.
@@ -100,7 +100,7 @@ piles:
     - ''
     - The kernel of an action is always normal.
     - This follows from the numbers.
-    - The image of a normal subgroup under a map onto a group is normal.
+    - The image of a normal subgroup under a homomorphism onto a group is normal. Here this is the map from $G$ onto $G/N$.
     explanation: $C \cap N$ is the centre of $N$. In a commutative group this is all of $N$.
     lean:
       status: open
@@ -156,7 +156,7 @@ piles:
     form: yesno
     question: Is there a list that contains $2$ and another prime, and belongs to only one group?
     answer: false
-    explanation: Every odd prime $q$ has an even $q - 1$. So $2$ can always move $C_q$, by $x \mapsto -x$.
+    explanation: If the other prime $q$ is odd, $q - 1$ is even. So $C_2$ can move $C_q$, by $x \mapsto -x$. If the other one is a second $2$, there are already $C_2 \times C_2$ and $C_4$, each beside the rest of the list.
     lean:
       status: open
       scope: To be written.

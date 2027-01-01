@@ -28,3 +28,22 @@ source:
 references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.extensions.commutator-pairing
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computations use the commutator notation $[i, j] = i\, j\, i^{-1} j^{-1}$ and compare commutators of lifts.
+- atom: grp.extensions.commutator-pairing
+  capability: recognise
+  reason: The shared function $c(x, y)$ on $V_4 \times V_4$ is identified as the commutator pairing.
+- atom: grp.extensions.central-extensions-of-c2-by-v4
+  capability: state
+  reason: The final comparison says that the squares of lifts determine the extension when the kernel is $C_2$ and the quotient is $V_4$, as stated there.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The arguments that no subgroup of order $4$ can sit beside the kernel use the product formula to force that order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases pass to a quotient by a central subgroup of order $2$ and list its four cosets.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The two kernels are described as central, so the notion of the centre of a group is used.

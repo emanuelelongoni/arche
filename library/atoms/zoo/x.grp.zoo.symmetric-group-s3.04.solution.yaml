@@ -20,6 +20,19 @@ references:
 - grp.zoo.dn
 - grp.zoo.false-product-of-subgroups-is-a-subgroup
 - grp.zoo.s3-product-of-reflection-subgroups
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products are written as $\sigma_1\sigma_2=(1\,2\,3)$ and $\sigma_2\sigma_1=(1\,3\,2)$, which uses cycle notation.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The direct argument uses that a subgroup must be closed under products, since $\rho\in S_1S_2$ but $\rho^2=\rho\rho\notin S_1S_2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The alternative argument uses Lagrange's theorem to note that $4$ does not divide $6$, so a four-element set cannot be a subgroup of $S_3$.
+- atom: grp.zoo.pair-triangle-and-binary-plane
+  capability: apply
+  reason: Its first case gives the corner permutations $\sigma_1=(2\,3)$, $\sigma_2=(1\,3)$ and $\rho=(1\,2\,3)$ used in the product calculations.
 annotations:
   technique_note:
   - None from the registry. The products are computed from the permutations of the corners, and Lagrange's theorem

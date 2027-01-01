@@ -22,6 +22,25 @@ references:
 - grp.classification.order-12
 - grp.zoo.dicn
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The objection uses the subgroups $\langle b \rangle$ and $A$ and what their intersection can be.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: In the witness $Q_8$ with $a = i$ and $b = j$, the relations $j \notin \langle i \rangle$ and $j^2 = -1 = i^2$ give $\langle j \rangle \cap \langle i \rangle = \lbrace 1, -1 \rbrace$.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The witness refutes the conclusion because $Q_8$ has one involution and $D_4$ has five.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The corrected statement has $b$ of order $2$ or $4$ because its order divides the group order $8$ and $G$ has no element of order $8$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: If $b$ has order $4$ or $2$, then $b^2 \in A$ has order $1$ or $2$.
+- atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
+  capability: apply
+  reason: The remaining case $b^2 = a^2$ gives $Q_8$, as the index-two relations describe.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: the correct version of step 5 lists the

@@ -19,6 +19,31 @@ references:
 - grp.order.one-maximal-subgroup
 - grp.order.one-maximal-subgroup.proof-an-element-outside-generates
 - x.grp.order.zorn.09
+requires:
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: No group is the union of two proper subgroups, so there is an element $x$ outside $M_1\cup M_2$.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: In the finite poset of proper subgroups containing $\langle x\rangle$, a maximal element gives a maximal subgroup containing it.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The proof uses what it means for $\langle x\rangle$ to lie in $M_1$ or $M_2$ and for $M_1,M_2$ to be all maximal subgroups.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It makes $\langle x\rangle$ a subgroup, so if it were proper it would lie in a maximal subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Having $G=\langle x\rangle$ is precisely what makes $G$ cyclic.
+- atom: grp.order.one-maximal-subgroup
+  capability: apply
+  reason: It gives that $C_n$ has $\omega(n)$ maximal subgroups, so exactly two maximal subgroups forces $\omega(n)=2$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: For $C_{p^a q^b}$, the divisor description identifies the maximal subgroups with indices $p$ and $q$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Subgroups of prime index are maximal, so the two subgroups of indices $p$ and $q$ in $C_{p^a q^b}$ are its maximal subgroups.
 annotations:
   technique_note:
   - None from the registry. The solution covers the group by its maximal subgroups and uses that two proper

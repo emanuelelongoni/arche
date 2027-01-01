@@ -22,6 +22,16 @@ references:
 - grp.foundations.powers-of-a-power.proof-bezout
 - grp.foundations.subgroups-of-z
 - grp.foundations.units-mod-n-form-a-group.proof-bezout
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The sum $m\mathbb{Z}+n\mathbb{Z}$ contains $0$ and is closed under differences, so the subgroup test makes it a subgroup.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It says each subgroup of $\mathbb{Z}$ is $d\mathbb{Z}$ for its least positive element $d$, applied to the sum and the intersection.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It says $m\mathbb{Z}\cap n\mathbb{Z}$ is again a subgroup, allowing it to be written as $l\mathbb{Z}$.
 annotations:
   technique_note:
   - None from the registry. The solution makes two sets into subgroups and reads off their generators from [[grp.foundations.subgroups-of-z]],

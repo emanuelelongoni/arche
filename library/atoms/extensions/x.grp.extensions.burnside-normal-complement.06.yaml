@@ -16,3 +16,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both parts suppose a condition on the Sylow $2$-subgroups of $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) assumes that the Sylow $2$-subgroups are cyclic.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) assumes that the Sylow $2$-subgroups are Klein four-groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both conclusions ask for a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The required subgroup is to have index $4$.

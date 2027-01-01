@@ -11,6 +11,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The question concerns irrational numbers whose partial quotients $a_1,a_2,\ldots$ omit a prescribed digit.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The conclusion is that the set of such irrational numbers has Lebesgue measure $0$, so Lebesgue measure must be available.
 exercises:
 - atom: nt.good-fractions.shares
   capability: apply

@@ -3,14 +3,15 @@
   ask: For which $x$ and $y$ does the machine $y \mapsto [y, x]$ never stop in $S_3$?
   say: For a reflection $x$ and each $y$ other than $e$ and $x$. These are $12$ of the $36$ choices. A turn $y$ becomes $y^2$, then $y^4 = y$, and so on.
 - part: The smallest ones
-  ask: What do finite groups look like that are not nilpotent while all their smaller subgroups are?
+  ask: What do the finite groups look like that are not nilpotent while all their smaller subgroups are?
   say: They have $p^aq^b$ elements for two primes, with a normal Sylow subgroup $Q$ and a cyclic Sylow subgroup $P$ that is not normal. So the powers of
     one element move $Q$.
 - part: Now let the machine run
-  ask: Why can the machine not get from $v$ into the elements that commute with $x$?
-  say: If $c = [v, x]$ commutes with $x$, then $x^kvx^{-k} = c^{-k}v$. For the order $k$ of $x$ this gives $c^k = e$. The orders of $c$ and $x$ have no
-    common prime, so $c = e$.
+  ask: Let $Q$ be a normal subgroup whose number of elements is a power of a prime $q$, and let the order of $x$ be a power of another prime. Let $v \in Q$
+    not commute with $x$. Why does $[v, x]$ not commute with $x$ either?
+  say: Suppose that $c = [v, x]$ commutes with $x$. Then $x^kvx^{-k} = c^{-k}v$. For the order $k$ of $x$ this gives $c^k = e$. As $Q$ is normal, $c$ lies
+    in $Q$. So the orders of $c$ and $x$ have no common prime, and $c = e$. But $v$ does not commute with $x$.
 - part: Without an end
   ask: Why does the test fail for infinite groups?
-  say: The machine may always stop, but after a number of rounds that has no bound. The symmetries of the polygons with $2^k$ corners, taken together, are
-    an example.
+  say: The machine may always stop, but after a number of rounds that has no bound. The symmetries of the regular polygons with $2^k$ corners on one
+    circle, all with one common corner, are an example, taken together.

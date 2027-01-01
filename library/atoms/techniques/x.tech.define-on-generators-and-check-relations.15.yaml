@@ -23,3 +23,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: This defines $D_n$ as the symmetry group of the regular $n$-gon and names its rotation and reflection, which are the generators $r$ and $s$ of the question.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks which assignments extend to a homomorphism $D_4\to D_4$, so the product-preserving condition on a homomorphism is being examined.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The words automorphism and $\operatorname{Aut}(D_n)$ name the bijective homomorphisms of $D_n$ onto itself and their group.

@@ -14,3 +14,22 @@ source:
   last: 480
 references:
 - grp.homs.fixed-point-free-automorphism
+requires:
+- atom: grp.homs.fixed-point-free-automorphism
+  capability: apply
+  reason: Part 1 predicts that the values $x^{-1} f(x)$ run through $V_4$ once, and part 2 is tested on $C_5$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The products $ab=c$, $bc=a$ and $ca=b$ used in the table are read from $V_4$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The cycle $a \mapsto b \mapsto c \mapsto a$ defines an automorphism because every permutation of the non-identity elements of $V_4$ is one.
+- atom: grp.homs.inversion-automorphism
+  capability: read
+  reason: The map $x \mapsto -x$ in $C_5$ is an automorphism and is its own inverse by the theorem on inversion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example treats $C_5$ as a cyclic group written additively.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $C_5$ is cyclic, this makes it abelian, which is what allows inversion to be an automorphism.

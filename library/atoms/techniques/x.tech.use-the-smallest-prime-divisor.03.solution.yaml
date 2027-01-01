@@ -28,6 +28,31 @@ references:
 - tech.use-the-smallest-prime-divisor
 - x.grp.actions.class-equation.10
 - x.grp.cosets.normal-subgroups.19
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A normal subgroup N of order 3 is cyclic of prime order, which allows its automorphism group to be computed.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Since $N$ is normal, the $N/C$ theorem gives a homomorphism $G \to \operatorname{Aut}(N)$ whose kernel is $C_G(N)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $N$ of order $3$ the automorphism group $\operatorname{Aut}(N)$ has order $2$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The order of the image of $G$ in $\operatorname{Aut}(N)$ divides $|G|=63$, while being a subgroup of a group of order $2$; hence it is trivial.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Trivial conjugation action means every element of $G$ commutes with $N$, so $N \le Z(G)$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) uses the dihedral group $D_{15}$ with rotation $r$ and reflection $s$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic normal subgroup $\langle r\rangle$ has a unique subgroup of order $3$, namely $\langle r^5\rangle$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Uniqueness of the order-$3$ subgroup inside the normal subgroup $\langle r\rangle$ shows that $\langle r^5\rangle$ is normal, while $s r^5 s^{-1}=r^{-5}\ne r^5$ shows it is not central.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] in (a); [[tech.search-the-small-groups-first]] in (b).'

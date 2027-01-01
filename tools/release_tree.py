@@ -4,7 +4,8 @@ What is held back keeps the version that is online, or stays away if it was neve
 - a text without a yes, with its bank of cases;
 - the stories, which share one list and one look: those that are online change together, or none does. One that was never online can wait by
   itself: its day keeps its page, which leads to a reading until the story comes;
-- an atom that claims something, is new or changed, and has no Lean certificate;
+- an atom that claims something, is new or changed, and has no Lean certificate, unless the owner said for this one release that such atoms go
+  online too (`unproved`);
 - each group without a yes: the entries of one family, the techniques, the site itself, the plan, and /next.
 Everything else comes from the target. No reader sees it by itself: the tools that a text shows, certificates, notes for agents.
 What points to a text or an atom that is not there is left out.
@@ -125,11 +126,11 @@ def mark(found):
     return hashlib.sha256("".join(f"{p} {now[1] if now else '-'}\n" for p, now in sorted(found.items())).encode()).hexdigest()[:10]
 
 
-def groups(old, new, site=None):
+def groups(old, new, site=None, unproved=False):
     """What a release could bring besides texts, for the desk: one dict for each group. An entry that claims something and
     has no certificate is left out and counted under `held`. `small`: changed, but in nothing that a reader reads, such as the
     name of a technique in a proof. `states`: a statement or definition that is online now reads differently."""
-    lost, before = set(held_atoms(old, new)), listing(old.sha)
+    lost, before = set() if unproved else set(held_atoms(old, new)), listing(old.sha)
     paths = {new.atoms[n] for n in lost}
     held = {}
     for path in paths:
@@ -153,7 +154,7 @@ def groups(old, new, site=None):
             "id": name, "mark": mark(found), "route": "automatic",
             "subject": subjects.get(names["under"].get(key, key), "Other families") if library else None,
             "title": SITE[name][0] if not library else "Techniques, their overview and the practice" if family == "techniques" else names["families"].get(family) or family.replace("-", " ").capitalize(),
-            "why": "Entries of the library. Each claim that is new or changed has its certificate." if library else "It belongs to the site itself, not to one text.",
+            "why": ("Entries of the library. Some of their claims have no certificate yet." if unproved else "Entries of the library. Each claim that is new or changed has its certificate.") if library else "It belongs to the site itself, not to one text.",
             "new": sum(e["new"] for e in entries) if library else sum(p not in before for p in found),
             "changed": sum(not e["new"] for e in entries) if library else sum(p in before for p in found),
             "small": sum(e["small"] for e in entries), "states": sum(e["states"] for e in entries), "held": held.get(name, 0),
@@ -161,13 +162,14 @@ def groups(old, new, site=None):
     return out
 
 
-def compose(old, new, yes, site=None):
+def compose(old, new, yes, site=None, unproved=False):
     """(files, held texts, held atoms, faults). `yes` maps a text or a group to the mark that was approved. `site` is the tree
-    that the site itself is taken from; None takes it from `new`."""
+    that the site itself is taken from; None takes it from `new`. `unproved`: atoms without a certificate come along."""
     before, files = listing(old.sha), listing(new.sha)
     was, now = ({u: t.fingerprint(u) for u in t.units()} for t in (old, new))
     changed = {u for u in {*was, *now} if was.get(u) != now.get(u)}
-    lost = {new.atoms[n] for n in held_atoms(old, new)}
+    atoms = [] if unproved else held_atoms(old, new)
+    lost = {new.atoms[n] for n in atoms}
     found = grouped(before, files, listing(site) if site else files, lost)
     marks = {**now, **{g: mark(what) for g, what in found.items()}}
     faults = [f"{u}: the yes was for {told}, the target has {marks.get(u, 'nothing')[:len(told)]}" for u, told in yes.items()
@@ -189,7 +191,6 @@ def compose(old, new, yes, site=None):
         if stories & yes.keys():
             faults.append("stories that are online change together: no yes for " + ", ".join(sorted(stories & set(held) & was.keys())))
         back([p for p in {*before, *files} if p.startswith(STORIES)])
-    atoms = held_atoms(old, new)
     back([p for n in atoms for p in {new.atoms[n], old.atoms.get(n, new.atoms[n])}])
     for group, what in found.items():
         if group not in yes:
@@ -276,6 +277,41 @@ def link(files, read, target, targets, before):
         if touched:
             out[path] = dump(unit)
     return out, sorted(r["exists"] for q in outline.values() for r in q["readings"])
+
+
+def placed(files, read, live, seen):
+    """{path: new text} of the plan, in which each reading that only the site has keeps the place that it has online. `read` reads a
+    file of the target, `seen` one that is online and listed in `live`."""
+    data = lambda read, path: yaml.safe_load(read(path))  # noqa: E731
+    ours, theirs = ({p: data(r, p) for p in f if p.startswith((UNITS, DESIGNS)) and p.endswith(".yaml")} for f, r in ((files, read), (live, seen)))
+
+    def inquiries(plan):
+        """{inquiry: (the file that says its readings, the inquiry there, its treatise)}"""
+        out = {q["id"]: (p, q, t["id"]) for p, u in plan.items() if p.startswith(UNITS) for t in u["treatises"] for q in t["inquiries"]}
+        return {i: (f"{DESIGNS}{i}.yaml", plan[f"{DESIGNS}{i}.yaml"], t) if f"{DESIGNS}{i}.yaml" in plan else (p, q, t) for i, (p, q, t) in out.items()}
+
+    here, touched = inquiries(ours), set()
+    known = {r["exists"] for _, q, _ in here.values() for r in q.get("readings") or [] if r.get("exists")}
+    for i, (path, q, treatise) in inquiries(theirs).items():
+        for r in q.get("readings") or []:
+            if not r.get("exists") or r["exists"] in known or f"{DEVELOPMENTS}{r['exists']}.md" not in files:
+                continue
+            told = {k: r[k] for k in OUTLINE if k in r}
+            if i not in here:
+                homes = [(p, t) for p, u in ours.items() if p.startswith(UNITS) for t in u["treatises"] if t["id"] == treatise]
+                if not homes:
+                    continue
+                new = {"id": i, "question": q["question"], "readings": []}
+                homes[0][1]["inquiries"].append(new)
+                here[i] = (homes[0][0], new, treatise)
+            at, one, _ = here[i]
+            same = [x for x in one.get("readings") or [] if x["id"] == r["id"]]
+            if same:
+                same[0]["exists"] = r["exists"]
+            else:
+                one["readings"] = [*(one.get("readings") or []), told]
+            touched.add(at)
+    return {path: dump(ours[path]) for path in touched}
 
 
 def dump(value):
@@ -379,6 +415,127 @@ def frame(files, site, yes):
     if "site:web" in yes or all(files.get(p) == site.get(p) for p in FRAME):
         return []
     return sorted(u for u in yes if u.startswith(("reading:", "page:", "guide:", "treatise:")))
+
+
+WRITTEN = re.compile(r"library/(?:atoms|developments|drills|treatises|arcs|subjects|atlas|pages|guides|inquiries|evidence)/(?!README\.md)")
+IMPORTS = re.compile(r"lean/Arche/(?:\w+|Lessons/Index/\w+)\.lean")
+
+
+def stood(ref, base):
+    """{path: the objects that this file has been on the way from `base` to `ref`}, merges included."""
+    out = {}
+    for line in astra.git("log", "-m", "--raw", "--no-abbrev", "--no-renames", "--format=", f"{base}..{ref}").splitlines():
+        about, path = line.split("\t", 1)
+        out.setdefault(path, set()).update(about.split()[2:4])
+    return out
+
+
+def own_words(ours, base, live):
+    """Whether our entry says something that neither the common ancestor nor the site says."""
+    a, b, c = (yaml.safe_load(text) or {} for text in (ours, base, live))
+    return any(a.get(k) != b.get(k) and a.get(k) != c.get(k) for k in {*a, *b})
+
+
+def joined(ours, live, base, here=None, there=None, chosen=()):
+    """({path: (mode, object)}, notes) of a target that loses nothing that is online: the working branch, file by file, with what
+    only the site has. Texts, tools and certificates go online from open pull requests too, so the working branch lacks some of
+    them, and a release made from it alone would take them away. `ours`, `live` and `base` are listings; `base` is where the two
+    parted. `here` and `there` say what each file has been on the working branch and online since then (`stood`).
+
+    A file that only one side changed is taken from that side. Where both did, and what is online once stood on the working
+    branch, the working branch went on from it and counts, and the other way round. What is left was changed apart:
+    - a text stays as it is online, a reading with its folder and its exercises: it was read and released in that form, and a
+      certificate that is online belongs to exactly those words. `look` names the entries where ours has words of its own;
+    - a list of Lean imports keeps every line;
+    - all else, such as the site, the plan and the counts, comes from the working branch. A release cuts it to what is online. `site`
+      names the files of the site among them, whose changes online are lost unless somebody brings them over.
+    `chosen` are paths that somebody compared by hand and takes from the working branch."""
+    here, there = here or {}, there or {}
+    out, notes = dict(ours), {"kept": [], "newer": [], "both": [], "online": [], "look": [], "site": [], "gone": []}
+    whole, atoms = set(), {Path(p).stem for p in {*ours, *live} if p.startswith("library/atoms/")}
+    unknown = lambda blob: {n for n in re.findall(r"\[\[([\w.-]+)", astra.blob(blob))} - atoms  # noqa: E731
+    for path, one in live.items():
+        if path not in ours:
+            if path in base:
+                notes["gone"].append(path)
+            else:
+                out[path] = one
+                notes["kept"].append(path)
+        elif ours[path] == one or one == base.get(path) or path in chosen:
+            continue
+        elif path.startswith("library/atoms/") and unknown(one[1]) - unknown(ours[path][1]):
+            notes["both"].append(path)  # what is online links to an entry that is nowhere, ours does not
+        elif ours[path] == base.get(path):
+            out[path] = one
+            notes["newer"].append(path)
+        elif one[1] in here.get(path, ()):
+            notes["both"].append(path)
+        elif ours[path][1] in there.get(path, ()) and not WRITTEN.match(path):
+            out[path] = one
+            notes["newer"].append(path)
+            if path.startswith("web/"):
+                notes["site"].append(path)  # it went on, or a release cut it to what was online
+        elif WRITTEN.match(path):
+            out[path] = one
+            notes["online"].append(path)
+            if path.startswith("library/atoms/") and ours[path][1] not in there.get(path, ()):
+                if own_words(*(astra.blob(o[1]) if o else "" for o in (ours[path], base.get(path), one))):
+                    notes["look"].append(path)
+            if path.startswith("library/developments/"):
+                whole.add(path.split("/")[2].removesuffix(".md"))
+        elif IMPORTS.fullmatch(path):
+            text = astra.blob(ours[path][1])
+            more = [line for line in astra.blob(one[1]).splitlines(keepends=True) if line.startswith("import ") and line not in text]
+            out[path] = (one[0], "".join(more) + text) if more else ours[path]
+            notes["both"].append(path)
+        else:
+            notes["both"].append(path)
+            if path.startswith("web/") and path != REGISTER:
+                notes["site"].append(path)
+    for name in whole:
+        own = re.compile(rf"library/(?:developments/{re.escape(name)}(?:\.md$|/)|drills/{re.escape(name)}(?:\.yaml$|/))")
+        out = {**{p: x for p, x in out.items() if not own.match(p)}, **{p: x for p, x in live.items() if own.match(p)}}
+    for path in [p for p in out if re.fullmatch(r"library/\w+/certificates/[\w-]+\.json", p)]:  # the certificates of a text belong to its version
+        text = path.replace("/certificates/", "/").removesuffix(".json") + ".md"
+        side = live if out.get(text) == live.get(text) else ours
+        if text in out and path in side and ours.get(text) != live.get(text):
+            out[path] = side[path]
+    text_of = lambda files: lambda p: files[p][1] if "\n" in files[p][1] else astra.blob(files[p][1])  # noqa: E731
+    for path, text in placed(out, text_of(out), live, text_of(live)).items():
+        out[path] = (out[path][0], text)
+    register = {name: astra.blob(files[REGISTER][1]) for name, files in (("ours", ours), ("live", live)) if REGISTER in files}
+    if len(register) == 2:
+        text = register_of_both(register["ours"], register["live"])
+        if text != register["ours"]:
+            out[REGISTER] = (ours[REGISTER][0], text)  # a new text, which `commit` writes
+    return out, notes
+
+
+def register_of_both(ours, live):
+    """The list of the things that compute, with those that only the site has. The desk joins it in the same way."""
+    entries = lambda text: {m[1]: m[0] for m in re.finditer(r"^  \"?([\w-]+)\"?: \{\n[\s\S]*?^  \},\n", text, re.M)}  # noqa: E731
+    here = entries(ours)
+    lost = [text for name, text in entries(live).items() if name not in here]
+    words = {w for text in lost for w in re.findall(r"\w+", text)}
+    has = set(re.findall(r"\w+", " ".join(re.findall(r"^import (.*?) from ", ours, re.M))))
+    lines = []
+    for names, source in re.findall(r"^import \{ (.*) \} from (.*;\n)", live, re.M):
+        if more := [n for n in names.split(", ") if n.split()[-1] in words - has]:
+            lines.append(f"import {{ {', '.join(more)} }} from {source}")
+    if not lost:
+        return ours
+    text = re.sub(r"^import ", lambda m: "".join(lines) + m[0], ours, count=1, flags=re.M)
+    return re.sub(r"^\};$", lambda m: "".join(lost) + m[0], text, count=1, flags=re.M)
+
+
+def lost_files(files, before):
+    """Files of the site that are online and that the release would take away, but for the tools (`lost_tools`)."""
+    return sorted(p for p in before if p.startswith(("web/app/", "web/components/", "web/lib/", "web/public/")) and p not in files and p not in lost_tools(files, before))
+
+
+def lost_tools(files, before):
+    """Tools of the site that are online and that the release would take away. No reader's text may lose what it shows."""
+    return sorted(p for p in before if p.startswith("web/components/study/hands/") and p not in files)
 
 
 def commit(files, trimmed, parent, title):

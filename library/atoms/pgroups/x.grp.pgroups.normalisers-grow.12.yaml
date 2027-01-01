@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Both parts concern the union of all the conjugates of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) states a bound in terms of the index $[G:H]$, so the index must be understood.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) assumes that $G$ is a $p$-group and asks for a sharper bound.

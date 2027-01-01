@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The subgroup $H$ is assumed only to be a $p$-subgroup, not necessarily a Sylow $p$-subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (d) characterises when $H$ is a Sylow $p$-subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: 'The index $[N_G(H) : H]$ uses the normaliser of $H$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The assertions are stated in terms of $[N_G(H) : H]$ and $[G : H]$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) require $H$ to be normal in $K$ and each $H_i$ to be normal in $H_{i+1}$.

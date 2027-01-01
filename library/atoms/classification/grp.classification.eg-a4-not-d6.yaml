@@ -33,3 +33,28 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.zoo.a4
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The example uses the twelve elements of $A_4$, its three elements of order $2$ and its eight $3$-cycles.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The example uses $D_6$ with its rotations $e,r,\dots,r^5$, its reflections and the subgroup $\langle r\rangle$ of order $6$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument distinguishes elements by their orders, including that an element of order $3$ satisfies $x^2 = x^{-1}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The first proof uses that a subgroup of index $2$ is normal so that $A_4/H$ is a group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $A_4/H$ is used as a group of order $2$, in which every square is the identity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $H$ has index $2$ in a group of order $12$ and forces $|H\cap V|$ to divide both $6$ and $4$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The sizes $|HV|$ and $|PQ|$ are computed with the formula for the size of a product of subgroups.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The conclusion $D_6\not\cong A_4$ uses the invariant that a group has a subgroup of order $6$.

@@ -11,6 +11,13 @@ source:
   first: 520
   last: 530
 references: []
+requires:
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The symbols $\wedge$ and $\vee$ in $H \wedge (K \vee L)$ are the meet and join operations.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The claim works with meets and joins inside the lattice of subgroups, which this theorem supplies for every group.
 relations:
 - relation: contrasts-with
   target: grp.foundations.lattice-of-z

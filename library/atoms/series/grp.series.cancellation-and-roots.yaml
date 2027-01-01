@@ -19,6 +19,16 @@ references:
 - grp.products.cancellation
 - grp.series.chain-conditions-closure
 - grp.series.false-cancellation-in-all-groups
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The hypothesis that $G$, $H$ and $K$ satisfy Max-n and Min-n is stated in terms of the chain conditions defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expressions $G \times H$, $G \times K$ and the direct powers $G^n$, $H^n$ use the external direct product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both conclusions are isomorphisms between groups, so the notion of isomorphic groups is needed.
 relations:
 - relation: generalises
   target: grp.products.cancellation

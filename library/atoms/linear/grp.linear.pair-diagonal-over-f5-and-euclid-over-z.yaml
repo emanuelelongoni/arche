@@ -38,3 +38,19 @@ source:
 references:
 - grp.linear.sl2-over-the-integers
 - grp.linear.transvections-generate
+requires:
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: The answer identifies the first case as the theorem that every determinant-$1$ matrix over a field is a product of elementary transvections.
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The answer identifies the second case as the theorem on integer matrices of determinant $1$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The first case works in the group of matrices of determinant $1$ over the field $\mathbb{F}_5$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Both reductions use that multiplying by determinant-one row additions leaves the determinant unchanged.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The computation uses $E_{ij}(c)^{-1}=E_{ij}(-c)$ and the multiplication of elementary transvections.

@@ -65,6 +65,34 @@ references:
 - tech.rule-out-a-complement-by-element-orders
 - tech.take-an-outside-element-and-find-its-relations
 - x.grp.extensions.mixed-sheet.14
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: In a central extension the non-identity element $z$ of the kernel is central of order $2$.
+- atom: grp.extensions.extension
+  capability: apply
+  reason: Equivalence must preserve the canonical maps and carry elements outside $C$ to elements outside $C'$, which makes $\varepsilon$ invariant.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Since $z$ is central and the quotient relevant here is cyclic, the argument of the theorem shows that $C$ is abelian.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: When $K$ is a complement of $\iota(C_2)$, the theorem says the extension splits.
+- atom: grp.extensions.split-central-is-direct
+  capability: apply
+  reason: A split central extension is equivalent to the direct product, so the middle group is $C_2\times S_3$.
+- atom: grp.extensions.metacyclic-group
+  capability: recognise
+  reason: The relations $w^3=u^4=e$, $uwu^{-1}=w^{-1}$ identify the middle group as $G(3,4,2)=\mathrm{Dic}_3$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The presentation and central element $u^2$ of $\mathrm{Dic}_3$ are used to realise the non-split class.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The subgroup $A_3$, its generator, transpositions and the three involutions of $S_3$ are used throughout the construction.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The subgroups $T$ and $\langle u\rangle$ have coprime orders $3$ and $4$, so they meet only in $e$ and the twelve products $w^j u^l$ are distinct.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]] in Steps 2 to 4; [[tech.evaluate-a-word-on-lifts]]:

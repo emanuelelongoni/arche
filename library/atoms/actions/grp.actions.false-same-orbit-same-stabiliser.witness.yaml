@@ -13,3 +13,13 @@ source:
 refutes: grp.actions.false-same-orbit-same-stabiliser
 object: grp.actions.natural-action-s3
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The points $1$ and $2$ are asserted to lie in one orbit of the action of $S_3$, so orbit must be understood.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It identifies $\lbrace e, (2\,3) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ as the stabilisers whose difference refutes the claim.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies the permutations in $S_3$ from which the two stabilisers are computed.

@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is normal in $G$ is a condition of the assertion.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $P$ is a Sylow $p$-subgroup of $N$, so that notion must be known.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(P)$ is the normaliser of $P$, whose definition fixes the target of the product.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The equality $G=N\cdot N_G(P)$ describes a set product of subgroups, so its notation has to be understood.

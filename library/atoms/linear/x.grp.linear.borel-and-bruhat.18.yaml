@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question considers subgroups of $GL_3(\mathbb F_3)$ and $GL_3(\mathbb F_4)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroups $B_3(\mathbb F_3)$ and $B_3(\mathbb F_4)$ containing which the proper subgroups are taken are the upper triangular groups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both statements quantify over proper subgroups containing $B_3$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question asks whether each such proper subgroup is solvable.

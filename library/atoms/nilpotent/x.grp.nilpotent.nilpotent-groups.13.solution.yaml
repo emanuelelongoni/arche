@@ -44,6 +44,31 @@ references:
 - grp.nilpotent.maximal-class
 - grp.pgroups.dihedral-quaternion-semidihedral
 - tech.tabulate-and-guess
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The rule is proved by computing $\gamma_{i+1}(G)=[\gamma_i(G),G]$ and reading nilpotency and class from these terms.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A=\langle a\rangle$ has index $2$, so it is normal and $G$ is union of $A$ and $Ag$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The proof computes $[a^m,h]$ and identifies $[\langle a^j\rangle,G]$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup $L=\langle a^{u-1}\rangle$ is normal because it is the only subgroup of its order in the cyclic group $A$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Modulo $L$ the generators commute, so the quotient is abelian and $\gamma_2(G)\le L$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The term $\langle a^{(u-1)^{i-1}}\rangle$ is trivial exactly when $\ell$ divides $(u-1)^{i-1}$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The reformulation that every prime dividing $\ell$ divides $u-1$ uses the additive behaviour of prime exponents in a power.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: In part (a) the definition of $D_n$ gives the value $u=-1$ for the cyclic generator.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

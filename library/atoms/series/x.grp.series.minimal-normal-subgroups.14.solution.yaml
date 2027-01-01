@@ -49,6 +49,34 @@ references:
 - tech.build-a-semidirect-product
 - tech.let-the-group-act
 - tech.split-with-a-section
+requires:
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Its fourth part says that an automorphism of a product of simple factors permutes the factor subgroups, which yields $\alpha(S_i) = S_{\pi_\alpha(i)}$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Coordinatewise multiplication and the coordinate subgroups $S_i$ are used throughout the construction of $P_\sigma$ and of the kernel maps.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof uses the group structure on $\operatorname{Aut}(G)$ and on $\operatorname{Aut}(S)$, including composition of automorphisms.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the quotient of $\operatorname{Aut}(G)$ by the kernel with $\operatorname{Sym}(k)$ and gives the normal subgroup $B$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the kernel and quotient information into the order formula $|\operatorname{Aut}(G)| = |\operatorname{Aut}(S)|^k \cdot k!$.
+- atom: grp.zoo.a5-automorphisms
+  capability: apply
+  reason: It supplies $|\operatorname{Aut}(A_5)| = |S_5| = 120$, which is inserted into the order formula to give $120^2 \cdot 2 = 28800$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The subgroup $\Pi$ meets $B$ trivially and $\operatorname{Aut}(G) = B\,\Pi$, so this criterion describes $\operatorname{Aut}(G)$ as a semidirect product.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It shows that every permutation of the three non-identity elements of $C_2 \times C_2$ is an automorphism, explaining why the first step fails for $S = C_2$.
+- atom: grp.series.eg-growing-a-direct-product-of-conjugates-in-v4
+  capability: apply
+  reason: It states that every subgroup of order 2 of V4 is a minimal normal subgroup and names three such subgroups, so C2×C2 has three minimal normal subgroups.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]] (the automorphism group acts on the set of minimal normal subgroups, and

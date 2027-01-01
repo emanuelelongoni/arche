@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines $Z_1$, $Z_2$ and $Z_c$ in the three questions.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the meaning of the cyclic group in part (a), where $Z_2/Z_1$ is required to be non-trivial.

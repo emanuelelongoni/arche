@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question asks for the orders of $GL_2(\mathbb{F}_7)$, $GL_3(\mathbb{F}_4)$ and $GL_4(\mathbb{F}_3)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The corresponding special linear groups $SL_2(\mathbb{F}_7)$, $SL_3(\mathbb{F}_4)$ and $SL_4(\mathbb{F}_3)$ are also requested.
+- atom: ring.characteristic
+  capability: read
+  reason: The last part of each question refers to the characteristic of the field and its largest dividing power.

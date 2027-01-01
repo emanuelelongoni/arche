@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertions ask for normal subgroups of orders $5$ and $3$, so the notion of a normal subgroup is used.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (a) assumes that the group of order $60$ is not simple, so the definition of a simple group is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks whether a group with exactly one subgroup of order $5$ is abelian.

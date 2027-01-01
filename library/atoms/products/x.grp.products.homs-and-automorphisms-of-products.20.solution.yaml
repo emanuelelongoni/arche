@@ -39,6 +39,25 @@ references:
 - grp.sylow.existence
 - tech.compare-sizes-to-force-equality
 - tech.induct-on-the-order
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof counts homomorphisms and surjective homomorphisms and speaks of the image of a homomorphism $X\to T$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of a homomorphism $X\to T$ is a subgroup $K$ of $T$, which allows the homomorphisms to be sorted by their image.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Partitioning the homomorphisms by image gives the finite sum $\hom(X, T) = \sum_{K \le T} \operatorname{sur}(X, K)$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The induction is on $|L|$, and a proper subgroup $K$ has smaller order than $L$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjective homomorphism between finite groups of the same size is bijective.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The resulting bijective homomorphism is an isomorphism, yielding the required conclusion.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]]: the claim for $L$ was reduced to the claim for the proper subgroups

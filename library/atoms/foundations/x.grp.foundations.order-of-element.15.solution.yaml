@@ -41,6 +41,31 @@ references:
 - grp.foundations.totient-sum
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The test that $|4|$ divides $6$ because $4^6\equiv 1\pmod{13}$ uses the criterion.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The powers $g^0,\dots,g^{d-1}$ are $d$ different residues by the proposition on distinct powers.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order $|g^j|=d/\gcd(d,j)$ and the fact that it equals $d$ exactly when $\gcd(d,j)=1$ come from this theorem.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equation $(g^j)^d=(g^d)^j=1$ uses the laws of exponents.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: The polynomial $x^d-1$ has at most $d$ roots modulo $p$, so its roots are exactly the powers of $g$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The final comparison $p - 1 = \sum_{d \mid p - 1} N(d) \le \sum_{d \mid p - 1} \varphi(d) = p - 1$ uses the totient identity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that every order in the group of units modulo $p$ divides $p-1$.
+- atom: grp.foundations.eg-orders-of-units-mod-15
+  capability: apply
+  reason: The counterexample modulo $15$ uses from this example that there are three elements of order $2$ and none of order $8$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'

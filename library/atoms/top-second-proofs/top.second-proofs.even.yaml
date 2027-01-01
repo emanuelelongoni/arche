@@ -12,3 +12,10 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: The plane, its points and the condition that no three corners lie on a line use the notion of points and lines as affine flats.
+- atom: geo.between.convex
+  capability: read
+  reason: The sides $[p_1,p_2],[p_2,p_3],\ldots,[p_{k-1},p_k],[p_k,p_1]$ are segments, so the reader needs the definition of the segment between two points.

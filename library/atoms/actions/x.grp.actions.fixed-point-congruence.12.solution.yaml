@@ -37,6 +37,28 @@ references:
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The set $X$ consists of the $p$-cycles, and the proof writes each such cycle starting with the point $1$.
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: It supplies the conjugation rule $\sigma^k\cdot\tau=\sigma^k\tau\sigma^{-k}$ as an action, restricted to $C=\langle\sigma\rangle$ and to $X$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It shows that conjugating a $p$-cycle relabels each entry, so the conjugate is again a $p$-cycle.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A $p$-cycle is fixed by $C$ exactly when every power of $\sigma$ leaves it unchanged.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A power $\sigma^c$ with $c\not\equiv 0$ has order $p/\gcd(p,c)=p$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It forces an element of order $p$ in $S_p$ to have cycle lengths whose least common multiple is $p$, hence to be a $p$-cycle.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It yields $(p-1)!\equiv p-1\equiv -1\pmod p$ from the $p-1$ fixed $p$-cycles.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'

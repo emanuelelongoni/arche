@@ -14,3 +14,17 @@ refutes: grp.actions.false-equal-stabilisers-same-orbit
 references:
 - grp.actions.eg-grid-under-quarter-turns
 - grp.actions.orbit-stabiliser-bijection
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: In the action by $g \cdot x = x$ on two points, both stabilisers are the whole group $G$, so the stabiliser notion is used to verify the counterexample.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The two points each form an orbit by themselves, so the witness uses the definition of the orbit of a point.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/EqualStabilisers.lean
+  declaration: Arche.Lessons.EasyPieces.EqualStabilisers.main
+  scope: 'Every group acts trivially on Bool; both points then have the whole group as stabiliser and are orbits
+    on their own. For the cyclic group of order 4 turning the 3 by 3 grid, a corner and a side cell have trivial
+    stabiliser and lie in different orbits. The false claim is refuted. Left out: that a stabiliser fixes an orbit
+    up to a bijection, which is quoted.'

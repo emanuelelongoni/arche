@@ -11,6 +11,16 @@ source:
   first: 154
   last: 158
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem counts the elements of $G$ that have order $d$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: These elements are compared with the number of cyclic subgroups $\langle x \rangle$ of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The factor relating the two counts is Euler's function $\varphi(d)$.
 relations:
 - relation: uses
   target: grp.foundations.generators-of-cyclic

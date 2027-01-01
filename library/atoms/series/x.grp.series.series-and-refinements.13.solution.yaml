@@ -32,6 +32,34 @@ references:
 - grp.series.splicing-series
 - tech.induct-through-the-centre
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof takes a non-identity element $z\in Z(G)$ and uses that it commutes with every element of $G$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: For a group of order $p^n$ with $n\ge1$, the proof needs the centre $Z(G)$ to be non-trivial.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of $z$ is therefore a divisor of $p^n$, so it has the form $p^a$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $z'=z^{p^{a-1}}$ has order $p$ by the formula for the order of a power.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $Z=\langle z'\rangle$ has exactly $p$ elements because its generator has order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The subgroup $Z=\langle z'\rangle$ is normal in $G$ because conjugating it by any $g$ fixes its generator, as the proof states.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/Z$ has order $p^{n-1}$ and is the group to which the induction hypothesis applies.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: The series of $G/Z$ is spliced onto $Z\ge1$, and the splicing theorem gives the isomorphisms $M_i/M_{i+1}\cong Q_i/Q_{i+1}$ and normality in $G$.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The order formula shows that the term $G_{n-k}$ has order $p^k$.
 annotations:
   technique_note:
   - '[[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]].'

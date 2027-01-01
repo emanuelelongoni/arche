@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The formula defining $F$ uses the chief factors $G_i/G_{i+1}$ of a chief series.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: Each term $C_G(G_i/G_{i+1})$ is the centraliser of a chief factor, whose definition is needed to read the question.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks that the intersection $F$ be shown to be a normal subgroup of $G$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (b) asks to show that $F$ is nilpotent, so the definition of a nilpotent group is needed.

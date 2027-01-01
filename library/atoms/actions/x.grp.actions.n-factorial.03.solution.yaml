@@ -45,6 +45,25 @@ references:
 - tech.realise-inside-a-concrete-group
 - tech.show-normal-as-a-kernel
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Part (a) uses that a subgroup of index $3$ is normal because $3$ is the smallest prime dividing $21$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: In part (b) the values $a\in\lbrace1,2,4\rbrace$ are invertible modulo $7$, which makes $x\mapsto ax+b$ a bijection.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The maps $x\mapsto ax+b$ are bijections of the seven residues, so they lie in the group of all permutations of that set under composition.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A finite non-empty set of bijections closed under composition is a subgroup, which is how $G$ and $H$ are verified to be a group and a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The witness is not normal because conjugating $x\mapsto 2x$ by $t\colon x\mapsto x+1$ gives $x\mapsto 2x-1$, which is not in $H$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Part (c) uses that $[H:N]$ divides $1!=1$, so $H=N$ and hence $H$ is normal.
 annotations:
   technique_note:
   - '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]: the witness

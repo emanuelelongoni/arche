@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The argument writes residues $[x]_3$ and $[x]_6$ and uses addition in the residue groups.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Step (1) claims the assignment $f([x]_3)=[x]_6$ gives a map, which is tested by the criterion on classes.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion claims that $f$ is a homomorphism of additive groups, so the definition of homomorphism is needed.

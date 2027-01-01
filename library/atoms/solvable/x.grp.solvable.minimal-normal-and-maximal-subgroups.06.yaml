@@ -22,3 +22,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The claim and step 5 use what a minimal normal subgroup is, and step 5 concludes $M \cap N = 1$ from the minimality of $N$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim and step 1 use the maximality of $M$ to turn $MN \ne M$ into $MN = G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The assertion $[G:M] = |N|$ and the last equality concern the index of $M$ in $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Steps 2 and 3 speak of a subgroup being normalised by $M$ or by $N$, so the reader must know the normaliser relation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 1 uses that $N$ is normal and step 4 concludes that $M \cap N$ is normal in $G$.
+- atom: grp.cosets.normalising-product
+  capability: read
+  reason: Step 1 asserts that $MN$ is a subgroup because $N$ is normal, which is the subgroup theorem for a normalised factor.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Step 6 evaluates $|G| = |M||N| / |M \cap N|$ by the formula for the size of a product of subgroups.

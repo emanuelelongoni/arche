@@ -14,6 +14,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proof counts words of length $j$ and uses the length $n-k$ of the images and the length $n$ of $x$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The proof uses that there are $2^j$ words of length $j$ and $2^n$ words of length $n$.
 proves: prob.codes.few-shorter
 parts:
 - id: argument

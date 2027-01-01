@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.actions.stabiliser-of-subset-under-translation
 - grp.sylow.existence
+requires:
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: apply
+  reason: The theorem makes $S$ a disjoint union of the right cosets $Ks$ of size $|K|$, so $|K|=|S|$ leaves exactly one coset.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The coset equality criterion gives $gL=L$ exactly when $g$ belongs to $L$, hence $K=L$.
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The left translation action on subsets interprets $gS=S$ and $gLx=Lx$ as comparisons of subsets under left multiplication.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.actions.stabiliser-of-subset-under-translation]]

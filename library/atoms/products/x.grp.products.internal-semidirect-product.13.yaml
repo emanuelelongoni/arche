@@ -16,3 +16,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both requested examples must be finite groups, and part (b) compares orders of normal subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The constructions require normal subgroups $N_1$ and $N_2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conditions include $N_1\cong N_2$ and $N_1\not\cong N_2$, together with $H_1\not\cong H_2$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (a) asks for one normal subgroup with a complement and one without.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part (b) asks for two semidirect decompositions of the same group.

@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (b) make assertions about whether groups of certain orders are abelian or non-abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) counts elements of order $2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (d) asks whether two non-abelian groups of order $39$ are isomorphic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (e) assumes a normal subgroup of order $3$ in a group of order $21$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (e) asks whether the group of order 21 is cyclic.

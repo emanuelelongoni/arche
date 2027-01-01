@@ -16,3 +16,13 @@ source:
   last: 341
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The example uses that $C_{12}$ has one subgroup of each order dividing $12$, namely $\langle 12/a \rangle$, and that one such subgroup contains another exactly when the order divides.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Since $C_{12}$ is abelian every chain of subgroups is a normal series, and the example lists all series without repetition.
+- atom: grp.series.refinement
+  capability: read
+  reason: The final paragraphs count which length-$3$ chains refine shorter chains and which series are equivalent, using the refinement and equivalence notions.

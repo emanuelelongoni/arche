@@ -17,6 +17,13 @@ references:
 - grp.products.cancellable
 - grp.products.cancellation-forms-equivalent
 - grp.products.false-cancellation-for-infinite-groups
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expressions $A\times G$, $B\times H$ and $A^n$ use the direct product of groups.
+- atom: grp.products.cancellation-forms-equivalent
+  capability: apply
+  reason: The claim that the internal forms (b) and (c) hold whenever the groups are finite is obtained from the equivalence of the three forms.
 relations:
 - relation: uses
   target: grp.products.hom-counts-determine-group

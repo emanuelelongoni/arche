@@ -19,6 +19,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: apply
+  reason: The set $C$ is built as the convex hull of the two closed discs and its points are tested through that hull description.
+- atom: geo.convex.extreme
+  capability: read
+  reason: The assertion that $e=(1,1)$ is extreme is checked by the criterion that a midpoint of two distinct points of $C$ cannot equal $e$.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: On the disc around $(1,0)$, the maximum of $u\cdot y$ occurs in the direction of $u$ by the Cauchy-Schwarz bound.
 refutes: geo.helly.false-corner-alone
 relations:
 - relation: illuminates

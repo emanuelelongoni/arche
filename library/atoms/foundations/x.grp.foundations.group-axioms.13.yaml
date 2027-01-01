@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The problem asks to prove that $(-1,1)$ with $x\ast y=\frac{x+y}{1+xy}$ is a group, so the group laws must be known.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The problem asks additionally that the group be abelian, so commutativity of every pair of elements is required.

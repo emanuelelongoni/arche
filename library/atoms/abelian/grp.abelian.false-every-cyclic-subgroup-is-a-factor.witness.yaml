@@ -13,3 +13,16 @@ source:
 refutes: grp.abelian.false-every-cyclic-subgroup-is-a-factor
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness takes the cyclic group $C_4=\langle x\rangle$ and its subgroup $\langle x^2\rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The element $x^2$ in $C_4=\langle x\rangle$ has order $2$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup $\langle x^2\rangle$ is the only subgroup of order $2$ of $C_4$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: A complement of $\langle x^2\rangle$ would have to meet it only in $e$ and supply the remaining factor of $C_4$.

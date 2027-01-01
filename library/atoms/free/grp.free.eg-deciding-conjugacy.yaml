@@ -14,3 +14,10 @@ source:
   last: 454
 references:
 - grp.free.conjugacy-in-free-groups
+requires:
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: Every test of whether two words are conjugate, including the conjugator $p = ab$, applies the theorem on conjugacy in a free group.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The readings of the words as cyclically reduced and the comparison of rotations use the definition and proposition on cyclically reduced words.

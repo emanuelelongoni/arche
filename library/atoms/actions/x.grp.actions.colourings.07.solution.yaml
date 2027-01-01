@@ -30,6 +30,25 @@ references:
 - grp.actions.polya-enumeration
 - tech.count-orbits-by-averaging
 - x.grp.actions.colourings.10
+requires:
+- atom: grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+  capability: apply
+  reason: The list of types of cube rotations and their cycle lengths is taken from this classification of the twenty-four rotations.
+- atom: grp.actions.polya-enumeration
+  capability: apply
+  reason: Multiplying the cycle factors $r^i+b^i$, or with the third colour added, and averaging over the rotations is the weighted colouring count of the theorem.
+- atom: comb.tally.multinomial-theorem
+  capability: apply
+  reason: The powers $(r+b)^6$ and $(r+b+g)^6$ are expanded by the multinomial theorem to read off their monomial coefficients.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: The coefficient values $90$ and $20$ come from the multinomial formula for words with prescribed multiplicities.
+- atom: grp.actions.free-orbits
+  capability: apply
+  reason: Once a numbering has trivial stabiliser, each rotational orbit has $24$ members, so the counts divide by $24$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The assignments counted by $3!=6$ and $2^3=8$ come from the product rule for successive choices.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], in (a) and (b) through the cycle index.'

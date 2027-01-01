@@ -16,3 +16,10 @@ source:
   last: 159
 references:
 - grp.foundations.false-property-of-generators-passes-to-generated-subgroup
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Each part passes from a set to the subgroup it generates.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The second and third parts carry commuting from generators to all elements.

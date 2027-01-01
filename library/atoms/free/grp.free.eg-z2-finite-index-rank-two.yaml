@@ -19,3 +19,19 @@ source:
 references:
 - grp.abelian.subgroups-of-free-abelian
 - grp.free.schreier-lemma
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: It says a subgroup of the rank-$2$ free abelian group $\mathbb{Z} \times \mathbb{Z}$ is free abelian of rank at most $2$, giving the upper bound of two generators.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: It defines the rank of a free abelian group, the number that stays $2$ for every finite-index subgroup here.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the finite index $[G:H]=k$, the number of cosets used throughout the example.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the finite quotient of order $k$ it gives $g^{|G|}=e$, so $k$ times every element lies in the subgroup, in particular $(k,0)$ and $(0,k)$.
+- atom: grp.letters.index-bounds
+  capability: apply
+  reason: In a group with $d$ generators every subgroup of index $k$ has at most $k(d-1)+1$ generators, which for $d=2$ is the bound $k+1$.

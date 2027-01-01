@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $E = \langle a, b \mid a^n b^{-2},\ b a b^{-1} a \rangle$ is given by generators and relators, and the candidate lines reason from those relators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line (Q) speaks of the order of $a$, so the meaning of the order of an element must be known to judge it.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Lines (U) and (V) discuss conjugation by $b$ and the assertion that it is a homomorphism.
+- atom: grp.free.dicyclic-presentation
+  capability: read
+  reason: Line (S) claims that after adding $a^{2n}$ the presentation is the dicyclic presentation of order $4n$, whose identification the reader must know.

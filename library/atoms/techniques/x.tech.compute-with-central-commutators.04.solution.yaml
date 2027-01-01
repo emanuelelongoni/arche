@@ -36,6 +36,40 @@ references:
 - grp.nilpotent.dihedral-nilpotent
 - grp.solvable.abelian-quotient-criterion
 - tech.linearise-commutators-on-an-abelian-normal-subgroup
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof sets $Z = Z(G)$ and works with preimages in $G$ of subgroups of $G/Z$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The quotient $G/Z$ has order $6$, and $N$ has index $2$ in $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The conclusion restates membership in $G'$, and $G' \le D$ gives the stated element orders.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Every element of $D$ is killed by the third power, so every element of $G'$ has order $1$ or $3$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The quotient $G/Z$ of order $6$ cannot be cyclic, since that would make $G$ abelian.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Among groups of order $6$, the non-cyclic one is $S_3$, so $G/Z \cong S_3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The preimage $N$ of the subgroup of order $3$ has index $2$ and is therefore normal.
+- atom: grp.homs.correspondence-for-surjections
+  capability: apply
+  reason: The quotient map $G \to G/Z$ matches the subgroup of order $3$ with the subgroup $N$ containing $Z$, with $N/Z$ of order $3$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: 'The set $D = \lbrace \sigma(m)\,m^{-1} : m \in N \rbrace$ is the image of a homomorphism $N \to N$ and hence a subgroup.'
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof needs the normality of $D$ in order to form the quotient $G/D$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The verified commutativity of $G/D$ implies $G' \le D$.
 annotations:
   technique_note:
   - 'None from the registry. The solution writes commutators with $t$ through the action of $t$ on the

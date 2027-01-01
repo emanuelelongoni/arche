@@ -13,3 +13,10 @@ source:
   first: 410
   last: 416
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example represents an $n\times n$ matrix $A$ over a field $F$ as the map $v\mapsto Av$ and speaks of $GL_n(F)$.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The maps $r\mapsto\mu_r$ and the restriction to invertible matrices are called faithful permutation representations.

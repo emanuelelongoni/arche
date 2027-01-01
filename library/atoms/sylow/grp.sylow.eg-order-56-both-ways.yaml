@@ -18,3 +18,40 @@ references:
 - grp.sylow.mersenne-order
 - grp.sylow.order-12
 - grp.sylow.sylow-of-dihedral
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The groups $D_{28}$ and its rotations are described in the definition of dihedral groups.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The rotations of $D_{28}$ form a subgroup of index $2$, hence are normal.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: It makes $C_{56}$ have unique Sylow subgroups and makes the subgroup of order $7$ unique inside $C_{28}$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The unique subgroup of order $7$ is characteristic in the cyclic subgroup of order $28$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: A characteristic subgroup of the normal rotation subgroup is normal in $D_{28}$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The normal Sylow subgroup $T$ has $n_2 = 1$, and $n_7 = 1$ for the normal Sylow $7$-subgroup of $D_{28}$.
+- atom: grp.sylow.sylow-of-dihedral
+  capability: apply
+  reason: For $D_{28}$ it gives $7$ Sylow $2$-subgroups of order $8$, hence $n_2 = 7$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count $n_7 \ge 8$ together with the restrictions on $n_7$ gives $n_7 = 8$.
+- atom: grp.sylow.mersenne-order
+  capability: apply
+  reason: The opening assertion that $n_7 = 1$ or $n_2 = 1$ is the $k = 3$ case of this theorem, and the same implication excludes $(7,8)$.
+- atom: fld.power.one-field
+  capability: read
+  reason: The construction starts with the field $\mathbb{F}_8$ of $8$ elements, so a field with $2^3$ elements is needed.
+- atom: fld.finite.prime-base
+  capability: apply
+  reason: The field $\mathbb{F}_8$ has characteristic $2$, which is needed for $x + b + b = x$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The step $a^7 = 1$ from the fact that $\mathbb{F}_8^\times$ has order $7$ uses that an element order divides the group order.

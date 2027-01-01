@@ -25,3 +25,28 @@ source_proof_group:
 - grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps
 references:
 - grp.series.schreier-refinement
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps
+  capability: read
+  reason: The comparison says this homomorphism proof checks two normalities by conjugation and gets every other normality from a kernel.
+- atom: grp.series.series-on-subgroups-and-quotients.proof-second-and-third-isomorphism-theorems
+  capability: read
+  reason: The comparison says this proof checks normality by hand and gets the identifications from the second and third isomorphism theorems.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The comparison says the homomorphism proof uses only the first isomorphism theorem, so its content marks the difference from the second proof.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The second isomorphism theorem is named as a source of identifications in one proof and as itself proved by restricting a quotient map.
+- atom: grp.homs.third-isomorphism
+  capability: read
+  reason: The third isomorphism theorem is named together with the second as a source of identifications in the isomorphism-theorem proof.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: The comparison says both proofs use Dedekind's law at the same place to name the subgroup by which a factor is divided.
+- atom: grp.homs.restriction-of-projection
+  capability: read
+  reason: The last sentence compares the second isomorphism theorem with restricting a quotient map, which is the move of the homomorphism proof.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The comparison says several normalities come from a kernel, so it uses the fact that kernels are normal subgroups.

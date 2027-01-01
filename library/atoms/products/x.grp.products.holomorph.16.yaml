@@ -21,3 +21,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The subgroup $T$ is assumed transitive, which is what allows every $y\in X$ to be written as $t(x_0)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C$ is defined as the centraliser of $T$ in $\operatorname{Sym}(X)$.

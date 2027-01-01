@@ -30,6 +30,25 @@ references:
 - grp.zoo.heisenberg-p
 - tech.realise-inside-a-concrete-group
 - x.grp.nilpotent.p-groups-nilpotent.09
+requires:
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: With $n=5$ it establishes the bound of $4$ for the class in part (a).
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The counterexample in part (b) is checked to have centre $\lbrace\pm I\rbrace$ of order $2$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The class of the matrix group is determined by showing that its derived subgroup is $\lbrace\pm I\rbrace$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The counterexample is required to have class not equal to $4$, and its actual class is $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Modulo $\lbrace\pm I\rbrace$ all generators commute, which identifies the derived subgroup.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: The construction forms a group from $4\times4$ real matrices under matrix multiplication.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: the witness is built from $2 \times 2$ matrices so that

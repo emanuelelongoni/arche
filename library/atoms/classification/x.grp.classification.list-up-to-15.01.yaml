@@ -18,3 +18,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conditions speak of elements of order $2$ and of order $12$, so the order of an element must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (d) specifies a group whose centre is trivial, so the centre is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each group is to be named up to isomorphism, so the meaning of isomorphic groups is required.

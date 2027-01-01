@@ -41,6 +41,25 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.squares-in-sn
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The answer describes when an even permutation of order $n$ exists, so membership in $A_n$ is used throughout.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The relation between the order and the least common multiple of the cycle lengths is the stated theorem, and it drives the classifications.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The argument speaks of a cycle type, its lengths, and their sum, so the definition of cycle type is needed.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Every permutation considered is written through its disjoint cycle decomposition before its order and sign are read off.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The examples such as $(1 2 3 4 5)(6 7)(8 9)$ and the constructed $n$-cycles are read in cycle notation.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The sign $(-1)^{n-1}$ of an $n$-cycle and the rule that the number of even-length cycles must be even come from the cycle-length sign formula.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the exception

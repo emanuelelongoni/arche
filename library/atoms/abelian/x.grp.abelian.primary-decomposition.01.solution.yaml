@@ -18,6 +18,25 @@ references:
 - grp.abelian.exponent
 - grp.abelian.finite-structure
 - grp.abelian.primary-component
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: Since $|A|=216=2^3\cdot3^3$, the solution identifies $A_2=A[8]$ and $A_3=A[27]$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements are written as $x^i y^j$ and the equation $(x^i y^j)^8=e$ is split between the coordinates.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The solution computes $|x^3|=4$, $|y^9|=2$, $|x^4|=3$ and $|y^2|=9$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The equivalences $x^{8i}=e$ with $12\mid8i$ and $y^{8j}=e$ with $18\mid8j$ use the order criterion.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $12\mid8i$ the solution cancels the common factor to get $3\mid i$, and similarly $18\mid8j$ gives $9\mid j$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: The subgroups lie in different factors, so they meet only in $e$ and every element is uniquely a product, giving $A_2=\langle x^3\rangle\times\langle y^9\rangle$ and similarly for $A_3$.
 annotations:
   technique_note:
   - None from the registry. The solution reads $A_2$ and $A_3$ off from part 2 of [[grp.abelian.primary-component]]

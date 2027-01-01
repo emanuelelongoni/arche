@@ -26,6 +26,28 @@ references:
 - grp.series.max-and-min-are-independent
 - grp.series.max-iff-subgroups-finitely-generated
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: It lets Max and Min pass to subgroups and quotients and return for extensions, which decides (b), (h), (i) and (j).
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: It turns the failure of finite generation in (c) into failure of Max.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: It supplies contrasting facts for the integers and the Prüfer groups and says Min forbids elements of infinite order.
+- atom: grp.zoo.q-not-finitely-generated
+  capability: apply
+  reason: It supplies the fact that the rationals are not finitely generated used for (c).
+- atom: grp.series.eg-chain-conditions-in-the-infinite-dihedral-group
+  capability: apply
+  reason: It settles case (e) by giving the infinite dihedral group Max but not Min.
+- atom: grp.series.eg-which-groups-satisfy-max-and-min
+  capability: apply
+  reason: It settles the two groups in cases (f) and (g).
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: It identifies the quotient in (i) with $\mathbb{Z}(3^\infty)$ and the quotient in (j) with $\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] for the positive answers; the negative answers

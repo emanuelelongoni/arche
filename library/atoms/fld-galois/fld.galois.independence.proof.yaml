@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: After subtraction the coefficient of $\chi_k$ is $c_k(\chi_k(y)-\chi_1(y))\ne0$, so the product cannot vanish in a field without zero divisors.
+- atom: fld.choices.embedding
+  capability: read
+  reason: The final specialization to automorphisms uses that field automorphisms preserve multiplication and the identity, so $M=L$ is a valid case.
 proves: fld.galois.independence
 parts:
 - id: idea

@@ -20,6 +20,25 @@ references:
 - grp.order.chains-and-antichains
 - grp.order.false-monotone-bijection-is-isomorphism
 - grp.order.multiset-as-orbit
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: For maps from a chain the condition of being order-preserving is equivalent to the sequence of values being weakly increasing.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: In an antichain the only relations are $x \le x$, which makes every map from the three-element antichain preserve the order.
+- atom: grp.order.multiset-as-orbit
+  capability: apply
+  reason: Statement 3 identifies weakly increasing sequences with multisets and gives the binomial-coefficient count for them.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Statement 1 gives that every order embedding is injective, which the count of embeddings from a chain uses.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The count of strictly increasing sequences is the number of $k$-element subsets, supplied by the binomial-coefficient entry.
+- atom: comb.tally.maps
+  capability: apply
+  reason: For part (d) each of the three elements may be sent to any of four values, giving $4^3 = 64$ by the product rule for maps.
 annotations:
   technique_note:
   - None from the registry. The count turns order-preserving maps from a chain into multisets and uses

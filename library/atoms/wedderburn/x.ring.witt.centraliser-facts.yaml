@@ -13,6 +13,16 @@ source:
   part: intact
 references:
 - A.xIII.2.10
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Part 1 asks whether $Z(x)$ is a subring, so the convention for subrings with the ambient identity is needed.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: Part 2 identifies the intersection with the centre, whose definition is recalled here.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Part 3 speaks of a division ring and its nonzero units, which that entry defines.
 task:
   parts:
   - x.ring.witt.centraliser-facts.subring

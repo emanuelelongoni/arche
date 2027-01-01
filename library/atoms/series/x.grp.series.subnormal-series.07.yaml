@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Parts (a) to (c) test subnormality and its defect in different overgroups, so the defining chain and the defect are needed.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) asks whether the conjugate $gHg^{-1}$ is again subnormal in $G$.

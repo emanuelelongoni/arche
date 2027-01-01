@@ -57,7 +57,7 @@ So it says $a = a^{-1}b^3$, and this is $a^2 = b^3$. The two definitions $a = xy
 The groups $\langle x, y \mid xyx = yxy \rangle$ and $\langle a, b \mid a^2 = b^3 \rangle$ are isomorphic, with $a = xyx$, $b = xy$ and $x = b^{-1}a$, $y = a^{-1}b^2$.
 :::
 
-This group is the group of the trefoil knot, the simplest knot there is.
+It is a fact of topology, which we only quote, that this group belongs to a knot. It is the group of loops in the space around the *trefoil knot*. This knot can be drawn with three crossings, and with fewer no line is really knotted.
 
 ## Four moves
 
@@ -73,7 +73,7 @@ They are called *Tietze moves*, after Heinrich Tietze, who introduced them in 19
 :::pause
 The letter $z$ occurs in $z = w$ and in another relation too. How does one leave it out with these moves?
 +++
-In the other relation put $w$ in place of $z$. The new relation follows from the old one and $z = w$, so it may be added. Then the old one follows from the new one and $z = w$, so it may be left out. If one does this everywhere, $z$ occurs only in $z = w$, and both may be struck out.
+Suppose that $z$ does not occur in $w$, and that it occurs in only finitely many other relations. In each of these put $w$ in place of $z$. The new relation follows from the old one and $z = w$, so it may be added. Then the old one follows from the new one and $z = w$, so it may be left out. After finitely many such steps $z$ occurs only in $z = w$, and both may be struck out.
 :::
 
 Do these four moves always suffice? Perhaps two lists for the same group could be so strange that no such way leads from one to the other.
@@ -97,7 +97,9 @@ First add the letters $Y$ one by one, each with its definition $y = w_y$. The gr
 
 In the same way one climbs from $\langle Y \mid S \rangle$ to the same long list. And every move can be undone by another. So one goes up on one side and down on the other. $\square$
 
-*Notice what we needed.* The proof begins with an isomorphism. If one does not know any, the theorem says that there is a way if the groups are isomorphic, but not where it is, and not how long.
+*Notice what we needed.* The proof begins with an isomorphism. If one does not know any, the theorem says that there is a way if the groups are isomorphic, but not where it is. The number of moves can even be bounded. If the lists have no letter in common, our way needs at most $2(|X| + |Y|) + |R| + |S|$ of them. But nothing in the proof bounds the lengths of the words $w_y$ and $v_x$, or the lengths of the proofs that a relation follows.
+
+Still one can search. A relation follows if its word is [a product of conjugates of relators and their inverses](/read/dev.grp.free.von-dyck.two-short-rules). One can list all such products one after the other, and in the same way all chains of moves together with these proofs. *If the groups are isomorphic, this search finds a chain at some time.* But it does not say when. So a search that has found nothing up to some length does not show in general that the groups are different.
 
 ::drills moves
 
@@ -107,7 +109,7 @@ One might want a procedure. Strike out letters and shorten relations until nothi
 
 $$\langle a, b \mid aba^{-1} = b^2, \; bab^{-1} = a^2 \rangle .$$
 
-In no relation does a letter occur only once. So no letter can be struck out at once, and no relation contains the other. The list seems to be finished.
+In no relation does a letter occur only once. So no letter can be struck out at once. Can a relation be left out? Let $b$ be $e$ and let $a$ have infinite order. Then the first relation holds, and the second does not. If one exchanges the letters, it is the other way round. So neither relation follows from the other. No move that leaves something out is possible, and the list seems to be finished.
 
 :::pause
 Write the relations as $ab = b^2a$ and $ba = a^2b$. In the first one use the second for $ba$. What follows for $ba$?
@@ -115,11 +117,11 @@ Write the relations as $ab = b^2a$ and $ba = a^2b$. In the first one use the sec
 We have $ab = b \cdot ba = b \cdot a^2b = ba \cdot ab$. Cancel $ab$ on the right. Then $e = ba$. So $b = a^{-1}$, and the two letters commute. The first relation now says $b = b^2$, so $b = e$, and $a = e$.
 :::
 
-So this is a presentation of *the trivial group*, for which the empty list would do. But to see it, one had to put in words that first made everything longer. *There is no safe way of only simplifying.* It is even worse. It has been proved that no procedure can decide for every two finite lists whether they describe isomorphic groups. This is [a theorem of Sergei Adian and Michael Rabin](/atom/grp.undecidable.adian-rabin). The question itself is called the *isomorphism problem*.
+So this is a presentation of *the trivial group*, for which the empty list would do. But a way of moves to the empty list must begin with a move that *adds* something. One adds the relation $b = a^{-1}$, which follows. Then one puts $a^{-1}$ for $b$ in the two old relations, strikes out $b$, and only $a = e$ remains to be used. *There is no safe way of only simplifying.* It is even worse. It has been proved that no procedure can decide for every two finite lists whether they describe isomorphic groups. This is [a theorem of Sergei Adian and Michael Rabin](/atom/grp.undecidable.adian-rabin). The question itself is called the *isomorphism problem*.
 
 ## How to show that two groups are different
 
-If the groups are isomorphic, one can be lucky and find a way. If they are not, the search never ends. *Then one needs something that is the same for isomorphic groups and can be calculated from a list.* The shadow is one such thing. Here is a stronger one. For a finite group $H$ count the homomorphisms from the group onto $H$. For a finite list this is a finite search, for [one only has to test which choices of images obey the relations](/read/dev.grp.free.von-dyck.two-short-rules).
+If the groups are isomorphic, the search through all chains of moves finds a way at some time. If they are not, it never ends. *Then one needs something that is the same for isomorphic groups and can be calculated from a list.* The shadow is one such thing. Here is another one, which sometimes helps where the shadow does not. Choose a finite group $H$, and count the homomorphisms from the group onto $H$. An isomorphism turns the homomorphisms of the one group onto $H$ into those of the other, so the numbers are equal for isomorphic groups. For a finite list this is a finite search, for one has to test [which choices of images obey the relations](/read/dev.grp.free.von-dyck.two-short-rules), and for which of them the images generate all of $H$.
 
 :::recall guess
 The first two belong together. That the third is a different group is still to be shown. All three have the same shadow.
@@ -136,7 +138,7 @@ For $a$ take a reflection and for $b$ a rotation by a third. Then $a^2 = e = b^3
 And $\langle a, b \mid a^2 = b^5 \rangle$? Let $f$ be a homomorphism onto $D_3$. The element $z = a^2 = b^5$ is a power of $a$ and a power of $b$, so it commutes with everything. Then $f(z)$ commutes with all elements of $D_3$. *But in $D_3$ only $e$ does this.* So $f(a)^2 = e$ and $f(b)^5 = e$. In $D_3$ the orders are $1$, $2$ and $3$, so $f(b) = e$. But then the image is generated by $f(a)$ alone and has at most two elements. So there is no homomorphism onto $D_3$ at all, and [the third group is different][^counts].
 
 [^counts]: ![counts]
-  The homomorphisms from $\langle a, b \mid a^2 = b^n \rangle$ onto the dihedral group with $2k$ elements. A dot means that there is one.
+  The homomorphisms from $\langle a, b \mid a^2 = b^n \rangle$ onto the dihedral group with $2k$ elements. A large dot means that there is at least one, and a small dot that there is none.
 
 ::live grp-presentations/onto
 
@@ -146,7 +148,7 @@ The same argument works for all odd exponents.
 Let $n \ge 1$ be odd and $G_n = \langle a, b \mid a^2 = b^n \rangle$. For odd $k \ge 3$ there is a homomorphism from $G_n$ onto the dihedral group with $2k$ elements if and only if $k$ divides $n$. So for different odd numbers $m$ and $n$ the groups $G_m$ and $G_n$ are not isomorphic, though all of them have the shadow $\mathbb Z$.
 :::
 
-*This method too has a limit.* Counting homomorphisms onto finite groups can show that two groups are different. If all numbers that one has calculated agree, nothing is proved. There even are groups that are not trivial and have [no finite image except the trivial one](/atom/grp.free.higman-relations-no-finite-quotients).
+*This method too has a limit.* Counting homomorphisms onto finite groups can show that two groups are different. If all numbers that one has calculated agree, it does not follow in general that the groups are isomorphic. There even are groups that are not trivial and have [no finite image except the trivial one](/atom/grp.free.higman-relations-no-finite-quotients).
 
 ::drills apart
 
@@ -159,7 +161,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Tietze's theorem: finite presentations of isomorphic groups are joined by finitely many such steps. The way leads over the list that contains both.
 - To show that two groups are the same, one looks for new letters. The old ones must be expressible by them.
 - To show that two groups are different, one looks for something that every isomorphism keeps, the abelianisation or the number of homomorphisms onto a finite group.
-- No method decides all cases. A short list that cannot be shortened may still describe the trivial group.
+- No method decides all cases. A short list from which no single move can take anything away may still describe the trivial group.
 :::
 
 ## Problems

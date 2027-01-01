@@ -26,6 +26,25 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.sylow.eg-subsets-of-s4
 - grp.sylow.stabiliser-of-a-subset
+requires:
+- atom: grp.classification.eg-a4-not-d6
+  capability: apply
+  reason: The list of elements of $A_4$ as the identity, three double transpositions and eight $3$-cycles supplies the order counts used throughout.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: Parts 2 and 3 of the result on subset stabilisers restrict the stabiliser orders and describe the coset subsets when the stabiliser has full possible order.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit sizes $12$, $6$ and $3$ corresponding to stabiliser orders $1$, $2$ and $4$ are obtained from the finite orbit–stabiliser formula.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The solution counts right cosets of order-$2$ and order-$4$ subgroups as the subsets with those stabilisers, so it needs cosets.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The numbers of right cosets, namely six for an order-$2$ subgroup and three for $V_4$, come from Lagrange's theorem.
+- atom: comb.count.binomial
+  capability: read
+  reason: The count of unions of two of the six right cosets is the binomial coefficient $\binom{6}{2}=15$.
 annotations:
   technique_note:
   - None from the registry. The action is given; the lemma sorts the subsets by their stabilisers, and

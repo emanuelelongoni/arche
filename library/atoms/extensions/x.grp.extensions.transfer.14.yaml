@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis names a Sylow $p$-subgroup $P$, so the reader needs what such a subgroup is.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition that $P$ lies in $Z(G)$ uses the centre of $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion $G = P \times K$ is the internal direct product of $P$ and $K$, whose defining conditions are given there.

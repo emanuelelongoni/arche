@@ -18,3 +18,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The questions ask for the Sylow $2$- and Sylow $3$-subgroups of $D_6$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The symbols $n_2$ and $n_3$ name the numbers of Sylow subgroups in the counting theorem.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (b) asks for the normaliser of a Sylow $2$-subgroup, and part (d) asks about $n_2$.

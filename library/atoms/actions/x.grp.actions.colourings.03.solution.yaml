@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.actions.eg-graphs-on-four-vertices
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: It defines the action on colourings and the cycles of $g$, whose meaning lines E, B, F and A unpack.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The cycles of $g$ are the orbits of $\langle g\rangle$, whereas an orbit of $G$ can be larger, so line D confuses the two.
 annotations:
   technique_note:
   - None from the registry. The order is found by following which line's conclusion is the next line's

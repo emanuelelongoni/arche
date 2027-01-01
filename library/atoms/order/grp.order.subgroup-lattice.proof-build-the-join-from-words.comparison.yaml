@@ -21,3 +21,16 @@ source_proof_group:
 references:
 - grp.order.join-of-subgroups
 - tech.generate-from-above-and-from-below
+requires:
+- atom: grp.order.subgroup-lattice.proof-subgroups-are-intersection-closed
+  capability: reconstruct
+  reason: This is the intersection proof of the join from above that the comparison contrasts with the word proof.
+- atom: grp.order.subgroup-lattice.proof-build-the-join-from-words
+  capability: reconstruct
+  reason: This is the word proof that builds the join from below and gives a way to compute or bound it.
+- atom: tech.generate-from-above-and-from-below
+  capability: read
+  reason: The comparison says that seeing the two descriptions together is exactly the strength of this technique.
+- atom: grp.order.join-of-subgroups
+  capability: read
+  reason: The claim that only the word proof generalises to the inside description of a join uses statement 1 of this theorem.

@@ -20,3 +20,10 @@ source_proof_group:
 - grp.linear.psl2-two-transitive.proof-determinant-of-the-normalising-map
 - grp.linear.psl2-two-transitive.proof-translations-and-an-inversion
 references: []
+requires:
+- atom: grp.linear.psl2-two-transitive.proof-determinant-of-the-normalising-map
+  capability: read
+  reason: The determinant proof is followed for deciding which triples share an orbit over every field.
+- atom: grp.linear.psl2-two-transitive.proof-translations-and-an-inversion
+  capability: read
+  reason: The generator proof is followed for obtaining $2$-transitivity from translations and one inversion.

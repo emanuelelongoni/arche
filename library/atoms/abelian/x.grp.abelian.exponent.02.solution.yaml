@@ -21,6 +21,13 @@ techniques: []
 references:
 - grp.abelian.product-of-all-elements
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.abelian.product-of-all-elements
+  capability: apply
+  reason: It reduces the product of all elements of a finite abelian group to the product of the elements of order $2$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The computations are made among the unit classes whose group operation and identity are defined there.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.abelian.product-of-all-elements]] and then lists

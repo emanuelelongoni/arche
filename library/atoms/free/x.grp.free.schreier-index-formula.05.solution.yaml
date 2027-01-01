@@ -29,6 +29,22 @@ references:
 - grp.free.normal-subgroups-by-quotient
 - grp.free.rank.proof-count-homs-to-c2
 - tech.sort-homomorphisms-by-image
+requires:
+- atom: grp.free.counting-finite-index-subgroups
+  capability: apply
+  reason: The values $N(2)=7$, $N(3)=97$ and $N(5)=461$ are computed by the counting theorem and its recurrence.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It gives that a subgroup of index $2$ in $F_n$ is normal.
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: It says such a subgroup is the kernel of only one surjection $F_n\to C_2$ once automorphisms of $C_2$ are taken into account.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It justifies that $C_2$ has no automorphism but the identity, so no further division occurs.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: A homomorphism $F_n\to C_2$ is determined by its $n$ arbitrary images, giving $2^n$ choices.
 annotations:
   technique_note:
   - '[[tech.sort-homomorphisms-by-image]] (proposed in this cluster) for the second count; the first applies

@@ -22,6 +22,19 @@ references:
 - grp.foundations.totient-sum
 - grp.zoo.cn
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It identifies the order of $\overline{a/b}$ with the reduced denominator, used for the elements of orders $9$ and $27$.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: It supplies the layer $L_3=\langle\overline{1/27}\rangle$ with its $27$ elements and the count $p^m-p^{m-1}$ in part (e).
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The ninth roots of unity form a group of order $9$, so after removing the three roots of $x^3-1$ the six remaining roots satisfy $x^6+x^3+1$.
+- atom: grp.zoo.circle-exponential-isomorphism
+  capability: apply
+  reason: The classes $\overline{a/9}$ correspond to the numbers $e^{2\pi i a/9}$ through the exponential correspondence.
 annotations:
   technique_note:
   - None from the registry. The elements of each order are counted as a layer minus the layer below.

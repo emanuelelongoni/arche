@@ -13,7 +13,7 @@ Someone hides a compact Hausdorff space $X$ and gives you only the ring $C(X)$ o
 
 You ask how many solutions the equation $f^2 = f$ has. The answer is *eight*. What does this say about $X$?
 
-At each point the value satisfies $t^2 = t$, so it is $0$ or $1$. The points with the value $1$ form a set that is open and closed. So $X$ has [exactly eight sets that are open and closed][^pieces], and this means that it consists of three pieces, each of them connected.
+At each point the value satisfies $t^2 = t$, so it is $0$ or $1$. The points with the value $1$ form a set that is open and closed. Conversely, the function that is $1$ on such a set and $0$ elsewhere is continuous. So $X$ has [exactly eight sets that are open and closed][^pieces]. *Hence it consists of three pieces, each of them connected, open and closed.* For put two points into the same class if they lie in the same ones of the eight sets. Each class is open and closed, for it is an intersection of some of these sets and of the complements of the others. If a class were not connected, one of its parts would be open and closed in $X$, so one of the eight sets, and it would tell two points of the class apart. And each open and closed set is a union of classes. So for $k$ classes there are $2^k$ such sets, and $2^k = 8$ gives $k = 3$.
 
 [^pieces]: ![pieces]
   A solution of $f^2 = f$ is constant on each piece. For three pieces there are $2 \cdot 2 \cdot 2$ possibilities. Here is the one with the values $1, 0, 1$.
@@ -71,7 +71,7 @@ Let $X$ be a compact Hausdorff space.
 Part (c) now follows. A homeomorphism $h : X \to Y$ gives the isomorphism $g \mapsto g \circ h$ from $C(Y)$ to $C(X)$. Conversely, an isomorphism $C(X) \to C(Y)$ sends maximal ideals to maximal ideals, and it respects intersections and inclusions. By (a) it gives a bijection from $X$ to $Y$. By (b) this bijection and its inverse respect closures. So it is a homeomorphism.
 
 :::note
-*Nothing else was given.* We used only sums and products. We did not use the size of a function, nor that some functions are positive. In fact the ring knows this too: $f$ has only values $\ge 0$ exactly if $f$ is a square in the ring.
+*Nothing else was given.* We used only sums and products. We did not use the size of a function, nor that some functions are positive. In fact the ring knows this too: $f$ has only values $\ge 0$ exactly if $f$ is a square in the ring. A square has no negative values. Conversely, if $f \ge 0$ everywhere, then $x \mapsto \sqrt{f(x)}$ is continuous, since the square root is continuous on the numbers $t \ge 0$, and its square is $f$.
 :::
 
 ::drills read-the-ring
@@ -83,12 +83,12 @@ Now ask the ring. If $X$ has only finitely many points, then the ring has only f
 :::pause
 How can one see in the ring whether a single point $x$ is an open set of $X$?
 +++
-If $\lbrace x \rbrace$ is open, then the function $e$ that is $1$ at $x$ and $0$ elsewhere is continuous. It satisfies $e^2 = e$, and [each product $e f$ is a constant multiple of $e$][^mult], namely $f(x) \, e$. Conversely let $e \ne 0$ satisfy $e^2 = e$, and let each $ef$ be a constant multiple of $e$. Then the open set where $e = 1$ cannot contain two points, for some $f$ would have different values at them.
+If $\lbrace x \rbrace$ is open, then the function $e$ that is $1$ at $x$ and $0$ elsewhere is continuous. It satisfies $e^2 = e$, and [each product $e f$ is a constant multiple of $e$][^mult], namely $f(x) \, e$. Conversely, look for an $e$ outside $M_x$ with $e^2 = e$ such that each $ef$ is a constant multiple of $e$. Outside $M_x$ means here that $e(x) = 1$. Then the open set where $e = 1$ contains no point except $x$, for some $f$ would have different values at the two points. So $\lbrace x \rbrace$ is open exactly if there is such an $e$.
 :::
 
-[^mult]: One can say it without constants too: the multiples of $e$ form a field in which $e$ is the one.
+[^mult]: One can say it without constants too: the multiples of $e$ form a field in which $e$ is the one. If all multiples of $e$ are constant multiples, they are a copy of $\mathbb R$. Conversely, let them form a field, and let $e(x) = 1$. The map that sends each multiple to its value at $x$ is a homomorphism from this field to $\mathbb R$ that sends $e$ to $1$, so it is one to one. Now $ef$ and $f(x) \, e$ have the same value at $x$, so they are equal.
 
-And how does one see that a piece is a circle and not an interval? In an interval there are two points that one can take away without breaking the rest, and all others break it. In a circle no single point breaks it. *Every such sentence about $X$ is a sentence about its ring*, since the ring determines closures, and closures determine everything else. The translation may be long, but it exists.
+And if one knows that a piece is a circle or a closed interval with two different ends, how does one see which of them it is? Take away one point. In the interval only the two ends can be taken away without breaking the rest. In a circle no single point breaks it, for what remains is like an open interval. *Every such sentence about $X$ is a sentence about its ring*, since the ring determines closures, and closures determine everything else. The translation may be long, but it exists.
 
 ## What the ring does not know
 
@@ -101,7 +101,7 @@ The theorem is about compact Hausdorff spaces. Both words are needed. Two points
 :::pause
 Take only the *bounded* sequences. Then they also form a ring. Of which compact space is it the ring of all continuous functions?
 +++
-Every bounded function on $\mathbb N$ extends in exactly one way to [the largest compact space around it](/read/dev.top.metrisation.completely-regular.all-the-values), $\beta \mathbb N$. So the ring is $C(\beta \mathbb N)$, and its maximal ideals are the points of $\beta \mathbb N$. The ring of bounded functions sees not $\mathbb N$ but a much larger space.
+Every bounded function on $\mathbb N$ extends in exactly one way to [the largest compact Hausdorff space in which it is dense](/read/dev.top.metrisation.completely-regular.all-the-values), $\beta \mathbb N$. So the ring is $C(\beta \mathbb N)$, and its maximal ideals are the points of $\beta \mathbb N$. The maximal ideals of the ring of bounded functions form not $\mathbb N$ but a much larger space, with at least as many points as there are real numbers from $0$ to $1$. For number the fractions from $0$ to $1$ and extend this sequence to $\beta \mathbb N$. The image is compact, so it is closed, and it contains all these fractions. So it is the whole interval. Still one can find $\mathbb N$ in it: its points are exactly those points of $\beta \mathbb N$ that are open by themselves. For the function that is $1$ at $n$ and $0$ at all other numbers extends, and the extension is $1$ only at $n$. And every nonempty open set of $\beta \mathbb N$ contains a point of $\mathbb N$.
 :::
 
 :::recall guess
@@ -116,7 +116,7 @@ One can find the whole space, if it is a compact Hausdorff space. So whatever pr
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The points of a compact Hausdorff space are the maximal ideals of its ring of continuous real functions.
-- A set $A$ touches a point $x$ exactly if every function that is $0$ on $A$ is $0$ at $x$. So the ring gives back the topology too.
+- In such a space a set $A$ touches a point $x$ exactly if every continuous real function that is $0$ on $A$ is $0$ at $x$. So the ring gives back the topology too.
 - Compact Hausdorff spaces with isomorphic rings are homeomorphic. Sums and products are enough for this.
 - The solutions of $f^2 = f$ count the sets that are open and closed.
 - Without compactness, or without enough functions, the ring may belong to another space as well.

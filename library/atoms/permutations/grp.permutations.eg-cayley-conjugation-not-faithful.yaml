@@ -14,3 +14,16 @@ source:
   first: 436
   last: 438
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The kernel consists of the $g$ with $gxg^{-1}=x$ for every $x$, which is the centre $Z(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The computation describes $c$ as a homomorphism and identifies its kernel.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Faithfulness is decided by whether the kernel is trivial, so the criterion for injectivity is used.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The example asks whether the representation $c:G\to Sym(G)$ is faithful.

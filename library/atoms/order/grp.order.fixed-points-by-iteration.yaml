@@ -12,6 +12,19 @@ source:
   first: 205
   last: 215
 references: []
+requires:
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The ambient $L$ is a complete lattice with bottom $0$ and top $1$, so its suprema and infima are available.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map $f$ is assumed order-preserving before the iterates $f^n$ are formed.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The ascending and descending chain conditions are what make the iterates stabilize at the fixed point.
+- atom: grp.order.supremum
+  capability: read
+  reason: The least fixed point is the supremum of $f^n(0)$, and the greatest is the infimum of $f^n(1)$.
 relations:
 - relation: specialises
   target: grp.order.knaster-tarski

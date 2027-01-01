@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Both parts ask when a group or its central quotient is supersolvable, so the definition is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) involves $G/Z(G)$, so the centre $Z(G)$ must be defined.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z(G)$ is the quotient of $G$ by its centre, so quotient groups must be understood.

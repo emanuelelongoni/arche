@@ -12,3 +12,16 @@ source:
   last: 435
 references:
 - grp.products.unique-representation-iff-trivial-intersection
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is $H \trianglelefteq G$, so the reader must know what it means for $H$ to be normal.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition $HK = G$ uses the product of the two subgroups $H$ and $K$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion compares $G$ with the direct product $H \times K$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is the isomorphism $G \cong H \times K$.

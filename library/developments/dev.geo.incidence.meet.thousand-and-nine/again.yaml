@@ -2,16 +2,16 @@
 - part: Count pairs of points
   ask: Why do $n$ points and $n$ lines meet at most about $n^{3/2}$ times in every plane? And why can one not do better with this idea?
   say: Two points have only one line, so $\sum k_\ell(k_\ell - 1) \le n^2$, and the square of the mean of the $k_\ell$ is at most the mean of the squares.
-    The plane modulo a prime obeys the same rule and reaches the bound.
+    The plane modulo a prime $q$ obeys the same rule. Its $q^2$ points and the $q^2$ lines $y = ax + b$ meet $q^3$ times, and this is $n^{3/2}$ for $n = q^2$.
 - part: Nobody can draw the small plane
   ask: How do points and lines become a drawing, and what is few in it?
-  say: The points are the vertices, and on each line neighbouring points are joined. There are $I - m$ edges and at most $\frac{m^2}2$ crossings, since
-    two lines cross only once.
+  say: The points are the vertices, and on each line neighbouring points are joined. If each of the $m$ lines contains a point, there are
+    $I - m$ edges. There are at most $\frac{m^2}2$ crossings, since two lines cross at most once.
 - part: Throw coins
   ask: How does the weak bound $\mathrm{cr} \ge e - 3n$ become a strong one?
-  say: Keep each vertex with the probability $p$. An edge survives with $p^2$ and a crossing with $p^4$. The weak bound for the means gives $p^4\mathrm{cr}
-    \ge p^2e - 3pn$, and $p = \frac{4n}e$ gives $\frac{e^3}{64n^2}$.
+  say: Keep each vertex with the probability $p$, independently of the others. An edge survives with $p^2$. The two edges of a crossing have four different ends, since edges with a common end do not cross. So a crossing survives with $p^4$. The weak bound for the means gives $p^4\mathrm{cr}
+    \ge p^2e - 3pn$, and if $e \ge 4n$ and $n \ge 1$, one may take $p = \frac{4n}e$ and gets $\mathrm{cr} \ge \frac{e^3}{64n^2}$.
 - part: Back to the lines
   ask: What is the bound on paper, and which example shows that its exponent is right?
-  say: 'At most $4(mn)^{2/3} + m + 4n$ meetings. In a grid of $k$ columns and $2k^2$ rows the lines $y = sx + t$ with $s \le k$, $t \le k^2$ contain $k$
+  say: 'At most $4(mn)^{2/3} + m + 4n$ meetings. In the grid of the points $(x, y)$ with whole numbers $1 \le x \le k$ and $1 \le y \le 2k^2$ the lines $y = sx + t$ with whole numbers $1 \le s \le k$, $1 \le t \le k^2$ contain $k$
     points each: $2k^3$ points, $k^3$ lines, $k^4$ meetings.'

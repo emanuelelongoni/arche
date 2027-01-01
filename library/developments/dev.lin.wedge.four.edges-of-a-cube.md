@@ -31,14 +31,16 @@ Start at a point $(a,0,1)$ of $L_1$. A line through this point and through $(1,b
 :::pause
 Why is there exactly one such line, for almost every $a$? Do not calculate. Think of the plane through the point and $L_2$.
 +++
-All lines through the point $P$ that meet $L_2$ lie in the plane through $P$ and $L_2$. The line $L_3$ meets this plane in exactly one point $Q$, if it is not parallel to it. So the only line is $PQ$. If one [adds the points at infinity](/read/dev.lin.wedge.sums.two-ropes), so that parallel lines and planes meet too, there is no exception at all, because $L_3$ cannot lie in this plane: then it would meet $L_2$.
+All lines through the point $P$ that meet $L_2$ lie in the plane through $P$ and $L_2$. The line $L_3$ meets this plane in exactly one point $Q$, if it is not parallel to it. So the only possible line is $PQ$, and it meets $L_2$ if it is not parallel to it, for both lie in the plane.
+
+For $a=1$ the line $L_3$ is parallel to the plane, and for $a=0$ the line $PQ$ is parallel to $L_2$. These are the only exceptions. If one [adds the points at infinity](/read/dev.lin.wedge.sums.two-ropes), so that parallel lines and planes meet too, there is no exception at all, because $L_3$ cannot lie in the plane: then it would meet $L_2$.
 :::
 
 So the lines that meet all three are as many as the points of $L_1$. Move the point, and look at the whole family.
 
 ::live lin-wedge/cube
 
-The lines sweep out a surface, [a hyperboloid][^surface]. A fourth line meets this surface in two points in general. It can also meet it in one point or in none, or lie on it. This already looks like the answer. But we want to understand it from the inside.
+The lines sweep out a surface, [a hyperboloid][^surface], as an equation will show later. A fourth line can meet this surface in two points, in one point or in none, or lie on it. Over the complex numbers, with the points at infinity, there are in general exactly two points. This already looks like the answer. But we want to understand it from the inside.
 
 [^surface]: ![surface]
   The lines that meet the three edges. They fill a surface of degree two, and the three edges lie on it too.
@@ -103,23 +105,33 @@ So there are $0$, $1$ or $2$ of them, or $M$ is a multiple of the identity, and 
 No. Take for $M$ [a quarter turn of the plane](/atom/lin.wedge.false-two). It has no real eigenvector.
 :::
 
-Now the diagonal of the cube. One can find $M$ from the coordinates. But the surface is quicker. For $a\ne1$ a line of the family contains $(a,0,1)$ and $(0,1,\frac1{1-a})$. So its points are $x=(1-s)a$, $y=s$ and $z=1-s+\frac s{1-a}$. If one eliminates $s$ and $a$, one gets
+Now the diagonal of the cube. One can find $M$ from the coordinates. But the surface is quicker. Write the points with four coordinates $(w,x,y,z)$, where $w=1$ for the usual points and $w=0$ at infinity. Then $L_1$ is $y=0$, $z=w$, and $L_2$ is $z=0$, $x=w$, and $L_3$ is $x=0$, $y=w$. Take the two pairs
+$$(z,\;x+z-w)\quad\text{and}\quad(y+z-w,\;z-w)$$
+as new coordinates. From them one gets back $z$, then $w$, $x$ and $y$. The second pair is $0$ on $L_1$, the first one is $0$ on $L_2$, and on $L_3$ the two are equal. So these are the good coordinates, and the surface is where the two pairs are dependent. Multiplied out, this is
+$$xy+yz+zx-w(x+y+z)+w^2=0 .$$
+For $w=1$ it is
 $$xy+yz+zx-x-y-z+1=0 .$$
-The line for $a=1$, with $x=1$ and $y=0$, lies on this surface too.
+So a point lies on a line of the family exactly if it satisfies this equation. The lines for $a=1$, with $x=1$ and $y=0$, and for the point at infinity of $L_1$, with $y=1$ and $z=0$, belong to it too.
+
+Which surface is it? Move the origin to the centre of the cube, with $X=x-\frac12$, $Y=y-\frac12$, $Z=z-\frac12$. Then the equation is $XY+YZ+ZX+\frac14=0$. Now turn the axes, so that $s=\frac{X+Y+Z}{\sqrt3}$ is measured along the diagonal and $u,v$ perpendicular to it. As $2(XY+YZ+ZX)=(X+Y+Z)^2-(X^2+Y^2+Z^2)=3s^2-(u^2+v^2+s^2)$, one gets
+$$u^2+v^2-2s^2=\tfrac12 .$$
+Over the real numbers this is a hyperboloid of one sheet.
 
 :::pause
 Check that the three edges lie on this surface. Then put in the points $(t,t,t)$ of the diagonal.
 +++
 For $y=0$, $z=1$ the left side is $x-x-1+1=0$. The two others go in the same way, since the equation does not change if $x,y,z$ are permuted.
 
-On the diagonal one gets $3t^2-3t+1=0$. The discriminant is $9-12<0$. There is no real solution. And each line that meets the three edges and the diagonal would meet the diagonal in a point of the surface.
+On the diagonal one gets $3t^2-3t+1=0$. The discriminant is $9-12<0$. There is no real solution. The point at infinity of the diagonal is $(0,1,1,1)$, and there the left side is $3$. And each line that meets the three edges and the diagonal would meet the diagonal in a point of the surface.
 :::
 
 :::recall guess
 Infinitely many lines meet the three edges, one through each point of an edge, if one counts the point at infinity. And *no* real line meets the diagonal as well. One can also see a reason for it. There are at most two such lines, because the equation has degree two. A third of a turn about the diagonal permutes the three edges, so it carries such a line to such a line. Among at most two lines a turn that gives the identity after three times cannot move any. But a third of a turn keeps no line except its axis and the line at infinity in the planes perpendicular to it, and neither meets the edges.
+
+Why are there no others? A real direction that is kept can only be that of the axis, since the plane perpendicular to it is turned by $120^\circ$. So a line that is kept is parallel to the axis, and it meets the perpendicular plane through the origin in a point that does not move. Only the origin does not move, so the line is the axis. A line at infinity stands for a family of parallel planes. If it is kept, the direction perpendicular to these planes is kept, and this is the direction of the axis.
 :::
 
-Over the complex numbers there are two such lines. The number of solutions of an equation of degree two over the complex numbers is what the words "two lines meet four lines" speak about.
+Over the complex numbers there are two such lines. The equation $3t^2-3t+1=0$ has two different solutions, through each of the two points runs one line of the family, and they are different, for a line with both points would be the diagonal, which does not lie on the surface. The number of solutions of an equation of degree two over the complex numbers is what the words "two lines meet four lines" speak about.
 
 ::drills matrix
 
@@ -132,7 +144,7 @@ This relation says that the six numbers belong to a line at all. Conversely, six
 :::write four-conditions proof | Six minus four
 Let $L_1,\dots,L_4$ be four lines over the complex numbers such that their four linear equations are independent. Show that there are one or two lines that meet all of them, or infinitely many.
 +++
-The four equations leave a subspace $U$ of dimension $6-4=2$ in $K^6$. Let $p,q$ be a basis of $U$. For $sp+tq$ the relation of degree two becomes $\alpha s^2+\beta st+\gamma t^2=0$. Over the complex numbers it has one or two solutions up to a common factor of $s$ and $t$, if $\alpha,\beta,\gamma$ are not all $0$. If they are all $0$, all elements of $U$ belong to lines, and there are infinitely many.
+The four equations leave a subspace $U$ of dimension $6-4=2$ in $K^6$. Let $p,q$ be a basis of $U$. For $sp+tq$ the relation of degree two becomes $\alpha s^2+\beta st+\gamma t^2=0$. Over the complex numbers it has one or two solutions up to a common factor of $s$ and $t$, if $\alpha,\beta,\gamma$ are not all $0$. If they are all $0$, every element of $U$ other than $0$ belongs to a line, and up to factors there are infinitely many.
 :::
 
 One can say from the four lines what happens. Let $\omega_1,\dots,\omega_4\in\Lambda^2K^4$ be their products. For two products $p=a\wedge b$ and $q=c\wedge d$ let $\langle p,q\rangle$ be the determinant with the rows $a,b,c,d$. It is $0$ exactly if the two lines meet. In coordinates it is linear in $p$ and in $q$, so it is defined for all elements of $\Lambda^2K^4$. Write the sixteen numbers $G_{ij}=\langle\omega_i,\omega_j\rangle$ into a symmetric matrix $G$.
@@ -151,7 +163,7 @@ $$\det G=(\operatorname{tr}M)^2-4\det M .$$
 This is the discriminant of the characteristic polynomial of $M$. *The two ways meet.* And we see more than before: over the real numbers there are two lines if $\det G>0$, and none if $\det G<0$. For other bases of the four lines $\det G$ is only multiplied by a square.
 :::
 
-The first way shows the structure: lines are eigenvectors. The second way shows the reason for the number: *four linear equations, and one of degree two.* It can be used for other counts too, in which no matrix helps.
+The first way shows the structure: the common lines are the lines of $K^2$ that a matrix keeps. The second way shows the reason for the number: *four linear equations, and one of degree two.* And the four equations can also be written down if the first way does not begin, for example if all four lines run through one point.
 
 ::drills conditions
 
@@ -160,10 +172,10 @@ The first way shows the structure: lines are eigenvectors. The second way shows 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Two skew lines are the axes of a system of coordinates $K^2\oplus K^2$. A third one is the graph of the identity. A fourth one is the graph of a matrix $M$.
+- If no two of three lines meet, there are coordinates $K^2\oplus K^2$ in which two of them are the axes and the third one is the graph of the identity. A fourth line that meets neither axis is then the graph of an invertible matrix $M$.
 - The lines that meet the first three belong to the lines $\ell$ of $K^2$, and they fill a surface of degree two.
 - Such a line meets the fourth one exactly if $M$ keeps $\ell$. So there are as many as $M$ has lines of eigenvectors: none, one, two, or all.
-- Lines are points on a surface of degree two in a space of five dimensions, and to meet a line is linear. This is the reason for the number two.
+- Lines are points on a surface of degree two in a space of five dimensions, and to meet a line is linear. For four general lines over the complex numbers this is the reason for the number two.
 :::
 
 ## Problems
@@ -186,5 +198,5 @@ Lines that meet neither $L_1$ nor $L_2$ are invertible matrices. For the last pa
 
 3. The multiples of the identity, so $q-1$. $L_3$ is one of them. Together with $L_1$ and $L_2$ these are $q+1$ lines. So the surface carries two families of $q+1$ lines, and each line of one family meets each line of the other one.
 
-4. These are the invertible matrices without an eigenvector in $K^2$. For $q=2$ there are $6$ invertible matrices, and $K^2$ has three lines through $0$, one for each vector that is not $0$. A matrix permutes these three vectors, and each of the $6$ permutations belongs to exactly one matrix. No line is kept exactly if the three vectors are moved in a circle. There are two such permutations. So there are $2$ lines that meet none of the three.
+4. These are the invertible matrices without an eigenvector in $K^2$. For $q=2$ there are $6$ invertible matrices, and $K^2$ has three lines through $0$, one for each vector that is not $0$. A matrix permutes these three vectors, and each of the $6$ permutations belongs to exactly one matrix. No line is kept exactly if the three vectors are moved in a circle. There are two such permutations. With the rows one after the other, the six matrices are $10/01$, $01/10$, $11/01$, $10/11$, $01/11$ and $11/10$. The first keeps all three lines, each of the next three keeps one, and the last two keep none. So there are $2$ lines that meet none of the three.
 :::

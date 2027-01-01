@@ -27,6 +27,31 @@ references:
 - grp.products.semidirect-decomposition
 - grp.products.semidirect-relabel-factors
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The proof first uses that a subgroup of index $2$ is normal to obtain $A \trianglelefteq G$.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: The equality $G=A\langle t\rangle$ and normality of $A$ give $G=A\rtimes\langle t\rangle$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem yields $G\cong A\rtimes_\varphi\langle t\rangle$ after conjugation by $t$ has been computed.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling $\langle t\rangle$ as $C_2$ is the operation that gives the semidirect product with a $C_2$ complement.
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: The final identification $A\rtimes_\iota C_2=\operatorname{Dih}(A)$ and the nature of $\operatorname{Dih}(C_4)$ come from the inversion action in the generalised dihedral group.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The counterexample uses that $(0,1)$ has order $2$ while $(1,1)$ has order $4$ in $C_4\times C_2$.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The abelianness of $G=C_4\times C_2$ follows because a direct product is abelian exactly when both factors are.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The contrast that $G$ is abelian while $\operatorname{Dih}(C_4)$ is not rules out an isomorphism because an isomorphism preserves abelianness.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

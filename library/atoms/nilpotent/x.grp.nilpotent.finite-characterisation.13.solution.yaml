@@ -31,6 +31,34 @@ references:
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: It says that $PZ/Z$ is a Sylow $p$-subgroup of $G/Z$.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It makes the Sylow subgroups of the nilpotent quotient $G/Z$ normal and makes $G$ nilpotent once all its Sylow subgroups are normal.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It identifies the full preimage $PZ$ of the normal subgroup $PZ/Z$ as normal in $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $z$ in $xz\in PZ$ is central, which is why conjugation by it fixes $P$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof that $P$ is normal in $PZ$ and then in $G$ uses the definition of a normal subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof checks that $P$ is a Sylow $p$-subgroup of $PZ$ and reasons with Sylow $p$-subgroups of $G$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once $P$ is normal in $PZ$, normality makes it the only Sylow $p$-subgroup of $PZ$, which is then applied to $gPg^{-1}$.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It gives $Z_0$ and says that the centre of $G/Z_{i-1}$ is $Z_i/Z_{i-1}$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives $\bar G / Z(\bar G) \cong G/Z_i$ for $\bar G=G/Z_{i-1}$.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'

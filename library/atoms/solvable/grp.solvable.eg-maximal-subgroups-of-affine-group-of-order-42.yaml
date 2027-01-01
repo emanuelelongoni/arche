@@ -17,3 +17,22 @@ source:
 references:
 - grp.solvable.maximal-subgroup-complements-minimal-normal
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
+requires:
+- atom: grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+  capability: read
+  reason: The symbols $G$, $T$, $t_b$ and $m_a$ are taken from Case 2 of the pair, so the reader needs that case's definitions.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups containing $T$ are matched with the subgroups of $G/T$ by the correspondence theorem.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: The maximal subgroups of the cyclic quotient of order $6$ are its unique subgroups of order $2$ and $3$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The preimages of those subgroups are normal because every subgroup of the abelian quotient has normal preimage.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: A maximal subgroup that misses the abelian minimal normal subgroup $T$ is a complement of $T$ by the theorem on complements of abelian minimal normal subgroups.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Conversely each point stabiliser $G_c$ is maximal because it has prime index $7$.

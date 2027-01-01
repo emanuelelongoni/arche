@@ -12,3 +12,13 @@ source:
   last: 431
 references:
 - grp.pgroups.p-th-power-map-class-two
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis speaks of every commutator of the $p$-group $G$, so the commutator must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The extra condition is that every commutator has order dividing $p$, so element order is directly used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion says that the power map $x^p$ is a homomorphism, so the homomorphism condition is required.

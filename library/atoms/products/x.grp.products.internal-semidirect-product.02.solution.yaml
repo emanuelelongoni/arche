@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-universal-property
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Step 3 cancels $h^{-1}h$ and regroups factors by the group axioms.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The pair multiplication $(n,h)(m,k)=(n\,\varphi_h(m),hk)$ is the definition used in steps 1 and 2.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The final equality is exactly the product rule that makes $\mu$ a homomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ is what places $\varphi_h(m)=hmh^{-1}$ back in $N$.
 annotations:
   technique_note:
   - None from the registry. The step is an application of associativity and $h^{-1} h = e$.

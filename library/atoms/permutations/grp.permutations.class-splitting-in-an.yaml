@@ -16,6 +16,13 @@ source:
   first: 165
   last: 174
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The criterion is read off the parts $k_1, \dots, k_m$ of the cycle type of $x$, fixed points included.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: state
+  reason: You need what it means for the $S_n$-class of $x$ to split into $A_n$-classes, and for $x$ to commute with an odd permutation.
 relations:
 - relation: specialises
   target: grp.actions.class-in-normal-subgroup-of-prime-index

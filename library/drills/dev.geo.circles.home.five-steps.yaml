@@ -15,8 +15,8 @@ piles:
     answer:
     - 1
     - 2
-    explanation: $z(z + 1) = 4z - 2$ is $z^2 - 3z + 2 = 0$ with the solutions $1$ and $2$. The point $\infty$ goes to $4$, so it is not fixed. A fractional
-      linear map other than the identity has at most two fixed points, since the equation has the degree two or less.
+    explanation: $z(z + 1) = 4z - 2$ is $z^2 - 3z + 2 = 0$ with the solutions $1$ and $2$. The point $\infty$ goes to $4$, so it is not fixed. No fractional
+      linear map other than the identity has more than two fixed points. If $c \ne 0$, the equation has the degree two, and $\infty$ is not fixed. If $c = 0$, then $\infty$ is fixed, and at most one other point is.
     lean:
       status: open
       scope: To be written.
@@ -31,13 +31,13 @@ piles:
     - Yes, after two steps.
     notes:
     - ''
-    - They approach it and never arrive.
+    - The other points approach it in the long run and never arrive.
     - All these maps are shifts in another coordinate.
     - The shift by $2\beta$ is not the identity either.
     answer: 0
     explanation: Send the fixed point to $\infty$. Then the map is $\alpha u + \beta$, and $\alpha = 1$, because otherwise there would be a second fixed
-      point. After $n$ steps it is the shift by $n\beta \ne 0$. In the old coordinate all points come closer to the fixed point, along circles that touch
-      there.
+      point. After $n$ steps it is the shift by $n\beta \ne 0$. In the old coordinate every other point tends to the fixed point, along a circle or line, and all these figures
+      touch there. It need not come closer in every step.
     lean:
       status: open
       scope: To be written.
@@ -57,7 +57,7 @@ piles:
     - For maps of this kind one point tells much.
     answer: 0
     explanation: $\kappa^{12}u = u$ with $u \ne 0, \infty$ gives $\kappa^{12} = 1$, and then the twelfth power of the map is the identity. The first time
-      may be earlier, if one has only looked after twelve steps. This is why one closed ring of beads makes all rings close.
+      may be earlier, if one has only looked after twelve steps. This is why one closed ring of beads makes all rings between the same two circles close.
     lean:
       status: open
       scope: To be written.
@@ -101,7 +101,7 @@ piles:
     form: choice
     question: A map has $\tau = 5$. What does it do in the long run?
     options:
-    - It pushes all points from one fixed point towards the other.
+    - Two points stay, and all others go from one of them towards the other.
     - It turns about two points and comes home.
     - It is a shift in another coordinate.
     - It is home after five steps.
@@ -111,8 +111,8 @@ piles:
     - For this $\tau = 4$.
     - $\tau$ is not the number of steps.
     answer: 0
-    explanation: $\kappa + \frac1\kappa = 3$ has two real positive solutions, about $2.62$ and $0.38$. So $u \mapsto \kappa u$ is a stretching, and after
-      many steps every point except one fixed point is close to the other. Only for $0 \le \tau < 4$ is $\kappa$ on the unit circle and different from $1$.
+    explanation: $\kappa + \frac1\kappa = 3$ has two real positive solutions, about $2.62$ and $0.38$. So $u \mapsto \kappa u$ is a stretching, and every
+      point other than the two fixed points comes as close as one likes to one of them. How many steps it needs depends on where it begins. Only for $0 \le \tau < 4$ is $\kappa$ on the unit circle and different from $1$.
     lean:
       status: open
       scope: To be written.
@@ -137,7 +137,8 @@ piles:
     - $\kappa$ lies on the unit circle, so it turns.
     answer: 0
     explanation: If $\kappa^n = 1$, then the rational number $\kappa + \frac1\kappa$ is whole. As $\frac12$ is not whole, the map never comes home. It turns
-      by about $75.5^\circ$ in each step, and this is no rational part of a full turn. The points come back as close as one likes, but never exactly.
+      by about $75.5^\circ$ in each step, and this is no rational part of a full turn. A point that is not fixed comes back as close as one likes, but never exactly. For divide
+      the unit circle into $N$ equal arcs. Two of the $N + 1$ numbers $1, \kappa, \dots, \kappa^N$ lie in the same arc, and their quotient is a power of $\kappa$ close to $1$.
     lean:
       status: open
       scope: To be written.
@@ -154,8 +155,9 @@ piles:
     - -1
     - -2
     - 2
-    explanation: $2, 1, -1, -2, -1, 1, 2$. These are $2\cos(60^\circ j)$. With $c_6 = 2$ we have $\kappa^6 = 1$, and before that the value $2$ does not
-      occur. So the map is home after six steps and not before. If $c$ is whole, all $c_j$ are whole, and if $c$ is a fraction, the denominators grow.
+    explanation: $2, 1, -1, -2, -1, 1, 2$. These are $2\cos(60^\circ j)$. With $c_6 = 2$ we have $\kappa^6 = 1$, and the values $c_1, \dots, c_5$ are
+      not $2$. So the map is home after six steps and not before. If $c$ is whole, all $c_j$ are whole, and if $c = \frac uv$ in lowest
+      terms with $v > 1$, then $c_j$ has the denominator $v^j$ in lowest terms, because for $j \ge 1$ it is $c^j$ plus whole multiples of lower powers of $c$. (For $j = 0$ this denominator is $1$, too.)
     lean:
       status: open
       scope: To be written.

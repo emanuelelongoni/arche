@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: This defines the dihedral group $D_8$ of order $16$ named in the question.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: This defines the upper unitriangular matrices out of which the group $H$ over $\mathbb{F}_3$ is formed in the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: This gives the direct product meaning of the product $G = D_8 \times H$ named in the question.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The question asks for the orders of the terms of the lower central series, whose definition is given there.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: This defines the nilpotency class whose value the question asks for.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: This defines the derived length whose value the question asks for.

@@ -21,3 +21,7 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: Step (1) sets $|U_N| = \varphi(N)$ and step (7) concludes the identity for $\varphi$, so Euler's function is needed.

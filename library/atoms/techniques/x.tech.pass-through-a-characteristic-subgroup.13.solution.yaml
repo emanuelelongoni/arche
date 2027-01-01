@@ -24,6 +24,25 @@ references:
 - grp.permutations.sign
 - tech.act-on-itself-by-translation
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $2$ divides the order of $G$, Cauchy's theorem supplies the element $t$ of order $2$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The left multiplication map $\lambda$ is known to be a homomorphism into the group of permutations of $G$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The absence of a fixed point follows because $tx=x$ can be cancelled on the right to give $t=e$.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: The translation $\lambda(t)$ of order $2$ is a product of $m$ disjoint transpositions.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The sign homomorphism on the finite set $G$ gives $\lambda(t)$ sign $(-1)^m$, which is $-1$ because $m$ is odd.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the onto sign composition is therefore a normal subgroup of index $2$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]] and [[tech.show-normal-as-a-kernel]].'

@@ -36,8 +36,9 @@ piles:
     - 0
     - 2
     - 4
-    explanation: Three quantities may be different at any two opposite places, for $x, y, z$ are. In the last case some opposite
-      places have equal temperatures, and these are also negatives of each other.
+    explanation: Three quantities need not all agree at two opposite places. The coordinates $x, y, z$ never do, for they
+      are not all $0$. In the last case some opposite places have equal temperatures, and these are also negatives of each
+      other.
     lean:
       status: open
       scope: To be written.
@@ -77,8 +78,8 @@ piles:
       load: 1
       belief: If something exists for each position, it can be chosen continuously.
     form: fault
-    question: Someone proves that two opposite places have the same temperature and pressure. Which is the first line that
-      does not follow?
+    question: Temperature and pressure depend continuously on the place. Someone proves that two opposite places have the
+      same temperature and pressure. Which is the first line that does not follow?
     lines:
     - On each circle through both poles there is a pair of opposite places that are equally warm.
     - One can choose such a pair on each circle so that it changes continuously when the circle turns.
@@ -86,8 +87,9 @@ piles:
       changed its sign.
     - So the difference is $0$ for some position of the circle.
     answer: 1
-    explanation: There may be several pairs on a circle, and pairs can meet and vanish. A choice that is possible near each
-      position need not be possible for all together. The conclusion is true, but it needs another proof.
+    explanation: 'There may be several pairs on a circle, and pairs can meet and vanish. A choice that is possible near each
+      position need not be possible for all together. The third line has a gap of its own: a pair that can be followed may
+      come back with each end where it was, as the two poles do. The conclusion is true, but it needs another proof.'
     lean:
       status: open
       scope: To be written.
@@ -154,8 +156,15 @@ piles:
     - 0
     - 2
     - 3
-    explanation: On a tyre let all arrows go round the long way. Without the poles let the wind blow to the east. A smooth
-      cube can be deformed smoothly into a ball, and the field with it. The length plays no role, for one can divide by it.
+    explanation: 'On a tyre let all arrows go round the long way. Without the poles let the wind blow to the east. The rounded
+      cube can be compared with a ball. Put its centre at the centre of the ball. The cube is convex and the centre lies inside,
+      so each ray from the centre meets its surface in exactly one point. So to look from the centre is a continuous bijection
+      from the surface of the cube to the surface of the ball. The first surface is compact and the second is a Hausdorff
+      space, so the inverse is continuous too, and the point depends continuously on the direction. Take the arrow there,
+      and leave out its part in the direction of the ray. The rest touches the ball. It is not $0$, for the arrow does not
+      have the direction of the ray: the plane that touches the cube at the point has the whole cube on one side, so it does
+      not pass through the centre. So a field without a zero on the cube would give one on the ball. The length plays no role,
+      for one can divide by it.'
     lean:
       status: open
       scope: To be written.
@@ -173,8 +182,10 @@ piles:
     question: One place is taken out of the globe. Can the rest be drawn on a flat sheet, without a tear and without double
       points?
     answer: true
-    explanation: Look from the missing place through the globe to a plane that touches it at the opposite side. Each other
-      place is seen at exactly one point. This is a homeomorphism from the rest to the whole plane.
+    explanation: Look from the missing place $(0, 0, 1)$ through the globe to the plane $z = -1$, which touches it at the
+      opposite side. The place $(x, y, z)$ is seen at $(u, v) = \frac{2}{1 - z} (x, y)$. With $s = u^2 + v^2$ one gets the
+      place back as $\frac{1}{s + 4} (4u, 4v, s - 4)$. Both formulas are continuous, so this is a homeomorphism from the rest
+      to the whole plane.
     lean:
       status: open
       scope: To be written.

@@ -22,6 +22,22 @@ references:
 - grp.actions.inverse-of-class-is-class
 - tech.bezout-on-exponents
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The equation $g x g^{-1}=x^{-1}$ and the calculation of $g^2 x g^{-2}$ are manipulations with conjugates.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: If $g$ has order $2k+1$, then $g=g^{2k+2}=(g^2)^{k+1}$ by the laws of exponents.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Since $g^2$ commutes with $x$ and $g$ is a power of $g^2$, the element $g$ commutes with $x$ as well.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: From $x^{-1}=x$ one gets $x^2=e$, so the order of $x$ divides $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of x also divides the odd order |G|, so the only common divisor with 2 is 1 and x=e.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]: since $\gcd(2, |g|) = 1$, $g$ is a power of $g^2$.'

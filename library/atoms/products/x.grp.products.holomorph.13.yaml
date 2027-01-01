@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The maps $f_{a,b}$ act on $\mathbb{Z}/n$ with its additive group of residues.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The coefficient $a$ in $f_{a,b}$ is a unit modulo $n$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts (a) and (b) quantify over automorphisms of the group $H$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part (b) claims that every automorphism of $H$ is inner.
+- atom: grp.products.holomorph
+  capability: read
+  reason: Part (c) deduces that $\operatorname{Hol}(C_n)$ is a complete group.
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: Part (c) asks whether a group is complete.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part (c) mentions $\operatorname{Aff}(\mathbb{F}_p)$ for odd primes $p$.

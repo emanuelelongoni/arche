@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question asks for lengths of maximal chains, so the terms chain and length must be understood.
+- atom: grp.order.modular-chain-lengths
+  capability: read
+  reason: The final question asks which lattice the theorem on chain lengths in a modular lattice excludes.
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: Part (a) asks for maximal chains in the lattice of normal subgroups of $S_4$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (b) concerns $C_{60}$ and its subgroup lattice.

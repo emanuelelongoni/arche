@@ -24,6 +24,28 @@ references:
 - grp.homs.inner-automorphisms
 - grp.permutations.centre-of-sn
 - grp.permutations.eg-cayley-conjugation-not-faithful
+requires:
+- atom: grp.permutations.eg-cayley-conjugation-not-faithful
+  capability: apply
+  reason: It gives that $c$ is a homomorphism with kernel $Z(G)$, so the image has $|G|/|Z(G)|$ elements.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the kernel $Z(G)$ into the isomorphism between the image of $c$ and $G/Z(G)$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It makes the centre of $S_3$ trivial, giving $6$ distinct permutations $c(g)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computations of $Z(D_4)$ and $Z(Q_8)$ test which elements commute with every generator.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: For $V_4$ and $C_6$ the fact that these groups are abelian makes every $c(g)$ the identity.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The calculation that $r^k$ commutes with $s$ only when $r^{-k}=r^k$ uses the normal form and relation of $D_4$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The noncentral elements of $Q_8$ are detected by $ij=-ji$, $jk=-kj$ and $ki=-ik$.
 annotations:
   technique_note:
   - None from the registry. The count is the order of $G/Z(G)$ by the first isomorphism theorem, with

@@ -26,6 +26,8 @@ export const least = (k) => {
 };
 export const sign = (n) => (n < 0 ? `-${-n}` : `${n}`);
 const plus = (k) => (k < 0 ? `- ${-k}` : `+ ${k}`);
+/** So far every number of the pieces is exact: |x| in the hunt, and n in n² + a. */
+export const LIMIT = 100000;
 export const huntWords = (k, x) => {
   const v = x ** 3 + k;
   if (v < 0) return `$${sign(x)}^3 ${plus(k)} = ${sign(v)}$ is negative.`;
@@ -44,7 +46,7 @@ export const names = { 2: ["square", "squares"], 3: ["cube", "cubes"], 4: ["four
 export const many = (s, n) => (s === 1 ? `a single ${names[n][0]}` : `${s} ${names[n][1]}`);
 export const clockWords = (n, s, m) => {
   const S = sums(n, s, m), r = 2028 % m, count = `${many(s, n)} ${s === 1 ? "reaches" : "reach"} ${S.size === m ? "every place" : `${S.size} of the ${m} places`}`;
-  return `${count[0].toUpperCase()}${count.slice(1)}. The place of $2028$ is $${r}$. ${S.has(r) ? "It is filled, so this clock says nothing." : `It is empty. So $2028$ is not the sum of ${s === 1 ? "a single" : s} ${names[n][s === 1 ? 0 : 1]}.`}`.replace("is not the sum of a single", "is not a");
+  return `${count[0].toUpperCase()}${count.slice(1)}. The place of $2028$ is $${r}$. ${S.has(r) ? "It is filled, so this clock does not forbid it." : `It is empty. So $2028$ is not the sum of ${s === 1 ? "a single" : s} ${names[n][s === 1 ? 0 : 1]}.`}`.replace("is not the sum of a single", "is not a");
 };
 
 /** The book number. */
@@ -61,6 +63,7 @@ export const step = (a, p, e, y) => {
   const q = p ** e, Q = q * p;
   return Array.from({ length: p }, (_, t) => ({ t, y: y + q * t, rest: mod(a - (y + q * t) ** 2, Q) / q }));
 };
+export const stepWords = (a, p, e, c) => `On the clock $${p ** (e + 1)}$ the difference $${a} - ${c.y}^2$ is $${c.rest * p ** e}$, not $0$.`;
 export const start = (a, p) => Array.from({ length: p }, (_, y) => y).find((y) => y && mod(a - y * y, p) === 0);
 
 /** Pairs on the clock p with y² = x³ + k. */

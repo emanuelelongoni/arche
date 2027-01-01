@@ -24,6 +24,31 @@ references:
 - grp.cosets.lagrange
 - grp.homs.inversion-automorphism
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The computation $f(xy)=f(x)f(y)$ uses that an automorphism is a homomorphism.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The step $(xy)^{-1}=y^{-1}x^{-1}$ and taking inverses to get $yx=xy$ use the inverse-of-product rule.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The set $x^{-1}S$ has $|S|$ elements because left translation by $x^{-1}$ is a bijection of $G$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The lower bound $2|S| - |G|$ for the intersection of two subsets of $G$ of size $|S|$ comes from inclusion-exclusion.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The elements commuting with $x$ form the subgroup $C_G(x)$ whose order is compared with $|G|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of the subgroup $C_G(x)$, and later of $Z(G)$, divide $|G|$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The conclusion $S \subseteq Z(G)$ uses the centre $Z(G)$ as the set of central elements.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the elements satisfying $x=x^{-1}$ are $e$, $r^2$ and the four reflections, exactly $6$ of the $8$ elements.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]] ($f(xy)$, once as an inverse and once as a product of images).'

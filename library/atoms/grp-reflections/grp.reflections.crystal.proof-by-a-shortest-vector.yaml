@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The proof treats $\rho$ as a plane rotation about the origin and passes to the rotation $\sigma$ by an angle dividing the full turn into $m$ equal parts, so the description of plane rotations is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step 1 speaks of the order $m$ of $\rho$ and of $\rho^k=\mathrm{id}$, so the definition of order of an element is used.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Step 1 concludes that $\langle\rho\rangle$ has $m$ elements and contains the rotation $\sigma$, so the order of a cyclic group is used.
 proves: grp.reflections.crystal
 parts:
 - id: idea

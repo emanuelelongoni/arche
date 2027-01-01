@@ -18,3 +18,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (c) and the conclusion about $|a|$ and $|b|$ use the order of an element, with no orders assumed initially.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The question works with the subgroup $\langle a,b\rangle$ and its number of elements.
+- atom: grp.free.presentation
+  capability: read
+  reason: Part (d) asks for the size of the group given by the presentation $\langle a,b\mid a^n=b^2,\ bab^{-1}=a^{-1}\rangle$.

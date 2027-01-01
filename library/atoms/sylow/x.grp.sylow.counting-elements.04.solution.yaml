@@ -28,6 +28,34 @@ references:
 - grp.sylow.self-normalising-sylow
 - tech.count-elements-until-no-room
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The initial values of $n_7$ and $n_2$ come from the divisibility and congruence conditions of the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The steps that $n_7=1$ gives a normal subgroup of order $7$ and that $n_2=1$ makes $V$ normal use the criterion that a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The inference from $V$ being normal to conjugation by $x$ preserving $V$ uses the definition of a normal subgroup.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The eight subgroups of order $7$ are counted as $8 \times 6 = 48$ elements of order $7$ by the theorem on elements of prime order.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: The $48=56-8$ elements of order $7$ have order not a power of $2$, so the lemma on room for only one Sylow subgroup forces $n_2=1$.
+- atom: grp.sylow.self-normalising-sylow
+  capability: apply
+  reason: The equality $n_7=8=[G:P]$ is used with the criterion for a self-normalising Sylow subgroup to obtain $N_G(P)=P$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The action of $P$ on the $7$ elements of $V$ other than $e$ has orbit sizes $1$ or $7$ by the finite orbit–stabiliser formula.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conclusion that all elements of $V$ other than $e$ have the same order rests on conjugates having the same order.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The contradiction for $d \ge 4$ uses that $v^2$ has order $d/2$ when $v$ has order $d$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]] in (a); [[tech.orbit-sizes-divide-the-order]] in (b).'

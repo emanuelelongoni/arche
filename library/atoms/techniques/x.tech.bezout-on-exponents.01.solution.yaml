@@ -32,6 +32,19 @@ references:
 - grp.foundations.powers-of-a-power
 - grp.zoo.cn-generators.proof-bezout
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The text uses that an element of order $20$ has twentieth power $e$, and that $|g^{14}|$ is the least positive exponent giving $e$; the definition of order supplies both meanings.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts the equations $(g^{14})^k=e$ and $g^{2j}=g^8$ into the conditions that $20$ divides $14k$ and $2j-8$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws give $(g^{14})^k=g^{14k}$, let a power of $g$ be written as $g^j$, and justify the reductions to $g^8$ and $g^4$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Because $7$ and $10$ are coprime, it lets $10$ dividing $7k$ force $10$ dividing $k$.
 annotations:
   technique_note:
   - 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly

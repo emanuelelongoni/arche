@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The quantity $s(X)$ counts subgroups, and the condition compares subgroups of $G$ with $N$ by containment.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G$ uses the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quantity $s(G/N)$ refers to the subgroups of the quotient group formed from $N$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The test case $G=C_8$ uses the cyclic group of order $8$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The test case $G=V_4$ uses the Klein four-group and its subgroups.

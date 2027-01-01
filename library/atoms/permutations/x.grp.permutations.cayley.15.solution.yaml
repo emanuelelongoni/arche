@@ -36,6 +36,31 @@ references:
 - grp.free.rows-closed-test
 - grp.permutations.coherent-table-is-coset
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.permutations.coherent-table
+  capability: apply
+  reason: The argument reads $\pi_{ij}$ and $A_1$ from the rows and shows that each $\pi_{ij}$ has no fixed point, using the definition of transition permutations and the transition set.
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: The proof uses cycle types to see that a fixed-point-free element of $S_4$ has type $4$ or $2^2$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The assertion that $S_4$ has exactly three elements of cycle type $2^2$ follows from the count of permutations of a given cycle type.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: In the case with a $4$-cycle the set equals $\langle a\rangle$, and the definition of the generated subgroup supplies that this is a subgroup.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: In the case with no $4$-cycle the three elements of type $2^2$ together with $e$ give the four-group, which the theorem identifies as a subgroup.
+- atom: grp.permutations.coherent-table-is-coset
+  capability: apply
+  reason: Once $A_1$ is a subgroup in either case, the theorem gives coherence, and under the assumption of coherence in part (b) it bounds $A_1$ to order $5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The element $\pi_{12}=(1\,2)(3\,4\,5)$ has order $6$ because the order of a permutation is the least common multiple of its cycle lengths.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element of a group of order $5$ has order dividing $5$, so the element of order $6$ rules out coherence in part (b).
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest

@@ -18,6 +18,19 @@ references:
 - grp.linear.projective-frames
 - grp.linear.regular-action-on-bases
 - x.grp.linear.projective-line.13
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: The assertion that steps (4) and (5) follow correctly from (3) rests on matrices carrying one ordered basis to another.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: A matrix preserving lines sends a collinear triple to a collinear triple, so a collinear triple cannot reach a non-collinear one.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: The vectors $e_1,e_2,e_1+e_2$ are independent in pairs but not all independent, so step (3) is the wrong one.
+- atom: lin.coords.between
+  capability: apply
+  reason: Once three vectors are independent, they can be completed as in step (3), which explains why the argument still proves the claim for non-collinear triples.
 annotations:
   technique_note:
   - None from the registry. Each step is tested on the triple $e_1, e_2, e_1 + e_2$.

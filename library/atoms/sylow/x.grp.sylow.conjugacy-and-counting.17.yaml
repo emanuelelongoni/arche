@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The subgroup $S$ is written using the cycle notation $e, (1\,2), (4\,5), (1\,2)(4\,5)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (a) and (c) concern the Sylow $2$-subgroups of $G$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part (b) uses the action of $S$ on $\operatorname{Syl}_2(G)$ by conjugation.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (b) asks for the sizes of the orbits of this action.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: read
+  reason: Part (c) asks whether the theorem on the congruence modulo a higher power predicts $n_2 \equiv 1 \pmod 4$.

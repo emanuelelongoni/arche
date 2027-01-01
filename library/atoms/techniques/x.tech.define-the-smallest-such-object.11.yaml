@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis gives $H$ index $n$ in $G$, and the definition of index is needed to understand the count even when $G$ is infinite.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup asked for must be normal in $G$, so the condition on every conjugate is part of the claim.

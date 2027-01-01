@@ -26,6 +26,25 @@ references:
 - grp.abelian.size-of-killed-subgroup
 - tech.distinguish-by-an-invariant
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The completeness argument starts from the structure theorem, which makes an abelian group of order $16 = 2^4$ a product of cyclic groups of orders $2^{e_1}, \dots, 2^{e_m}$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The listed products are already in invariant factor form, and for a $p$-group the invariant factors are obtained by putting its elementary divisors in increasing order.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The partitions $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$ are the types of the five $2$-groups, and different types give different elementary divisors.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: Different partitions give different elementary divisors, so the criterion is applied to conclude that the five groups are pairwise non-isomorphic.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The alternative count uses the theorem to get that the numbers of solutions of $x^2 = e$ are $2, 4, 4, 8, 16$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The two groups with $4$ solutions of $x^2 = e$ are separated by their exponent, $8$ for $C_2 \times C_8$ and $4$ for $C_4 \times C_4$.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]], [[tech.distinguish-by-an-invariant]].'

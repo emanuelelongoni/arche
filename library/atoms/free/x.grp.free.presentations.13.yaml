@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The subgroup $N$ is the normal closure of $\lbrace a,b^2\rbrace$ in $F(a,b)$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group is the free group $F(a,b)$ on two generators.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) asks for the index $[F(a,b):N]$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part (b) asks for three elements that generate $N$ as a subgroup.
+- atom: x.grp.free.free-group.10
+  capability: read
+  reason: Part (a) uses the notation $\\sigma_b(w)$ for the exponent sum of $b$ in a word $w$, which is introduced there.

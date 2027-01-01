@@ -29,6 +29,25 @@ references:
 - grp.pgroups.p-th-power-map-class-two
 - tech.compute-with-central-commutators
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It gives $G' = Z(G)$ of order $p$, so that all commutators are central and of order dividing $p$.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The formulas for $[g^p, h]$ and $(gh)^p$ show that $g \mapsto g^p$ is a homomorphism into the centre.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the size of the image of the $p$-th power map into the index of its kernel, which is the set of solutions of $g^p = e$.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: Part (b) computes in the two particular groups $H_p$ and $C_{p^2} \rtimes C_p$, so you need their definitions.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The $p$-th power map on each model is determined by what it does to the two generators $x$ and $y$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of subgroups dividing one another show that $\langle x^p, y \rangle$ is the whole kernel, of order $p^2$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]], [[tech.compute-with-central-commutators]].'

@@ -10,6 +10,13 @@ source:
   first: 196
   last: 215
 references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The statement begins with a closure $c$ on a set $X$, so the defining properties of a closure operator are needed.
+- atom: grp.order.algebraic-closure-operator
+  capability: read
+  reason: The rules are finitary, meaning that every conclusion is forced by finitely many premises, which is the notion of an algebraic closure operator.
 relations:
 - relation: specialises
   target: grp.order.generated-from-below

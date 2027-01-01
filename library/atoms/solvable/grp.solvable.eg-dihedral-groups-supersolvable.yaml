@@ -16,3 +16,16 @@ source:
   last: 456
 references:
 - grp.solvable.false-sylow-for-smallest-prime-is-normal
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The claim that $D_n$ is supersolvable is verified by producing a normal series with cyclic factors as this definition requires.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The proof uses the dihedral group $D_n = \langle r,s \rangle$ with $r$ of order $n$, $s$ of order $2$, and $srs^{-1} = r^{-1}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The rotation subgroup $R = \langle r \rangle$ is normal because it has index $2$ in $D_n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$ and $C_n$ of the series $D_n \ge R \ge 1$ are cyclic groups.

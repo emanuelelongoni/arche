@@ -27,6 +27,19 @@ references:
 - grp.series.operator-group
 - grp.series.refinement
 - grp.series.special-cases-of-operators
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: A chief series is a particular normal series of $G$, with its terms and factors.
+- atom: grp.series.refinement
+  capability: state
+  reason: A chief series is defined by having no proper refinement that is a normal series.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: A chief factor $H/K$ is treated as a quotient group whose elements $hK$ the group $G$ conjugates.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A $G$-isomorphism is an isomorphism of quotient groups that also commutes with the action of $G$.
 relations:
 - relation: uses
   target: grp.order.modular-chain-lengths

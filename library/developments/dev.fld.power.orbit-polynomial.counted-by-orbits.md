@@ -40,9 +40,9 @@ Let $x\in K$ and let $f$ be a polynomial over $\mathbb{F}_2$ with $f(x)=0$. Squa
 So with $x$ also $x^2$ is a root, and $x^4$, and $x^8$, and so on. One comes back at last, because after six steps everything in $K$ is back. *The roots come in rings.*
 
 :::pause
-Is the whole ring of $x$ really needed? In other words: is there a polynomial over $\mathbb{F}_2$ whose roots are exactly the members of the ring? Try $(X-x)(X-x^2)(X-x^4)$ if $x$ is back after three steps.
+A polynomial over $\mathbb{F}_2$ with the root $x$ must have the whole ring of $x$ as roots. Must it have others too? Try $(X-x)(X-x^2)(X-x^4)$ if $x$ is back after three steps, and not sooner.
 +++
-Multiply out. The coefficients are elements of $K$, and we want them to be $0$ or $1$. Square all coefficients. This replaces the product by $(X-x^2)(X-x^4)(X-x^8)$, and $x^8=x$. So it is the same product, with the factors in another order. The coefficients did not change when they were squared. An element with $c^2=c$ is $0$ or $1$. So all coefficients lie in $\mathbb{F}_2$.
+Multiply out. The coefficients are elements of $K$, and we want them to be $0$ or $1$. Square all coefficients. This replaces the product by $(X-x^2)(X-x^4)(X-x^8)$, and $x^8=x$. So it is the same product, with the factors in another order. The coefficients did not change when they were squared. An element with $c^2=c$ is $0$ or $1$. So all coefficients lie in $\mathbb{F}_2$, and no other roots are needed. (For $x=0$ and $x=1$ the ring has one member, and the polynomial is $X-x$.)
 :::
 
 This is a beautiful way to calculate a minimal polynomial. One need not look for an equation. One multiplies over the ring, and the coefficients fall into the small field by themselves.
@@ -64,7 +64,7 @@ For (a): who is back after $n$ steps and after $d$ is back after $\gcd(n,d)$, an
 :::pause
 In (c) one thing is not yet proved. Let $f$ be monic and irreducible over $F$, of degree $d$, where $d$ divides $n$. Why has $f$ a root in $K$ at all?
 +++
-Adjoin a root $t$ of $f$ to $F$. This gives a field with $q^d$ elements, so $t^{q^d}=t$. As $d$ divides $n$, also $t^{q^n}=t$. So $t$ is a root of $X^{q^n}-X$. The irreducible polynomial $f$ is the minimal polynomial of $t$, so it divides $X^{q^n}-X$. But this is the product of all $X-c$ with $c\in K$. So $f$ is a product of some of these factors.
+Adjoin a root $t$ of $f$ to $F$, as the class of $X$ in $F[X]/(f)$. By division with remainder each class contains exactly one polynomial $c_0+c_1X+\dots+c_{d-1}X^{d-1}$. So this field has $q^d$ elements, and $t^{q^d}=t$. As $d$ divides $n$, also $t^{q^n}=t$. So $t$ is a root of $X^{q^n}-X$. The irreducible polynomial $f$ is the minimal polynomial of $t$, so it divides $X^{q^n}-X$. But this is the product of all $X-c$ with $c\in K$. So $f$ is a product of some of these factors.
 :::
 
 ::drills ring
@@ -82,12 +82,12 @@ Now polynomials can be counted by counting elements. For our field with $64$ ele
   The $64$ elements of the field, joined by squaring. Each ring is an irreducible polynomial modulo $2$, and the number of its dots is the degree.
 
 :::pause no
-"Every element of $K$ lies in a ring of six, so there are $\frac{64}6$ polynomials." The number $\frac{64}6$ is not a whole one. Is it at least the number of polynomials of degree $6$ if one rounds it up or down?
+"Every element of $K$ lies in a ring of six, so there are $\frac{64}6$ polynomials." The number $\frac{64}6$ is not a whole one. Does one get the number of irreducible polynomials of degree $6$ if one rounds it up or down?
 +++
-$\frac{64}6=10.67$, and there are $9$. The mistake is that elements of smaller fields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
+$\frac{64}6=10\frac23$, so one would get $10$ or $11$, and there are $9$. The mistake is that the elements of smaller subfields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
 :::
 
-In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The number $N_d$ also counts the [necklaces][^beads] with $d$ beads in $q$ colours that look different after each of the $d$ turns.) So:
+In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The number $N_d$ also counts the [necklaces][^beads] with $d$ beads in $q$ colours whose $d$ positions, turned by $0,1,\dots,d-1$ places, are all different.) So:
 
 [^beads]: [Why are there as many irreducible polynomials as necklaces?](/read/dev.fld.power.digits.beads-on-a-ring)
 
@@ -107,7 +107,7 @@ Check the last one. Which rings are to be taken away from the $4096$ elements?
 The divisors of $12$ are $1,2,3,4,6,12$. The rings with the smaller lengths have $1\cdot2+2\cdot1+3\cdot2+4\cdot3+6\cdot9=76$ elements. So $4096-76=4020$ remain, and $\frac{4020}{12}=335$.
 :::
 
-There is also a formula that gives $N_n$ at once. One takes away the elements of the largest smaller fields, puts back what has been taken away twice, and so on:
+There is also a formula that gives $N_n$ at once. Look at the fields with $q^{n/r}$ elements in $K$, one for each prime divisor $r$ of $n$. They contain $F$. And every field $E\ne K$ with $F\subseteq E\subseteq K$ lies in one of them: it has $q^d$ elements with a divisor $d<n$ of $n$, and if the prime number $r$ divides $\frac nd$, then $d$ divides $\frac nr$. One takes away the elements of all of these, puts back what has been taken away twice, and so on. For $q=2$ and $n=12$ they have $2^6$ and $2^4$ elements, and $2^2$ are in both:
 
 $$N_{12}=\frac{2^{12}-2^6-2^4+2^2}{12}=335 .$$
 
@@ -115,13 +115,13 @@ In general one has [$N_n=\frac1n\sum_{d\mid n}\mu(d)\,q^{n/d}$][^mobius], with t
 
 [^mobius]: $\mu(d)$ is $0$ if a square larger than $1$ divides $d$. Otherwise it is $1$ or $-1$, depending on whether $d$ has an even or an odd number of prime divisors. [Taking a sum over divisors apart](/atom/nt.functions.mobius)
 
-What does this say about the guess? Let $n\ge2$. The elements that lie in smaller fields are [at most $2q^{n/2}$][^few]. So
+What does this say about the guess? Let $n\ge2$. The elements of $K$ that lie in a field $E\ne K$ with $F\subseteq E\subseteq K$ are [at most $2q^{n/2}$][^few]. So
 
 $$\frac{q^n-2q^{n/2}}n\le N_n\le\frac{q^n}n .$$
 
-There are $q^n$ monic polynomials of degree $n$. So about *one in $n$* is irreducible. For degree $20$ modulo $2$ it is one in twenty. The exact number is $52\,377$, and $\frac{2^{20}}{20}=52\,428.8$. The prime numbers behave in a similar way: near a large number $M$ about one number in $\ln M$ is prime. But there one has only an approximation, and it is hard to prove.
+There are $q^n$ monic polynomials of degree $n$. So about *one in $n$* is irreducible. For degree $20$ modulo $2$ it is a little less than one in twenty. The exact number is $52\,377$, and $\frac{2^{20}}{20}=52\,428.8$. The prime numbers behave in a similar way. Among the integers from $M$ to $2M$ the part of the primes, multiplied by $\ln M$, tends to $1$ as $M$ grows. This is the prime number theorem, and it is hard to prove.
 
-[^few]: A smaller field that contains $F$ has $q^d$ elements with a divisor $d\le\frac n2$ of $n$, and there is one for each such $d$. If $m$ is the largest whole number with $m\le\frac n2$, they have together at most $q+q^2+\dots+q^m\le2q^m$ elements.
+[^few]: Such a field $E$ has $q^d$ elements with a divisor $d\le\frac n2$ of $n$, and $K$ contains exactly one for each such $d$. If $m$ is the largest whole number with $m\le\frac n2$, they have together at most $q+q^2+\dots+q^m\le2q^m$ elements.
 
 ::drills count
 
@@ -147,11 +147,15 @@ For $n-1$ it says $(n-1)q^{n-1}=\sum_{m=1}^{n-1}q^{n-1-m}S_m$. Multiplied by $q$
 
 ::proofs rings-or-products
 
-This proof has a gift for us. It shows that $N_n\ge1$ for every $n$, because $S_n=q^n$ is more than all the smaller degrees can give. It does not use that a field with $q^n$ elements exists. So it *produces* such a field: adjoin a root of an irreducible polynomial of degree $n$. This is the way that we could not go before, when we had no polynomial of degree $100$ in our hands. But that two such polynomials give the same field still needs the equation $x^{q^n}=x$.
+This proof has a gift for us. It shows that $N_n\ge1$ for every $n$, because $S_n=q^n$ is more than [all the smaller degrees can give][^smaller]. It does not use that a field with $q^n$ elements exists. So it *produces* such a field: divide $F[X]$ by an irreducible polynomial of degree $n$. The $q^n$ remainders are its elements. This is the way that we could not go before, when we had no polynomial of degree $100$ in our hands. And [the same count shows][^same] that two such polynomials give the same field, up to isomorphism.
+
+[^same]: Let $K=F[X]/(P)$ with an irreducible $P$ of degree $n$. The minimal polynomial of each element of $K$ over $F$ is monic and irreducible, and its degree $d$ divides $n$, [because degrees multiply](/read/dev.fld.extensions.finite-domain.room-to-divide). There are $N_d$ such polynomials of degree $d$, and each has at most $d$ roots in $K$. So all together they have at most $\sum_{d\mid n}dN_d=q^n$ roots in $K$. But every one of the $q^n$ elements is a root of one of them. So none has fewer roots in $K$ than its degree. In particular every other monic irreducible $Q$ of degree $n$ has a root $u$ in $K$. The map $F[X]/(Q)\to K$ with $X\mapsto u$ is injective, and both fields have $q^n$ elements. So it is an isomorphism.
+
+[^smaller]: For each $d$ we have $dN_d\le S_d=q^d$. So the divisors $d<n$ of $n$ give together at most $q+q^2+\dots+q^{n-1}$, and this is less than $q^n$. For $n=1$ there are none.
 
 ## The same ring in larger steps
 
-An irreducible polynomial over $F$ may fall apart over a larger field. We know that $X^2+X+1$ has roots in the field with $4$ elements. What does a polynomial of degree $6$ modulo $2$ do over this field?
+An irreducible polynomial over $F$ may fall apart over a larger field. We know that $X^2+X+1$ has roots in the field with $4$ elements. What does an irreducible polynomial of degree $6$ modulo $2$ do over this field?
 
 Its six roots form a ring, with one place for each squaring. Over the field $F'$ with $4$ elements a step is no longer $x\mapsto x^2$. It is $x\mapsto x^4$, that is, *two places at once*. Walk round a ring with six places in steps of two. You meet three places, and then you are back. So the ring falls into two rings of length $3$. The polynomial falls into two factors of degree $3$.
 
@@ -167,7 +171,11 @@ Number the places by the remainders modulo $n$. Steps of $m$ lead from $0$ to th
 Let $F\subseteq F'$ be fields with $q$ and with $q^m$ elements, and let $f$ be monic and irreducible over $F$, of degree $n$. Let $g=\gcd(m,n)$. Over $F'$ the polynomial $f$ is a product of $g$ different monic irreducible polynomials of degree $\frac ng$.
 :::
 
-So over finite fields the degrees alone decide everything. For the rational numbers this was not so: there a common divisor of the degrees [made help possible, and nothing more][^mutual]. Over a finite field all the help that is possible is really given.
+To see it, take [a field $K'$ with $(q^m)^n$ elements that contains $F'$][^above]. It has $q^{mn}$ elements and contains $F$, and $n$ divides $mn$. So all roots of $f$ lie in $K'$ and form one ring of length $n$ for $x\mapsto x^q$. Now use the same theorem for $F'$. The monic irreducible factors of $f$ over $F'$ belong to the rings of $x\mapsto x^{q^m}$ on these roots.
+
+[^above]: By the last section there is an irreducible polynomial of degree $n$ over $F'$. Divide $F'[X]$ by it.
+
+So for an irreducible polynomial over a finite field the degrees alone decide how it falls apart over a larger one. For the rational numbers this was not so. There, over a field of degree $m$, the degree of each factor is a multiple of $\frac ng$. So a common divisor $g>1$ is needed if $f$ is to fall apart, [but it does not promise it][^mutual]. Over a finite field all the help that the degrees allow is really given.
 
 [^mutual]: $X^2-3$ stays irreducible over $\mathbb{Q}(\sqrt2)$. [Does a root of one equation help with another?](/read/dev.fld.adjoin.reciprocity.three-and-three)
 
@@ -223,7 +231,7 @@ For (a), which degrees can an irreducible factor of $X^{q^m}-X$ have?
 
 Let $f$ be irreducible. Then it divides $X^{q^n}-X$. For a prime divisor $r$ of $n$ the degree $n$ does not divide $\frac nr$. So $f$ does not divide $X^{q^{n/r}}-X$, and as $f$ is irreducible, there is no common factor.
 
-Conversely suppose that both conditions hold. Let $P$ be an irreducible factor of $f$, of degree $d$. By the first condition $d$ divides $n$. If $d<n$, then $\frac nd$ has a prime divisor $r$, and $d$ divides $\frac nr$. Then $P$ divides $X^{q^{n/r}}-X$, against the second condition. So $d=n$, and $f=P$.
+Conversely suppose that both conditions hold. Let $P$ be a monic irreducible factor of $f$, of degree $d$. By the first condition $d$ divides $n$. If $d<n$, then $\frac nd$ has a prime divisor $r$, and $d$ divides $\frac nr$. Then $P$ divides $X^{q^{n/r}}-X$, against the second condition. So $d=n$, and $f=P$, as both are monic.
 
 (b) Here $n=4$, and the only prime divisor is $2$. So one looks at $X^{16}-X$ and $X^4-X=X(X+1)(X^2+X+1)$.
 
@@ -231,7 +239,7 @@ For $f=X^4+X+1$: modulo $f$ we have $X^4=X+1$, $X^8=X^2+1$ and $X^{16}=X^4+1=X$.
 
 For $f=X^4+X^2+1$: modulo $f$ we have $X^4=X^2+1$, $X^6=X^4+X^2=1$, so $X^{16}=X^4\ne X$ modulo $f$. The first condition fails, and $f$ is not irreducible. In fact $f=(X^2+X+1)^2$.
 
-(c) Begin with the remainder of $X$ modulo $f$ and raise to the power $q$, $n$ times, and after each multiplication replace the result by its remainder modulo $f$. So one never needs a polynomial of degree larger than $2n$.
+(c) Let $r_0$ be the remainder of $X$ modulo $f$. Raise it to the power $q$, $n$ times, and after each multiplication replace the result by its remainder modulo $f$. So one never needs a polynomial of degree larger than $2n$. The result $r_n$ is the remainder of $X^{q^n}$, and $r_n-r_0$ is the remainder of $X^{q^n}-X$.
 :::
 
 :::write random proof | How many tries?
@@ -247,7 +255,7 @@ In (a), for which $q^n$ is $2q^{n/2}\le\frac{q^n}2$? The few other cases can be 
 +++
 (a) We want $2q^{n/2}\le\frac{q^n}2$, that is, $q^{n/2}\ge4$, that is, $q^n\ge16$. Then $nN_n\ge\frac{q^n}2$. With $n\ge2$ and $q^n<16$ there remain $q^n=4$, $8$ and $9$, that is $(q,n)=(2,2),(2,3),(3,2)$. There $N_n$ is $1$, $2$ and $3$, and $\frac{q^n}{2n}$ is $1$, $\frac43$ and $\frac94$.
 
-(b) The chance of success in one try is $w=\frac{N_n}{q^n}\ge\frac1{2n}$. The expected number of tries is $\frac1w\le2n$.
+(b) The chance of success in one try is $w=\frac{N_n}{q^n}\ge\frac1{2n}$. Let $T$ be the number of tries. The tries are independent, so $T>k$ has the chance $(1-w)^k$. The expected value of $T$ is the sum of these chances for $k=0,1,2,\dots$, and this is $\frac1{1-(1-w)}=\frac1w\le2n$.
 
 (c) For $n=1$ we have $N_1=q\ge2$. For $n\ge2$, (a) shows that $N_n=1$ needs $q^n\le2n$. For $q\ge2$ this is true only if $q=2$ and $n=2$: we have $2^2=4$, while $2^n>2n$ for $n\ge3$, and $q^n\ge3^n>2n$ for $q\ge3$. And in fact $N_2=1$ for $q=2$. So $X^2+X+1$ over $\mathbb{F}_2$ is the only irreducible polynomial that is alone in its degree, among the monic ones over all finite fields.
 :::

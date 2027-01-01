@@ -12,3 +12,10 @@ source:
   last: 620
 references:
 - grp.linear.triangular-group-solvable
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B_n(F)$ and $U_n(F)$ whose derived subgroups are compared are the upper triangular and unitriangular groups defined there.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The symbol $B_n(F)'$ denotes the derived subgroup defined there.

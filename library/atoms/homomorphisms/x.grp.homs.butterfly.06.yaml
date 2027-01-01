@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The question uses the twelve subgroups and wings of a butterfly configuration.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statements concern $A_0 \trianglelefteq G$, $B_0 \trianglelefteq G$ and the product $A_0(A \cap B_0)$.

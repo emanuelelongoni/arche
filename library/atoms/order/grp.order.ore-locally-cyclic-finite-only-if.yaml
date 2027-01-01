@@ -8,6 +8,16 @@ source:
   last: 308
 body: A finite group with distributive subgroup lattice is cyclic.
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The subgroup lattice supplies the ordered set of subgroups to which the distributive condition is applied.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The definition of a distributive lattice gives the condition on the subgroup lattice in the statement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of a cyclic group supplies the notion in the conclusion of the statement.
 relations:
 - relation: specialises
   target: grp.order.ore-locally-cyclic

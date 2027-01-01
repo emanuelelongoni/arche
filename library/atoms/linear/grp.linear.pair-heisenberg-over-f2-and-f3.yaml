@@ -37,3 +37,19 @@ source:
   last: 157
 references:
 - grp.linear.orders-of-unipotent-matrices
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Both cases are groups $U_3(F)$ of upper unitriangular $3\times3$ matrices.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: The prediction for $U_4(\mathbb{F}_3)$ uses this theorem to see that elements of order $9$ appear.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The shared calculation computes commutators of two elements and shows that they lie in the centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The answer identifies the elements commuting with everything as the centre and determines its order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The cases classify elements by order $2$, $3$, $4$ and $5$.

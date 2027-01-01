@@ -9,13 +9,19 @@
 - id: identity
   place: '"One identity"'
   claim: 'For points s_i of R^n, t_i >= 0 with sum 1, c = sum t_i s_i and every x: sum t_i |x - s_i|^2 = |x - c|^2 + sum t_i |c - s_i|^2. In particular
-    the mean of finitely many points is the only place with the smallest mean of the squares of the distances.'
+    the mean of a list of finitely many points, at least one, is the only place with the smallest mean of the squares of the distances.'
   lean:
     status: open
     scope: To be written.
 - id: numbers
   place: The opening and "How far the crumbs can spread"
   claim: 10/sqrt(3) < 5.78, 10 sqrt(3/8) < 6.13, 10/sqrt(2) < 7.08. The numbers n/(2n+2) grow with n and are less than 1/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: equal-distances
+  place: '"How far the crumbs can spread", the note'
+  claim: For every n >= 1 there are n + 1 points of R^n with all distances equal to 10.
   lean:
     status: open
     scope: To be written.
@@ -35,14 +41,14 @@
     scope: To be written.
 - id: nearly-smallest
   place: The problem "A coin that is a little too large"
-  claim: Let the finite set S have the smallest ball with centre c and radius R, and let it lie in the ball with centre x and radius r. Then |x - c|^2 <=
+  claim: Let S be a finite set of points of R^n, not empty, whose smallest ball has the centre c and the radius R, and let it lie in the ball with centre x and radius r. Then |x - c|^2 <=
     r^2 - R^2. For S = {(-10,0), (10,0)} and x = (0,h) equality holds with r^2 = 100 + h^2.
   lean:
     status: open
     scope: To be written.
 - id: farthest-crumb
   place: The problem "Always towards the farthest crumb"
-  claim: Let S be finite with the smallest ball of centre c and radius R. Let c_1 be in S and c_(k+1) = c_k + (p - c_k)/(k+1), where p is a point of S farthest
+  claim: Let S be finite and not empty, with the smallest ball of centre c and radius R. Let c_1 be in S and c_(k+1) = c_k + (p - c_k)/(k+1), where p is a point of S farthest
     from c_k. Then |c_k - c| <= R/sqrt(k) for all k >= 1.
   lean:
     status: open

@@ -28,6 +28,25 @@ references:
 - grp.pgroups.p-th-power-map-class-two
 - grp.zoo.heisenberg-p
 - tech.count-elements-by-order
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by powers of $y$ is an automorphism, which produces $y^b x^a = x^{a(1+bp)}y^b$ from $yx y^{-1}=x^{1+p}$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The congruence $(1+p)^b \equiv 1+bp \pmod{p^2}$ comes from the binomial theorem.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Because $x$ has order $p^2$, $x^{ap}=e$ holds exactly when $p^2$ divides $ap$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Dividing the number of elements of order $p$ by $p-1$ counts the subgroups of order $p$, since each contains $p-1$ of them.
+- atom: grp.zoo.d4-recognition
+  capability: recognise
+  reason: For $p=2$, the relation $yxy^{-1}=x^3=x^{-1}$, with $x$ of order $4$ and $y$ of order $2$, makes $M_8$ an instance of the recognition criterion for $D_4$.
+- atom: grp.linear.eg-heisenberg-over-f2-is-d4
+  capability: apply
+  reason: It supplies the assertion that $\mathrm{He}_2$ is also isomorphic to $D_4$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

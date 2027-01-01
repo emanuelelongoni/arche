@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: apply
+  reason: The step writes $x$ as a signed product $p_1^{v_1}...p_r^{v_r}$ and uses $|x|_{p_i}=p_i^{-v_i}$, triviality at the other primes, and the usual absolute value of $x$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The decomposition of $x$ into prime powers relies on unique factorisation of the integers.
+- atom: nt.division.exponent
+  capability: read
+  reason: The exponents $v_i$ can be negative for a rational $x$, so the exponent of a prime in a fraction is the relevant notion.
 proves: nt.padic.product-formula
 parts:
 - id: idea

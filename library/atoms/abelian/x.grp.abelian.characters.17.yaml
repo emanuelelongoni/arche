@@ -18,3 +18,16 @@ task:
   form: explore
 references:
 - grp.abelian.double-dual
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The dual group $\widehat{G}$, the action $\alpha^\ast(\chi)=\chi\circ\alpha^{-1}$ and characters are central objects of the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The element $\alpha$ is an automorphism of $G$ and the question quantifies over all automorphisms.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The definition of a compatible map is about an isomorphism $\varphi:G\to\widehat{G}$.
+- atom: grp.abelian.double-dual
+  capability: read
+  reason: Part (c) refers to the evaluation map $\mathrm{ev}:G\to\widehat{\widehat{G}}$ and asks that $\mathrm{ev}_{\alpha(x)}=\alpha^{\ast\ast}(\mathrm{ev}_x)$.

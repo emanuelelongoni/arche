@@ -28,3 +28,13 @@ source:
   first: 108
   last: 129
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases look for the smallest subgroup that contains two given elements, using closure under products and inverses.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The second case takes place in $S_3$, where permutations are multiplied by composing them.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written in cycle notation, such as the transpositions $(1\,2)$ and $(2\,3)$.

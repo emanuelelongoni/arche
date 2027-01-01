@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim to prove is that $G$ is abelian, so the meaning of an abelian group is needed.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The allowed fact about a non-trivial finite $p$-group uses the definition of a $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The allowed fact and Lagrange's theorem for $Z(G)$ require the definition of the centre.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Lagrange's theorem is explicitly permitted in the question.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The allowed construction of $G/N$ with $(gN)(hN)=ghN$ is the quotient group theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The quotient $G/N$ is taken by a normal subgroup $N$, so the notion of a normal subgroup is needed.

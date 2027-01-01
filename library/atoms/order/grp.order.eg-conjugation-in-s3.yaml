@@ -14,3 +14,19 @@ source:
   last: 419
 references:
 - grp.order.maps-induced-on-subgroups
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by an element of $S_3$ is an automorphism by that entry, so it can induce a map on the subgroup poset.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Statement 4 that an automorphism induces an automorphism of $Sub(S_3)$ is used to see conjugation as a permutation of the subgroup lattice.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The three subgroups of order $2$, together with $A_3$ and $S_3$, that are cycled or fixed come from this list of the subgroups of $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1 2)$ and $(1 2 3)$, and the relabelling rule for conjugated transpositions, use this definition of cycles of a permutation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final observation that $A_3$ is normal, and hence is not moved by any conjugation, uses the definition of a normal subgroup.

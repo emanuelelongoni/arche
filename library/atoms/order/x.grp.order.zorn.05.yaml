@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The problem is set in a poset $P$ and asks for a maximal element $m$ with $x \le m$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: It assumes every chain in $P$ has an upper bound.

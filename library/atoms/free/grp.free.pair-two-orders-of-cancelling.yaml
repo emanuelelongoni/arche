@@ -40,3 +40,16 @@ source:
 references:
 - grp.free.confluence-lemma
 - grp.free.false-local-confluence-suffices
+requires:
+- atom: grp.free.rewriting-system
+  capability: recognise
+  reason: Both procedures are examples of rewriting systems whose stopping and one-step rejoining are examined.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Case 1 uses the deletion of inverse pairs from the elementary reduction of words.
+- atom: grp.free.eg-systems-without-unique-forms
+  capability: read
+  reason: Case 2 is exactly the two-rule system shown in this non-example to have two different final forms.
+- atom: grp.free.confluence-lemma
+  capability: apply
+  reason: The conclusion that termination together with rejoining of one-step results forces a unique endpoint is the confluence lemma.

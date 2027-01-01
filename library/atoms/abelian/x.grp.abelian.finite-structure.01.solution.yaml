@@ -32,6 +32,16 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The answer records the elementary divisors $2, 2, 3, 5$ and $4, 3, 5$ for the two classes.
+- atom: grp.products.crt
+  capability: apply
+  reason: Each cyclic factor is split by $C_{mn} \cong C_m \times C_n$ for coprime $m$ and $n$.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The conclusion that equal lists give isomorphic groups and different lists do not is the criterion used here.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'

@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The assertion concerns an abelian group of finite exponent and its largest element order, both named in this definition.
+- atom: grp.foundations.order-of-power-finite
+  capability: state
+  reason: Line A quotes the formula for the order of a power when it gives the orders of $a^{p^j}$ and $b^v$.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: state
+  reason: Line D asserts that commuting elements of coprime orders have a product of order $p^i u$.

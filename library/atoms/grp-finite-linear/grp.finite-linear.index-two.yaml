@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The subgroup $N$ has index $2$ in $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\eta:G\to\{1,-1\}$ is a homomorphism with kernel $N$.
+- atom: grp.extensions.character
+  capability: read
+  reason: The result concerns irreducible complex characters $\chi,\chi'$ and their inner products $\langle\chi,\chi'\rangle_G$.
+- atom: grp.extensions.new-characters-from-old
+  capability: apply
+  reason: The assertion that $\eta\chi$ is an irreducible character uses the rule for multiplying an irreducible character by a character of degree one.
+- atom: grp.chars.induced
+  capability: read
+  reason: The notation $\operatorname{Res}\chi$ for the restriction of a character to a subgroup is defined there.
 relations:
 - relation: specialises
   target: grp.induction.clifford

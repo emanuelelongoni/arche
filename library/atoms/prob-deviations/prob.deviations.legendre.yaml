@@ -17,3 +17,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: The transform $f^*(x)$ is the supremum of the numbers $tx-f(t)$, and it may be $\infty$.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Lower semicontinuity of $f$ means that every set $\{t:f(t)\le c\}$ is closed.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Part (c) evaluates $f^*$ at the slope $x=f'(t_0)$ of a function differentiable at $t_0$.

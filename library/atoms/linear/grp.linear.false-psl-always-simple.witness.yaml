@@ -16,6 +16,13 @@ references:
 - grp.linear.exceptional-cases-solvable
 - grp.linear.psl-simple
 - grp.zoo.false-psl2-always-simple
+requires:
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: This gives an isomorphism from $PSL_2(F_2)$ to $S_3$, in which the witness uses $A_3$ as a proper non-trivial normal subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The presence of the proper non-trivial normal subgroup $A_3$ is precisely a failure of simplicity.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B11.lean
   declaration: Arche.Lessons.Sol.L4.B11.psl_not_always_simple

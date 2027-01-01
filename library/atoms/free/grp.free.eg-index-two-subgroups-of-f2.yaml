@@ -15,3 +15,22 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.free.normal-subgroups-by-quotient
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The example works in $F(a,b)$ and uses the reduced words of even length.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The epimorphisms $F(a,b)\to C_2$ are determined by the three non-zero choices of the images of $a$ and $b$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The example starts from the fact that a subgroup of index $2$ is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient of order $2$ is cyclic, hence is $C_2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Since $\mathrm{Aut}(C_2)$ is trivial, no two of the epimorphisms to $C_2$ are identified by an automorphism of the target.
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: The theorem turns the three epimorphisms modulo $\mathrm{Aut}(C_2)$ into the three subgroups of index $2$ listed as kernels.

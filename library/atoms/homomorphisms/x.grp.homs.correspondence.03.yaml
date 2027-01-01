@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is a normal subgroup of $G$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The letters $H$ and $K$ denote subgroups with $H$ a proper subgroup of $K$.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The sets $H/N$ and $K/N$ are sets of cosets of $N$, which the question asks to work from directly.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $HN/N$ and $KN/N$ involve the products $HN$ and $KN$ of subgroups.

@@ -9,3 +9,13 @@ source:
   first: 507
   last: 507
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The claim concerns the subgroup $SL_2(\mathbb F_q)$ of determinant-one matrices.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement is about the Sylow $2$-subgroups, whose definition is required to understand the assertion.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The assertion that those Sylow subgroups are dihedral uses the definition of a dihedral group.

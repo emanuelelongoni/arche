@@ -13,3 +13,25 @@ source:
   first: 194
   last: 200
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem lists all normal subgroups of $S_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The group $V$ in the chain is the normal four-group of $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The alternating group $A_4$ is the other proper non-trivial member of the chain.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The successive quotients $V/1$, $A_4/V$ and $S_4/A_4$ of the chain are identified.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Those quotients are claimed to be isomorphic to $V_4$, $C_3$ and $C_2$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The bottom quotient is the Klein four-group $V_4$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The last claim is that the derived subgroup of $S_4$ is $A_4$.

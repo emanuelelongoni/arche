@@ -15,3 +15,19 @@ references:
 - grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element
 - grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
 - grp.sylow.frattini-argument
+requires:
+- atom: grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element
+  capability: read
+  reason: The comparison attributes to this proof the constructive step that produces $h \in H$ and $s \in G_x$ with $g = hs$.
+- atom: grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
+  capability: read
+  reason: The comparison attributes to this proof the orbit fraction $|HG_x|/|G|$ and the use of finiteness.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The notation $G_x$ and the assertion that the stabiliser of $x$ in $H$ is $H \cap G_x$ both rest on this definition.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The comparison speaks of the orbit of $x$ under $H$ and compares its size with the orbit under $G$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The comparison calls $H$ non-transitive and contrasts this with a transitive action of $G$.

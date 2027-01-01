@@ -16,3 +16,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Supersolvability is one of the properties whose preservation is tabulated.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Solvability is one of the properties whose preservation is tabulated.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The extension construction is stated for $N$ normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Taking a quotient is one of the four constructions in the table.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Taking the direct product of two groups is another construction in the table.

@@ -1,0 +1,50 @@
+.face[data-face="struck"] {
+  --ground: #fff;
+  --ink: #0b0b0b;
+}
+.struck {
+  padding: max(2vw, 14px) max(4vw, 18px) 12vh;
+}
+.struck a {
+  display: block;
+  max-width: 19em;
+  padding: clamp(20px, 3.4vw, 54px) 0;
+  font-size: clamp(31px, 5.4vw, 96px);
+}
+.struck a:nth-child(even) {
+  margin-left: auto;
+}
+.struck p {
+  margin: 0;
+  font: 400 1em / 1.04 var(--serif);
+  letter-spacing: -0.028em;
+}
+.struck s {
+  text-decoration: none;
+  background: linear-gradient(#f0142f, #f0142f) 0 58% / calc(var(--struck, 0) * 100%) 0.085em no-repeat;
+}
+.struck .katex {
+  font-size: 0.96em;
+  letter-spacing: 0;
+}
+.struck .struck__why {
+  max-width: 24em;
+  margin-top: 0.9em;
+  color: #c80a22;
+  font: 500 clamp(19px, 1.9vw, 30px) / 1.25 var(--serif);
+  letter-spacing: 0;
+  opacity: calc(var(--struck, 0) * 4 - 3);
+}
+/* Said to whoever hears the page, who sees no red line. */
+.struck__false {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media print {
+  .struck a {
+    --struck: 1 !important;
+  }
+}

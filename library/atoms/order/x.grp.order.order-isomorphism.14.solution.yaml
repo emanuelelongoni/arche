@@ -26,6 +26,31 @@ references:
 - grp.order.false-lattice-isomorphism-keeps-normality
 - grp.order.isomorphism-invariants
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: The maps $\alpha_\ast$ on subgroups and their homomorphism property are used in all three cases.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: An automorphism of a poset fixes its least and greatest element and permutes its atoms, which gives the automorphism counts of the three subgroup posets.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: For $C_6$ it supplies the unique subgroup of each order and the two incomparable atoms in $\operatorname{Sub}(C_6)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives that $\operatorname{Aut}(C_6)$ has order $2$, and hence the possible size of the kernel of the homomorphism for $C_6$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Every permutation of $a,b,c$ extends to an automorphism of $V_4$, which is what makes the image have order $6$ in the second case.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: It identifies every automorphism of $S_3$ as conjugation by a unique $\sigma$, so the kernel can be tested on that $\sigma$.
+- atom: grp.order.eg-conjugation-in-s3
+  capability: apply
+  reason: This example shows how conjugation by $\sigma$ permutes the three subgroups of order $2$ through the points they fix.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroup poset $\operatorname{Sub}(S_3)$ has the four pairwise incomparable elements between least and greatest that give $4! = 24$ automorphisms.
 annotations:
   technique_note:
   - None from the registry. The solution computes the induced permutation of the subgroups from the known

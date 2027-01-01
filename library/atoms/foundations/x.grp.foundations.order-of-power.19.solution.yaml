@@ -27,6 +27,31 @@ references:
 - grp.zoo.v4
 - tech.realise-inside-a-concrete-group
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The solution classifies and constructs elements whose square is $e$, which is the definition of an involution.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) uses the involutions, products and element orders in $S_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) uses the half turn, the four reflections and their products in the symmetries of a square.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Part (a) reads the order $3$ of a product that is a $3$-cycle from its cycle type.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Part (c) takes two different involutions in the Klein four-group; their product is the third involution and has order $2$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The maps $x\mapsto -x$ and $x\mapsto1-x$ on residues give $(ab)^k(x)=x-k$, which is the identity exactly when $n\mid k$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (d) computes $ba=b^{-1}a^{-1}=(ab)^{-1}$ using involutions and the inverse of a product.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Part (d) concludes $|ba|=|ab|$ because $ba$ is both conjugate and inverse to $ab$, and conjugates and inverses have the same order.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]; [[tech.tabulate-and-guess]].'

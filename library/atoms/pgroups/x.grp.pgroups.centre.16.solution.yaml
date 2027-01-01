@@ -30,6 +30,49 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.compare-the-order-with-n-factorial
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The solution speaks of orbits, stabilisers and fixed points under the action, so the action definition is used throughout.
+- atom: grp.actions.orbit
+  capability: read
+  reason: A moved point has an orbit of more than one element, and orbit sizes $1$, $p$ and $p^2$ are considered, so the orbit notion is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $G_x$ fixing $x$ is used to get order $p^2/p$ and to contradict faithfulness.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives orbit sizes dividing $|G|$ in part (a) and the formula relating orbit size and stabiliser order in part (b).
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbit sizes add to $|X|$, and this is how the bound $|X| \ge 2p$ is obtained from the possible orbit sizes.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It shows all points in an orbit have conjugate stabilisers, and in abelian $G$ hence the same stabiliser.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Points fixed by all elements are separated from the non-singleton orbits in part (b).
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: A faithful action gives an injective homomorphism into $S_m$ in the second proof.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: In part (a) the order of $G$ is a power of $p$, so orbit sizes dividing $|G|$ are powers of $p$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The step that conjugation does nothing in an abelian group uses the definition of commuting elements and of an abelian group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the product $C_p \times C_p$ whose order is $p^2$, the group acting in part (b).
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives the order of $S_m$ as $m!$, which is the factorial appearing in the divisibility $p^2$ of $m!$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image of $G$ in $S_m$ is a subgroup of order $p^2$, so Lagrange gives $p^2$ divides $m!$.
+- atom: nt.primes.legendre
+  capability: apply
+  reason: Legendre's formula counts the power of $p$ in $m!$ as the number of multiples of $p$, plus multiples of $p^2$, and so on, yielding $m \ge 2p$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]], [[tech.compare-the-order-with-n-factorial]].'

@@ -19,6 +19,10 @@ references:
 - grp.nilpotent.subgroups-split-over-primes.proof-primary-components-of-each-element
 - grp.products.crt
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It turns $y^u=e$ into $u$ a multiple of $3=|y|$ and $z^u=z$ into $u$ congruent to $1$ modulo $4=|z|$, forcing $u\equiv 9$ modulo $12$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

@@ -30,6 +30,40 @@ references:
 - grp.nilpotent.eg-central-automorphisms-of-small-groups
 - grp.pgroups.order-p-squared
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: The exclusion of orders below $12$ uses that the non-abelian groups of order less than $12$ include $S_3$ and $D_5$ from the groups of order $2p$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The remaining non-abelian groups below order $12$ are $D_4$ and $Q_8$, which come from the classification of groups of order $8$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The possible prime orders are ruled out by the fact that groups of prime order are cyclic.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The orders $4$ and $9$ are excluded by the result that groups of order a square of a prime are abelian.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The statement that $S_3$ has trivial centre is used to rule out a non-identity central automorphism.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives $Z(D_6)=\lbrace e,r^3\rbrace$ and the trivial centre of $D_5$ used in the exclusion of smaller orders.
+- atom: grp.nilpotent.central-automorphisms
+  capability: apply
+  reason: The criterion $g^{-1}\beta(g)\in Z(G)$ checks that $\beta$ is central, while trivial centre leaves only the identity as a central automorphism.
+- atom: grp.nilpotent.eg-central-automorphisms-of-small-groups
+  capability: apply
+  reason: The groups $D_4$ and $Q_8$ are excluded because the example shows every central automorphism of either is inner.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The checks that $r^3 s$ has order $2$, that it conjugates $r$ to $r^{-1}$, and that $r$ and $r^3 s$ generate $D_6$ use the normal form and relations in $D_6$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: The computation that an inner automorphism fixing $r$ is conjugation by an element of the centraliser of $r$, which is $\langle r\rangle$, uses the centralisers in $D_n$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The final test that $\beta$ is not inner compares it with all conjugations $r^k s r^{-k}=r^{2k}s$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

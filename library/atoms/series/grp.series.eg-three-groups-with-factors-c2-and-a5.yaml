@@ -21,3 +21,52 @@ references:
 - grp.series.eg-s5
 - grp.sylow.simple-of-order-60
 - x.grp.series.jordan-holder.05
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The opening and conclusion speak of the composition factors $C_2$ and $A_5$ of the three groups.
+- atom: grp.series.eg-composition-factors-of-standard-groups
+  capability: read
+  reason: The normal subgroups and the two composition series of $A_5 \times C_2$ are taken from this standard table.
+- atom: grp.series.eg-s5
+  capability: read
+  reason: The unique composition series $S_5 > A_5 > 1$ and the normal subgroups of $S_5$ are recorded there.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The absence of a normal subgroup of order $2$ in $S_5$ follows from its trivial centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation identifying the centre of $SL_2(F_5)$ with $Z$ uses the definition of the centre.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: The quotient $SL_2(F_5)/Z$ is identified with the simple group $PSL_2(F_5)$.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: The order of $PSL_2(F_5)$ is evaluated as $60$ so that it can be compared with $A_5$.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: The simple group of order $60$ is isomorphic to $A_5$, giving the factors of $SL_2(F_5)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The identification with $A_5$ and the final pairwise non-isomorphic comparison use group isomorphisms.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The step saying that $NZ/Z$ is normal in $SL_2(F_5)/Z$ uses that the image of a normal subgroup is normal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The steps $N \cap Z = 1$, $|N| = 60$, and $N \cong NZ/Z$ use the second isomorphism theorem.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: If $N \cap Z = 1$, the argument says the group would be the internal direct product $N \times Z$.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: A subgroup $N$ of even order $60$ contains an element of order $2$.
+- atom: grp.linear.elements-of-order-two-in-sl2
+  capability: apply
+  reason: '$SL_2(F_5)$ has $-I$ as its only element of order $2$, contradicting a second involution from $N$.'
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: The second term of any composition series must be a maximal normal subgroup, forcing it to be $Z$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The counts $31$, $25$ and $1$ of elements of order $2$ separate the three groups, using the cycle counts in $A_5$, $S_5$ and $C_2$.

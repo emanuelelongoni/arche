@@ -35,6 +35,34 @@ references:
 - grp.zoo.s3
 - tech.project-onto-a-factor
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The subgroup $L$ is described by its Goursat quintuple $(A, A_0, B, B_0, \theta)$, and the possible quotients $A/A_0$ determine the list.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The projection $A = p_1(L)$ is normal in $S_3$ as the image of the normal subgroup $L$ under a surjective homomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The proof uses $(g, e)(x, e)(g, e)^{-1} = (gxg^{-1}, e)$ and products of normal subgroups inside $S_3 \times S_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $A_0$ in $S_3$ is verified by conjugation, and the products $M \times N$ are checked to be normal.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives the normal subgroups $1$, $A_3$, $S_3$ of $S_3$, the quotient $A_3/1 \cong C_3$, and the trivial centre of $S_3$.
+- atom: grp.products.normal-subgroup-meeting-factors-trivially
+  capability: apply
+  reason: Part 1 rules out the quotients $C_3$ and $S_3$ through $L \le Z(S_3 \times S_3)$, and part 2 gives the four normal subgroups of $A_5 \times A_5$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The extra normal subgroup $E$ is described by the sign homomorphism, namely pairs with equal signs.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It explains why $E$, being the kernel of $(g, h) \mapsto \operatorname{sgn}(g)\operatorname{sgn}(h)$, is normal.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: It shows that $A_5$ is simple and has $60$ elements; since a simple abelian group has prime order, $A_5$ is non-abelian and the proposition applies.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]; [[tech.trap-a-commutator-in-two-normal-subgroups]], through the proposition.'

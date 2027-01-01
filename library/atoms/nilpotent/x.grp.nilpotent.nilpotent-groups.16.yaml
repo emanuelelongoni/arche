@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis says that $G$ is not nilpotent.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis refers to intersections with $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis quantifies over every non-trivial normal subgroup of $G$.

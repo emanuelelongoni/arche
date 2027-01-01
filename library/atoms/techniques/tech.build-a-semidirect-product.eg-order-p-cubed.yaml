@@ -31,3 +31,28 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.products.order-p-cubed-as-semidirect
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It supplies the automorphism $\mu_{1+p}$ of $\mathbb{Z}/p^2$ and shows why $1+p$ gives a non-trivial twist.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The congruence $(1+p)^p\equiv1\pmod{p^2}$ comes from expanding $(1+p)^p$ by the binomial theorem.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It justifies defining $C_p\to\operatorname{Aut}(\mathbb{Z}/p^2)$ and $C_p\to GL_2(\mathbb{F}_p)$ by the images $\mu_{1+p}$ and $\alpha$ of the generator $b$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: Because both actions are non-trivial and the factors are abelian, the two products are non-abelian.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: It gives the power formula $(v,b^k)^p=\big((1+\beta+\dots+\beta^{p-1})v,e\big)$ used to show every element of $B_p$ has order dividing $p$.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $\operatorname{Aut}((\mathbb{Z}/p)^2)$ with $GL_2(\mathbb{F}_p)$, where the shear $\alpha$ and its powers are taken.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The conclusion compares the exponents $p^2$ and $p$ of $A_p$ and $B_p$.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: An element of order $p^2$ in $A_p$ and none in $B_p$ is the invariant that proves they are not isomorphic.

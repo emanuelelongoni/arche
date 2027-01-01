@@ -14,3 +14,13 @@ source:
   last: 251
 references:
 - grp.abelian.maximal-order-and-exponent
+requires:
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: The conclusion that the exponent of the first group is infinite and that the theorem says nothing without finite exponent comes from this proposition.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The first group is the additive group of rationals modulo integers, whose elements and classes the example computes.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The example computes the exponents of both groups, so the definition of the exponent of a group is needed.

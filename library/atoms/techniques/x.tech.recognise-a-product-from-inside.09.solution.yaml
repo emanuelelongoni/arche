@@ -28,6 +28,37 @@ references:
 - grp.products.internal-direct-product.proof-two-quotients
 - grp.products.subdirect-product
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $G/M$ and $G/N$ and the product $C_4 \times C_4$ are the groups in which the cosets of the embedding are computed.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Each coordinate map $g \mapsto gM$ and $g \mapsto gN$ is a quotient homomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The definition of the product provides coordinate multiplication and the elements such as $(1,0)$ and $(0,1)$ used later.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Because its two components are homomorphisms, the map $\theta \colon g \mapsto (gM,gN)$ is a homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The kernel of $\theta$ is $M \cap N = \lbrace e \rbrace$, so $\theta$ is injective.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image of $G$ is a subgroup of $C_4 \times C_4$, so Lagrange's theorem gives that $|G|$ divides $16$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Element orders in $C_4 \times C_4$ are read from the two coordinates, so every element of $G$ has order dividing $4$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It tells that the order of $gM$ divides the order of $g$, and it is used to see that $(1,0)$ has order $4$ in both constructed quotients.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The cases $|G|=4$ and the constructed quotients of order $4$ are identified as cyclic of order $4$ once a generator is found.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It gives the primary cyclic decomposition and the uniqueness of the elementary divisors, which for order $8$ leave only $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]].'

@@ -33,11 +33,25 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.involution-class-sizes
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The table's types $1^6$, $1^4 2^1$ and the others are read in the notation for cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The theorem counts each cycle type, giving entries such as $720/(24\cdot2)=15$ and $720/48=15$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order column is obtained by taking the least common multiple of the cycle lengths of each type.
 annotations:
   technique_note:
-  - None from the registry. The solution applies the counting theorem and the order theorem to each partition
-    of $6$ and adds.
+  - None from the registry. The solution applies the counting theorem and the order theorem to each partition of
+    $6$ and adds.
   related_uses:
   - The same table lists the sizes of the conjugacy classes of $S_6$ ([[grp.permutations.conjugacy-is-cycle-type]]);
-    its two classes of size $15$ and two of size $40$ are the seed of the outer automorphism of $S_6$
-    ([[grp.permutations.involution-class-sizes]]).
+    its two classes of size $15$ and two of size $40$ are the seed of the outer automorphism of $S_6$ ([[grp.permutations.involution-class-sizes]]).
+lean:
+  path: lean/Arche/Lessons/EasyPieces/OrdersInS6.lean
+  declaration: Arche.Lessons.EasyPieces.OrdersInS6.main
+  scope: The number of elements of each order in S6 and of every other order (none), the eleven cycle types with
+    their numbers and orders, and the sums.

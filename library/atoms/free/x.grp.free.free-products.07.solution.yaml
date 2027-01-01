@@ -25,6 +25,22 @@ references:
 - grp.free.centralisers-cyclic
 - grp.free.torsion-in-free-products
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The product rule for a letter of $G$ against an end of $w = [x_1, \dots, x_k]$ is the free-product rule used in both cases.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Comparing possible reduced sequences requires uniqueness of the reduced form, so different lengths or first letters prove $g \cdot w \ne w \cdot g$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conclusion $w \in C_G(g)$ and the initial inclusion of $C_G(g)$ use the definition of the centraliser.
+- atom: grp.cosets.centre
+  capability: read
+  reason: In part (b), commuting with every element of $G$ is recognised as lying in $Z(G)$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The claim that the first letters $g x_1$ and $x_1$ differ because $g \ne e$ uses cancellation on the right.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]]: the two products are compared through their reduced sequences,

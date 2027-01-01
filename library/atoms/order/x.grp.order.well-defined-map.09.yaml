@@ -20,3 +20,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The argument asks for a homomorphism $\psi : G/N \to K$ and uses $\varphi(c_C c_D)=\varphi(c_C)\varphi(c_D)$ for the homomorphism $\varphi$.'
+- atom: grp.cosets.coset
+  capability: read
+  reason: The argument chooses elements $c_C \in C$ in cosets of $N$ and writes the coset $c_C c_D N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The target is a homomorphism on $G/N$ and the argument multiplies cosets by $CD=c_C c_D N$, so the quotient group structure is needed.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Deciding whether $\psi(C)=\varphi(c_C)$ is a map on cosets uses the criterion for a rule given by representatives on the classes of an equivalence relation.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The opening choice of one element $c_C \in C$ in every coset applies the principle that infinitely many choices may be made at once.

@@ -21,6 +21,22 @@ references:
 - grp.homs.first-isomorphism
 - grp.permutations.generators-of-sn
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The solution uses that the transposition $\tau = (1\,2)$ and the $n$-cycle $\gamma = (1\,2\,\dots\,n)$ generate $S_n$.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The universal property of the free group supplies the homomorphism $\varphi \colon F \to S_n$ with $\varphi(a) = \tau$ and $\varphi(b) = \gamma$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The solution needs that the kernel $K$ of $\varphi$ is a normal subgroup before it can form the quotient and the index.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies $F/K$ with the image of $\varphi$, which has been shown to be $S_n$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: 'Since the image is $S_n$ of order $n!$, this theorem gives the index $[F : K] = n!$.'
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]].'

@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Step 3 uses Jensen's inequality for the convex function $f$ to move $f$ inside the weighted average.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Step 2 represents a transfer by multiplication with a two-coordinate mixing matrix and uses how a matrix product combines rows when it says products of doubly stochastic matrices remain doubly stochastic.
 proves: lin.inequalities.majorisation
 parts:
 - id: idea

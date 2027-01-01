@@ -25,6 +25,19 @@ references:
 - grp.sylow.sylow-of-subgroup
 - tech.compare-sizes-to-force-equality
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|H|=[H:gPg^{-1}]\cdot p^n$, $[G:H]=|G|/|H|$ and the divisibility of $|H|$ used in the converse.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It says that $gPg^{-1}$ has order $p^n$, which supplies the factor in the first implication and the comparison with $|H\cap gPg^{-1}|$.
+- atom: grp.sylow.sylow-descends-to-subgroup
+  capability: apply
+  reason: It supplies the element $g$ for which $|H\cap gPg^{-1}|=p^n$ in the converse direction.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The prime-$p$ exponents in the product $p^n m=[G:H]\cdot|H|$ show that $p^n$ divides $|H|$ and that $p^{n+1}$ does not divide $|H|$.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.compare-sizes-to-force-equality]].'

@@ -16,3 +16,16 @@ refutes: grp.series.false-length-two-means-a-product
 references:
 - grp.series.eg-three-groups-with-factors-c2-and-a5
 - grp.series.two-maximal-normal-subgroups
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The witness identifies $C_4$ over $C_2$ over $1$ as a composition series, so the definition of composition series is used.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The two factors $C_2$ give composition length $2$, which uses the definition of composition length.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The witness needs that $C_4$ has only one subgroup of order $2$, which follows from the classification of subgroups of a cyclic group.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: To see that $C_4$ is not an internal direct product of two subgroups of order $2$, the witness uses the direct-factor condition.

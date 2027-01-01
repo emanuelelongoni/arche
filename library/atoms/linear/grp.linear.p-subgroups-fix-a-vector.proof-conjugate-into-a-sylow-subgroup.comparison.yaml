@@ -20,3 +20,19 @@ source_proof_group:
 - grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace
 - grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup
 references: []
+requires:
+- atom: grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup
+  capability: read
+  reason: The comparison contrasts the Sylow proof with the fixed-point proof of the theorem.
+- atom: grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace
+  capability: read
+  reason: This is the fixed-point proof whose visible count modulo $p$ is compared with the Sylow route.
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: The comparison says the fixed-point proof needs only the fixed-point congruence.
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: It records that the Sylow proof borrows the order of $GL_n(\mathbb{F}_q)$.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: It records that the Sylow proof borrows all the Sylow theorems.

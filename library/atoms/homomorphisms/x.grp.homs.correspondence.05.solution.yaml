@@ -22,6 +22,34 @@ references:
 - grp.sylow.conjugacy
 - lesson.grp.homs.kernels-and-projections
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $S_4/V_4$ is used as a group, first with order $24/4=6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The calculation $24/4=6$ for the quotient order is the index of $V_4$ in $S_4$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The products lie in different cosets of $V_4$ because $(1\,3\,2)^{-1}(1\,2\,3) = (1\,2\,3)^2 = (1\,3\,2) \notin V_4$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$ use multiplication of cycles.
+- atom: grp.homs.eg-s4-modulo-v4
+  capability: apply
+  reason: The example identifies the subgroup fixing $4$ with the quotient $S_4/V_4$ and gives the copy of $S_3$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injection from the six-element copy of $S_3$ into the quotient of order $6$ is onto.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The six subgroups of $S_3$ and their normality determine the six subgroups above $V_4$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem lifts each subgroup of $S_4/V_4$ to one subgroup of $S_4$ containing $V_4$ and preserves index and normality.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The order-$12$ subgroup containing $V_4$ is $A_4$, whose containment of $V_4$ is part of its data.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

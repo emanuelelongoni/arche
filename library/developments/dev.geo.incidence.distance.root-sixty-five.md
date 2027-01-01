@@ -11,7 +11,9 @@ assumes: [dev.geo.incidence.meet.thousand-and-nine]
 
 Mark the $400$ crossings of a piece of squared paper, $20$ by $20$. Neighbours have the distance $1$, and there are $760$ pairs of neighbours. Is this the distance that occurs most often?
 
-Far from it. The distance $5$ occurs $1688$ times. And the winner is $\sqrt{65}$, with $1744$ pairs.
+Far from it. The distance $5$ occurs $1688$ times. And [the winner][^winner] is $\sqrt{65}$, with $1744$ pairs.
+
+[^winner]: All distances have to be compared, and a computer does it quickly. For $0 \le a, b < 20$, not both $0$, there are $(20 - a)(20 - b)$ pairs with $a$ steps to the right and $b$ steps up, and just as many with $b$ steps down. Add these numbers for each value of $a^2 + b^2$. (If $a$ or $b$ is $0$, take the product only once.) The greatest sum is $1744$ for $65$, and the next one is $1688$ for $25$.
 
 :::write guess line | Write your guess
 Why $65$? What does this number have that $50$ or $100$ has not?
@@ -41,20 +43,20 @@ The arrow $(1, 8)$ can begin in $19$ columns and $12$ rows, so it fits $19 \cdot
 $$4 \cdot 228 + 4 \cdot 208 = 1744 .$$
 :::
 
-*Two things compete: the number of arrows of one length, and the room that they need.* The number $85$ has $16$ arrows, too, but they are longer, and it has only $1520$ pairs. In a larger square there is more room, and then a number with more arrows wins. With $60$ by $60$ crossings it is $325 = 5 \cdot 5 \cdot 13$, which has $24$ arrows.
+*Two things compete: the number of arrows of one length, and the room that they need.* The number $85$ has $16$ arrows, too, but they are longer, and it has only $1520$ pairs. Of two lengths the one with more arrows wins, if only the square is large enough. With $60$ by $60$ crossings the winner is the square root of $325 = 5 \cdot 5 \cdot 13$, which has $24$ arrows and $28\,200$ pairs.
 
 Now make $\sqrt{65}$ the unit of length. Then the grid is a set of points in which the distance *one* is very frequent. How frequent can it be at all, if $n$ points may lie anywhere?
 
-It seems a good idea to put the points as close together as the unit allows, like [the middles of the cells of a honeycomb][^comb]. Then each point has at most six partners.
+It seems a good idea to put the points as close together as the unit allows, like [the middles of the cells of a honeycomb][^comb]. Then each point has six partners, if it is not near the edge.
 
 [^comb]: ![comb]
   At most six partners for each point. In the grid of the beginning a point far from the edge has sixteen.
 
-That is less than half of the sixteen that a point far from the edge of the grid has. *The honeycomb is best if no two points may be closer than $1$. But nobody has forbidden this.*
+That is less than half of the sixteen that a point far from the edge of the grid has. *If no two points may be closer than $1$, a point cannot have more than six partners: seen from it, two partners are at least $60^\circ$ apart. But nobody has forbidden points that are closer.*
 
 ::drills arrows
 
-## Two circles meet twice
+## Two circles meet at most twice
 
 A bound for all sets of $n$ points: let $u$ be the number of pairs at the distance $1$. The partners of $p$ lie on the circle with the radius $1$ around $p$. So we ask how often $n$ points and $n$ circles meet.
 
@@ -80,7 +82,7 @@ Draw the $n$ circles with the radius $1$ around the points. Cut each circle at t
 :::pause
 Here is what the proof for lines used. What is left of each for circles of the same size?
 
-1. A line with $k$ points gives $k - 1$ edges.
+1. A line with $k \ge 1$ points gives $k - 1$ edges.
 2. Two points are joined at most once.
 3. Two lines cross at most once.
 4. Edges with a common end do not cross.
@@ -141,7 +143,7 @@ Joel Spencer, Endre Szemerédi and William Trotter found the exponent $\frac43$ 
 
 ## How good is the grid?
 
-Now from the other side. Which sets have many pairs at the distance $1$? In a large grid a point has as many partners as there are arrows. So we need a number with many arrows.
+Now from the other side. Which sets have many pairs at the distance $1$? In a large grid a point far from the edge has as many partners as there are arrows. So we need a number with many arrows.
 
 :::pause
 The number $5 = 2^2 + 1^2$ has $8$ arrows, and $25$ has $12$. How many has $125$? Can a number have a thousand arrows?
@@ -151,19 +153,21 @@ $125 = 10^2 + 5^2 = 11^2 + 2^2$, which gives $16$. In general $5^j$ has $4(j + 1
 One sees it with complex numbers. An arrow $(a, b)$ is the number $a + bi$, and $a^2 + b^2 = (a + bi)(a - bi)$. If one multiplies $j$ factors, each of them $2 + i$ or $2 - i$, one gets a number $a + bi$ with $a^2 + b^2 = 5^j$. Only the number of factors of each kind counts, so there are $j + 1$ products. Each may still be multiplied by $1$, $i$, $-1$ or $-i$.
 :::
 
-That these are different, and that there are no others, is a part of [Jacobi's theorem on sums of two squares](/atom/nt.q-series.two-squares). Now take a grid that is large enough for the arrows of the length $\sqrt{5^j}$, and make this length the unit.
+That these are different, and that there are no others, follows from the unique factorization of the numbers $a + bi$ with whole $a$ and $b$: $2 + i$ and $2 - i$ are primes there, and one is not the other times $1$, $i$, $-1$ or $-i$. How many arrows there are for any number is said by [Jacobi's theorem on sums of two squares](/atom/nt.q-series.two-squares). Now take a grid that is large enough for the arrows of the length $\sqrt{5^j}$, and make this length the unit.
 
 :::atom geo.incidence.grid-distances | More than any multiple of the number of points
-Let $j \ge 0$ and $m = 5^j$, and let $k \ge 4\sqrt m$ be an integer. The $n = k^2$ points $\frac1{\sqrt m}(x, y)$ with $x, y \in \lbrace 1, \dots, k \rbrace$ have at least $(j + 1)\,n$ pairs at the distance $1$.
+Let $j \ge 0$ be an integer and $m = 5^j$, and let $k \ge 4\sqrt m$ be an integer. The $n = k^2$ points $\frac1{\sqrt m}(x, y)$ with $x, y \in \lbrace 1, \dots, k \rbrace$ have at least $(j + 1)\,n$ pairs at the distance $1$.
 
 So for every number $C$ there is a finite set of points in the plane with more than $C$ times as many pairs at the distance $1$ as points.
 :::
 
-*So no bound of the form $u \le Cn$ is true.* But the grid beats $n$ only by a little. The factor $j$ grows like a logarithm of $n$. With better numbers than $5^j$ it grows a bit faster, but more slowly than every power $n^\varepsilon$.
+*So no bound of the form $u \le Cn$ is true.* But the grid beats $n$ only by a little. If one takes $k$ as small as possible, the factor $j + 1$ grows like a logarithm of $n$. [With better numbers][^better] than $5^j$ it grows a bit faster, but more slowly than every power $n^\varepsilon$.
 
-## Eighty years of belief
+[^better]: For $m = 65^j$ there are $4(j + 1)^2$ arrows, by Jacobi's theorem. If $k \ge 4\sqrt m$, each of them fits at least $\left(\frac{3k}4\right)^2$ times. This makes at least $\frac98(j + 1)^2n$ pairs, and with the smallest $k$ this is about $n(\log n)^2$, up to a constant factor. On the other hand, let $m$ be the square of any distance that occurs in a grid of $n = k^2$ points. Then $m \le 2(k - 1)^2 < 2n$. A number $m$ has at most four times as many arrows as divisors, and each arrow fits at most $n$ times. The number of divisors of $m$ grows more slowly than every power of $m$, and this is quoted. So the number of pairs, divided by $n$, grows more slowly than every power of $n$.
 
-Erdős described the grid in 1946 and conjectured that nothing is much better: for each $\varepsilon > 0$ a large set of $n$ points should have fewer than $n^{1 + \varepsilon}$ such pairs. For eighty years everybody believed it.
+## A conjecture of eighty years
+
+Erdős described the grid in 1946 and conjectured that nothing is much better: for each $\varepsilon > 0$ a large set of $n$ points should have fewer than $n^{1 + \varepsilon}$ such pairs. For eighty years nobody could prove or refute it.
 
 *It is false.* In May 2026 [a construction was published][^openai] with more than $n^{1+\varepsilon}$ pairs, for a fixed $\varepsilon > 0$ and arbitrarily large $n$. A computer model of the company OpenAI had found it, and nine mathematicians explained and checked it. The points come from number fields whose degree grows, as the grid comes from the numbers $a + bi$. Will Sawin showed that [one can take $\varepsilon = 0.014$][^sawin].
 
@@ -171,12 +175,12 @@ Erdős described the grid in 1946 and conjectured that nothing is much better: f
 
 [^sawin]: W. Sawin, [*An explicit lower bound for the unit distance problem*](https://arxiv.org/abs/2605.20579) (2026).
 
-So the truth is somewhere between the exponents $1.014$ and $\frac43$. The upper one has stood since 1984. All of this is only quoted here.
+So the truth is somewhere between the exponents $1.014$ and $\frac43$. The upper one is from 1984. [A manuscript of September 2026](https://github.com/openai/math/blob/main/lean/docs/167.md) claims a smaller exponent, with a proof checked in Lean; in December 2026 we knew of no other confirmation. All of this is only quoted here.
 
 :::write whole-proof proof | Circles in place of lines
-You may use this: a graph with $v \ge 1$ vertices, without loops and double edges, that is drawn in the plane such that no two edges without a common end meet, has at most $3v$ edges. From it follows, as you know, that a graph with $n$ vertices and $e \ge 4n$ edges has at least $\frac{e^3}{64n^2}$ pairs of edges without a common end that meet.
+You may use this: a graph with $v \ge 1$ vertices, without loops and double edges, that is drawn in the plane such that no two edges without a common end meet, has at most $3v$ edges. From it follows, as you know, that such a graph with $n \ge 1$ vertices and $e \ge 4n$ edges, drawn in the plane in any way, has at least $\frac{e^3}{64n^2}$ pairs of edges without a common end that meet.
 
-Prove without looking back that $n$ points of the plane have at most $4n^{4/3} + 5n$ pairs at the distance $1$.
+Prove without looking back that $n \ge 1$ points of the plane have at most $4n^{4/3} + 5n$ pairs at the distance $1$.
 +++ hint
 Draw the circle with the radius $1$ around each point. Which circles do you leave out?
 +++ hint
@@ -202,10 +206,10 @@ The drawing with circles is treated as one treats [a drawing with lines](/read/d
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a grid count the arrows of one length, and the room for them. Numbers that are a sum of two squares in many ways win.
+- In a grid count the arrows of one length, and the room for them. Of two lengths the one with more arrows wins, if the grid is large enough.
 - If a proof is to work for other objects, make a list of what it used, and see what is left of each item. Then repair one after the other.
 - A lemma may need less than its first form says. The coins need four different ends for each pair, and nothing about the drawing.
-- What everybody believes for eighty years can be false.
+- A conjecture that has stood for eighty years can be false.
 :::
 
 ## Problems
@@ -227,7 +231,7 @@ For (a) choose one vector after the other. Which vectors are forbidden for $v_{j
 
 (b) For each $i$ and each sum $s$ that does not use $v_i$ the points $s$ and $s + v_i$ have the distance $1$. There are $k$ choices for $i$ and $2^{k-1}$ for $s$. The set of vectors used in $s$ and in $s + v_i$ differs only in $i$, so different choices give different pairs. This makes $k\,2^{k-1} = \frac12\,n \log_2 n$ pairs.
 
-(c) $\frac12 \log_2 n$ is larger than $C$ if $n$ is large enough. *Nothing about numbers is used here, only that there is much room for directions.* It is the picture of a cube of dimension $k$, flattened to the plane, with all its edges of the length $1$. The grid needs numbers with many sums of two squares, and with the best of them it gives more pairs for large $n$.
+(c) $\frac12 \log_2 n$ is larger than $C$ if $n$ is large enough. *Nothing about numbers is used here, only that there is much room for directions.* It is the picture of a cube of dimension $k$, flattened to the plane, with all its edges of the length $1$. The grid needs numbers with many sums of two squares. For large $n$ the grid is better than the edges that we have counted here. Let $s$ be the integer part of $\sqrt n$, and take the largest $j$ with $16 \cdot 65^j \le s^2$. A grid of $s$ by $s$ points has at least $\frac98(j + 1)^2s^2$ pairs at the distance $\sqrt{65^j}$. Make this distance the unit, and add $n - s^2$ other points. Here $j$ grows like $\log n$ and $s^2$ is nearly $n$. So this is at least a fixed multiple of $n(\log n)^2$, and in the end more than $\frac12\,n\log_2 n$.
 :::
 
 :::write four-dimensions proof | It is different in four dimensions
@@ -237,5 +241,5 @@ Look for two circles such that *every* point of the first has the distance $1$ f
 +++
 Take the circle of all $(x, y, 0, 0)$ with $x^2 + y^2 = \frac12$ and the circle of all $(0, 0, z, w)$ with $z^2 + w^2 = \frac12$. The square of the distance of a point of the first from a point of the second is $x^2 + y^2 + z^2 + w^2 = 1$. Put $\frac n2$ points on each circle. This gives $\frac n2 \cdot \frac n2 = \frac{n^2}4$ pairs.
 
-The rule was that two points have at most two common partners. Here two points of the first circle have all points of the second as common partners. *In the plane two circles have at most two common points, but two spheres of dimension three in $\mathbb{R}^4$ share much more.*
+The rule was that two points have at most two common partners. Here two points of the first circle have all points of the second as common partners. *In the plane two different circles have at most two common points. In $\mathbb{R}^4$ the points at the distance $1$ from a given one form a sphere of dimension three, and two of these can have a whole sphere of dimension two in common.*
 :::

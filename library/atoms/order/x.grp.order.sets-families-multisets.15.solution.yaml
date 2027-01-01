@@ -23,6 +23,10 @@ techniques: []
 references:
 - grp.order.generated-equivalence
 - grp.order.intersection-structure
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: The chain of equivalences for $(Q\circ R)^{-1}=R^{-1}\circ Q^{-1}$ and the description of $Q\circ R$ use the definitions of converse and composite relations from that entry.
 annotations:
   technique_note:
   - None from the registry. Each "yes" is checked on one or two pairs at a time; each "no" is a witness

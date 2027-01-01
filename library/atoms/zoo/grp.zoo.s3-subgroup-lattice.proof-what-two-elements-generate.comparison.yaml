@@ -18,3 +18,13 @@ source_proof_group:
 references:
 - tech.build-normal-subgroups-from-classes
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.s3-subgroup-lattice.proof-count-by-order
+  capability: reconstruct
+  reason: This is the listing proof compared, which starts from the possible orders and asks which elements fill them.
+- atom: grp.zoo.s3-subgroup-lattice.proof-what-two-elements-generate
+  capability: reconstruct
+  reason: This is the two-element proof compared, which starts from the elements and asks what they generate.
+- atom: tech.count-elements-by-order
+  capability: read
+  reason: The stated formula counts cyclic subgroups of order $d$ by dividing the number of elements of order $d$ by $\varphi(d)$.

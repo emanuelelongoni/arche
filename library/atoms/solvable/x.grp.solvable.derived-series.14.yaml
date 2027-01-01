@@ -18,3 +18,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the invertible upper triangular group $B$ in which the matrices $h$ and $u_x$ are taken.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The bracket $[h, u_x]$ in the calculation is the commutator of two elements of $B$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion that the unitriangular matrices lie in $B'$ uses the definition of the derived subgroup.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The quoted identity $u_x u_y = u_{x+y}$ is one of the elementary transvection relations used in the calculation.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The missing step needs the entrywise multiplication rule $(AB)_{ij}=\sum_k a_{ik}b_{kj}$ for the displayed $2\times2$ matrices.

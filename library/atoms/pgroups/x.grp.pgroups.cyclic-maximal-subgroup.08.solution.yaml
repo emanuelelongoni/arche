@@ -20,6 +20,31 @@ references:
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
 - grp.pgroups.pair-d8-and-q16
 - tech.change-the-presentation
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It changes $yxy^{-1}=x^{-1}$ into $y x^c y^{-1}=x^{-c}$ and so corrects Step 4.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives $\langle x\rangle$ order $2^{n-1}$ from the given order of $x$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It then makes $\langle x\rangle$ have index $2$ in $G$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: It is what places $y^2=x^s$ inside $\langle x\rangle$ in Step 1.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: It is needed to see that $y'^2=e$ with the given conjugation would make $G$ dihedral and to compare $Q_{2^n}$ with $D_{2^{n-1}}$.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives one involution for $Q_{2^n}$ and $2^{n-1}+1$ for $D_{2^{n-1}}$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Differing numbers of involutions show that $Q_{2^n}$ cannot be dihedral.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The comparison uses the numbers of involutions of $Q_{2^n}$ and $D_{2^{n-1}}$.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]], misapplied: the step tries to replace the generator $y$ by $x^c

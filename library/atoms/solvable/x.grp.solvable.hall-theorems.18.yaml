@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The subgroup $N$ is assumed to be solvable, so the reader must know the meaning of solvability.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis says that $G/N$ has a Hall $\pi$-subgroup, so the quotient group construction is required.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The conclusion asks for a Hall $\pi$-subgroup of $G$, so this definition must be known.

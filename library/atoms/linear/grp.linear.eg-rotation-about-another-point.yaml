@@ -13,3 +13,13 @@ source:
   first: 357
   last: 363
 references: []
+requires:
+- atom: grp.zoo.euclidean-plane
+  capability: read
+  reason: The rotation $\mathrm{Rot}(\theta)$ and the translations $t_c$ are isometries of the Euclidean plane described there, and their composition is computed from that description.
+- atom: grp.linear.rotation-reflection-rules
+  capability: read
+  reason: The matrix of $\mathrm{Rot}(\theta)$ is used to compute $\det(I - \mathrm{Rot}(\theta)) = (1 - \cos\theta)^2 + \sin^2\theta = 2 - 2\cos\theta$.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: The identity $t_c\, \mathrm{Rot}(\theta)\, t_{-c} = t_{\,c - \mathrm{Rot}(\theta)c}\; \mathrm{Rot}(\theta)$ is the decomposition of an isometry into a translation and a map fixing $0$.

@@ -10,6 +10,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: lin.tensor.universal
+  capability: read
+  reason: The claim speaks of a bilinear map $z:\mathbb R^n\times\mathbb R^n\to\mathbb R^n$, and bilinearity is the notion described there.
+- atom: geo.motions.space
+  capability: read
+  reason: The condition $|z(x,y)|=|x|\,|y|$ uses the Euclidean length of vectors in $\mathbb R^n$.
 relations:
 - relation: specialises
   target: geo.quaternions.composition

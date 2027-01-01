@@ -24,6 +24,22 @@ references:
 - tech.frattini-argument
 - x.grp.solvable.hall-theorems.03
 - x.grp.solvable.hall-theorems.06
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The solution uses that the subgroup $L$ of the solvable group $G$ is itself solvable.
+- atom: x.grp.solvable.hall-theorems.03.solution
+  capability: apply
+  reason: The cited part (b) gives that $H$ is a Hall $\pi$-subgroup of $L$ because its order is a $\pi$-number and $[L:H]$ divides $[G:H]$.
+- atom: grp.solvable.hall-frattini-argument
+  capability: apply
+  reason: Applied in $X$ to the solvable normal subgroup $L$, it gives $X = L\,N_X(H)$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Since $X=N_G(L)$, it gives $L \trianglelefteq X$; the normaliser of $H$ in $X$ then lies in $N_G(H)$, which lies in $L$ by hypothesis.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The argument must recognize $H$ as a Hall $\pi$-subgroup of the intermediate group $L$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]]; [[tech.carry-over-by-analogy]], from the Sylow case.'

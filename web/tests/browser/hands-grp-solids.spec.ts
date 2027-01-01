@@ -6,7 +6,7 @@ test("two turns of a tetrahedron make four or twelve, never six", async ({ page 
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("12 turns");
   await plate.getByRole("group", { name: "Second turn" }).getByRole("button", { name: "half 13" }).click();
-  await expect(plate).toContainText("Numbers that you have met: 4.");
+  await expect(plate).toContainText("Numbers that you have met: 4, 12.");
 });
 
 test("a half turn hides from the painted faces and not from the diagonals", async ({ page }) => {

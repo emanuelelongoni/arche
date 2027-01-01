@@ -28,6 +28,22 @@ references:
 - grp.zoo.s4-cube
 - tech.act-on-lines
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The theorem identifies the centre of $SL_2(\mathbb F_4)$ as the scalar matrices $aI$ with $a^2=1$, which the opening computation shows is trivial.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The action of $SL_2(\mathbb F_4)$ on the $5$ points of $P^1(\mathbb F_4)$ has kernel the scalar matrices of determinant $1$, so the trivial kernel makes the action faithful.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It gives $|SL_2(\mathbb F_4)|=4\cdot 15=60$, which is the order of the image inside $S_5$.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: It identifies the subgroup of index $2$ in $S_5$ as $A_5$, which is the image being found.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Because the kernel of the action is trivial, this criterion yields the injective homomorphism $SL_2(\mathbb F_4)\to S_5$.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]]; [[tech.identify-by-a-faithful-action-and-order]].'

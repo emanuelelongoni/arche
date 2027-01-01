@@ -16,6 +16,25 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.false-every-order-of-factors-occurs
 - grp.series.pair-s4-and-sl2-f3
+requires:
+- atom: grp.series.jordan-holder
+  capability: state
+  reason: The theorem compares the factors only up to order and isomorphism and does not assert that every ordering occurs.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example shows that $S_3$ has the factors $C_2, C_3$ and only the composition series $S_3 > A_3 > 1$.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: The example shows that the three subgroups of order $2$ in $S_3$ are conjugate to one another.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality would force one of those order-$2$ subgroups to contain its conjugates, which is impossible for three distinct conjugate subgroups.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The definition confirms that step (5) is correct about terms being normal in the preceding term of a subnormal series.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The order formula confirms that step (2) correctly multiplies the factor orders to obtain $|G|$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what the theorem it cites actually says.

@@ -49,3 +49,19 @@ references:
 - grp.series.max-and-min-are-independent
 - grp.zoo.q-and-q-mod-z
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The second group compared is the Prüfer $2$-group of classes $a/2^n + \mathbb{Z}$, which has to be known before doubling on it makes sense.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: That the subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$, ordered by divisibility, shows why increasing chains stop there.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The list of subgroups $L_n$ of the Prüfer group and $P$ itself shows why decreasing chains stop in the second case.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Doubling is studied as a homomorphism, through the kernels and images of its powers $d^k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The kernel of $d^k$ is found from the fact that $a/2^n + \mathbb{Z}$ with $a$ odd has order $2^n$.

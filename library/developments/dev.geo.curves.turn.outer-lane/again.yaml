@@ -1,14 +1,16 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: What one bend does
   ask: How does the velocity of a lane differ from that of the road?
-  say: It has the same direction and the factor $1 - d\kappa$. If this is negative, the bend is too sharp for the lane.
+  say: It is the direction $T$ of the road times the number $1 - d\kappa$. If this is negative, the lane leads backwards, and the bend is too sharp for it.
 - part: Adding up all bends
-  ask: Why does the difference of the lanes not depend on the shape of the road?
-  say: It is the distance times the total angle by which the direction turns, and on a closed road this is $2\pi$ times a whole number.
+  ask: A closed road has no bend that is too sharp for its lane. What is the only thing about its shape that counts for the difference of the lengths?
+  say: The total angle by which the direction turns. The difference is this angle times the distance, and on a closed road the angle is $2\pi m$ with a whole
+    number $m$.
 - part: Why exactly one turn?
   ask: How does Hopf's proof use that there are no crossings?
-  say: For every pair of places there is a direction from one to the other. On the triangle of all pairs one replaces the long side by the two short ones,
+  say: For every pair of different places there is a direction from one to the other. Where the two places come together one takes the limits, $T(s)$ and $-T(0)$. On the triangle of all pairs one replaces the long side by the two short ones,
     seen from a lowest point.
 - part: If crossings are allowed
   ask: When can one closed road be changed into another one without a kink?
-  say: Exactly if both have the same rotation index. Mix the angles, and subtract the mean of the velocity to close the road.
+  say: Exactly if both have the same rotation index. Bring both to the same length and first direction, mix the angles, and subtract the mean of the velocity to close the road. For the
+    index $0$ one must first choose the starts well, so that no mixture is constant.

@@ -11,3 +11,10 @@ source:
   first: 457
   last: 465
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim says that every Hall subgroup has a complement, so the definition of Hall subgroup is needed.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The complement is defined by $HK=G$ as an equality of sets, so the product of two subsets of a group is needed.

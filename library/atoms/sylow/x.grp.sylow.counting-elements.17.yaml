@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question concerns whether some Sylow subgroup is normal, so the reader needs the meaning of a Sylow subgroup.
+- atom: grp.sylow.counting
+  capability: state
+  reason: To test what counting can prove about Sylow subgroups, the reader needs the numerical restrictions supplied by the counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: The phrase counting elements of prime order refers to the disjoint elements supplied by the different prime-order subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The demanded conclusion is about a normal subgroup of order $7$, so the reader needs the meaning of normality.

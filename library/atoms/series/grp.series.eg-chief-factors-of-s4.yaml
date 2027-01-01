@@ -19,3 +19,22 @@ source:
 references:
 - grp.series.chief-factor-structure
 - x.grp.series.minimal-normal-subgroups.02
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The series $S_4>A_4>V_4>1$ and its chief factors are read with the definition of chief series and chief factors.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The three centralisers such as $C_{S_4}(A_4/V_4)$ are centralisers of chief factors, and the example decides which factors are central.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $S_4/A_4$, $A_4/V_4$ and the coset representatives such as $tV_4$ are formed as quotient groups.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The elements $a,b,c$ of $V_4$ and the relevant permutation data are those of the data sheet for $A_4$.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: The quotient $A_4/V_4$ is abelian of order $3$, which is why every element of $A_4$ acts trivially on $A_4/V_4$.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It establishes $C_{S_4}(V_4)=V_4$, so $S_4/V_4$ acts faithfully on $V_4$.

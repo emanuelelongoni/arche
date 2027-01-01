@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question asks for conjugacy inside $A_6$, $A_7$ and $A_8$, so the definition of the alternating group as the even permutations is needed.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: Conjugacy in the alternating group means conjugacy by an even permutation, which is the parity-restricted relation defined there.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The pairs are permutations and the requested carrier must be even, so the distinction between even and odd permutations is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The listed elements such as $(1\,2\,3\,4\,5)$ are written as cycles, and the question operates on their cycle notation.

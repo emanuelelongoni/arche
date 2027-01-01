@@ -1,4 +1,4 @@
-/* An inquiry in chapters: white paper, one colour of its own, and room for the pieces, which are wider than the text. The pieces have their style in inquiry/piece.css. */
+/* An inquiry in chapters: white paper by day and the paper of the hour otherwise, one colour of its own (--own, and --you as it is read on the paper), and room for the pieces, which are wider than the text. The pieces have their style in inquiry/piece.css. */
 @font-face {
   font-family: Hanken;
   font-display: swap;
@@ -28,25 +28,81 @@
   src: url(/treatise/literata-latin-600-normal.woff2) format("woff2");
 }
 .inq {
+  --you: var(--own);
+  --paper: #fff;
   --ink: #0f1720;
   --quiet: #56606b;
   --rule: #0f172026;
   --gold: #ffb000;
   --page: 672px;
-  --wash: color-mix(in srgb, var(--you) 8%, #fff);
+  --wash: color-mix(in srgb, var(--you) 8%, var(--paper));
   color: var(--ink);
+}
+/* The contents stand on a page of the site and take its light. Only the colour of the inquiry is its own. */
+.page .inq--home {
+  --ink: inherit;
+  --quiet: var(--ink-3);
+  --rule: var(--rule-strong);
 }
 .inq:not(.inq--home) {
   /* The site's own parts on the page, such as the field for an answer, take the colours of the inquiry. */
-  --air: #fff;
+  --air: var(--paper);
   --canopy: var(--you);
   --canopy-deep: var(--you);
   --font-body: Literata, Georgia, serif;
-  background: #fff;
+  background: var(--paper);
   overflow-x: clip;
+}
+@media screen {
+  html:is([data-light="morning"], [data-light="evening"], [data-light="night"]) .inq:not(.inq--home) {
+    --ink: inherit;
+    --quiet: var(--ink-3);
+    --rule: var(--rule-strong);
+    --air: inherit;
+    --paper: var(--air);
+  }
+  :is([data-light="morning"], [data-light="evening"]) .inq {
+    --you: color-mix(in oklab, var(--own) 50%, var(--canopy));
+  }
+  [data-light="evening"] .inq .inq__piece {
+    filter: sepia(0.25);
+  }
+  [data-light="night"] .inq {
+    --you: color-mix(in oklab, var(--own) 42%, #fff4dc);
+  }
+  [data-light="night"] .inq:not(.inq--home) {
+    --wash: var(--air-2);
+  }
+}
+/* A piece is drawn in inks of its own, and the text speaks of them. At night light and dark change places in it, or, where the words call something black or white, it lies on a sheet in the moonlight. */
+.inq .inq__piece {
+  --you: var(--own);
+  --paper: #fff;
+  --ink: #0f1720;
+  --quiet: #56606b;
+  --rule: #0f172026;
+  --wash: color-mix(in srgb, var(--own) 8%, #fff);
+}
+@media screen {
+  [data-light="night"] .inq .inq__piece {
+    filter: var(--turn);
+    /* What was white takes the colour of the page. */
+    mix-blend-mode: lighten;
+  }
+  [data-light="night"] .inq .inq__piece[data-said~="shade"] {
+    background: #e2efeb;
+    border-radius: 2px;
+    box-shadow: 0 0 0 14px #e2efeb;
+    filter: brightness(0.76);
+    mix-blend-mode: normal;
+  }
 }
 body:has(.inq__page) {
   background: #fff;
+}
+/* What stands below the chapter belongs to the site and takes its light. */
+html:is([data-light="morning"], [data-light="evening"], [data-light="night"]) body:has(.inq__page) {
+  background: var(--air);
 }
 .inq__page summary::marker {
   color: var(--you);
@@ -140,7 +196,7 @@ body:has(.inq__page) {
   margin: 0;
   padding: 8px 0;
   list-style: none;
-  background: #fff;
+  background: var(--air-2);
   border: 1px solid var(--ink);
   border-radius: 4px;
 }
@@ -154,7 +210,7 @@ body:has(.inq__page) {
 }
 .inq__page .inq__where a:is(:hover, [aria-current]) {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .inq__law {
   border-left: 4px solid var(--ink);
@@ -238,7 +294,7 @@ body:has(.inq__page) {
 }
 .inq__page .inq__on a:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .inq__on :is(span, b, i) {
   display: block;

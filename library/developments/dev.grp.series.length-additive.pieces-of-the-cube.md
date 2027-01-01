@@ -44,7 +44,7 @@ Let $G$ have a composition series, and let $N$ be a normal subgroup. Then $N$ an
 So the number of pieces *adds up* where the number of elements *multiplies*. It behaves like a logarithm.
 
 :::note
-*Why the second case?* Let the image of $N \cap G_i$ be trivial. The step from $G_iN/N$ to $G_{i+1}N/N$ has the quotient $G_iN/G_{i+1}N$, and $G_i$ is mapped onto it. An element of $G_i$ is lost if it is in $G_{i+1}N$, say $x = gy$ with $g$ in $G_{i+1}$ and $y$ in $N$. Then $y = g^{-1}x$ lies in $N \cap G_i$. So its image in the piece is trivial, and $x$ lies in $G_{i+1}$. So nothing else is lost, and the quotient is the whole piece. In the first case $G_i = (N \cap G_i)G_{i+1}$, and so $G_iN = G_{i+1}N$.
+*What happens in $G/N$?* An element of $G_i$ keeps $G_{i+1}$ when it renames it, so its image in $G/N$ keeps the image of $G_{i+1}$. So $G_{i+1}N/N$ is normal in $G_iN/N$, and by [the correspondence](/atom/grp.homs.correspondence) $G_{i+1}N$ is normal in $G_iN$, and the step has the quotient $G_iN/G_{i+1}N$. *In the second case* let the image of $N \cap G_i$ in the piece be trivial. Carry $g$ in $G_i$ to its class $gG_{i+1}N$ in $G_iN/G_{i+1}N$. Every class is reached, because $gn$ and $g$ lie in the same class for each $n$ in $N$. An element $x$ of $G_i$ becomes trivial exactly if it is in $G_{i+1}N$, say $x = gy$ with $g$ in $G_{i+1}$ and $y$ in $N$. Then $y = g^{-1}x$ lies in $N \cap G_i$. So its image in the piece is trivial, and $x$ lies in $G_{i+1}$. So nothing else is lost, and the quotient is the whole piece. In the first case $G_i = (N \cap G_i)G_{i+1}$, and so $G_iN = G_{i+1}N$.
 :::
 
 ::drills cut-by-n
@@ -53,7 +53,7 @@ So the number of pieces *adds up* where the number of elements *multiplies*. It 
 
 With this one sees many pieces at once.
 
-**Commutative groups.** [A commutative group is simple exactly if it has a prime number of elements](/atom/grp.homs.simple-abelian). If a finite group is commutative, all its pieces are commutative and simple. So they have a prime number of elements, and the product of these primes is the number of elements of the group. One need not know anything else about the group.
+**Commutative groups.** [A commutative group is simple exactly if it has a prime number of elements](/atom/grp.homs.simple-abelian). Take a complete route through a commutative group. All its pieces are commutative and simple, so they have a prime number of elements. Now go back up from $\lbrace e \rbrace$. Each group consists of finitely many cosets of the one below. So all are finite, and the product of the primes is the number of elements of the whole group. Conversely, every finite group has a complete route. So in a finite commutative group the number of elements tells the pieces. One need not know anything else about the group.
 
 :::atom grp.series.abelian-composition-series | Commutative groups
 A commutative group has a composition series exactly if it is finite. Then its factors are cyclic groups of prime order, one for each prime factor of the number of elements, counted as often as it occurs.
@@ -78,7 +78,7 @@ So the number of pieces does not say how large a group is. [The cyclic group wit
 
 Rubik's cube has $8$ corners and $12$ edges that can move. A corner can stand at its place in three ways, an edge in two. We describe an arrangement by a permutation $\sigma$ of the corners, a permutation $\tau$ of the edges, eight numbers $x_i$ modulo $3$ and twelve numbers $y_i$ modulo $2$.
 
-Not everything can be reached. A quarter turn of a face moves four corners in a circle and four edges in a circle. Each of these is [an odd permutation](/read/dev.grp.permutations.sign.twenty-five-exchanges). So $\sigma$ and $\tau$ always change their signs together, and *they always have the same sign*. In a similar way one sees that $\sum x_i = 0$ and $\sum y_i = 0$. That there are no other conditions, and that everything else can be reached, is a known theorem. We take it from the literature.
+Not everything can be reached. A quarter turn of a face moves four corners in a circle and four edges in a circle. Each of these is [an odd permutation](/read/dev.grp.permutations.sign.twenty-five-exchanges). So $\sigma$ and $\tau$ always change their signs together, and *they always have the same sign*. For the numbers $x_i$ and $y_i$ one has to fix, at every place, what counts as "not turned". This can be done so that the following holds. A quarter turn of the top or the bottom turns no corner. A quarter turn of a side turns two corners by $+1$ and two by $-1$. And a quarter turn adds $1$ to the numbers of either no edge or four edges. So at each quarter turn one first moves the numbers to the new places of their corners and edges, which changes neither sum. Then one adds what has just been said, and this does not change the sums modulo $3$ and modulo $2$ either. So $\sum x_i = 0$ and $\sum y_i = 0$ always remain true. We take this choice from the literature. That there are no other conditions, and that everything else can be reached, is a known theorem, and we take it from there too.
 
 :::atom grp.pieces.cube | The group of the cube
 Take all $(x, y, \sigma, \tau)$ with $x \in (\mathbb Z/3)^8$, $y \in (\mathbb Z/2)^{12}$, $\sigma \in S_8$, $\tau \in S_{12}$ such that $\sum x_i = 0$, $\sum y_i = 0$, and $\sigma$ and $\tau$ have the same sign. With the product that belongs to moving and turning they form a group with $43\,252\,003\,274\,489\,856\,000$ elements. Its composition factors are $A_8$ and $A_{12}$, each once, $C_2$ twelve times and $C_3$ seven times.
@@ -98,7 +98,7 @@ Find the pieces of this group. Which normal subgroup would you take?
 The pairs in which both are even, $A_8 \times A_{12}$. The quotient has two elements. And $A_8 \times A_{12}$ has the normal subgroup $A_8$ with the quotient $A_{12}$. So the pieces are $C_2$, $A_8$ and $A_{12}$.
 :::
 
-Together these are $7 + 11 + 1 + 2 = 21$ pieces. Nineteen of them are tiny. In the other two, $A_8$ and $A_{12}$, sits nearly everything that makes the cube difficult.
+Together these are $7 + 11 + 1 + 2 = 21$ pieces. Nineteen of them are tiny. The other two, $A_8$ and $A_{12}$, are the only ones that are not commutative. Both come from the places, and none from the turning.
 
 :::recall guess
 Twenty-one. And the first look was at what one forgets.
@@ -130,7 +130,7 @@ A number is known if its prime factors are known. The cyclic group with four ele
 
 ## Smaller groups with more pieces
 
-A normal subgroup has at most as many pieces as the whole group, because the numbers add up. And for other subgroups?
+If a group has a complete route, every normal subgroup has at most as many pieces as the whole group, because the numbers add up. And for other subgroups?
 
 :::atom grp.series.false-composition-length-monotone | A smaller group, so fewer pieces?
 "If $H$ is a subgroup of a finite group $G$, then $H$ has at most as many composition factors as $G$."
@@ -156,9 +156,9 @@ The chain begins with $N \cap G_0 = N$ and ends with $\lbrace e \rbrace$. After 
 
 ## What to take with you
 
-- To find the pieces of a group, find a homomorphism. The pieces of the kernel and of the image are all.
+- To find the pieces of a group that has a complete route, find a homomorphism from it. The pieces of the kernel and of the image are all.
 - In a simple group a normal subgroup is everything or nothing. So a normal subgroup $N$ divides the *pieces* of $G$ between itself and $G/N$, and cuts none of them.
-- For a commutative group the number of elements says what the pieces are. For other groups it does not.
+- For a finite commutative group the number of elements says what the pieces are. For other groups it need not: $S_5$ and $D_{60}$ both have $120$ elements, and two and five pieces.
 - The number of pieces measures how far a group can be taken apart. It does not measure its size.
 
 ## Problems
@@ -174,7 +174,7 @@ For (b): the group of the symmetries of $K$ that leave $K_i$ alone, for $i = 0, 
 +++
 (a) $L$ belongs to a normal subgroup $N$ of $S_5$, and the degree of $L$ over $\mathbb Q$ is the index of $N$. [The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$](/read/dev.grp.permutations.normal-subgroups-of-sn.two-notes). So the degree is $120$, $2$ or $1$.
 
-(b) Let $G_i$ be the group of all symmetries of $K$ that leave every element of $K_i$ alone. Then $G_0 = G$ and $G_r = \lbrace e \rbrace$. The correspondence can be used over the field $K_i$ too, since $K$ is a splitting field over $K_i$. It says that $G_{i+1}$ is normal in $G_i$, because $K_{i+1}$ is a splitting field over $K_i$, and that the index is the degree of $K_{i+1}$ over $K_i$. So all factors $G_i/G_{i+1}$ have prime order. A group of prime order is simple, so this is a composition series, and by the theorem on routes these are all factors of $G$.
+(b) Let $G_i$ be the group of all symmetries of $K$ that leave every element of $K_i$ alone. Then $G_0 = G$ and $G_r = \lbrace e \rbrace$. The correspondence can be used over the field $K_i$ too, since $K$ is a splitting field over $K_i$. It says that the index of $G_{i+1}$ in $G_i$ is the degree of $K_{i+1}$ over $K_i$. And [$G_{i+1}$ is normal in $G_i$](/atom/fld.galois.normal-subgroups), because $K_{i+1}$ is a splitting field over $K_i$. The correspondence needs polynomials without multiple roots, and one can always take such ones here. For all these fields contain $\mathbb Q$, and [over a field of characteristic $0$ an irreducible polynomial has no multiple roots](/atom/ring.multiple.characteristic-zero). So take each irreducible factor of the given polynomial, with first coefficient $1$, only once. This gives a polynomial without multiple roots and with the same splitting field, and [this is what the correspondence asks for](/atom/fld.galois.equivalent). So all factors $G_i/G_{i+1}$ have prime order. A group of prime order is simple, so this is a composition series, and by the theorem on routes these are all factors of $G$.
 
 The factors of $S_5$ are $C_2$ and $A_5$, and $A_5$ has $60$ elements. So $G$ is not isomorphic to $S_5$. This is the heart of the proof that there is no formula with roots for the general equation of degree five.
 :::

@@ -21,3 +21,31 @@ source:
   first: 261
   last: 275
 references: []
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: 'The maps $\lambda(g)$ and $\rho(h)$, the subgroups $L$ and $R$, and the rule $\Psi(g, h) : x \mapsto g\, x\, h^{-1}$ are set in the regular representations.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The kernel $\Delta_Z=\lbrace (z,z):z\in Z(G)\rbrace$ is defined using the centre of $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The homomorphism has domain $G\times G$, so the direct product is in use.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\Psi$ is asserted to be a homomorphism with the stated kernel and image $LR$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusions contain the quotient groups $(G\times G)/\Delta_Z$ and $\operatorname{Aut}(G)/\operatorname{Inn}(G)$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The automorphism group $\operatorname{Aut}(G)$ appears in the semidirect decomposition and in the final quotient.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The subgroup $\operatorname{Inn}(G)$ occurring in $L\rtimes\operatorname{Inn}(G)$ and in the final quotient is the inner automorphism group.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The equalities $LR=L\rtimes\operatorname{Inn}(G)=R\rtimes\operatorname{Inn}(G)$ use the internal semidirect product notation.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: The normaliser $N_{\mathrm{Sym}(G)}(L)$ is identified in the theorem on the normaliser of the translations.

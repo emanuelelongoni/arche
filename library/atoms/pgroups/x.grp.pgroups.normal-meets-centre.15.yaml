@@ -17,3 +17,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypotheses concern a non-trivial finite $p$-group $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $\Omega$ is defined as a subgroup of $Z(G)$, and the centre is used throughout.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis says that the centre $Z(G)$ is cyclic, and $D_4$ is also said to have cyclic centre.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether $H$ contains a normal subgroup of $G$ other than $1$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) uses the left cosets $xH$ and the formula $g\cdot xH=gxH$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Parts (b) and (c) ask whether an action on a set is faithful.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) asks for a lower bound on faithful actions of the quaternion group $Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) compares $Q_8$ with the dihedral group $D_4$ acting on four points.

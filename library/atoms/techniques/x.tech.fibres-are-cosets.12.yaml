@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question asks for the matrices in $GL_2(\mathbb{F}_5)$ satisfying $Av=v$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The condition $\det A=2$ uses the determinant of a $2\times2$ matrix over $\mathbb{F}_5$.

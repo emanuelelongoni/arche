@@ -20,3 +20,22 @@ task:
   form: prove
 references:
 - grp.linear.s6-outer-automorphism-from-pgl2-f5
+requires:
+- atom: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  capability: read
+  reason: This theorem introduces $H=PGL_2(\mathbb{F}_5)\le S_6$ and the automorphism $\alpha$ obtained from its coset action, both used in the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question speaks of an automorphism of $S_6$, so the bijective homomorphism meaning of $\alpha$ is required.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The terms $3$-cycle, transposition and product of disjoint transpositions in the three parts are read with the definition of a cycle.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (c) defines $H'$ as the stabiliser of the point $6$, so the stabiliser notion is needed.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The automorphisms in the question are produced by the actions of $S_6$ on the cosets of $H$ and of $H'$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The notation $PGL_2(\mathbb{F}_5)$ in the question refers to the projective general linear group defined there.

@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is normal in $G$ is central to all three parts.
+- atom: grp.products.complement
+  capability: read
+  reason: The condition $G=NH$ and $N\cap H=\lbrace e\rbrace$ is exactly the definition of a complement.

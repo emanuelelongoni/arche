@@ -22,6 +22,31 @@ references:
 - grp.homs.hom-preserves-structure
 - grp.permutations.false-right-multiplication-is-a-homomorphism
 - grp.products.false-quotient-recovers-product
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The four parts test whether maps preserve products and use $\ker f$ and $\operatorname{im} f$ in the homomorphism sense.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) compares $(ab)^{-1}=b^{-1}a^{-1}$ with $a^{-1}b^{-1}$ in the witness.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample takes $a=(1\,2)$ and $b=(1\,3)$ in $S_3$ and uses $ab=(1\,3\,2)\ne(1\,2\,3)=ba$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (b) uses the quoted fact that a homomorphism sends $e$ to $e$, while $x\mapsto gx$ sends $e$ to $g$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a), (c) and (d) work with the commutativity condition $yx=xy$ for all $x,y$, and with abelian kernels and images.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Part (d) uses the sign homomorphism from $S_3$ to $\lbrace 1,-1\rbrace$ whose kernel is $A_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The kernel $A_3$ is identified as the alternating group, the cyclic subgroup used as the abelian kernel.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The kernel $A_3$ is cyclic, and the theorem that cyclic groups are abelian is what makes it an abelian kernel in part (d).
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (d) are settled by witnesses in $S_3$; (b) and (c) apply the

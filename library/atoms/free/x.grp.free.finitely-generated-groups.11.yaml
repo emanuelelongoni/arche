@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The question compares the least number of generators $d(H)$ of the subgroup with $d(G)$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The phrase 'least possible order' makes the finite group order the quantity being minimised.

@@ -18,6 +18,22 @@ references:
 - grp.actions.cauchy
 - grp.solvable.odd-order-equivalent-forms
 - grp.solvable.solvable-simple-is-prime-order
+requires:
+- atom: grp.solvable.feit-thompson
+  capability: apply
+  reason: It says odd groups are solvable, settling odd composition factors in part (a) and odd groups in parts (b) and (c).
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: It turns a simple solvable composition factor of odd order into a cyclic group of prime order in part (a).
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It says an even order gives an element of order $2$, so absence of such an element forces $|G|$ to be odd in part (b).
+- atom: grp.solvable.odd-order-equivalent-forms
+  capability: apply
+  reason: Its statement 3 says a non-abelian finite simple group contains an element of order $2$, settling the second assertion of part (c).
+- atom: grp.series.composition-factors
+  capability: read
+  reason: It identifies the objects called composition factors whose odd order is being examined in part (a).
 annotations:
   technique_note:
   - None from the registry. Each part applies the odd order theorem, or one of its equivalent forms, together

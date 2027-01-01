@@ -20,6 +20,22 @@ references:
 - grp.homs.correspondence
 - grp.order.down-set-embedding
 - grp.order.finite-poset-has-maximal
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: The proof uses the down-set condition to identify the down-sets of a chain and to observe that every subset of an antichain is a down-set.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The counts in (a) use that a chain has all pairs comparable and an antichain has no element below another.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Part (b) takes maximal elements of a non-empty down-set and uses that every element of $D$ lies below one.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: It guarantees that every element of the finite down-set $D$ lies below a maximal element of $D$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The count of all subsets of an $n$-element antichain as $2^n$ uses the standard number of subsets of a finite set.
 annotations:
   technique_note:
   - None from the registry. Part (b) turns down-sets into antichains and lists the antichains; (c) checks

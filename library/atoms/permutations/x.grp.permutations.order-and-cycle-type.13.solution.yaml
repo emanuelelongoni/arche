@@ -21,6 +21,25 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.power-of-a-cycle
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Its parts let each cycle be powered separately, show that a $k$-cycle has $c^k=e$, and give the inverse by reversing the cycle.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The negative powers $\sigma^{-1}$ and $\sigma^{-100}$ and the reduction of arbitrary integer exponents use this definition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed cycles of lengths $7,4,3$ and the operation of reversing each cycle are read in this notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $\operatorname{lcm}(7,4,3)=84$ of $\sigma$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $\sigma^m=\sigma^{100}$ into the condition that the order $84$ divides $m-100$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Exponent rules justify reducing $100$ modulo each cycle length and converting the equality of $\sigma^m$ and $\sigma^{100}$ into the divisibility condition used at the end.
 annotations:
   technique_note:
   - None from the registry. The solution reduces the exponent cycle by cycle modulo each cycle length;

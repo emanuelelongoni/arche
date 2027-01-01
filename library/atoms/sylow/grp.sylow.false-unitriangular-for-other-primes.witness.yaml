@@ -12,6 +12,22 @@ source:
   last: 407
 refutes: grp.sylow.false-unitriangular-for-other-primes
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The first counterexample is the group $GL_2(\mathbb{F}_3)$, so its matrix group definition is needed.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the order of $GL_2(\mathbb{F}_3)$ from which the Sylow $2$-subgroups get order $16$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup sought is a Sylow $2$-subgroup of order $16$ in $GL_2(\mathbb{F}_3)$.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: It defines the upper unitriangular and upper triangular subgroups $U_2(\mathbb{F}_3)$ and $B_2(\mathbb{F}_3)$, from whose definitions their orders $3$ and $12$ follow.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: By Lagrange's theorem a subgroup of order $16$ cannot sit inside a group of order $3$ or of order $12$.
 lean:
   path: lean/Arche/Lessons/Sol/First/B02.lean
   declaration: Arche.Lessons.Sol.First.B02.unitriangularOtherPrimes

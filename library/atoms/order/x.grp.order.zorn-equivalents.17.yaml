@@ -17,3 +17,16 @@ task:
   form: prove
 references:
 - grp.order.false-fixed-point-monotone-suffices
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The question is posed for a poset $P$ and uses the inequality $a \le f(a)$ and the case of a least element.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis says that every chain in $P$ has a supremum, so chains in $P$ must be understood.
+- atom: grp.order.supremum
+  capability: read
+  reason: The assumption that every chain has a supremum is used in both (a) and (b).
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map $f \colon P \to P$ is assumed order-preserving in both parts.

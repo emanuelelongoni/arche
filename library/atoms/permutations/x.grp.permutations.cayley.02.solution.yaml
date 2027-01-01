@@ -21,6 +21,19 @@ references:
 - grp.permutations.eg-cayley-quaternion
 - grp.zoo.dn
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The images of $r$ and $s$ are found from left multiplication, and the closing argument uses that $\lambda$ is a homomorphism.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answer writes the two permutations as products of disjoint cycles, $(1\,2\,3\,4)(5\,6\,7\,8)$ and $(1\,5)(2\,8)(3\,7)(4\,6)$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The statement that two $4$-cycles make an even permutation and four transpositions do too is the computation of sign from cycle lengths.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The even permutations form the alternating group, so a product of the even permutations $\lambda(r)^{\pm 1}$ and $\lambda(s)$ is again even and lies there.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

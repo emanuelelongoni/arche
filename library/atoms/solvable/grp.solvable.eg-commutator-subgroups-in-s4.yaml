@@ -19,3 +19,28 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.solvable.commutator-subgroup-criteria
 - grp.solvable.false-commutator-subgroup-inside-intersection
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The example computes brackets of individual permutations from the definition of the commutator of two elements.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The objects $[H,K]$ in the bullets are commutator subgroups of two subgroups, defined by their generators.
+- atom: grp.solvable.commutator-subgroup-criteria
+  capability: apply
+  reason: The criteria put $[A_4,V_4]$ and $[S_4,A_4]$ inside $A_4$ and make them normal in $S_4$, and also handle commuting disjoint cycles.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The first sentence uses the sign to conclude that commutators of permutations are even, so every commutator subgroup lies in $A_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: read
+  reason: The example uses that $A_4$ and $V_4$ are normal in $S_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Being normal in $S_4$ is used to conclude that a subgroup contains every conjugate of each of its elements.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugates of a product of two disjoint transpositions and of a $3$-cycle are determined by the cycle type.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The $3$-cycles are used to generate $A_4$ in the second bullet.

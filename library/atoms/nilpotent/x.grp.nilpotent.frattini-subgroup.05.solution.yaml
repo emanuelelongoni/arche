@@ -25,6 +25,25 @@ references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - grp.nilpotent.frattini-subgroup-definition
 - grp.nilpotent.frattini-supplement
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It gives normality of $\Phi(G)$ and the meaning of the Frattini subgroup used in all four parts.
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: Part 2 turns having no proper supplement for a normal subgroup into lying inside $\Phi(G)$.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: It gives the cyclic and $D_4$ Frattini subgroups used in the witnesses, including $\Phi(G) = \langle 2 \rangle$ for $G = \mathbb{Z}/8$.
+- atom: grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+  capability: apply
+  reason: It gives the trivial Frattini subgroup of $S_4$, which is the ambient group in part (c).
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: It recognises the exhibited permutation subgroup as a copy of $D_4$, whose Frattini subgroup has order $2$.
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  capability: apply
+  reason: Part 2 yields $\Phi(N) \le \Phi(G)$ for a normal subgroup $N$.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (d) apply two theorems of the lesson; parts (b) and (c) are

@@ -16,6 +16,19 @@ source:
   first: 173
   last: 182
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: '$M$ and $N$ are two different maximal normal subgroups of $G$, and $D$ is claimed to be maximal normal in each.'
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The first conclusion $G = MN$ is about the product of the two subgroups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts 2 and 4 are isomorphisms between quotient groups such as $G/M \cong N/D$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 4 describes $G/D$ as the direct product $G/M \times G/N$.
 relations:
 - relation: uses
   target: grp.homs.second-isomorphism

@@ -31,3 +31,13 @@ references:
 - grp.products.false-one-normal-suffices
 - grp.products.false-pairwise-trivial-suffices
 - grp.products.internal-direct-sum
+requires:
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: The argument follows the conditions (N), (G) and (I) and finishes with (d) to decide whether $G$ is the internal direct sum.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $H_i$ is what puts $l^{-1} h l$ back in $H_i$ in the displayed rewriting $hl = l \cdot (l^{-1} h l)$.
+- atom: grp.products.commuting-subgroups-product
+  capability: apply
+  reason: Once all members are shown to commute elementwise, the product of the finitely many members equals their generated subgroup, so every element is a product of elements from distinct members.

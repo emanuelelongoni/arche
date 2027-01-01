@@ -37,3 +37,25 @@ references:
 - grp.series.remak-decompositions-and-central-automorphisms
 - grp.series.unique-decomposition-without-central-automorphisms
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: Case 1 uses $V_4$ with its three order-$2$ subgroups and lists its decompositions.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The comparison concerns indecomposable factors and Remak decompositions, so both notions must be known.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: The indecomposability of the two $S_3$ factors is quoted from part 3 of this theorem.
+- atom: grp.series.krull-remak-schmidt
+  capability: read
+  reason: The shared conclusion that the number and isomorphism types of factors are independent is the Krull–Remak–Schmidt theorem.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: read
+  reason: The shared conclusion that the three decompositions of $V_4$ differ by a central automorphism uses this theorem.
+- atom: grp.series.unique-decomposition-without-central-automorphisms
+  capability: read
+  reason: The stronger fact that the factors of the product of two copies of $S_3$ are unique as subgroups comes from this theorem.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Case 1 concludes that V4 is the internal direct product of two order-2 subgroups from their trivial intersection and full product, which is the defining criterion.

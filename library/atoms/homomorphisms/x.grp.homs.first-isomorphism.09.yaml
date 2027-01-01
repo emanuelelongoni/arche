@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes that $N$ and $M$ are normal subgroups of $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument calls $F$ a homomorphism and uses $\ker F$ and $\operatorname{im} F$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $N\cong M$ and the conclusion $G/N\cong G/M$ use the notion of isomorphic groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The symbols $G/N$, $G/M$ and the coset $aM$ are quotient-group notation.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The second step uses the projection $F:G\to G/M$ given by $F(a)=aM$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The fifth step invokes the first isomorphism theorem for the homomorphism $F$.

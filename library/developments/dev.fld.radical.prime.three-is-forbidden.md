@@ -13,7 +13,7 @@ Sketch the curve $y=x^7-7x+1$. It meets the axis three times. The polynomial is 
 
 For the degree five there was [another reason](/read/dev.fld.radical.fifth.three-neighbours): if only two roots are not real, conjugation exchanges just these two. Here it moves four roots, in two pairs. This reason is gone. And yet the same sketch works for $x^{11}-11x+1$, for $x^{13}-13x+1$, and so on.
 
-If such an equation has *one* real root, or if all are real, the sketch says nothing.
+If an irreducible equation of such a degree has *one* real root, or if all are real, the test of this page gives no answer.
 
 :::write guess line
 Why should three be a forbidden number, while one and seven are allowed? (Two, four and six do not occur, since the roots that are not real come in pairs.) What could be special about three and five?
@@ -76,7 +76,7 @@ The *orbit* of a root under $A$ consists of all roots to which $A$ carries it. [
 The size divides $p$, so it is $1$ or $p$. If it were $1$, then $A$ would fix every root, and $A$ would be the identity. So it is $p$: already $A$ carries each root to each other one.
 :::
 
-*Here the prime number did its work.* The $p$ roots cannot fall into smaller equal parts.
+*Here the prime number did its work.* The $p$ roots can fall into equal parts only as one single part or as $p$ parts with one root each. And the second is excluded, because some element of $A$ moves a root.
 
 :::pause
 Let $h$ in $A$ fix one root $x$. Show that it fixes every root. How many elements does $A$ have?
@@ -146,7 +146,7 @@ Let $p\ge5$ be a prime. The polynomial $x^p-px+1$ is irreducible over $\mathbb Q
 :::pause no
 "$x^5-5x+5$ is irreducible and has only one real root. So it is solvable by radicals." Is this right?
 +++
-No. The test only excludes. One real root is allowed, but this does not prove that there is a formula. For this equation a computer finds that all $120$ permutations are symmetries, so there is none.
+No. The test only excludes. One real root is allowed, but this does not prove that there is a formula. For this equation there is none. Modulo $2$ the polynomial is $(x^2+x+1)(x^3+x^2+1)$, with two irreducible factors. [So there is a symmetry](/read/dev.fld.equation.prime-shows-element.two-discs) with a cycle of length two and one of length three. It has order $6$. But a solvable group has at most the $20$ maps $k\mapsto ak+b$, and $6$ does not divide $20$. (Its third power is an exchange, so all $120$ permutations are symmetries.)
 :::
 
 And all roots real, with a formula? The number $2\cos\frac{360°}{11}$ has degree five over $\mathbb Q$. The five roots of its equation are $2\cos\frac{k\cdot360°}{11}$ with $k=1,\ldots,5$. [They lie in the field of an eleventh root of $1$](/atom/x.fld.radical.three-equations.solution), so they can be reached.
@@ -198,7 +198,7 @@ For $u=-5$ and $w=12$ we get $D=-800000+64800000=64000000=8000^2$. So the produc
 ::drills groups
 
 :::recall guess
-Two real roots would generate all the others, and all would be real. So for an irreducible solvable equation of prime degree nothing is possible between one and all. Three is not special, and neither is five.
+Take an irreducible equation of odd prime degree over a field of real numbers, solvable by radicals. Two real roots would generate all the others, and all would be real. So nothing is possible between one and all. Three is not special, and neither is five.
 :::
 
 ## What to take with you
@@ -206,17 +206,17 @@ Two real roots would generate all the others, and all would be real. So for an i
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In an irreducible solvable equation of prime degree the roots sit on a wheel. Each symmetry is a map $k\mapsto ak+b$.
-- The wheel is the last group before the identity if one forms commutators again and again. It is normal, and a prime number of roots cannot fall into smaller equal parts.
-- A map $k\mapsto ak+b$ is known from two values. So two roots generate all the others.
-- So there is one real root, or all are real. This test only excludes.
+- In an irreducible equation of prime degree that is solvable by radicals, the roots sit on a wheel. Each symmetry is a map $k\mapsto ak+b$.
+- The wheel is the last group before the identity if one forms commutators again and again. It is normal, and it moves some root. As the number of roots is a prime, it then carries each root to each other one.
+- A map $k\mapsto ak+b$ is known from its values at two different places. So any two different roots generate all the others.
+- So over a field of real numbers and for an odd prime degree there is exactly one real root, or all are real. This test only excludes.
 - The possible groups have $pd$ elements, where $d$ divides $p-1$.
 :::
 
 ## Problems
 
 :::write what-the-sketch-says proof | What a sketch can say
-For each of these polynomials find the number of its real roots. Is it solvable by radicals over $\mathbb Q$? Say each time whether the number of real roots decides.
+For each of these polynomials find the number of its real roots. Is it solvable by radicals over $\mathbb Q$? Say each time whether Kronecker's test gives an answer.
 
 (a) $x^7-14x+2$
 
@@ -230,9 +230,9 @@ All three are irreducible by Eisenstein's criterion with the prime $2$.
 
 (a) The slope $7x^6-14$ is $0$ at $\pm s$ with $s=\sqrt[6]2$. The heights there are $\pm s(14-2)+2=\pm12s+2$, with the plus sign at $-s$. So one is positive and the other negative, and there are exactly three real roots. The degree $7$ is a prime. So the sketch decides: there is no formula.
 
-(b) The slope is never negative, so there is one real root. The sketch does not decide. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula.
+(b) The slope is never negative, so there is one real root. The test gives no answer. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula. One real root does not always mean this: $x^7+2x+2$ has one real root too, since its slope is always positive, and it is irreducible by Eisenstein's criterion with the prime $2$. Modulo $3$ it is $(x^2+x-1)(x^5-x^4-x^3-x+1)$ with irreducible factors. So [there is a symmetry](/read/dev.fld.equation.prime-shows-element.two-discs) that moves two roots in a cycle and the five others in a cycle. It has the order $10$. A solvable group would have at most $42$ elements, and their number would divide $42$. So here there is no formula.
 
-(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Between one and all lies two, and the sketch decides nothing. This is no contradiction, since $6$ is not a prime.
+(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Two lies between one and all. This is no contradiction: $6$ is not a prime, so the test does not apply.
 :::
 
 :::write memory proof | The wheel from memory

@@ -37,6 +37,31 @@ references:
 - grp.solvable.eg-hall-subgroups-of-affine-group-of-order-42
 - tech.act-by-conjugation-on-subgroups
 - x.grp.solvable.hall-theorems.08
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The table is organised by sets of primes and Hall subgroups, so the definition fixes which orders are being counted.
+- atom: grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+  capability: apply
+  reason: The rows of orders $6$, $10$ and $15$ in $D_{15}$, and of orders $12$, $15$ and $20$ in $A_4 \times C_5$, are taken from this comparison.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: It says that the elements of order $2$ in $D_{15}$ are exactly the fifteen reflections.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its order, which gives the unique subgroups of orders $3$ and $5$ among the rotations.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The element types of $A_4$ determine the four subgroups of order $3$ and the single subgroup $V_4$ inside the direct product.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a pair in $A_4 \times C_5$ is read from the orders of its two coordinates, which controls the subgroups of orders $4$, $3$ and $5$.
+- atom: grp.solvable.eg-hall-subgroups-of-a5
+  capability: apply
+  reason: The row for $A_5$ is quoted directly from this example.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: It gives the number of conjugates as the index of the normaliser and therefore explains why that number divides the index of the Hall subgroup.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the number of subgroups in one conjugacy class is the index

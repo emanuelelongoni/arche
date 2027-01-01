@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: It defines the two groups $C_{p^2}\times C_p$ and $C_{p^2}\rtimes C_p$ whose orders of elements and isomorphism are in question.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase 'number of elements of each order' requires the definition of the order of an element.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claimed conclusion is that the two groups are isomorphic, so the definition of isomorphism must be understood.

@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question concerns a representation and the invariant subspaces appearing in the proposed proof.
+- atom: grp.extensions.character
+  capability: read
+  reason: The character $\chi$ is used through the trace of $\rho(g)$ and of the average $P$.
+- atom: grp.extensions.schur-lemma
+  capability: read
+  reason: One quoted line invokes Schur's lemma when $V$ is irreducible.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The quoted lines use that the trace is the sum of diagonal entries and that the trace of a sum is the sum of the traces.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: One quoted line speaks of having a basis of eigenvectors, so that notion must be known.

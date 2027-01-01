@@ -27,6 +27,22 @@ references:
 - grp.zoo.q8-versus-d4
 - grp.zoo.sl2-f3-quaternion-subgroup
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: apply
+  reason: The ambient group $GL_2(\mathbb{F}_3)$ and the element $d$ used in the monomial subgroup are supplied by that definition.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: The monomial subgroup is identified as $D_4$ by exhibiting $a$ of order $4$, $d\notin\langle a\rangle$ of order $2$, and $ad= \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}\ne da$.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: This theorem gives the eight-element subgroup $Q=\lbrace \pm I,\pm a,\pm b,\pm c\rbrace$ of $SL_2(\mathbb{F}_3)$ which is isomorphic to $Q_8$.
+- atom: grp.zoo.gl2-f3-data-sheet
+  capability: apply
+  reason: The data sheet puts every element of order $2$ other than $-I$ in the class of $d$, so $x$ is conjugate to a diagonal matrix with entries $1$ and $-1$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: If $C_2 \times C_2 \times C_2$ embedded, its image $E$ would have seven commuting elements of order $2$, which is the elementary abelian $2$-group property used in the contradiction.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

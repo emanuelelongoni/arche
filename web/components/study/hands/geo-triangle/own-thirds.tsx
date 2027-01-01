@@ -11,6 +11,8 @@ import { area, len, sides, sub, thirds, dot, type P, type T } from "./plane";
 import { seen } from "./seen";
 
 const v = seen(44, [0, 0]);
+/** An angle with one decimal, and a small one not as 0. */
+const shown = (x: number) => (x < 0.05 ? "less than 0.05°" : `${dec(x, 1)}°`);
 
 /** The rays that divide the angles of the reader's triangle into thirds. */
 export default function OwnThirds() {
@@ -30,12 +32,12 @@ export default function OwnThirds() {
       <div className="duo__say" aria-live="polite">
         {m ? (
           <>
-            <p>The angles are {[0, 1, 2].map((i) => `${dec(angle(i), 1)}°`).join(", ")}.</p>
-            <p>The three distances between the points inside are {sides(m).map((x) => dec(x, 4)).join(", ")}.</p>
+            <p>The angles are, rounded, {[0, 1, 2].map((i) => shown(angle(i))).join(", ")}.</p>
+            <p>The three distances between the points inside are, rounded, {sides(m).map((x) => dec(x, 4)).join(", ")}.</p>
             <p>Move the corners. What changes, and what does not?</p>
           </>
         ) : (
-          <p>The three corners are on one line. There are no angles to divide.</p>
+          <p>The three corners are on one line, so they do not form a triangle. Move the corners to three different places that are not on one line, and the rays appear.</p>
         )}
       </div>
     </div>

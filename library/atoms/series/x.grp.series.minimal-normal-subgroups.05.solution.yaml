@@ -26,6 +26,31 @@ references:
 - grp.solvable.nontrivial-normal-p-subgroup
 - grp.sylow.p-core
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.series.abelian-or-centreless-minimal-normal
+  capability: apply
+  reason: Case (A) turns an abelian minimal normal subgroup into an elementary abelian $p$-group of order $p^k$, which serves as $P$.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Its first part finds a minimal normal subgroup $M$ inside $P$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|M|$ divide $|P|$, so $M$ has order a power of $p$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives $Z(M)\ne1$ for the non-trivial finite $p$-group $M$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It makes $Z(M)$ characteristic in $M$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It then makes $Z(M)$ normal in $G$ because $M$ is normal in $G$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: By minimality of $M$, the non-trivial normal subgroup $Z(M)$ must satisfy $Z(M)=M$.
+- atom: grp.series.eg-minimal-normal-subgroups-of-standard-groups
+  capability: apply
+  reason: It states that $A_5$ is the only minimal normal subgroup of $S_5$ and that it is not abelian, giving the required example $S_5$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $M$). The solution also picks a minimal

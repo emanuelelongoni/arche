@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines the upper central series whose every term is asked for.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: It defines the lower central series whose every term is asked for.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral group $D_n$ of order $2n$ used throughout the question.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: read
+  reason: It supplies the small-case conventions needed because the question allows $n \ge 1$.

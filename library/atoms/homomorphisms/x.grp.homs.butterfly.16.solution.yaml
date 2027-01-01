@@ -56,6 +56,37 @@ references:
 - tech.check-on-generators
 - tech.drop-a-hypothesis
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: read
+  reason: Part (a) analyses which uses of $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ are made in parts 1 and 3 of the normality theorem's proof.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: Once $(A', A_0; B', B_0)$ is a butterfly configuration, applying the butterfly lemma to it is exactly the weak lemma.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: It is checked that $(A', A_0; B', B_0)$ is a butterfly configuration in the original sense, and its six subgroups are identified with those of the original data.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The weak lemma assumes that $C = A \cap B$ normalises both $A_0$ and $B_0$, and part (b) verifies this for $B_0 = \lbrace e, (1\,4) \rbrace$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $C$ normalises $A_0$ and $B_0$, the products $A' = A_0 C$ and $B' = B_0 C$ are subgroups in which $A_0$ and $B_0$ are normal.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Conjugation by elements of $A_0$ and of $C$ carries $A_0$ onto itself and these elements generate $A'$, which gives $A_0 \trianglelefteq A'$.
+- atom: grp.homs.eg-butterfly-two-sylows-in-s4
+  capability: apply
+  reason: The eight elements chosen for $B$ are the group $Q$ of that example, so $B$ is a subgroup of $S_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,4)$ by $(1\,2\,4\,3) \in B$ replaces each entry by its image and gives $(2\,3)$, so $B_0$ is not normal in $B$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The permutations $(1\,4)$ and $(2\,3)$ are disjoint and hence commute, which is why $C = \lbrace e, (1\,4)(2\,3) \rbrace$ normalises $B_0$.
+- atom: grp.homs.butterfly-body-meets-wings.proof-chase-elements
+  capability: read
+  reason: Part (a) follows this element-chasing proof of the lemma, whose part 1 uses $A_0 \trianglelefteq A$ only through $x^{-1}A_0x = A_0$ for $x \in C$.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],

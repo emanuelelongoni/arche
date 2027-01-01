@@ -13,6 +13,16 @@ source:
 refutes: grp.linear.false-unipotent-is-a-transvection
 references:
 - grp.linear.false-sl2-always-perfect
+requires:
+- atom: grp.linear.unipotent-matrix
+  capability: read
+  reason: The witness checks that $J$ is unipotent by the vanishing of a power of $J-I$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It decides that $J$ is not a transvection from the non-vanishing of $N^2$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The counterexample is a matrix over the two-element prime field $\mathbb{F}_2$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.unipotent_not_transvection

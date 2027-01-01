@@ -9,6 +9,13 @@ source:
   part: result
 references:
 - A.xIII.2.11
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: It supplies the notion of a division ring of order $p^2$ used in the statement.
+- atom: ring.commutative
+  capability: read
+  reason: The claim is that a division ring of order $p^2$ with $p$ prime is commutative.
 relations:
 - relation: specialises
   target: ring.witt.wedderburn

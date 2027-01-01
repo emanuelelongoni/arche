@@ -67,6 +67,15 @@ class Fig:
         self.path(f"M{n1(x + 3)} {n1(y - 13.5)}L{n1(x + 4)} {n1(y - 8)}L{n1(x + 9)} {n1(y - 11)}", k)
 
 
+def doubling(f, parts, top=22, step=40):
+    """v -> v + v among the remainders by n, from a left column to a right one. `parts`: the left edge and n of each."""
+    for x, n in parts:
+        for v in range(n):
+            y, w = top + step * v, 2 * v % n
+            f.text(x, y + 5, str(v)); f.text(x + 76, y + 5, str(v))
+            f.arrow(x, y, x + 76, top + step * w, cut=(12, 12))
+
+
 mul = lambda a, b: tuple(a[i] for i in b)
 inv = lambda a: tuple(a.index(i) for i in range(len(a)))
 e, s, t, u, r, q = (0, 1, 2), (1, 0, 2), (2, 1, 0), (0, 2, 1), (1, 2, 0), (2, 0, 1)
@@ -865,3 +874,8 @@ with Fig("widemap", 262) as f:
         s, t = ((.3, .8), (1.3, 2.8)), ((2.1, .7), (3.5, 1.4))
         assert (s[1][0] - s[0][0]) * 2 + s[1][1] - s[0][1] == 4 and abs((t[1][0] - t[0][0]) - 2 * (t[1][1] - t[0][1])) < 1e-9
         f.arrow(*at(*s[0]), *at(*s[1]), 0, "l", (0, 0)); f.arrow(*at(*t[0]), *at(*t[1]), 0, "x", (0, 0))
+
+# Doubling among the remainders by 5, where it hits each once, and by 6, where it does not.
+with Fig("doubling-five-six", 212) as f:
+    assert len({2 * v % 5 for v in range(5)}) == 5 and 2 * 3 % 6 == 0 != 2 * 1 % 6
+    doubling(f, ((24, 5), (156, 6)), 16, 36)

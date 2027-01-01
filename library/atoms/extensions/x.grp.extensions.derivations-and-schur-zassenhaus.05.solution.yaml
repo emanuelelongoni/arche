@@ -27,6 +27,25 @@ references:
 - grp.sylow.counting
 - grp.sylow.normal-iff-unique
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: It makes the subgroup of order $3$ a Sylow $3$-subgroup of a group of order $12$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It makes $A$ the unique subgroup of order $3$ because it is a normal Sylow $3$-subgroup.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: The order $3$ is prime to the index $4$, so the complements of $A$ are the subgroups of order $4$ and form one class.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: It says that a conjugacy class of complements of $A$ has $|B^1(Q,A)|$ members.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $\operatorname{Aut}(A)\cong C_2$, so an element of a complement either fixes $A$ pointwise or inverts it.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The $D_6$ case uses the rotation $r$ of order $6$, the action of a reflection by inversion, and the elements $r^3$ and $r^is$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on $A$ through $\operatorname{Aut}(A)

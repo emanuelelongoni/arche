@@ -22,3 +22,25 @@ references:
 - grp.sylow.order-pq
 - grp.zoo.c7-c3
 - grp.zoo.false-odd-order-groups-are-abelian
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes every group of prime order cyclic, covering the orders $3,5,7,11,13,17,19$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes the group of order $9=3^2$ abelian.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It gives cyclicity of the group of order $15=3\cdot5$, since $3$ does not divide $5-1$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It supplies $\mu_2$ as an automorphism of $\mathbb{Z}/7$ and gives the order $2$ of $\operatorname{Aut}(\mathbb{Z}/3)$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: It turns the assignments $b\mapsto\mu_2$ and $b\mapsto$ the trivial automorphism into homomorphisms from the relevant cyclic groups.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The non-trivial action by $\mu_2$ gives the non-abelian product $\mathbb{Z}/7\rtimes C_3$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: For the opposite order of factors, the trivial action gives only the direct product.

@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readPlan } from "../lib/plan.ts";
+import { onSite } from "../lib/subjectKeys.ts";
 
 const web = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = process.env.ARCHE_ROOT ?? path.join(web, "..");
@@ -14,7 +15,7 @@ const errors = [];
 const plan = readPlan(root);
 const inquiries = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => ({ ...q, tree: t.id }))));
 const designed = inquiries.filter((q) => q.designed);
-const devs = new Set(readdirSync(path.join(root, "library/developments")).filter((f) => /^dev\..*\.md$/.test(f)).map((f) => f.slice(0, -3)));
+const devs = new Set(readdirSync(path.join(root, "library/developments")).filter((f) => /^dev\..*\.md$/.test(f) && onSite(f)).map((f) => f.slice(0, -3)));
 
 // Every written development stands in one designed inquiry, and what the plan calls written is.
 const home = new Map();

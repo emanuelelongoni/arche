@@ -18,3 +18,16 @@ source_proof_group:
 - grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic
 references:
 - lesson.grp.solvable.closure-properties
+requires:
+- atom: grp.solvable.derived-series-functorial.proof-image-of-a-commutator
+  capability: read
+  reason: The comparison says the commutator proof rests on the formula for the image of a commutator under a homomorphism.
+- atom: grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic
+  capability: read
+  reason: The comparison says this proof only iterates a rule picking characteristic subgroups and never mentions homomorphisms between different groups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The second proof is described as using characteristic subgroups at every iteration, so the definition is needed.
+- atom: grp.solvable.commutator-identities
+  capability: read
+  reason: The comparison restates the rule that a homomorphism sends a commutator to the commutator of its images as the basis of the first proof.

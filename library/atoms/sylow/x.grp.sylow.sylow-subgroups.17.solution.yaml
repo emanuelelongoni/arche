@@ -32,6 +32,28 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.p-core
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The proof distinguishes a $2$-subgroup from a $2$-group and uses that an element of a $2$-group has order a power of $2$.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: The proof uses $O_2(D_k)$ as the largest normal $2$-subgroup when it places $C$ inside it and compares it with $\langle r^m\rangle$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the unique subgroup $C=\langle r^m\rangle$ of order $2^a$ and says every $2$-subgroup of the cyclic group $R$ lies in it.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The rotation subgroup $R$ has index $2$, so this theorem makes it normal in $D_k$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It lets a reflection be written $t=r^i s$ and says every element of $D_k$ is a rotation or a reflection $r^i s$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The order of $r^{-2}$ is computed as $k/\gcd(k,2)$, which carries the odd factor $m$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $O_2(D_k)$ is unfolded to conclude that $r t r^{-1}$ is again in it, and normality of $C$ is the conclusion of the automorphism step.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: $C$ is defined inside the normal subgroup $R$ without

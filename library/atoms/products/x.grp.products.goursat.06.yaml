@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is $G\times H$ and $L$ is a subgroup of it.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The expressions $p_1(L)$ and $p_2(L)$ are images of $L$ under the two coordinate projections.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It is given that $L$ is a subgroup, and the question asks when it equals a product of subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (d) assumes that $L$ is normal in $G\times H$.

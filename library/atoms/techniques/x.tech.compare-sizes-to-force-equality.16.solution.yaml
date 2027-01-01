@@ -44,6 +44,28 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.zoo.s4-cycle-types
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The solution writes $m_k$ for the number of cycles of length $k$, counting fixed points as cycles of length $1$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The order of the cyclic subgroup satisfies $|\langle \sigma \rangle| = |\sigma|$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The element order $|\sigma|$ is the least common multiple $L$ of the cycle lengths.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy class of $\sigma$ consists precisely of the permutations with the same cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The conjugacy class has $n! / \prod_k k^{m_k} m_k!$ elements.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: The centraliser $C(\sigma)$ is the stabiliser of $\sigma$ for conjugation.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Orbit–stabiliser gives $|C(\sigma)| = \prod_k k^{m_k} m_k!$ from the class size.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

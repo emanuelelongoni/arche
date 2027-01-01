@@ -15,3 +15,19 @@ source:
 references:
 - grp.actions.orbits-partition
 - grp.order.generated-equivalence
+requires:
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: Statement 4 describes membership in the generated equivalence relation by a zigzag of $s$-steps, which the example turns into $j=s^m(i)$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The identification of $\langle R\rangle$ with the orbit relation of the cyclic group $\langle s\rangle$ uses the orbit partition of a group action.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The description $j=s^m(i)$ with an integer $m$, forward using $s$ and backward using $s^{-1}$, follows from the powers of $s$ forming its cyclic subgroup.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The decomposition $(1 4 2)(3 6)$ of $s$ and the resulting classes, including the fixed points, use the definition of cycles of a permutation.
+- atom: grp.actions.action
+  capability: read
+  reason: The group $\langle s\rangle$ acting on the points and the corresponding orbit relation are understood through the definition of a group action.

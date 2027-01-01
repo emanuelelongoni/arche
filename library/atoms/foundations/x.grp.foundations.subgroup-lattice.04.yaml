@@ -20,3 +20,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The assertions about subgroups such as $4\mathbb{Z}$ and $6\mathbb{Z}$ use the description of all subgroups of the integers.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The symbol $\vee$ in $4\mathbb{Z} \vee 6\mathbb{Z}$ denotes the join of two subgroups.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The word covers in $2\mathbb{Z}$ covers $6\mathbb{Z}$ is defined through the Hasse diagram.

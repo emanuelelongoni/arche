@@ -24,6 +24,12 @@ const gone = (c: number) => (c % 2 ? `The numbers between ${(c - 1) / 2} and ${(
 
 function Row({ s, y, red, last = 16, flip }: { s: Cells; y: number; red: boolean[]; last?: number; flip?: (c: number) => void }) {
   const cells = s.map((on, c) => ({ on, c })).filter(({ c }) => c <= last);
+  const number = (c: number) =>
+    c % 2 === 0 && (
+      <text key={c} x={at(c)} y={y + 40}>
+        {c / 2}
+      </text>
+    );
   const draw = ({ on, c }: { on: boolean; c: number }) => {
     const k = `${on ? "in" : "out"}${on && red[c] ? " red" : ""}`;
     const shape =
@@ -31,8 +37,9 @@ function Row({ s, y, red, last = 16, flip }: { s: Cells; y: number; red: boolean
     if (!flip) return <g key={c}>{shape}</g>;
     return (
       <g key={c} className="cell" role="switch" aria-checked={on} tabIndex={0} aria-label={c % 2 ? `The numbers between ${(c - 1) / 2} and ${(c + 1) / 2}` : `The number ${c / 2}`} onClick={() => flip(c)} onKeyDown={(e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), flip(c))}>
-        <rect className="hit" x={at(c) - 17.5} y={y - 24} width={35} height={48} rx={8} />
+        <rect className="hit" x={at(c) - 17.5} y={y - 24} width={35} height={c % 2 ? 48 : 72} rx={8} />
         {shape}
+        {number(c)}
       </g>
     );
   };
@@ -40,11 +47,7 @@ function Row({ s, y, red, last = 16, flip }: { s: Cells; y: number; red: boolean
     <>
       {cells.filter(({ c }) => c % 2).map(draw)}
       {cells.filter(({ c }) => c % 2 === 0).map(draw)}
-      {cells.filter(({ c }) => c % 2 === 0).map(({ c }) => (
-        <text key={c} x={at(c)} y={y + 40}>
-          {c / 2}
-        </text>
-      ))}
+      {!flip && cells.map(({ c }) => number(c))}
     </>
   );
 }
@@ -55,7 +58,7 @@ function Alone({ s }: { s: Cells }) {
     return (
       <>
         <p className="big">Nothing is left.</p>
-        <p>The empty set cannot be painted in two colours, but we do not call it connected.</p>
+        <p>The empty set has one colouring only, which uses neither colour. But a connected space must have a point, so we do not call it connected.</p>
       </>
     );
   if (p.length === 1)

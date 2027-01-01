@@ -18,3 +18,16 @@ source:
 references:
 - grp.products.coprime-normal-subgroups
 - grp.products.crt
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It gives $|c^n|=m$ and $|c^m|=n$ in the cyclic group $C_{mn}=\langle c\rangle$ when $\gcd(m,n)=1$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes $C_{mn}$ abelian, so that $H$ and $K$ can be normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It gives normality of $H=\langle c^n\rangle$ and $K=\langle c^m\rangle$ in the abelian group $C_{mn}$.
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: Since their orders $m$ and $n$ are coprime and multiply to $mn$, it makes $C_{mn}$ their internal direct product and gives $C_{mn}\cong C_m\times C_n$.

@@ -19,3 +19,13 @@ references:
 - grp.foundations.generated-subgroup
 - grp.order.false-chain-unions-give-finite-character
 - grp.order.finite-character
+requires:
+- atom: grp.order.finite-character
+  capability: read
+  reason: The criterion that a set of subsets has finite character exactly when its finite subsets satisfy the condition organizes all four bullets.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The first bullet uses linear independence as the condition tested by finitely many elements, since no non-trivial finite linear combination vanishes.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Elements of $\langle S\rangle$ are products of finitely many elements of $S$ and their inverses, so $x\in\langle S\rangle$ already happens in some $\langle F\rangle$.

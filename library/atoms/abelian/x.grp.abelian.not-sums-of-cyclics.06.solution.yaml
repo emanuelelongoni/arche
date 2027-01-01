@@ -32,6 +32,34 @@ references:
 - grp.products.crt
 - grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part (a) offers $\mathbb{Z}(2^\infty)$ or $\mathbb{Q}/\mathbb{Z}$, whose group structures are given there.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: In part (a) every proper subgroup of $\mathbb{Z}(2^\infty)$ is finite and cyclic, and the group is not finitely generated.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Part (a) concludes that the infinite torsion group $\mathbb{Z}(2^\infty)$ is not cyclic, since a cyclic group is finite or infinite cyclic.
+- atom: grp.abelian.eg-subgroups-of-q-not-isomorphic
+  capability: apply
+  reason: Part (b) takes $2A=A$ and $1\notin3A$ for $A=\mathbb{Z}[1/2]$ from the example.
+- atom: grp.abelian.eg-infinite-sums-of-cyclics
+  capability: apply
+  reason: Part (c) uses that $\Sigma=\bigoplus_{n\ge1}\mathbb{Z}$ is not finitely generated.
+- atom: grp.free.fg-quotients-and-extensions
+  capability: apply
+  reason: Part (c) concludes that $\mathbb{Z}/2\oplus\Sigma$ is not finitely generated because it has the quotient $\Sigma$.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: Part (d) uses part 3 that only $0$ is divisible in a direct sum of cyclic groups, and part (e) uses part 4 that infinite cyclic and prime-power cyclic groups are indecomposable.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Part (e) writes a finitely generated abelian group as a direct sum of finitely many cyclic groups, infinite or of order $d>1$.
+- atom: grp.products.crt
+  capability: apply
+  reason: Part (e) splits a cyclic group of order $d$ along its prime divisors by the Chinese remainder theorem.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] in (a), (b), (c).'

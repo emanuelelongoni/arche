@@ -14,13 +14,13 @@
     - "Each basis has the number of elements that the index demands."
     - "The answer to the fourth part is a property of the drawing and not a calculation with words."
   note: |-
-    A plan with $k$ points is a pair of permutations of $k$ points. The names of the points other than the marked one do not matter.
+    A plan with $k$ points is a marked point and a pair of permutations of $k$ points, such that every point can be reached from the marked one. The names of the points other than the marked one do not matter.
   why: |-
-    *Subgroups become drawings.* An infinite group has here only finitely many parts of a given size, and one can hold them all on one sheet of paper.
+    *Subgroups become drawings.* The free group is infinite, and yet for each number $k$ it has only finitely many subgroups of index $k$. For small $k$ one can hold them all on one sheet of paper.
 - id: random-words
   title: How far does a random word get?
   question: |-
-    Write a word letter by letter. Each time choose one of $a$, $a^{-1}$, $b$, $b^{-1}$ by chance, each with the same probability, and cancel at once if you can.
+    Write a word letter by letter. Each time choose one of $a$, $a^{-1}$, $b$, $b^{-1}$ by chance, each with the same probability and independently of the letters before, and cancel at once if you can.
 
     1. Do it with a die or a computer. How long is the reduced word after $10$, $100$ and $1000$ letters? Repeat it often and draw the results.
     2. Explain the average growth. With which probability does a new letter cancel?
@@ -34,21 +34,21 @@
   note: |-
     For the third part, consider the probability $q$ that a walk that stands one step away from its start ever comes back to it. After the next step it is either there, or two steps away.
   why: |-
-    *The shape of a group decides about chance.* In a tree there are many more ways out than ways back.
+    *The shape of a group decides about chance.* In the tree of the reduced words in two letters each point except the start has three ways out and only one back.
 - id: two-players
   title: Your own game
   question: |-
-    Look for two elements of a group that obey no relation, and prove it. They may be matrices, movements of a plane, maps $x \mapsto \frac{px+q}{rx+s}$, permutations of infinitely many points, or something else.
+    Look for two elements of a group that obey no relation, and prove it. They may be matrices that have an inverse, maps $x \mapsto \frac{px+q}{rx+s}$ with $ps \ne qr$ of the line together with a point $\infty$, permutations of infinitely many points, or something else.
 
     1. Choose two elements that you do not know from the readings, and guess from experiments whether they obey a relation. Try all short words.
-    2. Find two sets into which their powers throw each other, or find a relation.
+    2. Find two sets into which their powers throw each other. If you find a relation instead, write it down and begin again with another pair.
     3. Change one of the two elements a little. For which changes does your proof still hold? What can you find out where it fails?
     4. Draw the sets, and the way of one point through a word with at least five letters.
   good:
-    - "The condition is proved for all powers and not only for the letters."
+    - "The condition is proved for all powers except the zeroth one, also the negative ones, and not only for the letters."
     - "It is said that the sets are not empty and have no common point."
     - "For the third part there is at least one case in which the proof fails, and it is said honestly whether there is a relation then, or whether this stays open."
   note: |-
-    If you do not find sets, take higher powers of your elements first.
+    For $r \ne 0$ such a map carries $-\frac sr$ to $\infty$ and $\infty$ to $\frac pr$. For $r = 0$ it leaves $\infty$ where it is. If you do not find sets, you may take higher powers of your elements. But then these powers are your new pair. That they obey no relation does not decide it for the first pair.
   why: |-
     *A proof about infinitely many words from one picture.* To find the picture is the part that nobody can take from you.

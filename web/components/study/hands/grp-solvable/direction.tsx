@@ -54,7 +54,7 @@ export default function Direction() {
             ? "Begin with a vector that is not 0."
             : zero && w
               ? `α sends ${pair(w)} to ${pair(act(m, w, p))}, ${steps.length - 1 === 1 ? "itself" : `${steps.length - 1} times itself`}.`
-              : "It never becomes 0. No direction is found in this way."}
+              : "These steps do not lead from this v to 0. No direction is found in this way."}
         </p>
       </div>
     </>

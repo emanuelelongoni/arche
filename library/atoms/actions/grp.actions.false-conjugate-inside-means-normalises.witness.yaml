@@ -17,3 +17,10 @@ source:
 refutes: grp.actions.false-conjugate-inside-means-normalises
 references:
 - x.grp.actions.subgroups-and-subsets.14
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The calculation finds $gHg^{-1}$ to be the subgroup of translations by even integers.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Because this conjugate is a proper part of $H$, $g$ does not normalise $H$.

@@ -25,6 +25,22 @@ references:
 - grp.abelian.false-quotient-is-a-complementary-subgroup
 - grp.abelian.false-quotient-is-a-subgroup-infinite
 - grp.abelian.false-quotient-is-a-subgroup-nonabelian
+requires:
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: 'The map $\sigma(H) = \varphi^{-1}(H^\perp)$ is built from an isomorphism $\varphi : G \to \widehat{G}$, whose existence for a finite abelian group is what this theorem supplies.'
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: The subgroup $H^\perp$ is the annihilator of $H$, and the annihilator correspondence is what makes $\sigma$ a bijection reversing inclusion, with $\sigma(H) \cong G/H$ and $G/\sigma(H) \cong H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusions speak of the quotient groups $G/H$, $G/\sigma(H)$ and $G/K$ and of their orders.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 compares the subgroups of order $d$ with the subgroups of index $d$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part 3 uses Lagrange's theorem to relate a subgroup's order to its index, since $[G:K]=|G|/|K|$ for a finite group $G$.
 relations:
 - relation: uses
   target: grp.abelian.annihilator-correspondence

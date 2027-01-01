@@ -11,3 +11,10 @@ source:
   first: 313
   last: 321
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The claim concerns a generating set from which no element can be removed, so the definition of generating set is needed.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The number $d(G)$ in the conclusion is defined as the least size of a generating set of the finitely generated group $G$.

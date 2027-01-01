@@ -12,3 +12,16 @@ source:
   last: 554
 refutes: grp.free.false-remove-all-redundant-relators-at-once
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness uses $\langle a \mid a^2,\ a^{-2} \rangle$ and the empty-relator presentation $\langle a \mid\ \rangle$, so relators and consequences in a presentation must be understood.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Removing $a^{-2}$ alone through a consequence is legitimate precisely because the Tietze move that removes a consequence preserves the presented group.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The assertion that the resulting group is $C_2$ uses the theorem on cyclic presentations.
+- atom: grp.free.free-group-rank-one-and-nonabelianness
+  capability: apply
+  reason: The empty-relator presentation $\langle a \mid\ \rangle$ is said to be $\mathbb{Z}$, which uses the theorem that a free group on one symbol is infinite cyclic.

@@ -23,6 +23,19 @@ references:
 - grp.cosets.index
 - grp.extensions.transfer
 - tech.check-well-definedness
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proof identifies the factors of $V(g^{-1})$ from the definition of the transfer.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: The identity $(H r)^{-1}=r^{-1}H$ shows that inversion sends right cosets to left cosets, so the elements $t_i=r_i^{-1}$ form a left transversal.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The products $h_1\cdots h_n$ are collected in the quotient by the derived subgroup $H'$.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: The reordering $h_1^{-1}\cdots h_n^{-1}$ and the inversion of a product are done in the abelian group $H/H'$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning one into

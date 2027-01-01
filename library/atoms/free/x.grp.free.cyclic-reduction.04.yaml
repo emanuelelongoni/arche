@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Part (a) speaks of the reduced words of conjugate elements, so the notion of a reduced word must be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) and (c) ask about conjugate elements and the comparison of $uv$ with $vu$, so the definition of conjugacy is needed.
+- atom: grp.free.roots-in-free-groups
+  capability: read
+  reason: Part (b) asks whether $a b a^{-1} b^{-1}$ is a proper power, a term defined in that theorem's statement.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (d) says one of $u, v$ is a power of the other, so integer powers must be understood.

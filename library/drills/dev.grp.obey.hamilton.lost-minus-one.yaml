@@ -56,7 +56,8 @@ piles:
       even permutations of four points. Which is the first line that does not follow?
     lines:
     - In $A_4$ take $a = (1\,2\,3)$ and $b = (2\,3\,4)$. Then $ab = (1\,2)(3\,4)$, and the three rules hold.
-    - The two elements generate $A_4$.
+    - The two elements lead from each point to each other one, and the three powers of $a$ leave $4$ in its place. So they
+      generate at least $4 \cdot 3 = 12$ even permutations, that is, $A_4$.
     - So there is a homomorphism of the group onto $A_4$.
     - As the rules of the group hold in $A_4$, the homomorphism is an isomorphism.
     answer: 3
@@ -88,7 +89,8 @@ piles:
   title: Mirrors and rotations
   show: 2
   place: after the reflections of a line
-  note: '*Alternate and count.* A word in two mirrors is known by its first letter and its length.'
+  note: '*Alternate and count.* Cancel equal letters that stand side by side. Then the letters alternate, and a nonempty word
+    is known by its first letter and its length. The empty word is $e$.'
   items:
   - id: dev.grp.obey.hamilton.lost-minus-one/mirror-orders
     marks:
@@ -142,10 +144,10 @@ piles:
     answer:
     - 0
     - 2
-    explanation: By von Dyck's theorem it is an image of the group with these two rules. If $n$ is the order of $xy$, then
-      $x$ and $y$ obey the rules of $D_n$, so there are at most $2n$ elements. The powers of $xy$ are $n$ of them. If $x$
-      were a power of $xy$, it would commute with $xy$, so $xy$ would be equal to $yx$ and $n = 2$. Then $x$ would be $e$
-      or $xy$, and both are impossible. So $x$ is a further element, and there are $2n$.
+    explanation: By von Dyck's theorem it is an image of the group with these two rules. Let $n$ be the order of $r = xy$.
+      Then $y = xr$ and $xrx = yx = r^{-1}$, so every word becomes $r^k$ or $r^kx$. The $n$ powers of $r$ are a cyclic group,
+      and such a group has at most one element of order two. If $x$ were in it, $y = xr$ would be in it too. So $x$ is not
+      a power of $r$, and the $n$ elements $r^kx$ are new. Together there are $2n$. This also holds for $n = 2$.
     lean:
       status: open
       scope: To be written.

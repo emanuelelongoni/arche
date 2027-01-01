@@ -15,3 +15,22 @@ references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
 - grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways
 - grp.actions.false-conjugate-inside-means-normalises
+requires:
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+  capability: recognise
+  reason: The stabiliser proof compares one invariant and finds the conjugating element as the image of the base point.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways
+  capability: recognise
+  reason: The two-maps proof uses equivariant maps in both directions and obtains the inclusions $a^{-1}Ha \le K$ and $b^{-1}Kb \le H$.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: state
+  reason: The comparison is between proofs of the criterion for coset actions to be isomorphic through the conjugacy class of a subgroup.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser proof uses that an isomorphism of actions carries a stabiliser to a stabiliser.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The inclusions compare the conjugate subgroups $a^{-1}Ha$ and $b^{-1}Kb$ with $K$ and $H$.
+- atom: grp.actions.maps-between-coset-spaces
+  capability: apply
+  reason: Part 3 describes every equivariant map between the two coset spaces and gives the inclusions used by the two-maps proof.

@@ -13,3 +13,10 @@ source:
 references:
 - grp.free.hopfian
 - grp.free.hopfian.proof-permute-the-subgroups-of-each-index
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The claim concerns a homomorphism from a free group to itself, so the definition of a free group is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The term homomorphism describes the map in the statement, so the definition of a group homomorphism is needed.

@@ -17,3 +17,10 @@ source_proof_group:
 - grp.zoo.a4-normal-subgroups.proof-run-through-the-lattice
 references:
 - grp.zoo.a4-automorphisms
+requires:
+- atom: grp.zoo.a4-normal-subgroups.proof-unions-of-classes
+  capability: read
+  reason: The comparison contrasts the class-size proof, which uses the class sizes and shows that a normal subgroup of order $4$ must be $V$.
+- atom: grp.zoo.a4-normal-subgroups.proof-run-through-the-lattice
+  capability: read
+  reason: The comparison contrasts the subgroup-testing proof, which needs the lattice and describes how the order-$2$ and order-$3$ subgroups are permuted.

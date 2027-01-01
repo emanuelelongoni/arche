@@ -13,3 +13,22 @@ source:
 refutes: grp.sylow.false-maximal-p-subgroups-in-infinite-groups
 references:
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The construction takes complex numbers under multiplication, so the arithmetic of complex numbers is needed.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Products and inverses again belonging to $G$ show that $G$ is a group by the subgroup tests.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The step that $x^r - 1$ has at most $r$ complex roots is the root bound for a nonzero polynomial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $z^r = 1$ for every element $z \in F$ of the subgroup of order $r$.
+- atom: grp.zoo.complex-nth-roots-form-cyclic-group
+  capability: apply
+  reason: The group $\mu_r$ of complex $r$-th roots of unity has an element of order $r$, and together with the root bound it is exactly $F$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $z^{2^k} = 1$ forces the order of $z$ to divide $2^k$, hence to be a power of $2$.

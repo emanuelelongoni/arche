@@ -19,6 +19,25 @@ techniques:
 references:
 - grp.extensions.focal-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The elements $(1\,2)$ and $(1\,2\,3)$ in $S_3$ show the failure of commuting, and $A_3$ has order $3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G=S_3\times C_3$ and its subgroup $P=A_3\times C_3$ are read in coordinates from the direct product.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index $2$ of $P=A_3\times C_3$ makes it normal, hence $N_G(P)=G$.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The factor $S_3\times\lbrace e\rbrace$ is normal of index $3$ and is the kernel of the projection onto $C_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The construction must exhibit a Sylow $p$-subgroup; $P=A_3\times C_3$ of order $9$ is the Sylow $3$-subgroup here.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Writing $N_G(P)=G$ uses the normaliser of $P$ once $P$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -22,6 +22,16 @@ references:
 - grp.order.inductive-properties-of-subgroups
 - grp.order.zorn
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: The maximal member $M$ required in part (a) is produced by Zorn's lemma applied to the ordered family of subgroups not containing $x$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: To see that the union $U$ is a subgroup, the argument checks that $ab^{-1}$ lies in $U$ whenever $a,b \in U$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample uses $G = V_4 = \lbrace e, a, b, ab \rbrace$ and its subgroups $\langle a \rangle$ and $\langle b \rangle$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]].'

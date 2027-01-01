@@ -14,3 +14,19 @@ source:
   last: 361
 references:
 - grp.actions.polya-enumeration
+requires:
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: The polynomial $Z(C_6) = \frac16(a_1^6 + a_2^3 + 2a_3^2 + 2a_6)$ fixes the variables used in the enumeration.
+- atom: grp.actions.polya-enumeration
+  capability: apply
+  reason: It turns $Z(C_6)$ into the displayed polynomial in $b$ and $w$ before the coefficients are read off.
+- atom: grp.actions.necklace-count.proof-cycles-of-a-rotation
+  capability: apply
+  reason: The cycle index $Z(C_6)$ comes from counting the cycles of each rotation of the six beads.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The coefficient of $b^2 w^4$ in $(b + w)^6$ is $\binom62 = 15$, and similarly for the other powers.
+- atom: comb.count.binomial
+  capability: read
+  reason: The calculations write coefficients as $\binom62 = 15$ and $\binom31 = 3$.

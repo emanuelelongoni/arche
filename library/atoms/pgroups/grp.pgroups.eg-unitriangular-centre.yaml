@@ -17,3 +17,16 @@ source:
   first: 296
   last: 306
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $U$ in this example is the group of $n \times n$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The products $M E_{i,i+1}$ and $E_{i,i+1} M$ and the comparison of their rows and columns use matrix multiplication.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The displayed identity $Z(U)=\lbrace I+aE_{1n}:a\in\mathbb{F}_p\rbrace$ is a description of the centre of the group $U$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The closing observation that $U$ attains the lower bound $|Z|\ge p$ applies the theorem that a finite $p$-group has a non-trivial centre.

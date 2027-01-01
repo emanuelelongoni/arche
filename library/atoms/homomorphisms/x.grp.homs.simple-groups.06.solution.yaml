@@ -21,23 +21,55 @@ source:
 solves: x.grp.homs.simple-groups.06
 techniques:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
-  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order
-    $4$ or $6$; [[tech.assemble-from-normal-subgroup-and-quotient]] for (b) and (e), where generators,
-    or the order, are put together from $K$ and from $A/K$.'
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order $4$ or $6$;
+    [[tech.assemble-from-normal-subgroup-and-quotient]] for (b) and (e), where generators, or the order, are put
+    together from $K$ and from $A/K$.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order
-    $4$ or $6$; [[tech.assemble-from-normal-subgroup-and-quotient]] for (b) and (e), where generators,
-    or the order, are put together from $K$ and from $A/K$.'
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order $4$ or $6$;
+    [[tech.assemble-from-normal-subgroup-and-quotient]] for (b) and (e), where generators, or the order, are put
+    together from $K$ and from $A/K$.'
 references:
 - grp.free.schreier-lemma
 - grp.homs.eg-extension-closed-classes
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The witness in part (a) is $V_4 = \lbrace e, a, b, ab \rbrace$, which is not cyclic because no element has order $4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of order $2$ or $3$ are cyclic, which identifies the subgroups and quotients in the witnesses.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroups $K$ used in $V_4$, $C_4$ and $C_6$ are normal because those groups are abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The quotients by $K$ in $C_4$ and $C_6$ are formed inside abelian groups because these cyclic groups are abelian.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the subgroups $\langle c^2 \rangle$ of $C_4$ and the subgroup of order $3$ in $C_6$ used in parts (c) and (d).
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) uses the coset multiplication rule $g^m K = (gK)^m$ and reads $gK = wK$ as membership of $w^{-1}g$ in $K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (e) uses $|A| = |K|\,|A/K|$, and it also gives the sizes of the quotients in the examples.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: Part (b) expresses finite generation by $K = \langle x_1, \dots, x_k \rangle$ and $A/K = \langle y_1 K, \dots, y_l K \rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $B = \langle x_1, \dots, x_k, y_1, \dots, y_l \rangle \le A$ and its containing $K$ are used to prove $A = B$.
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order $4$ or
-    $6$; [[tech.assemble-from-normal-subgroup-and-quotient]] for (b) and (e), where generators, or the
-    order, are put together from $K$ and from $A/K$.'
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (d), all of order $4$ or $6$; [[tech.assemble-from-normal-subgroup-and-quotient]]
+    for (b) and (e), where generators, or the order, are put together from $K$ and from $A/K$.'
   related_uses:
-  - '[[grp.homs.eg-extension-closed-classes]]; Exercise 7, for torsion groups; [[grp.free.schreier-lemma]],
-    which goes the other way, from a group to a subgroup of finite index.'
+  - '[[grp.homs.eg-extension-closed-classes]]; Exercise 7, for torsion groups; [[grp.free.schreier-lemma]], which
+    goes the other way, from a group to a subgroup of finite index.'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ClosedUnderExtensions.lean
+  declaration: Arche.Lessons.EasyPieces.ClosedUnderExtensions.main
+  scope: 'For groups in Type: the five answers, each as closure or non-closure of the class under extensions, with
+    the witnesses of the text for (a), (c) and (d).'

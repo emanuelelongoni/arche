@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis and the bound use the finite index $[G:H]$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim concerns finite generation of $H$ and $G$ and the inequality for $d(G)$.

@@ -14,6 +14,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: The function $f$ and Ackermann's function are computed by a register machine, so its registers and steps are the setting of both parts.
+- atom: logic.diagonal.ackermann
+  capability: read
+  reason: Part (b) names Ackermann's function $A$, the computable function that is not primitive recursive and against which a primitive recursive bound on the number of steps is tested.
 exercises:
 - atom: logic.machines.one-search
   capability: apply

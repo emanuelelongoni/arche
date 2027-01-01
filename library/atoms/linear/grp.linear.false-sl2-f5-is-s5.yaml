@@ -11,3 +11,13 @@ source:
   first: 751
   last: 759
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The false statement concerns the group $SL_2(\mathbb{F}_5)$ of determinant-one matrices.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted order $120$ of $SL_2(\mathbb{F}_5)$ is needed to understand the size of the group said to be $S_5$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The statement asserts an isomorphism between $SL_2(\mathbb{F}_5)$ and $S_5$, so the meaning of group isomorphism is required.

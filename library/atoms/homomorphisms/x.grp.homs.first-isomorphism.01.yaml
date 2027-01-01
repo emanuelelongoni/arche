@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_n(\mathbb{R})$ and $GL_2(\mathbb{F}_p)$ as groups of invertible matrices over the stated fields.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: It defines the determinant and tells when a matrix is invertible, as needed for $SL_n(\mathbb{R})$ and the determinant-$1$ condition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks to show that $SL_n(\mathbb{R})$ is a normal subgroup of $GL_n(\mathbb{R})$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) uses the quotient group $GL_n(\mathbb{R})/SL_n(\mathbb{R})$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for an isomorphism from that quotient to the non-zero real numbers under multiplication.
+- atom: ring.witt.field
+  capability: read
+  reason: The problem works with the field $\mathbb{F}_p$ with $p$ elements and with multiplicative inverses or determinants in fields.

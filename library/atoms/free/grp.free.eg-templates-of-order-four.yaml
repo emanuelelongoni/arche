@@ -19,3 +19,19 @@ source:
 references:
 - grp.free.normal-forms-bound-order
 - grp.zoo.v4
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: It defines templates and what it means for a group to fit one, which is the comparison between $T_1$ and $T_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the exact order condition used to pass between $\lvert a \rvert = 2$ and $a^2 = e$ once $a \ne e$.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: It turns the normal forms $e, a, b, ab$ into the bound $\lvert G \rvert \le 4$ for any group fitting $T_2$.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: It supplies the Klein four-group $V_4$ that fits $T_2$ with $a$ and $b$ any two distinct non-identity elements.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: It makes a one-generator group satisfying $a^4 = e$ cyclic of order dividing $4$, and determines the squares in $C_4$.

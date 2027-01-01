@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: apply
+  reason: The computation of $g'(z)=\frac1{(cz+d)^2}$ and the use of $\frac{|(g\circ\gamma)'|}{\operatorname{Im}(g\circ\gamma)}$ require the complex derivative of a holomorphic function.
+- atom: ana.integral.continuous
+  capability: read
+  reason: The integrands such as $\frac{|\gamma'|}{\operatorname{Im}\gamma}$ are continuous on the pieces of the path, so the integrals defining the lengths exist.
+- atom: grp.homs.circle-models
+  capability: read
+  reason: Writing $a=\cos\alpha$ and $c=-b=\sin\alpha$ from $a^2+c^2=1$ uses the circle parametrisation of rotations.
 proves: geo.hyperbolic.half-plane
 parts:
 - id: idea

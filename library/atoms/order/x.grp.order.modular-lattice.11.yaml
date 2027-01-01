@@ -15,3 +15,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The definition of a chain and its length is what the chief series in part (a) and the maximal chains in $\operatorname{Sub}(P)$ in part (b) are measured by.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A chief series is required to consist of normal subgroups of $G$, so the meaning of normality is already needed in the question.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The subgroup lattice of $P$ supplies the setting for the length $d(H)$ and the meet-and-join formula in part (b).

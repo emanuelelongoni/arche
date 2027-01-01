@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The condition $H^1(Q,A)\ne 0$ uses the first cohomology group defined through derivations.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: It defines $Q$-modules and the second cohomology group $H^2(Q,A)$ used in the question.
+- atom: grp.products.complement
+  capability: read
+  reason: It asks for all complements of $A$ in $A\rtimes Q$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: It asks for the conjugacy classes of those complements as subgroups.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The question forms $A \rtimes Q$ externally from a $Q$-module $A$, and this definition gives its pairs and multiplication.

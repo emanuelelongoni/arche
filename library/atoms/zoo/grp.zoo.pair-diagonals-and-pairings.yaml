@@ -50,3 +50,22 @@ source:
 references:
 - grp.zoo.s4-cube
 - grp.zoo.s4-quotient-by-v4
+requires:
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The rotations of the cube in Case 1 are described as signed permutation matrices of determinant $1$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The permutations in both tables are written in cycles and sorted by cycle type.
+- atom: grp.actions.action
+  capability: read
+  reason: Both cases are actions of a group of order $24$ on a small set.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Each action is read as a homomorphism to a symmetric group, with its kernel and image.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It gives $24$ as the size of the kernel times the size of the image, as in $24 = 4 \cdot 6$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The kernel in Case 2 is the normal four-group $V$ of $S_4$.

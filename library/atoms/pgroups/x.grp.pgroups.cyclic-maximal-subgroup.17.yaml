@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks for the number of conjugacy classes of each group.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: It supplies the four families of order $2^n$ whose class numbers are asked for.
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: It supplies $M_{p^n}$ for odd $p$, the remaining group in the question.

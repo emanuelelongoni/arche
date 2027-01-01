@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The two groups are semidirect products with specified cyclic factors and twists.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The task asks for the conjugacy classes in each group.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: It also asks for the class equation of each group.

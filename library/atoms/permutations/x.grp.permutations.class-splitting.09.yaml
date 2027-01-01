@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The argument and the question concern conjugacy classes in $A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Step 1 treats the fixed points of $(1\,2\,3)$ as cycles of length $1$, so the definition of cycles and fixed points is needed.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Steps 3 and 4 reason with even and odd permutations and with even powers of cycles.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: Step 4 speaks of the class of $x$ in $S_5$ being the union of two classes of $A_5$, which is the parity-based class relation defined there.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Step 2 speaks of permutations commuting with $x$, so the meaning of commuting elements is needed.

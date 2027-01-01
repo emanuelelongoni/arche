@@ -29,3 +29,28 @@ source:
   last: 165
 references:
 - grp.pgroups.counting-subgroups
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The cyclic group $C_8$ has the single involution $c^4$ and the four cyclic subgroups listed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ has the single involution $-1$ and its three subgroups of order $4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_4\times C_2$ is written with generators $a$ of order $4$ and $b$ of order $2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ has five involutions, namely $r^2$ and the four reflections $s,rs,r^2s,r^3s$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The comparison sorts all four groups by the number of involutions, that is, elements of order $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument about a central involution $u$ and a central element of a finite $2$-group uses the centre $Z(G)$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A non-trivial finite $2$-group is used to have a non-trivial centre.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: The non-trivial centre has even order, so it contains a central involution $u$.

@@ -12,3 +12,22 @@ source:
   last: 357
 references:
 - grp.abelian.subgroup-and-quotient-types
+requires:
+- atom: grp.abelian.subgroup-and-quotient-types
+  capability: apply
+  reason: The type criterion immediately excludes $C_4 \times C_4$ as a subgroup or quotient of $G$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The types $(3,1,1)$ and $(2,2)$ are written in the elementary-divisor terminology.
+- atom: grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers.comparison
+  capability: apply
+  reason: The direct computation uses the formula quoted in this comparison for the number of factors of order at least $p^k$.
+- atom: grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+  capability: apply
+  reason: The quotient obstruction quotes Step 3 of this proof for the upper bound on the quotient powers.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The sets $G^2$ intersected with $G[2]$ and $K^2$ intersected with $K[2]$ are the power and torsion subgroups defined there.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The example compares the exponents $4$ and $8$, so the definition of exponent is needed.

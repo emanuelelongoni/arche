@@ -21,3 +21,16 @@ task:
   form: find-flaw
 references:
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The notation $|a| = m$, $|b| = n$, and $|z|$ refers to the order of an element.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The argument uses the powers $(ab)^k$, $a^k$, and $b^{-k}$.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: Step (4) invokes the theorem to claim that $|z|$ divides $|a| = m$ and $|b| = n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: Step (6) passes from $a^k = e$ and $b^k = e$ to $m \mid k$ and $n \mid k$.

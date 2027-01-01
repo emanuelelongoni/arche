@@ -21,3 +21,19 @@ references:
 - grp.abelian.isomorphism-criterion
 - grp.zoo.heisenberg-p
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim says that equality of the element-order statistics forces the two finite groups to be isomorphic, so the definition of isomorphism is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statistic being compared is the number of elements of each order, which requires the definition of element order.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The first witness is the Heisenberg group of order $27$, whose matrix definition is needed to write its elements and check the products.
+- atom: grp.zoo.elementary-abelian
+  capability: recognise
+  reason: The comparison group is the product of three cyclic groups of order 3, and seeing it as an elementary abelian $3$-group gives every nonidentity element order 3.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The witness computes with upper triangular matrices and their powers, so the definition of upper triangular matrix groups is needed.

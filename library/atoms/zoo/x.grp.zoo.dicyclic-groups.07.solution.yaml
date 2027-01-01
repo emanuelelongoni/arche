@@ -20,6 +20,25 @@ references:
 - grp.products.crt
 - grp.zoo.dicn-small-and-odd-cases
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The reading of the powers of $a^2$ as the elements $a^m$ with $m$ even modulo $2n$ starts from the standard pair of generators of $\mathrm{Dic}_n$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order $2n$ of $a$ decides whether $a^n$ is a power of $a^2$, and this is exactly what changes with the parity of $n$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: When the intersection is $\{e,a^n\}$, the product count is $n\cdot 4/2=2n$.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: Part 4 shows that the conclusion fails for even $n$, while part 3 is exactly the argument when $n$ is odd.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: The correctness of the assertion about $a^2$ generating a normal subgroup comes from testing normality on the generators.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The final assertion is correct because the recognition theorem turns a normal subgroup with trivial intersection and full product into an internal semidirect product.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the two subgroups meet

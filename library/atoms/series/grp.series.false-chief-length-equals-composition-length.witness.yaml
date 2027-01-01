@@ -14,3 +14,13 @@ refutes: grp.series.false-chief-length-equals-composition-length
 references:
 - grp.series.chief-factor-structure
 - grp.series.false-chief-factors-are-simple
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The witness displays the chief series $A_4 > V_4 > 1$ and reads off its length $2$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The witness displays the composition series $A_4 > V_4 > \langle a \rangle > 1$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The length $3$ of the displayed composition series is its composition length.

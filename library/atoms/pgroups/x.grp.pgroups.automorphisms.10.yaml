@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim concerns every $p$-group $G$ of order at least $p^3$ and the groups of order $p^2$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The divisibility concerns $\lvert\operatorname{Aut}(G)\rvert$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: read
+  reason: The phrase both groups of order $p^2$ refers to $C_{p^2}$ and $C_p\times C_p$.

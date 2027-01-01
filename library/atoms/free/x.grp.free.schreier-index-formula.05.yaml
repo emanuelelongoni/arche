@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The question concerns $F_3$, $F_2$ and the number of index-$2$ subgroups in $F_n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question counts subgroups of index $2$, index $3$ and index $5$.

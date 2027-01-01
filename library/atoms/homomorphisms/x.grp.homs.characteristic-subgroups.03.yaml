@@ -20,3 +20,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Each item asks whether the displayed subgroup is characteristic in the group named.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Items (a) and (b) are set in $S_3$, the symmetric group on three points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Item (a) asks about $A_3$, the alternating group inside $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Item (b) uses the cycle notation $(1\,2)$ for a transposition.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Items (b), (e) and (f) write $\langle (1\,2) \rangle$ and $\langle r \rangle$ for the subgroup formed by the powers of one element.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Items (e) and (f) are set in the dihedral group $D_n$ of order $2n$, with its rotation subgroup $\langle r \rangle$.

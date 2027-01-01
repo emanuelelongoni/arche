@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The notation $U_n(\mathbb{F}_p)$ in the claimed proof denotes the upper unitriangular matrix group introduced there.
+- atom: grp.linear.superdiagonal-filtration
+  capability: read
+  reason: The phrase strictly upper triangular matrix in the argument is understood through the level one of this filtration.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The claim that $U_n(\mathbb{F}_p)$ has exponent $p$ uses the definition of the exponent of a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion that $E_{12}(1)$ has order exactly $p$ uses the definition of the order of an element.
+- atom: grp.linear.elementary-matrix-relations
+  capability: read
+  reason: The element $E_{12}(1)$ named in the claimed proof is the elementary transvection written in this notation.

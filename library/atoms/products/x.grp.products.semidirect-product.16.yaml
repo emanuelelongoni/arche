@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group is written as a semidirect product with a twist whose order modulo $p$ is $q$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement asks to count elements of orders $1$, $p$ and $q$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The phrase order modulo $p$ uses the multiplicative group of invertible residue classes.

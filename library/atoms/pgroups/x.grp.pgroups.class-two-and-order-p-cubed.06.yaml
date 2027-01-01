@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The problem states $G' \le Z(G)$ and deals with the image in $G'$, so the derived subgroup must be defined.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The map is $y \mapsto [x,y]$, so commutators must be defined.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The standing hypothesis $G' \le Z(G)$ uses the centre $Z(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) and (b) speak of a homomorphism, its kernel and image, so these notions are needed.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (a) identifies the kernel with $C_G(x)$, so the centraliser must be defined.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part (b) identifies the conjugacy class of $x$ with a set of the form $I_x x$, so conjugacy classes must be defined.

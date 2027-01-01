@@ -12,3 +12,10 @@ source:
   last: 332
 refutes: grp.permutations.false-order-is-product-of-lengths
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: By the definition, the order of $(1\,2)(3\,4)$ is its least positive exponent; its square is $e$ and it is not the identity, so its order is $2$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The assertion that $(1\,2)(3\,4)$ has cycle lengths $2$ and $2$ is read from the cycle type defined there.

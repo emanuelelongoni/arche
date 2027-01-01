@@ -19,3 +19,25 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The proof manipulates the copies $\widehat N$ and $\widehat H$ inside $N \rtimes_\varphi C_p$ and $N \rtimes_\psi C_p$.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The conclusion to be completed is the equivalence $\varphi\sim\psi$ of the two actions.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Step 5 invokes part 2 of the criterion to turn the adjusted isomorphism into the relation $\psi_{\beta(h)}=\alpha\varphi_h\alpha^{-1}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis is an isomorphism $\theta:G\to G'$ between the two semidirect products.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Every element of $N$ has order dividing $|N|$, so every element of $\widehat{N}$ satisfies $u^{|N|}=e$; conversely, the $C_p$-coordinate of an element with $u^{|N|}=e$ is killed by $|N|$, hence is the identity because $p$ does not divide $|N|$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the equation $u^{|N|}=e$ and element orders, so $\theta(\widehat N)=\widehat N$ and $\theta(\widehat H)$ has order $p$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Step 4 replaces $\theta$ by its conjugate by $g$, using the operation $gHg^{-1}$ on subgroups.

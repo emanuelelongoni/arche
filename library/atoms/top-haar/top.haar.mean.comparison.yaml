@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.haar.mean
+  capability: read
+  reason: The comparison concerns the unique translation-invariant mean on a compact group and the limits of averages of translates.
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: The exchange of left and right translations works because left and right translations centralise each other.
+- atom: top.base.dense
+  capability: read
+  reason: The random walk proof is said to use possible steps that are dense in $G$.
 compares:
 - top.haar.mean.proof
 - top.haar.mean.proof-by-random-walk

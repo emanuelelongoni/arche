@@ -19,3 +19,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The hypothesis calls $G$ perfect, so the meaning of perfectness for a finite group is part of the question.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action is assumed faithful, so a reader must know that faithfulness excludes nontrivial elements acting trivially.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The assumption that the action is primitive is stated through the absence of blocks, so blocks must be understood.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The order of a point stabiliser is the quantity restricted in both the prime-power and product-of-two-primes cases.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusions ask that $G$ be simple, so the defining condition on normal subgroups is needed.

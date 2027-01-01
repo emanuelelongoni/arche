@@ -24,6 +24,28 @@ references:
 - grp.order.equivalence-from-subset
 - grp.order.kernel-of-a-map
 - tech.fibres-are-cosets
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Part (b) recognises the relation $f(x)=f(y)$ as the kernel of the map $f$, so it is an equivalence relation with the non-empty fibres as classes.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: Part (b) applies the theorem on relations defined by a subset to conclude that $N$ is a subgroup and that its classes are $xN$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) uses that $N$ is a subgroup when it turns $x y^{-1}\in N$ into membership in the right coset $Nx$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (c) identifies the classes of $x y^{-1}\in N$ as the right cosets $Nx$.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Part (c) passes from equality of the two relations to equality of the two coset partitions.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: Part (c) uses that equality of the left and right coset partitions gives the condition $gNg^{-1}=N$ for every $g$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Parts (a) and (c) use $f(a^{-1})=f(a)^{-1}$ when computing $f(x^{-1}y)$ and $f(xy^{-1})$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

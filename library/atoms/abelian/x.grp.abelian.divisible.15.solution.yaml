@@ -29,6 +29,25 @@ references:
 - grp.pgroups.elementary-abelian-complements
 - tech.split-with-a-section
 - x.grp.abelian.smith-normal-form.14
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The internal direct sum $G=D\oplus R$ gives $D\cap R=0$, and for a complement $C$ the direct sum $G=D\oplus C$ gives the unique writing $r=d+c$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: '$R_h$ is a subgroup because it is the image of the homomorphism $r\mapsto r+h(r)$.'
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The theorem gives $|\mathbb{Z}(2^\infty)[4]|=4$, corresponding to the four possible images of $1$ in part (b).
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: A homomorphism from $\mathbb{Z}/4$ is determined by the image of $1$, which must be killed by $4$, turning the count into $|\mathbb{Z}(2^\infty)[4]|$.
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: apply
+  reason: The theorem gives $G=dG\oplus R$ with $R\cong G/dG$, reducing part (c) to counting homomorphisms from $R$ to $dG$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Composing with the isomorphism $G/dG\to R$ and its inverse matches homomorphisms $R\to dG$ with homomorphisms $G/dG\to dG$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]]: a complement is the image of a map $r \mapsto r + h(r)$ that splits

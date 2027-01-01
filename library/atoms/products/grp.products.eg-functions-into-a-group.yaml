@@ -18,3 +18,16 @@ source:
   last: 421
 references:
 - grp.products.infinite-direct-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The identification of $G^X$ under pointwise multiplication with the direct product of copies of $G$ is quoted from part 4.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The final bullet identifies the functions equal to $e$ outside a finite set as the direct sum over $X$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The count of $36$ functions from the two-point set into $S_3$ uses the number of elements of $S_3$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: The bullet on real functions needs continuity and the closure of continuous functions under sums and negatives.

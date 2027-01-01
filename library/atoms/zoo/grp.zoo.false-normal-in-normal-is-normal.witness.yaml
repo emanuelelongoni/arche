@@ -14,6 +14,10 @@ refutes: grp.zoo.false-normal-in-normal-is-normal
 references:
 - grp.homs.characteristic-subgroup
 - grp.zoo.d4-normality-not-transitive
+requires:
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: state
+  reason: The theorem states that $\langle s\rangle\trianglelefteq K_1\trianglelefteq D_4$ while $\langle s\rangle\ntrianglelefteq D_4$, the chain that refutes the claim.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.normal_not_transitive

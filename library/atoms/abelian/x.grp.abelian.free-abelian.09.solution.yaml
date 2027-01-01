@@ -18,6 +18,13 @@ references:
 - grp.abelian.divisible-group
 - grp.abelian.surjection-onto-free-splits.proof-lift-a-basis
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The explanation uses that $f$ is a homomorphism and that the expression is $f(a)-f(s(f(a)))$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Preservation of inverses is what lets $f$ carry a difference to the difference $f(a)-f(s(f(a)))$ in the displayed equality.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]].'

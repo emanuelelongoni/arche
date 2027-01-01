@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The group $G$ is assumed to be finite solvable, so the reader must know what is meant by solvable.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $H$ is a Hall $\pi$-subgroup of $G$, so the definition of a Hall subgroup is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The statement contains $N_G(H) \le L \le G$ and asks to prove $N_G(L) = L$, so normalisers must be understood.

@@ -15,3 +15,25 @@ source_proof_group:
 - grp.zoo.s3-classes-and-centre.proof-cycle-types
 - grp.zoo.s3-classes-and-centre.proof-centralisers-of-the-generators
 references: []
+requires:
+- atom: grp.zoo.s3-classes-and-centre.proof-cycle-types
+  capability: reconstruct
+  reason: This is the cycle-type proof compared, which imports the theorem about symmetric groups and reads the answer off.
+- atom: grp.zoo.s3-classes-and-centre.proof-centralisers-of-the-generators
+  capability: reconstruct
+  reason: This is the centraliser proof compared, which uses the relations, the normal form of the data sheet and orbit-stabiliser.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The comparison concerns the two proofs of the theorem on the classes and centre of the three-letter symmetric group.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The centraliser proof uses the relations and the normal form of the data sheet involving a $3$-cycle and a transposition.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser proof reports how many elements commute with a $3$-cycle and with a transposition, so centralisers are the sets whose sizes are measured.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The cycle-type proof is described as importing the theorem on conjugacy by cycle type in all symmetric groups.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The centraliser proof uses the orbit-stabiliser theorem to turn the sizes of centralisers into class sizes.

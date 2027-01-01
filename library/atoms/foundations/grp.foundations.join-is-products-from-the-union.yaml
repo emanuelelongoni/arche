@@ -14,3 +14,10 @@ source:
   last: 181
 references:
 - grp.foundations.false-join-is-product-set
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The theorem describes the join of a family of subgroups, so the definition of the join is used.
+- atom: grp.foundations.generalised-associativity
+  capability: read
+  reason: The products $u_1 u_2 \cdots u_n$ of arbitrary finite length need the theorem that their bracketing does not matter.

@@ -18,6 +18,25 @@ references:
 - grp.foundations.maximal-subgroup
 - grp.order.false-every-group-has-maximal-subgroup
 - grp.order.false-one-maximal-subgroup-infinite
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis and conclusion speak of a maximal subgroup $M\ne G$ with no subgroup $L$ satisfying $M<L<G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 1 quantifies over every automorphism $f$ of $G$, and the conjugation conclusion also concerns automorphisms of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusions $f(M)=M$ and $g M g^{-1}=M$ express that $M\trianglelefteq G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 3 speak of the quotient $G/M$ as a group and of its order or cyclicity.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 2 says $G/M$ is cyclic of prime order and part 3 characterizes $G$ as cyclic of order $p^k$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 3 imposes that $G$ is finitely generated before concluding that it is cyclic of prime-power order.
 relations:
 - relation: uses
   target: grp.homs.simple-abelian

@@ -12,3 +12,10 @@ source:
   last: 363
 references:
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The definition tells why $12$ is greatest in the first divisor set and why $4$ and $9$ are maximal in the second.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: Statement 2 rules out a greatest element as soon as the two elements $4$ and $9$ are both maximal.

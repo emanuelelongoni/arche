@@ -18,6 +18,19 @@ references:
 - grp.permutations.landau-function
 - grp.permutations.minimal-degree
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed elements and the cycle lengths $\ell_1,\dots,\ell_r$ are read in cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The displayed elements have order $m$ because $\operatorname{lcm}(\ell_1,\dots,\ell_r)=m$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The power of $p$ in an lcm is the largest power of $p$ dividing one of the numbers, so $p^a$ divides some $\ell_i$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: For a fixed $\ell_i$, the assigned prime powers are coprime, so Euclid's lemma gives that their product divides $\ell_i$.
 annotations:
   technique_note:
   - None from the registry. The solution splits $m$ into prime powers and compares a product with a sum;

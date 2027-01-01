@@ -25,6 +25,28 @@ references:
 - grp.series.minimal-normal-subgroup-exists
 - grp.zoo.a5-automorphisms
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: With $N_G(N)=G$ it represents $g\mapsto c_g$ on $N$ as a homomorphism $G\to\operatorname{Aut}(N)$ with kernel $C_G(N)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It makes the image of the restricted map a subgroup of $\operatorname{Aut}(N)$.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Its first part finds a minimal normal subgroup inside $C_G(N)$ whenever $C_G(N)\ne1$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Since the kernel is $C_G(N)=1$, it makes the map injective and hence an isomorphism onto a subgroup of $\operatorname{Aut}(N)$.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: It identifies the images of elements of $N$ as the inner automorphisms of $N$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It gives $Z(G)\le C_G(N)=1$.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It supplies $G=S_4$, the single minimal normal subgroup $V_4$, and $C_{S_4}(V_4)=V_4\ne1$ for the counterexample.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]. The kernel is shown to be trivial by finding a

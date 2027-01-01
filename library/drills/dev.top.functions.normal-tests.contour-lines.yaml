@@ -4,8 +4,8 @@ piles:
   title: Read the height
   show: 2
   place: after the proof that the height is continuous
-  note: '*In which sets does the point lie?* The height is the greatest lower bound of their numbers. It belongs to the numbers
-    that may not be reached.'
+  note: '*In which sets does the point lie?* The height is the greatest lower bound of their numbers, and $1$ if the point
+    lies in none of them. It belongs to the numbers that may not be reached.'
   items:
   - id: dev.top.functions.normal-tests.contour-lines/height-of
     marks:
@@ -95,7 +95,8 @@ piles:
     - For all other $t$ this is easy to see. So $f$ is continuous.
     answer: 2
     explanation: The points outside an open set form a *closed* set. Both descriptions before are right. To get open sets
-      one has to use the points outside the closure of $U(r)$, and for this the closures must be nested.
+      one has to use the points outside the closure of $U(r)$. For this the closure of $U(r)$ must lie in $U(s)$ whenever
+      $r < s$.
     lean:
       status: open
       scope: To be written.
@@ -103,8 +104,8 @@ piles:
   title: Is there room?
   show: 2
   place: after the examples of spaces with and without room
-  note: '*Two closed sets without a common point.* Can they be kept apart by open sets? If so, there is room for a whole scale,
-    and for a function.'
+  note: '*Two closed sets without a common point.* Can they be kept apart by open sets? If this is so for *every* such pair
+    in the space, there is room for a whole scale between any two of them, and for a function.'
   items:
   - id: dev.top.functions.normal-tests.contour-lines/how-many-lines
     marks:
@@ -118,16 +119,17 @@ piles:
       belief: Each round adds one line.
     form: numbers
     question: One begins with the coast at the height $0$ and the summit at the height $1$. In each round one new line is
-      drawn in every gap.
+      drawn in every gap, and its height is the mean of the heights of its two neighbours.
     rows:
     - How many lines are there between coast and summit after $3$ rounds?
-    - After how many rounds is every height known up to $\frac1{100}$?
+    - After how many rounds do neighbouring lines, coast and summit included, for the first time differ in height by at most
+      $\frac1{100}$?
     - How many lines are there then between coast and summit?
     answer:
     - '7'
     - '7'
     - '127'
-    explanation: After $n$ rounds there are $2^n$ gaps and $2^n - 1$ lines, and the heights are known up to $\frac1{2^n}$.
+    explanation: After $n$ rounds there are $2^n$ gaps and $2^n - 1$ lines, and neighbours differ in height by $\frac1{2^n}$.
       We have $2^6 = 64$ and $2^7 = 128$.
     lean:
       status: open
@@ -194,7 +196,7 @@ piles:
     - ''
     - The two distances are $3$ and $1$.
     - ''
-    - Change the height of a point between $0$ and $4$.
+    - Bend the graph between $0$ and $4$, and leave its two ends where they are.
     answer:
     - 0
     - 2

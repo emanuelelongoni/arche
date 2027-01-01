@@ -22,6 +22,25 @@ references:
 - grp.pgroups.maximal-subgroup-count
 - tech.count-by-successive-choices
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The first step turns the homomorphisms counted here into linear maps by the theorem on elementary abelian groups.
+- atom: lin.bases.free
+  capability: apply
+  reason: The images of the basis $e_1,\dots,e_m$ can be chosen freely and determine the map, which gives $(p^n)^m$ homomorphisms.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: 'Injectivity is read from the images of a basis: the map is one-to-one exactly when the image tuple is independent, and surjectivity is treated through the rank.'
+- atom: lin.bases.matrix
+  capability: read
+  reason: The homomorphisms are also counted as $n\times m$ matrices, so the matrix of a linear map between bases is needed.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Surjectivity is detected by the $n$ rows in $\mathbb{F}_p^m$ being independent, using that row rank equals column rank.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: The products of successive choices for independent tuples are supplied by the finite-field count of independent tuples.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'

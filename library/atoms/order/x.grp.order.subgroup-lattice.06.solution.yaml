@@ -45,6 +45,43 @@ references:
 - tech.read-the-hasse-diagram
 - x.grp.order.chains-and-antichains.11
 - x.grp.order.lattice.14
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that a subgroup of prime order has nothing strictly between it and $\lbrace e\rbrace$, so the atoms of $\operatorname{Sub}(G)$ are the subgroups of prime order.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: For $S_3$ the data give the coatoms $T_{12},T_{13},T_{23},A_3$, the same four as atoms, and $A_3$ as the only normal one.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The ten subgroups of $D_4$ give the coatoms $\langle r\rangle,K_1,K_2$, the five atoms of order $2$ and their meet $Z=\langle r^2\rangle$.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It shows that the only normal subgroup of order $2$ in $D_4$ is $Z$ and that every non-trivial normal subgroup contains it.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The six subgroups of $Q_8$ and its single element $-1$ of order $2$ give the coatoms $\langle i\rangle,\langle j\rangle,\langle k\rangle$ and the only atom $\lbrace\pm1\rbrace$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The ten subgroups of $A_4$ give the coatoms $V$ and the four subgroups of order $3$, and the seven atoms of orders $2$ and $3$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroups $\lbrace e\rbrace<V<A_4$ single out $V$ as the only minimal normal subgroup of $A_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The chain $\lbrace e\rbrace<V<A_4<S_4$ of normal subgroups makes $V$ the only minimal normal subgroup of $S_4$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It states that all transpositions generate $S_n$, which is why the atoms of $S_4$ join to $S_4$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The subgroups of $C_{12}$ correspond to the divisors of $12$, which gives the coatoms of orders $6$ and $4$ and the atoms of orders $2$ and $3$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the cyclic group $C_{12}$ every subgroup is normal, so its minimal normal subgroups are the atoms.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: 'It gives the numbers of subgroups of $S_4$ of each order: $9$ of order $2$, $4$ of order $3$, $4$ of order $6$ and $3$ of order $8$, which supply the atoms and the non-$A_4$ coatoms.'
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: the coatoms and atoms are the elements covered by the top and covering

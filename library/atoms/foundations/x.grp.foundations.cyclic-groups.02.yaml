@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question asks for all elements that generate each of the four groups.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Part (a) uses the additive group $\mathbb{Z}/12$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Parts (b) and (c) concern the unit groups $(\mathbb{Z}/7)^\times$ and $(\mathbb{Z}/11)^\times$.
+- atom: lin.turn.fields
+  capability: read
+  reason: Part (d) defines $\mu_8$ as the complex numbers with $z^8=1$, so the complex field enters the question.

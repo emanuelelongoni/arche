@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: '$\mathbb{Z}/4$ is the cyclic group of order $4$ with addition by remainders.'
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for every isomorphism from $\mathbb{Z}/4$ to $\mu_4$.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The set $\mu_4 = \lbrace 1, i, -1, -i \rbrace$ consists of the complex fourth roots of unity, a group under multiplication.

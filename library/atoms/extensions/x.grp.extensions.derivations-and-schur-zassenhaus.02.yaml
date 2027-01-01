@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The question asks whether every derivation $d:Q\to A$ satisfies $d(x^{-1})=-d(x)$.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The action in the definition of a $Q$-module is part of the setting in which a derivation is defined.

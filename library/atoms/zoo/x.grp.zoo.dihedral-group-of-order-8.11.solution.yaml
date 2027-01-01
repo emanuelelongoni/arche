@@ -33,6 +33,31 @@ references:
 - grp.zoo.v4
 - tech.identify-a-quotient-by-a-surjection
 - tech.let-the-group-act
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The subgroups $K_1$ and $K_2$ that occur as kernels are the subgroups of $D_4$ described there.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step from a subgroup of order at least $4$ that is not $D_4$ to its having order $4$, and the exclusion of images of order $8$, use that subgroup orders divide the group order.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The pair of actions gives a homomorphism whose kernel is $K_1 \cap K_2$, and faithfulness is decided by the kernel, which is the permutation representation of an action.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The statement that the image has order $8/2 = 4$ uses the first isomorphism theorem.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The identification $Z(D_4) = \lbrace e, r^2 \rbrace$ and the conclusion $D_4 / Z(D_4) \cong C_2 \times C_2 = V_4$ use this theorem.
+- atom: grp.zoo.d4-fixes-the-centre-of-the-square
+  capability: apply
+  reason: Faithfulness on the corners uses that a symmetry of the square is determined by its permutation of the four corners, so only the identity fixes all four.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The map $\pi$ into $S_2 \times S_2$ is a homomorphism because each of its two components is a homomorphism.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The corner permutations of $r$, $s$, $r^2$, $rs$ and $r^3s$, and the products of these elements, are read from this data sheet.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets for $D_4$

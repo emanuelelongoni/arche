@@ -19,6 +19,13 @@ references:
 - grp.foundations.eg-scalar-multiplication
 - grp.foundations.operation
 - grp.foundations.subgroup
+requires:
+- atom: grp.foundations.operation
+  capability: apply
+  reason: The verdict on every part is tested against the requirement that an operation give a value at every input and stay in the set.
+- atom: lin.singular.dots
+  capability: apply
+  reason: For part (f) the dot product is evaluated on real vectors and the value is a real number rather than a vector in three-space.
 annotations:
   technique_note:
   - None from the registry. Each rule is tested against the definition of an operation.

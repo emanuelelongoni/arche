@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: The statement is formulated with the invariant factors $d_1 \mid \cdots \mid d_r$ and $e_1 \mid \cdots \mid e_s$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) takes a subgroup $H$ of $G$, and part (b) asks about subgroups isomorphic to cyclic products.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) also asks for the corresponding assertion for a quotient group $G/K$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks whether a group has a subgroup isomorphic to $C_4 \times C_4$ or to $C_3 \times C_{18}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The examples in part (b) use the direct products $C_2 \times C_8$, $C_4 \times C_4$, $C_6 \times C_{36}$ and $C_3 \times C_{18}$.

@@ -18,6 +18,13 @@ references:
 - grp.order.hausdorff-maximality
 - grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The witness has three elements $b$, $p$, $q$ and has union not a chain because $p$ and $q$ are incomparable, so the chain property is used.
+- atom: grp.order.poset
+  capability: read
+  reason: The witness states that $b$ lies below $p$ and below $q$ and that $p$, $q$ are incomparable, so the definitions of partial order and incomparability are needed.
 annotations:
   technique_note:
   - None from the registry. The flaw is found with a three-element poset.

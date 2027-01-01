@@ -17,13 +17,13 @@
 .search__kinds {
   display: flex;
   gap: 18px;
-  margin-top: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  align-items: center;
+  flex-wrap: wrap;
 }
 .search__kinds button {
   flex: none;
   padding: 6px 0;
+  min-height: 44px;
   border: 0;
   border-bottom: 1.5px solid transparent;
   background: none;
@@ -46,6 +46,10 @@
 }
 .search__list > li {
   margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
   border-top: var(--hairline) solid var(--rule-strong);
 }
 .search__list > li > a {
@@ -86,4 +90,185 @@
 }
 ::highlight(found) {
   background-color: var(--canopy-tint);
+}
+
+.find-page, .page.library {
+  max-width: 1024px;
+}
+.page.library {
+  padding-top: clamp(18px, 4vw, 48px);
+}
+.library .search__reference {
+  scroll-margin-top: 70px;
+}
+/* The first view of Reference, before the catalogue has loaded: as .fields in app/way/style.css, with room for its choices. */
+.reference-index {
+  columns: 330px 3;
+  column-gap: 48px;
+  margin-top: 60px;
+  font-style: normal;
+}
+.reference-index details {
+  break-inside: avoid;
+  padding: 8px 0 6px;
+  scroll-margin-top: 70px;
+}
+.reference-index summary {
+  cursor: pointer;
+  list-style: none;
+}
+.reference-index summary::-webkit-details-marker {
+  display: none;
+}
+.reference-index summary b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 23px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+}
+.reference-index summary span {
+  display: block;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.reference-index ul {
+  padding: 8px 0 8px 1em;
+}
+.reference-index a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.search .search__guide {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.search__guide b {
+  color: var(--sign);
+  font-weight: 500;
+}
+.search__top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--air);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 0 14px;
+}
+.find-page .search {
+  scroll-margin-top: 65px;
+}
+.find-page .search__top {
+  top: 64px;
+}
+.search__top .input {
+  min-width: 0;
+  min-height: 50px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 11px 20px;
+  background: var(--air-2);
+  font: inherit;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.search__close, .search__add {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  padding: 0 16px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--sign);
+  background: var(--air-2);
+  cursor: pointer;
+}
+.search__add {
+  padding: 0;
+  font-size: 24px;
+}
+.search__add:disabled {
+  cursor: default;
+  background: var(--air-3);
+  font-size: 18px;
+}
+.search__add:hover, .search__close:hover {
+  background: var(--air-3);
+  border-color: var(--canopy);
+}
+.search__reference,
+.search__list > li > a {
+  scroll-margin-top: 96px;
+}
+.find-page :is(.search__reference, .search__list > li > a) {
+  scroll-margin-top: 164px;
+}
+.search__reference {
+  margin-top: 12px;
+}
+.search__top .input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.search__kinds select {
+  display: none;
+}
+@media (max-width: 960px) {
+  .search__kinds button[aria-pressed] {
+    display: none;
+  }
+  .search__kinds select {
+    display: block;
+    margin-left: auto;
+    min-width: 0;
+    max-width: calc(100% - 104px);
+    min-height: 44px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background-color: var(--air-2);
+    border: 1px solid var(--rule-strong);
+    border-radius: 22px;
+  }
+}
+.search__list > li {
+  overflow-wrap: anywhere;
+}
+.search__list .katex-display {
+  overflow-x: auto;
+}
+@media (max-width: 600px) {
+  .search__top {
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .search__top .input {
+    padding-inline: 14px;
+    font-size: 17px;
+  }
+  .search__close {
+    font-size: 16px;
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .search__list > li {
+    gap: 14px;
+  }
+  .search__list > li > a {
+    padding: 12px 6px;
+    margin-inline: -6px;
+  }
 }

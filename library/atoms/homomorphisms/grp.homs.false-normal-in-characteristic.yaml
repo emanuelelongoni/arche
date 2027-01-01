@@ -12,3 +12,10 @@ source:
   last: 478
 references:
 - grp.homs.characteristic-in-normal
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim uses normality of $H$ in $K$ and of $H$ in $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The claim also uses the condition that $K$ is characteristic in $G$.

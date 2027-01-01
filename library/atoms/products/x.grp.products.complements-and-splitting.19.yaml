@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis puts $N$ inside the centre $Z(G)$.
+- atom: grp.products.complement
+  capability: read
+  reason: The question assumes that $H$ is a complement of $N$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Line F concludes that $G$ is the internal direct product of $N$ and $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line G speaks of $G/N$ and of it being abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line G says $G/N$ is abelian and concludes that $H$ is abelian.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Line G uses $H\cong G/N$.

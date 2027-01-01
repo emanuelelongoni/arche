@@ -38,6 +38,34 @@ references:
 - grp.abelian.sum-of-cyclic-groups
 - tech.distinguish-by-an-invariant
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: apply
+  reason: Part 3 rules out (a) because $(0,0,1)$ is nonzero and divisible by every $n\ge1$, rules out (c) and (g), while part 2 handles $\mathbb{Z}[1/2]$.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: apply
+  reason: Part (d) is an external direct sum of cyclic groups by form (ii), and a cyclic basis is used for $\mathbb{Q}^\times$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The decomposition of each positive rational into integer powers of primes in (b), and hence the prime part of the cyclic basis in (f) built on it, relies on unique factorisation of positive integers.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Part (b) concludes that the primes form a basis, so $\mathbb{Q}_{>0}$ is free abelian on the primes, and adding $-1$ gives a cyclic basis in (f).
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The unique writing of a non-zero rational as $\pm 1$ times a positive rational makes $\mathbb{Q}^\times$ the internal direct product of $\lbrace 1, -1 \rbrace$ and $\mathbb{Q}_{>0}$.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part (c) uses that $\mathbb{Q}/\mathbb{Z}$ is divisible as a quotient of $\mathbb{Q}$.
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The exclusions in (c) and (g) use what it means for the nonzero groups $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(2^\infty)$ to be divisible.
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: Part (e) uses part 4 to see that $\mathbb{Z}[1/2]$ is not cyclic because $2\mathbb{Z}[1/2]=\mathbb{Z}[1/2]$.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part (g) identifies $\mathbb{Z}[1/2]/\mathbb{Z}$ with $\mathbb{Z}(2^\infty)$ and takes its divisibility and nontriviality from the theorem.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), (c), (g): the presence of a non-zero element divisible

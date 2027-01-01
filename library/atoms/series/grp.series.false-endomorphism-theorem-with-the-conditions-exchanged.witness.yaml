@@ -12,3 +12,10 @@ source:
   last: 517
 refutes: grp.series.false-endomorphism-theorem-with-the-conditions-exchanged
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The first counterexample uses the ascending chain condition Max, so that condition must be known.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: The witness uses that $\mathbb{Z}$ satisfies Max, which is what makes doubling on $\mathbb{Z}$ a counterexample to the first clause.

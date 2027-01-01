@@ -16,3 +16,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The definition uses matrices in $GL_n(F)$ and conjugacy in $GL_n(K)$, which are the general linear groups defined there.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The notion of a diagonal matrix over $K$ in the question is the diagonal matrix group introduced there.

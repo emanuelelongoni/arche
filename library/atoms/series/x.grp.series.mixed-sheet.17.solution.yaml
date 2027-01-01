@@ -33,6 +33,34 @@ references:
 - grp.series.false-every-group-has-a-minimal-normal-subgroup
 - grp.series.order-from-factors
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Min-n produces the strictly descending sequence in (a), while Max-n is used for the subgroups of $\mathbb{Z}$ in (b).
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: The contradiction in (a) uses that absence of a minimal normal subgroup makes every non-trivial normal subgroup properly contain another one.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: Every subgroup of $\mathbb{Z}$ is $n\mathbb{Z}$, so $n\mathbb{Z}$ properly contains $2n\mathbb{Z}$ for (b) and (e).
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Part 2 makes the order of a group with a chief series of finite factors the finite product of those factor orders.
+- atom: grp.zoo.q-divisibility-consequences
+  capability: apply
+  reason: The divisibility of $\mathbb{Q}$ makes a non-zero characteristic subgroup contain every rational number, so it is all of $\mathbb{Q}$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The tests here list the characteristic subgroups $0,\mathbb{Q}$ of $\mathbb{Q}$ and the subgroups $n\mathbb{Z}$ of $\mathbb{Z}$.
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: It gives that every automorphism of $\mathbb{Z}$ is $x\mapsto -x$, so every subgroup $n\mathbb{Z}$ is characteristic.
+- atom: grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+  capability: apply
+  reason: It supplies the infinite simple group in (f), whose only normal subgroups are $1$ and itself and which satisfies both chain conditions.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: In that infinite simple group the two normal subgroups $1$ and the whole group are direct factors.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: $\mathbb{Z}$, $\mathbb{Q}$ and an infinite simple group are

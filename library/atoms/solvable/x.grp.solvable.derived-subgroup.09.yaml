@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (a) is about $G' \le Z(G)$, and part (b) asks about elements of $G'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z(G)$ occurs in both parts and in the quotient $G/Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statement uses the quotient group $G/Z(G)$ and assumes it is abelian.

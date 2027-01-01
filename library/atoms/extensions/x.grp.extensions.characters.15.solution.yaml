@@ -32,6 +32,22 @@ references:
 - grp.extensions.character
 - grp.extensions.character-orthogonality
 - grp.extensions.permutation-character
+requires:
+- atom: grp.extensions.character
+  capability: apply
+  reason: The formula $\frac{1}{|G|}\sum_{j}|C_j|\,\chi_i(g_j)\overline{\chi_l(g_j)}$ uses the definition of the inner product of class functions and that characters are class functions.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: The value $1$ for $i=l$ and $0$ otherwise in the matrix computation is orthogonality of irreducible characters.
+- atom: lin.exterior.surjective-injective
+  capability: apply
+  reason: The passage from $UU^\ast = I$ to $U^\ast U = I$ uses that a square matrix with a right inverse is invertible.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: 'The equality $|G|/|C_j| = |C_G(g_j)|$ uses that the class of $g_j$ has $[G : C_G(g_j)]$ elements.'
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: The final reduction for arbitrary $g$ and $h$ uses that conjugate elements have centralisers of the same order.
 annotations:
   technique_note:
   - None from the registry. The solution writes the orthogonality of the rows as a matrix equation and

@@ -25,6 +25,28 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.zoo.units-mod-n
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It identifies the units modulo $9$, $12$ and $16$ and supplies the groups in which the squares and cubes are computed.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes $R_6$ the whole group $(\mathbb{Z}/9)^\times$ because the order of every element divides $6$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts that divisibility into the vanishing of the sixth power, which is what puts every unit in $R_6$.
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: Since the counts are at most $d$ modulo $9$ and exceed $d=2$ modulo $12$ and modulo $16$, the criterion decides cyclicity.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It gives $\varphi(6)=2$ elements of order $6$ once $(\mathbb{Z}/9)^\times$ is known to be cyclic of order $6$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The evaluated value $\varphi(6)=2$ is the totient of $6$, so the definition of $\varphi$ is needed.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $6$ in the six-element group generates it, identifying $2$ and $5$ as the generators.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

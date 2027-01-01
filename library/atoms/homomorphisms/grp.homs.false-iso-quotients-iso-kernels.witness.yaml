@@ -16,6 +16,25 @@ source:
   last: 535
 refutes: grp.homs.false-iso-quotients-iso-kernels
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G = C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$ and the pairs $(a, e)$, $(a^2, e)$ and $(e, b)$ are read in the external direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_4$ and $C_2$, written as $\langle a \rangle$ and $\langle b \rangle$, and the cyclic subgroup $M$ use cyclic groups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup notation $\langle (a, e) \rangle$ and $\langle (a^2, e), (e, b) \rangle$ used for $M$ and $N$ is that of generated subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/M$ and $G/N$ are quotient groups by the normal subgroups $M$ and $N$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Both quotients have prime order from the index $2$, so they are isomorphic to $C_2$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Since $M$ is cyclic of order $4$ and every square in $N$ is trivial, the classification of groups of order $4$ identifies them as $C_4$ and $V_4$ and gives $M \not\cong N$.
 title: Two subgroups of index two in a group of order eight
 gist: A cyclic subgroup of order four and a four-group of the same index both have the quotient of order two.
 parts:

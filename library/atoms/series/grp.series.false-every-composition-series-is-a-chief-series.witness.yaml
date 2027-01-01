@@ -20,3 +20,22 @@ refutes: grp.series.false-every-composition-series-is-a-chief-series
 references:
 - grp.classification.order-6
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The elements $r,s$ of $D_4$ and the relation $r s r^{-1}=r^2 s$ used to test $\langle s\rangle$ come from the data sheet for $D_4$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The chain $D_4>\langle r^2,s\rangle>\langle s\rangle>1$ is checked to be a composition series, so the definition of composition series is used.
+- atom: grp.series.chief-series
+  capability: read
+  reason: It is then checked not to be a chief series, which requires the definition of a chief series.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each step has index $2$, so the subgroup at each step is normal in the one before.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The factors have order $2$, so each factor is a simple group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Because $r s r^{-1}=r^2 s\notin\langle s\rangle$, the subgroup $\langle s\rangle$ is not normal in $D_4$, so the series is not a normal series.

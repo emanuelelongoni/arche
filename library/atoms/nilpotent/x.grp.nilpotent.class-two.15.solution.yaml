@@ -21,6 +21,19 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.pgroups.extraspecial-classes
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.nilpotent.eg-extraspecial-from-a-dot-product
+  capability: read
+  reason: It supplies the multiplication, the centre $Z$, the form $\omega$ and the elements $(u, 0, w)$ used to prove both attainment and the bound.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It identifies the elementary abelian group $G/Z = \mathbb{F}_p^{2n}$ and its subgroups with vector spaces and subspaces.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Between the equal finite dimensions $2n$ of $\mathbb{F}_p^{2n}$ and its dual, the injective map $v \mapsto \omega(\cdot, v)$ is bijective.
+- atom: lin.further.annihilators
+  capability: apply
+  reason: It gives the dimension of the functionals vanishing on $V_H$ as $2n - \dim V_H$, whence $\dim V_H^\perp = 2n - \dim V_H$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

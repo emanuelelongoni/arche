@@ -25,6 +25,13 @@ references:
 - grp.foundations.cyclic-by-counting
 - grp.products.direct-product
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The count uses the coordinatewise operation of the direct product to turn $dx=0$ into the same equation in every factor.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The passage to additive notation identifies each cyclic factor $C_n$ with $\mathbb{Z}/n$, so $dx=0$ is solved by the divisibility condition $n\mid dx$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

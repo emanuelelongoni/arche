@@ -15,6 +15,16 @@ references:
 - grp.foundations.elements-of-order-d-multiple-of-phi
 - grp.zoo.v4
 - x.grp.foundations.cyclic-groups.12
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample is the Klein four-group $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, so its multiplication must be known.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The witness checks that the non-identity elements have order $2$ and that no element has order $4$, applying the definition of element order.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The comparisons with $\varphi(2) = 1$ and $\varphi(4) = 2$ use Euler's function.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B07.lean
   declaration: Arche.Lessons.Sol.L1.B07.phi_elements_witness

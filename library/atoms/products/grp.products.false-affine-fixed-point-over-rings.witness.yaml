@@ -12,6 +12,10 @@ source:
   last: 664
 refutes: grp.products.false-affine-fixed-point-over-rings
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: recognise
+  reason: To see that $x \mapsto 3x + 1$ and $x \mapsto 3x$ qualify, you must check that $3$ is a unit modulo $4$ and $3 \ne 1$.
 lean:
   path: lean/Arche/Lessons/Sol/First/B03.lean
   declaration: Arche.Lessons.Sol.First.B03.affine_fixed_points_mod_four

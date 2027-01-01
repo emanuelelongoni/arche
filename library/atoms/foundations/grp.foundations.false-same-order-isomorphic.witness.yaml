@@ -13,6 +13,16 @@ source:
 refutes: grp.foundations.false-same-order-isomorphic
 references:
 - grp.foundations.isomorphism-preserves-order
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The witness uses the group of residues modulo $4$ and the class $[1]$ in it, so the reader needs the residue-class group described there.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The second group in the pair is $V_4$, whose elements and their orders are supplied by its data sheet.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The conclusion that no isomorphism exists uses that an isomorphism keeps the orders of elements, with $\mathbb{Z}/4$ having an element of order $4$ and $V_4$ none.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.sameOrderNotIsomorphic

@@ -11,6 +11,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The set $T(G)$ is defined by the equation $x^2=e$, so multiplication and the neutral element in a group are used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A homomorphism $f:G\to H$ gives the map $T(G)\to T(H)$, so the definition of a group homomorphism is needed.
+- atom: cat.forget.underlying
+  capability: read
+  reason: The functor $U$ sends a group to its set of all elements, which is the underlying-set functor of a group.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The question asks for all natural transformations from $T$ to $U$, so naturality for every homomorphism is needed.
 exercises:
 - atom: cat.natural.power-maps
   capability: apply

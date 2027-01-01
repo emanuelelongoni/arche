@@ -20,6 +20,22 @@ references:
 - grp.linear.order-of-sl
 - grp.linear.psl-inside-pgl
 - tech.fibres-are-cosets
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: It uses that the determinant is multiplicative, so that the determinant map is a homomorphism, and that invertible matrices have non-zero determinant.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The kernel of the determinant is identified as the special linear group of determinant-one matrices defined there.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The step that the six fibres are cosets of the kernel uses this theorem.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The final numbers $1008$ and $2016$ come from the order formula for $GL_2$ over a field with seven elements.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The list of squares among the non-zero elements of the seven-element field uses its prime residue-field arithmetic.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

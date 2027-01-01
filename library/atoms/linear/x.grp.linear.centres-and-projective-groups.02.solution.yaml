@@ -16,6 +16,16 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.false-centre-of-sl-has-order-n
 - x.grp.linear.gl-and-sl.07
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The solution starts from the description of $Z(SL_n(F))$ as the matrices $aI$ with $a^n = 1$ given by that theorem.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: For $F=\mathbb{C}$ the solutions of $a^n=1$ are the $n$ roots of unity $e^{2\pi i k/n}$ supplied there.
+- atom: lin.turn.fields
+  capability: read
+  reason: The writing $a=re^{i\theta}$ and the arithmetic in $\mathbb{C}$ use the description of complex numbers given there.
 annotations:
   technique_note:
   - None from the registry. The theorem on centres is applied and the equation $a^n = 1$ is solved in each field.

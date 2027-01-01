@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The family being searched consists of normal subgroups of $G$, so normality is part of the question.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The condition that the order of a subgroup is not divisible by $p$ uses the finite order of the subgroup.
+- atom: grp.zoo.dn
+  capability: read
+  reason: '$D_6$ is introduced as the symmetry group of a regular hexagon, which is the dihedral group of the entry.'
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second group in the computation is $A_4$, the alternating group on four points.

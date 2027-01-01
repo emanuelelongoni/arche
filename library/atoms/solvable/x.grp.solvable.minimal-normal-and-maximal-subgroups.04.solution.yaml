@@ -29,6 +29,31 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
 - grp.solvable.nontrivial-normal-p-subgroup
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The solution chooses $p$ dividing the order $m$ of $a$ so that $b = a^{m/p}$ has order $p$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: 'It shows that $\Omega = \{x \in A : x^p = e\}$ contains $e$ and is closed under products and inverses, hence is a subgroup.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It proves $\Omega$ is normal in $G$ by showing that $gxg^{-1} \in \Omega$ for every $x \in \Omega$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: In part (b) each $\gamma \in \Gamma$ is an automorphism, so it respects powers and carries $\Omega$ into itself.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) concludes from the simplicity of $A_5$ that $A_5$ is a minimal normal subgroup of itself.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The solution uses that $A_5$ is simple as the example in part (c).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle forms $(1\,2)(3\,4)$, $(1\,2\,3)$ and the product $(1\,2\,4\,5\,3)$ are assigned orders $2$, $3$ and $5$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The listed permutations are asserted to lie in $A_5$, so the reader must know which permutations are even.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]. The set $\Omega$ is defined without choices, so

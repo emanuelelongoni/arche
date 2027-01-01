@@ -17,6 +17,13 @@ references:
 - grp.zoo.a4
 - grp.zoo.s4-cycle-types
 - grp.zoo.s5
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The proof writes any non-identity $\sigma\in S_4$ as a product of disjoint cycles of length at least $2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof reads the lengths of those disjoint cycles and counts how many points they need.
 annotations:
   technique_note:
   - None from the registry. The solution reads the claim off the disjoint cycle decomposition by bounding the total

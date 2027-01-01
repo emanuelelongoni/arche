@@ -19,3 +19,25 @@ source_proof_group:
 - grp.foundations.lattice-of-z.proof-transport-gcd-and-lcm
 references:
 - grp.foundations.subgroup-lattice-of-cyclic
+requires:
+- atom: grp.foundations.lattice-of-z.proof-containment-is-divisibility
+  capability: reconstruct
+  reason: This is the divisibility proof described as using the form of the subgroups of the integers and as proving Bézout's identity.
+- atom: grp.foundations.lattice-of-z.proof-transport-gcd-and-lcm
+  capability: reconstruct
+  reason: This is the order-isomorphism proof that carries the lattice of divisors across an order isomorphism.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The comparison says the divisibility proof uses the description of the subgroups of $\mathbb{Z}$ as the sets $n\mathbb{Z}$.
+- atom: nt.division.euclid
+  capability: read
+  reason: The comparison names Bézout's identity as a result proved by the divisibility proof, so the reader needs the statement of that identity.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: The comparison says the order-isomorphism proof assumes unique factorisation of the integers in order to see the lattice of divisors.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The comparison says the lattice of divisors is carried across an order isomorphism to the lattice of subgroups of $\mathbb{Z}$.
+- atom: grp.order.lattice
+  capability: read
+  reason: The comparison explains that meets and joins swap roles because divisibility points the opposite way to inclusion.

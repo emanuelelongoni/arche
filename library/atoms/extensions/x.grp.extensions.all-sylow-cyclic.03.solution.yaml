@@ -31,6 +31,46 @@ references:
 - grp.extensions.z-group-isomorphism
 - tech.build-a-semidirect-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.extensions.cyclic-numbers
+  capability: apply
+  reason: The step from square-free $30$ and $42$ to the statement that every group of these orders is a Z-group is part 1 of the theorem on orders with cyclic Sylow subgroups.
+- atom: grp.extensions.z-group-isomorphism
+  capability: apply
+  reason: The classification by triples $(m,n,H)$ and the rule taking the least admissible $r$ use the theorem identifying when two $G(m,n,r)$ are isomorphic.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The restriction that $m$ is odd comes from the structure theorem for Z-groups.
+- atom: grp.extensions.metacyclic-group
+  capability: apply
+  reason: The calculations with powers of $a$ and $b$, and the construction $G(7,6,2)$, use the defining relations of $G(m,n,r)$.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: The descriptions of $(\mathbb{Z}/3)^\times$, $(\mathbb{Z}/5)^\times$ and $(\mathbb{Z}/7)^\times$ as cyclic groups of orders $2$, $4$ and $6$ use the theorem on units modulo a prime.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Choosing the cyclic subgroups $H$ of prescribed orders and reporting their least generators uses the subgroup structure of cyclic groups.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: For $m=15$ and $m=21$ the values $r=14$ and $r=20$ are determined by prescribing the residues modulo the prime factors, which is the Chinese remainder theorem for congruences.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The orders of $b^2$, $b^3$ and $b^5$ in the named products are computed from the order of $b$ by the formula for the order of a power.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The conclusions such as $G(3,10,2)\cong S_3\times C_5$ use the criterion that a central subgroup meeting another in $e$ decomposes the group as an internal direct product.
+- atom: grp.zoo.s3
+  capability: recognise
+  reason: The identification of $\langle a,b^5\rangle$ with $S_3$ uses the standard order-three and order-two presentation of $S_3$.
+- atom: grp.zoo.dn
+  capability: recognise
+  reason: The final statement for $n=2$, $r=-1$ uses the presentation of dihedral groups in which one generator inverts the other.
+- atom: grp.products.affine-group
+  capability: recognise
+  reason: The group $G(7,6,3)$ is recognised as the affine group of $\mathbb{F}_7$ because it consists of the maps $x\mapsto ux+v$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Calling $b^2$ and $b^3$ central uses the definition of the centre, which allows the direct-product decompositions in the names.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], [[tech.recognise-a-product-from-inside]].'

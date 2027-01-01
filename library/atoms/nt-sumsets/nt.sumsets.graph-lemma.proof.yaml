@@ -25,6 +25,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Cauchy and Schwarz gives $\sum_b|N(b)|^2\ge\delta^2n^3$ from $\sum_b|N(b)|=|E|\ge\delta n^2$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting every bad pair for each $b$ it belongs to turns the bound on the bad pairs into the bound $\sum_bY(b)\le\frac{\delta^2n^3}{16}$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof multiplies numbers of choices to count pairs and triples, for instance the at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2$ triples $(b_1,z,b_2)$.
 proves: nt.sumsets.graph-lemma
 parts:
 - id: idea

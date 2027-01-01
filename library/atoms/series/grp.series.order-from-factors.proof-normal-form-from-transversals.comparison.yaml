@@ -19,3 +19,16 @@ source_proof_group:
 - grp.series.order-from-factors.proof-normal-form-from-transversals
 references:
 - grp.cosets.transversal-product
+requires:
+- atom: grp.series.order-from-factors.proof-multiply-indices-down-the-chain
+  capability: read
+  reason: The comparison calls this the index proof and contrasts its silence about the cosets of $G_n$ with the coordinate proof.
+- atom: grp.series.order-from-factors.proof-normal-form-from-transversals
+  capability: read
+  reason: The coordinate proof is the one whose normal form and extra cardinal equality the comparison describes.
+- atom: grp.cosets.transversal-product
+  capability: read
+  reason: The $n=2$ case of the coordinate proof is the theorem multiplying transversals, which the comparison identifies.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison speaks of indices being finite or infinite and of how indices multiply down the chain, so the definition of index is needed.

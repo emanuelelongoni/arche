@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: All four parts ask to count homomorphisms, and injectivity and surjectivity are asked for those homomorphisms.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_3$, $C_9$, $C_4$ and $C_2$ are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_3\times C_3$ and $C_2\times C_2$ and the product targets are direct products.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The symbol $V_4$ in the $p=2$ question denotes the Klein four-group $C_2\times C_2$.

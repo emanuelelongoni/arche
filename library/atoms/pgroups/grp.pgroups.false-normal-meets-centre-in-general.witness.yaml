@@ -13,3 +13,22 @@ source:
 refutes: grp.pgroups.false-normal-meets-centre-in-general
 references:
 - grp.classification.order-up-to-15
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the witness is the direct product of $S_3$ and $C_2$, so you need coordinates to form $N$ and its order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The witness computes the centre of $G$ and checks that $N$ meets it only in the identity.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ must be shown normal, so the reader needs the conjugacy condition in the definition of a normal subgroup.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: Because $Z(S_3) = 1$, the product's centre is computed coordinatewise as the displayed subgroup of $S_3$ by $C_2$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The witness uses $Z(S_3) = 1$, which is the $S_3$ case of the centre theorem for symmetric groups.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The factor $A_3$ is normal of order $3$ in $S_3$, which is exactly what the alternating group theorem supplies here.

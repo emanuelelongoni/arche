@@ -14,3 +14,16 @@ refutes: grp.products.false-regular-self-centralising
 references:
 - grp.products.centraliser-of-regular-representation
 - grp.products.normaliser-of-regular-subgroup
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness takes $G = S_3$ and works inside $\mathrm{Sym}(S_3)$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The elements $\lambda((1\,2))$ and $\lambda((1\,2\,3))$ are left translations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$ and $(1\,2\,3)$ denotes the corresponding cycles of $S_3$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: If $L$ were its own centraliser, every element of $L$ would commute with every other, which the displayed inequality contradicts.

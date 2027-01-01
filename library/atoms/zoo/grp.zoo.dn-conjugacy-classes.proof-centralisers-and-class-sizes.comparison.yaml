@@ -16,3 +16,10 @@ source_proof_group:
 - grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form
 - grp.zoo.dn-conjugacy-classes.proof-centralisers-and-class-sizes
 references: []
+requires:
+- atom: grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form
+  capability: read
+  reason: The comparison calls it Proof 1, which computes every conjugate and says which element carries $s r^k$ to which.
+- atom: grp.zoo.dn-conjugacy-classes.proof-centralisers-and-class-sizes
+  capability: read
+  reason: The comparison calls it Proof 2, which uses orbit–stabiliser and conjugating by rotations to reach the class size.

@@ -40,3 +40,13 @@ source:
   first: 156
   last: 189
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The data are subgroups $A, B$ with normal subgroups $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The subsets $K$, $L$, $L_0$, $R$ and $R_0$ are products of subsets such as $A_0 (A \cap B)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The wings $L/L_0$, $R/R_0$ and the body $C/K$ are quotients.

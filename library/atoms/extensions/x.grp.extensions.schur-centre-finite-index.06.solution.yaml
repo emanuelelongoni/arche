@@ -17,6 +17,22 @@ references:
 - grp.extensions.derived-exponent-divides-index
 - grp.extensions.schur-centre-finite-index
 - grp.pgroups.p-group
+requires:
+- atom: grp.extensions.schur-centre-finite-index
+  capability: apply
+  reason: Since $G/Z(G)$ has finite index $n=p^k$, Schur's theorem makes $G'$ finite.
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: apply
+  reason: The same index gives $g^{p^k}=e$ for every $g\in G'$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The equality $g^{p^k}=e$ forces the order of $g$ to divide $p^k$, hence to be a power of $p$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime $q\ne p$ divided $|G'|$, Cauchy's theorem would produce an element of $G'$ of order $q$, which is not a power of $p$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion that $|G'|$ is a power of $p$ identifies $G'$ as a finite $p$-group.
 annotations:
   technique_note:
   - None from the registry. The solution combines Schur's theorem, the exponent theorem and Cauchy's theorem.

@@ -33,7 +33,7 @@ piles:
     - 0
     - 1
     - 2
-    explanation: 'The largest distance is $\frac{\sqrt n}2$ in $n$ dimensions: $0.5$, $0.707$, $0.866$ and $1$. In five dimensions it is already larger
+    explanation: 'The largest distance is $\frac{\sqrt n}2$ in $n$ dimensions: $0.5$, about $0.707$, about $0.866$, and $1$. In five dimensions it is already larger
       than $1$, and then many points are too far away, and not only one.'
     lean:
       status: open
@@ -71,12 +71,12 @@ piles:
       load: 3
       belief: An ideal without a single generator has infinitely many.
     form: choice
-    question: For which numbers of classes is it certain that a left ideal of $\Lambda$ has no single generator?
+    question: A left ideal of $\Lambda$ has the given number of classes. For which of these numbers is it certain that it has no single generator?
     many: true
     options:
     - $8$
     - $16$
-    - $12$
+    - $128$
     - $81$
     notes:
     - ''
@@ -86,8 +86,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: A left ideal $\Lambda\delta$ with $\delta \ne 0$ has $N(\delta)^2$ classes. So the number must be a square. For $16$ and $81$ this test
-      says nothing against a single generator, and there are such ideals.
+    explanation: A left ideal $\Lambda\delta$ with $\delta \ne 0$ has $N(\delta)^2$ classes. So the number must be a square. $8$ and $128$ are none. Both occur,
+      since the ideal $J$ of the reading has $8$ classes, and $2J$ has $16 \cdot 8 = 128$. For $16$ and $81$ there are ideals with a single generator.
     lean:
       status: open
 - name: hurwitz
@@ -145,7 +145,9 @@ piles:
     - $\varrho$ lies in $J$.
     - So $\varrho = 0$ and $\alpha = \delta q$.
     answer: 2
-    explanation: In a left ideal one may multiply from the *left*. But $\delta q$ is multiplied from the right, and it need not lie in $J$. With $\alpha\delta^{-1}$
+    explanation: In a left ideal one may multiply from the *left*. But $\delta q$ is multiplied from the right, and it need not lie in $J$. For example let $\delta = 1 + i + j$, $J = \mathcal H\delta$,
+      $\alpha = i\delta$ and $q = j + k$. Then $\delta^{-1}\alpha = \frac13(i + 2j + 2k)$, and $N(\delta^{-1}\alpha - q) = \frac13$. But $\alpha - \delta q = -k$ has the norm $1$, and
+      all norms in $J$ are multiples of $3$. With $\alpha\delta^{-1}$
       one gets $\alpha - q\delta$, and this lies in $J$.
     lean:
       status: open
@@ -169,10 +171,11 @@ piles:
     notes:
     - ''
     - $\frac17$ is neither an integer nor a half.
-    - Neither has coordinates that are divisible by $7$.
+    - Both have the first coordinate $1$, and $\frac17$ is neither an integer nor half an odd number.
     - Its norm is $14$.
     answer: 0
     explanation: The generator of the left ideal of $7$ and $1 + 2i + 3j$ has the norm $7$. For example $7 = \delta\bar\delta$ with $\delta = 2 + i + j
-      + k$. The prime divides a product, but no factor, and so it is no longer prime here.
+      + k$. Here $7$ divides the product of $1 + 2i + 3j$ and $1 - 2i - 3j$, but
+      neither factor. Among the integers a prime number cannot do this.
     lean:
       status: open

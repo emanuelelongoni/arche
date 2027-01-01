@@ -16,3 +16,16 @@ source:
   last: 460
 refutes: grp.sylow.false-four-sylow-3-means-s4
 references: []
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The first witness is the group $\mathrm{SL}_2(\mathbb{F}_3)$ of $2 \times 2$ matrices of determinant $1$ over the field with $3$ elements.
+- atom: grp.zoo.sl2-f3-not-s4
+  capability: apply
+  reason: This theorem separates $\mathrm{SL}_2(\mathbb{F}_3)$ from $S_4$ while confirming their common order $24$ and $n_3 = 4$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The element-order counts in the $S_4$ bullet, such as $9$ of order $2$ and $8$ of order $3$, come from this classification of cycle types.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The element-order counts in the $\mathrm{SL}_2(\mathbb{F}_3)$ bullet are supplied by this data sheet.

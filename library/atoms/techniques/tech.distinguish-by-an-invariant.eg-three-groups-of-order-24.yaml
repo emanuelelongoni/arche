@@ -26,3 +26,31 @@ references:
 - grp.zoo.a4
 - grp.zoo.eg-a4-as-psl2-f3
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre of $S_4$ is trivial, so $S_4$ is already separated from the two groups whose centres have order $2$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The definition of $SL_2(\mathbb{F}_3)$ identifies its matrices and determinant condition, which are used when $g^2=I$ is tested.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data sheet of $A_4$ gives its trivial centre and the four solutions of $g^2=e$ that enter the count in $A_4\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $A_4\times C_2$ has pairs as elements, so squaring is tested coordinate by coordinate.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: For $SL_2(\mathbb{F}_3)$ the centre consists of scalar matrices of determinant $1$, giving $\lbrace I,-I\rbrace$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of $A_4\times C_2$ is $Z(A_4)\times C_2$, which has order $2$ because $Z(A_4)$ is trivial.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Since $g^2=I$ and $t^2-1$ has the distinct roots $1,-1$ in $\mathbb{F}_3$, the operator $g$ is diagonalisable with eigenvalues $\pm1$.
+- atom: lin.charpoly.trace-sum
+  capability: apply
+  reason: The determinant is the product of the eigenvalues, so eigenvalues $\pm1$ with product $1$ force $g=\pm I$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A group isomorphism preserves squares, so the number of involutions is carried across and $1\ne7$ separates the last two groups.

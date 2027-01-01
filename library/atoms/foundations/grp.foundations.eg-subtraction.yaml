@@ -12,6 +12,19 @@ source:
   first: 348
   last: 350
 references: []
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: It defines a binary operation, and subtraction $(a, b) \mapsto a - b$ is a binary operation on $\mathbb{Z}$ but not on $\mathbb{N}$.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The values $(1 - 1) - 1 = -1$ and $1 - (1 - 1) = 1$ fail the definition of associativity.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The inequality $1 - 2 \ne 2 - 1$ fails commutativity.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The equations $a - 0 = a$ and $0 - 1 = -1$ are checked with the definitions of right and left neutral elements.
 relations:
 - relation: example-of
   target: grp.foundations.operation

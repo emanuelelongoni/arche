@@ -14,6 +14,10 @@ refutes: grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two
 references:
 - grp.zoo.s4-normal-series
 - grp.zoo.s4-quotient-by-v4
+requires:
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: This theorem gives $V$ as a normal subgroup of $S_4$ distinct from $1$ and $A_4$, so it is already a non-trivial proper normal subgroup.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.sn_klein

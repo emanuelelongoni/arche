@@ -1,11 +1,11 @@
 # What the text states in its own words. The certificates are still to be written.
 - id: splits
   place: 'Try game, try triples, try all'
-  claim: 'Let $f(a,b)$ be real numbers for whole numbers $a, b \ge 1$ with $f(a,b) = f(b,a)$. A set of $n$ things is split again and again into two parts that are not empty, until all parts have one element, and a split into parts of sizes $a$ and $b$ counts $f(a,b)$. The sum is independent of the choices for every $n$ exactly if there are numbers $T(m)$ with $f(a,b) = T(a+b) - T(a) - T(b)$, and then it is $T(n) - nT(1)$. For $f(a,b) = ab$ it is $\frac{n(n-1)}2$, and for $f(a,b) = \frac{ab(a+b-2)}2$ it is $\frac{n(n-1)(n-2)}6$.'
+  claim: 'Let $f(a,b)$ be real numbers for whole numbers $a, b \ge 1$ with $f(a,b) = f(b,a)$. A set of $n \ge 1$ things is split again and again into two parts that are not empty, until all parts have one element, and a split into parts of sizes $a$ and $b$ counts $f(a,b)$. The sum is independent of the choices for every $n$ exactly if there are numbers $T(m)$, $m \ge 1$, with $f(a,b) = T(a+b) - T(a) - T(b)$, and then it is $T(n) - nT(1)$. For $f(a,b) = ab$ it is $\frac{n(n-1)}2$, and for $f(a,b) = \frac{ab(a+b-2)}2$ it is $\frac{n(n-1)(n-2)}6$.'
   lean: {status: open, scope: To be written.}
 - id: rows-of-three
   place: 'Try three'
-  claim: 'Let a binary operation on a set satisfy $(xy)z = x(yz)$. If one replaces two neighbours in a finite row by their product until one element is left, the result does not depend on the order.'
+  claim: 'Let a binary operation on a set satisfy $(xy)z = x(yz)$. If one replaces two neighbours in a finite row with at least one element by their product until one element is left, the result does not depend on the order.'
   lean: {status: open, scope: To be written.}
 - id: newman
   place: 'The law "Two first steps"'
@@ -29,7 +29,11 @@
   lean: {status: open, scope: To be written.}
 - id: sand
   place: 'Try sandpair, try sandstops'
-  claim: 'On a finite rectangular board let a square with at least four grains lose four and give one to each neighbour on the board. Every play ends, and all plays from one position have the same end, with each square falling equally often.'
+  claim: 'On a finite rectangular board let a square with at least four grains lose four and give one to each neighbour on the board. If there are finitely many grains, every play ends. All complete plays from one position have the same end, and each square falls as often in one of them as in any other.'
+  lean: {status: open, scope: To be written.}
+- id: sand-endless
+  place: 'Chapter "Your turn", "The shape of the sand"'
+  claim: 'If finitely many grains lie on one square of the endless board $\mathbb Z^2$, every play ends.'
   lean: {status: open, scope: To be written.}
 - id: three-people
   place: 'Chapter "Sand", try closed'
@@ -45,14 +49,14 @@
   lean: {status: open, scope: To be written.}
 - id: jordan-holder
   place: 'The law "Jordan and Hölder"'
-  claim: 'If a group has a composition series with $n$ factors, then every descending chain of subgroups in which each is a maximal normal subgroup of the one before reaches the trivial group after exactly $n$ steps if it is continued as long as possible, and the factors are the same up to isomorphism and order.'
+  claim: 'If a group has a composition series with $n$ factors, then every descending chain of subgroups that begins with the group itself and in which each is a maximal normal subgroup of the one before reaches the trivial group after exactly $n$ steps if it is continued as long as possible, and the factors are the same up to isomorphism and order.'
   lean: {status: open, scope: To be written.}
 - id: fractions
   place: 'After the law "Jordan and Hölder"'
   claim: 'The additive group $\mathbb Q$ has no normal subgroup $M$ for which $\mathbb Q/M$ is simple.'
   lean: {status: open, scope: To be written.}
 - id: hexagon
-  place: 'Piece routes'
+  place: 'Piece routes, try fourways'
   claim: 'The group of the twelve motions of a regular hexagon has exactly four composition series. Its subgroups of index two are the rotations, the motions of the triangle with every second corner, and the motions of the triangle whose corners are the midpoints of every second side.'
   lean: {status: open, scope: To be written.}
 - id: not-prime
@@ -81,7 +85,7 @@
   lean: {status: open, scope: To be written.}
 - id: schreier
   place: 'The law "A table for two"'
-  claim: 'Let $G = H_0 \ge \dots \ge H_m = 1$ and $G = K_0 \ge \dots \ge K_n = 1$ be chains in which each group is normal in the one before, and $Q_{ij} = (H_i \cap K_j)/(H_{i+1} \cap K_j)(H_i \cap K_{j+1})$. Then there is a chain of subgroups from $H_i$ to $H_{i+1}$, each normal in the one before, with the factors $Q_{i0}, \dots, Q_{i,n-1}$, and one from $K_j$ to $K_{j+1}$ with the factors $Q_{0j}, \dots, Q_{m-1,j}$.'
+  claim: 'Let $G = H_0 \ge \dots \ge H_m = 1$ and $G = K_0 \ge \dots \ge K_n = 1$ with $m, n \ge 1$ be chains in which each group is normal in the one before, and $Q_{ij} = (H_i \cap K_j)/(H_{i+1} \cap K_j)(H_i \cap K_{j+1})$. Then there is a chain of subgroups from $H_i$ to $H_{i+1}$, each normal in the one before, with the factors $Q_{i0}, \dots, Q_{i,n-1}$, and one from $K_j$ to $K_{j+1}$ with the factors $Q_{0j}, \dots, Q_{m-1,j}$.'
   lean: {status: open, scope: To be written.}
 - id: table-for-z
   place: 'Try zed'
@@ -101,7 +105,7 @@
   lean: {status: open, scope: To be written.}
 - id: glue-gives-groups
   place: 'Try everyglue, try forgetful'
-  claim: 'Every $c$ with $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all digits makes this addition a group, with the neutral element $(-c(0,0), 0)$. If one changes the usual carry at exactly one pair of digits, the condition fails.'
+  claim: 'Take both digits modulo $m$, with $m = 3$ or $m = 10$ as in the exercises. Every $c$ with $c(a,b) + c(a+b,d) = c(b,d) + c(a,b+d)$ for all digits makes this addition a group, with the neutral element $(-c(0,0), 0)$. The projection to the units digit is a homomorphism onto $\mathbb Z/m$, and its kernel is central and isomorphic to $\mathbb Z/m$ by $(x, 0) \mapsto x + c(0,0)$. The kernel is also central when tens and units are counted modulo different numbers. For $m = 3$ and for $m = 10$, if one changes the usual carry at exactly one pair of digits to another value modulo $m$, the condition fails.'
   lean: {status: open, scope: To be written.}
 - id: three-digits
   place: 'Try nine'
@@ -113,7 +117,7 @@
   lean: {status: open, scope: To be written.}
 - id: board
   place: 'Try board'
-  claim: 'If one replaces two of the numbers $1, \dots, n$ on a board by $ab + a + b$ again and again, the last number is $(n+1)! - 1$.'
+  claim: 'If one replaces two of the numbers $1, \dots, n$, $n \ge 1$, on a board by $ab + a + b$ again and again, the last number is $(n+1)! - 1$.'
   lean: {status: open, scope: To be written.}
 - id: doubling-word
   place: 'Try words'
@@ -121,7 +125,7 @@
   lean: {status: open, scope: To be written.}
 - id: dimension
   place: 'Try space'
-  claim: 'If a vector space has a chain of subspaces down to $0$ with $n$ one-dimensional factors, then every chain in which each subspace is maximal in the one before, continued as long as possible, has $n$ steps. If the space has a basis with $n$ vectors, every basis has $n$ vectors.'
+  claim: 'If a vector space has a chain of subspaces down to $0$ with $n$ one-dimensional factors, then every chain that begins with the whole space and in which each subspace is maximal in the one before, continued as long as possible, has $n$ steps. If the space has a basis with $n$ vectors, every basis has $n$ vectors.'
   lean: {status: open, scope: To be written.}
 - id: coins-on-a-line
   place: 'Try line'

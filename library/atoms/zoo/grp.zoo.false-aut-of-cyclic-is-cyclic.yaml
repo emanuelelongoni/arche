@@ -12,3 +12,10 @@ source:
   last: 491
 references:
 - grp.zoo.cn-automorphisms
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim asks whether the automorphism group of a cyclic group is cyclic, so the definition of cyclic is required.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines the automorphism group whose cyclicity the claim asserts.

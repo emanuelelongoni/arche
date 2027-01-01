@@ -17,6 +17,16 @@ source:
 references:
 - grp.linear.false-pgl3-three-transitive
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: A frame is a tuple of points of $P^{n-1}(F)$, which invertible matrices move by $\langle v \rangle \mapsto \langle gv \rangle$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The elements of $PGL_n(F)$ that carry one frame to another are invertible matrices taken up to non-zero scalars.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The defining condition of a frame is that vectors spanning any $n$ of its points form a basis of $F^n$.
 relations:
 - relation: generalises
   target: grp.linear.pgl2-sharply-three-transitive

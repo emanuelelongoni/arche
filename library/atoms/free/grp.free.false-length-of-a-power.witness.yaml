@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-length-of-a-power
 references:
 - grp.free.cyclically-reduced-word
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The witness expands $w^2 = a\, b\, a^{-1} a\, b\, a^{-1}$ and compares the lengths $4$ and $6$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The middle $a^{-1} a$ is an inverse pair whose removal leaves the reduced word $a\, b\, b\, a^{-1}$.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: By uniqueness of the reduced form, the reduced form of $w^2$ is $a\, b\, b\, a^{-1}$, so its length is $4$.

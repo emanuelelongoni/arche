@@ -19,3 +19,13 @@ references:
 - grp.linear.exceptional-isomorphisms
 - grp.linear.projective-groups
 - grp.linear.psl-inside-pgl
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Substituting $n=2$ into the formulas for $PGL_2(\mathbb{F}_q)$ and $PSL_2(\mathbb{F}_q)$ gives the displayed orders.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: The claim that the two groups coincide for even $q$ uses the theorem placing $PSL_n$ inside $PGL_n$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $168$ attached to $|GL_3(\mathbb{F}_2)|$ comes from the order formula for $GL_n(\mathbb{F}_q)$.

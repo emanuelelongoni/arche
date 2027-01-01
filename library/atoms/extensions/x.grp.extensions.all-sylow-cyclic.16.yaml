@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis that all Sylow subgroups of $G$ are cyclic needs the definition of a Sylow subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that every Sylow subgroup of $G$ is cyclic uses the definition of a cyclic group.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks that two subgroups of the same order be conjugate, so conjugacy of subgroups is needed.

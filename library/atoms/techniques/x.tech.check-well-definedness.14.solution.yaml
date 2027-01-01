@@ -25,6 +25,25 @@ references:
 - grp.extensions.factor-set
 - grp.zoo.q8
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group has the eight elements named in the question, so outside $A$ the elements are $\pm i,\pm j,\pm k$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The values $i\cdot i=-1$, $ij k^{-1}=1$ and $ji k^{-1}=-1$ use the multiplication laws of $Q_8$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $Q_8/A$ multiplies cosets by representatives, giving $\bar\imath\bar\jmath=\bar k$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: If the chosen section were a homomorphism, its values would satisfy $s(x)s(y)=s(xy)$ and hence $f(x,y)=1$.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: A subgroup $K$ meeting $A$ only in $1$ and mapping onto $Q$ is a complement, equivalent to a homomorphic section and to $f=1$ everywhere.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem says $Q_8$ would be a semidirect product of $A$ by $Q$ only if the normal subgroup $A$ had a complement isomorphic to $Q$, and the argument shows that no complement exists.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'

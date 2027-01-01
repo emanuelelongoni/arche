@@ -13,3 +13,22 @@ source:
 refutes: grp.solvable.false-complement-of-normal-hall-subgroup-is-normal
 references:
 - grp.products.internal-direct-product
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The witness uses $N = A_3$ and $H = \langle (1\,2) \rangle$ as subgroups of $S_3$, with their orders and intersection.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $A_3$ has index two in $S_3$, it is normal and therefore a normal Hall subgroup as the claim requires.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The witness must verify that the order of $N$ and its index are coprime so that $N$ is a Hall subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula turns the trivial intersection into the assertion that the two subgroups together fill $S_3$, so $H$ is a complement.
+- atom: grp.products.complement
+  capability: read
+  reason: The witness verifies that $H$ meets $N$ only in the identity and together they give $S_3$, which is what makes $H$ a complement.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$ lies outside $H$, so the definition of a normal subgroup shows that the complement is not normal.

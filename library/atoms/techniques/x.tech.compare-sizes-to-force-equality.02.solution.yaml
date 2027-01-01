@@ -26,6 +26,13 @@ references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.products.coprime-normal-subgroups
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $H \cap K$ is a subgroup of $H$ and of $K$, Lagrange makes its order divide both $12$ and $35$, so it is $1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes $|HK| = 12 \times 35 / 1 = 420$ from the trivial intersection.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]].'

@@ -26,6 +26,31 @@ references:
 - grp.actions.transitive-is-coset-action
 - grp.homs.inner-automorphisms
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (a) checks the identity and composition laws for the twisted operation.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The solution treats the automorphism as a bijective homomorphism, so it has an inverse and is surjective.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Part (a) uses the product rule for a homomorphism when it replaces the image of a product by the product of the images.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Part (b) verifies the equivariance condition, and part (d) uses that an action isomorphism preserves points fixed by a given element.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Part (c) reads the stabiliser of the base coset from the coset action, and part (d) uses how an element moves two cosets.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Part (c) uses that the preimage of $H$ under the automorphism is a subgroup and is exactly the stabiliser found there.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Part (c) concludes that the transitive twisted coset action is isomorphic to the coset action on the stabiliser subgroup.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (d) uses that $V_4$ is abelian, every non-identity element has order $2$, and $a$ and $b$ generate different subgroups.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

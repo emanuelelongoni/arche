@@ -24,6 +24,13 @@ source:
   last: 402
 references:
 - grp.actions.stabiliser-of-subset-under-translation
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The claim concerns the conjugation action of the group on its subsets.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It speaks of the stabiliser of the finite non-empty subset $S$ for that action.
 relations:
 - relation: contrasts-with
   target: grp.actions.stabiliser-of-subset-under-translation

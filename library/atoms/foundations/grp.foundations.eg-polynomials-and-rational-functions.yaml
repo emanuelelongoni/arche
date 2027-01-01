@@ -12,3 +12,19 @@ source:
   last: 303
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The checks of associativity, neutral element and inverse for addition of $\mathbb{R}[x]$ and for multiplication of non-zero rational functions are the group laws.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity of coefficientwise addition and of multiplication of rational functions is what makes the two groups abelian.
+- atom: ring.poly.degree
+  capability: read
+  reason: Degree and leading coefficient are used to see that $xq$ is not the constant $1$ and that the leading coefficient of $pr$ is the product of those of $p$ and $r$.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The degree rule gives degree at least $1$ for $xq$ and shows $pr\ne0$ when $p,r\ne0$.
+- atom: ring.fractions.polynomials
+  capability: apply
+  reason: The rational function field supplies the well-defined associative multiplication of classes $p/q$ and the inverse $q/p$.

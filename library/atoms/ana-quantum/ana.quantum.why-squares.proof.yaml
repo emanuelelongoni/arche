@@ -26,6 +26,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proof works with the rows and columns of the real square matrix $B$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The condition is tested on vectors $e_j$, $e_k$ and their sum and difference, so matrix-vector multiplication is used.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Distinct columns have their nonzero entries in different rows, so among $n$ rows each row is used exactly once.
 proves: ana.quantum.why-squares
 parts:
 - id: idea

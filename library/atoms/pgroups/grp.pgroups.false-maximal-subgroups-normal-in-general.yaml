@@ -11,3 +11,10 @@ source:
   first: 400
   last: 408
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The statement speaks of maximal subgroups, so the reader needs the condition that no subgroup lies strictly between the subgroup and the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that those maximal subgroups are normal needs the condition on conjugates that normality imposes.

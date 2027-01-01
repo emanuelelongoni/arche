@@ -43,6 +43,25 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.realise-inside-a-concrete-group
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The maps $f_{k,m}$ are bijections of $\mathbb{Z}\times\mathbb{Z}$, and their compositions form a subgroup of the group of all such bijections.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The proof verifies that $H$ contains $f_{0,0}$ and is closed under composition and inverses, so $H$ is a subgroup.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: The criterion that $f_{k,m}$ and $f_{k',m'}$ lie in the same left coset exactly when $f_{k,m}^{-1}\circ f_{k',m'}\in H$ yields the three cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To show $H$ is not normal the proof exhibits a conjugate $u\circ w\circ u^{-1}=f_{2,1}$ outside $H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim that no element other than $e$ has finite order is checked by showing no positive power is the identity.
+- atom: grp.cosets.index
+  capability: read
+  reason: The three distinct cosets of $H$ show that the index of $H$ is $3$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: the group is built as maps of the grid, so that associativity

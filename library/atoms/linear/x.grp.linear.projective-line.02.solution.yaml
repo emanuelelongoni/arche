@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.linear.cross-ratio
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: It supplies the normalising maps $n_1:z\mapsto 2(z-1)/z$ and $n_2:z\mapsto (z-2)/(z-1)$ and the uniqueness used in both parts.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It defines the action by matrices and lets $z\mapsto 5/(z-2)$ be read as $(0z+5)/(z+5)$ with coefficients up to a common factor.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Residue-class arithmetic modulo $7$ is used in the checks, for instance in cancelling $6$ by multiplying by itself.
 annotations:
   technique_note:
   - None from the registry. Both parts are read off the normalising formula and its uniqueness.

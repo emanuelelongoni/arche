@@ -13,3 +13,16 @@ source:
 references:
 - grp.actions.false-abelian-faithful-is-free
 - grp.actions.false-faithful-transitive-is-regular
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis is that the acting group $G$ is abelian, that is, that any two of its elements commute.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action is assumed transitive, so the definition of a transitive action is needed for the claim.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The hypothesis that the action is faithful is a condition on the kernel of the permutation representation of the action.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The conclusion is that the action is regular, which is the notion defined there.

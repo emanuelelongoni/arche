@@ -16,6 +16,13 @@ references:
 - grp.classification.dic3-two-presentations
 - grp.classification.false-inverted-cyclic-is-dihedral
 - grp.classification.false-unique-involution-cyclic
+requires:
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: It supplies a group of order $12$ with exactly one element of order $2$, namely $a^3$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since the dicyclic group is not abelian, the theorem that cyclic groups are abelian excludes its being cyclic.
 annotations:
   technique_note:
   - None from the registry. The solution reads a witness off the statement about $\mathrm{Dic}_3$.

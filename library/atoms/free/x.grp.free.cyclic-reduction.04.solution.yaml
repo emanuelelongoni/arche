@@ -23,6 +23,16 @@ references:
 - grp.free.false-conjugates-have-equal-length
 - grp.free.false-cyclically-reduced-conjugates-are-equal
 - grp.free.roots-in-free-groups
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) and (c) use the definition of conjugate elements in order to decide whether two elements are conjugate.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Part (b) checks that $aba^{-1}b^{-1}$ is cyclically reduced and then counts possible repeated blocks by their reduced-word lengths.
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: Part (b) uses statement 2 of the theorem on roots to conclude that a word which equals no shorter repeated block is not a proper power.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by a witness or by one line of computation.

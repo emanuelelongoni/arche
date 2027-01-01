@@ -8,8 +8,8 @@ piles:
   - id: dev.geo.incidence.meet.thousand-and-nine/twelve-points
     marks: {purpose: count-pairs, capability: apply, about: [comb.incidence.lines.proof], needs: [], world: any plane, load: 2}
     form: choice
-    question: Twelve points and some lines are given, and each of the lines contains at least four of the points. What is the largest number of lines that
-      the count of pairs allows?
+    question: Twelve points and some lines are given, and each of the lines contains at least four of the points. Divide the number of all pairs of points
+      by the smallest number of pairs that a line can contain, and round down. Which bound for the number of lines do you get?
     options:
     - $11$
     - $12$
@@ -22,7 +22,8 @@ piles:
     - These are the pairs.
     answer: 0
     explanation: There are $\frac{12 \cdot 11}2 = 66$ pairs, and each line contains at least $\frac{4 \cdot 3}2 = 6$ of them. So there are at most $11$
-      lines. The count does not say that there are twelve points with $11$ such lines.
+      lines. The count does not say that there are twelve points with $11$ such lines. In fact there are not, because each point has $11$ partners, and each line through it takes at least three
+      of them, so at most three lines pass through it. That leaves at most $\frac{12 \cdot 3}4 = 9$ lines.
     lean:
       status: open
       scope: To be written.
@@ -31,7 +32,8 @@ piles:
         pairs is a method for straight lines.}
     form: choice
     many: true
-    question: In which cases does the same count of pairs of points give a bound of the order $n^{3/2}$ for $n$ points and $n$ figures?
+    question: The count of pairs of points gives a bound of the order $n^{3/2}$ for $n$ points and $n$ figures if there is a fixed number such that any
+      two different points lie together on at most so many of the figures. For which figures is this so?
     options:
     - circles of radius $1$, since at most two of them pass through two given points
     - circles of any size
@@ -45,8 +47,8 @@ piles:
     answer:
     - 0
     - 3
-    explanation: One needs that two points lie together on at most a fixed number of the figures. Two points with different first coordinates lie on exactly
-      one parabola $y = x^2 + bx + c$, and points one above the other on none. But arbitrarily many circles of all sizes pass through two points, and many
+    explanation: At most two circles of radius $1$ pass through two different points. Two points with different first coordinates lie on exactly
+      one parabola $y = x^2 + bx + c$, and points one above the other on none. But if the radius may be chosen, infinitely many circles pass through two points, one for each centre on the line that halves their segment at a right angle. And infinitely many
       planes contain one line.
     lean:
       status: open
@@ -84,7 +86,8 @@ piles:
     - On paper the bound with $\frac43$ holds for all $n$.
     - The small planes obey this rule, too.
     answer: 0
-    explanation: Modulo $q$ there are about $q^2$ points and lines and about $q^3 = (q^2)^{3/2}$ meetings. For large $q$ this is more than $100\,q^{2.8}$.
+    explanation: Modulo $q$ take all $n = q^2$ points and the $q^2$ lines $y = ax + b$. Each of these lines has $q$ points, so there are $q^3 = n^{3/2}$
+      meetings. For large $q$ this is more than $100\,n^{1.4} = 100\,q^{2.8}$.
     lean:
       status: open
       scope: To be written.
@@ -97,7 +100,7 @@ piles:
     marks: {purpose: means-in-a-random-part, capability: apply, about: [comb.probabilistic.crossing.proof], needs: [], world: a drawing, load: 1}
     form: numbers
     question: A drawing has $20$ vertices, $60$ edges and $40$ crossings, and edges with a common end do not cross. Each vertex is kept with the probability
-      $\frac12$. What are the means of the numbers that are left?
+      $\frac12$, independently of the others. What are the means of the numbers that are left?
     rows:
     - vertices
     - edges
@@ -113,7 +116,7 @@ piles:
   - id: dev.geo.incidence.meet.thousand-and-nine/six-points
     marks: {purpose: remove-one-edge-each, capability: apply, about: [comb.probabilistic.crossing], needs: [], world: six points joined in all ways, load: 2}
     form: choice
-    question: Six points are joined in all $15$ ways. Edges with a common end do not cross. Euler's formula allows $3n - 6$ edges without crossings. What
+    question: Six points, no three of them on one line, are joined in all $15$ ways by segments. Euler's formula allows $3n - 6$ edges without crossings. What
       is the largest number of crossings that you can be sure of by removing one edge for each crossing?
     options:
     - $3$
@@ -127,14 +130,15 @@ piles:
     - Six points on a circle, with all diagonals, have $15$ crossings. Must there be so many in every drawing?
     answer: 0
     explanation: Without crossings at most $3 \cdot 6 - 6 = 12$ edges are possible. So one must remove at least three edges, and there are at least three
-      crossings. This is even the true smallest number.
+      crossings. This is even the true smallest number. Draw a triangle and a smaller copy of it around the same middle, and join
+      equal corners. Between the triangles there are three quadrilaterals, and only their diagonals cross, one pair in each.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.incidence.meet.thousand-and-nine/another-p
     marks: {purpose: choose-the-size, capability: apply, about: [comb.probabilistic.crossing.proof], needs: [], world: a drawing, load: 3}
     form: choice
-    question: In a drawing with $n$ vertices and $e = 100\,n$ edges you keep each vertex with the probability $p = \frac1{50}$. What does $p^4\,\mathrm{cr}
+    question: In a drawing with $n \ge 1$ vertices and $e = 100\,n$ edges you keep each vertex with the probability $p = \frac1{50}$, independently of the others. What does $p^4\,\mathrm{cr}
       \ge p^2e - 3pn$ say about the crossings?
     options:
     - nothing, because the right side is negative
@@ -147,8 +151,8 @@ piles:
     - This comes out for $p = \frac{4n}e = \frac1{25}$.
     - A lower bound never says this.
     answer: 0
-    explanation: $p^2e = \frac{100n}{2500} = \frac n{25}$ and $3pn = \frac{3n}{50}$. The part is so small that it has fewer than three edges for each vertex,
-      and then nothing has to cross.
+    explanation: $p^2e = \frac{100n}{2500} = \frac n{25}$ and $3pn = \frac{3n}{50}$. So the part has on average fewer than three edges for each vertex, and
+      then the weak bound says nothing about its crossings.
     lean:
       status: open
       scope: To be written.
@@ -158,7 +162,7 @@ piles:
     form: choice
     question: Why does the proof need that edges with a common end do not cross?
     options:
-    - Such a crossing would survive with the probability $p^3$, which is larger than $p^4$.
+    - Such a crossing would survive with the probability $p^3$, which is larger than $p^4$ for $0 < p < 1$.
     - Such a crossing would survive with the probability $p^2$.
     - Euler's formula is false for such drawings.
     - Without this one could not remove an edge from each crossing.
@@ -168,7 +172,7 @@ piles:
     - Euler's formula is about drawings without any crossing.
     - One could remove it as well.
     answer: 0
-    explanation: Two such edges have three different ends. For $p < 1$ is $p^3 > p^4$, and the inequality for the means would be weaker.
+    explanation: Two such edges have three different ends. For $0 < p < 1$ we have $p^3 > p^4$, and the inequality for the means would be weaker.
     lean:
       status: open
       scope: To be written.

@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It supplies the hypothesis that $G$ is abelian in part (a) and the componentwise abelian setting of part (b).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It defines elements of finite order and the set $T(G)$ in part (a).
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It supplies the subgroup notion that part (a) asks to prove for $T(G)$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: It defines torsion, torsion-free and torsion groups used in the decision in part (b).
+- atom: grp.foundations.mixed-group
+  capability: read
+  reason: It defines mixed groups, the third outcome asked about in part (b).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive residue group modulo $n$ in the pairs of part (b).

@@ -32,6 +32,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.linearise.chain
+  capability: apply
+  reason: Differentiating $r$, defined as the length of $x$, uses the chain rule.
+- atom: ana.linearise.product
+  capability: apply
+  reason: The expressions $L$ and $E$ are differentiated with the product rule to show that they are constant.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Since $L'$ and $E'$ vanish, the sign-of-derivative result concludes that $L$ and $E$ are constant.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses the scalar product in the length squared of $L$ and in $x$ with $x'$.
+- atom: lin.wedge.eg-cross
+  capability: read
+  reason: The proof forms the vector products $x'$ with $L$ and uses the triple-product identity.
+- atom: geo.conics.focal
+  capability: read
+  reason: The polar equation expressed through $x$ and $e$ is recognised as an ellipse with a focus at the origin.
 proves: ana.ode.kepler
 parts:
 - id: idea

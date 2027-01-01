@@ -21,3 +21,13 @@ source_proof_group:
 - grp.abelian.finitely-generated-invariants-unique.proof-count-layers
 references:
 - grp.abelian.false-killed-subgroups-determine-infinite
+requires:
+- atom: grp.abelian.finitely-generated-invariants-unique.proof-torsion-and-rank
+  capability: reconstruct
+  reason: The comparison uses this proof's division along the torsion subgroup and its quotation of the rank and invariant-factor uniqueness theorems.
+- atom: grp.abelian.finitely-generated-invariants-unique.proof-count-layers
+  capability: reconstruct
+  reason: The comparison uses this proof's counting of the images $p^k G$, where each layer contributes one factor $p$ for each copy of $\mathbb{Z}$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: It defines the subgroups $G[p^k]$ killed by $p^k$ and the images $p^k G$ whose different use distinguishes the proofs.

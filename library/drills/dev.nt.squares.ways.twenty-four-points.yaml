@@ -4,7 +4,7 @@ piles:
   title: Two ways
   show: 2
   place: before "Twenty-four"
-  note: '*Two really different ways* give a factor.'
+  note: '*Two ways that differ in more than order and signs* give a factor.'
   items:
   - id: dev.nt.squares.ways.twenty-four-points/factor-221
     marks:
@@ -53,7 +53,7 @@ piles:
     - $10$ is even.
     answer: 0
     explanation: 'The theorem says that a prime has at most one way. The converse is false: $10$, $18$, $20$ and $45$ have one way only. Two ways show that
-      a number is *not* prime. One way shows nothing.'
+      a number is *not* prime. One way alone does not decide it: $5$ is prime, and $10$ is not.'
     lean:
       status: open
   - id: dev.nt.squares.ways.twenty-four-points/line-in-proof
@@ -74,7 +74,7 @@ piles:
     - So $65$ divides $ad - bc$ or $ad + bc$.
     - So the two ways are the same up to order and signs.
     answer: 2
-    explanation: Only a *prime* that divides a product must divide a factor. Here with $1, 8$ and $7, 4$ one gets $ad - bc = 4 - 56 = -52$ and $ad + bc
+    explanation: If a *prime* divides a product, it divides a factor. For a composite number like $65$ this can fail. Here with $1, 8$ and $7, 4$ one gets $ad - bc = 4 - 56 = -52$ and $ad + bc
       = 60$. One contains $13$ and the other contains $5$. This is just how the factors are found.
     lean:
       status: open
@@ -121,19 +121,19 @@ piles:
       load: 2
       belief: Each of the a factors gives two choices.
     form: choice
-    question: Why does the factor $5^3$ give four choices for $z$, and not $2^3 = 8$?
+    question: Leave the factor $1, i, -1$ or $-i$ aside. Why does $5^3$ give four choices for the rest of $z$, and not $2^3 = 8$?
     options:
     - Only the number of factors $2 + i$ in $z$ counts, and it is $0, 1, 2$ or $3$.
     - Half of the eight choices give the same circle.
-    - Because of the four quarter turns.
+    - Because $z$ can have a factor $1$, $i$, $-1$ or $-i$.
     - Because $5^3$ has four digits in the base $5$.
     notes:
     - ''
     - All ways lie on one and the same circle.
-    - They are counted separately.
-    - This is a coincidence.
+    - These four are counted separately.
+    - The number of digits of $5^a$ is $a + 1$ too. But this does not say why only the number $s$ of factors $2 + i$ counts, with $a - s$ factors $2 - i$ for the rest.
     answer: 0
-    explanation: 'The three factors $2 + i$ are all the same. $z$ is, up to a quarter turn, $(2+i)^s(2-i)^{3-s}$, and $s$ has four values. So $125$ has
+    explanation: 'The three factors $2 + i$ are all the same. $z$ is $(2+i)^s(2-i)^{3-s}$ times $1$, $i$, $-1$ or $-i$, and $s$ has four values. So $125$ has
       $4 \cdot 4 = 16$ ways: $\pm2, \pm11$ and $\pm5, \pm10$ in both orders.'
     lean:
       status: open
@@ -144,11 +144,11 @@ piles:
       about:
       - nt.q-series.two-squares
       needs: []
-      world: any number
+      world: any positive odd integer
       load: 2
       belief: One has to count the divisors that are 1 modulo 4 only.
     form: choice
-    question: An odd number $n$ has $d_1$ divisors that are $1$ modulo $4$, and $d_3$ that are $3$ modulo $4$. What is always true?
+    question: A positive odd integer $n$ has $d_1$ positive divisors that are $1$ modulo $4$, and $d_3$ that are $3$ modulo $4$. What is always true?
     many: true
     options:
     - $d_1 \ge d_3$

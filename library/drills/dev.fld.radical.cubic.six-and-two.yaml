@@ -134,17 +134,17 @@ piles:
       load: 2
       belief: Every permutation multiplies $u$ by a cube root of $1$.
     form: choice
-    question: The roots $x_1$ and $x_2$ change places. What happens to $u=x_1+\omega x_2+\omega^2x_3$?
+    question: Treat $x_1,x_2,x_3$ as letters. The letters $x_1$ and $x_2$ change places. What happens to $u=x_1+\omega x_2+\omega^2x_3$?
     options:
     - It becomes $\omega u$.
     - It becomes $v$.
     - It becomes $\omega v$.
     - It becomes $-u$.
     notes:
-    - This happens if the roots move round.
+    - This happens if $x_1,x_2,x_3$ become $x_3,x_1,x_2$.
     - For this $x_2$ and $x_3$ have to change places.
     - ''
-    - No factor $-1$ can arise from cube roots of $1$.
+    - Compare the factors of $x_3$. It stays in its place.
     answer: 2
     explanation: It becomes $x_2+\omega x_1+\omega^2x_3=\omega\,(x_1+\omega^2x_2+\omega x_3)=\omega v$. So $u^3$ becomes $v^3$.
     lean:
@@ -179,9 +179,7 @@ piles:
     - 24
     - 24
     - 6
-    explanation: The first is multiplied by a power of $i$ if the letters move round, so its fourth power has $24:4$ values.
-      The second has $24$ values itself. For five letters $120:5$. The last is kept by the exchanges of $x_1,x_2$ and of $x_3,x_4$
-      only.
+    explanation: The second row is the sum itself. Its four factors are different, so it has $24$ values. It is multiplied by a power of $i$ exactly if the letters move round, so its fourth power in the first row has $24:4$ values. For five letters it is $120:5$. The last is kept by exactly four permutations. They exchange $x_1,x_2$, or $x_3,x_4$, or both, or nothing.
     lean:
       scope: To be written.
       status: open

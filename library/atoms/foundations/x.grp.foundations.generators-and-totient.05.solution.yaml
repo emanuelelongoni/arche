@@ -26,6 +26,28 @@ references:
 - grp.foundations.even-order-has-involution
 - tech.count-elements-by-order
 - x.grp.foundations.cyclic-groups.07
+requires:
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: It gives that the number of elements of order $d$ in a finite group is a multiple of $\varphi(d)$, which rules out $9$ elements of order $4$ and $10$ elements of order $12$.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The values $\varphi(4) = 2$, $\varphi(12) = 4$, $\varphi(7) = 6$ and $\varphi(2) = 1$ are the counts used in the four parts.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It gives that $C_7$ has exactly $\varphi(7) = 6$ elements of order $7$, namely all its elements except $e$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: It supplies a cyclic group $C_7$ of order $7$, the witness in part (c).
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4 = \lbrace e, a, b, ab \rbrace$ the elements $a$, $b$ and $ab$ square to $e$ and are not $e$, so they have order $2$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ the three transpositions have order $2$ and the other three elements do not, which is the second witness in part (d).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The check that $a$, $b$ and $ab$ square to $e$ and are not $e$ uses that the order is the least positive exponent giving $e$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: elements of order $d$ come in blocks of $\varphi(d)$.'

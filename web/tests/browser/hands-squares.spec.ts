@@ -40,7 +40,7 @@ test("the odd divisors count the crossings", async ({ page }) => {
   await expect(plate).toContainText("84 too many");
   await plate.getByRole("slider", { name: "Largest divisor" }).focus();
   for (let i = 0; i < 49; i++) await page.keyboard.press("ArrowRight");
-  await expect(plate).toContainText("316, the number of crossings.");
+  await expect(plate).toContainText("316, the number of crossings besides the centre.");
 });
 
 test("for a number that is not a prime the descent can stand still", async ({ page }) => {
@@ -58,6 +58,21 @@ test("a line leads to integers", async ({ page }) => {
   await expect(plate).toContainText("The second point is (1, −2).");
   await plate.getByRole("button", { name: "Go there" }).click();
   await expect(plate).toContainText("Both are integers: 5 = 1² + 2².");
+});
+
+test("a distance next to 0 or to 1 is shown exactly", async ({ page }) => {
+  const plate = await at(page, "three.a-line-through-a-sphere");
+  const walk = async (...crossings: string[]) => {
+    for (const [i, c] of crossings.entries()) {
+      if (i) await plate.getByRole("button", { name: "Go there" }).click();
+      await plate.getByRole("button", { name: `Crossing (${c})`, exact: true }).click();
+    }
+  };
+  await walk("-4, 0", "4, -4", "1, -2");
+  await expect(plate).toContainText("is 4/10765, less than 1.");
+  await plate.getByRole("button", { name: "x² + y² = 13" }).click();
+  await walk("-3, 4", "-2, 0", "-3, -2");
+  await expect(plate).toContainText("is 2548/2549, less than 1.");
 });
 
 test("partners are joined", async ({ page }) => {

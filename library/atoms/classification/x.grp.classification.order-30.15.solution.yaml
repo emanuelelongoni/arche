@@ -59,6 +59,64 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.pass-through-a-characteristic-subgroup
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.classification.eg-order-21
+  capability: apply
+  reason: The group $H$ of order $21$ has exactly one subgroup $P$ of order $7$, as recorded in the classification of order $21$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Every automorphism of $H$ carries the unique subgroup $P$ to itself, so invariance characterizes the normal subgroup $P$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $H$ has index $2$ in $G$, so it is normal and conjugation by any $g \in G$ is available.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: The elements of order $3$ have odd order and hence lie in $H$, the set of odd-order elements of $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The recognition of a direct product is used for $G = H \times \langle b \rangle \cong C_2 \times H$, and it would make a product of the Sylow subgroups abelian.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The $7$ Sylow $3$-subgroups are conjugate in $G$, so any two of them are carried to one another by conjugation.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The normaliser $L = N_G(C)$ is the stabiliser of the subgroup $C$ under the conjugation action on subgroups.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: With orbit size $7$ and $|G| = 42$, the finite orbit-stabiliser formula gives $|L| = 6$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $7$ and $6$ are coprime, so $P \cap L = \lbrace e \rbrace$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersection the product formula gives $|PL| = 42$, hence $G = PL$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Conjugation gives a homomorphism from $L$ into $\mathrm{Aut}(P)$, the units modulo $7$, where the orders of $s$ and $u$ are read.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: The classification of groups of order $6$ leaves $C_6$ or $S_3$ for $L$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: A homomorphism from $S_3$ to the abelian group of units modulo $7$ sends every commutator to $1$.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: The twist $u$, with $n = 6$, determines $G$, so the cases of order $6$ and order $3$ for $u$ classify the possibilities.
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: Replacing $\ell$ by $\ell^5$ turns $u = 3$ into $3^5 \equiv 5$, so the two order-$6$ twists give one group.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centre of $C_2 \times H$ is $C_2 \times Z(H)$, of order $2$, because $H$ has trivial centre.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: For $F_{42}$, a map $x \mapsto ux + v$ commuting with $x \mapsto x + 1$ has $u = 1$, and commuting with $x \mapsto 3x$ forces $v = 0$, so the centre is trivial.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The centre of $C_2 \times H$ has order $2$ while that of $F_{42}$ is trivial, so the standard invariant given by the centre separates the two groups.
+- atom: grp.classification.eg-order-42-outline
+  capability: apply
+  reason: The final count of six groups and their pairwise non-isomorphism are read from the outline of the groups of order $42$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], [[tech.act-by-conjugation-on-subgroups]], [[tech.act-on-normal-subgroup-by-automorphisms]],

@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The question asks for the Smith normal form of $A$ and uses the subgroup $R(A)$ of $\mathbb{Z}^2$ determined by its rows.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Identifying the group $\mathbb{Z}^2/R(A)$ requires the quotient group by a subgroup.

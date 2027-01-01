@@ -26,6 +26,25 @@ references:
 - grp.classification.twist-up-to-generator-change
 - grp.foundations.commuting-coprime-orders
 - grp.free.metacyclic-by-generators
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example works with elements of order $3$ and order $4$, and with $xy$ having order $12$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The conclusions $T_0 = C_4$ of order $4$ and $T_1 = \langle xy \rangle \cong C_{12}$ use that a cyclic subgroup has the order of its generator.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: The identity $x = y^4 x y^{-4} = x^{t^4}$ gives $t^4 \equiv 1 \pmod 3$ by this theorem.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: The criterion says that $T_t$ has order exactly $12$ for $t \equiv 1$ and $t \equiv 2$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Since $x$ and $y$ commute and have coprime orders $3$ and $4$, this theorem gives that $xy$ has order $12$.
+- atom: grp.classification.dic3-two-presentations
+  capability: recognise
+  reason: The case $t = 2$ is the presentation $G_2$ of this theorem, so $T_2 \cong \mathrm{Dic}_3$.
 relations:
 - relation: specialises
   target: grp.free.metacyclic-by-generators

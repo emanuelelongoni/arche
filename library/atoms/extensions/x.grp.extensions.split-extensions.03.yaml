@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for the number of complements of each normal subgroup $N$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first half works with the elements and relations of $D_4 = \langle r, s \rangle$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second half works with the elements and subgroups of $Q_8$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: In both groups the subgroups whose complements are counted must be the normal ones.

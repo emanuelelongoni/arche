@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis gives a normal subgroup $N$ of order $q$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The allowed element $x$ has order $p$, so the meaning of the order of an element is needed.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The claim $G=N\rtimes\langle x\rangle$ is an internal semidirect decomposition.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The target $C_q\rtimes_\psi C_p$ is the external semidirect product with a homomorphism into automorphisms.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups $C_q$ and $C_p$ and the conclusion cyclic use this definition.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The notation $\operatorname{Aut}(C_q)$ requires the automorphism group.

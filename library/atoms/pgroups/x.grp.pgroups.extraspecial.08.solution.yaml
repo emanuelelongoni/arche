@@ -34,6 +34,25 @@ references:
 - grp.products.central-product-depends-on-amalgam
 - tech.distinguish-by-an-invariant
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: It supplies $z=r^2$ and the commutators in $D_4$, which yield the listed $G'$ of $C_2\times D_4$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $Z(G)=\{e,c,z,cz\}$ and the coordinatewise commutators from which $G'=\{e,z\}$ is read.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The witness compares the derived subgroups $G'$ and uses that they collect commutators.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Automorphisms carry $G'$ to itself, so $z\in G'$ cannot be sent to $c\notin G'$, and the same theorem identifies derived subgroups of quotients with images.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The quotients by $D_\theta$ and $D_{\theta'}$ are the two central products whose derived subgroups are compared.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The wrong step asserts an automorphism $\sigma$ of $G$ extending the prescribed automorphism of $Z(G)$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (the order of the derived subgroup) for the witness; [[tech.drop-a-hypothesis]]:

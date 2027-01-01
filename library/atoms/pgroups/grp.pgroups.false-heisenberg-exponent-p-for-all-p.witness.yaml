@@ -13,3 +13,19 @@ source:
 refutes: grp.pgroups.false-heisenberg-exponent-p-for-all-p
 references:
 - grp.linear.false-unitriangular-has-exponent-p
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The witness works with the element $(1, 1, 0)$ of $H_2$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The coordinates of $H_2$ are read in the field with two elements.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: The quoted square $(1, 1, 0)^2 = (0, 0, 1)$ is computed with the power formula of the Heisenberg group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness concludes from the square that $(1, 1, 0)$ has order $4$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The witness uses an element of order $4$ to show that the exponent of $H_2$ is not $p = 2$.

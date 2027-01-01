@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The problem asks when an endomorphism of $\mathbb{Z}\times\mathbb{Z}$ is an automorphism.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The underlying group is the direct product $\mathbb{Z}\times\mathbb{Z}$, whose elements are written as pairs $(m,n)$.
+- atom: ring.divisors.rows
+  capability: read
+  reason: The phrase that composing endomorphisms multiplies their integer matrices uses the product rule for two-by-two matrices.

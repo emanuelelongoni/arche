@@ -16,6 +16,34 @@ source:
   first: 163
   last: 172
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 2 identifies $G/Z(G)$ with the direct product $C_p \times C_p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 1 is about the centre $Z(G)$ and its order.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 1 says that $G'$ equals the centre.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part 1 says that $\Phi(G)$ equals the centre as well.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 identifies the quotient $G/Z(G)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part 3 counts and describes the maximal subgroups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 4 computes $C_G(x)$ for $x \notin Z(G)$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 4 gives the size of the class of $x$ and the number of classes.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Part 4 writes out the class equation of $G$.
 relations:
 - relation: uses
   target: grp.pgroups.order-p-squared-classification

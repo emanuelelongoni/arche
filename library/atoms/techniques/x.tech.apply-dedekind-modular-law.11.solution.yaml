@@ -25,6 +25,28 @@ references:
 - grp.linear.primitive-iff-maximal-stabiliser
 - tech.apply-dedekind-modular-law
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The computations use $g\cdot(L\cdot x)$ and $(gl)\cdot x$ as iterated group actions, and $k\cdot x$ as the image of $x$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity of $K$ makes every $y\in X$ equal to $k\cdot x$ for some $k\in K$, which proves that the sets cover $X$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The stabiliser condition says $(gl)\cdot x=l'\cdot x$ implies $l'^{-1}gl\in G_x$, and similarly $K_x=K\cap G_x$ is used in the second route.
+- atom: grp.actions.transitive-subgroup-factorisation
+  capability: apply
+  reason: Since $K$ is transitive, the theorem on a transitive subgroup and a point stabiliser gives $G=K G_x$.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: With $G=K G_x$ and $G_x\le L$, the intermediate-subgroup factorisation gives $L=(K\cap L)G_x$, hence $L\cdot x=(K\cap L)\cdot x$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $kJ$ and $k'J$ used in the second route are left cosets of $J$, so their coset notation and basic equality are needed.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: From $k'^{-1}k\in J$ the criterion for equal cosets gives $kJ=k'J$, and therefore $k\cdot(L\cdot x)=k'\cdot(L\cdot x)$.
 annotations:
   technique_note:
   - 'In the second route, [[tech.apply-dedekind-modular-law]]. The first route uses none from the registry:

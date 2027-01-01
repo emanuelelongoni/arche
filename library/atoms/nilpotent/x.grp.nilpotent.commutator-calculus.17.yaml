@@ -15,3 +15,10 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both parts ask for finite groups of prescribed nilpotency class $c$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Both parts prescribe the derived length obtained from the derived series.

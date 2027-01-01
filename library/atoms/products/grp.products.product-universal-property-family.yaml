@@ -17,6 +17,16 @@ source:
 references:
 - grp.products.direct-sum
 - grp.products.product-universal-property
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The theorem is about homomorphisms into $\prod_{i \in I} G_i$ and their composites with the projections $p_i$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It says that a family of homomorphisms $\alpha_i$ corresponds to exactly one homomorphism $\varphi$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The statement also says when the image of $\varphi$ lies in $\bigoplus_i G_i$.
 relations:
 - relation: generalises
   target: grp.products.product-universal-property

@@ -22,6 +22,19 @@ references:
 - grp.order.chain-length-bound
 - grp.order.subgroups-of-cyclic-as-divisors
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: It gives $n\mathbb{Z}\supseteq 360\mathbb{Z}$ exactly when $n\mid 360$, and the divisor form of the increasing chains.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: It gives that the subgroups inside $L_5$ are the six layers $L_0, \dots, L_5$ forming a chain.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation gives $360 = 2^3 \cdot 3^2 \cdot 5$ and makes each step in the divisor chain remove a prime factor.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule counts the independent choices of exponents for $2$, $3$ and $5$, giving $4\cdot3\cdot2=24$ divisors of $360$.
 annotations:
   technique_note:
   - None from the registry. The answers are read off the known subgroup posets.

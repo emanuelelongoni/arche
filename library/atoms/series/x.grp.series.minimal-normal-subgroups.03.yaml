@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Most assertions are about minimal normal subgroups, whose definition and basic properties are given there.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The phrase finite $p$-group in assertion (b) is defined there.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Assertions (d), (e) and (g) use simple groups in the sense defined there.

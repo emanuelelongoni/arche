@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof uses edges of a graph, paths ending at a vertex $v$, and the number of vertices of a longest such path.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: The map $c(v)$ is checked to be a proper colouring, and $\chi$ is the least number of colours in a proper colouring.
 proves: comb.chromatic.gallai-roy
 parts:
 - id: idea

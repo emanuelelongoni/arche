@@ -28,6 +28,25 @@ references:
 - grp.order.kernel-of-a-map
 - grp.order.preorder-quotient
 - lesson.grp.foundations.subgroup-lattice
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Every part checks reflexivity, symmetry or transitivity, so the defining properties of an equivalence relation are used throughout.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (f) forms the map $x\mapsto|x|$ using the order of an element of a group.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Part (f) concludes that equality of orders is an equivalence relation because it is the kernel of the map $x\mapsto|x|$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (g) uses $z=x^{ab}$ when $y=x^a$ and $z=y^b$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Part (h) uses that conjugating a subgroup gives a subgroup and that conjugacy of subgroups is an equivalence relation.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Part (i) uses that being isomorphic is an equivalence relation, witnessed by the identity, inverse and composite isomorphisms.
 annotations:
   technique_note:
   - None from the registry. Each property is tested against its definition, and each failure is shown

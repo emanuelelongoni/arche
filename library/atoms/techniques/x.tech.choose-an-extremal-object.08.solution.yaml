@@ -26,6 +26,31 @@ references:
 - grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups
 - tech.choose-an-extremal-object
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Lines A and B work with $G/N$ as a $p$-group and with the order $p^k$ of an element, so the $p$-power order setting is used in the ordering.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The whole proof passes to the quotient group $G/N$ and reads $[G:N]=p$ from $|G/N|=p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Line G turns a normal subgroup of $G/N$ into a normal subgroup $K$ of $G$ with $N<K<G$ by the correspondence theorem.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Line A uses that the centre of the non-trivial finite $p$-group $G/N$ is not trivial.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Line A needs the centre of $G/N$ to be a normal subgroup, so with only two normal subgroups and a non-trivial centre it must be all of $G/N$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Line E uses that in the abelian quotient $G/N$ every subgroup is normal.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Line B uses that an element $x$ of order $p^k$ has $x^p$ of order $p^{k-1}$ when $k\ge 2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The non-belonging of line F is shown in $D_4$, where the subgroup $\lbrace e,s\rbrace$ is not normal because $rsr^{-1}=r^2s$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.take-a-maximal-normal-subgroup]].'

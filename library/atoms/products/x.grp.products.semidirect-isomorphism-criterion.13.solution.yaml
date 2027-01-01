@@ -37,6 +37,28 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.search-the-small-groups-first
 - tech.shear-the-complement
+requires:
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: Applied with $t(c)=\sigma$ and with $t(c)=\rho$, it shows that both products are $S_4\times C_2$.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: Non-equivalence means that no $\alpha\in\operatorname{Aut}(S_4)$ and $\beta\in\operatorname{Aut}(H)$ can carry one action to the other.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The maps $c_n:x\mapsto nxn^{-1}$ are automorphisms, and conjugating one by $\alpha$ gives $\alpha c_n\alpha^{-1}=c_{\alpha(n)}$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Because $Z(S_4)$ is trivial, the equality $c_\rho=c_{\alpha(\sigma)}$ forces $\rho=\alpha(\sigma)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument compares the centralisers of $(1\,2)$ and $(1\,2)(3\,4)$ in $S_4$.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: apply
+  reason: The conjugacy classes of $(1\,2)$ and $(1\,2)(3\,4)$ have sizes $6$ and $3$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Those class sizes give centraliser orders $24/6=4$ and $24/3=8$, which no automorphism can exchange.
 annotations:
   technique_note:
   - '[[tech.shear-the-complement]]; [[tech.distinguish-by-an-invariant]] for the two involutions; [[tech.search-the-small-groups-first]].'

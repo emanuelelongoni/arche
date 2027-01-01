@@ -13,3 +13,10 @@ source:
 references:
 - grp.actions.orbit
 - grp.order.zorn
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The lemma uses graphs, trees, subtrees and what it means for a group to act on a tree.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The subtree $D$ is to contain exactly one vertex from each orbit of $G$ on the vertices.

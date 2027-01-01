@@ -12,3 +12,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expression $\mathbb{Z}/4\times\mathbb{Z}/6$ uses the componentwise product and ordered pairs of a direct product.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The factors $\mathbb{Z}/4$ and $\mathbb{Z}/6$ are the cyclic additive groups of residues.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks whether the product is cyclic, so the definition by a single generator is needed.

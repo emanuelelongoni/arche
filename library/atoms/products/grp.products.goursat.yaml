@@ -17,6 +17,19 @@ source:
   first: 173
   last: 183
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem classifies the subgroups $L$ of $G \times H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A section requires $A_0 \trianglelefteq A$, and part 1 asserts this for the axis parts.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The data contain an isomorphism $\theta : A/A_0 \to B/B_0$ between quotient groups.'
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The map $\theta_L$ is asserted to be an isomorphism, and a quintuple requires one.
 relations:
 - relation: illuminates
   target: grp.products.false-subgroups-are-products

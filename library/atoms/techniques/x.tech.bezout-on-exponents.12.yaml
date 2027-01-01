@@ -22,3 +22,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of $g$ having finite order $n$, so the reader needs that $g^n=e$ and that the order is the least such positive exponent.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Steps 2, 4 and 6 use $g^{ak}=g^{1-bn}=g(g^n)^{-b}$, $y^{kn}=(y^k)^n$ and $y^{ak+bn}=(y^k)^a(y^n)^b$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Step 1 uses the existence of integers $a,b$ with $ak+bn=1$ from coprimality of $k$ and $n$.

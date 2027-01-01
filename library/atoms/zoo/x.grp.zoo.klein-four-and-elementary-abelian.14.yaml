@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first assertion is about a normal subgroup of $S_4$ of order $4$, so the definition of a normal subgroup is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $S_4/K$ in the second assertion means the quotient group by the normal subgroup $K$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion $S_4/K \cong S_3$ uses the notion of a group isomorphism.

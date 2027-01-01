@@ -14,3 +14,19 @@ source:
   last: 382
 references:
 - grp.extensions.transfer-cycle-formula
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: It is the theorem whose hypotheses $N_G(P) = P$ abelian give the prediction $V(x) = x^4 = x$ and the normal $3$-complement.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: The cycle formula gives the factor $e^{-1} x e = x$ on the fixed coset and $t^{-1} x^3 t = e$ on the $3$-cycle.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The kernel of $V$ and the fact that $V$ maps onto $P$ of order $3$ use the transfer as a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $V$ maps onto the group $P$ of order $3$, this theorem gives a kernel of order $4$ in $A_4$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The identification of the kernel with $V_4$ uses that $V_4$ is the only subgroup of $A_4$ of order $4$.

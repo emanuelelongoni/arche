@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: '$|G|$ for the finite group $G$ and the division by its size use the order of a group.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The notation $n = |g|$ and the claim $|g|$ divides $|G|$ use the order of an element.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The sets use terms such as $g^i x$ and the listed powers $x, gx, \dots, g^{n-1}x$.
+- atom: grp.foundations.cancellation-right
+  capability: read
+  reason: Step (1) cancels $x$ on the right in $g^i x = g^j x$ to obtain $g^i = g^j$.
+- atom: grp.foundations.distinct-powers
+  capability: read
+  reason: Step (1) passes from $g^i = g^j$ to $n$ divides $i-j$ and reduces $g^i x$ to $g^r x$ by the remainder $r$.

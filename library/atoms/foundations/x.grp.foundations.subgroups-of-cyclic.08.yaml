@@ -19,3 +19,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group is $G=\langle a\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The element $a$ is assumed to have infinite order.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (b) uses the negative power $a^{-4}$, and part (c) writes $\{e\}$ as $\langle a^0\rangle$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Every subgroup in the question is written $\langle a^k\rangle$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Parts (a), (b) and (c) ask for joins written with $\vee$.

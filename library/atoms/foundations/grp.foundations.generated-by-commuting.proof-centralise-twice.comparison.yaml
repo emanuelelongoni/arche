@@ -20,3 +20,16 @@ source_proof_group:
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.homomorphism
+requires:
+- atom: grp.foundations.generated-by-commuting
+  capability: read
+  reason: The comparison refers to parts 1 and 2 of this theorem on commuting generators.
+- atom: grp.foundations.generated-by-commuting.proof-sort-the-word
+  capability: read
+  reason: This is the letter-sorting proof whose rewriting of words is compared.
+- atom: grp.foundations.generated-by-commuting.proof-centralise-twice
+  capability: read
+  reason: This is the generator-checking proof whose two uses of centralisers are compared.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The generator-checking proof uses the fact that the elements commuting with a fixed element form a subgroup, which that entry states.

@@ -29,3 +29,19 @@ references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.extensions.false-converse-without-fixed-point-condition
 - grp.extensions.z-group-converse
+requires:
+- atom: grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
+  capability: read
+  reason: The comparison describes how this proof proceeds Sylow by Sylow through Burnside's theorem and says what more it establishes.
+- atom: grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient
+  capability: read
+  reason: The comparison describes how this proof computes the derived subgroup in a quotient without using transfer there.
+- atom: grp.extensions.burnside-normal-complement
+  capability: read
+  reason: The Sylow-by-Sylow proof is said to go through Burnside's normal $p$-complement theorem.
+- atom: grp.extensions.coprime-automorphism-of-cyclic-p-group
+  capability: read
+  reason: The comparison says both proofs use the same lemma on coprime automorphisms to see that no prime divides both $m$ and $n$.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: read
+  reason: The comparison traces the transfer in the quotient proof back to the solvability of Z-groups and cites this theorem for that step.

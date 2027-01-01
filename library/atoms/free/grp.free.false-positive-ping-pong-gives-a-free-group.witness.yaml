@@ -21,3 +21,13 @@ source:
 refutes: grp.free.false-positive-ping-pong-gives-a-free-group
 references:
 - grp.free.false-torsion-free-two-generator-is-free
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The witness computes $a \cdot Y$ and $b \cdot Y$ as the even and odd integers, which uses the action of the group of maps on $\mathbb{Q}$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The witness exhibits $a\, b\, a^{-1} b^{-1} a\, b^{-1}$ as a non-empty reduced word of six letters, so reduced words and inverse pairs must be understood.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The conclusion that $a$ and $b$ are not a free basis follows from a non-empty reduced word of value $e$, which is the negative test in the basis criterion.

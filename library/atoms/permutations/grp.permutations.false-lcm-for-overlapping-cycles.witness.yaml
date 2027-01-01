@@ -12,3 +12,10 @@ source:
   last: 350
 refutes: grp.permutations.false-lcm-for-overlapping-cycles
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first counterexample multiplies $(1\,2)$ and $(2\,3)$ as cycles, so the reader needs the definition of cycles to follow the displayed product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counterexample states that $(1\,2\,3)$ has order $3$, so the reader needs the definition of the order of an element.

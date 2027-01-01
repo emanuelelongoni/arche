@@ -16,3 +16,22 @@ source_proof_group:
 - grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
 - grp.abelian.smith-normal-form.proof-from-aligned-bases
 references: []
+requires:
+- atom: grp.abelian.aligned-bases.proof-from-the-smith-form
+  capability: recognise
+  reason: This is the diagonalisation proof of aligned bases that derives aligned bases from the matrix form.
+- atom: grp.abelian.smith-normal-form.proof-from-aligned-bases
+  capability: recognise
+  reason: This is the aligned-bases proof of the Smith normal form that derives the matrix form from aligned bases.
+- atom: grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
+  capability: recognise
+  reason: This proof minimises an entry over all matrices reachable by elementary operations and computes $P$, $Q$ and $D$.
+- atom: grp.abelian.aligned-bases.proof-extremal-homomorphism
+  capability: recognise
+  reason: 'This proof minimises the generator of an image $g(H)$ over all homomorphisms $g : F \to \mathbb{Z}$.'
+- atom: grp.abelian.smith-normal-form
+  capability: state
+  reason: The comparison is between proofs of the Smith normal form and needs the diagonal matrix form that each proof establishes.
+- atom: grp.abelian.aligned-bases
+  capability: state
+  reason: The comparison is also between proofs of aligned bases, namely the existence of a basis $f_1, \dots, f_n$ with $d_1 f_1, \dots, d_k f_k$ a basis of $H$.

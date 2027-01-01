@@ -14,6 +14,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.machines.total-language
+  capability: read
+  reason: The function $d(n)=F(n,n)+1$ lies outside the list of functions $F_e$ by the theorem stated there, and the problem asks how to enlarge that list.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: The problem speaks of total computable functions $F$, $F'$ and $G$ and asks whether a total computable list can contain all of them.
 exercises:
 - atom: logic.machines.total-language
   capability: apply

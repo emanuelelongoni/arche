@@ -18,9 +18,21 @@ references:
 - grp.actions.action
 - grp.free.rows-closed-test
 - grp.permutations.cayley
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: Each identity $\lambda_a(\lambda_b(x))=(ab)x$ and $\rho_a(\rho_b(x))=x(ba)$ uses associativity of the group product once.
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: In part (b) the step $x=ex=\rho_x(e)$ uses the two-sided identity property of $e$.
 annotations:
   technique_note:
   - None from the registry. The solution unwinds the definitions and uses associativity.
   related_uses:
-  - The rows are the permutations of [[grp.permutations.cayley]]; the left and right translations commuting
-    with each other is the reason the left and right regular actions are both actions, in [[grp.actions.action]].
+  - The rows are the permutations of [[grp.permutations.cayley]]; the left and right translations commuting with
+    each other is the reason the left and right regular actions are both actions, in [[grp.actions.action]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/RowsAndColumns.lean
+  declaration: Arche.Lessons.EasyPieces.RowsAndColumns.main
+  scope: 'Both parts for every group: the three composition rules, and that a map that commutes with all right multiplications
+    is left multiplication by its value at the identity.'

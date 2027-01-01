@@ -21,6 +21,10 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.generators-of-sn
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The false line H is refuted by $\sigma = (1\,2)(3\,4)$ and $a = 1$, where $A = \lbrace 1, 2 \rbrace$, using cycles and supports.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]]: the condition that the supports lie in $\operatorname{supp}(\sigma)$

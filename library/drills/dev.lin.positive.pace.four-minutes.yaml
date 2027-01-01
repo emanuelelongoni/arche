@@ -28,8 +28,8 @@ piles:
     - 8
     - 6
     explanation: 'At A: $\max(0 + 4, 0 + 3) = 4$. At B: $\max(0 + 2, 0 + 1) = 2$. Then at A $\max(8, 5) = 8$ and at B $\max(6, 3) = 6$. From now on both
-      stations have a departure every $4$ minutes, B always two minutes after A has sent a train. If you added the two times, you have used the ordinary
-      matrix product.'
+      stations have a departure every $4$ minutes, B always two minutes after A has sent a train. If you added the times of two trains
+      that arrive, remember that a station waits for the last one: take the greater time.'
     lean: &id001
       status: open
       scope: To be written.
@@ -56,7 +56,8 @@ piles:
     - The other one is bounded from above.
     answer: 0
     explanation: The maximum shows only the last train. The other one was not later, and nothing more is known. So one cannot calculate backwards, and this
-      is what "there is no minus" means here. All proofs that subtract terms have to be replaced.
+      is what "there is no minus" means here. One can still subtract the same number on both sides, as in $x + 3 \le 12$. But a proof that
+      takes one of the two sums out of a maximum has to be replaced.
     lean: *id001
   - id: dev.lin.positive.pace.four-minutes/waiting-product
     marks:
@@ -77,7 +78,8 @@ piles:
     - 8
     - 9
     explanation: The first is $5 + 3 = 8$. If one multiplies out, one gets $\max(3, 5, 6, 8) = 8$ as well. The second is $3 + 3 + 3 = 9$. In the "binomial
-      formula" $\max(9, 7, 5, 3)$ the middle terms are never the greatest ones. So here $(a \oplus b)^3 = a^3 \oplus b^3$ is true.
+      formula" $\max(9, 7, 5, 3)$ the middle terms are not the greatest ones. In general the middle terms $2a + b$ and $a + 2b$ are at most $3\max(a, b)$. So here
+      $(a \oplus b)^3 = a^3 \oplus b^3$ is true for all $a$ and $b$.
     lean: *id001
 - name: rounds
   title: Round trips and timetables
@@ -103,7 +105,7 @@ piles:
     answer:
     - 6
     - 5
-    explanation: The round trips are the ring with $\frac{18}3 = 6$ and the way there and back with $\frac{4 + 5}2 = 4.5$. So the pace is $6$. After a change
+    explanation: The round trips that visit no station twice are the ring with $\frac{18}3 = 6$ and the way there and back with $\frac{4 + 5}2 = 4.5$. So the pace is $6$. After a change
       on the ring its mean is $5$, and the other round has at most $4.5$. So $5$ is reached with any of the three trips of the ring. The mean of all four
       trips, $5.75$, has no meaning.
     lean: *id001
@@ -129,8 +131,8 @@ piles:
     - There may be a better timetable.
     - There are infinitely many, and one round trip replaces them all.
     answer: 0
-    explanation: 'Along a round trip all departure times cancel, and what is left is $P \ge$ the mean. If no such round trip exists, the theorem gives a
-      timetable. So exactly one of the two can always be shown: a round trip that is too slow or a timetable that works.'
+    explanation: 'Along a round trip all departure times cancel, and what is left is $P \ge$ the mean. If no such round trip exists, then $\mu \le 5$. The theorem
+      gives departures $x_i$ for the pace $\mu$, and with the same $x_i$ one can leave every $5$ minutes, if trains are held back. So exactly one of the two can always be shown: a round trip that is too slow or a timetable that works.'
     lean: *id001
   - id: dev.lin.positive.pace.four-minutes/rounds-all-late
     marks:
@@ -142,7 +144,7 @@ piles:
       world: a late start
       load: 1
     form: yesno
-    question: All first departures are $7$ minutes late. Are all later departures late by exactly $7$ minutes, too?
+    question: Every train leaves as soon as the last one has come. All first departures are $7$ minutes late. Are all later departures late by exactly $7$ minutes, too?
     answer: true
     explanation: '$\max(x + 7 + a, y + 7 + b) = 7 + \max(x + a, y + b)$. In the language of the reading: $B \otimes (7 \otimes x) = 7 \otimes (B \otimes
       x)$. A common delay behaves like a common factor for ordinary matrices, and it never disappears. A delay of a single train may well disappear, if
@@ -163,7 +165,7 @@ piles:
       world: an expensive line
       load: 1
     form: choice
-    question: In a net the slowest round trip has the mean $6$, and all others have at most $5$. A trip that is not on the slowest round is made $2$ minutes
+    question: Look at the round trips of a net that visit no station twice. The slowest one has the mean $6$, and all others have at most $5$. A trip that is not on the slowest round is made $2$ minutes
       faster. What happens to the pace?
     options:
     - Nothing
@@ -176,8 +178,8 @@ piles:
     - The slowest round has not changed.
     - The pace does not depend on them.
     answer: 0
-    explanation: The pace is the greatest of the means, and the slowest round still has the mean $6$. For ordinary positive matrices every change is felt,
-      because sums collect all terms. A maximum sees only its greatest term. This is why one can look for a bottleneck here, and not there.
+    explanation: The pace is the greatest of the means, and the slowest round still has the mean $6$. For an ordinary positive matrix the growth changes
+      whenever one single entry is changed, because sums collect all terms. A maximum sees only its greatest term. This is why one can look for a bottleneck here, and not there.
     lean: *id001
   - id: dev.lin.positive.pace.four-minutes/lost-delay
     marks:
@@ -189,7 +191,7 @@ piles:
       world: one late train
       load: 2
     form: numbers
-    question: In the example of the reading the even timetable begins with $x_A = 1$ and $x_B = 0$. This time A is late and leaves at $3$. How many minutes
+    question: In the example of the reading the even timetable begins with $x_A = 1$ and $x_B = 0$. This time A is late and leaves at $3$. At each station the trains leave as soon as the last one has come. How many minutes
       late, compared with the even timetable, is the next departure at A? And at B?
     rows:
     - at A
@@ -198,7 +200,9 @@ piles:
     - 0
     - 2
     explanation: The next departures are $\max(3 + 2, 0 + 5) = 5$ and $\max(3 + 3, 0 + 3) = 6$. In the even timetable they are $5$ and $4$. So A is in time
-      again, and B is $2$ minutes late. From now on both stations are always one or two minutes late, by turns. The delay goes round on the slowest round
+      again, and B is $2$ minutes late. The next departures are $(11, 9)$, $(14, 14)$ and $(19, 17)$, compared with $(9, 8)$,
+      $(13, 12)$ and $(17, 16)$. The last pair is $(11, 9)$, shifted by $8$ minutes, and so everything repeats. Both stations are always one or two minutes
+      late, by turns. The delay goes round on the slowest round
       trip and never dies out.
     lean: *id001
   - id: dev.lin.positive.pace.four-minutes/lost-unique
@@ -213,7 +217,8 @@ piles:
     form: yesno
     question: All entries of a matrix with two rows are finite. Can there be two kept timetables that do not differ only by a common shift?
     answer: true
-    explanation: If two slowest rounds do not touch, the times of the two can be moved against each other a little, as in the last problem of the reading.
-      For positive matrices with plus and times there is only one kept direction, because each average feels all coordinates. Here a trip that comes early
+    explanation: In the last problem of the reading the circle lines take $10$ minutes and the trips between the stations $5$. There $(0, 0)$ and $(0, 1)$ are
+      both kept, because the way there and back is faster than the circle lines. For positive matrices with plus and times there is only one kept direction
+      with positive entries, because each average feels all coordinates. Here a trip that comes early
       is not felt.
     lean: *id001

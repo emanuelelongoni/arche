@@ -24,6 +24,37 @@ references:
 - grp.pgroups.false-non-cyclic-has-normal-klein
 - grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The answer uses the dihedral group $D_8$ of order $16$ and the quaternion group $Q_8$.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives that $D_8$ has nine involutions.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: It turns the nine involutions into the conclusion that $D_8$ is neither cyclic nor generalised quaternion, and proves part (b) for the odd prime $3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: A Klein subgroup $V$ has three involutions, so it contains an involution outside the cyclic subgroup $\langle x \rangle$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $\langle x \rangle$ of order $8$ has only one involution.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: If $V$ were normal, conjugation by $x$ and multiplication inside $V$ would force $x^2$ into $V$.
+- atom: grp.pgroups.every-abelian-subgroup-cyclic
+  capability: apply
+  reason: In part (b) it yields exactly one subgroup of order $3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) analyses the direct product $C_3 \times Q_8$ componentwise.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of $(c,q)$ in $C_3 \times Q_8$ come from the orders of its two components.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: One involution and two elements of order $3$ give one subgroup of order $2$ and one subgroup of order $3$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (a) and (c). Part (b) applies two theorems of this lesson.'

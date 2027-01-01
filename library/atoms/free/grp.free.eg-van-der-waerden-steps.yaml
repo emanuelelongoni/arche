@@ -15,3 +15,10 @@ source:
   first: 413
   last: 421
 references: []
+requires:
+- atom: grp.free.reduced-words.proof-van-der-waerden-action
+  capability: apply
+  reason: It defines the letter permutations $\sigma_a$ and the composition $\sigma_w$ whose values on $\epsilon$ and on $b$ are computed step by step.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: It defines inverse pairs and reduction, which explain why the fourth and fifth steps delete letters and why deleting $a^{-1} a$ directly gives the same $\rho(w) = a$.

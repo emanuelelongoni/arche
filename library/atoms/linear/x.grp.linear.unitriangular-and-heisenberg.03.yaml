@@ -17,3 +17,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: Parts (a) and (b) use $U_n(\mathbb F_q)$ and $B_n(\mathbb F_q)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether $U_n(\mathbb F_q)$ is a normal subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) characterizes elements whose order is a power of $p$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (c) speaks of the derived subgroup of $H(F)$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part (c) asks whether every member of that subgroup is a single commutator $[g,h]$.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: Part (c) concerns $H(F)$.

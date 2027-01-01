@@ -19,3 +19,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The question speaks of posets, a chain and incomparable elements, so the partial-order notion is needed.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: It gives the subgroup lattice ordered by inclusion, the shape compared with each poset.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: Asking whether a subgroup lattice is isomorphic to a given poset uses order isomorphisms of posets.

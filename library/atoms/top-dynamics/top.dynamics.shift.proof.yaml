@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.homs.circle-models
+  capability: read
+  reason: The circle model $\mathbb R/\mathbb Z$ underlies the definition of $\pi$ modulo $1$ and the identity $2\sum a_j2^{-j}=a_1+\sum a_{j+1}2^{-j}$.
+- atom: ana.series.sum
+  capability: read
+  reason: The definition of an infinite sum is needed to read $\pi(a)=\sum_{j\ge1}a_j2^{-j}$ and to estimate its tails.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Comparison with a geometric series gives convergence of the binary sum and the bound that two sequences agreeing at the first $m$ places have distance at most $2^{-m}$.
+- atom: top.dynamics.doubling
+  capability: apply
+  reason: Part (c) uses that $D$ has only the fixed point $0$, while $\sigma$ has two fixed points.
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Factor maps and conjugacy are the notions used when part (a) says $D$ is a factor and part (c) says the systems are not conjugate.
 proves: top.dynamics.shift
 parts:
 - id: idea

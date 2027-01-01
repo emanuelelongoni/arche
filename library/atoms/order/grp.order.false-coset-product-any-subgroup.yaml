@@ -11,6 +11,13 @@ source:
   first: 369
   last: 377
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The claim is about the subsets $xH$ and $yH$ of left cosets of a subgroup, so the definition of cosets is needed.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: Saying that $(xH)(yH)=xyH$ defines an operation on the left cosets means that the formula is independent of the chosen representatives, which is the notion of an operation on classes.
 relations:
 - relation: same-idea-as
   target: grp.cosets.false-quotient-by-any-subgroup

@@ -35,3 +35,13 @@ source:
   last: 89
 references:
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: recognise
+  reason: The first case takes powers of $3$ in the group of invertible residues modulo $7$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The second case takes powers of a matrix in $GL_2(\mathbb{R})$ under matrix multiplication.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The question includes the negative powers, such as $3^{-1}$ and $A^{-1}$.

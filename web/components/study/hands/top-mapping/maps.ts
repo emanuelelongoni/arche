@@ -21,9 +21,16 @@ export function covers(forms: { v: number; w: number }[]) {
 export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: number) => [number, number] }[] = [
   { name: "the turning line t x", at: (t) => (x) => t * x, everywhere: (t) => (t ? [-Infinity, Infinity] : [0, 0]) },
   { name: "the wave sin(x + 3 t)", at: (t) => (x) => Math.sin(x + 3 * t), everywhere: () => [-1, 1] },
-  { name: "the flash", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
+  { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
+/** Less by more than 1e-13, so that the rounding of the machine at an equality does not count as less. A test checks for the settings of the tool, with times from −1 to 1 in steps of 1/200, places from −4 to 4 and heights from −3 to 3 in steps of 1/10, that a value at an end is equal to a height up to 1e-15 or differs from it by more than 1e-7. */
+const less = (p: number, q: number) => q - p > 1e-13;
+/** The whole numbers n for which first + n · step lies between from and to. */
+const steps = (first: number, step: number, from: number, to: number) => {
+  const n = Math.ceil((from - first) / step);
+  return Array.from({ length: Math.max(0, Math.floor((to - first) / step) - n + 1) }, (_, k) => n + k);
+};
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   const film = FILMS[i];
@@ -32,14 +39,13 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
     return c < lo && hi < d;
   }
   const f = film.at(t);
+  // The greatest and the least value are taken at an end, or at one of the places in the list below.
   const places = [a, b];
-  for (let k = 1; k < 80; k++) places.push(a + ((b - a) * k) / 80);
-  // The places at which the pictures can have their greatest and least values.
-  for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
-  return places.every((x) => c < f(x) && f(x) < d);
+  for (const p of i === 2 ? [t, -t] : i === 1 ? steps(Math.PI / 2 - 3 * t, Math.PI, a, b).map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
+  return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
-/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
+/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. For the settings of the tool, with places and heights in steps of 1/10: the ends are machine numbers, and cuts closer than 1e-10 count as one. */
 export function granted(i: number, wish: Wish) {
   const { a, b, c, d, line } = wish;
   // Between two neighbours in this list the answer cannot change: at its times a height is met at an end of the places, or the spot enters or leaves them.
@@ -48,13 +54,16 @@ export function granted(i: number, wish: Wish) {
     for (const p of [a, b])
       for (const v of [c, d]) {
         if (i === 0 && p) cuts.push(v / p);
-        if (i === 1 && Math.abs(v) <= 1) for (let n = -3; n <= 3; n++) cuts.push((Math.asin(v) + 2 * Math.PI * n - p) / 3, (Math.PI - Math.asin(v) + 2 * Math.PI * n - p) / 3);
+        if (i === 1 && Math.abs(v) <= 1) for (const u of [Math.asin(v), Math.PI - Math.asin(v)]) for (const n of steps(u, 2 * Math.PI, p - 3, p + 3)) cuts.push((u + 2 * Math.PI * n - p) / 3);
         if (i === 2 && p) {
           cuts.push(p, -p);
           if (v && Math.abs(v) <= 1) cuts.push((p * (1 + Math.sqrt(1 - v * v))) / v, (p * (1 - Math.sqrt(1 - v * v))) / v);
         }
       }
-  const at = [...new Set(cuts.map((t) => Math.round(t * 1e9) / 1e9))].filter((t) => t >= -1 && t <= 1).sort((p, q) => p - q);
+  // Cuts that differ by the rounding of the machine only are one cut, and −1, 0 and 1 stay as they are.
+  const at = [-1, 0, 1];
+  for (const t of cuts) if (t > -1 && t < 1 && at.every((s) => Math.abs(s - t) > 1e-10)) at.push(t);
+  at.sort((p, q) => p - q);
   const runs: [number, number][] = [];
   let [before, after] = [false, false];
   for (let k = 1; k < at.length; k++) {
@@ -93,41 +102,49 @@ export const FAMILIES: { name: string; f: (k: number, x: number) => number; most
   { name: "sin(2ʲ π x)", f: (k, x) => Math.sin(2 ** (k - 1) * Math.PI * x), most: 9 },
   { name: "√(x + 1/k)", f: (k, x) => Math.sqrt(x + 1 / k), most: 60 },
 ];
-/** A margin at x for the error e that serves for the first n functions of a family: the greatest one, rounded down to four decimals. */
-export function margin(i: number, n: number, x: number, e: number) {
+/** Heights that differ by at most this much count as equal. At the settings of the tool two different heights are much farther apart, and the rounding of the machine is smaller. The tests check both. */
+export const SAME = 1e-13;
+/** The places from 0 to 1 at which the kth function of a family has the value v. A value outside the range of the function has no such place. The ends 0 and 1 are tested by the value there, and only the places strictly between them come from the inverse. */
+function places(i: number, k: number, v: number): number[] {
   const { f } = FAMILIES[i];
-  const N = 10000;
-  let best = 1;
-  for (let k = 1; k <= n; k++) {
-    const here = f(k, x);
-    const bad = (d: number) => (x + d <= 1 && Math.abs(f(k, x + d) - here) >= e) || (x - d >= 0 && Math.abs(f(k, x - d) - here) >= e);
-    for (let s = 1; s <= Math.round(best * N); s++) {
-      if (!bad(s / N)) continue;
-      // The first bad step: all steps before it serve.
-      best = (s - 1) / N;
-      break;
+  const found = [0, 1].filter((y) => Math.abs(f(k, y) - v) <= SAME);
+  const inside = (y: number) => {
+    if (y > 0 && y < 1) found.push(y);
+  };
+  const waves = (height: number, w: number) => {
+    if (Math.abs(v) > height + SAME) return;
+    const a = Math.asin(Math.min(1, Math.max(-1, v / height)));
+    for (let n = -1; 2 * Math.PI * n <= w + Math.PI; n++) {
+      inside((a + 2 * Math.PI * n) / w);
+      inside((Math.PI - a + 2 * Math.PI * n) / w);
     }
+  };
+  if (i === 0 && v > 0) inside(v ** (1 / k));
+  if (i === 1) waves(1 / k, k);
+  if (i === 2) waves(1, 2 ** (k - 1) * Math.PI);
+  if (i === 3 && v > 0) inside(v * v - 1 / k);
+  return found;
+}
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is computed up to the rounding of the machine, and heights closer than SAME count as equal. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+export function margin(i: number, n: number, x: number, e: number) {
+  let best = Infinity;
+  for (let k = 1; k <= n; k++) {
+    const here = FAMILIES[i].f(k, x);
+    for (const v of [here - e, here + e]) for (const y of places(i, k, v)) best = Math.min(best, Math.abs(y - x));
   }
   return best;
 }
 
-/** Euler's polygon with k steps for x′ = −2√x from the height 1, on the times from 0 to 2. */
+/** Euler's polygon with k equal steps for x′ = −2√max(x, 0) from the height 1, on the times from 0 to 2. */
 export function polygon(k: number) {
   const out = [1];
   for (let i = 0; i < k; i++) out.push(out[i] - (4 / k) * Math.sqrt(Math.max(out[i], 0)));
   return out;
 }
 export const runsOut = (t: number) => Math.max(1 - t, 0) ** 2;
-/** The greatest distance of the polygon from the solution, on a fine grid. */
+/** The greatest distance of the polygon from the solution. The solution is convex and the polygon is never above it, so on each step the distance is greatest at an end. */
 export function apart(k: number) {
-  const p = polygon(k);
-  let most = 0;
-  for (let j = 0; j <= 2000; j++) {
-    const u = (j / 2000) * k;
-    const i = Math.min(k - 1, Math.floor(u));
-    most = Math.max(most, Math.abs(p[i] + (p[i + 1] - p[i]) * (u - i) - runsOut((2 * j) / 2000)));
-  }
-  return most;
+  return Math.max(...polygon(k).map((v, j) => Math.abs(v - runsOut((2 * j) / k))));
 }
 
 /** How far n turns by a tenths of a degree are from the start, in tenths of a degree. */

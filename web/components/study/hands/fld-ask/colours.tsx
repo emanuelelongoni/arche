@@ -30,7 +30,7 @@ export default function Colours() {
       <div aria-live="polite">
         <p className="big">{boxes} {boxes === 1 ? "box" : "boxes"} with {inside.length / boxes} in each: {inside.length} permutations.</p>
         <p>
-          {boxes === 6 ? "The cubic has no rational root, and its group consists of all six permutations." : boxes === 3 ? "The cubic has no rational root, and its group consists of the three cyclic permutations." : boxes === 1 ? "All three roots of the cubic are rational." : "Exactly one root of the cubic is rational. The cubic does not tell the square from the quarter turns."}
+          If this is the group of an irreducible quartic over ℚ, {boxes === 6 ? "its cubic has no rational root, and the group of the cubic consists of all six permutations." : boxes === 3 ? "its cubic has no rational root, and the group of the cubic consists of the identity and the two cycles." : boxes === 1 ? "all three roots of its cubic are rational." : "exactly one root of its cubic is rational. This does not tell the square from the quarter turns."}
         </p>
       </div>
     </>

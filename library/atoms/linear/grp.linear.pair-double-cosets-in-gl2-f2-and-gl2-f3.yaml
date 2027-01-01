@@ -40,3 +40,19 @@ references:
 - grp.linear.bruhat-cell-size
 - grp.linear.bruhat-gl2
 - grp.linear.false-double-cosets-equal-size
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The two cases concern the groups $GL_2(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_3)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: In both cases $B$ is the group of invertible upper triangular $2\times2$ matrices.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted orders $6$ and $48$ of the two general linear groups come from this order formula.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The question concerns the products with $w$ between two elements of $B$, which form a double coset.
+- atom: grp.linear.bruhat-gl2
+  capability: read
+  reason: The answer uses the unique expression with a unitriangular left factor as the Bruhat decomposition referred to.

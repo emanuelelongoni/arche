@@ -22,3 +22,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Step 1 treats $N \cap P$ as a subgroup of $N$ and of $P$, which is what the intersection theorem for subgroups gives.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: From that subgroup the claim that its order divides $3$ and $4$ uses Lagrange's theorem for the subgroup inclusion in $N$ and in $P$.

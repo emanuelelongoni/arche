@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.ore-locally-cyclic
+  capability: read
+  reason: The definition of a locally cyclic group is the property to be proved and tested throughout parts (a) and (b).
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The Prüfer group $C_{p^\infty}$ in part (b) is defined there.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The groups $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Q}$ appearing in parts (b) and (c) are the objects defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $\mathbb{Q} \times C_2$ in parts (b) and (c) is formed by the direct product of groups.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Part (c) asks which subgroup lattices satisfy the distributive law.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) asks about quotients, so the quotient group of a locally cyclic group must be understood.

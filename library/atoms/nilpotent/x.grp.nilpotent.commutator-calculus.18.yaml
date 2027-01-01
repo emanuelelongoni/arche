@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The hypothesis asks for a group $A$ of automorphisms of $G$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The assertion is that $A$ is nilpotent of class at most $n-1$.

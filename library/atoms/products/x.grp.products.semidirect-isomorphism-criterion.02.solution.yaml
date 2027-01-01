@@ -26,6 +26,22 @@ references:
 - grp.products.semidirect-isomorphism-criterion
 - tech.change-the-generator
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: Part (a) uses that the unit group modulo $13$ is cyclic of order $12$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The count of four solutions of $t^4 \equiv 1$ follows from the subgroup structure of that cyclic group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Part (c) computes the actions of the multipliers $5$ and $8$ as power maps, obtaining $8^{-j} = 5^j$.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: Part (b) applies parts 2 and 3 to sort the multipliers by generated subgroup and to count three groups.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Part (c) checks condition (E) and invokes part 1 of the criterion to conclude that $(x, j) \mapsto (x, -j)$ is an isomorphism.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]], [[tech.change-the-generator]].'

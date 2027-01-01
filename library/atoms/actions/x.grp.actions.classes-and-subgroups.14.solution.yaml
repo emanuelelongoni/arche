@@ -20,6 +20,25 @@ references:
 - grp.actions.complement-of-index-two-is-one-class
 - grp.zoo.dn
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.actions.complement-of-index-two-is-one-class
+  capability: apply
+  reason: Part 2 identifies the hypothesis on centralisers with the condition that $G\setminus H$ is a single conjugacy class.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $1$ or of prime order is cyclic, so a non-cyclic $H$ with odd order must have $|H|\ge 9$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $H$ has index $2$, Lagrange's theorem relates the bounds $|H|\ge 9$ and $|G|\ge 18$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The example uses $H=C_3\times C_3$, with coordinatewise multiplication and inverses.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $C_3\times C_3$ has order $9$, it is cyclic only if some element has order $9$; but $3v=0$ for every $v$, so no element has order $9$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The displayed class equation $18=1+2+2+2+2+9$ accounts for the nine elements outside $H$ and the four pairs $\lbrace v,-v\rbrace$ inside it.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]].'

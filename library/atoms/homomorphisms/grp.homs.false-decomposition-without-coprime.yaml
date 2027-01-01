@@ -11,3 +11,13 @@ source:
   first: 465
   last: 473
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The symbols $(\mathbb{Z}/mn)^\times$, $(\mathbb{Z}/m)^\times$ and $(\mathbb{Z}/n)^\times$ denote the groups of units modulo each integer, defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim writes the right side as the direct product $(\mathbb{Z}/m)^\times\times(\mathbb{Z}/n)^\times$, so the product of groups is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asserts an isomorphism between these two groups, so the notion of isomorphic groups is read here.

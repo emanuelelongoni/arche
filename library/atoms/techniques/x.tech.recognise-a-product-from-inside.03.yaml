@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks about every group of order $99$, so finiteness and the order of a group must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The first assertion to prove is that every group of order $99$ is abelian, that is, that all its elements commute.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase 'up to isomorphism' asks for the isomorphism classes among groups of order $99$.

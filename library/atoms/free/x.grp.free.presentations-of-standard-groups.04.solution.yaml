@@ -30,6 +30,31 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.list-the-possible-kernels
 - x.grp.free.von-dyck.02
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The solution identifies pairs with $x^2=y^3=(xy)^5=e$ in $A_5$ with homomorphisms from $P_5$ to $A_5$.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: Statement 4 gives $P_5\cong A_5$, so the count becomes the number of homomorphisms from $A_5$ to itself.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of an endomorphism of $A_5$ is a normal subgroup of $A_5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: Since $A_5$ is simple, the kernel is either $A_5$ or trivial.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A trivial kernel makes the homomorphism injective, hence a bijection of the finite set $A_5$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The bijective endomorphisms just obtained are the automorphisms whose number is being counted.
+- atom: grp.zoo.a5-automorphisms
+  capability: apply
+  reason: The automorphisms of $A_5$ are exactly the conjugations by the elements of $S_5$, all different.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: To count the $120$ conjugations one uses that $S_5$ has $120$ elements.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.list-the-possible-kernels]].'

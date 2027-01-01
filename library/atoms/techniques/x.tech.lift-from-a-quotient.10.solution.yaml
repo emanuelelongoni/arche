@@ -22,6 +22,25 @@ references:
 - grp.cosets.order-in-quotient
 - tech.induct-on-the-order
 - tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It states that the order of a coset divides the order of its representative, which exposes the error in step 5 and supports the repair.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It gives the quotient $A/N$ and its coset operation in the counterexample.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive model of the cyclic group $C_{12}$ used for the example.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: In this additive model it gives order $3$ for $4$, order $6$ for $2$, and order $2$ for $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the order $4$ of $A/N$ from the order $3$ of the subgroup $N$ inside $C_{12}$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because the additive group $A$ is abelian, the subgroup $N$ is normal and the quotient $A/N$ and its cosets exist.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]] is the frame of the argument; the repair takes a power, as in step 2.'

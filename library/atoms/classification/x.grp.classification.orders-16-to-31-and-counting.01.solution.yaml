@@ -26,6 +26,13 @@ references:
 - grp.classification.eg-table-16-to-31
 - grp.classification.eg-why-powers-of-two
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The whole count starts from the existence and uniqueness of a decomposition of a finite abelian group into cyclic factors of prime-power order.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Writing each of the five orders as an exact product of prime powers uses unique factorisation of the integers.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

@@ -24,6 +24,13 @@ references:
 - grp.cosets.quotient-group
 - tech.check-well-definedness
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It gives $(ay)^{-1}=y^{-1}a^{-1}$, the reason for the computation $(ay)^{-1}(ax)=y^{-1}x$ in step (2).
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The criterion $uH=vH$ exactly when $v^{-1}u\in H$ gives step (3) with $u=ax$ and $v=ay$, and it also explains step (1) for $y^{-1}x$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'

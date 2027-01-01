@@ -21,6 +21,16 @@ references:
 - grp.nilpotent.lower-central-series
 - grp.nilpotent.normal-meets-centre
 - grp.nilpotent.upper-central-series
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The inference from $Z_1=1=Z_0$ to all later terms being $1$, and the corresponding stalling at step $1$, use this property of the upper central series.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The equality $\gamma_2=G'=G=\gamma_1$ and the resulting stall of the lower series use the stalling statement here.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: For the counterexample $S_3$, the trivial centre and $S_3'=A_3\ne S_3$ are supplied by that theorem on $S_3$.
 annotations:
   technique_note:
   - None from the registry. Each true part reads off the stalling property of a series, and (d) is settled

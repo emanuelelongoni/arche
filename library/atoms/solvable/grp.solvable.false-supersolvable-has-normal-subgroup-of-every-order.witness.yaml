@@ -13,3 +13,10 @@ source:
 refutes: grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order
 references:
 - grp.solvable.false-sylow-for-smallest-prime-is-normal
+requires:
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The witness needs $S_3$ to be supersolvable, which this example supplies by stating that every group of smaller order than the non-supersolvable group it treats is supersolvable.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The witness uses that the normal subgroups of $S_3$ are $1$, $A_3$ and $S_3$, so no normal subgroup has order $2$; this example lists them.

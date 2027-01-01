@@ -26,6 +26,31 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.do-linear-algebra-over-fp
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The theorem gives $|x^p|=p$ from $|x|=p^2$, which is used to see that $M=\langle x^p\rangle$ has order $p$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $x^p$ has order $p$, the subgroup $M=\langle x^p\rangle$ has order $p$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Because $G$ is abelian, the proof uses that $x^p=m^p k^p$ when $x=mk$.
+- atom: grp.products.complement
+  capability: read
+  reason: From $M$ having complement $K$ the proof uses $G=MK$ and $M\cap K=\lbrace e\rbrace$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The proof writes $G=G_{p_1}\times\cdots\times G_{p_r}$ and decomposes every element into its primary components.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The theorem identifies the finite abelian groups of exponent $p$ with vector spaces, so each $G_p$ is a vector space over $\mathbb{F}_p$.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The theorem supplies an integer $u$ with the two congruences that make $g^u=g_p$.
+- atom: grp.pgroups.elementary-abelian-complement-exists
+  capability: apply
+  reason: The statement gives each subgroup $L_p$ a complement $K_p$ in the elementary abelian group $G_p$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]].'

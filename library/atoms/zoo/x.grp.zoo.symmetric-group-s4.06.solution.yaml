@@ -30,6 +30,37 @@ references:
 - grp.zoo.a5
 - grp.zoo.s4-subgroups-of-order-6
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element order in $H$ divides $|H|=6$, and every element order in $H/N$ divides $2$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The possible element orders in $S_4$ are $1,2,3,4$, and the elements of order $2$ or $3$ there are transpositions, double transpositions or $3$-cycles.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $3$ divides $|H|=6$, Cauchy's theorem supplies an element $c\in H$ of order $3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof speaks of a $3$-cycle fixing a point and of double transpositions moving every point.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N=\langle c\rangle$ has index $2$ in $H$, so it is normal in $H$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group $H/N$ has order $2$, and its powers show that an element of order $3$ in $H$ lies in $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ in $H$ keeps both $s c s^{-1}$ and $t c t^{-1}$ inside $N$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate $s c s^{-1}$ fixes $s(x)$, and $t c t^{-1}$ fixes $t(x)$, by relabelling the points of the cycle.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The point stabiliser $G_x$ is a subgroup of $S_4$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The proof calls the elements of order $2$ involutions when it rules out double transpositions among them.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]] in Steps 2 and 3: the conjugate of a $3$-cycle fixes the image of its fixed

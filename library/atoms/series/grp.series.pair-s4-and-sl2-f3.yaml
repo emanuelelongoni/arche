@@ -54,3 +54,34 @@ references:
 - grp.sylow.no-simple-below-60
 - x.grp.series.composition-series.02
 - x.grp.series.jordan-holder.04
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both cases list and count composition series, so the reader needs the definition of a composition series.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The prompt and summary compare composition factors with multiplicity and composition length.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: This example gives the normal subgroups of $S_4$ and hence its three composition series $S_4>A_4>V_4>K>1$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: The argument uses that a simple quotient of order less than $60$ must be abelian.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Combined with the bound below $60$, this theorem makes a simple quotient have prime order $2$ or $3$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: A maximal normal subgroup $M$ has simple quotient, which lets the argument restrict the order of the quotient.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: The exclusion of a subgroup of index $2$ uses that such a subgroup contains every square and every element of odd order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index-$3$ case uses that $|M|=8$, so every element of $M$ has order dividing $8$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: For a $2\times 2$ matrix of determinant $1$ the identity $A^2-tA+dI=0$ gives $g^2=tg-I$, which the comparison uses to sort the matrices by trace.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: This theorem states that the elements of order dividing $4$ form a normal subgroup $Q\cong Q_8$ of $SL_2(\mathbb F_3)$.

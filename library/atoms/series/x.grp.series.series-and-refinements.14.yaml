@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: All three parts refer to subnormal series, their factors, and normal series with specified factors.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) speaks of a quotient of $G$ and part (c) forms $G/N$ for $N\trianglelefteq G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) assumes a subnormal series all of whose factors are abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) ask for factors that are cyclic.

@@ -19,3 +19,25 @@ source:
 references:
 - grp.series.characteristic-series
 - grp.zoo.q8-automorphisms
+requires:
+- atom: grp.series.characteristic-series
+  capability: state
+  reason: Each of the five groups is examined for its characteristic series and the length $\operatorname{ch}(G)$.
+- atom: grp.homs.characteristic-subgroup
+  capability: recognise
+  reason: You have to see which subgroups are preserved by every automorphism of each group.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Each $\operatorname{ch}(G)$ is compared with the composition length $\operatorname{cl}(G)$.
+- atom: grp.zoo.q8-automorphisms
+  capability: apply
+  reason: That automorphisms permute the three subgroups of order $4$ of $Q_8$ transitively shows none is characteristic.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Two of the examples use the elements and subgroups of $D_4$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroup $G'$ is one of the characteristic subgroups of $D_4 \times C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres of $Q_8$ and of $D_4 \times C_2$ are terms of the characteristic series.

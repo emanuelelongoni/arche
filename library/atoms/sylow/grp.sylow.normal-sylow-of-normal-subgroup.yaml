@@ -12,6 +12,16 @@ source:
   last: 223
 references:
 - grp.sylow.false-normal-in-normal-is-normal
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: '$P$ is a Sylow $p$-subgroup of $N$, not necessarily of $G$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem passes normality from $P$ in $N$ and $N$ in $G$ to $P$ in $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The stronger claim is that $P$ is characteristic in $N$, mapped to itself by every automorphism of $N$.
 relations:
 - relation: specialises
   target: grp.homs.characteristic-subgroup

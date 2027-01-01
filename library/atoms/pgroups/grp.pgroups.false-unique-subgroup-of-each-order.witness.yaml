@@ -12,3 +12,16 @@ source:
   last: 336
 refutes: grp.pgroups.false-unique-subgroup-of-each-order
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The witness is the $2$-group $V_4$, so the claim about $p$-groups applies.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness uses the three subgroups of order $2$ of $V_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion and the witness refer to normal subgroups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of $V_4$ is normal because $V_4$ is abelian.

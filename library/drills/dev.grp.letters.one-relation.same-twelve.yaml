@@ -24,10 +24,10 @@ piles:
     - Also some pairs that do not commute
     answer: 0
     notes:
-    - With $u = t^i$ and $v = t^j$ one gets $2i + j = i + 2j$, so $i = j$ or $t = e$.
+    - With $u = t^i$ and $v = t^j$ one gets $t^{2i+j} = t^{i+2j}$. If $t = e$, both are $e$. If not, $t$ has infinite order, so $2i + j = i + 2j$ and $i = j$.
     - For commuting $u$, $v$ the equation says $u^2v = uv^2$, so $u = v$.
-    - The equation is a relation that does not hold for all words. So $u$ and $v$ are powers of one element, and they commute.
-    explanation: For braids of three strands the same equation holds with $u \neq v$. So the group of these braids is not contained in a free group.
+    - The equation gives $uvuv^{-1}u^{-1}v^{-1} = e$, and this word in $u$ and $v$ is reduced and not empty. So $u$ and $v$ are powers of one element, and they commute.
+    explanation: For braids of three strands let $u$ be the crossing of the first two strands and $v$ the crossing of the last two in the same sense. Then $uvu = vuv$, for one can push a strand over the crossing of the two others. And $u \neq v$, for $u$ exchanges the first two places and $v$ the last two. So the group of these braids is not isomorphic to a subgroup of a free group.
     lean:
       status: open
       scope: To be written.
@@ -112,7 +112,7 @@ piles:
     form: yesno
     question: In a free group let $g$, $h$, $k$ all be different from $e$. If $g$ commutes with $h$, and $h$ with $k$, must $g$ commute with $k$?
     answer: true
-    explanation: Both $g$ and $k$ lie on the line through $h$. The condition $h \ne e$ is needed, for $e$ commutes with everything. In $S_4$ the statement is false.
+    explanation: Both $g$ and $k$ lie on the line through $h$. The condition $h \ne e$ is needed, for $e$ commutes with everything. In $S_4$ the statement is false. There $g = (1\,2)$ and $k = (1\,3)(2\,4)$ both commute with $h = (1\,2)(3\,4)$, but $gkg^{-1} = (1\,4)(2\,3) \ne k$.
     lean:
       status: open
       scope: To be written.

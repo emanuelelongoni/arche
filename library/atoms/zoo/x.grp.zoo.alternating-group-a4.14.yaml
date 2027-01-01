@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question asks for actions of $A_4$ on a set of $n$ points, so the notion and laws of group actions are needed.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: It asks for the action to be transitive, whose definition is required.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The phrase 'up to equivalence' is spelled out as a bijection of the sets respecting the actions, which is an isomorphism of actions.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The acting group is $A_4$.

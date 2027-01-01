@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part (a) asks when $A \le \Phi(G)$ holds, so the Frattini subgroup must be defined before the question can be understood.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (b) asks that every complement of $A$ be a maximal subgroup of $G$.

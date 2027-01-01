@@ -33,6 +33,28 @@ references:
 - grp.cosets.quotient-group
 - tech.recognise-a-dihedral-group
 - tech.work-in-a-quotient
+requires:
+- atom: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+  capability: apply
+  reason: This proof gives $Z=\{e,z\}$ with $z=x^p$ and shows that $\mathrm{Dic}_p$ has only one involution.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The elements $x,y$ and the relations behind $y^2=z$, $z=x^p$ and $y x y^{-1}$ used in the quotient come from the dicyclic presentation.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The centre $Z$ is a normal subgroup, so the quotient $\mathrm{Dic}_p/Z$ and its multiplication are available.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The images of $x$ and $y$, their orders and the order $4p/2=2p$ of $\bar G=\mathrm{Dic}_p/Z$ are computed in the quotient group.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The quotient has order $2p$ and an involution inverting an element of order $p\ge3$, hence is isomorphic to $D_p$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: In $D_p$ the $p$ elements $r^k s$ are reflections and hence involutions.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves involutions, so a copy of $D_p$ inside $\mathrm{Dic}_p$ would require $p$ involutions against the single one there.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], [[tech.recognise-a-dihedral-group]]. The second claim compares numbers

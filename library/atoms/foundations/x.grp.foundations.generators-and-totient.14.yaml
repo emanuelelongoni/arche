@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The right-hand side is the sum of $d \, \varphi(n/d)$ over the divisors, so Euler's function is used with argument $n/d$.
+- atom: grp.foundations.totient-sum
+  capability: read
+  reason: The last sentence asks the reader to deduce the totient identity, so that statement must be known.

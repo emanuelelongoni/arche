@@ -36,6 +36,40 @@ references:
 - grp.zoo.dn
 - tech.describe-by-an-invariant-property
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The definition of a characteristic subgroup tells the reader what must be shown for each of the listed subgroups.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Parts (c) and (e) show only that an automorphism carries the subgroup into itself, and the equivalent forms of the definition make this sufficient.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Part (a) describes $A_3$ by the equation $x^3=e$, so the theorem on subgroups described without choices makes it characteristic.
+- atom: grp.homs.characteristic-implies-normal
+  capability: apply
+  reason: For part (b), the conjugate $(1 3)(1 2)(1 3)=(2 3)$ shows the subgroup is not normal, so it cannot be characteristic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The check in part (b) uses normality, because $(1 3)(1 2)(1 3)=(2 3)$ lies outside $\langle(1 2)\rangle$.
+- atom: ana.line.square-root
+  capability: apply
+  reason: Part (c) uses that a non-zero real is positive exactly when it is a square $x^2$ of a non-zero real.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (c) uses $f(x^2)=f(x)^2$, and part (e) uses preservation of powers in $f(\langle r\rangle)=\langle f(r)\rangle$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Part (e) needs the description of the elements of $D_n$ as rotations $r^k$ and reflections $r^k s$, each reflection having order $2$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: In part (e) preserving orders forces $f(r)$ to be a rotation, because $r$ has order $n$ while reflections have order $2$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Part (f) identifies $D_2$, whose non-identity elements all have order $2$, as the four-group.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: In part (f) the automorphisms of the four-group move the order $2$ subgroup $\langle r\rangle$.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]] for (a), (c), (e); [[tech.test-against-infinite-groups]]

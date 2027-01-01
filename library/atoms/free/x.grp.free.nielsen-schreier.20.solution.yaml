@@ -49,6 +49,31 @@ references:
 - tech.restrict-the-action-to-a-subgroup
 - tech.walk-in-a-tree
 - x.grp.free.ping-pong.16
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The identifications $gaB=ga'B$ and the conclusion that an element represents the identity coset use the criterion for equality of cosets.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Connectedness and the cycle contradiction use unique alternating expressions, and statement 4 rules out a non-empty alternating product equal to $e$.
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: It supplies the tree, walk, cycle and automorphism notions used to show that $\Gamma$ is a tree and to act on it.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The stabiliser of $gA$ is calculated as $gAg^{-1}$, and the stabiliser of $gB$ as $gBg^{-1}$.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: Since no element of $H$ other than $e$ fixes a vertex or reverses an edge, it implies that $H$ is free.
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: It identifies $PSL_2(\mathbb{Z})$ with $C_2\ast C_3$, so the conclusion for $C_2\ast C_3$ is transferred to it.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It says the isomorphism preserves element orders, so a subgroup on one side has no nontrivial finite-order elements exactly when its image does not.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion that the subgroup and its image are free groups uses the notion of a free group and of a free basis.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]]: the tree is made from the cosets of the two factors. [[tech.restrict-the-action-to-a-subgroup]]:

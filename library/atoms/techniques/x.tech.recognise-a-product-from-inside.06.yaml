@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the group $B$ of invertible upper triangular $2 \times 2$ matrices over $\mathbb{F}_5$.
+- atom: grp.zoo.f20
+  capability: read
+  reason: It specifies the group $F_{20}$ of maps $x \mapsto px + t$ of $\mathbb{F}_5$ with $p \ne 0$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_4$ in the claimed isomorphism is the cyclic group of order $4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $C_4 \times F_{20}$ is the external direct product whose operation and elements must be understood.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for an isomorphism $B \cong C_4 \times F_{20}$ between the two groups.

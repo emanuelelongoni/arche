@@ -45,6 +45,52 @@ references:
 - tech.project-onto-a-factor
 - x.grp.series.minimal-normal-subgroups.15
 - x.grp.series.minimal-normal-subgroups.16
+requires:
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: In $V_4$ the subgroups of order $2$ are $\langle a\rangle$, $\langle b\rangle$ and $\langle ab\rangle$, giving the three minimal candidates.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian groups $V_4$ and $C_6$ every subgroup is normal, so their minimal subgroups are minimal normal subgroups.
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: The group $A_3\times C_3$ has exactly four subgroups of order $3$.
+- atom: x.grp.series.chief-series.03.solution
+  capability: apply
+  reason: The cited Exercise 3(b) says that the only normal subgroups of $S_3\times C_3$ of order $3$ are the two given ones.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: In $C_6$ the minimal subgroups are exactly those of orders $2$ and $3$, namely $M$ and $N$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: The definition of a minimal normal subgroup is used to test the candidates and to conclude that each $D_{\psi}$ is minimal normal.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: For distinct minimal normal subgroups, the intersection is trivial and elements of one commute with elements of the other, which underlies $MN=M\times N$ and the products $mn$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: The coordinate maps $\pi_M$ and $\pi_N$ on $MN$ are homomorphisms because the two factors commute and form an internal direct product.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The relation $M\cong_G N$ and commuting with conjugation are read from the definition of $G$-isomorphism for chief factors.
+- atom: grp.series.false-isomorphic-chief-factors-are-g-isomorphic.witness
+  capability: apply
+  reason: The witness shows that the two normal subgroups in question are isomorphic as groups but not $G$-isomorphic.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Closure under products and inverses is what shows that $D_{\psi}$ is a subgroup of $MN$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $D_{\psi}$, and of the kernels and images used later, is checked through invariance under conjugation.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The restrictions of $\pi_M$ to $D$ and of $\pi$ to $D_{\psi}$ have trivial kernel, hence are injective by the kernel test.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The inverse of the bijective restriction $\pi_M|_D$ is again a homomorphism, which is needed to form $\psi$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The formula $\psi=\pi_N\circ(\pi_M|_D)^{-1}$ defines a homomorphism as a composite of homomorphisms.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: a normal subgroup of $M \times N$ meeting $N$ only in $e$ is the

@@ -17,6 +17,22 @@ source:
   first: 191
   last: 201
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The theorem is about elements of $\ast_{i \in I} G_i$, written as reduced sequences and embedded factors $\iota_i(g)$.
+- atom: grp.free.cyclically-reduced-sequence
+  capability: read
+  reason: Parts 1 and 2 are about conjugating to a cyclically reduced sequence $c$ and taking its powers.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Elements of finite order are described as those conjugate to an element $\iota_i(g)$ of a factor.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claims say which elements have finite or infinite order and what that order is.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 5 says that the centre of the free product is trivial.
 relations:
 - relation: generalises
   target: grp.free.free-groups-torsion-free

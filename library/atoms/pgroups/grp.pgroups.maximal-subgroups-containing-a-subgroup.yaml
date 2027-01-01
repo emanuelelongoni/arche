@@ -14,3 +14,19 @@ source:
   last: 163
 references:
 - grp.pgroups.maximal-subgroup-count
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The lemma counts the maximal subgroups that contain $H$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The count uses the product of $H$ with $\Phi = \Phi(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The number of maximal subgroups over $H$ depends on $d = d(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The exponent $w$ is defined by the order of $H\Phi/\Phi$ inside $G/\Phi$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The maximal subgroups are described as preimages of subgroups of index $p$ of $G/\Phi$.

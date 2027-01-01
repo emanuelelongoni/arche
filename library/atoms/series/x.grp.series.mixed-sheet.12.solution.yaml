@@ -24,6 +24,25 @@ references:
 - grp.series.false-subgroup-factors-among-group-factors
 - grp.series.length-additive
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Line (T) is exactly the assertion that $G/N=HN/N\cong H/(H\cap N)$.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: It gives $m_S(H)=m_S(H\cap N)+m_S(H/(H\cap N))$ and $m_S(G)=m_S(N)+m_S(G/N)$ for lines (V) and (R).
+- atom: grp.series.composition-factors
+  capability: apply
+  reason: It defines the multiplicity $m_S$ used in every line of the argument.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: It gives $m_{C_2}(A_4)=2$ in the counterexample to line (Q).
+- atom: grp.zoo.a5
+  capability: apply
+  reason: It gives $A_4\le A_5$ and $m_{C_2}(A_5)=0$, which refutes line (Q).
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives the composition factors of $S_3$, $A_4$ and $S_4$ used in the two instances.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: the quotient $G/N$ at the top of the diamond is replaced by $H/(H

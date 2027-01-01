@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The conditions on $e$ and $g^{-1}$ use the identity and inverse operation of a group as defined there.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The question asks about fibres of a map, which are preimages of single elements as defined there.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The last part asks for the smallest possible order of $G$, so the meaning of group order is needed.

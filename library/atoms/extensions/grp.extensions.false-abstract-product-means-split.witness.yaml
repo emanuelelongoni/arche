@@ -14,3 +14,22 @@ refutes: grp.extensions.false-abstract-product-means-split
 references:
 - grp.extensions.retraction-gives-direct-product
 - grp.extensions.split-iff-complement
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The witness defines $T$ as the direct sum of countably many copies of $\mathbb{Z}/2$ and writes $G=\mathbb{Z}\oplus T$ in that sense.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison group $N\times(G/N)$ is an external direct product whose elements are pairs.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ in the witness is taken in the quotient group of $G$ by $N$.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: It identifies the quotient $G/N$ with $\mathbb{Z}/2 \oplus T$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A complement $K$ gives $K\cong G/N\cong T$, hence every element of $K$ has order at most $2$.
+- atom: grp.products.complement
+  capability: read
+  reason: The assumed subgroup $K$ is a complement of $N$, so it meets $N$ trivially and $N+K=G$.

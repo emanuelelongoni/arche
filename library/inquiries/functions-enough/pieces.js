@@ -28,6 +28,7 @@ export const pieces = {
       now.setAttribute("y1", f1(up(level)));
       now.setAttribute("y2", f1(up(level)));
       marks.replaceChildren();
+      X.stretches(h, level).forEach((i) => seg(marks, [[at(i / 8), up(level)], [at((i + 1) / 8), up(level)]], "heights__level heights__stretch"));
       X.placesAt(h, level).forEach((t) => dot(marks, [at(t), up(level)], 6, "heights__mark"));
       hands.forEach((g) => g.draw());
       says.textContent = X.heightWords(h, level);
@@ -63,15 +64,16 @@ export const pieces = {
 
   photo(box) {
     const svg = picture(box, "-200 -175 400 350", "A photograph of a network of bridges"), says = line();
-    let name = "five", turn = 20, tip = 15;
+    let name = "five", turn = 20, tip = 16;
     const draw = () => {
       svg.replaceChildren();
       const N = X.networks[name], flat = X.photograph(N.towns, (turn * Math.PI) / 180, (tip * Math.PI) / 180), at = (p) => [p[0] * 125, -p[1] * 125];
-      N.bridges.forEach(([a, b]) => seg(svg, [at(flat[a]), at(flat[b])], "photo__bridge"));
-      const m = X.crossings(flat, N.bridges);
-      m.forEach((p) => dot(svg, at(p), 9, "photo__cross"));
+      // Not rounded, so that the bridges cross in the picture where the count says so, also very near a town.
+      N.bridges.forEach(([a, b]) => S("line", { x1: at(flat[a])[0], y1: at(flat[a])[1], x2: at(flat[b])[0], y2: at(flat[b])[1], class: "photo__bridge" }, svg));
+      const m = X.crossings(flat, N.bridges), close = m.some((p) => flat.some((t) => Math.hypot(p[0] - t[0], p[1] - t[1]) * 125 < 20));
+      m.forEach((p) => S("circle", { cx: at(p)[0], cy: at(p)[1], r: 9, class: "photo__cross" }, svg));
       flat.forEach((p, i) => dot(svg, at(p), 11, name === "wells" && i > 2 ? "photo__town photo__town--well" : "photo__town"));
-      says.textContent = X.photoWords(m.length);
+      says.textContent = `${X.photoWords(m.length)}${close ? " Some of this is very near a town." : ""}`;
     };
     box.append(side(says, slider("Turn it round", 0, 360, 2, turn, (v) => ((turn = v), draw())), slider("Tip it over", -90, 90, 2, tip, (v) => ((tip = v), draw())), choice(Object.entries(X.networks).map(([k, v]) => [k, v.name]), name, (n) => ((name = n), draw()))));
     draw();
@@ -107,16 +109,20 @@ export const pieces = {
   cones(box) {
     const svg = picture(box, "0 0 640 330", "Stations along a road, and the temperatures that are possible"), says = line(), at = (x, t) => [30 + 29 * x, 170 - 11 * t];
     let st = [[3, 4], [9, 0], [16, 5]], x = 6;
-    const area = S("path", { class: "cones__area" }, svg), rays = S("g", {}, svg), high = S("path", { class: "cones__bound" }, svg), low = S("path", { class: "cones__bound" }, svg), here = S("line", { class: "cones__here" }, svg);
+    // What lies above or below the frame is cut off and not bent.
+    S("rect", { x: 30, y: 10.5, width: 580, height: 286 }, S("clipPath", { id: "cones-frame" }, svg));
+    const inside = S("g", { "clip-path": "url(#cones-frame)" }, svg);
+    const area = S("path", { class: "cones__area" }, inside), rays = S("g", {}, svg), high = S("path", { class: "cones__bound" }, inside), low = S("path", { class: "cones__bound" }, inside), here = S("line", { class: "cones__here" }, svg);
     S("path", { d: "M30 312H610", class: "cones__road" }, svg);
     [0, 5, 10, 15, 20].forEach((k) => text(svg, [at(k, 0)[0], 306], "cones__name", k));
     const hands = st.map((_, i) => grip(svg, { label: () => `Station ${i + 1}`, cls: "cones__hand", step: 14, at: () => at(...st[i]), to: ([u, v]) => ((st[i] = [clamp(Math.round((u - 30) / 14.5) / 2, 0, 20), clamp(Math.round((170 - v) / 5.5) / 2, -9, 12)]), draw()) }));
     const draw = () => {
-      const xs = Array.from({ length: 201 }, (_, k) => k / 10), ok = X.fits(st), cut = (v) => clamp(v, -11.5, 14.5);
-      const up = xs.map((v) => at(v, cut(X.highest(st, v)))), down = xs.map((v) => at(v, cut(X.lowest(st, v))));
-      area.setAttribute("d", ok ? join([...up, ...down.reverse()], "Z") : "");
-      high.setAttribute("d", ok ? join(up) : "");
-      low.setAttribute("d", ok ? join(xs.map((v) => at(v, cut(X.lowest(st, v))))) : "");
+      // The stations stand at half units, so the bounds are straight between the quarters of a kilometre. Nothing is rounded.
+      const xs = Array.from({ length: 81 }, (_, k) => k / 4), ok = X.fits(st), exact = (list, close = "") => `M${list.map((p) => p.join(" ")).join("L")}${close}`;
+      const up = xs.map((v) => at(v, X.highest(st, v))), down = xs.map((v) => at(v, X.lowest(st, v)));
+      area.setAttribute("d", ok ? exact([...up, ...down.toReversed()], "Z") : "");
+      high.setAttribute("d", ok ? exact(up) : "");
+      low.setAttribute("d", ok ? exact(down) : "");
       rays.replaceChildren();
       for (const [a, f] of st) for (const s of [1, -1]) for (const w of [1, -1]) {
         const far = Math.min(w > 0 ? 20 - a : a, s > 0 ? 14.5 - f : f + 11.5);
@@ -139,7 +145,8 @@ export const pieces = {
     const big = [195, 6, 250], small = (q) => [8 + 128 * q, 276, 112], put = ([x0, y0, w], [x, y]) => [x0 + w * x, y0 + w * (1 - y)];
     const sheet = (f, q, cls) => {
       const [x0, y0, w] = f;
-      for (const [a, b] of X.blocks(q)) for (const [c, d] of X.blocks(q)) S("rect", { x: f1(x0 + w * a), y: f1(y0 + w * (1 - d)), width: f1(w * (b - a)), height: f1(w * (d - c)), class: cls }, svg);
+      const wide = (a, b) => Math.max(w * (b - a), 1.6), from = (a) => Math.min(w * a, w - 1.6); // a block that is a point still gets a thin line
+      for (const [a, b] of X.blocks(q)) for (const [c, d] of X.blocks(q)) S("rect", { x: f1(x0 + from(a)), y: f1(y0 + w - from(c) - wide(c, d)), width: f1(wide(a, b)), height: f1(wide(c, d)), class: cls }, svg);
     };
     S("rect", { x: big[0], y: big[1], width: big[2], height: big[2], class: "sheets__frame" }, svg);
     for (let i = 0; i < X.CELLS; i++) for (let j = 0; j < X.CELLS; j++) {
@@ -152,7 +159,7 @@ export const pieces = {
       sheet(small(q), q, "sheets__dark");
     });
     const spots = [0, 1, 2, 3, 4].map(() => S("circle", { r: 7 }, svg));
-    const hand = grip(svg, { label: () => "The point", cls: "sheets__hand", step: 5, at: () => put(big, p), to: ([x, y]) => ((p = [clamp((x - big[0]) / big[2], 0.01, 0.99), clamp(1 - (y - big[1]) / big[2], 0.01, 0.99)]), draw()) });
+    const hand = grip(svg, { label: () => "The point", cls: "sheets__hand", step: 5, at: () => put(big, p), to: ([x, y]) => ((p = [clamp((x - big[0]) / big[2], 0, 1), clamp(1 - (y - big[1]) / big[2], 0, 1)]), draw()) });
     const draw = () => {
       spots.forEach((s, q) => {
         const [x, y] = put(small(q), p);

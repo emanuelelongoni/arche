@@ -19,3 +19,16 @@ source_proof_group:
 - grp.foundations.isomorphism-preserves-order.proof-count-the-powers
 references:
 - grp.homs.homomorphism
+requires:
+- atom: grp.foundations.isomorphism-preserves-order.proof-transport-each-equation
+  capability: reconstruct
+  reason: This is the equation-carrying proof whose comparison of the sets of exponents and use of injectivity are described.
+- atom: grp.foundations.isomorphism-preserves-order.proof-count-the-powers
+  capability: reconstruct
+  reason: This is the size-comparison proof whose bijection between the sets of powers and early use of injectivity are described.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The comparison writes both proofs in terms of the powers $x^k$, $f(x)^k$ and the sets of powers of an element.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison uses the orders $|x|$ and $|f(x)|$ when it says that product-respecting maps make one divide the other.

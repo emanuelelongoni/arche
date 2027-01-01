@@ -19,6 +19,31 @@ references:
 - grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
 - grp.foundations.order-of-power
 - grp.pgroups.subgroups-of-every-order
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $N$ the identity of $G/N$ and gives $(bN)^p=b^pN$, which reveals that $b^p\in N$ rather than $b^p=e$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: In the witness it certifies that $gN$ has order $2$ exactly because $g\notin N$ and $g^2\in N$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In $C_6=\langle g\rangle$ it gives $|g|=6$, so the witness $b=g$ does not have order $2$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It justifies step (2), where $a^{m/p}$ has order $p$, and the repaired element $b^{|b|/p}$ has order $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the order $|G|/m$ of $G/N$ in step (3), and hence makes $p$ divide that order when $p$ does not divide $m$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $p$ divides $|G|$ but not $m$, while $G/N$ has order $|G|/m$, it forces $p$ to divide the order of $G/N$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes $N$ normal in $G$ because the ambient group $G$ is abelian, which step (3) requires for $G/N$.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: It makes the quotient $G/N$ abelian, so the induction hypothesis of step (4) can be applied to it.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it claims to follow from.

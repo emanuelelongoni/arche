@@ -22,6 +22,22 @@ references:
 - grp.products.q8-is-no-product
 - tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The argument considers an arbitrary subgroup $K$ different from $\lbrace e \rbrace$ and uses that it contains its elements and the identity.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof speaks of the order of an element and uses that $x^{2^{k-1}}$ has order $2$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of $x$ divides the order $8$ of its finite group, so it has the form $2^k$ with $k \ge 1$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The formula for the order of a power shows that $x^{2^{k-1}}$ has order $2$.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: A semidirect decomposition requires $N \cap H = \lbrace e \rbrace$, and the argument shows that every two non-trivial subgroups contain $z$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

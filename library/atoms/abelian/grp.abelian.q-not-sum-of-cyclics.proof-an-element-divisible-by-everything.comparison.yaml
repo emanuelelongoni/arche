@@ -20,3 +20,22 @@ source_proof_group:
 references:
 - grp.abelian.properties-of-sums-of-cyclics
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
+  capability: recognise
+  reason: The indecomposability proof compared uses that any two non-zero subgroups of $\mathbb{Q}$ meet and never divides.
+- atom: grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything
+  capability: recognise
+  reason: The divisibility proof compared uses the invariant consisting of elements divisible by every $n$ and nothing about subgroups meeting.
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: state
+  reason: The comparison identifies part $2$ with the indecomposability proof and part $3$ with the divisibility proof, so those parts must be known.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: Part 2 is used to say that a non-zero element of a torsion-free direct sum of cyclic groups is divisible by only finitely many $n$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Both proofs and the groups $\mathbb{Z}[1/2]$ and $\mathbb{Q}/\mathbb{Z}$ are discussed in terms of elements divisible by every $n$ and divisible subgroups.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The comparison concerns when a group is a direct sum of cyclic groups, including the direct sum inside $\mathbb{Z}[1/2]$ and $\mathbb{Q}/\mathbb{Z}$.

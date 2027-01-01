@@ -31,6 +31,22 @@ source:
   first: 183
   last: 207
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The maps $\mu_k$ act on the group $\mathbb{Z}/n$ with addition given by $r_n(a + b)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The first part claims that the maps $\mu_k$ are exactly the homomorphisms from $\mathbb{Z}/n$ to itself.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem determines which $\mu_k$ are automorphisms and describes the group $\operatorname{Aut}(\mathbb{Z}/n)$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The order of $\operatorname{Aut}(\mathbb{Z}/n)$ is stated to be Euler's function $\varphi(n)$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The table says that $\operatorname{Aut}(\mathbb{Z}/8)$ and $\operatorname{Aut}(\mathbb{Z}/12)$ are Klein four-groups.
 relations:
 - relation: specialises
   target: grp.homs.aut-of-cyclic

@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: mod.sequences.complex
+  capability: apply
+  reason: The proof uses the cycles $Z_n(C)$ and boundaries $B_n(C)$ of the complex to form $z_n=\dim Z_n(C)$ and $b_n=\dim B_n(C)$, and the homology $H_n(C)$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Applied to the map whose image is $B_{n-1}(C)$ it gives $\dim C_n=z_n+b_{n-1}$, the first dimension identity in Step 1.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The homology in degree $n$ is the quotient by the boundaries, so the dimension of a quotient gives $\dim H_n(C)=z_n-b_n$.
+- atom: mod.exact.sequence
+  capability: apply
+  reason: It supplies the degreewise short exact sequences $0\to A_n\to B_n\to C_n\to0$ and the equalities $\operatorname{im}=\ker$ used to conclude that the homology vanishes for an exact complex.
 proves: mod.exact.euler
 parts:
 - id: idea

@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The question defines product preservation for maps between monoids and asks whether the source or target identity must be preserved, so the definition of monoid and its neutral element is required.
+- atom: grp.foundations.group
+  capability: read
+  reason: Both assertions distinguish groups from monoids by whether inverses are available in the target or the source, so the definition of a group is needed.

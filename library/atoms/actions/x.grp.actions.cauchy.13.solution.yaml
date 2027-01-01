@@ -17,6 +17,22 @@ techniques: []
 references:
 - grp.abelian.exponent
 - grp.actions.prime-power-order-by-elements
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution reasons throughout with the orders of the elements of $G$, so it uses the meaning of the order of an element.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The proof that the exponent divides $|G|$ starts from the fact that each element's order divides $|G|$.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: The least common multiple is a common multiple and divides every common multiple, which is what makes it divide $|G|$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The converse about common prime divisors uses Cauchy's theorem to obtain an element of order $p$ when $p$ divides $|G|$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The example uses that $V_4$ has order $4$ and every element other than $e$ has order $2$, hence exponent $2$.
 annotations:
   technique_note:
   - None from the registry. Lagrange's theorem gives one direction and Cauchy's theorem the other.

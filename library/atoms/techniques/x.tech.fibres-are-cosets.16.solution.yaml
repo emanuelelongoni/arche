@@ -38,6 +38,31 @@ references:
 - grp.linear.projective-groups
 - grp.linear.psl-inside-pgl
 - tech.fibres-are-cosets
+requires:
+- atom: tech.fibres-are-cosets
+  capability: apply
+  reason: The divisions $|SL_2(\mathbb{F}_p)|=|GL_2(\mathbb{F}_p)|/(p-1)$ and $|\pi(SL_2(\mathbb{F}_p))|=|SL_2(\mathbb{F}_p)|/|SL_2(\mathbb{F}_p)\cap Z|$ use the move to identify fibres with cosets.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The starting value $|GL_2(\mathbb{F}_p)|=(p^2-1)(p^2-p)$ is supplied by the order formula for $GL_2$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The kernel of $\pi$ is the group $Z$ of scalar matrices, and $SL_2(\mathbb{F}_p)\cap Z$ is found by taking scalar matrices $aI$ with $a^2=1$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant gives the cosets of $SL_2(\mathbb{F}_p)$ and satisfies $\det(aA)=a^2\det A$, which decides the square condition in part (c).
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The group $SL_2(\mathbb{F}_p)$ is the determinant-one subgroup appearing in the kernel on $SL_2$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PGL_2(\mathbb{F}_p)$ and the quotient map $\pi$ by scalar matrices determine the quotient whose order and index are computed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Writing the index as $|PGL_2(\mathbb{F}_p)|/|\pi(SL_2(\mathbb{F}_p))|$ uses the finite-group formula for an index.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting equal-sized fibres gives both $|SL_2(\mathbb{F}_p)|=|GL_2(\mathbb{F}_p)|/(p-1)$ and $|\pi(SL_2(\mathbb{F}_p))|=|SL_2(\mathbb{F}_p)|/|SL_2(\mathbb{F}_p)\cap Z|$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], for the order of the image and again for the number of squares.'

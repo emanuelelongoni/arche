@@ -27,6 +27,34 @@ references:
 - grp.pgroups.normal-meets-centre
 - grp.pgroups.order-p-squared
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives $Z(G)\ne1$ for the non-trivial $p$-group $G$.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: It gives $[G:Z(G)]\ne p$ for the non-abelian $p$-group $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Together with $Z(G)\ne1$ and $Z(G)\ne G$, the index bound forces $|Z(G)|=p$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The subgroup $H$ of order $p^2$ has index $p$, so it is normal.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The first proof obtains $H\cap Z(G)\ne1$ from the normality of $H$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The second proof uses that $H$, having order $p^2$, is abelian.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Because $Z(G)$ is central, $HZ(G)=Z(G)H$, so the product $HZ(G)$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula gives $|HZ(G)|=p^2\cdot p/1=p^3$, so $HZ(G)=G$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The second proof uses that elements of $Z(G)$ commute with every element of $G$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] in the first proof. The second proof uses none from the registry:

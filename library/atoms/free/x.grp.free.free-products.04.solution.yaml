@@ -25,6 +25,16 @@ references:
 - grp.free.free-product-unique
 - grp.products.product-universal-property
 - tech.universal-property-uniqueness
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The universal property and canonical maps of a free product are used to identify $Q = (G \ast H) \ast K$ with suitable maps as a free product of three groups.
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: The uniqueness theorem for free products supplies the compatible isomorphisms between the free products of $G, H$ and of $G, H, K$ constructed here.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compositions such as $f \circ \kappa_1$ and $f' \circ \kappa_1$ are homomorphisms to which the uniqueness statements for free products apply.
 annotations:
   technique_note:
   - '[[tech.universal-property-uniqueness]].'

@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.order.eg-finite-character-families
 - grp.order.tukey-finite-character
+requires:
+- atom: grp.order.finite-character
+  capability: apply
+  reason: The solution checks both directions of finite character for the family of sets that are comparable with $C_0$, and passes from subsets and finite subsets to the family itself.
+- atom: grp.order.tukey-finite-character
+  capability: apply
+  reason: Tukey's lemma is applied to the non-empty family of finite character to obtain a maximal $K$ containing $C_0$.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The solution checks that $K$ is a chain and that any chain $L$ containing $K$ stays in the family.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Maximality of $K$ in the family is used to conclude $L=K$ for every chain $L$ containing $K$, so $K$ is a maximal chain.
+- atom: grp.order.poset
+  capability: read
+  reason: The family is defined by comparability of any two elements of a set together with $C_0$, so the partial-order notion of comparability is needed.
 annotations:
   technique_note:
   - None from the registry. The solution checks that a set of subsets has finite character and applies

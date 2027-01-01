@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.solvable.derived-subgroup-functorial
 - lesson.grp.solvable.closure-properties
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiplication in $G \times H$ is by components, so it gives $[(a, b), (c, d)] = ([a, c], [b, d])$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The computation uses the definition of the commutator of two elements in a direct product.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It gives $(G \times H)' \le G' \times H'$ and the reverse inclusion from the commutators $(x,e)$ and $(e,y)$.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The induction is on the terms $(G \times H)^{(i)} = G^{(i)} \times H^{(i)}$ of the derived series.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: The conclusion identifies solvability of $G$ and $H$ with their derived series reaching $1$.
 annotations:
   technique_note:
   - None from the registry. The solution computes commutators component by component and inducts on $i$.

@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The statement to prove asks for an internal direct product of finitely many subgroups.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The factors required in the decomposition are indecomposable subgroups.

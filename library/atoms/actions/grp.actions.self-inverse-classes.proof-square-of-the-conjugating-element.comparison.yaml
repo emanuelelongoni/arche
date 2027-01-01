@@ -16,3 +16,22 @@ source_proof_group:
 - grp.actions.self-inverse-classes.proof-pair-off-inside-the-class
 - grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element
 references: []
+requires:
+- atom: grp.actions.self-inverse-classes
+  capability: state
+  reason: The comparison refers to Statements 1 and 2 of the theorem on self-inverse classes and must know what each states.
+- atom: grp.actions.self-inverse-classes.proof-pair-off-inside-the-class
+  capability: recognise
+  reason: The comparison describes the pairing proof, its parity count and its use of class sizes.
+- atom: grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element
+  capability: recognise
+  reason: The comparison describes the proof that looks at the square of one conjugating element.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The pairing proof counts elements in a whole conjugacy class, and the comparison speaks of an element conjugate to $x^{-1}$, so the notion of conjugacy class is used.
+- atom: grp.actions.class-size-finite-order
+  capability: read
+  reason: The pairing proof is said to need the fact that class sizes divide $|G|$, which is supplied by the class-size formula in a finite group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison speaks of an element having odd order and of every element having finite odd order, so the definition of element order is used.

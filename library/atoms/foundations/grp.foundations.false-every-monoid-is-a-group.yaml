@@ -11,3 +11,10 @@ source:
   first: 366
   last: 374
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The false statement is that every monoid is a group, so the definition of a monoid is needed.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion compares monoids with groups, so the group axioms, in particular inverses, must be known.

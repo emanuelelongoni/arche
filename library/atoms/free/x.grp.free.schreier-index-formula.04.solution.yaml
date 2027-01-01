@@ -29,6 +29,22 @@ references:
 - grp.homs.first-isomorphism
 - tech.distinguish-by-an-invariant
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: Both directions use that a subgroup of finite index $k$ in $F_n$ has rank $k(n-1)+1$.
+- atom: grp.free.rank
+  capability: apply
+  reason: Isomorphic free groups have the same rank, and a free group of rank $m$ is isomorphic to $F_m$.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The map $f\colon F_n\to C_k$ sending $x_1$ to a generator and the other $x_i$ to the identity is constructed there.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: A free group of rank $1$ is infinite cyclic, so for $m = 1$ the subgroup in question is an infinite cyclic subgroup of $F_n$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Since $f$ is surjective, $\lvert\operatorname{im} f\rvert=k$, so $[F_n:\ker f]=k$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] in the form "a subgroup of index $k$ as the kernel of a map onto

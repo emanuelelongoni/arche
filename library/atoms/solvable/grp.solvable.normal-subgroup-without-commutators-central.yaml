@@ -15,3 +15,13 @@ source:
   last: 153
 references:
 - grp.solvable.false-subgroup-without-commutators-central
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proposition begins with a normal subgroup $N$ and concludes something about it, so normality is part of its hypothesis.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both parts speak of the commutator $[n,g]$ and of commutators $[a,b]$, so the commutator operation must be known.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $N \le Z(G)$ uses the centre of $G$, so the reader needs its definition.

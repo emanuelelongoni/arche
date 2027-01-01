@@ -22,6 +22,28 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The equalities $\sum w_t=uk$ and the count of pairs lying in windows count the same incidences in two ways.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The expression $\frac{w_t(w_t-1)}2$ is the number of unordered pairs chosen in a window.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: It gives the displayed bound $\frac{(uk)^2}{N+u}\le\sum w_t^2$.
+- atom: ana.line.square-root
+  capability: apply
+  reason: The estimates involving $\sqrt N$ and $N^{1/4}$ use the positive square roots whose existence is stated there.
+- atom: top.dyadic.floor
+  capability: apply
+  reason: The definition $u=\lceil N^{3/4}\rceil$ is a ceiling choice governed by the floor property stated there.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: For odd prime $p$ the classes modulo $p$ form a field, so $2$ is invertible and the quadratic manipulation over $\mathbb Z/p$ is valid.
+- atom: ring.free.roots
+  capability: apply
+  reason: Once $i+j$ and $ij$ are known, the pair $\{i,j\}$ is the set of roots of a quadratic polynomial over $\mathbb Z/p$, which has at most two roots.
 proves: nt.additive.sidon
 parts:
 - id: idea

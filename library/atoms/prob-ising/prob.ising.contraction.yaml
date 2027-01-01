@@ -16,3 +16,10 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: The expression $A+Bz+Cw+Dzw$ is a polynomial in two variables evaluated at complex points, and the hypothesis is about its zero set.
+- atom: ring.seq.sizes
+  capability: read
+  reason: The condition $|z|<1$ uses the complex modulus and the elementary properties of the absolute value listed there.

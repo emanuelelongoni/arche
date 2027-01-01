@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that $G$ is cyclic, namely $G = \langle x \rangle$ for the element $x = (1, 1)$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The groups $\mathbb{Z}/m$ and $\mathbb{Z}/n$ have addition by remainders, which is why $G$ is a group of order $mn$ and $kx = (r_m(k), r_n(k))$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G = \mathbb{Z}/m \times \mathbb{Z}/n$ is the direct product of the two cyclic groups of residues.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last step speaks of the order of $x$, saying that the order of $x$ is $mn = \lvert G \rvert$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: From the order of $x$ being $mn = \lvert G \rvert$ it concludes $G = \langle x \rangle$, which uses that $\langle x \rangle$ has exactly $mn$ elements.

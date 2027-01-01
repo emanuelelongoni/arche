@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof works in the Euclidean plane with unit vectors $e_a,e_b,e_c$ satisfying $e_a+e_c=e_b$ in the three directions of the hexagon.
+- atom: top.second-proofs.jordan
+  capability: apply
+  reason: A strip curve without self-intersections has ends only on the border and divides the hexagon into two sides, which is what forces the family $b$ curve to cross a family $a$ curve when their border ends alternate.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The final number $ab$ is obtained by multiplying the $a$ strips of the first family by the $b$ strips of the second, each pair giving exactly one lozenge.
 solves: x.comb.tilings.lozenges
 parts:
 - id: answer

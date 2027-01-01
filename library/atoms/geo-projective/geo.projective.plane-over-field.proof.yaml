@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.projective.plane
+  capability: state
+  reason: At the end the incidence rules and the four points are checked against the definition of a projective plane.
+- atom: lin.rank.minors
+  capability: apply
+  reason: Independence of $u$ and $v$ gives a nonzero $2\times2$ minor, hence the vector $u\times v$ has a nonzero component.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The solutions of $\langle u,w\rangle=\langle v,w\rangle=0$ form a kernel of dimension $3-2=1$.
 proves: geo.projective.plane-over-field
 parts:
 - id: idea

@@ -37,6 +37,19 @@ references:
 - grp.order.modular-lattice
 - tech.slide-across-the-diamond
 - tech.tabulate-and-guess
+requires:
+- atom: grp.homs.eg-gcd-and-lcm
+  capability: apply
+  reason: 'Part (a) identifies the theorem with this example: with $d = \gcd(a, b)$ and $m = \operatorname{lcm}(a, b)$ it yields the two quotients of $a\mathbb{Z}$ and $b\mathbb{Z}$ used to get $b/d = m/a$.'
+- atom: nt.division.exponents
+  capability: apply
+  reason: The distributive law in part (d) is read from the statement that the power of $p$ in a gcd is the minimum of the powers and in an lcm the maximum, which is a calculation with prime exponents.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4$ the subgroups $A = \langle a \rangle$, $B = \langle b \rangle$ and $C = \langle ab \rangle$ give $(A \cap B)C = C$ while $(AC) \cap (BC) = V_4$, so the multiplication and subgroups of $V_4$ are needed.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The counterexample evaluates products $(A \cap B)C$ and $(AC) \cap (BC)$ of subgroups in $V_4$, so the product of subsets must be known.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: the formula of (c) is guessed from computed cases. [[tech.slide-across-the-diamond]]:

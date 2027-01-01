@@ -13,3 +13,7 @@ source:
 refutes: grp.permutations.false-power-of-a-cycle-is-a-cycle
 references:
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The equality $(1\,2\,3\,4)^2 = (1\,3)(2\,4)$ exhibits a power of a cycle that is a product of two disjoint transpositions, so the reader needs the definition of a cycle.

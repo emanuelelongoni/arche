@@ -36,7 +36,7 @@ const stairs = (svg, h, [x0, x1, top, low], marks) => {
 
 export const pieces = {
   row(box) {
-    const svg = picture(box, "0 0 640 300", "Four numbers in a row, and the heights of the walk below them"), says = line(), rows = { a: [2, -3, 1, -1], b: [-1, -1, -1], c: [2, -3, -1, 4, -5] };
+    const svg = picture(box, "0 0 640 300", "Numbers in a row. The heights of their walk can be shown below them"), says = line(), rows = { a: [2, -3, 1, -1], b: [-1, -1, -1], c: [2, -3, -1, 4, -5] };
     let k = "a", x = rows.a, count = 0, base = 0, show = false;
     const draw = keep(box, svg, () => {
       svg.replaceChildren();
@@ -141,12 +141,13 @@ export const pieces = {
     const g = grip(svg, { label: () => "The point", cls: "point", step: 12, at: () => px(t), to: ([x, y]) => { if (x > 12 && x < 628 && y > 12 && y < 468) (t = inv([x, y])), (count = 0), (way = [t]), draw(); } });
     const three = buttons([1, 2, 3].map((w, i) => [`Reflect in wall ${w}`, () => { if (t[i] < -1e-9) (t = X.fold(t, i)), way.push(t), count++, draw(); }]));
     const draw = () => {
+      svg.setAttribute("viewBox", X.view(way.map(px)));
       trail.replaceChildren();
       way.slice(1).forEach((q, i) => seg(trail, px(way[i]), px(q), "trail")), way.slice(0, -1).forEach((q) => S("circle", { cx: px(q)[0], cy: px(q)[1], r: 5, class: "was" }, trail));
       g.draw();
       [...three.children].forEach((b, i) => b.setAttribute("aria-disabled", !(t[i] < -1e-9)));
       says.textContent = X.foldSay(t, count);
-      nums.textContent = `Distances from the three walls of home, if home has the height 1, and with a minus behind the wall: ${t.map((v) => n((Math.round(v * 100) / 100 || 0).toFixed(2))).join(", ")}.`;
+      nums.textContent = `Distances from the three walls of home, rounded, if home has the height 1, and with a minus behind the wall: ${t.map(X.distance).join(", ")}.`;
     };
     box.append(side(says, three, nums, buttons([["Another point", () => ((s = (s + 1) % 3), (t = starts[s]), (count = 0), (way = [t]), draw())]])));
     draw();

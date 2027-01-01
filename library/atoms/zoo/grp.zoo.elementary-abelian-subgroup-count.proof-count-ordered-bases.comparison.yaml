@@ -15,3 +15,25 @@ source_proof_group:
 - grp.zoo.elementary-abelian-subgroup-count.proof-count-lines-by-nonzero-vectors
 - grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian-subgroup-count.proof-count-lines-by-nonzero-vectors
+  capability: read
+  reason: This is the vector-sharing proof whose use of Lagrange and of intersections of order-$p$ subgroups is compared.
+- atom: grp.zoo.elementary-abelian-subgroup-count.proof-count-ordered-bases
+  capability: read
+  reason: This is the basis-counting proof that gives every $k$ and yields the order of $GL_n(\mathbb{F}_p)$ at $k=n$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The vector-sharing proof is said to need only Lagrange's theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: The other ingredient named is that distinct subgroups of order $p$ meet only in the identity.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The basis-counting proof needs the notion of a basis, and the discussion compares bases and dimension.
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: read
+  reason: It says that all bases of a vector space have the same size, which is what makes the dimension used here well defined.
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: At $k=n$ the first count is identified as the order of $GL_n(\mathbb{F}_p)$.

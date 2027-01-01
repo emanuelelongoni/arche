@@ -18,3 +18,10 @@ source_proof_group:
 - grp.linear.same-order-not-isomorphic.proof-compare-classes-of-involutions
 - grp.linear.same-order-not-isomorphic.proof-compare-element-orders
 references: []
+requires:
+- atom: grp.linear.same-order-not-isomorphic.proof-compare-classes-of-involutions
+  capability: read
+  reason: The class-counting proof is followed for using the number of classes of involutions.
+- atom: grp.linear.same-order-not-isomorphic.proof-compare-element-orders
+  capability: read
+  reason: The order-$6$ proof is followed for producing an invariant that can be compared without knowing the other group's conjugacy.

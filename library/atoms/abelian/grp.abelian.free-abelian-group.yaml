@@ -28,6 +28,16 @@ references:
 - grp.foundations.generated-subgroup
 - grp.products.internal-product-of-many
 - grp.zoo.z
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The combinations are sums in an abelian group.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The terms $c_x x$ are integer powers of $x$, written additively.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The integer combinations of $X$ are the elements of the subgroup that $X$ generates.
 relations:
 - relation: uses
   target: grp.products.coproduct-of-abelian-groups

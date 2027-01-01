@@ -18,6 +18,19 @@ techniques:
 references:
 - grp.classification.false-class-equation-complete
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The answer compares the class equations such as $1 + 1 + 2 + 2 + 2$ and $1 + 1 + 2 + 2 + 3 + 3$.
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: The table of all groups of order at most $15$ supplies the group counts and the class equations quoted at orders $8$ and $12$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: An abelian group has every element central, so its classes are singletons and its class equation is $1 + \cdots + 1$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The centre of the dihedral groups $D_3$, $D_5$ and $D_7$ is trivial, so their class equations differ from the abelian equation $1 + \cdots + 1$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] at $n = 6, 10, 14$; at $n = 4, 8, 9, 12$ the invariant is shown

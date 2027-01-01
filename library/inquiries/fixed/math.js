@@ -15,14 +15,14 @@ export function rowOf(p, n) {
   } while (q !== p);
   return row;
 }
+/** The mark as an exact fraction [numerator, denominator]: it begins at a hundredth, and a fold from the right always leads to the right half. */
+const exactMark = (way) => way.slice(1).reduce(([a, b], x) => [x >= 0.5 ? a + b : a, 2n * b], [BigInt(Math.round(way[0] * 100)), 100n]);
 /** A mark in five decimals. After foldings it is never at an edge, so a rounded 0 or 1 is told by a bound. */
-const markAt = (x) => (x < 5e-6 ? "less than $0.00001$ from the left edge, but not on it" : x > 1 - 5e-6 ? "less than $0.00001$ from the right edge, but not on it" : `at ${Number(x.toFixed(5)) === x ? "" : "about "}$${x.toFixed(5)}$`);
+const markAt = (x, [a, b]) => (x < 5e-6 ? "less than $0.00001$ from the left edge, but not on it" : x > 1 - 5e-6 ? "less than $0.00001$ from the right edge, but not on it" : `at ${(a * 100000n) % b === 0n ? "" : "about "}$${x.toFixed(5)}$`);
 export function stripWords(way, p, n) {
-  const e = way.map((x) => Math.abs(x - p / n)), k = way.length - 1;
-  // a distance of less than 5e-16 is an exact hit, up to the rounding of the computer
-  const far = (d) => (d < 5e-16 || d >= 5e-6 ? `it is $${d.toFixed(5)}$ away` : "it is less than $0.00001$ away");
-  if (!k) return `The mark is ${markAt(way[0])}. From $\\frac{${p}}{${n}}$ ${far(e[0])}.`;
-  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is ${markAt(way[k])}. From $\\frac{${p}}{${n}}$ ${far(e[k])}.`;
+  const k = way.length - 1, d = Math.abs(way[k] - p / n), at = exactMark(way);
+  const far = at[0] * BigInt(n) === at[1] * BigInt(p) ? `It is exactly at $\\frac{${p}}{${n}}$.` : `From $\\frac{${p}}{${n}}$ it is ${d < 5e-6 ? "less than $0.00001$" : `about $${d.toFixed(5)}$`} away.`;
+  return `${k ? `After ${k === 1 ? "one fold" : `${k} folds`} the` : "The"} mark is ${markAt(way[k], at)}. ${far}`;
 }
 
 // ladder: x → 1 + 1/x
@@ -58,10 +58,10 @@ const number = (x) => (x === Infinity ? "∞" : x && Math.abs(x) < 0.0005 ? `a $
 export function millWords(a, way) {
   const n = way.length - 1, x = way[n], at = `After ${n === 1 ? "one step" : `${n} steps`}: ${number(x)}. `;
   const back = n && way.findIndex((y, i) => i && (y === way[0] || Math.abs(angle(y) - angle(way[0])) < 1e-9));
-  if (a < 2) return at + (back > 0 ? `After ${back} steps the walk was back at its beginning.` : `In the new names each step turns by $${show((2 * Math.acos(a / 2) * 180) / Math.PI, 1)}°$.`);
+  if (a < 2) return at + (back > 0 ? `After ${back} steps the walk was back at its beginning.` : `In the new names each step turns by about $${show((2 * Math.acos(a / 2) * 180) / Math.PI, 1)}°$.`);
   if (a === 2) return at + "In the new names each step goes one to the right.";
   const p = (a + Math.sqrt(a * a - 4)) / 2;
-  return at + `$${show(p, 3)}$ pulls with the multiplier $${show(1 / p / p, 3)}$, and $${show(1 / p, 3)}$ pushes with $${show(p * p, 3)}$.`;
+  return at + `One number, about $${show(p, 3)}$, pulls with a multiplier of about $${show(1 / p / p, 3)}$. Another, about $${show(1 / p, 3)}$, pushes with about $${show(p * p, 3)}$.`;
 }
 
 // field: friends who walk to the middle of the rope

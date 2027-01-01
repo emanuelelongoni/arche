@@ -71,6 +71,17 @@ def newer(version, items):
     return [i["id"] for i in items["floor"] if i["since"] > version]
 
 
+def ready_for_astra(text, root=ROOT):
+    """Astra reads a text only after all three passes of Opus (the owner, 1 January 2027).
+
+    True if a lift and after it a spark are on record. A spark that changed nothing is entered too. The draft need
+    not be on record, since the readings from before that day have none, and there is no lift without a text.
+    """
+    path = root / f"library/quality/{text}.yaml"
+    last = {p["pass"]: n for n, p in enumerate(read(path)["passes"])} if path.exists() else {}
+    return "lift" in last and last["lift"] < last.get("spark", -1)
+
+
 def situation(record, now, items):
     """(what was done, what comes next)"""
     passes = record["passes"] if record else []

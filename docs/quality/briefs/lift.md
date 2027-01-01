@@ -12,13 +12,13 @@ Read first: the text as a reader does, from the first line to the last, on the b
 2. The turning points. Turn what is told into something that the reader finds. Make the reason visible. Look for a shorter or more transparent proof.
 3. What the text stops short of: the edge, the next surprise, the question that it raises and leaves.
 4. Tools and pictures. Use them as a stranger.
-5. Cut. Go through the text once only to take out. A text that only grows in this pass has not been lifted.
+5. Cut. Go through the text once only to take out. Additions are paid for by cuts: at the end the text is at most about a tenth longer than before. If you need more, say in the report what the reader gets for it.
 6. Every sentence once more, aloud.
 
 Use the palette where it fits and ignore it where it does not. Few changes that matter, made fully, are better than many. A change that is only different is not worth making. If the text was already excellent, say so and stop.
 
-**Everything you write must be true**, in the trivial cases too. Last time this pass brought the best sentences of the texts and also most of the new false ones, above all in short sentences made to be remembered. Try to refute each of yours before you leave it. Each new mathematical claim gets its entry in `mathematics.yaml`, status `open`. Keep the names of `:::write` blocks, and keep `again.yaml` in step with the text. Do not change atoms. Write no Lean.
+**Everything you write must be true**, in the trivial cases too. Last time this pass brought the best sentences of the texts and also most of the new false ones, above all in short sentences made to be remembered. Try to refute each of yours before you leave it, and ask of each reason whether it would also prove something false. If you correct or sharpen a sentence, search for its copies in the takeaways, `again.yaml`, the drills, the tool and `mathematics.yaml`. Each new mathematical claim gets its entry in `mathematics.yaml`, status `open`. Keep the names of `:::write` blocks, and keep `again.yaml` in step with the text. Do not change atoms. Write no Lean.
 
 **Ready** when every item of the floor is `meets` in your own honest judgement, and you would be glad to have written it.
 
-**Leave behind:** the changed files. Run `python3 tools/form.py`, `tools/drills.py`, `tools/hands.py` and `python3 tools/lint_readings.py <id>`. Then `python3 tools/quality.py note <id> lift --by "Opus 5.6" --says "<what is different for the reader now>"`. In the report, at most 400 words: what changed and why it is better, each new claim, what you considered and left, and the items of the floor that are still weakest.
+**Leave behind:** the changed files. Run `python3 tools/form.py`, `tools/drills.py`, `tools/hands.py` and `python3 tools/lint_readings.py <id>`. Look at the built page once more at 1440 and 390 px (the site reads the texts when it starts, so start it again). After your last edit run `python3 tools/quality.py note <id> lift --by "Opus 5.6" --says "<what is different for the reader now>"`. In the report, at most 400 words: what changed and why it is better, each new claim, what you considered and left, and the items of the floor that are still weakest.

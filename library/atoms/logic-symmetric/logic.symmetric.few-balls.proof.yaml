@@ -1,0 +1,66 @@
+id: logic.symmetric.few-balls.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: A ball that only one description uses is not needed
+gist: If two descriptions give the same set, a ball that occurs in the first only can be moved without a change of the
+  set, so it can be left out.
+body: |-
+  *The idea*
+
+  Let $f(s)=f'(s')$. Move a ball of $s$ that does not occur in $s'$. The right side does not notice it. So the left side does not depend on this ball, at least as long as the ball keeps the few values that a condition prescribes. Then one can describe the set without this ball.
+
+  *The argument*
+
+  For a place $s$ that is given by $\pi$ write $\dot s$ for the name in $HS$ that is formed from the names $\dot a_{n,z(n)}$ and $\dot x_{\pi\iota_l}$. If $\rho\in\mathcal G$, then $\rho\dot s$ is the name of the place that is given by $\rho\pi$. The set of all places of type $e$ has a name that is fixed by $\mathcal G$, namely the set of all these $\dot s$, each with all conditions.
+
+  *Step 1.* Part (a) holds. Let $y$ have the name $\dot y\in HS$ with the support $\{\iota_1,\ldots,\iota_k\}$. Let $D$ be the set of the rings in which these balls lie, and $e$ the type of $D$ and this list. Let $\dot s$ be the name of the place given by the identity, and let
+  $$\dot f=\{(\langle\pi\dot s,\pi\dot y\rangle,p):\pi\in\mathcal G,\ p\in P\}.$$
+  This name lies in $HS$ and is fixed by $\mathcal G$. Its value is the set of all pairs of the values of $\pi\dot s$ and $\pi\dot y$. It is a function: if $\pi\dot s$ and $\pi'\dot s$ have the same value, then $\pi\iota_l=\pi'\iota_l$ for all $l$, as different balls are different sequences. So $\pi^{-1}\pi'$ fixes the support, and $\pi\dot y=\pi'\dot y$. For $\pi$ the identity we get $f(s)=y$.
+
+  *Step 2.* Let $y=f(s)=f'(s')$ as in (b), let $K$ and $K'$ be the sets of the indices in $J$ of the balls of $s$ and $s'$, and suppose $K\ne K'$; then there is $p\in G$ such that $f(s^*)=y$ for every place $s^*$ of the type of $s$ that has the same bags as $s$, the same balls at the positions of $K\cap K'$, and at every other position a ball that extends $p_\kappa$, where $\kappa$ is the index of the ball of $s$ at this position. Some $p\in G$ forces $\dot f(\dot s)=\dot f'(\dot s')$. The finitely many sequences $x_\kappa$ with $\kappa\in K\cup K'$ are different. So we can take $p\in G$ so large that for different $\kappa,\lambda\in K\cup K'$ no sequence extends both $p_\kappa$ and $p_\lambda$. Let $s^*$ be as described. Define $\gamma$ on $K\cup K'$: it leaves the elements of $K'$ where they are, and it sends $\kappa\in K\setminus K'$ to the index of the ball of $s^*$ at the position of $\kappa$. This ball extends $p_\kappa$, so it is no ball with an index in $K'$. The balls of $s^*$ are different. So $\gamma$ is injective. As $s$ and $s^*$ have the same bags, the ball at each position lies in the same bag for both. So $\gamma$ satisfies the conditions of [[logic.symmetric.move]] with $z=0$. We obtain $\pi\in\mathcal G$ with $\pi p\in G$ such that $\pi\dot s$ is a name of $s^*$, while $\pi\dot s'$ is a name of $s'$, because $\pi$ has the turn $0$. The names of $f$ and $f'$ are fixed. So $f(s^*)=f'(s')=y$.
+
+  *Step 3.* Part (b) holds. Suppose $K\ne K'$. Both have $k$ elements, so $K\cap K'$ has fewer than $k$. Let $p$ be as in the second step, and let $\bar e$ be the type that arises from the type of $s$ if one keeps $D$ and strikes out the positions that do not belong to $K\cap K'$. For a place $\bar s$ of type $\bar e$ consider all places $s^*$ of the type of $s$ that arise from $\bar s$ by filling in, at each struck position, a ball that extends $p_\kappa$. If there is such a place, and if $f$ is defined and has the same value at all of them, let $\bar f(\bar s)$ be this value. The function $\bar f$ is described by a formula from $f$, from the sets of places of the two types, and from finitely many finite functions $p_\kappa\in M$. All these have names that are fixed by $\mathcal G$. So $\bar f$ has such a name by [[logic.symmetric.zf]](c), and it is an invariant function. By the second step $\bar f$ has the value $y$ at the place that arises from $s$. So $y$ is a value with fewer than $k$ balls, in contradiction to the choice of $k$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.few-balls
+requires:
+- atom: logic.symmetric.move
+  capability: apply
+  reason: Move the balls that only one of the two descriptions uses.
+- atom: logic.symmetric.zf
+  capability: apply
+  reason: A set that is described from invariant sets has an invariant name.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Every set is a value
+  output: Part (a) holds.
+- id: s2
+  title: The other balls can be moved
+  output: Let $y=f(s)=f'(s')$ as in (b), let $K$ and $K'$ be the sets of the indices in $J$ of the balls of $s$ and $s'$,
+    and suppose $K\ne K'$; then there is $p\in G$ such that $f(s^*)=y$ for every place $s^*$ of the type of $s$ that
+    has the same bags as $s$, the same balls at the positions of $K\cap K'$, and at every other position a ball that
+    extends $p_\kappa$, where $\kappa$ is the index of the ball of $s$ at this position.
+- id: s3
+  title: They can be left out
+  output: Part (b) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The number of balls is as small as possible, in (b).
+  used_in:
+  - s3
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The number of balls is as small as possible. A ball that is used by one of two descriptions only could be
+    left out.
+  distance: 1
+  span:
+  - s3

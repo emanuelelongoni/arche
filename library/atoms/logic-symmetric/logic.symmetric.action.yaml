@@ -1,0 +1,25 @@
+id: logic.symmetric.action
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: A symmetry respects forcing
+gist: If a condition forces a sentence about names, the moved condition forces the same sentence about the moved names.
+body: |-
+  Let $M,P,G,\mathcal G,\mathcal F,HS$ and $N$ be as in [[logic.symmetric.names]]. For $p\in P$, a formula $\varphi$ of set theory and names $a_1,\ldots,a_n\in HS$ define $p\Vdash_N\varphi(a_1,\ldots,a_n)$ by the same recursion as $p\Vdash\varphi$ in [[logic.forcing.theorem]], with one change: $p\Vdash_N\forall x\,\varphi(x)$ if $p\Vdash_N\varphi(a)$ for all $a\in HS$. For $x=y$ and $x\in y$ nothing changes.
+
+  (a) For every automorphism $\pi\in M$ of $P$ and all names $a_1,\ldots,a_n\in M$: $\ p\Vdash\varphi(a_1,\ldots,a_n)$ holds exactly if $\pi p\Vdash\varphi(\pi a_1,\ldots,\pi a_n)$. For $\pi\in\mathcal G$ and names in $HS$ the same is true for $\Vdash_N$.
+
+  (b) For each formula $\varphi$ the relation $p\Vdash_N\varphi(a_1,\ldots,a_n)$ is given by a formula in $M$. If $p\Vdash_N\varphi$ and $q\le p$, then $q\Vdash_N\varphi$. If the set of all $q$ with $q\Vdash_N\varphi$ is dense below $p$, then $p\Vdash_N\varphi$.
+
+  (c) For $a_1,\ldots,a_n\in HS$ the formula $\varphi$ is true in $N$ for the values $(a_1)_G,\ldots,(a_n)_G$ exactly if some $p\in G$ satisfies $p\Vdash_N\varphi(a_1,\ldots,a_n)$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.names
+  capability: read
+  reason: Use symmetric names and the model that they form.
+- atom: logic.forcing.theorem
+  capability: read
+  reason: Know the recursion that defines forcing, and what it does.

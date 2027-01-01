@@ -1,0 +1,23 @@
+id: set.choice.finite-parts
+kind: statement
+cluster: set-choice
+status: draft
+title: To choose finitely many is enough
+gist: If one can pick a finite part from each of any sets, all at once, then one can pick a single element from each.
+body: |-
+  In $\mathrm{ZF}$ the following two statements are equivalent.
+
+  (a) The axiom of choice.
+
+  (b) For every family $(X_i)_{i\in I}$ of nonempty sets there is a family $(F_i)_{i\in I}$ of finite nonempty sets with $F_i\subseteq X_i$ for every $i\in I$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Know the axiom of choice.
+- atom: logic.sets.zfc
+  capability: read
+  reason: Know that every set lies in some stage of the hierarchy of sets.

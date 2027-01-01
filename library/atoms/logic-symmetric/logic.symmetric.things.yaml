@@ -1,0 +1,30 @@
+id: logic.symmetric.things
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: A world in which nobody can tell the socks apart
+gist: If only those sets are admitted that can be described by naming finitely many socks, the pairs form a sequence
+  and no set chooses one sock from each.
+body: |-
+  In this statement there are, besides sets, some things that are not sets and have no elements. Let $r\ge2$, and let the things be $a_{n,i}$ for $n\in\mathbb N$ and $i\in\mathbb Z/r$, all different. The *ring* number $n$ is $T_n=\{a_{n,i}:i\in\mathbb Z/r\}$. For $r=2$ one may think of pairs of socks.
+
+  A *turn* is a function $z:\mathbb N\to\mathbb Z/r$. It moves the things by $z\,a_{n,i}=a_{n,i+z(n)}$, and it moves every set $x$ that is built from them, step by step, to $zx=\{zy:y\in x\}$. A set without things in it, such as a number, is not moved. A set $x$ is *symmetric* if there is a finite set $D\subseteq\mathbb N$ such that $zx=x$ for all turns $z$ that are $0$ on $D$. We then say that $D$ *supports* $x$. Let $\mathcal S$ be the class of all things and of all sets that are symmetric, whose elements are things or symmetric sets, and so on downwards.
+
+  (a) If $x,y\in\mathcal S$, then $\{x,y\}\in\mathcal S$. If $x\in\mathcal S$ is a set, then these sets lie in $\mathcal S$: the union of all sets that are elements of $x$; the set of all subsets of $x$ that lie in $\mathcal S$; and $\{y\in x:\varphi(y,u)\}$ for every formula $\varphi$ in which the quantifiers run over $\mathcal S$ and which may speak of values $u\in\mathcal S$ and of which objects are things.
+
+  (b) The sequence $(T_n)_{n\in\mathbb N}$ lies in $\mathcal S$.
+
+  (c) No function $t\in\mathcal S$ satisfies $t(n)\in T_n$ for all $n$.
+
+  (d) Let $r$ be a prime number, and let $m\ge1$ not be divisible by $r$. Every set $F\in\mathcal S$ whose elements are sets with $m$ elements has a choice function in $\mathcal S$. So for $r=2$ one can choose from sets of three, and for $r=3$ one can choose from pairs.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Know what a choice function is.
+- atom: set.choice.fair-rule
+  capability: read
+  reason: Know the idea that a rule which uses no names must respect every renaming.

@@ -1,0 +1,90 @@
+id: logic.symmetric.overlook.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: A condition says only finitely much
+gist: What a condition forces about a new sequence stays forced after changes in places of which the condition says nothing.
+body: |-
+  *The idea*
+
+  Whether a set contains the new sequence $c_n$ is decided by a condition. This condition fixes finitely many places of $c_n$. Any other place can be changed by a symmetry that leaves the condition alone, and the set too, if its name does not speak of $c_n$.
+
+  *The argument*
+
+  Let $g=\bigcup G$. The sets of conditions that are defined at a given place are dense, so $g$ is a function on $\mathbb N\times\mathbb N$. Let $c_n(m)=g(n,m)$.
+
+  *Step 1.* The model $N$ is defined, and it contains every $c_n$. The group is commutative, so $hHh^{-1}=H$ for each subgroup. The two finite sets that belong to $H$ and $H'$ have a union, which belongs to $H\cap H'$. So $\mathcal F$ is a normal filter, and it lies in $M$. A name for $c_n$ is
+  $$\dot c_n=\{(\langle\check m,\check i\rangle,p):p\in P,\ p(n,m)=i\}.$$
+  Every $h$ that is $0$ at all $(n,m)$ fixes it, so $\dot c_n\in HS$. For any $h\in\mathcal G$ the pairs in $h\dot c_n$ are those of $\langle\check m,\check i\rangle$ and $hp$ with $p(n,m)=i$, that is, with $(hp)(n,m)=i+h(n,m)$. So the value of $h\dot c_n$ is the sequence $m\mapsto c_n(m)+h(n,m)$ modulo $2$.
+
+  *Step 2.* Let $A_0,A_1,\ldots$ be a sequence in $N$ of sets of sequences of zeros and ones; then there is $n$ such that each $A_k$ overlooks at $c_n$ the places outside some finite set. Let $\dot A\in HS$ be a name of the sequence, which is fixed by all $h\in\mathcal G$ that are $0$ on $D\times\mathbb N$, where $D$ is finite. Take $n\notin D$. Let $k\in\mathbb N$. The sentence "$\dot c_n$ lies in the member number $\check k$ of $\dot A$" or its negation is true in $N$. So by [[logic.symmetric.action]](c) some $p\in G$ forces it or its negation. Let $K$ be the finite set of all $m$ with $(n,m)\in\operatorname{dom}p$. Let $u'$ differ from $c_n$ exactly in the places of a finite set $E$ with $E\cap K=\emptyset$. Let $h(n,m)=1$ for $m\in E$, and let $h$ be $0$ everywhere else. Then $hp=p$, $h\dot A=\dot A$ and $h\check k=\check k$. By [[logic.symmetric.action]](a) $p$ forces about $h\dot c_n$ what it forces about $\dot c_n$. The value of $h\dot c_n$ is $u'$. So $u'\in A_k$ exactly if $c_n\in A_k$.
+
+  *Step 3.* Part (a) holds. By [[logic.symmetric.zf]] the axioms of $\mathrm{ZF}$ are true in $N$. The second step says that (O) is true in $N$, since finite sets and the relation "differs in finitely many places" mean the same in $N$ as outside. The theorem [[set.choice.overlook]] is proved in $\mathrm{ZF}$, so it is true in $N$.
+
+  *Step 4.* Part (b) holds. Take $c_0$, and let $k\in\mathbb N$. By [[logic.forcing.theorem]](c) some $p\in G$ forces $\psi(\dot c_0,\check k,\check v)$ or its negation. Now argue as in the second step with $n=0$. Every $h\in\mathcal G$ fixes $\check k$ and $\check v$, so no set $D$ is needed. $\blacksquare$
+
+  *Remarks*
+
+  Infinitely many new sequences are needed in (a). A set in $N$ may know finitely many of them completely, and it overlooks something at each of the others.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.overlook
+requires:
+- atom: logic.symmetric.action
+  capability: apply
+  reason: A symmetry that fixes a condition and a name keeps what the condition forces.
+- atom: logic.symmetric.zf
+  capability: apply
+  reason: The axioms without choice are true in the model.
+- atom: logic.forcing.theorem
+  capability: apply
+  reason: Truth in the full extension is forced.
+- atom: set.choice.overlook
+  capability: apply
+  reason: Draw the conclusions from the sentence (O) inside the model.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The new sequences have symmetric names
+  output: The model $N$ is defined, and it contains every $c_n$.
+- id: s2
+  title: Every sequence of sets overlooks something
+  output: Let $A_0,A_1,\ldots$ be a sequence in $N$ of sets of sequences of zeros and ones; then there is $n$ such that
+    each $A_k$ overlooks at $c_n$ the places outside some finite set.
+  after:
+  - s1
+- id: s3
+  title: Part (a)
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: Part (b)
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is generic over M
+  used_in:
+  - s2
+  - s4
+- hypothesis: The axioms are true in M
+  used_in:
+  - s1
+  - s3
+  - s4
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Changing finitely many places of the new sequence is a symmetry of order two that leaves the deciding condition
+    alone. So a sequence and its changed partner always lie on the same side.
+  distance: 2
+  span:
+  - s2

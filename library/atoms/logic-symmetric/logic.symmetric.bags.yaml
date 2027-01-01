@@ -1,0 +1,49 @@
+id: logic.symmetric.bags
+kind: definition
+cluster: logic-symmetric
+status: draft
+title: Rings of bags of sequences
+gist: Each thing that nobody can tell from its neighbours is made of infinitely many new sequences, and the symmetries
+  exchange the sequences and turn the rings.
+body: |-
+  Let $r\ge2$ be a whole number, and let $M$ be a countable transitive set in which the axioms of $\mathrm{ZFC}$ are true.
+
+  *The new sequences*
+
+  Let $J=\mathbb N\times\mathbb Z/r\times\mathbb N$. We call $(n,i,j)\in J$ the *ball* number $j$ in the bag $(n,i)$, and the $r$ bags with the same $n$ form the *ring* number $n$. Let $P=\operatorname{Fn}(J\times\mathbb N,\{0,1\})$, and let $G$ be generic over $M$, with $g=\bigcup G$. For $p\in P$ and $\iota\in J$ let $p_\iota$ be the finite function $m\mapsto p(\iota,m)$, and let $x_\iota$ be the sequence $m\mapsto g(\iota,m)$. These sequences are different for different $\iota$, because the conditions that make two of them different are dense. A finite function $p\in P$ lies in $G$ exactly if $x_\iota$ extends $p_\iota$ for every $\iota$. For then each value of $p$ is a value of some condition in $G$, and finitely many conditions in $G$ have a common extension in $G$.
+
+  *The symmetries*
+
+  Let $\mathcal G$ be the group of all bijections $\pi:J\to J$ in $M$ for which there is a function $z:\mathbb N\to\mathbb Z/r$ such that $\pi$ maps the balls of each bag $(n,i)$ onto the balls of the bag $(n,i+z(n))$. We call $z$ the *turn* of $\pi$. The group acts on $P$ by $(\pi p)_{\pi\iota}=p_\iota$. Let $\mathcal F$ consist of the subgroups of $\mathcal G$ that contain, for some finite $E\subseteq J$, all $\pi$ with $\pi\iota=\iota$ for every $\iota\in E$. Such a set $E$ is called a *support* of a name $a$ if all these $\pi$ fix $a$. This is a normal filter, for if $H$ belongs to $E$, then $\pi H\pi^{-1}$ belongs to $\pi E$. Let $HS$ and the model $N$ be as in [[logic.symmetric.names]].
+
+  *What the model contains*
+
+  The sequence $x_\iota$ has the name $\dot x_\iota=\{(\langle\check m,\check i\rangle,p):p_\iota(m)=i\}$, and $\pi\dot x_\iota=\dot x_{\pi\iota}$. So $\dot x_\iota\in HS$. The *bag* $a_{n,i}=\{x_{(n,i,j)}:j\in\mathbb N\}$ has the name $\dot a_{n,i}=\{(\dot x_{(n,i,j)},p):j\in\mathbb N,\ p\in P\}$, and $\pi\dot a_{n,i}=\dot a_{n,i+z(n)}$ if $z$ is the turn of $\pi$. A symmetry that fixes one ball of the ring $n$ has $z(n)=0$. So $\dot a_{n,i}\in HS$. The bags are nonempty and have no element in common.
+
+  Three more sets have names in $HS$ that are fixed by all of $\mathcal G$: the set $X$ of all $x_\iota$; the sequence of the rings $T_n=\{a_{n,i}:i\in\mathbb Z/r\}$, $n\in\mathbb N$; and the sequence of the maps $T_n\to T_n$, $a_{n,i}\mapsto a_{n,i+1}$. For their names are formed from all $\dot x_\iota$ and all $\dot a_{n,i}$, and a symmetry only permutes these.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.names
+  capability: apply
+  reason: Form the symmetric model for this group and this filter.
+- atom: logic.forcing.order
+  capability: read
+  reason: Use the order of finite functions.
+relations:
+- relation: specialises
+  target: logic.symmetric.names
+  reason: One order of conditions and one group.
+- relation: same-idea-as
+  target: logic.symmetric.things
+  reason: A bag takes the place of a thing without elements. From inside one cannot tell the bags of a ring apart, although
+    they are sets.
+parts:
+- id: the-new-sequences
+  title: The new sequences
+- id: the-symmetries
+  title: The symmetries
+- id: what-the-model-contains
+  title: What the model contains

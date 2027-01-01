@@ -1,0 +1,29 @@
+id: logic.symmetric.zf
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: Symmetric models satisfy the axioms without choice
+gist: Every axiom of Zermelo and Fraenkel, except perhaps choice, is true for the sets with symmetric names.
+body: |-
+  Let $M,P,G,\mathcal G,\mathcal F,HS$ and $N$ be as in [[logic.symmetric.names]].
+
+  (a) $N$ is transitive, $M\subseteq N\subseteq M[G]$, and $N$ has the same ordinals as $M$.
+
+  (b) All axioms of $\mathrm{ZF}$ are true in $N$.
+
+  (c) Let $v_1,\ldots,v_k\in N$ have names in $HS$ that are fixed by every $\pi\in\mathcal G$, and let $w\in N$ be the only element of $N$ for which $\varphi(w,v_1,\ldots,v_k)$ is true in $N$, where $\varphi$ is a formula. Then $w$ too has a name in $HS$ that is fixed by every $\pi\in\mathcal G$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.names
+  capability: read
+  reason: Use symmetric names and the model that they form.
+- atom: logic.sets.zfc
+  capability: read
+  reason: Know the axioms and what it means that they are true in a transitive set.
+relations:
+- relation: contrasts-with
+  target: logic.forcing.extension
+  reason: There all names are used and choice is true as well. Here fewer names are used, and choice can fail.

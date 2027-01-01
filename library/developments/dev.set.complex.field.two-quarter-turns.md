@@ -60,10 +60,10 @@ $$w\cdot z=a\,z+b\,(\text{$z$ after a quarter turn to the left}).$$
 In coordinates $(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i$, and so $i\cdot i=-1$. One calls $a$ the *real part* and $b$ the *imaginary part* of $a+bi$. The numbers $a+0i$ are the real numbers. The set of all complex numbers is called $\mathbb C$.
 :::
 
-One picture holds all of this. On ordinary squared paper one step along is $1$, and one step up is $i$. Now draw squared paper on which one step along is $z$, and one step up is the turned $z$. On this paper $a+bi$ is an *address*: $a$ steps along and $b$ steps up. *The product $(a+bi)z$ is the point that has this address.*
+One picture holds all of this. On ordinary squared paper one step along is $1$, and one step up is $i$. Let $z$ not be $0$. Now draw squared paper on which one step along is $z$, and one step up is the turned $z$. On this paper $a+bi$ is an *address*: $a$ steps along and $b$ steps up. *The product $(a+bi)z$ is the point that has this address.* (For $z=0$ there is no paper, and every instruction gives $0$.)
 
 :::figure recipe
-The squared paper of an arrow $z$. Three steps along and two steps up lies $(3+2i)z$, whatever arrow one takes for $z$.
+The squared paper of an arrow $z$. Three steps along and two steps up lies $(3+2i)z$, whatever arrow other than $0$ one takes for $z$.
 :::
 
 Below is the paper of $2+i$. Each flag has one address on it. Drag the two numbers in the sentence sideways to change them. The third flag needs parts of a step, and trying is enough: how to calculate them is said under "Dividing".
@@ -111,7 +111,7 @@ To divide $t$ by $w$ means to look for the number that leads from $w$ to $t$. It
 
 How does one read the address without drawing? It is enough to know how one comes back to $1$. From $2+i$ the way back is $\frac25-\frac15i$, and this arrow points down as steeply as $2+i$ points up. So let us try [the mirror image][^mirror]. For $w=3+4i$ it is $\bar w=3-4i$. It lies as far below the line as $w$ lies above it, and
 $$(3+4i)(3-4i)=9+16=25 .$$
-Only a real number is left, and by real numbers we can divide. So $\frac1{3+4i}=\frac{3-4i}{25}$.
+Only a real number is left, and it is not $0$, so we can divide by it. So $\frac1{3+4i}=\frac{3-4i}{25}$.
 
 [^mirror]: ![mirror]
   $w=3+4i$ and its mirror image $\bar w$. Both have the length $5$, and $w\bar w=25$.
@@ -119,7 +119,7 @@ Only a real number is left, and by real numbers we can divide. So $\frac1{3+4i}=
 In the same way $(a+bi)(a-bi)=a^2+b^2$ for every number $a+bi$. By the theorem of Pythagoras this is the square of the length of the arrow, and it is positive if the arrow is not $0$. One calls $\bar w$ the *conjugate* of $w$, and the length $|w|$ its *absolute value*, so that $w\bar w=|w|^2$.
 
 :::atom set.complex.field | All laws but one
-All the laws for adding and multiplying real numbers hold for complex numbers as well, and every number $w=a+bi$ other than $0$ has exactly one inverse, $\frac1w=\frac{a-bi}{a^2+b^2}$.
+The laws by which one calculates with real numbers hold for complex numbers as well: in sums and in products the order and the brackets do not matter, products distribute over sums, $0$ and $1$ play their usual parts, and every number has a negative. And every number $w=a+bi$ other than $0$ has exactly one inverse, $\frac1w=\frac{a-bi}{a^2+b^2}$.
 
 But there is no order that fits the calculation: one cannot call some complex numbers positive so that the rules for positive numbers hold.
 :::
@@ -141,7 +141,7 @@ $$|zw|=|z|\,|w| .$$
 Further $|z+w|\le|z|+|w|$, and equality holds exactly if one of the two is a multiple of the other by a real number $t\ge0$.
 :::
 
-So the lengths of two numbers decide the length of the product, but not the length of the sum: two arrows of length $1$ can have a sum of any length from $0$ to $2$. They never have a longer one, because a detour is not shorter than the straight way.
+So the lengths of two numbers decide the length of the product, but not the length of the sum: two arrows of length $1$ can have a sum of any length from $0$ to $2$. Every length $r$ from $0$ to $2$ occurs: take $\frac r2+i\sqrt{1-\frac{r^2}4}$ and its mirror image. A longer one never does, because a detour is not shorter than the straight way.
 
 ::drills divide
 
@@ -159,7 +159,7 @@ What do the two rules say about squares?
 Let $z\ne0$. One of $z$ and $-z$ is positive, and its product with itself is positive. But $(-z)(-z)=zz$. So every square of a number other than $0$ is positive. Now $1=1\cdot1$ and $-1=i\cdot i$ are both squares. So both would be positive, but only one of $1$ and $-1$ may be.
 :::
 
-*This is the price.* As soon as $-1$ is a square, "greater" and "less" are gone. An inequality between complex numbers therefore always speaks of something real, for example of their lengths.
+*This is the price.* As soon as $-1$ is a square, no "greater" and "less" can obey these rules. So if an inequality is to fit the calculation, it must compare real numbers, for example the lengths of two complex numbers.
 
 There is a second loss, less well known, and it has led many people astray.
 
@@ -167,7 +167,7 @@ There is a second loss, less well known, and it has led many people astray.
 Where is the mistake?
 $$-1=\sqrt{-1}\,\sqrt{-1}=\sqrt{(-1)(-1)}=\sqrt1=1$$
 +++
-At the second sign of equality. For $a,b\ge0$ the rule $\sqrt a\sqrt b=\sqrt{ab}$ holds, because one has agreed that $\sqrt a$ is the root that is not negative, and a product of two such numbers is not negative. In the plane nothing is negative or positive, so this agreement is lost. And no other one can take its place. With $a=b=1$ the rule says $\sqrt1\sqrt1=\sqrt1$, and since $\sqrt1\sqrt1=1$, this forces $\sqrt1=1$. Then the calculation shows that $\sqrt{-1}$, whichever of its two values one takes, spoils the rule.
+At the second sign of equality. For $a,b\ge0$ the rule $\sqrt a\sqrt b=\sqrt{ab}$ holds, because one has agreed that $\sqrt a$ is the root that is not negative, and a product of two such numbers is not negative. This agreement speaks only of real numbers $a\ge0$. It says nothing about the roots of $-1$, and no agreement for all complex numbers can keep the rule. With $a=b=1$ the rule says $\sqrt1\sqrt1=\sqrt1$, and since $\sqrt1\sqrt1=1$, this forces $\sqrt1=1$. Then the calculation shows that $\sqrt{-1}$, whichever of its two values one takes, spoils the rule.
 :::
 
 :::atom set.complex.false-roots | Not true
@@ -176,7 +176,7 @@ It is not possible to choose one square root $\sqrt a$ for every complex number 
 
 This is why we have not written $\sqrt{-1}$ until now. "The" root of $-1$ does not exist. There are two, for the quarter turn to the *right* does half of the half turn as well: $(-i)(-i)=-1$. There are no others. For $z^2=-1$ says $(z-i)(z+i)=0$, and since one can divide by every number other than $0$, one of the two factors is $0$.
 
-And no calculation with real numbers can tell the two apart, because the mirror image respects sums and products and exchanges them. That $i$ is above the line and not below it is our choice.
+And no equation that is made from real numbers, sums and products can tell the two apart. If it holds for $i$, it holds for $-i$ as well, because the mirror image respects sums and products, leaves the real numbers alone and exchanges the two. That $i$ is above the line and not below it is our choice.
 
 :::recall guess
 If you went one step up from $0$, or one step down, you were right. If you found only one of the two, you have met the reason why the sign $\sqrt{\phantom x}$ leads astray here.
@@ -194,7 +194,7 @@ If you went one step up from $0$, or one step down, you were right. If you found
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A complex number $a+bi$ is a point of the plane and an instruction: $a$ times the arrow, and $b$ times the arrow turned by a quarter.
-- So $wz$ is the point with the address $w$ on the squared paper of $z$, and to divide is to read an address.
+- So for $z\ne0$ the product $wz$ is the point with the address $w$ on the squared paper of $z$, and to divide is to read an address.
 - $i^2=-1$ says that two quarter turns are a half turn.
 - The product is forced by the laws. The brackets do not matter since instructions are carried out one after another. The order does not matter since all of them are made from one turn.
 - $w\bar w=|w|^2$. This is how one calculates a quotient, and it is why lengths are multiplied.
@@ -218,7 +218,7 @@ In the second part write the numbers as $a+bi$ and $c+di$. When is the sum real?
 :::
 
 :::write aubel proof | Squares on a crooked quadrilateral
-[Draw any quadrilateral][^four] with the corners $a,b,c,d$, in this order, and put a square on each side, always on the right of somebody who walks from $a$ to $b$ to $c$ to $d$ and back to $a$. Let $p,q,r,s$ be the centres of the squares on $ab$, $bc$, $cd$ and $da$. Show that the line from $p$ to $r$ and the line from $q$ to $s$ are equally long and stand at a right angle.
+[Draw any quadrilateral][^four] with the corners $a,b,c,d$, in this order, and put a square on each side, always on the right of somebody who walks from $a$ to $b$ to $c$ to $d$ and back to $a$. Let $p,q,r,s$ be the centres of the squares on $ab$, $bc$, $cd$ and $da$. Show that the line from $p$ to $r$ and the line from $q$ to $s$ are equally long and, if their length is not $0$, stand at a right angle.
 +++ hint
 From $a$ one comes to $p$ by half the side $b-a$ and then by the same arrow turned to the right. What does the quarter turn do to the arrow $r-p$?
 +++

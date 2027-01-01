@@ -5,8 +5,9 @@ piles:
   show: 2
   place: after the pause on why B is infinite
   note: >-
-    *Only finite sums, only fractions.* From a few numbers one reaches by sums their multiples by fractions and
-    the sums of these. Everything else stays out of reach.
+    *Only finite sums, only fractions.* If the values of a map that respects sums are known at a few numbers,
+    they are known at the multiples of these numbers by fractions and at the sums of such multiples. At other numbers
+    the sums do not fix them.
   items:
   - id: dev.set.size.square.blind-to-the-plane/values-from-sums
     marks:
@@ -66,7 +67,11 @@ piles:
     - 2
     explanation: >-
       Known are the values at $a+b\sqrt2$ with fractions $a$ and $b$. The number $\sqrt8$ is $2\sqrt2$, and $\frac{1+\sqrt2}3$
-      is of this form too. $\sqrt3$ is not of this form, and $\pi$ is not either (for $\pi$ we quote this). So their values are open. They would be fixed if $h$ were continuous, but this is not said.
+      is of this form too. If $\sqrt3=a+b\sqrt2$, then $3=a^2+2b^2+2ab\sqrt2$, so $ab=0$, and
+      $3=a^2$ or $3=2b^2$. No fraction does this: in the square of a fraction each prime number has an even exponent, and in $3$ and in $\frac32$ the prime number $3$ has the exponent $1$. So $\sqrt3$ is not of this form, and $\pi$ is not either (for $\pi$
+      we quote this). Take one of these two numbers and call it $z$. Then $1,\sqrt2,z$ belong to a basis over the
+      fractions, and $h(z)$ may be any point, without a change of $h(1)$ and $h(\sqrt2)$. So these values are open.
+      They would be fixed if $h$ were continuous, but this is not said.
     lean:
       status: open
       scope: To be written.
@@ -121,8 +126,8 @@ piles:
       belief: A system that cannot be continued covers everything.
     form: fault
     question: >-
-      Let $X$ be an infinite set, and let a system of separate endless lists in $X$ be given to which no further
-      list can be added. Which is the first line that does not follow?
+      Let $X$ be an infinite set. Let a system of endless lists in $X$ be given, each with different members and no
+      two with a common member, to which no further such list can be added. Which is the first line that does not follow?
     lines:
     - Let $R$ be the set of the elements that are in none of the lists.
     - If $R$ were infinite, it would contain an endless list, and this could be added.
@@ -130,8 +135,9 @@ piles:
     - So $X$ is cut into endless lists.
     answer: 2
     explanation: >-
-      If finitely many elements are left over, one cannot make an endless list of them. So the system cannot be
-      continued, and yet it does not cover $X$. One has to put the remaining elements in front of a list, and this
+      It may be that some elements are left over, but only finitely many. For example the one list $1,2,3,\dots$ in
+      $\mathbb N$ leaves $0$ over. One cannot make an endless list of different members of them. So the system cannot
+      be continued, and yet it does not cover $X$. One has to put the remaining elements in front of a list, and this
       changes the list.
     lean:
       status: open
@@ -179,7 +185,7 @@ piles:
     form: choice
     many: true
     question: >-
-      Somebody gets a list of all truths of one kind, about a space that is the line or the plane, with unknown
+      Somebody is told everything of one kind about a space that is the line or the plane, with unknown
       names for its points. From which kind can they find out which space it is?
     options:
     - which point is the sum of which two
@@ -277,8 +283,8 @@ piles:
       belief: The new pairs are more than the new elements.
     form: fault
     question: >-
-      In the proof that $X\times X$ has the size of $X$ somebody forgets a word and begins with any *finite* part
-      $Y$ that has a bijection to $Y\times Y$. Which is the first line that does not follow?
+      Let $X$ be infinite. In the proof that $X\times X$ has the size of $X$ somebody forgets that the part $Y$ with
+      a bijection to $Y\times Y$ must be infinite, and begins with a part that has one element. Which is the first line that does not follow?
     lines:
     - >-
       Let $Y$ have one element $y$. Then $Y\times Y$ has the one element $(y,y)$, so there is a bijection.
@@ -289,8 +295,8 @@ piles:
     answer: 3
     explanation: >-
       The only finite sets with as many pairs as elements are the empty set and the sets with one element. For $Y$
-      with one element, $Z$ has one element too. The border has three, and three are not one. That three copies
-      of $Y$ are as many as one is true only for infinite $Y$.
+      with one element, $Z$ has one element too. The border has three, and three are not one. If $Y$
+      is not empty, three copies of $Y$ are as many as one only if $Y$ is infinite.
     lean:
       status: open
       scope: To be written.

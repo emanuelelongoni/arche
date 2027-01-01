@@ -18,7 +18,7 @@
 - id: m3
   place: '"Asking the ancestors", the three kinds'
   claim: >-
-    An element x of X lies in one of the sets A_n = (gf)^n(X \ g(Y)) if and only if its line of ancestors ends in
+    X and Y are taken as disjoint copies. An element x of X lies in one of the sets A_n = (gf)^n(X \ g(Y)) if and only if its line of ancestors ends in
     an element of X without a parent. On the set of the elements whose lines have no beginning both f and the inverse
     of g are bijections from the part in X to the part in Y.
   lean:
@@ -27,10 +27,14 @@
 - id: m4
   place: The tool "own figures"
   claim: >-
-    Let M and N be figures in the plane, s a similarity from M into N and t one from N into M with st contracting
-    and all sets s, t images nested. Painting M dark, t(N) light, t(s(M)) dark, and so on, and N light, s(M) dark,
-    s(t(N)) light, and so on, makes the dark part of N the image under s of the dark part of M, and the light part
-    of M the image under t of the light part of N.
+    Let M and N be figures in the plane, s a similarity from M into N and t one from N into M. The sets M, t(N),
+    t(s(M)), t(s(t(N))), ... are nested and are called dark, light, dark, light and so on. The sets N, s(M), s(t(N)),
+    ... are nested and are called light, dark, light and so on. Give each point the colour of the last set in its
+    sequence that contains it, and make it light if all of them contain it. Then the dark part of N is the image
+    under s of the dark part of M, and the light part of M is the image under t of the light part of N. The tool
+    takes figures around 0 and for s and t maps that multiply by a number of at most 1. If one of these numbers is below 1,
+    any two steps multiply the diameters by a fixed number below 1, and the only point in all the sets is 0. If
+    both are 1, the two figures are equal, every point lies in all the sets, and both figures are light.
   lean:
     scope: To be written.
     status: open
@@ -52,8 +56,9 @@
 - id: m7
   place: '"The disc and the square", "The picture shows more than one example"'
   claim: >-
-    Let f from X to Y and g from Y to X be injective, and A_n = (gf)^n(X \ g(Y)). Then X contains g(Y), g(Y) contains
-    g(f(X)), and so on, and A_n is the difference of (gf)^n(X) and (gf)^n(g(Y)) for every n >= 0.
+    Let f from X to Y and g from Y to X be injective, T = gf, and A_n = (gf)^n(X \ g(Y)). Then X contains g(Y), g(Y) contains
+    g(f(X)), and so on, and A_n is the difference of (gf)^n(X) and (gf)^n(g(Y)) for every n >= 0, since the image
+    of a difference under the injective map T^n is the difference of the images.
   lean:
     scope: To be written.
     status: open

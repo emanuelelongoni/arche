@@ -67,7 +67,7 @@ export default function Rubber({ show = "find" }: { show?: "find" | "over" }) {
     <>
       <p>
         {over
-          ? "Here is the F as it was printed. Pull the two arrows at their ends until it lies in the outline, which is its mirror image. The line below shows the number ad − bc on the way."
+          ? "Here is the F as it was printed. Pull the two arrows at their ends until it lies in the outline, which is its mirror image. The line below shows the number ad − bc on the way. The arrows jump from place to place. Think of each end as running along the straight line between two places: then the number changes evenly, and it can pass through 0 even if you never see a 0."
           : "Pull the two arrows at their ends until the letter lies in the outline. The ends are the places where (1, 0) and (0, 1) go."}
       </p>
       {!over && <Choose names={AIMS.map((s) => s[0])} at={aim} on={choose} label="The outline" />}

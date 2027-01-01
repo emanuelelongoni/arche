@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.prob.chance.no-equal-weights.mine-or-yours, dev.prob.chance.functional.two-buses, dev.ana.exchange.double-sum.coins-and-debts]
 ---
 
-A fair coin is tossed. You bet one coin on heads. If heads comes, you win one coin, and you go home.
+A fair coin is tossed again and again, and all tosses are independent of each other. You bet one coin on heads. If heads comes, you win one coin, and you go home.
 
 If tails comes, you have lost one coin. Now bet two. If you win, you are one coin ahead, and you go home. If you lose, bet four, then eight, and so on. Always double, until you win.
 
@@ -33,7 +33,7 @@ $$\left(1 - \tfrac1{2^k}\right) \cdot 1 - \tfrac1{2^k} \cdot \left(2^k - 1\right
 With $k = 10$ your friend wins one coin in $1023$ of $1024$ evenings on average, and loses $1023$ coins in the one that is left. All the wins of almost three years are gone in one night.
 :::
 
-With a last bet, then, the game is fair. Now move the last bet away, and watch [the one bad evening][^debt].
+With at most $k$ bets, then, the game is fair. Now move the last bet away, and watch [the one bad evening][^debt].
 
 [^debt]: ![debt]
   The plans with at most $1, 2, 3, 4$ bets. Width is chance, height is win, depth is loss. In each picture the two areas are equal. The debt gets thinner and deeper, and no smaller.
@@ -44,7 +44,7 @@ With a last bet, then, the game is fair. Now move the last bet away, and watch [
 | loss | $1$ | $3$ | $31$ | $1023$ |
 | chance times loss | $\frac12$ | $\frac34$ | $\frac{31}{32}$ | $\frac{1023}{1024}$ |
 
-The chance goes to zero. What the evening takes away from the average does not. It comes closer and closer to one whole coin. And now cross out the words "at most $k$ bets". The bad evening has become "tails for ever", with the chance $0$, and no sum over the other outcomes will ever mention it. *The debt has not been paid. It has moved into an outcome that weighs nothing.*
+The chance goes to zero. What the evening takes away from the average does not. It comes closer and closer to one whole coin. And now cross out the words "at most $k$ bets". Then in every outcome in which heads comes at last you end with one coin more, and "tails for ever" has the chance $0$ and adds nothing to the average. *For each $k$ the debt is there, in the outcomes in which heads comes after toss $k$. But no single outcome keeps it for ever.* The averages tend to $0$, and the average of the endless game is $1$.
 
 There is your coin.
 
@@ -88,13 +88,13 @@ So no sentence of the opening is false. You do win one coin with the chance $1$.
 
 Look at it from the other side of the table. The bank's bets are as fair as yours, one by one, and it loses a coin every evening. The single bets do not prefer you. *But you decide when it is time to go home.*
 
-With a last bet, this helps nobody. For *finitely* many bets the average of the sum is the sum of the averages. So every plan of stakes with a last bet is fair, if each stake is fixed before its toss.
+If the number of bets has a limit that is fixed beforehand, this helps nobody. Say there are at most $k$ tosses, and each stake depends only on the tosses before it. Then there are only finitely many words of heads and tails, each bet has a finite average, namely $0$, and for a fixed *finite* number of such bets the average of the sum is the sum of the averages. So every plan of this kind is fair.
 
 Try it. You can bear a loss of $7$ coins, say. How often can you go home with a win?
 
 ::live prob-chance/own-stakes
 
-*You cannot change the average. You can only change its shape:* many small wins and a rare great loss, or the other way round.
+*You cannot change the average. You can only change the shape of what lies around it:* many small wins and a rare great loss, or, if you bet on the last toss only and only after a row of tails, two rare results and mostly nothing at all.
 
 ## An average that is infinite
 
@@ -112,13 +112,13 @@ Calculate the average win. How often do you get more than $16$ coins?
 $2 \cdot \frac12 + 4 \cdot \frac14 + 8 \cdot \frac18 + \dots = 1 + 1 + 1 + \dots = \infty$. But you get more than $16$ coins only if the first four tosses are tails, and this has the chance $\frac1{16}$.
 :::
 
-This is the [Petersburg game][^petersburg]. If averages were all that matters, one should sell house and garden to play it once. Nobody does. Suppose that the bank owns $2^k$ coins and pays no more than it has. Then the average is
+This is the [Petersburg game][^petersburg]. If averages were all that matters, every price would be worth paying to play it once, however high. Hardly anybody thinks so. Suppose that the bank owns $2^k$ coins and pays no more than it has. Then the average is
 
 [^petersburg]: Nicolas Bernoulli asked the question in a letter in 1713. Daniel Bernoulli's answer appeared in the journal of the Academy of Saint Petersburg, and so the game got its name.
 
 $$1 + 1 + \dots + 1 + 2^k\left(\frac1{2^{k+1}} + \frac1{2^{k+2}} + \cdots\right) = k + 1 .$$
 
-A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *The infinite average comes only from payments that no bank can make.*
+A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *Every single payment is finite. But no bank can promise all of them, and if the payments have any limit, the average is finite.*
 
 ::drills bets
 
@@ -127,7 +127,7 @@ A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. Fo
 When can no debt slip away like this? There are two safe cases, the same as for [tables in general](/read/dev.ana.exchange.double-sum.coins-and-debts).
 
 - *No entry is negative.* Where nobody owes anything, both orders give the same, a number or $\infty$.
-- *The entries without their signs have a finite sum.* For bets this means that $E(|X_1|) + E(|X_2|) + \cdots$ is finite. Then the average of the sum is the sum of the averages.
+- *The entries without their signs have a finite sum.* For bets this means that $E(|X_1|) + E(|X_2|) + \cdots$ is finite. Then, at every outcome with a weight above zero, the bets have a finite sum even without their signs. If one calls the total $0$ where the bets have no sum, which can happen only at outcomes of weight zero, the average of the total is the sum of the averages.
 
 :::pause
 Which of the two conditions does the player who doubles break, and how badly?
@@ -157,7 +157,7 @@ where both sides may be $\infty$.
 The picture is a proof, once one has said why area by rows is area by columns. *Write each number as a sum of ones.* The number $N(\omega)$ is the sum of the numbers $c_n(\omega)$ for $n = 1, 2, 3, \dots$, where $c_n(\omega)$ is $1$ if $N(\omega) \ge n$ and $0$ otherwise. In the double sum of all $c_n(\omega)\,P(\omega)$ no term is negative. So one may add first over $\omega$, and this gives $P(N \ge n)$.
 
 :::pause
-You throw a die until a six comes. How often do you throw on average?
+You throw a fair die, each time independently of the others, until a six comes. How often do you throw on average?
 +++
 You throw at least $n$ times if the first $n - 1$ throws are not a six, and this has the chance $\left(\frac56\right)^{n-1}$. So the average is $1 + \frac56 + \left(\frac56\right)^2 + \cdots = \frac1{1 - \frac56} = 6$.
 :::
@@ -187,7 +187,7 @@ The sums over the bets and over the outcomes are [two limits, and their order ma
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- For finitely many bets with averages, the average of the sum is the sum of the averages. For infinitely many this needs a reason.
+- For a fixed finite number of bets with finite averages, the average of the sum is the sum of the averages. For infinitely many this needs a reason.
 - There are two good reasons: no term is negative, or the terms without signs have a finite sum.
 - If a plan wins almost always, multiply the rare loss by its chance. A chance that goes to zero can carry a loss that does not.
 - The mean of a waiting time is the sum of the chances that it lasts at least one, two, three times, and so on.
@@ -219,5 +219,5 @@ You play with a fair coin. Before each toss you choose a stake, a number $\ge 0$
 
 (c) Doubling, beginning with one coin, for at most $k$ tosses. The largest loss is $2^k - 1 = C$, and the chance to win one coin is $1 - \frac1{2^k} = \frac C{C+1}$.
 
-(d) At most with the chance $\frac{1000}{1001}$, whatever your plan is. You never reach it exactly, for with at most $k$ tosses each chance is a whole number divided by $2^k$, and $1001$ is odd. But one can come as close to this as one likes: bet one coin each time until you have $1001$ coins or none, and let the last toss be far away. [A gambler of this kind reaches $1001$ before $0$ with the chance $\frac{1000}{1001}$.](/read/dev.prob.chains.first.last-hour) *With a loan that has a limit there is no sure win. The closer you come to it, the larger is the loss that waits in the rare case.*
+(d) At most with the chance $\frac{1000}{1001}$, whatever your plan is. You never reach it exactly, for with at most $k$ tosses each chance is a whole number divided by $2^k$, and $1001$ is odd. But one can come as close to this as one likes: bet one coin each time until you have $1001$ coins or none, and let the last toss be far away. [A gambler of this kind reaches $1001$ before $0$ with the chance $\frac{1000}{1001}$.](/read/dev.prob.chains.first.last-hour) *With a loan that has a limit there is no sure win. And whoever wants to win a coin with the chance $q < 1$ must risk a loss of at least $\frac q{1-q}$ coins, which grows beyond every bound as $q$ comes close to $1$.*
 :::

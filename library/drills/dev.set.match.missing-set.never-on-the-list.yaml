@@ -129,8 +129,11 @@ piles:
     answer: 2
     explanation: >-
       The row $y$ is new, but a number can have two rows of digits in base two, such as $0.1000\dots$ and $0.0111\dots$
-      So line 3 does not follow from line 2. The conclusion is true all the same. One repairs the proof by using
-      only rows of zeros and ones read in base ten.
+      So line 3 does not follow from line 2. The conclusion is true all the same. To repair the proof,
+      use the diagonal only for rows of zeros and ones, not for numbers: no list contains all these rows. Then read
+      each row in base ten as a number $h$. Different rows give different $h$, and the numbers $\frac{1+h}2$ lie strictly
+      between $0$ and $1$. So a list of all numbers between $0$ and $1$ would contain all of these, and would give
+      a list of all rows.
     lean:
       status: open
       scope: To be written.
@@ -158,8 +161,10 @@ piles:
     - So $z$ is a fraction between $0$ and $1$ that is missing from the list.
     answer: 3
     explanation: >-
-      The number $z$ is different from all fractions on the list. But is it a fraction? Its digits need not repeat,
-      and since the list contains all fractions, $z$ is certainly none. Here the diagonal produces a new number.
+      The number $z$ is different from all fractions on the list. But is it a fraction? It lies between
+      $0$ and $1$, and the list contains all fractions between $0$ and $1$. So $z$ is certainly none. And its digits
+      never become periodic: if they repeated after $m$ places with the period $p$, then $10^{m+p}z$ and $10^mz$ would have
+      the same digits behind the point, their difference would be a whole number, and $z$ would be a fraction. Here the diagonal produces a new number.
       One has to check that it is one of the things that were to be listed.
     lean:
       status: open
@@ -296,7 +301,7 @@ piles:
   show: 2
   place: after the note on numbers without a name
   note: >-
-    *Count those that you do not want.* If they have finite names, they fit into a list. In an uncountable set there
+    *Count those that you do not want.* If they have finite names in one finite alphabet, they fit into a list. In an uncountable set there
     is then something else, and there are uncountably many of these.
   items:
   - id: dev.set.match.missing-set.never-on-the-list/what-follows
@@ -312,8 +317,8 @@ piles:
     form: choice
     many: true
     question: >-
-      What follows from the fact alone that the real algebraic numbers are countable and the numbers of every interval
-      are not?
+      What follows from the fact alone that the real algebraic numbers are countable and the numbers between $a$ and $b$
+      are not, whenever $a<b$?
     options:
     - Between $3$ and $4$ there is a transcendental number.
     - $\pi$ is transcendental.
@@ -330,8 +335,10 @@ piles:
     explanation: >-
       Between $3$ and $4$ lie uncountably many transcendental numbers, but nothing says that $\pi$ is one of them.
       If $t$ runs through all real numbers, the numbers $t$ with $t$ algebraic and those with $t+\sqrt2$ algebraic
-      are only countably many together, so some $t$ avoids both. Of a sum of two given transcendental numbers nothing
-      follows: $\pi$ and $-\pi$ have the sum $0$.
+      are only countably many together, so some $t$ avoids both. The last sentence is false. Take
+      any transcendental $t$. Then $-t$ is transcendental too, for if $-t$ were a root of a polynomial with integer
+      coefficients that are not all zero, one could change the signs of the coefficients of the odd powers and get another such polynomial with the
+      root $t$. And the sum of $t$ and $-t$ is $0$.
     lean:
       status: open
       scope: To be written.
@@ -357,10 +364,13 @@ piles:
     - So there is even a circle that meets none of the lines.
     answer: 4
     explanation: >-
-      Each line meets a circle in at most two points, so the marked points form a countable set. A circle has uncountably
-      many points. All this is right. But in line 1 *any* circle will do, and in line 4 one gets a point that lies
-      on none of the lines. So nothing is wrong up to there. The last line says too much: a whole circle that meets
-      none of the lines need not exist, for example if all lines with two rational points are on the list.
+      Each line meets the circle in at most two points. Write down those of $L_1$, then those of $L_2$, and so on,
+      and of two points on one line first the one further to the left, or the lower one if neither is. So these points
+      fit into a list. If the circle has the radius $r>0$ and the centre $(a,b)$, it has a point above every $x$ between
+      $a-r$ and $a+r$, and so it has uncountably many points. Hence one of them lies on none of the lines. But only
+      *one point* has been found. A whole circle that meets none of the lines need not exist. Let all the vertical
+      lines $x=q$ with rational $q$ be on the list. Between $a-r$ and $a+r$ there is a rational number, so every circle
+      meets one of them.
     lean:
       status: open
       scope: To be written.

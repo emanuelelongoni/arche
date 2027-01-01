@@ -41,13 +41,13 @@ Lengths are multiplied. And $1+u\le e^u$, for [the curve of $e^u$ lies above its
 +++
 One factor has the length $\sqrt{1+\frac{t^2}{n^2}}$. So the product has the length $\left(1+\frac{t^2}{n^2}\right)^{n/2}$. This is at least $1$. By $1+u\le e^u$ with $u=\frac{t^2}{n^2}$ it is at most
 $$e^{\frac{t^2}{n^2}\cdot\frac n2}=e^{\frac{t^2}{2n}} ,$$
-and this tends to $1$. *The interest on the interest dies out.* Each payment makes the arrow longer only by the order of $\frac1{n^2}$, and there are only $n$ of them.
+and this tends to $1$. *What is too long dies out.* Each payment makes the arrow longer only by the order of $\frac1{n^2}$, and there are only $n$ of them.
 :::
 
 :::write angle proof | The angle
 Find the angle of $\left(1+\frac{it}n\right)^n$ if $n$ is large.
 +++ hint
-In the small triangle the side next to the angle is $1$ and the side opposite is $\frac tn$. For small angles the sine and the angle are nearly equal.
+In the small triangle the side next to the angle is $1$ and the side opposite has the length $\frac{|t|}n$. For $t<0$ one turns to the right, and the angle is negative. For small angles the sine and the angle are nearly equal.
 +++
 Let $\theta_n$ be the small angle of one factor, with the sign of $t$. The angles are added, so $n\theta_n$ is an angle of the product. In the triangle $\frac{\sin\theta_n}{\cos\theta_n}=\frac tn$. So
 $$n\theta_n=t\cdot\frac{\theta_n}{\sin\theta_n}\cdot\cos\theta_n$$
@@ -72,7 +72,7 @@ $$\begin{aligned}&\left(1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots\right)\\&+i\left(
 These are [the sums of the cosine and the sine](/read/dev.ana.exp.circle.no-circle-inside).
 :::
 
-Now the minus signs have an explanation. They are the half turns among the powers of $i$. The coin points to the right, its interest upwards, the interest on the interest to the left, the next one downwards. [Each heap stands at a right angle to the one before.][^heaps]
+Now the minus signs have an explanation. They are the half turns among the powers of $i$. For $t>0$ the coin points to the right, its interest upwards, the interest on the interest to the left, the next one downwards. (For $t<0$ up and down are exchanged.) [Each heap stands at a right angle to the one before.][^heaps]
 
 [^heaps]: ![heaps]
   The heaps for $t=1$, laid end to end. The way closes in on the point of the circle with the angle $1$.
@@ -124,7 +124,7 @@ On the line $e^x$ takes no value twice. In the plane it repeats: $e^{z+2\pi i}=e
 
 ::live ana-exp/storeys
 
-So a complex number has not one logarithm but infinitely many, one above the other at distances of $2\pi$, like the storeys of a tower. The logarithms of $1$ are $0$, $2\pi i$, $-2\pi i$, $4\pi i$ and so on. The logarithms of $-1$ are $\pi i$, $-\pi i$, $3\pi i$ and so on. That a negative number has "no logarithm" was only true as long as one stayed on the line.
+So a complex number other than $0$ has not one logarithm but infinitely many, one above the other at distances of $2\pi$, like the storeys of a tower. The logarithms of $1$ are $0$, $2\pi i$, $-2\pi i$, $4\pi i$ and so on. The logarithms of $-1$ are $\pi i$, $-\pi i$, $3\pi i$ and so on. That a negative number has "no logarithm" was only true as long as one stayed on the line.
 
 :::pause
 Where is the mistake? $e^{2\pi i}=1$. Raise both sides to the power $i$. On the left stands $(e^{2\pi i})^i=e^{2\pi i\cdot i}=e^{-2\pi}=0.0018\ldots$, and on the right $1^i=1$.
@@ -146,7 +146,9 @@ The logarithms of $i$ are $a=i\left(\frac\pi2+2\pi k\right)$ with whole numbers 
 
 ::drills storeys
 
-One question has the same answer all the time. What does a quantity do whose change is always the same multiple of itself? If the multiple is real, it grows or shrinks. If it is imaginary, it turns. If it is $a+ib$, it does both, and runs on a spiral. [With several quantities that change together](/read/dev.ana.ode.exponential.ball-on-the-ice) only one more thing can happen.
+One question has the same answer all the time. What does a quantity do whose change is always the same multiple of itself? [It is $f(0)e^{ct}$, if $c$ is the multiple.][^only] Let it not be $0$ at the beginning, and let $c=a+ib$ with real $a$ and $b$. For $a\ne0$ it grows or shrinks, and for $b\ne0$ it turns. If it does both, it runs on a spiral. If it does neither, it stays where it is. [With several quantities that change together](/read/dev.ana.ode.exponential.ball-on-the-ice) only one more thing can happen.
+
+[^only]: Let $f'=cf$. Then $e^{-ct}f(t)$ has the slope $e^{-ct}\left(f'(t)-cf(t)\right)=0$. So it keeps the value $f(0)$ that it has at the time $0$.
 
 ## What to take with you
 
@@ -167,14 +169,14 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write spiral proof | A snail on a spiral
 A snail sits at $1$. At each moment its velocity is $c$ times its place, with $c=a+ib$ and real numbers $a$ and $b$. So at the time $t$ it is at $e^{ct}$.
 1. How far is it from $0$ at the time $t$? For which $c$ does it come closer to $0$ all the time?
-2. Show that its way always makes the same angle with the arrow from $0$ to the snail.
+2. Let $c\ne0$. Show that its way always makes the same angle with the arrow from $0$ to the snail. What does the snail do for $c=0$?
 3. Let $a<0$ and $b\ne0$. How often does the snail go round $0$? How long is its whole way?
 +++ hint
 The velocity divided by the place is $c$. For the length of the way add up the speed $|c|\,e^{at}$ over all times $t\ge0$.
 +++
 1. $|e^{ct}|=e^{at}$. It comes closer all the time exactly if $a<0$.
 
-2. The velocity is $c\,e^{ct}$. Its direction differs from the direction of the place $e^{ct}$ by the angle of $c$, at every time. (For $c=0$ the snail does not move.)
+2. The velocity is $c\,e^{ct}$. Its direction differs from the direction of the place $e^{ct}$ by the angle of $c$, at every time. For $c=0$ the snail does not move, and its way has no direction.
 
 3. The angle $bt$ grows without bound, or falls without bound. So it goes round $0$ infinitely often. But its way has the length
 $$\int_0^\infty|c|\,e^{at}\,dt=\frac{|c|}{|a|}=\sqrt{1+\frac{b^2}{a^2}} .$$

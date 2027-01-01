@@ -100,7 +100,8 @@ piles:
   show: 2
   place: after the part on what the line is not made of
   note: >-
-    *One part must be large.* If countably many sets cover the line, at least one of them is as large as the line.
+    *One part must be large.* If the line is the union of countably many sets, at least one of them is as large
+    as the line.
     The theorem does not say which one.
   items:
   - id: dev.set.size.konig-sum.tower-of-sets/cover-plane
@@ -197,7 +198,9 @@ piles:
     explanation: >-
       The fractions are countable, like $\mathbb N$. The tower is a union of countably many smaller sets. A sequence
       of subsets of the line is known if one knows all pairs $(n,x)$ such that $x$ belongs to the $n$-th subset.
-      These pairs are as many as the points of the line. So a sequence of subsets is coded by one subset, and $\mathcal
+      All pairs $(n,x)$ of a natural number and a real number are as many as the points of the line. Fix a bijection
+      between the two sets. It turns each set of pairs into a subset of the line. So a sequence of subsets is coded
+      by one subset, and $\mathcal
       P(\mathbb R)$ has as many sequences as elements.
     lean:
       status: open

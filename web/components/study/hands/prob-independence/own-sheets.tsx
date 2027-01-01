@@ -22,7 +22,7 @@ const Sheet = ({ on, name }: { on: boolean[]; name: string }) => (
   </figure>
 );
 
-/** Two sheets of fair coins that agree exactly where the reader's picture is light. Drawing changes the second sheet only, and it stays noise. */
+/** Two sheets that look like tosses of fair coins and agree exactly where the reader's picture is light. Drawing changes the second sheet only, and it stays noise. */
 export default function OwnSheets() {
   const [picture, draw] = useState(LAMP);
   const [seed, toss] = useState(1);
@@ -85,7 +85,7 @@ export default function OwnSheets() {
         </figure>
       </div>
       <div className="pc-trust">
-        <button type="button" onClick={() => toss(seed + 1)}>toss all coins again</button>
+        <button type="button" onClick={() => toss(seed + 1)}>show other tosses</button>
       </div>
     </>
   );

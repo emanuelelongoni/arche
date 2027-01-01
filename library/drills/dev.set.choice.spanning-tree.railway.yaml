@@ -82,7 +82,7 @@ piles:
     lines:
     - Let sets of edges without cycles be given that form a chain.
     - Their union may be larger than each of them.
-    - The edges of a cycle in the union may come from different members of the chain.
+    - For finitely many edges of the union one can name for each a member in which it lies, and these members need not be the same.
     - So the union may contain a cycle although no member does.
     answer: 3
     explanation: >-
@@ -182,7 +182,7 @@ piles:
       Why is the set $U_n$ of all sequences in which a street leads from $s_n$ to some $s_m$ dense?
     options:
     - It contains all walks.
-    - One can change any sequence at a place far out, so that it lies in $U_n$.
+    - Whatever a sequence is, it suffices to write a suitable square at one place far out, and it lies in $U_n$.
     - It is open and not empty.
     notes:
     - Is there a walk near every sequence?
@@ -191,8 +191,8 @@ piles:
     answer: 1
     explanation: >-
       One may change a sequence far out without going far away from it. Write at a place $m>n$ that lies beyond
-      the first $k$ places a square to which a street leads from $s_n$. There is one, as $s_n$ is no dead end. The
-      new sequence lies in $U_n$, and its distance from the old one is at most $2^{-k}$. That $U_n$ contains all
+      the first $k$ places a square to which a street leads from $s_n$. There is one, as $s_n$ is no dead end, and
+      perhaps it stood there already. Now the sequence lies in $U_n$, and its distance from the old one is at most $2^{-k}$. That $U_n$ contains all
       walks is true, but near an arbitrary sequence there need not be a walk.
     lean:
       status: open

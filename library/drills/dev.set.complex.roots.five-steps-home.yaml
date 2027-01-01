@@ -4,8 +4,8 @@ piles:
   title: How many steps?
   show: 2
   place: before "The star round 0"
-  note: '*Shorten the fraction first.* The number of steps depends on the fraction of a whole turn in lowest terms, and
-    the numerator then only says how often one turns round.'
+  note: '*Shorten the fraction first.* If the angle is a fraction of a turn and not a number of whole turns, the number of steps is the denominator of the fraction in lowest terms, and
+    the numerator only says how often one turns round. If it is an irrational part of a turn, one never returns. With whole turns one goes straight on.'
   items:
   - id: dev.set.complex.roots.five-steps-home/count-the-steps
     marks:
@@ -76,17 +76,17 @@ piles:
       load: 3
       belief: If a power of a number comes very near to the line, some power lies on it.
     form: choice
-    question: Why does no power of $u=\frac{3+4i}5$ with an exponent $m\ge1$ equal $1$?
+    question: Why does no power of $u=\frac{3+4i}5$ with a whole exponent $m\ge1$ equal $1$?
     options:
     - Because the imaginary part of $(3+4i)^m$ always leaves the remainder $4$ on division by $5$
     - Because the angle $53.13010\ldots°$ has infinitely many digits
     - Because $u$ does not have the length $1$
-    - Because $3$ and $4$ have no common divisor
+    - Because $3$ and $4$ have no common divisor greater than $1$
     notes:
     - ''
     - So has $51.428571\ldots°$, a seventh of a whole turn.
     - $3^2+4^2=5^2$, so it does.
-    - This is also so for $1+i$, and a power of $\frac{1+i}{\sqrt2}$ is $1$.
+    - This is also so for the two parts of $1+i$, and a power of $\frac{1+i}{\sqrt2}$ is $1$.
     answer: 0
     explanation: If $u^m=1$, then $(3+4i)^m=5^m$ is real and its imaginary part is $0$. But this part always has the remainder
       $4$ on division by $5$.
@@ -97,8 +97,8 @@ piles:
   title: All of them
   show: 2
   place: before "A fifth of a turn, exactly"
-  note: '*One root, then the polygon.* Find one solution from the length and the angle, and turn it by equal parts of a
-    whole turn. Then no solution can be forgotten.'
+  note: '*One root, then all the others.* For $w\ne0$ find one solution of $z^n=w$ from the length and the angle, and turn it again and again by an $n$-th of a
+    whole turn. Then no solution can be forgotten. For $w=0$ there is only $0$.'
   items:
   - id: dev.set.complex.roots.five-steps-home/how-many-roots
     marks:
@@ -178,8 +178,8 @@ piles:
     notes:
     - ''
     - Only if the centre is $0$.
-    - This is the mean of the corners, and not the sum.
-    - Turning about the centre changes no sum of the arrows from the centre.
+    - This is the mean of the corners. It is the sum only if $c=0$.
+    - However the pentagon is turned, all five arrows from the centre together have the sum $0$.
     answer: 0
     explanation: Write each corner as $c$ and an arrow from the centre. The five arrows form a star, and a star has the
       sum $0$. So $5c$ is left.

@@ -30,7 +30,7 @@ piles:
   - id: dev.prob.chance.no-equal-weights.mine-or-yours/even
     marks: {purpose: add-the-weights, capability: apply, about: [prob.chance.discrete], needs: [], world: the first head, load: 2, belief: Half of all numbers are even, so the chance is one half.}
     form: numbers
-    question: 'A fair coin is tossed until heads comes for the first time. How likely is it that the number of tosses is even?'
+    question: 'A fair coin is tossed, each time independently of the others, until heads comes for the first time. How likely is it that the number of tosses is even?'
     rows:
     - chance
     answer:
@@ -99,7 +99,7 @@ piles:
   - id: dev.prob.chance.no-equal-weights.mine-or-yours/three-and-five
     marks: {purpose: use-positive-weights, capability: apply, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: Without knowledge of how two numbers were chosen one cannot do better than one half.}
     form: numbers
-    question: 'The numbers $3$ and $5$ lie face down. You turn over one of them, chosen by a fair coin. You have also tossed another fair coin until heads came, $T$ times in all, and no toss influences another one. If your card shows at most $T$, you say that the other number is larger, and otherwise that it is smaller. How likely is it that you are right?'
+    question: 'The numbers $3$ and $5$ lie face down. You turn over one of them, chosen by a fair coin. You have also tossed another fair coin until heads came, $T$ times in all, and all tosses of both coins are independent of each other. If your card shows at most $T$, you say that the other number is larger, and otherwise that it is smaller. How likely is it that you are right?'
     rows:
     - chance
     answer:
@@ -112,7 +112,7 @@ piles:
     marks: {purpose: use-positive-weights, capability: explain, about: [prob.chance.discrete], needs: [], world: two cards, load: 2, belief: A threshold works best if it is fixed or uniform.}
     form: choice
     many: true
-    question: 'Two different positive whole numbers lie face down, and a fair coin decides which one you see. You say that the other number is larger exactly if the one you see is at most $T$. Here $T$ is a positive whole number that you got without regard to the cards and the coin. For which $T$ are you right with a chance above $\frac12$, *whatever* the two numbers are?'
+    question: 'Two different positive whole numbers lie face down, and a fair coin decides which one you see. You say that the other number is larger exactly if the one you see is at most $T$. Here $T$ is a positive whole number that you got without regard to the cards and independently of the coin. For which $T$ are you right with a chance above $\frac12$, *whatever* the two numbers are?'
     options:
     - 'You always take $T = 100$.'
     - '$T$ is drawn from $1, 2, \dots, 1000$, all with the same chance.'

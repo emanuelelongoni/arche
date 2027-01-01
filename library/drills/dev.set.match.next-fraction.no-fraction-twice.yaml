@@ -98,7 +98,7 @@ piles:
   show: 2
   place: after the examples of names
   note: >-
-    *How would you write one down?* The name of an element must be finite. That the set is endless does not matter,
+    *How would you write one down?* The name of an element must be a finite word, and all names use one finite alphabet. That the set is endless does not matter,
     and neither does it matter that the names get longer and longer.
   items:
   - id: dev.set.match.next-fraction.no-fraction-twice/walk-to-a-fraction
@@ -180,7 +180,7 @@ piles:
       Which of these sets are countable because their elements can be written down with finitely many signs from
       a finite alphabet?
     options:
-    - All matrices with rational entries, of all sizes
+    - All matrices with rational entries and finitely many rows and columns, of all these sizes
     - All infinite sequences of natural numbers
     - All equations $ax^3+by^3=c$ with integers $a,b,c$
     - All graphs with finitely many vertices, where the vertices are natural numbers
@@ -194,10 +194,11 @@ piles:
     - 2
     - 3
     explanation: >-
-      A matrix of fractions of any size, an equation with integer coefficients and a finite graph on natural numbers
-      are finite objects, and each can be written down completely. An arbitrary sequence of natural numbers has
-      infinitely many members, and nothing says that a finite text describes it. This is not yet a proof that these
-      sequences are uncountable. All we know is that we see no way to name them. There might be a clever one.
+      A matrix with finitely many rational entries, an equation with integer coefficients and a finite graph on natural
+      numbers are finite objects, and each can be written down completely. For the infinite sequences no clever way
+      of naming can help. Suppose that some list contained them all, and take the sequence whose member number $n$
+      is by $1$ larger than the member number $n$ of the sequence number $n$ in the list. It differs from every sequence
+      in the list, so it is missing. The next reading looks at this idea more closely.
     lean:
       status: open
       scope: To be written.

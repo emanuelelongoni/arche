@@ -8,7 +8,7 @@ piles:
   - id: dev.prob.chance.symmetry.nine-or-ten/product
     marks: {purpose: count-outcomes, capability: apply, about: [prob.chance.symmetry], needs: [], world: two dice, load: 1, belief: Each way to write a result has the same chance.}
     form: numbers
-    question: 'Throw two fair dice and multiply the two numbers. The product $12$ can be written in two ways, $2 \cdot 6$ and $3 \cdot 4$, and so can the product $4$: $1 \cdot 4$ and $2 \cdot 2$. How many of the $36$ outcomes give the product $12$, and how many give $4$?'
+    question: 'Throw two fair dice, independently of each other, and multiply the two numbers. The product $12$ can be written in two ways, $2 \cdot 6$ and $3 \cdot 4$, and so can the product $4$: $1 \cdot 4$ and $2 \cdot 2$. How many of the $36$ outcomes give the product $12$, and how many give $4$?'
     rows:
     - product 12
     - product 4
@@ -36,7 +36,7 @@ piles:
   - id: dev.prob.chance.symmetry.nine-or-ten/first-wrong-line
     marks: {purpose: find-the-gap, capability: recognise, about: [prob.chance.false-equal-cases], needs: [], world: three tosses of a coin, load: 1, belief: Each way to write a result has the same chance.}
     form: fault
-    question: 'Toss a fair coin three times. Somebody argues as follows. Which is the first line that does not follow from what stands before it?'
+    question: 'Toss a fair coin three times, each time independently of the others. Somebody argues as follows. Which is the first line that does not follow from what stands before it?'
     lines:
     - The number of heads is $0$, $1$, $2$ or $3$.
     - These four cases exclude one another, and one of them must happen.
@@ -55,14 +55,14 @@ piles:
   - id: dev.prob.chance.symmetry.nine-or-ten/prism
     marks: {purpose: share-within-orbits, capability: apply, about: [prob.chance.symmetry], needs: [], world: a bar with three long sides, load: 2, belief: One divides by the number of all sides.}
     form: numbers
-    question: 'A bar has two equal ends, which are triangles with three equal sides, and three equal rectangles between them. It is thrown, and one notes the side on which it comes to rest. Turning the bar before the throw, so that it fills the same place as before, changes no chance. Somebody found by many throws that it rests on one particular end with the chance $\frac1{20}$. What is the chance of the other end, and what is the chance of one particular rectangle?'
+    question: 'A bar has two equal ends, which are triangles with three equal sides, and three equal rectangles between them. It is thrown, and one notes the side on which it comes to rest. Turning the bar before the throw, so that it fills the same place as before, changes no chance. Suppose that the chance of one particular end is $\frac1{20}$. What is the chance of the other end, and what is the chance of one particular rectangle?'
     rows:
     - other end
     - one rectangle
     answer:
     - 1/20
     - 3/10
-    explanation: 'The turns carry each end to the other one, and each rectangle to every other. No turn carries an end to a rectangle. So there are two orbits. Both ends together have the chance $\frac2{20}$, and the three rectangles share what is left, $\frac{18}{20}$, equally. That is $\frac6{20} = \frac3{10}$ for each. The symmetry could not tell us the number $\frac1{20}$. That had to come from the throws.'
+    explanation: 'The turns carry each end to the other one, and each rectangle to every other. No turn carries an end to a rectangle. So there are two orbits. Both ends together have the chance $\frac2{20}$, and the three rectangles share what is left, $\frac{18}{20}$, equally. That is $\frac6{20} = \frac3{10}$ for each. The symmetry could not tell us the number $\frac1{20}$. It had to be given. With a real bar one would estimate it from many throws.'
     lean:
       status: open
       scope: To be written.
@@ -88,7 +88,7 @@ piles:
 - name: quarrel
   title: Settle a quarrel
   show: 2
-  note: '*Ask for the change that makes no difference.* It is a good question outside of mathematics, too. Our eye calls some results special, and no symmetry knows about that.'
+  note: '*Ask for the change that makes no difference.* It is a good question outside of mathematics, too. A result may look special to us, and a change that we trust can still lead from it to one that looks ordinary.'
   items:
   - id: dev.prob.chance.symmetry.nine-or-ten/lottery
     marks: {purpose: name-the-symmetry, capability: explain, about: [prob.chance.symmetry], needs: [], world: a lottery, load: 1, belief: A result that looks special is less likely.}
@@ -96,16 +96,16 @@ piles:
     question: 'In a lottery six of $49$ balls are drawn. One person says that $1, 2, 3, 4, 5, 6$ is less likely than $5, 14, 22, 31, 38, 44$. Which thought settles the quarrel?'
     options:
     - Nobody has ever seen $1, 2, 3, 4, 5, 6$ come up.
-    - Exchange the numbers painted on the balls. The machine does not read them, and every six numbers can be carried to every other six.
+    - Suppose that it changes no chance if the numbers on the balls are exchanged in any way. Every six numbers can be carried to every other six.
     - Mixed results are far more frequent than runs, so a mixed one is more likely.
     - In the long run all numbers come up equally often.
     notes:
-    - The other six numbers have most probably never come up in this lottery either. There are almost fourteen million possible draws.
+    - Perhaps the other six numbers have never come up either. And what has come up so far does not change the next draw, if the draws are independent.
     - ''
     - All mixed results together are more likely than all runs together. But the question is about one mixed result and one run.
     - This says something about single numbers, and not yet about six numbers that come together.
     answer: 1
-    explanation: 'The symmetry is a new numbering of the balls. If it changes no chance, all sets of six numbers lie in one orbit, and there are $13\,983\,816$ of them, all equally likely. We feel that the run is special, since it belongs to a small class of results that we notice. The second draw belongs to a large class that all look alike to us. The class is more likely, but not this member of it.'
+    explanation: 'The symmetry is a new numbering of the balls. For this the balls must be equally good: a lighter ball might come more often, whatever is painted on it. If a new numbering changes no chance, all sets of six numbers lie in one orbit, and there are $13\,983\,816$ of them, all equally likely. We feel that the run is special, since it belongs to a small class of results that we notice. The second draw belongs to a large class that all look alike to us. The class is more likely, but not this member of it.'
     lean:
       status: open
       scope: To be written.

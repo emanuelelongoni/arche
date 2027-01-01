@@ -40,7 +40,7 @@ export default function OwnHost() {
         ))}
       </p>
       <div className="duo">
-        <svg viewBox="0 0 330 262" className="art" role="img" aria-label={`Above, a column for each place of the prize, with the part in which door 3 is opened below. Underneath, a column for each sight, as wide as its chance, filled as high as the chance of door 1 after it. The filled part is one third of the whole.`}>
+        <svg viewBox="0 0 330 262" className="art" role="img" aria-label={`Above, a column for each place of the prize, with the part in which door 3 is opened below. Underneath, a column for each empty door and one for the prize, as wide as its chance, filled as high as the chance of door 1 after it. The filled part is one third of the whole.`}>
           {h.map((v, i) => {
             const t = (TOP * v) / 10;
             return (
@@ -55,12 +55,13 @@ export default function OwnHost() {
           {seen.map((s, i) => {
             if (!s.chance) return null;
             const x = 18 + (291 * seen.slice(0, i).reduce((a, r) => a + r.chance, 0)) / 30;
-            const w = (291 * s.chance) / 30 - 3;
+            const w = (291 * s.chance) / 30;
             const t = (LOW * s.yours) / s.chance;
             return (
               <g key={i}>
                 <rect className="pc-cell" x={x} y={AT} width={w} height={LOW - t} />
                 {t > 0 && <rect className="pc-heap" x={x} y={AT + LOW - t} width={w} height={t} />}
+                {x > 19 && <path className="pc-floor" d={`M${x} ${AT}V${AT + LOW}`} />}
                 {w > 50 && <text className={`pc-tick${i ? "" : " pc-tick--on"}`} x={x + w / 2} y={AT + LOW + 18}>{s.empty ? `${s.door} empty` : "the prize"}</text>}
               </g>
             );
@@ -78,8 +79,8 @@ export default function OwnHost() {
               </p>
             </>
           )}
-          <p>{other.chance ? <>After an empty door 2 your door would have <Part n={other.yours} d={other.chance} />.</> : "This host never shows you an empty door 2."}{seen[2].chance ? <> And with the chance <Part n={seen[2].chance} d={30} /> you would have seen the prize.</> : ""}</p>
-          <p>The lower field shows each sight as wide as it is likely, filled up to the chance of your door after it. The dashed line is at one third.</p>
+          <p>{other.chance ? <>After an empty door 2 your door would have <Part n={other.yours} d={other.chance} />.</> : "This host never shows you an empty door 2."}{seen[2].chance ? <> And with the chance <Part n={seen[2].chance} d={30} /> you would have seen the prize, behind door 2 or door 3.</> : ""}</p>
+          <p>The lower field shows each case as wide as it is likely, filled up to the chance of your door after it. The dashed line is at one third.</p>
           <p>On average over all this your door has <Part n={seen.reduce((a, s) => a + s.yours, 0)} d={30} />.</p>
         </Say>
       </div>

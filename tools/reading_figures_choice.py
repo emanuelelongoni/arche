@@ -124,7 +124,7 @@ with Fig("up", 200) as f:
 
 with Fig("circle", 236) as f:
     names = ["choice", "Zorn", "comparing", "well-ordering"]
-    at = [(128, 24), (212, 112), (128, 204), (44, 112)]
+    at = [(128, 24), (214, 112), (128, 204), (54, 112)]
     for (x, y), t in zip(at, names): f.text(x, y + 5, t, size=16)
     c, r = (128, 112), 80
     for t0, t1, star in ((-62, -14, ""), (14, 62, ""), (118, 166, "∗"), (194, 242, "")):

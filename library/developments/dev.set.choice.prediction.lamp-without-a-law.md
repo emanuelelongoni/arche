@@ -37,7 +37,7 @@ A *history* says for every moment which colour the lamp has. There is a huge set
 
 Now decide, once and for all, *which histories you prefer to believe*. Put them all in a row. And then always believe the first history in the row that fits what you have seen. At the moment $t$ name the colour that this history has at $t$.
 
-Here is a small case, in which one can carry it out. There are $24$ moments and two colours. In the row stand first the simplest histories: always dark, always light, then those that change after every moment, and so on. The longer one needs to describe a history, the later it stands. Choose what the lamp does, and then go through the moments.
+Here is a small case, in which one can carry it out. There are $24$ moments and two “colours”, on and off. In the row stand first the simplest histories: always off, always on, then those that change after every moment, and so on. The longer one needs to describe a history, the later it stands. Choose what the lamp does, and then go through the moments.
 
 ::live choice/forecast
 
@@ -86,7 +86,7 @@ Countably many errors in the worst case, and often fewer. Compare this with the 
 
 ## It cannot be done better
 
-Perhaps another method makes even fewer errors? No. Give the enemy any well-ordered set $E$ of moments. At all other moments the lamp is, say, dark. And now the enemy goes through the moments of $E$ in their order. Each time the whole past is fixed already. So what you will say is fixed too, and the lamp takes another colour. *For every method there is a history with which it is wrong at all moments of $E$.*
+Perhaps another method makes even fewer errors? No. Give the enemy any well-ordered set $E$ of moments. At all other moments the lamp has, say, always the same colour. And now the enemy goes through the moments of $E$ in their order. Each time the whole past is fixed already. So what you will say is fixed too, and the lamp takes another colour. *For every method there is a history with which it is wrong at all moments of $E$.*
 
 On the line, for example, $E$ may consist of all integers from $0$ on. Or it may be [much more crowded][^crowd]. So well-ordered sets of errors are exactly what one has to put up with.
 

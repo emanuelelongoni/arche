@@ -4,11 +4,11 @@ import { useState } from "react";
 import { decide, direct, levels, open, order, type Order } from "./ordering";
 import "./choice.css";
 
-const THINGS = ["shirt", "socks", "trousers", "belt", "shoes"];
+const THINGS = ["shirt", "trousers", "socks", "belt", "shoes"];
 const START = order(5, [
   [1, 4],
   [2, 4],
-  [2, 3],
+  [1, 3],
 ]);
 const many = (o: Order) => o.flat().filter(Boolean).length;
 

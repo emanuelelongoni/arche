@@ -9,18 +9,18 @@ const make = (f: (i: number) => boolean) => Array.from({ length: MOMENTS }, (_, 
 const LAMPS = [
   { name: "every third", lamp: make((i) => i % 3 === 2) },
   { name: "a change of mind", lamp: make((i) => (i < 11 ? i % 2 === 1 : i % 4 === 3)) },
-  { name: "always light", lamp: make(() => true) },
+  { name: "always on", lamp: make(() => true) },
 ];
 
 /** A lamp at 24 moments, and a forecaster who believes the simplest history that fits the past. */
 export default function Forecast() {
   const [lamp, setLamp] = useState(LAMPS[0].lamp);
-  const [t, setT] = useState(0);
+  const [t, setT] = useState(5);
   const all = forecasts(lamp);
   const { belief, wrong } = all[t];
   const errors = all.slice(0, t + 1).filter((f) => f.wrong).length;
   const preset = LAMPS.findIndex((l) => l.lamp.every((v, i) => v === lamp[i]));
-  const colour = (v: number) => (v ? "light" : "dark");
+  const colour = (v: number) => (v ? "on" : "off");
   return (
     <>
       <div className="hands__acts">
@@ -33,13 +33,13 @@ export default function Forecast() {
         <span>the lamp</span>
         <div>
           {lamp.map((v, i) => (
-            <button key={i} type="button" aria-label={`Moment ${i}: ${colour(v)}. Change it`} data-light={v || undefined} data-now={i === t || undefined} data-later={i > t || undefined} onClick={() => setLamp(lamp.map((w, j) => (j === i ? 1 - w : w)))} />
+            <button key={i} type="button" aria-label={`Moment ${i}: ${colour(v)}. Change it`} data-on={v || undefined} data-now={i === t || undefined} data-later={i > t || undefined} onClick={() => setLamp(lamp.map((w, j) => (j === i ? 1 - w : w)))} />
           ))}
         </div>
         <span>believed now</span>
         <div aria-hidden="true">
           {belief.map((v, i) => (
-            <i key={i} data-light={v || undefined} data-now={i === t || undefined} data-later={i > t || undefined} />
+            <i key={i} data-on={v || undefined} data-now={i === t || undefined} data-later={i > t || undefined} />
           ))}
         </div>
         <span>errors so far</span>

@@ -36,14 +36,14 @@ export default function OwnFigures() {
         <Choose label="The right figure" names={names} at={n} on={setN} />
       </div>
       <svg viewBox="0 0 640 284" className="art art--square cutfig" role="img" aria-label={`A ${names[m]} and a ${names[n]}, each cut into a dark and a light part`}>
-        {alike ? <path className="keep" d={path(m, 1, R, 164, 142)} /> : nest(m, g, f, 164, true)}
-        {alike ? <path className="keep" d={path(n, 1, R, 476, 142)} /> : nest(n, f, g, 476, false)}
+        {alike ? <path className="move" d={path(m, 1, R, 164, 142)} /> : nest(m, g, f, 164, true)}
+        {alike ? <path className="move" d={path(n, 1, R, 476, 142)} /> : nest(n, f, g, 476, false)}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p className="big">{alike ? "The same figure twice." : `A ${names[m]} and a ${names[n]}, each in two parts.`}</p>
         <p>
           {alike
-            ? "Here nothing has to be cut. The whole figure is one part, and the other part is empty."
+            ? "Here nothing has to be cut. Every point lies in every layer, so the whole figure is light, and the dark part is empty."
             : `The dark part on the right is the dark part on the left, ${f === 1 ? "not changed at all" : `made ${dec(f)} times as large`}. The light part on the left is the light part on the right, ${g === 1 ? "not changed at all" : `made ${dec(g)} times as large`}. The drawing stops after some layers. In the cut itself they have no end, and both centres are light.`}
         </p>
       </div>

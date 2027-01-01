@@ -164,7 +164,7 @@ So toss a fair coin until heads comes, let $T$ be the number of tosses, and then
 
 ::live prob-chance/own-cards
 
-If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. Both draws in the game are your own. The coin that chooses the card has to be fair, and $T$ has to be independent of it. But $T$ does not need equal weights, only a chance above zero for every number. *An endless list cannot give all numbers the same positive chance. But it can give every number some positive chance, and this is enough to win.*
+If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. Both draws in the game are your own. The calculation uses that the coin that chooses the card is fair, and that $T$ is independent of it. But $T$ does not need equal weights. With such a coin you win against every pair of numbers exactly if $T$ has a chance above zero for every number. *An endless list cannot give all numbers the same positive chance. But it can give every number some positive chance, and this is enough to win.*
 
 ::drills cards
 
@@ -197,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.prob.chance.first-digit
 
 :::write two-envelopes proof | The other envelope
-There are two envelopes, and one holds twice as many coins as the other. You are given one of them, each with the chance $\frac12$. You open it and find $a$ coins. You think: "The other one holds $2a$ or $\frac a2$ coins, each with the chance $\frac12$. On average that is $\frac54a$, more than I have. So I should change." But you would think so for every $a$, and then you need not even open the envelope. And the owner of the other envelope thinks the same.
+There are two envelopes, and one holds twice as many coins as the other. Whatever amounts were prepared, a fair coin then decides which of the two you get. You open it and find $a$ coins. You think: "The other one holds $2a$ or $\frac a2$ coins, each with the chance $\frac12$. On average that is $\frac54a$, more than I have. So I should change." But you would think so for every $a$, and then you need not even open the envelope. And the owner of the other envelope thinks the same.
 
 Suppose that the smaller amount is always one of $1, 2, 4, 8, \dots$, and that it is $2^k$ with the chance $w_k$, for $k = 0, 1, 2, \dots$
 

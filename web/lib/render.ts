@@ -192,7 +192,7 @@ export function texText(s: string): string {
 }
 
 /** Takes the stars of Markdown away, which stand in pairs around words or begin a line, and leaves the star of a C*-algebra and those in formulas. */
-const unstarred = (s: string) => {
+export const unstarred = (s: string) => {
   const formulas: string[] = [];
   return s
     .replace(/\$\$[^]+?\$\$|\$[^$]+\$/g, (f) => `\uE000${formulas.push(f) - 1}\uE001`)

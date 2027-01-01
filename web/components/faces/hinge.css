@@ -65,11 +65,6 @@
     opacity: 0;
   }
 }
-/* The whole height of a row can be pressed, not only the letters. */
-.hinge :is([data-at], li a) {
-  padding-block: 0.5em;
-  background-clip: content-box;
-}
 .hinge [data-at] {
   cursor: pointer;
 }
@@ -117,6 +112,11 @@
   .hinge {
     --size: clamp(12.5px, 3.85vw, 15px);
     --row: 38px;
+  }
+  /* The whole height of a row can be pressed, not only the letters. */
+  .hinge :is([data-at], li a) {
+    padding-block: 0.5em;
+    background-clip: content-box;
   }
 }
 @media (prefers-reduced-motion: reduce) {

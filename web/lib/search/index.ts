@@ -12,7 +12,7 @@ import { developments } from "../developments";
 import { once } from "../once";
 import { formOf, wordsOf, type Form } from "../form";
 import { gathered, inquiries, plan } from "../inquiries";
-import { texText } from "../render";
+import { texText, unstarred } from "../render";
 import { atomHead, atomTexts, incoming, PACK, ROOT } from "../repo";
 import { listed } from "../subjectKeys";
 import { familyTitle, subjects } from "../subjects";
@@ -75,7 +75,7 @@ function titleOf(id: string): string | null {
 }
 /** Links as the words that a reader sees in their place. */
 const nameless = (s: string) => once(s, titleOf).replace(REF, (_, id: string, w?: string) => w ?? (titleOf(id) ?? id).replace(REF, "$1"));
-const plainText = (s: string) => texText(nameless(s).replace(/\*+/g, ""));
+const plainText = (s: string) => texText(unstarred(nameless(s)));
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The first words of a text, without cutting a formula. */
@@ -183,7 +183,7 @@ function* entries(): Generator<Entry> {
     const own = untrue ? ("said" in untrue ? untrue.said : a === about ? untrue.name : untrue.claim || untrue.name) : titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
     const titled = own !== null;
     const heading = titled ? nameless(own).replace(/^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/, "$1").replace(/^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?:\s*/i, "").replace(/^["“]([^"“”]*)["”]\.?$/, "$1") : opening(a.body, 70);
-    const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
+    const name = oneLine(unstarred(heading)).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
       doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(a.kind === "problem" && trains.has(id) && { trains: trains.get(id), ...(x.practises.length && { most: x.practises.length }) }), ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },

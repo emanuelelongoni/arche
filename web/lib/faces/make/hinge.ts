@@ -6,8 +6,8 @@ import type { Hinge } from "../data";
 /** The words that it offers first: those on which a sentence turns. */
 export const WORDS = ["never", "without", "almost", "only", "nothing", "every", "same", "once", "inside", "between", "enough", "always"];
 const LONGEST = 44;
-/** True only as loosely as titles are, or about a letter that one sees in the entry alone. */
-const LEFT_OUT = new Set(["ana.lebesgue.unique", "ring.comm.false-avoidance.witness"]);
+/** Titles that say too much or too little where nothing stands beside them. */
+const LEFT_OUT = new Set(["ana.lebesgue.unique", "ring.comm.false-avoidance.witness", "top.built.initial"]);
 
 /** Always the same number for the same title, so that a build takes the same half. */
 const mixed = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);

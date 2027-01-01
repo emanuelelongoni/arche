@@ -41,7 +41,7 @@ export const HEART = bits(`
   .................`);
 export const EMPTY = LAMP.map(() => false);
 
-/** Fair coins for a sheet. The same number gives the same tosses, so that the page looks alike wherever it is made. */
+/** A pattern that looks like tosses of fair coins, made by a fixed rule. The same number gives the same pattern, so that the page looks alike wherever it is made. */
 export function tosses(seed: number) {
   let s = (seed * 0x9e3779b9) | 0;
   return EMPTY.map(() => {

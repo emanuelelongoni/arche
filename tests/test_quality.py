@@ -72,8 +72,8 @@ def test_a_verdict_needs_a_place_and_a_remedy():
 
 
 @pytest.mark.parametrize("rounds, won, sure, after", [
-    (1, "new", 84, "check"), (1, "new", 60, "a second round"), (1, "old", 90, "a second round"),
-    (2, "tie", 50, "set it aside"), (2, "new", 70, "check"),
+    (1, "new", 84, "check"), (1, "new", 66, "a second round"), (1, "old", 90, "a second round"),
+    (2, "tie", 50, "set it aside"), (2, "new", 75, "check"),
 ])
 def test_the_gate_before_the_check(rounds, won, sure, after):
     done = record(*["lift", "spark", "compare"] * rounds)

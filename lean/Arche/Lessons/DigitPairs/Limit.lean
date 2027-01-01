@@ -90,7 +90,7 @@ theorem closed_of_min {b : ℕ} (hb : 1 ≤ b) {p : ℤ × ℤ}
   refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> simp only <;> linarith
 
 /-- The inequality behind the uniqueness: a linear form that is small on the six shortest vectors
-is smaller than the quadratic form on every other vector of the lattice. -/
+is smaller than the quadratic form on every vector of the lattice except `0`. -/
 theorem form_pos {b u v m n : ℤ} (hu : |u| < b) (hv : |v| < b) (huv : |u - v| < b)
     (hmn : ¬ (m = 0 ∧ n = 0)) : 0 < m * u + n * v + b * (m ^ 2 + m * n + n ^ 2) := by
   rw [abs_lt] at hu hv huv
@@ -394,9 +394,9 @@ theorem share_eq {b : ℕ} {X : Set (ℤ × ℤ)} (hX : IsHexagonal b X) :
   push_cast
   ring
 
-/-- **The limit.** If `S b` contains from each class modulo `b` an element for which
-`x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the pairs without
-a carry tend to the volume of `Pairs`. -/
+/-- **The limit.** If `S b` consists of exactly one element of each class modulo `b`,
+one for which `x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the
+pairs without a carry tend to the volume of `Pairs`. -/
 theorem share_tendsto (S : ℕ → Set (ℤ × ℤ)) (hS : ∀ b, 1 ≤ b → IsHexagonal b (S b)) :
     Tendsto (fun b => share (S b)) atTop (𝓝 (volume.real Pairs)) := by
   have hO := count_tendsto (isBounded_pairs.subset pairsO_subset) isOpen_pairsO.measurableSet

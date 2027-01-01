@@ -18,6 +18,9 @@ X.rules.forEach((r, i) => {
 // conditions, look by look
 {
   const n = X.cases.map((c) => X.looks(c).length - 1);
+  assert.equal(X.looks({ p: P.make([]), f: P.make([[1, 1, 0]]), g: P.make([[1, 0, 1]]) }).length, 1);
+  // the same point with another denominator
+  assert(!X.rules[1].on([1n, 0n, 2n]) && X.rules[1].on([4n, 0n, 2n]) && X.rules[2].on([10n, 3n, 11n]) && !X.rules[2].on([1n, 1n, 2n]) && X.rules[2].on([2n, 2n, 2n]));
   assert.deepEqual(n, [3, 1, 4, 2], n.join());
   const y = P.make([[1, 0, 1]]), two = X.looks({ p: P.make([[1, 1, 0]]), f: P.make([[1, 1, 0], [1, 0, 2]]), g: y });
   assert.deepEqual(two.map(S), ["x", "y^{2} + x", "2y^{2} + x"]);

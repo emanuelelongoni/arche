@@ -90,7 +90,7 @@ export function step([x, y], c) {
 export const flat = ([x, y]) => [x + y / 2, (y * Math.sqrt(3)) / 2];
 export const walk = (w, p = [1, 0]) => [...w].reduce((l, c) => [...l, step(l.at(-1), c)], [p]);
 
-/** The middles of the triangles and hexagons near a place, in threefold coordinates. */
+/** The triangles and hexagons near a place, each as the list of its corners in the coordinates of `step`. `middle` finds their middles. */
 export function fields(r) {
   const out = [];
   for (let m = -r; m <= r; m += 1) for (let n = -r; n <= r; n += 1) {

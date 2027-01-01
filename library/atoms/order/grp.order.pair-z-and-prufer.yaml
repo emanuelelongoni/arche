@@ -41,3 +41,19 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.false-acc-implies-dcc
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that the subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$, ordered by divisibility.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The second case is the Prüfer $2$-group, a subgroup of $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The subgroups of the Prüfer group are sorted by the orders $2^m$ of their elements.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $2^n$ generates a subgroup with $2^n$ elements, which makes the inclusions $P_n \subseteq P_{n+1}$ strict.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: What the two cases share is stated as the difference between the ascending and the descending chain condition.

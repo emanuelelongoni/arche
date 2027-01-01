@@ -22,6 +22,22 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - tech.induct-on-the-order
 - tech.pass-to-quotient-by-centre
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: This makes line B true and supplies the non-trivial centre used to split into the cases $k=n$ and $k<n$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Line F is rejected because $Z(G)$ is abelian, so it cannot help where a quotient is needed.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient in line D is the group to which the induction hypothesis is applied.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The ordered proof concludes the bound on the class of $G$.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Line E uses that a central quotient of class at most $n-k$ raises the class by at most one.
 annotations:
   technique_note:
   - '[[tech.pass-to-quotient-by-centre]], within [[tech.induct-on-the-order]].'

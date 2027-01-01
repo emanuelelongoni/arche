@@ -18,3 +18,19 @@ references:
 - grp.free.dihedral-presentation
 - grp.free.eg-two-reflections-of-the-line
 - grp.zoo.dn-presentation-rotation-reflection
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The claim is about a homomorphism out of $\langle X \mid R \rangle$ and relators $x^k$, so presentation and relator notation must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis concerns the order exactly $k$ of images of generators, so the order of an element is needed.
+- atom: grp.free.eg-two-reflections-of-the-line
+  capability: apply
+  reason: The first witness needs $\langle a, b \mid a^2, b^2 \rangle$ to be infinite, which is the example of two reflections of the line.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Two distinct non-identity elements of $V_4$ both have order $2$, as the definition of the Klein four-group records.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Because $a^2$ and $b^2$ are sent to elements of order $2$, the assignment gives a homomorphism by the theorem on homomorphisms out of a presentation.

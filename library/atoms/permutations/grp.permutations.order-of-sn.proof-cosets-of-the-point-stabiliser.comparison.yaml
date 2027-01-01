@@ -21,3 +21,10 @@ source_proof_group:
 references:
 - grp.actions.orbit-stabiliser-bijection
 - grp.permutations.index-n-subgroups
+requires:
+- atom: grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser
+  capability: read
+  reason: The comparison calls this the stabiliser proof, which sorts the permutations by the value $\sigma(n)$ and recognises the piles as cosets of a subgroup.
+- atom: grp.permutations.order-of-sn.proof-choose-images-one-at-a-time
+  capability: read
+  reason: The comparison calls this the image-choosing proof, which needs nothing but counting.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.actions.free-action
+  capability: read
+  reason: Parts (a) and (c) ask when only the identity fixes a point, which is the notion of a free action.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts (a) and (b) ask whether any point of $X$ can be carried to any other, which is transitivity of the action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part (c) uses faithfulness, the property that no non-identity element acts trivially, which that entry defines.

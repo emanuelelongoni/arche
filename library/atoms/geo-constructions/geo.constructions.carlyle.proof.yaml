@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: The computation of $(z-u)\cdot(z-v)$ and of the squared lengths uses the dot product and distance in real coordinates.
+- atom: lin.rail.length
+  capability: read
+  reason: The radius is $|w|$, so the condition for lying on the circle is written as $|z-m|^2-|w|^2=0$.
+- atom: geo.motions.space
+  capability: read
+  reason: The circle with diameter from $u$ to $v$ and its centre and radius are understood in the Euclidean plane.
 proves: geo.constructions.carlyle
 parts:
 - id: idea

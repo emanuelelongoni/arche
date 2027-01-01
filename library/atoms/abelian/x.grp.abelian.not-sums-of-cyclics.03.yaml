@@ -21,3 +21,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The question asks which of the listed groups are direct sums of cyclic groups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The list uses the additive groups $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$ in (a), (c) and (g).
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part (d) writes $\bigoplus_{n\ge2}\mathbb{Z}/n\mathbb{Z}$, the restricted direct sum of a family of groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) writes the external direct product $\mathbb{Z}\times\mathbb{Z}/4\times\mathbb{Q}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (c) and (g) ask about the quotients $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}[1/2]/\mathbb{Z}$.

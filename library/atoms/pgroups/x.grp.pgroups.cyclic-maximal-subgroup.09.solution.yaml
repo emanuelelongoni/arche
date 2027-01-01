@@ -29,6 +29,16 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
 - tech.change-the-presentation
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: Part 5 gives, for $p\nmid i$, the pair data $(r_1^i, i s_1)$ of $(x,y_1^i)$, hence its action on $x$ and its $p$-th power.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: It classifies the solutions of $r^p\equiv1$ as the $p$ residues $1+kp^{n-2}$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It is the criterion used to infer from the $p$-th power being $e$ that $y_1^p$ was already $e$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]] (lines D, G, B) and [[tech.change-the-presentation]]

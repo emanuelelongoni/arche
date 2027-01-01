@@ -16,6 +16,19 @@ references:
 - grp.extensions.false-invariant-complement-is-unique
 - grp.extensions.false-maschke-for-infinite-groups
 - grp.extensions.maschke-converse
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis concerns $|G|$, the order of the finite group, and its non-divisibility by the characteristic.
+- atom: ring.characteristic
+  capability: read
+  reason: The hypothesis on $|G|$ is stated through the characteristic of $F$, including the case of characteristic $0$.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The theorem concerns a finite-dimensional representation $V$ of $G$ over $F$.
+- atom: lin.dimension.complement
+  capability: read
+  reason: The conclusion writes $V=W\oplus U$, so the notion of a complement of a subspace is needed.
 relations:
 - relation: same-idea-as
   target: grp.extensions.order-kills-cohomology

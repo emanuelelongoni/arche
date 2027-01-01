@@ -12,3 +12,10 @@ source:
   last: 410
 references:
 - grp.foundations.exponent-two-abelian
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The claim is about any two involutions, so the definition of an involution is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim says the two involutions commute, so the definition of commuting elements is needed.

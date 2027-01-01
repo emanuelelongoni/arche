@@ -22,6 +22,19 @@ references:
 - grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
 - grp.order.equivalence-and-partition
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof works with the left cosets $gK$ and with containment $gK\subseteq gH$.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The left cosets of $H$ in $G$ and of $K$ in $G$ are disjoint partitions, so every $gK$ lies in one block.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of blocks is $m=[G:H]$ and each block has $[H:K]=n$ cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The injectivity of $hK\mapsto g_i hK$ uses that $g_i hK=g_i h'K$ exactly when $hK=h'K$.
 annotations:
   technique_note:
   - '[[tech.partition-and-compare-sizes]].'

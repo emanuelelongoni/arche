@@ -16,6 +16,16 @@ source:
   last: 486
 references:
 - grp.homs.quotient-universal-property
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is about a homomorphism $f$, and the dropped condition speaks of its kernel.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proposed rule sending $aN$ to $f(a)$ is asserted to define a map on the quotient $G/N$.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Saying that the rule sending $aN$ to $f(a)$ is a map on $G/N$ is exactly asking that the value not depend on the representative.
 title: A rule on cosets need not be a map
 gist: Writing a formula on cosets does not make it a map; the subgroup has to lie in the kernel.
 parts:

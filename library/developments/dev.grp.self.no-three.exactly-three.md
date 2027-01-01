@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 Rename the elements of a group so that the table of products stays correct. The usual name of such a renaming is *automorphism*. We say *symmetry* of the group. The one that changes nothing counts, too.
 
-The group with two elements has one symmetry. $C_3$ has two, $C_5$ has four, and $S_3$ has six.
+The group with two elements has one symmetry. $C_3$ has two and $C_5$ has four. For if $p$ is a prime number, a symmetry of the numbers modulo $p$ is known from the image $a$ of $1$: it is multiplication by $a$. Every $a$ except $0$ will do, because one can divide by it. And $S_3$ has six, as we shall see.
 
 *Now look for a group with exactly three.*
 
@@ -97,7 +97,7 @@ where $\varphi(x)$ is $1$ if $v$ is needed to build $x$, and $0$ if not. [This i
 [^shear]: ![shear]
   The plane spanned by $u$ and $v$ has four elements. The shear exchanges $v$ and $u + v$.
 
-It respects sums, since $\varphi$ does. If one does it twice, one adds $u + u = 0$. So the shear is a symmetry of order two. That cannot be, if there are three symmetries. *So there is no group with exactly three symmetries.*
+It respects sums, since $\varphi$ does. Adding $u$ does not change whether $v$ is needed. So if one does it twice, one adds $\varphi(x)u$ both times, together $0$. And $v$ does move, to $v + u$. So the shear is a symmetry of order two. That cannot be, if there are three symmetries. *So there is no group with exactly three symmetries.*
 
 :::atom grp.self.no-three | Never three
 Let $G$ be a group, finite or infinite. If $\operatorname{Aut}(G)$ is cyclic and has more than one element, then it is finite and has an even number of elements. So no group has exactly $p$ symmetries, if $p$ is an odd prime number.
@@ -155,9 +155,9 @@ For (b): begin with a circle of nine points. Hang something on some of them, so 
 +++
 (a) Let the points be the numbers modulo $n$, with an arrow from $x$ to $x + 1$. If a symmetry $f$ sends $0$ to $b$, it sends $1$ to the only point to which an arrow leads from $b$, which is $b + 1$, and so on. So $f(x) = x + b$. These $n$ maps are symmetries.
 
-(b) Take a circle of nine points $0, 1, \dots, 8$, each joined to the next. To the points $0, 3, 6$ hang one more point each. To the points $1, 4, 7$ hang a tail of two points each. The points $2, 5, 8$ stay as they are. The drawing contains only one closed circle, so every symmetry $f$ carries the nine points to themselves and neighbours to neighbours. A point with one more point goes to a point with one more point, one with a tail to one with a tail. So $f(0)$ is $0$, $3$ or $6$. The neighbour of $f(0)$ with a tail is $f(0) + 1$, so $f(1) = f(0) + 1$. Then $f(2)$ is the other neighbour of $f(1)$, and so on. So $f(x) = x + f(0)$ on the circle, and the hanging points follow. All three are symmetries.
+(b) Take a circle of nine points $0, 1, \dots, 8$, each joined to the next. To the points $0, 3, 6$ hang one more point each. To the points $1, 4, 7$ hang a tail of two points each. The points $2, 5, 8$ stay as they are. The drawing contains only one closed circle, so every symmetry $f$ carries the nine points to themselves and neighbours to neighbours. A point with one more point goes to a point with one more point, one with a tail to one with a tail. So $f(0)$ is $0$, $3$ or $6$. The neighbour of $f(0)$ with a tail is $f(0) + 1$, so $f(1) = f(0) + 1$. As $f$ carries the circle to itself, $f(2)$ is the neighbour of $f(1)$ on the circle that is not $f(0)$, and so on. So $f(x) = x + f(0)$ on the circle, and the hanging points follow. All three are symmetries.
 
-(c) At the first step already. A point of a drawing does nothing with the other points, so it makes no symmetry. A drawing brings no gifts.
+(c) At the first step already. The map $x \mapsto gxg^{-1}$ is made with the product and the inverse of the group, and so every group has these maps. In a drawing one only knows which points are joined. The drawing supplies no product and no inverse on its points with which one could form $gxg^{-1}$. So the first step cannot be used to conclude that anything commutes.
 :::
 
 ::problem x.grp.homs.automorphisms.10

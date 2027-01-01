@@ -33,6 +33,34 @@ references:
 - grp.pgroups.order-p-squared
 - tech.let-the-group-act
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula gives the class size $n/|C_G(x)|$ and forces the centraliser orders to divide $n$.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Under conjugation the orbits are the conjugacy classes, the class of $e$ is the identity alone, and the stabiliser of $x$ is its centraliser $C_G(x)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser of $x$ contains $e$ and $x$, so when $x$ is not the identity its order is at least $2$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The conjugacy classes are orbits, so they partition $G$ and give $n=1+n/a+n/b$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In an abelian group conjugation is trivial, so every class has one element and the number of classes equals the order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, so the cyclic groups of orders $3$ and $6$ have as many classes as elements.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The theorem on groups of order $p^2$ makes every group of order $4$ abelian, so it has $4$ classes and is excluded.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The classification identifies the group of order $3$ as cyclic and the groups of order $6$ as $C_6$ and $S_3$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: 'The theorem gives $S_3$ its three classes: the identity, the three transpositions and the two $3$-cycles.'
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], [[tech.orbit-sizes-divide-the-order]].'

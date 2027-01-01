@@ -11,3 +11,10 @@ source:
   first: 532
   last: 540
 references: []
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The claim writes $[HK,L]$, $[H,L]$ and $[K,L]$, so the reader needs the definition of the commutator of two subgroups.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The equality compares $[HK,L]$ with the product $[H,L][K,L]$ as sets, which is the product of subsets defined there.

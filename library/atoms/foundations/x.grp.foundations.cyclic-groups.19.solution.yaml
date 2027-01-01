@@ -46,6 +46,25 @@ references:
 - lesson.grp.foundations.cyclic-by-counting
 - tech.count-elements-by-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: The argument that a cyclic group has at most two solutions of $x^2 = e$ applies the count supplied for powers of a generator.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The limiting argument starts with $G = \langle g\rangle$ and uses that every element is a power of $g$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The constructed $x$ is called a unit because $x^2 \equiv 1$, so the description of $(\mathbb{Z}/n)^\times$ by invertible residue classes is used.
+- atom: nt.division.euclid
+  capability: apply
+  reason: In the factorisation case the proof writes $\alpha c + \beta d = 1$ by Bézout.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from divisibility of $x^2 - 1$ by $c$ and by $d$ to divisibility by $cd = n$ uses the coprimality of the factors.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The computations such as $x^2 = 2^{2s-2} + 2^s + 1 \equiv 1 (mod 2^s)$ use arithmetic of congruences modulo a number.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic group

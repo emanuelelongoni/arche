@@ -25,6 +25,10 @@ source:
 references:
 - grp.actions.cauchy
 - grp.sylow.existence
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim speaks of an element of order $p^n$, so the definition of the order of an element must be available.
 relations:
 - relation: contrasts-with
   target: grp.sylow.existence

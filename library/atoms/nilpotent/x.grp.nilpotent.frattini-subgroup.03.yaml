@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The question asks for the Frattini subgroup in each of the four groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Each group named is a direct product, whose construction must be understood to read the question.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The first group contains the factor $A_4$, whose definition is needed to know the group.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second and third groups contain the factor $S_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The last group contains the factor $D_4$.

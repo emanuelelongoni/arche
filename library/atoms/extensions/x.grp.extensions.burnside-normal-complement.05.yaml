@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The question asks about the order of a non-abelian simple group, so the definition of a simple group is needed.
+- atom: grp.extensions.simple-group-order-restriction
+  capability: read
+  reason: The phrase 'from the restriction on the orders of simple groups proved in this lesson alone' points to the theorem restricting the order of a non-abelian simple group by its smallest prime divisor.

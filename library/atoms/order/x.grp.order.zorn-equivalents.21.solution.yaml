@@ -52,6 +52,22 @@ references:
 - grp.order.zorn-for-set-families
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Zorn's lemma for families of sets produces a maximal member $P \in \mathcal{F}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity is used in $(p + ng) + (p' + n'g) = (p + p') + (n + n')g$ and in $mk(x + y) = k(mx) + m(ky)$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: If $ng = 0$, the hypothesis on $G$ rules out a non-zero element of finite order, forcing $g = 0$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: To see that the union of a chain lies in $\mathcal{F}$, two elements of the union are placed in one member of the chain.
+- atom: grp.order.poset
+  capability: read
+  reason: The reduction checks the defining conditions and concludes that the relation is a total order as defined in that entry.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (for the

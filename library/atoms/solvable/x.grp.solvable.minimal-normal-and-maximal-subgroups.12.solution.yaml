@@ -33,6 +33,73 @@ references:
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The answer lists maximal chains of normal subgroups and the quotients $A_4/V_4$, $S_4/A_4$, $Q_8/Z$ as chief factors.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It gives the only normal subgroups of $S_4$ as $1, V_4, A_4, S_4$, which form the chain for part (a).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the quotient orders $3$, $2$ and $4$ from the subgroup and group orders in parts (a) and (c).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient groups $G/T$ and $Q_8/Z$ are formed and their orders are used in parts (b) and (c).
+- atom: grp.products.affine-group
+  capability: apply
+  reason: It supplies $G$, the translation subgroup $T$, and the conjugation formula used to verify $C_G(T)=T$.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It makes the quotient $G/T$ cyclic of order $6$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It says the cyclic quotient of order $6$ has one subgroup of order $1$, $2$, $3$ or $6$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It relates subgroups of $G/T \cong C_6$ to normal subgroups of $G$ containing $T$, giving the $G_{14}$ and $G_{21}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument uses normality both for $T \trianglelefteq G$ and for the commutator $[x,t]$ lying in $N \cap T$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The bracket $[x,t]$ in the proof that $N \le C_G(T)$ is a commutator that lies in $N \cap T$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof compares $N$ with $C_G(T)$ and concludes $C_G(T) = T$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: It gives the $24$ elements of $SL_2(\mathbb{F}_3)$ and the counts of orders $1, 2, 3, 4, 6$ used in part (c).
+- atom: grp.solvable.eg-sl2-f3-from-q8-and-c3
+  capability: apply
+  reason: It identifies the elements of order $1, 2, 4$ as the normal subgroup $Q_8$ of index $3$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It lists the subgroups of $Q_8$ as $1$, $Z$, three cyclic groups of order $4$, and $Q_8$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $N$ has no element of order $3$, Cauchy's theorem forces $|N|$ to be a power of $2$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $Q_8$ is normal, it makes $NQ_8$ a subgroup when $N$ contains an element of order $3$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: It turns the strict inclusion $Q_8 < NQ_8$ with $Q_8$ of index $3$ into $NQ_8 = SL_2(\mathbb{F}_3)$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the displayed formula $|N| = 3\,|N \cap Q_8|$ once $NQ_8 = SL_2(\mathbb{F}_3)$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: It explains why a subgroup that is unique of its order inside $N$ is characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It turns characteristicity of the order-$3$ subgroup in $N$ into normality in $SL_2(\mathbb{F}_3)$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: It supplies both the unique order-$3$ subgroup in a group of order $3$ or $6$ and the uniqueness forced by a normal Sylow $3$-subgroup.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It identifies $Q_8/Z$ of order $4$, with every element squaring into $Z$, as $C_2 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks whether the set of conjugates satisfies the defining closure conditions of a subgroup of $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conjugates $gHg^{-1}$, $g\in G$, are the objects whose union is being tested.

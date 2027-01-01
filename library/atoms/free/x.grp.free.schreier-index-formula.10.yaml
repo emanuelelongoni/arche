@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question uses a surjective homomorphism $f\colon F_2\to G$ and its kernel.
+- atom: grp.free.rank
+  capability: read
+  reason: The question asks whether the kernel has trivial or countably infinite rank.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The last question asks about the smallest normal subgroup of $F(a,b)$ containing $a^2$ and $b^2$.

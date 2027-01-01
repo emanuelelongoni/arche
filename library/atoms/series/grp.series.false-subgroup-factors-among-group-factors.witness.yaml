@@ -17,3 +17,10 @@ references:
 - grp.series.order-from-factors
 - grp.series.series-on-subgroups-and-quotients
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The claim compares the composition factors of $H$ with those of $G$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Since $A_5$ is simple, its only composition factor is $A_5$ itself, and $C_2$ is not among them.

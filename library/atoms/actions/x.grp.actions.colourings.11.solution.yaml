@@ -41,6 +41,22 @@ references:
 - tech.count-orbits-by-averaging
 - tech.sum-over-classes
 - x.grp.actions.orbit-counting.10
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The $2^{10}$ sets of edges are treated as two-colourings of the ten edges, and $c$ is the number of cycles of the permutation on them.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: A permutation with $c$ cycles on the edges fixes $2^c$ graphs, and averaging these fixed counts over the symmetric group gives $4080/120=34$.
+- atom: grp.zoo.s5-classes
+  capability: apply
+  reason: The seven cycle types and the class sizes $1,10,15,20,20,30,24$ are supplied by this classification of the classes of $S_5$.
+- atom: grp.actions.fixed-points-constant-on-classes
+  capability: apply
+  reason: Conjugate permutations give the same fixed count, which justifies grouping the average by conjugacy classes.
+- atom: comb.graphs.graph
+  capability: read
+  reason: The comparison by numbers of vertices of degree $0,1,2,3$ and the names of the two-edge and three-edge shapes use the basic graph vocabulary of vertices and degrees.
 annotations:
   technique_note:
   - '[[tech.sum-over-classes]], [[tech.count-orbits-by-averaging]].'

@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: read
+  reason: Lines B, F and H speak of the kernel $K$ and of a point stabiliser, so the connection between these notions must be known.
+- atom: grp.actions.two-forms-agree
+  capability: read
+  reason: Lines F and G speak of the permutation representation $G\to\mathrm{Sym}(X)$ and of embedding $G$ by a faithful action.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line A uses that in a simple group the normal subgroup $K$ can only be the identity subgroup or the whole group.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: Line F uses that the kernel of that representation is a normal subgroup of $G$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line G quotes Lagrange's theorem to infer from an embedding in a symmetric group of order $n!$ that $|G|$ divides $n!$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line D speaks of elements of prime order and of a subgroup of prime order, so the order of an element must be understood.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The lines speak of the permutation representation, of the kernel of an action and of faithfulness, all defined in that entry.

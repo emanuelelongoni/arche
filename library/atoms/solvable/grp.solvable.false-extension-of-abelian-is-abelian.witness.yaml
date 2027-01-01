@@ -14,3 +14,22 @@ refutes: grp.solvable.false-extension-of-abelian-is-abelian
 references:
 - grp.nilpotent.nilpotent-group
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness is the symmetric group $S_3$ and its permutations $(1\,2)$ and $(1\,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$ are read in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The normal subgroup $N$ is identified as $A_3=\lbrace e,(1\,2\,3),(1\,3\,2)\rbrace$, whose order and normality in $S_3$ are given there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_3/N$ of order $2$ is a quotient group by the normal subgroup $N$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The example compares the commutativity of $N$, of $S_3/N$ and of $S_3$ in order to refute the claim.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic subgroup $N$ of order $3$ is abelian because every cyclic group is abelian.

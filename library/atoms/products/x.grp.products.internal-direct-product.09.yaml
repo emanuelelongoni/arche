@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $H_i$ is a normal subgroup of $G_i$ for $i=1,2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The statement uses the direct products $H_1\times H_2$ and $G_1\times G_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion involves the quotient groups $(G_1\times G_2)/(H_1\times H_2)$ and $G_1/H_1$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim to be proved is an isomorphism between those two quotient groups.

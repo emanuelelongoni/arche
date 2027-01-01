@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $P\ne1$ in condition (i) is required to be normal in $G$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Condition (ii) asks for an abelian minimal normal subgroup, defined there.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The word abelian in condition (ii) is the property defined there.

@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The question concerns points and lines of $P^{n-1}(F)$ and the action of $GL_n(F)$ on them.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: '$P_x$ is defined as the stabiliser of the point $x$ in $GL_n(F)$.'
+- atom: grp.linear.transvection
+  capability: read
+  reason: '$Q_x$ consists of $I$ and the transvections with direction $x$.'
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts (a), (b), (c) and (e) ask whether an action is transitive on certain points or lines.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part (d) asks whether $P_x$ is $2$-transitive on the points other than $x$.

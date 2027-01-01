@@ -18,6 +18,19 @@ source:
   last: 147
 references:
 - grp.foundations.eg-residues-under-addition
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The theorem is about the residue classes mod $n$ and their multiplication.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part 1 determines which classes $[a]$ have an inverse in the multiplicative monoid $\mathbb{Z}/n$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 2 asserts that the invertible classes form an abelian group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part 3 computes the order of the group $(\mathbb{Z}/n)^\times$.
 relations:
 - relation: uses
   target: grp.foundations.units-of-a-monoid

@@ -1,14 +1,20 @@
 // What the search looks through: every page of the site that somebody could want to go to, with its names, its
 // words and its formulas. `npm run build` makes it and puts it into the pack; where the library has changed since, it is made again at the first question.
+import { begin, failure } from "../diagnostics/probe";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import other from "../../data/names.json";
+import { books } from "../books";
+import { byHand, claimOf } from "../false";
 import { shelves } from "../chapters";
 import { developments } from "../developments";
+import { once } from "../once";
+import { formOf, wordsOf, type Form } from "../form";
 import { gathered, inquiries, plan } from "../inquiries";
-import { texText } from "../render";
+import { texText, unstarred } from "../render";
 import { atomHead, atomTexts, incoming, PACK, ROOT } from "../repo";
+import { listed } from "../subjectKeys";
 import { familyTitle, subjects } from "../subjects";
 import { formulasIn, pieces, shortNames, signs, withoutFormulas } from "./formula";
 import { fold, words } from "./words";
@@ -28,8 +34,18 @@ export interface Doc {
   where: string;
   /** Everything it is called, as rows of words. The first is its name. */
   called: string[];
+  /** For a problem: the entries on whose pages it stands as an exercise. */
+  trains?: string[];
+  /** How many of them, from the first, it really trains. */
+  most?: number;
   /** How much rests on it. */
   used: number;
+  /** What must stand before the name, because the name alone would read as true: "Not true:", "Counterexample to:", or FROM. */
+  lead?: string;
+  /** What a false claim claims, as Markdown, where its name does not say it. */
+  claim?: string;
+  /** Whether `claim` is only the beginning, which may well be true. */
+  cut?: true;
 }
 export interface Index {
   docs: Doc[];
@@ -58,8 +74,8 @@ function titleOf(id: string): string | null {
   return bold ?? (a.kind === "technique" ? (a.details?.name ?? null) : null);
 }
 /** Links as the words that a reader sees in their place. */
-const nameless = (s: string) => s.replace(REF, (_, id: string, w?: string) => w ?? (titleOf(id) ?? id).replace(REF, "$1"));
-const plainText = (s: string) => texText(nameless(s).replace(/\*+/g, ""));
+const nameless = (s: string) => once(s, titleOf).replace(REF, (_, id: string, w?: string) => w ?? (titleOf(id) ?? id).replace(REF, "$1"));
+const plainText = (s: string) => texText(unstarred(nameless(s)));
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** The first words of a text, without cutting a formula. */
@@ -69,12 +85,48 @@ function opening(md: string, most: number): string {
       .replace(/^\s*\*\*[\s\S]+?\*\*/, "")
       .replace(/^:.*$|^\s*[|>#].*$/gm, " ")
       .replace(/\$\$/g, "$")
-      .replace(/\*+/g, ""),
+      // The star of a formula stays.
+      .replace(/\$[^$]+\$|\*+/g, (m) => (m[0] === "$" ? m : "")),
   );
   const parts = text.match(/\$[^$]+\$\S*|\S+/g) ?? [];
   let long = 0;
   const n = parts.findIndex((p) => (long += p.startsWith("$") ? 9 : p.length + 1) > most);
   return n < 0 ? text : `${parts.slice(0, n).join(" ").replace(/[,.;:]$/, "")} …`;
+}
+
+const FALSE = /^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?(?:\s*\([\s\S]*\))?(?::\s*|[.\s]*$)|\s*\(false\)\.?$/gi;
+/** Before words that are only a part of a false claim. Its beginning is often a true sentence that sets the scene. */
+export const FROM = "From a false claim:";
+/** What follows a claim about how it fails is no part of it. */
+const COMMENT = /\s+(?:It fails (?:at|even)|Two relatives, also false|Also false|This is the last inference)\b[\s\S]*$/;
+/** "*Claim.*" before the claim is a label and no part of it. */
+const LABEL = /^\s*\*?Claim[.:]\*?\s+/;
+/** The claim where it is short enough to stand whole, and otherwise how it begins. */
+function claimed(body: string, hand?: string): { text: string; cut: boolean } {
+  const whole = hand ?? claimOf(body.replace(/^\s*\*\*([\s\S]+?)\*\*/, "")).replace(LABEL, "").replace(COMMENT, "");
+  // Another paragraph, a list or a table: more than fits into a line.
+  const parts = whole.split(/\n\s*\n(?!\s*\$\$)|\n(?=\s*(?:[-|>#:]|\d+\.\s))/);
+  const text = opening(parts[0], 240);
+  return { text, cut: parts.length > 1 || /(?:…|:)$/.test(text) };
+}
+/**
+ * How a false claim is called. Where the text itself marks its name as false ("False: …", "… (false)"), or has no
+ * name, `said` is the claim. Many claims have a name of their own, and it may be a question, a topic or
+ * even the truth ("Not every extension splits"). Nothing is said about such a name, and `claim` is what is claimed.
+ * `hand` are words for the claim that somebody wrote by hand; they go before what is read out of the text.
+ * With `cut`, there is only the beginning of the claim.
+ */
+export function falseClaim(a: { title?: string; body: string }, hand?: string): ({ said: string } | { name: string; claim: string }) & { cut?: true } {
+  const lead = /^\s*\*\*([\s\S]+?)\*\*/.exec(a.body)?.[1].trim();
+  const { text: claim, cut } = claimed(a.body, hand);
+  const some = cut ? { cut } as const : {};
+  const name = a.title ?? lead;
+  if (!name) return { said: claim, ...some };
+  const bare = name.replace(FALSE, "").replace(COMMENT, "").trim();
+  if (bare !== name.trim() && (!bare || hand)) return { said: claim, ...some };
+  // "The middle group need not be normal" is false in one setting and true in general.
+  if (bare !== name.trim() && !/\bneed not\b/i.test(bare)) return { said: bare };
+  return { name: bare, claim: bare.replace(/\W/g, "") === claim.replace(/\W/g, "") ? "" : claim, ...some };
 }
 
 /** A name with formulas as somebody would type it: "the order of S_4" gives order, s4. */
@@ -92,38 +144,55 @@ const names: Record<string, string[]> = other.names;
 /** "bolzano-weierstrass" in an atom's id is a name that its title may leave out. */
 const tail = (id: string) => (id.split(".").pop() ?? "").replaceAll("-", " ");
 
-/** Readings as text, without the marks of the page. */
-const prose = (source: string) => source.replace(/^::.*$/gm, " ").replace(/^\+\+\+.*$/gm, " ").replace(/\[\^[\w-]+\]:?/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
+/** A reading as text. What it folds away as the hints and the answer of an exercise is left out: nobody should be led to a reading by it. */
+const prose = ({ items, notes }: Form) =>
+  items
+    .map((i) => wordsOf(i, notes))
+    .filter((t) => t.trim())
+    .join("\n\n")
+    .replace(/^!\[[^\]]*\]\s*$/gm, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 
 function* entries(): Generator<Entry> {
-  const place = new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
+  const visible = subjects().filter((s) => listed(s.key));
+  const place = new Map(visible.flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
   /** What readings and pages call an atom. */
   const told = new Map<string, Set<string>>();
   const tell = (id: string, name: string) => told.set(id, (told.get(id) ?? new Set()).add(name));
-  for (const d of developments().values()) for (const m of d.source.matchAll(/^:::atom\s+(\S+)\s*\|\s*(.+?)\s*$/gm)) tell(m[1], m[2]);
+  const forms = [...developments().values()].map((d) => [d, formOf(d.source)] as const);
+  for (const [, { items }] of forms) for (const i of items) if (i.type === "told" && i.title) tell(i.id, i.title);
 
   heads = new Map();
   for (const [id] of atomTexts()) {
     const a = atomHead(id);
     if (a) heads.set(id, a);
   }
+  const trains = new Map<string, string[]>();
+  const train = (p: string, id: string) => trains.set(p, [...new Set([...(trains.get(p) ?? []), id])]);
+  // What it trains comes first; the rest it only uses.
+  for (const [p, a] of heads) if (a.kind === "problem") for (const t of incoming(p).practises) train(p, t);
+  for (const id of heads.keys()) for (const p of incoming(id).problems) train(p, id);
+  // The exercises of a lesson have its name: x.grp.cosets.lagrange.01.
+  for (const [p, a] of heads) if (a.kind === "problem" && heads.has(p.replace(/^x\.(.+)\.[^.]+$/, "$1"))) train(p, p.replace(/^x\.(.+)\.[^.]+$/, "$1"));
   for (const [id, a] of heads) {
     // The solution of a problem is not for somebody who looks for the problem.
-    if (a.kind === "solution") continue;
+    if (a.kind === "solution" || !listed(id.split(".")[0])) continue;
     const x = incoming(id);
-    const own = titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
+    const about = a.kind === "refuted-claim" ? a : a.kind === "witness" && titleOf(id) === null && a.refutes ? heads.get(a.refutes) : undefined;
+    const untrue = about && falseClaim(about, byHand(about === a ? id : a.refutes!));
+    const own = untrue ? ("said" in untrue ? untrue.said : a === about ? untrue.name : untrue.claim || untrue.name) : titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
     const titled = own !== null;
     const heading = titled ? nameless(own).replace(/^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/, "$1").replace(/^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?:\s*/i, "").replace(/^["“]([^"“”]*)["”]\.?$/, "$1") : opening(a.body, 70);
-    const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
+    const name = oneLine(unstarred(heading)).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length },
-      names: [...(names[id] ?? []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(a.kind === "problem" && trains.has(id) && { trains: trains.get(id), ...(x.practises.length && { most: x.practises.length }) }), ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
+      names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };
   }
-  for (const d of developments().values()) {
-    const text = prose(d.source);
+  for (const [d, form] of forms) {
+    const text = prose(form);
     const heads = [...text.matchAll(/^##+ (.+)$/gm)].map((m) => m[1]);
     const told = d.shows.map((id) => nameless(titleOf(id) ?? ""));
     yield {
@@ -143,8 +212,15 @@ function* entries(): Generator<Entry> {
       const questions = q.members.map((m) => m.question).join(" ");
       const e = plain(`/inquiry/${q.name}`, `inquiry:${q.name}`, "inquiry", q.title, t.title, q.question === q.title ? q.answer : q.question, q.chapters.length ? 20 : q.designed ? 14 : 3);
       yield { ...e, texts: [...e.texts, [1, `${q.answer} ${q.chapters.map((c) => `${c.title}. ${c.ask}`).join(" ")} ${questions}`]] };
+      for (const [i, chapter] of q.chapters.entries()) {
+        yield plain(`/inquiry/${q.name}/${i + 1}`, `inquiry:${q.name}/${i + 1}`, "chapter", chapter.title, q.title, chapter.ask);
+      }
     }
-  for (const s of subjects()) {
+  for (const book of books()) {
+    const e = plain(book.href, `${book.kind}:${book.name}`, book.kind, book.title, book.where, book.question, 22, [book.name]);
+    yield { ...e, texts: [...e.texts, [1, book.sections.map((s) => `${s.title} ${s.question}`).join(" ")]] };
+  }
+  for (const s of visible) {
     yield plain(`/library#${s.key}`, `subject:${s.key}`, "subject", s.title, "", s.families.slice(0, 5).map((f) => f.title).join(", ") + (s.families.length > 5 ? " …" : ""), 60);
     for (const f of s.families) yield plain(`/family/${f.name}`, `family:${f.name}`, "family", f.title, s.title, "", 8, [f.name.replaceAll("-", " ")]);
   }
@@ -230,7 +306,7 @@ export function make(): Index {
 /** Says of which library the index was made: every file with its size and its last change. */
 function stamp(): string {
   const h = createHash("sha256");
-  for (const at of ["library/atoms", "library/developments", "library/inquiries", "docs/proposals/levels", "web/data", "web/lib"]) {
+  for (const at of ["library/atoms", "library/developments", "library/inquiries", "library/treatises", "library/subjects", "library/arcs", "library/atlas", "docs/proposals/levels", "web/data", "web/lib"]) {
     const folder = path.join(/*turbopackIgnore: true*/ ROOT, at);
     if (!existsSync(/*turbopackIgnore: true*/ folder)) continue;
     for (const f of readdirSync(/*turbopackIgnore: true*/ folder, { recursive: true, withFileTypes: true }))
@@ -256,13 +332,26 @@ export function packed(x: Index): Record<keyof typeof FILES, string | Buffer> {
 const g = globalThis as typeof globalThis & { __archeSearch?: Index };
 export function index(): Index {
   if (g.__archeSearch) return g.__archeSearch;
-  if (!existsSync(/*turbopackIgnore: true*/ FILES.words)) return (g.__archeSearch = make());
+  const end = begin("index");
+  try {
+    const saved = fromPack();
+    g.__archeSearch = saved ?? make();
+    end?.(saved ? "packed" : "rebuilt");
+    return g.__archeSearch;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
+}
+
+function fromPack(): Index | null {
+  if (!existsSync(/*turbopackIgnore: true*/ FILES.words)) return null;
   const { docs, terms, written, n, stamp: of } = JSON.parse(readFileSync(/*turbopackIgnore: true*/ FILES.words, "utf8")) as Pick<Index, "docs" | "terms" | "written"> & { n: number; stamp: string };
   // Where the library itself is, an index of an older library is not used.
-  if (existsSync(path.join(/*turbopackIgnore: true*/ ROOT, "library", "atoms")) && of !== stamp()) return (g.__archeSearch = make());
+  if (existsSync(path.join(/*turbopackIgnore: true*/ ROOT, "library", "atoms")) && of !== stamp()) return null;
   const file = readFileSync(/*turbopackIgnore: true*/ FILES.numbers);
   const all = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
   const mid = 4 * (terms.length + 1);
   let rows: string[] | undefined;
-  return (g.__archeSearch = { docs, terms, written, rows: () => (rows ??= readFileSync(/*turbopackIgnore: true*/ FILES.rows, "utf8").split("\f")), first: new Uint32Array(all, 0, terms.length + 1), at: new Uint32Array(all, mid, n), weight: new Uint8Array(all, mid + 4 * n, n) });
+  return { docs, terms, written, rows: () => (rows ??= readFileSync(/*turbopackIgnore: true*/ FILES.rows, "utf8").split("\f")), first: new Uint32Array(all, 0, terms.length + 1), at: new Uint32Array(all, mid, n), weight: new Uint8Array(all, mid + 4 * n, n) };
 }

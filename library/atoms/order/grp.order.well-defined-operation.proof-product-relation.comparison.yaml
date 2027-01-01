@@ -17,3 +17,16 @@ source_proof_group:
 - grp.order.well-defined-operation.proof-change-one-argument-at-a-time
 - grp.order.well-defined-operation.proof-product-relation
 references: []
+requires:
+- atom: grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+  capability: reconstruct
+  reason: This is the one-argument-at-a-time proof that works element by element and gives one-sided compatibility.
+- atom: grp.order.well-defined-operation.proof-product-relation
+  capability: reconstruct
+  reason: This is the quotient-map proof that treats the operation as a map on classes of pairs.
+- atom: grp.order.well-defined-operation
+  capability: state
+  reason: The comparison refers to clauses (a), (b) and (c) and to one-sided compatibility, so their exact formulation in this statement matters.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The quotient-map proof reduces an operation on classes to a map on classes of pairs, which uses the theorem on well-defined maps.

@@ -32,6 +32,28 @@ references:
 - grp.solvable.eg-commutators-in-heisenberg
 - tech.compute-with-central-commutators
 - tech.induct-on-word-length
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof writes every element of $G$ as a product of letters equal to $x$ or $y$, using that they generate $G$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The calculation $x \cdot x^a y^b c^k = x^{a+1} y^b c^k$ and the reductions of exponents modulo $n$ use the laws of exponents.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The exchange $y x^a = [y, x^a]\, x^a y$ is read off from the definition of the commutator.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It supplies $[y, x^a] = [x^a, y]^{-1} = c^{-a}$ and later $c^n = [x^n, y] = [e, y] = e$ when the commutator commutes with both generators.
+- atom: grp.foundations.commuting-with-generators
+  capability: apply
+  reason: Because $c$ commutes with $x$ and $y$, and these generate $G$, the proof uses that $c$ commutes with every element of $G$.
+- atom: grp.solvable.eg-commutators-in-heisenberg
+  capability: apply
+  reason: The equality example uses the Heisenberg group in the notation of that entry, with $x = (1,0,0)$ and $y = (0,1,0)$.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The group over $\mathbb{Z}/n$ has $n^3$ elements and the product formula gives $(a,b,z) = x^a y^b c^{z - ab}$.
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]], [[tech.compute-with-central-commutators]].'

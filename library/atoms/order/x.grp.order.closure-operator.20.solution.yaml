@@ -23,6 +23,13 @@ references:
 - grp.order.convex-sets
 - grp.order.convex-sets.proof-segments-and-combinations
 - tech.generate-from-above-and-from-below
+requires:
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: The computation of $A_1$ and $A_2$ uses that each stage is obtained by applying the rule once to the preceding stage and that the stages lie in the closure.
+- atom: grp.order.convex-sets
+  capability: apply
+  reason: The description of the sides in (a), the segment computations in (b), and the representation $x=ap+bq+cr$ with $a,b,c\ge 0$ and $a+b+c=1$ in (c) all use the theorem on convex sets in the plane.
 annotations:
   technique_note:
   - '[[tech.generate-from-above-and-from-below]]: the hull from above (statement 3) is compared with the

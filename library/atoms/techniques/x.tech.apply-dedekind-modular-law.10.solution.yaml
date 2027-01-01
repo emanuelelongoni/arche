@@ -21,6 +21,13 @@ references:
 - grp.nilpotent.frattini-supplement
 - tech.choose-an-extremal-object
 - tech.discard-non-generators
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Since $\Phi(G)$ lies in every maximal subgroup, the maximal subgroup $M$ containing $L$ also contains $\Phi(G)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: A maximal subgroup $M$ containing $L$ is proper, so $G=H\,\Phi(G)\subseteq M$ would force $M=G$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; the statement is the fact behind [[tech.discard-non-generators]].'

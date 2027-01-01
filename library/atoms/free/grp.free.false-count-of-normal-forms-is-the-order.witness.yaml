@@ -15,3 +15,10 @@ references:
 - grp.free.metacyclic-by-generators
 - grp.free.model-gives-lower-bound
 - grp.free.normal-forms-bound-order
+requires:
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The witness counts the words $a^i b^j$ with $0 \le i, j \le 2$ as normal forms for the relations $a^3 = b^3 = e$ and $ba = a^2 b$.
+- atom: grp.free.group-specified-by-relations
+  capability: read
+  reason: The conclusion that the group specified is $C_3$ uses this definition of the group specified by relations.

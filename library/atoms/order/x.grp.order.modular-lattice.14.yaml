@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: The notation $\operatorname{NSub}(G)$ asks for the lattice formed by the normal subgroups of each listed group.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The question is whether each normal subgroup lattice satisfies the distributive law.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) speaks of the quotient $G/N$ as a group, so the quotient-group construction is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p \times C_p$ in part (b) is read as a direct product of groups.

@@ -11,3 +11,13 @@ source:
   first: 489
   last: 497
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis is a subnormal series with cyclic factors, so the meaning of subnormal terms and their factors is needed.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The conclusion is supersolvability, which asks for a normal series with cyclic factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors in the hypothesis are asked to be cyclic, so the definition of cyclic group must be known.

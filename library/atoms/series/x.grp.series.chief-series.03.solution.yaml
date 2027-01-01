@@ -54,6 +54,28 @@ references:
 - tech.project-onto-a-factor
 - tech.trap-a-commutator-in-two-normal-subgroups
 - x.grp.series.minimal-normal-subgroups.02
+requires:
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It restricts $N \cap A$ in part (a) to $1$, $V$ or $A$.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: When $N \cap A = 1$, it forces $N$ and $A$ to commute elementwise, so $N \le C_G(A)$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It computes $C_G(A) = Z(A_4) \times C_2$ and $C_G(S) = Z(S_3) \times C_3$ as the subgroups $Z$ and $Y$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives the normal subgroups $1$, $\langle x \rangle$ and $S$ of $S_3$ used for $N \cap S$ in part (b).
+- atom: grp.classification.order-6
+  capability: apply
+  reason: An abelian quotient of order $6$, such as $G/V$ in (a) and $G/\langle x \rangle$ in (b), is therefore cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $6$ has exactly one subgroup of each order $1, 2, 3, 6$, which pins down the subgroups between $V$ and $G$.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The longest chains with no normal subgroup between consecutive terms are chief series, and their quotients give the listed chief factors.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]], in the form of studying $N$ through its intersection with one direct

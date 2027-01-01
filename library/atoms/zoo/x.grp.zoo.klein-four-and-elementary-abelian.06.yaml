@@ -22,3 +22,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The problem identifies $C_2^3$ with the vector space $\mathbb{F}_2^3$, which is the elementary abelian $2$-group described there.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: read
+  reason: Step (1) needs the equivalence between subgroups of an elementary abelian group and subspaces of its $\mathbb{F}_2$-vector space.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Step (2) passes from a subspace of dimension $2$ to a basis of two vectors, so the meaning of a basis and its size is used.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Step (4) compares the subspaces spanned by pairs of $e_1, e_2, e_3$, which uses the span of a set of vectors.

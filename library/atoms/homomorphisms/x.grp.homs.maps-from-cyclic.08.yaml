@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{12}=\langle a\rangle$ and $C_{18}=\langle c\rangle$ are cyclic, so their elements are powers of the displayed generators.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms and injective homomorphisms, so the product-preserving condition and the notion of image are used.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The last request groups the homomorphisms by the subgroup of $C_{18}$ that occurs as their image.

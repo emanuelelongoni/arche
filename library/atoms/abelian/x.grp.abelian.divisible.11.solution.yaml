@@ -20,6 +20,16 @@ references:
 - grp.abelian.eg-q-has-no-basis
 - grp.abelian.subgroups-of-n-generated
 - grp.zoo.q-divisibility-consequences
+requires:
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part 1 makes $f(D)$ divisible, and the final part makes a finitely generated divisible group equal to zero.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: Every subgroup of the finitely generated abelian group $G$, in particular $f(D)$, is finitely generated.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $f(D)$ is a subgroup of $G$, so the theorem on subgroups of finitely generated abelian groups applies to it.
 annotations:
   technique_note:
   - 'None from the registry. The solution combines two stated theorems: images of divisible groups are

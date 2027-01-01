@@ -13,3 +13,16 @@ source:
 refutes: grp.nilpotent.false-subgroups-of-nilpotent-normal
 references:
 - grp.nilpotent.dedekind-groups
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness works in $D_4$ and computes $s^r = r^2 s \notin \langle s \rangle$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The group $D_4$ is used as nilpotent of class $2$.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: That entry records that $D_4$ has class $2$, so the nilpotency hypothesis holds.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $\langle s \rangle$ would put the conjugate $s^r = r^2 s$ back in $\langle s \rangle$, which it does not.

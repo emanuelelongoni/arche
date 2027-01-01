@@ -28,3 +28,10 @@ source_proof_group:
 - grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula
 - grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal
 references: []
+requires:
+- atom: grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula
+  capability: read
+  reason: The direct proof is followed for checking how conjugation by a flag-preserving matrix acts on $U_n(F)$.
+- atom: grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal
+  capability: read
+  reason: The diagonal-map proof is followed for realising $U_n(F)$ as the kernel of a homomorphism to an abelian group.

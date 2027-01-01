@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.eg-order-21
+  capability: read
+  reason: The question refers to the non-abelian group of order $21$, so the entry describing that group and the two groups of order $21$ is needed to know which group is meant.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks how many elements there are of each order, so the order of an element must be understood.

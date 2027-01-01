@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question assumes a finite group and asks to prove that it has at least $27$ elements.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis says that $G$ is not abelian, which is the notion defined there.

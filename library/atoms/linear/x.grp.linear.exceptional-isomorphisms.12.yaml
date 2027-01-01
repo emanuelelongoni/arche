@@ -19,3 +19,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The question investigates subgroups of $PSL_2(\mathbb F_q)$ for the listed values of $q$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups $A_4$ and $A_5$ whose occurrence is investigated are alternating groups.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_4$ whose occurrence is investigated is a symmetric group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (b) ask when one of the named groups is isomorphic to a subgroup of $PSL_2(\mathbb F_q)$.

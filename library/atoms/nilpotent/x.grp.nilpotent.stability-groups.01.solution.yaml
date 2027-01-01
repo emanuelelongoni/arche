@@ -30,6 +30,40 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Parts (b) and (c) use the coordinate description of $C_2\times C_2$ and $C_4\times C_2$ with generators $u,v$ and $x,y$.
+- atom: grp.nilpotent.stability-group
+  capability: apply
+  reason: The verifications that $\operatorname{id}$ and $-1$ stabilise the chain in (a), and the corresponding checks later, use the defining condition of a stability group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Part (a) uses that the only automorphisms of $C_4$ are the identity and multiplication by $-1$.
+- atom: grp.nilpotent.stability-group-of-two-steps
+  capability: apply
+  reason: Part (c) identifies the group with $\operatorname{Hom}(G/\Omega,\Omega)$, and part (e) uses the same two-step description.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Part (e) counts $\operatorname{Hom}(V_4,C_2)$ with $V_4=C_2\times C_2$ as pairs of homomorphisms out of the two factors.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: Counting homomorphisms from a cyclic group fixes the image of a generator, as in the four choices in (c) and the two in (e).
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Part (c) concludes that the order-$4$ group of exponent $2$ is $V_4$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: Part (d) uses that $\operatorname{Aut}(D_4)$ has order $8$, with $r$ going to $r$ or $r^3$ and $s$ to any reflection.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Part (d) says that $\langle r\rangle$ is the only cyclic subgroup of order $4$ of $D_4$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Part (d) reduces a non-abelian group of order $8$ to $D_4$ or $Q_8$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: Part (d) uses that $Q_8$ has only one element of order $2$, and part (e) uses that its centre has order $2$ and its central quotient is $V_4$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

@@ -46,6 +46,55 @@ references:
 - grp.zoo.two-by-two-normal-form
 - tech.classify-matrices-by-canonical-form
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Writing $g=AZ$ and later $h=BZ$ works with elements of $PSL_3(\mathbb{F}_4)$ as cosets modulo the scalar matrices.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: They give $\det A=c^3\det A_0=1$ and the determinant computations for the scalar and block forms of $B$.
+- atom: ring.splitting.names
+  capability: apply
+  reason: It supplies the arithmetic of $\mathbb{F}_4$, including $w+w^2=1$, $w^3=1$ and $1+1=0$, used in factoring $x^5-1$ and the quadratics.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: The size-power identity of $\mathbb{F}_4$ gives $c^3=1$ for every $c\in\mathbb{F}_4^\ast$ and likewise $\lambda^3=1$.
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: The minimal polynomial $m$ and characteristic polynomial $\chi$ of $A$ are the objects used to force $m=(x-1)(x^2+\varepsilon x+1)$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton makes the minimal polynomial $m$ divide the degree-$3$ characteristic polynomial $\chi$ of $A$.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: It identifies an eigenvalue of $A$ with a root of its characteristic polynomial, so a linear factor $(x-\lambda)$ is excluded because $m$ has no root.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: It ensures that $L=\ker(A-I)$ and $\Pi=\ker(A^2+\varepsilon A+I)$ are subspaces and lets their intersections be tested by kernels.
+- atom: lin.maps.direct
+  capability: apply
+  reason: It turns the two inclusions into the direct decomposition $\mathbb{F}_4^3=L\oplus\Pi$ used throughout parts (b) and (c).
+- atom: lin.turn.eigen
+  capability: apply
+  reason: The absence of an eigenvector of $A$ in $\Pi$ and the eigenvalue $c$ of $cA$ on $L$ are read from the definition.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: It expresses a matrix commuting with the non-scalar $A_\Pi$ as $\alpha I+\beta A_\Pi$ and gives the determinant $\alpha^2+\varepsilon\alpha\beta+\beta^2$.
+- atom: ring.witt.field
+  capability: read
+  reason: Recognising $K$ as a field requires the field definition, in particular that every nonzero element has an inverse.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Over the field $K$ the equation $y^3=1$ has at most three solutions, so $\kappa$ must be one of $I,wI,w^2I$.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Since $\mathbb{F}_4^3=L\oplus\Pi$ has dimension $3$, ruling out dimensions $0,1,3$ for $\Pi$ forces $\dim\Pi=2$ and $\dim L=1$.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: In a basis adapted to $L\oplus\Pi$, the matrix $B$ has block-triangular form, so its determinant is $\lambda\mu^2$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: If $y$ had order $15$, the powers $g=y^3$ and $h=y^5$ would have orders $5$ and $3$.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by factoring

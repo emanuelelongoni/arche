@@ -20,6 +20,16 @@ references:
 - grp.nilpotent.no-proper-supplement-of-derived
 - grp.nilpotent.normal-meets-centre
 - tech.commute-down-a-normal-subgroup
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The missing step compares $N_k$ with $\gamma_k(G)$ and uses $\gamma_1(G)=G$ and $\gamma_{k+1}(G)=[\gamma_k(G),G]$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The induction uses that $A\le B$ implies $[A,G]\le[B,G]$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Taking $k=c+1$ uses the class $c$ of $G$, and the final choice of $N$ is read against $G'$.
 annotations:
   technique_note:
   - '[[tech.commute-down-a-normal-subgroup]].'

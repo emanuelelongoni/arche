@@ -24,6 +24,16 @@ references:
 - grp.extensions.h2-of-cyclic
 - grp.extensions.order-kills-cohomology
 - grp.extensions.split-iff-class-zero
+requires:
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: The criterion $A^Q=N(A)$ for a cyclic quotient is what is checked for $V_4$ and the cyclic kernel of order 8, and the nonzero $H^2$ values rule out the remaining two kernels.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: Since an extension splits exactly when its class is zero, the equality $A^Q=N(A)$ gives both the splitting examples and the non-splitting ones.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It restricts the automorphisms of the order-four kernel to the identity and inversion, so these are the only two actions tested.
 annotations:
   technique_note:
   - None from the registry. The solution tries modules of order $2$, $4$ and $8$ in turn and applies the

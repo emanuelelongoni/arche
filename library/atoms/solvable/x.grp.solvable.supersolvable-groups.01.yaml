@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The question asks for normal series, so the definition of a normal series and its factors is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) is about the quaternion group $Q_8$, so its elements and multiplication rules are needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) works with $S_3 \times C_3$, so the element structure of $S_3$ is needed.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (c) works with $C_2 \times A_4$, so the subgroup structure of $A_4$ is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups in parts (b) and (c) are external direct products, so the componentwise multiplication of the product is needed.

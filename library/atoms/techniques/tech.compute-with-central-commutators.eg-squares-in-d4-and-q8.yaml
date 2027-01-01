@@ -32,3 +32,28 @@ references:
 - grp.solvable.power-of-product-with-central-commutator
 - grp.zoo.q8-versus-d4
 - tech.compute-with-central-commutators.eg-commutator-pairing
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The equalities $G'=Z(G)$, $\lvert Z(G)\rvert=2$ and $V\cong C_2 \times C_2$ come from the shape theorem for non-abelian groups of order $8$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument that $(xw)^2=x^2 w^2$ uses that $w \in Z(G)$ is central and $w^2=e$.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: The displayed formula $q(uv)=q(u)\,q(v)\,\beta(v,u)$ comes from the power-of-a-product formula at $n=2$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: If $\beta(u,v)$ were $e$, all commutators would vanish and $G$ would be abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The cosets are sorted by whether their elements have order $2$ or $4$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The count of five involutions or one uses an involution as an element of order $2$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each non-trivial coset holds two elements because every coset of $Z(G)$ has the same size.
+- atom: grp.pgroups.class-two-commutator-pairing
+  capability: apply
+  reason: The commutator pairing theorem makes $\beta(xZ(G),yZ(G))=[x,y]$ a well-defined map, multiplicative in each variable.

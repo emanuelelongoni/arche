@@ -31,6 +31,28 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: The proof integrates with respect to the measures on the compact set and with Lebesgue measure.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The plane integrals in the Gaussian-kernel computation and in the parameter integral are taken with respect to Lebesgue measure.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: The integrals over the variables and later over the parameter are exchanged by Tonelli and Fubini.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: The identity for the three Gaussian energies comes by expanding the square and integrating linearly.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: The values of the plane Gaussian integrals are obtained by integrating over circles of all radii.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: The evaluation of the exponential integral in the parameter uses an antiderivative.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: The continuous function vanishing outside a bounded set is uniformly continuous, which the truncation estimate uses.
 proves: ana.potential.energy
 parts:
 - id: idea

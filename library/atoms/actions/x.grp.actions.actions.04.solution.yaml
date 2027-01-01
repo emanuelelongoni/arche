@@ -18,6 +18,10 @@ references:
 - grp.actions.false-monoid-acts-by-permutations
 - grp.actions.two-forms-agree
 - grp.homs.homomorphism
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The answer checks the two laws of an action, since (a) uses $(gh)\cdot x=g\cdot(h\cdot x)$ with $e\cdot q=p\ne q$, while (b) proves the missing law $e\cdot x=x$.
 annotations:
   technique_note:
   - None from the registry. Part (a) tests the hypothesis on the smallest set where it can fail; part

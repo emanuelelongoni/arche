@@ -14,3 +14,16 @@ source:
   last: 197
 references:
 - grp.series.length-additive
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The theorem is stated for a $W$-group and a normal $W$-subgroup, whose definitions are given there.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The hypothesis is the existence of a $W$-composition series, and the conclusion speaks of $W$-composition factors and the length $l_W$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assumption that $N$ is a normal $W$-subgroup uses the ordinary normality condition for a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/N$ and its $W$-composition series require the quotient group by the normal subgroup $N$.

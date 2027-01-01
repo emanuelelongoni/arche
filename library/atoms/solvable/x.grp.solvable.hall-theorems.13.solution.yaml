@@ -25,6 +25,25 @@ references:
 - grp.solvable.p-groups-solvable
 - grp.sylow.existence
 - x.grp.solvable.hall-theorems.12
+requires:
+- atom: grp.solvable.hall-converse
+  capability: apply
+  reason: The solution verifies its hypotheses and then applies Hall's converse to conclude that $G$ is solvable.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: When $p = q$ the group $G$ is a $p$-group, and the solution uses that finite $p$-groups are solvable.
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The solution checks each prime by finding a subgroup whose order is $|G|$ without that prime factor, so the $p$-complement definition is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The solution identifies a Sylow $q$-subgroup of order $q^b$ and a Sylow $p$-subgroup of order $p^a$, so the term Sylow subgroup must be understood.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The orders $q^b = |G|/p^a$ and $p^a$ are realized only by using existence of subgroups of the full prime-power order.
+- atom: grp.solvable.burnside-paqb
+  capability: read
+  reason: The final conclusion compares a proof of Hall's converse with a proof of Burnside's $p^aq^b$ theorem, whose statement must be known.
 annotations:
   technique_note:
   - None from the registry. The solution checks the hypothesis of a theorem on a family of groups, finding

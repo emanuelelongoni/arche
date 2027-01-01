@@ -27,6 +27,19 @@ references:
 - grp.pgroups.maximal-subgroups
 - grp.pgroups.order-p-squared
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the witness $D_4$ of order $8$ that is not abelian, which refutes (a) at $k=3$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The proof of (b) uses that the maximal subgroups are the subgroups of index $p$ and that every proper subgroup lies in a maximal one.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The proof forms the generated subgroup $\langle g\rangle$ and asks whether it lies in a maximal subgroup or equals $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof of (b) concludes cyclicity from $\langle g\rangle=G$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

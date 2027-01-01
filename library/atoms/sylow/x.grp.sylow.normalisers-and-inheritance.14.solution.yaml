@@ -29,6 +29,19 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.act-by-conjugation-on-subgroups
 - x.grp.sylow.normalisers-and-inheritance.07
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Since $P \le N_G(P) \le H$, the subgroup $P$ has the full $p$-power order in $|H|$ and so is a Sylow $p$-subgroup of $H$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The normaliser in $H$ is $N_H(P)=H \cap N_G(P)$, which equals $N_G(P)$ because $N_G(P) \le H$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The counting theorem gives $n_p(G)=[G : N_G(P)]$ and $n_p(H)=[H : N_H(P)]$, and both counts are $1$ modulo $p$.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'Multiplicativity gives $[G : N_G(P)]=[G:H]\,[H : N_G(P)]$, hence $n_p(G)=[G:H]\,n_p(H)$.'
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]].'

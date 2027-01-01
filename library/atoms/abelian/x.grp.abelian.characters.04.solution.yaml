@@ -30,6 +30,28 @@ references:
 - grp.products.crt
 - grp.zoo.units-mod-n
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The residues $1,2,4,5,7,8$ modulo $9$ and $1,5,7,11$ modulo $12$ are read as the elements of the two unit groups.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The list of powers of $2$ modulo $9$ shows that $2$ has order $6$.
+- atom: grp.foundations.cyclic-group
+  capability: recognise
+  reason: Since the powers of $2$ exhaust the six units, $(\mathbb{Z}/9)^\times$ is cyclic.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: A character is determined by $\chi(2)$, which can be any sixth root of unity, exactly as the dual-of-cyclic statement says.
+- atom: x.grp.abelian.characters.01.solution
+  capability: apply
+  reason: It is real-valued exactly when $\chi(2)=\pm1$, which is the criterion from Exercise 1.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The facts that $5^2$ and $7^2$ are $1$ modulo $12$, and that the product of $5$ and $7$ is $11$ modulo $12$, show that the generated subgroups meet only in $1$ and multiply to all four units, so the abelian unit group is their internal direct product.
+- atom: grp.abelian.dual-of-product
+  capability: apply
+  reason: Characters on $\langle5\rangle\times\langle7\rangle$ are fixed independently by $\chi(5),\chi(7)\in\{1,-1\}$, with $\chi(11)=\chi(5)\chi(7)$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

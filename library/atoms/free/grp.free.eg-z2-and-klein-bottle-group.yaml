@@ -15,3 +15,13 @@ source:
   last: 482
 references:
 - grp.free.centralisers-cyclic
+requires:
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The example claims that $\mathbb{Z}\times\mathbb{Z}$ and the Klein bottle group are torsion-free and checks that only the identity has finite order.
+- atom: grp.free.pair-commuting-pairs-in-z2-and-f2
+  capability: apply
+  reason: The fact that $(2,0)$ and $(0,3)$ commute without being multiples of one element comes from the comparison of commuting pairs.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: To infer that $K$ is neither free nor a subgroup of a free group, the argument uses the theorem on cyclic centralisers in free groups.

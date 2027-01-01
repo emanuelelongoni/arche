@@ -23,3 +23,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question compares two groups that are free on the same set $X$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines speak throughout about homomorphisms and their composites.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The goal is an isomorphism $\theta$ compatible with the two maps from $X$.

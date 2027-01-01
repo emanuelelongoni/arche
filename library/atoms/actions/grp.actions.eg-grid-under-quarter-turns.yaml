@@ -15,3 +15,16 @@ source:
   first: 262
   last: 264
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: 'The nine cells split into the three orbits: the centre, the four corners and the four side-middle cells.'
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser of the centre cell is all of $C_4$ and that of any other cell is trivial.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The products $1 \times 4 = 4$ and $4 \times 1 = 4$ are the orbit-stabiliser count for the two orbit types.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The final check that the orbit sizes $1, 4, 4$ add up to $9$ is the orbit equation for this action.

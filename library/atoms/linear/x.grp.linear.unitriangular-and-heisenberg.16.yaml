@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $U_n(\mathbb{F}_p)$ in the second part are the upper unitriangular matrix groups defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Finding the orders of the given Jordan blocks uses the definition of the order of an element.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The second part asks for the least $n$ for which $U_n(\mathbb{F}_p)$ has exponent $p^2$ or $p^3$, using the definition of exponent.

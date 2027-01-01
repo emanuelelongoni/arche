@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for the numbers $n_2$, $n_3$ and $n_5$ of Sylow $p$-subgroups of $S_5$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The question asks for the order of the normaliser of a Sylow subgroup for each of the three primes.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It fixes the symmetric group $S_5$ whose Sylow subgroups are being counted.

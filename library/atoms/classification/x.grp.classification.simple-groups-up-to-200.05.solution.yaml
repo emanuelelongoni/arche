@@ -28,6 +28,16 @@ references:
 - tech.act-on-cosets
 - tech.identify-by-a-faithful-action-and-order
 - x.grp.classification.simple-groups-up-to-200.04
+requires:
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Part 4 embeds $G$ into $A_k$ when it has a subgroup $H$ of index $k$ with $2$ at most $k$ and $k$ at most $5$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It excludes the bounds $|G|$ at most $1$, $3$ or $12$ and gives $|G|$ at least $60$ in the case $k=5$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It supplies $|A_k|=k!/2$ and in particular $|A_5|=60$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]].'

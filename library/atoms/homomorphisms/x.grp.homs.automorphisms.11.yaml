@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question asks about $Q_8$, so the quaternion group must be known.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The quantity $|Aut(Q_8)|$ requires the definition of the automorphism group of a group.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The question asks to identify $Out(Q_8)$, the outer automorphism group.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $N$ is a normal subgroup of $G$, so the reader needs the definition of normality.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index $[G:N]$ used in the coprimality hypothesis with $|N|$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines an automorphism of $G$ as a bijective homomorphism from $G$ to itself, the kind of map whose effect on $N$ is asked about.

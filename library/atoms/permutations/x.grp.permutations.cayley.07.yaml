@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The quoted proof applies $\lambda$ to $a^2$ and speaks of the resulting permutation of $G$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof discusses cycles of $\lambda(a)$ of length $1$ or $2$ and disjoint transpositions.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The assertion that a transposition is odd and the conclusion about $\lambda(a)$ concern the parity of permutations of the finite group $G$.

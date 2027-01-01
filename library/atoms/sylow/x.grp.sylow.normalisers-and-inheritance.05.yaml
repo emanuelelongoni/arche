@@ -21,3 +21,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $H$ is a normal subgroup of $G$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks to show that $G$ acts on $Y$ by conjugation of subgroups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusions use the normalisers $N_G(K)$ and $N_H(K)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The formulas $|Y| = [G:N_G(K)]$ and $[G:H] = [N_G(K):N_H(K)]$ are index statements.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The set $Y$ consists of subgroups of $H$ of order $p^a$, the Sylow $p$-subgroups of $H$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (b) asks that $H$ act transitively on $Y$.

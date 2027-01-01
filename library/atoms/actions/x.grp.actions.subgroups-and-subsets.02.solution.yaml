@@ -20,6 +20,16 @@ references:
 - grp.actions.coset-action
 - grp.actions.stabiliser-of-subset-under-translation
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The definition of the left coset $yH$ and the fact that it contains its representative $y=ye$ supply the set whose equality with $H$ is tested in the missing step.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Closure and inverses in $H$ give $yH$ contained in $H$ when $y$ lies in $H$, and make $y^{-1}h$ lie in $H$.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The final equivalence uses that $x=ghg^{-1}$ with $h$ in $H$ is exactly membership in $gHg^{-1}$.
 annotations:
   technique_note:
   - None from the registry. The step is the criterion $yH = H \iff y \in H$, which is the case $b = e$

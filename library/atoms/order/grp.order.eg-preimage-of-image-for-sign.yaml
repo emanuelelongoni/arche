@@ -13,3 +13,16 @@ source:
   first: 375
   last: 377
 references: []
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign map sends the transposition $(1\,2)$ to $-1$ and the identity to $1$, so $f(H)=\{1,-1\}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The example identifies $f$ as a homomorphism and its kernel as $A_3$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The sets $f(H)$ and $f^{-1}(f(H))$ are read as the image and preimage of the subset $H$ under $\operatorname{sgn}$.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: The general formula $f^{-1}(f(H))=H\ker f$ explains why the preimage returns $H$ exactly when $H$ contains the kernel.

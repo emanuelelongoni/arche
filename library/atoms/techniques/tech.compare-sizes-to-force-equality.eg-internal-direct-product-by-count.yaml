@@ -21,3 +21,22 @@ references:
 - grp.products.eg-d6-centre-times-s3
 - grp.products.internal-direct-product
 - grp.products.normal-trivial-intersection-commute
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: The sentence that every element of $H$ commutes with every element of $K$ applies the theorem on normal subgroups meeting only in the identity.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map $\mu$ has source $H \times K$ with componentwise product, which is the external direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The text checks $\mu(h h', k k')=\mu(h,k)\mu(h',k')$, so the notion of a homomorphism and its kernel is in use.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Trivial kernel from $hk=e$ is turned into injectivity of $\mu$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Because $|H \times K|=|H||K|=|G|$, injectivity of $\mu$ between equal finite sets gives bijectivity.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The conclusion that $\mu$ is an isomorphism uses the name for a bijective homomorphism.

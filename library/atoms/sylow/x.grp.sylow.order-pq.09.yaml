@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines B and C both argue from a subgroup being normal, so their statements $ba b^{-1}=a^s$ and $ab a^{-1}=b^r$ depend on the meaning of normality.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notation $Q=\langle a\rangle$, $\langle b\rangle$ and $G=\langle a,b\rangle$ refers to generated subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The setup and line D speak of elements $a$ and $b$ of order $q$ and $p$, and of an integer $s$ of order $p$ modulo $q$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The phrase that $s$ has order $p$ modulo $q$ means that its class in the unit group modulo $q$ has that order.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line G uses that conjugation by $b$ is a homomorphism to obtain $b a^i b^{-1}=a^{si}$.
+- atom: grp.cosets.fermat-euler
+  capability: recognise
+  reason: Line H invokes Fermat's little theorem in the congruence $s^{q-1}\equiv 1 \pmod q$.

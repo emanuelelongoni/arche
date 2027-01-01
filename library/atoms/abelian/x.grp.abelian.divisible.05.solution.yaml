@@ -42,6 +42,34 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.identify-a-quotient-by-a-surjection
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.divisible-structure
+  capability: apply
+  reason: The theorem supplies $r_0$, $r_p$ and the criterion involving the torsion subgroup $T$ and the groups $G[p]$.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The first part says that a quotient of a divisible group is divisible, so all three displayed groups are divisible.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The notion of a torsion element is what the proof tests when it identifies the torsion subgroup $T$ in (a) and (b).
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Quotient classes and their representatives are used throughout the computations of $T$, $G[2]$ and $G[p]$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies $\mathbb{Q}^2/\Delta$ with $\mathbb{Q}$ and induces $\mathbb{Q}/\mathbb{Z}\cong T$ in (a).
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The third isomorphism theorem turns $G/T$ into $\mathbb{Q}^2/\Delta$ in (a).
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The theorem on $\mathbb{Q}/\mathbb{Z}$ gives $|T[p]|=p$ after identifying $T$ with $\mathbb{Q}/\mathbb{Z}$ in (a).
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The theorem on $\mathbb{Z}(2^\infty)$ gives the elements used when $(2x, 2y) = (0, 0)$ and when $(2x, 2y) = (\overline{1/2}, \overline{1/2})$ in (b).
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The existence of $u$ with $3^k u \equiv 1 \pmod p$ in (c) is precisely the solvability of that linear congruence.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the group is identified by computing the invariants $r_0$ and

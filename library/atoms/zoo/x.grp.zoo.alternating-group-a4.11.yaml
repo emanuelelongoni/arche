@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question asks about all subgroups of $A_4$, so the definition of $A_4$ is needed.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks for the number of conjugates of each subgroup and the conjugacy classes of subgroups, which this action organises.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The question asks for the normaliser $N_{A_4}(H)$ of each subgroup $H$.

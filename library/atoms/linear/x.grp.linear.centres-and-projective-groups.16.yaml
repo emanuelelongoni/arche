@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PGL_n(\mathbb{F}_q)$ in the question is defined there.
+- atom: grp.linear.psl-inside-pgl
+  capability: read
+  reason: The map $\pi$ and the subgroup $\pi(SL_n(\mathbb{F}_q))$ appearing in part (a) are the quotient map and image named here.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks about homomorphisms from $PGL_n(\mathbb{F}_q)$ to an abelian group and to $C_m$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) considers homomorphisms whose target is an abelian group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_m$ in part (b) is the cyclic group of order $m$.

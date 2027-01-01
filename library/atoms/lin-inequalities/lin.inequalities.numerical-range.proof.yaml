@@ -23,6 +23,28 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.bilinear.trace
+  capability: apply
+  reason: The first step rewrites the value on $v$ as the trace of the product of $A$ with the rank-one matrix $vv^*$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The description of the matrices with trace $1$ and determinant $0$ uses the determinant of a square matrix.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof evaluates and rewrites inner products when it passes from the quadratic value on $v$ to the representation in terms of $v$ and when it restricts to the span of two vectors.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Because the map goes from three real dimensions to two real dimensions, this dimension count gives a nonzero kernel.
+- atom: top.compact.riesz-ball
+  capability: apply
+  reason: The sphere of unit vectors in the finite-dimensional space is compact by the finite-dimensional compactness of the unit ball.
+- atom: top.trace.extrema
+  capability: apply
+  reason: The continuous image of the compact set of unit vectors is therefore compact, as required for the compactness of the numerical range.
+- atom: lin.spectral.normal
+  capability: apply
+  reason: For a normal matrix the final step uses an orthonormal basis of eigenvectors and weights $|c_j|^2$ to describe every convex combination of eigenvalues.
 proves: lin.inequalities.numerical-range
 parts:
 - id: idea

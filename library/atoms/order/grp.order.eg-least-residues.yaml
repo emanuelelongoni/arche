@@ -15,3 +15,13 @@ source:
   last: 473
 references:
 - grp.homs.homomorphism
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: read
+  reason: The equation $\pi(s(C))=C$ is exactly the statement that $s$ is a right inverse of $\pi$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the additive group $\mathbb{Z}/n$ and the reduction of classes, including $[n-1]+[1]=[0]$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The counterexample $s([n-1])+s([1])=n$ against $s([0])=0$ tests the product-preserving definition of homomorphism.

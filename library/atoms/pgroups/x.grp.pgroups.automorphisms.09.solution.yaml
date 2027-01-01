@@ -37,6 +37,28 @@ references:
 - grp.products.holomorph
 - tech.pin-down-a-map-by-generator-images
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The units modulo $m$ form a group and give the possible multipliers $u$ and their number $\varphi(m)$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It identifies $\varphi(m)$ as the number of units modulo $m$, so $|A_m|=m\varphi(m)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The power $r^u$ has order $m$ exactly when $u$ is coprime to $m$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism preserves the order of $r$, forcing its image $r^u$ to have order $m$.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: A non-abelian group of order $8$ is $D_4$ or $Q_8$, and the latter has only one involution, so $A_4\cong D_4$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The maps $f_{u,b}$ are checked to form exactly the automorphism group $\operatorname{Aut}(D_m)$, isomorphic to $A_m$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Since $(1,1)$ and the maps $(v,0)$ with $v$ a unit generate $A_8$, an element is central exactly when it commutes with those generators.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (d); [[tech.realise-inside-a-concrete-group]]: the

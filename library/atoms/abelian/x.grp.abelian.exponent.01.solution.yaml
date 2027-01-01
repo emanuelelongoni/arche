@@ -30,6 +30,31 @@ references:
 - grp.zoo.d4
 - grp.zoo.s4
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: Each exponent is obtained as the least positive integer killing every element and is then compared with the largest element order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts a power being the identity into divisibility of the order, which is used to say that every order divides $30$ and to determine the least exponent.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The componentwise power $(g^a,h^b)^{30}=(e,e)$ and the pair $(g,h)$ are computed in the direct product.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives the order of a pair as the least common multiple of the two orders, so $(g,h)$ has order $\operatorname{lcm}(6,10)=30$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The four rotations and four reflections have orders $1,4,2,4$ and $2$, which yields the orders $1,2,4$ used for $D_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It lists the three double transpositions of order $2$ and the eight $3$-cycles of order $3$, which yields the orders $1,2,3$ used for $A_4$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (d) examines $S_4$ as the permutations of four points and sorts them by cycle type.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the orders $2,3,4$ of transpositions, $3$-cycles and $4$-cycles as the least common multiples of their cycle lengths.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]] in (a). Parts (b) to (d) read the orders off the known lists of elements.'

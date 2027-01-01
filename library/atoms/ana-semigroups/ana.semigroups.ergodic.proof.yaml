@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: The proof uses the semigroup $T(t)$ and its generator $A$ on a contraction evolution.
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The arguments use the inner product and norm of the Hilbert space $H$.
+- atom: ana.measure.projection
+  capability: apply
+  reason: The limit is the orthogonal projection $P$ onto the fixed space, and the complementary subspaces are used.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: The characterisation of fixed vectors uses the adjoint $C^*$.
+- atom: ana.measure.riesz
+  capability: apply
+  reason: The existence of the adjoint $T(t)^*$ comes from the representation of continuous linear functionals by scalar products.
 proves: ana.semigroups.ergodic
 parts:
 - id: idea

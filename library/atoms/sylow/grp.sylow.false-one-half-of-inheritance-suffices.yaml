@@ -15,3 +15,28 @@ source:
   first: 576
   last: 584
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes $N$ normal in $G$, so the definition of a normal subgroup is needed.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim says that $P$ is a $p$-subgroup, so the definition of $p$-subgroup is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim is about Sylow $p$-subgroups of $N$, of $G/N$ and of $G$, so the definition of a Sylow subgroup is needed.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The expression $PN/N$ needs the fact that $P$ times a normal subgroup $N$ is a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and, in the first witness, $S_3/A_3$ are groups by the quotient construction.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the index $[S_3:A_3]=2$ and, since $A_3$ has three elements, shows that $A_3$ has no subgroup of order $2$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet for $S_3$ supplies the orders of $S_3$ and $A_3$ and ensures that $S_3$ has a subgroup of order $2$.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: The subgroup $A_3$ is normal in $S_3$ by the criterion for a subgroup of index two.

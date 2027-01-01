@@ -12,6 +12,10 @@ source:
   last: 506
 references:
 - grp.solvable.supersolvable-subgroups-of-every-order
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The conclusion asserts that the group is supersolvable, so the reader needs the definition of a supersolvable group.
 relations:
 - relation: illuminates
   target: grp.abelian.clt-groups

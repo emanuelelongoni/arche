@@ -31,6 +31,16 @@ references:
 - grp.free.rank.proof-count-homs-to-c2
 - tech.abelianise
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: Statement 3 gives the number of homomorphisms to $C_p$ as $p^{3 - \operatorname{rank}(E_p)}$.
+- atom: lin.systems.rank
+  capability: read
+  reason: The formula $p^{3 - \operatorname{rank}(E_p)}$ requires the notion of the rank of the exponent matrix.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The proof determines the values of the rank by inspecting the rows of $E_p$ modulo each prime, using that row rank is the rank of the matrix.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.abelianise]].'

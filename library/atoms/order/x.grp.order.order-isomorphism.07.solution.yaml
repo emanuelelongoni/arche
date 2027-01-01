@@ -15,6 +15,10 @@ techniques: []
 references:
 - grp.order.order-isomorphism
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The solution inserts the comparison $g(f(x)) \le g(f(y))$ and concludes that a composite of two anti-isomorphisms is an order isomorphism by the defining iff.
 annotations:
   technique_note:
   - None from the registry. The step applies the definition of an order embedding to $g$ at the points

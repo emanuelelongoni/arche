@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The question asks for a monoid $M$ with neutral element $e$ and for a subset that is itself a monoid under the restricted operation.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The subset $N$ must be closed under the operation of $M$ before the restricted operation is considered.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Part (b) concerns the neutral element $f$ of $N$ and its relation to the neutral element $e$ of $M$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (b) asks what follows if $f$ has a left or a right inverse in $M$.

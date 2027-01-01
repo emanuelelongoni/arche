@@ -15,3 +15,13 @@ source:
 refutes: grp.abelian.false-same-order-and-exponent-isomorphic
 references:
 - grp.abelian.isomorphism-criterion
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The two groups $C_4\times C_4$ and $C_4\times C_2\times C_2$ are external direct products, so the direct product construction is needed to compare them.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: To see that both groups have exponent $4$, the witness uses what the exponent of a group means.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The contrast between $4$ and $8$ solutions of $x^2=e$ is the count of the elements killed by $2$ in the two products of cyclic groups.

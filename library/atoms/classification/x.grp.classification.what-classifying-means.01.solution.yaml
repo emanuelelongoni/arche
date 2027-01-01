@@ -26,6 +26,19 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The unique subgroup of order $d$ in $C_{16}$ is the set of elements with $x^d=e$, so its generators are the elements of order $d$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The values $1,1,2,4,8$ are the numbers of generators of the cyclic subgroups of orders $1,2,4,8,16$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(a,b)$ is the least common multiple of the orders of $a$ and $b$, which gives the counts in the two direct products.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Since the three rows of element-order counts differ, this theorem says that no two of the groups are isomorphic.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

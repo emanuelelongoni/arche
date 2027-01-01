@@ -23,6 +23,34 @@ references:
 - grp.classification.eg-order-16-families
 - grp.pgroups.order-p-fourth-abelian-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The proof uses the elements $r,s,r^2$ of $D_4$, including the displayed relation $s r^2 s^{-1}=r^{-2}$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Part (b) works in $D_8$, where the powers of $r$ and the element $s$ determine the centralisers and the conjugation.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle s,r^2\rangle$ has index $2$ in $D_4$, hence is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof verifies normality of the displayed product subgroup and of $\langle r^2\rangle$ by conjugation.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Conjugation and centralisers in $C_2\times D_4$ are computed coordinate by coordinate.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The values $C_2\times\langle s,r^2\rangle$ and $\langle r\rangle$ are the centralisers asked for.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: To show the chosen subgroups are not central, the proof exhibits an element they do not commute with.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The computations use the orders of the subgroups to get the indices $2$.
+- atom: grp.pgroups.normal-of-order-p-squared
+  capability: apply
+  reason: Part (d) uses the theorem's bound $[G:C_G(N)]\le2$ when $p=2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

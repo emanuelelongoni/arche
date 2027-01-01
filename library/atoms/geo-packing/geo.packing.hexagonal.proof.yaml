@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: The proof bounds the upper density of a packing of unit discs and compares it with the density of the lattice packing.
+- atom: geo.motions.space
+  capability: read
+  reason: The argument uses distances between centres and angles between the three directions from $x$ to $p,q,q'$ in the Euclidean plane.
+- atom: lin.volume.plane
+  capability: apply
+  reason: The area of the fundamental parallelogram of the lattice with basis $(2,0),(1,\sqrt3)$ is used as $2\sqrt3$.
 proves: geo.packing.hexagonal
 parts:
 - id: idea

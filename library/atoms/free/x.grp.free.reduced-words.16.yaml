@@ -23,3 +23,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: The question requires multiplying the displayed matrices to form words, powers and products of matrices.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: The words are allowed to contain the inverses of $A$ and $B$, and the question compares a matrix with $I$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (a) asks for $A^k$ and $B^k$ for every integer $k$, including negative $k$.
+- atom: grp.free.word
+  capability: read
+  reason: The notation $M(w)$ denotes the value of a word $w$ that is a product of $A$, $B$ and their inverses.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Parts (c) and (d) ask about non-empty reduced words and about a word reducing to two different reduced words.

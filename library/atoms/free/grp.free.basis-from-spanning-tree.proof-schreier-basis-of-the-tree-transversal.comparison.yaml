@@ -18,3 +18,16 @@ source_proof_group:
 - grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive
 - grp.free.basis-from-spanning-tree.proof-schreier-basis-of-the-tree-transversal
 references: []
+requires:
+- atom: grp.free.basis-from-spanning-tree.proof-schreier-basis-of-the-tree-transversal
+  capability: apply
+  reason: The comparison identifies this as the Schreier-basis proof, which covers complete graphs only and rests on the previous lesson's four-case cancellation between two Schreier generators.
+- atom: grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive
+  capability: apply
+  reason: The comparison identifies this as the spanning-tree proof, where a step outside the tree is not the inverse of a step inside it.
+- atom: grp.free.walks-in-folded-graphs
+  capability: read
+  reason: The comparison says the spanning-tree proof pays for its shorter bookkeeping by using the language of walks in folded graphs.
+- atom: grp.free.coset-graph
+  capability: read
+  reason: The claim that the spanning-tree proof also proves the complete-graph case by taking $\Delta = \Gamma_H$ uses the coset graph $\Gamma_H$.

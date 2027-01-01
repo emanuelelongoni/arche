@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notation $\langle\rho\rangle$ and $\langle\rho^2,\sigma\rangle$ denotes generated subgroups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral groups $D_m$ and $D_{2n}$ with rotation $\rho$ and reflection $\sigma$ are defined there.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Both claims ask for semidirect decompositions.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) discuss normal subgroups and normal complements.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) says $E$ is isomorphic to $D_n$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (c) asks about a normal complement of $E$.

@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is normal in $G$, and the conclusions assert normality of subgroups in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/N$ is the quotient whose cyclicity and order are assumed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient $G/N$ is assumed cyclic.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The quotient $G/N$ is assumed to have finite order $n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion specifies subgroups with $[G:H]=d$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim is about subgroups $H$ of $G$ containing $N$.

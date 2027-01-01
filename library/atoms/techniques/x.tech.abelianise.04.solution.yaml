@@ -23,6 +23,22 @@ references:
 - grp.free.tietze
 - tech.abelianise.false-trivial-abelianisation-means-trivial
 - tech.change-the-presentation
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The exponent-sum calculation concerns the abelianisation, the quotient of the group by its derived subgroup.
+- atom: grp.free.presentation
+  capability: apply
+  reason: Each relator is the identity in $G$, so $a^2=b^{-3}$ and $a^3=b^{-5}$ may be used as equations in the group.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: For abelian targets, the images of generators satisfy exactly the exponent-sum relations, which identifies the abelianisation through the two rows $(2,3)$ and $(3,5)$.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The exponent-sum vectors form the rows of the integer relation matrix whose row span is quotiented out in the additive description.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The determinant $10 - 9 = 1$ makes the quotient of $\mathbb{Z}^2$ by that row span trivial, so the abelianisation is trivial.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]]: the generator $a$ is expressed through $b$ and eliminated.'

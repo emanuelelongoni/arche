@@ -38,6 +38,13 @@ references:
 - grp.sylow.order-pq
 - grp.sylow.order-pqr
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The lists are obtained by keeping divisors of $m=|G|/p^n$ that satisfy $n_p\equiv1\pmod p$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A Sylow $p$-subgroup is normal exactly when its listed count is $n_p=1$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

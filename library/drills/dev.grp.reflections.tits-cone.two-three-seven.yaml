@@ -17,17 +17,17 @@ piles:
       load: 2
       belief: Any relations may be prescribed.
     form: choice
-    question: Let $a,b,c$ have the square $e$. Which further prescription can force that some product has a smaller order than the one written down?
+    question: Let $a,b,c$ have the square $e$. Which further relations force that some product has a smaller order than the exponent written there?
     options:
-    - $ab$, $bc$, $ac$ have the orders $5$, $5$, $5$.
-    - $ab$, $bc$, $ac$ have the orders $2$, $2$, $2$, and $abc$ has the order $3$.
-    - $ab$ and $bc$ have the order $100$, and for $ac$ nothing is prescribed.
+    - $(ab)^5 = (bc)^5 = (ac)^5 = e$
+    - $(ab)^2 = (bc)^2 = (ac)^2 = (abc)^3 = e$
+    - $(ab)^{100} = (bc)^{100} = e$, and nothing for $ac$
     answer: 1
     notes:
     - This is a table of orders for pairs, and every such table is possible.
-    - If all three commute, then $(abc)^2 = a^2b^2c^2 = e$, so with $(abc)^3 = e$ one gets $abc = e$.
+    - From $(ab)^2 = e$ one gets $ab = ba$, and the same for the other pairs. So $(abc)^2 = a^2b^2c^2 = e$, and with $(abc)^3 = e$ this gives $abc = e$.
     - This is also a table of orders, with $\infty$ at one place.
-    explanation: The theorem speaks only of the orders of products of two generators.
+    explanation: The theorem allows any table of orders for the products of two generators. It says nothing about further relations.
     lean:
       status: open
       scope: To be written.
@@ -96,10 +96,10 @@ piles:
     - $2, 4, 5$
     answer: 1
     notes:
-    - The three angles add up to $180^\circ$. The rooms are equal triangles that fill the plane.
-    - The angles add up to more than $180^\circ$. The rooms fill a sphere, and there are $120$.
-    - The angles add up to $171^\circ$.
-    explanation: The tool of the page shows all three.
+    - The three angles add up to $180^\circ$. The sum $\delta$ of the three basis vectors has $B(\delta,\delta) = 0$, so the group is infinite.
+    - The angles add up to $186^\circ$. The determinant of $B$ is $\frac34 - \cos^2 36^\circ > 0$, so $B$ is a scalar product and the group is finite. By Girard's formula the area of a triangle on the unit sphere is the excess of its angles over $180^\circ$, in radians. Here this is $6^\circ$, so $\frac\pi{30}$. The whole sphere has the area $4\pi$, so there are $120$ rooms.
+    - The angles add up to $171^\circ$. The determinant of $B$ is $\frac12 - \cos^2 36^\circ < 0$, so $B$ is no scalar product and the group is infinite.
+    explanation: The group is finite exactly if $B$ is a scalar product, and for three letters this holds exactly if the angles $\frac{180^\circ}m$ add up to more than $180^\circ$.
     lean:
       status: open
       scope: To be written.

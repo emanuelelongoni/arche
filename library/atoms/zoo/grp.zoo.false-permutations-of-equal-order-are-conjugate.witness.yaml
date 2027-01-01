@@ -13,6 +13,16 @@ source:
 refutes: grp.zoo.false-permutations-of-equal-order-are-conjugate
 references:
 - grp.zoo.s4-cycle-types
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definition of a cycle explains the displayed permutation notation used for the two elements of $S_4$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The witness turns on the two permutations having different cycle types, so the formal definition of cycle type is needed.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The data for $S_4$ give both displayed permutations order $2$ and place different cycle types in different conjugacy classes.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B5.lean
   declaration: Arche.Lessons.Sol.L8.B5.equalOrderWitness

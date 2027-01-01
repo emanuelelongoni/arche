@@ -15,3 +15,19 @@ references:
 - grp.cosets.index-two-normal
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.permutations.small-index-in-an
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The step from a subgroup of order $30$ in $A_5$ to index $2$ uses the order of $A_5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes a subgroup of order $30$ in $A_5$ have index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal by the theorem.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The theorem gives that $A_5$ is simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The exclusion of a normal subgroup of order $30$ uses what it means for $A_5$ to be simple.

@@ -22,34 +22,35 @@ Can you find a word in $a$, $b$ and their inverses with this result? Could anoth
 
 What does a letter do if it is multiplied from the left? The matrix $a$ adds twice the second row to the first one. The matrix $b$ adds twice the first row to the second one. So $a^n$ changes only the first row, and $b^n$ only the second.
 
-It is enough to watch the first column. For a column $(x,y)$
+First watch only the first column. For a column $(x,y)$
 $$a^n \colon (x,y) \mapsto (x + 2ny,\ y), \qquad b^n \colon (x,y) \mapsto (x,\ y + 2nx) .$$
 
 :::pause
-The first column is $(-19,-8)$. Was the last step more likely a power of $a$ or of $b$? Undo it so that the entry becomes as small as possible, and go on.
+The first column is $(-19,-8)$. Was the last step more likely a power of $a$ or of $b$? Compare the absolute values. Undo the step so that the absolute value of the entry becomes as small as possible, and go on.
 +++
-The first entry is the larger one, so it was changed last, by a power of $a$. $a^{-1}$ gives $(-19+16, -8) = (-3,-8)$. Now the second entry is the larger one. $b^{-1}$ gives $(-3,-8+6) = (-3,-2)$. Then $a^{-1}$ gives $(-3+4,-2) = (1,-2)$, and $b$ gives $(1,0)$.
+The first entry has the larger absolute value, $19 > 8$, so it was probably changed last, by a power of $a$. $a^{-1}$ gives $(-19+16, -8) = (-3,-8)$. Now the second entry has the larger absolute value, $8 > 3$. $b^{-1}$ gives $(-3,-8+6) = (-3,-2)$. Then $a^{-1}$ gives $(-3+4,-2) = (1,-2)$, and $b$ gives $(1,0)$.
 :::
 
 We have multiplied by $b\,a^{-1}b^{-1}a^{-1}$ and come to a matrix with the first column $(1,0)$. Its determinant is $1$, so it is $\begin{pmatrix}1&t\\0&1\end{pmatrix}$. If one does the same steps with the second column $(12,5)$, one gets $(2,5)$, $(2,1)$, $(0,1)$, $(0,1)$. So $t = 0$, and
 $$\begin{pmatrix}-19&12\\-8&5\end{pmatrix} = a\,b\,a\,b^{-1} .$$
 
-This is [the algorithm of Euclid](/atom/nt.division.euclid), only with even multiples.
+This is a variant of [the algorithm of Euclid](/atom/nt.division.euclid). Only even multiples are subtracted, and the remainders may be negative.
 
 ::live grp-free/jump
 
 ## Where is the point?
 
-The word was read off without any choice. At each step the larger entry told which letter came last. *So a second word could only exist if the larger entry could lie.* Can it?
+At each step we compared the two absolute values and concluded whether the reduced word begins with a power of $a$ or with one of $b$. This is the block that was applied last. *Can the comparison lie?*
 
-Divide the plane into [two parts][^cones],
+Mark [two parts][^cones] of the plane,
 $$A = \{(x,y) : |x| > |y|\}, \qquad B = \{(x,y) : |x| < |y|\} .$$
+They have no common point. The points with $|x| = |y|$ belong to neither.
 
 [^cones]: ![cones]
-  $A$ is the dark part, left and right. The point $(1,0)$ jumps with $b^{-1}$, $a$, $b$, $a$. Its distance from the middle is drawn too small.
+  $A$ is the shaded part, left and right. The point $(1,0)$ jumps with $b^{-1}$, $a$, $b$, $a$. Its distance from the middle is drawn too small.
 
 :::write jump proof | Every power jumps over
-Let $n \neq 0$ be a whole number. Show that $a^n$ carries every point of $B$ into $A$, and $b^n$ every point of $A$ into $B$.
+Let $n \neq 0$ be an integer, positive or negative. Show that $a^n$ carries every point of $B$ into $A$, and $b^n$ every point of $A$ into $B$.
 +++ hint
 How small can $|x + 2ny|$ be if $|x| < |y|$?
 +++
@@ -63,14 +64,16 @@ Now take a reduced word such as $a^{3}b^{-1}a^{2}$, that begins and ends with a 
 :::pause
 And if the word begins or ends with a power of $b$, as $b\,a$ or $b^2ab$ do?
 +++
-Conjugate it by a power of $a$. If $w = e$, then also $a^rw\,a^{-r} = e$. Choose $r \neq 0$ so that $a^r$ does not cancel with a power of $a$ at the beginning of $w$, nor $a^{-r}$ with one at the end. At most two values of $r$ besides $0$ are forbidden. Then $a^rwa^{-r}$ begins and ends with a power of $a$, and we know that it is not $e$.
+Conjugate it by a power of $a$. If $w = e$, then also $a^rw\,a^{-r} = e$. Choose $r \neq 0$. If $w$ begins with the block $a^i$, let also $r + i \ne 0$. If $w$ ends with the block $a^j$, let also $j - r \ne 0$. At most two values of $r$ besides $0$ are forbidden. Then a power of $a$ other than $e$ is left at both ends. So, after cancelling, $a^rwa^{-r}$ begins and ends with a power of $a$, and we know that it is not $e$.
 :::
+
+*Now we also see that the way of reading a word never fails.* Let a matrix come from a reduced word, and let its first column be $(x,y)$ with $y \ne 0$. This column is the image of $(1,0)$. Powers of $a$ at the end of the word leave $(1,0)$ alone. After them the point jumps with each block, first into $B$, then into $A$, and so on. So the larger absolute value tells whether the last block was a power of $a$ or of $b$. If it was $a^n$, the point was in $B$ before, so undoing it makes the absolute value of the first entry smaller than $|y|$. Only one power of $a$ does this, for two of them give results that differ by at least $2|y|$. For $b^n$ it is the same with the entries exchanged. In the end the first column is $(1,0)$. Then $\begin{pmatrix}1&q\\0&1\end{pmatrix} = a^{q/2}$ is left, and one reads this last power from the second column.
 
 :::atom grp.free.sanov-subgroup | Two shears
 Let $m$ be a real number with $|m| \ge 2$. Then $\begin{pmatrix}1&m\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\m&1\end{pmatrix}$ obey no relation. They are a free basis of the group that they generate.
 :::
 
-For $m$ in place of $2$ the calculation is the same. So matrices with whole numbers contain [a free group on two letters](/read/dev.grp.free.universal-property.two-commands), and with it also [free groups on a hundred letters](/read/dev.grp.free.schreier-index-formula.ten-by-ten).
+For $m$ in place of $2$ the calculation is the same. So the group of the $2 \times 2$ matrices with integer entries and determinant $1$ contains [a free group on two letters](/read/dev.grp.free.universal-property.two-commands), and with it also [free groups on a hundred letters](/read/dev.grp.free.schreier-index-formula.ten-by-ten).
 
 :::recall guess
 The word is $abab^{-1}$, and it is the only one. If two different reduced words gave the same matrix, the one times the inverse of the other would be a relation.
@@ -80,13 +83,13 @@ The word is $abab^{-1}$, and it is the only one. If two different reduced words 
 
 ## With one in place of two
 
-Do $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\1&1\end{pmatrix}$ obey no relation either? Call them $S$ and $T$. They do not commute, and all their powers are different. Inside a free group this would be enough: [two elements with a relation are powers of one element there](/read/dev.grp.letters.one-relation.same-twelve), and so they commute.
+Do $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\1&1\end{pmatrix}$ obey no relation either? Call them $S$ and $T$. They do not commute, and both have infinite order, since beside the diagonal of the $n$-th power stands $n$. Inside a free group this would be enough: [two elements with a relation are powers of one element there](/read/dev.grp.letters.one-relation.same-twelve), and so they commute.
 
 :::pause no
 Is that right? Calculate $S\,T^{-1}S$ and its square.
 +++
 $$S\,T^{-1}S = \begin{pmatrix}0&1\\-1&0\end{pmatrix}, \qquad (S\,T^{-1}S)^2 = \begin{pmatrix}-1&0\\0&-1\end{pmatrix} .$$
-This is a quarter turn. So $(S\,T^{-1}S)^4 = e$, and there is a relation.
+So $S\,T^{-1}S$ is a quarter turn, and its square is a half turn. Hence $(S\,T^{-1}S)^4 = e$, and there is a relation.
 :::
 
 :::atom grp.free.false-unipotent-pair-is-free | With the number one
@@ -99,17 +102,17 @@ Where does the proof break? With $1$ one has only $|x + ny| \ge |n||y| - |x|$, a
 
 ## The game in general
 
-We never used that $a$ and $b$ are matrices. We used only two parts and the jumps.
+We never used that $a$ and $b$ are matrices. We used only two parts, not empty and without a common point, and the jumps.
 
 :::atom grp.free.ping-pong | Table tennis
-Let a group act on a set, and let $A$ and $B$ be two subsets that are not empty and have no common point. Let $a^n$ carry all of $B$ into $A$ for every whole number $n \neq 0$, and $b^n$ all of $A$ into $B$ for every $n \ne 0$. Then $a$ and $b$ obey no relation.
+Let a group act on a set, and let $A$ and $B$ be two subsets that are not empty and have no common point. Let $a^n$ carry all of $B$ into $A$ for every integer $n \neq 0$, positive or negative, and let $b^n$ carry all of $A$ into $B$ for every integer $n \ne 0$. Then $a$ and $b$ obey no relation.
 :::
 
 This is called the [*ping-pong lemma*][^klein]. The whole art is to find the two parts.
 
-[^klein]: *Often there is a part for each letter and one for each inverse*, four in all. If $a$ carries everything outside one of its parts into its other one, one needs to test only $a$ and not its powers. This is [another form of the theorem](/atom/grp.free.ping-pong-on-generators).
+[^klein]: *Often there is a part for each letter and one for each inverse*, say $A^+, A^-, B^+, B^-$. No two of the four may have a common point, and some point has to lie outside all four. If $a$ carries everything outside $A^-$ into $A^+$, and $b$ everything outside $B^-$ into $B^+$, this is enough. One need not test the powers. This is [another form of the theorem](/atom/grp.free.ping-pong-on-generators).
 
-The condition has to hold for *all* powers. It would be nice if one could test only $a$, $a^{-1}$, $b$, $b^{-1}$.
+The condition has to hold for *all* powers with an exponent other than $0$, also for the negative ones. It would be nice if one could test only $a$, $a^{-1}$, $b$, $b^{-1}$.
 
 :::atom grp.free.false-ping-pong-checked-on-generators-only | Only the letters
 "It is enough that $a$ and $a^{-1}$ carry $B$ into $A$, and $b$ and $b^{-1}$ carry $A$ into $B$."
@@ -125,7 +128,7 @@ Check that $a$ and $a^{-1}$ carry positive numbers to negative ones, and that $a
 If $z > 0$, then $-\frac1{z+1} < 0$. Solving $w = -\frac{1}{z+1}$ for $z$ gives $a^{-1}(w) = -\frac{1+w}{w}$, and this is negative for $w > 0$. Next $a(a(z)) = -\frac{1}{1 - \frac1{z+1}} = -\frac{z+1}{z}$, and this is $a^{-1}(z)$. So $a^2 = a^{-1}$ and $a^3$ is the identity.
 :::
 
-The point may stay in $A$ after $a\,a$ or come back to $B$. Of that the four conditions say nothing.
+Here $a\,a$ still carries $B$ into $A$, but $a\,a\,a$ does not. In general the four conditions do not say where a point of $B$ is after $a\,a$. It can be in $A$, as here. It can be in $B$: let $a = b$ exchange the only point of $A$ with the only point of $B$. And it can be in neither of them. For example, let $a(m) = m + 1$ on $\mathbb Z$, let $B$ consist of the multiples of $4$ and $A$ of the odd numbers, and let $b$ exchange $4k$ with $2k + 1$ for each integer $k$ and leave the other integers alone. Then $a$ and $a^{-1}$ carry $B$ into $A$, and $b = b^{-1}$ carries $A$ to $B$. But $a\,a$ carries $4k$ to $4k + 2$, which is in neither set.
 
 ::drills play
 
@@ -134,20 +137,20 @@ The point may stay in $A$ after $a\,a$ or come back to $B$. Of that the four con
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To show that two elements obey no relation, watch a point. If each power of $a$ throws it to one side and each power of $b$ to the other one, no word can bring everything back.
-- For the matrices with the number $2$ the two sides are $|x| > |y|$ and $|x| < |y|$. The larger entry tells the last letter, so one can read the word from the matrix.
+- To show that $a$ and $b$ obey no relation, find two parts $A$ and $B$ that are not empty and have no common point. If every $a^n$ with $n \ne 0$ carries all of $B$ into $A$, and every $b^n$ with $n \ne 0$ all of $A$ into $B$, then every reduced word that is not empty moves some point.
+- For the matrices with the number $2$ the two sides are $|x| > |y|$ and $|x| < |y|$. As long as the lower entry of the first column is not $0$, comparing the absolute values tells whether the reduced word begins with a power of $a$ or of $b$. The two entries with their signs tell which power. At $(1,0)$ one reads what is left, a power of $a$, from the second column.
 - With $1$ in place of $2$ there is a relation. Not to commute and to have infinite order is not enough.
-- All powers must be tested, not only the letters.
+- For these two parts all powers with an exponent other than $0$ must be tested, not only the letters.
 :::
 
 :::write from-memory proof | The game, from memory
-Let a group act on a set with two parts $A$ and $B$ that are not empty and have no common point. Let $a^n$ carry $B$ into $A$ and $b^n$ carry $A$ into $B$ for every whole number $n \ne 0$. Show without looking back that no reduced word in $a$ and $b$ except the empty one is $e$.
+Let a group act on a set with two parts $A$ and $B$ that are not empty and have no common point. Let $a^n$ carry $B$ into $A$ and $b^n$ carry $A$ into $B$ for every integer $n \ne 0$, positive or negative. Show without looking back that no reduced word in $a$ and $b$ except the empty one is $e$.
 +++ hint
 First take words that begin and end with a power of $a$.
 +++
 Let $w$ begin and end with a power of $a$, and let $p$ be a point of $B$. The last block carries $p$ into $A$, the next one into $B$, and so on by turns. The first block is a power of $a$, so $wp$ lies in $A$. As $p$ does not, $w \neq e$.
 
-Let $v$ be any other reduced word that is not empty. Choose $r \ne 0$ such that $a^r$ does not cancel completely with a power of $a$ at the beginning of $v$, nor $a^{-r}$ with one at its end. Each end forbids at most one $r$. Then $a^rva^{-r}$ begins and ends with a power of $a$, so it is not $e$. And if $v$ were $e$, it would be $e$ too.
+Let $v$ be any other reduced word that is not empty. Choose $r \ne 0$, and if $v$ begins with the block $a^i$, let $r + i \ne 0$, and if it ends with the block $a^j$, let $j - r \ne 0$. Each end forbids at most one $r$. Then after cancelling $a^rva^{-r}$ begins and ends with a power of $a$, so it is not $e$. And if $v$ were $e$, it would be $e$ too.
 :::
 
 ## Problems
@@ -181,11 +184,11 @@ Let $\Gamma$ be the group that the matrices $a$ and $b$ of the opening generate.
 +++ hint
 You may calculate with remainders, or use that $\Gamma$ is free.
 +++
-(b) $\Gamma$ is a free group. The powers of $g \ne e$ form a subgroup of it. This is free and not trivial, so it is infinite.
+(b) $\Gamma$ is a free group. The powers of $g \ne e$ form a subgroup of it. [Every subgroup of a free group is free](/read/dev.grp.free.basis-from-spanning-tree.even-words). So this one is free, and it is not trivial, so it is infinite. If $g^n = e$ for some $n \ne 0$, it would be finite.
 
 (a) The square of this matrix is the identity, so (b) excludes it. One can also see it with remainders. In $a$, $b$ and their inverses the entries on the diagonal leave the remainder $1$ on division by $4$, and the others are even. If two matrices have this property, so has their product, for in $pp' + qr'$ the second term is divisible by $4$, and in $pq' + qs'$ both are even. But $-1$ leaves the remainder $3$.
 
-(c) Let $g$ in $\Gamma$ commute with all of $\Gamma$. The group is free with the free basis $a$, $b$. [What commutes with $a$ and is not $e$ is a power of the same element as $a$](/read/dev.grp.letters.one-relation.same-twelve), and as $a$ is a letter, it is a power of $a$. So $g$ is a power of $a$. In the same way it is a power of $b$. But no power of $a$ other than $e$ is a power of $b$.
+(c) Let $g$ in $\Gamma$ commute with all of $\Gamma$. The group is free with the free basis $a$, $b$. [As $g$ and $a$ commute, they are powers of one element](/read/dev.grp.letters.one-relation.same-twelve), say $a = t^i$ and $g = t^j$. Because $a$ and $b$ are a free basis, there is a homomorphism $f$ to $\mathbb Z$ with $f(a) = 1$ and $f(b) = 0$. So $1 = i\,f(t)$, hence $i = \pm1$, and $g$ is a power of $a$. In the same way it is a power of $b$. But no power of $a$ other than $e$ is a power of $b$.
 :::
 
 ::problem x.grp.free.ping-pong.15

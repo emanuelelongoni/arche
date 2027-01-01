@@ -19,3 +19,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Every statement concerns the semidirect products $N \rtimes_\varphi H$ and $N \rtimes_\psi H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statements use the kernels of homomorphisms $\varphi$ and $\psi$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The homomorphisms have codomain $\operatorname{Aut}(N)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The statements compare the groups by isomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) assumes that $H$ is cyclic.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Parts (d) and (e) use the orders $|N|$, $|H|$ and the sizes of the kernels.

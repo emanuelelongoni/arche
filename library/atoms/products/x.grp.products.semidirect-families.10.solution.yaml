@@ -30,6 +30,34 @@ references:
 - grp.zoo.s4
 - tech.compare-sizes-to-force-equality
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The descriptions and orders of the affine groups of lines and their translations are used in parts (a) and (b).
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: Part (c) uses that $AGL_2(\mathbb{F}_2)$ consists of the affine maps of $\mathbb{F}_2^2$ and has four translations.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The solution views each group as a subgroup of the group of all permutations and records it inside $S_m$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In $\mathbb{F}_4$ every element satisfies $x+x=0$, which makes each non-zero translation a product of two transpositions.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The argument uses that a product of two transpositions is even and that a $3$-cycle is even.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Since every element of $\operatorname{Aff}(\mathbb{F}_4)$ is even and there are $12=|A_4|$ of them, the image is $A_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A nonidentity element of $\mathbb{F}_4^\times$, a group of order $3$, has order $3$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Part (c) uses the value $(4-1)(4-2)=6$ for the order of $GL_2(\mathbb{F}_2)$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It identifies $V$ with the identity and the three double transpositions, which are exactly the images of the translations.
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]]; [[tech.compare-sizes-to-force-equality]].'

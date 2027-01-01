@@ -32,6 +32,28 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.identify-a-quotient-by-a-surjection
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Part 4 supplies the isomorphism $HK/K\cong H/(H\cap K)$ used in the finite obstruction.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The obstruction uses that isomorphic groups have the same order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The construction forms the quotient $G/K$ and compares it with $G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The shift $\sigma$ is shown to have image $G$ and kernel $K$, so the first isomorphism theorem gives $G/K\cong G$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The map $\sigma(x_1,x_2,x_3,\dots)=(x_2,x_3,\dots)$ is checked to be a homomorphism and its kernel is identified.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The coordinatewise group of finitely supported sequences with entries in $\mathbb{Z}/2\mathbb{Z}$ is built by the direct sum construction.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In the abelian group $G$, the subgroup $K$ is automatically normal, so it can serve as the required $K$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: a statement whose proof is a count is tested on an infinite

@@ -21,6 +21,13 @@ references:
 - grp.permutations.cayley
 - lesson.grp.actions.orbit-stabiliser
 - x.grp.actions.orbit-stabiliser.16
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit of $e$ under conjugation is computed from $g e g^{-1} = e$, so it is a singleton.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity is checked by the existence of an element carrying any chosen point to any other, as in the calculation for left multiplication.
 annotations:
   technique_note:
   - None from the registry. Each part computes one orbit from the definition of the action.

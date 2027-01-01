@@ -15,3 +15,10 @@ source:
 refutes: tech.count-two-ways.false-double-coset-size
 references:
 - grp.actions.orbits-on-cosets-are-double-cosets
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness works in $S_3$ and multiplies its elements, so it uses the group operation as composition of permutations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)$, $(1\,3)$, $(1\,3\,2)$ and $(2\,3)$ are read in cycle notation, showing the four products in $HgK$.

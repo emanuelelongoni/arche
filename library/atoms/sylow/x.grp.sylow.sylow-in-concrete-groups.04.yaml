@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the group $GL_3(\mathbb{F}_2)$ whose order and Sylow subgroups are asked for.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes what a Sylow $2$-subgroup of $GL_3(\mathbb{F}_2)$ is.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It fixes the normalisers whose orders are asked for.

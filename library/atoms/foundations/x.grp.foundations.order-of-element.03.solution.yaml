@@ -23,6 +23,19 @@ references:
 - grp.foundations.distinct-powers
 - grp.foundations.eg-orders-of-units-mod-15
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The solution lists the units modulo $16$ and modulo $20$ and computes inside those two groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It assigns orders $1$, $2$ and $4$ to the listed units by testing their powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For $3, 5, 11, 13$ modulo $16$, the solution concludes from their fourth power being $1$ that the order divides $4$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The final paragraph uses the proposition that the number of different powers of $g$ is $|g|$ to rule out an element whose powers fill a group of $8$ elements.
 annotations:
   technique_note:
   - None from the registry. The orders are computed from the definition, and the last question is settled by the

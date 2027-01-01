@@ -16,3 +16,7 @@ task:
   form: compute
 references:
 - grp.order.generated-from-below
+requires:
+- atom: grp.order.generated-from-below
+  capability: read
+  reason: The question explicitly asks for the stages $A_0, A_1, \dots$ in the construction defined there.

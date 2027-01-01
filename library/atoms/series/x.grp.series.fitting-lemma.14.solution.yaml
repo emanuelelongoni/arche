@@ -56,6 +56,34 @@ references:
 - grp.series.eg-power-maps-on-cyclic-groups
 - tech.iterate-until-the-chain-stabilises
 - tech.tabulate-and-guess
+requires:
+- atom: grp.series.eg-power-maps-on-cyclic-groups
+  capability: apply
+  reason: The rows of the table for $C_{12}$ are taken from this example of the map $x \mapsto x^k$ on a cyclic group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Iterating $f_p$ through $f_p^j(x)=x^{p^j}$ uses the laws of integer powers.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: The assertion that $f_p$ is normal uses the definition of a normal endomorphism before Fitting's lemma is invoked.
+- atom: grp.series.fitting-lemma
+  capability: apply
+  reason: Fitting's lemma is used to write $A=H\times K$ and to say that $f_p$ is injective on $H$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It identifies $\ker f_p^j$ with the elements whose order divides $p^j$ and is used again when the order of $h^{d/p}$ is computed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The least $n$ is read from the largest element order and $d$ is the order of $h$ in the proof.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The equality $|\operatorname{im} f_p^j| = |A| / |\ker f_p^j|$ follows from the first isomorphism theorem.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counts of solutions of $x^2=e$, $x^4=e$ and $x^8=e$ in $C_4 \times C_6$ are made coordinatewise in the direct product.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It turns the absence of an element of order $5$ into injectivity of $f_5$ by way of a trivial kernel.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (a) and the conjecture; [[tech.iterate-until-the-chain-stabilises]],

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The problem asks to prove that $(U,\odot)$ is a group, so its proof must use the group axioms of closure, identity and inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question asks to prove that the residue classes form an abelian group, so it uses the defining commutation law for an abelian group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The conclusion that $(U,\odot)$ has order $\varphi(n)$ uses the meaning of the order of a group.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number $\varphi(n)$ in the statement is Euler's function counting the integers $1\le a\le n-1$ coprime to $n$.

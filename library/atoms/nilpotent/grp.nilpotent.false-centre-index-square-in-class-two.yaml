@@ -24,3 +24,22 @@ references:
 - grp.nilpotent.direct-product-of-sylows
 - grp.nilpotent.generalised-heisenberg
 - grp.nilpotent.series-of-products
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The false claim is about finite groups of class $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The index $[G:Z(G)]$ and the computation of the central elements $(u,v,w)$ use the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $p^3$ is asserted as an index of $Z$ in the constructed group.
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: It constructs the group from $U=\mathbb{F}_p$ and $V=W=\mathbb{F}_p^2$ with commutator $(0,0,uv'-u'v)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The observation that $G'=Z\cong C_p\times C_p$ is not cyclic uses the derived subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $G'=Z$ is not cyclic uses the definition of a cyclic group.

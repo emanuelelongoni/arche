@@ -12,3 +12,10 @@ source:
   last: 584
 references:
 - grp.permutations.normal-subgroups-of-sn
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim lists the normal subgroups of $S_n$, so the reader needs the conjugacy condition that defines normality.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim includes $A_n$ among the normal subgroups of $S_n$, so the reader needs the definition of the alternating group.

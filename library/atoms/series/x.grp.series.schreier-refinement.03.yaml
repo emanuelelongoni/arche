@@ -18,3 +18,16 @@ task:
   form: compute
 references:
 - grp.series.eg-grid-in-d4
+requires:
+- atom: grp.series.eg-grid-in-d4
+  capability: read
+  reason: The elements $r$ and $s$ and the notation for the grid in $D_4$ are fixed there.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: The labels $H_{i,j}$, $K_{j,i}$, $X_{i,j}$ and $Y_{i,j}$ for the cell $(1,1)$ come from the grid construction.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) asks for the cosets in $H_{1,1}/H_{1,2}$ and in $K_{1,1}/K_{1,2}$.
+- atom: grp.series.perspective-factors
+  capability: read
+  reason: Part (c) asks whether the two quotients are perspective.

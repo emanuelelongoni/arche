@@ -18,6 +18,28 @@ source:
   last: 257
 references:
 - grp.linear.false-normal-subgroups-of-gl-in-exceptional-case
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem classifies normal subgroups of $SL_n(F)$ and $GL_n(F)$, so the notion of a normal subgroup is used directly.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres $Z(SL_n(F))$ and $Z(GL_n(F))$ in statements 1 and 2 are the subsets named by this definition.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Statements 4 and 5 decide when $PGL_n(F)$ and $SL_n(\mathbb{F}_q)$ are simple.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: '$GL_n(F)$ is one of the three groups whose normal subgroups are classified.'
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: '$SL_n(F)$ and its centre appear throughout the alternatives for normal subgroups.'
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: '$PGL_n(F)$ and the quotient map $\pi$ are the group and notation used in statement 4.'
+- atom: grp.linear.exceptional-cases-solvable
+  capability: read
+  reason: The hypothesis that $(n, F)$ is not exceptional excludes the two cases identified in this theorem.
 relations:
 - relation: equivalent-to
   target: grp.linear.psl-simple

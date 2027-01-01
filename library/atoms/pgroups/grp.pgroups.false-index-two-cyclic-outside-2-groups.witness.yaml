@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-index-two-cyclic-outside-2-groups
 references:
 - grp.classification.false-index-two-cyclic-means-dihedral
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Since $4^2 \equiv 1 \pmod{15}$, the map $x \mapsto x^4$ is an automorphism of order $2$ of $C_{15}$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The witness is the group $\langle x \rangle \rtimes \langle y \rangle$ in which $y x y^{-1} = x^4$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The new group is told apart from $D_{15}$ by its centre, which contains $x^5$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: '$D_{15}$, with $y x y^{-1} = x^{-1}$ for a reflection $y$, is the group from which $G$ has to differ.'

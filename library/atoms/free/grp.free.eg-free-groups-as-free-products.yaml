@@ -13,3 +13,13 @@ source:
 references:
 - grp.free.false-z-squared-is-free
 - grp.free.free-product-presentation
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The alternating reduced sequences and the merging of adjacent powers of one factor use the definition and multiplication of a free product.
+- atom: grp.free.free-group
+  capability: read
+  reason: Writing each power as a run of equal letters and collecting runs back uses reduced words and free bases in a free group.
+- atom: grp.free.free-product-presentation
+  capability: apply
+  reason: The identifications of $\mathbb{Z}\ast\mathbb{Z}$ with $F_2$ and of $F_m\ast F_n$ with $F_{m+n}$ are consequence (a) of the presentation theorem for free products.

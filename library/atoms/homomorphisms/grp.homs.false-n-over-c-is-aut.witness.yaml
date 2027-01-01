@@ -13,3 +13,19 @@ source:
 refutes: grp.homs.false-n-over-c-is-aut
 references:
 - grp.homs.eg-n-over-c-in-d4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness takes $G=H=V_4$, whose abelian multiplication makes $N_G(H)=C_G(H)=V_4$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The symbol $N_G(H)$ in the equality $N_G(H)=C_G(H)=V_4$ denotes the normaliser of the subgroup $H$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The symbol $C_G(H)$ in the same equality denotes the centraliser of the subgroup $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion that the quotient $N_G(H)/C_G(H)$ is trivial uses the quotient of a group by a normal subgroup.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: The order of $\operatorname{Aut}(V_4)$ is $6$, which is contrasted with the trivial quotient.

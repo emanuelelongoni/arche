@@ -18,6 +18,19 @@ references:
 - grp.homs.inverse-of-isomorphism
 - grp.zoo.q-and-q-mod-z
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: It makes $f$ onto, as D uses, and makes equal size necessary rather than sufficient for an isomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It supplies the preservation of integer multiples that D uses, and hence the representation of $q/2$ as $mq$ in A.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: It shows line G is true for every isomorphism, independently of abelianness, since its inverse is again a homomorphism.
+- atom: set.size.same-size
+  capability: read
+  reason: It supplies the meaning of equal size behind the assessment that line C gives a necessary but not sufficient condition.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: being cyclic.'

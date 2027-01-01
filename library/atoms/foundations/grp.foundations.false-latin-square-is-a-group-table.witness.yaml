@@ -22,6 +22,16 @@ source:
   last: 557
 refutes: grp.foundations.false-latin-square-is-a-group-table
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The witness compares $(a \ast a) \ast b = e \ast b = b$ with $a \ast (a \ast b) = a \ast c = d$ to conclude that the operation is not associative.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The witness verifies that $e$ is a two-sided identity in the table, so the definition of a neutral element is used.
+- atom: grp.foundations.group
+  capability: read
+  reason: Failure of associativity shows that the operation is not a group operation, so the definition of a group is used.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B25.lean
   declaration: Arche.Lessons.Sol.L1.B25.latin_square_not_group

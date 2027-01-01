@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The tiling counts are added over the two cases for the last tile and over whether a long tile crosses the chosen place.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The equality $\gcd(F_m,F_{m+n})=\gcd(F_m,F_{m-1}F_n)$ and the descent to the indices $\gcd(m,n)$ and $0$ use the Euclidean algorithm for greatest common divisors.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From neighbouring Fibonacci numbers having no common divisor except $1$, Euclid's lemma changes $\gcd(F_m,F_{m-1}F_n)$ into $\gcd(F_m,F_n)$.
 proves: comb.count.fibonacci
 parts:
 - id: idea

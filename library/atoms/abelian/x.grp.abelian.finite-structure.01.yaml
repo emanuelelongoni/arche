@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The six groups are direct products such as $C_6 \times C_{10}$ and $C_4 \times C_{15}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Sorting the groups into isomorphism classes requires the notion of isomorphic groups and isomorphism class.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factors $C_6$, $C_{10}$ and $C_{60}$ and the other cyclic factors are cyclic groups of the stated orders.

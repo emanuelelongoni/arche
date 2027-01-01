@@ -54,6 +54,31 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.look-at-the-smallest-case
 - tech.tabulate-and-guess
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The second proof works with lifts of a generator and with equivalence of extensions, so the defining maps of an extension are used.
+- atom: grp.extensions.eg-extensions-of-c2-by-c2
+  capability: apply
+  reason: The row for $p=2$ in the table is the complete list of extensions of $C_2$ by $C_2$.
+- atom: grp.extensions.eg-c9-two-ways
+  capability: apply
+  reason: The row for $p=3$ in the table is supplied by the example of the extensions on $C_9$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The proof begins with the fact that a group of order $p^2$ is either $C_{p^2}$ or $C_p\times C_p$.
+- atom: grp.extensions.count-classes-on-a-middle-group
+  capability: apply
+  reason: The classes on $C_{p^2}$ and on $C_p\times C_p$ are counted by the theorem on classes living on one middle group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The description $x\mapsto ux$ with $u$ prime to $p$, and hence the diagonal image of order $p-1$, come from the automorphisms of a cyclic group.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: The matrix description of the automorphisms of $\mathbb{F}_p^2$ and their action on lines are supplied by the theorem on automorphism groups of small $p$-groups.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: On $C_{p^2}$ the uniqueness of the subgroup of order $p$ uses the subgroup lattice of a cyclic group.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]]; [[tech.distinguish-by-an-invariant]]

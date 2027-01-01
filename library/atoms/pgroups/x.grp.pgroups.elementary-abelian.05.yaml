@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The question gives $A$ a vector-space structure over $\mathbb{F}_p$ with addition equal to its group operation, so the reader needs the vector-space laws and what scalar multiplication requires.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Parts (a) and (b) use the prime field $\mathbb{F}_p$ as the field of scalars, so the reader needs that the residue classes modulo a prime $p$ form a field.
+- atom: ring.witt.field
+  capability: read
+  reason: Part (c) asks about a field with finitely many elements, so the reader needs the definition of a field, in which every nonzero element has an inverse.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (a) concludes that $A$ is elementary abelian, so the reader needs the defining property of an elementary abelian $p$-group.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (b) refers to the additive group of $\mathbb{Z}/p^2$, whose addition is the cyclic-group operation described for $\mathbb{Z}/p^2$.

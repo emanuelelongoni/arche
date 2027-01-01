@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ is assumed to be a finite $p$-group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis speaks of a subgroup of index $p$ in $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The desired conclusion is that $G$ is cyclic.

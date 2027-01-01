@@ -25,6 +25,16 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.products.goursat
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: The identification $H_p = H \cap A_p$ uses that $A_p$ is the subgroup of elements of $A$ of $p$-power order.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Part (a) applies primary decomposition to $H$ to express it as the internal direct product of the subgroups $H_p$ over the primes dividing $|H|$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: When $p$ divides $|A|$ but not $|H|$, the triviality of $H \cap A_p$ uses that the order of its elements would have to divide $|H|$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

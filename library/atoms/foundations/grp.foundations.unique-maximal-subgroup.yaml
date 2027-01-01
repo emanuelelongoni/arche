@@ -13,6 +13,13 @@ source:
 references:
 - grp.foundations.false-unique-maximal-subgroup-without-finiteness
 - grp.foundations.finitely-generated-has-maximal
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis says that $M$ is the only maximal subgroup of the finite group $G$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The conclusion says that every element outside $M$ generates $G$, and in particular that $G = \langle g\rangle$ for one element.
 relations:
 - relation: uses
   target: grp.foundations.finitely-generated-has-maximal

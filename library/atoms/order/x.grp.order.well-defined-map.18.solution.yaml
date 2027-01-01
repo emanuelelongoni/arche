@@ -29,6 +29,10 @@ references:
 - grp.order.eg-powers-of-two-mod-3
 - grp.order.well-defined-operation
 - tech.check-well-definedness
+requires:
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Part (a) uses the criterion that if $xz\equiv x'z$ under a change of representative, then multiplication passes to the classes modulo $4$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

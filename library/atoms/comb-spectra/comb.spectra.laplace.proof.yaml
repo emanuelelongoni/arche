@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: The proof rewrites the action of the Laplace matrix $L$ on a function and its quadratic form from the entries of the matrix.
+- atom: comb.graphs.graph
+  capability: read
+  reason: The sums over edges and the passage to the components use the graph, edge and component notions given there.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The proof studies the kernel of $L$ as the set of functions sent to zero and finds a basis of it.
+- atom: lin.coords.basis
+  capability: read
+  reason: The functions equal to $1$ on one component and $0$ on the others are claimed to form a basis of the kernel.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: The symmetry of $L$ is used to obtain real eigenvalues and to make the dimension of the kernel equal to the multiplicity of $0$.
+- atom: lin.invariant.multiplicity
+  capability: apply
+  reason: The conclusion about the multiplicity of the eigenvalue $0$ uses the relation between the dimension of an eigenspace and the multiplicity of its eigenvalue.
 proves: comb.spectra.laplace
 parts:
 - id: idea

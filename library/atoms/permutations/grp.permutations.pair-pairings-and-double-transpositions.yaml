@@ -50,3 +50,16 @@ source:
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.klein-four-in-s4
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It fills in the second table, since $\sigma (a\,b)(c\,d) \sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It defines $V = \lbrace e, d_1, d_2, d_3 \rbrace$ and shows that it is abelian, which explains the last three rows of the second table.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Each of the two actions of $S_4$ on three objects is read as a homomorphism from $S_4$ to the symmetric group of those objects.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the kernel $V$ and an image of $6$ elements into the isomorphism $S_4/V \cong S_3$.

@@ -21,3 +21,31 @@ source_proof_group:
 - grp.zoo.d4-elements-and-classes.proof-centraliser-index
 references:
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators
+  capability: read
+  reason: The comparison refers to this as the conjugation proof, which computes all classes directly and needs no theorem beyond the multiplication rule.
+- atom: grp.zoo.d4-elements-and-classes.proof-centraliser-index
+  capability: read
+  reason: The comparison uses this centraliser proof as the argument that generalises from $D_4$ to a non-abelian group of order $p^3$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It shows that the centre of the non-abelian group of order $p^3$ is not trivial, replacing the exhibition of the central element $r^2$ in $D_4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes $G/Z(G)$ cyclic when that quotient has the prime order $p$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient $G/Z(G)$ would make $G$ abelian, so the centre cannot have order $p^2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument works with $Z(G)$ as the centre whose order is forced to be $p$.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: It places $Z(G)$ and the non-central $x$ inside the centraliser of $x$, so that centraliser is proper and has more than $p$ elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces the proper centraliser of $x$ to have order $p^2$ among the divisors of $p^3$ greater than $p$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: It turns a centraliser of order $p^2$ in a group of order $p^3$ into a conjugacy class of size $p$.

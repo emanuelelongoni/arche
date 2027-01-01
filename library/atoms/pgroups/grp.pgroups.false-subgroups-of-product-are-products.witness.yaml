@@ -13,3 +13,10 @@ source:
 refutes: grp.pgroups.false-subgroups-of-product-are-products
 references:
 - grp.products.goursat
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness is the diagonal with elements $(0,0)$ and $(1,1)$ inside $V_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: A subgroup of the direct product is compared with a product of subgroups of the two factors.

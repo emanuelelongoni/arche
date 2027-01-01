@@ -14,6 +14,19 @@ source:
   last: 213
 references:
 - grp.actions.commuting-pairs
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The theorem counts the $k$ conjugacy classes of a finite non-abelian group in the inequality for $k$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The bound involves $|Z(G)|$ and the equality case is expressed by the index of the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The condition $[G : Z(G)] = 4$ uses the index of a subgroup.'
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: By the counting of commuting pairs, $k / |G|$ is the probability that two independently and uniformly chosen elements commute.
 relations:
 - relation: uses
   target: grp.actions.commuting-pairs

@@ -160,7 +160,7 @@ The set $X$ is one orbit of a finite group, so it is finite. The number of orbit
 :::
 
 [^average]: ![average]
-  The $24$ elements of $S_4$, sorted by the number of points among $1, 2, 3, 4$ that they fix. The lighter dot is the identity. The average is $1$.
+  The $24$ elements of $S_4$, sorted by the number of points among $1, 2, 3, 4$ that they fix. The single dot at $4$ is the identity. The average is $1$.
 
 What has this to do with conjugates? Let $H$ be the stabiliser of a point $x$. Then $gHg^{-1}$ is the stabiliser of $g \cdot x$, for $k$ fixes $g \cdot x$ exactly when $g^{-1}kg$ fixes $x$. As the action is transitive, the conjugates of $H$ are the stabilisers of all the points. So an element lies in some conjugate of $H$ exactly when it fixes some point. And $H \neq G$ says that there are at least two points.
 

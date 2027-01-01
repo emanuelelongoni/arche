@@ -125,7 +125,7 @@ for (const width of [1280, 390])
     await expect(offers).toHaveCount(4);
     // What one knows from elsewhere changes the offers.
     const before = await offers.allTextContents();
-    await page.getByRole("checkbox", { name: "Philosophy" }).check();
+    await page.getByRole("checkbox", { name: "Programming" }).check();
     await expect.poll(() => offers.allTextContents()).not.toEqual(before);
     await page.getByText("All goals: ideas").click();
     await page.getByRole("button", { name: "Filling the gaps" }).click();
@@ -380,7 +380,7 @@ test("a visitor sees the proofs as they are listed, each with what one needs to 
   await expect(needs.first()).toContainText("To follow it you need");
   // A tool opens beside the page, and the proof stays as it is.
   await needs.first().getByRole("link").first().click();
-  await expect(page.locator("dialog.sheet .sheet__body")).not.toBeEmpty();
+  await expect(page.locator(".sheet .sheet__body")).not.toBeEmpty();
   await expect(page.locator(".route").first()).not.toHaveAttribute("open", "");
 });
 

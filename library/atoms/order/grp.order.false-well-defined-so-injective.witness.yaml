@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-well-defined-so-injective
 references:
 - grp.order.well-defined-map
+requires:
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The witness uses the classes $[x]_4$ of $\mathbb{Z}/4$, so the construction of the set of classes is needed.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The witness's map is checked to be well defined and then shown to send both $[0]_4$ and $[2]_4$ to $[0]_4$, which uses the definition of a well-defined map on classes.

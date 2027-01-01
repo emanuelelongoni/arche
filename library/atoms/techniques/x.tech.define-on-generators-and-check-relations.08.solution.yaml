@@ -25,6 +25,31 @@ references:
 - grp.permutations.aut-of-sn
 - tech.define-on-generators-and-check-relations.eg-automorphisms-of-q8
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counts of the three elements of order $2$ and two elements of order $3$, and the generators $a = (1\,2)$ and $b = (1\,2\,3)$, are read from $S_3$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism preserves the orders of elements, which gives the bounds $3$ and $2$ on the possible images of $a$ and $b$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since $a$ and $b$ generate $S_3$, an automorphism is fixed by $\varphi(a)$ and $\varphi(b)$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Conjugations are automorphisms, and two conjugations by $c$ and $d$ agree exactly when $d^{-1} c$ lies in the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The computation of the elements commuting with $(1\,2\,3)$ is a centraliser computation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The text checks that the centre of $S_3$ is trivial by finding the elements commuting with both generators.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The conjugacy class of $(1\,2\,3)$ having $2$ elements gives a centraliser of size $6/2 = 3$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The cycle-type criterion shows that the two $3$-cycles in $S_3$ are conjugate, so they form one conjugacy class of size $2$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

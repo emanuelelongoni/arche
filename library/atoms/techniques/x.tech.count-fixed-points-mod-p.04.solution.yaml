@@ -23,6 +23,19 @@ references:
 - grp.actions.necklace-count
 - grp.actions.orbit-counting
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: Its formula $(g\cdot f)(x)=f(g^{-1}\cdot x)$ and its definition of the cycles of $g$ show that a colouring is fixed by $\rho^k$ exactly when it is constant on every cycle of $\rho^k$ on the six positions.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: By averaging fixed-point counts it makes the number of orbits $84 / 6 = 14$.
+- atom: grp.permutations.cycle-power-length-and-count
+  capability: apply
+  reason: It shows that the $k$-th power of the six-cycle has $\gcd(k,6)$ cycles, giving the fixed-point counts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The rotations form the cyclic group $C_6 = \langle \rho \rangle$ of order $6$ whose powers are averaged.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

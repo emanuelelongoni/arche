@@ -18,6 +18,25 @@ solves: x.grp.sylow.sylow-subgroups.04
 techniques: []
 references:
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In part (a), a prime $q$ dividing $|G|$ supplies an element of order $q$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof compares the prime order $q$ of that element with the assumed power of $p$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion is that $G$ is a $p$-group once only $p$ divides its order.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: If $p$ is the only prime dividing $|G|$, repeated prime divisors force $|G|$ to be a power of $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) uses the direct product of three copies of $C_2$ as the witness of order $8$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a nonidentity element of that product is computed from the orders of its coordinates and is $2$.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies Cauchy's theorem once, to each prime divisor of $|G|$.

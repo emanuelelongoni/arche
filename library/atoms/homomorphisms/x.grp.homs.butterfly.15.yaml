@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The subgroups $A = a\mathbb{Z}$, $A_0 = a'\mathbb{Z}$, $B = b\mathbb{Z}$, $B_0 = b'\mathbb{Z}$ and the wings whose order is asked for are those of a butterfly configuration.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The groups $a\mathbb{Z}$, $a'\mathbb{Z}$, $b\mathbb{Z}$ and $b'\mathbb{Z}$ are subgroups of the additive group $\mathbb{Z}$, which the theorem on subgroups of $\mathbb{Z}$ describes.
+- atom: nt.division.exponent
+  capability: read
+  reason: Part (b) asks about $v_p(n)$, the exponent of the prime $p$ in $n$.

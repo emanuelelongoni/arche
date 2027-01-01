@@ -23,6 +23,28 @@ references:
 - grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It is what makes line A valid when the subgroups of prime order in that line are counted without overlap.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It makes B false, since every divisor of $35$ is congruent to $1$ modulo $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It is what guarantees that the elements attributed to the Sylow $2$-subgroups in J have orders compatible with a subgroup of order $8$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The conclusion drawn in D contradicts simplicity once it gives a normal subgroup of order $8$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It lets D pass from the unique Sylow subgroup reached in J to normality.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: It makes line E true because an abelian simple group would have to have prime order, and $280$ is not prime.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: 'It explains the $8!/2$ bound used in H: a simple group acting on the eight Sylow $7$-subgroups would lie in the even permutations.'
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'

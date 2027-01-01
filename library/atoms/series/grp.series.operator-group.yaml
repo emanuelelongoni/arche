@@ -15,3 +15,13 @@ source:
   last: 155
 references:
 - grp.homs.homomorphism
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Each operator acts as an endomorphism of $G$, and a $W$-homomorphism is a homomorphism that commutes with the operators.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: A $W$-subgroup is a subgroup that every operator maps into itself.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A normal $W$-subgroup is a $W$-subgroup that is also normal in $G$.

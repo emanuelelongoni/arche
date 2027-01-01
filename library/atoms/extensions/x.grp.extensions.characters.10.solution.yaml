@@ -20,6 +20,22 @@ references:
 - grp.actions.class-equation
 - grp.actions.orbit-counting
 - grp.extensions.character-determines-representation
+requires:
+- atom: grp.extensions.character
+  capability: apply
+  reason: The correct inner product is the sum over all six elements divided by $6$, with equal terms collected by class.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Its irreducibility criterion says that $\langle\chi,\chi\rangle\ne1$ rules out irreducibility and that the corrected value $1$ gives irreducibility.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The definition of irreducibility turns failure of irreducibility into an invariant line in the two-dimensional space $S$.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: It gives the class sizes $1,3,2$ by which the three terms of the inner product must be weighted.
+- atom: grp.extensions.eg-standard-representation-of-s3
+  capability: apply
+  reason: It verifies that $\chi$ is the character of the plane $S$ and hence supports the first quoted step.
 annotations:
   technique_note:
   - None from the registry. The solution reads the definition of the inner product and counts how often

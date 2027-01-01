@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) compares covering by proper subgroups with being cyclic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for a normal subgroup $N$ and the quotient $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The condition $G/N\cong V_4$ uses the quotient group by the normal subgroup $N$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ in part (b) must be known for the required isomorphism $G/N\cong V_4$.

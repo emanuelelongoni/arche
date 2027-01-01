@@ -12,6 +12,16 @@ source:
   last: 220
 refutes: tech.count-two-ways.false-average-over-classes
 references: []
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: In $S_3$ the representatives can be taken to be $e$, $(1\,2)$ and $(1\,2\,3)$, giving three classes.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: These representatives fix $3$, $1$ and $0$ points of $\{1,2,3\}$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The natural action is transitive on $\{1,2,3\}$, so the true number of orbits is $1$, not $4/3$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.average_over_classes_witness

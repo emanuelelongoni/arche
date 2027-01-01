@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question concerns free bases in $F(a, b)$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Each candidate set is to be tested as a free basis of the subgroup it generates.

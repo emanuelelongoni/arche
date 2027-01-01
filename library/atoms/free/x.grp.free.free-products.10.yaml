@@ -19,3 +19,16 @@ task:
   form: prove
 references:
 - grp.free.finitely-generated-group
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The question defines $d(G)$ as the least number of elements in a generating set.
+- atom: grp.free.free-product
+  capability: read
+  reason: Parts (a) to (d) work with free products $G \ast H$ and $C_2 \ast C_2 \ast C_2$.
+- atom: grp.free.presentation
+  capability: read
+  reason: Part (c) asks whether finite presentedness is preserved under free products.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (d) uses the cyclic group $C_2$ as each of the three factors.

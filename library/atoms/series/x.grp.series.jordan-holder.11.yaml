@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The four statements concern composition factors and, in part (c), the lengths $l(N)$ and $l(G)$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (b) and (d) count or compare the composition series of finite groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) concerns a normal subgroup $N$ of the finite group $G$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (d) assumes the composition factors are pairwise non-isomorphic.

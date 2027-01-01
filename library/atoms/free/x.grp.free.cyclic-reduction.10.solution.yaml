@@ -17,6 +17,25 @@ references:
 - grp.free.false-roots-unique-in-torsion-free-groups
 - grp.free.roots-in-free-groups
 - grp.free.roots-in-free-groups.proof-compare-periodic-words
+requires:
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Line D, which the solution places first, rests on the rule that a free group has no element of finite order other than $e$ and so disposes of $u = e$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The proof uses lines B, F and H, whose calculations of powers of conjugates rest on the rule that a power of a conjugate is the conjugate of the power.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The solution orders B before H and uses H's conclusion $v' = d$ and line A's $c = d$, all from cyclic reduction and cyclic reducedness.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Line A, used after H, concludes $c = d$ by comparing lengths and common prefixes of words, so the notion of prefix is used.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The discussion of line C expands $(u v^{-1})^2 = u v^{-1} u v^{-1}$ and compares the result with $a^2 b^{-2}$, so the definition of integer powers is used.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Since $F(a,b)$ is by definition the set of reduced words, $a b^{-1} a b^{-1}$ and $a^2 b^{-2}$ are different elements, so the identity in line C is not a group law.
 annotations:
   technique_note:
   - None from the registry. The proof conjugates $u$ to its cyclic reduction and compares words, as in

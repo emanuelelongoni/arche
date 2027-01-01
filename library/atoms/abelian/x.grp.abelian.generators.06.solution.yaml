@@ -17,6 +17,13 @@ references:
 - grp.abelian.smith-normal-form
 - grp.abelian.subgroups-of-n-generated
 - grp.products.goursat
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The counterexample $H=\lbrace (x,y):x+y \text{ even}\rbrace$ is a subgroup of $\mathbb{Z}^2$ because it contains $0$ and is closed under sums and negatives.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: In this counterexample the second coordinates are all of $\mathbb{Z}$, so the subgroup they form has least positive element $l=1$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what the step before it provides.

@@ -16,3 +16,13 @@ task:
   form: prove
 references:
 - grp.pgroups.counting-subgroups-containing
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is normal of order $p^j$, and the question asks where normality is used.
+- atom: grp.pgroups.counting-subgroups-containing
+  capability: read
+  reason: The problem asks for a proof without using the theorem on subgroups containing a given subgroup, so its statement must be understood.
+- atom: grp.pgroups.counting-subgroups-containing.proof-pairs-with-maximal-subgroups-containing-h
+  capability: read
+  reason: The final question asks what the proof of that theorem uses instead, so that proof must be followed.

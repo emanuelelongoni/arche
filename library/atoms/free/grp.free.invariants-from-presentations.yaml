@@ -19,6 +19,22 @@ source:
 references:
 - grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic
 - x.grp.free.tietze.17
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The invariants are computed from the generators $X$ and relators $R$ of $G = \langle X \mid R \rangle$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The invariant counted throughout is the set $\mathrm{Hom}(G, H)$ of homomorphisms.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The theorem concerns the largest abelian quotient $G/G'$ and how a presentation of it is obtained.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrix $E_p$ has its entries in the field $\mathbb{F}_p$ of $p$ elements.
+- atom: lin.systems.rank
+  capability: read
+  reason: The count $p^{\,k - \operatorname{rank}(E_p)}$ uses the rank of the matrix $E_p$.
 relations:
 - relation: uses
   target: grp.free.homs-out-of-a-presentation

@@ -29,6 +29,28 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Parts (a) and (b) let $G$ act on its subgroups by conjugation, whose orbit of $H$ is the set of conjugates.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: It gives $[G:N_G(H)]$ as the number of conjugates in part (a).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes that index divide $|G| = p^n$, hence a power of $p$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It converts $N_G(H)=G$ into normality of $H$ and conversely.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It ensures conjugation does not change the order of a subgroup, so $G$ acts on the subgroups of order $p^k$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: It turns the set of non-normal subgroups into a disjoint union of orbits whose sizes are multiples of $p$.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: It lists the five subgroups of order $2$ of $D_4$, the normal one and the two conjugate pairs of the others.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

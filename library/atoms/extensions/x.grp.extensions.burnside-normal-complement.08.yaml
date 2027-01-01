@@ -19,3 +19,31 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Step 1 passes from $P$ of order $3$ to the conclusion that $P$ is cyclic, which is the prime-order case of this corollary.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The phrase in particular abelian in step 1 uses that a cyclic group such as $P$ is abelian.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_G(P)$ appearing in $P\le C_G(P)\le N_G(P)$ is the centraliser of $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(P)$ in $N_G(P)/C_G(P)$ and in $P\le Z(N_G(P))$ is the normaliser whose index has to be controlled.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Step 2's injective homomorphism $N_G(P)/C_G(P)\to\mathrm{Aut}(P)$ is the $N/C$ theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Because $P$ has order $3$, the automorphism theorem for cyclic groups makes $\mathrm{Aut}(P)$ have order $2$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: The missing step needs the size of $N_G(P)/C_G(P)$ to divide the odd index of $P$ in $G$, which the tower law for indices gives.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: After step 4 gives $P\le Z(N_G(P))$, Burnside's theorem yields the normal subgroup of order $|G|/3$ in step 5.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The normal $3$-complement supplied by Burnside's theorem is the normal subgroup of order $|G|/3$ asserted in step 5.

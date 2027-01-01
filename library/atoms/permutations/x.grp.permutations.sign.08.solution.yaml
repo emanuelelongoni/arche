@@ -27,6 +27,16 @@ references:
 - grp.permutations.order-twice-odd
 - grp.permutations.sign-on-a-finite-set
 - tech.work-cycle-by-cycle
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: The cycles are computed among the residues modulo $m$, using $2x \equiv 0$ and the sample congruence $2 \cdot 7 + 1 = 15 \equiv 6$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The answers write each rule as cycles such as $0 \mapsto 1 \mapsto \cdots \mapsto 9 \mapsto 0$ and $2 \mapsto 5 \mapsto 2$.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The sign of each permutation of the $m$ residues is read from its cycles by this theorem.
 annotations:
   technique_note:
   - '[[tech.work-cycle-by-cycle]].'

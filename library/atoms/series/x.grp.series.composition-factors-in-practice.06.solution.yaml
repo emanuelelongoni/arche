@@ -24,6 +24,46 @@ references:
 - grp.series.order-from-factors
 - grp.series.pair-s4-and-sl2-f3
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Groups with the same composition factors have the same order, so the search can proceed order by order.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The classification supplies the groups of each order compared in part (a), including those of orders $8$ and $12$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Part 2 gives the count for $C_3 \times C_3$ and the other elementary abelian values used in the comparison.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: The cyclic-group theorem supplies the counts for $C_4$, $C_6$, $C_9$, $C_{10}$ and $C_{12}$ in the order-by-order table.
+- atom: x.grp.series.composition-factors-in-practice.03.solution
+  capability: apply
+  reason: The solution of Exercise 3 gives the five counts for order $8$ and the five counts for order $12$ used to locate the first match.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example supplies $c(S_3) = 1$ and the description of the three composition series of $A_4$ used here.
+- atom: x.grp.series.composition-factors-in-practice.12.solution
+  capability: apply
+  reason: The solution of Exercise 12 gives the value $c(D_5) = 1$ used when comparing the groups of order $10$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Since no non-abelian simple group has order below $60$, every composition factor of a smaller group has prime order.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation turns composition length into the number of prime factors with multiplicity and restricts the possible orders to $8$ and $12$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form in $D_9$ gives the reflection relation and hence the commutator $r s r^{-1} s^{-1} = r^2$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: A maximal normal subgroup has simple quotient, so the quotient of $D_9$ by $M$ is simple before its order is shown to be prime.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of prime order is cyclic and therefore abelian, as used for quotients of $D_9$ by maximal normal subgroups.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The criterion forces the commutator $r^2$ into every maximal normal subgroup whose quotient is abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The quoted argument works with elements of $S_3\times C_2$ and with $C_2$ as a direct factor.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The argument describes $D_6$ by a rotation $r$ of order $6$ and a reflection $s$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The quoted non-commuting elements in $S_3\times C_2$ use the permutations $(1 2)$ and $(1 2 3)$ in $S_3$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step (3) compares the centres of the two groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step (4) counts elements of order $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Step (5) claims to conclude that the two groups are isomorphic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Step (2) and step (5) use whether a group is abelian, which is decided by commutation.

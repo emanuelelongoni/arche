@@ -25,6 +25,28 @@ references:
 - grp.linear.stabilisers-on-the-line
 - grp.permutations.order-of-k-transitive-group
 - tech.compute-order-by-orbit-and-stabiliser
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Sharp $3$-transitivity and sharp $2$-transitivity are the hypotheses on the action on ordered triples and ordered pairs that drive parts (a) and (b).
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The proof reads sharp transitivity as the stabiliser of a triple being trivial and works with the stabiliser $G_\infty$ in part (b).
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The identity $|G|=|X^{(3)}|\cdot 1$ and the corresponding count $|G|=n(n-1)$ for ordered pairs are instances of this finite orbit–stabiliser formula.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Part (b) uses the unique element of $PGL_2(F)$ carrying $(x_1,x_2,\infty)$ to $(y_1,y_2,\infty)$.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: Part (c) identifies the stabiliser of $\infty$ in $PGL_2(\mathbb{F}_q)$ with the group of maps $z\mapsto az+b$ and obtains its order $q(q-1)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted value $|GL_2(\mathbb{F}_q)|=(q^2-1)(q^2-q)$ is taken from this theorem when the two counts are compared.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The last step divides $GL_2(\mathbb{F}_q)$ by the $q-1$ scalar matrices to pass to $PGL_2(\mathbb{F}_q)$.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]].'

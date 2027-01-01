@@ -29,3 +29,16 @@ references:
 - grp.foundations.cyclic-classification
 - grp.foundations.distinct-powers
 - grp.foundations.eg-powers-of-two-in-the-rationals
+requires:
+- atom: grp.zoo.eg-roots-of-unity
+  capability: read
+  reason: The first case uses the construction of a root of unity on the unit circle and its distinct powers.
+- atom: grp.foundations.eg-powers-of-two-in-the-rationals
+  capability: read
+  reason: The second case uses the powers of $2$ in the non-zero rationals and the statement that $2$ has infinite order.
+- atom: grp.foundations.distinct-powers
+  capability: read
+  reason: The comparison uses the fact that infinite order makes the powers of $2$ pairwise different.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison distinguishes the case where $\zeta$ has order $5$ from the case where $2$ has infinite order.

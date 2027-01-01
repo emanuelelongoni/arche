@@ -19,6 +19,31 @@ references:
 - grp.extensions.central-extensions-of-cyclic
 - grp.extensions.count-classes-on-a-middle-group
 - grp.extensions.false-isomorphic-middle-groups-equivalent
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The analysis lists middle groups together with a normal subgroup of order $2$ and quotient $C_4$, which is the data of an extension.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The five possible groups of order $8$ are taken from the classification theorem.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The exclusion of $C_2^3$ uses that this group has exponent $2$, so no quotient can be cyclic of order $4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The exclusion of $D_4$ uses that the quotient by its centre is $V_4$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The exclusion of $Q_8$ uses that the quotient by its centre is $V_4$ as well.
+- atom: grp.extensions.count-classes-on-a-middle-group
+  capability: apply
+  reason: On each remaining middle group the number of classes is computed with the theorem on how many classes live on one middle group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The order of $\operatorname{Aut}(C_2)\times\operatorname{Aut}(C_4)$ and the inversion action on $C_4$ come from the automorphisms of cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The handling of $C_4\times C_2$ and of the homomorphism from $C_4\times C_2$ uses the direct product structure.
 annotations:
   technique_note:
   - None from the registry. The solution lists the candidate middle groups and applies the count of classes

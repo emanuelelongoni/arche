@@ -34,6 +34,43 @@ references:
 - grp.homs.characteristic-subgroup
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.classification.order-12.proof-normal-sylow-3
+  capability: apply
+  reason: The sign argument supplies the homomorphism $g \mapsto \varepsilon(g)$ and the kernel of elements commuting with $a$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Every group of order $4$ is abelian, so the subgroup $P$ used in the central case has commuting elements.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It provides an element $z$ of order $2$ in the kernel $C$ of order $6$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Since $a$ and $z$ commute and have coprime orders $3$ and $2$, their product $c = az$ has order $6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The element $c$ of order $6$ generates a subgroup with $6$ elements, so that subgroup is all of $C$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $6$ has a unique element of order $2$, which must be $z$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Every conjugate of $z$ still has order $2$, so normality of $C$ forces it to be $z$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup $\lbrace e, z \rbrace$ of order $2$ forces the order of the centre to be even.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: Its alternative for a group with trivial centre and no normal subgroup of order $3$ identifies the group as $A_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It describes the three elements of order $2$ and the $3$-cycles in $A_4$, allowing conjugation by $(1\,2\,3)$ to rule out central elements.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It shows that an order-$3$ subgroup of $A_4$ is not normal, so some conjugate of a $3$-cycle differs from it.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $\langle a\rangle\cap P=\lbrace e\rbrace$, it gives $|\langle a\rangle P|=3\cdot 4=12$, so $G=\langle a\rangle P$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] for the sign $\varepsilon$ and its kernel; [[tech.pass-through-a-characteristic-subgroup]]

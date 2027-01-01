@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis is that $G$ is isomorphic to the direct product $G \times H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The problem uses the external direct product $G \times H$.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The hypotheses Max-n and Min are the subgroup chain conditions introduced there.

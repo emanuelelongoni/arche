@@ -13,3 +13,16 @@ source:
 refutes: grp.homs.false-aut-of-product
 references:
 - grp.products.aut-of-product-factorwise
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of $C_2$ is trivial, as the theorem on automorphisms of a cyclic group gives only one automorphism.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both the direct product of two copies of $C_2$ and the product of the two automorphism groups use the direct product.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The direct product of two copies of $C_2$ is identified with $V_4$, whose six automorphisms are used.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The theorem on automorphisms of the four-group gives the six automorphisms of $V_4$.

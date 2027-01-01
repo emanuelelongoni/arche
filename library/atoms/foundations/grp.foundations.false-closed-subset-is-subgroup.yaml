@@ -12,3 +12,10 @@ source:
   last: 475
 references:
 - grp.foundations.finite-subgroup-test
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The assertion that a closed non-empty subset is a subgroup uses the definition of a subgroup.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The condition that the subset is closed under the operation uses the definition of a closed subset.

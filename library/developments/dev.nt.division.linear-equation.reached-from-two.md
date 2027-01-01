@@ -13,10 +13,10 @@ You have as many coins of value $3$ and of value $5$ as you like, and nobody giv
 :::pause
 Which other whole amounts can you not pay?
 +++
-Only $4$ and $7$. You can pay $8 = 3 + 5$, $9 = 3 + 3 + 3$ and $10 = 5 + 5$, and from there on it is enough to add threes.
+Only $4$ and $7$. You can pay $8 = 3 + 5$, $9 = 3 + 3 + 3$ and $10 = 5 + 5$, and from there on it is enough to add threes. So there is [a last amount that cannot be paid][^first], and it is $7$.
 :::
 
-So there is [a last amount that cannot be paid][^first], and it is $7$.
+With these coins there is a last amount that cannot be paid.
 
 [^first]: ![first]
   The amounts from $0$ to $15$. The hollow ones cannot be paid.

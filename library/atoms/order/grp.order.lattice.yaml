@@ -26,3 +26,13 @@ source:
   last: 160
 references:
 - grp.order.poset
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: A lattice as an order is a poset, and statement 2 claims that a relation built from the operations is a partial order.
+- atom: grp.order.supremum
+  capability: read
+  reason: Meet and join are defined as the infimum and the supremum of two elements.
+- atom: grp.foundations.operation
+  capability: read
+  reason: A lattice as an algebra is a set with two binary operations $\wedge$ and $\vee$.

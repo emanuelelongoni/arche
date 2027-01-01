@@ -23,3 +23,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis and step 2 concern when $\sigma$ and $\tau$ commute, for which this is the definition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|\sigma|$, $|\tau|$ and $|\sigma\tau|$ in the claim and proof denote the orders defined there.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Every line of the displayed proof uses group powers such as $(\sigma\tau)^m$, $\sigma^m$ and $\tau^m$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: It explains why an equation such as $(\sigma\tau)^m=e$ in steps 4 and 6 gives a divisibility statement about the order.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: For commuting elements, item 4 gives $(\sigma\tau)^m=\sigma^m\tau^m$, the identity asserted in step 2.

@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The question turns the additive finite elementary abelian $p$-group $V$ into a vector space over $\mathbb{F}_p$, so scalar multiples are available in the proof.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The proof chooses $C$ as a linearly independent set and tests whether $C\cup\lbrace v\rbrace$ remains linearly independent.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Step 2 takes $v$ outside the span of $C$, and the conclusion requires showing that $C$ spans $V$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The final line identifies $C$ as a basis once it is linearly independent and spans $V$.

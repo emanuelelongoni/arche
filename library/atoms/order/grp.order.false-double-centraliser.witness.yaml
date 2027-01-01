@@ -12,3 +12,10 @@ source:
   last: 537
 refutes: grp.order.false-double-centraliser
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: In $G = C_2$ and $H = \lbrace e \rbrace$ every element commutes with $H$ and with $C_2$, so the values $C_G(H) = C_2$ and $C_G(C_2) = C_2$ follow from the definition of the centraliser.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The group $C_2$ has two elements and is abelian, which is the data supplied for this cyclic group.

@@ -16,6 +16,19 @@ source:
   last: 207
 references:
 - grp.products.false-aut-of-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The statement and all three parts work with the product $G \times H$, its factors $G \times 1$ and $1 \times H$, and products of subgroups.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part 1 identifies the factors by the conditions $x^{|G|}=e$ and $x^{|H|}=e$ using powers of elements.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts 1 and 3 concern automorphisms of $G \times H$ and the groups $Aut(G)$ and $Aut(H)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 3 asserts that the map is an isomorphism from $Aut(G) \times Aut(H)$ onto $Aut(G \times H)$.
 relations:
 - relation: specialises
   target: grp.products.goursat

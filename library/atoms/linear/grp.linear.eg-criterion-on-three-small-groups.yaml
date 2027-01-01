@@ -25,3 +25,19 @@ source:
 references:
 - grp.linear.elementary-matrix-relations
 - grp.linear.psl-simple
+requires:
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The table checks the criterion on the action, the kernel $Z$, the point stabiliser and the subgroup $Q$ of transvections.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: The three quotients $S/Z$ are simple by the simplicity theorem for projective special linear groups.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The commutator rows use relations such as $[\mathrm{diag}(\omega,\omega^2),E_{12}(b)]=E_{12}(\omega b)$ and $[E_{12}(1),E_{23}(1)]=E_{13}(1)$.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Since elementary transvections generate each $S$, the commutator rows make each $S$ perfect.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The subgroup $Q$ consists of transvections with direction $\langle e_1\rangle$ together with $I$.

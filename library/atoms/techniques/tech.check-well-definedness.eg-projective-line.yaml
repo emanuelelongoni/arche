@@ -23,3 +23,25 @@ references:
 - grp.linear.exceptional-isomorphisms
 - grp.linear.order-of-gl
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The entry works with $GL_2(F)$, scalar matrices $\lambda I$, invertible matrices and the standard basis vectors $e_1,e_2$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies the group $Z$ of non-zero scalar matrices $\lambda I$ with the centre of $GL_2(F)$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: read
+  reason: Since $Z$ is the centre of $GL_2(F)$, it is normal, so $PGL_2(F)=GL_2(F)/Z$ is a quotient group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The classes $[A]=AZ$ and the product $[A][B]=[AB]$ are the cosets of $Z$ in $PGL_2(F)=GL_2(F)/Z$.
+- atom: grp.actions.action
+  capability: read
+  reason: The well-defined rule $[A]\cdot\langle v\rangle=\langle Av\rangle$ is checked as an action and its faithfulness is verified.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithfulness on the four lines gives an injective homomorphism from $PGL_2(F_3)$ into $S_4$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives that $GL_2(F_3)$ has $48$ elements, so $PGL_2(F_3)$ has $24$ and is all of $S_4$.

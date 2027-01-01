@@ -31,6 +31,13 @@ references:
 - grp.free.eg-all-removal-sequences
 - grp.free.reduced-words
 - grp.free.reduced-words.proof-van-der-waerden-action
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Each displayed deletion, such as deleting $b\, b^{-1}$ from $a\, b\, b^{-1} a^{-1} b\, a$, is a removal step, and stopping at $b\, a$ uses that no inverse pair remains.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Uniqueness of the reduced form is what allows the solution to say that every other deletion order gives the same answers.
 annotations:
   technique_note:
   - None from the registry. The reductions apply the definition of a removal step, and the list in (b)

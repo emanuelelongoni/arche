@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question concerns the automorphism group of the additive group of rationals.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Several candidate lines speak of homomorphisms and of what a homomorphism preserves.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for an isomorphism between the automorphism group of the rationals and the multiplicative group of non-zero rationals.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One candidate line says that an element generates the rationals, so the notion of a generated cyclic group is involved.

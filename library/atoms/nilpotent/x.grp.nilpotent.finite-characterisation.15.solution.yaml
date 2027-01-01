@@ -22,6 +22,31 @@ references:
 - grp.nilpotent.false-class-equals-derived-length
 - grp.nilpotent.subgroups-split-over-primes
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.nilpotent.subgroups-split-over-primes
+  capability: apply
+  reason: Part 4 gives the formula $\gamma_j(G) = \gamma_j(D_8) \times \gamma_j(H)$ used to split the lower central terms.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: This gives the nilpotency class $3$ of $D_8$ used to compare its class with that of $H$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: This gives $D_8 = \langle r, s \rangle$ and the order $8$ of $r$, on which the computation of its lower terms rests.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives the orders $4$ and $2$ of $\langle r^2 \rangle$ and $\langle r^4 \rangle$ from the order $8$ of $r$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: This defines the unitriangular matrix multiplication in $H$ used to locate the commutators and the corner subgroup.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: It defines the lower series terms used to read the nilpotency class off from the first trivial one.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: It gives $\gamma_2(A\times B)=\gamma_2(A)\times\gamma_2(B)$, and with $\gamma_2(G)=G'$ this yields $(A\times B)'=A'\times B'$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: This defines the derived length that is read off from $D_8'$ and $H'$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

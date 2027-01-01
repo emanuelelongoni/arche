@@ -30,6 +30,19 @@ references:
 - grp.zoo.dn-vertex-labelling
 - tech.define-on-generators-and-check-relations
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.products.eg-dihedral
+  capability: apply
+  reason: It supplies the identity $\sigma^j\rho^i\sigma^{-j}=\rho^{(-1)^j i}$ used to check condition $(\ast)$ for the first map.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Condition $(\ast)$ turns the pair of maps $\alpha,\beta$ into the homomorphism $\theta(b,j)=\alpha(b)\beta(j)$ out of the semidirect product.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It identifies the order of the generator $g$ with the size $p-1$ of the cyclic group it generates, fixing the periodicity of the powers $g^j$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^j=1$ it gives $p-1\mid j$, hence $j\equiv0\pmod{p-1}$, which makes $\theta$ injective.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]; [[tech.define-on-generators-and-check-relations]], since

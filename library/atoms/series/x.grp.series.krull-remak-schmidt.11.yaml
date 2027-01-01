@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: It defines the conditions Max-n and Min-n assumed for $G$ and mentioned in the final query.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: It defines the Remak decomposition whose uniqueness is expressed in the first condition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It defines homomorphisms between the factors, which the second condition restricts to the trivial map.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It defines the centres of the factors that appear as targets of those homomorphisms.

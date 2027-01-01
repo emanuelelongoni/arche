@@ -26,6 +26,19 @@ references:
 - tech.narrow-the-sylow-count
 - tech.search-the-small-groups-first
 - x.grp.solvable.hall-theorems.13
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The counterexample used is $S_4$, whose order $2^3 \cdot 3$ shows that the quoted lemma fails in a group of that shape.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The solution needs the fact that $S_4$ has three Sylow $2$-subgroups and four Sylow $3$-subgroups.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since there are three Sylow $2$-subgroups and four Sylow $3$-subgroups, neither can be normal by the uniqueness criterion.
+- atom: grp.solvable.burnside-paqb
+  capability: read
+  reason: The solution separates the false lemma from the true conclusion by naming Burnside's $p^aq^b$ theorem, which proves that conclusion.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the

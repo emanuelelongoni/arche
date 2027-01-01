@@ -12,6 +12,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.banach-algebras.spectrum
+  capability: read
+  reason: The comparison is about proofs that the spectrum of an element is nonempty and about the number $1/r(a)$.
+- atom: ana.banach-algebras.algebra
+  capability: read
+  reason: The comparison speaks of invertible elements in a Banach algebra and of continuity of taking inverses.
+- atom: ana.series.radius
+  capability: read
+  reason: It identifies $1/r(a)$ as the radius of convergence of the series $\sum a^n z^n$.
+- atom: ana.complex.cauchy-formula
+  capability: read
+  reason: The first proof uses Cauchy's theory for the ordinary holomorphic function $\varphi$.
+- atom: ana.measure.hahn-banach
+  capability: read
+  reason: The first proof uses Hahn and Banach to pass from the algebra to scalar-valued linear functions.
+- atom: ana.fourier.uniform-boundedness
+  capability: read
+  reason: The first proof uses the principle of uniform boundedness on the elements $a^n$.
 compares:
 - ana.banach-algebras.spectrum.proof-by-power-series
 - ana.banach-algebras.spectrum.proof-by-roots-of-unity

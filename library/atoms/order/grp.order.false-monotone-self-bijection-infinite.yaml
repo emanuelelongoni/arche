@@ -12,3 +12,10 @@ source:
   last: 453
 references:
 - grp.order.finite-monotone-bijection
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The claim speaks of an order-preserving bijection of a poset, so the reader must know what it means for a map to preserve the order.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The conclusion calls the map an automorphism, that is an order isomorphism from the poset onto itself, so the reader needs the definition of an order isomorphism.

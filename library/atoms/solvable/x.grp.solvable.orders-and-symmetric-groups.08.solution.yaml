@@ -23,6 +23,25 @@ references:
 - grp.sylow.order-p2q
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Its congruence and divisibility conditions justify the order of A to F and give $n_2\in\{1,5,25\}$ in the order $100$ check.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It is the source for the assertion in F that a group of order the square of a prime is abelian.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Its extension clause explains why $Q$ and $G/Q$ being abelian makes $G$ solvable, the true replacement for Y.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives the composition series $S_3 > A_3 > 1$ with factors $C_2$ and $C_3$, so $S_3$ is built from abelian factors.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It provides the non-abelian group $S_3$ that makes the claim in Y that abelian pieces give an abelian group fail.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The judgement on F and Y refers to the quotient $G/Q$ and its abelian nature.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

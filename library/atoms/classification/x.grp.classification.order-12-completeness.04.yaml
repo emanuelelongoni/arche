@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis describes $\langle a \rangle$ as a normal subgroup of order $3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question fixes the orders of $a$ and $g$ and asks for the order of $ag$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The two cases are distinguished by the conjugate $g a g^{-1}$ being $a$ or $a^2$.

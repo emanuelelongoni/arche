@@ -19,6 +19,13 @@ source:
   last: 204
 references:
 - grp.order.eg-families-not-closed-under-chain-unions
+requires:
+- atom: grp.order.maximal-with-respect-to
+  capability: read
+  reason: The phrases 'passes to unions of chains' and 'maximal with respect to $\Phi$' are applied to properties of subgroups of $G$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis concerns unions of chains of subgroups, so chains in the subgroup order must be understood.
 relations:
 - relation: same-idea-as
   target: grp.order.basis-exists

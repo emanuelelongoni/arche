@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question asks for data on $GL_2(\mathbb{F}_3)$, whose underlying group is defined by that entry.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The question asks for the corresponding data for $SL_2(\mathbb{F}_3)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It asks for the orders of all normal subgroups of the two groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The orders of the groups and of their normal subgroups are required.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for the derived series of each group.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks for one composition series with its factors for each group.

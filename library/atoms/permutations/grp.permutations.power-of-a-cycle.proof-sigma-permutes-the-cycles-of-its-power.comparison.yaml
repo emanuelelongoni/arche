@@ -22,3 +22,16 @@ source_proof_group:
 - grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power
 references:
 - grp.foundations.order-of-power
+requires:
+- atom: grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k
+  capability: read
+  reason: The comparison calls this the residue proof, which names the points by $\mathbb{Z}/k$ and writes each cycle of $c^m$ down explicitly.
+- atom: grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power
+  capability: read
+  reason: The comparison calls this the permuted-cycles proof, which computes nothing and uses that the cycle commutes with its power to see that all cycles of $c^m$ have the same length.
+- atom: grp.permutations.power-of-a-cycle
+  capability: read
+  reason: The residue paragraph quotes part 1 of this theorem, that $c^{jm}$ is $x \mapsto x + jm$, to reprove the formula $|c^m| = k/d$ in the case of a cycle.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: The comparison says the permuted-cycles proof borrows the order of $c^m$ from this theorem, while the residue proof does without that formula.

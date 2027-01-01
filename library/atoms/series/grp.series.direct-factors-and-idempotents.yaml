@@ -25,6 +25,19 @@ source:
 references:
 - grp.products.retraction-gives-direct-factor
 - grp.series.normal-endomorphism
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The theorem translates the statement $G = H \times K$ into a property of an endomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: An idempotent endomorphism $\varepsilon$ is a homomorphism, and the claims concern its image and kernel.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 2 says that $\varepsilon$ is normal exactly when its image is a normal subgroup of $G$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Part 3 characterises the indecomposable groups by their normal idempotent endomorphisms.
 relations:
 - relation: equivalent-to
   target: grp.products.retraction-gives-direct-factor

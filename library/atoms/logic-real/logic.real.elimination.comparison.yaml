@@ -15,6 +15,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.real.sturm
+  capability: read
+  reason: The comparison says that both proofs use the sign count of roots given by Sturm's theorem.
+- atom: logic.real.closure
+  capability: read
+  reason: The second proof is described as resting on the uniqueness of the real closed algebraic extension provided by it.
+- atom: fld.galois.closure
+  capability: read
+  reason: The analogous scheme for algebraically closed fields uses the uniqueness of algebraic closure, which is stated there.
 compares:
 - logic.real.elimination.proof
 - logic.real.elimination.proof-by-closures

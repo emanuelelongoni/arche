@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The groups $A = 3\mathbb{Z}$, $A_0 = 36\mathbb{Z}$, $B = 10\mathbb{Z}$ and $B_0 = 40\mathbb{Z}$ are written using the subgroups $n\mathbb{Z}$ of $\mathbb{Z}$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Expressions such as $(A_0 \cap B) + (A \cap B_0)$ and $A_0 + (A \cap B)$ use the sum of subgroups.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The question asks for the orders of the three quotients of the butterfly lemma, which are named from a butterfly configuration.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $A/A_0$ and $B/B_0$ require the quotient group construction.

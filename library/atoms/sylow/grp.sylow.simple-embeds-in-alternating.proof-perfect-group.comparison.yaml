@@ -17,3 +17,28 @@ source_proof_group:
 - grp.sylow.simple-embeds-in-alternating.proof-sign-of-the-action
 - grp.sylow.simple-embeds-in-alternating.proof-perfect-group
 references: []
+requires:
+- atom: grp.sylow.simple-embeds-in-alternating.proof-sign-of-the-action
+  capability: read
+  reason: This is the sign-kernel proof whose second use of simplicity and exceptional case $|G| = 2$ are compared.
+- atom: grp.sylow.simple-embeds-in-alternating.proof-perfect-group
+  capability: read
+  reason: This is the derived-subgroup proof that gets $G = G'$ from simplicity and needs no case.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Both proofs use the sign of the permutation action as a homomorphism into an abelian group.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Simplicity is used first for faithfulness and then in the sign and derived-subgroup arguments.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second proof concludes $G = G'$ and needs the definition of the derived subgroup.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The claim that there is no nontrivial homomorphism onto an abelian group uses the criterion for an abelian quotient.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The kernel of the sign is normal, which lets simplicity act on it in the first proof.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The comparison speaks of the kernel of the sign and of a homomorphism out of $G$, so the homomorphism and kernel notion is used.

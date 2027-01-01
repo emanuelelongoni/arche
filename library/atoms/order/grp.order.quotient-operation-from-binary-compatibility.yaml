@@ -10,6 +10,16 @@ source:
   first: 127
   last: 137
 references: []
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The claim concerns a binary operation on the set $X$.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The condition and the quotient are stated for an equivalence relation on $X$.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The quotient set and its class notation are what carry the required operation when the compatibility condition holds.
 relations:
 - relation: specialises
   target: grp.order.well-defined-operation

@@ -33,3 +33,16 @@ source_proof_group:
 references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.linear.aut-of-elementary-abelian.proof-additive-maps-are-linear-over-the-prime-field
+  capability: read
+  reason: The linearity proof starts from an arbitrary automorphism and shows that it respects scalars, which is one of the two proofs compared.
+- atom: grp.linear.aut-of-elementary-abelian.proof-images-of-a-generating-tuple
+  capability: read
+  reason: The basis-image proof builds every homomorphism from its images on the generators, which is the other proof compared.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The comparison uses that in an elementary abelian group, subgroup and subspace, and homomorphism and linear map, mean the same.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The extension with $m$ in place of $p$ identifies $\mathrm{Aut}((\mathbb{Z}/m)^n)$ with $GL_n(\mathbb{Z}/m)$, matrices over $\mathbb{Z}/m$ with an inverse over $\mathbb{Z}/m$.

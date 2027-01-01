@@ -13,3 +13,13 @@ source:
   first: 160
   last: 166
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem compares the free groups $F(X)$ and $F(Y)$ and speaks of free bases.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The equivalence says when $F(X) \cong F(Y)$.
+- atom: set.size.same-size
+  capability: read
+  reason: The condition $\lvert X \rvert = \lvert Y \rvert$ means that the two sets, possibly infinite, can be matched by a bijection.

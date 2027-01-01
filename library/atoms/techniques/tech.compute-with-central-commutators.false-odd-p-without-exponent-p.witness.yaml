@@ -24,6 +24,25 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators.eg-heisenberg-exponent
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $U_3(\mathbb{Z}/9)$ and the coordinates $(a,b,z)$ are those of the Heisenberg group over a commutative ring.
+- atom: ring.residues.classes
+  capability: read
+  reason: The entries of the matrices lie in $\mathbb{Z}/9$, whose ring arithmetic supplies the reductions such as $(3,3,9)=(3,3,0)$.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: The formula $(a, b, z)^n = (na, nb, nz + ab\, n(n-1)/2)$ is used at $n=3$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that $(0, 0, w)$ is central uses the definition of the centre of a group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: After showing commutators are central, the assertion that $G$ has class at most $2$ uses the definition of nilpotency class.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The order $9^3=729$ makes $G$ a $3$-group by the definition of a group of prime-power order.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.odd_p_witness

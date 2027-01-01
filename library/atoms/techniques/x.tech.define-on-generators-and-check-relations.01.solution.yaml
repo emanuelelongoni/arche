@@ -30,6 +30,19 @@ references:
 - grp.zoo.dn
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The solution evaluates the relators $r^n$, $s^2$ and $srsr$ of $D_n$, so it uses the presentation of the dihedral group in these generators.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The pair $(x, y)$ extends to a homomorphism exactly when the relators have value $1$, which is von Dyck's criterion.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Because $r$ and $s$ generate $D_n$, this theorem says that a homomorphism is fixed by the pair $(x, y)$ and hence there are at most four candidates.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The computation of $x^n = 1$ for $n = 5$ and $n = 6$ uses integer powers in the target group.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] for the list of four candidates, and [[tech.define-on-generators-and-check-relations]]

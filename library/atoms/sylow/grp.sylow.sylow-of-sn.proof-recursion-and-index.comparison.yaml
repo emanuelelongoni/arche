@@ -18,3 +18,10 @@ source_proof_group:
 - grp.sylow.sylow-of-sn.proof-legendre-and-wreath
 - grp.sylow.sylow-of-sn.proof-recursion-and-index
 references: []
+requires:
+- atom: grp.sylow.sylow-of-sn.proof-legendre-and-wreath
+  capability: read
+  reason: The comparison contrasts the divisibility proof's count of multiples of $p^i$ and its closed formula for $|W_k|$ with the recursion through blocks.
+- atom: grp.sylow.sylow-of-sn.proof-recursion-and-index
+  capability: read
+  reason: The comparison contrasts the block proof, which matches $|W_k| = p |W_{k-1}|^p$ with a recursion for the factorial and shows that the block stabiliser $Y$ has index prime to $p$.

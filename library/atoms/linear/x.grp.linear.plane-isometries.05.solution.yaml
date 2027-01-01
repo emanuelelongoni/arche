@@ -25,6 +25,28 @@ references:
 - grp.linear.point-stabiliser-structure
 - tech.interpret-the-fixed-points
 - tech.let-the-group-act
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: The proof uses translations $t_a$, the half turn $\mathrm{Rot}(\pi)$ and the fact that $O_2$ fixes $0$, all inside $E_2$.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The computation $h(0)=a+\mathrm{Rot}(\pi)(-a)=a+a=2a$ uses the action of $\mathrm{Rot}(\pi)$ and translations in the plane.
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (b) explicitly checks that $g\cdot x=g(x)$ is an action with identity and $(gh)(x)=g(h(x))$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The proof identifies the stabiliser of $0$ with $O_2$ and then uses stabilisers of the points of the plane.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The stabiliser of $g(0)$ is $g\,O_2\,g^{-1}$ by the conjugacy of stabilisers along an orbit.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Part (a) exhibits a conjugate outside $O_2$ to show that $O_2$ is not normal in $E_2$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Part (c) shows that only elements of $O_2$ normalise $O_2$, so the normaliser equals $O_2$.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], [[tech.interpret-the-fixed-points]].'

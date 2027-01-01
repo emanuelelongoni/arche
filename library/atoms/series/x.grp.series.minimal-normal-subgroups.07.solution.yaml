@@ -65,6 +65,37 @@ references:
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: It gives $|N| = |S|^k$ for a simple group $S$, reducing all three cases to an elementary abelian minimal normal subgroup of order $p^d$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A finite $p$-group $S$ has nontrivial centre, so simplicity forces $S$ to be abelian.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: A simple abelian $p$-group has prime order $p$, so $N$ is elementary abelian of order $p^d$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It turns the elementary abelian normal subgroup $N$ into a vector space of dimension $d$ over $\mathbb{F}_p$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$ with kernel $C = C_G(N)$ and image $H$, so $|G| = |C| \cdot |H|$.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(N)$ with $GL_d(\mathbb{F}_p)$, so $H$ is treated as a group of linear maps.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: Minimality of $N$ means that no nonzero proper subspace is carried into itself by every element of $H$, which is the irreducibility condition used in all three cases.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For $|H| = 3$ in the case $m = 9$, it forces the orbits on the $8$ nonzero vectors to have size $1$ or $3$, so one vector is fixed.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It supplies the $m = 4$ example $A_4$ of order $12$ with minimal normal subgroup $V_4$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The maps $J$ and $T$ in the constructions for $m = 9$ and $m = 8$ are treated as linear maps of $\mathbb{F}_3^2$ and $\mathbb{F}_2^3$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] (the bound $|G| \ge |N| \cdot |H|$); [[tech.do-linear-algebra-over-fp]];

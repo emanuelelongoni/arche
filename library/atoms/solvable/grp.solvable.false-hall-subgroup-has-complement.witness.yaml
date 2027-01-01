@@ -17,3 +17,19 @@ references:
 - grp.solvable.order-below-60-solvable
 - grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument
 - grp.solvable.smallest-nonsolvable-group
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: recognise
+  reason: The subgroup $H$ of order $3$ and index $20$ has to be seen as a Hall subgroup, so the reader needs the defining condition on its order and index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem combines the stated order $3$ and index $20$ of $H$ to determine the order of $A_5$, which the complement-size calculation needs.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The subgroup-product size formula is what makes any complement of the order-$3$ subgroup have order $20$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The exclusion of subgroups of order $20$ enlarges one to a maximal subgroup, so the meaning of maximal subgroup is used here.
+- atom: grp.solvable.eg-maximal-subgroups-of-a5
+  capability: apply
+  reason: The list of maximal subgroups of $A_5$ gives orders $12$, $10$ and $6$, none of which can contain a subgroup of order $20$.

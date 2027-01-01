@@ -16,3 +16,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The question is posed in the additive group $\mathbb{Q}/\mathbb{Z}$ defined there, and $P$ is its subgroup of elements of $2$-power order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The subgroup P is specified by saying that the order of its elements is a power of 2.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map d is called a homomorphism and its kernel is given, so the question uses the notions of homomorphism and kernel.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Part (b) asks whether the quotient map onto $(\mathbb{Q}/\mathbb{Z})/P$ splits.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The assertion that each map splits means that it has a section which is a homomorphism.

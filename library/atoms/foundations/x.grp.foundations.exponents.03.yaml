@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The notation $a^{-k}$ and $a^{-1}$ depends on inverses.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The quoted law $x^{i+j} = x^i x^j$ for $i, j \ge 0$ is the monoid power rule used in the cases.

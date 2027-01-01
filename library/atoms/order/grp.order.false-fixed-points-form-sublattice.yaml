@@ -12,3 +12,13 @@ source:
   last: 496
 references:
 - grp.order.knaster-tarski
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The claim is about fixed points of a map on a complete lattice, so the definition of a complete lattice is needed.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map whose fixed points are taken is required to be order-preserving, and that hypothesis uses the definition.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The assertion is that the fixed points form a sublattice, so the definition of sublattice must be known.

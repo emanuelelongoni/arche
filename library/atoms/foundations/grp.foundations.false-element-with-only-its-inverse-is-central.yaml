@@ -12,3 +12,10 @@ source:
   last: 451
 references:
 - grp.foundations.unique-involution-central
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase elements of their order uses the order of $c$ and of $c^{-1}$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion says that $c$ commutes with every element, so the definition of commuting elements in a group is required.

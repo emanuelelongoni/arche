@@ -25,6 +25,19 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Coset addition and the identity coset $\mathbb{Z}$ are used to check the proposed rules and to see that $\tfrac12+\mathbb{Z}$ is not the identity.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It decides when two cosets agree, as in $0+\mathbb{Z}=1+\mathbb{Z}$ and $\tfrac13+\mathbb{Z}=\tfrac43+\mathbb{Z}$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The checks $2(t+u)=2t+2u$ and $-(t+u)=(-t)+(-u)$ use the product rule defining a homomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Once (c) is a bijective homomorphism it is an isomorphism, while the non-injective map in (a) is not.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

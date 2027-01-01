@@ -30,6 +30,34 @@ references:
 - grp.cosets.core
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-rank
+requires:
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Two points of the orbit satisfy $y=g\cdot x$, and then $G_{g\cdot x}=gG_xg^{-1}$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit formula gives $|G_x|=|G|/|O|$, a description with no choice of $x$.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Points $k\cdot x$ are labelled by left cosets $kG_x$, so $k\cdot x=k'\cdot x$ exactly when $kG_x=k'G_x$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The core is the intersection of the conjugates of $G_x$, and those conjugates are exactly the stabilisers $G_y$ for $y\in O$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The condition $G_x\subseteq G_{k\cdot x}$ forces $G_x=kG_xk^{-1}$, which says $k\in N_G(G_x)$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The fixed points are the cosets of $G_x$ in $N_G(G_x)$, so their number is $[N_G(G_x):G_x]$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The transport uses the action law $(gkg^{-1})\cdot(g\cdot z)=g\cdot(k\cdot z)=g\cdot z$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The step speaks of points $z\in O$ fixed by every element of $G_x$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In $S_3$ acting on $\lbrace 1,2,3\rbrace$, the stabilisers $G_1=\lbrace e,(2\,3)\rbrace$ and $G_2=\lbrace e,(1\,3)\rbrace$ differ, showing that the stabiliser itself depends on the point.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

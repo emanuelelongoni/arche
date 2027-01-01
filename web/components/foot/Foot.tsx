@@ -91,6 +91,11 @@ export function Foot() {
             How to read a proof
           </Link>
         )}
+        {HOLDS.test(path) && (
+          <Link href="/techniques" prefetch={false}>
+            What to try in a proof
+          </Link>
+        )}
         <Link href="/about" prefetch={false}>
           What Archē is
         </Link>

@@ -18,3 +18,19 @@ source_proof_group:
 - grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor
 - grp.foundations.order-of-commuting-product.proof-measure-the-shared-powers
 references: []
+requires:
+- atom: grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor
+  capability: reconstruct
+  reason: This is the power-raising proof that works only with $a$, $b$ and $ab$ and gives the bound $L/d$.
+- atom: grp.foundations.order-of-commuting-product.proof-measure-the-shared-powers
+  capability: reconstruct
+  reason: This is the shared-powers proof that measures the subgroup $C$ and gives the bound $L/c$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison compares the orders through the bounds $L/d$ and $L/c$ and the extreme case $b=a^{-1}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: The comparison says the shared-powers proof needs the subgroups of a cyclic group.
+- atom: grp.foundations.order-divides-group-order
+  capability: read
+  reason: The comparison adds that the shared-powers proof needs the theorem that the order of an element divides the order of a finite group.

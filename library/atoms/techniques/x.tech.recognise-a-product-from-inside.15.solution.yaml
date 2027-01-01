@@ -26,6 +26,31 @@ references:
 - tech.recognise-a-product-from-inside
 - tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The maps sending $1$ to $g$ and defining $\sigma(k)=g^k$ on $\mathbb{Z}$ are the homomorphisms out of a cyclic group described there.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The assertion that $K$ is normal uses the fact that the kernel of a homomorphism is normal.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: From $K$ normal, $H \cap K = \lbrace e \rbrace$ and $KH=G$, the conclusion $G=K\rtimes H$ is the recognition of an internal semidirect product.
+- atom: grp.products.complement
+  capability: apply
+  reason: In (b) a complement of $K$ must meet $K$ trivially and generate $C_4$ together with $K$, so the defining conditions of a complement are used.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The facts that $c$ and $c^3$ have order $4$ and that $c^2$ is the only element of order $2$ follow from the formula for the order of a power in $C_4$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The claim that $C_2$ has only the identity automorphism comes from the description of automorphisms of a cyclic group.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: With the trivial action of $C_2$ on $C_2$, the criterion says that the only semidirect product $C_2\rtimes C_2$ is the direct product $C_2\times C_2$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The statement that every element of $C_2\times C_2$ has order at most $2$ uses the order formula for a pair in a direct product.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]]: lift the generator; in (a) nothing has to be checked, in (b) the relation

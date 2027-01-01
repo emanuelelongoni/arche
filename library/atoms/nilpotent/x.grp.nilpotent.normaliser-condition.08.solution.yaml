@@ -22,6 +22,40 @@ references:
 - grp.nilpotent.generators-modulo-derived
 - grp.nilpotent.no-proper-supplement-of-derived
 - tech.abelianise
+requires:
+- atom: grp.nilpotent.no-proper-supplement-of-derived
+  capability: apply
+  reason: Part (a) takes $H = 1$ and $H G' = G$, so this theorem forces $1 = G$.
+- atom: grp.nilpotent.generators-modulo-derived
+  capability: apply
+  reason: Parts (b) and (c) use this corollary to pass between generating $G$ and generating $G/G'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The example uses $S_3'$ and the proof uses $G'$, so the derived subgroup is involved.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $S_3/A_3$, $G/N$ and $G/G'$ are formed and their elements are used throughout the proof.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: The forward direction of part (c) says that if $X$ generates $G$ then its cosets generate $G/N$, exactly the generator part of this theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $S_3/A_3$ has order $2$ and is therefore cyclic by this result.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: read
+  reason: The value $S_3' = A_3$ is supplied by this example on symmetric groups.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $S_3$ is not abelian, this theorem shows that $S_3$ cannot be cyclic.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The map sending $gN$ to $gG'$ is a homomorphism because $N$ lies in $G'$, which is this universal property.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof uses that the image under a homomorphism of a generating set generates the image, so the definition of homomorphism and image is needed.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: read
+  reason: The quotient $G/G'$ and the normality of $G'$ used throughout are provided by this criterion.
 annotations:
   technique_note:
   - '[[tech.abelianise]].'

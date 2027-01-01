@@ -21,6 +21,13 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: The evaluation of the commutator introduced in line B uses the theorem for the pair $(y,x)$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The claim that line D would force $d=e$ when $x$ and $y$ commute uses the equivalence between a trivial commutator and commuting elements.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

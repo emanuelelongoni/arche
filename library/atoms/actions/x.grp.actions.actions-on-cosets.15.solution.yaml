@@ -24,6 +24,16 @@ references:
 - grp.actions.equivariant-map
 - tech.classify-actions-up-to-equivalence
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.actions.eg-transitive-actions-of-s3
+  capability: apply
+  reason: The four transitive actions of $S_3$ have sizes $6$, $3$, $2$, and $1$, one of each size.
+- atom: grp.actions.decomposition-into-orbits
+  capability: apply
+  reason: Actions are counted by the numbers of orbits of sizes $6$, $3$, $2$, and $1$ whose total size is $n$.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The remark on actions on $n$ labels is used to identify actions up to isomorphism with homomorphisms up to conjugation.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]].'

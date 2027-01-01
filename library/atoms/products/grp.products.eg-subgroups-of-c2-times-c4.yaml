@@ -24,3 +24,16 @@ source:
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.goursat
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: The eight subgroups are found by listing sections of each factor and isomorphisms between their quotients.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives all subgroups of $\mathbb{Z}/2$ and $\mathbb{Z}/4$, from which the sections are built.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Both factors and the elements in the table are residue classes under addition.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Sections are sorted by the order of the quotient $A/A_0$.

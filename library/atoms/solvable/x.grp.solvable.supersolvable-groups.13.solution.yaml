@@ -30,6 +30,34 @@ references:
 - grp.solvable.supersolvable-closure
 - grp.solvable.supersolvable-subgroups-of-every-order
 - tech.ask-for-the-converse
+requires:
+- atom: grp.solvable.supersolvable-subgroups-of-every-order
+  capability: apply
+  reason: The implication (S) $\Rightarrow$ (L) is exactly the theorem that a finite supersolvable group has a subgroup of every order dividing its order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of the subgroup $H$ of order $m$ is read as $p^a$ from $|G|=p^a m$ by Lagrange's theorem.
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: A subgroup of order $m$ with index $p^a$ coprime to $m$ is recognised as a $p$-complement in the sense of the definition.
+- atom: grp.solvable.hall-converse
+  capability: apply
+  reason: Having a $p$-complement for every prime $p$ yields solvability by Hall's converse.
+- atom: grp.solvable.burnside-paqb
+  capability: read
+  reason: The assertion that this implication rests on Burnside's $p^aq^b$ theorem requires knowing that theorem.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Part 5 of the closure theorem is the direct proof that (S) implies (R).
+- atom: grp.solvable.eg-s4-has-subgroups-of-every-order
+  capability: apply
+  reason: The group $S_4$ is the witness that (L) does not imply (S), since it has a subgroup of every order dividing $24$ but is not supersolvable.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The group $A_4$ is the witness for (R) without (L) because it is solvable.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The same witness $A_4$ fails (L) because it has no subgroup of order $6$.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]].'

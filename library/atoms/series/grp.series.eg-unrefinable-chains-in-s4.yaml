@@ -14,3 +14,10 @@ source:
   last: 411
 references:
 - grp.series.false-maximal-chains-of-subgroups-have-equal-length
+requires:
+- atom: grp.series.refinement
+  capability: read
+  reason: The chains are said to be unrefinable by any subgroup, so the notion of refining a chain is used.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The example explains that $S_4 > S_3 > C_3 > 1$ is not a subnormal series because $S_3$ is not normal in $S_4$.

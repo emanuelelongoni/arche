@@ -15,3 +15,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The set $O$ containing $x$ and $y$ is an orbit, so the question concerns points in a single orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The object $G_x$ is the stabiliser of the point $x$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The question counts the points of $O$ fixed by every element of $G_x$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for the largest normal subgroup of $G$ contained in $G_x$.

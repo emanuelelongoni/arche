@@ -94,7 +94,7 @@ So of the ten by ten matrices $11$ are left. And of our sixteen matrices there r
 - Rank $1$: the others, $16 - 1 - 6 = 9$.
 
 [^two]: ![sixteen]
-  All sixteen matrices, in their three classes. Green is $1$, white is $0$.
+  All sixteen matrices, in their three classes. A filled square is $1$, an empty one is $0$.
 
 :::pause
 There is a reason for the $9$ that one can see. Find a description of the matrices of rank $1$ that gives $9 = 3 \cdot 3$.

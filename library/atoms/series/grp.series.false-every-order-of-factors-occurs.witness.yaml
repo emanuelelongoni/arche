@@ -13,3 +13,13 @@ source:
 refutes: grp.series.false-every-order-of-factors-occurs
 references:
 - grp.series.eg-s3-a4-s4
+requires:
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example supplies the composition series $S_3>A_3>1$ and the normal subgroups of $S_3$.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: A composition series with top factor $C_3$ would have a normal second term of index $3$, so the definition of a composition series is applied.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $|G_1|=2$ from $|S_3|=6$ and the index $[S_3:G_1]=3$.

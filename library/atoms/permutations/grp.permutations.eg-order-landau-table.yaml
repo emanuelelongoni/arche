@@ -26,3 +26,10 @@ source:
   first: 301
   last: 320
 references: []
+requires:
+- atom: grp.permutations.landau-function
+  capability: read
+  reason: The table lists $g(n)$ up to $12$ and exhibits a partition attaining each value, as the definition of Landau's function requires.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The lcm attached to each listed partition, for example $3 + 2$ giving $6$ and $5 + 4 + 3$ giving $60$, is the order of the corresponding permutation.

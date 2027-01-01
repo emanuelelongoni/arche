@@ -29,6 +29,25 @@ references:
 - grp.products.semidirect-product
 - grp.zoo.dn
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.actions.complement-of-index-two-is-one-class
+  capability: apply
+  reason: The hypothesis gives condition (i) of this theorem, so Parts 2 and 3 give $C_G(a)=\lbrace e, a\rbrace$ and show that every $a\notin H$ has order $2$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof works with $C_G(a)$ and the inclusion $a\in C_G(h)\subseteq H$, so the centraliser notion is needed.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H$ has index $2$, it is normal, so conjugation by $a$ is an automorphism of $H$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $|H|$ were even, Cauchy's theorem would give $h\in H$ of order $2$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The inversion automorphism of $A$ makes the semidirect product exist and makes $A$ a subgroup of index $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: From $h^2=e$ the order of $h$ divides $2$ and also the odd number $|A|$, so it is $1$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] for the converse (c).'

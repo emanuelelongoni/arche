@@ -33,6 +33,28 @@ references:
 - grp.free.ping-pong
 - grp.free.sanov-subgroup
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The basis criterion is applied to the doubled block word to conclude that $g^2,h^2$ are a free basis once no non-empty reduced word has value $e$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The doubled word $x^{2n_1} y^{2m_1}\cdots$ and the displayed words are checked to remain reduced in block form.
+- atom: grp.free.sanov-subgroup
+  capability: apply
+  reason: Sanov's theorem gives that $T^2=a$ and $L^2=b$ are a free basis and that the subgroup with $m=3$ is free.
+- atom: grp.free.pair-shears-by-two-and-by-one
+  capability: apply
+  reason: This comparison supplies the shears $T,L$ and the fact that $T L^{-1} T$ has order $4$, so $T,L$ are not a free basis.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: The torsion theorem is used to conclude that a free group has no element of finite order other than the identity.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The witness $g=h=(1\,2)$ on $\lbrace 1,2\rbrace$ uses cycle notation and the fact that this permutation has order two.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Matrix products and powers such as $T^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$ and $L^n$ are computed in the matrix ring.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]] for (b), (c), (e): each weakens a true statement and a witness shows the

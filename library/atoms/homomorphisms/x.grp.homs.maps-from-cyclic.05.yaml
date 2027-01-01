@@ -20,3 +20,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The domain is $C_n=\langle a\rangle$ and every element is named $a^k$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The notation $C_n$ fixes the relation between different powers $a^k$, which step (2) must respect.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The proposed rule $\varphi(a^k)=h^k$ uses integer powers of $h$.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Steps (3) and (5) quote the laws of exponents $a^k a^l=a^{k+l}$ and $h^{k+l}=h^k h^l$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument is meant to show that $\varphi$ is a homomorphism and that $\varphi(a)=h$.

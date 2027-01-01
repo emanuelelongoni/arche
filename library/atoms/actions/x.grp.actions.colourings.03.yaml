@@ -21,3 +21,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The problem uses colourings, the action $(g\cdot f)(x)=f(g^{-1}\cdot x)$, and the cycles $c(g)$ of an element.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Line D compares the cycles of $g$ with the orbits of $G$ on $X$, so the notion of an orbit is needed to judge it.

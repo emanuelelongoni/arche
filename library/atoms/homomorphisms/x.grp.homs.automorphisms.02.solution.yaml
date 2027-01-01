@@ -32,6 +32,34 @@ references:
 - grp.pgroups.order-p-squared
 - tech.conjugate-by-relabelling
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (a) computes $gxg^{-1}$ as $xgg^{-1}$ and hence as $x$ in an abelian group, while part (c) speaks of a non-abelian group.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The symbols $c_g$ and the inner automorphism group, and the meaning of inner, are used in parts (a) to (c).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample $C_3$ and its generator use the notation for a cyclic group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Part (b) applies part (a) to $C_3$, which is abelian because it is cyclic.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: In part (b) inversion on $C_3$ is used as an automorphism moving the generator.
+- atom: grp.homs.inn-not-cyclic
+  capability: apply
+  reason: Part (c) uses that for a non-abelian group the inner automorphism group is neither trivial nor cyclic.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Part (c) uses that a group with $2$ or $3$ elements has prime order and is cyclic.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: Part (d) uses that every automorphism of $S_3$ is a conjugation by a unique element $s$ of $S_3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The relabelling rule explains why $c_{(1,2)}$ sends $(1,3)$ to $(2,3)$ and why fixing $(1,2)$ means that the images of $1$ and $2$ are again $1$ and $2$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], in (c); [[tech.conjugate-by-relabelling]], in (d).'

@@ -11,3 +11,10 @@ source:
   first: 352
   last: 362
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z(G)$ in $G / Z(G)$ is the centre, so its definition is needed to read the claim.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G / Z(G)$ denotes a quotient group, whose centre the claim declares trivial.

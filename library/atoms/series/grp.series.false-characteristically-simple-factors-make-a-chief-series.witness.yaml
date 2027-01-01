@@ -12,3 +12,16 @@ source:
   last: 526
 refutes: grp.series.false-characteristically-simple-factors-make-a-chief-series
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The witness writes the series $V_4 > 1$ and discusses its one factor.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The refutation is that $V_4 > 1$ is not a chief series.
+- atom: grp.series.characteristically-simple-group
+  capability: read
+  reason: The witness asserts that the factor $V_4 \cong C_2 \times C_2$ is characteristically simple.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step that $\langle a \rangle$ is normal in the abelian group $V_4$ and can be inserted uses the definition of a normal subgroup.

@@ -46,3 +46,13 @@ source:
   last: 141
 references:
 - grp.zoo.dn-normal-form
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The two cases are the symmetry groups of the regular pentagon and the regular hexagon, which are the dihedral groups of a regular $n$-gon.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The completeness of the lists and the counts $10=2\cdot5$ and $12=2\cdot6$ use the theorem that a regular $n$-gon has exactly $2n$ symmetries.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The reflections are recorded by permutations such as $(1\,4)(2\,3)$ and $(0\,1)(2\,5)(3\,4)$, so cycle notation is needed.

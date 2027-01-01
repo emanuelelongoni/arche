@@ -22,3 +22,16 @@ source:
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.homs-between-cyclic
+requires:
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The assertion that the endomorphisms of $C_6$ are the power maps $p_k$ comes from this theorem.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The table's columns image and kernel refer to the kernel and image of a homomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example writes $C_6 = \langle c \rangle$ as a cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The exponents in $p_5 \circ p_5 = p_{25} = p_1$ are reduced modulo the order of $C_6$.

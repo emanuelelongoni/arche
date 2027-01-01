@@ -50,3 +50,28 @@ source:
   last: 142
 references:
 - grp.zoo.a4
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case 1 lists the six subgroups of $S_3$ and computes how the transpositions and three-cycles are conjugated.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Case 2 takes from the data sheet for $A_4$ its ten subgroups and the four subgroups of order $3$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Both cases compute the orbit of a subgroup under conjugation, with the number of conjugates and the elements carrying it to itself.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup of elements carrying $H$ to itself is called the normaliser $N_G(H)$, so its definition is used.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The products $3 \times 2 = 6$ and $3 \times 4 = 12$ illustrate the orbit–stabiliser theorem for the action on subgroups.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: The final divisibility of the number of conjugates by the number of cosets is the statement on the number of conjugates and the normaliser's cosets.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The statement that $V$ is all the elements of cycle type $(2,2)$ and that conjugation preserves cycle type uses the theorem that conjugacy in a symmetric group is cycle type.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The counts of $3$ and $6$ left cosets for subgroups of order $2$ in $S_3$ and $A_4$ use Lagrange's theorem to divide the group orders by the subgroup order.

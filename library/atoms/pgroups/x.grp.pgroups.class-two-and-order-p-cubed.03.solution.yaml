@@ -26,6 +26,16 @@ references:
 - grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg
 - grp.solvable.eg-commutators-in-heisenberg
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: All simplifications such as $[x^2y,y^3]=[x,y^3]^2$ and $[y,x]=c^{-1}$ are instances of the class-two commutator rules.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The values $[e,y]=e$, $[y,x]$ and $[x^a,y^b]$ are read from the definition of commutator.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions $c^6=c$ and $x^6=x$ use $c^5=e$ and $x^5=e$ together with the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

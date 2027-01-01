@@ -27,6 +27,37 @@ references:
 - grp.products.semidirect-relabel-factors
 - grp.products.semidirect-unique-factorisation
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: The definitions of $E$, $\mathrm{Tr}$, $O$ and $SO(2)$ are used to form and intersect the subgroups.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: Once $O$ is known to be $O(2)$, it supplies the matrix description of $O(2)$ and of the determinant-$1$ subgroup $SO(2)$ used for $E^+$ and its intersection with $O$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Linearity of $s\in O$ gives $s(u+v)=s(u)+s(v)$ and hence the conjugation formula for translations.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Translations commute because vector addition obeys the vector-space calculation rules.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Once $\mathrm{Tr}$ is normal and meets $O$ trivially, the decomposition is $E=\mathrm{Tr}\rtimes O$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabelling translations by vectors gives $E\cong\mathbb{R}^2\rtimes O(2)$ with the natural action.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: It makes the linear part $s$ of $f=t_a s$ unique and supplies the projection onto $O$.
+- atom: grp.products.semidirect-intermediate-subgroups
+  capability: apply
+  reason: For the subgroup $E^+$ containing $\mathrm{Tr}$, it gives $E^+=\mathrm{Tr}\rtimes(E^+\cap O)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The set $E^+$ is the kernel of the determinant homomorphism and hence a subgroup.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity of the determinant makes $t_a s\mapsto\det s$ a homomorphism on $E$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

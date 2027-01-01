@@ -13,3 +13,16 @@ source:
   first: 182
   last: 188
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The vertices of the tree are the reduced words in $W(X)$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Edges add one letter at the right-hand end, and the distance from $\epsilon$ is the length $\ell(r)$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The theorem uses the reduced form $\rho(w)$ of a word, which is well defined because it is unique.
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The claim is that $T$ is a graph which is a tree, with vertices, edges, neighbours and walks.

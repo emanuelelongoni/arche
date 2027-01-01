@@ -17,3 +17,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof writes $x=f(a)$ and $y=f(b)$ and applies the homomorphism condition to the displayed product, so the definition is needed.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The notation $f(L)$ and membership in it use the image of a subset under a map.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement that $L$ is a subgroup and that $a b^{-1}$ belongs to $L$ uses the definition of subgroup.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: recognise
+  reason: The displayed proof concludes that $f(L)$ is a subgroup from non-emptiness and closure under $x y^{-1}$, so the one-step subgroup test must be recognised.

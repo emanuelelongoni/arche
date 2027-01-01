@@ -23,6 +23,25 @@ references:
 - grp.linear.heisenberg-group
 - grp.linear.projective-line-action
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The map $\pi(a,b,c)=(a,b)$, the kernel $Z=\{(0,0,c)\}$ and the commutator $(0,0,\det(\pi g,\pi h))$ come from this description.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutation is identified with linear dependence of $\pi g$ and $\pi h$, and all counted subgroups are abelian.
+- atom: grp.cosets.subgroup-times-normal
+  capability: recognise
+  reason: The product $SZ$ of a subgroup with the central subgroup $Z$ is again a subgroup.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: It gives that the preimage of the line through $0$ under $(a,b,c)\mapsto(a,b)$ is a subgroup.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It counts the one-dimensional subspaces and yields $(q^2-1)/(q-1)=q+1$ lines through $0$ in $\mathbb F_q^2$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Every non-empty fibre of $(a,b,c)\mapsto(a,b)$ has as many elements as its kernel $Z$, namely $q$, so the preimage of a subgroup $L$ has $q|L|$ elements.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

@@ -17,3 +17,16 @@ source:
   first: 399
   last: 409
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Products in $V=C_2\times C_2$ are computed componentwise, as $(a,1)(a,b)=(1,b)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The check of $f(a,1)f(a,b)=f(1,b)$ establishes that $f$ is a homomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Injectivity together with the homomorphism property makes $f$ an isomorphism onto a subgroup of $S_4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The four images of $f$ are given as the identity and the three double transpositions in cycle notation.

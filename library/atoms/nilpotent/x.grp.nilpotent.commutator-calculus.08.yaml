@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The hypothesis $[H,K,K]=1$ uses the iterated commutator of subgroups defined there.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (a) asks about commutation with the derived subgroup $K'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) concludes an inclusion in $Z(G)$, so the centre must be understood.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: Part (b) asks whether the second upper central term $Z_2(G)$ satisfies the hypothesis.

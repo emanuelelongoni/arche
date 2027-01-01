@@ -24,6 +24,25 @@ references:
 - grp.homs.false-injective-endo-onto
 - grp.homs.injective-iff-trivial-kernel
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Each displayed map is checked to preserve products, and the kernel of doubling is used in part (a), so the definition of homomorphism and kernel is applied.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Part (a) concludes injectivity of doubling because its kernel is the singleton zero, which is the kernel criterion for injectivity.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: Part (b) uses the circle group, the description of its points by angles and the half-angle square root, all from the circle group entry.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (b) uses that the circle group is abelian so that squaring respects products, thus applying the definition of commuting elements.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formula for squaring a product in an abelian group uses laws of exponents.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: Part (c) compares the order of the image with the order of the domain, so the order of a finite group is applied.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in (c).'

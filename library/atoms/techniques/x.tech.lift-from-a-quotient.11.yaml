@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis makes $N$ a normal subgroup, and the proposed lines use images and products involving it.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The symbol $\Phi(G)$ is defined as the intersection of the maximal subgroups, which the lines manipulate and compare with $\Phi(G/N)$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Line 4 and the conclusion speak of the product set $\Phi(G)N$ and its subgroup property.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The lines use the quotient $G/N$, the subgroups $M/N$ and $\Phi(G)N/N$, and the maximal subgroups of $G/N$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Several lines turn on whether a subgroup is maximal in $G$ or in $G/N$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Line 3 takes the preimage of a subgroup of $G/N$, and lines 1 and 5 take images in the quotient.

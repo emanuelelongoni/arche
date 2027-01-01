@@ -39,6 +39,37 @@ references:
 - tech.lift-from-a-quotient
 - tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: It supplies the subgroups of each order in $S_4$ used for $a_1=7$, $a_2=3$, $a_3=1$ and $a_6=1$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: It identifies $S_4/V_4$ with $S_3$, so the numbers $b_d$ are counted in $S_3$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives the counts $b_1=1$, $b_2=3$, $b_3=1$ and $b_6=1$ coming from $S_4/V_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the five subgroups of order $2$, the three of order $4$ and the whole group in $D_4$, giving the $a_d$ there.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It identifies $Z(D_4)$ and gives the quotient $D_4/Z(D_4)$ as $V_4$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It supplies the subgroup counts of $V_4$ used for $b_1=1$, $b_2=3$ and $b_4=1$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Taking preimages injects the subgroups counted by $b_d$ onto exactly the subgroups of order $d|N|$ that contain $N$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal, it makes $HN$ a subgroup for every subgroup $H$ of order $d|N|$ in part (c).
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|HN|=|H||N|/|H\cap N|=d|N|t$ with $t=|N|/|H\cap N|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes $dt$ divide $[G:N]$ from $|G|=|N|[G:N]$, so coprimality forces $t=1$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]; [[tech.tabulate-and-guess]] in (a) and (b).'

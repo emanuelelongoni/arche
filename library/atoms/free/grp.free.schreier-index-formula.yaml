@@ -21,6 +21,16 @@ references:
 - grp.free.conjugates-free-of-infinite-rank
 - grp.free.false-finitely-generated-subgroups-have-finite-index
 - grp.free.false-index-formula-for-free-abelian-groups
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The formula relates the rank of $H$ to the rank of the free group $F$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The number $k = [F : H]$ in the formula is the index of the subgroup.'
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: Part 3 counts the pairs $(t, x)$ with $t$ in a Schreier transversal $T$ of $H$ and uses the representatives $\overline{tx}$.
 relations:
 - relation: uses
   target: grp.free.schreier-lemma

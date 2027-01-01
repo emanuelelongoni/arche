@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it compares sets by maps between them and by nothing else. That a set can match a part of itself, and what a map can be, come before, in *The numbers* and *Sets and maps*. What it costs to choose and lines that are longer than every list have inquiries of their own. So has the question which sets of real numbers have one of the sizes that one hopes for.
 readings:
   - id: what-fits-into-list
+    exists: dev.set.match.next-fraction.no-fraction-twice
     question: What fits into a list?
     role: spine
     answer: >-
@@ -40,6 +41,7 @@ readings:
       The wrong turn is to write the whole numbers first and then the halves. It breaks at $\frac12$, which has infinitely many numbers before it and so no place. A list gives every element a finite place. Then show the table of all pairs walked through by diagonals, which works but meets $\frac12$ and $\frac24$. The proof that teaches most is that of set.size.calkin-wilf. It starts from an arbitrary fraction and walks back, and so it shows that a list is complete although nobody can see the end. The picture is the tree with four rows, the binary number of each entry, and a thread running along the rows. The place of $\frac{22}7$ is $519$. A pocket calculator that rounds leaves the list at the sixteenth term or before, since the whole part jumps at whole numbers, and every row ends with one. This makes a good remark in the margin. Say where the formula comes from. It is the way from one entry of a row in the tree to its right neighbour. The proof of set.size.countable-union uses powers of $2$ and $3$, which needs that numbers factor in one way; the walk by diagonals does not. Close with x.set.size.figure-eights, up to the remark that disjoint circles can be uncountably many, which waits for the next page.
 
   - id: what-always-larger
+    exists: dev.set.match.missing-set.never-on-the-list
     question: What is always larger?
     role: spine
     answer: >-
@@ -73,6 +75,7 @@ readings:
       Begin with the finite table and let the reader find the strategy. The first wrong turn is to read the rows as binary numbers. The new row is new, but the number need not be, since $0.0111\ldots=\frac12=0.1000\ldots$ (set.match.false-binary-flip). Reading them as decimals repairs it. The second is to put the missing row into the list. Then the new list misses another one, and all rows found in this way still form a list. The proof that teaches most is that of set.match.missing-set for an arbitrary set. There is no table and no list any more, only an element and its own subset. The picture is the table with its diagonal marked, and beside it another choice of one place in each row that uses no column twice. The transcendental numbers show what counting can prove. Only a few lines are needed. Do not say that most real numbers have no description. Correct is that for each fixed way to read texts as numbers some number has no text. Do not say either that the argument names no transcendental number: applied to a definite list of the algebraic numbers, the diagonal gives a definite one. Close with x.set.match.row-game, whose part (b) shows how much it matters who sees what when.
 
   - id: how-two-injections-turned-into
+    exists: dev.set.match.two-parts.disc-and-square
     question: How are two injections turned into a bijection?
     role: spine
     answer: >-
@@ -101,6 +104,7 @@ readings:
       Let the reader make the bijection. Try to use $g$ backwards wherever possible and $f$ elsewhere. No element of $Y$ is missed, but $x$ and $g(f(x))$ clash if $x$ is not a value of $g$. With $f(n)=g(n)=n+1$ on the natural numbers $0$ and $2$ both go to $1$. So $2$ must use $f$, then $4$, and so on, and after these repairs nothing is wrong. This is the proof of set.match.two-parts. Then the disc. The proof of set.size.schroeder-bernstein by lines of ancestors is the same cut, except that the lines which never end go to the other map. On them both maps work. The centre of the disc is such a line, and it makes a good pause. This proof gets one picture, three kinds of chains. For the opening draw the disc and the square with ever smaller copies inside, in two colours. One colour does not move, the other is shrunk once. Say that shrinking is allowed here. Without it the question is another one and much harder, even for equal areas. The refuted claim comes at the end. The maps between $(0,1)$ and $[0,1]$ respect the order on each part, and an inequality between elements of different parts is not under control. Of the groups in the witness say only one sentence with a link. Close with x.set.match.two-bodies, and say there that a similarity takes lines to lines.
 
   - id: which-sets-are-as-large-as-line
+    exists: dev.set.size.continuum.weaving-two-decimals
     question: Has a square more points than its side?
     role: spine
     answer: >-
@@ -128,6 +132,7 @@ readings:
       Weaving looks like a matching and is none. First, $\frac12$ has two decimals, so forbid those that end in nines. Then $\frac1{11}=0.0909\ldots$ comes from no pair, since the second member would be $0.999\ldots$ One can go on patching. The page before makes this needless, since weaving is injective and so is $x\mapsto(x,0)$. Do it for numbers $x$ with $0\le x<1$. Two injective maps put the ends back. The proof that teaches most is the third step of set.size.continuum.proof. The continuous functions look far too many, and one fact on nearness makes them few. If the word continuous is dropped, they are too many at once. ana.cont.changing-places gives the other half of the answer, that no continuous function from a square to the line is injective. Show parts (a) to (c), and leave the tripod for a drill. top.compact.peano-curve is only quoted: a continuous curve can pass through every point of a square, and it must then meet some points more than once. The picture is a square and a segment, with four small squares sent to scattered pieces of the segment. Close with x.set.match.how-many.
 
   - id: how-much-room-in-list
+    exists: dev.set.size.almost-disjoint.room-for-one-more-club
     question: How many infinite sets of natural numbers can have almost nothing in common?
     role: tangent
     answer: >-
@@ -155,6 +160,7 @@ readings:
       The wrong turn is the proof that a chain of sets is countable, because each larger set contains a new number. It breaks where each set is given a number that is new in the next one, since there need be no next one. The sets of fractions below $x$, one for each real number $x$, form a chain in which no set has a next one. Where each set but the last has a next one, the proof is right. The proof that teaches most is that by branches. The tree of the first page returns, now with its endless branches, and two branches that have parted never meet again. Everything is given by a rule. The proof by approximation chooses a sequence for each number, which a rule could do. The picture is the tree with two branches in colour. Close with x.set.match.one-more-club. Its first part surprises, since even numbers and odd numbers leave no room for a third club. For its last part the reader is told that a maximal family exists by Zorn's lemma, which *In how many forms does choice appear?* explains.
 
   - id: do-sequences-make-larger
+    exists: dev.set.size.konig-sum.tower-of-sets
     question: When do endless sequences make a set larger?
     role: spine
     answer: >-
@@ -182,6 +188,7 @@ readings:
       The wrong turn is the guess in the opening. The tower of set.match.eg-tower refutes it. Begun with the natural numbers it is larger than the line, and begun with any other set it is larger than that set. Show König's proof first with two or three sets drawn as columns, the part of each column that is reached shaded, and one point marked in each column that is not reached. With one-element sets $\{0\}$ as the parts and $\{0,1\}$ as the partners the sum is a copy of the index set, the product is the set of its subsets, and the proof is the diagonal of the second page. Two small steps must be said aloud. A surjective map from $X_i$ to $Y_i$ would give an injective map back, by a choice, and then the two would have the same size by the page on two injections. The line is not a union of countably many smaller sets. It does not say whether there is a size between the natural numbers and the line. Do not claim the converse. Close with x.set.match.calm.
 
   - id: are-two-copies-more-than-one
+    exists: dev.set.size.square.blind-to-the-plane
     question: Are two copies of an infinite set more than one?
     role: spine
     answer: >-
@@ -208,4 +215,4 @@ readings:
       transcendence/what-all-algebraically-closed-fields: One uncountable size and the characteristic together determine an algebraically closed field. The proof counts a basis, as here, but one for polynomial relations.
       choice/how-many-forms-choice-appear: Seen from here, that page gains one more form of the axiom of choice, that every infinite set matches its own pairs. This is a theorem of Tarski, quoted without proof.
     note: >-
-      The way from the opening to the theorem has to be drawn. Allow only multiples by rational numbers. Then line and plane are vector spaces, the line has a basis $B$, and the plane has two copies of $B$ as a basis. About $B$ one knows only that it is infinite. So the question of the title has to be answered for a set that nobody can see. The wrong turn is to weave as with decimals, or to walk through the table of pairs by diagonals. The elements of $B$ are real numbers and have digits, but the number woven from two of them need not lie in $B$. And a walk through a table is a list, while $B$ need not fit into one. The new idea is to match a part and to continue as long as possible. In set.size.square.proof one may replace a map by its set of pairs, so that Zorn's lemma is needed only for sets under inclusion. Pause at the question if the maximal part is the whole set. It need not be, but it has the same size. The picture is a square with an L-shaped border that is filled by three pieces. At the end say that no bijection between line and plane that respects sums is continuous. Without the axiom of choice one can prove neither the statements for all infinite sets nor that line and plane match with their sums, and the page says where it is used. Say in step 4 of set.size.square.proof that one fixed bijection serves for all powers, since the atom leaves this out. Close with x.set.match.generators.
+      The way from the opening to the theorem has to be drawn. Allow only multiples by rational numbers. Then line and plane are vector spaces, the line has a basis $B$, and the plane has two copies of $B$ as a basis. About $B$ one knows only that it is infinite. So the question of the title has to be answered for a set that nobody can see. The wrong turn is to weave as with decimals, or to walk through the table of pairs by diagonals. The elements of $B$ are real numbers and have digits, but the number woven from two of them need not lie in $B$. And a walk through a table is a list, while $B$ need not fit into one. The new idea is to match a part and to continue as long as possible. In set.size.square.proof one may replace a map by its set of pairs, so that Zorn's lemma is needed only for sets under inclusion. Pause at the question if the maximal part is the whole set. It need not be, but it has the same size. The picture is a square with an L-shaped border that is filled by three pieces. At the end say that no bijection between line and plane that respects sums is continuous. From the plane to the line no injective map at all is, by ana.cont.changing-places, because two points of the plane can change places without meeting, and two points of the line cannot. From the line to the plane a continuous map that respects sums is $t\mapsto tv$, and its image is at most a line. Without the axiom of choice one can prove neither the statements for all infinite sets nor that line and plane match with their sums, and the page says where it is used. Say in step 4 of set.size.square.proof that one fixed bijection serves for all powers, since the atom leaves this out. Close with x.set.match.generators.

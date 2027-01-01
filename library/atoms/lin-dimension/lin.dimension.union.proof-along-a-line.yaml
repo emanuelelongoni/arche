@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
 references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: The proof relies on subspaces being closed under differences and scalar multiples when it passes from $(s-t)u$ in $V_j$ to $u$ in $V_j$.
+- atom: ring.witt.field
+  capability: apply
+  reason: The proof uses that the nonzero scalar $(s-t)$ can be inverted to obtain $u$ from $(s-t)u$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: The proof applies the pigeonhole principle to the infinitely many vectors $w+tu$ and the finitely many subspaces $V_2$ up to $V_k$.
 proves: lin.dimension.union
 parts:
 - id: idea

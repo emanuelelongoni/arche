@@ -22,3 +22,19 @@ source:
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.homs.two-maximal-normal
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: The table picks maximal proper normal subgroups and reads their quotients as simple quotients by this theorem.
+- atom: grp.homs.two-maximal-normal
+  capability: apply
+  reason: The final comparison of the intersections uses part 3, which predicts order $6 = 2 \times 3$ and order $4 = 2 \times 2$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The last column names simple quotients, so the definition of a simple group is needed to read it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Reading quotients such as $(\mathbb{Z}/12)/\langle \bar 6\rangle$ uses the quotient group by a normal subgroup.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The quotient $D_4/\langle r^2\rangle$ has order $4$ and no element of order $4$, so it is a copy of $V_4$.

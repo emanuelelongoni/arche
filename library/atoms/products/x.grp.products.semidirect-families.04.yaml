@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question concerns the centre and conjugacy classes of the dihedral groups $D_n$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first object to be found is the centre of $D_n$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks for all conjugacy classes and their sizes.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The last part asks for the class equation of $D_5$ and of $D_6$.

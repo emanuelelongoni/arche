@@ -26,6 +26,13 @@ references:
 - grp.abelian.eg-q-has-no-basis
 - grp.abelian.finitely-generated-subgroups-of-q
 - grp.zoo.q-finitely-generated-subgroups-cyclic
+requires:
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: Part 1 of the theorem converts a common denominator $b$ and the gcd of the numerators into the generator of $\langle \tfrac34,\tfrac56\rangle$ and of the other subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Membership of $\tfrac18$ is tested against the integer multiples of $\tfrac1{12}$, and the claim that $kx$ generates only when $x=lkx$ uses the generated subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution applies part 1 of the theorem, which is the Euclidean algorithm

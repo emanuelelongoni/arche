@@ -22,6 +22,16 @@ references:
 - grp.cosets.normal-intersection-and-product
 - grp.products.internal-product-of-many
 - grp.products.unique-representation-iff-trivial-intersection
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: For normal subgroups it turns joins into products and gives $HK=KH$, which is used when $l=k^{-1}h\in KH=HK$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The products $HK$, $KL$ and $HL$ and their members are treated as product sets of subgroups.
+- atom: grp.products.independent-family
+  capability: apply
+  reason: The definition of an independent family identifies what must be shown with the three trivial intersections checked in the proof.
 annotations:
   technique_note:
   - None from the registry. Each intersection is reduced to the hypotheses by solving the equation for

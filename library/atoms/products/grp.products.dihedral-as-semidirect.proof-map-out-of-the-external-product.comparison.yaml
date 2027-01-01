@@ -21,3 +21,16 @@ source_proof_group:
 - grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product
 references:
 - grp.free.von-dyck
+requires:
+- atom: grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection
+  capability: reconstruct
+  reason: The comparison calls this the rotation proof, which works inside $D_n$ with a normal subgroup and one reflection.
+- atom: grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product
+  capability: reconstruct
+  reason: The comparison calls this the external-product proof, which works from the three relations to obtain a homomorphism.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The comparison notes that the rotation proof gets normality of the rotation subgroup from its index.
+- atom: grp.zoo.dn-order
+  capability: read
+  reason: Both proofs are measured against $|D_n| = 2n$, at the start in one proof and only for surjectivity in the other.

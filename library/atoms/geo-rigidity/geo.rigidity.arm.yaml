@@ -20,3 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: The hypothesis concerns a convex polygon with corners $p_0,p_1,\ldots,p_n$, so convexity is part of what is assumed.
+- atom: geo.motions.space
+  capability: read
+  reason: The formula $p_i=p_{i-1}+l_i(\cos\theta_i,\sin\theta_i)$ is read in the Euclidean plane with lengths and turns.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The reduction to $p_n$ on the positive first axis uses a rotation of the plane after moving $p_0$ to $0$.

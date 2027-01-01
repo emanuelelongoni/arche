@@ -13,3 +13,19 @@ source:
 refutes: grp.sylow.false-sylow-count-divides
 references:
 - grp.sylow.eg-self-normalising-or-not
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It defines the alternating groups $A_4$ and $A_5$ in which the counterexample is taken.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It identifies the elements of order $3$ in $A_4$ from which the four Sylow $3$-subgroups are formed.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: It gives the elements of order $3$ of $A_5$ from which its ten Sylow $3$-subgroups are counted.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two different subgroups of order $3$ meet only in the identity, each subgroup contains exactly two $3$-cycles, and every $3$-cycle lies in exactly one subgroup, so halving the number of $3$-cycles counts the subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The order-$3$ subgroups counted here are Sylow $3$-subgroups of the two alternating groups.

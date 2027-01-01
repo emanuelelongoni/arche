@@ -9,3 +9,13 @@ source:
   first: 632
   last: 632
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim quantifies over subgroups of index $n$ in $S_n$, so the reader needs the definition of the index as the number of left cosets.
+- atom: grp.permutations.permutation-group
+  capability: read
+  reason: The claim speaks of a subgroup of $S_n$ and its natural action, so the reader needs the description of a permutation group acting on its underlying set by evaluation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim asks whether such a subgroup fixes a point, so the reader needs the definition of the fixed points of a group acting on a set.

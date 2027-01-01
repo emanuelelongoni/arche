@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The problem works in the cyclic group $G=\langle g\rangle$ of order $12$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The stated order $12$ of the cyclic group fixes the powers of $g$ and the possible values $V(g^k)$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The subgroup $H=\langle g^3\rangle$ is formed by the powers of $g^3$.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The symbol $V$ is the transfer from $G$ to $H/H'$, whose values $V(g^k)$ are requested.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The question asks for the image and kernel of the transfer, for which it must be known to be a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the image of the transfer homomorphism and its kernel.

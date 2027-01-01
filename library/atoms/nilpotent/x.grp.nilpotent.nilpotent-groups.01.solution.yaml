@@ -22,6 +22,22 @@ references:
 - grp.classification.order-up-to-7
 - grp.nilpotent.closure-properties
 - grp.nilpotent.eg-groups-of-order-8-and-16
+requires:
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Parts 1 and 3 give the class of a direct product and the passage of nilpotence to subgroups.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: It supplies the classes $2$ for $D_4$ and $Q_8$ and $3$ for $D_8$ used in the product answers.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It identifies the non-abelian group of order $6$ as $S_3$.
+- atom: grp.nilpotent.eg-s3-a4-s4-three-ways
+  capability: read
+  reason: It records that $S_3$ is not nilpotent, which rules out $D_6$ and the copy of $S_3$ in $C_3 \times S_3$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_6$ it gives the normal form of the elements and the relation $\sigma\rho\sigma=\rho^{-1}$, from which $s r^2 s = r^{-2}$ and the six elements of $\langle r^2,s\rangle$ follow.
 annotations:
   technique_note:
   - None from the registry. Each part applies the closure theorem to a factor or to a subgroup that can

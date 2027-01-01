@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question gives $g$ an order $n$ and asks for exponents $k$ for which $g$ is a power of $g^k$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The phrase that $g$ is a power of $g^k$ uses integer powers of the element $g^k$.

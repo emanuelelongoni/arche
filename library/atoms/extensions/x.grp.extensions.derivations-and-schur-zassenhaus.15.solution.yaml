@@ -36,6 +36,25 @@ references:
 - grp.nilpotent.abelian-normal-complemented
 - tech.bezout-on-exponents
 - tech.build-a-set-to-act-on
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The starting point is a complement $K$ of $A$ in $H$, so the conditions $H = AK$ and $A \cap K = \lbrace e \rbrace$ are used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $A$ is used for $H = AK = KA$ and for conjugating elements of $A$ back into $A$ when defining $b_Y$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The construction runs over left cosets of $H$ in $G$ and picks one representative in each, so the notion of a left coset is needed.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The equality $H = AK = KA$ uses the fact that a subgroup times a normal subgroup can be written in either order.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals
+  capability: apply
+  reason: The multiplicativity of $\delta$, the action of $G$ on $\mathcal{S}$, and the passage to regular $A$-orbits are all taken from the transversal-action proof cited here.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Since $\gcd(|A|, m) = 1$, item 4 of this theorem makes $a \mapsto a^m$ a bijection of $A$, which is used to divide by the $m$ factors.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored

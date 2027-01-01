@@ -42,6 +42,37 @@ references:
 - tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do
 - tech.show-normal-by-uniqueness
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because one of the two Sylow subgroups is normal, their product $P_3P_5$ is a subgroup.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The Sylow subgroups of orders $3$ and $5$ have coprime orders, so their intersection is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size of the subgroup $P_3P_5$ formed in the fourth line is supplied by the subgroup product formula.
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: apply
+  reason: Normality is not transitive, which is the reason for rejecting the line about a normal subgroup of a normal subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The discarded inference about $n_5$ is checked with the Sylow counting condition, which allows both $1$ and $6$ at this stage.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The alternative proof forms the quotient $G/H$ of order $2$, so it uses the quotient group construction.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of $xH$ in $G/H$ divides both $|x|$ and the index $2$, so for odd-order $x$ it is $1$, that is, $xH=H$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has only one subgroup of each order, which identifies the Sylow subgroups lying in $H$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once a Sylow subgroup is shown to be unique in $G$, it is normal in $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The alternative route speaks of every Sylow $5$-subgroup and Sylow $3$-subgroup of $G$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]

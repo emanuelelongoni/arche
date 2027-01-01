@@ -20,6 +20,31 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness works in $G=\mathbb Z/8\times\mathbb Z/4\times\mathbb Z/2$, written additively, so the direct product construction must be known.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness determines the orders of generators and concludes that $H$ and $K$ are isomorphic to a product of cyclic groups of orders $4$ and $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness works with the quotient groups $G/H$ and $G/K$ and their classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement that $G/K$ has $\frac{64}{8}=8$ elements uses Lagrange's theorem for the subgroup $K$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The witness identifies the eight-element quotient as $\langle x\rangle\times\langle y\rangle$ using the independence criteria for an internal direct product.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The witness uses that an automorphism preserves $2G=\lbrace 2g:g\in G\rbrace$, because homomorphisms respect doubling.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The final obstruction is formulated for every automorphism of $G$, so the definition of automorphism is being used.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: The required isomorphism between $H$ and $K$ follows from both being isomorphic to $\mathbb Z/4\times\mathbb Z/2$ by transitivity of isomorphism.
 refutes: grp.sums.false-types-give-position
 parts:
 - id: argument

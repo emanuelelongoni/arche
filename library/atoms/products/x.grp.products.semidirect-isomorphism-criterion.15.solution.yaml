@@ -40,6 +40,25 @@ references:
 - grp.products.semidirect-abelian-iff
 - tech.classify-actions-up-to-equivalence
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: It gives that $\operatorname{Aut}(C_p)$ is cyclic of order $p-1$, the first value of $M$ used in the count.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For $p=2$ it gives the automorphisms $\{1,3\}$ of $C_{p^2}$, of order $2$.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: For odd $p$ it gives that $\operatorname{Aut}(C_{p^2})$ is cyclic of order $p(p-1)$.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: Part 3 converts action classes into subgroups of $\operatorname{Aut}(N)$ of order dividing the acting-group order, and part 2 separates the coprime case.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In a cyclic group of order $M$ the subgroups correspond to divisors of $M$, so the class count is the number of divisors of $\gcd(m,M)$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: In the proof for $b$, the trivial and non-trivial actions give an abelian and a non-abelian product, so the two groups differ.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.classify-actions-up-to-equivalence]].'

@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.count.handshake
+  capability: apply
+  reason: The mean degree $d=\frac{2m}n$ comes from adding the degrees of all vertices, which is the handshake lemma.
+- atom: comb.count.binomial
+  capability: read
+  reason: Step 1 counts the pairs of a vertex and a $t$-element set of its neighbours by the binomial coefficients $\binom{d(v)}t$ and $\binom nt$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The inequality $\sum_v\binom{d(v)}t\le(s-1)\binom nt$ is obtained by counting the same pairs $(v,T)$ in two ways.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Convexity of $g$ gives the step from $g(d(v))=\binom{d(v)}t$ to $ng(d)\le(s-1)\binom nt$.
 proves: comb.extremal.kovari
 parts:
 - id: idea

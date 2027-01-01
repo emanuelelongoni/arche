@@ -11,3 +11,16 @@ source:
   first: 451
   last: 459
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It defines a cyclic group, so the cyclic subgroup in the hypothesis is determined.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index of a subgroup, so the condition of index $2$ can be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It defines conjugation, which gives the meaning of an outside element inverting the subgroup.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral groups, the conclusion of the claim.

@@ -21,6 +21,28 @@ source:
   last: 263
 references:
 - grp.homs.inversion-automorphism
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: '$\operatorname{Dih}(A)$ is defined as the semidirect product $A \rtimes_\iota C_2$.'
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Because $A$ is abelian, inversion is an automorphism of order dividing $2$, which gives the action of $C_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 says that every element outside $A$ has order $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 3 identifies the centre of $\operatorname{Dih}(A)$ with $A[2]$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part 4 computes the conjugacy class of each element $(a, s)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The number of classes outside $A$ is stated as the index $[A : A^2]$.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 2 says that in the abelian case $\operatorname{Dih}(A) = A \times C_2$.
 relations:
 - relation: specialises
   target: grp.products.semidirect-product

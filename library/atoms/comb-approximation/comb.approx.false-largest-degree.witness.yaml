@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: read
+  reason: The sizes of the sets $B_i$ and the displayed total $34$ use the values $\lfloor\frac{16}i\rfloor$.
+- atom: comb.graphs.graph
+  capability: read
+  reason: The construction and the greedy procedure work with vertices, edges, neighbours and their degrees.
+- atom: comb.approx.vertex-cover
+  capability: read
+  reason: The set $A$ is a cover with $16$ elements, and the comparison $34>2\cdot16$ shows that the greedy cover is not at most twice a smallest cover.
 refutes: comb.approx.false-largest-degree
 parts:
 - id: the-graph

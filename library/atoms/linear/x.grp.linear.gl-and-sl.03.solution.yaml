@@ -21,6 +21,28 @@ techniques: []
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.unitriangular-normal-in-triangular
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The matrix forms of $B_2(\mathbb{F}_3)$, $U_2(\mathbb{F}_3)$ and $T_2(\mathbb{F}_3)$ give the counts $12$, $3$ and $4$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the free entries gives the products $2\cdot3\cdot2=12$ and $2\cdot3=6$.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: Its conjugation formula gives $gE_{12}(1)g^{-1}=E_{12}(a/d)$ and in particular $E_{12}(2)$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It supplies the elementary matrices $E_{12}(1)$ and $E_{12}(2)$ used in the computation.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The explicit identities $g^2=I$, $g^{-1}=g$ and the product $gE_{12}(1)g$ use the row-by-column matrix multiplication rule.
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: Varying $a/d$ over $\mathbb{F}_3^\ast=\lbrace1,2\rbrace$ gives the class $\lbrace E_{12}(1),E_{12}(2)\rbrace$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The condition $a=d$ for the centraliser leaves $2\cdot3=6$ matrices.
 annotations:
   technique_note:
   - None from the registry. The answers come from counting entries and applying the conjugation formula of the theorem.

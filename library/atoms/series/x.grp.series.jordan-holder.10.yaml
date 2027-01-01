@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The question uses $l(G)$ and the orders of the composition factors in the equality case.
+- atom: grp.series.composition-series-exists
+  capability: read
+  reason: For the finite group $G$ the length $l(G)$ is defined because a composition series exists.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The comparison is between $l(G)$ and $\Omega(|G|)$, where $|G|$ is the order of the finite group.
+- atom: grp.zoo.a5
+  capability: read
+  reason: One of the required computations is for the group $A_5$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The other computation is for $S_5$, the symmetric group on five points.

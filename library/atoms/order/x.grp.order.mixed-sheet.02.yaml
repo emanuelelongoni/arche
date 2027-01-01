@@ -19,3 +19,13 @@ task:
   form: prove
 references:
 - grp.order.preorder-quotient
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The question starts with a poset $(P,\le)$ and uses its partial order when it speaks of subsets and maximal elements.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The set $M$ consists of the maximal elements of $P$, so maximality must be known.
+- atom: grp.order.preorder-quotient
+  capability: read
+  reason: Part (a) asks for a preorder in the sense of that entry, which defines preorders and their quotient by mutual domination.

@@ -19,3 +19,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The question starts with the single rewriting rule $a\,b\to\epsilon$ and asks for irreducible forms and chains of steps and reversed steps.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The question works with words in the two letters $a,b$, with concatenation, and with subwords such as $a\,b$.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The question asks for equivalence classes of words under the relation defined by chains of steps and reversed steps.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: Part (b) asks whether the classes, with concatenation as product, form a monoid $M$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (d) asks for a right inverse without a left inverse of the class of $a$.
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (d) ends by asking whether $M$ is a group.

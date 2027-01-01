@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Part (a) asks for elementary divisors and part (b) gives them, so the definition of elementary divisors is required.
+- atom: grp.abelian.invariant-factors
+  capability: read
+  reason: Parts (a) and (c) ask for invariant factors, so the invariant factor decomposition is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The cyclic groups in part (a) are combined by direct products, and the question asks for the invariants of those products.

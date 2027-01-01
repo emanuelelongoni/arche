@@ -33,6 +33,31 @@ references:
 - tech.compute-with-central-commutators
 - tech.expand-a-commutator-of-products
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If $G/Z$ were cyclic, then $G$ would be abelian and $Z=G$ would have index $1$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The quotient $G/Z$ has order $4$ and is not cyclic, so it is $V_4$ and every element of it has order dividing $2$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Because $G/Z$ is abelian, $G'\le Z$ by the definition of the derived subgroup.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The abelian quotient $G/Z$ forces every commutator of $G$ to lie in $Z$.
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: Every commutator equals $[u, v]$ with $u, v \in \lbrace e, a, b, ab\rbrace$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product and inverse rules give $[a, ab] = c$, $[b, ab] = c^{-1}$, and leave no commutators beyond $e$, $c$ and $c^{-1}$.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: Since $c$ commutes with $a$ and $b$, the power rule gives $c^2 = [a^2, b]$, and $a^2 \in Z$ makes this the identity.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: If $c=e$, every commutator would be trivial and $G$ would be abelian, contradicting that $G/Z$ has order $4$.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]] (to get $G/Z \cong V_4$); [[tech.expand-a-commutator-of-products]]

@@ -36,6 +36,37 @@ references:
 - tech.project-onto-a-factor
 - tech.test-against-infinite-groups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: apply
+  reason: Part (a) chooses a projection $\pi_x:A\to\langle x\rangle$ from a cyclic basis of $A=\bigoplus_{x\in X}\langle x\rangle$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A nonzero cyclic group $\langle x\rangle$ is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/m$ with $m>1$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Sending a generator to $1$ gives the surjection onto $\mathbb{Z}/p$ from $\mathbb{Z}$ or from $\mathbb{Z}/m$ when $p\mid m$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The composite $g:A\to\mathbb{Z}/p$ yields $A/\ker g\cong\mathbb{Z}/p$, so $\ker g$ has index $p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) uses that the quotient $D/M$ has order $p$, while part (a) uses that the quotient $A/\ker g$ has $p$ elements.
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: For a divisible quotient the proof uses $p(D/M)=D/M$ for every prime $p$.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Since $D/M$ is a quotient of a divisible group, part 1 says that $D/M$ is divisible.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group $D/M$ of order $p$ is cyclic and satisfies $p(D/M)=0$.
+- atom: grp.abelian.eg-subgroups-of-q-not-isomorphic
+  capability: apply
+  reason: Part (c) takes $A/3A\cong\mathbb{Z}/3$ for $A=\mathbb{Z}[1/2]$ from the example.
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: apply
+  reason: Part 2 shows that $A=\mathbb{Z}[1/2]$ is not a direct sum of cyclic groups, so the prime-index condition is not sufficient.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]] in (a); [[tech.work-in-a-quotient]] in (b); [[tech.test-against-infinite-groups]]

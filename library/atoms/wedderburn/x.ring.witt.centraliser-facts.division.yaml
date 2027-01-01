@@ -10,5 +10,12 @@ source:
 references:
 - A.xIII.2.10
 - x.ring.witt.centraliser-facts
+requires:
+- atom: ring.witt.centraliser-subring
+  capability: read
+  reason: That entry supplies the notation $Z(x)$ and the fact that it is already a subring.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: To show that $Z(x)$ is a division ring one needs the condition that every nonzero element has an inverse.
 task:
   context: x.ring.witt.centraliser-facts

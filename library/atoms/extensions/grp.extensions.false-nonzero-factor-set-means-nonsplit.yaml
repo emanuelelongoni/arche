@@ -11,3 +11,13 @@ source:
   first: 376
   last: 386
 references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: The claim speaks of a normalized section, so the definition of a section of an extension and its normalization is needed.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The claim speaks of a non-zero factor set of that section, so the definition of the factor set and its vanishing is required.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The phrase does not split uses the definition of a split extension as one with a homomorphic section.

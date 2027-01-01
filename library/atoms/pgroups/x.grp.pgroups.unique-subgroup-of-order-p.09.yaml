@@ -23,3 +23,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The lines speak of the finite $p$-group $G$, of $G/A$ as a $p$-group and of a non-trivial $p$-group image.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Lines C, D, F and G state that various groups are cyclic.
+- atom: grp.cosets.index
+  capability: read
+  reason: Lines A, B, F and H use the index notation $[G:A]$, $[B:A]$ and the index $p$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line G forms the quotient group $G/A$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line D speaks of a maximal normal abelian subgroup and line I uses that its kernel is $A$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Lines A, G, H and I refer to the group of units modulo $|A|$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Line D asserts that the maximal normal abelian subgroup $A$ is its own centraliser.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: Lines B and F conclude that a group is generalised quaternion.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Line E produces an involution outside $A$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line I says that conjugation gives a homomorphism $\rho$ from $G$ to the group of units.

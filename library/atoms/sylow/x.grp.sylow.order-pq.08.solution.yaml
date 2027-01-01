@@ -21,11 +21,49 @@ references:
 - grp.sylow.false-different-t-different-groups
 - grp.sylow.false-same-group-for-composite-exponent
 - grp.sylow.order-pq-relation
+requires:
+- atom: grp.sylow.order-pq-relation
+  capability: apply
+  reason: Part 2 of the relation gives that conjugation by $d^j$ sends $c^i$ to $c^{4^j i}$, and for $j=2$ the image is $c^{16}=c^2$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem gives a homomorphism from the presentation $G_2$ to $G_4$ once the images $c$ and $d^2$ satisfy the defining relations.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $c$ has order $7$, the equation $c^{2i}=e$ forces $7 \mid 2i$, and a power $c^i$ has order $1$ or $7$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Because $7$ is prime to $2$, the divisibility $7 \mid 2i$ yields $7 \mid i$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism keeps element orders, so $f(a)$ has order $7$ and $f(b)$ has order $3$, and generators go to generators.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The homomorphism whose image contains $c$ and $d$ is surjective, and equal finite orders $21$ then make it bijective.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion that $f(a)=c$ and $f(b)=d^2$ define an isomorphism uses that an isomorphism of groups is a bijective homomorphism.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $f(b)=c^m d^j$ is conjugation by $d^j$ followed by conjugation by $c^m$, as the assignment of conjugations is a homomorphism.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The relations $(d^2)^3=e$ and $(d^2)^2=d$ follow from $d^3=e$ by the laws of exponents.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: The image contains $c$ and $(d^2)^2=d$, and these elements generate $G_4$, so the image is all of $G_4$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the relations and the normal form.
   related_uses:
-  - 'This is the tempting argument behind [[grp.sylow.false-different-t-different-groups]]. The slip,
-    treating a number read off one presentation as an invariant of the group, is what [[grp.products.semidirect-isomorphism-criterion]]
-    is designed to prevent: two actions give the same group when they differ by an automorphism of the
-    acting group. For a case where the argument, done with care, does prove non-isomorphism, see [[grp.sylow.false-same-group-for-composite-exponent]].'
+  - 'This is the tempting argument behind [[grp.sylow.false-different-t-different-groups]]. The slip, treating a
+    number read off one presentation as an invariant of the group, is what [[grp.products.semidirect-isomorphism-criterion]]
+    is designed to prevent: two actions give the same group when they differ by an automorphism of the acting group.
+    For a case where the argument, done with care, does prove non-isomorphism, see [[grp.sylow.false-same-group-for-composite-exponent]].'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/TwoGroupsOfOrder21.lean
+  declaration: Arche.Lessons.EasyPieces.TwoGroupsOfOrder21.main
+  scope: The two groups are built as semidirect products of cyclic groups of order 7 and 3; the relations, the order
+    21 and the normal forms are proved for them, but not the universal property of the presentations. Each step
+    of the argument is stated as true or, for step (4) with j = 2, replaced by the right formula, and the isomorphism
+    with a to c and b to d^2 is given.

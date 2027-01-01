@@ -13,3 +13,19 @@ source:
 refutes: grp.homs.false-normal-preimage-means-normal
 references:
 - grp.homs.image-of-normal-subgroup
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_3$ and the subgroup $T = \lbrace e, (1\,2) \rbrace$ are read in the symmetric group on three points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The symbol $(1\,2)$ in $T$ is the cycle notation for a permutation.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The notation $f^{-1}(L)$ in the witness is the preimage of $L$ under the inclusion, and here it equals $T$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: 'The definition of normality is what shows that $T$ is not normal in $S_3$: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)\notin T$.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The group $T$ is abelian, so every subgroup of $T$ is normal and in particular $f^{-1}(L) = T$ is normal in $T$.

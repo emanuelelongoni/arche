@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The group $A = (\mathbb{Z}/32)^\times$ consists of the invertible classes modulo $32$ under multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The questions about the order of $3$, elements of order $8$ and the largest order use element orders.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks for $A$ as a product of two cyclic groups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part (b) asks for complements of $\langle 3 \rangle$.
+- atom: grp.products.complement
+  capability: read
+  reason: The complements in part (b) are complements of the subgroup $\langle 3 \rangle$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Writing $A$ as a product of two cyclic groups asks for a direct product decomposition.

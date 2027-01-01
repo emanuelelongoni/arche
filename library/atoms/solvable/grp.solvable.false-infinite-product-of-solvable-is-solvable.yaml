@@ -12,3 +12,10 @@ source:
   last: 387
 references:
 - grp.solvable.products-of-solvable-groups
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim concludes that the direct product is solvable, so the definition of a solvable group is needed.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The object is the direct product of a family of infinitely many groups, so the construction of an infinite direct product is used.

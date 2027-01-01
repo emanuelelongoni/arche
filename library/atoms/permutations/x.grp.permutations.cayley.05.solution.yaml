@@ -27,6 +27,19 @@ references:
 - grp.permutations.order-twice-odd
 - grp.zoo.dn
 - tech.act-on-itself-by-translation
+requires:
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: It gives the criterion that $\lambda(g)$ is odd exactly when $|g|$ is even and $n/|g|$ is odd, since the cycles have length $|g|$ and number $n/|g|$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The orders $6,2,6$ of $a, a^3, a^5$, the order $3$ of $a^2, a^4$, and the fact that rotations $r^k$ have order dividing $n$ come from this theorem.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In $D_5$ and $D_7$ every element is a rotation or a reflection $r^k s$, and each reflection has order $2$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In $S_3$ the transpositions have order $2$ and the $3$-cycles have order $3$, as the cycle lengths give.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]].'

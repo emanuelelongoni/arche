@@ -21,6 +21,25 @@ techniques: []
 references:
 - grp.series.eg-power-maps-on-cyclic-groups
 - grp.series.length-inequalities
+requires:
+- atom: grp.series.eg-power-maps-on-cyclic-groups
+  capability: apply
+  reason: The example is $C_8=\langle g\rangle$ with $f(x)=x^2$, whose kernels are computed as power-map kernels.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The kernels listed as $\langle g^2\rangle$ come from the subgroup description in a cyclic group.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The chain $1<\ker f<\ker f^2<\ker f^3\le G$ consists of kernels, hence subgroups.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It uses that $\ker f=1$ would make $f$ injective.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Injectivity of $f$ then passes to its powers $f^2,f^3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes each strict inclusion multiply the order by at least $2$, giving $|G|\ge 2\cdot 2\cdot 2=8$.
 annotations:
   technique_note:
   - None from the registry. The bound is Lagrange's theorem applied along a chain of subgroups.

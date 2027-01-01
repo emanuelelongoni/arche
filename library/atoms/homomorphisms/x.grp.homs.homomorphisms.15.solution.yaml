@@ -21,6 +21,25 @@ references:
 - grp.homs.kernel-image-subgroups
 - grp.products.retraction-gives-direct-factor
 - grp.products.semidirect-by-retraction
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a) and (b) use the definitions of $\ker f$ and $\operatorname{im} f$, and part (c) asks for these two subsets of $S_3$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Existence in (b) computes $f(k)=f(g)\,f(f(g))^{-1}=e$, using that a homomorphism preserves inverses and products.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Uniqueness in (b) uses that $\ker f$ and $\operatorname{im} f$ are subgroups, so $k'^{-1}k$ and $x'x^{-1}$ lie in them.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Part (c) concludes that the sign followed by $1\mapsto e$, $-1\mapsto(1\,2)$ is a homomorphism because both maps are homomorphisms.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Part (c) identifies $f$ as the sign followed by the map $1\mapsto e$, $-1\mapsto(1\,2)$, and uses that $e$ is even while $(1\,2)$ is odd.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The kernel found in (c) is the set of even permutations, namely $A_3$.
 annotations:
   technique_note:
   - None from the registry. The move is to split $g$ as $(g f(g)^{-1}) \cdot f(g)$, using that $f$ fixes

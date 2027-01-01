@@ -22,6 +22,25 @@ references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.sylow.first-facts
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: It defines when an element is a $p$-element and when a subgroup is a $p$-subgroup in both parts.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It defines the subgroup $\langle a\rangle$ that is formed from a $p$-element $a$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The assertion that an element of a Sylow $p$-subgroup is a $p$-element uses that its order divides the order of the $p$-group.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (a) places the $p$-subgroup $\langle a\rangle$ inside some Sylow $p$-subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The argument that $P=E$ uses the maximality in the definition of a Sylow $p$-subgroup.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime $q\ne p$ divided the order of $E$, Cauchy's theorem would supply an element of $E$ of order $q$, contradicting the definition of $E$.
 annotations:
   technique_note:
   - None from the registry. The set of $p$-elements is shown to be the only candidate for a Sylow subgroup,

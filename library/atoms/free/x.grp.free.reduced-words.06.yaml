@@ -17,3 +17,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The question asks for reduced words $u$ and $v$ with prescribed products and powers.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The conditions prescribe $\ell(u)=3$, $\ell(v)=4$ and compare $\ell(\rho(u^2))$ with $\ell(u)$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The expressions $\rho(uv)$ and $\rho(u^2)$ are reduced forms of products.

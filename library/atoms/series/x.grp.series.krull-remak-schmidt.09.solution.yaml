@@ -44,6 +44,28 @@ references:
 - grp.solvable.derived-subgroup
 - tech.search-the-small-groups-first
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.series.false-two-decompositions-share-a-factor.witness
+  capability: apply
+  reason: It supplies the pair of Remak decompositions with no subgroup in common that refutes the assertion about common subgroups.
+- atom: grp.series.cancellation-and-roots
+  capability: apply
+  reason: The three-factor cancellation result for finite groups gives the conclusion about three equal copies.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: It writes a central automorphism as an added homomorphism into the centre, which allows it to be evaluated on a commutator.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The commutator calculation moves the values of $z$ together and cancels them because they lie in the centre.
+- atom: grp.series.false-any-isomorphic-factor-can-be-exchanged.witness
+  capability: apply
+  reason: It supplies the example in $V_4$ showing that an indecomposable direct factor isomorphic to $H$ need not replace $H$.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: It says an automorphism carries a Remak decomposition to a Remak decomposition, which starts the final argument.
+- atom: grp.series.unique-decomposition-without-central-automorphisms
+  capability: apply
+  reason: Uniqueness of the Remak decomposition when the centre is trivial forces the automorphic decomposition to equal the original set of subgroups.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (b) and (e): $V_4$ and $C_2 \times C_4$

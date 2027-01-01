@@ -17,3 +17,13 @@ source:
   last: 219
 references:
 - grp.foundations.false-element-of-order-exponent
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: All four parts are about $\exp(G)$, the least $n \ge 1$ with $x^n = e$ for every $x$, and about when it exists.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem relates the exponent to the orders of the individual elements of $G$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The last part compares the exponent of a subgroup $H \le G$ with that of $G$.

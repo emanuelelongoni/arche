@@ -49,7 +49,7 @@ piles:
     - ''
     - The subgroup with two elements can be inserted.
     - The subgroup with four elements does not lie in the one with six.
-    explanation: 'Every quotient must have a prime number of elements, and each number must divide the one before. In $12, 4, 1$ the last quotient has four elements, so a step is missing. In $12, 6, 4, 1$ the third is not contained in the second, since $4$ does not divide $6$.'
+    explanation: 'All quotients are cyclic here, and a finite cyclic group is simple exactly if its number of elements is a prime. So every quotient must have a prime number of elements, and each number must divide the one before. In $12, 4, 1$ the last quotient has four elements, so a step is missing. In $12, 6, 4, 1$ the third is not contained in the second, since $4$ does not divide $6$.'
     lean:
       status: open
       scope: To be written.
@@ -57,7 +57,7 @@ piles:
   title: Fill in the table
   show: 2
   place: after the bench with two routes
-  note: '*Four neighbours.* Divide the entry at the top left by the size of the product of the groups below and to the right.'
+  note: '*Four neighbours.* For a finite group, divide the entry at the top left by the size of the product of the groups below and to the right. In any group the quotient is more than $\lbrace e \rbrace$ exactly if this product is not the whole group at the top left.'
   items:
   - id: dev.grp.series.jordan-holder.two-routes-down/v4-table
     marks:
@@ -96,17 +96,17 @@ piles:
       load: 3
       belief: If the two routes are equal, all places of the table are filled.
     form: choice
-    question: What does the table look like if both routes are the same?
+    question: The same composition series with at least two steps is taken for both routes. In which places of the table does a quotient stand that is not trivial?
     options:
-    - The places on the diagonal are filled, and no others.
-    - All places are filled.
-    - It is empty.
+    - in those on the diagonal, and no others
+    - in all places
+    - in none
     answer: 0
     notes:
     - ''
     - Each row has only one.
-    - Each row has one filled place.
-    explanation: For $i = j$ the group $G_i$ is divided by $G_{i+1}$. By the theorem there is only one place in each row, so this is it.
+    - Each row has one such place.
+    explanation: 'On the diagonal $G_i$ is divided by $G_{i+1}$, and this piece is not trivial. For $i \ne j$ let $k$ be the larger of the two numbers. Then $G_i \cap G_j = G_k$, and one of the two steps, the one on the route with the smaller number, still leaves $G_k$. So $G_k$ is divided by itself.'
     lean:
       status: open
       scope: To be written.
@@ -114,7 +114,7 @@ piles:
   title: Everything or nothing
   show: 2
   place: after the theorem
-  note: '*Look into one piece.* The images are normal in one another.'
+  note: '*Look into one piece of a composition series.* Each image of the second route is normal in the one before it.'
   items:
   - id: dev.grp.series.jordan-holder.two-routes-down/where-simple-used
     marks:
@@ -137,7 +137,7 @@ piles:
     - For this it is enough that both groups are normal in $G_i \cap H_j$.
     - ''
     - The last group of the second route is $\lbrace e \rbrace$ in any case.
-    explanation: In a piece that is not simple the images can fall in several steps. Then a row has several filled places.
+    explanation: If a piece is not simple, the images in it may fall in several steps. For the routes $4, 1$ and $4, 2, 1$ of the cyclic group with four elements the only row has two places with two elements each.
     lean:
       status: open
       scope: To be written.
@@ -161,7 +161,7 @@ piles:
     - 5
     - 1
     - 48
-    explanation: The list belongs to the group. The orders multiply to the number of elements.
+    explanation: By the theorem the factors are the same for every composition series, up to isomorphism and order. So there are always five, and one of them has three elements. The orders multiply to the number of elements.
     lean:
       status: open
       scope: To be written.

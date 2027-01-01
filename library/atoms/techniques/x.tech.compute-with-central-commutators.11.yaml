@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The symbols $[x^m,y]$ and the identities in the lines concern commutators, so their definition is needed to check the lines.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis that every commutator is central and the uses of centrality require the centre and central elements.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Line (B) states a commutator product identity, which must be recognized as a valid identity for the ordering.

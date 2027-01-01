@@ -14,3 +14,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The requirement that the four subgroups $N<A<B<G$ form a chain uses the definition of a chain in a partially ordered set.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is a normal subgroup of $G$ uses the definition of a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion concerns the quotient group $G/N$ and its order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The problem asks that $G$ not be cyclic and concludes that $G/N$ is cyclic of order $p^3$.

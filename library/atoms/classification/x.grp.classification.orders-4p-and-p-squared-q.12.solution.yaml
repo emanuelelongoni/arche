@@ -26,6 +26,31 @@ references:
 - tech.count-elements-by-order
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $2$-subgroups divides $5$ and is odd, so it is $1$ or $5$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In $C_{20}$ and $C_{10}\times C_2$ every subgroup is normal.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow $2$-subgroup is the only one, which gives count $1$ in the two abelian groups.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The involution count in $D_{10}$ uses the elements $r^k s$ and the product formula for two reflections.
+- atom: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+  capability: apply
+  reason: It supplies the counts of elements of order $4$ in $\mathrm{Dic}_5$ and $F_{20}$, and that $D_{10}$ has none.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A Sylow $2$-subgroup of $D_{10}$ has order $4$ and, having three involutions, is a copy of $V_4$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $4$ contains exactly two elements of order $4$, so the order-$4$ elements are counted in pairs.
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: For $p=5$ it lists the five groups of order $20$, including $C_{20}$ and $C_{10}\times C_2$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.narrow-the-sylow-count]].'

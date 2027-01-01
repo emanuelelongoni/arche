@@ -37,6 +37,28 @@ references:
 - grp.actions.transitive-is-coset-action
 - tech.orbit-sizes-divide-the-order
 - x.grp.actions.orbit-stabiliser.04
+requires:
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: Part (a) translates having no fixed point into the absence of orbits of size $1$ in the orbit count.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Part (a) expresses $n$ as a sum of orbit sizes, and part (b) uses which such sums are possible.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: A transitive action on the $p$ and $q$ coset sets has no fixed point because $p,q\ge 2$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $p$ and $q$ divide $|G|$, Cauchy gives elements of orders $q$ and $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives the indices $[G:Q]=p$ and $[G:P]=q$ of the two coset actions.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Left multiplication on the cosets of $Q$ and $P$ gives transitive actions on $p$ and $q$ points.
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Disjoint copies of these two actions yield an action on $ap+bq$ points with no fixed point.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

@@ -15,3 +15,31 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The question asks for each listed group whether it is indecomposable, so the defining direct-product condition must be known.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: For each decomposable group the answer must write it as an internal direct product, which is the direct-factor notion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_8$ and $C_{12}$ in the list are cyclic groups whose structure determines their decomposability.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The last group is the external direct product $C_3 \times C_3$, so its decomposition into factor copies must be understood.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral groups $D_4$, $D_5$ and $D_6$ are among the groups to be classified.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ is one of the listed groups to be tested for decomposability.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group $V_4$ is one of the listed groups, and its order-two elements decide its decomposition.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The symmetric group $S_3$ is among the groups whose indecomposability must be judged.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The alternating group $A_4$ is among the groups whose indecomposability must be judged.

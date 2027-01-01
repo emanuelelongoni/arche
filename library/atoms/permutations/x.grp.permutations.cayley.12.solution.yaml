@@ -24,6 +24,31 @@ references:
 - grp.products.holomorph
 - grp.products.holomorph-as-normaliser
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: It uses $\lambda(g)$ and $\rho(h)$ as the left and right translations of $G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The computation $\alpha(g y)=\alpha(g)\alpha(y)$ uses that $\alpha$ is a homomorphism and bijection.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion that $\alpha$, $\lambda(G)$ and $\rho(G)$ lie in the normaliser uses the definition of normalising a subgroup.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It makes the normaliser a subgroup, so the product set $\lambda(G) I$ stays inside it.
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: It gives that every $\rho(h)$ commutes with every $\lambda(g)$ and hence normalises $\lambda(G)$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: For $S_3$ it supplies the six inner automorphisms and ties their being distinct to the centre.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The triviality of $Z(S_3)$ makes the six inner automorphisms distinct.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes the size of $\lambda(G)I$ as $|\lambda(G)| \cdot |I| / |\lambda(G) \cap I| = 36$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: the automorphisms of $G$ are placed inside the same symmetric

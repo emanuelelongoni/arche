@@ -12,3 +12,16 @@ source:
   last: 637
 refutes: grp.series.false-factors-are-unique-as-subgroups
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The two displays are decompositions of $V_4$ into indecomposable order-$2$ factors, so Remak factors are at issue.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The group $V_4$ is the Klein four-group in which every non-identity element has order $2$, which gives the factors $\langle a\rangle$, $\langle b\rangle$ and $\langle ab\rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The equalities $V_4=\langle a\rangle\times\langle b\rangle$ and $V_4=\langle a\rangle\times\langle ab\rangle$ are internal direct product statements.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ is abelian, the subgroups in both direct decompositions are normal.

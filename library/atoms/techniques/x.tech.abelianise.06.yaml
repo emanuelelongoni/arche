@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The domain $S_4$ and target $S_3$ are the symmetric groups on four and three points.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms between the two symmetric groups.

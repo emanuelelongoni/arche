@@ -25,6 +25,22 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.permutations.order-from-cycle-type
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The final answer $1^2 2^1 8^6$ is cycle type notation for the fixed points and cycles found.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The solution discusses the cycle through $x$, its length and the fixed position $51$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Congruence modulo $51$ is what replaces the two-case shuffle rule by $x\mapsto 2x$ and then computes $2^j$ modulo $3$ and $17$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It turns the statement that $51$ divides $(2^j-1)x$ into the condition involving $51/\gcd(x,51)$ and $2^j-1$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $\operatorname{lcm}(1,2,8)=8$, hence the least number of shuffles restoring the deck.
 annotations:
   technique_note:
   - None from the registry. The solution identifies the shuffle with multiplication by $2$ modulo $51$

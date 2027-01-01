@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The claim characterizes precisely the reduced words, so absence of adjacent inverse pairs is at issue.
+- atom: grp.free.word
+  capability: read
+  reason: The definition of $x^e$ uses copies of $x$ and $x^{-1}$, and the proposed form is a word built from these letters.

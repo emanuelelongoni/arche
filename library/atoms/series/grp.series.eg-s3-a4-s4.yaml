@@ -15,3 +15,22 @@ source:
 references:
 - grp.permutations.normal-subgroups-of-s4
 - grp.zoo.s3
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The example lists all composition series of $S_3$, $A_4$ and $S_4$, so you need to know what such a series is.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Each second term is chosen by testing which normal subgroups have a simple quotient.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It supplies the three normal subgroups $1$, $A_3$ and $S_3$ from which the series of $S_3$ is read off.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It supplies the normal subgroups of $A_4$ and of $S_4$ on which the search for maximal normal subgroups runs.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: It settles which of the abelian factors and terms, such as $A_3$ of order $3$, are simple.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns $A_4$ into the normal subgroup $A_4/V_4$ of $S_4/V_4$, which shows that $S_4/V_4$ is not simple.

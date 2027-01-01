@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factors $C_3,C_5,C_9$ in the three products are cyclic groups of the stated orders.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_3\times D_4$, $C_5\times Q_8$ and $C_9\times D_4$ are direct products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ occurs as a factor in the first and third products.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ occurs as a factor in the second product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of each order in the three direct products.

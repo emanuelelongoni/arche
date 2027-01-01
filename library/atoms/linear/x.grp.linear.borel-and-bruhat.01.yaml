@@ -21,3 +21,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices act in $GL_2(\mathbb{F}_5)$.
+- atom: ring.residues.classes
+  capability: read
+  reason: The entries and arithmetic in the matrices are residue classes modulo $5$, in $\mathbb{F}_5$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The problem asks membership in $B$ and $BwB$ and writes $u\,w\,b$ with $u$ in $U$ and $b$ in $B$.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The sets $BwB$ and expressions with factors from $B$ on both sides are double cosets.

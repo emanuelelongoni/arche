@@ -14,3 +14,19 @@ refutes: grp.pgroups.false-converse-of-lagrange
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The witness concerns $A_4$, the alternating group on four points.
+- atom: grp.cosets.index
+  capability: read
+  reason: The supposed subgroup $H$ of order $6$ has index $2$ in $A_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Because the supposed subgroup $H$ has index $2$, it is normal by this theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $A_4 / H$ has order $2$, so coset multiplication in a quotient group gives $g^2 \in H$ for every $g$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof uses that a $3$-cycle $c$ satisfies $c^4 = c$ and hence $c = (c^2)^2$.

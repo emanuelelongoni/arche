@@ -18,6 +18,19 @@ source:
   last: 188
 references:
 - grp.sylow.false-larger-prime-to-a-power
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem says that a group of order $p^2q$ has a normal Sylow subgroup.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The cases are stated with the numbers $n_p$ and $n_q$ of Sylow subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A value $n_p = 1$ is read as saying that the Sylow subgroup is normal.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem concludes that no group of order $p^2q$ is simple.
 relations:
 - relation: same-idea-as
   target: grp.sylow.mersenne-order

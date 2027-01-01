@@ -21,6 +21,25 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.solvable.closure-properties
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The definition by $p$-power orders is used for $G$, for $N$ and for quotients, without assuming finiteness.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It characterises the order of $gN$ by the least $k$ with $g^k\in N$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^{p^{k+j}}=e$ it concludes that the order $|g|$ divides $p^{k+j}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|G|=|N|\,|G/N|$ for finite $G$ in the second proof.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: For finite groups it relates being a $p$-group to having prime-power order.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation makes $|G|$ a power of $p$ exactly when both $|N|$ and $|G/N|$ are powers of $p$.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]].'

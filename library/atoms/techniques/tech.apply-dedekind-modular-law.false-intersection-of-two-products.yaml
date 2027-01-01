@@ -13,3 +13,10 @@ source:
   first: 216
   last: 226
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is a normal subgroup of $G$ is part of the asserted identity, so the reader needs the definition of a normal subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $HN$, $KN$ and $(H \cap K)N$ are products of subgroups, so the reader needs how such a product set is formed.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: The factors $E_{12}(k)$ and $E_{21}(k)$ in the question are the elementary transvections defined there.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_2(\mathbb F_7)$ as the determinant-one matrices, the group of part (a).
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: It defines $SL_2(\mathbb Z)$ and its elementary transvections, the setting of part (b).

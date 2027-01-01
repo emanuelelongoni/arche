@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: The hypotheses $u_1\sim u_2$ and $v_1\sim v_2$ ask whether free equivalence is preserved under concatenation.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Concatenation and the words $uv$, $u$ and $v$ in the conclusion belong to the notion of words over an alphabet.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The symbol $\rho$ in $\rho(uv)=\rho(\rho(u)\,\rho(v))$ denotes the reduced form of a word.

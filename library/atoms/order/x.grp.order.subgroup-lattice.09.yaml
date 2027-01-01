@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part starts from a normal subgroup $N$ of $G$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The question asks for the subgroups of $G$ containing $N$ and for the lattice that they form.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: It asks which of those subgroups are maximal subgroups of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: It asks with what index those maximal subgroups sit in $G$.

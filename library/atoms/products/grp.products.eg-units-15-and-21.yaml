@@ -14,3 +14,16 @@ source:
   last: 475
 references:
 - grp.products.eg-units-mod-8-and-15
+requires:
+- atom: grp.products.crt-units
+  capability: apply
+  reason: Theorem 8 gives $U(15)\cong U(3)\times U(5)$ and $U(21)\cong U(3)\times U(7)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The listed elements and powers lie in the unit groups $U(3)$, $U(5)$ and $U(7)$ modulo $n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusions $U(15)\cong C_2\times C_4$ and $U(21)\cong C_2\times C_6$ are descriptions of direct products.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: A finite product is cyclic only when every factor is cyclic and the orders are pairwise coprime, and $\gcd(2,4)=\gcd(2,6)=2$ rules out cyclicity.

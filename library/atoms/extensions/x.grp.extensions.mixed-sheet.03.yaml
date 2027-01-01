@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The notation $G(5, 4, 1)$, $G(5, 4, 2)$ and $G(5, 4, 4)$ used in the question is the notation for those metacyclic groups.
+- atom: grp.products.complement
+  capability: read
+  reason: The question counts the complements of the normal subgroup $\langle a \rangle$ of order $5$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It also asks for the number of conjugacy classes into which the complements fall, so conjugacy of subgroups is the relevant notion.

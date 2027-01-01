@@ -33,6 +33,34 @@ references:
 - tech.abelianise
 - tech.pin-down-a-map-by-generator-images
 - x.grp.solvable.mixed-sheet.19
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It makes homomorphisms from $G$ to the abelian group $C_6$ correspond to homomorphisms from $G^{\mathrm{ab}}$ to $C_6$.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The number of homomorphisms from $C_m$ to $C_6$ is $\gcd(m,6)$, giving the cyclic cases.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: For $C_a \times C_b$ it splits the count into $\gcd(a,6)\gcd(b,6)$, used for the Klein four-group quotients.
+- atom: grp.solvable.eg-derived-series-of-gl2-f3
+  capability: apply
+  reason: It provides $GL_2(\mathbb{F}_3)'=SL_2(\mathbb{F}_3)$ and the derived subgroup $Q$ of $SL_2(\mathbb{F}_3)$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_4'=A_4$, so the abelianisation has order $2$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: It gives $D_6'=\langle r^2\rangle$ of order $3$ and index $4$, so the abelianisation is a Klein four-group.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: It gives $Q_8'=\lbrace\pm1\rbrace$ and identifies $Q_8/\lbrace\pm1\rbrace$ as a Klein four-group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: In the second method for $Q_8$ the values of $f(i)$ and $f(j)$ determine the homomorphism because $i$ and $j$ generate.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: Since $i$ has order $4$, the condition $4f(i)=0$ restricts $f(i)$ to $\lbrace 0,3\rbrace$ in $\mathbb{Z}/6$.
 annotations:
   technique_note:
   - '[[tech.abelianise]]; [[tech.pin-down-a-map-by-generator-images]] in the second method.'

@@ -13,3 +13,19 @@ source:
 refutes: grp.products.false-mutual-quotients
 references:
 - grp.products.order-in-product
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It gives the cyclic group $C_4 = \langle c \rangle$ and the subgroup $\langle c^2 \rangle$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of $C_4 = \langle c \rangle$ by $H$ is the coset group of the two-element subgroup, namely $C_2$.
+- atom: grp.cosets.subgroup-of-normal-cyclic
+  capability: apply
+  reason: With $C_4$ cyclic and normal in itself, this makes $H = K = \langle c^2 \rangle$ normal.
+- atom: grp.zoo.v4-data
+  capability: read
+  reason: It says that in $C_2 \times C_2$ every element other than the identity has order $2$, unlike $c \in C_4$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Since $C_4$ has the element $c$ of order $4$ while $C_2 \times C_2$ has none, $C_4 \not\cong C_2 \times C_2$.

@@ -41,3 +41,22 @@ source:
   last: 113
 references:
 - grp.zoo.s3-realisations
+requires:
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: The theorem on the three models proves that the triangle symmetries and the invertible matrices over the field with two elements realize the same permutations of three objects.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Each of the six permutations of three things occurs once, so the comparison identifies both groups with $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The tables record the symmetries and matrices by permutations such as $(1\,2\,3)$ and $(2\,3)$, using cycle notation.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The closing argument uses a faithful action on three objects as an injective homomorphism into the group of permutations of those objects.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The second case consists of the invertible $2\times2$ matrices over $\mathbb{F}_2$, so the general linear group of matrices is what is classified there.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final conclusion is that a six-element group with a faithful action on three objects is isomorphic to $S_3$.

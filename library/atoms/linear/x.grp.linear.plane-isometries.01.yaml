@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The argument speaks of an isometry $s$ fixing $0$ and of $s\in O_2$, so the plane isometries and $O_2$ must be defined.
+- atom: lin.singular.dots
+  capability: read
+  reason: The steps about unit vectors, perpendicularity and the value $\sqrt{2}$ rely on the dot product and length in the plane.
+- atom: grp.linear.right-angle-by-distance
+  capability: read
+  reason: Step (3) uses that two unit vectors at distance $\sqrt{2}$ are perpendicular.
+- atom: grp.linear.isometry-determined-by-three-points
+  capability: read
+  reason: Step (6) uses that agreement at $0$, $e_1$ and $e_2$ determines the isometry.

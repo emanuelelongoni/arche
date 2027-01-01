@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis and the conclusion concern a solvable group $G$ and its derived subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition on $G/G'$ uses the derived subgroup $G'$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis says that $G/G'$ is cyclic of prime power order.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The conclusion asserts that $G$ is indecomposable.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: One of the groups in the deduction is the semidirect product $C_7 \rtimes C_3$ of order $21$.

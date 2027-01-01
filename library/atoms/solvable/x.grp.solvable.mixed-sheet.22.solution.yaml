@@ -53,6 +53,37 @@ references:
 - tech.drop-a-hypothesis
 - tech.induct-along-a-series
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The supersolvable row is proved from the definition through a normal series with cyclic factors.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The solvable row uses closure under subgroups, quotients and extensions.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: It supplies the fact that a direct product of two solvable groups is solvable.
+- atom: grp.solvable.false-extension-of-abelian-is-abelian.witness
+  capability: apply
+  reason: The witness $S_3$ has an abelian normal subgroup of order $3$ and an abelian quotient but is not abelian.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In the subgroup case for supersolvable groups, a subgroup of a cyclic factor is cyclic.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: It identifies the factors of the displayed series for a product with the factors of the two original series.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The example $A_4$ shows that an extension of a supersolvable normal subgroup can fail to be supersolvable.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If a quotient by the centre is cyclic, the group is abelian, which proves the extra condition for the abelian extension case.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem lifts a supersolvable series of the quotient to preimages beginning with the cyclic normal subgroup.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Part 2 states that every quotient of a supersolvable group is supersolvable, and part 4 gives the repaired extension when the normal subgroup is cyclic.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]] for subgroups and quotients; [[tech.induct-along-a-series]]

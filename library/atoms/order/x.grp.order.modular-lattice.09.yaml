@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The question asks for intervals $[a\wedge b,a]$ and $[b,a\vee b]$ in three lattices.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: read
+  reason: Part (a) works in the divisor lattice $D(60)$, so its elements and operations must be understood.
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: Part (b) works in the lattice $\operatorname{NSub}(D_4)$ of normal subgroups.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: Part (b) names the subgroups $a=\langle r\rangle$ and $b=K_1$ of $D_4$.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: Part (c) takes $a=c$ and $b$ itself in the pentagon $N_5$, whose shape and ordering are defined there.

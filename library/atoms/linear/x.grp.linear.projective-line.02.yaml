@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It defines $PGL_2(\mathbb{F}_7)$ and real Möbius maps on the projective line, which are the objects to be found.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It tells that $\mathbb{F}_7$ is a field, so the required map with coefficients in it is legitimate.

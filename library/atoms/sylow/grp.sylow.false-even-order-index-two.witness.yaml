@@ -14,3 +14,13 @@ refutes: grp.sylow.false-even-order-index-two
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The witness uses that $A_4$, of order $12$, has no subgroup of order $6$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition to be refuted is the existence of a subgroup of index $2$ in $A_4$, which uses the index definition.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of index $2$ in the group $A_4$ of order $12$ would have order $6$ by Lagrange's theorem, so none exists.

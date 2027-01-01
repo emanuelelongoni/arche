@@ -24,6 +24,31 @@ references:
 - grp.nilpotent.unitriangular-nilpotent
 - grp.pgroups.burnside-basis
 - tech.abelianise
+requires:
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: Part (a) uses $D_8'$ and its index $4$ in $D_8$, facts about the dihedral group stated there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both $D_8/D_8'$ and $U/U'$ are quotients whose elements and orders are used, so the quotient construction is needed.
+- atom: grp.nilpotent.generators-modulo-derived
+  capability: apply
+  reason: This corollary converts generation of $D_8$ and of $U$ into generation of the quotients by their derived subgroups.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: Part (b) uses that $U'$ consists of the matrices with zero first superdiagonal and has order $8$, which is the description of the derived subgroup in this theorem.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map sending $1+a$ to its first superdiagonal is asserted to be a homomorphism, so the kernel and image terminology is used here.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjective map with kernel $U'$ identifies $U/U'$ with the space of first superdiagonals.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The conclusion that $U$ needs three generators and that the three elementary matrices attain the bound uses the meaning of the least number of generators.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The last sentence needs the definition of linear independence in $\mathbb F_2^3$.
 annotations:
   technique_note:
   - '[[tech.abelianise]].'

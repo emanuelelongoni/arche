@@ -17,3 +17,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: Condition (ii) uses the defined phrase that $n$ is forced at some prime.
+- atom: grp.sylow.forced-means-normal
+  capability: read
+  reason: The exclusion in condition (ii) rests on the theorem that a forced order has a normal Sylow subgroup.
+- atom: grp.classification.twice-odd-index-two
+  capability: read
+  reason: Condition (iii) excludes an order twice an odd number because such a group has a normal subgroup of index $2$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Condition (iv) speaks of the allowed values of $n_p$, which the counting theorem determines.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: read
+  reason: Condition (iv) uses that a simple group with a subgroup of allowed index $k$ embeds in an alternating group, so its order divides half of $k!$.
+- atom: grp.sylow.prime-power-factorial-test
+  capability: read
+  reason: Condition (v) is exactly the hypothesis $p^a$ not dividing $(m-1)!$ of the prime-power test.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (b) asks whether a simple group of that order exists.

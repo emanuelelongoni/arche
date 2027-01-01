@@ -29,6 +29,25 @@ references:
 - grp.homs.automorphism-group
 - grp.homs.hom-preserves-structure
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Step 1 uses $\alpha(yx^{-1})=\alpha(y)\alpha(x)^{-1}$, and Step 3 uses preservation of inverses together with $\alpha(\alpha(x))=x$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Step 2 passes from an injective map on the finite set $G$ to itself to surjectivity.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Step 3 identifies $(x^{-1}\alpha(x))^{-1}$ with $\alpha(x)^{-1}x$ when it proves $\alpha(g)=g^{-1}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Step 5 infers from $g^2=e$ that no non-identity element can have order $2$.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Step 5 uses that a finite group of even order has an element of order $2$, so $|G|$ must be odd.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: 'Step 4 uses part 1: inversion, which equals the homomorphism $\alpha$, is a homomorphism only for abelian groups.'
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness

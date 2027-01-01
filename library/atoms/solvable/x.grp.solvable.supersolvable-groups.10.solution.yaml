@@ -19,6 +19,16 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.supersolvable-chief-factors
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: The map $H_i \to G_i/G_{i+1}$ is the restriction of the quotient projection, and its kernel is read off by that restriction.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies $H_i/H_{i+1}$ with the image of this map inside $G_i/G_{i+1}$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel $H_i \cap G_{i+1}$ and the image of the map are subgroups, which is what the isomorphism is applied to.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]].'

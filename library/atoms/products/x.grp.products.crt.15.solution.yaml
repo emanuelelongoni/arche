@@ -39,6 +39,28 @@ references:
 - grp.zoo.units-mod-n
 - tech.argue-one-prime-at-a-time
 - tech.count-elements-by-order
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The formula is written from the decomposition of $n$ into powers of $2$ and of distinct odd primes, and the prime powers exactly dividing $n$ are used.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Reducing a residue modulo the prime powers exactly dividing $n$ gives a bijection, so root counts multiply over those prime powers.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: For an odd prime power $p^k$, coprimality of the other factor to $p$ forces divisibility by $p^k$, which is Euclid's lemma.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Part (b) identifies a root of $x^2 = 1$ as an element of $U(n)$ because it is its own inverse and hence a unit.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: A cyclic group has at most one element of order $2$, since for order $2$ the count gives the value $1$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The statement that solutions of $x^2 = e$ have order $1$ or $2$ uses the criterion relating a power equal to the identity to divisibility of the order.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of roots modulo $n$ is the product of the numbers modulo the prime powers, by the product rule of counting.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-elements-by-order]] in (b), where the number

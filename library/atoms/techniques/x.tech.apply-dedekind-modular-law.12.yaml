@@ -19,3 +19,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The question is set in $S_4$, and the notation $(1\,2\,3\,4)$ refers to permutations in the symmetric group on four letters.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The named subgroup $V_4$ must be the four-group of $S_4$ whose elements and normality are supplied by that theorem.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $K$ in part (a) is the stabiliser of the point $4$, so its definition as the elements fixing $4$ is needed.

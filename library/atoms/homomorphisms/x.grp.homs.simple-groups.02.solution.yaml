@@ -24,6 +24,34 @@ references:
 - grp.series.composition-series
 - grp.zoo.a4
 - grp.zoo.dn
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Part (a) uses the criterion that M is maximal normal exactly when G/M is simple, while parts (b) and (c) use the definition of a maximal normal subgroup.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It is used to say that a simple abelian group has prime order, hence that the subgroups of prime index are the maximal normal ones.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of index $2$ and $3$ in $C_{36}$ are read off as $\langle g^2 \rangle$ and $\langle g^3 \rangle$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_{36}$ is abelian because it is cyclic, which is the first step of part (a).'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $C_{36}$ is abelian, every subgroup is normal, so all the prime-index subgroups count as normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The first step speaks of every quotient of $C_{36}$ and uses $C_{36}/M$, so quotient groups must be known.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients of order $2$ or $3$ are identified as $C_2$ and $C_3$ because a group of prime order is cyclic.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It lists all normal subgroups of $D_6$, including the three of order $6$ and the two non-trivial ones, of orders $2$ and $3$, that lie properly inside the rotation subgroup.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It states that the normal subgroups of $A_4$ are exactly $1$, $V$ and $A_4$, which decides maximality in part (c).
 annotations:
   technique_note:
   - None from the registry. Each part lists the normal subgroups and reads off the maximal ones; part

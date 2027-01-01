@@ -22,6 +22,31 @@ references:
 - grp.nilpotent.eg-frattini-of-dihedral-groups
 - grp.nilpotent.frattini-subgroup
 - grp.zoo.dn-subgroups
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: It lists every subgroup of $D_6$ and $D_9$, which is the basis of the maximal-subgroup lists.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: It makes the subgroups of prime index maximal when the two lists are read off.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It is used for the subgroups $\langle X \rangle$ and $\langle X, r^3 \rangle$ in part (b).
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The element $r^3$ generates a normal subgroup of $D_9$ because conjugation by $s$ inverts it.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It gives $D_9 = \langle r^3 \rangle L$ because $\langle r^3 \rangle$ is normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $|L|$ to divide $18$, leaving only $6$, $9$ and $18$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: When $|L| = 9$ it puts the square of every element in $L$, hence $r^2 \in L$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: When $|L| = 6$ it supplies an element of order $3$ in $L$.
 annotations:
   technique_note:
   - None from the registry. Part (a) lists subgroups and intersects them; part (b) counts orders.

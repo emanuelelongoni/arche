@@ -28,6 +28,16 @@ references:
 - grp.series.fitting-lemma
 - tech.iterate-until-the-chain-stabilises
 - x.grp.order.lattice.12
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: The image and preimage maps $\varphi$ and $\psi$ are order-preserving because they are induced on subgroups by the homomorphism $f$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The calculation names each subgroup by its order and uses that $\operatorname{Sub}(C_{12})$ is a copy of $D(12)$ with one subgroup of each order dividing $12$.
+- atom: grp.order.knaster-tarski.proof-iterate-from-the-bottom
+  capability: apply
+  reason: The least and greatest fixed points are found by iterating $\varphi$ from $\lbrace 0\rbrace$ and from $C_{12}$, as this finite-lattice iteration states.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]]: the least and greatest fixed points are found by iterating

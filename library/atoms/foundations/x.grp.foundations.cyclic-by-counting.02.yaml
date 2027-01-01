@@ -14,3 +14,7 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: read
+  reason: The question asks for primitive roots modulo primes, so the meaning of a primitive root as a generator of $(\mathbb{Z}/p)^\times$ is needed.

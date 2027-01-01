@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: The expressions $\exp(A)$ and $\log(1+A)$ are formal power series built coefficient by coefficient by convolution.
+- atom: ring.seq.series.ring
+  capability: read
+  reason: Products and inverses such as $\exp(A)\exp(B)$ and $DC^{-1}$ are evaluated in the ring of formal series.
+- atom: ring.seq.series.unit
+  capability: apply
+  reason: Since $\exp(A)$, $1+A$ and $C$ have constant coefficient $1$, they are units and may be inverted.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The identity $\frac{(A+B)^n}{n!}=\sum_{i+j=n}\frac{A^i}{i!}\frac{B^j}{j!}$ follows from the binomial theorem.
 proves: comb.partitions.exp-log
 parts:
 - id: idea

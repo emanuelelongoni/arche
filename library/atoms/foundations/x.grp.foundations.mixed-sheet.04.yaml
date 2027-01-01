@@ -18,3 +18,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The argument concerns elements $a, b, c$ of a group and uses inverses and associativity.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks for elements of $S_3$ witnessing the failure of the claim.

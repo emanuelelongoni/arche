@@ -11,3 +11,10 @@ source:
   first: 519
   last: 527
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The statement asks whether the direct product is free and names $F(a,b)$ as the free group on two generators, so the definition of a free group is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The candidate group is $F(a, b) \times \mathbb{Z}$, so the definition of the direct product is needed.

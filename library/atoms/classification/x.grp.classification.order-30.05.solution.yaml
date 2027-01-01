@@ -24,6 +24,19 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.count-elements-until-no-room
 - x.grp.classification.order-30.04
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $n_3 \in \lbrace 1, 4 \rbrace$ for a group of order $12$ in the comparison argument.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It supplies the four subgroups of order $3$ and the three subgroups of order $2$ in $A_4$ that refute the raw count.
+- atom: x.grp.classification.order-30.04.solution
+  capability: apply
+  reason: The solution there establishes that the subgroup of order $3$ is normal in a group of order $30$, which is the true conclusion.
+- atom: grp.classification.order-30.proof-by-counting
+  capability: apply
+  reason: The corrected count of elements of orders $3$ and $5$ yields only that one of those Sylow subgroups is normal.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]].'

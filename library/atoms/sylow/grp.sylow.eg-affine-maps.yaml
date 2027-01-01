@@ -18,3 +18,16 @@ source:
   last: 505
 references:
 - grp.zoo.c7-c3
+requires:
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: read
+  reason: The example works with $\mathrm{Aff}_3(7)$ and $\mathrm{Aff}_5(11)$ and their multiplier sets $R$, which is the affine-group construction described in this target.
+- atom: grp.sylow.order-pq-presentation
+  capability: state
+  reason: The computations for $\alpha$ and $\beta$ check the relations and identify $\mathrm{Aff}_3(7)$ with $G_2$ and $G_4$, so the presentations defining those two groups must be known.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The seven subgroups of order $3$ are recognized as the stabilisers of the seven residues, which uses the notion of a stabiliser.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The final sentence identifies the constructed $21$-element group with the linked model, so that definition is needed to know which group is meant.

@@ -17,3 +17,13 @@ source_proof_group:
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 - grp.zoo.zn-is-a-group.proof-transport-from-the-quotient
 references: []
+requires:
+- atom: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+  capability: read
+  reason: The transport proof is the self-contained one that does its work in the compatibility of remainders with addition.
+- atom: grp.zoo.zn-is-a-group.proof-transport-from-the-quotient
+  capability: read
+  reason: The quotient proof is the one that relies on the quotient construction and identifies the residues with the quotient by the multiples of $n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison analyses how the quotient proof depends on the construction of the quotient group and its well-defined sum of cosets.

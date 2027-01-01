@@ -29,6 +29,28 @@ source:
   first: 226
   last: 248
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The theorem decomposes the group $GL_n(F)$ of invertible matrices.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: '$B$ is the group of invertible upper triangular matrices, which multiplies on both sides of $P_w$.'
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: Each cell is represented by the permutation matrix $P_w$ of some $w \in S_n$.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The sets $B P_w B$ that partition $GL_n(F)$ are double cosets.
+- atom: lin.systems.rank
+  capability: read
+  reason: Part 2 reads off $w$ from the ranks $r_g(i, j)$ of lower left blocks, and part 3 uses $\dim(V_i \cap gV_j)$.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: Part 3 is about the standard flag $V_i$ and about pairs of complete flags.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part 3 matches the orbits of $GL_n(F)$ on pairs of flags with the elements of $S_n$.
 relations:
 - relation: uses
   target: grp.linear.triangular-and-diagonal-groups

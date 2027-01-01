@@ -45,6 +45,28 @@ references:
 - tech.bezout-on-exponents
 - tech.extend-from-a-free-basis
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The decomposition $z = s + 2^k w$ and the coordinate formulas are read in the product $\Pi$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The identities $f(s) = \sum_{n<k} z_n f(e_n) = 0$ and $f(x) = f(z) + f(z')$ use additivity of the homomorphism $f$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The coprime numbers $2^n$ and $3^n$ give $s_n 2^n + t_n 3^n = 1$ by Bézout's identity.
+- atom: grp.abelian.baer-specker
+  capability: apply
+  reason: The contradiction uses that $\Pi$ is not countable.
+- atom: grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand
+  capability: apply
+  reason: The finite sets $B_n$ and the countable union $B_0 = \bigcup_n B_n$ are formed as in that proof, and its counting facts apply.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Each $e_n$ is an integer combination of basis elements in $B_n$, and elements have unique coordinates.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: The homomorphism with $f(b) = 1$ and $f(b') = 0$ for every other basis element comes from the universal property of a free abelian group.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] (Step 3 writes each term as a multiple of $2^n$ plus a multiple of $3^n$),

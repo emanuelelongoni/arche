@@ -31,6 +31,37 @@ references:
 - grp.sylow.counting
 - tech.let-the-group-act
 - x.grp.actions.orbit-stabiliser.09
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It makes the quotient map $\pi$ from $G$ onto $G/A$ a homomorphism with kernel $A$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It gives the homomorphic section $\sigma=(\pi|_K)^{-1}$ whose image is the complement $K$.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: Its items 2 and 3 describe $aKa^{-1}=K_{d_a}$ and when this equals $K_0$, which yields $A\cap N_G(K)=C_A(K)$.
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: It defines the coboundary derivation $d_a$, so $d_a=0$ is the condition $x\cdot a=a$ for every $x\in Q$.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: It gives $x\cdot a=\sigma(x)\,a\,\sigma(x)^{-1}$, which turns the condition on $d_a$ into commuting with every element of $K$.
+- atom: grp.products.complement
+  capability: apply
+  reason: It lets every $g\in G$ be written as $g=ak$ with $a\in A$ and $k\in K$, and gives $C_A(K)\cap K=\{e\}$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|N_G(K)|=|C_A(K)|\,|K|$ from the trivial intersection $C_A(K)\cap K=\{e\}$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For the action on subgroups it gives the number of conjugates as $|G|/|N_G(K)|$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It makes the orbit of $K$ the set of its conjugates and its stabiliser $N_G(K)$.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: In part (c), coprime order and index make every complement of $A$ conjugate to $K$, so the count from part (b) counts all complements.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]]: $G$ acts on its subgroups by conjugation, and the number of conjugates

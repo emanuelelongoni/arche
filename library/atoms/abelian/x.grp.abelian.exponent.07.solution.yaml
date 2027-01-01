@@ -23,6 +23,16 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.order-of-element
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The answer uses the criterion that a power is the identity exactly when the order divides the exponent to check the steps and to see that $ab=e$ has order $k=1$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Step (1) is justified by commutativity, which is the definition of an abelian group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Statement 4 gives $(ab)^k=a^k b^k$ for commuting $a$ and $b$, which justifies step (1).
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]]: the repaired argument is that move, with its hypothesis that the cyclic

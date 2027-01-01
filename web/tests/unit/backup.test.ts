@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fromFile, join, toFile, upgrade, VERSION, type Read } from "../../lib/study/backup.ts";
+import { fromFile, join, merge, toFile, upgrade, VERSION, type Read } from "../../lib/study/backup.ts";
 import type { Paper, Stroke, Thing } from "../../lib/study/store.ts";
 
 const stroke = (id: string, x = 0): Stroke => ({ id, at: "P1", quote: "Let G be", tool: "pen", ink: "ink", size: 2.6, pts: [[x, 0, 0.5], [x + 5, 5, 0.7]] });
@@ -34,6 +34,17 @@ test("a record from before versions becomes one of this version and loses nothin
 test("a file that is not a copy, or is newer, is refused", () => {
   for (const text of ["", "no", "[]", "null", '{"papers":[]}', '{"file":"arche-study","v":1}']) assert.ok("fault" in fromFile(text), text);
   assert.match((fromFile(JSON.stringify({ file: "arche-study", v: VERSION + 1, papers: [] })) as { fault: string }).fault, /newer/);
+});
+
+test("a mark is kept with and without an anchor, and a damaged one is not", () => {
+  const anchor = { kind: "Words", quote: "a subgroup $H$", before: "Let ", after: " be", way: "#top > p:nth-of-type(1)", heading: null };
+  const mark = (id: string, more: object = {}) => ({ id, at: "", x: 0, y: 0, type: "mark", ink: "canopy", source: "Why?", hand: null, ...more }) as Thing;
+  const good = paper("page:/a", { things: [mark("m1", { anchor }), mark("m2")] });
+  assert.deepEqual(papersOf(fromFile(toFile([good]))), [good]);
+  const bad = paper("page:/a", { things: [mark("m1", { anchor: { ...anchor, quote: 3 } }), mark("m2", { ink: "gold" }), mark("m3")] });
+  const read = fromFile(toFile([bad])) as Extract<Read, { papers: Paper[] }>;
+  assert.equal(read.lost, 2);
+  assert.deepEqual(read.papers[0].things.map((t) => t.id), ["m3"]);
 });
 
 test("damaged parts are left out and counted, and links lead nowhere but this site", () => {
@@ -84,4 +95,12 @@ test("two different solutions are both kept, once", () => {
 test("a solution emptied since comes back", () => {
   const [p] = join([paper("answer:x", { changed: 20, answer: { source: "", hand: null } })], [paper("answer:x", { answer: { source: "kept", hand: null } })]);
   assert.equal(p.answer?.source, "kept");
+});
+
+test("a comment by hand that two devices changed is kept in both forms, and one that was only moved is there once", () => {
+  const mark = (y: number, ink: number, source = "") => ({ id: "m", at: "", x: 0, y, type: "mark", ink: "canopy", source, hand: { width: 100, height: 100, strokes: [[[ink, 1, 0.5], [ink, 9, 0.5]]] } }) as unknown as Paper["things"][number];
+  const of = (changed: number, t: Paper["things"][number]) => paper("page:/x", { changed, things: [t] });
+  const [p] = merge(of(1, mark(0, 1)), of(2, mark(0, 2)), of(3, mark(0, 3)));
+  assert.deepEqual(p.things.map((t) => t.type === "mark" && (t.hand as unknown as { strokes: number[][][] }).strokes[0][0][0]), [3, 2]);
+  assert.equal(merge(of(1, mark(0, 1)), of(2, mark(5, 1)), of(3, mark(9, 1)))[0].things.length, 1);
 });

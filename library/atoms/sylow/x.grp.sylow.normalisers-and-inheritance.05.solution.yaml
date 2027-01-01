@@ -30,6 +30,34 @@ references:
 - grp.sylow.sylow-theorems
 - tech.act-by-conjugation-on-subgroups
 - tech.frattini-argument
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It gives the conjugation action on subgroups and identifies the stabiliser of $K$ with $N_G(K)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since $H$ is normal, $gKg^{-1}$ lies in $gHg^{-1} = H$ and has the same order $p^a$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The Sylow theorems applied to $H$ make $Y$ non-empty and make any two of its members conjugate by an element of $H$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups of order $p^a$ are identified as the Sylow $p$-subgroups of $H$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroups $N_G(K)$ and $N_H(K)$ are the normalisers appearing in the formulas for the stabiliser and the intersection $H \cap N_G(K)$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The equations $|Y| = [G:N_G(K)]$ and $[G:H] = [N_G(K):N_H(K)]$ are written with the index of a subgroup.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Since the action of $G$ on $Y$ is transitive and the stabiliser of $K$ is $N_G(K)$, the orbit-stabiliser theorem gives $|Y| = [G:N_G(K)]$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula for $H N_G(K) = G$ expresses the order of $G$ through the orders of $H$, $N_G(K)$ and their intersection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Dividing by $|H|$ and using Lagrange's theorem turns the order formula into $[G:H] = [N_G(K):N_H(K)]$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]], [[tech.act-by-conjugation-on-subgroups]].'

@@ -28,6 +28,22 @@ references:
 - grp.zoo.z
 - tech.combine-all-conjugates
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each $K_{j+1}$ is said to be normal in $K_j$ because it has index $2$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The proof checks that each $K_j$ is subnormal in $G$, with defect at most $j$, and then that the intersection is not subnormal.
+- atom: grp.series.normal-closure-series
+  capability: apply
+  reason: The non-subnormality of the intersection uses the theorem that the normal closure series must reach the subgroup if it is subnormal.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: The finite case uses that an intersection of finitely many subnormal subgroups is subnormal.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: The theorem identifies $D_\infty$ with $\langle r,s\mid s^2,\ srs=r^{-1}\rangle$ and gives the unique forms $r^a$ and $r^a s$ used in the proof.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], [[tech.combine-all-conjugates]].'

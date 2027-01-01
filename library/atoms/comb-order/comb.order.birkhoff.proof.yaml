@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: The proof uses the order and the operations $\wedge$ and $\vee$ of the finite lattice $L$.
+- atom: grp.order.finite-lattice-is-complete
+  capability: apply
+  reason: Finiteness ensures that the join of all $p$ in $D(x)$, including the empty join $0$, exists in $L$.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Applied to the reverse order, it gives a minimal element among the elements that are assumed not to have the join property.
 proves: comb.order.birkhoff
 parts:
 - id: idea

@@ -23,6 +23,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: The proof works from the description of $F$ and the spacing of its multiples between powers of the base to find a nearest number.
 proves: lin.numeric.rounding
 parts:
 - id: idea

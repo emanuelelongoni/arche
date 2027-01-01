@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: The forbidden combinations are counted by $\sum_{i\le d-2}\binom{j-1}{i}(q-1)^i$, where the binomial coefficient counts the chosen earlier columns.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The columns are chosen so that any $d-1$ of them are linearly independent, and a word with at most $d-1$ nonzero places would give a linear relation among at most that many columns.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Coordinates in a basis express every vector of $K^r$ by $r$ coordinates from $K$, so $K^r$ has $q^r$ vectors.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The code $C$ is the kernel of the linear map $x\mapsto\sum x_jh_j$ into $K^r$, so its dimension satisfies $\dim C\ge n-r$.
 proves: prob.codes.gilbert-varshamov
 parts:
 - id: idea

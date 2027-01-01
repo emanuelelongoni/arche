@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: The set $W$ is the set of values of words in $S$, and lines C and G use empty and one-letter words.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The proof compares $W$ with the intersection $I$ of all subgroups containing $S$.
+- atom: grp.foundations.subgroup-tests
+  capability: recognise
+  reason: Lines C, E and G use the conditions for being a subgroup.
+- atom: grp.foundations.finite-subgroup-test
+  capability: recognise
+  reason: Line D invokes the claim that a non-empty finite subset closed under products is a subgroup.

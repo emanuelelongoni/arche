@@ -10,3 +10,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: The hypothesis says that $K$ is an algebraically closed field, with $\mathbb C$ as the example.
+- atom: fld.tower.extension
+  capability: read
+  reason: The statement is about a field inclusion $L\supseteq K$, hence a field extension.
+- atom: lin.coords.basis
+  capability: read
+  reason: To be spanned over $K$ by countably many elements is the linear-span notion for the $K$-vector space $L$.
+- atom: set.size.same-size
+  capability: read
+  reason: The hypotheses that $K$ has uncountably many elements and that countably many elements span $L$ compare cardinal sizes.

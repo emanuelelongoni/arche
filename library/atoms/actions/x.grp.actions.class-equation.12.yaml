@@ -15,3 +15,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The problem works in the alternating group $A_5$, so its description inside $S_5$ is needed.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (a) asks for the orders of centralisers of specified elements of $A_5$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Part (b) asks for the class equation of $A_5$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks to determine the normal subgroups of $A_5$.

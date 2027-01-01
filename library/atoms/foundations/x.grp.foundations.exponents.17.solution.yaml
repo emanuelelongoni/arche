@@ -46,6 +46,43 @@ references:
 - grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
 - tech.fibres-are-cosets
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The proof uses $f(x^{-1})=f(x)^{-1}$ for $f(x)=x^3$, taken from the laws of exponents.
+- atom: grp.foundations.cube-law
+  capability: apply
+  reason: This theorem gives that every value of $f(x)=x^3$ lies in the centre and that a non-abelian group in which the cube law holds has an element of order $3$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre $Z=Z(G)$ contains $f(G)$, and later the element $z$ of order $2$ is central.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The image $f(G)$ and the set $T=\lbrace x\in G:x^3=e\rbrace$ are shown to be subgroups by checking $e$, products and inverses.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The equality $f(x)=f(y)$ is equivalent to $x\in Ty$, so the elements with one value of $f$ form a right coset of $T$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives the fibre count $|G|=|T|\cdot|f(G)|$ and later $[G:f(G)]=[G:Z]\,[Z:f(G)]$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Since $G$ is not abelian, $G/Z$ is not cyclic by this theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $1$ or $3$ is cyclic, so the non-cyclic quotient $G/Z$ cannot have order $3$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Both a group of order $9$ and the subgroup $T$ of order $9$ are abelian by this theorem.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime $p\ne3$ divided $|T|$, Cauchy's theorem would give an element of order $p$ in $T$, contradicting $x^3=e$ for $x\in T$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The absence of prime divisors other than $3$ is used to write $|T|=3^k$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: 'The proof uses the divisibility criterion for element orders: $x^3=e$ with $x\ne e$ forces $|x|=3$, and the non-identity element $z$ of $f(G)$ has order $2$.'
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube is $e$,

@@ -25,6 +25,22 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.list-the-possible-kernels
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: The final line G is justified as part 3 of the cited faithful-action result after line E has produced a faithful action.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Line H is rejected because the kernel is an intersection of point stabilisers, not the stabiliser of one point.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity is what allows line A to restrict the normal subgroup $K$ to only the two permitted possibilities.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Line F is accepted because the kernel of the permutation representation is a normal subgroup of $G$, which line A can then use.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Line D is rejected immediately because the identity of any group has order $1$, which is not prime.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]], [[tech.list-the-possible-kernels]].'

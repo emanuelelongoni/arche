@@ -21,6 +21,28 @@ references:
 - grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways
 - grp.linear.order-of-gl.proof-count-ordered-bases
 - tech.count-by-successive-choices
+requires:
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: It is the criterion in line H that $v_1, \dots, v_i, v$ stay independent exactly when $v$ is outside the span.
+- atom: lin.coords.basis
+  capability: read
+  reason: Coordinates in a basis account for the $q^i$ vectors in the span of dimension $i$, validating line A.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: It shows that a linearly independent $n$-tuple in $\mathbb{F}_q^n$ is already a basis, as line G asserts.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: It validates line C by making invertible matrices correspond to ordered bases $(v_1, \dots, v_n)$ through their columns.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The refutation of line B uses that the forbidden vectors are the whole span of $v_1, \dots, v_i$, not only their entries.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The ordering argument follows the independent choices in lines E, H and G.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: It gives dimension $i$ to the span of the independent tuple $v_1, \dots, v_i$, as line A states.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

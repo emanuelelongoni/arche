@@ -14,3 +14,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The parts ask for subgroup data in $D_n$ for small and general $n$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question defines when two subgroups are conjugate and then counts their classes, so the equivalence-class behaviour is required.

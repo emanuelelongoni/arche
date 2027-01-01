@@ -28,6 +28,31 @@ references:
 - grp.pgroups.quotients-of-every-order
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: It makes $V=G/\Phi(G)$ a vector space of dimension $d$ over $\mathbb{F}_p$.
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: The proof chooses a basis $v_1,\dots,v_d$ of $V$ and spans the subspace $W$ of dimension $d-k$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It supplies the quotient map $\pi:G\to G/\Phi(G)=V$, under which $N=\pi^{-1}(W)$ is the preimage of the subspace $W$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes every subgroup of the abelian group $V$ normal, in particular $W$, so the composite $G\to V\to V/W$ is defined.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Since $N$ is the kernel of the composite $G\to V\to V/W$, this theorem gives its normality in $G$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: It gives $G/N\cong(G/\Phi(G))/(N/\Phi(G))=V/W$.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The quotient $V/W$ is elementary abelian of order $p^k$, hence isomorphic to $C_p^k$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 3 gives $\Phi(G)\le N$ whenever $G/N$ is elementary abelian, and therefore $p^k\le p^d$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'

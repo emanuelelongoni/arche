@@ -18,6 +18,13 @@ references:
 - grp.solvable.hall-existence
 - grp.solvable.hall-subgroups-from-p-complements
 - grp.solvable.p-groups-solvable
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The hypothesis is that $G$ has a $p$-complement for every prime $p$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion is that $G$ is solvable.
 relations:
 - relation: generalises
   target: grp.solvable.burnside-paqb

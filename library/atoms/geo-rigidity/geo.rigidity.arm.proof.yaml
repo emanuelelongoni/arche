@@ -36,6 +36,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Rotating the new chain adds one angle to all directions, and the final reflection changes signs without changing $|q_n-q_0|$.
+- atom: geo.motions.space
+  capability: read
+  reason: The estimate involves the Euclidean length $|q_n-q_0|$ and the distance $D$ in the plane.
 proves: geo.rigidity.arm
 parts:
 - id: idea

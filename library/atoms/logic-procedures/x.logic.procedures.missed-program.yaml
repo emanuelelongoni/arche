@@ -14,6 +14,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: The sets $D_e$ consist of the $x$ for which $\varphi_e(x)$ is defined, so program numbering and the value notation $\varphi_e(x)$ must be known.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: The function $h$ whose construction is asked for must be total computable, and safety is stated through the partial function $\varphi_e$.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: The text identifies the sets $D_e$ as the listable sets, and the question asks for safe numbers outside such a listable domain.
 exercises:
 - atom: logic.procedures.scanner
   capability: apply

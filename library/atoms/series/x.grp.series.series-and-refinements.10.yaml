@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The quoted argument concerns normal series of $G/N$, of $N$ and the series spliced from them.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument reasons about subgroups normal in $N$ and normal in $G$, and about conjugating them by elements of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and the further quotient $(G/N)/Q_i$ occur in the displayed argument.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The maps $\pi:G\to G/N$ and $M_i=\pi^{-1}(Q_i)$ are the quotient projection and its preimages.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The computation of $M_i$ treats the composite $G\to G/N\to (G/N)/Q_i$ as a homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The assertion that $M_i\trianglelefteq G$ follows because $M_i$ is the kernel of that homomorphism.

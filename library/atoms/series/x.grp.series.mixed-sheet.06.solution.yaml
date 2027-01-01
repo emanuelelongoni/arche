@@ -26,6 +26,40 @@ references:
 - tech.search-the-small-groups-first
 - x.grp.series.chief-series.07
 - x.grp.series.jordan-holder.10
+requires:
+- atom: grp.series.pair-s4-and-c2-times-a4
+  capability: apply
+  reason: This comparison gives $r(C_2\times A_4)=2$, $\operatorname{cl}(C_2\times A_4)=3$ and $l(C_2\times A_4)=4$.
+- atom: grp.series.length-inequalities
+  capability: apply
+  reason: The inequality $2^{l(G)}\le |G|$ gives $|G|\ge 16$ in part (a).
+- atom: x.grp.series.chief-series.07
+  capability: apply
+  reason: It yields $\operatorname{cl}(G)=l(G)=4$ for every group of order $16$.
+- atom: x.grp.series.jordan-holder.10
+  capability: apply
+  reason: It bounds $l(G)$ by the number of prime factors of $|G|$ with multiplicity, which is at most $3$ for $17\le n\le 23$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: In part (b), $\operatorname{cl}(G)=1$ makes $G>1$ a chief series, so $G$ is a minimal normal subgroup of itself.
+- atom: grp.series.composition-factors
+  capability: apply
+  reason: Once $G$ is simple, the definition of composition length gives $l(G)=1$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The conclusion in part (b) that $G$ is simple uses the definition of a simple group.
+- atom: grp.series.characteristic-series
+  capability: apply
+  reason: Part (c) concludes that $G>1$ is a characteristic series, so $\operatorname{ch}(G)=1$.
+- atom: grp.series.characteristically-simple-group
+  capability: apply
+  reason: The implication used there makes $A_5\times A_5$, a product of two isomorphic simple groups, characteristically simple.
+- atom: grp.zoo.a5
+  capability: apply
+  reason: The example uses that $A_5$ is simple and not abelian in part (c).
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It supplies the one chief series and the three composition series of $A_4$ claimed in part (d).
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (a): the inequalities cut the search down to order $24$.'

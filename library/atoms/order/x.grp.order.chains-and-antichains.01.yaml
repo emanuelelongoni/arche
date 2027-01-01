@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The positive divisors of $12$ and $30$ are considered under the order given by divisibility.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question asks for maximal chains, the height, the width and the largest antichains.

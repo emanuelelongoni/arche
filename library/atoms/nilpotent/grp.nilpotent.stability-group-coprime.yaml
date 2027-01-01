@@ -16,3 +16,10 @@ source:
 references:
 - grp.nilpotent.false-trivial-on-centre-coprime
 - grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The theorem is about an automorphism $a$ in $\mathrm{St}(\mathcal{G})$, the stability group of a chain of $n$ steps.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses compare the order $m$ of the automorphism $a$ with the orders of elements of $G$.

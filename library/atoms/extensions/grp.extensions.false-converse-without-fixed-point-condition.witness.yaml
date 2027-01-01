@@ -12,3 +12,16 @@ source:
   last: 434
 refutes: grp.extensions.false-converse-without-fixed-point-condition
 references: []
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: apply
+  reason: The counterexample is the group $G(15, 2, 4)$, whose generators and relations are given by the definition of $G(m, n, r)$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The group is recognised as the direct product $C_3 \times D_5$, from how $b$ acts on $\langle a^5 \rangle$ and $\langle a^3 \rangle$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: The derived subgroup of the factor $D_5$ has order $5$, which shows that $G'$ is smaller than $\langle a \rangle$.
+- atom: tech.read-invariants-of-a-product-factorwise
+  capability: apply
+  reason: The derived subgroup of $C_3 \times D_5$ is found factor by factor, and the cyclic factor contributes nothing.

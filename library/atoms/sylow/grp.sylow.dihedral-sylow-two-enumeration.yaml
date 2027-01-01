@@ -12,6 +12,16 @@ source:
   last: 178
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The statement writes $D_n$ with rotation $r$ and reflection $s$, so the normal form and generators of $D_n$ must be known.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion identifies the $H_j$ as the Sylow $2$-subgroups, so that notion is required.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: The count of $2^a$ rotations in $\langle r^k\rangle$ uses the order formula for $r^k$ when $n=2^ak$.
 relations:
 - relation: specialises
   target: grp.sylow.sylow-of-dihedral

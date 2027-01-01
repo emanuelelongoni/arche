@@ -24,6 +24,22 @@ references:
 - grp.order.eg-maximal-abelian-subgroups
 - grp.order.galois-closure
 - tech.double-inclusion
+requires:
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The first two assertions are the two closure identities supplied by that entry for the commuting relation with $f=g=C$.
+- atom: grp.order.eg-commuting-relation
+  capability: read
+  reason: The commuting relation named in the solution is the relation to which the general closure statements are applied with $f=g=C$.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The solution uses that $C$ reverses inclusion, that $C(C(A))$ is a subgroup, and that a centraliser is a subgroup when it contains $\langle T\rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The inclusions $A\subseteq\langle A\rangle$ and $T\subseteq\langle T\rangle$, and the fact that a subgroup containing a set contains what it generates, come from that entry.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (d) and (e) use that a set is commutative when any two of its elements commute and that an abelian subgroup is a commutative subgroup.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]] in (c) and (e). The move proposed below as *apply a Galois map three times*

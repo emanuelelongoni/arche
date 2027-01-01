@@ -36,7 +36,7 @@ The first side is $\frac x4 + \frac y3 = 1$. The fourth side goes from $(-4, 0)$
 [^table]: ![table]
   Six points of the table. The opposite sides of the hexagon meet in three points of one line.
 
-The three points $(8, -3)$, $(0, 0)$ and $(-8, 3)$ are on one line. This is no accident of the symmetry.
+The three points $(8, -3)$, $(0, 0)$ and $(-8, 3)$ are on one line. Here the symmetry alone forces this: the half turn about the centre exchanges the first and the last of them, and the second is the centre itself. But it happens without any symmetry, too.
 
 :::atom geo.projective.pascal | Pascal's theorem
 Let six different points $p_1, \dots, p_6$ lie on a conic over an infinite field that is not a pair of lines and is smooth in $p_1$. Then the common point of $p_1p_2$ and $p_4p_5$, that of $p_2p_3$ and $p_5p_6$, and that of $p_3p_4$ and $p_6p_1$ lie on one line.

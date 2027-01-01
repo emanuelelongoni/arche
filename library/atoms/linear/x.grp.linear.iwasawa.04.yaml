@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The statement assumes that $G$ acts primitively on $X$, so primitivity and blocks must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ in the statement is assumed to be normal in $G$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The normal subgroup $N$ is assumed to be transitive on $X$, and then its own action is asked about.

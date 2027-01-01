@@ -17,6 +17,10 @@ source:
 references:
 - grp.series.subnormal-subgroup
 - x.grp.pgroups.subgroups-of-every-order.11
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: It defines subnormal subgroups, the notion in which the chain $H=H_0<\cdots<H_{n-k}=G$ with each $H_i$ normal in $H_{i+1}$ shows every subgroup of $G$ is subnormal.
 relations:
 - relation: specialises
   target: grp.nilpotent.subgroups-subnormal

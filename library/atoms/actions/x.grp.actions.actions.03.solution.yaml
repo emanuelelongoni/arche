@@ -24,6 +24,19 @@ references:
 - grp.cosets.centre
 - grp.homs.inner-automorphisms
 - grp.permutations.cayley
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Parts (a), (b), and (c) check the identity and composition axioms for an action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel is the set of elements whose permutation in the representation is the identity on all of $G$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The verifications in parts (b) and (c) use $(gh)^{-1}=h^{-1}g^{-1}$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: In part (c) the condition $gxg^{-1}=x$ for every $x$ is exactly membership in $Z(G)$.
 annotations:
   technique_note:
   - None from the registry. The actions are given, and each kernel is read off from the definition.

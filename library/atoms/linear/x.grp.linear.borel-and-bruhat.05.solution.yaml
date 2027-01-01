@@ -31,6 +31,25 @@ references:
 - grp.linear.flag-action
 - grp.linear.stabilisers-on-the-line
 - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: Statement 1 gives the vanishing condition $w^{-1}(k)>w^{-1}(l)$ used to count the forced zeros and hence the orders in the table.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The case $w=321$ gives the diagonal group $T$.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The number of forced zeros is identified with the inversion length of $w$ in each row.
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: It identifies $B$ as the stabiliser of the standard flag and $P_wBP_w^{-1}$ as the stabiliser of the permuted flag.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The two flags fixed by the intersection are complete flags.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The answer describes the group as the matrices fixing both flags, that is, their common stabiliser.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]]: the intersection is recognised as the stabiliser of two flags.'

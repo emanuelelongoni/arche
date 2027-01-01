@@ -19,3 +19,16 @@ source_proof_group:
 - grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem
 - grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
 references: []
+requires:
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem
+  capability: read
+  reason: The comparison says this expansion proof uses the commutativity of $a$ and $b$, both nilpotencies and the binomial expansion.
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
+  capability: read
+  reason: The comparison says this proof uses that $a$ is nilpotent and that $b$ is not injective, without using commutativity.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: read
+  reason: Both proofs are said to need the dichotomy three times, for $h$ and to see that $a$ and $b$ are nilpotent.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The nilpotent and normal endomorphisms whose sum is studied are the objects fixed by this definition.

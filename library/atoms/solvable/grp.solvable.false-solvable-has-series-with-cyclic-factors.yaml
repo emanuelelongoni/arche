@@ -11,3 +11,13 @@ source:
   first: 384
   last: 392
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The false assertion is about every solvable group, so the definition of solvable group is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claimed chain is a subnormal series, so the reader needs the definition of a series and its subnormal terms.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim asks for cyclic factors, so the notion of a cyclic group must be known.

@@ -12,3 +12,10 @@ source:
   last: 359
 refutes: grp.solvable.false-commutator-power-rule-without-centrality
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The witness compares $[x,y]^2$ with $[x^2,y]$, both computed from $[a,b] = aba^{-1}b^{-1}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $x = (1\,2)$ and $y = (1\,2\,3)$ of $S_3$ are written and multiplied as cycles.

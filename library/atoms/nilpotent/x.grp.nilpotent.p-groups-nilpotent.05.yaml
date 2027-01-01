@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that $G$ is a finite $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both questions use the index of the centre $Z(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conditions are stated as $[G:Z(G)]=p^2$ and $[G:Z(G)]=p^3$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusions concern the class of $G$.

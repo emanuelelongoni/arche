@@ -34,6 +34,43 @@ references:
 - grp.solvable.derived-subgroup
 - tech.factor-through-the-quotient
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The method uses the bijection between homomorphisms $G\to H$ killing $N$ and homomorphisms $G/N\to H$, together with the condition for injectivity.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The count identifies quotients by the listed normal subgroups, so the quotient-group structure of $G/N$ is used.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The argument uses that $C_m$ has exactly one subgroup of each order dividing $m$, and that this subgroup is cyclic.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The count of injective homomorphisms $C_d\to C_m$ sends a generator to a generator of the image subgroup, as described there.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The choices counted in the three parts are the generators of the subgroups of order $2$ and of order $3$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The conclusion that $G/N$ must be cyclic because it is isomorphic to a subgroup of the cyclic group $H$ uses that being cyclic is preserved.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Quotients of order $2$ and of order $3$ are identified as $C_2$ and $C_3$ by the theorem that a group of prime order is cyclic.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The quotient by the centre of $D_4$ is said to be $V_4$ and not cyclic, and that entry records that $V_4$ is not cyclic.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The assertion that the quotient of $D_4$ by its centre is $V_4$ is the central-quotient statement used here.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The normal subgroups listed for $S_3$ in the first part are taken from this data sheet.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The normal subgroups $\lbrace e\rbrace$, $V$ and $A_4$ used in the third part are the ones given in this data sheet.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the six normal subgroups of $D_4$, namely the trivial subgroup, $Z$, $C$, $K_1$, $K_2$ and $D_4$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], [[tech.factor-through-the-quotient]].'

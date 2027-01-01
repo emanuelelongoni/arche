@@ -36,6 +36,28 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.argue-one-prime-at-a-time
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The maps $X$ and $Y$ are shown to be automorphisms whose non-commutation makes $\operatorname{Aut}(A)$ non-abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The summands $U$ and $V$, and the cyclic case of the conjecture, involve cyclic groups.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The cyclic case of the conjecture uses the description of the automorphisms of a cyclic group to see that they form an abelian group.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The group $A$ is split as the direct sum of its $p$-parts $A_p$.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: If every $A_p$ were cyclic, the criterion for a product of cyclic groups of pairwise coprime orders makes $A$ cyclic.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: A non-cyclic $p$-part is written, by the structure theorem, with two cyclic direct summands so that $A=U\oplus V\oplus R$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The maps $i$ and $r$, sending $1$ to $p^{b-a}$ and to $1$, are well-defined homomorphisms between cyclic groups by the criterion for maps out of a cyclic group.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]]: the question was reduced to one $p$-part; [[tech.test-against-infinite-groups]]:

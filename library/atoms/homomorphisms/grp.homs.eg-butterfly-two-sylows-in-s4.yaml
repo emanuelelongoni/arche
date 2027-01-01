@@ -18,3 +18,22 @@ source:
   last: 383
 references:
 - grp.cosets.centre
+requires:
+- atom: grp.homs.pair-butterflies-in-z-and-s4
+  capability: read
+  reason: The subgroup $P$ is the group of Case 2 of that comparison, while $Q$ is specified explicitly in this example.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres $Z(P)$ and $Z(Q)$ are used to choose $A_0$ and $B_0$ and to see that they are normal.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The letters $A,A_0,B,B_0,C,K,L,L_0,R,R_0$ name a butterfly configuration and its body and wings.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: apply
+  reason: In the second choice, triviality of both wings follows from the lemma that the two wings meet the body in the same subgroup when $C=K$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The intersection $P\cap Q$ and the products in both wings are the Klein four-group $V_4$ of double transpositions in $S_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The body and the wings are identified as quotients of $V_4$ by subgroups of order $2$.

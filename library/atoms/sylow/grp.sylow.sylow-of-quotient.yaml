@@ -19,3 +19,19 @@ source:
   first: 188
   last: 200
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem compares the Sylow $p$-subgroups of $G/N$ with those of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: All the statements take place in the quotient group $G/N$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: recognise
+  reason: Since $N$ is normal, $PN$ is a subgroup containing $N$, so that $PN/N$ makes sense.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The number $n_p(G/N)$ is expressed through $N_G(PN)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Parts (c) and (d) use the indices $[G : N_G(PN)]$ and $[G : N]$.'

@@ -11,3 +11,13 @@ source:
   first: 456
   last: 464
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines $\mathrm{Aut}(G)$, the automorphism group whose isomorphism to the group is assumed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The conclusion says every automorphism of $G$ is inner, so being conjugation by an element is the notion used.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $\mathrm{Aut}(G) \cong G$ is an isomorphism of groups.

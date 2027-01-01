@@ -12,3 +12,10 @@ source:
   last: 486
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The hypothesis counts the points fixed by each group element in each action.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The conclusion says that the two actions are isomorphic, meaning that there is an equivariant bijection between the two finite sets.

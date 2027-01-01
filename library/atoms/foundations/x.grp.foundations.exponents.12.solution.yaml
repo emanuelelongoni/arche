@@ -26,6 +26,19 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.translations-are-bijections.proof-injective-and-count
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The counting argument uses that the finite set $G$ has $|G|$ elements and that a map with two equal images would have at most $|G|-1$ images.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof lets $k$ be the order of $x$ and uses $x^k=e$ in the computation of the square root.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order $k$ is odd because it divides the odd order of $G$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The computation $(x^{j+1})^2=x^{2j+2}=x^kx=x$ uses the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: only surjectivity is proved, and the finite count gives injectivity.'

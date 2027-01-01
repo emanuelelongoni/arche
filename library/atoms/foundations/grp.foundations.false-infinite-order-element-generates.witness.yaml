@@ -13,6 +13,10 @@ source:
 refutes: grp.foundations.false-infinite-order-element-generates
 references:
 - grp.foundations.eg-groups-that-are-not-cyclic
+requires:
+- atom: grp.foundations.eg-groups-that-are-not-cyclic
+  capability: apply
+  reason: The first witness $(\mathbb{Q},+)$ is known not to be cyclic from that list of non-examples.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B05.lean
   declaration: Arche.Lessons.Sol.L1.B05.infinite_order_element_need_not_generate

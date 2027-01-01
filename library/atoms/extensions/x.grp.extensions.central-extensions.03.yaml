@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The entries $a,b,c$ lie in $\mathbb{F}_p$, whose field arithmetic comes from the residue field modulo the prime $p$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The displayed matrices $M(a,b,c)$ are multiplied as matrices, the operation described in this matrix-group setting.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks to determine $Z(H)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It asks to identify $H/Z(H)$ with $\mathbb{F}_p^2$, a quotient group.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The last part views $H$ as a central extension of $Z(H)$ by $\mathbb{F}_p^2$.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The commutator pairing to be computed is the notion defined there.

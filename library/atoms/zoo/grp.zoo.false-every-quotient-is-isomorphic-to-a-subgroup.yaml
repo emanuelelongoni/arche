@@ -11,3 +11,10 @@ source:
   first: 425
   last: 433
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim speaks of a quotient of a finite group, so the quotient group construction must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It asks whether that quotient is isomorphic to a subgroup, so group isomorphism is needed.

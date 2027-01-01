@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The factors $d=-\frac{1-x}x$, $e=-\frac{1-y}y$ and $f=-\frac{1-z}z$ and their products are formed in the field $K$.
+- atom: geo.affine.map
+  capability: read
+  reason: Each map $P\mapsto D+d(P-D)$ is affine, and its linear part multiplies vectors by the scalar $d$.
+- atom: geo.affine.group
+  capability: apply
+  reason: The composition $h=h_Fh_Eh_D$, its inverse $h_F^{-1}$ and the decomposition $h_F^{-1}=h_Eh_D$ are taken in the affine group.
+- atom: geo.affine.fixed
+  capability: apply
+  reason: A translation with a fixed point is the identity, and $h_F^{-1}$ with factor $f^{-1}\ne1$ has only $F$ as fixed point.
+- atom: geo.affine.flat
+  capability: read
+  reason: The argument uses that through two different points there passes exactly one line, so the line through $B$ and $P$ meets the line through $D$ and $E$ only in $P$.
 proves: geo.plane.menelaus
 parts:
 - id: idea

@@ -21,6 +21,13 @@ references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.homs.aut-of-cyclic
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.extensions.extension
+  capability: apply
+  reason: A self-equivalence is a homomorphism $\theta$ satisfying $\theta \iota = \iota$ and $\pi \theta = \pi$, which is the morphism condition defined for extensions.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The theorem gives $\varphi(a^k)=h^k$ and uniqueness from the image of a generator, yielding $\theta(x)=ux$ for $u=\theta(1)$ and fixing a homomorphism from $\mathbb{Z}/3$ by the image of $1$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

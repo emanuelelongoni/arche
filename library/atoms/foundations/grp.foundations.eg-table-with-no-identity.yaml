@@ -20,3 +20,16 @@ source:
   last: 454
 references:
 - grp.foundations.cayley-table
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The sentence that every table defines a binary operation uses the definition of a binary operation on a set.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The absence of such a row is read as having no left identity, using the definition of a neutral element.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The calculation $(1\ast a)\ast b=b\ast b=b$ against $1\ast(a\ast b)=1\ast1=1$ uses the definition of associativity.
+- atom: grp.foundations.cayley-table-identity
+  capability: apply
+  reason: It states that the identity row of a group table repeats the column labels, while no row of this table does.

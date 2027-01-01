@@ -25,6 +25,31 @@ references:
 - grp.actions.eg-cube-rotations
 - grp.actions.n-factorial
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Part 1 identifies the number of produced permutations with $[G:N]$, and part 3 restricts $[H:N]$ to a divisor of $(n-1)!$ in case (d).
+- atom: grp.cosets.core
+  capability: read
+  reason: The subgroup $N$ whose order is computed is the core of $H$, the intersection of its conjugates.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the index $[G:H]$ from $|G|$ and $|H|$ in all four cases.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives $|S_4|=24$ and $|S_3|=6$, so the point stabiliser of $4$ has $6$ elements.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The conjugate $\sigma H\sigma^{-1}$ in case (a) is the set of permutations fixing $\sigma(4)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $H=\langle(1\,2\,3\,4)\rangle$ and the cycle notation used in the conjugates are read from the cycle notation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It gives that conjugating by $(1\,2)$ replaces every symbol in the cycles of $(1\,2\,3\,4)$ by its image under $(1\,2)$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the relations $sr=r^{-1}s$ and the normal form of elements of $D_6$ used in cases (c) and (d).
 annotations:
   technique_note:
   - None from the registry. Each core is found from its definition, as an intersection of conjugates,

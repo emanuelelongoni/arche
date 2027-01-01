@@ -13,3 +13,10 @@ source:
 references:
 - grp.foundations.q-not-finitely-generated
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The false assertion concludes that a finitely generated abelian group is cyclic, so the reader needs the definition of a cyclic group.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The hypothesis is that the group is finitely generated, so the reader needs the definition of a finitely generated group.

@@ -24,6 +24,28 @@ references:
 - grp.pgroups.homomorphism-onto-c-p
 - tech.choose-an-extremal-object
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (a) chooses $M$ of largest order among proper subgroups containing $H$ and concludes that $M$ is maximal, so the definition of maximal subgroup is used.
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: Once $M$ is maximal in the finite nilpotent group, this theorem gives that $M$ is normal of prime index.
+- atom: grp.abelian.prufer-group
+  capability: apply
+  reason: The proof uses that every element of $A$ is twice another and that elements of $A$ have power-of-two order, facts about the Prüfer $2$-group stated there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument forms the quotient $A/K$ and uses its order and elements, so the quotient construction is needed.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: When $K$ has prime index $q$, the quotient $A/K$ has order $q$ and is cyclic by this theorem.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: For odd $q$ the order-two element maps to an element whose order divides both $2$ and $q$, using the divisibility of the image order stated there.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The sentence that $A$ is abelian and therefore nilpotent relies on the definition of nilpotent group.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]], [[tech.test-against-infinite-groups]].'

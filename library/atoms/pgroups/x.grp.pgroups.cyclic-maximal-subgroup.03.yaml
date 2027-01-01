@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: The four groups of order $2^n$ are those classified for $2$-groups with a cyclic subgroup of index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for the subgroups of index $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each subgroup is to be identified up to isomorphism.

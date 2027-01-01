@@ -1,0 +1,131 @@
+title: Growing and turning
+question: What have growing and turning in common?
+answer: >-
+  One rule: what happens in two spans of time together is the product of what happens in each. A growing quantity that obeys it is $a^x$, and there is one such function for every positive value at $1$. Its inverse, the logarithm, turns products into sums and measures an area under $\frac1x$. A point that runs on a circle with speed $1$ obeys the same rule in the plane. Its coordinates are the cosine and the sine, they are found from two infinite sums without any drawing, and together they are $e^{it}$.
+belongs: >-
+  A reading belongs if it makes one of the functions that everybody uses, the exponential, the logarithm, the cosine and the sine, and proves its first laws. The number $e$ itself belongs with series, linear laws in several variables with exponential, waves with fourier-series, and the winding of a path round a point with loops-first.
+readings:
+  - id: which-functions-sums-products
+    question: Which functions turn sums into products?
+    exists: dev.ana.exp.powers.lilies-at-noon
+    role: spine
+    answer: >-
+      Among the functions that never fall or never rise there is exactly one for each positive value $a$ at $1$, and it is called $a^x$. The value at $1$ decides the values at all fractions, and because the function keeps the order, nothing is left open in between. The infinite sum $1+x+\frac{x^2}2+\frac{x^3}6+\cdots$ obeys the rule as well, for complex $x$ too, so on the line it is $e^x$. Without the demand on the order there are other functions, and nobody can draw them.
+    opening: >-
+      Lilies cover one square metre of a pond, and the area doubles every day. After one day there are two square metres, after two days four. How much is it after half a day? One and a half? And what is meant by the area after $\sqrt2$ days?
+    able:
+      - find the value of an exponential law at any time from two measurements
+      - explain why $a^{1/2}$ must be the root of $a$, and what $2^{\sqrt2}$ means
+      - prove that the exponential series turns sums into products
+      - say which assumption excludes the wild solutions
+    needs:
+      line-gaps/what-missing-between-fractions: A number is found between two sets of fractions, because the line has no gaps.
+      series/what-e: The number $e$, and the limit of compound interest as a sum.
+      series/may-terms-moved: The terms of an absolutely convergent series may be put in another order.
+    helps:
+      numbers/arithmetic: The rule $a^{m+n}=a^ma^n$ for whole numbers.
+      continuity/why-no-value-skipped: Roots of positive numbers.
+    atoms: [ana.exp.powers, ana.exp.series]
+    shows:
+      proofs: [ana.exp.powers.proof, ana.exp.series.proof]
+      refutes: [ana.exp.false-only-powers]
+    leads:
+      growing/what-undoes-them: If sums become products, the way back makes sums from products.
+      growing/why-imaginary-power-turn: The series may be fed with complex numbers. What does it do there?
+      exponential/how-linear-law-change-solved: The same series for a matrix solves laws of change in several variables.
+    note: >-
+      The rule comes from the pond: equal spans of time bring equal factors. Show first that half a day must bring $\sqrt2$, since two such halves make a day. Then all fractions follow. For the other numbers use the order: the values at the smaller fractions lie below the values at the larger ones, and the gap closes since $a^{1/n}\to1$. For the series take a table of products $\frac{x^j}{j!}\frac{y^k}{k!}$ and add along the diagonals. The binomial theorem does the rest. This fills what the page on $e$ took for granted. The wild solutions are $2^{g(x)}$ with an additive $g$ that is not a multiple. Tell what they cost and link the proof.
+
+  - id: what-undoes-them
+    question: What turns products into sums?
+    exists: dev.ana.exp.logarithm.two-strips
+    role: spine
+    answer: >-
+      The inverse functions, the logarithms. All of them are multiples of one, the natural logarithm, whose slope at $x$ is $\frac1x$. So the logarithm of $x$ is the area under $\frac1x$ from $1$ to $x$, and one sees in the picture why areas add when numbers are multiplied. The logarithm grows without bound and more slowly than every power of $x$ with a positive exponent.
+    opening: >-
+      Two strips of paper with marks lie beside each other. Push the $1$ of the upper strip to the $2$ of the lower one. Now under the $3$ of the upper strip stands a $6$, under the $4$ an $8$, under the $5$ a $10$. For more than three hundred years people calculated like this. Where must the marks stand?
+    able:
+      - calculate with logarithms in any base
+      - find the number of digits of a large power
+      - explain why the area under $\frac1x$ turns products into sums
+      - compare the growth of logarithms, powers and exponentials
+    needs:
+      growing/which-functions-sums-products: The function $a^x$, its laws and the series.
+      derivative-first/what-rules: The slope of a function and of its inverse.
+      riemann-integral/why-area-slope-inverse-each: The area as a function of its right end has the height as its slope.
+    helps:
+      homs/isomorphism: The logarithm shows that multiplying positive numbers and adding real numbers are the same thing under two names.
+    atoms: [ana.exp.logarithm, ana.exp.slow]
+    shows:
+      proofs: [ana.exp.logarithm.proof, ana.exp.slow.proof]
+    leads:
+      growing/why-imaginary-power-turn: Has a number of the plane a logarithm? It has too many.
+      entropy/how-uncertainty-measured: To measure surprise one needs a function that makes a sum from a product of chances.
+      riemann-integral/how-sum-compared-with-integral: The sum of the first reciprocals follows the logarithm at a bounded distance.
+    note: >-
+      The strips are the tool, and the reader slides them. First find the place of the $2$ if the $10$ stands at $1$. From $2^{10}=1024$ it is a little more than $\frac3{10}$. The slope comes from the rule alone: $L(x+xh)-L(x)=L(1+h)$, so the slope at $x$ is the slope at $1$ divided by $x$. The picture for the area is a piece from $1$ to $a$ that is stretched $b$ times to the side and pressed down to a $b$-th of its height. Squeeze with $1+x\le e^x$. Say how the logarithm is written: $\log$ for the natural one here, $\ln$ elsewhere. History only with a source: Napier's table appeared in 1614.
+
+  - id: how-sine-without-drawing
+    question: How are sine and cosine found without drawing?
+    exists: dev.ana.exp.circle.no-circle-inside
+    role: spine
+    answer: >-
+      From the motion. A point that runs on the circle with speed $1$ has as velocity its own place, turned by a right angle. So the slope of the cosine is minus the sine and the slope of the sine is the cosine, and this decides all the coefficients of two infinite sums. If one begins with the sums and forgets the circle, one gets the circle back: the sums of the squares are $1$, the speed is $1$, and the first zero of the cosine is a quarter of the way round. It is called $\frac\pi2$.
+    opening: >-
+      Type $\sin 20^\circ$ into a calculator. It answers $0.3420201\ldots$ at once. There is no small circle inside, no ruler and no angle. What does it do?
+    able:
+      - calculate a sine to six digits by hand, and say how large the error is
+      - explain why angles are measured by the length of the arc
+      - derive the slopes of sine and cosine from the motion on a circle
+      - say how $\pi$ is defined without a drawing
+    needs:
+      quarter-turns/why-angles-add: The cosine and the sine are the coordinates of a turned point, and the formulas for a sum.
+      derivative-first/what-sign-say: A function whose slope is $0$ everywhere on an interval is constant, and one with negative slope falls.
+      derivative-first/how-well-polynomial-follow-function: The polynomials of Taylor, and their error.
+      series/what-e: The series with factorials.
+    helps:
+      growing/which-functions-sums-products: The series converges for all numbers, and its slope is itself.
+      continuity/why-no-value-skipped: The cosine passes through $0$.
+    atoms: [ana.exp.circle]
+    shows:
+      proofs: [ana.exp.circle.proof]
+      examples: [ana.exp.eg-twenty-degrees]
+    leads:
+      growing/why-imaginary-power-turn: The two sums are the two halves of one, and it is the sum for $e^x$.
+      fourier-series/how-much-of-each-wave: Sine and cosine are the waves from which others are built.
+      two-ends/which-tones: A string obeys the law $f''=-c^2f$, and only some of its waves fit between the ends.
+    note: >-
+      Two halves. In the first the drawing is trusted and gives the slopes. In the second the drawing is thrown away and the sums alone give everything back. Say clearly why the second is needed: the first half assumes that the length of an arc is known. The tool draws the path of the two polynomials. It follows the circle for a while and then runs away, later with every term. For $20^\circ$ three terms give six digits. The zero lies between $0$ and $2$, because the cosine series is negative at $2$ and the sine series is positive on the way. A path with speed $1$ on the circle covers an arc of the length $t$, so the sums are the cosine and the sine of school. With degrees each slope would carry a factor $\frac\pi{180}$.
+
+  - id: why-imaginary-power-turn
+    question: Why is an imaginary power a turn?
+    exists: dev.ana.exp.euler.imaginary-interest
+    role: spine
+    answer: >-
+      Because interest that is paid at a right angle to the capital does not make it longer. The coin moves sideways at every moment, and so it runs round a circle. In formulas $e^{it}=\cos t+i\sin t$. Hence the exponential turns sums into products on the whole plane, repeats itself after $2\pi i$, and reaches every number but $0$. A complex number therefore has infinitely many logarithms, and the rule $(e^a)^b=e^{ab}$ is lost.
+    opening: >-
+      A strange bank pays imaginary interest. Whoever has the coin $1$ gets $i$ times a hundred per cent, spread over the year. If it is paid once, the coin becomes $1+i$. If it is paid twice, it becomes $\left(1+\frac i2\right)^2=\frac34+i$. What does one own if it is paid at every moment? Does one get rich?
+    able:
+      - write a complex number as $re^{i\varphi}$ and calculate with it
+      - find formulas for the cosine of a multiple angle and for a sum of waves
+      - give all logarithms of a complex number
+      - find the mistake in a calculation with complex powers
+    needs:
+      growing/which-functions-sums-products: The series turns sums into products, for complex numbers too.
+      growing/how-sine-without-drawing: The series of the cosine and the sine.
+      quarter-turns/why-angles-add: Lengths are multiplied and angles are added.
+    helps:
+      growing/what-undoes-them: A positive number has one real logarithm.
+      quarter-turns/which-numbers-come-back: The corners of a regular polygon.
+    atoms: [ana.exp.euler]
+    shows:
+      examples: [ana.exchange.eg-exponential]
+      proofs: [ana.exp.euler.proof]
+      refutes: [ana.exp.false-power-of-power]
+    leads:
+      exponential/how-linear-law-change-solved: Growing, turning and a third thing are all that a linear law can do.
+      fourier-series/how-much-of-each-wave: The waves $e^{int}$ are easier to handle than cosines and sines.
+      loops-first/how-one-measure-angle-along: One can choose a logarithm along a path. Back at the start it may have changed.
+      holomorphic/what-complex-differentiability-say-about: The exponential has a slope in the plane, and it is itself.
+    note: >-
+      The polygon of the payments is the picture, and the reader chooses the number of payments. Give the length and the angle of $\left(1+\frac{it}n\right)^n$ separately. The length lies between $1$ and $e^{t^2/2n}$. The angle is $n$ times the angle of $1+\frac{it}n$ and tends to $t$. That the same limit is the series is ana.exchange.eg-exponential. So there are two reasons for one formula, and they deserve a map of proofs. $e^{i\pi}=-1$ is then half a way round and no miracle. For the false rule take $e^{2\pi i}=1$ and raise it to the power $i$. Close with a sum of waves, x.ana.exp.many-waves, by a geometric sum.

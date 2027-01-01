@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.psl-simple
+  capability: read
+  reason: This theorem supplies the condition that $(n,q)$ is not exceptional and the notion of $PSL_n(\mathbb{F}_q)$ relevant to parts (a) and (b).
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It supplies the groups $S=SL_n(\mathbb{F}_q)$ and $SL_2(\mathbb{F}_5)$, $SL_2(\mathbb{F}_7)$ occurring in the question.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: It supplies the projective special linear group $PSL_n(\mathbb{F}_q)$ whose order appears in the bound $|H|<|PSL_n(\mathbb{F}_q)|$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks when a homomorphism from $S$ to another group is trivial.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for subgroups of index $2$, $3$, $4$ in $SL_2(\mathbb{F}_5)$ and of index $m$ in $SL_2(\mathbb{F}_7)$.

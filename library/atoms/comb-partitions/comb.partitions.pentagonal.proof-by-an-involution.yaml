@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.partitions.series
+  capability: apply
+  reason: The proof reads the coefficient of $X^n$ in the product after choosing $1$ or $-X^m$ from each factor.
+- atom: comb.moves.cancel
+  capability: apply
+  reason: The involution changes the number of parts by $1$ and is its own inverse, so the remaining partitions cancel in opposite-sign pairs.
 proves: comb.partitions.pentagonal
 parts:
 - id: idea

@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: It supplies the Schreier transversal $T$, the representative $\overline{ty}$, and closure under prefixes used when $s$ is a prefix of $t'$.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: Its Schreier-generator notation is what lets the reader read $\gamma(t,y)$ and $\gamma(t',y')$ as the two factors in the displayed product.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The argument uses the word decomposition $t'=s\,z\,t_2$, with $z$ a letter and $s$ a proper prefix.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Steps 2 and 4 speak of reduced words and of neighbouring letters being inverse to one another.

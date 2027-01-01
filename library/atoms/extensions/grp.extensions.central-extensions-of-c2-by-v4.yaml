@@ -30,6 +30,34 @@ source:
   last: 197
 references:
 - grp.extensions.commutator-pairing
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The theorem is about a central extension $E=(G,\iota,\pi)$ of $\mathbb{F}_2$ by $\mathbb{F}_2^2$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The quotient $V_4$ is identified with $\mathbb{F}_2^2$ with elements $e_1=(1,0)$ and $e_2=(0,1)$.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: Clause 1 writes $c_E(x,y)$ as the commutator pairing of $E$.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Clause 3 speaks of normalised $2$-cocycles, coboundaries and $H^2(\mathbb{F}_2^2,\mathbb{F}_2)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Clause 4 identifies the elements of order $4$ in the middle group in terms of the lifts.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The table names $D_4$ as the middle group for three of the forms.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The table names $Q_8$ as the middle group for one form.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The table lists $C_2\times C_2\times C_2$ and $C_4\times C_2$ among the middle groups.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The middle groups in the table use the cyclic factors $C_2$ and $C_4$.
 relations:
 - relation: uses
   target: grp.extensions.commutator-pairing

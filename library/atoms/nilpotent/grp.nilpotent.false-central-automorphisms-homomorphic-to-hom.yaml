@@ -11,3 +11,13 @@ source:
   first: 486
   last: 494
 references: []
+requires:
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The domain $\mathrm{Aut}_c(G)$ in the false claim is the group of central automorphisms defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The target $\mathrm{Hom}(G,Z(G))$ and the formula $f_a(g)=g^{-1}a(g)$ use the centre of $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim asks whether $a\mapsto f_a$ is a homomorphism into the group of homomorphisms $G\to Z(G)$.

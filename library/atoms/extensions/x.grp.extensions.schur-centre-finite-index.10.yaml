@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lines use both $Z=Z(G)$ and the centre $Z(H)$ of a subgroup.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Lines B, C and F compare the left cosets of $D$ in $H$ and of $Z$ in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The order to be found concerns the bounds $[H:D]$ and $[H:Z(H)]$.
+- atom: grp.extensions.schur-centre-finite-index
+  capability: state
+  reason: Line G invokes Schur's theorem to pass from finite index of $Z(H)$ in $H$ to finiteness of $H'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion quote in line G concerns the derived subgroup $H'$ of $H$.

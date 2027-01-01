@@ -38,6 +38,31 @@ references:
 - tech.lift-from-a-quotient
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The values of $n_{13}$ and $n_{11}$ in $G$ and of the Sylow numbers in the quotients of orders $66$ and $78$ come from the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count $66 \times 12 = 792$ and $78 \times 10 = 780$ of elements of order $13$ and $11$ uses the theorem on elements of prime order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The statements that $n_{13}=1$ or $n_{11}=1$ gives a normal subgroup, and at the end that normal Sylow subgroups make $n_{11}=n_{13}=1$, use the uniqueness criterion.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The full preimage of a normal subgroup of $G/P_{13}$ or $G/P_{11}$ is taken as a normal subgroup $H$ of order $13 \cdot 11=143$ by the correspondence theorem.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $G/P_{13}$ and $G/P_{11}$ must be groups of orders $66$ and $78$ so that the Sylow count can be applied to them.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The fact that $11$ does not divide $12$ is applied through the theorem on groups of order two primes to conclude that $H$ of order $143$ is cyclic.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The cyclic subgroup $H$ of order $143$ has exactly one subgroup of order $11$ and one of order $13$ by the theorem on subgroups of cyclic groups as divisors.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: Those unique Sylow subgroups of the normal cyclic subgroup $H$ are normal in $G$ by the theorem on a normal Sylow subgroup of a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],

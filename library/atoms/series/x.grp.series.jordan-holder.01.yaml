@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The problem asks for composition factors with multiplicity and for composition length.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first group whose factors are required is $Q_8$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One group in the list is $A_4 \times C_2$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The third group is $S_3 \times S_3$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The last group is the dihedral group $D_{15}$ of order $30$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Two of the groups are written as direct products, $A_4 \times C_2$ and $S_3 \times S_3$.

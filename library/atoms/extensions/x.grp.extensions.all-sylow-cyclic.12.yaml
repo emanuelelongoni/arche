@@ -18,3 +18,28 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The hypothesis $\gcd(N, \varphi(N)) = 1$ and the expression $\varphi(N) = \prod_{p \mid N} (p - 1)$ use Euler's function.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The assertion that $p^2$ dividing $N$ makes $p$ divide $\varphi(N)$, and the product formula for square-free $N$, need the calculation of $\varphi$ on prime powers and coprime factors.
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The reduction writes $G \cong G(m, n, r)$ with $mn = N$ and $r^n \equiv 1 \pmod m$, so the meaning of these parameters is needed.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: From the prime orders of the Sylow subgroups the argument concludes that $G$ is a Z-group and $G \cong G(m, n, r)$ with $\gcd(m, n(r - 1)) = 1$, which is the structure theorem for Z-groups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The text considers every Sylow subgroup of a group $G$ of order $N$, so the notion of a Sylow $p$-subgroup is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The final line writes $G'$ and the equality $G' = \lbrace e \rbrace$, so the derived subgroup must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The line saying $G = G/G'$ is cyclic uses the quotient group by the normal subgroup $G'$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final assertion that $G = G/G'$ is cyclic needs the definition of a cyclic group.

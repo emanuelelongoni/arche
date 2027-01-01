@@ -18,3 +18,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first group uses $Q_8$ as a factor, so its definition and element structure are required.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second group uses $D_4$ as a factor, so its definition and element structure are required.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both $G_1$ and $G_2$ are written as external direct products with $C_2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Question (a) asks for the centre of each direct product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Question (b) asks for a count of elements of order $2$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Question (d) asks which subgroups of order $2$ are direct factors.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Question (c) asks whether $G_1$ and $G_2$ are isomorphic.

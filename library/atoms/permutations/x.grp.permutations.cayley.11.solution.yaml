@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.cosets.centre
 - grp.permutations.regular-representations-centralise
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The proof unpacks $\lambda(g)(x)=gx$ and $\rho(g^{-1})(x)=xg$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition $gx=xg$ for every $x$ is exactly the definition of $g\in Z(G)$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The step since $\lambda$ is injective uses the injectivity of the left-regular embedding.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The argument uses that $G$ abelian means $gx=xg$ for all $g,x$, and concludes abelian from $G=Z(G)$.
 annotations:
   technique_note:
   - None from the registry. The proof evaluates permutations at $e$, the move that recovers $g$ from $\lambda(g)$.

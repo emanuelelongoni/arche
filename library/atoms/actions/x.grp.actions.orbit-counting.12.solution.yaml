@@ -40,6 +40,25 @@ references:
 - tech.build-a-set-to-act-on
 - tech.count-orbits-by-averaging
 - tech.tabulate-and-guess
+requires:
+- atom: grp.actions.eg-s4-and-a4-class-by-class
+  capability: apply
+  reason: Part (a) takes the fixed-point counts for the class-by-class table of $S_4$ from this example.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Part (b) identifies the average of the k-th power of a fixed-point count with the number of orbits on k-tuples.
+- atom: grp.actions.induced-actions
+  capability: read
+  reason: The proof lets $S_n$ act on the $k$-tuples of points by acting in every coordinate.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The proof compares the orbits of $S_n$ on tuples with the equality patterns of their entries.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The table for $S_5$ uses the numbers $1,10,15,20,20,30,24$ of permutations of the seven cycle types.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The fixed points listed for each type of $S_5$ are read from the cycles of the permutation.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]], [[tech.count-orbits-by-averaging]].'

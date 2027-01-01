@@ -10,6 +10,22 @@ source:
   first: 191
   last: 193
 references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The four subgroups of order $6$ are claimed to be the point stabilisers $G_x$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Each $G_x$ is claimed to be a copy of $S_3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Restricting permutations to the other three points is claimed to give an isomorphism $G_x \cong S_3$.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The four stabilisers are claimed to be conjugate to one another.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: None of the subgroups of order $6$ is cyclic.
 relations:
 - relation: contrasts-with
   target: grp.permutations.a4-no-subgroup-of-order-6

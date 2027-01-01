@@ -21,3 +21,16 @@ references:
 - grp.sylow.order-pqr
 - grp.sylow.twice-odd-order
 - lesson.grp.sylow.forcing-a-normal-sylow
+requires:
+- atom: grp.sylow.order-30.proof-count-then-cyclic-15
+  capability: read
+  reason: Its counting method is the first proof described, using prime factors and counts of Sylow subgroups.
+- atom: grp.sylow.order-30.proof-index-two-subgroup
+  capability: read
+  reason: Its parity method is the second proof described, using $30 = 2 \cdot 15$ and the cyclic subgroup of order $15$.
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: The parity proof uses that every group of order $15$ is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The phrase cyclic subgroup of index $2$ uses the definition of a cyclic group.

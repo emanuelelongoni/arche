@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The additive group $\mathbb{Q}/\mathbb{Z}$ is the quotient group whose elements are cosets $x+\mathbb{Z}$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The target $\mathbb{Z}/6$ is the cyclic additive group of residues modulo $6$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Both questions count additive homomorphisms between these groups.

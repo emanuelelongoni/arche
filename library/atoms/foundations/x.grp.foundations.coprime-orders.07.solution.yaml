@@ -22,6 +22,25 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.products.crt
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It gives the identity $(ab)^k=a^k b^k$ on which line B rests.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It handles the exponent manipulations in lines C and D.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It gives the upper bound in line B and turns a power equal to $e$ into divisibility of the order.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It provides the integers $u,v$ with $um+vn=1$ from line A.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It supports line E and shows that the formula in line G needs a gcd in the denominator.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It justifies the divisibility by $mn$ in line F from the coprime divisors $m$ and $n$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

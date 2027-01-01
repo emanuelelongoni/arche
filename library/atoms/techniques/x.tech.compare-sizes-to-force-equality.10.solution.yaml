@@ -23,6 +23,19 @@ references:
 - grp.linear.finite-subgroups-of-gl2-z
 - tech.compare-sizes-to-force-equality
 - tech.pigeonhole-on-powers
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: There are at most $(2C + 1)^{n^2}$ bounded integer matrices, so among $A, A^2, \ldots, A^N$ with $N = (2C + 1)^{n^2} + 1$ two powers coincide.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Because $det A \ne 0$, it makes $A$ invertible as a real matrix.
+- atom: grp.linear.general-linear-group-group-laws
+  capability: apply
+  reason: It ensures that the invertible real matrix $A$ and its powers have inverses, so the common factor $A^{-i}$ can be multiplied away.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It combines multiplication by $A^{-i}$ with $A^i = A^j$ to yield $A^{j - i} = I$.
 annotations:
   technique_note:
   - '[[tech.pigeonhole-on-powers]]; the alternative in the first paragraph is [[tech.compare-sizes-to-force-equality]].'

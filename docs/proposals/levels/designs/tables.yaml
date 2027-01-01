@@ -1,0 +1,90 @@
+title: Arrows and tables
+question: What does a table of numbers do?
+answer: >-
+  It moves the plane. A map that respects sums and multiples of arrows is known from two arrows, and the table is the list of where they go. One such map after another is again one, and this forces the strange rule by which tables are multiplied. A table with one row measures arrows, and the number it gives is the length of a shadow times a length. So everything that is done with tables has a meaning in a picture, and the rules need not be learnt by heart.
+belongs: >-
+  A reading belongs if it explains matrices or the scalar product with arrows in the plane and with small lists of numbers, for somebody who has not met a vector space. Bases belong with basis, the determinant in more dimensions with determinant, inner products on any space with nearest, and the solving of systems with elimination.
+readings:
+  - id: what-table-do-to-plane
+    question: What does a table of four numbers do to the plane?
+    exists: dev.lin.plane.tables.letter-on-rubber
+    role: spine
+    answer: >-
+      It pulls the plane like a sheet of rubber that is held at one point. The columns say where the arrows $(1,0)$ and $(0,1)$ go, and everything else follows. Squares of a grid become equal parallelograms, all areas are multiplied by $|ad-bc|$, and the sign of $ad-bc$ says whether the plane was turned over. If $ad-bc=0$, the plane is pressed onto a line or a point, and nobody can undo that.
+    opening: >-
+      The letter F is printed on a sheet of rubber. The sheet is pinned at one point and then pulled evenly, so that the squares of the printed grid become equal parallelograms. You see only where two arrows have gone. Can you draw the new F?
+    able:
+      - write down the table of a turn, a mirror, a stretching and a slide, and recognise them
+      - find the image of any point from two arrows
+      - calculate the factor for areas and say what its sign means
+      - decide whether a table can be undone, and undo it
+    helps:
+      maps/undo: A map can be undone if it hits everything and nothing twice.
+    atoms: [lin.plane.tables, lin.plane.area]
+    shows:
+      proofs: [lin.plane.tables.proof, lin.plane.area.proof]
+    leads:
+      tables/why-multiplied-so: Pull the sheet twice. Which single table does the same?
+      determinant/why-has-area-sign: The number $ad-bc$ has a sign. What is it for, and what takes its place in space?
+      elimination/how-many-solutions: To ask which point goes to a given one is to solve two equations.
+      basis/matrix-two-bases: Two other arrows would do as well. Then the same map gets another table.
+    note: >-
+      The letter F is chosen because no turn and no mirror leaves it as it is. Let the reader guess the image of one point from the two arrows, find the rule, and only then write the table. Say what a map must do so that two arrows are enough: it respects sums and multiples. A picture of a map that bends the lines shows that this is a demand. For the area use slides. They change neither the area nor $ad-bc$, and they lead to a rectangle. The table of $a+bi$ is the bridge to quarter-turns.
+
+  - id: why-multiplied-so
+    question: Why are tables multiplied in this strange way?
+    exists: dev.lin.plane.product.mirror-then-turn
+    role: spine
+    answer: >-
+      Because the product is the table of one map after the other. Its columns are the places to which the first map and then the second one carry the two arrows, and if one writes this down, rows meet columns. So the brackets may be moved without any calculation, the order matters, and a product is undone backwards. The same rule holds for tables of any size, as soon as the output of the first fits the input of the second.
+    opening: >-
+      Turn the letter F by a quarter turn to the left, and then hold a mirror to it that exchanges left and right. Now do it in the other order. Two different letters. If tables describe such moves, and the product of two tables is one move after the other, then this product cannot obey $AB=BA$. What rule can it be?
+    able:
+      - multiply tables, also of different sizes, and say what the result means
+      - predict without calculation when the order does not matter
+      - invert a product
+      - use the powers of a table to follow a rule that is repeated
+    needs:
+      tables/what-table-do-to-plane: The columns of a table are the images of two arrows.
+    helps:
+      maps/undo: One map after another needs no brackets, and is undone backwards.
+      quarter-turns/why-angles-add: The table of a turn, and the formulas for the cosine and the sine of a sum.
+    atoms: [lin.plane.product]
+    shows:
+      proofs: [lin.plane.product.proof]
+      refutes: [lin.plane.false-commute]
+      examples: [lin.plane.eg-bakery]
+    leads:
+      ring-actions/what-is-a-ring: Tables can be added and multiplied. Which laws of numbers survive?
+      gl/how-many-invertible-matrices-there: The tables that can be undone form a group. How many are there if the entries come from a finite field?
+      elimination/factorisation: To solve equations by steps is to write a table as a product.
+      group-laws/doing-and-undoing: What undoing means, and why a product is undone backwards, for all things that can be done one after another.
+    note: >-
+      The wrong turn is the product entry by entry. It is a rule, and it does not say what happens if one pulls twice. Let the reader find the first column of $AB$, which is $A$ applied to the first column of $B$. Read from the right: $AB$ means first $B$, then $A$. The bakery shows tables that are not square: cakes, ingredients, prices. The turns give the addition formulas back. Close with the table with the rows $1,1$ and $1,0$, x.lin.plane.fibonacci, where the factor for areas proves an identity that looks like number theory.
+
+  - id: what-scalar-product-measure
+    question: What does the scalar product measure?
+    exists: dev.lin.plane.scalar.shopping-list
+    role: spine
+    answer: >-
+      How far one arrow goes in the direction of the other. The number $p_1q_1+\cdots+p_nq_n$ is the length of $p$ times the signed length of the shadow of $q$ on the line of $p$, so it is $|p||q|$ times the cosine of the angle. It is $0$ exactly for a right angle, and it is never more than the product of the lengths. In more than three dimensions, where nobody can see an angle, the same number says what an angle is.
+    opening: >-
+      Apples cost $3$ and pears $2$ coins a pound. A basket with $x$ pounds of apples and $y$ pounds of pears costs $3x+2y$. Mark all baskets that cost $12$. They lie on a line. Mark all that cost $18$: a parallel line. Now draw the arrow $(3,2)$ of the prices. It stands at a right angle to these lines. What does an arrow of prices know about right angles?
+    able:
+      - find the angle between two arrows, also in more than three dimensions
+      - read a line or a plane as the points with one measurement, and find the distance of a point from it
+      - say when equality holds in the inequality of Cauchy and Schwarz, and use it to find a largest value
+      - read an entry of a product of tables as a scalar product
+    helps:
+      tables/why-multiplied-so: An entry of a product is a row times a column.
+      quarter-turns/why-angles-add: The cosine of a difference of two angles.
+      plane-motions/which-maps-keep-distances: The scalar product can be calculated from distances.
+    atoms: [lin.plane.scalar]
+    shows:
+      proofs: [lin.plane.scalar.proof]
+    leads:
+      nearest/what-does-positivity-add: Which laws of the scalar product were used? Whatever obeys them has lengths and angles.
+      nearest/how-shadow-vector-computed: The shadow on a plane, and on spaces of any dimension.
+      dual/which-basis-measures-basis: Every measurement that respects sums and multiples is a scalar product with a fixed arrow.
+    note: >-
+      The basket is the thread, and at the end the same number compares the tastes of two people for films. The proof goes through distances: $|p-q|^2=|p|^2+|q|^2-2\,p\cdot q$ by multiplying out, and by Pythagoras in the picture with the shadow. So a number made of coordinates does not depend on the coordinate cross. The inequality of Cauchy and Schwarz says that a shadow is not longer than its arrow, and in $n$ dimensions it is proved without a picture by looking at the squares of $q-tp$. Only then the angle may be defined there. Close with x.lin.plane.cube, the angle between two diagonals of a cube, and with the distance of a point from a line.

@@ -17,3 +17,28 @@ references:
 - grp.order.correspondence-lattice-isomorphism
 - grp.order.normal-subgroup-lattice
 - grp.permutations.normal-subgroups-of-s4
+requires:
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: The example studies $\operatorname{NSub}(D_4)$, $\operatorname{NSub}(Q_8)$ and their joins such as $K_1\vee K_2=K_1K_2=D_4$.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The interval above $Z$ in $\operatorname{NSub}(D_4)$ is identified with $\operatorname{Sub}(D_4/Z)$ by the correspondence as a lattice isomorphism.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The comparison uses the subgroup lattice $\operatorname{Sub}(D_4)$ and its interval $[Z,D_4]$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The six normal subgroups $\lbrace e\rbrace$, $Z$, $\langle r\rangle$, $K_1$, $K_2$, $D_4$ of $D_4$ are read from the subgroup list of $D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The identification $D_4/Z\cong V_4$ uses the quotient of $D_4$ by its centre.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The chains $\lbrace e\rbrace<V<A_4$ and $\lbrace e\rbrace<V<A_4<S_4$ come from the normal subgroups of $A_4$ and $S_4$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: The equality $\operatorname{NSub}(Q_8)=\operatorname{Sub}(Q_8)$ uses that every subgroup of $Q_8$ is normal while $Q_8$ is not abelian.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The list $\langle i\rangle$, $\langle j\rangle$, $\langle k\rangle$ and the non-commutation $ij=k$, $ji=-k$ use the quaternion group.

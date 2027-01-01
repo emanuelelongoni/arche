@@ -30,6 +30,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: Assigning to each coordinate of $\frac xt$ a nearest integer gives $z\cdot z\le\frac k4<1$.
+- atom: geo.motions.space
+  capability: apply
+  reason: The calculation of $x'\cdot x'$ and of $(ty-x)\cdot(ty-x)$ uses the bilinear Euclidean scalar product.
 proves: nt.counting-squares.fractions-to-integers
 parts:
 - id: idea

@@ -16,3 +16,13 @@ source:
   last: 121
 references:
 - grp.zoo.units-mod-n
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Congruence modulo $n$ gives the residue classes that form the finite set $\mathbb{Z}/n$, and respecting products makes multiplication by $a$ well defined.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma turns $n$ dividing $a(x-y)$ and $\gcd(a,n)=1$ into $n$ dividing $x-y$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Since $\mathbb{Z}/n$ is finite, injectivity of $m_a$ gives that $1$ is a value of $m_a$.

@@ -12,3 +12,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question concerns the quaternion group $Q_8$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The expression $C_4\rtimes C_2$ denotes an external semidirect product built from a homomorphism into the automorphisms of $C_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_4$ and $C_2$ are cyclic groups of the displayed orders.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $Q_8$ is isomorphic to such a semidirect product.

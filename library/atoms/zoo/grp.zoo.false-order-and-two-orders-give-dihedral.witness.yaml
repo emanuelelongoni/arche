@@ -13,6 +13,25 @@ source:
 refutes: grp.zoo.false-order-and-two-orders-give-dihedral
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: recognise
+  reason: The theorem supplies the cyclic group $C_6$ of order $6$ as the case $n = 6$ of its construction.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It guarantees that $C_6$ contains an element $r$ of order $3$ and an element $s$ of order $2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It shows that $C_6$ is abelian and therefore that the selected elements $r$ and $s$ commute.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: Since $r$ and $s$ commute and their orders $3$ and $2$ are coprime, the theorem gives their product order $6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $6$ generates six elements, so $r$ and $s$ together generate the whole group $C_6$.
+- atom: grp.zoo.dn-normal-form
+  capability: recognise
+  reason: The normal form for $D_3$ shows that its rotation and reflection do not commute, so $D_3$ is not abelian.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B5.lean
   declaration: Arche.Lessons.Sol.L8.B5.droppedRelationWitness

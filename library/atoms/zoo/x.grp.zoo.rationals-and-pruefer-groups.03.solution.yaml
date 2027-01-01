@@ -14,6 +14,13 @@ solves: x.grp.zoo.rationals-and-pruefer-groups.03
 techniques: []
 references:
 - grp.zoo.pair-dyadic-rationals-and-two-power-roots
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: apply
+  reason: The argument reduces denominators and shows that the reduced denominator of a sum divides $\operatorname{lcm}(b,d)$, which is squarefree.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The check that $0=0/1$ belongs and that the set is closed under negation and addition is exactly the subgroup test.
 annotations:
   technique_note:
   - None from the registry. Part (a) is the subgroup test; part (b) is a witness.

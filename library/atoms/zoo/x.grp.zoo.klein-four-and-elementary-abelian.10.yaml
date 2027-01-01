@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The requested subgroups must be copies of $V_4$, so the reader needs the Klein four-group described there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The condition 'subgroups isomorphic to $V_4$' uses the definition of an isomorphism of groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient groups $C_2 \times C_4$ and $C_4 \times C_4$ are external direct products of two cyclic groups.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (b) concerns $C_2^3$, the elementary abelian $2$-group described there.

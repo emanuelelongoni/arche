@@ -49,6 +49,22 @@ references:
 - tech.induct-on-the-order
 - tech.interpret-the-fixed-points
 - x.grp.pgroups.counting-subgroups.14
+requires:
+- atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
+  capability: apply
+  reason: Each normal subgroup $N$ of order $p^k$ lies in a number of maximal subgroups congruent to $1$ modulo $p$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A maximal subgroup $M$ of the $p$-group is normal and has order $p^{n-1}$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Conjugation gives an action of $G$ on the subgroups of $M$ of order $p^k$ that are normal in $M$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed points of that action, namely those normal in $G$, have number congruent to $|\mathcal T_M|\equiv1\pmod p$.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The number of maximal subgroups of $G$ is itself congruent to $1$ modulo $p$, allowing the sum over $M$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],

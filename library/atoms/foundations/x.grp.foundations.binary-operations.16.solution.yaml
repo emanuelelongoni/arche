@@ -48,6 +48,16 @@ references:
 - grp.foundations.totient-sum
 - tech.look-at-the-smallest-case
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: It supplies the associative identity against which every row of the table and the three-element counterexample are tested.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: It supplies the commutative law used to fill the commutative column and to read it from the two middle values.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: It supplies the neutral-element condition checked in the last column and used in the proof of the conjecture.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]].'

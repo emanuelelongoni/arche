@@ -24,6 +24,16 @@ references:
 - grp.extensions.character-table-facts
 - grp.pgroups.centre-nontrivial
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.extensions.character-table-facts
+  capability: apply
+  reason: The theorem's identification turns exactly two irreducible characters into exactly two conjugacy classes.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The two classes are $\lbrace e\rbrace$ and $G\setminus\lbrace e\rbrace$, since a class consists of all conjugates of one element.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: It says the size of a conjugacy class divides $|G|$, so the class $G\setminus\{e\}$ of size $n-1$ gives $n-1\mid n$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

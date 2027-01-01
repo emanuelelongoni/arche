@@ -21,6 +21,13 @@ techniques: []
 references:
 - grp.extensions.group-from-cocycle
 - grp.extensions.two-cocycle
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: The cocycle identity produces the true formula $f(x,x^{-1})=x\cdot f(x^{-1},x)$, and the coboundary formula for $f=dc$ gives the witness values.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It says multiplication of the cyclic additive group by $2$ is an automorphism since $2^3=8\equiv1$, making $t\cdot a=2a$ an action of $C_3$.
 annotations:
   technique_note:
   - None from the registry. The true identity is the cocycle identity at one triple, and the witness is

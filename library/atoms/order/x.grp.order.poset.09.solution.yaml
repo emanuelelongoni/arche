@@ -17,6 +17,10 @@ techniques: []
 references:
 - grp.order.chains-and-antichains
 - grp.order.eg-element-orders-not-antisymmetric
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The proof uses transitivity and reflexivity of the order and antisymmetry to identify elements that lie in both directions.
 annotations:
   technique_note:
   - None from the registry. Each part checks axioms from their definitions.

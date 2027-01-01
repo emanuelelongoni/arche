@@ -15,3 +15,22 @@ source:
   first: 265
   last: 273
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: '$PSL_2(\mathbb{F}_9)$ is the group claimed to be isomorphic to $A_6$.'
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The ten splittings are labelled by $P^1(\mathbb{F}_9)$, and the displayed elements act as $z\mapsto z+1$, $z\mapsto z+i$ and $z\mapsto 1/(1-z)$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: '$A_6$ is the group whose action on the ten splittings gives the asserted isomorphism with $PSL_2(\mathbb{F}_9)$.'
+- atom: grp.foundations.eg-units-of-the-field-with-nine-elements
+  capability: read
+  reason: The labels $a+bi$ with $a,b\in\lbrace0,1,2\rbrace$ and the element $i$ require the arithmetic of the nine-element field $\mathbb{F}_9$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The count of splittings is $\binom{6}{3}/2=10$, which uses the binomial coefficient for choosing three of six points.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: '$PSL_2(\mathbb{F}_9)$ and $A_6$ are asserted to be isomorphic, so the notion of group isomorphism must be understood.'

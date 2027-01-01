@@ -17,3 +17,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for elements of $O_2$ of order $2$, so the order of a group element is needed.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: It defines $\mathrm{Rot}$ and $\mathrm{Ref}$ and tells that the elements of $O_2$ are rotations or reflections.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: read
+  reason: It supplies the linear part of an isometry, which is the notion used when part (b) selects isometries whose linear part is a rotation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks whether a certain subset of $E_2$ is a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks whether the subgroup has index $2$, which uses the number of cosets.
+- atom: grp.linear.eg-rotation-about-another-point
+  capability: read
+  reason: Part (c) speaks of rotations about two different points, which is the example defined there.

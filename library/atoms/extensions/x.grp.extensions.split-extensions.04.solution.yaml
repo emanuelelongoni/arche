@@ -29,6 +29,22 @@ references:
 - grp.permutations.alternating-group
 - grp.zoo.q-and-q-mod-z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It identifies a split extension with a complement of $A_n$ and later with the image of a homomorphic section.
+- atom: grp.products.complement
+  capability: apply
+  reason: The subgroup $\langle (1\,2) \rangle$ is checked to meet $A_n$ only in $e$ and to generate $S_n$ together with $A_n$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives that $A_n$ is the kernel of the sign, has index $2$, and that the odd permutations form its single other coset, which is the coset of a transposition.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It gives that a transposition such as $(1\,2)$ has sign $-1$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The diagonal matrices $d(a)$ satisfy $d(a)\, d(b) = d(ab)$ and $\det d(a) = a$, so they give a section of the determinant with kernel $SL_n(F)$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

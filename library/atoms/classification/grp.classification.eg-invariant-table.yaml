@@ -27,3 +27,22 @@ source:
   first: 223
   last: 243
 references: []
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The table lists the number of elements of each order, which is what the entry's order statistics record, and the conclusion compares them.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The row 'order of the centre' and the values $6,1,8,2$ use the centre of each group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The row 'abelian' is the first to differ in both pairs, so the meaning of an abelian group is being used.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: For $S_3$ the entry uses that the three transpositions have order $2$, the two $3$-cycles order $3$, and that only the identity commutes with everything.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: For $D_4$ the entry uses that the four reflections and $r^2$ have order $2$, that $r$ and $r^3$ have order $4$, and that the centre is $\{e,r^2\}$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The last paragraph compares the kinds, and not only the number, of subgroups of order $4$ in $C_4\times C_2$ and $D_4$.

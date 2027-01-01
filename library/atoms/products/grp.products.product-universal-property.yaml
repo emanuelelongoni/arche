@@ -16,6 +16,16 @@ source:
   last: 198
 references:
 - x.grp.products.direct-product.10
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem describes the product of two groups by its two projections.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps into the product and to the factors are homomorphisms.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: A group with the same property is isomorphic to the product in exactly one way that fits the projections.
 relations:
 - relation: contrasts-with
   target: grp.products.homs-out-of-product

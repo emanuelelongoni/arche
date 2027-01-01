@@ -16,3 +16,13 @@ source:
   last: 214
 references:
 - grp.free.core-graph
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The theorem is about connected folded based $X$-graphs, their subgroup $L(\Delta,v_0)$ and morphisms between them.
+- atom: grp.free.coset-graph
+  capability: read
+  reason: The map $\eta$ sends $\Delta$ into the coset graph $\Gamma_H$, whose vertices are the right cosets $Hw$.
+- atom: grp.cosets.index
+  capability: read
+  reason: For a complete graph the theorem states that the index of the subgroup is the number of vertices.

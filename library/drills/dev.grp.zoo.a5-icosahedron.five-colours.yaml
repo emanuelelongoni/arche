@@ -81,7 +81,7 @@ piles:
     form: fault
     question: Somebody shows that $S_5$ has a normal subgroup with $40$ elements. Where is the mistake?
     options:
-    - The pairs of exchanges, like $(1\,2)(3\,4)$, form a class with $15$ elements.
+    - The products of two exchanges without a common colour, like $(1\,2)(3\,4)$, form a class with $15$ elements.
     - The cycles of five form a class with $24$ elements.
     - $1 + 15 + 24 = 40$, and $40$ divides $120$.
     - A union of classes whose number divides the order of the group is a normal subgroup.
@@ -139,7 +139,7 @@ piles:
     form: yesno
     question: The turns permute the six axes through corners. Can a turn other than the identity carry each of the six axes to itself?
     answer: false
-    explanation: Such turns form a normal subgroup. It is not everything, because some turn carries one axis to another. So it is $\lbrace e \rbrace$.
+    explanation: All turns that carry each axis to itself, with the identity, form a normal subgroup. It is not everything, because some turn carries one axis to another. So it is $\lbrace e \rbrace$.
     lean:
       status: open
       scope: To be written.
@@ -152,9 +152,9 @@ piles:
       needs: []
       world: actions of A5
       load: 2
-      belief: A group with sixty elements can be made to act on two things.
+      belief: Every group with sixty elements can move two things so that each goes to each.
     form: numbers
-    question: 'Some fact about the group of the icosahedron:'
+    question: Take the group of the sixty turns of the icosahedron. Find these numbers.
     rows:
     - Largest order of a subgroup that is not everything
     - Smallest number of things, more than one, that it can move so that each goes to each
@@ -163,7 +163,7 @@ piles:
     - 12
     - 5
     - 60
-    explanation: A subgroup has at most $12$ elements, so an orbit with more than one thing has at least $\frac{60}{12} = 5$. On four things nothing moves.
+    explanation: A subgroup other than the whole group has at most $12$ elements, and there are $12$ turns that keep a chosen colour. So an orbit with more than one thing has at least $\frac{60}{12} = 5$, and the five colours are such an orbit. On four things nothing moves, so all $60$ turns leave them in place.
     lean:
       status: open
       scope: To be written.

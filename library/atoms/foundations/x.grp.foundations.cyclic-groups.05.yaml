@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for the isomorphism $\mathbb{Z}/6\to(\mathbb{Z}/7)^\times$ as a table.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The domain of that isomorphism is the additive group $\mathbb{Z}/6$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The target is the unit group $(\mathbb{Z}/7)^\times$.
+- atom: nt.division.congruence
+  capability: read
+  reason: Parts (b), (c) and (d) ask for solutions of congruences $3^x\equiv5\pmod7$, $y^2\equiv2$, $y^3\equiv6$ and $y^3\equiv2$ modulo $7$.

@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: Every part concerns $W$-subgroups, normal $W$-subgroups or $W$-groups.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: Part (b) sets $W=\operatorname{Inn}(G)$ and part (d) assumes every operator is an inner automorphism.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part (b) asks whether characteristic subgroups are $W$-subgroups for $W=\operatorname{Inn}(G)$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: Parts (d), (e) and (f) use $W$-simple groups and $W$-composition series.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts (d) and (e) compare $W$-simple groups with simple groups.

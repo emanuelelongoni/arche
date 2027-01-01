@@ -22,6 +22,28 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.lagrange
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Both groups of order $9$ have centre the whole group, while the comparison at order $8$ uses centre orders $8$ and $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is quoted for the assertion that there is no element of order $2$ because $2$ does not divide $9$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The group $C_3\times C_3$ and the test $x^3=e$ for each of its elements are read in the direct product.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The fact that $C_9$ has an element of order $9$ while every element of $C_3\times C_3$ satisfies $x^3=e$ separates the two groups.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The lists for orders at most $7$ supply the unique groups of prime order and the pairs $C_4,V_4$ and $C_6,S_3$ that rule out smaller orders.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The five groups of order $8$, namely $C_8$, $C_4\times C_2$, $C_2\times C_2\times C_2$, $D_4$ and $Q_8$, are used in the order-$8$ check.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The counts $1,3,7,5,1$ of elements of order $2$ and the centre orders $8$ and $2$ for the groups of order $8$ come from this table.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

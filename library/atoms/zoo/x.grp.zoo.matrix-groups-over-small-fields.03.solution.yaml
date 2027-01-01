@@ -23,6 +23,28 @@ references:
 - grp.zoo.sl2-f3-quaternion-subgroup
 - grp.zoo.two-by-two-normal-form
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The possible traces $0$, $1$ and $-1$ for an element of $SL_2(\mathbb{F}_3)$ are taken from this data sheet.
+- atom: grp.zoo.gl2-f3-data-sheet
+  capability: apply
+  reason: The assertion that the elements of order $2$ are $-I$ and the twelve conjugates of $d$, of determinant $-1$, comes from the data sheet of $GL_2(\mathbb{F}_3)$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton gives $h^2 = h + I$ for the exhibited matrix and gives $g^4 = I$, $g^6 = I$ or $g^3 = I$ for elements of $SL_2(\mathbb{F}_3)$ according to trace.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that $h$ has order $8$, and that an element of order $4$ has its square of order $2$, relies on the definition of order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The argument uses that an exponent giving the identity forces the order to divide it, both for $h$ and for the elements with $g^4 = I$ or $g^6 = I$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The step $\det(g^2) = (\det g)^2 = 1$ uses multiplicativity of the determinant to rule out the determinant $-1$ involutions.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Since $g$ is not scalar, the normal form shows that its characteristic polynomial is $x^2 + 1$, and hence that $\det g = 1$.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]].'

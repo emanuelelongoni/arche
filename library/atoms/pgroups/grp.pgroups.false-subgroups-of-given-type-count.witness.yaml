@@ -12,3 +12,19 @@ source:
   last: 377
 refutes: grp.pgroups.false-subgroups-of-given-type-count
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The witness uses the $2$-group $D_4$, so it is a group of prime power order of the kind under consideration.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness writes the subgroups of $D_4$ using $r$ and $s$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroups counted are the copies of the Klein four-group $V_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The lattice gives exactly two subgroups of $D_4$ isomorphic to $V_4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim and the witness identify subgroups by being isomorphic to $V_4$.

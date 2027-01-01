@@ -15,3 +15,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The listed objects are normal subgroups of the five named groups.
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks which normal subgroups have a complement and how many complements they have.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The final count uses the notation $G=N\rtimes H$ for a normal subgroup and a complement.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and $S_4$ are symmetric groups.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $r=(1\,2\,3\,4)$ and $s=(2\,4)$ in $D_4$ uses cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One of the groups in the list is $A_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: One of the groups is $D_4$, defined there as the symmetry group of the square.
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the groups in the list is the quaternion group $Q_8$.

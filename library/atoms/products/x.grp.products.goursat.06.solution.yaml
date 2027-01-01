@@ -26,6 +26,22 @@ references:
 - grp.products.false-normal-subgroups-are-products
 - grp.products.goursat
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: In (b) the converse uses the isomorphism $B/B_0 \cong A/A_0$ from Goursat's lemma, and in (c) the two quotients have the same order.
+- atom: grp.products.diagonal-subgroup
+  capability: read
+  reason: In (a) and (d) the set $\Delta = \lbrace (g, g) \rbrace$ is used as a diagonal subgroup of $G \times G$ that is not itself a product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (c) uses Lagrange's theorem to obtain $|A/A_0| = |A|/|A_0|$ dividing $|A|$ and likewise for $|B/B_0|$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (d) says that the diagonal in $\mathbb{Z}/2 \times \mathbb{Z}/2$ is normal because every subgroup of this abelian group is normal.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness in (d) uses $\mathbb{Z}/2 \times \mathbb{Z}/2$ as the abelian Klein four-group.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) asks for a map $G/N \to G/N$ on the quotient by a normal subgroup $N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) uses left cosets $gH$ and $gK$ of arbitrary subgroups.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Both parts ask for a map given by a rule on representatives to be well defined on the classes.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks that the well-defined map on $G/N$ should not be a homomorphism.

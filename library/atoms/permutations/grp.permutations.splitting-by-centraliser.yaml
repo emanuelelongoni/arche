@@ -16,6 +16,16 @@ source:
   first: 155
   last: 164
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The element $x$ lies in $A_n$ and the $S_n$-class $K$ is contained in $A_n$ because the alternating group is normal in $S_n$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The object $K$ is the $S_n$-class of $x$, and the assertion compares its pieces with $A_n$-classes.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conditions are stated using the centralisers $C_{A_n}(x)$ and $C_{S_n}(x)$.
 relations:
 - relation: generalises
   target: grp.permutations.three-cycles-conjugate-in-an

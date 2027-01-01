@@ -40,6 +40,28 @@ references:
 - tech.act-on-lines
 - tech.count-orbits-by-averaging
 - x.grp.actions.orbit-stabiliser.14
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Part (b) converts the orbit counts on vectors and lines into averages of the fixed-vector count and of the number of preserved lines.
+- atom: grp.actions.orbits-on-pairs
+  capability: apply
+  reason: Part (b) uses the case of ordered pairs of lines to turn the two orbits into the average of the squared number of preserved lines.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) separates the vectors, lines and pairs of lines into their orbits.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The argument uses invertible matrices, scalar matrices and their multiplication in $GL_2$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The solution works with lines through $0$ as one-dimensional subspaces and with the induced action of $G$ on them.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The background uses the order $|GL_2(\mathbb{F}_p)|=(p^2-1)(p^2-p)$, the formula for $n=2$ and $q=p$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: The background identifies a matrix with its ordered list of columns and uses transitivity on non-zero vectors, the case $k=1$ of transitivity on linearly independent tuples.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]], [[tech.count-orbits-by-averaging]].'

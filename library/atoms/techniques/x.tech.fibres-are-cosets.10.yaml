@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Step 1 uses the action on subgroups by conjugation and identifies its orbit of $H$ with the conjugates of $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Step 4 speaks of the left cosets of $N_G(H)$, whose definition is needed to supply the missing correspondence.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 5 uses the index $[G:N_G(H)]$ of that subgroup.

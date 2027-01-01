@@ -13,3 +13,13 @@ source:
   first: 163
   last: 173
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The claim concerns whether the coset $gN$ contains an element of the required order.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: It defines the order of the coset $gN$ in $G/N$ as the number $k$ in the claim.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It gives the meaning of an element of order $k$ that the coset is claimed to contain.

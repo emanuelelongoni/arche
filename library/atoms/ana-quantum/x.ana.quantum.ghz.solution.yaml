@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: The conclusion that 'the product of the three outcomes is the outcome of the product observable, whose mean is $1$ or $-1$' uses the relation between observables, their means and outcome probabilities.
+- atom: ana.quantum.eg-qubit
+  capability: apply
+  reason: The computations $Xe_0=e_1$, $Xe_1=e_0$, $Ye_0=ie_1$, $Ye_1=-ie_0$ use the single-qubit operators $X$ and $Y$ on the basis $e_0,e_1$.
+- atom: lin.bilinear.maps
+  capability: apply
+  reason: Expressions such as $e_0\otimes e_0\otimes e_0$ and $X\otimes Y\otimes Y$ use the product maps and tensor products of linear maps.
 solves: x.ana.quantum.ghz
 parts:
 - id: answer

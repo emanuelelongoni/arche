@@ -16,6 +16,22 @@ references:
 - grp.linear.centre-of-gl
 - grp.linear.false-sl-simple
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: Statement 1 reduces the normal subgroups of $SL_n(\mathbb{F}_q)$ to subgroups of its centre and the whole group.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre has order $\gcd(n, q - 1)$, so it is trivial exactly when $n$ and $q - 1$ have no common prime factor.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity is equivalent here to the absence of a proper non-trivial normal subgroup, which is what the centre test decides.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: The pair $(2, 2)$ is handled by the known non-simplicity of $SL_2(\mathbb{F}_2)$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: In the $(2, 3)$ case, $\lbrace I, -I \rbrace$ is a proper non-trivial normal subgroup because a centre is normal.
 annotations:
   technique_note:
   - None from the registry. The solution reads the answer off the list of normal subgroups.

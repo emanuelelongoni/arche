@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-infinitely-many-relators-means-not-finitely-presented
 references:
 - grp.free.finitely-presented-on-any-generators
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness is the presentation $\langle a \mid a^2, a^4, a^6, \dots \rangle$ and the claim refuted is about being finitely presented.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: The argument that every $a^{2k} = (a^2)^k$ is a consequence of $a^2$, so that the normal closures agree, is this notion of consequence.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: state
+  reason: The identification $\langle a \mid a^2 \rangle \cong C_2$ is the presentation of a cyclic group given there.

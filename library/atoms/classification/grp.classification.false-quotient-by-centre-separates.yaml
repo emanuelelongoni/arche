@@ -11,3 +11,13 @@ source:
   first: 427
   last: 435
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim compares groups through their centres, so the reader needs the centre as the set of elements commuting with every element of the group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups compared are quotients by the centres, so the reader needs the construction of a quotient group from the cosets of a normal subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion asks whether the two groups are isomorphic, so the reader needs the definition of an isomorphism between groups.

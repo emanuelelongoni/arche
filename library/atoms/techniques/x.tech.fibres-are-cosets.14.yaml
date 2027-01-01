@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The premise says that $N$ is a normal subgroup of $G$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group $G$ is finite and both $|N|$ and the order of another subgroup are compared with it.
+- atom: grp.cosets.index
+  capability: read
+  reason: The coprime condition uses the index $[G:N]$ of the subgroup $N$.

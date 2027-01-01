@@ -22,3 +22,13 @@ task:
   form: find-flaw
 references:
 - grp.homs.hom-preserves-structure
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: state
+  reason: Step (1) quotes Part 3 of this result to rewrite the power of the image as the image of a power.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Steps (3) and (6) speak of the order of $a$ and of $f(a)$ and divisibility between those orders, so the definition of order is required.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: recognise
+  reason: Steps (3) and (6) pass from a power being the identity to the order dividing the exponent, which is the criterion this statement supplies.

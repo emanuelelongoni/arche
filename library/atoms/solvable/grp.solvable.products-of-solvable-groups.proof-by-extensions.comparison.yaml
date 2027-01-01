@@ -19,3 +19,13 @@ source_proof_group:
 references:
 - grp.solvable.false-infinite-product-of-solvable-is-solvable
 - grp.solvable.false-join-of-solvable-subgroups-is-solvable
+requires:
+- atom: grp.solvable.products-of-solvable-groups.proof-componentwise-commutators
+  capability: read
+  reason: The comparison contrasts the coordinate-by-coordinate proof of part 1 with the proof by extensions, so that coordinate proof must be known.
+- atom: grp.solvable.products-of-solvable-groups.proof-by-extensions
+  capability: read
+  reason: The comparison says that the one-factor-at-a-time proof assembles extensions and gives only an upper bound, so that proof must be known.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The comparison measures what the coordinate proof gives by the derived lengths of the factors, so the notion of derived length is needed.

@@ -17,3 +17,16 @@ references:
 - grp.homs.quotient-of-product.proof-map-on-cosets
 - grp.homs.first-isomorphism.proof-check-the-induced-map
 - grp.homs.quotient-of-product.proof-surjection-onto-the-product
+requires:
+- atom: grp.homs.quotient-of-product
+  capability: read
+  reason: The comparison is explicitly about the two proofs of this theorem, so the theorem identifies the statement they both prove.
+- atom: grp.homs.quotient-of-product.proof-map-on-cosets
+  capability: read
+  reason: The comparison counts six checks in this proof and says its well-definedness check is one a writer can forget.
+- atom: grp.homs.quotient-of-product.proof-surjection-onto-the-product
+  capability: read
+  reason: The comparison counts three short checks in this proof and says that normality of the product subgroup comes free.
+- atom: grp.homs.first-isomorphism.proof-check-the-induced-map
+  capability: read
+  reason: The comparison says the map-on-cosets proof repeats this proof inside a particular case.

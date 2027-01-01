@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It defines the groups $Q_{2^n}$, $Q_8$ and $D_4$ and the dihedral groups appearing in the three assertions.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: Part (a) asks whether $Q_{2^n}$ is the semidirect product of two of its subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (b) and (c) ask whether the named groups are quotients of the given ones.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertions are about quotients isomorphic to $Q_8$ and to $D_4$.

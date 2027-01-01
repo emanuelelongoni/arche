@@ -22,3 +22,13 @@ source:
 references:
 - grp.foundations.cyclic-classification
 - grp.foundations.order-of-power
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The groups $(\mathbb{Z}/7)^\times$ and $(\mathbb{Z}/9)^\times$ whose powers are computed are unit groups modulo $7$ and $9$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Part 3 of the classification gives the maps from $\mathbb{Z}/6$ to the two cyclic unit groups and their isomorphism with each other.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The orders of the powers of a generator of $C_4$ are computed by the formula for the order of a power.

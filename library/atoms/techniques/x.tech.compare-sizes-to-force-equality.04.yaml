@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks to identify the quotient group $\mathbb{R}^\times / {1, -1}$, so the construction of cosets of a normal subgroup is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It says what it means for that quotient to be isomorphic to $\mathbb{R}_{>0}$.

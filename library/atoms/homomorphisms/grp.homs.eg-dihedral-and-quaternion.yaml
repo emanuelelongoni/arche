@@ -15,3 +15,22 @@ source:
 references:
 - grp.homs.eg-aut-of-d4
 - grp.homs.eg-quaternion-by-conditions
+requires:
+- atom: grp.homs.eg-aut-of-d4
+  capability: read
+  reason: The automorphism $\tau$ with $\tau(r) = r$ and $\tau(s) = rs$ is the one supplied by this example.
+- atom: grp.homs.eg-quaternion-by-conditions
+  capability: apply
+  reason: The example takes from here an isomorphism from $Q_8$ to itself sending $i \mapsto j$ and $j \mapsto k$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The computation in $D_4$ uses the generators $r$ and $s$ and their relations.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The computation in $Q_8$ uses $i,j,k$ and the relations of the quaternion group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both $K_1$ and $K_2$, and each of the subgroups $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$, are normal because each has index $2$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Showing that the listed subgroups are not characteristic requires the definition of a characteristic subgroup.

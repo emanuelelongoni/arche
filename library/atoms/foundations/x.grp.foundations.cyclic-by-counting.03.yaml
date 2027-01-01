@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Equations such as $x^p=e$ and $x^d=e$ use powers in the group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each assertion concerns whether the finite group $G$ must be cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (d) and (e) speak of elements of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Part (d) uses Euler's totient $\varphi(d)$ for each divisor $d$ of $n$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (f) concludes that $G$ is not abelian, so the definition of abelian is needed.

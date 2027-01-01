@@ -10,6 +10,13 @@ source:
   first: 217
   last: 219
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $H$ and $K$ are required to be normal in $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The conclusion uses the defining conditions for $G$ to be the internal direct product of $H$ and $K$.
 relations:
 - relation: uses
   target: grp.cosets.coprime-orders-meet-trivially

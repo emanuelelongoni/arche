@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.product-order
+  capability: read
+  reason: The product order with $0<1$ in each coordinate is the coordinatewise order on the $n$-tuples of zeros and ones.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The request compares two partial orders, subset inclusion and coordinatewise order.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The statement to prove is that the characteristic-vector map is an order isomorphism between those two ordered sets.

@@ -28,6 +28,25 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.induct-on-the-order
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The answer refers to $G'$ and $G''$ while ordering the lines and deciding which subgroup is cyclic.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Accepting line F uses the fact that a solvable group has a smaller derived subgroup.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Line C treats the quotient of $G'$ by $G''$ as cyclic, so the abelianisation notion is used.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Line E combines a cyclic quotient with the theorem on a cyclic quotient by a central subgroup to conclude that $G'$ is abelian.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The verdict on line X turns on $G'$ being central in $G$, and on $G''$ lying in the centre, so the centre notion is used.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The statement that $G'$ lies in the kernel and hence does not embed in $\operatorname{Aut}(G'')$ unless $G' = \lbrace e \rbrace$ uses the kernel test for injectivity.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].'

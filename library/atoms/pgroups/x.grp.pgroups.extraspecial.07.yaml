@@ -15,3 +15,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: Both questions ask for groups that are not extraspecial, so the defining condition is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) prescribes a centre of order $2$, and part (b) prescribes this together with a derived subgroup of order $2$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (b) prescribes a derived subgroup of order $2$.

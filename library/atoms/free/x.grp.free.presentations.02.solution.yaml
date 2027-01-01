@@ -18,6 +18,16 @@ references:
 - grp.free.consequence-of-relations
 - grp.free.coset-enumeration
 - grp.free.eg-certifying-consequences
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Replacing each $t^{-1}$ by $t^{-2} t$ and using $p t^{-2} q = (p t^{-2} p^{-1}) p q$ uses the laws of exponents and inverse powers.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The word $p t^{-2} p^{-1}$ is the conjugate moved to the front in each of the three steps.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The last check deletes inverse pairs in the displayed product to return $(s t^{-1})^3$.
 annotations:
   technique_note:
   - 'None from the registry. The certificate is built by the method of the normal-closure proof of [[grp.free.consequence-of-relations]]:

@@ -34,6 +34,37 @@ references:
 - grp.actions.transitive-orbit-stabiliser
 - grp.linear.iwasawa
 - x.grp.actions.orbit-stabiliser.01
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (a) uses $g\cdot y\ne g\cdot z$ and checks the action axioms coordinatewise.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Parts (b) and (d) repeatedly pass between carrying one point to another and transitivity of the action.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Part (b) uses elements of $G_x$, and part (d) computes point and pair stabilisers.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Part (d) describes the orbits of $G_1$ on the remaining corners as one singleton and one pair.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Part (c) says that the single orbit of size $|X|(|X|-1)$ has size dividing $|G|$.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: It excludes regularity for $S_4$ through the stabiliser of a pair and gives regularity for $A_4$ by part 3.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The count that $X^{(2)}$ has $|X|(|X|-1)$ elements counts ordered arrangements of two distinct points.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: For $S_4$ the proof uses that it consists of all permutations of four points and that the stabiliser of $4$ permutes $1,2,3$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: For $A_4$ the proof uses its even permutations and its order $12$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: For $D_4$ the proof uses its order $8$ and the action of $G_1$ on the other corners.
 annotations:
   technique_note:
   - None from the registry. Part (b) builds the required element as a product $b^{-1} c a$ that moves

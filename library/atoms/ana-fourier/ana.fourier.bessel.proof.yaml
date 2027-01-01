@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: The proof works with the Fourier coefficient as the inner product of $f$ with $e_n$, which is what the definition of the Fourier coefficients supplies.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The vanishing of the integrals of $e_k$ for $k$ different from $0$ follows from the fact that $e_k$ is the derivative of a function with equal values at $0$ and $1$.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Expanding the mean square of $f$ minus a finite sum of $c_ne_n$ uses linearity of the integral to collect the terms into the displayed sums.
+- atom: ana.series.sum
+  capability: apply
+  reason: The definition of an infinite sum and the limit of its partial sums yield the series bound and the conclusion that the terms tend to $0$.
 proves: ana.fourier.bessel
 parts:
 - id: idea

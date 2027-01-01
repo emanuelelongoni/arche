@@ -20,3 +20,22 @@ source_proof_group:
 - grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order
 references:
 - grp.solvable.false-solvable-has-series-with-cyclic-factors
+requires:
+- atom: grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest
+  capability: read
+  reason: The comparison contrasts the proof resting on fastest descent with the refinement proof, so the fastest-descent proof must be known.
+- atom: grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order
+  capability: read
+  reason: The comparison explains where the refinement proof uses finiteness, so that proof must be known.
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: state
+  reason: The comparison speaks of parts (a), (b), (b') and (c), so the exact labelled statements in the equivalence theorem must be known.
+- atom: grp.solvable.derived-series-descends-fastest
+  capability: read
+  reason: The first proof is said to rest on the fastest-descent theorem for the derived series, so its statement is needed.
+- atom: grp.series.composition-series-exists
+  capability: read
+  reason: The second proof uses finiteness in the existence of a composition series, so that existence theorem is required.
+- atom: grp.pgroups.counting-elements-of-order-p
+  capability: read
+  reason: The finite abelian lemma needs an element of prime order, and such an element is supplied by the finite-group counting theorem for prime divisors of the order.

@@ -14,3 +14,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The question concerns the two semidirect products $N \rtimes_\varphi H$ and $N \rtimes_\psi H$ built from the given actions.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The homomorphisms $\varphi$ and $\psi$ are required not to be equivalent.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Both homomorphisms are required to take values in $\operatorname{Aut}(N)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $\varphi,\psi:H\to\operatorname{Aut}(N)$ are required to be injective homomorphisms.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The products arising from the two actions are required to be isomorphic groups.

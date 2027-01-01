@@ -23,3 +23,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The claim under examination is about a group being supersolvable when $N$ and $G/N$ are.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, and normality of the terms is the point at issue.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and its normal series with cyclic factors are central to the proof.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Step 1 invokes the correspondence theorem to write the terms of a series of $G/N$ as $L_i/N$ with each $L_i$ normal in $G$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Step 2 uses the third isomorphism theorem to identify $L_i/L_{i+1} \cong (L_i/N)/(L_{i+1}/N)$.

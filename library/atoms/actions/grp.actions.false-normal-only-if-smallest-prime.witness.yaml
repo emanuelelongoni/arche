@@ -17,6 +17,22 @@ source:
 refutes: grp.actions.false-normal-only-if-smallest-prime
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the order $12$ of $A_4$, so together with the four elements of $V_4$ the index is $3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies the four-element Klein group $V_4$ whose subgroup of $A_4$ is the witness.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: It states that $V_4$ is a normal subgroup of $A_4$, which is the normality the counterexample asserts.
+- atom: grp.cosets.index
+  capability: read
+  reason: Index is the number of left cosets, and here that number is $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the number of cosets of $V_4$ in $A_4$ equal to their order ratio, namely the index $3$.
 title: The four-group in the alternating group on four letters
 gist: A normal subgroup of index $3$ in a group of order $12$.
 parts:

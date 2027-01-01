@@ -13,3 +13,16 @@ source:
   first: 189
   last: 191
 references: []
+requires:
+- atom: grp.classification.twist-congruence
+  capability: read
+  reason: The lemma names $G$ according to the twist $t$ of $b$ on $a$, that is $b a b^{-1} = a^t$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The lemma assumes that $\langle a \rangle$ is normal.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: For $t \equiv -1 \pmod p$ the group is identified as $\mathrm{Dic}_p$.
+- atom: grp.classification.f4p
+  capability: read
+  reason: For a twist of order $4$ the group is identified as $F_{4p}$.

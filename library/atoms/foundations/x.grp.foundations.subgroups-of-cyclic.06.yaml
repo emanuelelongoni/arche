@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim is about finite abelian groups, and the proposed argument is meant to work under that hypothesis.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The subgroups $H$ and $K$ have order $d$, so the order of a finite group and of its subgroups is used.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The set $S_d=\{x\in G:x^d=e\}$ and the assertion $x^d=e$ use integer powers.
+- atom: grp.foundations.order-divides-group-order
+  capability: state
+  reason: The first quoted step applies the theorem that the order of an element divides the order of the finite group to $H$.

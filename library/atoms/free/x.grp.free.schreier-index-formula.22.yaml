@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group is $F = F(X)$ and the example uses $F(a, b)$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The subgroup $H$ is assumed finitely generated.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It asks about the normaliser $N_F(H)$ and its index over $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question is to prove that $H$ has finite index in its normaliser.
+- atom: grp.free.core-graph
+  capability: read
+  reason: The bound is given in terms of the number of vertices of $\mathrm{Core}(H)$.

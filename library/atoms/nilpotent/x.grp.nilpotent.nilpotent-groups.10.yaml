@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis says that $G$ is nilpotent of class $c$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The quoted proof uses $\gamma_k(G)$ and $\gamma_{c+1}(G)=\lbrace e\rbrace$, and the final question uses $G'$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: The definitions of $[N_k,G]$ and of the derived subgroup $G'$ are needed to read the argument.

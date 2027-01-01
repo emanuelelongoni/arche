@@ -25,6 +25,31 @@ references:
 - grp.pgroups.order-p-cubed-invariants
 - grp.pgroups.order-p-squared-classification
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It gives the count of elements of each order in the cyclic group $C_8$ and in the cyclic factors.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbol for Euler's function appearing in the count of elements of order $d$ needs its definition.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The computations in $C_4 \times C_2$ and $C_2^3$ use the componentwise product and coordinatewise powers of the direct product.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns the equations with squares and fourth powers in the non-cyclic groups into the stated orders.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies the presentation of $D_4$ used to write its elements as $a^i b^j$ and to know $b^2=e$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: It supplies the analogous presentation of $Q_8$ with $b^2=a^2$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: It gives the conjugate power rule used to expand the square of $a^i b$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It makes the numbers of elements of each order an invariant, so different lists tell the five groups apart.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

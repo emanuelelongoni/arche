@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The conclusion $G\cong H_p$ refers to the Heisenberg group $H_p$, so its definition as the matrices $U(a,b,c)$ is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The notation $G\cong H_p$ asks for an isomorphism of groups, so the definition of a bijective homomorphism must be known.

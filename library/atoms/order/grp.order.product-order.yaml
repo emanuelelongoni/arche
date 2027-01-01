@@ -17,3 +17,10 @@ source:
 references:
 - grp.order.cartesian-product
 - grp.order.family
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Each factor $P_i$ is a poset, and the product relation is checked to be reflexive, antisymmetric and transitive.
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The order is put on $\prod_{i \in I} P_i$, whose elements are families $x = (x_i)$ compared one coordinate at a time.

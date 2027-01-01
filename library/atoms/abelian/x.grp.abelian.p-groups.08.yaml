@@ -20,3 +20,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim concerns a finite abelian $p$-group $A$ and uses that the order $|v|=p^m$ and the orders of the factors are powers of $p$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The question asks whether $\langle v\rangle$ is a direct factor, meaning that it has a complementary subgroup inside $A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 1 forms the quotient $\bar A=A/\langle v\rangle$ and speaks of its elements as cosets.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: Step 3 uses the fact that the order of the coset $\bar c_i$ divides the order of each element representing it.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: read
+  reason: Step 1 invokes the product theorem to write $\bar A$ as a product $\langle\bar c_1\rangle\times\cdots\times\langle\bar c_r\rangle$ of cyclic subgroups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof assigns the element orders $|v|=p^m$, $|\bar c_i|=p^{k_i}$ and $|b_i|$, so these orders must be available.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: Passing from $v^{s_i p^{m-k_i}}=e$ with $|v|=p^m$ to the statement that $p^{k_i}$ divides $s_i$ uses the criterion for a power of a fixed element to be the identity.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient
+  capability: read
+  reason: Step 6 is justified only by saying it is the lifting proof of the splitting theorem, so that argument must be known to check the step.

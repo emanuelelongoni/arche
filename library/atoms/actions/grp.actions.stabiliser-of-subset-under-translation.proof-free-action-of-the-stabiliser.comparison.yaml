@@ -14,3 +14,28 @@ source_proof_group:
 references:
 - grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser
 - grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets
+requires:
+- atom: grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser
+  capability: recognise
+  reason: The comparison describes the proof that uses the free action of the stabiliser and the orbit of $s$.
+- atom: grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets
+  capability: recognise
+  reason: The comparison describes the proof that partitions the subset into right cosets of the stabiliser.
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: read
+  reason: The union-of-cosets proof is said to need only the definition of $K$, the stabiliser of the subset under translation.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The free-action proof is described in terms of a group acting freely, so the definition of free action is used.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The comparison identifies the orbit of $s$ under $K$ with the right coset $Ks$, so the notion of an orbit is used.
+- atom: grp.actions.free-orbits
+  capability: read
+  reason: The statement that a finite group acting freely has orbits of its own size and that this gives divisibility by the group order is the theorem on free orbits.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The right coset $Ks$ and the partition into right cosets require the definition of a coset.
+- atom: grp.cosets.right-cosets-partition
+  capability: read
+  reason: The union-of-cosets proof works with the partition of $G$ into right cosets, so the theorem that right cosets partition the group is used.

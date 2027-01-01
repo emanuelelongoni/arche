@@ -29,6 +29,25 @@ references:
 - grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup
 - grp.zoo.z-subgroups
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The formula $\lvert H \rvert = \lvert G \rvert / \lvert G/H \rvert$ is Lagrange's theorem for the subgroup $H$ and the quotient $G/H$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The order $\lvert G/H \rvert$ of the quotient is the number of cosets, the index used in Lagrange's theorem.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Isomorphic groups have the same order, used to compare $H$ and $K$ and the quotients.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A finite cyclic group is isomorphic to $\mathbb{Z}/n$, so the subgroup count can be done there.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: A finite cyclic group has only one subgroup of each order, applied through an isomorphism with $\mathbb{Z}/n$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The subgroups of $\mathbb{Z}$ give the quotients $\mathbb{Z}/m\mathbb{Z}$, and part 4 gives $2\mathbb{Z} \cong \mathbb{Z} \cong 3\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$ is where

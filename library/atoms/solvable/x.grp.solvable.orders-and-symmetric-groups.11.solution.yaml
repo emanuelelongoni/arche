@@ -32,6 +32,43 @@ references:
 - tech.act-on-itself-by-translation
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives an element $t$ of order $2$ in a group whose order is even.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Left multiplication gives an injective homomorphism from $G$ into the symmetric group of its underlying set.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The equation $tx=x$ would give $t=e$, so the left translation by $t$ fixes no point.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Since the translation by $t$ has square equal to the identity and no fixed points, its cycle decomposition consists entirely of transpositions.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign theorem explains why a product of an odd number $m$ of transpositions is an odd permutation.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Composing the left regular homomorphism with the sign homomorphism produces the homomorphism to the two signs used next.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of the composite sign homomorphism is a normal subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the sign map is onto a group of order $2$, the quotient by its kernel has order $2$, so the kernel has index $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index $2$ and total order $2m$ give the kernel order $m$ needed in parts (b) and (c).
+- atom: grp.solvable.feit-thompson
+  capability: apply
+  reason: The odd order theorem makes the index-$2$ subgroup of odd order $m$ solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Solvability of the kernel and of the quotient of order $2$ passes to the extension $G$.
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: The normal subgroup of order $105$ in part (c) has shape $pqr$ and is therefore solvable.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

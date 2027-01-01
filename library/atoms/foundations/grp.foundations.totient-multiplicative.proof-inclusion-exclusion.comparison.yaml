@@ -20,3 +20,13 @@ source_proof_group:
 references:
 - grp.products.crt
 - grp.products.crt-units
+requires:
+- atom: grp.foundations.totient-multiplicative.proof-residue-pairs
+  capability: apply
+  reason: The comparison identifies this as the residue-pair proof giving a bijection, and contrasts that bijection with the signed count of the sieve proof.
+- atom: grp.foundations.totient-multiplicative.proof-inclusion-exclusion
+  capability: apply
+  reason: The comparison identifies this as the sieve proof that reaches the product formula at once and shows where coprimality enters through disjointness of the two sets of primes.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The two proofs compare ways of counting the residues coprime to a modulus whose product formula is at issue, which is what Euler's function measures.

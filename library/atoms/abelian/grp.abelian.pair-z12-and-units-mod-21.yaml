@@ -43,3 +43,22 @@ source:
   first: 70
   last: 106
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Case 2 uses the group of classes modulo $21$ prime to $21$ under multiplication, whose twelve elements are listed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The pieces are described as elements whose order divides $4$ or $3$, and the non-isomorphism is detected by the order of the class $3$ and by the absence of elements of order $4$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: Each table shows that every element is built in exactly one way from the subgroup of order $4$ and the subgroup of order $3$, so the group is their internal direct product.
+- atom: grp.products.crt
+  capability: apply
+  reason: In Case 1 the cyclic piece of order $4$ and the cyclic piece of order $3$ combine to make the whole group of order $12$ cyclic.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Case 1 has an element of order $4$ and Case 2 has none, so no isomorphism can exist between the groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question whether the groups are cyclic and the contrast between cyclic and non-cyclic pieces use the definition of a cyclic group.

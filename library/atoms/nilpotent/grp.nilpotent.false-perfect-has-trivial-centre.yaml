@@ -11,3 +11,10 @@ source:
   first: 408
   last: 418
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis $G = G'$ uses the derived subgroup $G'$, so its definition is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion says that the centre is trivial, so the centre of a group must be defined.

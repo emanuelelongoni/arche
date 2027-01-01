@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Steps 1 and 5 concern $Z(G)$, so the centre must be understood.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The claim under examination is that $Z(G)$ is fully invariant.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Step 1 calls $f$ an endomorphism, so the type of homomorphism must be distinguished from an automorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 2 uses $f(zx)=f(z)f(x)$ and $f(xz)=f(x)f(z)$, the product rule for a homomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample group $C_2$ is cyclic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The counterexample uses the symmetric group $S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample group $C_2\times S_3$ uses the direct product.

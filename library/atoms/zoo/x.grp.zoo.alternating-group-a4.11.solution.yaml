@@ -28,6 +28,28 @@ references:
 - grp.sylow.counting
 - grp.zoo.s4
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The table covers every subgroup of $A_4$, so listing $\langle a\rangle$, $\langle b\rangle$, $\langle c\rangle$, the $P_i$, $V$ and $A_4$ relies on the complete list of ten subgroups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The computation $12/3=4$ and the choice of the double transpositions and $3$-cycles use that $A_4$ is the even-permutation group of order $12$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Finding $N_{A_4}(H)$ for each $H$ uses the normaliser as the set of elements that conjugate $H$ onto itself.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: The numbers of conjugates in the last column follow because the conjugates of $H$ form one orbit of size $[G:N_G(H)]$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Seeing that a conjugate of $\langle a\rangle$ is again a subgroup of order $2$, and grouping the subgroups into conjugacy classes, uses preservation under conjugation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $(1\,2\,3)$ sends $\langle a\rangle$ to $\langle c\rangle$ and then to $\langle b\rangle$, and $gP_ig^{-1}=P_{g(i)}$ holds, because conjugation relabels the points.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement that $1$, $V$ and $A_4$ are normal, hence each has one conjugate, requires the definition of a normal subgroup.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of $N_G(H)$.'

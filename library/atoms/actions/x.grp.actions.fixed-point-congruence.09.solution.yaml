@@ -25,6 +25,31 @@ references:
 - grp.cosets.coset-equality
 - tech.interpret-the-fixed-points
 - x.grp.actions.orbit-stabiliser.10
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It converts $hgH=gH$ into $g^{-1}hg \in H$ instead of $g^{-1}hg=h$.
+- atom: grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+  capability: apply
+  reason: It identifies the cosets fixed by $H$ with those whose representative $g$ lies in $N_G(H)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The corrected condition is membership in $N_G(H)$, and the witness ends by counting $N_{S_4}(H)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The faulty step (4) confuses $C_G(H)$ with $N_G(H)$, and the witness computes $C_{S_4}(H)=H$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It turns the class size $6$ of the four-cycle into the centraliser order $4$.
+- atom: grp.zoo.s4-cycle-types
+  capability: recognise
+  reason: It gives that the conjugacy class of the four-cycle in $S_4$ has $6$ elements.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It shows that the transposition conjugates the $4$-cycle to its inverse, so it normalises $H$.
+- atom: grp.actions.eg-normalisers-in-s4
+  capability: recognise
+  reason: It supplies the value $8$ for the order of $N_{S_4}(H)$ in the witness.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]].'

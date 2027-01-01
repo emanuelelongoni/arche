@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The question asks for a subgroup of $F_n$ isomorphic to $F_m$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup is required to have finite index, and the question compares conditions on the index.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks when a subgroup is isomorphic to $F_m$.

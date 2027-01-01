@@ -27,6 +27,22 @@ references:
 - grp.foundations.false-torsion-group-is-finite
 - grp.foundations.order-of-power-infinite
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.eg-zero-one-sequences
+  capability: apply
+  reason: It is the infinite group with $x+x=0$ for every $x$ used to refute (a), and its exponent is $2$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The counterexample is checked to have exponent $2$ and to be infinite, which is what negates the assertion in (a).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claims about finite and infinite order use the definition when $(ab)^k=e$ is tested and when the examples in parts (c) and (d) are identified.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It gives $b^k=a^{-k}$ and then $b^{km}=(a^m)^{-k}=e$ in the proof of (b).
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It provides the additive group $\mathbb{Z}/6$ in which $a=3$, $b=1$ and $a+b=4$ have orders $2$, $6$ and $3$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for (a) and (c). Part (b) raises a relation to the order of one factor,

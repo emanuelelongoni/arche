@@ -30,3 +30,25 @@ references:
 - grp.order.eg-correspondence-s4-over-v4
 - grp.order.false-subgroup-lattice-modular
 - grp.order.maps-induced-on-subgroups
+requires:
+- atom: grp.order.diamond-isomorphism
+  capability: apply
+  reason: The maps $x\mapsto lcm(x,10)$ and $y\mapsto gcd(y,12)$ in $D(60)$, and the matching of the six subgroups $K\le H$ with the subgroups $KV$, are instances of the two statements of this theorem.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The identification of $Sub(C_{60})$ with the divisor lattice $D(60)$, and the subgroups of orders $12$ and $10$, use this theorem.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The opening description of $D(60)$ as distributive uses the defining distributive identity for a lattice.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The inference that $D(60)$ is modular, so that statement 1 of the diamond theorem applies, uses the defining modular identity.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ of $S_4$ is normal of order $4$, and every non-identity element of $V$ moves all four points, so its intersection with the point stabiliser $H$ is trivial.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: The count $|HV|=6\cdot4=24$ uses the trivial intersection $H\cap V$ and this cardinal formula for a product of two finite subgroups.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The six subgroups of the copy of $S_3$ inside $S_4$ that are matched with the six subgroups containing $V$ are read from this list of the subgroups of $S_3$.

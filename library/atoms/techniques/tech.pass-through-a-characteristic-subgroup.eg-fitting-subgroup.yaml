@@ -22,3 +22,28 @@ references:
 - grp.nilpotent.fitting-as-product-of-p-cores
 - grp.nilpotent.fitting-subgroup
 - grp.nilpotent.p-groups-nilpotent
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It supplies $|AB|=|A||B|/|A\cap B|$, which gives the order of $P_1P_2$ and, successively, shows that the order of $M_p$ divides the product of the orders of its factors.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The text concludes that $F$ and each $M_p$ are normal as products of normal subgroups.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders of $O_p(G)$ and $O_q(G)$, and later of $O_p(G)$ and $M_p$, are coprime, so these intersections contain only the identity.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Once $F$ is a product of normal subgroups and each $O_p(G)$ meets the product $M_p$ of the others trivially, this recognition theorem makes it their internal direct product.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: Each $O_p(G)$ has prime-power order and so is nilpotent as a finite $p$-group.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It makes the direct product of the prime-power factors nilpotent and also supplies the unique Sylow $p$-subgroup $N_p$ and the product decomposition of a nilpotent normal subgroup $N$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Uniqueness of the subgroup $N_p$ of its order is what shows that $N_p$ is characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Because $N_p$ is characteristic in $N$ and $N$ is normal in $G$, this implication makes $N_p$ normal in $G$.

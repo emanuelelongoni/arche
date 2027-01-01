@@ -19,3 +19,25 @@ source_proof_group:
 - grp.series.composition-series-iff-chain-conditions.proof-assemble-along-the-series
 references:
 - grp.series.refine-to-composition-series
+requires:
+- atom: grp.series.composition-series-iff-chain-conditions.proof-descend-by-maximal-normal-subgroups
+  capability: reconstruct
+  reason: The comparison says this descending proof rests on Schreier refinement and gives a bound on chains of subnormal subgroups.
+- atom: grp.series.composition-series-iff-chain-conditions.proof-assemble-along-the-series
+  capability: reconstruct
+  reason: The comparison says this assembling proof uses only Step 0 of the closure theorem and gives the chain conditions without a bound.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: The descending proof reaches the chain conditions through this theorem refining to a composition series.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The comparison is about Max-n and Min-n for subnormal and normal subgroups.
+- atom: grp.series.chain-conditions-closure
+  capability: state
+  reason: The assembling proof invokes part 3 of the closure theorem, and the chief-series analogue uses the weaker hypothesis in part 2.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The chief-series analogue uses the last non-trivial term $N$ of a chief series and the quotient by it.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The bound is stated for chains of subnormal subgroups, whose definition is being used.

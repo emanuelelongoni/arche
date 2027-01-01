@@ -27,6 +27,19 @@ references:
 - grp.foundations.order-of-cyclic-group
 - grp.foundations.powers-of-a-power
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 4 gives that $g^{-1}$ generates whenever $g$ does, which starts the pairing argument.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 1 turns $g^2=e$ for a generator into a group of order $1$ or $2$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It supplies the count of generators of $C_n$ through the integers coprime to $n$, and the fact that the infinite cyclic group has exactly $2$ generators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It makes $g^2=e$ mean that the order of $g$ is $1$ or $2$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]]: inversion pairs the generators, and the fixed points are the generators

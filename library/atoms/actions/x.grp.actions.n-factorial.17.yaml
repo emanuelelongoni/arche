@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The problem asks about subgroups and point stabilisers inside $S_n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroups under consideration all have index $n$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The question repeatedly asks whether a subgroup is the stabiliser of a point.
+- atom: grp.cosets.core
+  capability: read
+  reason: Parts (b) and (c) use the core of a subgroup and when it is trivial.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (b) asks for an automorphism of $S_n$ with a prescribed property.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Part (b) asks what happens when the automorphism is conjugation by some permutation.

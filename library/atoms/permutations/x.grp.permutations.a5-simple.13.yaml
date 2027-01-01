@@ -18,3 +18,16 @@ task:
   form: compute
 references:
 - grp.permutations.orders-in-a-quotient
+requires:
+- atom: grp.permutations.orders-in-a-quotient
+  capability: read
+  reason: Part (a) explicitly asks to use the bound in this lemma on elements of order coprime to the index.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The problem studies normal subgroups of $S_4$ and of $A_4$, so the reader needs the definition of a normal subgroup.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) concerns $A_4$, so the reader needs the definition of the alternating group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The data list elements of each order, so the reader needs the definition of the order of an element.

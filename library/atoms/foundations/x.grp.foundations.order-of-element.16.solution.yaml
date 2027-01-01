@@ -31,6 +31,28 @@ references:
 - grp.permutations.sign
 - tech.act-on-itself-by-translation
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Since $|G|=2m$ is even, the theorem produces the involution $t$ used throughout.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The definition explains why the text's $\lambda_t(\lambda_t(x))=t^2 x=x$ and $t\ne e$ make $\lambda_t$ move every element of $G$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Numbering the elements of $G$ identifies permutations of $G$ with elements of the symmetric group $S_{2m}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definitions of cycles and transpositions support writing $\lambda_t$ as a product of $m$ disjoint transpositions.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem makes each left translation $\lambda_g$ a permutation and gives $\lambda_{gh}=\lambda_g\circ\lambda_h$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign theorem supplies multiplicativity of the sign and the sign $-1$ of a transposition, so $\lambda_t$ has sign $(-1)^m=-1$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that $K$ contains $e$, is closed under products and is closed under inverses are the subgroup test used to conclude that $K$ is a subgroup of $G$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.pair-off-with-an-involution]].'

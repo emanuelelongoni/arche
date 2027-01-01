@@ -14,6 +14,19 @@ source:
   last: 277
 references:
 - grp.free.presentation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $P$ is introduced with generators $\tau,\mu,\omega$ and the displayed relations, whose meaning is fixed by the definition of a presentation.
+- atom: grp.zoo.psl2-f7
+  capability: read
+  reason: The target $PSL_2(\mathbb{F}_7)$ and the elements $t,m,w$ used in the map are defined there.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem asserts that $\tau\mapsto t$, $\mu\mapsto m$, $\omega\mapsto w$ extends to an isomorphism $P\to PSL_2(\mathbb{F}_7)$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The relations and normal form use powers such as $\mu^{-1}$, $\tau^i$ and $\omega\tau^k$.
 relations:
 - relation: same-idea-as
   target: grp.linear.bruhat-gl2

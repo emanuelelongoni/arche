@@ -14,6 +14,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.automata.grammar
+  capability: read
+  reason: Part (a) asks that $B$ be the language of the grammar with the two rules $S\to aSbS$ and $S\to\varepsilon$.
+- atom: logic.automata.automaton
+  capability: read
+  reason: Parts (a) and (b) speak of regular languages and of the smallest deterministic automaton for $B_d$, with $d+2$ states.
 exercises:
 - atom: logic.automata.grammar
   capability: apply

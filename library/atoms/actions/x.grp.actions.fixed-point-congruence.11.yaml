@@ -18,3 +18,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Parts (a) and (b) ask for an invariant subset and a well-defined action of $G/N$, so the axioms of an action are involved.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The set $Y$ consists of the points fixed by every element of $N$, and the question concerns fixed points of $G/N$ and $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says that $N$ is a normal subgroup of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) uses the quotient group $G/N$ and its action.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Part (d) refers to the central-subgroup proof of the fixed-point congruence.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (d) asks which property of a central subgroup the proof used.
+- atom: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  capability: read
+  reason: Part (d) refers to this proof and asks which property of its chosen subgroup was used.

@@ -14,3 +14,13 @@ source:
   last: 701
 references:
 - grp.linear.bruhat-cell-size
+requires:
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: Statement 3 gives $1+2q+2q^2+q^3=(1+q)(1+q+q^2)$ for the six permutations with lengths $0,1,1,2,2,3$.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: The direct count uses the $1+q+q^2$ points of the projective plane and the $1+q$ lines through each.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: It defines the permutation length that gives $0,1,1,2,2,3$ for the six permutations of $\lbrace1,2,3\rbrace$.

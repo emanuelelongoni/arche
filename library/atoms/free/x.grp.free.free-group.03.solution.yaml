@@ -28,6 +28,19 @@ references:
 - grp.zoo.s3-subgroup-lattice
 - grp.zoo.v4
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The opening count uses that a homomorphism $F(x_1,\dots,x_n)\to G$ is a choice of $n$ images and is onto exactly when those images generate $G$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In $C_3$ every element other than $e$ generates, so the eight pairs except $(e,e)$ are onto.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The generation count in $V_4$ uses that any two different non-identity elements have the third as their product.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: 'The non-generating triples in $S_3$ are counted using the proper subgroups listed there: the trivial subgroup, three of order $2$ and one of order $3$.'
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]]: every choice of images extends, so counting homomorphisms is counting

@@ -12,3 +12,10 @@ source:
   last: 519
 references:
 - grp.foundations.union-of-two-subgroups
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim applies to proper subgroups and asks when their union can equal the whole group, so the meaning of a subgroup is needed.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The word proper in the claim means a subgroup different from the whole group, as fixed by this convention.

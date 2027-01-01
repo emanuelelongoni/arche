@@ -42,3 +42,16 @@ references:
 - grp.permutations.eg-class-splitting-a4
 - grp.permutations.klein-four-in-s4
 - grp.permutations.normal-iff-union-of-classes
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: The opening step, that a normal subgroup is made of whole conjugacy classes and its order divides the order of the group, is this theorem.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: apply
+  reason: The sizes $1, 3, 4, 4$ of the four classes of $A_4$ come from this example, and the sums formed from them give the candidate normal subgroups.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: That $V$ is closed under products is checked by the fact that the product of two different double transpositions on four points is the third.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: The sizes $1, 15, 20, 12, 12$ of the five classes of $A_5$ decide which totals can divide $60$.

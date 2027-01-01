@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The questions concern subgroups of $C_p^2$, $C_p^3$ and $C_p^n$ of the stated orders, so the defining property of an elementary abelian $p$-group is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The questions count subgroups of given order, so the reader needs what a subgroup is.
+- atom: grp.products.complement
+  capability: read
+  reason: The questions ask for complements of subgroups, so the reader needs the definition of a complement.

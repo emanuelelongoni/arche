@@ -43,3 +43,16 @@ source:
   first: 110
   last: 146
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The tables name the permutations as cycles such as $(1\,2\,3)$ and $(1\,2)(3\,4)$ and multiply them, so the definition of cycles is needed to read them.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Both cases sort the permutations by sign, so the definition of even and odd permutations is needed to read the tables.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: That the even half is closed under products and that the product of two odd permutations is even uses that the sign of a product is the product of the signs.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The odd half is identified as the left coset $(1\,2)A$ and also as the right coset $A(1\,2)$, which needs the definition of left and right cosets.

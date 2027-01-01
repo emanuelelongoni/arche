@@ -24,6 +24,19 @@ references:
 - grp.series.pair-reflection-in-d4-and-transposition-in-s3
 - grp.series.subnormal-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conclusion that $\langle s\rangle$ is not normal follows by exhibiting the conjugate $rsr^{-1}=r^2s$ outside it.
+- atom: grp.series.pair-reflection-in-d4-and-transposition-in-s3
+  capability: apply
+  reason: It supplies the reflection $s$ in $D_4$ and the conjugate witness used to show $\langle s\rangle$ is not normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes $\langle s\rangle$ normal in the abelian group $\langle r^2,s\rangle$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes $\langle r^2,s\rangle$ normal in $D_4$ because it has index $2$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definitions; the witness comes from [[tech.search-the-small-groups-first]].

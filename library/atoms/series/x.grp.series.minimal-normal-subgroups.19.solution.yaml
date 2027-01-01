@@ -28,6 +28,40 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
 - grp.solvable.perfect-group
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It is the definition of $N'$ used when an automorphism is seen to carry every commutator to a commutator.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof shows that automorphisms carry the generating commutators into themselves, and hence that $N'$ is characteristic in $N$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It gives that $Z(N)$ is characteristic in $N$, so the characteristic-simple theorem applies to it.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The alternative $Z(N) = N$ is excluded when $N$ is not abelian, while $Z(N) = 1$ follows afterwards.
+- atom: grp.series.minimal-normal-is-characteristically-simple
+  capability: apply
+  reason: It forces each characteristic subgroup $Z(N)$ and $N'$ to be $1$ or $N$, and later shows that the constructed $H$ cannot be a minimal normal subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Because $N$ is not abelian, some commutator $x y x^{-1} y^{-1}$ is not $e$, so $N' \ne 1$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: It makes $A_5$ and $A_6$ simple, so the product and characteristic-subgroup arguments apply to $H = A_5 \times A_6$.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: It gives $A_5' = A_5$ and $A_6' = A_6$, hence $H' = A_5 \times A_6 = H$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: Its parts on products give $Z(A_5 \times A_6) = Z(A_5) \times Z(A_6)$ and $H' = A_5' \times A_6'$.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Its fourth part says every automorphism of $H$ permutes the two simple factors, and different orders force $A_5 \times 1$ and $1 \times A_6$ to be preserved.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the orders $60$ and $360$ of $A_5$ and $A_6$, which distinguish the two factors $A_5 \times 1$ and $1 \times A_6$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] in (a). In (b) the two factors are told apart by

@@ -30,6 +30,22 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - tech.tabulate-and-guess
+requires:
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: It turns the number of homomorphisms into $S_3$ into the number of solutions of $x^n=e$ and gives the formula used in the table.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $x^n=e$ into divisibility of the order by $n$, so every element satisfies $x^6=e$ and the least such $n$ is the lcm of the element orders.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies the powers of the elements of $Q_8$ that give the counts $1,2,8,8$ for $n=1,2,4,8$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the identity, three elements of order $2$ and eight of order $3$ in $A_4$, producing $1,4,9,4,12,12$ for $n=1,2,3,4,6,12$.
+- atom: grp.zoo.s3-exponent
+  capability: apply
+  reason: It states that $S_3$ has one element of order $1$, three of order $2$ and two of order $3$, and that its exponent is $6$, which give the count formula and the value in part (b).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.count-elements-by-order]].'

@@ -16,6 +16,13 @@ references:
 - grp.nilpotent.eg-frattini-of-dihedral-groups
 - grp.nilpotent.eg-frattini-of-standard-groups
 - grp.nilpotent.eg-frattini-of-z-q-and-pruefer
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: It identifies the Frattini subgroup as the intersection of the maximal subgroups of $\mathbb{Z}/n$.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It gives the subgroup lattice of $\mathbb{Z}/n$, from which the maximal subgroups are the $\langle p \rangle$ for primes $p$ dividing $n$.
 annotations:
   technique_note:
   - None from the registry. The maximal subgroups are read off from the list of subgroups of a cyclic

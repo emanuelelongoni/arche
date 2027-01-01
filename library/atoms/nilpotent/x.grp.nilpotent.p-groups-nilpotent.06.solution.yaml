@@ -22,6 +22,28 @@ references:
 - grp.nilpotent.false-extension-closed
 - grp.nilpotent.false-upper-series-reaches-1-or-g
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness $C_2\times S_3$ is formed as a direct product.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Its centre is computed as $C_2\times1$ by checking which elements are central.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The argument needs $Z(S_3)=1$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by $C_2\times1$ is identified with $S_3$.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: It identifies $(C_2\times S_3)/(C_2\times1)$ with $S_3$.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Since the quotient has trivial centre, $Z_2=Z_1$, so the upper series stops at a subgroup of order $2$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Stopping before reaching the group shows that $C_2\times S_3$ is not nilpotent.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the principle of step (5) is tested on the smallest groups

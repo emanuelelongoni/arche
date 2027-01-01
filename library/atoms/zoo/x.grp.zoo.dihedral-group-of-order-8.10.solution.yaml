@@ -27,6 +27,31 @@ references:
 - grp.solvable.derived-subgroup
 - grp.zoo.d4-quotient-by-centre
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The correspondence between homomorphisms and kernels uses that the image of $\varphi$ is isomorphic to $D_4/N$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The solution uses that the kernel $N$ of a homomorphism is a normal subgroup and that every normal subgroup occurs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The composite of the quotient map onto $D_4/N$ with $\iota$ is a homomorphism with kernel $N$, which uses the quotient group construction.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The list of the six normal subgroups and their quotients is taken from this theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The exclusion of $V_4$ as an image in $C_2$ or $S_3$ uses that neither group has a subgroup of order $4$, which is confirmed by Lagrange's theorem.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The three transpositions of order $2$ in $S_3$ are the three choices for an injective map from $C_2$ into $S_3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: An injective map $C_2 \to H$ is a choice of an element of order $2$ in $H$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The source $C_2$ of the injective maps has order $2$, the cyclic group of that order.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

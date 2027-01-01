@@ -16,6 +16,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The question concerns walks on a finite connected graph, closed walks of odd length, and edges between neighbours, so the notions of graph and walk are needed.
+- atom: prob.chains.chain
+  capability: read
+  reason: Moving from a vertex to a random neighbour gives a chain whose next state depends only on the present one.
+- atom: prob.mixing.forgets
+  capability: state
+  reason: Part (a) explicitly uses part (a) of this exact criterion for a chain to forget its start, and part (c) continues with the remaining invariant.
+- atom: ana.line.supremum
+  capability: read
+  reason: Part (c) says that the differences of chances tend to $0$ for walks of even length from $x$ to $y$, so convergence of real sequences is needed.
 exercises:
 - atom: prob.mixing.forgets
   capability: apply

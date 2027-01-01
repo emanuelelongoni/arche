@@ -16,3 +16,13 @@ task:
   form: explore
 references:
 - grp.order.eg-fixed-points-and-stabilisers
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question speaks of an action of $G$ on a set $Y$ and asks which actions of $S_3$ have given closed subgroups.
+- atom: grp.order.eg-fixed-points-and-stabilisers
+  capability: read
+  reason: Closed subgroups are defined in the question as the pointwise stabilisers $G_B$ of subsets $B\subseteq Y$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question asks about subgroups of $S_3$ in its action on $\lbrace1,2,3\rbrace$.

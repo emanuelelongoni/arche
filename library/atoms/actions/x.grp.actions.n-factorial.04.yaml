@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis and conclusion concern subgroups of index $p$, so the meaning of index is required.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion to be proved is that a subgroup is normal, so the definition of normal subgroup is the target notion.

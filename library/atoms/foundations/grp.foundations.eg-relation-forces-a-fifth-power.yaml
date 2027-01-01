@@ -21,3 +21,10 @@ source:
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiplying $b^9=b^4$ by $b^{-4}$ and using the laws of exponents gives $b^5=e$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final interpretation that the order of $b$ divides $5$ appeals to the definition of order.

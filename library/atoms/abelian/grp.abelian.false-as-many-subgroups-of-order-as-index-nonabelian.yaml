@@ -11,3 +11,10 @@ source:
   first: 600
   last: 608
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim compares the number of subgroups of order $d$ with the number of subgroups of index $d$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: In a finite group Lagrange's theorem links the index of a subgroup with its order, so the two counts are comparable.

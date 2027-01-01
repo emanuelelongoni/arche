@@ -25,6 +25,16 @@ references:
 - grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
 - tech.apply-dedekind-modular-law
 - tech.intersection-and-image-determine-the-subgroup
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: For $H\le K$ it gives $K\cap HN = H(K\cap N)$, the missing equality in the displayed line.
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: It supports the reading of $K\subseteq KN$ because $e\in N$ and the simplification of $H(K\cap N)$ to $H$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It provides $\langle a\rangle$, $\langle b\rangle$ and $\langle ab\rangle$ in $V_4$, with trivial intersections and product $V_4$, for the counterexample.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]; [[tech.intersection-and-image-determine-the-subgroup]].'

@@ -25,3 +25,25 @@ references:
 - grp.classification.eg-s3-times-c2-is-d6
 - grp.zoo.s4
 - grp.zoo.sl2-f3
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The three abelian groups $C_{24}$, $C_{12}\times C_2$ and $C_6\times C_2\times C_2$ come from the structure theorem for finite abelian groups.
+- atom: grp.classification.eg-s3-times-c2-is-d6
+  capability: apply
+  reason: The entry uses $D_6\cong S_3\times C_2$ to identify $C_2\times D_6$ with $C_2\times C_2\times S_3$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The list of groups of order $24$ names $S_4$ as one of the six groups that are not direct products.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The same list names $SL_2(\mathbb{F}_3)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The constructions $C_3\rtimes C_8$ and $C_3\rtimes D_4$ use the semidirect product notation and its action data.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The division between direct products of smaller groups and the remaining groups uses the direct product operation named in the list.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The verification says that the fifteen order statistics are different lists, so that they tell the groups apart.

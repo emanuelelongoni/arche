@@ -26,6 +26,31 @@ references:
 - grp.permutations.subgroup-half-even
 - grp.permutations.unique-subgroup-of-index-two
 - grp.zoo.s4-subgroups-of-order-6
+requires:
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The theorem shows that a subgroup $K$ of $S_4$ of order $6$ cannot be contained in $A_4$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since $A_4$ is normal, the product of a subgroup with $A_4$ is again a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The orders $3$ and $8$ of the intersections and subgroups come from the size formula for a subgroup product.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The normal index-two position and order of $A_4$ in $S_4$ supply the orders $12$ and $24$ used in the formulas.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: An element of order $2$ cannot lie in a group of order $3$ by the divisibility of element orders.
+- atom: grp.permutations.eg-cosets-of-v-in-s4
+  capability: apply
+  reason: The subgroup offered in the last part is the pairing stabiliser made from $V$ and one other coset, whose listed elements lie outside $A_4$.
+- atom: grp.permutations.false-every-klein-four-in-s4-is-normal.witness
+  capability: apply
+  reason: The second part uses the displayed subgroup as the witness that a Klein four subgroup of $S_4$ need not be normal.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: The third part uses that $A_4$ is the only subgroup of index $2$ in $S_4$.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (d) intersect with $A_4$ and count with the product formula;

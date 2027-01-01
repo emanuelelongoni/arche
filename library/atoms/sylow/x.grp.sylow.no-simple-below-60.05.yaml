@@ -15,3 +15,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The statement speaks of $n_2(G) = 3$, the number of Sylow $2$-subgroups.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: state
+  reason: The assertion that $3 \not\equiv 1 \pmod 4$ forces an intersection $D$ of order $8$ is the cited Sylow-intersection statement.
+- atom: grp.cosets.normality-at-index-two
+  capability: read
+  reason: The quoted step uses that $D$ has index $2$ in $P$ and in $Q$, which makes $D$ normal there.

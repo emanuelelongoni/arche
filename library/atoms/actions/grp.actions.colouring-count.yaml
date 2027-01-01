@@ -15,6 +15,19 @@ source:
   first: 130
   last: 138
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The theorem counts colourings up to symmetry and uses the number $c(g)$ of cycles of $g$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part 1 determines which colourings an element $g$ fixes.
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: The number of colourings up to symmetry is given as the cycle index $Z(G, X)$ with every variable $a_i$ set to $k$.
+- atom: ring.poly.degree
+  capability: read
+  reason: The theorem concludes that the number of orbits is a polynomial in $k$ of degree $|X|$.
 relations:
 - relation: uses
   target: grp.actions.orbit-counting

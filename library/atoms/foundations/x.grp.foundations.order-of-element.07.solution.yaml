@@ -31,6 +31,22 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The constructions test whether an element different from the identity satisfies the square-to-identity condition that defines an involution.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Part (a) works in the residues modulo $8$ under addition and solves $2x \equiv 0 \pmod 8$ for $x = 0$ and $x = 4$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Parts (b) and (d) count involutions among the units modulo $24$ and modulo $15$ under multiplication.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Part (c) rules out two involutions because a group of even order has an odd number of involutions, and $2$ is even.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (e) uses the four rotations and four reflections of the square, noting that the reflections and half turn have square the identity while the quarter turns have order $4$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

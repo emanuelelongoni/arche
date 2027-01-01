@@ -21,3 +21,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Statements (e) and (f) speak of cycles of length $4$ and $6$, whose meaning comes from the cycle definition.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Parts (b), (c) and (d) compare permutations by their cycle types, including $2^1 5^1$, so the definition of cycle type is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conditions involve elements of order $10$, $4$ and $6$ and the order $|\sigma|$ in part (g).

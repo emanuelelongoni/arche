@@ -65,6 +65,25 @@ references:
 - tech.let-the-group-act
 - tech.take-inner-products-with-the-irreducible-characters
 - x.grp.extensions.mixed-sheet.04
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The presentation $ba b^{-1}=a^2$ and the normal form $a^k b^j$ come from the definition of $F_{20}$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Conjugating $a$ by $b,b^2,b^3$ and computing class sizes uses the definition of conjugate elements and classes.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: Since $G'=\langle a\rangle$ has index $4$, the theorem supplies exactly four characters of degree $1$.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The theorem says the fixed-point count $\pi=(5,0,1,1,1)$ is a permutation character, that $\pi-\lambda_0$ is a character, and that all degree squares sum to $20$.
+- atom: grp.extensions.character
+  capability: apply
+  reason: The inner product $\langle\psi,\psi\rangle$ and the norm are read from the definition of characters and their inner product.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Part 3 says a character of norm $1$ is irreducible, which identifies $\psi$ as the degree-$4$ irreducible character.
 annotations:
   technique_note:
   - '[[tech.abelianise]] for the four rows of degree $1$; [[tech.let-the-group-act]]: the action on five

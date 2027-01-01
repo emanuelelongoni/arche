@@ -16,6 +16,22 @@ references:
 - grp.series.jordan-holder
 - grp.series.schreier-refinement
 - x.grp.series.series-and-refinements.16
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The proof works with two subnormal series and compares the numbers of their infinite factors.
+- atom: grp.series.schreier-refinement
+  capability: apply
+  reason: It supplies equivalent subnormal refinements $S^*$ and $T^*$ of the two given series.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Equivalent series have the same factors up to order and isomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: An isomorphism is a bijection, so a factor isomorphic to an infinite group is itself infinite.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The proof distinguishes trivial or finite factors from infinite ones when counting them.
 annotations:
   technique_note:
   - None from the registry. The refinement theorem is applied, and an invariant of factors that survives

@@ -12,6 +12,13 @@ source:
   last: 439
 refutes: grp.foundations.false-powers-of-a-product-split
 references: []
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: read
+  reason: The witness works with $\mathrm{Map}(\lbrace 1, 2 \rbrace)$ under composition, so the reader needs the example of maps of a set under composition.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The witness computes $(ab)^2$, $a^2$ and $b^2$, so the reader needs the notation and laws of powers in a monoid.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B07.lean
   declaration: Arche.Lessons.Sol.L1.B07.powers_split_witness

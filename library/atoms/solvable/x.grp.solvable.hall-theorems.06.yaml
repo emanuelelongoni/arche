@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question assumes that $N$ is a solvable group.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $H$ is assumed to be a Hall $\pi$-subgroup of $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question assumes that $N$ is normal in $G$ and uses normality in several of the shuffled lines.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The goal $G = N\,N_G(H)$ and line (A) use the normaliser $N_G(H)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Lines (B), (C), (F) and (H) use the conjugate subgroup $gHg^{-1}$ and its order.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Line (D) places $g$ in the product $N\,N_G(H)$ and concludes that the product is $G$.

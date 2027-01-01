@@ -27,6 +27,28 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: The proof studies an absolute value on the rationals and compares it with the usual absolute value and the $p$-adic ones.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The inequality for $|x+y|^m$ is obtained by expanding the power with the binomial theorem.
+- atom: top.baire.sequences
+  capability: read
+  reason: Taking roots and letting the exponents tend to infinity uses the definition of convergence for sequences.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The small factors in the root estimates and the final comparison require that fixed positive steps eventually pass every real bound.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The claim that every positive rational is a product of powers of primes uses unique factorisation of the integers.
+- atom: nt.division.euclid
+  capability: apply
+  reason: For two distinct primes the proof uses integers whose combination gives $1$, which is Bézout's identity.
+- atom: nt.division.exponent
+  capability: read
+  reason: The formula expressing the value at a prime as $|p|$ to the exponent of $p$ uses the exponent of a prime in a rational number.
 proves: nt.padic.ostrowski
 parts:
 - id: idea

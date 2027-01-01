@@ -12,6 +12,16 @@ source:
   path: library/sources/F.x11.19.json
   part: context
 references: [arche.finite.directed-union]
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: The setting fixes an algebraic closure $\Omega$ of the finite field $F$, inside which all stages lie.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Degrees of the stages $K(d)$ are taken over $F$, so you need the degree of a field extension.
+- atom: fld.tower.extension
+  capability: read
+  reason: The notation $F(x)$ means the least subfield containing $F$ and $x$.
 lean:
   path: lean/Arche/Lessons/FiniteTowers.lean
   declaration: Arche.FiniteTowers.stages

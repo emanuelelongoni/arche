@@ -19,6 +19,22 @@ references:
 - grp.free.false-countable-implies-fg
 - grp.free.free-group-needs-rank-generators
 - grp.free.reduced-words-form-a-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies $F(X)$ and its description by reduced words over $X$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: 'It shows that $F_Z$ is a subgroup: it contains the empty word, inverses, and products.'
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It yields $F(X)=\langle S\rangle\subseteq F_Z$ from $S\subseteq F_Z$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: It states that a word has finite length and therefore involves only finitely many symbols.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: It shows that the reduced form of a concatenation is reached by deleting inverse pairs, so the product of two words using only symbols of $Z$ still uses only symbols of $Z$.
 annotations:
   technique_note:
   - None from the registry. The proof records which symbols the generators involve and shows that a generating

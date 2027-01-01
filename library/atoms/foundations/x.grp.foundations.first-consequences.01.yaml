@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) takes place in the group of all permutations of the three-point set, which is the symmetric group on that set.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $a$, $b$ and $c$ are specified in cycle notation, so the cycle convention must be understood.

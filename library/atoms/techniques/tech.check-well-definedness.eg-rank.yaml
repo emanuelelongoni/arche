@@ -20,3 +20,13 @@ references:
 - grp.abelian.rank-well-defined
 - grp.free.rank
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The group $F$ with basis $e_1, \dots, e_n$ and its unique expression $a_1 e_1 + \dots + a_n e_n$ are the notion of a free abelian group and a basis.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The rule $a_1 e_1 + \dots + a_n e_n \mapsto (a_1 \bmod 2, \dots, a_n \bmod 2)$ must be checked against the definition of a homomorphism of groups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The conclusion $F/2F \cong (\mathbb{Z}/2)^n$ is the first isomorphism theorem applied to the map $F \to (\mathbb{Z}/2)^n$ with kernel $2F$.

@@ -22,6 +22,16 @@ references:
 - grp.nilpotent.false-commuting-for-one-pair-of-primes
 - grp.sylow.false-p-elements-generate-a-p-group
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: It supplies $\mathrm{Dic}_3$ and the presentation with $a^3=b^4=e$ and $bab^{-1}=a^{-1}$, from which the order $12$ and the elements $a^i b^j$ come.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The computations of $(a^i b)^2$ and of the element orders $2,3,4,6$ use the definition of the order of an element.
+- atom: grp.nilpotent.coprime-orders-commute
+  capability: apply
+  reason: Since $a$ and $b$ have coprime orders $3$ and $4$ but do not commute, the theorem's contrapositive shows that the group is not nilpotent.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

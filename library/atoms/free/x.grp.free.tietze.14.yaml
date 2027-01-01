@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $\langle a, b \mid a^2, b^2, w \rangle$ is a group presentation, so its generators and relators must be understood.
+- atom: grp.free.word
+  capability: read
+  reason: Words such as $ab^{-1}ab$ are words in the symbols $a,b$ and their formal inverses, whose values in a presented group are used throughout.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Parts (b) and (c) speak of a word $w$ with at most six letters and of the parity of the number of letters, so the length of a word is needed.

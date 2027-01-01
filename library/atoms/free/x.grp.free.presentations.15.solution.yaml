@@ -45,6 +45,37 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.define-on-generators-and-check-relations
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The image of $\theta$ contains elements of orders $2$ and $3$, and the computations with $(1\,2)$ and $(1\,2\,3)$ use the multiplication in $S_3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since the image contains elements of orders $2$ and $3$, Lagrange's theorem forces its order to be divisible by $6$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $F(a,b)/K\cong S_3$.
+- atom: grp.free.positive-deficiency-infinite
+  capability: apply
+  reason: Part (a) uses that a presentation with two generators and one relator defines an infinite group.
+- atom: grp.free.presentation
+  capability: read
+  reason: The equality $\langle a,b\mid w\rangle=F(a,b)/K$ uses the quotient definition of a presented group.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Both $K$ and $N$ are normal closures, and $N\subseteq K$ follows because $K$ is normal and contains the two defining elements.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: In $P$ the relators give $\bar a^2=e$ and $\bar a\bar b\bar a^{-1}=\bar b^2$, and the elements $\bar a,\bar b$ generate $P$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Conjugating the second relation by $\bar a$ twice uses the rule for powers of a conjugate.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step $\bar b=\bar b^4$, hence $\bar b^3=e$, and the reductions of powers modulo $3$, use exponent arithmetic.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Since $N\subseteq K$, $\theta$ induces a homomorphism from $P$ to $S_3$, and injectivity then gives $K\subseteq N$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], to see $N \subseteq K$; [[tech.rewrite-to-a-normal-form]],

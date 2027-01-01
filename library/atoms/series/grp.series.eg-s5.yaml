@@ -14,3 +14,19 @@ source:
 references:
 - grp.permutations.an-simple
 - grp.permutations.normal-subgroups-of-sn
+requires:
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The opening list of normal subgroups of $S_5$ is taken from this theorem, and it rules out every first step except $A_5$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The claim that the next term after $A_5$ is $1$ uses that $A_5$ is simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that $S_5$ is not simple, so $1$ cannot be the second term, uses the definition of a simple group.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The second term of a composition series is required to be a normal subgroup with simple quotient, which is the defining condition used here.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The final factors $C_2$ and $A_5$ and the length $2$ require the notions of composition factors and composition length.

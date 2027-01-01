@@ -17,3 +17,19 @@ references:
 - grp.extensions.h2-of-cyclic
 - grp.zoo.dicn
 - grp.zoo.dn
+requires:
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: It gives $H^2(C_2, A) \cong A^Q$, which yields one class for odd $m$ and two for even $m$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The split class $A \rtimes C_2$ is identified as the dihedral group $D_m$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: For even $m$, the class of $m/2$ is identified as the dicyclic group of order $2m$.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: The formula $(a, t)^2 = (a + t \cdot a + f(t, t), e)$ for $G_f$ is the multiplication in the group built from a cocycle.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The last paragraph distinguishes the two groups by counting involutions such as the elements $(a, t)$ when $f = 0$.

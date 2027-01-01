@@ -12,3 +12,10 @@ source:
   last: 432
 references:
 - grp.series.series-on-subgroups-and-quotients
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis and conclusion speak of normal series and the cyclic factors of such series.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis requires the quotient group $G/N$ to have a normal series with cyclic factors.

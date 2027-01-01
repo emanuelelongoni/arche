@@ -16,6 +16,13 @@ source:
   last: 535
 references:
 - grp.homs.false-iso-subgroups-iso-quotients
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim forms the quotients $G/M$ and $G/N$ of the normal subgroups $M$ and $N$, so the construction and meaning of a quotient group are needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $G/M\cong G/N$ and the conclusion $M\cong N$ both use the meaning of isomorphic groups.
 title: Isomorphic quotients need not come from isomorphic subgroups
 gist: A quotient does not remember the subgroup that was divided out, even up to isomorphism.
 parts:

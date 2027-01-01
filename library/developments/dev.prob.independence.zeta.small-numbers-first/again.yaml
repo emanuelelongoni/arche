@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: From $1$ to $N$
+  ask: A number is drawn uniformly from $1, \dots, N$, with $N \ge 3$. Why is divisibility by the primes up to $N$ not independent, all together?
+  say: There is a prime $q > 2$ in the upper half of the list, and its only multiple there is $q$ itself. So "divisible by $q$" and "even" exclude each other, and both have a positive chance.
+- part: Greedy primes
+  ask: Why can there be no draw from the positive whole numbers in which each prime $p$ divides with the chance $\frac1p$, independently of the others?
+  say: For a number $n$ and $x > n$ the chance of $n$ is at most the product of all $1 - \frac1p$ with $n < p \le x$. This tends to zero as $x$ grows, because the harmonic series is infinite. So every number would have the chance zero.
+- part: The draw with one rule
+  ask: Every number can come, dividing teaches nothing, and small numbers come first. Why does the chance of an even number then decide the whole draw?
+  say: The chance $f(n)$ that $n$ divides the number satisfies $f(dm) = f(d)f(m)$. Each power $3^b$ lies between two neighbouring powers of $2$, so $f(3)^b$ lies between their chances. For large $b$ this leaves only $3^{-s}$ for $f(3)$ if $f(2) = 2^{-s}$. In the same way $f(n) = n^{-s}$ for every $n$, and the sum is finite only for $s > 1$.
+- part: What the number $1$ knows
+  ask: How does one read Euler's product as a statement about the number $1$?
+  say: The number $1$ has the chance $\frac1{\zeta(s)}$, and it is the only number that no prime divides. The primes decide independently, so this chance is the limit of the products of $1 - p^{-s}$ over more and more primes.

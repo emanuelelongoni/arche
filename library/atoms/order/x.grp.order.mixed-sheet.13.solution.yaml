@@ -21,6 +21,16 @@ references:
 - grp.order.false-finite-index-intersections
 - grp.order.finite-index-sublattice
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.finite-intersection-index-bound
+  capability: apply
+  reason: The two-subgroup bound in the quoted proof extends to every finite subfamily of $\mathcal{F}$ by induction, but not to the whole infinite family.
+- atom: grp.cosets.index
+  capability: read
+  reason: The example contrasts the finite index of every $n\mathbb{Z}$ with the infinite index of $\lbrace 0\rbrace$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: It gives the subgroups $n\mathbb{Z}$ of $\mathbb{Z}$, whose intersection is $\lbrace 0\rbrace$ because a non-zero integer is not divisible by every larger $n$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the argument proves a statement about finite families, and

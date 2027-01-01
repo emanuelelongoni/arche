@@ -12,3 +12,13 @@ source:
   last: 356
 refutes: grp.pgroups.false-characteristic-subgroup-of-every-order
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: To refute the claim one must see that no subgroup of order $2$ in $V_4$ is characteristic.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: In $V_4$ the product of two distinct non-identity elements is the third, which is the structure used to test automorphisms.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Every permutation of the three non-identity elements fixing $e$ is checked to be an automorphism, so the meaning of automorphism is needed.

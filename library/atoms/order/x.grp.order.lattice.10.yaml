@@ -15,3 +15,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The questions about lattices and complete lattices use the definitions of join, meet and completeness given there.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Parts (a) and (e) require knowing that a chain is a totally ordered subset.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Parts (c) and (d) ask about sublattices and lattice homomorphisms, whose definitions are given there.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Part (b) speaks of a least element of a lattice, so the notion of a least element is needed.
+- atom: grp.order.supremum
+  capability: read
+  reason: Part (f) uses the notations $\bigvee S$ and $\bigwedge T$ for the supremum and infimum of a subset.

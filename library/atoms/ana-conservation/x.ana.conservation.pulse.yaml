@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true
 references: []
+requires:
+- atom: ana.conservation.entropy
+  capability: read
+  reason: The problem asks for the entropy solution of $u_t+(\frac{u^2}2)_x=0$, so the entropy selection condition must be known.
+- atom: ana.measure.space
+  capability: read
+  reason: The uniqueness statement 'up to a set of measure $0$' uses the notion of a measure-zero set.
+- atom: ana.line.supremum
+  capability: read
+  reason: The final question concerns the least upper bound of the values of $u$ at time $t$.
 exercises:
 - atom: ana.conservation.jump
   capability: apply

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group $G$ is assumed finite and abelian throughout the assertion.
+- atom: grp.products.complement
+  capability: read
+  reason: The claim is that every subgroup of $G$ has a complement.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first condition speaks of an element of order $p^2$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The second equivalent condition is about the exponent of $G$ being a product of distinct primes.

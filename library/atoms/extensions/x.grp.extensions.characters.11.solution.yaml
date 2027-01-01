@@ -19,6 +19,25 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.solvable.burnside-paqb.proof-prime-power-class
 - x.grp.solvable.orders-and-symmetric-groups.18
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since $z$ lies in the centre of $P$, every element of $P$ commutes with $z$, giving $P\le C_G(z)$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It gives $[G:P]=[G:C_G(z)]\cdot[C_G(z):P]$, so $[G:C_G(z)]$ divides $[G:P]$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It identifies the $S_4$-class of a transposition as having $6$ elements and that of a double transposition as having $3$.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: It shows that $P=\langle (1\,2\,3\,4),(1\,3)\rangle$ is a dihedral group of order $8$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It yields the centre $\lbrace e,(1\,3)(2\,4)\rbrace$ of that dihedral subgroup.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It shows that the Sylow $p$-subgroup $P$ has order $p^a$, so $[G:P]=|G|/|P|=q^b$.
 annotations:
   technique_note:
   - None from the registry. The solution reads off the definition of the centraliser and applies the multiplicativity

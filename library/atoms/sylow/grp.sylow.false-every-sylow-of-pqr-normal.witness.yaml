@@ -12,3 +12,25 @@ source:
   last: 438
 refutes: grp.sylow.false-every-sylow-of-pqr-normal
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ is defined there as the factor used in the direct product $S_3 \times C_5$ of order $30$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The group $S_3$ has exactly three subgroups of order $2$, which is the source of $n_2 = 3$ in the direct product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness works with the group $S_3 \times C_5$, whose construction is the direct product.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The factor $C_5$ is interpreted as a cyclic group of that order in the product $S_3 \times C_5$.
+- atom: grp.sylow.sylow-of-direct-product
+  capability: apply
+  reason: This theorem identifies the Sylow $2$-subgroups of $S_3 \times C_5$ from the factor $S_3$, giving $n_2 = 3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Because $n_2 = 3$, the Sylow $2$-subgroup of $S_3 \times C_5$ is not normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Since $2$ does not divide the order of $C_5$, the case where the prime does not divide the order gives a trivial Sylow $2$-subgroup, so $n_2(C_5)=1$.

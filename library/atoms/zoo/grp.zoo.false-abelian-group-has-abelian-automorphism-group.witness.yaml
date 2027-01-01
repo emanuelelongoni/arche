@@ -13,3 +13,16 @@ source:
 refutes: grp.zoo.false-abelian-group-has-abelian-automorphism-group
 references:
 - grp.zoo.v4-automorphisms
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: It provides the abelian group $V_4$ with elements $e,a,b,ab$ on which the two automorphisms are defined.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: It ensures that the maps $\alpha$ and $\beta$ swapping the named involutions are automorphisms and gives the identification with $S_3$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The difference $\alpha\circ\beta\ne\beta\circ\alpha$ is a failure of commutativity in the group of automorphisms of $V_4$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The example contrasts commutativity of $V_4$ with commutativity of the operation on its automorphisms.

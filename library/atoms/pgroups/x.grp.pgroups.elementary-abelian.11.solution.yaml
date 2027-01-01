@@ -18,6 +18,13 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.pgroups.elementary-abelian-subgroup-count
 - tech.count-two-ways
+requires:
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The answer tests step (4) by counting ordered pairs of independent vectors in a plane, so linear independence must be understood.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: The corrected count $(p^2-1)(p^2-p)$ for ordered pairs spanning a plane is the finite-field count of independent tuples.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]: the correct version counts pairs (plane, ordered basis of it).'

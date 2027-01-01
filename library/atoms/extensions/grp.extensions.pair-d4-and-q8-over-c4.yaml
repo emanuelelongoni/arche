@@ -25,3 +25,22 @@ source:
   last: 119
 references:
 - grp.cosets.product-formula
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 1 works with $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ and the relation $s r s^{-1} = r^{-1}$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Case 2 uses products from $Q_8$, such as $ij = k = -ji$ and $j i j^{-1} = -i$, to inspect the elements outside $\langle i \rangle$.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: Both $N=\langle r\rangle$ and $N=\langle i\rangle$ are of index $2$ and are called normal, which uses this theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases form the quotient by $N$ and note that it has order $2$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The no-complement argument in $Q_8$ uses the product formula to force $|K|=8\cdot1/4=2$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The shared explanation uses the quotient map $\pi$ and asks for a homomorphism whose composite with $\pi$ is the identity.

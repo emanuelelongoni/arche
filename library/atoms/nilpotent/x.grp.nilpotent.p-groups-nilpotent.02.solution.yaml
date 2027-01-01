@@ -22,6 +22,34 @@ references:
 - grp.nilpotent.eg-order-sixteen-by-class
 - grp.nilpotent.maximal-class-series
 - grp.nilpotent.series-of-products
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Parts 1, 2, 4 and 6 compute the centre of the listed group to obtain the stated order.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The argument computes commutators and identifies the subgroup $G'$ in each case.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The final entries of the triples are classes in the sense defined there.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: In parts 1 and 2 the quotient by the centre has order $4$, hence is abelian, which forces class $2$.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: For $Q_8\times C_2$ it gives the centre, derived subgroup and class of the direct product from those of the factors.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: For the groups in items 4 and 5 this theorem supplies maximal class $3$.
+- atom: grp.nilpotent.maximal-class-series
+  capability: apply
+  reason: It then gives the centre of order $2$ and the derived subgroup of order $4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The computations pass to $G/Z$ and to quotients by $\langle a^2\rangle$ or $\langle r^4\rangle$.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: This gives both $Q_8'=\{\pm 1\}$ and $Z(Q_8)=\{\pm 1\}$, which are used for the factor $Q_8$ in item 3.
 annotations:
   technique_note:
   - None from the registry. Each part computes commutators of generators and the centre directly.

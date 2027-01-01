@@ -13,3 +13,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral group $D_n$ of order $2n$ whose subgroup lattice is in question is the one defined there.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The question asks for which $n$ the subgroup lattice satisfies modularity.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: The last question asks whether the subgroup lattice can ever satisfy the distributive law.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The object to test is the lattice of all subgroups of $D_n$, ordered by inclusion.

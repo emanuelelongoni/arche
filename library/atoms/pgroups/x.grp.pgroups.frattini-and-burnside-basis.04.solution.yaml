@@ -29,6 +29,22 @@ references:
 - grp.solvable.derived-subgroup
 - tech.abelianise
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Part (a) uses that $d(G)$ generators generate $G$ and that $d$ is the least number of generators, to bound $d(G/N)$ by $d(G)$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The solution uses $G'\le\Phi(G)$ and the descriptions of $\Phi(C_p)$ and $\Phi(C_4)$ obtained from $\Phi(G)=G^pG'$.
+- atom: grp.pgroups.frattini-of-subgroups-and-quotients
+  capability: apply
+  reason: Part (c) applies part 1 with $N=G'$ to get $\Phi(G/G')=\Phi(G)G'/G'=\Phi(G)/G'$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Part (c) applies the third isomorphism theorem to obtain $(G/G')/(\Phi(G)/G')\cong G/\Phi(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: Parts (a) and (c) use that $d$ is the least number of generators and that $d(H)$ is determined by $|H/\Phi(H)|$, so equal Frattini quotients give $d(G/G')=d(G)$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

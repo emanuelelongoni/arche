@@ -14,3 +14,16 @@ references:
 - grp.foundations.check-on-generators
 - grp.free.every-group-a-quotient
 - grp.free.free-group
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The common value $(1\,3)$ of the words $a\,b\,a$ and $b\,a\,b$ is computed in $S_3$, so the definition of the symmetric group as permutations under composition is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$, $(2\,3)$ and $(1\,3)$ for elements of $S_3$ requires the definition of cycles of a permutation.
+- atom: grp.free.word
+  capability: read
+  reason: Calling $a\,b\,a$ and $b\,a\,b$ words and their common value $(1\,3)$ a relation uses the definitions of words, values and relations.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The claim that the description of $\langle S\rangle$ by words lists each element many times uses the theorem that the elements of $\langle S\rangle$ are the values of words in $S$.

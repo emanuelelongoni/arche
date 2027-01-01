@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $N$ is a normal Hall subgroup of $G$.
+- atom: grp.products.complement
+  capability: read
+  reason: The starting point is a complement $H$ of $N$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (a) and part (c) concern solvable subgroups and a solvable subgroup $N$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) asks that $U$ lie in some conjugate $xHx^{-1}$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (b) asks for conjugacy of the element $g$ to an element of $H$.

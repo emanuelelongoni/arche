@@ -12,3 +12,6 @@ export const SEARCH_ENGINES_MAY_LIST: boolean = false;
  * address for questions. Only the owner fills this in, since it is public. While it is null the notice says that it is missing.
  */
 export const ANSWERS_FOR_IT: { name: string; contact: string } | null = null;
+
+/** A file of the library in its public repository, as it was when this site was built. */
+export const fileAt = (path: string) => `https://github.com/emanuelelongoni/arche/blob/${process.env.VERCEL_GIT_COMMIT_SHA || "online"}/${path}`;

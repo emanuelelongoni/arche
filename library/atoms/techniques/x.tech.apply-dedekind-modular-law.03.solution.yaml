@@ -27,6 +27,34 @@ references:
 - tech.multiply-by-a-normal-subgroup
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies a subgroup $P$ of order $7$ inside $H$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal and $N\cap P=\lbrace e\rbrace$, the product $NP$ is a subgroup of order $35$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The orders $5$ and $7$ are coprime, so $N\cap P=\lbrace e\rbrace$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The theorem on groups of order $pq$ makes $NP$ cyclic because $5<7$ and $5$ does not divide $7-1$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $NP$ is cyclic it is abelian, so every element of $NP$ normalises $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_G(P)$ is the normaliser of the Sylow $7$-subgroup $P$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: The tower law gives $[G:N_G(P)]$ as a divisor of $[G:NP]=3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Sylow counting says $n_7$ divides $15$ and is $1$ modulo $7$, while $n_7=[G:N_G(P)]$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion $n_7=1$ makes the Sylow $7$-subgroup $P$ normal.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] to build $NP$, then [[tech.narrow-the-sylow-count]].'

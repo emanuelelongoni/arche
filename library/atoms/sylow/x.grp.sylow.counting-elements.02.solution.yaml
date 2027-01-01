@@ -28,6 +28,25 @@ references:
 - grp.sylow.sylow-of-dihedral
 - tech.narrow-the-sylow-count
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The checks of $n_7$, $n_3$ and $n_2$ in the worked examples use the rule that a Sylow count divides the index and is congruent to $1$ modulo the prime.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion that the subgroup of order $7$ is normal when $n_7=1$ uses the criterion for a unique Sylow subgroup.
+- atom: grp.sylow.sylow-of-dihedral
+  capability: apply
+  reason: The assertion that $D_{10}$ has $5$ Sylow $2$-subgroups comes from the theorem on Sylow subgroups of the dihedral groups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The example $A_4$ is the alternating group on four points, so its elements, including the double transpositions, must be read from that definition.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The normal Sylow $2$-subgroup of $A_4$ consists of the double transpositions, whose normality and order come from the normal four-group theorem.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness $F_{21} \times C_3$ needs the direct product group in order to have order $63$ and inherit the failure of commutativity.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.search-the-small-groups-first]].'

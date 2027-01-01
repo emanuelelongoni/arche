@@ -13,3 +13,10 @@ source:
   first: 224
   last: 230
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The formula $G = \langle P_1, P_2, \dots, P_k \rangle$ uses the Sylow subgroups from the sets $\operatorname{Syl}_{p_i}(G)$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The expression $\langle P_1, P_2, \dots, P_k \rangle$ is the join of the subgroups $P_i$, so the reader needs that definition.

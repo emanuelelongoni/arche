@@ -11,3 +11,10 @@ source:
   first: 611
   last: 619
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The claim says that an indecomposable group has a property, so the definition of an indecomposable group is needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The asserted property is being simple, so the condition on the normal subgroups of the group must be known.

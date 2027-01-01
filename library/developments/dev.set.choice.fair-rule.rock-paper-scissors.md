@@ -17,7 +17,7 @@ With these decisions, and nothing else, I must take one thing out of every set o
 Four things, or three? Say it before you try, and give a reason if you can.
 :::
 
-[When is a rule needed at all?](/read/dev.set.maps.choice.hats-in-a-line) For one set, or for finitely many, no rule is necessary. There one takes an element and is done. For infinitely many sets one needs a rule, or else an axiom, the *axiom of choice*, which says that the choices can be made all the same. If one element has been chosen from each set of a family, this is called a *choice function* of the family. The coins have given us one for the pairs. We want to know how far they reach.
+[When is a rule needed at all?](/read/dev.set.maps.choice.hats-in-a-line) All sets from which we choose shall have at least one element. For one such set, or for finitely many, no rule is necessary. There one takes an element from one after the other and is done. For infinitely many one needs a rule, or else an axiom, the *axiom of choice*, which says that the choices can be made all the same. If one element has been chosen from each set of a family, this is called a *choice function* of the family. The coins have given us one for the pairs. We want to know how far they reach.
 
 ## A knockout
 
@@ -33,7 +33,7 @@ Paper beats rock, and then scissors beat paper. So scissors are taken. If rock a
 
 So in this case the knockout decides nothing. It only hands the question back: who stays out of the first match? For a single set of three somebody says it, and all is well. For infinitely many sets it has to be said infinitely often. This is a choice from every set of three, and that is exactly what we do not have.
 
-Be careful with the names, too. "Take the rock" is no rule for all sets of three things, because in the other sets there is no rock. A rule may use everything that is there. It may not use names that somebody would first have to give.
+Be careful with the names, too. "Take the rock" is no rule for all sets of three things, because there are sets without this rock, for example paper, scissors and a spoon. A rule may use everything that is there. It may not use names that somebody would first have to give.
 
 ## Six votes for four things
 
@@ -52,7 +52,7 @@ Look at those that have the *most* votes. There are one, two or three of them, b
 The last line looks unfair. The thing that is taken has fewer votes than the others, and [in fact none at all][^scores]. But nobody has asked for the best. We need *one* that the rule can point to, and here this is the loser.
 
 [^scores]: ![types]
-  The four ways in which six votes can fall, apart from the letters. In each picture the dark thing is the one that the rule takes. In the second and in the third the three others form a circle.
+  The four ways in which six votes can fall, apart from the letters. In each picture the dark thing is the one that the rule takes. In the second and in the third the three others form a circle. *There are no others.* If somebody has three votes or none, leave them out. Among the other three either one has two votes, one has one and one has none, or each has one. This gives the first three pictures. Otherwise everybody has one or two votes. So two of them have two, say $A$ and $B$, and let $A$ be taken from this pair. Then $B$ gets its two votes against the others. $A$ gets one more, say against $C$, and none against $D$. This is the one vote of $D$, so $C$ is taken against $D$. This is the fourth picture.
 
 I have a rule for all sets of four at once. No axiom is used, except that somebody has chosen from the pairs.
 
@@ -66,7 +66,7 @@ The following is proved without the axiom of choice.
 So choosing from all pairs and choosing from all sets of four are equally hard.
 :::
 
-Part (a) is the rule that we have just found. Part (b) goes the other way. Suppose that one can choose from every set of four, and let infinitely many pairs of socks be given. We cannot choose a sock. But we can make four things out of two.
+Part (a) is the rule that we have just found. Part (b) goes the other way. Suppose that one can choose from every set of four, and let infinitely many pairs of socks be given. From the pairs themselves we do not see how to choose, for what we have been granted speaks of four things. But we can make four things out of two.
 
 :::pause
 How?
@@ -153,7 +153,7 @@ Has the round table proved it?
 No. It excludes one way, the natural one: a rule that looks at a set of three and the votes in it, and at nothing else. Perhaps somebody combines the choices from pairs in a wholly different way, with pairs that have been built out of other sets.
 :::
 
-That there is no other way either is a theorem about the axioms of set theory, which we [quote and do not prove][^quoted]. But look at what the simple argument gives. One sees *why* a fair rule is impossible for three, and one sees it in a picture with three arrows. What a symmetry moves cannot be named. [The same thought](/read/dev.logic.sentences.symmetry.which-hand) tells in logic what a sentence can and cannot say about its objects.
+That there is no other way either is a theorem about the axioms of set theory, which we [quote and do not prove][^quoted]. But look at what the simple argument gives. One sees *why* a fair rule is impossible for three, and one sees it in a picture with three arrows. What a symmetry of the votes moves cannot be named by means of the votes. [The same thought](/read/dev.logic.sentences.symmetry.which-hand) tells in logic what a sentence can and cannot say about its objects.
 
 [^quoted]: If the usual axioms without the axiom of choice are free of contradictions, they remain so when one adds: there are choices from every family of pairs, but not from every family of sets with three elements. For which finite sizes the choices from some give the choices from others was studied by Andrzej Mostowski in 1945.
 
@@ -164,7 +164,7 @@ In this story all choices could be made at once. None of them had to wait for an
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- For infinitely many sets one needs a rule or an axiom. A rule may use everything that is there, but no names that were not given.
+- To choose from infinitely many sets, none of them empty, one needs a rule or an axiom. A rule may use everything that is there, but no names that were not given.
 - Six votes cannot be shared equally among four things. So choices from all pairs give choices from all sets of four.
 - Look for a symmetry. If the symmetries of a picture together leave nobody in place, no rule can name somebody from this picture.
 - A symmetry of a vote moves the things in circles of odd length. Only one, two and four things cannot be divided into such circles without somebody left over. So only for these numbers do the votes of the pairs give a fair rule.

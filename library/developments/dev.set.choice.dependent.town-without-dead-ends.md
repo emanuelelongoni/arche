@@ -11,7 +11,7 @@ assumes: []
 
 A town has infinitely many squares, and all its streets are one-way. From every square at least one street leads on. There is no dead end, not anywhere.
 
-You stand on some square and set out. Can you walk for ever? Of course you can. Wherever you are, there is a next street, and after it another one.
+You stand on some square and set out. Can you walk for ever? It seems so. Wherever you are, there is a next street, and after it another one.
 
 Now write the walk down. Not its first hundred steps, but the walk itself, as [a map][^map] that gives a square for each of the numbers $0,1,2,\dots$, so that a street leads from each square to the next.
 
@@ -34,11 +34,11 @@ No. Whoever leaves $a$ has chosen a lane, say the one with $n$ steps, and after 
 :::
 
 [^lanes]: ![lanes]
-  The first five lanes. Every number is the length of one of them. No lane is endless.
+  The first five lanes. Every number $n\ge1$ is the length of one of them. No lane is endless.
 
 So "walks of every length" and "an endless walk" are two things. The walks for different $n$ need not continue each other. The walk with a thousand steps may begin in a wholly different direction from the one with ten.
 
-This town has dead ends, and ours has none. So it refutes only the *argument*, and not the claim. In a town without dead ends every walk can be continued. But our induction has not become any stronger by this. It still proves, for each $n$, that there is some walk with $n$ steps. To get an endless one, somebody must decide, on each square to which the walk comes, which street to take. And these are infinitely many decisions.
+This town has dead ends, and ours has none. So it refutes only the *argument*, and not the claim. In a town without dead ends every walk can be continued. But our induction has not become any stronger by this. It still proves, for each $n$, that there is some walk with $n$ steps. To get an endless one, it must be settled, on each square to which the walk comes, which street to take. Where only one street leads on, nothing has to be decided. But there may be infinitely many squares with several streets, and then one decision after the other is not enough. One needs something that settles them all.
 
 ::drills lengths
 
@@ -51,10 +51,10 @@ The squares of a town are the fractions. From $x$ a street leads to each larger 
 +++
 For example $x_n=\frac n2$, if you begin at $0$. The rule is "add $\frac12$".
 
-There is a rule for *every* town whose squares are the fractions, whatever its streets are. The fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). On every square take, among the squares to which a street leads, the one that comes first in the list.
+There is a rule for *every* town without dead ends whose squares are the fractions, whatever its streets are. The positive fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice) $q_1,q_2,\dots$, and $0,q_1,-q_1,q_2,-q_2,\dots$ is a list of all fractions. On every square take, among the squares to which a street leads, the one that comes first in the list.
 :::
 
-So no axiom is needed if the squares fit into a list. One goes each time to the first square in the list to which a street leads. And what if the squares are any set at all, with any streets? Then there may be no rule at hand. That one can walk all the same is a demand on the world of sets, an axiom of its own.
+So in a town without dead ends no axiom is needed if the squares fit into a list. One goes each time to the first square in the list to which a street leads. And what if the squares are any set at all, with any streets? Then there may be no rule at hand. That one can walk all the same is a demand on the world of sets, an axiom of its own.
 
 :::atom set.choice.dependent | Countable choice and dependent choice
 *Countable choice* says: every sequence $X_0,X_1,X_2,\ldots$ of non-empty sets has a choice function, that is, there is a sequence $x_0,x_1,x_2,\ldots$ with $x_n\in X_n$ for all $n$.
@@ -150,7 +150,7 @@ From now on you will see these small payments everywhere.
 
 - Let a set have points as near to $a$ as you like. "For each $n\ge1$ choose a point $x_n$ of the set at a distance less than $\frac1n$ from $a$." Here all choices can be made at once. This is countable choice.
 - "Write a list of each of the countable sets $X_0,X_1,X_2,\dots$" This is how one shows that [all their elements fit into one list](/read/dev.set.match.next-fraction.no-fraction-twice). For each set some list has to be taken, and this can be done at once. It is countable choice again, and it is easily overlooked.
-- "Take a point, then a smaller ball inside the ball, then a smaller one inside that." Here each choice waits for the one before. This is dependent choice, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this.
+- "Take a ball, then a smaller one inside it that avoids a first set, then a smaller one inside that which avoids a second set, and so on." Let the sets be closed, and let none of them contain a ball. Then there is always a next ball that even with its rim lies in the one before and avoids the next set. Which balls are allowed depends on the ball before. Dependent choice is enough for this, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this. (If each ball only had to lie in the one before, there would be a rule: keep the centre and halve the radius.)
 - "If a partial order is not empty and has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.
 - "Take the smallest number that does it." Here nothing is paid.
 
@@ -166,10 +166,10 @@ An endless walk has infinitely many steps, one for each of the numbers $0,1,2,\d
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - From walks of every finite length it does not follow that there is an endless walk. Induction gives only the former.
-- If a rule names the next step, no axiom is needed. If the squares fit into a list, there is such a rule.
+- If a rule names the next step, no axiom is needed. If no square is a dead end and the squares fit into a list, there is such a rule.
 - Countable choice: infinitely many choices at once, one for each number. Dependent choice: each choice depends on the one before.
 - The full axiom puts a signpost on every square of every town without dead ends. Dependent choice gives one endless walk.
-- To turn one kind into the other, let each square remember the whole way, or choose whole lists in place of single elements.
+- To get countable choice from dependent choice, let each square remember the whole way. In the other direction there is no such trick for every town. But sometimes one can do without dependent choice, as with the list inside an infinite set: choose whole lists at once in place of single elements.
 - Every infinite set contains a list of different elements. Countable choice is enough for this.
 :::
 
@@ -185,6 +185,6 @@ Let $x\mathrel Ry$ mean that $x<y$. No $x$ is maximal, so for every $x$ there is
 If the elements of $X$ fit into a list, fix such a list. Let $x_0$ be its first element, and let $x_{n+1}$ be the first element in the list that is larger than $x_n$. This is a rule, and no axiom of choice is used.
 :::
 
-In the last problem the squares are the real numbers. A set of real numbers is *open* if around each of its points a whole interval lies in it, and *closed* if the numbers outside it form an open set. The real numbers fit into no list, and still there is often a rule. Use that a closed and bounded set of real numbers that is not empty has a least element. For it has [a greatest lower bound](/read/dev.ana.line.equivalent-forms.six-promises), and as it is closed, this bound belongs to it.
+In the last problem the squares are the real numbers. A set of real numbers is *open* if around each of its points a whole interval lies in it, and *closed* if the numbers outside it form an open set. The real numbers fit into no list, and still there is often a rule. Use that a closed and bounded set $S$ of real numbers that is not empty has a least element. For it has a greatest lower bound $b$: the set of all $-x$ with $x$ in $S$ has [a least upper bound](/read/dev.ana.line.equivalent-forms.six-promises), and $b$ is its negative. If $b$ did not belong to $S$, a whole interval around $b$ would lie outside $S$, since $S$ is closed. Then there would be a larger lower bound.
 
 ::problem x.set.choice.streets

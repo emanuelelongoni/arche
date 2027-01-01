@@ -26,9 +26,10 @@ piles:
     answer:
     - 0
     - 3
-    explanation: 'In the first the signs change and the sizes fall to $0$. In the last put two neighbours together: $\left(1
+    explanation: 'In the first the signs change and the sizes fall to $0$. In the last put the first two terms together, then the next two, and so on: $\left(1
       + \frac12\right) - \left(\frac13 + \frac14\right) + \left(\frac15 + \frac16\right) - \cdots$ is of the same kind,
-      and the single terms go to $0$. In the second and in the third the terms do not go to $0$, so the partial sums keep
+      so the partial sums with an even number of terms converge. The single terms go to $0$, so the others converge to the
+      same number. In the second and in the third the terms do not go to $0$, so the partial sums keep
       jumping.'
     lean:
       status: certified
@@ -59,7 +60,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'After an odd number of terms the partial sum is too large, after an even number it is too small, because
+    explanation: 'After an odd number of terms the partial sum is too large, after an even number it is too small. For the
+      steps get strictly shorter, so the sums $S_1, S_3, \dots$ really fall and $S_2, S_4, \dots$ really rise, and
       $S$ lies strictly between two neighbours. So $S_8 < S < S_7$. The distance from $S_7$ to $S$ is less than one step,
       $b_8$. The last one is not always true: for $b_n = \frac1{2^n}$ the value is $\frac13$, and $\frac{b_1}2 = \frac14$.'
     lean:
@@ -92,12 +94,12 @@ piles:
     - ''
     - Do the sizes have a finite sum?
     - ''
-    - Do five missing terms at the beginning change anything?
+    - The sizes are those of the sum of all $\frac1n$ without the first five. Does this change whether they have a finite sum?
     answer:
     - 0
     - 2
     explanation: The sizes in the first are $\frac1{n^2}$, in the third $\frac1{2^n}$, and both have a finite sum. In the
-      second and in the fourth the sizes are $\frac1{\sqrt n}$ and $\frac1{n + 5}$, and their sums pass every bound. But
+      second and in the fourth the sizes are $\frac1{\sqrt n} \ge \frac1n$ and $\frac1{n + 5} \ge \frac1{6n}$, and their sums pass every bound. But
       the two sums themselves have a value, because the signs change and the sizes fall to $0$. So there every number is
       the value of some order.
     lean:
@@ -137,8 +139,8 @@ piles:
   title: Products
   show: 2
   place: after "geometric mean"
-  note: '*Go along a diagonal.* Write down the products $a_ib_k$ in which $i + k$ is the same, and ask what they have in
-    common. How many are there, and how large is each?'
+  note: '*Which products are added?* In the product of two sums go along a diagonal: write down the products $a_ib_k$ in which $i + k$ is the same, and ask what they have in
+    common. How many are there, and how large is each? If the terms are multiplied one by one, only the products $a_ib_i$ occur.'
   items:
   - id: dev.ana.series.rearrangement.the-head-start/value-of-the-product
     marks: {purpose: product-of-two-sums, capability: apply, about: [ana.series.cauchy-product], needs: [], world: numbers,
@@ -151,7 +153,7 @@ piles:
     answer:
     - 9
     - 4
-    explanation: In $(1 + q + q^2 + \cdots)^2$ there are $n + 1$ products $q^n$. So the first sum is $\frac1{(1 - q)^2}$
+    explanation: In $(1 + q + q^2 + \cdots)^2$ the diagonal with $i + k = n$ has $n + 1$ products $q^iq^k$, and each is $q^n$. So the first sum is $\frac1{(1 - q)^2}$
       with $q = \frac23$, and this is $3^2 = 9$. In the second $q = \frac12$, and the value is $2^2 = 4$.
     lean:
       status: certified
@@ -168,8 +170,9 @@ piles:
       numbers. Must $a_1b_1 + a_2b_2 + a_3b_3 + \cdots$ have a value too?
     answer: false
     explanation: Take $a_n = b_n = \frac{(-1)^n}{\sqrt n}$. Both sums have a value, because the signs change and the sizes
-      fall to $0$. But $a_nb_n = \frac1n$, and the sum of these passes every bound. If one of the two converges absolutely,
-      the answer is yes.
+      fall to $0$. But $a_nb_n = \frac1n$, and the sum of these passes every bound. If moreover one of the two converges absolutely,
+      the answer is yes. For the terms of the other one are bounded, and so the sizes $|a_nb_n|$ lie under a multiple of a
+      sum that has a value.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TheHeadStart.lean

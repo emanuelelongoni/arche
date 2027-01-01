@@ -7,6 +7,8 @@ checks: dev.grp.products.complements.no-copy-inside/checks/
 purpose: >-
   For a reader who knows what a complement is: three ways to show that there is none, by a subgroup that cannot be
   avoided, by the orders of elements and by going through the subgroups of the right order.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement, capability: apply}
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
@@ -99,7 +101,11 @@ One is $\langle r \rangle$. Any other contains a reflection $t$. Multiplication 
 The three subgroups of order four are normal, and each has a complement: take a reflection that does not lie in it. Only $M$ has none.
 :::
 
+::live grp-products/candidates
+
 ::drills candidates
+
+::proofs coset-and-candidates
 
 It is not enough to find a copy of the quotient somewhere in the group. In the quotient $D_4/M$, with four elements, every square is trivial. In $\lbrace e, r^2, s, r^2s \rbrace$ and $\lbrace e, r^2, rs, r^3s \rbrace$ every square is $e$ too. Groups with four elements in which all squares are trivial are isomorphic, so these are two copies of the quotient. But neither is a complement.
 

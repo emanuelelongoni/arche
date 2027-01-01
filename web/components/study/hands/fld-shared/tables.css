@@ -1,0 +1,38 @@
+/* Rows of coordinates, and signs that keep their line. */
+.coords {
+  width: 100%;
+  border-collapse: collapse;
+  font-feature-settings: "tnum", "lnum";
+}
+.page .plate .coords :is(th, td) {
+  padding: 5px 6px;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.page .plate .coords thead th {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.page .plate .coords th:first-child {
+  text-align: left;
+}
+.coords [data-last] :is(th, td) {
+  background: var(--canopy-tint);
+}
+.keep,
+.four > span {
+  white-space: nowrap;
+}
+.eqs {
+  display: grid;
+  gap: 5px;
+}
+.page .plate .eqs p {
+  margin: 0;
+}
+.eqs [data-breaks] {
+  color: var(--miss);
+}

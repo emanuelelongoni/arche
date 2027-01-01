@@ -4,6 +4,8 @@ title: Can an element be put together from fractions?
 status: draft
 commission: the reading "what-can-be-glued" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.glue.three-ways/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -77,6 +79,8 @@ A power $f^K$ is zero at the same points as $f$, since a prime ideal that contai
 :::
 
 ::drills whole
+
+::live ring-spec/three-ways
 
 ## When the pieces are not known to be one thing
 
@@ -158,6 +162,8 @@ So $s = \frac{b_j}{g_j} = s_j$ in $R_{f_j}$. This is [the element][^picture] tha
 *There is no other.* Let $s$ and $s'$ both do it, and let $t = s - s'$. Then $\frac t1 = 0$ in each $R_{f_i}$, so some power of $f_i$ kills $t$. One exponent $K \ge 1$ is good for all $i$. And $1$ is a combination of the $f_i^K$, so $1 \cdot t = 0$.
 
 ::drills glue
+
+::live ring-spec/repair
 
 ## Infinitely many pieces
 

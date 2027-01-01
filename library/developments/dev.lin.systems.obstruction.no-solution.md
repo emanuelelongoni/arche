@@ -3,6 +3,8 @@ id: dev.lin.systems.obstruction.no-solution
 title: What prevents a system from being solvable?
 status: draft
 mathematics: dev.lin.systems.obstruction.no-solution/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 commission: no-solution in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why a system over a field has a solution unless some
@@ -50,6 +52,8 @@ Keep the table, but let the last column have the sum $18$. Which combinations $y
 Let $y$ take the rows $p_1, p_2, p_3$ times and the columns $q_1, q_2, q_3$ times. The unknown in row $i$ and column $j$ is then counted $p_i + q_j$ times. This is $0$ for all $i$ and $j$ only if all $p_i$ are one number $p$ and all $q_j$ are $-p$. So up to a factor there is only one combination to test, rows minus columns. It gives $45 - 45 = 0$. So there is such a table, if the theorem is true, and we know this without having found one.
 :::
 
+::live lin-systems/own-table
+
 ::drills combine
 
 ## First proof: let elimination look for it
@@ -89,6 +93,8 @@ This proof gives more than was asked. One does not have to test every $y$ with $
 If you expected another reason, where would it have to show in the reduced matrix?
 :::
 
+::live lin-systems/own-lines
+
 ::drills record
 
 ## Second proof: separate a point from a space
@@ -111,6 +117,8 @@ In the small system $U$ consists of all $b$ with $b_3 = 2b_1 + b_2$, a plane. Th
 ::drills separate
 
 ## What does each proof give?
+
+::proofs two-proofs
 
 The first proof is a procedure. It produces the combinations that must be tested, once and for all right sides. But it needs a matrix, with finitely many rows to work through.
 

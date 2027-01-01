@@ -4,6 +4,8 @@ title: When does a power minus a number factor?
 status: draft
 commission: the reading "power-minus-number" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.capelli.minus-four/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -44,6 +46,8 @@ It is surprising that there is no third reason, for no exponent and *over no fie
 For $a = -4$ this gives the claim of the opening. The number $-4$ is no square, since it is negative. For an odd prime number $q$ it is no $q$th power of a rational number, since the prime number $2$ occurs exactly twice in $4$. So the first reason never applies. And $-4 = -4 \cdot 1^4$, so the second applies whenever $4$ divides $n$.
 
 ::drills reasons
+
+::live ring-factoring/own-power
 
 ## One prime number
 
@@ -107,7 +111,9 @@ $$a = -\frac{x^2}{y^2} = -4x^4 .$$
 Conversely let $a = -4x^4$ with $x$ in $K$. As $a$ is no square, $a \ne 0$, so $2x \ne 0$. With $y = \tfrac1{2x}$ both equations hold.
 :::
 
-*We did not guess the number $-4$. It was found by the calculation.* If $a$ is not of this form, $\beta$ is no square, and one can go on.
+*We did not guess the number $-4$. It was found by the calculation.* If $a$ is not of this form, $\beta$ is no square, and one can go on. Now try it over the rational numbers.
+
+::live ring-factoring/own-root
 
 :::pause
 For the next step we also have to know that $\beta$ is not $-4\gamma^4$ with $\gamma$ in the larger field, if $a$ is not of the form $-4x^4$. Why is this so?

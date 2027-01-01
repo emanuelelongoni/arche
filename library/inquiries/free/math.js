@@ -5,7 +5,7 @@ export const step = (s, [x, y], m = 1) => (s === "a" ? [x + m * y, y] : s === "A
 /** Histories are written from the last step back, so the last letter acts first. */
 export const run = (word, p, m = 1) => [...word].reverse().reduce((q, s) => step(s, q, m), p);
 export const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-/** The only history of two positive whole numbers whose only common divisor is 1, from (1, 1), the last step first. */
+/** The only history of two positive whole numbers whose greatest common divisor is 1, from (1, 1), the last step first. */
 export const past = (x, y) => {
   let w = "";
   while (x !== y) if (x > y) ((x -= y), (w += "a")); else ((y -= x), (w += "b"));
@@ -145,9 +145,13 @@ export const nudge = (m, d) => {
 };
 // ---- what the other pieces say
 export const lists = [["a", "aaba", "baab"], ["ab", "abb"], ["aba", "bab", "abab"], ["a", "ab", "bb"]];
-export const bricksSay = (top, low) => {
+/** Whether one of the bricks of the list can be the first one of the empty row, beside a row that is not empty. */
+export const canBegin = (row, list) => list.some((b) => b !== row[0] && over(row.join(""), b) !== null);
+/** `list` holds the bricks that there are. Without it, nothing is said about whether one of them fits. */
+export const bricksSay = (top, low, list) => {
   if (!top.length && !low.length) return "Lay a brick above and a different one below.";
   const s = top.join(""), t = low.join(""), o = over(s, t);
+  if ((!s || !t) && list && !canBegin(s ? top : low, list)) return "No other brick fits at the beginning of the empty row. Take a brick back or begin again.";
   if (!s || !t) return `Now lay another brick ${s ? "below" : "above"}.`;
   return o === "" ? `Both rows are ${s}. It can be read in two ways.` : `${o} sticks out ${s.length > t.length ? "above" : "below"}.`;
 };

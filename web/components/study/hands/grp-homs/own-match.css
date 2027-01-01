@@ -1,0 +1,55 @@
+/* A table of products whose cells only say whether they fit. */
+.fit {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 46px));
+  gap: 4px;
+  justify-content: center;
+}
+.fit button {
+  height: 40px;
+  padding: 0;
+  background: #f3cf9f;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.fit [data-fits] {
+  background: var(--canopy);
+}
+.fit [data-now] {
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+/* An element above, its new name below. */
+.match {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.match button {
+  display: grid;
+  min-width: 58px;
+  padding: 7px 12px;
+  font: inherit;
+  font-feature-settings: "lnum";
+  line-height: 1.35;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.match button::before {
+  content: "↓";
+  grid-row: 2;
+  font-size: 0.8em;
+  color: var(--ink-4);
+}
+.match b {
+  grid-row: 3;
+  color: var(--ink);
+}
+.match button:hover,
+.match [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--canopy);
+}

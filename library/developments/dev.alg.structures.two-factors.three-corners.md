@@ -5,6 +5,8 @@ status: draft
 commission: the reading "two-quotients" of the inquiry "structures" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.structures.two-factors.three-corners/checks/
 mathematics: dev.alg.structures.two-factors.three-corners/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -66,6 +68,8 @@ No. Let there be $n$ elements and $n$ places. If no place holds two elements, th
 
 ::drills table
 
+::live alg-structures/two-remainders
+
 ## What stands at a given place?
 
 Where did the $9$ and the $4$ come from? Look into [the first table][^corner]. The hour $9$ stands in row $1$ and column $0$. The hour $4$ stands in row $0$ and column $1$. So $9a$ stands in row $a$ and column $0$, and $4c$ in row $0$ and column $c$. The sum of both stands in row $a$ and column $c$.
@@ -119,6 +123,8 @@ Take $d = a b^{-1} c$. To find its row, exchange $a$ for $b$, which stands in th
 :::
 
 [In a group three corners give the fourth.][^fourth] The laws of a group are used only to leave out $b b^{-1}$ and $b^{-1} b$. So a step along a row followed by one along a column can be replaced by a step along a column followed by one along a row. Read both ways backwards, and you have the exchange in the other direction. For the relations this says $\alpha \circ \beta = \beta \circ \alpha$. One says that the two *permute*.
+
+::live alg-structures/two-remainders show=corner
 
 [^fourth]: ![fourth]
   The way from $a$ over $b$ to $c$, and in red the way over the fourth corner.

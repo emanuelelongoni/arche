@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-tensor" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.universal.place-for-pairs/checks/
 mathematics: dev.lin.tensors.universal.place-for-pairs/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -46,6 +48,10 @@ So let $\sigma(p, q, r, t)$ be $p\,f(e_1, e_1) + q\,f(e_1, e_2) + r\,f(e_2, e_1)
 So the four products are enough for *all* bilinear maps at once, whatever $W$ is. And none of them is superfluous: with only some of the four, one could not get the others back as linear functions, and each of the four is itself bilinear.
 
 ::drills bilinear
+
+Now a bilinear map of your own. It is known as soon as four numbers are known.
+
+::live lin-tensors/own-bilinear
 
 ## A space made for one purpose
 
@@ -127,6 +133,10 @@ No. If a vector $u' \ne 0$ is held fixed, $u + u'$ is not linear in $u$: for $u 
 :::
 
 ::drills define
+
+Try to break some rules yourself.
+
+::live lin-tensors/own-rule
 
 ## Forget how it was built
 

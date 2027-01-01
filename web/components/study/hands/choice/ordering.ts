@@ -16,5 +16,24 @@ export const levels = (o: Order): number[] => {
   return o.map((_, b) => level(b));
 };
 
+/** Where the things stand in the picture, each level in its own column. */
+export const places = (o: Order): [number, number][] => {
+  const level = levels(o);
+  return o.map((_, i) => {
+    const row = level.flatMap((l, j) => (l === level[i] ? [j] : []));
+    return [62 + 129 * level[i], 105 + 66 * (row.indexOf(i) - (row.length - 1) / 2)];
+  });
+};
+
+/** The height at which an arrow passes the columns between its ends: clear of every thing there, with as little way up and down as possible. */
+export const lane = (o: Order, a: number, b: number): number => {
+  const [at, level] = [places(o), levels(o)];
+  const between = at.flatMap(([, y], i) => (level[i] > level[a] && level[i] < level[b] ? [y] : []));
+  const [y, v] = [at[a][1], at[b][1]];
+  const way = (h: number) => Math.abs(h - y) + Math.abs(h - v);
+  const free = [y, v, ...between.flatMap((h) => [h - 33, h + 33])].filter((h) => between.every((g) => Math.abs(h - g) >= 33));
+  return free.reduce((h, g) => (way(g) < way(h) ? g : h));
+};
+
 /** The pairs between which nothing stands: these arrows are drawn. */
 export const direct = (o: Order): [number, number][] => o.flatMap((r, a) => r.flatMap((v, b): [number, number][] => (v && !o.some((_, c) => o[a][c] && o[c][b]) ? [[a, b]] : [])));

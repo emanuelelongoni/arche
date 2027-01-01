@@ -109,7 +109,7 @@ function divide(f, g, p) {
 }
 const gcd = (f, g, p) => (g.length ? gcd(g, divide(f, g, p)[1], p) : f);
 const times = (f, g, m, p) => { const r = Array(Math.max(0, f.length + g.length - 1)).fill(0); f.forEach((a, i) => g.forEach((b, j) => (r[i + j] = (r[i + j] + a * b) % p))); return divide(trim(r), m, p)[1]; };
-/** The degrees of the irreducible factors modulo p, or undefined if there is a double root. */
+/** The degrees of the irreducible factors modulo p, or undefined if there is a multiple root. */
 export function degrees(f, p) {
   let g = trim([...f].reverse().map((c) => mod(c, p)));
   if (gcd(g, trim(g.map((c, i) => (c * i) % p).slice(1)), p).length !== 1) return undefined;

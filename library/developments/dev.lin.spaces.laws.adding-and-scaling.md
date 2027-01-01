@@ -5,6 +5,8 @@ status: draft
 commission: the reading "laws-and-examples" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.laws.adding-and-scaling/checks/
 mathematics: dev.lin.spaces.laws.adding-and-scaling/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -12,7 +14,9 @@ Choose two whole numbers and write one under the other. Below them write their s
 
 Let me see only the seventh. I multiply it by $11$, and that is the sum of all ten.
 
+:::live lin-spaces/own-list-said
 Somebody who starts with $2$ and $1$ gets $2, 1, 3, 4, 7, 11, 18, 29, 47, 76$. The seventh is $18$, and the sum is $198 = 11 \cdot 18$. Try it with numbers of your own, negative ones if you like.
+:::
 
 It never fails. But there are infinitely many ways to start, and nobody has tried them all.
 
@@ -40,6 +44,8 @@ Let $x$ and $y$ be any numbers. The list $xE + yF$ is good, and it starts with $
 Now the trick. The first ten terms of $E$ add up to $55$, and its seventh term is $5$. Those of $F$ add up to $88$, and its seventh term is $8$. So it works for $E$ and for $F$. For $xE + yF$ the sum of ten terms is $55x + 88y$, and the seventh term is $5x + 8y$. Since $55x + 88y = 11(5x + 8y)$, it works for all.
 
 We could have taken two other lists, for instance those that start with $1, 1$ and with $1, 2$. What matters is that all the others can be made of them.
+
+::live lin-spaces/own-list
 
 :::note
 *Two instead of infinitely many.* For $E$ and $F$ we only did sums. What made it a proof was that both sides of the claim go along with adding and with multiplying.
@@ -210,6 +216,8 @@ So the powers of $4$ and the powers of $8$ are good lists. And every good list h
 Now add ten terms of the second list: $s = 1 + 8 + 8^2 + \dots + 8^9$. Multiply by $8$. Every term moves up by one. The last becomes $8^{10}$, and [the picture shows][^round] that this is $1$, which was the first. So the ten terms are the same as before, and $8s = s$. Then $7s = 0$, and therefore $s = 0$. The same works with $4$, since $4^5 = 1024 = 11 \cdot 93 + 1$, and so $4^{10} = 1$ too. So both sums are $0$, and "the sum of the first ten" is a linear map. It is $0$ on every good list.
 
 That is where the eleven comes from. Among the eleven remainders all good lists are made of two lists of powers, and these run in circles. After ten steps both are home, the powers of $4$ even for the second time, and on the way each adds up to nothing. It works for *any* ten terms in a row, for they are the beginning of another good list.
+
+::live lin-spaces/own-list show=rounds
 
 This explains why $11$ divides the sum. It does not yet explain why the quotient stands in the seventh place. That is a question for the end of the page.
 

@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One factor for all
+  ask: 'Why does a linear map of a space with a finite basis to itself multiply all volumes by one and the same number, and why does this number not depend
+    on a basis?'
+  say: 'If one applies $T$ first and then a volume, the result is again a volume, and all volumes are multiples of one. So nothing can happen but a multiplication
+    by one number, the determinant of $T$. It is described by what $T$ does to volumes, without a basis. So the matrices of $T$ in all bases have this determinant.'
+- part: The map was a multiplication
+  ask: 'How does one see without multiplying out that $(a^2 - 2b^2)(c^2 - 2d^2)$ is again of the form $x^2 - 2y^2$?'
+  say: 'Multiplication by $a + b\sqrt2$ is a linear map on the numbers $x + y\sqrt2$ with rational $x$ and $y$, and its determinant is $a^2 - 2b^2$. Two
+    multiplications in a row are the multiplication by the product, and the determinants are multiplied.'
+- part: Two maps in a row
+  ask: 'Why is $\det(ST) = \det S \cdot \det T$?'
+  say: 'First $T$ multiplies every volume by $\det T$, and then $S$ by $\det S$. So the product does for $ST$ what the determinant of $ST$ does, and there
+    is only one such number.'
+- part: One vector at a time
+  ask: 'What does the trace of a linear map do to volumes?'
+  say: 'Apply $T$ to one vector at a time, and add up the volumes. The result is again a volume, so it is a multiple of the old one, and the factor is the
+    trace. It is the sum of the diagonal entries in every basis. For real spaces it says how fast a volume begins to grow, if each vector $v$ moves to $v
+    + t\,Tv$.'
+- part: Two different spaces
+  ask: 'Why has a linear map between two different spaces of the same finite dimension no determinant? What can one still ask?'
+  say: 'One would measure before with one unit and afterwards with another, and nothing connects the two. In other bases the determinant of the matrix gets
+    a factor other than $0$. So one can still ask whether it is $0$. A number comes out as soon as a volume other than $0$ is chosen on each of the two
+    spaces.'

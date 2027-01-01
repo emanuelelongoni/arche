@@ -4,6 +4,8 @@ title: Can unique factorisation be repaired by admitting denominators?
 status: draft
 commission: the reading "what-denominators-repair" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.cut.one-point-removed/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -97,6 +99,8 @@ Compare with your guess.
 
 ::drills circle
 
+::live ring-circle/own-cut
+
 ## The same for numbers
 
 Back to the ring $R$ of all $a + bw$ with $w^2 = -5$. We want to show that in $R[\tfrac12]$ every ideal has one generator. In $T$ we knew all ideals. Here we use a smallest element, as [for the numbers with $\sqrt{-19}$][^nineteen].
@@ -116,6 +120,8 @@ So $\lvert 2y \rvert$ lies between $0.76$ and $1$, and $2y$ has a distance less 
 :::
 
 Now $2\beta$ is in $I$ as well, and $\tfrac{2\beta}\alpha = 2z$ lies near a point of $R$. By the first step $2\beta$ is a multiple of $\alpha$. So in every case *$2\beta$ is a multiple of $\alpha$*. In $R[\tfrac12]$ this says that $\beta$ is a multiple of $\alpha$. So $\alpha$ alone generates what becomes of $I$.
+
+::live ring-near/own-quotient ring=five
 
 :::atom ring.factors.five-half | Admit the half, and factorisation is unique
 Let $w = \sqrt{-5}$ and let $R$ be the ring of all $a + bw$ with integers $a$ and $b$. Every ideal of $R[\tfrac12]$ has one generator, so factorisation in $R[\tfrac12]$ is unique. The numbers $1 + w$, $1 - w$, $3 + w$ and $3 - w$ are prime in $R[\tfrac12]$.

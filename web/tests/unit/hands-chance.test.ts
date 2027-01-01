@@ -3,14 +3,48 @@ import { test } from "node:test";
 import { ends as extremes, hour, orbits, shares } from "../../components/study/hands/prob-chance/pairs.ts";
 import { alike, law, mixed, opposed } from "../../components/study/hands/prob-chance/variable.ts";
 import { between, play, right } from "../../components/study/hands/prob-chance/cards.ts";
-import { views } from "../../components/study/hands/prob-chance/buses.ts";
+import { stack, views } from "../../components/study/hands/prob-chance/buses.ts";
 import { ahead, best, ends, mean } from "../../components/study/hands/prob-chance/stakes.ts";
-import { answer, many, START, step, stops } from "../../components/study/hands/prob-chance/dart.ts";
+import { answer, LIMIT, many, START, step, stops } from "../../components/study/hands/prob-chance/dart.ts";
 import { blocks, dust, weight } from "../../components/study/hands/prob-chance/dust.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const no = { red: false, green: false, both: false, swap: false };
 const count = (t: object) => new Set(orbits({ ...no, ...t })).size;
+
+test("no two buses on the beam overlap, and each stays at its number", () => {
+  const X = (v: number) => 20 + 3.1 * v;
+  for (let a = 0; a <= 90; a += 6)
+    for (let b = 0; b <= 90; b += 2)
+      for (let c = 0; c <= 90; c += 2) {
+        const n = [a, b, c];
+        const { all } = views(n);
+        for (const wide of [n.map(() => 44 / Math.sqrt(3)), n.map((v) => 44 * Math.sqrt(all ? v / all : 0))]) {
+          const low = stack(n.map(X), wide);
+          for (let i = 0; i < 3; i++) {
+            assert.ok(low[i] + wide[i] <= 80);
+            for (let j = 0; j < i; j++) assert.ok(!wide[i] || !wide[j] || Math.abs(X(n[i]) - X(n[j])) >= (wide[i] + wide[j]) / 2 || low[i] >= low[j] + wide[j] || low[j] >= low[i] + wide[i]);
+          }
+        }
+      }
+});
+
+test("the ends of a piece are exact up to the last toss, and a dart without an answer does not count", () => {
+  for (const heads of [true, false]) {
+    let d = step(START, true);
+    while (d.tosses < LIMIT) d = step(d, heads);
+    assert.equal((d.b - d.a) * 2 ** LIMIT, 1);
+    assert.ok(Number.isInteger(d.a * 2 ** LIMIT));
+  }
+  const first = [true, ...Array(LIMIT - 1).fill(false)];
+  let i = 0;
+  const m = many(1 / 2, 3, () => (i < LIMIT ? first[i++] : false));
+  assert.deepEqual(m, { yes: 3, tosses: 3 });
+});
+
+test("no end of a piece lies between a mark of the slider and the rounded number for it", () => {
+  for (let k = 1; k < 200; k++) assert.equal(BigInt(Math.floor((k / 200) * 2 ** LIMIT)), (BigInt(k) << BigInt(LIMIT)) / 200n);
+});
 
 test("the orbits on 36 pairs of dice", () => {
   assert.equal(count({}), 36);

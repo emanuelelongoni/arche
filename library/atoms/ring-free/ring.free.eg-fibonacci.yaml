@@ -14,24 +14,24 @@ body: |-
   $$X^n=F_nX+F_{n-1}+q_n\cdot(X^2-X-1).$$
   For $n=1$ take $q_1=0$. If it holds for $n$, multiply by $X$ and replace $X^2$ by $X+1+(X^2-X-1)$. This gives $X^{n+1}=(F_n+F_{n-1})X+F_n+(Xq_n+F_n)(X^2-X-1)$.
 
-  Now let $S$ be any ring and $s\in S$ with $s^2=s+1$. The integers have exactly one homomorphism to $S$, and its values commute with $s$. So there is a homomorphism $\mathbb Z[X]\to S$ with $X\mapsto s$, and it gives
+  Now let $S$ be any ring and $s\in S$ with $s^2=s+1$. There is exactly one ring homomorphism from $\mathbb Z$ to $S$. It must send $0$ to $0$, a number $m>0$ to the sum of $m$ ones and $-m$ to the negative of this, and this map $m\mapsto m\cdot1$ respects sums, and products by the distributive laws. By the same laws $(m\cdot1)s=ms=s(m\cdot1)$, so its values commute with $s$. So there is a homomorphism $\mathbb Z[X]\to S$ with $X\mapsto s$, and it gives
   $$s^n=F_ns+F_{n-1}\qquad(n\ge1).$$
 
   *Real numbers*
 
-  The numbers $\alpha=\frac{1+\sqrt5}2$ and $\beta=\frac{1-\sqrt5}2$ satisfy $s^2=s+1$. Subtracting $\beta^n=F_n\beta+F_{n-1}$ from $\alpha^n=F_n\alpha+F_{n-1}$ gives $F_n=\dfrac{\alpha^n-\beta^n}{\sqrt5}$.
+  The numbers $\alpha=\frac{1+\sqrt5}2$ and $\beta=\frac{1-\sqrt5}2$ satisfy $s^2=s+1$. For $n\ge1$, subtracting $\beta^n=F_n\beta+F_{n-1}$ from $\alpha^n=F_n\alpha+F_{n-1}$ gives $\alpha^n-\beta^n=F_n(\alpha-\beta)=F_n\sqrt5$, so $F_n=\dfrac{\alpha^n-\beta^n}{\sqrt5}$. For $n=0$ this holds too, as $\alpha^0-\beta^0=0=F_0$.
 
   *Matrices*
 
-  The matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ satisfies $A^2=\begin{pmatrix}2&1\\1&1\end{pmatrix}=A+1$, where $1$ is the identity matrix. So $A^n=\begin{pmatrix}F_n+F_{n-1}&F_n\\F_n&F_{n-1}\end{pmatrix}=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$.
+  The matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ satisfies $A^2=\begin{pmatrix}2&1\\1&1\end{pmatrix}=A+1$, where $1$ is the identity matrix. So for $n\ge1$ we have $A^n=\begin{pmatrix}F_n+F_{n-1}&F_n\\F_n&F_{n-1}\end{pmatrix}=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$.
 
   *Residues modulo 11*
 
-  In $\mathbb Z/11$ both $4$ and $8$ satisfy $s^2=s+1$, because $16=5=4+1$ and $64=9=8+1$ there. So $8^n-4^n=4F_n$. Since $4^5=1024=1$ and $8^{10}=(8^5)^2=(-1)^2=1$, the residue of $4F_n$ does not change if $n$ grows by $10$. The same holds for $F_n$, since $3\cdot4=1$. Indeed $F_{10}=55=0$ and $F_{11}=89=1$ modulo $11$.
+  In $\mathbb Z/11$ both $4$ and $8$ satisfy $s^2=s+1$, because $16=5=4+1$ and $64=9=8+1$ there. So $8^n-4^n=4F_n$ for $n\ge1$, and for $n=0$ we have $8^0-4^0=0=4F_0$. Since $4^5=1024=1$ and $8^{10}=(8^5)^2=(-1)^2=1$, the residue of $4F_n$ does not change if $n$ grows by $10$. The same holds for $F_n$, since $3\cdot4=1$. Indeed $F_{10}=55=0$ and $F_{11}=89=1$ modulo $11$.
 
   *Maps on sequences*
 
-  Let $V$ be the abelian group of all integer sequences $(a_0,a_1,\ldots)$ with $a_{n+2}=a_{n+1}+a_n$ for all $n\ge0$, and let $D:V\to V$ drop the first entry. Then $D^2=D+1$ in $\operatorname{End}(V)$. So $D^n=F_nD+F_{n-1}$, and the first entry on both sides gives $a_n=F_na_1+F_{n-1}a_0$ for every such sequence and all $n\ge1$.
+  Let $V$ be the abelian group of all integer sequences $(a_0,a_1,\ldots)$ with $a_{n+2}=a_{n+1}+a_n$ for all $n\ge0$, and let $D:V\to V$ drop the first entry. Sequences are added entry by entry, and $V$ contains sums and negatives of its elements. If a sequence is in $V$, so is the one without its first entry, and dropping the first entry respects sums. So $D$ is an additive map. Then $D^2=D+1$ in $\operatorname{End}(V)$, since $a_{k+2}=a_{k+1}+a_k$ in every place $k$. So $D^n=F_nD+F_{n-1}$ for $n\ge1$, and the first entry on both sides gives $a_n=F_na_1+F_{n-1}a_0$ for every such sequence and all $n\ge1$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -46,10 +46,10 @@ requires:
 relations:
 - relation: illuminates
   target: ring.free.universal
-  reason: An identity between polynomials is an instruction that every ring can carry out.
+  reason: An identity between polynomials with integer coefficients stays true if any element of any ring is put in place of X.
 - relation: illuminates
   target: mod.operator.structure
-  reason: Sequences form a module over the polynomials through the shift.
+  reason: The integer sequences with a_{n+2} = a_{n+1} + a_n form a module over ℤ[X] in which X drops the first entry.
 parts:
 - id: one-computation
   title: One computation
@@ -65,6 +65,5 @@ lean:
   path: lean/Arche/Lessons/First/W6Polynomials/Fibonacci.lean
   declaration: Arche.Lessons.First.W6Polynomials.Fibonacci.fibonacci
   scope: 'All five sections: the identity in ℤ[X] by the induction of the prose, its transport to every ring by
-    the certified ring.free.universal, and the formulas for real numbers, for the integer matrix A, modulo 11 with
-    the period 10, and for the integer sequences through the map D. The numbers F_n are Mathlib''s Nat.fib, with
+    the certified ring.free.universal, and the formulas for real numbers, for the integer matrix A, modulo 11 with the period 10 (for n ≥ 1; the case n = 0 is the calculation in the text, and that no smaller number is a period is not part of it), and for the integer sequences through the map D. The numbers F_n are Mathlib''s Nat.fib, with
     the recursion and the listed values checked.'

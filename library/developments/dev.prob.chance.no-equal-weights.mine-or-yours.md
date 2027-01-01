@@ -28,7 +28,7 @@ Begin with something harmless. Draw both numbers from $1, 2, \dots, n$, all with
 :::pause
 Keep $k = 1\,000\,000$ and let $n$ grow. What happens to this chance? And what is the chance that you win if we have *not yet* looked at any number?
 +++
-$1 - \frac kn$ tends to $1$. So for this one number $k$ I am right to give up if $n$ is large enough.
+$1 - \frac kn$ tends to $1$. So if $n$ is large enough, I can say of this one number $k$ that you win, and the chance that I am wrong is as small as I like. But it is never $0$.
 
 Before anybody looks, there are $n^2$ pairs of numbers, all equally likely. In $n$ of them both numbers are equal. The others go in twos, $(a, b)$ with $(b, a)$, and you win in one of each two. So you win with the chance $\frac{n^2 - n}{2n^2} = \frac12 - \frac1{2n}$, always less than one half.
 :::
@@ -67,7 +67,7 @@ Then $P$ is given by its weights: they have the sum $1$, and $P(A)$ is the sum o
 If $\Omega$ is infinite, the weights are not all equal.
 :::
 
-The part about weights holds for a simple reason. The set $A$ is the union of its single elements, and these can be listed. So the rule for sequences adds them up. Conversely, if weights are given and $A$ is cut into $A_1, A_2, \dots$, one may add the weights of $A$ in groups, first within each $A_i$ and then over $i$. [This is allowed because no weight is negative.](/read/dev.ana.exchange.double-sum.coins-and-debts)
+The part about weights holds for a simple reason. First, the empty set has the chance $0$: put the empty set again and again after $\Omega$, and the sum must still be $1$. Now the set $A$ is the union of its single elements, and these can be listed, with empty sets after them if there are only finitely many. So the rule for sequences adds them up. Conversely, if weights are given and $A$ is cut into $A_1, A_2, \dots$, one may add the weights of $A$ in groups, first within each $A_i$ and then over $i$. [This is allowed because no weight is negative.](/read/dev.ana.exchange.double-sum.coins-and-debts)
 
 A set of outcomes that is finite or can be listed, with weights of the sum $1$, is called a *discrete* or *countable probability space*.
 
@@ -78,10 +78,10 @@ If the weights are not equal, the road can be endless without any trouble. [Lay 
 [^heaps]: ![heaps]
   Above: heaps that halve. All the sand finds a place. Below: equal heaps on the first $5$, the first $10$ and the first $20$ numbers. The more numbers, the thinner the layer, and in the limit nothing is left at any single place.
 
-This is a real draw. Toss a fair coin until heads comes for the first time, and let the number of tosses be the outcome. The first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only. So the number $n$ has the chance $\frac1{2^n}$. These weights are called the *geometric distribution*.
+This is a real draw. Toss a fair coin, each time independently of all other tosses, until heads comes for the first time, and let the number of tosses be the outcome. Imagine that one goes on tossing after that. Then the first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only. So the number $n$ has the chance $\frac1{2^n}$. These chances have the sum $1$, so for the case that heads never comes only the chance $0$ is left. These weights are called the *geometric distribution*.
 
 :::pause
-We play our game with this draw, and now I look at my number and it is $k$. How likely is it that yours is larger, if no toss of yours depends on mine? For which $k$ would I give up?
+We play our game with this draw, and now I look at my number and it is $k$. How likely is it that yours is larger, if your tosses are independent of mine? For which $k$ would I give up?
 +++
 Yours is larger if your first $k$ tosses are all tails. This has the chance $\frac1{2^k}$, so I am never sure that you win. With $k = 1$ I may give up, for I cannot win. But already with $k = 2$ you beat me with the chance $\frac14$, and I beat you with the chance $\frac12$. With my million I would be delighted.
 :::
@@ -94,7 +94,7 @@ Yours is larger if your first $k$ tosses are all tails. This has the chance $\fr
 
 Where did the equal weights come from? On a die they come from symmetries. If a group of symmetries that change no chance carries each outcome to every other one, [then all outcomes are equally likely](/read/dev.prob.chance.symmetry.nine-or-ten).
 
-The integers $\dots, -2, -1, 0, 1, 2, \dots$ have such symmetries, too. A shift $x \mapsto x + a$ carries $x$ wherever we like. What breaks here? *The last step, where $1$ is divided by the number of outcomes.* Now the theorem works against us: a probability that no shift changes would have equal weights, and there is none.
+The integers $\dots, -2, -1, 0, 1, 2, \dots$ have shifts. A shift $x \mapsto x + a$ carries $x$ wherever we like. Suppose that no shift changes a chance. As for the die, all weights must then be equal. What breaks here? *The last step, where $1$ is divided by the number of outcomes.* Now the argument works against us: a probability that no shift changes would have equal weights, and there is none.
 
 :::pause
 Let a group move the elements of a set that can be listed. For which groups is there no probability at all that they leave unchanged? Look at the orbits.
@@ -130,7 +130,7 @@ For each $n$ the unit of sand is all there, but it is spread over $n$ places. A 
 
 So "half of all numbers are even" is a true sentence about shares. It is not the chance of an event for some draw with equal weights.
 
-One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then one *can* give every set of positive whole numbers a chance, in such a way that no shift changes any chance. [For this one gives a limit also to bounded sequences that have none](/read/dev.ana.duality.banach-limit.never-settles); the proof does not tell how to write it down. We keep the rule. Without it our game would be strange: both of us would know already now that after looking we shall feel sure to lose.
+One can choose to give up the rule for sequences, and only ask for sums of finitely many events. Then one *can* give every set of positive whole numbers a chance, in such a way that no shift changes any chance. [For this one gives a limit also to bounded sequences that have none](/read/dev.ana.duality.banach-limit.never-settles), and in such a way that the limit of a sum is the sum of the limits and that a shift of the sequence changes no limit. The chance of $A$ is then the limit that is given to the sequence which is $1$ on $A$ and $0$ elsewhere. The proof linked here uses a form of the axiom of choice and does not tell how to write such a limit down. We keep the rule. Without it our game would be strange. Every number up to $k$ together would have the chance $0$, for each $k$. So if each of us, after looking, leaves the chances for the other number as they were, we both know already now that after looking we shall feel sure to lose.
 
 ::drills shares
 
@@ -138,7 +138,7 @@ One can choose to give up the rule for sequences, and only ask for sums of finit
 
 Neither of us. There is no such draw, and from an impossible assumption one can prove anything, also that each of us wins.
 
-One can even watch the game destroy itself. Suppose that yours is larger with the chance $1$, *whatever* $k$ I find. What do I know before I look? I have to add over all $k$ the chance that I find it, times $1$. The sum is $1$, so yours is surely larger. You do the same, and mine is surely larger. Both cannot be. *To go from "whatever I may see" to "before I look", one adds along a sequence.* That step is the rule that an equal draw breaks.
+One can even watch the game destroy itself. Let the two numbers be drawn independently, with the rule for sequences. Suppose that yours is larger with the chance $1$, *whatever* $k$ I find. What do I know before I look? I have to add over all $k$ the chance that I find it, times $1$. The sum is $1$, so yours is surely larger. You do the same, and mine is surely larger. Both cannot be. *To go from "whatever I may see" to "before I look", one adds along a sequence.* That step is the rule that an equal draw breaks.
 
 :::recall guess
 If your answer was "nobody", ask yourself what you had against the game. It was not that people cannot name huge numbers. *There are no weights for it.* You wrote:
@@ -153,18 +153,18 @@ Here is a game that begins almost like ours. I write two different positive whol
 :::pause yes
 You know nothing about how I choose my numbers. Is there a way to be right with a chance above one half, whatever I have written?
 +++
-Yes, and the heaps that halve are all you need. Before you look, toss a coin until heads comes, and let $T$ be the number of tosses. If the card shows a number that is at most $T$, say "the other one is larger". If it shows more than $T$, say "smaller".
+Yes, and the heaps that halve are all you need. Before you look, toss a fair coin until heads comes, independently of everything else, and let $T$ be the number of tosses. If the card shows a number that is at most $T$, say "the other one is larger". If it shows more than $T$, say "smaller".
 
 Let my numbers be $a < b$. If $T$ is less than both, you say "smaller" in any case, and you are right for one card of the two. If $T$ is at least $b$, you always say "larger", and again you are right for one of the two. But if $a \le T < b$, you are right *whichever* card you see. So your chance is
 $$\frac12 + \frac12\,P(a \le T < b) ,$$
 and this is more than $\frac12$, because $T = a$ has a chance above zero.
 :::
 
-So toss a coin until heads comes, let $T$ be the number of tosses, and then look at your card. Say "larger" exactly if your card shows at most $T$. Here it is tested on any two numbers.
+So toss a fair coin until heads comes, let $T$ be the number of tosses, and then look at your card. Say "larger" exactly if your card shows at most $T$. Here you can test it on any two different numbers from $1$ to $9$.
 
 ::live prob-chance/own-cards
 
-If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. Both draws in the game are your own. The coin that chooses the card has to be fair. But $T$ does not need equal weights, only a chance above zero for every number. *An endless list cannot give all numbers the same positive chance. But it can give every number some positive chance, and this is enough to win.*
+If my numbers are near a million, your advantage is unimaginably small. It is never zero, even if I know your rule. Nobody had to assume anything about my numbers. Both draws in the game are your own. The calculation uses that the coin that chooses the card is fair, and that $T$ is independent of it. But $T$ does not need equal weights. With such a coin you win against every pair of numbers exactly if $T$ has a chance above zero for every number. *An endless list cannot give all numbers the same positive chance. But it can give every number some positive chance, and this is enough to win.*
 
 ::drills cards
 
@@ -178,7 +178,7 @@ $$1 = c + c + c + \cdots .$$
 If $c = 0$, the right side is $0$. If $c > 0$, choose a whole number $m > \frac1c$. The first $m$ terms have the sum $mc > 1$, and the others are not negative. So the right side is larger than $1$. Both are impossible.
 :::
 
-With infinitely many outcomes an average is an infinite sum, too. [Which rules for finite sums does it keep?](/read/dev.prob.chance.tail-sum.double-until-you-win) And there are chances on sets that cannot be listed. [There each single outcome can have the chance zero, without any contradiction.](/read/dev.prob.chance.endless.whatever-comes)
+With infinitely many outcomes in a list an average is an infinite sum, too, and it need not exist. [Which rules for finite sums does it keep?](/read/dev.prob.chance.tail-sum.double-until-you-win) And there are chances on sets that cannot be listed. [There each single outcome can have the chance zero, without any contradiction.](/read/dev.prob.chance.endless.whatever-comes)
 
 ## What to take with you
 
@@ -188,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before you use a chance, ask whether it exists. Weights on a list must have the sum $1$.
 - Equal weights on an endless list are too little if they are zero, and too much if they are not.
 - What counts is not how many outcomes an event has, but how much weight lies on them.
-- The share of a set of numbers adds up for finitely many sets, and not along a sequence.
+- Shares of sets of numbers add up for finitely many sets of which no two have an element in common. Along a sequence of such sets this can fail.
 - Weights that are all positive do exist, and sometimes this is all that one needs. With them one can even guess which of two unknown numbers is larger, and be right more than half of the time.
 :::
 
@@ -197,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.prob.chance.first-digit
 
 :::write two-envelopes proof | The other envelope
-There are two envelopes, and one holds twice as many coins as the other. You are given one of them, each with the chance $\frac12$. You open it and find $a$ coins. You think: "The other one holds $2a$ or $\frac a2$ coins, each with the chance $\frac12$. On average that is $\frac54a$, more than I have. So I should change." But you would think so for every $a$, and then you need not even open the envelope. And the owner of the other envelope thinks the same.
+There are two envelopes, and one holds twice as many coins as the other. Whatever amounts were prepared, a fair coin then decides which of the two you get. You open it and find $a$ coins. You think: "The other one holds $2a$ or $\frac a2$ coins, each with the chance $\frac12$. On average that is $\frac54a$, more than I have. So I should change." But you would think so for every $a$, and then you need not even open the envelope. And the owner of the other envelope thinks the same.
 
 Suppose that the smaller amount is always one of $1, 2, 4, 8, \dots$, and that it is $2^k$ with the chance $w_k$, for $k = 0, 1, 2, \dots$
 
@@ -209,13 +209,13 @@ Suppose that the smaller amount is always one of $1, 2, 4, 8, \dots$, and that i
 +++ hint
 (a) Which pair of amounts was prepared, and which of the two envelopes did you get?
 +++ hint
-(b) "Each with the chance $\frac12$" means that the two chances in (a) are equal.
+(b) "Each with the chance $\frac12$" means that the two chances in (a) are equal and not $0$.
 +++
 (a) The other envelope holds more if the pair $2^k, 2^{k+1}$ was prepared and you got the smaller amount: $\frac12w_k$. It holds less if the pair $2^{k-1}, 2^k$ was prepared and you got the larger one: $\frac12w_{k-1}$.
 
-(b) Both cases are equally likely exactly if $w_k = w_{k-1}$. If this holds for every $k \ge 1$, all weights are equal. But there are infinitely many of them, so their sum is not $1$. Hence the thought is wrong for at least one amount, whatever the weights are. *Its first line is the impossible draw in disguise: it takes all powers of two to be equally likely.*
+(b) If $w_k = w_{k-1} = 0$, one never finds $2^k$ coins. Otherwise, if one finds them, both cases are equally likely exactly if $w_k = w_{k-1}$. If this holds for every $k \ge 1$, all weights are equal. But there are infinitely many of them, so their sum is not $1$. Hence the thought is wrong for at least one amount, whatever the weights are. *Its first line is the impossible draw in disguise: it takes all powers of two to be equally likely.*
 
-(c) Among the draws in which you find $2^k$, "more" and "less" have the chances $\frac12w_k$ and $\frac12w_{k-1} = w_k$. So "less" is twice as likely as "more". If one changes, the average gain is a positive multiple of $1 \cdot 2^k - 2 \cdot 2^{k-1} = 0$. So for these weights it makes no difference for any $k \ge 1$. If you find a single coin, the other envelope holds two, and you change.
+(c) That you find $2^k$ and the other one holds more has the chance $\frac12w_k$, and that it holds less has the chance $\frac12w_{k-1} = w_k$. So among the draws in which you find $2^k$, "more" has the chance $\frac13$ and "less" the chance $\frac23$. If one changes, the average gain is $\frac13 \cdot 2^k - \frac23 \cdot 2^{k-1} = 0$. So for these weights it makes no difference for any $k \ge 1$. If you find a single coin, the other envelope holds two, and you change.
 
-*If the weights fall more slowly, say $w_k = \frac13 \cdot \left(\frac23\right)^k$, then it is good to change for every amount that you may find, for $w_k \cdot 2^k > w_{k-1} \cdot 2^{k-1}$. Here the chances exist, and the riddle comes back. What breaks now is the average: the average amount in an envelope is infinite.*
+*If the weights fall more slowly, say $w_k = \frac13 \cdot \left(\frac23\right)^k$, then it is good to change for every amount that you may find. With one coin this is certain. And for $k \ge 1$ we have $w_k \cdot 2^k = \frac43 \cdot w_{k-1} \cdot 2^{k-1}$, so the gains outweigh the losses. Here the chances exist, and the riddle comes back. What breaks now is the average: already the smaller amount has the average $\frac13 + \frac13 \cdot \frac43 + \frac13 \cdot \left(\frac43\right)^2 + \cdots$, and this is infinite.*
 :::

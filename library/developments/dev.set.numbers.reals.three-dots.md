@@ -5,6 +5,8 @@ status: draft
 commission: the reading "filling-the-gaps" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.reals.three-dots/checks/
 mathematics: dev.set.numbers.reals.three-dots/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -54,6 +56,8 @@ Must a sequence settle if its steps, from each member to the next, become as sma
 +++
 No, this one does not. The steps are $\frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \dots$ But from the $n$th member to the $2n$th there are $n$ steps, and each is at least $\frac{1}{2n}$. So these two members differ by at least $\frac{1}{2}$, however large $n$ is. *Any* two late members must be close, not only neighbours.
 :::
+
+::live set-numbers/settle
 
 ## Take the list as the number
 
@@ -200,7 +204,11 @@ So $1 - 10 d$ is an upper bound. The least one is $1 - d$. Hence $1 - d \le 1 - 
 
 So in *every* ordered field: **if the list has a least upper bound at all, then it is $1$.** Where there are remainders that are smaller than all $\frac{1}{10^n}$, the list has none. For if $d$ is such a remainder, then $1 - d$ is an upper bound below $1$, and so $1$ is not the least. And $1 - d$ is not the least either, since $1 - 10 d$ is one too. Nobody can say *which* little bit is to be left over. One can have a world with tiny remainders. But this does not make $0.999\dots$ a number a little less than $1$. Read as a least upper bound, it is $1$, or it is nothing.
 
+::live set-numbers/leftover
+
 Look once more at the proof. It multiplies by $10$ and compares with what it had. It is the calculation from school! That $x = 1$ follows from $10 x = 9 + x$ was no trick. It was half of a proof. What it lacked was the first line, that there *is* an $x$ with which one may calculate, place by place. And the first half of the table was right to feel that something had been passed over in silence.
+
+::proofs list-and-bound
 
 How much hangs on this line, one sees if the nines go to the other side. Let $y = \dots 999$, with nines to the left without end. Then $10 y + 9 = y$, so $y = -1$. Among the real numbers this is nonsense: the numbers $9, 99, 999, \dots$ do not settle. But is there [another world](/read/dev.nt.digits.expansion.digits-to-the-left) in which they do? If there is, and if one may divide by $9$ in it, then we already know the limit.
 

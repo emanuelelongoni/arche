@@ -43,7 +43,7 @@ The name is misleading, for no bus carries $50$ children, and nobody should expe
   Two weights at $10$ and at $90$. If they are equal, the beam balances at $50$. With $\frac1{10}$ and $\frac9{10}$ it balances at $82$.
 
 :::pause
-Show that $m = E(X)$ is the only number for which $\sum_\omega (X(\omega) - m)\,P(\omega) = 0$. Why does this say "balance"? And why can the balance point never lie outside the values?
+Show that $m = E(X)$ is the only number for which $\sum_\omega (X(\omega) - m)\,P(\omega) = 0$. Why does this say "balance"? And why can the balance point never lie to the right of all values, nor to the left of all?
 +++
 Since the weights have the sum $1$, the sum is $E(X) - m$, and this is $0$ only for $m = E(X)$. The number $X(\omega) - m$ is the lever arm, and the weight pulls down on its side. The pulls to the right and to the left cancel.
 
@@ -104,7 +104,7 @@ The median is $0$ each time. But the sum of the three functions is $(1, 1, 1)$, 
 
 The children say $82$ and the company says $50$. Is it always the children who report more? And by how much?
 
-Let $N(\omega)$ be the number of children on the bus $\omega$. Now the company may give any weights $P(\omega)$ to the buses, as long as $E(N) > 0$. A child is found on the bus $\omega$ in proportion to $N(\omega)\,P(\omega)$. These products have the sum $E(N)$. So the weights of the children are
+Let $N(\omega)$ be the number of children on the bus $\omega$. If the company counts all buses alike and every child is asked once, the bus $\omega$ gets a weight in proportion to $N(\omega)$. But the company may also give other weights $P(\omega)$ to the buses, as long as $E(N) > 0$. Then the answer of each child has to count with the weight $P(\omega)$ of their bus. So in both cases the bus $\omega$ gets a weight in proportion to $N(\omega)\,P(\omega)$. These products have the sum $E(N)$. So, if the children report, all those on the bus $\omega$ together have the weight
 
 $$P'(\omega) = \frac{N(\omega)\,P(\omega)}{E(N)} .$$
 
@@ -140,22 +140,22 @@ Try it with three buses of your own.
 ::live prob-chance/own-buses
 
 :::pause
-Now the company is gone, and you can only ask children. How can you find out the company's average from their answers?
+Now the company is gone. It counted all its buses alike, and you can ask every child once. How can you find out the company's average from the answers?
 +++
 Each child on a bus with $n$ children gets the weight $\frac1n$. Then every bus that carries somebody counts once in all. So do not average the answers, but the numbers $\frac1n$:
 $$\frac{10 \cdot \frac1{10} + 90 \cdot \frac1{90}}{100} = \frac2{100} = \frac1{50} .$$
-This is one divided by the company's average. In general, if $N > 0$, then $E'\bigl(\frac1N\bigr) = \sum_\omega \frac1{N(\omega)} \cdot \frac{N(\omega)\,P(\omega)}{E(N)} = \frac1{E(N)}$.
+This is one divided by the company's average. The same holds for other weights $P$, if all children on the bus $\omega$ together count with the weight $P'(\omega)$ from above, so each of them with $\frac{P(\omega)}{E(N)}$. If $N > 0$, then $E'\bigl(\frac1N\bigr) = \sum_\omega \frac1{N(\omega)} \cdot \frac{N(\omega)\,P(\omega)}{E(N)} = \frac1{E(N)}$.
 
 But a child cannot tell you about a bus that was empty. If there were such buses, their number is lost.
 :::
 
 ## You are always inside
 
-The children's average is not a trick with buses. Whoever asks from inside weighs by size. It has got the name *size bias*, and it is everywhere.
+The children's average is not a trick with buses. Whoever asks every member of every group weighs the groups by size. (Somebody who belongs to two groups answers twice, once for each.) It has got the name *size bias*, and it is everywhere.
 
 *Seminars.* A university can say that its classes are small on average, while most of its students sit in crowded ones. Both can be true at once.
 
-*Waiting.* A tram comes after $5$ minutes, then after $15$, then after $5$, and so on. The average gap is $10$ minutes. You come to the stop in some minute, all minutes being equally likely. You fall into a long gap three times as often as into a short one. So the average gap that people find themselves in is $\frac14 \cdot 5 + \frac34 \cdot 15 = 12.5$ minutes. *It is not that trams hate you.* Long gaps catch more people.
+*Waiting.* A tram comes after $5$ minutes, then after $15$, then after $5$, and so on. The average gap is $10$ minutes. The timetable repeats itself every $20$ minutes. You come to the stop in one of the $20$ minutes of such a period, and all of them are equally likely. You fall into a long gap three times as often as into a short one. So the average gap that people find themselves in is $\frac14 \cdot 5 + \frac34 \cdot 15 = 12.5$ minutes. *It is not that trams hate you.* Long gaps catch more people.
 
 *Friends.* Do your friends have more friends than you? People with many friends are on many lists of friends, so they are counted often. What exactly follows from this, and what does not, is the first problem below.
 
@@ -177,7 +177,7 @@ What would the weight of the outcome $\omega$ have to be?
 Neither of them made a mistake. There are two choices of weights on the same two buses, and the word "average" hides which one is meant. You wrote:
 :::
 
-Here we have only looked at finitely many outcomes. With infinitely many, an average becomes an endless sum, and [infinitely many fair bets can then add up to a sure win](/read/dev.prob.chance.tail-sum.double-until-you-win). And the first of our three wishes, that averages of sums are sums of averages, was half a line here. [It will turn out to be the strongest tool of all.](/read/dev.prob.independence.only-sums.ten-million-hats)
+Here we have only looked at finitely many outcomes. If there are infinitely many that one can put in a list, an average becomes an endless sum, which need not have a value, and [infinitely many fair bets can then add up to a sure win](/read/dev.prob.chance.tail-sum.double-until-you-win). And the first of our three wishes, that averages of sums are sums of averages, was half a line here. [It will turn out to be the strongest tool of all.](/read/dev.prob.independence.only-sums.ten-million-hats)
 
 An average need not be of numbers. If one puts weights on points of the plane, one gets their centre, and [all centres together fill the smallest convex set around the points](/read/dev.geo.between.hull.the-dog-is-home).
 
@@ -188,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - An average belongs to weights. If two honest people report different averages, write both as sums over the same outcomes and compare the weights.
 - A rule that respects sums, multiples, order and constants on a finite set is an average with weights. Ask it about one outcome at a time, and it tells you the weights.
-- If one asks the members of groups, large groups answer more often. The average grows by the variance divided by the old average.
+- Let all groups be counted alike, and let not all be empty. If every member answers once for each of their groups, large groups answer more often. The average grows by the variance divided by the old average, and it stays the same only if all groups are equally large.
 - The two averages together tell how unequal the groups are. If there are only two groups, counted alike, they tell both sizes.
 :::
 
@@ -199,13 +199,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write clock-and-milestones proof | The clock and the milestones
 A car drives for a while with changing speed: for the time $t_1 > 0$ with the speed $v_1 > 0$, then for the time $t_2 > 0$ with the speed $v_2 > 0$, and so on up to $t_n$ and $v_n$.
 
-(a) One passenger looks at a random moment of the drive, another one at a random kilometre of the road. Each notes the speed there. Which weights do the two give to the $n$ stretches?
+(a) One passenger looks at a moment of the drive, chosen uniformly from its whole duration. Another one looks at a point chosen uniformly from the whole way that the car has driven. (A road that is driven twice counts twice.) Each notes the speed there. Which weights do the two give to the $n$ stretches?
 
 (b) Show that the average of the second passenger is at least that of the first one. When are the two equal?
 
 (c) You drive to the sea at $30$ kilometres per hour, and back the same way at $90$. What does the clock say about your average speed, and what do the milestones say?
 
-(d) The second passenger wants to find the average by the clock. What should they do with the speeds that they noted?
+(d) Somebody knows only the speeds $v_i$ and the weights that the second passenger gives to them. How can they find the average by the clock?
 +++ hint
 (a) How long is each stretch in kilometres?
 +++
@@ -215,5 +215,5 @@ A car drives for a while with changing speed: for the time $t_1 > 0$ with the sp
 
 (c) Going takes three times as long as coming back. So the clock says $\frac34 \cdot 30 + \frac14 \cdot 90 = 45$. The milestones say $\frac{30 + 90}2 = 60$. If you want to know when you will arrive, ask the clock.
 
-(d) Average the numbers $\frac1v$ and take one divided by the result. For $E'\bigl(\frac1N\bigr) = \frac1{E(N)}$. In (c) this is $\frac12\left(\frac1{30} + \frac1{90}\right) = \frac1{45}$. *This is the harmonic mean. It is an ordinary average, seen from the wrong side.*
+(d) Average the numbers $\frac1{v_i}$ with the weights $P'(i)$ and take one divided by the result. For $E'\bigl(\frac1N\bigr) = \frac1{E(N)}$. In (c) the average is $\frac12\left(\frac1{30} + \frac1{90}\right) = \frac1{45}$, and this gives $45$. *One divided by the average of the numbers $\frac1v$ is called the harmonic mean of the numbers $v$. Here it is an ordinary average, seen from the other side.* (A few speeds noted on the way would only give an estimate.)
 :::

@@ -3,7 +3,7 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  *Existence.* Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over the residues modulo $5$. Then $M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ and $M^3 = I$. So a generator of $C_3$ can act on $C_5 \times C_5$ by $M$, and this gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$ with $75$ elements ([[grp.classification.eg-order-45-and-75]]).
+  *Existence.* Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over the residues modulo $5$. Then $M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ and $M^3 = I$, and $M \ne I$. So a generator of $C_3$ can act on $C_5 \times C_5$ by $M$. It moves $(1, 0)$ to $(0, 1)$, so it does not commute with $(1, 0)$, and this gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$ with $75$ elements ([[grp.classification.eg-order-45-and-75]]).
 
   *Uniqueness.*
 
@@ -76,5 +76,4 @@ annotations:
     [[tech.do-linear-algebra-over-fp]].'
   related_uses:
   - The same use of Sylow's theorem inside an automorphism group, to make all subgroups of order $q$ conjugate,
-    is [[grp.products.unique-nontrivial-action-of-prime]]; Sylow subgroups of $GL_n(\mathbb{F}_p)$ are
-    [[grp.sylow.sylow-of-gl]].
+    is [[grp.products.unique-nontrivial-action-of-prime]]; the Sylow subgroups of $GL_n(\mathbb{F}_p)$ for the prime $p$ itself, here $5$ and not $3$, are in [[grp.sylow.sylow-of-gl]].

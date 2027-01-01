@@ -47,11 +47,11 @@ If $|X_i|<|Y_i|$ for all $i\in I$, then the sum of all $X_i$ is smaller than the
 
 *Proof.* First, *no map from the sum reaches the whole product.* Let $F$ be any map from the sum to the product. For each $i$ look only at the elements of $X_i$ and at their choices in the column $Y_i$. This is a map $X_i\to Y_i$, and it is not surjective. So [choose][^ac] an element $y_i\in Y_i$ that it leaves out. All these $y_i$ together are one element of the product, and it is not a value of $F$. For an element of $X_i$ disagrees with it in the column $i$.
 
-Secondly, *the sum fits into the product*. We may think of $X_i$ as a part of $Y_i$, and not the whole. Choose $z_i\in Y_i$ outside this part. Send $x\in X_i$ to the choice that takes $x$ in the column $i$ and $z_j$ [in all other columns][^step]. From this choice one can read off $i$, since only there it does not take the $z$. And then one reads off $x$.
+Secondly, *the sum fits into the product*. Choose for each $i$ an injective map $X_i\to Y_i$. It is not a bijection, so its values are not the whole of $Y_i$. Let us think of $X_i$ as the part of $Y_i$ that they form. Choose $z_i\in Y_i$ outside this part. Send $x\in X_i$ to the choice that takes $x$ in the column $i$ and $z_j$ [in all other columns][^step]. From this choice one can read off $i$, since only there it does not take the $z$. And then one reads off $x$.
 
 So there is an injective map from the sum to the product, and no bijection.
 
-[^ac]: Here infinitely many choices are made at once, without a rule. This is allowed by the *axiom of choice*.
+[^ac]: If $I$ is infinite, infinitely many choices are made here at once, and in general there is no rule for them. They are allowed by the *axiom of choice*. In the second half it is used again, for the injective maps and for the elements $z_i$.
 
 [^step]: ![step]
   Four columns $Y_1,\dots,Y_4$ with their parts $X_1,\dots,X_4$ shaded. The element $x$ of $X_3$ goes to the choice that leaves the shaded parts in every column except the third.
@@ -61,7 +61,7 @@ The inequality bears the name of the Hungarian mathematician Julius König.
 :::pause
 What does the theorem say if every $X_i$ has exactly one element and every $Y_i$ exactly two?
 +++
-The sum has one element for each $i$, so it has the size of $I$. An element of the product says yes or no to each $i$, so the product has the size of $\mathcal P(I)$. The theorem says that $|I|<|\mathcal P(I)|$. This is Cantor's theorem, and the proof becomes his proof: every element of $I$ is a family of one, and it is contradicted at its own place.
+The sum has one element for each $i$, so it has the size of $I$. Call one element of each $Y_i$ *yes* and the other *no*. (If $I$ is infinite, this is a choice again.) Then an element of the product says yes or no to each $i$, so the product has the size of $\mathcal P(I)$. The theorem says that $|I|<|\mathcal P(I)|$. This is Cantor's theorem, and the proof becomes his proof: every element of $I$ is a family of one, and it is contradicted at its own place.
 :::
 
 ::drills columns
@@ -100,17 +100,17 @@ For the proof give $X$ itself as a partner to every part. The product $X\times X
 
 The natural numbers are such a union, of sets with one element each. So here is a reason why sequences enlarge $\mathbb N$, and it does not say that $\mathbb N$ is small. Are there large sets of this kind? One can build them. Let
 $$X_0=\mathbb N,\quad X_1=\mathcal P(X_0),\quad X_2=\mathcal P(X_1),$$
-and so on without end. Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the union of all storeys. No storey is as large as the tower, since the next storey is larger and also belongs to it.
+and so on without end. Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the sum of all storeys. So its elements are the pairs $(n,x)$ with $x\in X_n$, and every storey has a copy in it. No storey is as large as the tower, since the next storey is larger and has a copy in the tower too.
 
 [^tower]: ![tower]
-  Every storey consists of all subsets of the one below. The second storey, $X_1$, is as large as the line. There is no top storey.
+  Above $X_0$, every storey consists of all subsets of the one below. The second storey, $X_1$, is as large as the line. There is no top storey.
 
 So $T$ is [a union of countably many smaller sets][^cof], and it has *more sequences than elements*. It is also much larger than the line, because already $X_2$ is.
 
 [^cof]: *The usual name.* The size of an infinite set that is made of countably many smaller ones is said to have *countable cofinality*. The size of our tower is called $\beth_\omega$, "beth omega".
 
 :::atom set.match.eg-tower | A set with more sequences than elements
-Let $X_0=\mathbb N$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $T$ be the union of all $X_n$, taken without common elements. Then $T$ is larger than $\mathbb R$, and there are more sequences in $T$ than elements of $T$.
+Let $X_0=\mathbb N$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $T$ be the sum of all $X_n$, that is, the set of all pairs $(n,x)$ with $x\in X_n$. Then $T$ is larger than $\mathbb R$, and there are more sequences in $T$ than elements of $T$.
 :::
 
 Which is the rule, then, and which the exception? *Neither.* That $\mathbb N$ is small was not the reason. One can begin the tower with any set, and so beyond every size there are sets of this kind. And beyond every size there are also sets like the line, as the last problem shows.
@@ -137,7 +137,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If each family is too small for its own column, there is a choice from all columns that nobody has made. This is Cantor's diagonal with families in place of single rows.
 - König's inequality: if every $X_i$ is smaller than its partner $Y_i$, then all $X_i$ together are smaller than the product of all $Y_i$.
 - If the line is cut into countably many parts, one of them is as large as the line.
-- A union of countably many sets that are all smaller than it has more sequences than elements. The tower of the sets of subsets is an example, and it is larger than the line.
+- An infinite set that is a union of countably many smaller sets has more sequences than elements. The tower of the sets of subsets is an example, and it is larger than the line.
 :::
 
 ## Problems

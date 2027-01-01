@@ -98,6 +98,8 @@ test("a visitor finds Reference under the page of the day, and no advertisement"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A free place to study seriously, for a lifetime.");
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
+  // The question changes with the day. One of them asks for numbers, and its button waits until they are written.
+  for (const field of await card.getByRole("textbox").all()) await field.fill("1");
   await card.getByRole("button").first().click();
   await expect(card.locator(".drill__after")).toBeVisible();
   // To try the question is not to begin.

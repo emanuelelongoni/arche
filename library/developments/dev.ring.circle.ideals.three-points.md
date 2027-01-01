@@ -4,6 +4,8 @@ title: What stands in the place of a missing divisor?
 status: draft
 commission: the reading "what-stands-for-missing-divisor" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.ideals.three-points/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -89,6 +91,8 @@ The complex zeros must not be forgotten. Take $f = g = 2 - \cos t$. This functio
 
 ::drills lists
 
+::live ring-circle/own-lists show=lists
+
 ## Factors again
 
 Now look at the three factorisations
@@ -139,6 +143,8 @@ If neither $I_D$ nor $I_E$ has a single generator, both numbers are odd. The lis
 :::
 
 So the ideals other than $\{0\}$ fall into two classes, the even and the odd ones. This is all that is wrong with factorisation in $T$: one bit.
+
+::live ring-circle/own-lists show=one
 
 ## The same for numbers
 

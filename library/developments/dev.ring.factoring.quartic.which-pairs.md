@@ -4,6 +4,8 @@ title: Which roots belong together?
 status: draft
 commission: the reading "which-roots-belong-together" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.quartic.which-pairs/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -51,7 +53,7 @@ Now $X^4 + 1$ has no real root either, since $x^4 + 1 \ge 1$. So we have to look
 
 Look at all complex roots at once. We use that [over the complex numbers every polynomial of positive degree is a constant times a product of factors $X - r$][^fund], where $r$ runs through the roots. A root may be repeated. Then all factorisations can be seen at once. If $f = gh$ over the complex numbers, then the factors $X - r$ of $f$ are divided between $g$ and $h$. [There is no other way to factor $f$][^unique], up to constants.
 
-[^fund]: This is the fundamental theorem of algebra. We use it and do not prove it here.
+[^fund]: This is the [fundamental theorem of algebra](/atom/ana.complex.fundamental-algebra).
 
 [^unique]: The factorisation of a polynomial over a field into irreducible ones is unique, up to order and constants. And the factors $X - r$ are irreducible. [Here is the reason](/read/dev.ring.factors.pid-unique.two-halves).
 
@@ -84,6 +86,8 @@ Compare with your guess. In $X^4 + 4$ the roots are $\sqrt2$ times larger, and t
 
 ::drills roots
 
+::live ring-factoring/own-pairs show=roots
+
 ## Over any field
 
 What about other fields, such as [$\mathbb{F}_7$][^fp]? There we cannot draw. But we can compare coefficients. Let $K$ be a field and $c$ in $K$. If $X^4 + c$ is a product of two polynomials of degree $2$, we may divide each by its leading coefficient, because the product of these two is $1$. So let
@@ -92,7 +96,7 @@ $$X^4 + c = (X^2 + uX + v)(X^2 + u'X + w)$$
 
 with $u, u', v, w$ in $K$.
 
-[^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. [Why?](/read/dev.fld.extensions.finite-domain.room-to-divide)
+[^fp]: For a prime $p$ the remainders $0, 1, \dots, p - 1$ on division by $p$ form a field $\mathbb{F}_p$. A prime that divides a product divides a factor, so a product of two remainders other than $0$ is not $0$. [Why this is enough](/read/dev.fld.extensions.finite-domain.room-to-divide).
 
 :::pause
 Compare the coefficients at $X^3$, $X^2$, $X$ and $1$. What follows if $u = 0$, and what if $u \ne 0$?
@@ -116,7 +120,9 @@ In particular $X^4 + 1$ splits over $K$ if and only if one of the elements $-1$,
 
 For $c = 1$ the first case says that $-1$ is a square. In the second, $4b^4 = 1$ gives $2b^2 = \pm1$, and $(2b)^2$ is $2$ or $-2$. Conversely let $t^2$ be $2$ or $-2$. If $2 \ne 0$, take $b = \tfrac t2$. Then $4b^4 = \tfrac{t^4}4 = 1$. If $2 = 0$, then $-1 = 1$ is a square.
 
-In the picture there were three pairings, and here are only two cases. Joining opposite corners is case (a). The two other pairings are both case (b). If $K$ contains a square root $i$ of $-1$, one may pass from $b$ to $ib$, and this exchanges the two.
+In the picture there were three pairings, and here are only two cases. Joining opposite corners is case (a). The two other pairings are both case (b). Over the complex numbers $(ib)^4 = b^4$. So one may pass from $b$ to $ib$, and this exchanges the two.
+
+::proofs three-numbers
 
 :::pause
 Write $X^4 + 1$ as a product of two polynomials of degree $2$ over $\mathbb{F}_3$, over $\mathbb{F}_5$ and over $\mathbb{F}_7$. Which of $-1$, $2$, $-2$ is a square there? *Hint:* in case (b) the factors are $X^2 \pm tX + \tfrac{t^2}2$ with $t = 2b$.
@@ -133,6 +139,8 @@ The squares other than $0$ are $1$ modulo $3$, then $1, 4$ modulo $5$, and $1, 2
 It splits each time, though it does not over the rational numbers.
 
 ::drills fields
+
+::live ring-factoring/own-pairs show=fields
 
 :::write whole-proof proof | One polynomial, two fields, from memory
 Prove that $X^4 + 1$ is not a product of two polynomials of positive degree with rational coefficients. Then find all ways to write it as a product of two such polynomials with real coefficients and leading coefficient $1$.

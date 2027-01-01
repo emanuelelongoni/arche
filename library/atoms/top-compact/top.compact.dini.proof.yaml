@@ -3,7 +3,7 @@ kind: proof
 cluster: top-compact
 status: draft
 title: The good sets grow
-gist: The sets on which the error is small are open, grow and cover the space, so one of them is everything.
+gist: The sets on which the error is small are open, grow and cover the compact space, so one of them is everything.
 body: |-
   *The idea*
 
@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The number $N$ exists. Let $U_n$ be the set of all $x$ with $f(x)-f_n(x)<\varepsilon$. It is open, because $f$ and $f_n$ are continuous. We have $U_1\subseteq U_2\subseteq\cdots$, since the $f_n$ increase. These sets cover $X$, because $f_n(x)\to f(x)$. Finitely many of them cover $X$, so $U_N=X$ for some $N$. For $n\ge N$ we have $U_n\supseteq U_N$. $\blacksquare$
+  *Step 1.* The number $N$ exists. Since the values at $x$ increase to $f(x)$, we have $f_n(x)\le f(x)$ for all $n$, so $f(x)-f_n(x)$ is the error. Let $U_n$ be the set of all $x$ with $f(x)-f_n(x)<\varepsilon$. It is open, because $f$ and $f_n$ are continuous. We have $U_1\subseteq U_2\subseteq\cdots$, since the $f_n$ increase. These sets cover $X$, because $f_n(x)\to f(x)$. Finitely many of them cover $X$. If $N$ is the largest of their indices, then $U_N=X$. (If $X$ is empty, take $N=1$.) For $n\ge N$ we have $U_n\supseteq U_N$. $\blacksquare$
 
   *Remarks*
 
-  All conditions are needed. On $[0,1]$ the functions $-x^n$ increase to a limit that is not continuous at $1$, and the errors do not become uniformly small.
+  None of the conditions can simply be left out. On $[0,1]$ the functions $-x^n$ increase to a limit that is not continuous at $1$, and the error at $2^{-1/n}$ is $\frac12$. On $[0,1)$, which is not compact, the same functions increase to $0$, with the same errors. The functions that are $-1$ for $0<x<\frac1n$ and $0$ elsewhere on $[0,1]$ increase to $0$, but they are not continuous, and the error at $\frac1{2n}$ is $1$. For continuous functions that do not increase take the negatives of the tents in [[ana.exchange.false-continuous-limit.witness]]. They tend to $0$ at each point, and the error at $\frac1n$ is $1$. And if the $f_n$ converge to another function than $f$, the claim fails already on a space with one point, for $f_n=0$ and $f=1$.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -46,6 +46,12 @@ hypotheses:
 - hypothesis: $X$ is compact.
   used_in:
   - s1
+- hypothesis: The $f_n$ are continuous.
+  used_in:
+  - s1
+- hypothesis: The $f_n$ converge to $f$ at each point.
+  used_in:
+  - s1
 - hypothesis: The sequence increases.
   used_in:
   - s1
@@ -62,4 +68,4 @@ lean:
   path: lean/Arche/Lessons/CompactSpaces/Dini.lean
   declaration: Arche.Lessons.CompactSpaces.Dini.uniformError
   scope: The supremum of the indices in a finite subcover by increasing open error sets gives the uniform bound,
-    including on the empty space. The separate remark about discontinuous limits is outside the certificate.
+    including on the empty space. The examples in the remarks are outside the certificate.

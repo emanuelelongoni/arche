@@ -63,8 +63,8 @@ variable {a b}
 
 /-- The word is reduced, when the product is reduced. Between two letters `a^{±1}` with different
 `n` stands the block `b^{n'-n}`, which is not empty; between two with the same `n` stands nothing, and
-the signs agree. The word begins with a letter `b^{±1}`, or with the first letter `a^{±1}` if
-`n₁ = m`. -/
+the signs agree. If the word is not empty, it begins with a letter `b^{±1}`, or with the first letter
+`a^{±1}` if `n₁ = m`. -/
 theorem readOff_reduced (hab : a ≠ b) (m : ℤ) (l : List (ℤ × Bool)) (hl : IsReduced l) :
     IsReduced (readOff a b m l) ∧ ∀ y ∈ (readOff a b m l).head?,
       y.1 = b ∨ ∃ e, l.head? = some (m, e) ∧ y = (a, e) := by

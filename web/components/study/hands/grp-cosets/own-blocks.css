@@ -1,0 +1,67 @@
+/* A table of products, coloured by blocks. */
+.btable {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  align-items: stretch;
+}
+.btable :is(i, b) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 1px;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.btable i {
+  min-height: 30px;
+  padding: 0 5px;
+  color: var(--ink-3);
+}
+.btable [data-v] {
+  margin-right: 9px;
+}
+.btable [data-u] {
+  margin-bottom: 9px;
+}
+:is(.btable, .cels) [data-b="0"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+:is(.btable, .cels) [data-b="1"] {
+  color: var(--ink);
+  background: #f3cf9f;
+}
+:is(.btable, .cels) [data-b="2"] {
+  color: var(--ink);
+  background: var(--air-2);
+}
+:is(.btable, .cels) [data-b="3"] {
+  color: var(--ink);
+  background: var(--moss);
+}
+:is(.btable, .cels) [data-b="4"] {
+  color: var(--air);
+  background: var(--other);
+}
+:is(.btable, .cels) [data-b="5"] {
+  color: var(--air);
+  background: var(--ink-3);
+}
+@media (max-width: 720px) {
+  .btable :is(i, b) {
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .btable i {
+    padding: 0 2px;
+  }
+  .btable [data-v] {
+    margin-right: 5px;
+  }
+  .btable [data-u] {
+    margin-bottom: 5px;
+  }
+}

@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows that the ways of writing one element of HK are matched with H ∩ K once one of them is
   chosen, and was left uneasy by the choice: the set without a chosen point, what one can and cannot do in it, where
   such sets have appeared before, and what it means to choose a point in every fibre at once.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-fibre-inverse, capability: apply}
   - {atom: grp.actions.transporter-is-coset, capability: apply}
@@ -97,6 +99,8 @@ Let $X$ be a $G$-torsor.
 - For every point $x_0$ the map $g \mapsto g \cdot x_0$ is a bijection from $G$ to $X$. It carries $e$ to $x_0$, and it carries the moves $x \mapsto gx$ of $G$ to the moves of $X$.
 - If $x_1 = a \cdot x_0$, then the point with the coordinate $g$ from $x_1$ has the coordinate $ga$ from $x_0$.
 :::
+
+::live grp-actions/orders
 
 So with an origin a torsor is the group again. Two people with different origins disagree about every coordinate, but always by the same factor $a$ on the right, which is the difference of their origins.
 

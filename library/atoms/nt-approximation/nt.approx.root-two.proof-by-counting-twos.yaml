@@ -3,15 +3,15 @@ kind: proof
 cluster: nt-approximation
 status: draft
 title: An even and an odd number of twos
-gist: A square contains the factor two an even number of times, and twice a square an odd number of times.
+gist: The square of a nonzero integer contains the factor two an even number of times, and twice such a square an odd number of times.
 body: |-
   *The idea*
 
-  Count how often the prime $2$ occurs in both sides of $p^2=2q^2$. On the left the number is even, on the right it is odd.
+  Suppose that $p^2=2q^2$ for integers $p$ and $q\ne0$. Then $p\ne0$ too. Count how often the prime $2$ occurs in both sides. On the left the number is even, on the right it is odd.
 
   *The argument*
 
-  For an integer $m\ne0$ let $v(m)$ be the largest $k$ for which $2^k$ divides $m$.
+  For an integer $m\ne0$ let $v(m)$ be the largest integer $k\ge0$ for which $2^k$ divides $m$. There is one, since $2^k\le|m|$ for each such $k$.
 
   *Step 1.* We have $v(mn)=v(m)+v(n)$ for all $m,n\ne0$. Write $m=2^{v(m)}m'$ and $n=2^{v(n)}n'$ with odd $m'$ and $n'$. Then $mn=2^{v(m)+v(n)}m'n'$, and $m'n'$ is odd.
 
@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  The fraction did not have to be reduced. The same count shows that $\sqrt[k]2$ is irrational for every $k\ge2$, because $kv(p)=1+kv(q)$ is impossible.
+  The fraction did not have to be reduced. The same count shows that $\sqrt[k]2$ is irrational for every integer $k\ge2$, because $kv(p)=1+kv(q)$ is impossible.
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
@@ -54,7 +54,6 @@ steps:
 hypotheses:
 - hypothesis: $q\ne0$.
   used_in:
-  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Approximation/Roots.lean

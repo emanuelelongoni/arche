@@ -1,16 +1,16 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: The lamp
   ask: How can two sheets that are pure noise, each for itself, hold a picture together?
-  say: Toss a fair coin for each square of the first sheet. The second sheet agrees with it exactly where the picture is light. If the picture is chosen without regard to the tosses, each sheet alone is independent of it, for a fair coin is fair, turned over or not. Coin, coin and lamp are independent in pairs, and any two of them determine the third.
+  say: Toss a fair coin for each square of the first sheet, all independent of each other and of the picture. The second sheet agrees with it exactly where the picture is light. For each picture all first sheets are equally likely, and so are all second ones, for to turn over the coins at the dark squares only exchanges the sheets. So each sheet alone is independent of the picture. Coin, coin and lamp are independent in pairs, and any two of them determine the third.
 - part: A thousand questions
-  ask: Ten fair coins are tossed. How does one get $1023$ questions of which any two are independent?
-  say: For each set of coins that is not empty, ask whether the number of heads in it is odd. For two different sets, turn over a coin that lies in only one of them. This changes one answer and not the other.
+  ask: Ten fair coins are tossed independently. How does one get $1023$ questions of which any two are independent?
+  say: For each set of coins that is not empty, ask whether the number of heads in it is odd. For two different sets, turn over a coin that lies in only one of them. This exchanges equally likely results, and it changes one answer and not the other.
 - part: How much room independence needs
   ask: How many outcomes of positive weight do $n$ variables need, none of them constant with the chance $1$?
-  say: At least $2^n$ if they are independent, one for each choice of two values. At least $n + 1$ if every two are independent, since then, with their averages subtracted, they are at right angles to each other and to the constant $1$.
+  say: Fix for each variable two values with a positive chance. If the variables are independent, each of the $2^n$ ways to pick one of its two values for every variable needs an outcome of its own. So they need at least $2^n$. At least $n + 1$ if every two are independent. For each variable choose a value with a chance strictly between $0$ and $1$, write $1$ where it is taken and $0$ elsewhere, and subtract the average. These lists of numbers are at right angles to each other and to the constant $1$.
 - part: The safe way
   ask: How can one prove step by step that many variables are independent?
   say: Show that each new variable is independent of the list of all earlier ones. Independence of each single earlier one is not enough.
 - part: What pairs are good for
   ask: Why are $1024$ ways of sending $1023$ guests into two rooms enough to separate at least half of all friendships?
-  say: If any two guests are in different rooms with the chance $\frac12$, on average half of the friendships are separated, and so some outcome separates at least half. Independence in pairs is enough for this, and ten coins with $1024$ results give it.
+  say: If any two guests are in different rooms with the chance $\frac12$, on average half of the friendships are separated, and so some outcome separates at least half. For this it is enough that each guest goes to each room with the chance $\frac12$ and that the rooms of any two guests are independent, and ten coins with $1024$ results give it.

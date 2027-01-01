@@ -11,9 +11,9 @@ body: |-
 
   *Step 2.* A prime ideal $P$ is the kernel of the composite $R\to R/P\to K$, where $K$ is the field of fractions of $R/P$. By [[ring.spec.quotient-domain]] $R/P$ is a domain. By [[ring.fractions.inclusion]] the second map is injective. So an element goes to $0$ in $K$ exactly if its class in $R/P$ is $0$, that is, if it lies in $P$. This proves (a).
 
-  *Step 3.* An ideal $M$ is maximal exactly if it is the kernel of a surjective homomorphism to a field. If $M$ is maximal, then $R/M$ is a field by [[ring.maximal.field]], and $R\to R/M$ is surjective with the kernel $M$. Conversely let $f:R\to K$ be surjective with the kernel $M$. By [[ring.forced.descent]] $f$ gives a homomorphism $R/M\to K$. It is surjective, and it is injective since only the class of $M$ goes to $0$. So $R/M$ is a field and $M$ is maximal.
+  *Step 3.* An ideal $M$ is maximal exactly if it is the kernel of a surjective homomorphism to a field. If $M$ is maximal, then $R/M$ is a field by [[ring.maximal.field]], and $R\to R/M$ is surjective with the kernel $M$. Conversely let $f:R\to K$ be surjective with the kernel $M$. By [[ring.forced.descent]] $f$ gives a homomorphism $R/M\to K$, which sends $a+M$ to $f(a)$. It is surjective. It is injective, since $f(a)=0$ means $a\in M$, that is, $a+M$ is the zero coset. So $R/M$ is a field and $M$ is maximal.
 
-  *Step 4.* $R$ is a domain exactly if it is isomorphic to a subring of a field. $R$ is a domain exactly if the ideal $\{0\}$ is prime. By Steps 1 and 2 this holds exactly if some homomorphism from $R$ to a field has the kernel $\{0\}$, that is, is injective. Then $R$ is isomorphic to its image. Conversely an isomorphism onto a subring of a field is such an injective map.
+  *Step 4.* $R$ is a domain exactly if it is isomorphic to a subring of a field. For the commutative ring $R$ the ideal $\{0\}$ is prime exactly if $1\ne0$ and a product is $0$ only if a factor is, that is, if $R$ is a domain. By Steps 1 and 2 this holds exactly if some homomorphism from $R$ to a field has the kernel $\{0\}$, that is, is injective. Then $R$ is isomorphic to its image. Conversely an isomorphism onto a subring of a field, followed by the inclusion of the subring, is such an injective map to the field.
 
   *Step 5.* Two surjective homomorphisms $f:R\to K$ and $g:R\to L$ to fields have the same kernel exactly if $g=\theta\circ f$ for an isomorphism $\theta:K\to L$. If $\theta$ exists, then $g(a)=0$ exactly if $f(a)=0$. Conversely let the kernels be equal. Then $f(a)=f(b)$ holds exactly if $a-b$ is in the kernel, and so exactly if $g(a)=g(b)$. Therefore $\theta(f(a))=g(a)$ defines an injective map on $K=f(R)$. It respects sums, products and $1$, since $f$ and $g$ do, and it is surjective since $g$ is. $\blacksquare$
 source:
@@ -69,8 +69,10 @@ steps:
 hypotheses:
 - hypothesis: $R$ is commutative
   used_in:
+  - s1
   - s2
   - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/First/W6Points/Kernels.lean
   declaration: Arche.Lessons.First.W6Points.Kernels.kernels

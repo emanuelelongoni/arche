@@ -9,6 +9,8 @@ purpose: >-
   circle. Each time a group of order p acts and one can see what it leaves unchanged. The fixed-point
   congruence then gives three theorems about whole numbers: Fermat's, Lucas's congruence for binomial
   coefficients, and Wilson's.
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: state}
@@ -86,6 +88,8 @@ $$\binom{p^n m}{p^n} \equiv \binom{p^{n-1} m}{p^{n-1}} \equiv \cdots \equiv \bin
 
 This is worth remembering. It says that when $p$ does not divide $m$, it does not divide the number of ways to choose $p^n$ things from $p^n m$ either, although that number may be enormous.
 
+::live grp-actions/columns
+
 ::drills columns
 
 ## Tours of a circle
@@ -98,6 +102,8 @@ Turn the circle by one place. Every tour becomes a tour. [Which ones come out th
   Tours of five points. The first two are unchanged by the turn, and so are the same two run backwards. The third moves, and it has five positions.
 
 If a tour does not change when the circle is turned, then all its steps are alike. Number the points round the circle, modulo $p$. The turn carries the step from $i$ to $i + k$ to the step from $i + 1$ to $i + 1 + k$. An unchanged tour contains this step too, and only one step of the tour leaves the point $i + 1$. So if one step goes $k$ places round, in the direction of the turn, all do. So the tour is determined by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour that stays. After $j$ steps one is $jk$ places from the start. One is back only when $p$ divides $jk$, and since $p$ is a prime that does not divide $k$, the first $j > 0$ for which this happens is $j = p$. [For six points this is not so.][^sixpoints] For five points these are the pentagon and the star, each in two directions.
+
+::live grp-actions/tour
 
 [^sixpoints]: ![six]
   Six points. With steps of one place one comes everywhere, with steps of two places only to every second point. The hollow points are left out.

@@ -165,8 +165,17 @@ for (const p of [5, 7, 11]) {
 }
 assert.equal(X.sayUses(2n ** 55n).split(" ")[0], "36028797018963968"); assert(X.sayBall(X.shrink(5, 5, 0.001, 5)).includes("less than 0.1°"));
 // the number of steps comes from the list, and a rounded input says so
-assert.equal(X.sayBall(X.shrink(25, 25, 90)), "After six times 0.2° are left."); assert(X.sayBall(X.shrink(25, 25, 90, 1)).startsWith("After one time "));
+assert.equal(X.sayBall(X.shrink(25, 25, 90)), "After six times about 0.2° are left."); assert(X.sayBall(X.shrink(25, 25, 90, 1)).startsWith("After one time "));
 assert.deepEqual([45, 44.96, 44.999, 89.96, 0.05, 0].map(X.showInput), ["45°", "44.96°", "about 45°", "89.96°", "less than 0.1°", "0°"]);
+// at the border the angles change slowly, and the numbers show it; for the icosahedron they do not change
+{
+  const slow = X.shrink(60, 5, 90, 5), same = X.shrink(72, 72, (Math.atan(2) * 180) / Math.PI, 5), shown = (l) => l.map((r) => X.showAngle(r.angle, r.nothing, X.places(l)));
+  assert.equal(new Set(shown(slow)).size, 6); assert.equal(X.sayBall(slow), "After five times about 4.980° are left.");
+  assert.deepEqual([...new Set(shown(same))], ["72.0°"]);
+}
+// five and six things: both shapes of w occur, by the choice of the text (a = 1, b = 2)
+for (const n of [5, 6]) assert.equal(X.four(X.ring(n, [0, 1, 2, 3, 4]), X.ring(n, [0, 1, 3])).join(), X.ring(n, [0, 2, 4, 3, 1]).join());
+{ const x = X.after(X.ring(5, [0, 1]), X.ring(5, [2, 3])); assert.equal(X.four(x, X.ring(5, [0, 1, 2])).join(), X.after(X.ring(5, [0, 3]), X.ring(5, [1, 2])).join()); }
 // the slides: the push that is left, from the formula in the text
 for (const p of [5, 7]) for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let s = 0; s < p; s++) for (let t = 0; t < p; t++) {
   const w = left(X.still(p).map((i) => (r * i + s) % p), X.still(p).map((i) => (q * i + t) % p));

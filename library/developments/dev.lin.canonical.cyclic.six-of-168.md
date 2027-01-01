@@ -5,6 +5,8 @@ status: draft
 commission: the reading "there-normal-form-over-every" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.cyclic.six-of-168/checks/
 mathematics: dev.lin.canonical.cyclic.six-of-168/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -89,6 +91,10 @@ Split off $U$ with the polynomial $\mu_T$, and go on with $T$ on $W$. The minima
 
 ::drills pieces
 
+Take a matrix and a vector of your own, modulo $2$. When does the piece of the vector have a complement that is kept?
+
+::live lin-canonical/own-class show=path
+
 ## A name for every operator
 
 So every operator has a list of polynomials, each of which divides the next. Could it have two lists? For different irreducible factors one can look at the pieces separately. So let all members be powers of one irreducible $p$. On a cyclic piece with the polynomial $p^a$ the operator $p(T)^e$ has the image spanned by the $p(T)^eT^jv$, and its dimension is $(a - e)\deg p$ for $e \le a$. So the rank falls by $\deg p$ when one goes from $p(T)^{e-1}$ to $p(T)^e$, as long as $e \le a$, and then it stays $0$. [So the ranks count the pieces][^count], as they counted chains. They do not know which pieces we chose.
@@ -128,6 +134,10 @@ These are six. And they are really different: the characteristic polynomials are
 *Two of the six have no eigenvalue in the field.* And $t^3 + 1 = (t + 1)(t^2 + t + 1)$ has only one root there, because $t^2 + t + 1$ has none. So three of the six have no Jordan form over this field.
 
 ::drills classes
+
+Find all six yourself.
+
+::live lin-canonical/own-class show=six
 
 :::write whole-proof proof | A complement for the largest piece
 Let $T$ be an operator on a space $V$ of finite dimension over a field, with the minimal polynomial $\mu$ of degree $d \ge 1$. Let $v$ be a vector for which $v, Tv, \dots, T^{d-1}v$ are independent, and let $U$ be their span. Prove without looking back that there is a subspace $W$ with $V = U \oplus W$ and $T(W) \subseteq W$.

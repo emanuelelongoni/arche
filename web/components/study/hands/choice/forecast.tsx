@@ -74,7 +74,7 @@ export default function Forecast() {
           The forecast is {colour(belief[t])}. {wrong ? "That is wrong." : "That is right."}
         </p>
         <p>
-          {errors === 0 ? "No error" : errors === 1 ? "One error" : `${errors} errors`} up to now. {wrong ? "This belief is refuted, and another one has to be found." : t + 1 < MOMENTS ? "The belief stays as it is." : ""}
+          {errors === 0 ? "No error" : errors === 1 ? "One error" : `${errors} errors`} up to now. {wrong ? t + 1 < MOMENTS ? "This belief is refuted. All later ones stand later in the row." : "This belief is refuted." : t + 1 < MOMENTS ? "The belief stays as it is." : ""}
         </p>
       </div>
     </>

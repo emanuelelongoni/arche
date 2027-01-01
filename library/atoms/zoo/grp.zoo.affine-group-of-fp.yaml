@@ -3,7 +3,11 @@ kind: statement
 cluster: zoo
 status: draft
 body: |-
-  **Theorem (the affine group of $\mathbb{F}_p$ and its subgroups $G_U$).** Let $p$ be a prime.
+  **Theorem (the affine group of $\mathbb{F}_p$ and its subgroups $G_U$).** Let $p$ be a prime. For $c \in \mathbb{F}_p^\times$ and $k \in \mathbb{F}_p$ let $f_{c,k}$ be the map $x \mapsto cx + k$ of $\mathbb{F}_p$ to itself, let $t_k = f_{1,k}$ be the translation by $k$, and let $m_c = f_{c,0}$ be the multiplication by $c$. Maps are composed from right to left, so $fg$ means first $g$, then $f$. Then
+
+  $$f_{c,k}\, f_{d,l} = f_{cd,\ cl + k}, \qquad \text{(F1)}$$
+
+  because $c(dx + l) + k = cdx + (cl + k)$.
 
   1. The maps $f_{c,k}$ ($c \in \mathbb{F}_p^\times$, $k \in \mathbb{F}_p$) are $p(p-1)$ distinct permutations of $\mathbb{F}_p$, and they form a group $\mathrm{Aff}(\mathbb{F}_p)$ under composition, with product (F1) and $f_{c,k}^{-1} = f_{c^{-1},\, -c^{-1}k}$.
   2. The *multiplier map* $\lambda(f_{c,k}) = c$ is a surjective homomorphism $\mathrm{Aff}(\mathbb{F}_p) \to \mathbb{F}_p^\times$ whose kernel is the group $T$ of translations, cyclic of order $p$. So $T$ is normal and $\mathrm{Aff}(\mathbb{F}_p)/T \cong \mathbb{F}_p^\times$. Conjugation acts on $T$ by

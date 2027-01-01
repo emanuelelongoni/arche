@@ -13,7 +13,7 @@ import Mathlib.Tactic
 /-!
 Certificates for the drills of `library/drills/dev.ring.points.first.what-is-a-value.yaml`.
 
-`Ideal.span {a}` is the ideal of all multiples of `a`, and `ZMod n` is the ring of remainders on division by `n`.
+`Ideal.span {a}` is the ideal of all multiples of `a`, and for `n > 0` `ZMod n` is the ring of remainders on division by `n`.
 -/
 
 set_option autoImplicit false
@@ -374,7 +374,7 @@ theorem zero_at_every_place :
     decide
 
 /-- `dev.ring.points.first.what-is-a-value/where-do-they-agree`. The remainders of `84` and `24` are equal at `2` and
-`5` and different at `7` and `11`. In general they are equal exactly if `p` divides `60`, so at `2`, `3` and `5` only. -/
+`5` and different at `7` and `11`. In general they are equal exactly if `p` divides `60`. Among the primes these are `2`, `3` and `5` only. -/
 theorem where_do_they_agree :
     (84 % 2 = 24 % 2 ∧ 84 % 7 ≠ 24 % 7 ∧ 84 % 5 = 24 % 5 ∧ 84 % 11 ≠ 24 % 11) ∧
     (∀ p : ℕ, 84 % p = 24 % p ↔ p ∣ 84 - 24) ∧

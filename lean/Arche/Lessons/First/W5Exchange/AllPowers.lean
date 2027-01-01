@@ -2,7 +2,7 @@ import Arche.Lessons.First.W5Exchange.DoubleSum
 import Mathlib.Analysis.PSeries
 
 /-!
-# The reciprocals of all perfect powers
+# The reciprocals of all perfect powers, one for each pair of a base and an exponent
 
 Certificate for `x.ana.exchange.all-powers.solution`. The base `j ≥ 2` and the exponent `s ≥ 2` are
 written `j + 2` and `s + 2` with `j, s ≥ 0`. The table is added by rows (one base) and by columns
@@ -14,7 +14,7 @@ namespace Arche.Lessons.First.W5Exchange.AllPowers
 open Filter Topology Finset
 open Arche.Lessons.First.W5Near.Series Arche.Lessons.First.W5Exchange.Shared
 
-/-- The number `ζ(s) = 1 + 1/2^s + 1/3^s + ⋯`. -/
+/-- The number `ζ(s) = 1 + 1/2^s + 1/3^s + ⋯`, for whole numbers `s ≥ 2`. -/
 noncomputable def zeta (s : ℕ) : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ s
 
 /-- For `s ≥ 2` the partial sums of `1 + 1/2^s + 1/3^s + ⋯` converge to `zeta s`. -/

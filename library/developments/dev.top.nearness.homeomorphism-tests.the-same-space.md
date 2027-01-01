@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-spaces-are-the-same" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.homeomorphism-tests.the-same-space/checks/
 mathematics: dev.top.nearness.homeomorphism-tests.the-same-space/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -115,6 +117,8 @@ Are any two of these spaces homeomorphic: $[0, 1]$, $[0, 1)$, $(0, 1)$, the circ
 +++
 No. In this order, they have two points that are not gates, one such point, none, and infinitely many. For the circle: between two points there are two ways, one along each side, and a point $p$ blocks only one of them. So no point of the circle is a gate.
 :::
+
+::live top-nearness/own-figure
 
 ::drills gates
 

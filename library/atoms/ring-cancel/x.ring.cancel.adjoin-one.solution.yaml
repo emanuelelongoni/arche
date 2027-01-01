@@ -3,7 +3,7 @@ kind: solution
 cluster: ring-cancel
 status: draft
 title: Write down what the brackets give
-gist: The product is what one gets by multiplying out sums of whole numbers and elements.
+gist: The product is what one gets by multiplying out formal sums of a whole number and an element.
 body: |-
   *Answer*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The set $N^+$ is a ring with the identity $(1,0)$, and $x\mapsto(0,x)$ is injective and respects sums and products. The product is what one obtains by multiplying out $(k+x)(l+y)$. It is additive in each factor, because $ky$, $lx$ and $xy$ are. We have $(1,0)(l,y)=(l,y)=(l,y)(1,0)$. For the associative law both ways to bracket $(k,x)(l,y)(m,z)$ give
+  *Step 1.* The set $N^+$ is a ring with the identity $(1,0)$, and $x\mapsto(0,x)$ is injective and respects sums and products. With the sum in each coordinate $N^+$ is an abelian group with the zero $(0,0)$. The product is what one obtains by multiplying out the formal sums $k+x$ and $l+y$. It is additive in each factor, because $ky$, $lx$ and $xy$ are additive in each of their two factors. The distributive laws also give $(kx)y=k(xy)=x(ky)$, and $k(lx)=(kl)x$. We have $(1,0)(l,y)=(l,y)=(l,y)(1,0)$. For the associative law both ways to bracket $(k,x)(l,y)(m,z)$ give
   $$(klm,\;klz+kmy+lmx+kyz+lxz+mxy+xyz).$$
   Finally $(0,x)+(0,y)=(0,x+y)$ and $(0,x)(0,y)=(0,xy)$.
 
@@ -52,7 +52,7 @@ steps:
     these sequences form a ring with the identity $\mathbf 1$.
   title: Convergent sequences
 hypotheses:
-- hypothesis: $N$ satisfies the associative and the distributive laws.
+- hypothesis: $N$ is an abelian group, and its product satisfies the associative and the distributive laws.
   used_in:
   - s1
 - hypothesis: $N$ has an identity $e$.

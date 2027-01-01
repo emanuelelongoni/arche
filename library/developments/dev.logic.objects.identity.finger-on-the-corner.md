@@ -5,6 +5,8 @@ status: draft
 commission: the reading "identity" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.identity.finger-on-the-corner/checks/
 mathematics: dev.logic.objects.identity.finger-on-the-corner/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -140,6 +142,8 @@ And now the paper. Take one thing $*$, the place of the sheet, and as arrows the
 This is the answer to the beginning. Both times the place was equal to itself. But there were two proofs, and one sees that they are different when one carries something along them. *Whoever only asks whether two things are equal does not see the difference. Whoever asks what becomes of the things that hang on them does.* (One meets it again and again. [A space can be like the space of columns in many ways](/read/dev.lin.dimension.equal.two-for-one), and it matters which one uses.)
 
 ::drills sheet
+
+::live log-objects/turned-sheet
 
 ## And the number 3?
 

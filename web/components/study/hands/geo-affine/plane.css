@@ -1,0 +1,100 @@
+/* A plane to pull points in: its grid, lines, pieces and names. */
+.art .geo-grid {
+  fill: var(--ink-4);
+}
+.art .geo-line {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.art .geo-line[data-is="other"] {
+  stroke: var(--other);
+}
+.art .geo-line[data-is="pale"] {
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+}
+.art .geo-line[data-is="dash"] {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+}
+.art .geo-line[data-is="goal"] {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.art .geo-fill {
+  fill: color-mix(in srgb, var(--moss) 34%, transparent);
+  stroke: none;
+}
+.art .geo-fill[data-is="other"] {
+  fill: color-mix(in srgb, var(--other) 26%, transparent);
+}
+.art .geo-fill[data-is="pale"] {
+  fill: color-mix(in srgb, var(--ink-4) 18%, transparent);
+}
+.art .geo-point {
+  fill: var(--ink);
+}
+.art .geo-open {
+  fill: var(--field);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.art .geo-tip {
+  fill: var(--canopy);
+}
+.art .geo-tip[data-is="other"] {
+  fill: var(--other);
+}
+.art .geo-name {
+  font-size: 20px;
+  font-style: italic;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 6;
+  pointer-events: none;
+}
+.geo-rows {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  font-feature-settings: "lnum";
+}
+.geo-rows > * {
+  padding: 6px 12px;
+  line-height: 1.35;
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.geo-rows > [data-on] {
+  background: var(--moss-soft);
+}
+.geo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 30px;
+}
+.plate > .duo__say.geo-below {
+  max-width: 44em;
+}
+@media (max-width: 720px) {
+  .geo-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.art .geo-seat {
+  fill: var(--air-2);
+  stroke: var(--rule-strong);
+}
+.art .geo-seat[data-is="asked"] {
+  stroke: var(--canopy);
+  stroke-width: 3.5;
+}
+.art .geo-seat[data-is="found"] {
+  fill: var(--moss-soft);
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}

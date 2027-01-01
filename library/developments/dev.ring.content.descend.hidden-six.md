@@ -4,6 +4,8 @@ title: Can fractions help to factor an integer polynomial?
 status: draft
 commission: the reading "what-content-polynomial-carry" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.content.descend.hidden-six/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -69,7 +71,11 @@ There are none. If $g_1$ and $h_1$ both have an odd coefficient, look at the hig
 
 The same works for every prime $p$, and one can say it without a sum. Replace all coefficients by their [remainders modulo $p$][^mod]. This respects sums and products. Modulo a prime a product of remainders is $0$ only if a factor is. The same is then true for polynomials with such coefficients, because the leading coefficients are multiplied. So if $g_1h_1$ becomes $0$ modulo $p$, then $g_1$ or $h_1$ does. So the plan succeeds.
 
+::proofs term-or-remainders
+
 In particular, if a whole number other than $\pm1$ divides all coefficients of a product, so does one of its prime factors $p$, and then $p$ divides all coefficients of one factor.
+
+::live ring-content/own-table
 
 [^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
@@ -91,6 +97,8 @@ Let $f$ and $g$ be polynomials with whole coefficients, and let $g$ be primitive
 
 This explains the opening. $3X + 2$ is primitive. If $\tfrac16h \cdot (3X + 2)$ has whole coefficients, then so has $\tfrac16h$. So all coefficients of $h$ are whole multiples of $6$.
 
+::live ring-content/own-hidden
+
 ## What this says about factors
 
 Let $f \ne 0$ have whole coefficients and let $f = gh$ with rational coefficients. Write $g = cg_0$ with a rational number $c$ and $g_0$ primitive. Then $f = g_0 \cdot (ch)$, and $ch$ has whole coefficients. We only had to move a number from one factor to the other.
@@ -107,7 +115,7 @@ A primitive polynomial of positive degree with whole coefficients can be split i
 So the answer to the question at the beginning is no. Compare with your guess.
 :::
 
-So, to find out whether $X^4 + 1$ splits over the rational numbers, one needs to look only for factors with whole coefficients. [On another page](/read/dev.ring.factoring.quartic.which-pairs) this was settled by drawing the roots.
+So, to find out whether $X^4 + 1$ splits over the rational numbers, one needs to look only for factors with whole coefficients. [Drawing the roots](/read/dev.ring.factoring.quartic.which-pairs) settles this as well.
 
 :::pause
 Let $f = X^n + c_{n - 1}X^{n - 1} + \cdots + c_0$ with whole coefficients. Show that every rational root of $f$ is a whole number and divides $c_0$.

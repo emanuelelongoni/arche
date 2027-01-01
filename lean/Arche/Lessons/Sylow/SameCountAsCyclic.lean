@@ -14,7 +14,7 @@ open MulAction Set
 open Arche.Lessons.Sylow.WielandtCounting (right size inside cosetStab subsetLemma stab divides product)
 open scoped Pointwise Classical
 
-/-- `s_q(G)`: the number of subgroups of `G` with `q` elements. -/
+/-- `s_q(G)`: for finite `G` the number of subgroups of `G` with `q` elements. -/
 noncomputable def count (G : Type*) [Group G] (q : ℕ) : ℕ := Nat.card {H : Subgroup G // Nat.card H = q}
 
 variable {G : Type*} [Group G] [Finite G] {p k q : ℕ}
@@ -201,7 +201,7 @@ theorem sameCountAsCyclic (G : Type*) [Group G] [Finite G] (hp : p.Prime)
 theorem cyclicFour : count (Multiplicative (ZMod 4)) 2 = 1 :=
   inCyclic _ (by rw [show Nat.card (Multiplicative (ZMod 4)) = 4 from Nat.card_zmod 4]; norm_num)
 
-/-- Subgroups of order 2 are the elements of order 2. -/
+/-- Subgroups of order 2 correspond to elements of order 2, each to its one member other than the identity. -/
 lemma countTwo (G : Type*) [Group G] [Finite G] :
     count G 2 = Nat.card {g : G // orderOf g = 2} := by
   symm

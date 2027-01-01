@@ -6,6 +6,8 @@ commission: cancelling in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows homomorphisms into a product and the first isomorphism theorem: why a common factor can be
   cancelled for finite groups, how numbers of homomorphisms determine a finite group, and why both fail in general.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.product-universal-property, capability: apply}
   - {atom: grp.homs.first-isomorphism, capability: apply}
@@ -96,6 +98,8 @@ everything on the right is the same for $T = G$ and for $T = H$, the first numbe
 
 Now take $L = G$ and $L = H$ as above.
 :::
+
+::live grp-products/hom-counts
 
 ::drills sorting
 

@@ -29,7 +29,7 @@ Can one match *all* points of the plane with *all* numbers of the line, so that 
 
 ## Only multiples by fractions
 
-What can one get from sums? From $p$ one gets $p+p=2p$, then $3p$, and so on. One also finds $0$ and $-p$. And one can find $\frac12p$: it is the only point $r$ with $r+r=p$. In the same way one finds every multiple $\frac mn\,p$. But $\sqrt2\,p$ cannot be expressed in this way.
+What can one get from sums? From $p$ one gets $p+p=2p$, then $3p$, and so on. Other points one finds by solving equations, and this is allowed too, since the whole table of sums may be asked for. The point $0$ is the only $r$ with $r+p=p$, and $-p$ is the only $r$ with $r+p=0$. And $\frac12p$ is the only point $r$ with $r+r=p$. In the same way one finds every multiple $\frac mn\,p$. But if $p\ne0$, then $\sqrt2\,p$ is none of these multiples.
 
 So let us take sums seriously, and allow only multiples *by fractions*. Then the line and the plane are both vector spaces over $\mathbb Q$. Every vector space has a [basis](/read/dev.lin.bases.existence.always-a-basis). So there is a set $B$ of real numbers such that each real number can be written in exactly one way as a finite sum
 $$q_1b_1+\dots+q_kb_k$$
@@ -44,7 +44,7 @@ What about the plane? Write both coordinates in this way. Then the points $(b,0)
 
 > Is the set $B$ as large as two copies of itself?
 
-If $B$ were a finite set, the answer would be no. But $B$ is infinite.
+$B$ is not empty, since the line has other points than $0$. If $B$ were a finite set, the answer would therefore be no. But $B$ is infinite.
 
 :::pause
 Why is $B$ infinite?
@@ -56,11 +56,11 @@ If $B$ had $n$ elements, every real number would be known from $n$ fractions. Su
 
 ## Cut it into lists
 
-For the natural numbers two copies are as many as one: take turns. And for a set that is coded by digits one can find a trick. But about $B$ we know only that it is infinite. Its elements are real numbers, and they have digits. Yet if we weave the digits of two elements of $B$, the result [need not belong to $B$][^digits].
+For the natural numbers two copies are as many as one: take turns. For the set of *all* endless rows of zeros and ones it is easy too: put one more sign in front of each row, which says from which copy it comes. But about $B$ we know only that it is infinite. Its elements are real numbers, and they have digits. Yet if we weave the digits of two elements of $B$, the result [need not belong to $B$][^digits].
 
-[^digits]: And if it does not, there is no rule for finding a neighbour of it that does.
+[^digits]: There need not even be an element of $B$ near the result, and if there is one, two different pairs may get the same element.
 
-So let $X$ be *any* infinite set. What can one do with it? One can take an element $x_0$ out of it, then another one $x_1$, then another one $x_2$. This never ends, because $X$ is not finite. So *every infinite set contains a list* $x_0,x_1,x_2,\dots$ of different elements. This is enough to make room [for one more element $y$][^shift]: send $y$ to $x_0$, each $x_n$ to $x_{n+1}$, and leave everybody else in place.
+So let $X$ be *any* infinite set. What can one do with it? One can take an element $x_0$ out of it, then another one $x_1$, then another one $x_2$. One never has to stop, because $X$ is not finite. To get the endless list itself and not only its beginnings, we use the axiom of choice: for every finite part $F$ of $X$ let an element outside $F$ be chosen beforehand, and always take the one that belongs to the elements taken so far. So *every infinite set contains a list* $x_0,x_1,x_2,\dots$ of different elements. (From now on, the members of an endless list are always different from each other. We also say "list" for the set of its members.) This is enough to make room [for one more element $y$][^shift]: send $y$ to $x_0$, each $x_n$ to $x_{n+1}$, and leave everybody else in place.
 
 [^shift]: ![shift]
   Only the members of the list move. All other elements of $X$ stay where they are.
@@ -112,7 +112,7 @@ No. In the plane two points can change places without meeting, and a continuous 
 :::
 
 :::note
-*Where choice was used.* We needed it for the basis, for the lists, and for the system that cannot be continued. This is no clumsiness. Without the axiom of choice one cannot prove that there is a bijection between line and plane that respects sums, provided that the other axioms are free of contradictions. So nobody will ever write one down by a rule and prove from these axioms alone that it is one.
+*Where choice was used.* We used it for the basis, for the lists, and for the system that cannot be continued. (For the lists weaker forms of it are enough.) That it was used somewhere is no clumsiness. Without the axiom of choice one cannot prove that there is a bijection between line and plane that respects sums, provided that the other axioms are free of contradictions. (We quote this. Saharon Shelah showed in 1984 that one may then add to the other axioms that every set of real numbers is, in a certain sense, almost an open set. And from this it follows that every map from the line to the plane that respects sums is continuous.) So nobody will ever write one down by a rule and prove from these axioms alone that it is one.
 :::
 
 ::drills respect
@@ -121,11 +121,11 @@ No. In the plane two points can change places without meeting, and a continuous 
 
 Two copies are no more than one, and so three are not, and a hundred are not. And as many copies of $X$ as $X$ has elements? This is the set $X\times X$ of all pairs.
 
-With lists one comes no further. If $X$ is cut into lists, a pair of elements belongs to a pair of *lists*, and the question is the same again. And one cannot walk through a table along slanting lines, because such a walk is a list. We need the other idea once more: *match a part, and let it grow as far as possible.*
+With lists one comes no further. If $X$ is cut into lists, a pair of elements belongs to a pair of *lists*, and the question is the same again. And if $X$ is uncountable, one cannot walk through the whole table of pairs along slanting lines, because such a walk is a list. We need the other idea once more: *match a part, and let it grow as far as possible.*
 
 So consider the parts $Y$ of $X$ that are infinite and for which there is a bijection $f$ from $Y$ to $Y\times Y$. There are such parts: every list in $X$ is one. If $Y$ with $f$ is given, one may try to continue: to enlarge $Y$, and to extend $f$. By Zorn's lemma there is again a $Y$ with an $f$ that [cannot be continued][^unite].
 
-[^unite]: What has to be checked is that one can unite a growing collection of such sets $Y$, each with its map $f$, where the larger ones continue the smaller ones. Let $Y^*$ be the union of all $Y$. Each element gets its pair from any $f$ that knows it, and they all agree. No pair is used twice, since two elements lie together in one of the sets $Y$. And every pair is used: its two members lie together in one $Y$, and the $f$ of this $Y$ reaches the pair.
+[^unite]: What has to be checked is that one can unite a growing collection of such sets $Y$, each with its map $f$, where the larger ones continue the smaller ones. (If the collection is empty, any list in $X$ will do.) Let $Y^*$ be the union of all $Y$. Each element gets its pair from any $f$ that knows it, and they all agree. No pair is used twice, since two elements lie together in one of the sets $Y$. And every pair is used: its two members lie together in one $Y$, and the $f$ of this $Y$ reaches the pair.
 
 :::pause no
 Must this $Y$ be the whole of $X$?
@@ -205,7 +205,7 @@ For fractions $a$ and $b$ we have $f(a+b\sqrt2)=a\,f(1)+b\,f(\sqrt2)=a$.
 
 Between $v-\varepsilon$ and $v+\varepsilon$ there is a fraction $a$. Between $\frac{u-\varepsilon-a}{\sqrt2}$ and $\frac{u+\varepsilon-a}{\sqrt2}$ there is a fraction $b$. Then $x=a+b\sqrt2$ lies between $u-\varepsilon$ and $u+\varepsilon$, and $f(x)=a$ lies between $v-\varepsilon$ and $v+\varepsilon$.
 
-So $f$ is continuous nowhere, and in every interval, however short, it takes values as large as you like.
+So $f$ is continuous nowhere, and in every interval of positive length, however short, it takes values as large as you like.
 :::
 
 ::problem x.set.match.generators

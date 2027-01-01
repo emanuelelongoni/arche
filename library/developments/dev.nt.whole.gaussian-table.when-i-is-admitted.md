@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-becomes-of-a-prime" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.gaussian-table.when-i-is-admitted/checks/
 mathematics: dev.nt.whole.gaussian-table.when-i-is-admitted/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: nt.division.coprime-divisor, capability: apply}
   - {atom: grp.foundations.wilson-theorem, capability: apply}
@@ -61,6 +63,8 @@ It is the same splitting in disguise. For $1 + 2i = i\,(2 - i)$ and $1 - 2i = -i
 Two Gaussian integers are *associated* if one is a unit times the other. For the integers we have the same with signs: nobody calls $(-2)(-3)$ a new way to split $6$.
 
 ::drills sides
+
+::live nt-whole/sides
 
 ## The nearest point
 
@@ -142,6 +146,8 @@ Hence $0 < x^2 + y^2 < 2p$. The only multiple of $p$ in between is $p$. So $x^2 
 
 ::drills who
 
+::live nt-whole/small-pair
+
 ## The whole table
 
 Three things can happen to a prime number.
@@ -192,6 +198,8 @@ Is this what is chosen: for each prime number $p = 4k + 1$ one of two factors?
 :::
 
 ::drills factor
+
+::live nt-whole/sides show=factor
 
 ## Two kinds of reasons
 

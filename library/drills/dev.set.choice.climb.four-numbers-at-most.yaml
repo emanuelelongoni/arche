@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the part on all of these steps
   note: >-
-    *Look for a part without a first element.* One such part is enough, and an endless way down is one. An order
+    *Look for a non-empty part without a first element.* One such part is enough, and an endless way down is one. An order
     may have elements without a direct predecessor and still be a well-ordering.
   items:
   - id: dev.set.choice.climb.four-numbers-at-most/which-well
@@ -85,10 +85,10 @@ piles:
     form: yesno
     question: >-
       A set with a total order has a least element, and so has the set that remains when this element is taken away,
-      and so on, after any finite number of steps. Is the order a well-ordering?
+      and so on, after any finite number of steps. Must the order be a well-ordering?
     answer: false
     explanation: >-
-      No. Let first come $0,1,2,\dots$ and after them all negative integers in the usual order. Each time the next
+      No, it need not be one. Let first come $0,1,2,\dots$ and after them all negative integers in the usual order. Each time the next
       natural number is the least one, and after any finite number of steps there is still a least element. But
       the part of the negative integers has none. *Every* non-empty part has to have a first element, also those
       to which one does not come in finitely many steps.
@@ -194,7 +194,7 @@ piles:
   place: after the recall on the next set
   note: >-
     *What may the rule use?* The climb itself needs no choice. The axiom comes in at one place only, where somebody
-    has to give the rule. One choice function for the subsets of the set is enough for the whole row.
+    has to give the rule. One choice function for the non-empty subsets of the set is enough for the whole row.
   items:
   - id: dev.set.choice.climb.four-numbers-at-most/which-two
     marks:
@@ -239,7 +239,7 @@ piles:
       belief: Every well-ordering needs the axiom of choice.
     form: choice
     many: true
-    question: For which of these sets can one give a well-ordering without any axiom of choice?
+    question: For which of these sets can one prove without any axiom of choice that it can be well-ordered?
     options:
     - the set of all fractions
     - the set of all finite subsets of $\mathbb N$
@@ -248,7 +248,7 @@ piles:
     notes:
     - ''
     - ''
-    - Do they fit into a list?
+    - What did we quote about them?
     - ''
     answer:
     - 0
@@ -257,7 +257,9 @@ piles:
     explanation: >-
       The fractions fit into a list, and the order of the list is a well-ordering. So do the finite subsets of $\mathbb
       N$, for they have finite names. For a finite set one takes any order, and one such choice is no axiom. For
-      the real numbers it is quoted that the usual axioms without choice do not give a well-ordering.
+      the real numbers it is quoted that the usual axioms without choice, if they are free of contradictions, do not
+      prove that there is a well-ordering. That the real numbers do not fit into a list is no reason for this. We quote
+      [Hartogs' theorem](/atom/set.size.hartogs): without any choice it gives a well-ordered set that has no injective map to $\mathbb N$, and so no list.
     lean:
       status: open
       scope: To be written.

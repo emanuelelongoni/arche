@@ -17,7 +17,7 @@ comes from `(0,0)` to `p` with `k` steps, each of them `±(1,0)`, `±(0,1)` or `
 open Arche.Lessons.First.W5Near
 open Arche.Lessons.First.W5Near.Hexagon
 
-/-- The corners of the square `|x|, |y| ≤ 10`. -/
+/-- The integer points of the square `|x|, |y| ≤ 10`. -/
 def square : Finset (ℤ × ℤ) := Finset.Icc (-10) 10 ×ˢ Finset.Icc (-10) 10
 
 theorem hInt_le {x y : ℤ} : hInt (x, y) ≤ 10 ↔
@@ -34,7 +34,7 @@ theorem h_le_ten : {p : ℤ × ℤ | h ((p.1 : ℝ), (p.2 : ℝ)) ≤ 10} =
   rw [h_toPlane]
   exact_mod_cast Iff.rfl
 
-/-- The claim `m9`, with the count of the text: the square has `441` corners, and the two triangles
+/-- The claim `m9`, with the count of the text: the square has `441` integer points, and the two triangles
 that are cut off have `55` each. -/
 theorem certificate :
     -- a norm on the plane

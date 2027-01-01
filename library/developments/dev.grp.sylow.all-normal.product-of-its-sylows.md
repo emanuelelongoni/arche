@@ -9,6 +9,8 @@ purpose: >-
   when each is normal. The reader proves this, and then learns the one move that decides it in practice:
   conjugate a Sylow subgroup away, and bring it back from inside. The same move gives subgroups that are
   their own normalisers, the description of finite nilpotent groups, and the Frattini argument.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.sylow.conjugacy, capability: apply}
   - {atom: grp.sylow.normal-iff-unique, capability: apply}
@@ -61,6 +63,8 @@ Let $G$ be a finite group with a normal Sylow subgroup for each prime that divid
 A Sylow subgroup is normal exactly when it is the only one for its prime. So the condition is that for each prime $p$ the number $n_p$ of Sylow $p$-subgroups is $1$.
 
 ::drills the-parts
+
+::live grp-sylow/own-grid
 
 :::pause
 Suppose that in a finite group any two elements commute whenever their orders have no common factor. Is the group the product of its Sylow subgroups?
@@ -115,6 +119,8 @@ Such a group is called *nilpotent*.
 The word has a definition of its own, by a chain of subgroups that starts at the centre, and it applies to infinite groups too. For finite groups it comes to this.
 
 ::drills five-tests
+
+::live grp-sylow/climb show=all
 
 ## The same move in a normal subgroup
 

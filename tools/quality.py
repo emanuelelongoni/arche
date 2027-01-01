@@ -92,8 +92,8 @@ def ready_for_astra(text, root=ROOT):
 
 
 def preferred(entry):
-    """Was the new version clearly preferred? docs/quality/loops.md says when a second reader has to agree."""
-    return entry["won"] == "new" and entry["sure"] >= 65
+    """Was the new version clearly preferred? Below 75 per cent a reader cannot tell two texts apart (loops.md)."""
+    return entry["won"] == "new" and entry["sure"] >= 75
 
 
 def situation(record, now, items):

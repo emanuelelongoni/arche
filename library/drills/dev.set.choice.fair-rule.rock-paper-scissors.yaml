@@ -1,0 +1,347 @@
+owner: dev.set.choice.fair-rule.rock-paper-scissors
+piles:
+- name: votes
+  title: Count the votes
+  show: 2
+  place: after the pause on tickets
+  note: >-
+    *Who has the most votes?* One, two or three things can have the most, and each case has its own line in the
+    rule. A rule may speak of the numbers of votes, but not of letters.
+  items:
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/which-winner
+    marks:
+      purpose: apply-rule
+      capability: apply
+      about:
+      - set.choice.pairs-to-four
+      needs: []
+      world: four people
+      load: 2
+      belief: The one with the most votes is always unique.
+    form: choice
+    question: >-
+      From the pairs of $a,b,c,d$ these are taken: $a$ from $ab$, $c$ from $ac$, $a$ from $ad$, $c$ from $bc$, $b$
+      from $bd$, and $d$ from $cd$. Which of the four does the rule take?
+    options:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    notes:
+    - It has two votes. Who else has?
+    - It has one vote only.
+    - ''
+    - It has one vote only.
+    answer: 2
+    explanation: >-
+      The votes are $a$: $2$, $b$: $1$, $c$: $2$, $d$: $1$. So $a$ and $c$ have the most. They are a pair, and from
+      this pair $c$ is taken.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/possible-votes
+    marks:
+      purpose: possible-votes
+      capability: recognise
+      about:
+      - set.choice.pairs-to-four
+      needs: []
+      world: numbers of votes
+      load: 2
+      belief: Every four numbers with the sum 6 can occur.
+    form: choice
+    many: true
+    question: Which of these can be the votes for four things, in some order?
+    options:
+    - $3,2,1,0$
+    - $3,3,0,0$
+    - $2,2,2,1$
+    - $2,2,1,1$
+    notes:
+    - ''
+    - Look at the pair of the two first.
+    - Add them up.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: >-
+      The sum must be $6$, so $2,2,2,1$ falls out. Two things cannot both have three votes, since one of them loses
+      the pair that they form, so $3,3,0,0$ falls out. It is also not possible that two things have no vote, because
+      their pair votes for one of them. The other two occur.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/which-rules
+    marks:
+      purpose: fair-rules
+      capability: select
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: rules in words
+      load: 2
+      belief: A rule may use names that somebody could give.
+    form: choice
+    many: true
+    question: >-
+      One element has been chosen from every pair. Which of these are rules that take one thing out of *every* set
+      of four things, and use nothing but these choices?
+    options:
+    - >-
+      If one thing has the most votes, take it. If two have, take the one that is chosen from these two. Otherwise
+      take the one with the fewest.
+    - >-
+      Let two things play, then the winner against the third, then the winner against the fourth.
+    - Take the thing with the fewest votes.
+    - >-
+      If exactly two things have the most votes, take the one that is *not* chosen from these two. Otherwise do
+      as in our rule.
+    notes:
+    - ''
+    - Which two begin?
+    - Look at the votes $3,1,1,1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: >-
+      The first is our rule in other words: if three things have the most votes, the votes are $2,2,2,0$, and the one with the fewest is the one left over. The second needs somebody who says which two are to begin. The third does not say what to take if several
+      things have the fewest votes, as with $3,1,1,1$. The last one is a rule, since exactly one element is chosen
+      from a pair: if two things have the most votes, and in the other cases some element is named as well.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/multiples
+    marks:
+      purpose: multiples
+      capability: apply
+      about:
+      - set.choice.pairs-to-four
+      needs: []
+      world: sizes of sets
+      load: 2
+      belief: From larger sets to smaller ones one can always go.
+    form: choice
+    many: true
+    question: >-
+      Suppose that one can choose from every family of sets with six elements. For which sizes does part (b) of
+      the theorem then give choices at once?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    notes:
+    - ''
+    - ''
+    - Is $6$ a multiple of $4$?
+    - Is $6$ a multiple of $5$?
+    answer:
+    - 0
+    - 1
+    explanation: >-
+      Part (b) goes from $kn$ to $n$. So it gives the divisors of $6$, and among these sizes they are $2$ and $3$.
+      With $2$ one also gets $4$, but this needs part (a) as well. For $5$ the theorem says nothing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/sixteen
+    marks:
+      purpose: repeat-step
+      capability: explain
+      about:
+      - set.choice.pairs-to-four
+      needs: []
+      world: sets of four pairs
+      load: 3
+      belief: The rule can be used once only.
+    form: fault
+    question: >-
+      Somebody wants to get from pairs to sets of eight elements. Which is the first line that does not follow?
+    lines:
+    - Let a choice from every pair be given.
+    - By the theorem there is then a choice from every set of four things.
+    - Cut each of the given sets of eight things into four pairs.
+    - From each of the four pairs take the chosen thing. Four things remain.
+    - From these four take the chosen one.
+    answer: 2
+    explanation: >-
+      A set of eight things can be cut into four pairs in many ways, and nobody has said which cut to take. For
+      one set this is no matter. For infinitely many it is again a choice, and a larger one. The idea of using the
+      rule again is good where the cut is given, as for sets of four *pairs of socks*. In fact there is no fair
+      rule for eight things.
+    lean:
+      status: open
+      scope: To be written.
+- name: tables
+  title: What a symmetry moves
+  show: 2
+  place: after the recall on the two tasks
+  note: >-
+    *Who stays in place?* Look for renamings that respect every vote. What they move cannot
+    be named from the votes. If one thing is left in place by all of them, it can be named for *this* vote and for
+    all votes that arise from it by renaming: carry it along. Two ways to carry it give the same thing, since one
+    way and then the other backwards is a symmetry. This says nothing about other votes. A symmetry moves things in circles of $3,5,7,\dots$
+  items:
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/which-circles
+    marks:
+      purpose: odd-circles
+      capability: recognise
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: seven things in circles
+      load: 2
+      belief: Every renaming of the things respects some vote.
+    form: choice
+    many: true
+    question: >-
+      Each pair of seven things has voted for one of the two. Some renaming respects all these votes. Which of these
+      can it be?
+    options:
+    - all seven in one circle
+    - three in a circle, three in another, and one stays
+    - four in a circle and three in another
+    - two are exchanged, and five stay
+    notes:
+    - ''
+    - ''
+    - Do it twice. What happens to two of the four that stand opposite each other?
+    - Who is taken from these two?
+    answer:
+    - 0
+    - 1
+    explanation: >-
+      The first is the round table with seven seats. For the second take two tables with three seats and one thing
+      alone, and let it be taken from every pair in which it is. From two things at different tables take the one at the first table. A circle of four looks harmless, since nobody
+      changes places with anybody at the first step. But done twice, the renaming exchanges two that stand opposite
+      each other, and it would still have to respect the vote of this pair. So look at what comes out if a symmetry
+      is repeated.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/equal-votes-enough
+    marks:
+      purpose: equal-votes
+      capability: recognise
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: votes on odd sets
+      load: 3
+      belief: If all have equally many votes, nobody can be named.
+    form: yesno
+    question: >-
+      For a certain vote on seven things, every thing has exactly three votes. Does it follow that nobody can be
+      named from these votes?
+    answer: false
+    explanation: >-
+      No. The numbers of votes are only one thing that a rule can look at. It can also ask how those who beat $x$
+      have fared among themselves. Let $A_1,A_2,A_3$ sit at one round table and $B_1,B_2,B_3$ at another,
+      and let each be taken against the next one, $1$ against $2$, $2$ against $3$, $3$ against $1$. Let $z$ be taken
+      against every $A$, and every $B$ against $z$. And let $A_i$ be taken against every $B$ except $B_i$, which is
+      taken against $A_i$. Now each thing has three votes. But only for $z$ do the three against which it is taken
+      form a circle among themselves, and the three that are taken against it too. So a rule can name $z$. What the
+      numbers do not tell apart, something else may.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/which-sets
+    marks:
+      purpose: which-sizes
+      capability: state
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: sizes of sets
+      load: 1
+      belief: For larger sets the votes make more differences, so a rule is easier.
+    form: choice
+    many: true
+    question: >-
+      For which of these numbers of things is there a fair rule that names one of them from the votes of all pairs?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    - $8$
+    notes:
+    - ''
+    - Use one round table.
+    - ''
+    - Use two tables.
+    - $8=3+5$.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      Only for $1$, $2$ and $4$. For $3$ one round table is enough, for $6$ one takes two tables with three seats,
+      and for $8$ two tables with three and with five seats. That *some* votes on eight things allow to name somebody
+      is no help, since the rule must work for all votes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/tables-eight
+    marks:
+      purpose: two-tables
+      capability: reconstruct
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: two round tables
+      load: 2
+      belief: Two tables with the same number of seats always do.
+    form: choice
+    question: Eight things. Which seating shows that there is no fair rule?
+    options:
+    - two tables with $4$ seats each
+    - tables with $3$ and $5$ seats
+    - tables with $1$ and $7$ seats
+    - one table with $8$ seats
+    notes:
+    - Who is taken from two that sit opposite each other?
+    - ''
+    - Does the one at the small table move?
+    - Who is taken from two that sit opposite each other?
+    answer: 1
+    explanation: >-
+      At a table with three or with five seats the votes can fall in such a way that it can be turned by one seat,
+      and then everybody moves. Turning a table with four or eight seats does not help, by one seat or by more: if
+      one repeats the turn, at some moment two things that sit opposite each other are exchanged, and the vote of
+      this pair cannot survive that. At a table with one seat nobody moves.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.fair-rule.rock-paper-scissors/oldest
+    marks:
+      purpose: what-rule-may-use
+      capability: explain
+      about:
+      - set.choice.fair-rule
+      needs: []
+      world: people
+      load: 1
+      belief: A fair rule exists for three people too, for example the oldest.
+    form: choice
+    question: >-
+      Somebody objects: “From three *people* I can always take the oldest. So there is a rule for three.” What is
+      right about it?
+    options:
+    - It refutes the theorem for $n=3$.
+    - >-
+      It is a rule for sets of people with different ages. The theorem is about rules that know only the votes.
+    - It is no rule, because it must not use anything except names.
+    notes:
+    - What does a fair rule look at?
+    - ''
+    - It is the names that are forbidden.
+    answer: 1
+    explanation: >-
+      Ages are something that is there, and a rule may use them, as long as no two of the three are equally old.
+      But not all things have ages. The theorem speaks of rules that know the votes of the pairs and nothing else.
+      It does not say that in a richer world there is no rule.
+    lean:
+      status: open
+      scope: To be written.

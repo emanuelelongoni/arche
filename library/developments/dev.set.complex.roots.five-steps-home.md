@@ -198,7 +198,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The solutions of $z^n=1$ are the $n$ corners of a regular polygon, the powers of one number $\zeta$.
 - Their sum is $0$ for $n\ge2$, because the star has a symmetry that leaves only $0$ in its place.
 - All corners of a walk with equal steps and equal turns lie on one circle, because $z\mapsto uz+1$ is a turn if $u\ne1$.
-- A turn by $\frac kn$ of a whole turn returns after $\frac n{\gcd(k,n)}$ steps. The direction of $3+4i$ never returns.
+- If $n$ does not divide $k$, a walk with turns by $\frac kn$ of a whole turn is home after $\frac n{\gcd(k,n)}$ steps. The direction of $3+4i$ never returns.
 - Every number other than $0$ has exactly $n$ roots of order $n$. An angle can be divided by $n$ in $n$ ways, because whole turns do not show.
 - $\cos72°=\frac{\sqrt5-1}4$, found by collecting mirror images.
 :::

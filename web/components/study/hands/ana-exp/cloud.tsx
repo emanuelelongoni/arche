@@ -26,6 +26,7 @@ export default function Cloud() {
   const best = Math.abs(b - BEST) < 1e-6;
   const open = best && N >= 9; // the line 2^x gives the answer away, so it waits for it
   const fine = back && short(back[0][1], 3) === short(back[1][1], 3) ? 4 : 3;
+  const area = (v: number) => (v < 0.0005 ? "less than 0.001" : `only ${short(v, fine)}`);
   const put = (v: number) => {
     const n = clamp(Math.round(v * 200) / 200, 1, 5);
     if (n !== b) claim(n);
@@ -71,7 +72,9 @@ export default function Cloud() {
           <p className="big">{back ? "The lilies retreat." : "They never retreat, as far as these dots can tell."}</p>
           <p>
             {back
-              ? `After ${short(back[0][0], 3)} days they cover ${short(back[0][1], fine)} m², and after ${short(back[1][0], 3)} days only ${short(back[1][1], fine)} m².`
+              ? back[0][1] < 0.0005
+                ? `After ${short(back[0][0], 3)} days they cover less than 0.001 m², and after ${short(back[1][0], 3)} days still less.`
+                : `After ${short(back[0][0], 3)} days they cover ${short(back[0][1], fine)} m², and after ${short(back[1][0], 3)} days ${area(back[1][1])} m².`
               : !open
                 ? "No dot has caught your claim yet. Take more of them."
                 : `You have ${BEST}, and every other claim in steps of 0.005 has fallen. Is it the number itself? Go on to n = 50.`}

@@ -88,7 +88,7 @@ In each coordinate $(p_k-q_k)^2=p_k^2+q_k^2-2p_kq_k$.
 +++
 By Pythagoras, used twice in space, $|p-q|^2=(p_1-q_1)^2+(p_2-q_2)^2+(p_3-q_3)^2$. Multiply out and sort: the squares give $|p|^2+|q|^2$, and the rest is $-2(p_1q_1+p_2q_2+p_3q_3)$.
 
-Let neither arrow be $0$. Then $p$ and $q$ are two sides of a triangle, and $|p-q|$ is the length of the third. By the theorem of Pythagoras and its converse there is a right angle between $p$ and $q$ exactly if $|p-q|^2=|p|^2+|q|^2$. So exactly if $p\cdot q=0$.
+Let neither arrow be $0$. If they lie on one line, so $q=tp$ with $t\ne0$, there is no right angle, and $p\cdot q=t|p|^2\ne0$. Otherwise $p$ and $q$ are two sides of a triangle, and $|p-q|$ is the length of the third. By the theorem of Pythagoras and its converse there is a right angle between $p$ and $q$ exactly if $|p-q|^2=|p|^2+|q|^2$. So exactly if $p\cdot q=0$.
 :::
 
 With this the shadow is saved as well. Let $f$ be the end of the shadow of $q$. Then $q=f+(q-f)$, and the second part stands at a right angle to $p$. So it costs nothing, and $p\cdot q=p\cdot f$, as in the plane.
@@ -176,7 +176,7 @@ It goes straight against the arrow $p=(3,2)$, for $p$ stands at a right angle to
 This works for every $p\ne0$. The points $x$ with $p\cdot x=c$ form a line in the plane, and a plane in space, and $p$ stands upright on it. *So a linear equation describes a wall, and its coefficients are the arrow that stands at a right angle to the wall.* The distance of a point $q$ from the wall is $\frac{|p\cdot q-c|}{|p|}$.
 
 [^wall]: ![wall]
-  The shortest way to the line goes in the direction of $p$.
+  The shortest way to the line runs along $p$, here against the arrow.
 
 With this an old rule gets a second meaning. [In a product of two tables](/read/dev.lin.plane.product.mirror-then-turn) each entry is a row of the one times a column of the other, so it is a scalar product. A table measures an arrow with all its rows, one after the other. And a system of equations asks for a point that stands on several walls at once.
 

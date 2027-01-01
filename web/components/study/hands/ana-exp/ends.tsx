@@ -22,7 +22,7 @@ export default function Ends() {
   const cuts = [0, 1, 2, 3, 4].map((i) => p * k ** (i / 4));
   return (
     <>
-      <p>Pull the right ring until the area is 1. Then pull the left ring: it takes the whole piece along, stretched to the side and pressed down.</p>
+      <p>Pull the right ring until the area is as near to 1 as you can get it. Then pull the left ring: it takes the whole piece along, stretched to the side and pressed down.</p>
       <div className="duo">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label="A piece of the area under the curve 1/x">
           <path className="rl-wash" d={`${graph((x) => 1 / x, X, Y, p, q, 80)}V${Y(0)}H${X(p)}Z`} />
@@ -42,7 +42,7 @@ export default function Ends() {
           <p>
             From {dec(p)} to {dec(q)}. The right end is {dec(k, 3)} times as far from 0 as the left one.
           </p>
-          <p>{Math.abs(area - 1) < 0.0045 ? "This is area 1, as nearly as the hand can do it. Now move the left end, and watch the factor." : "The four slices are equally large, though the first is the narrowest and the highest."}</p>
+          <p>{Math.abs(area - 1) < 0.0045 ? `The area is 1 up to less than 0.0045. Now ${p > 1 ? "move the left end again" : "move the left end"}, and watch the factor.` : END / p < Math.E ? "From here the curve on the paper is too short for the area 1. Bring the left end back to 1." : "The four slices are equally large, though the first is the narrowest and the highest."}</p>
         </Said>
       </div>
     </>

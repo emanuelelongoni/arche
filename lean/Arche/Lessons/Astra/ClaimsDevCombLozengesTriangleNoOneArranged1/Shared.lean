@@ -28,6 +28,10 @@ def mean {Ω : Type} (f : Ω → ℕ) : ℝ :=
 def variance {Ω : Type} (f : Ω → ℕ) : ℝ :=
   (∑ᶠ x, ((f x : ℝ) - mean f) ^ 2) / Nat.card Ω
 
+/-- The binomial kernel, zero for negative or unreachable displacements. -/
+def ways (t : ℕ) (u v : ℤ) : ℝ :=
+  if u ≤ v then (t.choose (v-u).toNat : ℝ) else 0
+
 /-- The state of all walkers, indexed from the bottom. -/
 abbrev Line (c : ℕ) := Fin c → ℤ
 abbrev Moves (c : ℕ) := Fin c → Bool

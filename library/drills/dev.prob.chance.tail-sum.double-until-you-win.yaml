@@ -1,0 +1,92 @@
+owner: dev.prob.chance.tail-sum.double-until-you-win
+piles:
+- name: bets
+  title: What does the plan cost?
+  show: 2
+  note: '*Look for the rare case.* A plan that nearly always wins hides something. Write down the worst outcome, with its chance and its loss, before you admire the others.'
+  items:
+  - id: dev.prob.chance.tail-sum.double-until-you-win/five
+    marks: {purpose: bets-with-an-end, capability: apply, about: [prob.chance.false-infinite-sum.witness], needs: [], world: a doubling player, load: 1}
+    form: numbers
+    question: 'You have $100$ coins and borrow nothing. You bet on heads with a fair coin, whose tosses are independent, $1$ coin first, and double the stake after each loss. How many bets in a row can you pay for? And how large is the chance that you lose them all?'
+    rows:
+    - bets
+    - chance
+    answer:
+    - 6
+    - 1/64
+    explanation: 'Six bets cost $1 + 2 + 4 + 8 + 16 + 32 = 63$ coins, and the seventh would need $64$ more. So you win one coin with the chance $\frac{63}{64}$ and lose $63$ with the chance $\frac1{64}$, and $\frac{63}{64} \cdot 1 - \frac1{64} \cdot 63 = 0$. It is tempting to think that more money makes the plan safe. With $200$ coins you can pay for one bet more. The bad evening becomes half as likely, and about twice as bad.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.tail-sum.double-until-you-win/which-step
+    marks: {purpose: the-condition, capability: recognise, about: [prob.chance.false-infinite-sum], needs: [], world: a wrong proof, load: 1}
+    form: fault
+    question: 'A player tosses a fair coin, each time independently of the others, bets one coin on heads at first, and doubles the stake after each loss until heads comes. $X_n$ is the win in toss $n$, or $0$ if the player has stopped before, and $S$ is the total win. Which is the first line that does not follow?'
+    lines:
+    - The averages $E(X_1), E(X_2), E(X_3), \dots$ are all $0$.
+    - For each $k$ the average of $X_1 + \dots + X_k$ is $0$.
+    - In each outcome in which heads comes at last, $S = X_1 + \dots + X_k$ if $k$ is large enough.
+    - So the average of $S$ is $0$.
+    answer: 3
+    explanation: 'The first three lines are true. But "large enough" depends on the outcome, and no single $k$ is large enough for all outcomes. In fact $S = 1$ in every outcome with a heads. For each $k$ there is an unlucky rest of outcomes with a tiny chance and a huge loss, and it contributes $-1 + \frac1{2^k}$ to the average. This part does not go away as $k$ grows.'
+    lean:
+      status: open
+      scope: To be written.
+- name: waiting
+  title: Waiting times and endless sums
+  show: 2
+  note: '*Ask how likely it is that you are still waiting.* This is mostly easier than to ask how likely it is that the wait ends exactly now. And if you exchange two sums, say why you may.'
+  items:
+  - id: dev.prob.chance.tail-sum.double-until-you-win/keys
+    marks: {purpose: add-the-tails, capability: apply, about: [prob.chance.tail-sum], needs: [], world: a bunch of keys, load: 2}
+    form: numbers
+    question: 'You have $5$ keys, and one of them fits. In the dark you try them in a random order, all orders being equally likely, and you never try a key twice. You stop when the door opens. The try that opens it counts too, also with the last key. What is the chance that you need at least $3$ tries, and how many do you need on average?'
+    rows:
+    - at least 3
+    - average
+    answer:
+    - 3/5
+    - 3
+    explanation: 'The right key is in each of the five places with the chance $\frac15$. You need at least $n$ tries if it is not among the first $n - 1$, so with the chance $\frac{6 - n}5$ for $n = 1, \dots, 5$, and never more than $5$. The sum is $\frac55 + \frac45 + \frac35 + \frac25 + \frac15 = 3$. If you forgot which keys you had tried and each time took one of the five uniformly and independently of the tries before, it would be $5$ on average.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.tail-sum.double-until-you-win/half
+    marks: {purpose: add-the-tails, capability: explain, about: [prob.chance.tail-sum], needs: [], world: a waiting time, load: 2, belief: Something that happens for certain has a finite average waiting time.}
+    form: choice
+    question: 'For a waiting time $N$ with the values $1, 2, 3, \dots$ you know that $P(N \ge n) = \frac1{\sqrt n}$ for all $n \ge 1$. What follows?'
+    options:
+    - The wait ends with the chance $1$, and its average is infinite.
+    - The wait ends with the chance $1$, so its average is finite.
+    - With a positive chance the wait never ends, and so its average is infinite.
+    - Such a waiting time cannot exist, because the numbers $\frac1{\sqrt n}$ have an infinite sum.
+    notes:
+    - ''
+    - That it surely ends says that $P(N \ge n)$ tends to zero. For a finite average these chances must have a finite sum, and this is more.
+    - '$P(N \ge n)$ tends to $0$, so no chance is left for a wait without end.'
+    - 'The chances of the values, $\frac1{\sqrt n} - \frac1{\sqrt{n+1}}$, are positive and have the sum $1$. The numbers $P(N \ge n)$ need not have a finite sum.'
+    answer: 0
+    explanation: 'The average is $\frac1{\sqrt1} + \frac1{\sqrt2} + \cdots$. The first $m$ terms are each at least $\frac1{\sqrt m}$, so their sum is at least $\sqrt m$, and this passes every bound. "It surely comes" and "it comes in a finite time on average" are two different promises. The second one is stronger.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.tail-sum.double-until-you-win/opposite
+    marks: {purpose: the-condition, capability: explain, about: [prob.chance.false-infinite-sum], needs: [], world: a doubling player and a mirror, load: 2, belief: 'If the sum without signs is infinite, the two totals must differ.'}
+    form: choice
+    question: 'After each bet $X_n$ of the doubling player, a second bet with the win $-X_n$ is placed at once. So the bets are $X_1, -X_1, X_2, -X_2, \dots$, each of them has the average $0$, and the averages without signs have the sum $1 + 1 + 1 + 1 + \cdots = \infty$. What is the average of the total win?'
+    options:
+    - '$0$, although the condition on the sum without signs is not satisfied.'
+    - '$1$, as for the doubling player.'
+    - 'It does not exist, because the condition is not satisfied.'
+    - 'It is infinite.'
+    notes:
+    - ''
+    - 'The second bets take back every win and every loss of the first ones.'
+    - 'If the condition fails, then the theorem says nothing. It does not say that something goes wrong.'
+    - 'In each outcome only finitely many bets are not zero, and they cancel in pairs.'
+    answer: 0
+    explanation: 'In every outcome the total is $0$, so its average is $0$, and this is also the sum of all averages. The condition is enough, but not necessary. It is a frequent slip to read "if this holds, all is well" as "if this does not hold, all is lost".'
+    lean:
+      status: open
+      scope: To be written.

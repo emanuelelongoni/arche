@@ -1484,6 +1484,7 @@ import Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Two
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Prime
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Stabiliser
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Tuples
+import Arche.Lessons.Astra.PermutationsGrpPermutations2.Simplicity
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.FillTemplate
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.InTurn
 import Arche.Lessons.Astra.PermutationsS4AndA41.Classes
@@ -1694,6 +1695,7 @@ import Arche.Lessons.Astra.SylowSylowSubgroups3.Roots
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bott
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bundle
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Characteristic
+import Arche.Lessons.Astra.TopCellsLTopologyCategories1.Hurewicz
 import Arche.Lessons.Astra.TopCircle1.FiniteOrder
 import Arche.Lessons.Astra.TopCircle1.Rotation
 import Arche.Lessons.Astra.TopCircle2.Gate

@@ -46,7 +46,7 @@ lemma passes (i : Fin 28) (hi : i ∉ others) (d : ℕ) (hd : 0 < d) :
   · exact (hi (by decide)).elim
   · exact Powers.divides (G := C 15) d hd
 
--- Seven witnesses, with exponent 3 for A₄ and 4 for Dic₃.
+-- Seven witnesses d for the test x ^ d = 1, with d = 3 for A₄ and d = 4 for Dic₃.
 lemma fails (i : Fin 28) (hi : i ∈ others) (hq : i ≠ 13) :
     ∃ d : ℕ, 0 < d ∧ ¬ solutions i d ∣ Nat.card (M i) := by
   rw [card]

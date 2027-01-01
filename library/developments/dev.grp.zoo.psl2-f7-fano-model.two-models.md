@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows conjugacy classes and presentations: how a group of matrices over seven elements is sorted
   into classes and seen to be simple, and how three matrices over two elements that obey six relations show that it is
   the group of the plane with seven points.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.homs.simple-group, capability: apply}
   - {atom: grp.actions.class-equation, capability: apply}
@@ -126,6 +128,8 @@ If one adds $1$, one gets $22$, $25$, $43$, $46$, $49$, $57$, $64$, $67$, $70$, 
 
 ::drills blocks
 
+::live grp-zoo/unions of=psl
+
 ## A first comparison
 
 One can count the elements of each order in $GL_3(\mathbb{F}_2)$ as well. We do not carry out this count, and we shall not need it.
@@ -240,6 +244,8 @@ There is exactly one isomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_
 :::
 
 Look at how little was calculated. We never had to match all products in one group with those in the other. Six relations made the map. That the group is simple made it injective. And the number $168$, which had aroused the suspicion, made it surjective.
+
+::live grp-zoo/two-models
 
 :::recall guess
 What did you want to compare first? Equal numbers could only make us hopeful. What was it that decided?

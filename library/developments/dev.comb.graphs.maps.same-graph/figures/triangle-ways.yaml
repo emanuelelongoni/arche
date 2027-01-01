@@ -1,0 +1,30 @@
+# The two reasons why a hexagon is not two triangles. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: the hexagon and the two triangles are not isomorphic. The ground: an isomorphism keeps who is a neighbour of whom. Left stem: three mutual neighbours occur only in the triangles. Right stem: only in the hexagon do ways lead from each vertex to each other one.
+caption: 'On the left the triangles have what the hexagon lacks. On the right it is the other way round.'
+height: {wide: 550, narrow: 650}
+ground: {wide: 420, narrow: 508}
+rooms:
+  goal:
+    text: 'The hexagon and the two<br>triangles are not isomorphic'
+    wide: [50, 54, 50, 88]
+    narrow: [50, 56, 84, 92]
+    tone: goal
+  left:
+    text: '**Look for a triangle**<br>Three mutual<br>neighbours are not<br>in the hexagon'
+    wide: [23, 246, 36, 130]
+    narrow: [23, 276, 43, 160]
+  right:
+    text: '**Look for ways**<br>None leads from<br>one triangle<br>to the other'
+    wide: [77, 246, 36, 130]
+    narrow: [77, 276, 43, 160]
+  ground:
+    text: 'An isomorphism keeps who<br>is a neighbour of whom'
+    wide: [50, 486, 54, 90]
+    narrow: [50, 582, 84, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

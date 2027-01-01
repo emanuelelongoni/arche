@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The idea*
 
-  The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1$.
+  The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1 \pmod p$.
 
   *The argument*
 
@@ -91,13 +91,13 @@ requires:
   reason: The Sylow subgroup has full p-power order, so its index is m.
 title: Proof by the orbit of one Sylow subgroup under conjugation
 gist: Conjugacy makes the Sylow p-subgroups one orbit of G, whose size is the index of the stabiliser
-  N_G(S); the tower law then puts that index inside m.
+  N_G(S). By the tower law this index divides [G:S], and [G:S] = m, the part of |G| prime to p, because S has full order.
 parts:
 - id: idea
   title: The idea
 - id: argument
   title: The argument
-  reason: Only the first step uses conjugacy; the third is arithmetic on the index it produces.
+  reason: Only the first step calls the conjugacy theorem; the third takes the index that it produces and the theorem that $S$ has full order.
 - id: remarks
   title: Remarks
   reason: The third step cites a theorem that could be suspected of resting on this one.

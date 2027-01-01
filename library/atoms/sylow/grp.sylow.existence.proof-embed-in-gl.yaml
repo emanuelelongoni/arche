@@ -28,7 +28,7 @@ body: |-
 
   *Remarks*
 
-  The prime in $\mathbb{F}_p$ must be the prime $p$ of the theorem. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime, and it does not supply a subgroup of the full $p$-power order ([[grp.sylow.false-unitriangular-for-other-primes]]).
+  The field must have the characteristic $p$ of the theorem, apart from trivial cases. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime. So $e$ is its only element of $p$-power order, and it does not supply a subgroup of order $p^n$ when $n \ge 1$ ([[grp.sylow.false-unitriangular-for-other-primes]]).
 parts:
 - id: idea
   title: The idea
@@ -43,24 +43,19 @@ source:
 cited_uses:
 - atom: grp.linear.order-of-gl
   citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
 - atom: grp.linear.triangular-and-diagonal-groups
   citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
 - atom: grp.permutations.cayley
   citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
 - atom: grp.sylow.sylow-descends-to-subgroup
   citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
 - atom: grp.sylow.sylow-of-gl
   citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
 proves: grp.sylow.existence
 scope_review: reconciled
 references:
@@ -73,8 +68,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
-    3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem. Step 3 repeats the order count of part 1 of [[grp.sylow.sylow-of-gl]], which uses no Sylow theorem, so there is no circle.'
   packaging:
   - 'Direct: embed, then descend.'
 techniques:
@@ -86,7 +80,7 @@ techniques:
 relations:
 - relation: uses
   target: grp.sylow.sylow-descends-to-subgroup
-  reason: All the group theory of the embedding proof is in the descent step from GL_N(F_p), where U_N(F_p) has
+  reason: After Cayley's theorem has put G among the matrices, the subgroup is found in the descent step from GL_N(F_p), where U_N(F_p) has
     the full p-power order, to the image of G.
 requires:
 - atom: grp.permutations.cayley

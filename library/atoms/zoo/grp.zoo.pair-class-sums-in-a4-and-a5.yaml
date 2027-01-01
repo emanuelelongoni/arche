@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Two groups put through the same test for normal subgroups.**
 
-  A normal subgroup is a union of conjugacy classes ([[grp.cosets.normal-union-of-classes]]); it contains the class $\lbrace e \rbrace$ of the identity; and its order divides the order of the group ([[grp.cosets.lagrange]]). So the order of a normal subgroup is $1$ plus a sum of some of the other class sizes, each taken at most once, and it divides the order of the group.
+  A normal subgroup is a union of conjugacy classes ([[grp.cosets.normal-union-of-classes]]); it contains the class $\lbrace e \rbrace$ of the identity; and its order divides the order of the group ([[grp.cosets.lagrange]]). So the order of a normal subgroup is $1$ plus the sizes of some of the other classes, each class taken at most once, and it divides the order of the group.
 
   *Case 1: $A_4$, of order $12$.* Its classes have sizes $1, 3, 4, 4$: the identity, the three double transpositions, and the eight $3$-cycles split into two classes of four ([[grp.zoo.a4]]). The possible sums are
 
@@ -29,7 +29,7 @@ body: |-
 
   In both cases the test passes the two sums that always pass, $1$ (the trivial subgroup) and the order of the group (the whole group). In $A_4$ it passes one more sum, $4$, and that one is realised: $V$ is normal. In $A_5$ it passes nothing else, so $A_5$ has no normal subgroup other than $1$ and $A_5$: it is simple ([[grp.zoo.a5-normal-subgroups]]).
 
-  The test is only a necessary condition. A sum that passes need not belong to a subgroup at all: in $S_5$ the identity, the $15$ double transpositions and the $24$ five-cycles make $40$ elements, and $40$ divides $120$, but these $40$ elements do not form a subgroup (Exercise 7). So the test proves simplicity when it leaves nothing, and proves nothing when it leaves something.
+  The test is only a necessary condition. A sum that passes need not belong to a subgroup at all: in $S_5$ the identity, the $15$ double transpositions and the $24$ five-cycles make $40$ elements, and $40$ divides $120$, but these $40$ elements do not form a subgroup (Exercise 7). For a finite group with more than one element, the test proves simplicity when it leaves nothing between $1$ and the order of the group. When it leaves something, it still excludes every other order, and whether there are normal subgroups of the orders that are left stays open.
 
   </details>
 source:

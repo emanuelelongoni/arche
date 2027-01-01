@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Proof: split on how much of $G$ centralises the subgroup of order $p$.**
 
-  *Idea.* Conjugation maps $G$ into $\mathrm{Aut}(P)$, cyclic of order $p - 1$, with kernel the centraliser $C$ of $P$. The image has order $1$, $2$ or $4$. In each case $C$, or a cyclic subgroup of index $2$, and one outside element pin the group down. This proof never lists homomorphisms from $V_4$.
+  *Idea.* Conjugation maps $G$ into $\mathrm{Aut}(P)$, cyclic of order $p - 1$, with kernel the centraliser $C$ of $P$. The image has order $1$, $2$ or $4$. For $1$ the group is $P \times Q$ with $Q$ a Sylow $2$-subgroup. For $2$ the centraliser is cyclic of index $2$, and one outside element pins the group down. For $4$ the centraliser is $P$, and a generator of a cyclic Sylow $2$-subgroup acts faithfully. This proof never lists homomorphisms from $V_4$.
 
   *Step 1.* As in Step 1 of the Sylow-splitting proof, $G$ has a normal subgroup $P = \langle a \rangle$ of order $p$. Conjugation gives a homomorphism $\gamma : G \to \mathrm{Aut}(P) \cong (\mathbb{Z}/p)^\times$, whose kernel is the centraliser $C = C_G(P)$. As $P$ is abelian, $P \le C$. The image $\gamma(G) \cong G / C$ has order dividing $[G : P] = 4$ (since $P \le C$) and dividing $p - 1$ ([[grp.cosets.lagrange]]), so $d = [G : C]$ is $1$, $2$ or $4$, and $d = 4$ needs $4 \mid p - 1$.
 
-  *Case $d = 1$: $P$ is central.* Let $Q$ be a Sylow $2$-subgroup, of order $4$, so abelian ([[grp.pgroups.order-p-squared]]). Then $PQ = G$ (product formula) and $P \cap Q = \lbrace e \rbrace$. Every element is $zq$ with $z \in P$ central and $q \in Q$, so $zq\,Q\,(zq)^{-1} = q Q q^{-1} = Q$, and $Q$ is normal. So $G \cong P \times Q$ ([[grp.products.internal-direct-product]]), which is $C_p \times C_4 \cong C_{4p}$ or $C_p \times V_4 \cong C_{2p} \times C_2$ ([[grp.products.crt]]).
+  *Case $d = 1$: $P$ is central.* Let $Q$ be a Sylow $2$-subgroup, of order $4$, so abelian ([[grp.pgroups.order-p-squared-classification]]). Then $PQ = G$ (product formula) and $P \cap Q = \lbrace e \rbrace$. Every element is $zq$ with $z \in P$ central and $q \in Q$, so $zq\,Q\,(zq)^{-1} = q Q q^{-1} = Q$, and $Q$ is normal. So $G \cong P \times Q$ ([[grp.products.internal-direct-product]]), which is $C_p \times C_4 \cong C_{4p}$ or $C_p \times V_4 \cong C_{2p} \times C_2$ ([[grp.products.crt]]).
 
   *Case $d = 2$.* Now $|C| = 2p$. By Cauchy's theorem $C$ has an involution $z$; it commutes with $a$, as $z \in C$, so $c = az$ has order $2p$ and $C = \langle c \rangle$ is cyclic. Being a kernel, $C$ is normal; its only involution is $z = c^p$, so for every $g \in G$ the involution $g z g^{-1}$ of $C$ equals $z$, and $z$ is central. Take $g \notin C$. Then $\gamma(g)$ is the element of order $2$ of the cyclic group $(\mathbb{Z}/p)^\times$, which is $-1$, so $g a g^{-1} = a^{-1}$ and
 
@@ -30,77 +30,77 @@ source:
 cited_uses:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.actions.cauchy
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.classification.dihedral-from-inverting-involution
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.classification.faithful-c4-on-cp-unique
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.classification.order-4p-by-twist
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.classification.order-4p-distinct
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.foundations.commuting-coprime-orders
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.homs.aut-of-cyclic
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
-- atom: grp.pgroups.order-p-squared
+- atom: grp.pgroups.order-p-squared-classification
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.products.crt
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.products.internal-direct-product
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.sylow.counting
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 - atom: grp.sylow.existence
   citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
 proves: grp.classification.order-4p
@@ -116,7 +116,7 @@ references:
 - grp.cosets.product-formula
 - grp.foundations.commuting-coprime-orders
 - grp.homs.aut-of-cyclic
-- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
 - grp.products.crt
 - grp.products.internal-direct-product
 - grp.sylow.counting
@@ -124,7 +124,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]],
-    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
+    [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared-classification]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
   packaging:
@@ -149,7 +149,7 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: Identify the actions of order two and four and their possible image orders.
-- atom: grp.pgroups.order-p-squared
+- atom: grp.pgroups.order-p-squared-classification
   capability: apply
   reason: Classify the Sylow subgroup of order four when the subgroup of order p is central.
 - atom: grp.products.internal-direct-product

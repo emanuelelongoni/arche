@@ -1,0 +1,24 @@
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.pairs span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: min(1em, calc(9em / var(--n)));
+  font-feature-settings: "lnum";
+  background: var(--air-2);
+  border-radius: 3px;
+}
+.pairs [data-t] {
+  background: #d3e0c0;
+}
+.pairs [data-head] {
+  background: none;
+  color: var(--ink-3);
+}

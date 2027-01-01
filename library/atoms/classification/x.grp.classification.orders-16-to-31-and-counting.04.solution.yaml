@@ -7,7 +7,7 @@ body: |-
 
   (a) $561 = 3 \cdot 11 \cdot 17$, so $\varphi(561) = 2 \cdot 10 \cdot 16 = 320 = 2^6 \cdot 5$, which shares no prime with $561$. By [[grp.classification.cyclic-orders]] every group of order $561$ is cyclic. In the form of condition 3: $561$ is squarefree, and none of $3, 11, 17$ divides $2$, $10$ or $16$.
 
-  (b) $2015 = 5 \cdot 13 \cdot 31$ and $5 \mid 30 = 31 - 1$. Build a witness. Modulo $31$, $2^5 = 32 \equiv 1$ and $2 \not\equiv 1$, so $2$ has order $5$. The maps $x \mapsto 2^i x + k$ modulo $31$ form a group $F$ of order $5 \cdot 31 = 155$. With $a(x) = x + 1$ and $b(x) = 2x$ we have $b a b^{-1} = a^2 \ne a$, so it is not abelian. Then $F \times C_{13}$ has order $2015$ and is not abelian, so not cyclic.
+  (b) $2015 = 5 \cdot 13 \cdot 31$ and $5 \mid 30 = 31 - 1$. Build a witness. Modulo $31$, $2^5 = 32 \equiv 1$ and $2 \not\equiv 1$, so $2$ has order $5$. The maps $x \mapsto 2^i x + k$ modulo $31$, with $i$ modulo $5$ and $k$ modulo $31$, form a group $F$ of order $5 \cdot 31 = 155$. They are all different, since $0$ goes to $k$ and $1$ to $2^i + k$. The composite of $x \mapsto 2^i x + k$ after $x \mapsto 2^j x + l$ is $x \mapsto 2^{i+j} x + (k + 2^i l)$, and the inverse of the first is $x \mapsto 2^{-i} x - 2^{-i} k$. With $a(x) = x + 1$ and $b(x) = 2x$ we have $b a b^{-1} = a^2 \ne a$, so it is not abelian. Then $F \times C_{13}$ has order $2015$ and is not abelian, so not cyclic.
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 563
@@ -50,5 +50,4 @@ annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]].'
   related_uses:
-  - The construction in (b) is the general step from 1 to 2 of [[grp.classification.cyclic-orders]], in
-    Exercise 13. Groups of order $pq$ are built the same way in [[grp.classification.eg-affine-model]].
+  - The construction in (b) is one of the two cases in the step from 1 to 2 of [[grp.classification.cyclic-orders]], in Exercise 13, namely the case of two primes $p$ and $q$ with $p \mid q - 1$. The other case is a repeated prime. Groups of order $pq$ are built the same way in [[grp.classification.eg-affine-model]].

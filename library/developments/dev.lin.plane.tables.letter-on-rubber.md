@@ -116,7 +116,7 @@ If $d-\frac{bc}a=0$, then $q$ was a multiple of $p$. The parallelogram is flat, 
 
 Every square of the grid is enlarged by this factor. So is every triangle, and every polygon, because it can be cut into triangles. A disc lies between an inner and an outer polygon whose areas differ as little as one likes, so it has no choice either. The same is true of every figure that can be caught between polygons in this way. If $ad-bc\ne0$, a disc with the area $\pi$ becomes [a filled ellipse][^ellipse] with the area $|ad-bc|\,\pi$.
 
-[^ellipse]: Let $(X,Y)$ be the image of $(x,y)$. The way back, which is found below, turns $x^2+y^2\le1$ into $(dX-bY)^2+(aY-cX)^2\le(ad-bc)^2$. This is an equation of the second degree for a bounded figure, and so its edge is an ellipse.
+[^ellipse]: Let the centre of the disc be $0$, and let $(X,Y)$ be the image of $(x,y)$. The way back, which is found below, turns $x^2+y^2\le1$ into $(dX-bY)^2+(aY-cX)^2\le(ad-bc)^2$. The left side is $0$ only at the origin, since there is a way back. Now turn the axes until the mixed term is gone. This is possible, since its coefficient changes continuously and has the opposite sign after a quarter turn. Then the inequality reads $\alpha U^2+\beta V^2\le(ad-bc)^2$ with positive $\alpha$ and $\beta$, and this is a filled ellipse. If the disc is moved, its image is only moved, too.
 
 ## What the sign says
 

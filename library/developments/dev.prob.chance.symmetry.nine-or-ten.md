@@ -67,7 +67,7 @@ No. The dice are three things, whether we can tell them apart or not, and each o
 But this is a fact about dice, and one has to look at the world to know it. [For light it is not so.][^bose]
 :::
 
-[^bose]: *Other dice.* Let light be in equilibrium with the walls of a warm box, and suppose that exactly three photons are in six states of equal energy. There physics does find that the $56$ lists without order are equally likely, and not the $216$ outcomes with colours. Bose saw this in 1924. If two photons change places, this is no new state of the light. So there is nothing that a colour could tell us.
+[^bose]: *Other dice.* Let light be in equilibrium with the walls of a warm box, and suppose that exactly three photons are in six states of equal energy. There physics does find that the lists without order are equally likely, and not the $216$ outcomes with colours. A list says how many photons are in each state. Write three marks in a row, with five strokes that separate the six states. Of the $8$ places one chooses $3$ for the marks, and so there are $\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=56$ lists. All have the same energy, and in equilibrium all have the same weight. Bose saw this in 1924. If two photons change places, this is no new state of the light. So there is nothing that a colour could tell us.
 
 Why did the table mislead us? Try to turn one die in it. What does a turn of the red die do to the line $1 + 4 + 4$? One cannot say, because the line does not tell which number is on the red die. The turn is a map on the outcomes, but not on the lines. *Six lines are six names. The turns of one die do not act on them, and no symmetry carries a line with six grains to a line with three or with one.*
 
@@ -142,7 +142,7 @@ Choose for yourself what you trust. One of the four changes turns both dice as i
 
 On the clock, turning both dice glued together is not enough. Two equal numbers [stay equal][^glued], and they lead only to the hours $2$, $4$ and $6$. Exchanging the dice is not enough either, for it leaves $(1, 1)$ where it is. But one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
 
-[^glued]: The glued dice have three orbits. Turn them until red shows a given number. If green shows the same number as red, it always will, and if it shows the opposite one, this stays so too. That makes $6$ and $6$ outcomes. Otherwise green shows one of the four sides beside red's, and quarter turns that leave red's number on top bring each of these four to every other. That is one orbit with $24$ outcomes.
+[^glued]: The glued dice have three orbits. Turn them until red shows a given number. If green shows the same number as red, it always will, and if it shows the opposite one, this stays so too. That makes $6$ and $6$ outcomes. Otherwise green shows one of the four sides beside red's, and quarter turns that leave red's number on top bring each of these four to every other. That is one orbit with $24$ outcomes. But if one may exchange the dice as well as turn red alone, one can also turn green alone: exchange, turn red, exchange again. Then every outcome leads to every other.
 
 [^clock]: ![clock]
   The other dice have brought the hand to $4$. The six numbers of my die, on the arrows, lead from there to six different hours.

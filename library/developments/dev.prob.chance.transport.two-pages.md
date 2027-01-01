@@ -135,7 +135,7 @@ Now make a variable of your own. Below, you say which number each side of the di
 :::pause
 For which of your variables $X$ can the sum $X + Y$ be always the same number $c$?
 +++
-Then $Y$ has to be $c - X$. So it works exactly if $c - X$ has the same law as $X$. In the drawing this means that the heaps of $X$ look the same in a mirror. The mirror stands at $\frac c2$, and this is the average of $X$.
+Then $Y$ has to be $c - X$. So it works exactly if $c - X$ has the same law as $X$. So look at your six numbers for $X$: each number $s$ must occur as often as $c - s$. The heaps of $X$ then look the same in a mirror that stands at $\frac c2$, and this is the average of $X$. (The drawing shows the heaps of the sum. There a single heap is left, at $c$, if you let large meet small.)
 :::
 
 How many variables with your law are there? One can hand out the same six numbers to the six sides in another order, and this is the only freedom. If your six numbers are all different, [there are $6! = 720$ ways](/read/dev.comb.tally.multinomial.how-many-choices), and fewer if some are equal. *So this is what the law forgets: which of these it came from.*

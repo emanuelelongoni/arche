@@ -9,6 +9,8 @@ purpose: >-
   of their sizes is the class equation. The sizes alone show that A_4 has no subgroup of order 6 and
   that A_5 is simple. When the order is a power of a prime, they show that some element other than the
   identity commutes with everything.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-equation, capability: apply}
   - {atom: grp.actions.fixed-point-exists, capability: apply}
@@ -95,6 +97,8 @@ For $A_4$ the same test lets one number between $1$ and $12$ through, $1 + 3 = 4
   The four classes of $A_4$. The identity and the three products of two disjoint swaps form the normal subgroup.
 
 ::drills whole-classes
+
+::live grp-actions/own-classes
 
 ## The second one
 

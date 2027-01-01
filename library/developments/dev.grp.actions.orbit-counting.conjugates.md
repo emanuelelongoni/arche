@@ -6,6 +6,8 @@ commission: conjugates in docs/proposals/levels/designs/orbit-counting.yaml
 purpose: >-
   For a reader who knows orbits and stabilisers: why an element has as many conjugates as its centraliser has cosets,
   why the conjugates of a proper subgroup never fill a finite group, and why a finite group that can carry every point to every other, where there are at least two points, has an element that moves them all.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-stabiliser-bijection, capability: apply}
   - {atom: grp.actions.orbit-counting, capability: apply}
@@ -70,6 +72,8 @@ The conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions
 :::
 
 ::drills class-and-centraliser
+
+::live grp-actions/own-cosets show=element
 
 The size of a class divides the order of a finite group. This is a strong condition. For instance, the group $A_4$ has twelve elements, and eight of them are three-cycles. In $S_4$ these eight form one class.
 
@@ -139,6 +143,8 @@ What did you expect, and what did you want to count?
 
 ::drills union
 
+::live grp-actions/own-cosets show=union
+
 ## Without fixed points
 
 There is a second way to say this. It is about actions.
@@ -167,6 +173,8 @@ What has this to do with conjugates? Let $H$ be the stabiliser of a point $x$. T
 One can go back too. Let $G$ act on the left cosets of any subgroup $H$ by $g \cdot aH = gaH$. This action is transitive, and $H$ is the stabiliser of the coset $H$. So the two theorems say the same.
 
 So we have two proofs of one fact. The first counts elements of subgroups and uses that $e$ is common to all. The second takes an average and uses that $e$ fixes too much. In both, the identity uses up more than its share: it is counted once for every conjugate, or for every point.
+
+::proofs two-proofs
 
 ::drills moves-everything
 

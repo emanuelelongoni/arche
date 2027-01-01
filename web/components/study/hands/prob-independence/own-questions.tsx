@@ -41,7 +41,7 @@ export default function OwnQuestions() {
             <p className="big">Ask at least two questions.</p>
           ) : (
             <>
-              <p className="big">{free ? "Independent, all together." : "Only in pairs."}</p>
+              <p className="big">{free ? "Independent, all together." : "Independent in pairs, but not all together."}</p>
               <p>{r.seen === r.all ? `All ${r.all} rows of answers come, each equally often.` : `Of ${r.all} rows of answers only ${r.seen} come.`}</p>
               <p>{r.missing ? `For the sets in this order, ${list(r.missing.map((m) => (m ? "yes" : "no")))} never comes.` : asked.length === 3 ? "A fourth question will not find room. Try it." : "Any two different questions are independent, whichever you take."}</p>
             </>

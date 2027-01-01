@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-maps-keep-distances" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.isometry.seven-trees/checks/
 mathematics: dev.geo.motions.isometry.seven-trees/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -93,6 +95,8 @@ If one multiplies out $x \cdot x$, one gets a sum of inner products of $g(v + w)
 
 In the same way $g(\lambda v) - \lambda g(v)$ has the length $0$. So $g$ is linear, and $f$ is affine.
 
+::proofs two-proofs
+
 What did the two proofs see?
 
 | | No detours | The length of an error |
@@ -116,6 +120,8 @@ From $(-1, 1)$ to $(1, 1)$ the king can go by way of $(0, 0)$, of $(0, 1)$ or of
   The road $t \mapsto (t, |t|)$ on the king's board. From each of the three points in the middle the king needs one move to $(-1, 1)$ and one to $(1, 1)$.
 
 ::drills keep
+
+::live geo-moves/king
 
 ## One mirror for each tree
 
@@ -175,6 +181,8 @@ If all trees are on one line, two mirrors are enough. Put two different trees in
 So Ben's plan can be laid on Anna's. And *may* one have to turn a sheet over? Yes. Suppose that the trees $1$, $2$ and $3$ are not on a line, and that Ben drew the mirror image of Anna's plan. The list cannot tell him that it is one. If the corners $1, 2, 3$ go round clockwise on her plan, they go the other way round on his. As long as he pushes and turns his sheet on the table, this does not change.
 
 ::drills count
+
+::live geo-moves/own-mirrors
 
 ## A list with a hole
 

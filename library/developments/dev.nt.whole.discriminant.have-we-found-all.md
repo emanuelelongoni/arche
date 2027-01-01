@@ -5,6 +5,8 @@ status: draft
 commission: the reading "have-we-found-all" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.discriminant.have-we-found-all/checks/
 mathematics: dev.nt.whole.discriminant.have-we-found-all/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.whole.norm-integral, capability: apply}
   - {atom: nt.whole.conjugates, capability: apply}
@@ -136,6 +138,8 @@ Did you guess that the integer measures the size of a cell?
 
 ::drills finer
 
+::live nt-whole/two-numbers
+
 ## Where $-23$ comes from
 
 For $1, \theta, \theta^2$ one can write down the nine traces. But there is a shorter way, and it needs only the polynomial. The matrix $S$ has the rows $1, \theta_k, \theta_k^2, \dots$, where $\theta_1, \dots, \theta_n$ are the images of $\theta$. Its determinant is [the product of all differences][^vandermonde], up to the sign. Its square is this:
@@ -186,6 +190,8 @@ $$\operatorname{disc}(X^3 + pX + q) = -4p^3 - 27q^2 .$$
 
 ::drills polynomial
 
+::live nt-whole/third-degree show=roots
+
 ## When a square divides
 
 What if the discriminant is divisible by the square of a prime number?
@@ -211,6 +217,8 @@ For $\sqrt3$ only the prime $2$ can divide $f$, because $12 = 2^2 \cdot 3$. Ther
 For $\theta = \sqrt[3]{10}$ the discriminant is $-27 \cdot 10^2 = -2^2 \cdot 3^3 \cdot 5^2$. So $f$ divides $2 \cdot 3 \cdot 5 = 30$. We know a whole number with the denominator $3$, so $3$ divides $f$. Do $2$ and $5$ divide it too? This is the second problem below.
 
 ::drills search
+
+::live nt-whole/third-degree show=search
 
 :::write whole-proof proof | From memory: there is a finest grid
 Let $K$ be a number field of degree $n$. Prove that there are whole numbers $\omega_1, \dots, \omega_n$ in $K$ such that every whole number of $K$ is a combination of them with integer coefficients.

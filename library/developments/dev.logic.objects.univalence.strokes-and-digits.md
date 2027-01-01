@@ -5,6 +5,8 @@ status: draft
 commission: the reading "univalence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.univalence.strokes-and-digits/checks/
 mathematics: dev.logic.objects.univalence.strokes-and-digits/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ A friend writes numbers with noughts and ones, as a computer does, and adds them
 $$\begin{aligned} (101 + 11) + 110 &= 1000 + 110 = 1110 , \\ 101 + (11 + 110) &= 101 + 1001 = 1110 . \end{aligned}$$
 
 The result is the same. But on the way everything was different, the numbers between and what had to be carried. Why should it always come out right?
+
+::live log-objects/strokes
 
 "But I have proved it," you say.
 
@@ -91,6 +95,8 @@ Compare this with what we did by hand. There we translated, step by step, and ea
 
 The proof is the same line again: look at $\operatorname{refl}_A$. This is the theorem that we asked for at the start. *All* the translating has moved into one place, into the assumption that $\mathsf{U}$ is univalent.
 
+::proofs by-hand-once
+
 :::pause
 And your friend? They do not add by translating into strokes and back. They add in columns. What is left for them to prove?
 +++
@@ -102,6 +108,8 @@ After this one proof every theorem on strokes that speaks only of the type and i
 :::
 
 ::drills carry
+
+::live log-objects/carry-over
 
 ## Two ways from two to two
 

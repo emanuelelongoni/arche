@@ -27,8 +27,11 @@ piles:
     - 0
     explanation: $2\cdot(3,1)-1\cdot(-2,2)=(6+2,\;2-2)=(8,0)$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.image_of_a_point
+      scope: "Every linear map of the real plane with the two given values carries (2,-1) to (8,0), by the calculation of
+        the explanation, and such a map exists. An even pull is taken to mean a linear map."
   - id: dev.lin.plane.tables.letter-on-rubber/table-of-a-diagonal-mirror
     marks:
       purpose: write-a-table
@@ -83,7 +86,7 @@ piles:
     - 0
     - 2
     explanation: From the first pair one gets $(1,0)$ as half of the sum and $(0,1)$ as half of the difference. From the
-      third pair $(1,0)$ is a third of the one, and $(0,1)=(1,1)-(1,0)$. In the other pairs the two arrows lie on one line.
+      third pair $(1,0)$ is a third of the one, and $(0,1)=(1,1)-(1,0)$. In the other pairs the two arrows lie on one line through $0$.
     lean:
       scope: To be written.
       status: open
@@ -91,7 +94,7 @@ piles:
   title: Areas and their sign
   show: 2
   place: before "Can one go back?"
-  note: '*Two questions, one number.* The size of $ad-bc$ says how much larger everything becomes. The sign, which one must
+  note: '*Two questions, one number.* The size of $ad-bc$ is the factor by which areas are multiplied. It does not decide how long a single arrow becomes: the tables with the rows $(4,0)$, $(0,1)$ and $(1,0)$, $(0,4)$ both have the number $4$, but they take $(1,0)$ to arrows with the lengths $4$ and $1$. The sign, which one must
     not read from single entries, says if the plane was turned over.'
   items:
   - id: dev.lin.plane.tables.letter-on-rubber/area-of-the-image
@@ -226,15 +229,20 @@ piles:
     - ''
     - It contains two zeros, but $ad-bc=1$. It is a quarter turn to the right, and the turn to the left undoes it.
     - ''
-    - The entries look alike, but the columns $(3,3)$ and $(3,-3)$ do not lie on one line. $ad-bc=-18$.
+    - The entries look alike, but the columns $(3,3)$ and $(3,-3)$ do not lie on one line through $0$. $ad-bc=-18$.
     answer:
     - 0
     - 2
     explanation: $2\cdot2-4\cdot1=0$ and $1\cdot0-0\cdot0=0$. In the first table the second column is twice the first one.
       The third table throws every point straight onto the first axis.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.pressed_flat
+      scope: "The first and the third table cannot be undone, the second and the fourth can. For every real 2 by 2 table, to
+        be undone by some table on both sides is proved equivalent to ad-bc ≠ 0 and to the map of the plane
+        being bijective. Also the four values of ad-bc and what the notes and the explanation say of the
+        tables."
   - id: dev.lin.plane.tables.letter-on-rubber/what-goes-to-zero
     marks:
       purpose: flat-tables

@@ -151,7 +151,8 @@ theorem fixed_of_two {G : Type*} [Group G] {N : Subgroup G} (hN : N.Normal)
 
 /-! ### The classes of `Sₙ` and of `Aₙ` -/
 
-/-- The number of elements of `Sₙ` of cycle type `m` (fixed points left out). -/
+/-- The number of elements of `Sₙ` of cycle type `m` (fixed points left out), if `m` is such a type,
+that is, if its parts are at least `2` and have a sum of at most `n`. -/
 def countS (n : ℕ) (m : Multiset ℕ) : ℕ :=
   n.factorial / ((n - m.sum).factorial * m.prod * ∏ a ∈ m.toFinset, (m.count a).factorial)
 
@@ -177,15 +178,16 @@ theorem blockS (n : ℕ) (m : Multiset ℕ) (h : m.sum ≤ n ∧ ∀ a ∈ m, 2 
       rw [ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mk_eq_mk_iff_isConj,
         isConj_iff_cycleType_eq]
 
-/-- All parts, fixed points included as parts `1`, are odd and pairwise distinct. -/
+/-- For a cycle type `m` of `Sₙ` without the fixed points: all parts are odd and pairwise distinct,
+when the `n - m.sum` fixed points are included as parts `1`. -/
 def DistinctOdd (n : ℕ) (m : Multiset ℕ) : Prop :=
   (∀ c ∈ m, Odd c) ∧ n ≤ m.sum + 1 ∧ m.Nodup
 
 instance (n : ℕ) (m : Multiset ℕ) : Decidable (DistinctOdd n m) := by
   unfold DistinctOdd; infer_instance
 
-/-- The rows of `Aₙ` for the type `m`: one class, or two halves when the parts are odd and
-distinct. -/
+/-- The rows of `Aₙ` for the type `m` of an even permutation, for `n ≥ 2`: one class, or two halves
+when the parts, fixed points included, are odd and distinct. -/
 def rowsA (n : ℕ) (m : Multiset ℕ) : List (Multiset ℕ × ℕ) :=
   if DistinctOdd n m then [(m, countS n m / 2), (m, countS n m / 2)] else [(m, countS n m)]
 
@@ -273,7 +275,8 @@ theorem blockA {n : ℕ} (hn : 2 ≤ n) (m : Multiset ℕ) (h : m.sum ≤ n ∧ 
     · rw [List.mem_singleton, mk_eq_iff, ← same, mem_snClass]
     · exact .cons ⟨fun y hy => type_of_mem hy, by rw [← ncard_anClass, ← same, ncard_snClass]⟩ .nil
 
-/-- The cycle type of an even permutation: parts at least `2`, sum at most `n`, even. -/
+/-- The cycle type of an even permutation: the parts are at least `2`, their sum is at most `n`, and
+the sum plus the number of parts is even. -/
 theorem type_even {n : ℕ} (x : A n) : ((typeA x).sum ≤ n ∧ ∀ a ∈ typeA x, 2 ≤ a) ∧
     Even ((typeA x).sum + Multiset.card (typeA x)) := by
   refine ⟨by simpa using (exists_with_cycleType_iff (Fin n)).mp ⟨x.1, rfl⟩, ?_⟩

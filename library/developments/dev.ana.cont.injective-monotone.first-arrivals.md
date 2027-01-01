@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-undone" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.injective-monotone.first-arrivals/checks/
 mathematics: dev.ana.cont.injective-monotone.first-arrivals/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: [dev.ana.cont.universal-chord.kilometre-nobody-ran]
 ---
 
@@ -34,8 +36,10 @@ The rest is a level piece of $s$: the time goes on and the place does not change
 :::pause
 Go to a place $x$ in the second story, and then ask the first story. What is $s(T(x))$? And what is $T(s(t))$?
 +++
-$s(T(x)) = x$ always: at the time of her arrival at $x$ she is at $x$. But $T(s(t))$ is the time when she arrived at the place where she is at the time $t$. During the rest this is not $t$ but the beginning of the rest. So $s$ undoes $T$, and $T$ does not undo $s$ completely.
+$s(T(x)) = x$ always: at the time of her arrival at $x$ she is at $x$. But $T(s(t))$ is the time when she arrived at the place where she is at the time $t$. During the rest this is always the beginning of the rest. It is $t$ only at this first moment, and from then on until she runs again it is less than $t$. So $s$ undoes $T$, and $T$ does not undo $s$ completely.
 :::
+
+::live ana-cont/two-stories
 
 A function can be undone if one can find out from the value where it was taken. This means that *no value is taken twice*. The place at the lamp post is taken for a whole minute, so $s$ cannot be undone. But $T$ can. She arrives later at places that are further on, so $T$ goes strictly up. And what undoes it is $s$, looked at only at the moments of arrival.
 
@@ -49,7 +53,7 @@ Look at the [two points][^barriers] $x_0 - \varepsilon$ and $x_0 + \varepsilon$.
 
 $$f(x_0 - \varepsilon) < t_0 < f(x_0 + \varepsilon) .$$
 
-These two values are barriers. If a value $t$ lies between them, then $f^{-1}(t)$ lies between $x_0 - \varepsilon$ and $x_0 + \varepsilon$, since $f$ keeps the order. And the barriers are not at $t_0$. Each has a positive distance from it, and the smaller distance is our $\delta$. If $x_0 - \varepsilon$ is not in $I$, then all points of $I$ to the left of $x_0$ are [closer to it than $\varepsilon$][^interval] anyway, and no barrier is needed on this side.
+These two values are barriers. If a value $t$ lies between them, then $f^{-1}(t)$ lies between $x_0 - \varepsilon$ and $x_0 + \varepsilon$, since $f$ keeps the order. And the barriers are not at $t_0$. Each has a positive distance from it, and the smaller distance is our $\delta$. If $x_0 - \varepsilon$ is not in $I$, then all points of $I$ to the left of $x_0$ are [closer to it than $\varepsilon$][^interval] anyway, and no barrier is needed on this side. The same holds on the right. If only one barrier is needed, its distance is our $\delta$, and if none is needed, every positive $\delta$ will do.
 
 [^barriers]: ![barriers]
   A function with a jump. Values between the two barriers, in the shaded band, come only from points close to $x_0$. The jump does no harm: there are just no values in it.
@@ -70,7 +74,7 @@ $f$ is continuous, since each point has points of only one piece near it. It goe
 
 [^ivt]: A continuous function on an interval that takes two values [takes every number between them](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran). This is the intermediate value theorem.
 
-This is how most functions of school are undone: the exponential function gives the logarithm, and the sine, on a piece where it goes up, gives the arcsine. In each case one checks that the function goes up and is continuous on an interval, and the rest is free.
+This is how most functions of school are undone: the exponential function gives the logarithm, and the sine, on the interval $[-\frac{\pi}{2}, \frac{\pi}{2}]$, where it goes up, gives the arcsine. In each case one checks that the function goes up and is continuous on an interval, and the rest is free.
 
 ::drills undo
 
@@ -92,6 +96,8 @@ On the way they never meet, since $y_t - x_t = (1 - t)(y - x) + t\,(y' - x')$ is
 :::atom ana.cont.injective-monotone | No value twice
 Let $a < b$, and let $f$ be continuous on $[a, b]$ and take no value twice. Then $f$ goes strictly up or strictly down. Its values form the closed interval between $f(a)$ and $f(b)$, and the function $f^{-1}$ on this interval is continuous.
 :::
+
+::live ana-cont/pair-walk
 
 (The values: by the first part all of them lie between $f(a)$ and $f(b)$, and nothing in between is skipped. The last part is the theorem with the two barriers.)
 
@@ -135,7 +141,7 @@ Where does $T$ jump? At each fraction $r_n$: every later place is reached more t
 [^stairs]: ![stairs]
   The time $T$ with the rests at $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34, \dots$ The first jumps can be seen. The others are there, too, between any two points.
 
-And her place, as a function of the time? She never goes faster than one kilometre in a minute. So in a short time she gets only a short way, and [$s$ is continuous][^place]. The worst function of this page is turned over, and nothing bad is left.
+And her place, as a function of the time? She never goes faster than one kilometre in a minute. So in a short time she gets only a short way, and [$s$ is continuous][^place]. The worst of these functions is turned over, and nothing bad is left.
 
 [^place]: For every time $t$ from $0$ to $2$ let $s(t)$ be the least upper bound of all $x$ with $T(x) \le t$. For places $x < y$ we have $T(y) - T(x) \ge y - x$. From this one gets $0 \le s(t') - s(t) \le t' - t$ for $t < t'$.
 
@@ -147,7 +153,7 @@ Could she rest at *every* point? No, and the reason is short. Each rest before t
 Let $f$ be a function on the whole line with $f(x) \le f(y)$ for all $x \le y$. Then the points at which $f$ is not continuous can be put in a list, finite or infinite.
 :::
 
-(For a function on $[a, b]$, continue it by $f(a)$ on the left and by $f(b)$ on the right.) So a function that goes up may be bad at infinitely many places, and even between any two points. But most points are good. Without the order nothing like this is true, as [the next page](/read/dev.ana.cont.continuous-at-irrationals.marks-everywhere) shows.
+(For a function on $[a, b]$, continue it by $f(a)$ on the left and by $f(b)$ on the right.) So a function that goes up may be bad at infinitely many places, and even between any two points. But most points are good. Without the order [nothing like this is true](/read/dev.ana.cont.continuous-at-irrationals.marks-everywhere).
 
 ::drills jumps
 
@@ -177,7 +183,7 @@ In the same way, if $x_0$ is not the left end, there is a $z' < x_0$ such that $
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To undo a function is to turn its graph over. A rest before the finish becomes a jump of the time of arrival. In the other direction a jump leaves out some moments, and one gets the level piece back by filling them with the place of the rest.
-- A function that goes strictly up on an interval has a continuous inverse, even if it jumps itself. Two values serve as barriers.
+- A function that goes strictly up on an interval has a continuous inverse, even if it jumps itself. On each side of a point where one is needed, a value serves as a barrier.
 - For a continuous function on an interval *no value twice* is the same as *strictly up or strictly down*. To see it, move one pair of points to another.
 - A function that goes up can fail to be continuous only by jumping. There can be a jump between any two points, and still all the jumps can be put in a list.
 - Infinitely many things need not have a first one or a next one.

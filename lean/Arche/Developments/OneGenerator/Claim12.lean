@@ -97,7 +97,7 @@ theorem certificate :
       ((∃ a ∈ I, ∃ b ∈ J, 1 = a + b) → (∀ q, ∃ r : R, r • pair I J 1 1 = q) ∧
         ∃ e : (R ⧸ I ⊓ J) ≃ₗ[R] (R ⧸ I) × (R ⧸ J),
           ∀ r : R, e (Submodule.Quotient.mk r) = pair I J r r) ∧
-      -- if any element generates all pairs, then `1 = a + b` for some `a` in `I` and `b` in `J`
+      -- if there is an element that generates all pairs, then `1 = a + b` for some `a` in `I` and `b` in `J`
       ((∃ p : (R ⧸ I) × (R ⧸ J), ∀ q, ∃ r : R, r • p = q) → ∃ a ∈ I, ∃ b ∈ J, 1 = a + b)) ∧
     -- for `ℤ`, `mℤ` and `nℤ` with `m, n ≥ 1` both are possible if and only if `m` and `n` have no common
     -- divisor greater than `1`

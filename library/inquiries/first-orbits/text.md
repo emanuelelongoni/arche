@@ -256,7 +256,7 @@ For $n = 3$ there are $8$. The two that never move, $0$ and $\frac23$, are among
 
 So after ten folds $1024$ places are back, one in each of the $1024$ pieces that belong to the rows of ten letters. In the same way there are $2^n$ places for every number $n \ge 1$ of folds. There are rings of every length. For let a diary repeat the row of $n - 1$ letters $L$ and one $R$ for ever. After $n$ folds the diary is the same again, so its raisin is back. A raisin in a ring never comes to the middle, since from there it would go to $1$, to $0$, and stay. So it has only this one diary, and after fewer than $n$ folds the diary is a different one. Its ring has exactly $n$ places.
 
-Such rings are near to every place. If $n$ is a prime number, a raisin that is back after $n$ folds rests, or it lies on a ring of exactly $n$ places, and only two raisins rest. So near to each place there are raisins that go round for ever, in rings as long as you like.
+Near to every place there are raisins that lie on rings as long as you like, though not always on the rings just found. For choose a prime number $p$ so large that the neighbourhood of the place contains three whole pieces that belong to rows of $p$ letters. In each of them there is a raisin that is back after $p$ folds, and these three are different. At most two of them rest. The third lies on a ring whose number of places divides $p$ and is not $1$, so it is $p$.
 
 With cards the ring was a necessity. Here it is one possibility among others. For a diary need not repeat itself: write $L$, then $R$ and $L$, then $RR$ and $L$, then $RRR$ and $L$, and so on. By the law there is a raisin that does this. It never comes back to a place where it has been, for from then on its diary would repeat itself.
 
@@ -326,7 +326,7 @@ There are no others. For let the raisin come nearer and nearer to a late place a
 The first kind of diary belongs to $\frac23$ halved $j$ times: $\frac23, \frac13, \frac16, \frac1{12}, \dots$ The second kind belongs to $0$, $1$, $\frac12$, $\frac34$, $\frac58, \dots$, which tend to $\frac23$. So there are infinitely many late places. $0$ and $\frac23$ are only two of them.
 :::
 
-The raisin has to walk from the one to the other again and again, and this leaves traces. At the beginning of a long block of $L$ it is very near to $0$. It moves away by doubling its distance, and at the last three letters of the block it is near $\frac1{12}, \frac16, \frac13$. The longer the block is, the nearer it comes to these places. Could a more cunning diary avoid this? No, and the reason uses very little about dough.
+The raisin has to walk from the one to the other again and again, and this leaves traces. At the beginning of a long block of $L$ it is very near to $0$. It moves away by doubling its distance, and at the last three letters of the block it is near $\frac1{12}, \frac16, \frac13$. The longer the block is, the nearer it comes to these places. Another diary may leave other traces. But could there be one with which $0$ and $\frac23$ are late places and no others are? No, and the reason uses very little about dough.
 
 :::try few
 Suppose that a raisin has only finitely many late places. Show that they form a single ring: one can walk through all of them with $T$ and come back to the first.
@@ -351,7 +351,7 @@ How does the distance between the raisin and its companion change with a fold, i
 +++ Ours
 The middle $\frac12$ belongs to no ring, for it goes to $1$, to $0$, and stays there. So each place of the ring has some distance from the middle. From some fold on the raisin is so near to its companion that both always lie in the same half. Then each fold doubles their distance. But the distance stays small for ever. So it is $0$.
 
-The places on a ring are fractions. For the diary repeats, and we have seen how such a place is found: by an equation $x = \frac{s}{2^n} \pm \frac{x}{2^n}$ with whole numbers $s$ and $n$. If one goes backwards from a fraction by halving, one gets fractions. So the first place was a fraction.
+The places on a ring are fractions. For the diary repeats, and we have seen how such a place is found: by an equation $x = \frac{s}{2^n} \pm \frac{x}{2^n}$ with whole numbers $s$ and $n$. The place before a place $y$ was $\frac y2$ or $1 - \frac y2$. If $y$ is a fraction, both are fractions. So, if one goes back to the beginning, the first place was a fraction.
 :::
 
 :::law Fractions and all others
@@ -423,7 +423,7 @@ So is a forecast possible after all? You calculate the way of a raisin, with an 
 +++ Ours
 Hardly anything beyond the first folds. Let your calculation begin exactly where the raisin does. An error of $e$ is doubled at the next fold at most, and a new $e$ is added. So after $n$ folds the calculation is within $(2^n - 1)e$ of the raisin, and as soon as this is more than $1$ it says nothing.
 
-The honest raisin of the last tasks begins within $e$ of the one that you asked about, but in general it is another one. The two may stay together or meet again, but nothing makes them do so. We found it from the end backwards, with the help of the whole calculation, and it need not be the only one.
+The honest raisin of the last tasks begins within $e$ of the one that you asked about, but in general it is another one. The two may stay together or meet again, but nothing makes them do so. We found it with the help of the whole calculation: for finitely many folds from the last place backwards, for an endless way from its diary. It need not be the only one. Let the calculation begin at $\frac12$, make the error $e$ at the first fold, so that it comes to $1 - e$ and not to $1$, with $0 < e < 1$, and make no error afterwards. The raisins that begin at $\frac{1 - e}2$ and at $\frac{1 + e}2$ both come to $1 - e$ with the first fold, and from then on both are exactly where the calculation is.
 
 What you do learn is of another kind: *that there are such ways*. If the calculation shows a raisin that stays near $0$ for twenty folds and then visits all parts of the strip, then an honest raisin does so too, up to $e$.
 :::
@@ -431,12 +431,12 @@ What you do learn is of another kind: *that there are such ways*. If the calcula
 So one cannot foretell the way. Can one foretell anything? Put the raisin in at random, so that each piece of dough has a chance equal to its length.
 
 :::try coin
-What is the chance that the diary begins with $LRRL$? Compare the diary with the tosses of a coin. Can somebody who sees only the letters find out whether they come from the dough or from a coin?
+What is the chance that the diary begins with $LRRL$? Compare the diary with independent tosses of a fair coin that has $L$ on one side and $R$ on the other. Can somebody who sees only the letters find out whether they come from the dough or from this coin?
 +++ Ours
-The raisins whose diary begins with $LRRL$ fill a piece of the length $\frac1{16}$. So the chance is $\frac1{16}$, as for each other row of four letters. For $n$ letters all rows have the same chance $\frac1{2^n}$. This is exactly how a fair coin behaves. Nobody can tell the difference, however long they look.
+The raisins whose diary begins with $LRRL$ fill a piece of the length $\frac1{16}$. So the chance is $\frac1{16}$, as for each other row of four letters. For $n$ letters all rows have the same chance $\frac1{2^n}$. This is exactly how independent tosses of a fair coin behave. Nobody can tell the difference, however long they look.
 :::
 
-On one side a rule without any chance in it, on the other a coin without any rule: and the two rows of letters have the same law. So what is known about coins is known about raisins. With probability $1$ [the share of the letters $L$ tends to one half](A:prob.limits.normal-numbers). The way is hidden, and the share is sure.
+On one side a rule without any chance in it, on the other a fair coin without any rule: and the two rows of letters have the same law. So what is known about coins is known about raisins. With probability $1$ [the share of the letters $L$ tends to one half](A:prob.limits.normal-numbers). The way is hidden, and the share is sure.
 
 :::try planets
 Jacques Laskar found by calculation that the inner planets behave a little like raisins. An error of $15$ metres in the place of the Earth today [grows to about $150$ metres in $10$ million years](https://arxiv.org/abs/1209.5996). In $100$ million years the same error becomes $150$ million kilometres, as much as the distance from here to the Sun. Do the two numbers fit together? How much farther could one see if one knew the place of the Earth up to $15$ millimetres?
@@ -499,7 +499,7 @@ Among the numbers from $1$ to $2^k$ no difference of two is divisible by $2^k$. 
 
 It is the dough again! There each row of $k$ letters belonged to one piece of dough among $2^k$ of the same length. Here it belongs to one number among $2^k$ in a row. So if one takes one of the numbers from $1$ to $2^k$ at random, each with the same chance, its first $k$ letters behave exactly like $k$ tosses of a fair coin. A large odd number is multiplied by about $\frac32$, an even one by $\frac12$. So a stretch with $j$ letters $O$ and $j$ letters $E$ multiplies by about $\bigl(\frac34\bigr)^j$, as long as the numbers stay large. This lets one expect that large numbers drift downwards. It is no proof. For each $k$ we have taken other numbers at random, and nothing shows that the diary of one given number has as many $O$ as $E$, or that the number comes to $1$. But this reason, and the numbers that have been checked, are why most people who have studied the conjecture believe it.
 
-But it is a reason about most numbers, and it says nothing about a given one. Terence Tao [has made such a reason into a theorem](https://en.wikipedia.org/wiki/Collatz_conjecture) in 2019: first choose a bound $f(n)$ for each number $n$, which grows beyond all bounds with $n$, however slowly. Then for almost all numbers $n$, in a sense that he makes exact, the way from $n$ comes below $f(n)$. *Almost all* is not all, and which numbers are left out may depend on the bound. A single number that grows beyond all bounds, with steps down in between, would not contradict it, and neither would a second ring besides $1, 4, 2$.
+But it is a reason about most numbers, and it says nothing about a given one. Terence Tao [has made such a reason into a theorem](https://en.wikipedia.org/wiki/Collatz_conjecture) in 2019: first choose a bound $f(n)$ for each number $n$, which grows beyond all bounds with $n$, however slowly. Then for almost all numbers $n$, in a sense that he makes exact, the way from $n$ comes below $f(n)$. *Almost all* is not all, and which numbers are left out may depend on the bound. A single number that grows beyond all bounds, with steps down in between, would not contradict it, and neither would a second ring. (The first one is $1, 4, 2$ if one goes on at $1$ with the rule of Collatz, and $1, 2$ for the shorter rule $C$.)
 
 ## Lists of fractions
 
@@ -515,7 +515,7 @@ What does the list with the single fraction $\frac32$ do with the number $2^a 3^
 +++ Ours
 $\frac32$ can be used as long as there is a factor $2$, and turns it into a factor $3$. It stops at $3^{a + b}$. *The list can add.*
 
-$\frac56$ takes away a factor $2$ and a factor $3$ together and writes a $5$. When one of the two kinds is used up, the others are removed by $\frac12$ or $\frac13$. It stops at $5^m$, where $m$ is the smaller one of $a$ and $b$. *The list can compare.*
+$\frac56$ takes away a factor $2$ and a factor $3$ together and writes a $5$. When one of the two kinds is used up, the others are removed by $\frac12$ or $\frac13$. It stops at $5^m$, where $m$ is the smaller one of $a$ and $b$. To see which one was larger, look at the number when $\frac56$ cannot be used for the first time: a factor $2$ is left if $a$ was larger, a factor $3$ if $b$ was, and neither if they were equal. *The list can compare.*
 :::
 
 :::try even
@@ -526,7 +526,7 @@ Take away two factors at a time. Which fraction must come first?
 $\frac14, \frac32$. As long as there are two factors $2$, the first fraction removes them. If one is left, the second turns it into a $3$, and then no fraction will do. In the other order all factors would turn into $3$.
 :::
 
-The exponents of the primes are like heaps, and each fraction in lowest terms takes from the heaps of the primes below the line and gives to the heaps of the primes above it. A $1$ below the line means that nothing is taken, and a $1$ above the line that nothing is given. The fraction $\frac11$ does neither: it can always be used, and the number stays as it is. [With six fractions one can multiply.](A:logic.machines.eg-fractions) Conway found a list of [fourteen fractions](https://en.wikipedia.org/wiki/FRACTRAN) that begins with $2$ and never stops. Now and then it comes to a power of $2$, and apart from the first number these are $2^2$, $2^3$, $2^5$, $2^7$, $2^{11}$, $2^{13}$, and so on. The exponents are the prime numbers, all of them, in their order. The list is the last one in the piece above. After $19$ steps it finds $2$, after $69$ steps $3$, after $281$ steps $5$.
+The exponents of the primes are like heaps, and each fraction in lowest terms takes from the heaps of the primes below the line and gives to the heaps of the primes above it. A $1$ below the line means that nothing is taken, and a $1$ above the line that nothing is given. The fraction $\frac11$ does neither. It gives a whole number for every number, so if no fraction before it will do, the list takes it, and the number stays as it is for ever. [With six fractions one can multiply.](A:logic.machines.eg-fractions) Conway found a list of [fourteen fractions](https://en.wikipedia.org/wiki/FRACTRAN) that begins with $2$ and never stops. Now and then it comes to a power of $2$, and apart from the first number these are $2^2$, $2^3$, $2^5$, $2^7$, $2^{11}$, $2^{13}$, and so on. The exponents are the prime numbers, all of them, in their order. The list is the last one in the piece above. After $19$ steps it finds $2$, after $69$ steps $3$, after $281$ steps $5$.
 
 How far does this go?
 
@@ -565,7 +565,7 @@ Now give $q$ to itself. If the method says that $q$ stops with the input $q$, th
 There is no method that says for each finite list of positive fractions and each positive whole number as the beginning whether the run stops.
 :::
 
-[Alan Turing's theorem](A:logic.diagonal.halting) is behind this. It does not say that some list has an end that nobody can ever find out. It says that no single method is right about all lists. And Conway [showed in 1972](https://en.wikipedia.org/wiki/Collatz_conjecture) that this happens very near to the numbers that we began with: there is no method for all rules that do with a number what its remainder tells them, as halving and tripling do.
+[Alan Turing's theorem](A:logic.diagonal.halting) is behind this. It does not say that some list has an end that nobody can ever find out. It says that no single method is right about all lists. And Conway [showed in 1972](https://en.wikipedia.org/wiki/Collatz_conjecture) that this happens very near to the numbers that we began with: take the rules that look at the remainder $i$ which a number $n$ leaves on division by a fixed whole number, and go on to $a_in + b_i$, where the fractions $a_i$ and $b_i$ belong to the rule and are such that the result is always a whole number. Halving and tripling is such a rule. There is no method that says for each such rule and each beginning whether one ever comes to $1$.
 
 :::try patience
 Perhaps we only have to wait long enough. Somebody promises a formula: from the list and the beginning it calculates a number $W$, and if the run has not stopped after $W$ steps, it never will. Why can there be no such formula?
@@ -648,7 +648,7 @@ From then on each move puts a new heap of $4$ at the left end, and the heap of $
 
 **Halving and tripling.** Nobody knows whether every positive whole number comes to $1$ under the rule of Collatz. If one goes on at $1$, one gets the ring $1, 4, 2$. Nobody knows whether there is a second ring, or whether some number grows beyond all bounds, with steps down in between.
 
-**The digits of one number.** Doubling a number, and forgetting what is before the point, moves its binary digits forwards by one place. For almost all numbers half of the digits are ones in the long run. Nobody can prove this [for the number $\sqrt2$](https://mathworld.wolfram.com/NormalNumber.html), although one can calculate its digits as far as one likes.
+**The digits of one number.** Write a number in binary digits, and if there are two ways, take the one that ends in zeros. Doubling the number, and forgetting what is before the point, then moves the digits behind the point forwards by one place, and the first of them is lost. For almost all numbers half of the digits are ones in the long run. Nobody can prove this [for the number $\sqrt2$](https://mathworld.wolfram.com/NormalNumber.html), although one can calculate its digits as far as one likes.
 
 **The planets.** In most of the calculated futures the planets go on much as they do now, in a few they do not. The places of the planets today are not known well enough to choose among them.
 
@@ -670,6 +670,6 @@ And if we know the beginning exactly and the step exactly, there may still be no
 - That each endless diary belongs to exactly one raisin, and how one finds it
 - A raisin that comes near to every place, and the proof that finitely many late places form one ring
 - Why a forecast needs one more letter for each fold, and why a calculation with small errors stays near the true story of some raisin
-- Why the diary of a raisin that is put in at random cannot be told from the tosses of a coin
+- Why the diary of a raisin that is put in at random cannot be told from independent tosses of a fair coin
 - How one turns a machine into a list of fractions, and why no method knows the end of all of them
 :::

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-equal-dimension-buy" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.equal.two-for-one/checks/
 mathematics: dev.lin.dimension.equal.two-for-one/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -32,6 +34,8 @@ There is a polynomial for *every* choice of five rational values. [No formula wa
 
 [^curve]: ![curve]
   The only polynomial of degree at most $4$ through the five points. In this case it is $x^4 - \tfrac{47}{6}x^3 + 19x^2 - \tfrac{85}{6}x + 3$.
+
+::live lin-dimension/own-points
 
 :::atom lin.dimension.injective-iff-surjective | Between spaces of equal finite dimension, injective means surjective
 Let $V$ and $W$ be vector spaces over a field with $\dim V = \dim W = n$ finite, and let $T : V \to W$ be linear. Then the following are equivalent.
@@ -80,9 +84,13 @@ $$\dim V = \dim \ker T + \dim \operatorname{im} T .$$
 
 The dimension of the image is called the *rank* of $T$.
 
+::live lin-dimension/own-balance
+
 So the dimension of $V$ is divided into two parts: what is lost, and what arrives. The space $Y$ does not occur in the formula: it may be as large as you like.
 
 The first statement follows from this one. If $\dim V = \dim W$ is finite, then the kernel is $0$ exactly if the image has the full dimension, that is, if it is all of $W$.
+
+::proofs two-proofs
 
 :::pause
 Let $V$ have dimension $n \ge 1$, and let $T : V \to K$ be a linear map to the scalars that is not $0$ everywhere. What is the dimension of the kernel? What does this say about *one* equation $a_1x_1 + \dots + a_nx_n = 0$ in which not all coefficients are $0$?

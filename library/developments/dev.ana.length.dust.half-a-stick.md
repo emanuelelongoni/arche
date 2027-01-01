@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-length-for-complicated-set" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.length.dust.half-a-stick/checks/
 mathematics: dev.ana.length.dust.half-a-stick/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -42,6 +44,8 @@ They cost at least $1$. Add to each interval its two ends, which costs nothing. 
 The cuts have the price $1$, and the dust has at least $\frac12$. (We shall see that no cover of the dust is cheaper.) Together they are the stick, and it costs $1$. So one half and one make one. This price is useless as a length.
 
 What went wrong? The cuts are intervals themselves. The most natural way of covering them is to buy each cut, for $\frac14 + \frac18 + \cdots = \frac12$. But these are infinitely many.
+
+::live ana-length/price
 
 :::atom ana.lebesgue.existence | The price of a set
 For a set $A$ of real numbers let $\lambda^*(A)$ be the greatest number that is not larger than any sum
@@ -174,6 +178,8 @@ The sets $A_1$, $A_2 \setminus A_1$, $A_3 \setminus A_2$ and so on have no commo
 
 After $n$ steps the $2^n$ sticks have together the length $1 - \frac14 - \cdots - \frac1{2^{n+1}} = \frac12 + \frac1{2^{n+1}}$, and the limit is $\frac12$.
 
+::proofs two-weighings
+
 Now take one stick $J$ of those that remain after $n$ steps. All of them are treated alike from here on. So each contains the same part of the dust, $\frac12$ divided by $2^n$. The stick itself is only a little longer.
 
 :::atom ana.length.dust | How much of a stick is dust
@@ -196,6 +202,8 @@ And if the cuts had been larger? Take out $\frac13$, then twice $\frac19$, then 
 [^cantor]: Its points are the numbers that can be written in base three with the digits $0$ and $2$ only. [More about it](/atom/ana.measure.cantor-set)
 
 ::drills dust
+
+::live ana-length/into-the-dust
 
 ## What a measurable set looks like
 

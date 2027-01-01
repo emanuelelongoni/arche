@@ -51,6 +51,14 @@ for (let i = 0; i < 100; i++) {
 same(X.returning("OA"), [36, 72, 72]);
 same(X.returning("AO"), [108, 36, 36]);
 assert.equal(X.wordOf([36, 72, 72], 6), "OAOAOA");
+// What the pieces say about rounded angles
+assert.equal(X.told([89.99999999999999, 45, 45], 1), "about $89.99999999999999^\\circ,\\ 45^\\circ,\\ 45^\\circ$");
+assert.equal(X.told([81.25, 33.75, 65], 2), "$81.25^\\circ,\\ 33.75^\\circ,\\ 65^\\circ$");
+assert.equal(X.told([89.98481145, 61.70159, 28.31359855], 1), "about $89.98^\\circ,\\ 61.7^\\circ,\\ 28.31^\\circ$");
+assert.equal(X.stop([89.99999999999999, 45, 45], 1e-7), "The angle at $A$ is just under $90^\\circ$, and so the drawing stops here.");
+assert.equal(X.apart(0.0024), "about $0.0024^\\circ$");
+assert.equal(X.apart(0), "$0^\\circ$");
+assert.equal(X.say(-0.001, 1), "0");
 // The letter is exact: an angle near 90 has one, and only the drawing stops there.
 assert.equal(X.letter([89.99999995, 50.00000005, 40]), "O");
 assert.equal(X.letter([89.99999995, 50.00000005, 40], 1e-7), "");
@@ -122,4 +130,17 @@ for (let i = 0; i < 300; i++) { const s = shape(), t = X.whole(s), off = (r) => 
 const round = (p, s) => { let t = s.map((x) => (x * 180) / p), n = 0; do { t = X.feet(t).map((x) => (Math.round((x * p) / 180) * 180) / p); n++; } while (t.some((x, k) => Math.abs(x - (s[k] * 180) / p) > 1e-6)); return n; };
 assert.equal(round(7, [1, 2, 4]), 3);
 assert.equal(round(5, [1, 2, 2]), 2);
+{ // the share of the primes for which the powers of −2 run through all remainders except 0
+  const N = 300000, least = new Uint32Array(N + 1);
+  for (let i = 2; i <= N; i++) if (!least[i]) for (let j = i; j <= N; j += i) least[j] ||= i;
+  const power = (b, e, p) => { let r = 1; for (b = ((b % p) + p) % p; e; e = Math.floor(e / 2)) { if (e % 2) r = (r * b) % p; b = (b * b) % p; } return r; };
+  let all = 0, full = 0;
+  for (let p = 5; p <= N; p++) if (least[p] === p) {
+    all++;
+    let m = p - 1, ok = true;
+    while (m > 1 && ok) { const l = least[m]; ok = power(-2, (p - 1) / l, p) !== 1; while (m % l === 0) m /= l; }
+    if (ok) full++;
+  }
+  assert.deepEqual([full, all], [9792, 25995]);
+}
 for (const p of [11, 13, 17, 19, 23]) assert(((p - 1) / 2) % round(p, [1, 2, p - 3]) === 0);

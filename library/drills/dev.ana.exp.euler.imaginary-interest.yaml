@@ -59,8 +59,11 @@ piles:
     answer: 0
     explanation: $|e^{x+iy}|=e^x$, and this is $1$ exactly for $x=0$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ImaginaryInterest.lean
+      declaration: Arche.Drills.Items.ImaginaryInterest.length_and_angle
+      scope: "The set of z with |e^z| = 1 is the imaginary axis, and it differs from each of the other three sets. Also
+        |e^(x+iy)| = e^x and the values that the notes name."
   - id: dev.ana.exp.euler.imaginary-interest/image-of-a-line
     marks:
       purpose: read-an-exponential
@@ -181,8 +184,12 @@ piles:
     explanation: The length $e$ needs the real part $1$. The angle must be half a turn up to whole turns, so the imaginary
       part is an odd multiple of $\pi$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ImaginaryInterest.lean
+      declaration: Arche.Drills.Items.ImaginaryInterest.all_logarithms
+      scope: "e^z = -e holds exactly if the real part is 1 and the imaginary part is an odd multiple of π. So 1+iπ and 1-iπ
+        solve it, and -1 and 1+2πi do not. Also the values that the notes name, and that the length is e
+        exactly for real part 1."
   - id: dev.ana.exp.euler.imaginary-interest/first-false-step
     marks:
       purpose: powers-of-powers
@@ -229,8 +236,8 @@ piles:
     - It determines $a$ only up to multiples of $2\pi i$.
     - 'Try to find one: adding $2\pi i$ to $a$ adds $6\pi i$ to $3a$.'
     answer: 0
-    explanation: For a whole exponent the power is a product, and the law $e^{z+w}=e^ze^w$ is enough. No logarithm has to
-      be chosen.
+    explanation: The third power is a product of three equal factors, and the law $e^{z+w}=e^ze^w$ is enough. No logarithm has to
+      be chosen. In the same way the rule holds for every whole exponent. For $0$ both sides are $1$, and for a negative one take the inverse.
     lean:
       scope: To be written.
       status: open

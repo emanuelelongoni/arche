@@ -32,8 +32,11 @@ piles:
     explanation: $f(1)^2=f(2)=9$, and every value is positive because it is a square and never $0$. So $f(1)=3$. Then $f(0)=1$,
       $f(-1)=\frac13$ and $f(3)=27$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LiliesAtNoon.lean
+      declaration: Arche.Drills.Items.LiliesAtNoon.values_from_the_rule
+      scope: "For every function on the real line with the rule and f(2) = 9, without continuity, f(1) = 3, f(0) = 1, f(-1)
+        = 1/3 and f(3) = 27, and every value is a square, not 0 and positive. Such a function exists."
   - id: dev.ana.exp.powers.lilies-at-noon/last-day-of-the-pond
     marks:
       purpose: equal-factors
@@ -125,7 +128,7 @@ piles:
     - 0
     - 1
     - 3
-    explanation: The first two are in the theorem. A wild solution takes values larger than $100$ in every interval, so
+    explanation: The first two are in the theorem. A wild solution takes values larger than $100$ in every interval of positive length, so
       the fourth demand excludes it as well. That all values are positive follows from the rule and $f(1)=2$, and so it
       excludes nothing.
     lean:
@@ -186,8 +189,12 @@ piles:
       is half of $\sqrt2$, so the square of its value is $3$. Since $3-2\sqrt2=0.17\ldots$ is positive and $\frac89<1$, such
       lilies would retreat.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LiliesAtNoon.lean
+      declaration: Arche.Drills.Items.LiliesAtNoon.free_at_root_two
+      scope: "For every function with the rule, f(1) = 2 and f(√2) = 3, without continuity, the values are 8/9, 27 and 3.
+        Also the calculations of the explanation, 0.17 < 3-2√2 < 0.18, and that the value there is smaller
+        than f(0) = 1. Such functions exist. That the lilies retreat is certified only as this one comparison."
 - name: series
   title: Use the series
   show: 2
@@ -206,15 +213,15 @@ piles:
       load: 2
       belief: $e^{0.1}=1.1$ exactly.
     form: numbers
-    question: Calculate with the first four terms of the series, $1+x+\frac{x^2}2+\frac{x^3}6$.
+    question: Add the first four terms of the series, $1+x+\frac{x^2}2+\frac{x^3}6$, and round to four digits after the point.
     rows:
-    - $e^{0.1}$
-    - $e^{-0.1}$
+    - For $x=0.1$
+    - For $x=-0.1$
     answer:
     - '1.1052'
     - '0.9048'
-    explanation: $1+0.1+0.005+0.000167=1.105167$ and $1-0.1+0.005-0.000167=0.904833$. Their product is $1$ up to a tiny
-      error, as the rule demands.
+    explanation: $1+0.1+0.005+0.000167=1.105167$ and $1-0.1+0.005-0.000167=0.904833$, rounded. The whole series have the
+      product $1$. The product of these two beginnings is $0.99999\ldots$
     lean:
       scope: To be written.
       status: open
@@ -238,7 +245,7 @@ piles:
     - It is the same at every place.
     notes:
     - ''
-    - This is the rule for $x^n$ with a fixed exponent.
+    - This is the slope of $t^n$ at $t=2$, with $x$ in the place of $n$. There the base moves and the exponent is fixed.
     - This would need the slope $1$ at $0$. Only the base $e$ has it.
     - Then the graph would be a line.
     answer: 0

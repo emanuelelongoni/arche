@@ -53,7 +53,8 @@ export const pieces = {
   merge(box) {
     const svg = picture(box, "0 0 720 120", "A row of signs with gaps between them"), says = line(), log = el('<p class="log" aria-live="polite"></p>');
     const first = [2, 2, 0, 1, 0, 0], words = { sum: "x + y, without multiples of 3", large: "the larger one, and for two equal signs the same sign", beats: "for two equal signs the same sign, and otherwise the one that beats the other: 1 beats 0, 2 beats 1, and 0 beats 2" };
-    let table = "sum", row = [...first], seen = [];
+    let table = "sum", row = [...first];
+    const seen = { sum: [], large: [], beats: [] };
     const draw = () => {
       svg.replaceChildren();
       const at = (i) => 360 + (i - (row.length - 1) / 2) * 112;
@@ -64,14 +65,14 @@ export const pieces = {
         seg(g, [x - 9, 60], [x + 9, 60], "gap__line"), seg(g, [x, 51], [x, 69], "gap__line");
         press(g, `Between ${row[i]} and ${row[i + 1]}, place ${i + 1}`, () => {
           row = X.together(row, i, table);
-          if (row.length === 1) seen.push(row[0]);
+          if (row.length === 1) seen[table].push(row[0]);
           keep(svg, draw);
         });
       });
       says.textContent = row.length > 1 ? `The table gives ${words[table]}.` : `The last sign is ${row[0]}.`;
-      log.textContent = seen.length ? `Last signs with this table: ${seen.slice(-8).join(", ")}.` : "No row is finished with this table yet.";
+      log.textContent = seen[table].length ? `Last signs with this table: ${seen[table].slice(-8).join(", ")}.` : "No row is finished with this table yet.";
     };
-    box.append(side(choice([["sum", "Sum"], ["large", "Larger"], ["beats", "Beats"]], table, (t) => ((table = t), (row = [...first]), (seen = []), draw())), says, log, buttons([["The row again", () => ((row = [...first]), draw())]])));
+    box.append(side(choice([["sum", "Sum"], ["large", "Larger"], ["beats", "Beats"]], table, (t) => ((table = t), (row = [...first]), draw())), says, log, buttons([["The row again", () => ((row = [...first]), draw())]])));
     draw();
   },
 

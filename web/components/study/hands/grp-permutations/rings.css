@@ -1,0 +1,52 @@
+.rings .tap {
+  cursor: pointer;
+  outline: none;
+}
+.rings .tap:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.rings .pway {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.rings .pway--pale {
+  stroke: var(--ink-5);
+}
+.rings .pway--other {
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.rings .spot {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.rings .spot--stays {
+  stroke: var(--ink-4);
+  stroke-dasharray: 3 3;
+}
+.rings .spot--on {
+  fill: var(--canopy);
+}
+.rings .spot--other {
+  fill: #f3cf9f;
+  stroke: var(--other);
+}
+.page .rings text {
+  font-size: 20px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.page .rings .spot--on + text {
+  fill: var(--air);
+}
+.page .rings .small {
+  font-size: 16px;
+  fill: var(--ink-3);
+}
+.cyc {
+  white-space: nowrap;
+}

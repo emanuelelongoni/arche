@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Choose both bases'
+  ask: 'How does one choose the two bases so that the matrix of $T$ becomes as simple as possible?'
+  say: 'Begin with a basis of the kernel and complete it to a basis of the source. The images of the added vectors are independent, and one completes them to a basis of the target. Then $r$ basis vectors go to basis vectors, and the others go to $0$.'
+- part: 'The same with a table of numbers'
+  ask: 'What do row and column operations together reach that row operations alone need not reach?'
+  say: 'The matrix $J_r$ with $r$ ones at the beginning of the diagonal and zeros elsewhere. With rows alone, other numbers may remain beside the pivots. A pivot column clears them.'
+- part: 'A list without gaps'
+  ask: 'When can one $m$ by $n$ matrix be turned into another by row and column operations? How many classes are there?'
+  say: 'Exactly if the two have the same rank. The rank can be any number from $0$ to $\min(m, n)$, so there are $\min(m, n) + 1$ classes. Of the sixteen matrices three are left.'
+- part: 'When source and target are the same'
+  ask: '$A$ and $B$ have the same rank, but $A^2 = A$ and $B^2 = 0$. Why is this no contradiction?'
+  say: 'The theorem chooses the bases of source and target without regard to each other. To apply a map twice, one must know which vector of the target is which vector of the source. With one basis for both, only $P^{-1}MP$ is allowed, and in general much more than the rank remains.'

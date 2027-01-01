@@ -8,7 +8,7 @@ piles:
   - id: dev.prob.independence.only-sums.ten-million-hats/changes
     marks: {purpose: count-with-ones, capability: apply, about: [prob.finite.expectation], needs: [], world: a row of tosses, load: 1}
     form: numbers
-    question: 'A fair coin is tossed $101$ times, and no toss influences another one. How often does the result differ from the one just before it, on average?'
+    question: 'A fair coin is tossed $101$ times, and the tosses are independent. How often does the result differ from the one just before it, on average?'
     rows:
     - average
     answer:
@@ -32,7 +32,7 @@ piles:
   - id: dev.prob.independence.only-sums.ten-million-hats/days
     marks: {purpose: count-the-other-side, capability: apply, about: [prob.finite.expectation], needs: [], world: throws of a die, load: 2, belief: In six throws of a die nearly all six numbers come.}
     form: choice
-    question: 'A fair die is thrown six times, and no throw influences another one. How many different numbers come on average, roughly?'
+    question: 'A fair die is thrown six times, and the throws are independent. How many different numbers come on average, roughly?'
     options:
     - about $4$
     - about $5$
@@ -44,19 +44,19 @@ piles:
     - 'All six come only with the chance $\frac{720}{46656}$, less than two per cent.'
     - 'Each number comes with a chance of more than one half.'
     answer: 0
-    explanation: 'A given number is missing with the chance $\left(\frac56\right)^6 \approx 0.335$. So it comes with the chance $0.665$, and $6 \cdot 0.665 \approx 3.99$. One adds over the six numbers and not over the six throws.'
+    explanation: 'A given number is missing with the chance $\left(\frac56\right)^6 \approx 0.335$. So it comes with a chance of about $0.665$, and the average is about $3.99$. One adds over the six numbers and not over the six throws.'
     lean:
       status: open
       scope: To be written.
   - id: dev.prob.independence.only-sums.ten-million-hats/collector
     marks: {purpose: a-wait-is-a-sum, capability: apply, about: [prob.finite.coupons], needs: [], world: pictures in packets, load: 2, belief: With six kinds of pictures six packets or a few more are enough on average.}
     form: numbers
-    question: 'In every packet there is one of $6$ pictures, each with the same chance, and no packet knows of another. You buy packets one by one until you have all six pictures. How many packets do you buy on average?'
+    question: 'In every packet there is one of $6$ pictures, each with the same chance, whatever was in the packets before. You buy packets one by one until you have all six pictures. How many packets do you buy on average?'
     rows:
     - average
     answer:
     - 14.7
-    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, and so one waits $\frac6m$ packets on average. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
+    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, whatever came before. So one waits for more than $j$ packets with the chance $\left(1 - \frac m6\right)^j$, and the sum of these chances over $j = 0, 1, 2, \dots$ is the average wait. For a wait of $w$ packets is longer than $j$ for exactly $w$ numbers $j$, namely $0, 1, \dots, w - 1$. So in the sum the chance of a wait of $w$ packets is counted $w$ times, and since no term is negative, the order of adding does not matter. The sum is $\frac6m$. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
     lean:
       status: open
       scope: To be written.

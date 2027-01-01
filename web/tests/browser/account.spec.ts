@@ -34,16 +34,16 @@ test("a page written on one device appears on another, also while it is open the
   await signIn(pad, "two");
   await signIn(mac, "two");
   await pad.goto(READING);
-  await write(pad, 400);
-  await write(pad, 430);
+  await write(pad, 520);
+  await write(pad, 550);
   await settled(pad);
   await mac.goto(READING);
   await expect(drawn(mac)).toHaveCount(2);
   // Both write on it now, each without having seen the other's.
   await pad.goto(READING);
   await expect(drawn(pad)).toHaveCount(2);
-  await write(mac, 460);
-  await write(pad, 490);
+  await write(mac, 580);
+  await write(pad, 610);
   await expect(async () => {
     await look(mac);
     await look(pad);

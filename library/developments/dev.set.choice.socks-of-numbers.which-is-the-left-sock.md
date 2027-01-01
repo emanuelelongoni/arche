@@ -23,7 +23,7 @@ Give a rule that says for *each* of these pairs which of the two is the left soc
 
 ## Left and right
 
-With one pair there is no difficulty. Let the left one be the set that contains $\sqrt2$. But what about the pair of $\pi$, and the pair of $\sqrt2+\pi$? A rule must say it for all pairs at once.
+With one pair there is no difficulty. Let the left one be the set that contains $\sqrt2$. But what about the pair of $2\sqrt2$, and the pair of $3\sqrt2$? These are new pairs, for the sums and the differences of $\sqrt2$, $2\sqrt2$ and $3\sqrt2$ are multiples of $\sqrt2$, and none of them is a fraction except $0$. A rule must say it for all pairs at once.
 
 :::pause
 *The left sock is the one that belongs to the positive one of the numbers $x$ and $-x$.* What is wrong with this rule?
@@ -58,17 +58,17 @@ One can go on trying for a long time. In fact we can *prove* that every attempt 
 
 Suppose that from each pair one set has been chosen, by a rule or without one. Put all the numbers of the chosen sets together, and call this set $A$. Every irrational number lies in $A$ or in the mirror image $-A$, and none lies in both. And *$A$ does not change if one moves it by a fraction.* For each of the chosen sets goes over into itself.
 
-How much of the interval from $0$ to $1$ belongs to $A$?
+Suppose for the moment that one can ask this question: how much of the interval from $0$ to $1$ belongs to $A$?
 
 :::pause
 Think of it as a share. What does symmetry say?
 +++
 The mirror image has in the interval from $-1$ to $0$ the same share as $A$ has from $0$ to $1$. Now move the mirror image by $1$. It does not change, but the interval from $-1$ to $0$ becomes the interval from $0$ to $1$. So in this interval $-A$ has the same share as $A$. Together they have everything except the fractions, and these [have the length $0$](/read/dev.ana.length.dust.half-a-stick). So each has the share one half.
 
-The same holds for *every* interval whose ends are fractions.
+The same holds for every interval from $a$ to $b$ whose ends are fractions. The mirror carries it to the interval from $-b$ to $-a$, and a shift by $a+b$ brings it back. An interval with other ends contains such intervals that fill it up to as little as one likes. So in *every* interval each of the two has the share one half.
 :::
 
-So $A$ and its mirror image have the same share of each interval whose ends are fractions, and together they have everything except the fractions, which have the length $0$. This means that $A$ would fill exactly one half of each of these intervals, of each long one and of each short one. This is no set that one can draw. Take any set made of intervals. Where there is an interval, it has the whole, and where there is a gap, it has nothing. Nowhere does it have one half of *everything* however closely one looks.
+So if $A$ has a length, it fills exactly one half of each interval, of each long one and of each short one. This is no set that one can draw. Take any set made of intervals. Where there is an interval, it has the whole, and where there is a gap, it has nothing. Nowhere does it have one half of *everything* however closely one looks.
 
 The same is true for all sets that have a length at all. Analysis gives a length to the intervals and to all sets that one can make from them with complements and countable unions, and also to every set that differs from one of these only inside a set of length $0$. For sets with a length we [borrow a theorem][^crowded], which we do not prove here. It says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
 
@@ -103,7 +103,7 @@ Perhaps the fault lies with the notion of length. Somebody might find a better o
 
 Giuseppe Vitali showed in 1905 that even this is too much. He chose not between two sets, but *one number from each set $x+\mathbb Q$*. This is again a use of the axiom of choice. Such a number can be taken from $0$ up to but not including $1$, for every set $x+\mathbb Q$ comes into this interval. Let $V$ be the set of the chosen numbers.
 
-Now move $V$ by all fractions $q$ between $-1$ and $1$. The sets $V+q$ have no number in common, because $V$ contains only one number of each class. They all have the same length as $V$. Together they cover the interval from $0$ to $1$. And they all lie between $-1$ and $2$.
+Now move $V$ by all fractions $q$ between $-1$ and $1$. The sets $V+q$ have no number in common, because $V$ contains only one number of each class. They all have the same length as $V$. Together they cover the interval from $0$ up to but not including $1$. And they all lie between $-1$ and $2$.
 
 :::pause
 How long is $V$?
@@ -127,31 +127,33 @@ In space something still stranger happens. There one can cut a ball into *finite
 
 ## Three things that are not the same
 
-Nobody can show you the set of the left socks. What exactly does this mean? Three statements are easily mixed up.
+We have a set of left socks only from a choice, and no rule for it. What exactly does this mean? Three statements are easily mixed up.
 
-1. *No rule is known.* This is a report about what people have found. Such a report alone could change tomorrow.
+1. *We know no rule.* This is a report about what people have found. Such a report alone could change tomorrow. And it depends on what one is given. Whoever is given a [well-ordering](/read/dev.set.choice.climb.four-numbers-at-most) of the real numbers has a rule: from each pair take the set that contains the first number of both together.
 2. *No rule gives a set that has a length.* This we have proved. So no rule that is built from intervals by complements and countable unions will do. This will not change.
 3. *Without an axiom of choice one cannot prove that there is such a set.* This is a statement about axioms, and it is much harder. We quote it.
 
 The third one goes back to [Robert Solovay][^solovay]. He showed: even with dependent choice, which is enough for nearly all of analysis, the usual axioms do not prove that there is a set without a length.
 
-[^solovay]: His theorem appeared in 1970. He assumes that a certain stronger list of axioms is free of contradictions. So under this assumption dependent choice does not give a choice from all our pairs. He also showed, under the same assumption: even with the axiom of choice one cannot prove of any definition that it gives a set without a length.
+[^solovay]: His theorem appeared in 1970. He assumes that a certain stronger list of axioms is free of contradictions. So under this assumption one cannot prove with dependent choice that there is a choice from all our pairs. He also showed, under the same assumption: there is a world of sets in which the axiom of choice holds and in which every set of real numbers that is defined by a formula, without any further data, has a length. So of no such formula can one prove, even with the axiom of choice, that it defines a set of left socks.
 
-  For our socks one can even do without the stronger list. Saharon Shelah showed in 1984: if the usual axioms are free of contradictions, then with dependent choice they do not prove that there is a set without the *property of Baire*. This is a cousin of having a length. A set of left socks never has this property either, as one shows with [Baire's theorem](/read/dev.set.choice.spanning-tree.railway).
+  For our socks one can even do without the stronger list. Saharon Shelah showed in 1984: if the usual axioms are free of contradictions, then with dependent choice they do not prove that there is a set without the *property of Baire*. This is a cousin of having a length. Call a set *meagre* if it is a union of countably many sets each of which is dense in no interval. A set has the property of Baire if it differs from some open set only by a meagre set.
+
+  A set $A$ of left socks never has this property. If $A$ were meagre, $-A$ would be meagre too, and with the fractions the whole line. This contradicts [Baire's theorem](/read/dev.set.choice.spanning-tree.railway). So if $A$ had the property, the open set would contain an interval, and in this interval only a meagre part would be missing from $A$. Shifts by fractions do not change $A$, and countably many shifts of the interval cover the line. So on the whole line only a meagre set would be missing from $A$, and the same would hold for $-A$. But what is missing from $A$ contains $-A$, and so again the whole line would be meagre.
 
 :::pause yes
-Does it follow, under Solovay's assumption, that dependent choice does not allow to choose from all families of sets with two elements?
+Does it follow, under Solovay's assumption, that one cannot prove with dependent choice alone that there is a choice from every family of sets with two elements?
 +++
-Yes. Otherwise one could choose from the pairs of sets $x+\mathbb Q$ and $-x+\mathbb Q$, and the left socks would be a set without a length.
+Yes. Otherwise one could prove that there is a choice from the pairs of sets $x+\mathbb Q$ and $-x+\mathbb Q$, and the left socks would be a set without a length.
 
 So to choose between *two* things, infinitely often, can already be more than dependent choice can pay for. What makes it hard is not how large each set is from which one chooses. It is that the pairs cannot be put in a list, and that the two things in a pair look alike.
 :::
 
 :::recall guess
-Whatever you have written, if it is a rule that works for all pairs, it describes a set without a length. Most attempts use only things that one can measure, and so they must fail somewhere. Can you now say where yours fails? Try it on $\sqrt2$ and on $\sqrt2-3$, which lie in the same sock.
+Whatever you have written, if it is a rule that works for all pairs, it describes a set without a length. If it makes this set out of intervals, with complements and countable unions only, it must fail somewhere. Can you now say where yours fails? Try it on $\sqrt2$ and on $\sqrt2-3$, which lie in the same sock.
 :::
 
-So this is what one buys with the axiom of choice: things that *are there* and that nobody can show. Some people have rejected the axiom for this reason. Most keep it, since it makes so many theorems simple. But one should know which of the things one speaks of are of this kind. In [the next story](/read/dev.set.choice.prediction.lamp-without-a-law) such a thing even seems to look into the future.
+So this is what one buys with the axiom of choice: things that *are there*, and the axiom does not say which they are. Some people have rejected the axiom for this reason. Most keep it, since it makes so many theorems simple. But one should know which of the things one speaks of are of this kind. In [the next story](/read/dev.set.choice.prediction.lamp-without-a-law) such a thing even seems to look into the future.
 
 ::drills kinds
 
@@ -164,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Each irrational $x$ gives a pair of sets, $x+\mathbb Q$ and $-x+\mathbb Q$. Whoever chooses one from each pair has made a set without a length.
 - The reason is symmetry. The set and its mirror image would both fill one half of every interval, and a set that has a length fills some interval almost completely, or its length is $0$.
 - With the axiom of choice there is no notion of length for *all* sets of real numbers that is unchanged by shifts, adds up over countably many pieces and gives the unit interval the length $1$.
-- "No rule is known", "no rule gives something measurable" and "it cannot be proved without an axiom" are three different statements.
+- "We know no rule", "no rule gives something measurable" and "it cannot be proved without an axiom" are three different statements.
 :::
 
 ## Problems

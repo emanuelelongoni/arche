@@ -69,9 +69,9 @@ For negative $t$ both formulas hold as well, because the cosine stays the same a
 Twenty degrees are a ninth of two right angles. So $t=\frac\pi9=0.34906585\ldots$
 
 :::pause
-Calculate $t-\frac{t^3}6+\frac{t^5}{120}$ with $\frac{t^3}6=0.00708877$ and $\frac{t^5}{120}=0.00004319$. Between which two numbers does $\sin20°$ lie? Use the next term $\frac{t^7}{5040}<0.00000013$.
+Calculate $t-\frac{t^3}6+\frac{t^5}{120}$ with $\frac{t^3}6\approx0.00708877$ and $\frac{t^5}{120}\approx0.00004319$. Between which two numbers does $\sin20°$ lie? Use the next term $\frac{t^7}{5040}<0.00000013$.
 +++
-$0.34906585-0.00708877+0.00004319=0.34202027$. This is an upper bound. The next bound is lower by less than $0.00000013$. So $\sin20°$ lies between $0.3420201$ and $0.3420203$.
+$0.34906585-0.00708877+0.00004319=0.34202027$. Three numbers were rounded, each by at most half a unit of the eighth digit. So the exact sum of the three terms differs from this by at most $0.000000015$. The exact sum is an upper bound for $\sin20°$, and the next bound is lower by less than $0.00000013$. So $\sin20°$ lies between $0.3420201$ and $0.3420203$.
 :::
 
 *Three terms, and six digits are right.* That is what the calculator does, or [something like it][^cordic]. Nowhere does it need a circle.
@@ -79,7 +79,7 @@ $0.34906585-0.00708877+0.00004319=0.34202027$. This is an upper bound. The next 
 [^cordic]: Modern machines use polynomials with slightly other coefficients, which spread the error evenly over an interval. Simple pocket calculators often put the angle together from fixed small turns.
 
 :::atom ana.exp.eg-twenty-degrees | The sine of twenty degrees
-With $t=\frac\pi9$ the first three terms give $0.34202027$. The error is less than the fourth term, and so $0.3420201<\sin20°<0.3420203$.
+With $t=\frac\pi9$ the sum of the first three terms is $0.34202027$, rounded. The exact sum is too large by less than the size of the fourth term, and so $0.3420201<\sin20°<0.3420203$.
 :::
 
 :::recall guess
@@ -138,14 +138,14 @@ This time is called $\frac\pi2$. *This is a definition of $\pi$ without any draw
 
 And then? The formulas for a sum give $C\!\left(t+\frac\pi2\right)=-S(t)$ and $S\!\left(t+\frac\pi2\right)=C(t)$. The next quarter of the way is the first one, turned by a right angle. After four of them the point is at $(1,0)$, and everything repeats.
 
-But how large *is* this number $\pi$? The zero lies near $1.5$, for there the sum gives $C(1.5)=0.0707372\ldots$ Near the top of the circle the point runs almost straight to the left, with the speed $1$, and $C$ says how far it still has to go. So add what is missing: $1.5+0.0707372=1.5707372$.
+But how large *is* this number $\pi$? The zero lies near $1.5$, for there the sum gives $C(1.5)=0.0707372\ldots$ Near the top of the circle the point runs almost straight to the left, with the speed $1$, and $C$ says how far it still is from the upright axis. This is nearly the length of the arc that is left. So add what is missing: $1.5+0.0707372=1.5707372$.
 
 :::pause
 Let $\delta=\frac\pi2-t$ be the error of a number $t$ a little below $\frac\pi2$. Show that the better number $t+C(t)$ is still too small, but by at most $\frac{\delta^3}6$. What do you get if you do the step once more?
 +++
-By the formulas for a sum, $C\!\left(\frac\pi2-\delta\right)=S(\delta)$. So the new error is $\delta-S(\delta)$, and by the bounds for the sine it lies between $0$ and $\frac{\delta^3}6$.
+By the formulas for a sum, $C\!\left(\frac\pi2-\delta\right)=S(\delta)$. So the new error is $\delta-S(\delta)$, and by the bounds for the sine it is at most $\frac{\delta^3}6$ and at least $\frac{\delta^3}6-\frac{\delta^5}{120}$. For small $\delta>0$ this is positive, so the new number is still too small.
 
-At the beginning $\delta$ is about $0.07$. After one step the error is less than $0.00006$, and after two less than $0.0000000000001$. The second step gives $1.57079632679486$. The double of this agrees in thirteen digits after the point with
+How large is $\delta$ at the beginning? The sum gives $C(1.571)<0$, so $0<\delta<0.071$. After one step the error is less than $0.00006$, and after two less than $0.00000000000004$. The second step gives $1.570796326794862\ldots$ So $\pi$ lies between $3.141592653589724$ and $3.141592653589798$, and we know thirteen digits after the point:
 $$\pi=3.1415926535897\ldots$$
 :::
 
@@ -174,7 +174,7 @@ Two sums, one with the even powers and one with the odd ones, and in each every 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A point that runs round the circle with the radius $1$ at the speed $1$ has as velocity its own place, turned by a quarter. So $\cos'=-\sin$ and $\sin'=\cos$. For this one measures angles by arcs.
+- A point starts at $(1,0)$ and runs round the circle with the radius $1$ at the speed $1$, against the clock. Its velocity is its own place, turned by a quarter to the left. So $\cos'=-\sin$ and $\sin'=\cos$. For this one measures angles by arcs.
 - From these slopes and the beginning $1,0$ all the terms of the two sums follow, one after the other, and each partial sum is a bound for $t\ge0$.
 - The sums can be taken as the definition. Then $C^2+S^2=1$ and the formulas for a sum follow from the slopes, because a function with the slope $0$ is constant.
 - $\frac\pi2$ is the first positive zero of the cosine. If $t$ is near it, $t+\cos t$ is much nearer.
@@ -194,7 +194,7 @@ The bounds from "Two sums" are enough: $t-\frac{t^3}6\le\sin t\le t$ and $1-\fra
 :::
 
 :::write spring proof | A weight on a spring
-A weight hangs on a spring. Its distance $f(t)$ from the place of rest obeys $f''=-c^2f$ with a number $c>0$. Here $f''$ is the slope of the slope $f'$.
+A weight hangs on a spring. Let $f(t)$ say how far it is below the place of rest, with a minus sign if it is above. For an ideal spring $f$ obeys $f''=-c^2f$ with a number $c>0$. Here $f''$ is the slope of the slope $f'$.
 1. Find a solution with $f(0)=a$ and $f'(0)=b$.
 2. Show that there is only one.
 3. How long does one swing take? Does it take longer if one pulls the weight farther down at the beginning?
@@ -205,5 +205,5 @@ For the second part look at $c^2f^2+(f')^2$ for the difference of two solutions.
 
 2. Let $d$ be the difference of two solutions. Then $d''=-c^2d$ and $d(0)=d'(0)=0$. The slope of $c^2d^2+(d')^2$ is $2c^2dd'+2d'd''=0$. So this sum is constant and $0$ at the beginning. Hence $d=0$.
 
-3. It takes the time $\frac{2\pi}c$, if $a$ and $b$ are not both $0$. This does not depend on $a$ and $b$. *Every swing takes the same time, large or small.* This is why springs and pendulums were used in clocks, though a pendulum obeys the law only nearly.
+3. It takes the time $\frac{2\pi}c$, if $a$ and $b$ are not both $0$. For the point $\left(f(t),\frac{f'(t)}c\right)$ is the point $\left(a,\frac bc\right)$, turned with the clock by the angle $ct$. It is back for the first time when $ct=2\pi$. This does not depend on $a$ and $b$. *Every swing takes the same time, large or small.* This is why springs and pendulums were used in clocks, though a pendulum obeys the law only nearly.
 :::

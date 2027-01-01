@@ -5,7 +5,7 @@ status: draft
 title: Every metric space can be completed
 gist: The missing limits can be added to any metric space.
 body: For every metric space $X$ there are a complete metric space $Y$ and a map $i:X\to Y$ that preserves distances
-  and has a dense image. Such a pair $(Y,i)$ is called a *completion* of $X$.
+  and has a dense image, which means that every point of $Y$ is the limit of a sequence $i(x_1),i(x_2),\ldots$ with $x_n\in X$. Such a pair $(Y,i)$ is called a *completion* of $X$.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -14,3 +14,6 @@ requires:
 - atom: top.compact.sequential
   capability: read
   reason: Know complete metric spaces.
+- atom: top.baire.sequences
+  capability: read
+  reason: Know limits and Cauchy sequences.

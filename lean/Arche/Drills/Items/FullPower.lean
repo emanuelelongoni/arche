@@ -92,7 +92,7 @@ theorem fifteen (G : Type*) [Group G] (h : Nat.card G = 15) : IsCyclic G := by
 
 /-- Drill `dev.grp.sylow.existence.full-power-subgroup/eight-without-generator`. The permutations of `1, 2, 3, 4`
 form a group of order `24`. The symmetries of a square, as permutations of its corners, are a subgroup with `8`
-elements. The orders of the permutations are exactly `1`, `2`, `3` and `4`, so none has order `8`, and the general
+elements. Among all `24` permutations the orders are exactly `1`, `2`, `3` and `4`, so none has order `8`, and the general
 statement is false. -/
 theorem eight_without_generator :
     (Nat.card (Perm (Fin 4)) = 24 ∧ Nat.card CutAndDivide.square = 8 ∧
@@ -131,7 +131,7 @@ def keep (S : Finset (ZMod 12)) : Finset (ZMod 12) := Finset.univ.filter fun g =
 
 /-- Drill `dev.grp.sylow.existence.full-power-subgroup/subsets-on-a-clock`. The numbers are `2`, `1`, `3`, `2`. The
 elements that keep the set in place are, in the same order, `0, 6`; `0`; `0, 4, 8`; `0, 6`. In every group under
-addition such an element lies in `S` if `0` does. The set `{0, 4, 8}` is a subgroup, `1` takes `{0, 1}` to `{1, 2}`,
+addition such an element lies in `S` if `0` does. In the integers modulo `12` the set `{0, 4, 8}` is a subgroup, `1` takes `{0, 1}` to `{1, 2}`,
 and `6` exchanges `{0, 1}` with `{6, 7}`. -/
 theorem subsets_on_a_clock :
     ((keep {0, 6}).card = 2 ∧ (keep {0, 1}).card = 1 ∧ (keep {0, 4, 8}).card = 3 ∧ (keep {0, 1, 6, 7}).card = 2) ∧

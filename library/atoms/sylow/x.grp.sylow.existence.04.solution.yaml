@@ -40,8 +40,15 @@ requires:
   reason: Since every element has $30$-th power equal to $e$, its order divides $30$, by the order criterion.
 annotations:
   technique_note:
-  - None from the registry. Part (a) applies a theorem of this lesson; part (b) applies Cauchy's theorem
-    and exhibits an abelian group with small element orders.
+  - None from the registry. Part (a) applies a theorem of this lesson; part (b) applies Cauchy's theorem and exhibits
+    an abelian group with small element orders.
   related_uses:
-  - '[[grp.sylow.false-element-of-full-p-power-order]] is part (b) for $d = 8$ and $d = 9$; [[grp.cosets.false-element-of-each-divisor-order]]
-    is the same gap between subgroups and elements for other divisors.'
+  - The group of order $360$ in part (b), in which every order divides $30$, also refutes the claim of [[grp.sylow.false-element-of-full-p-power-order]]
+    for $2^3$ and for $3^2$; [[grp.cosets.false-element-of-each-divisor-order]] is the same gap between subgroups
+    and elements for other divisors.
+lean:
+  path: lean/Arche/Lessons/Astra/SylowExistence1/Order360.lean
+  declaration: Arche.Lessons.Astra.SylowExistence1.Order360.certificate
+  scope: Both complete lists for every prime power and all groups of order 360, via Sylow and Lagrange for subgroup
+    orders and Cauchy and Lagrange for element orders. The exact product of six cyclic groups has order 360 and
+    every element has order dividing 30.

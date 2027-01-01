@@ -5,6 +5,8 @@ status: draft
 commission: the reading "a-way-back" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.sections.two-small-clocks/checks/
 mathematics: dev.mod.sequences.sections.two-small-clocks/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -95,6 +97,8 @@ The same question appears under [several names](/read/dev.ring.crt.pair.which-re
 
 ::drills clocks
 
+::live mod-seq/two-clocks
+
 ## How many ways back?
 
 Sometimes there are many. Take the plane $\mathbb{R}^2$, let $g(x, y) = x$, and let $A$ be the vertical axis. The classes are the vertical lines. A section picks one point on each vertical line, so that sums go to sums and multiples to multiples. What does it look like? [A line through the origin][^lines], any one that is not vertical.
@@ -118,6 +122,8 @@ It kills it, for $c - c = 0$. So $s'(c) - s(c) = f(h(c))$ for exactly one $h(c)$
 :::
 
 So no section is better than another, but the *difference* of two is a well-known thing. It is like [points and arrows](/read/dev.grp.actions.torsor.points-without-origin), or like the solutions of a linear equation: one of them, plus all solutions of the equation with $0$.
+
+::live mod-seq/two-ways
 
 For the second claim choose for each basis element $c_i$ any $b_i$ with $g(b_i) = c_i$. A linear map can be [prescribed on a basis](/read/dev.mod.free.basis.exactly-one-way), so there is one with $s(c_i) = b_i$. The maps $c \mapsto g(s(c))$ and $c \mapsto c$ agree on the basis, so they agree everywhere.
 

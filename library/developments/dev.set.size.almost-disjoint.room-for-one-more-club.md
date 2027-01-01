@@ -55,7 +55,7 @@ Press a number in the tree, and the club that is switched on is led through it.
 
 ::live set-size/two-clubs
 
-The members are the places where a branch of this tree passes. Every number stands in the tree exactly once, since every number except $1$ has only one possible predecessor: [half of it, rounded down][^before]. So if two clubs had a common member $m$, they would also have the same predecessor of $m$, and the same one before that, back to $1$. Hence *two clubs agree at the beginning, and once they have parted, they never meet again.*
+The members are the places where a branch of this tree passes. Every positive integer stands in the tree exactly once. For every one except $1$ has only one possible predecessor, [half of it, rounded down][^before], and this is a smaller positive integer. So the way back is always the same, and it ends at $1$. If two clubs have a common member $m>1$, they also have the same predecessor of $m$, and the same one before that, back to $1$. Hence *two clubs agree at the beginning, and once they have parted, they never meet again.*
 
 [^before]: For $13$ this is $6$, then $3$, then $1$. If one writes the numbers with the digits $0$ and $1$ only, in base two, one takes away the last digit: $13$ is $1101$, and then come $110$, $11$, $1$. So the members of a club are the beginnings of one endless row of digits.
 
@@ -92,20 +92,20 @@ In other words, the clubs of two different numbers have only finitely many commo
 
 ::proofs two-ways
 
-The two proofs are near relatives. Cut off a row of binary digits after $1,2,3,\dots$ places, and you get fractions that approach a number. But each proof has something of its own. The first needs [no choice][^choice], and it says exactly which members two clubs have in common. The second does not need digits, only a list of points that comes near every point. So it works in the plane and in space as well.
+The two proofs are near relatives. Cut off a row of binary digits after $1,2,3,\dots$ places, and you get fractions that approach a number. But each proof has something of its own. The first needs [no choice][^choice], and it says exactly which members two clubs have in common. The second does not need digits. It works in the plane and in space as well, if one takes the points with rational coordinates in place of the fractions. They fit into a list, infinitely many of them lie in every disc or ball, and no sequence has two limits.
 
 [^choice]: In the second one, a fraction has to be chosen again and again. But here, too, a rule can choose: put the fractions into a list, and always take the first one that will do.
 
 ## Each inside the next
 
-Now a law of the opposite kind. *Of any two clubs, one must contain the other.* So the clubs form a chain in which each is larger than those inside it.
+Now a law of the opposite kind. *Of any two clubs, one must contain the other.* So the clubs form a chain, and of two different clubs the one has all the members of the other and some more.
 
 > *A proof that such a chain fits into a list.* Every club, except perhaps the largest, is contained in larger ones. So the next one has a member that it lacks. Assign to each club such a new number. Different clubs get different numbers. So there are not more clubs than numbers.
 
 :::pause no
 Is this proof correct?
 +++
-No. It speaks of the *next* club, and there need not be one. Between a club and any larger one there may always be a further one, as there is always a fraction between two others. Such a chain follows at once. Where every club except the last has a next one, the proof is correct.
+No. It speaks of the *next* club, and there need not be one. Between a club and any larger one there may always be a further one, as there is always a fraction between two others. Such a chain follows at once. But suppose that every club except the largest has a next one. Then the proof can be saved. Give to each club the smallest number that its next club has and that it lacks itself. If $A$ lies inside a different club $B$, the next club after $A$ lies in $B$ or is $B$. So the number of $A$ belongs to $B$, and the number of $B$ does not. Hence they are different. If there is a largest club, it gets no number, and one more club does not matter.
 :::
 
 And the assertion is wrong too. Let again the members be fractions. For every real number $x$ let [all fractions below $x$][^cut] form a club. If $x<y$, the club of $x$ lies inside the club of $y$, and it is a different one, since there is a fraction between $x$ and $y$. (These are the sets by which [a number is known from answers](/read/dev.set.size.continuum.weaving-two-decimals): its members are the fractions $q$ for which "Is $q<x$?" is answered with yes.) So there is a chain with as many clubs as real numbers.

@@ -46,7 +46,7 @@ In a compact space [closed sets have a common point if any finitely many of them
 If every product of compact spaces is compact, then the axiom of choice holds: from any family of nonempty sets one can choose an element of each.
 :::
 
-So whoever wants the theorem has to pay with the axiom of choice. (This proof is due to John Kelley, 1950.) Is this enough? Does the axiom give the theorem?
+So whoever wants the theorem has to pay with the axiom of choice. (John Kelley [published this in 1950](https://scispace.com/pdf/the-tychonoff-product-theorem-implies-the-axiom-of-choice-tsldyp4jo0.pdf), with the new points and the wishes. His open sets were the empty set and the sets that miss only finitely many points. But then an infinite $X_i$ is not closed in $Y_i$, [a small gap](https://www.impan.pl/shop/publication/transaction/download/product/89205) that was soon noticed and is easy to repair. With our four open sets it does not arise.) Is this enough? Does the axiom give the theorem?
 
 :::recall guess
 The theorem never goes through the sets one after another. It gives one point of the product that grants all wishes together, and the elements are its coordinates. Was this your line?

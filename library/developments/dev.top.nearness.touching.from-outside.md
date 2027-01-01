@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-a-set-touches" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.touching.from-outside/checks/
 mathematics: dev.top.nearness.touching.from-outside/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -58,6 +60,8 @@ First, an interior is always open. For if $A$ contains an open set around $x$, t
 :::atom top.nearness.touching | The smallest closed set
 The closure of $A$ is the smallest closed set that contains $A$. The interior of $A$ is the largest open set that $A$ contains. In particular, $A$ is closed if and only if it contains every point that touches it.
 :::
+
+::live top-nearness/own-set
 
 ::drills touch
 
@@ -160,6 +164,8 @@ In any space, closure and complement together make at most fourteen different se
 :::
 
 Not infinitely many, and not even fifteen, however wild the set is. This holds on the line, in the plane, and in spaces that nobody has ever imagined.
+
+::live top-nearness/own-set show=game
 
 :::pause
 Is fourteen possible on the line? Try to build a set. What must it contain, so that closure and interior, done by turns, give something new as often as possible?

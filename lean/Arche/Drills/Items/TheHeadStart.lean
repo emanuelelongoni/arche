@@ -197,7 +197,7 @@ theorem three_conditions :
     linarith
 
 /-- `on-which-side`: always `S₇ > S`, never `S₈ > S`, always `S₇ - S < b₈`; and `S = b₁/2` fails for
-`b_n = 1/2^n`. In general the partial sums with an even number of terms are too small, those with an
+`b_n = 1/2^n`. Because the sizes fall strictly, all partial sums with an even number of terms are too small, those with an
 odd number too large, and the distance to the value is less than the next step. -/
 theorem on_which_side :
     (∀ b : ℕ → ℝ, (∀ n ≥ 1, b (n + 1) < b n) → Tendsto b atTop (𝓝 0) →
@@ -439,7 +439,8 @@ theorem steering :
   · rw [a1, a2, a3, a4, a5, a6]; norm_num
 
 /-- `value-of-the-product`: the two sums have the values 9 and 4. Behind it: for `|q| < 1` the
-square of `1 + q + q² + ⋯` is `1 + 2q + 3q² + ⋯`, because there are `n + 1` products `q^n`. -/
+square of `1 + q + q² + ⋯` is `1 + 2q + 3q² + ⋯`, because there are `n + 1` pairs `(i, j)` with
+`i + j = n`, and for each of them the product `q^i q^j` is `q^n`. -/
 theorem value_of_the_product :
     ValueIs (fun n => n * (2 / 3) ^ (n - 1)) 9 ∧
     ValueIs (fun n => n / 2 ^ (n - 1)) 4 ∧
@@ -485,8 +486,8 @@ theorem value_of_the_product :
     simpa only [one_div, inv_pow, ← div_eq_mul_inv] using this
 
 /-- `term-by-term`: no. For `a_n = b_n = (-1)^n/√n` both sums have a value, but `a_n b_n = 1/n`, and
-the sum of these passes every bound. If one of the two sums converges absolutely, the answer is
-yes. -/
+the sum of these passes every bound. If both sums have a value and one of them converges
+absolutely, the answer is yes. -/
 theorem term_by_term :
     ¬ (∀ a b : ℕ → ℝ, HasValue a → HasValue b → HasValue fun n => a n * b n) ∧
     (HasValue (fun n => (-1) ^ n / √(n : ℝ)) ∧

@@ -5,7 +5,7 @@ status: draft
 body: |-
   Let $G$ be the set of complex numbers $z$ with $z^{2^k} = 1$ for some $k \ge 0$, under multiplication; products and inverses of such numbers are again such numbers, so $G$ is a group (it appears in [[grp.zoo.q-and-q-mod-z]]). Let $F$ be a finite subgroup, of order $r$. Every $z \in F$ satisfies $z^r = 1$ by Lagrange's theorem, the polynomial $x^r - 1$ has at most $r$ complex roots, and $F$ has $r$ elements, so $F$ is exactly the set $\mu_r$ of complex $r$-th roots of unity. Since $\mu_r$ contains an element of order $r$ and every element of $G$ has order a power of $2$, $r$ is a power of $2$. So the finite subgroups of $G$ are the groups $\mu_{2^k}$, all $2$-subgroups, and each is properly contained in the next: $\mu_1 < \mu_2 < \mu_4 < \cdots$. None is maximal.
 
-  *Where the argument fails.* The proof chose a $p$-subgroup of largest order among those containing $T$. Here there are infinitely many, with no largest order. If one allows infinite subgroups all of whose elements have order a power of $p$, then $G$ itself is the largest such, but that is another definition, not used in this library's lessons on Sylow subgroups.
+  *Where the argument fails.* The proof chose a $p$-subgroup of largest order among those containing $T$. Here there are infinitely many, with no largest order. The claim and this witness speak only of finite $p$-subgroups. In the general definition of [[grp.pgroups.p-group]] a $p$-group may be infinite, and then $G$ itself is the largest $2$-subgroup.
 source:
   path: lessons/groups/sylow/01-sylow-subgroups.md
   first: 329
@@ -13,6 +13,12 @@ source:
 refutes: grp.sylow.false-maximal-p-subgroups-in-infinite-groups
 references:
 - grp.zoo.q-and-q-mod-z
+lean:
+  path: lean/Arche/Lessons/Astra/SylowSylowSubgroups3/Roots.lean
+  declaration: Arche.Lessons.Astra.SylowSylowSubgroups3.Roots.certificate
+  scope: The exact complex dyadic roots of unity form an infinite 2-group. Every finite subgroup of order r maps
+    to all rth roots and is a layer of order 2^k. The layers grow strictly, each finite subgroup has a finite extension
+    of twice its order, and the full group is a 2-group.
 requires:
 - atom: lin.turn.fields
   capability: read

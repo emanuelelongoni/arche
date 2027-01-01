@@ -1,10 +1,10 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Three guests first
-  ask: The hats of $n$ guests are handed out at random, all orders being equally likely. How many guests get their own hat on average, and why?
+  ask: The hats of $n \ge 1$ guests are handed out at random, all orders being equally likely. How many guests get their own hat on average, and why?
   say: One. Give each guest a $1$ if their own hat comes and a $0$ otherwise. Each of these $n$ variables has the average $\frac1n$, and the average of their sum is the sum of their averages.
 - part: But the hats know of each other
-  ask: Why does it not matter that the guests are not independent?
-  say: An expectation is a sum over all outcomes. For a sum of variables one adds one table of weighted numbers by rows or by columns. How the columns hang together is never used.
+  ask: Why does it not matter that two or more guests are not independent?
+  say: There are finitely many ways to hand out the hats, and an expectation is a sum over all of them. For a sum of variables one adds one table of weighted numbers by rows or by columns. How the columns hang together is never used.
 - part: What the average does not see
   ask: What does one have to know for the variance of a sum?
   say: The average of each variable and of its square, and the averages of the products of any two of them. If every two are independent, the variance of the sum is the sum of the variances. For the hats the pairs are not independent, and the variance is $1$ for $n \ge 2$.
@@ -13,7 +13,7 @@
   say: Exactly for those of the form $a(x) + b(y)$. One can move weight from two opposite corners of a small rectangle to the two others without changing a law, so $g$ must have equal sums over opposite corners.
 - part: A needle and a bent wire
   ask: How does a ring tell how often a needle falls across a line?
-  say: The average number of crossings of a wire is the sum of the averages of its pieces. So it depends only on the length, and it is $cL$. A ring whose diameter is the distance $d$ of the lines always crosses twice, so $2 = c\pi d$. A needle of the length $d$ crosses with the chance $\frac2\pi$.
+  say: The average number of crossings of a wire is the sum of the averages of its pieces. So it depends only on the length, and it is $cL$. A ring whose diameter is the distance $d$ of the lines crosses twice with the chance $1$, so $2 = c\pi d$. A needle of the length $d$ crosses with the chance $\frac2\pi$.
 - part: An average that proves something
   ask: How can an average prove that something exists?
   say: If the average number of faults is less than $1$, then not every outcome has a fault. So there is an outcome without one, even if nobody can name it.

@@ -31,7 +31,7 @@ So let us build a bijection $h:X\to Y$ from what we have. For each $x$ there are
 
 *First attempt.* Whoever can go back goes back. The others, who are not values of $g$, must use $f$.
 
-Then every $y$ gets a partner, since $g(y)$ goes back to it. But some get two. Try it with the simplest example: $X$ and $Y$ are two copies of $0,1,2,\dots$, and both maps lead from $n$ to $n+1$. All go back except $0$. So $1$ goes to $0$, $2$ to $1$, $3$ to $2$. But $0$ has to use $f$ and goes to $1$ too. Press a number above, and it takes its other partner. Can you get rid of the clash?
+Then every $y$ gets a partner, since $g(y)$ goes back to it. But $f(x)$ gets two for every $x$ that is not a value of $g$: both $x$ and $g(f(x))$ come to it. Try it with the simplest example: $X$ and $Y$ are two copies of $0,1,2,\dots$, and both maps lead from $n$ to $n+1$. All go back except $0$. So $1$ goes to $0$, $2$ to $1$, $3$ to $2$. But $0$ has to use $f$ and goes to $1$ too. Press any number above except $0$, and it takes its other partner. Can you get rid of the clash?
 
 ::live set-size/repairs
 
@@ -50,12 +50,12 @@ be the set of all who are ever forced to use $f$, and let $X_2$ contain all othe
 [^ladder]: ![ladder]
   Above $X$, below $Y$. Falling lines are $f$, rising ones $g$. Strong are those that are used in the end: the even numbers use $f$, and the odd ones go back.
 
-Is this a bijection? Everybody in $X_2$ can go back, since $A_0$ lies in $X_1$. Now take any $y\in Y$ and look for its partners. There are two candidates.
+Is this a bijection? Everybody in $X_2$ can go back, since $A_0$ lies in $X_1$. Now take any $y\in Y$ and look for its partners. One candidate is $g(y)$, who may go back to $y$. If $y$ is a value of $f$, say $y=f(x)$, then $x$ is a candidate too, and it may be the same element. There are no others.
 
-- If $y=f(x)$ with $x\in X_1$, then $x$ uses $f$ and comes to $y$. The other candidate $g(y)=g(f(x))$ has been driven away. It lies in $X_1$, uses $f$, and comes to a different place, unless it is $x$ itself.
+- If $y=f(x)$ with $x\in X_1$, then $x$ uses $f$ and comes to $y$. The candidate $g(y)=g(f(x))$ has been driven away. It lies in $X_1$, uses $f$, and comes to a different place, unless it is $x$ itself.
 - If $y$ is not of this form, then $g(y)$ is not in $A_0$, and it is in no later $A_{n+1}$ either. For then $g(y)=g(f(x))$ with some $x\in A_n$, and as $g$ is injective, $y=f(x)$. So $g(y)$ lies in $X_2$ and goes back to $y$. Nobody else comes to $y$.
 
-In both cases $y$ has exactly one partner. So $h$ is a bijection. We have found more than that, namely how it is made.
+In both cases $y$ has exactly one partner. So $h$ is a bijection. We have found more than that, namely how it is made. Let $Y_1=f(X_1)$, and let $Y_2$ contain all other elements of $Y$. The two cases say that $f$ leads from $X_1$ onto $Y_1$, and that the elements of $X_2$ go back exactly to those of $Y_2$. (Here and below, one of two parts may be empty.)
 
 :::atom set.match.two-parts | Two maps, two cuts
 Let $f:X\to Y$ and $g:Y\to X$ be injective. Then $X$ can be divided into two parts $X_1$, $X_2$ and $Y$ into two parts $Y_1$, $Y_2$ such that $f$ maps $X_1$ onto $Y_1$ and $g$ maps $Y_2$ onto $X_2$.
@@ -83,7 +83,7 @@ Back to the figures. Let $X$ be the disc of radius $1$ around the point $0$, and
 Who is in $A_0$? Those points of the disc that are not in the small square: four round segments. Then $A_1=g(f(A_0))$ consists of four smaller segments, $A_2$ of still smaller ones, and so on. So $X_1$ consists of the round segments of all sizes. By the theorem these stay where they are. All other points of the disc go back, that is, they are *enlarged* by the factor $\sqrt2$.
 
 :::figure cut
-On the left the disc, on the right the square. The dark parts are equal. The light part of the square is the light part of the disc, enlarged to twice its area.
+On the left the disc, on the right the square. The dark parts are equal. The light part of the square is the light part of the disc, enlarged to twice its area. The drawing stops after some steps. In the cut itself they have no end, and both centres are light.
 :::
 
 What is the light part of the disc? It consists of the [four-cornered frames][^frames] between each square and the disc inside it, and of the point $0$. Enlarge it, and every frame moves to the place of the next larger one. The outermost frame of the disc becomes the corners of the square. So *the corners come from the inside*. They were in the disc all the time, in endless supply.
@@ -104,7 +104,7 @@ The four outermost segments have together the area $\pi-2$, because the square i
 
 The picture shows more than one example. Take any two injective maps $f:X\to Y$ and $g:Y\to X$. Then the sets
 $$X\supseteq g(Y)\supseteq g(f(X))\supseteq g(f(g(Y)))\supseteq\dots$$
-lie inside one another, like disc, square, disc, square. What is in the first set but not in the second is $A_0$. What is in the third but not in the fourth is $A_1$, and so on. These are the dark rings, and they use $f$. All the rest goes back. *So whoever remembers the picture remembers the proof.*
+lie inside one another, like disc, square, disc, square. What is in the first set but not in the second is $A_0$. Now apply $g\circ f$ to both. It is injective, so it sends no element of $g(Y)$ to the same place as an element outside. Hence what is in the third set but not in the fourth is exactly $g(f(A_0))=A_1$. In the same way the next such difference is $A_2$, and so on. These are the dark rings, and they use $f$. All the rest goes back. *So whoever remembers the picture remembers the proof.*
 
 What was special about discs and squares? Only that each can be fitted into the other. Choose two figures of your own.
 
@@ -114,7 +114,7 @@ What was special about discs and squares? Only that each can be fitted into the 
 
 ## Asking the ancestors
 
-If somebody gives us one element $x$ and asks to which part it belongs, must we compute all the sets $A_n$? No, we can ask $x$ itself. Call $y$ the *parent* of $g(y)$, and $x$ the parent of $f(x)$. Everybody has at most one parent, because the maps are injective. So follow [the line of ancestors][^lines]: from $x$ back to its parent in $Y$, from there to the parent in $X$, and so on.
+If somebody gives us one element $x$ and asks to which part it belongs, must we compute all the sets $A_n$? Often it is enough to ask $x$ itself. Let us keep $X$ and $Y$ apart, also if they have common elements: whoever lies in both occurs twice, once in $X$ and once in $Y$. Call $y$ the *parent* of $g(y)$, and $x$ the parent of $f(x)$. Everybody has at most one parent, because the maps are injective. So follow [the line of ancestors][^lines]: from $x$ back to its parent in $Y$, from there to the parent in $X$, and so on. To the whole *line* of $x$ belong all whom one reaches from $x$ by finitely many steps, to parents or to children.
 
 [^lines]: ![lines]
   Three kinds of lines, with $X$ on the left and $Y$ on the right of each: one begins in $X$, one begins in $Y$, one has no beginning. (A line may also run in a circle. Then it has no beginning either.)
@@ -122,6 +122,8 @@ If somebody gives us one element $x$ and asks to which part it belongs, must we 
 - *The line begins in $X$*, with somebody who has no parent. Then $x$ lies in some $A_n$, and uses $f$. So every member in $X$ meets the member in $Y$ just after it. Going back would be impossible for the first one.
 - *The line begins in $Y$*. Then $x$ has a parent, and goes back to it. So every member in $X$ meets the member in $Y$ just before it, and nobody in $Y$ is left alone.
 - *The line has no beginning.* Then both maps would do. On such lines $f$ alone is a bijection, and so is going back.
+
+If one comes to somebody without a parent, one knows the part after finitely many steps. If one never does, one may ask for ever, and has to find out in another way that the line has no beginning.
 
 This is a second proof of the theorem. Each line of ancestors is a world of its own, with its own bijection, and one puts them together. It [makes the same cut][^same], up to the lines without a beginning, about which one may decide as one likes.
 
@@ -132,7 +134,7 @@ This is a second proof of the theorem. Each line of ancestors is a world of its 
 :::pause
 Which points of the disc have a line without a beginning?
 +++
-Only the centre. It is its own parent, in both directions. Any other point is enlarged by $\sqrt2$ on every second step back and stays where it is on the others. So its line leaves one of the figures after finitely many steps.
+Only the centre. The centre of the disc is the parent of the centre of the square, and the other way round. Any other point is enlarged by $\sqrt2$ on every second step back and stays where it is on the others. So its line leaves one of the figures after finitely many steps.
 :::
 
 ## What the bijection forgets
@@ -147,9 +149,9 @@ Is there a bijection from $(0,1)$ to $[0,1]$ that keeps the order, so that a lar
 The second set has a smallest element, $0$. The element that goes to $0$ would have to be the smallest one of $(0,1)$, and there is none: half of it is smaller still.
 :::
 
-Where does the proof stop? The bijection $h$ is made of two pieces, and each piece keeps the order. But if $x$ lies in $X_1$ and $x'$ in $X_2$, then $x$ has moved by one map and $x'$ by another one, and nothing is known about the two together. The same happens with addition. (For readers who know groups: [two commutative groups](/atom/set.match.false-embed-both-ways) can each be isomorphic to a subgroup of the other without being isomorphic, since a sum may join elements of different parts.)
+Where does the proof stop? The bijection $h$ is made of two pieces, and each piece keeps the order. But if $x$ lies in $X_1$ and $x'$ in $X_2$, then $x$ has moved by one map and $x'$ by another one, and nothing is known about the two together. The same happens with addition. Even if $x$ and $x'$ use the same map, their sum may use the other one. Let $X$ and $Y$ be two copies of the integers, and let $f$ and $g$ both double each number. Then $1$ and $5$ are not values of $g$ and go to $2$ and $10$. But $6$ goes back to $3$, and not to $12$. (For readers who know groups: here $X$ and $Y$ are isomorphic all the same. But [two commutative groups](/atom/set.match.false-embed-both-ways) can each be isomorphic to a subgroup of the other without being isomorphic.)
 
-So on the one part the bijection is as good as $f$, and on the other as good as $g$ *read backwards*. What can be checked for one element at a time survives, if it holds for $f$ and for the way back along $g$. If neither $f$ nor $g$ moves anybody by more than $1$, then $h$ does not either. But if both move everybody upwards, $h$ need not do so, since the way back along $g$ leads down. What connects *two* elements survives if they lie in the same part. For the figures this was enough, because there each part by itself had to be a copy. Between elements of different parts it need not survive.
+So on the one part the bijection is as good as $f$, and on the other as good as $g$ *read backwards*. What can be checked for one element at a time survives, if it holds for $f$ and for the way back along $g$. If neither $f$ nor $g$ moves anybody by more than $1$, then $h$ does not either. But if both move everybody upwards, $h$ need not do so, since the way back along $g$ leads down. What connects *several* elements survives if $f$ and the way back along $g$ both keep it and all these elements lie in the same part. For a sum these are three, $x$, $x'$ and $x+x'$. For the figures this was enough, because there each part by itself had to be a copy. Between elements of different parts it need not survive.
 
 ::drills structure
 
@@ -160,7 +162,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To show that two sets have the same size, find an injective map in each direction.
 - If a repair causes the next mistake, and so on without end, collect everything that is ever concerned and repair it at once.
-- To find out to which part an element belongs, follow its line of ancestors back to the beginning.
+- To find out to which part an element belongs, follow its line of ancestors back. If it begins in $X$, the element uses $f$. If it begins in $Y$ or has no beginning, the element goes back.
 - The bijection consists of two pieces, one of each map. It keeps what can be checked for each element by itself, if $f$ and the way back along $g$ both have it. It need not keep an order or a sum.
 :::
 
@@ -189,7 +191,7 @@ and
 $$g(1)=\tfrac23,\quad g(\tfrac23)=\tfrac59,\quad g(\tfrac59)=\tfrac{14}{27},\ \dots$$
 So $\frac13$ goes to $0$, $\frac49$ to $\frac13$, and so on, and $\frac23$ goes to $1$, $\frac59$ to $\frac23$, and so on.
 
-There is one line without a beginning, that of $\frac12$, since $g(\frac12)=\frac12$. Our rule sends $\frac12$ back, and so it stays where it is, as it does with $f$. All other numbers use $f$ and do not move. Every number except $\frac12$ comes closer to $\frac12$ with each $g$, so it leaves the interval after finitely many steps back.
+There is one line without a beginning, that of $\frac12$, since $g(\frac12)=\frac12$. Our rule sends $\frac12$ back, and so it stays where it is, as it does with $f$. All other numbers use $f$ and do not move. Why has no other number such a line? A step back along $g$ leads from $x$ to $3x-1$, and this is three times as far from $\frac12$ as $x$. Steps back along $f$ move nothing. In the two intervals no number is farther from $\frac12$ than $\frac12$. So if $x\ne\frac12$, one comes after finitely many steps to somebody without a parent.
 :::
 
 ::problem x.set.match.two-bodies

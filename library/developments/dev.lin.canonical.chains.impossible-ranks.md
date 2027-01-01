@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-chains-nilpotent-operator" of the inquiry "canonical" in docs/proposals/levels (issue 1651)
 checks: dev.lin.canonical.chains.impossible-ranks/checks/
 mathematics: dev.lin.canonical.chains.impossible-ranks/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -56,6 +58,10 @@ After one push three dots are left, because each of the three rows has lost its 
 A list $v, Nv, \dots, N^{m-1}v$ with $N^mv = 0$ is called a *chain* of length $m$, if the vectors in it are not $0$. Now the question is: does every nilpotent operator have a basis made of chains?
 
 ::drills rows
+
+Push some rows of your own.
+
+::live lin-canonical/own-chains show=push
 
 ## From which end?
 
@@ -115,6 +121,10 @@ If two nilpotent operators have chains of the same lengths, send the chains of t
 
 ::drills lengths
 
+Now you can judge every claim of the kind with which we began.
+
+::live lin-canonical/own-chains show=ranks
+
 ## Which chain has a complement?
 
 The proof made all chains at the same time. Could one also take them away one by one? For this a chain needs a [complement that $N$ keeps][^kept].
@@ -141,6 +151,8 @@ Since $N^m = 0$, only the $m$ conditions with $j < m$ count. They are linear, so
 :::
 
 Then go on with $W$, which is smaller. This proves the theorem on chains a second time. The first proof is a recipe for finding the chains. The second explains why a longest chain can be taken away and a short one perhaps not.
+
+::proofs two-ends
 
 ::drills complement
 

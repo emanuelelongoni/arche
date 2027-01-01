@@ -60,8 +60,11 @@ piles:
     explanation: $1+i$ has the length $\sqrt2$ and the angle $45°$. So the power has the length $(\sqrt2)^{10}=32$ and the
       angle $450°$, that is $90°$ and a whole turn.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeSquares.lean
+      declaration: Arche.Drills.Items.ThreeSquares.a_tenth_power
+      scope: "(1+i)^10 = 32i, and it is none of the other three options. Also the length √2 and the angle π/4 of 1+i, the
+        power as 32 in the direction 10·π/4 = π/2 + 2π, and the notes."
   - id: dev.set.complex.turn.three-squares/map-of-a-square
     marks:
       purpose: what-a-factor-does
@@ -109,7 +112,7 @@ piles:
       belief: Angles between points of squared paper can only be measured.
     form: choice
     many: true
-    question: For which pairs is the sum of the two angles exactly $45°$?
+    question: Take the angle of each number between $0°$ and $90°$. For which pairs is the sum of the two angles exactly $45°$?
     options:
     - $2+i$ and $3+i$
     - $4+i$ and $5+3i$
@@ -267,8 +270,12 @@ piles:
     answer: 0
     explanation: 'The centre stays: $c=ic+2$, so $c=\frac2{1-i}=\frac{2(1+i)}2=1+i$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeSquares.lean
+      declaration: Arche.Drills.Items.ThreeSquares.find_the_centre
+      scope: "The map z to iz+2 is a turn about c (every arrow from c is multiplied by one u ≠ 1 of length 1) exactly for c
+        = 1+i, so about none of the other options. Also the equation for the centre, the quotient 2/(1-i), and
+        the images of 2, 0 and 1-i."
   - id: dev.set.complex.turn.three-squares/two-quarter-turns
     marks:
       purpose: two-turns

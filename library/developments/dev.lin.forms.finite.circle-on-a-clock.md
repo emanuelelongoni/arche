@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-forms-over-finite-field" of the inquiry "quadratic" in docs/proposals/levels (issue 1651)
 checks: dev.lin.forms.finite.circle-on-a-clock/checks/
 mathematics: dev.lin.forms.finite.circle-on-a-clock/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,6 +59,8 @@ The proof gives also $c = 0$, but there perhaps only the solution $v = 0$. For $
 
 ::drills values
 
+::live lin-forms/two-sets
+
 ## Lines through one point
 
 Now we count. On the circle we know one point, $P = (-1, 0)$. Draw all lines through $P$. For the real circle every line except the tangent meets it in exactly one more point. Is this so here too?
@@ -104,6 +108,8 @@ If $-1$ is a square, there are two lines on which the form is $0$. Together they
 :::
 
 ::drills points
+
+::live lin-forms/clock-curve
 
 ## Only two forms
 

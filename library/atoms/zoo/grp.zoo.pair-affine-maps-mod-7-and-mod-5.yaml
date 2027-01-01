@@ -9,7 +9,7 @@ body: |-
 
   $$m\, t\, m^{-1}(x) = 2(4x + 1) = 8x + 2 = x + 2 .$$
 
-  So $m t m^{-1} = t^2$. Which maps do $t$ and $m$ generate? By (F1), composing maps $x \mapsto cx + k$ multiplies the multipliers, and the powers of $2$ modulo $7$ are $1, 2, 4$ (then $2^3 = 8 \equiv 1$). So every composite of $t$, $m$ and their inverses has the form $x \mapsto cx + k$ with $c \in \lbrace 1, 2, 4 \rbrace$. Conversely each such map is $t^k m^j$ with $2^j = c$, because $t^k m^j(x) = 2^j x + k$. A map $x \mapsto cx + k$ is determined by $c$ and $k$ (its value at $0$ is $k$, and its value at $1$ minus its value at $0$ is $c$). So $t$ and $m$ generate exactly $3 \times 7 = 21$ maps.
+  So $m t m^{-1} = t^2$. Which maps do $t$ and $m$ generate? Write $f_{c,k}$ for the map $x \mapsto cx + k$. By the rule $f_{c,k}\, f_{d,l} = f_{cd,\ cl + k}$, which is (F1) of [[grp.zoo.affine-group-of-fp]], composing such maps multiplies the multipliers, and the powers of $2$ modulo $7$ are $1, 2, 4$ (then $2^3 = 8 \equiv 1$). So every composite of $t$, $m$ and their inverses has the form $x \mapsto cx + k$ with $c \in \lbrace 1, 2, 4 \rbrace$. Conversely each such map is $t^k m^j$ with $2^j = c$, because $t^k m^j(x) = 2^j x + k$. A map $x \mapsto cx + k$ is determined by $c$ and $k$ (its value at $0$ is $k$, and its value at $1$ minus its value at $0$ is $c$). So $t$ and $m$ generate exactly $3 \times 7 = 21$ maps.
 
   *Case 2: all the maps $x \mapsto cx + k$ of $\mathbb{Z}/5$ with $c \ne 0$.* There are $4 \times 5 = 20$ of them, and by (F1) they are closed under composition. Conjugate the translation $t_s(x) = x + s$ by the multiplication $m_c(x) = cx$, whose inverse is $m_{c^{-1}}$:
 
@@ -33,6 +33,7 @@ source:
   last: 163
 references:
 - grp.products.semidirect-product
+- grp.zoo.affine-group-of-fp
 requires:
 - atom: grp.products.eg-order-21
   capability: read

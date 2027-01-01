@@ -7,9 +7,9 @@ import Mathlib.Tactic
 /-!
 Certificates for the drills of `library/drills/dev.ring.free.universal.what-goes-for-x.yaml`.
 
-`R[X]` is the polynomial ring, `C a` is the constant `a`, and `ZMod n` is the ring of remainders on division
-by `n`. Rings have a `1` and need not be commutative. `AddMonoid.End A` is the ring of additive maps from `A` to
-itself: sums are taken point by point, the product is composition, and `1` is the map that does nothing.
+`R[X]` is the polynomial ring, `C a` is the constant `a`, and for `n > 0` `ZMod n` is the ring of remainders on
+division by `n`. Rings have a `1` and need not be commutative. For an abelian group `A`, `AddMonoid.End A` is the ring of additive
+maps from `A` to itself: sums are taken point by point, the product is composition, and `1` is the map that does nothing.
 -/
 
 set_option autoImplicit false
@@ -198,8 +198,8 @@ theorem may_iff {S : Type*} [Ring S] (s : S) :
   (Universal.partA (RingHom.id S) s).1
 
 /-- `dev.ring.free.universal.what-goes-for-x/which-matrices`. For the rational `2 × 2` matrices the homomorphism
-exists for the matrix `0` and for three times the identity, and not for the other two. In every ring it exists
-exactly if `s` commutes with all elements. The products of the notes are given too. -/
+exists for the matrix `0` and for three times the identity, and not for the other two. For every ring `S` a homomorphism from
+`S[X]` to `S` that fixes the constants and sends `X` to `s` exists exactly if `s` commutes with all elements of `S`. The products of the notes are given too. -/
 theorem which_matrices :
     let R := Matrix (Fin 2) (Fin 2) ℚ
     let May : R → Prop := fun s => ∃ F : R[X] →+* R, (∀ c, F (C c) = c) ∧ F X = s

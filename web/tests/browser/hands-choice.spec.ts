@@ -79,7 +79,7 @@ test("with finer steps the other set comes first", async ({ page }) => {
   await expect(plate).toContainText("With whole steps the set of √2 comes first.");
   await plate.getByRole("slider", { name: "The number n" }).press("ArrowRight");
   await expect(plate).toContainText("the set of −√2 comes first.");
-  await expect(plate).toContainText("Its first number stands 0.17 of a step after 0.");
+  await expect(plate).toContainText("Its first number stands about 0.172 of a step after 0.");
 });
 
 test("the forecaster learns from an error", async ({ page }) => {

@@ -4,6 +4,8 @@ title: Why does one generator for every ideal make factorisation unique?
 status: draft
 commission: the reading "why-principal-ideal-domains-factorial" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.pid-unique.two-halves/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -37,7 +39,7 @@ The real functions have the first half, since the degrees of the factors become 
 :::pause
 Is there a ring in which the first half fails? Try "polynomials" with real coefficients in which the exponents may be any rational numbers $\ge 0$, for example $X^{1/2} + 3X^{5/3}$. Begin to split $X$.
 +++
-$X = X^{1/2} \cdot X^{1/2}$, and $X^{1/2} = X^{1/4} \cdot X^{1/4}$, and so on. Exponents add up in products, so no $X^q$ with $q > 0$ is a unit. And each can be split again. This never stops. One can show that $X$ has no other factors than constants times $X^q$. So $X$ is not a product of irreducible elements at all.
+$X = X^{1/2} \cdot X^{1/2}$, and $X^{1/2} = X^{1/4} \cdot X^{1/4}$, and so on. Exponents add up in products, so no $X^q$ with $q > 0$ is a unit. And each can be split again. This never stops. Whichever way one splits $X$, both factors have only one term. For in a product the greatest exponents of the two factors add up, and so do the least ones. In $X$ the greatest exponent is also the least, so this is so in each factor, and the factor is a constant times some $X^q$. So $X$ is not a product of irreducible elements at all.
 :::
 
 :::atom ring.content.unique | Unique factorisation
@@ -131,17 +133,21 @@ This is the theorem behind [the one factorisation of whole numbers](/read/dev.nt
 
 ::drills generator
 
+::live ring-factors/own-combination
+
 ## Which are the primes on the circle?
 
 We quote that [every complex polynomial of positive degree has a zero][^fund]. A zero $a$ can be split off as a factor $u - a$. So every complex function on the circle other than $0$ is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$. Constants other than $0$ and powers of $u$ are units. And $u - a$ is prime. Read the sums $\sum c_ku^k$ as expressions into which every complex number $u \ne 0$ may be put. If a product is $0$ at $u = a$, then one of its factors is, and $u - a$ divides this factor.
 
-[^fund]: This is the fundamental theorem of algebra. We do not prove it here.
+[^fund]: This is the [fundamental theorem of algebra](/atom/ana.complex.fundamental-algebra).
 
 :::atom ring.localisation.pid | Sums of positive and negative powers
 Let $K$ be a field. The ring of all sums $\sum_{k = -n}^n c_kX^k$ with $c_k \in K$ is a principal ideal domain. If $K = \mathbb{C}$, then up to units its prime elements are the $X - a$ with $a \ne 0$.
 :::
 
-So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. The first part holds for every field with the same proof. In the next pages we use this to see what the real functions lack.
+So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. That every ideal has one generator holds over every field, with the same proof. The list of points needs that every complex polynomial of positive degree has a zero.
+
+::live ring-circle/own-four show=pieces
 
 :::write whole-proof proof | Irreducible elements are prime, from memory
 Let $R$ be a principal ideal domain, and let $p$ be an irreducible element of $R$. Prove that $p$ is prime.

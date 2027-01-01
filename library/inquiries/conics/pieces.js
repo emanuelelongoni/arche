@@ -126,6 +126,7 @@ export const pieces = {
     const left = picture(row.children[0], "-300 -300 600 600", "The point z and its path"), right = picture(row.children[1], "-300 -300 600 600", "The square of z and its path");
     row.children[0].append(el("<p>The point $z$</p>".replace(/\$(.)\$/, (_, x) => inline(`$${x}$`))));
     row.children[1].append(el(`<p>Its square ${inline("$w = z^2$")}</p>`));
+    const clocks = el(`<p>The slider goes evenly by the clock $t$ of the left side, and the small dots on the left mark equal steps of it. Right one sees the square at the same moment. The small dots on the right mark equal steps of another clock $s$, which we shall look for below. What is said about a pull or a push on the right belongs to this clock.</p>`.replace(/\$(.)\$/g, (_, x) => inline(`$${x}$`)));
     const at = plane(88), SCALE = { 1: 46, 0: 30, "-1": 17 };
     let k = 1, B = [0.4, 1.1], u = 0; // u runs from 0 to 1 over the interval that is drawn
     const A = [1.9, 0], gl = S("g", {}, left), gr = S("g", {}, right);
@@ -159,7 +160,7 @@ export const pieces = {
       make();
       show();
     };
-    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, law), place, says));
+    box.append(side(choice([[1, "A pull"], [0, "Nothing"], [-1, "A push"]], 1, law), place, says), clocks);
     make();
     show();
   },
@@ -238,7 +239,7 @@ export const pieces = {
       hand.draw();
       say(says, X.foldWords(f, all.length));
     };
-    box.append(side(says, buttons([["Fold all around", () => ((all = [...new Set([...X.range(36).map((i) => 2 * i), g0])]), show())], ["A new disc", () => ((all = [g0]), show())]])));
+    box.append(side(says, buttons([["Fold all around", () => ((all = [...new Set([...all, ...X.range(36).map((i) => 2 * i)])]), show())], ["A new disc", () => ((all = [g0]), show())]])));
     show();
   },
 
@@ -278,9 +279,12 @@ export const pieces = {
       draw(g, pts, n > 8 ? "trace trace--thin" : "trace");
       dot(g, at([0, 0]), 13, "sun");
       dot(g, pts.at(-1), 11, "ball");
-      say(says, X.rosetteWords(m, n));
+      say(says, X.rosetteWords(m, n) + (n === MOST ? ` More than ${MOST} rounds are not drawn.` : ""));
+      more.children[0].disabled = more.children[1].disabled = n === MOST;
     };
-    box.append(side(slider("Make the second pull stronger", 0, 30, 1, 4, (v) => ((m = 100 - v), (n = 1), show())), buttons([["One more round", () => ((n = Math.min(100, n + 1)), show())], ["Ten more rounds", () => ((n = Math.min(100, n + 10)), show())], ["Begin again", () => ((n = 1), show())]]), says));
+    const MOST = 100, go = (k) => () => ((n = Math.min(MOST, n + k)), show());
+    const more = buttons([["One more round", go(1)], ["Up to ten more rounds", go(10)], ["Begin again", () => ((n = 1), show())]]);
+    box.append(side(slider("Make the second pull stronger", 0, 30, 1, 4, (v) => ((m = 100 - v), (n = 1), show())), more, says));
     show();
   },
 };

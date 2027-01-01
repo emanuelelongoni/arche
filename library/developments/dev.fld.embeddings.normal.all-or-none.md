@@ -5,6 +5,8 @@ status: draft
 commission: the reading "every-or-none" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.normal.all-or-none/checks/
 mathematics: dev.fld.embeddings.normal.all-or-none/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}
@@ -28,6 +30,8 @@ What does the field of $\sqrt2$ have that the field of $\sqrt[3]2$ lacks? Guess 
 ## Maps and places
 
 Let $L/K$ be a finite extension, and let $\Omega$ be a field that contains $K$. An [embedding][^embedding] of $L$ into $\Omega$ over $K$ is a map. Its image is a field inside $\Omega$, a copy of $L$, and we call it a *place* of $L$ in $\Omega$ over $K$. These are two things. The field $\mathbb{Q}(\sqrt2)$ has two embeddings into $\mathbb{C}$, and they have the same image. So it has one place there. The field $\mathbb{Q}(\sqrt[3]2)$ has three embeddings and three places.
+
+::live fld-embeddings/places
 
 [^embedding]: A map between fields that respects $1$, sums and products. It is *over* $K$ if it fixes each element of $K$. To embed $K(a)$ over $K$ is to choose a root of the minimal polynomial of $a$. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 

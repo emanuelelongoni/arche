@@ -102,7 +102,7 @@ Look once more at the four moves: A on, B on, A back, B back. The turn of A was 
 
 A machine takes cards into $n$ numbered slots. When one presses the button, it shuffles them, always in exactly the same way. It can also run backwards. There is a second thing that one may do: *take the numbers off the slots and put them on in another order*. Then the machine does the same to the numbers as before, and so it may do something else to the cards.
 
-This is all. We cannot repair the machine, and there is no other. What can it be brought to do?
+This is all. We cannot repair the machine, and there is no other. What can it be brought to do? (Until the part "Without end", our shuffles are always shuffles of finitely many things.)
 
 Let $x$ be the shuffle of the machine, and let $h(i)$ be the new number on the slot that was number $i$. The card in this slot now lies under the number $h(i)$. The machine carries it to the number $x(h(i))$, and this stands on the old slot $h^{-1}(x(h(i)))$. So under the new numbers the machine does $h^{-1}xh$. In short, *the same shuffle under other names*. Whatever ring goes through the slots $1, 5, 2$ now goes through those three slots that have these numbers now. So [the lengths of the rings never change](R:dev.grp.permutations.conjugacy-is-cycle-type.other-names). If the machine moves all cards, it moves all cards under every numbering.
 
@@ -182,6 +182,8 @@ An even shuffle that moves four or five things is a ring of five, or consists of
 *A ring of five*, $1 \to 2 \to 3 \to 4 \to 5 \to 1$. Take $h$: $1 \to 2 \to 3 \to 1$. Follow the five things through the four moves. $1$ and $4$ come home, and $2 \to 5 \to 3 \to 2$.
 
 *Two swaps among five things*, $1 \leftrightarrow 2$ and $3 \leftrightarrow 4$. Take $h$: $1 \to 2 \to 5 \to 1$. The things $3$ and $4$ come home, because $h$ does not touch them. For the others the result is $1 \to 2 \to 5 \to 1$, that is, $h$ itself.
+
+Both cases do occur. Let the machine make the two swaps $1 \leftrightarrow 2$ and $3 \leftrightarrow 4$ among five things, and pass round $1 \to 2 \to 3 \to 1$. Then the two swaps $1 \leftrightarrow 4$ and $2 \leftrightarrow 3$ are left. Let it make the ring $1 \to 2 \to 3 \to 4 \to 5 \to 1$, among five things or six, and pass round $1 \to 2 \to 4 \to 1$. Then the ring $1 \to 3 \to 5 \to 4 \to 2 \to 1$ is left.
 :::
 
 And with one ring of three one has all of them.
@@ -195,7 +197,7 @@ So all rings of three can be made. Their triangles hang together, so all even sh
 :::
 
 :::law One shuffle makes all the others
-Let there be at least five things, and let $x$ be a shuffle that moves at least one of them. Then every even shuffle can be made by uses of $x$. If $x$ is odd, every shuffle can.
+Let there be finitely many things, at least five, and let $x$ be a shuffle that moves at least one of them. Then every even shuffle can be made by uses of $x$. If $x$ is odd, every shuffle can.
 :::
 
 For the last sentence, let $\sigma$ be odd. Then $x^{-1}\sigma$ is even, so it can be made, and one more use of $x$ gives $\sigma$.
@@ -354,7 +356,7 @@ A ring of length $l$ is back after $l$, $2l$, $3l, \dots$ times. The number $4 \
 It cannot be done sooner. Every repetition of a ring of $4$, $5$ or $7$ that is not nothing moves all things of this ring, and these are more than three. So if only three things are moved, these three rings are at rest. So the number of times is divisible by $4$, $5$ and $7$, that is, by $140$.
 :::
 
-So whenever a shuffle has *one* ring of three and no other length is divisible by three, it hides a gentle move. The two rings of beads cancelled in space. Here the large moves cancel in time.
+So whenever a shuffle of finitely many things has *one* ring of three and no other length is divisible by three, it hides a gentle move. The two rings of beads cancelled in space. Here the large moves cancel in time.
 
 :::try carry
 Let some shuffles be given, and let $G$ be all that can be made of them. Suppose that a ring of three is in $G$, and that for any two pairs of things $\{a, b\}$ and $\{c, d\}$ something in $G$ carries the first pair to the second, in some order. Show that $G$ contains all even shuffles.
@@ -569,7 +571,7 @@ Cut the interval from $-1$ to $1$ into $4d + 1$ equal parts. Their length is $\f
 Let $g$ and $h$ be of the same sort. Then each entry of $h - g$ is less than $\frac1{2d}$. The sum of the squares of the $d^2$ entries is less than $\frac14$. So $|hv - gv| < \frac12$ for every $v$ of length $1$, by the inequality of Cauchy and Schwarz. And $|hv - gv| = |g^{-1}hv - v|$. The sum of the squares is the same for all $v$, so the size of $g^{-1}h$, the greatest of these lengths, is less than $\frac12$ too. So $g^{-1}h$ is in $A$, and $g$ and $h$ are in the same class.
 :::
 
-Now bring the two halves together. On the one side stands $A_n$, in which one element makes everything. On the other side stands a space of dimension $d$, in which every finite group is commutative up to a bounded number of classes.
+Now bring the two halves together. On the one side stands $A_n$. For $n \ge 5$ any one member of it that is not nothing makes all the others, if one may use it, on and back, under all even renumberings. On the other side stands a space of dimension $d$, in which every finite group is commutative up to a bounded number of classes.
 
 :::try room
 Let $n \ge 5$, and suppose that the even shuffles of $n$ things can be written faithfully as linear maps of $\mathbb R^d$ that do not change lengths. (Different shuffles belong to different maps, and composition to composition.) Show that $\frac{n!}2 \le (4d + 1)^{d^2}$. How many dimensions are certainly enough?
@@ -695,7 +697,7 @@ For given $p$ and $q$ the number of $g$ in $G$ with $g(p) = q$ is always the sam
 
 If $x$ and $x'$ have fewer than $\frac k3$ things in common, then the four moves of $x$ and $x'$ move fewer than $k$ things, by the task on the set $M$ of the common places. They are in $G$. As $k$ is the smallest number, they move nothing. So $x$ and $x'$ commute.
 
-It is the law on small turns once more, told for cards. In the group of the two riffles with $52$ cards one can swap two partners and leave everything else alone. This moves $k = 2$ things, the fewest that a shuffle can move if it moves something at all, and $2 < \frac{52}3$. Two such swaps always commute.
+As with the small turns, it is the smallest size that leaves no room for a difference. But here it is not enough that $x$ and $x'$ are small. They must also have few things in common: the swaps $1 \leftrightarrow 2$ and $2 \leftrightarrow 3$ among seven things move only two things each, and they do not commute. In the group of the two riffles with $52$ cards one can swap two partners and leave everything else alone. This moves $k = 2$ things, the fewest that a shuffle can move if it moves something at all, and $2 < \frac{52}3$. Two such swaps always commute.
 :::
 
 ## Still open
@@ -711,7 +713,7 @@ It is the law on small turns once more, told for cards. In the group of the two 
 :::ours
 Every even shuffle, and if it is odd itself, every shuffle.
 
-This is so if it moves something at all, if there are at least five things, and if one may change the names. For then one can do the shuffle $x$ and undo it under slightly different names. If $h$ is the change of the names, then $h^{-1}(x^{-1}hx)$ is left over: the change $h$ under other names, and then $h$ taken back. If $h$ is a ring of three, this moves at most six things, however wild the shuffle was. And a ring of three can be carried to any three places.
+This is so if it moves something at all, if there are at least five things but only finitely many, and if one may change the names. For then one can do the shuffle $x$ and undo it under slightly different names. If $h$ is the change of the names, then $h^{-1}(x^{-1}hx)$ is left over: the change $h$ under other names, and then $h$ taken back. If $h$ is a ring of three, this moves at most six things, however wild the shuffle was. And a ring of three can be carried to any three places.
 
-It needs both. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things a machine that makes two swaps at once respects the same pattern under all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the difference of two small movements, if both are more than nothing, is smaller than both, and a finite world can only endure this if its small movements commute.
+It needs the new names, and it needs the fifth thing. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things a machine that makes two swaps at once respects the same pattern under all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the difference of two small movements, if both are more than nothing, is smaller than both, and a finite world can only endure this if its small movements commute.
 :::

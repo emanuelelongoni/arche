@@ -21,12 +21,12 @@ Where must the marks stand so that this works? Say the $1$ is at the left end an
 
 ## Where the marks stand
 
-Let $L(x)$ be the distance of the mark $x$ from the mark $1$. If the upper $1$ stands above the lower $x$, then the upper $y$ stands at the distance $L(x)+L(y)$ from the lower $1$. There we want to read $xy$. So the strips work exactly if
+The paper shows only the marks from $1$ to $10$. Think of both strips as continued without end, with a mark for every positive number and the larger numbers always farther to the right. Let $L(x)$ say how far to the right of the $1$ the mark $x$ stands. For a mark to the left of the $1$ it is negative. If the upper $1$ stands above the lower $x$, then the upper $y$ stands $L(x)+L(y)$ to the right of the lower $1$. There we want to read $xy$. So the strips work exactly if
 $$L(xy)=L(x)+L(y)$$
-for all $x$ and $y$. To push is to add. So we need a function that turns products into sums.
+for all positive $x$ and $y$. To push is to add. So we need a function that turns products into sums.
 
 :::pause
-What are $L(1)$, $L(100)$ and $L\!\left(\frac1{10}\right)$, if $L(10)$ is the length of the strip? Which number stands in the middle?
+What are $L(1)$, $L(100)$ and $L\!\left(\frac1{10}\right)$, if $L(10)$ is the length of the paper strip? Which number stands in the middle?
 +++
 $L(1)=L(1\cdot1)=2L(1)$, so $L(1)=0$. Then $L(100)=2L(10)$ and $L\!\left(\frac1{10}\right)=-L(10)$. In the middle stands the number $m$ with $2L(m)=L(10)$. So $m^2$ and $10$ stand at the same place, and $m=\sqrt{10}=3.16\ldots$
 :::
@@ -35,7 +35,9 @@ $L(1)=L(1\cdot1)=2L(1)$, so $L(1)=0$. Then $L(100)=2L(10)$ and $L\!\left(\frac1{
 In the middle stands $\sqrt{10}$, a little to the right of the $3$. The small numbers have much room, and the large ones stand close together: from $1$ to $2$ it is as far as from $5$ to $10$.
 :::
 
-Where is the $2$? From $2^{10}=1024$ we see it without any instrument. Ten times the distance of the $2$ is a little more than three times the length of the strip, because $1024$ is a little more than $1000$. So the $2$ stands a little to the right of three tenths. More exactly, $L(2)=0.301029\ldots L(10)$.
+Where is the $2$? From $2^{10}=1024$ we see it without any instrument. Ten times the distance of the $2$ is a little more than three times the length of the strip, because $1024$ is a little more than $1000$. So the $2$ stands a little to the right of three tenths. [More exactly, $L(2)=0.301029\ldots L(10)$.][^million]
+
+[^million]: A computer finds that $2^{1\,000\,000}$ lies between $10^{301\,029}$ and $10^{301\,030}$. So a million times $L(2)$ lies between $301\,029$ and $301\,030$ times $L(10)$.
 
 ## The way back
 
@@ -44,24 +46,24 @@ Where is the $2$? From $2^{10}=1024$ we see it without any instrument. Ten times
 :::atom ana.exp.logarithm | The logarithm
 Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with $a^y=x$. For $a=e=2.718\ldots$ one writes $\log x$ and speaks of the *natural* logarithm.
 
-(a) $\log_a(xy)=\log_ax+\log_ay$ and $\log_a(x^c)=c\log_ax$. Further $\log_ax=\frac{\log x}{\log a}$.
+(a) For $x,y>0$ and every real number $c$ we have $\log_a(xy)=\log_ax+\log_ay$ and $\log_a(x^c)=c\log_ax$. Further $\log_ax=\frac{\log x}{\log a}$.
 
 (b) $1-\frac1x\le\log x\le x-1$, with equality only for $x=1$.
 
 (c) The slope of $\log x$ is $\frac1x$, and so $\log x=\int_1^x\frac{dt}t$.
 
-(d) The functions $L$ on the positive numbers that never fall or never rise and turn products into sums are exactly the functions $c\log x$.
+(d) The functions $L$ on the positive numbers that never fall or never rise and turn products into sums are exactly the functions $c\log x$ with a real number $c$.
 :::
 
-The sign $\int_1^x\frac{dt}t$ stands for the area under the curve $\frac1t$ from $1$ to $x$. Below we look at it closely.
+The sign $\int_1^x\frac{dt}t$ stands for the area under the curve $\frac1t$ from $1$ to $x$. For $x<1$ one goes to the left, and the area counts as negative. Below we look at it closely.
 
-[So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Another base makes the strips longer or shorter, and the marks keep their proportions.
+[So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Going from the natural logarithm to the base $a$ multiplies all lengths on the strips by $\frac1{|\log a|}$, and the marks keep their proportions. For $a<1$ the strips also change their direction, and the larger numbers stand to the left. (For $a=\frac1e$ this is all that changes.)
 
 [^ln]: On this page $\log$ is the natural logarithm. Many books and most calculators write $\ln$ for it, and $\log$ for $\log_{10}$. Napier published the first table of this kind in 1614.
 
 The law (a) is the rule of the powers, read backwards. If $x=a^u$ and $y=a^v$, then $xy=a^{u+v}$. So the exponent of $xy$ is $u+v$.
 
-The logarithm shows itself where nobody has asked for it. Write down the powers of two, $2,4,8,16,32,64,128,256,512,1024$ and so on, and look only at the first digit. The $1$ comes often and the $9$ hardly ever.
+The logarithm shows itself where nobody has asked for it. Write down the powers of two, $2,4,8,16,32,64,128,256,512,1024$ and so on, and look only at the first digit. Among the first hundred powers $30$ begin with a $1$ and only five with a $9$.
 
 :::pause
 The number $2^{100}$ has $31$ digits. How many of the numbers $2^1,2^2,\ldots,2^{100}$ begin with a $1$? Look at the first one of each new length.
@@ -69,7 +71,7 @@ The number $2^{100}$ has $31$ digits. How many of the numbers $2^1,2^2,\ldots,2^
 Each time the powers reach a new length, the first one begins with a $1$, because its half is still shorter. The next one is its double and begins with $2$ or $3$, and the later ones of this length are larger still. So each of the lengths from $2$ to $31$ has exactly one power that begins with $1$. That makes $30$ of a hundred.
 :::
 
-And $\log_{10}2=0.301029\ldots$ This is no accident. The number $2^n$ has one digit more than the whole part of $\log_{10}2^n=n\log_{10}2$ says. So among the first million powers of two $301\,029$ begin with a $1$. *Who only counts the ones measures the logarithm of two.* On the strip the powers of two walk to the right in equal steps, and the way from $1$ to $2$ takes up three tenths of it.
+And $\log_{10}2=0.301029\ldots$ This is no accident. The number $2^n$ has one digit more than the whole part of $\log_{10}2^n=n\log_{10}2$ says. So among the first million powers of two $301\,029$ begin with a $1$. *Who only counts the ones measures the logarithm of two.* On the strip the powers of two walk to the right in equal steps, and the way from $1$ to $2$ takes up a little more than three tenths of it.
 
 ::drills laws
 
@@ -83,7 +85,7 @@ Let $L$ turn products into sums. Write $L(x+h)-L(x)$ as one value of $L$. What d
 $L(x+h)-L(x)=L\!\left(\frac{x+h}x\right)=L\!\left(1+\frac hx\right)$. So a step $h$ at $x$ makes the same difference as a step $\frac hx$ at $1$. If $L$ has the slope $c$ at $1$, then its slope at $x$ is $\frac cx$.
 :::
 
-So all these functions have slopes of the form $\frac cx$, and only the factor $c$ is left open. *The natural logarithm is the one with $c=1$.* This is what is natural about it.
+So if such a function has a slope at $1$, all its slopes are of the form $\frac cx$, and only the factor $c$ is left open. (If the function never falls or never rises, it is $c\log x$ by (d), and the next problem finds its slope at $1$.) *The natural logarithm is the one with $c=1$.* This is what is natural about it.
 
 :::write squeeze proof | The slope at one
 [For every $t$ we have $1+t\le e^t$.](/atom/ana.ineq.exponential-tangent) Use this to show $1-\frac1x\le\log x\le x-1$ for $x>0$. Then find the slope of $\log$ at $1$.
@@ -97,7 +99,7 @@ Put $x=1+h$. Then $\frac h{1+h}\le\log(1+h)\le h$. Divide by $h$. For $h>0$ the 
 
 ## An area
 
-A function with the slope $\frac1x$ and the value $0$ at $1$ [measures the area](/read/dev.ana.integral.fundamental-one.broken-milometer) under the curve $\frac1x$, from $1$ to $x$. So the logarithm can be seen. And one also sees why it turns products into sums.
+A function with the slope $\frac1x$ and the value $0$ at $1$ [measures the area](/read/dev.ana.integral.fundamental-one.broken-milometer) under the curve $\frac1x$, from $1$ to $x$, with a minus sign for $x<1$. So the logarithm can be seen. And one also sees why it turns products into sums.
 
 :::figure stretch
 The area under $\frac1x$ from $1$ to $2$, and the area from $3$ to $6$. The second piece is three times as wide and a third as high at the corresponding place.
@@ -148,12 +150,12 @@ The second statement is the first one in other clothes. The logarithm of $\frac{
 :::pause
 Which is larger for large $x$, $\sqrt[100]x$ or $\log x$? And for $x=10^{100}$?
 +++
-For large $x$ the root. But at $x=10^{100}$ it is $10$, and the logarithm is $100\log10=230.2\ldots$ The root wins only much later: "in the end" says nothing about when.
+For large $x$ the root. But at $x=10^{100}$ it is $10$, and the logarithm is $100\log10=230.2\ldots$ (The series gives $e^{2.302}<10<e^{2.303}$.) The root wins only much later: "in the end" says nothing about when.
 :::
 
 ::drills growth
 
-Wherever one multiplies and would like to add, there is a logarithm. [It shows that multiplying positive numbers and adding real numbers are one and the same group](/read/dev.grp.homs.isomorphism.what-is-kept). The sum $1+\frac12+\frac13+\dots+\frac1n$ [follows it at a bounded distance](/read/dev.ana.series.stirling.pack-of-cards). And in the plane? There, too, one may ask for a number $z$ with $e^z=w$. [It has too many answers.](/read/dev.ana.exp.euler.imaginary-interest)
+Wherever one multiplies and would like to add, there is a logarithm. [It shows that multiplying positive numbers and adding real numbers are one and the same group](/read/dev.grp.homs.isomorphism.what-is-kept). The sum $1+\frac12+\frac13+\dots+\frac1n$ [follows it at a bounded distance](/read/dev.ana.series.stirling.pack-of-cards). And in the plane? There, too, one may ask for a number $z$ with $e^z=w$. For $w\ne0$ [there are too many answers.](/read/dev.ana.exp.euler.imaginary-interest)
 
 ## What to take with you
 
@@ -162,7 +164,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The logarithm of $x$ is an exponent. So products become sums, and powers become multiples.
 - All logarithms are multiples of one. With the slope $\frac1x$ it is the natural one.
-- $\log x$ is the area under $\frac1x$ from $1$ to $x$. A piece may be stretched $b$ times and pressed to a $b$-th of its height, and this carries the area from $1$ to $a$ to the area from $b$ to $ab$.
+- $\log x$ is the area under $\frac1x$ from $1$ to $x$, and for $x<1$ it is minus the area. A piece may be stretched $b$ times and pressed to a $b$-th of its height, and this carries the area from $1$ to $a$ to the area from $b$ to $ab$.
 - $1-\frac1x\le\log x\le x-1$.
 - The logarithm has no ceiling, and yet it is slower than every power $x^c$ with $c>0$.
 :::

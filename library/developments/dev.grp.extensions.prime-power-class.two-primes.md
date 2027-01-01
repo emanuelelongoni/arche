@@ -7,6 +7,9 @@ purpose: >-
   For a reader who knows Sylow's theorems and has met characters: why a group whose order has only two prime factors
   is solvable, how a class of prime power size gives an element that acts as a scalar, and what characters do that
   counting does not.
+mathematics: dev.grp.extensions.prime-power-class.two-primes/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.pgroups.centre-nontrivial, capability: apply}
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}
@@ -137,6 +140,8 @@ By the third fact the first fraction on the right is an algebraic integer. And $
 :::
 
 ::drills integers
+
+::live grp-extensions/average
 
 Here we see why the size of the class should be a power of one prime. If $|C| = p^k$, we only have to avoid the degrees that are divisible by $p$, and the characters with $\chi(c) = 0$, which tell us nothing.
 

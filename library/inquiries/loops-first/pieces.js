@@ -10,6 +10,8 @@ const side = (...nodes) => {
 const note = (words) => el(`<p class="note">${inline(words)}</p>`);
 const f1 = (x) => x.toFixed(1);
 const join = (list, close = "") => `M${list.map((p) => p.map(f1).join(" ")).join("L")}${close}`;
+/** The reader's lines are drawn more exactly, so that no step is lost by rounding. */
+const fine = (list, close = "") => `M${list.map((p) => p.map((v) => v.toFixed(3)).join(" ")).join("L")}${close}`;
 const seg = (parent, [p, q], cls) => S("line", { x1: f1(p[0]), y1: f1(p[1]), x2: f1(q[0]), y2: f1(q[1]), class: cls }, parent);
 const dot = (parent, [x, y], r, cls) => S("circle", { cx: f1(x), cy: f1(y), r, class: cls }, parent);
 const text = (parent, [x, y], cls, words) => (S("text", { x: f1(x), y: f1(y), class: cls }, parent).textContent = words);
@@ -23,7 +25,7 @@ const TINTS = { 1: "one", 2: "two", 3: "three" };
 
 /** A sheet of paper on which one draws a closed line with a finger, or takes one that is there. */
 const paper = (box, words, given, draw, compare = () => "") => {
-  const svg = picture(box, `0 0 ${W} ${W}`, words), row = el('<div class="paper__row"></div>');
+  const svg = picture(box, `0 0 ${W} ${W}`, words), row = el('<div class="paper__row"></div>'), warn = el('<p class="note" role="status"></p>');
   svg.classList.add("paper");
   S("rect", { x: 1, y: 1, width: W - 2, height: W - 2, class: "paper__sheet" }, svg);
   const all = S("g", {}, svg), trace = S("path", { class: "paper__trace" }, svg);
@@ -31,7 +33,7 @@ const paper = (box, words, given, draw, compare = () => "") => {
   const show = () => {
     const list = Object.entries(given).map(([k, v]) => [k, v.name]);
     if (mine) list.push(["mine", "Your line"]);
-    row.replaceChildren(choice(list, now, (k) => ((now = k), (change = ""), again())));
+    row.replaceChildren(choice(list, now, (k) => ((now = k), (change = ""), (warn.textContent = ""), again())), warn);
   };
   const again = () => {
     all.replaceChildren();
@@ -45,6 +47,7 @@ const paper = (box, words, given, draw, compare = () => "") => {
     e.preventDefault();
     svg.setPointerCapture(e.pointerId);
     hand = [place(e)];
+    warn.textContent = "";
   });
   svg.addEventListener("pointermove", (e) => {
     if (!hand) return;
@@ -56,7 +59,8 @@ const paper = (box, words, given, draw, compare = () => "") => {
   });
   const end = () => {
     if (!hand) return;
-    if (hand.length > 12) (mine = X.fromFinger(hand).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4))), (change = compare(hand, mine)), store.set(KEY, mine), (now = "mine"), show();
+    if (!X.enough(hand)) warn.textContent = "Too few points were recorded. The line from before is still shown. Draw a longer line, and more slowly.";
+    else (mine = X.fromFinger(hand)), (change = compare(hand, mine)), store.set(KEY, mine), (now = "mine"), show();
     hand = null;
     trace.setAttribute("d", "");
     again();
@@ -67,9 +71,9 @@ const paper = (box, words, given, draw, compare = () => "") => {
   return { svg, row, again, over: S("g", {}, svg) };
 };
 const arrowhead = (parent, [x, y], angle, cls, size = 11) => angle !== null && S("path", { d: `M${size} 0L${-size * 0.8} ${size * 0.75}L${-size * 0.4} 0L${-size * 0.8} ${-size * 0.75}Z`, transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(angle)})`, class: cls }, parent);
-/** The direction of the line at a point, or null if the line stands still there. */
+/** The direction of the line at a point, or null if the line stands still there or is too small. */
 const heading = (pts, i) => {
-  if (X.still(pts, i)) return null;
+  if (X.still(pts, i) || X.tiny(pts)) return null;
   const p = put(pts[i % pts.length]), q = put(pts[(i + 1) % pts.length]);
   return (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
 };
@@ -82,7 +86,7 @@ export const pieces = {
       for (let j = 0; j < rows; j++)
         for (const [a, b, n] of X.level(pts, 1 - (j + 0.5) / rows)) if (n) (runs[n] ??= []).push(`M${f1(W * a)} ${f1(j * high)}H${f1(W * b)}v${f1(high + 0.3)}H${f1(W * a)}Z`);
       for (const [n, d] of Object.entries(runs)) S("path", { d: d.join(""), class: `draw__in draw__in--${TINTS[Math.min(3, Math.abs(n))]}${n < 0 ? " draw__in--minus" : ""}` }, g);
-      S("path", { d: join(pts.map(put), "Z"), class: "paper__line" }, g);
+      S("path", { d: fine(pts.map(put), "Z"), class: "paper__line" }, g);
       [20, 100, 180].forEach((i) => arrowhead(g, put(pts[i]), heading(pts, i), "paper__arrow"));
       X.labels(pts).forEach((l) => text(g, [put(l.at)[0], put(l.at)[1] + 9], "draw__number", X.say(l.n, 0)));
       says.textContent = X.drawWords(pts);
@@ -96,22 +100,22 @@ export const pieces = {
     let way = 0, now = null;
     const sheet = paper(box, "A closed line, and a pencil that moves along it", X.lines, (g, pts) => {
       now = pts;
-      S("path", { d: join(pts.map(put), "Z"), class: "paper__line" }, g);
+      S("path", { d: fine(pts.map(put), "Z"), class: "paper__line" }, g);
       move();
     });
     const dial = S("g", { transform: `translate(${W - 58} 58)` }, sheet.svg);
     const move = () => {
       const i = Math.round(way * now.length), g = sheet.over, t = X.turned(now), first = heading(now, 0);
       g.replaceChildren();
-      S("path", { d: join(now.slice(0, i + 1).map(put)), class: "turn__done" }, g);
+      S("path", { d: fine(now.slice(0, i + 1).map(put), i >= now.length ? "Z" : ""), class: "turn__done" }, g);
       arrowhead(g, put(now[i % now.length]), heading(now, i), "turn__pencil", 19);
       dial.replaceChildren();
       S("circle", { r: 44, class: "turn__dial" }, dial);
       const far = t[Math.min(i, now.length)], steps = Math.max(2, Math.ceil(Math.abs(far) * 60)), spiral = Array.from({ length: steps + 1 }, (_, k) => {
-        const u = (k / steps) * far, a = (first * Math.PI) / 180 - 2 * Math.PI * u, r = 14 + 7 * Math.abs(u);
+        const u = (k / steps) * far, a = (first * Math.PI) / 180 - 2 * Math.PI * u, r = 14 + Math.min(7, 26 / Math.abs(far || 1)) * Math.abs(u);
         return [r * Math.cos(a), r * Math.sin(a)];
       });
-      if (i < X.unclear(now)) S("path", { d: join(spiral), class: "turn__spiral" }, dial);
+      if (!X.tiny(now) && i < X.unclear(now)) S("path", { d: join(spiral), class: "turn__spiral", style: `stroke-width:${f1(Math.min(4, 14 / Math.abs(far || 1)))}` }, dial);
       const here = heading(now, i), a = (here * Math.PI) / 180;
       if (here !== null) seg(dial, [[0, 0], [38 * Math.cos(a), 38 * Math.sin(a)]], "turn__hand");
       says.textContent = X.turnWords(now, i);
@@ -165,9 +169,16 @@ export const pieces = {
       g.replaceChildren();
       strokes((t) => X.bright(B, t), "field__bright");
       strokes((t) => X.dark(A, bend, t), "field__dark", 1800);
-      for (const t of X.meetings(A, B, bend)) {
-        const [x, y] = X.dark(A, bend, t);
-        dot(g, [20 + w * (x - Math.floor(x)), 20 + w * (1 - (y - Math.floor(y)))], 8, "field__meet");
+      for (const { at: [x, y], n } of X.marks(A, B, bend)) {
+        const [a, b] = [20 + w * x, 20 + w * (1 - y)];
+        dot(g, [a, b], 8, "field__meet");
+      }
+      // the counts come last, each on the side of its mark where there is most room
+      const all = X.marks(A, B, bend).map(({ at: [x, y], n }) => [20 + w * x, 20 + w * (1 - y), n]);
+      for (const [a, b, n] of all) if (n > 1) {
+        const free = ([x, y]) => (x < 40 || x > 400 || y < 32 || y > 408 ? -1 : Math.min(...all.map(([c, d]) => Math.hypot(c - x, d - y))));
+        const [x, y] = [[a + 26, b], [a - 26, b], [a, b + 26], [a, b - 26]].reduce((p, q) => (free(q) > free(p) + 1e-9 ? q : p));
+        text(g, [x, y + 7], "field__count", `×${n}`);
       }
       says.textContent = X.fieldWords(A, B, bend);
     };
@@ -184,7 +195,7 @@ export const pieces = {
         seg(g, [[x, y], [x, W - 2]], `words__cut words__cut--${"ab"[k]}`);
         text(g, [x + 18, W - 14], `words__name words__name--${"ab"[k]}`, "ab"[k]);
       });
-      S("path", { d: join(pts.map(put), "Z"), class: "paper__line" }, g);
+      S("path", { d: fine(pts.map(put), "Z"), class: "paper__line" }, g);
       [30, 110, 190].forEach((i) => arrowhead(g, put(pts[i]), heading(pts, i), "paper__arrow"));
       X.nails.forEach((p, k) => dot(g, put(p), 11, `words__nail words__nail--${"ab"[k]}`));
       dot(g, put(pts[0]), 8, "words__start");
@@ -255,7 +266,7 @@ export const pieces = {
 
   /** Two times on a line that does not meet itself, as a point of a triangle, and the direction between the two places. */
   pairs(box) {
-    const svg = picture(box, "0 0 560 270", "A closed line with two places on it, and a triangle whose points are pairs of times"), says = line();
+    const svg = picture(box, "0 -40 560 322", "A closed line with two places on it, and a triangle whose points are pairs of times"), says = line();
     let way = "short", at = 0;
     const L = ([x, y]) => [150 + 92 * x, 235 - 92 * y], T = ([s, t]) => [340 + 190 * s, 230 - 190 * t];
     const draw = () => {
@@ -274,7 +285,7 @@ export const pieces = {
       text(svg, [T([0, 0])[0], 254], "pairs__name", "(0, 0)");
       text(svg, [T([0, 1])[0], 28], "pairs__name", "(0, 1)");
       text(svg, [T([1, 1])[0] - 6, 28], "pairs__name", "(1, 1)");
-      says.textContent = `s = ${pair[0].toFixed(2)}, t = ${pair[1].toFixed(2)}. So far the arrow has turned by ${X.say(X.sightTurned(way, at), 2)} ${X.say(X.sightTurned(way, at), 2) === "1" ? "round" : "rounds"}.`;
+      says.textContent = X.pairWords(way, at);
     };
     const s = slider("Along the way, in percent", 0, 100, 1, 0, (v) => ((at = v / 100), draw()));
     box.append(side(choice([["short", "Along the side s = t"], ["long", "Over the corner (0, 1)"]], way, (k) => ((way = k), draw())), s, says));

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof: catch a $3$-cycle.**
 
-  *Idea.* A normal subgroup $N \ne \lbrace e \rbrace$ contains, with any $c$, every conjugate $g c g^{-1}$, hence every product $g c g^{-1} c^{-1}$. Choosing $g$ well makes that product a $3$-cycle. Then $N$ contains all $3$-cycles, which generate $A_5$.
+  *Idea.* A normal subgroup $N \ne \lbrace e \rbrace$ of $A_5$ contains some $c \ne e$. For every $g \in A_5$ it contains $g c g^{-1}$, hence also $g c g^{-1} c^{-1}$ and its inverse $c \cdot g c^{-1} g^{-1}$. If $c$ is not a $3$-cycle itself, a good choice of $g$ makes these two elements $3$-cycles. Then $N$ contains all $3$-cycles, which generate $A_5$.
 
   Let $N$ be a normal subgroup of $A_5$ other than $\lbrace e \rbrace$, and let $c \in N$ with $c \ne e$. By [[grp.zoo.a5-classes]], $c$ is a double transposition, a $3$-cycle or a $5$-cycle.
 
@@ -13,7 +13,7 @@ body: |-
 
   $$c \cdot g c g^{-1} = (a\,b)(p\,q)(b\,r)(p\,q) = (a\,b)(b\,r) = (a\,b\,r),$$
 
-  where the middle step uses that $(p\,q)$ commutes with the disjoint $(b\,r)$ and squares to $e$, and the last step follows the points: $(b\,r)$ then $(a\,b)$ send $a \mapsto b$, $b \mapsto r$, $r \mapsto a$.
+  where the middle step uses that $(p\,q)$ commutes with the disjoint $(b\,r)$ and squares to $e$, and the last step follows the points: $(b\,r)$ then $(a\,b)$ send $a \mapsto b$, $b \mapsto r$, $r \mapsto a$. Since $c^{-1} = c$, this product is the inverse of $g c g^{-1} c^{-1}$.
 
   *If $c$ is a $5$-cycle,* write $c = (a\,b\,p\,q\,r)$ and put $g = (a\,b\,p)$. Relabelling gives $g c g^{-1} = (b\,p\,a\,q\,r)$, so $N$ contains $y = (g c g^{-1})\, c^{-1}$. Follow the points, applying $c^{-1} = (r\,q\,p\,b\,a)$ first: $a \mapsto r \mapsto b$; $b \mapsto a \mapsto q$; $q \mapsto p \mapsto a$; $p \mapsto b \mapsto p$; $r \mapsto q \mapsto r$. So $y = (a\,b\,q)$, a $3$-cycle. (With $c = (1\,2\,3\,4\,5)$ this is $y = (1\,4\,5\,2\,3)(1\,5\,4\,3\,2) = (1\,2\,4)$.)
 
@@ -48,8 +48,7 @@ annotations:
   - 'Direct: a case split on the cycle type of one element.'
 techniques:
 - atom: tech.commutate-to-shrink-support
-  citation: From an element $c \ne e$ of the normal subgroup $N$ one forms $gcg^{-1}c^{-1}$, which stays in $N$.
-    With $g$ well chosen, almost all of $c$ cancels and a 3-cycle is left.
+  citation: From an element $c \ne e$ of the normal subgroup $N$ that is not a 3-cycle one forms $gcg^{-1}c^{-1}$, or its inverse, which stays in $N$. With $g$ well chosen, almost all of $c$ cancels and a 3-cycle is left.
   distance: 1
   span: whole
 - atom: tech.catch-one-generator-and-conjugate

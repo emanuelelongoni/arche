@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What a map cannot tell apart
+  ask: Why does "$f$ gives $x$ and $y$ the same value" obey three laws, whatever $f$ is? And why does the first law not follow from
+    the other two?
+  say: The relation $f(x) = f(y)$ speaks of an equality, and equality is reflexive, symmetric and transitive. From $x \sim y$ and $y
+    \sim x$ follows $x \sim x$, but this helps only an $x$ that is related to something.
+- part: Relations, pieces, maps
+  ask: Why can two classes of an equivalence relation never overlap only in part?
+  say: If $z$ lies in both classes, then $x \sim z$ and $z \sim y$, so $x \sim y$, and related elements have the same class. So the
+    classes cut the set into pieces, and $x \mapsto [x]$ is a map that has equal values exactly on related elements.
+- part: One element out of many
+  ask: '"Take a representative of the class, and do $f$ with it." When is this a map on the classes, and why?'
+  say: Exactly if $x \sim y$ implies $f(x) = f(y)$. Then $f$ has one value on each class, because the class is not empty and any two
+    of its elements have the same value. The map is the only one, and it is injective exactly if $f(x) = f(y)$ also implies $x \sim
+    y$.
+- part: What every map is made of
+  ask: Every map is put together from three. What does each of them do, and in which one is something forgotten?
+  say: Sort, match, include. The projection onto the classes of "the same value" is surjective, and only here something is forgotten.
+    Then the classes are matched one to one with the values. Then the values are seen as elements of the target.
+- part: Does it matter what a class is?
+  ask: 'What must a set $Q$ with a map $q : X \to Q$ do, so that it is as good as the set of classes?'
+  say: $q$ must be surjective, and $q(x) = q(y)$ must hold exactly if $x \sim y$. Between two such sets there is exactly one map that
+    respects the maps from $X$, and it is a bijection. To give a map from $Q$ is to give a map from $X$ with equal values on related
+    elements.
+- part: If only a few pairs are given
+  ask: A few pairs are given, and they generate an equivalence relation. Why need one not know this relation in order to define a map
+    on its classes?
+  say: A map $f$ with equal values on each given pair makes $f(x) = f(y)$ an equivalence relation that holds for the given pairs. The
+    generated relation is the smallest of these. So $f$ respects all that follows from the pairs, whether anybody has found it or not.

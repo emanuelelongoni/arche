@@ -4,7 +4,7 @@ piles:
   title: Angles from numbers
   show: 2
   place: before "In space, and by distances"
-  note: '*The sign comes first.* A positive number means less than a right angle, a negative one means more, and $0$ is
+  note: '*The sign comes first.* Take two arrows other than $0$. A positive number means less than a right angle, a negative one means more, and $0$ is
     a right angle. Often that is all one needs.'
   items:
   - id: dev.lin.plane.scalar.shopping-list/sharp-or-blunt
@@ -61,8 +61,12 @@ piles:
     explanation: '$p\cdot q=15$, and both arrows have the length $5$. So both shadows have the length $\frac{15}5=3$. For
       the second one this is also clear without calculating: it is the first coordinate of $p$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ShoppingList.lean
+      declaration: Arche.Drills.Items.ShoppingList.length_of_a_shadow
+      scope: "In the Euclidean plane p·q = 15 and both shadows have the length 3. The shadow is the point of the line for
+        which the rest is perpendicular to the line, and that it exists and is unique is proved. Also that
+        both lengths are 5, and that the shadow of p is (3,0)."
   - id: dev.lin.plane.scalar.shopping-list/from-three-lengths
     marks:
       purpose: scalar-product-from-lengths
@@ -84,14 +88,17 @@ piles:
     - 1/2
     explanation: $49=25+64-2\,p\cdot q$, so $p\cdot q=20$. The cosine is $\frac{20}{40}$, and the angle is $60°$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ShoppingList.lean
+      declaration: Arche.Drills.Items.ShoppingList.from_three_lengths
+      scope: "For vectors p, q of any real inner product space with |p| = 5, |q| = 8 and |p-q| = 7, the product p·q is 20,
+        the cosine of the angle is 20/40 = 1/2, and the angle is π/3. Such a triangle exists in the plane."
 - name: many-goods
   title: Lists of any length
   show: 2
   place: before "An equation is a wall"
-  note: '*Long lists are arrows too.* Nothing has to be imagined. Lengths and products are sums, and the inequality says
-    that an angle can be read off.'
+  note: '*Long lists are arrows too.* Nothing has to be imagined. Products and squares of lengths are sums, and the inequality says
+    that an angle can be read off if neither list is $0$.'
   items:
   - id: dev.lin.plane.scalar.shopping-list/largest-bill
     marks:
@@ -112,7 +119,7 @@ piles:
     - 3
     - 1/3
     explanation: It is the scalar product with $(1,2,2)$, which has the length $3$. So it is at most $3$. Equality needs
-      a multiple of $(1,2,2)$ with the length $1$, and that is $\left(\frac13,\frac23,\frac23\right)$.
+      a multiple of $(1,2,2)$ with the length $1$. There are two, and the one with the positive factor gives $3$. It is $\left(\frac13,\frac23,\frac23\right)$. The other one gives $-3$.
     lean:
       scope: To be written.
       status: open
@@ -166,7 +173,7 @@ piles:
     - $200$
     notes:
     - ''
-    - This is the sum if all but one are $0$.
+    - One number $2$ and ninety-nine zeros have this sum. But one can do better.
     - Numbers between $0$ and $1$ have smaller squares than themselves, so the sum can be larger than that of the squares.
     - Then the numbers would be $2$ on average, and the sum of their squares would be at least $400$.
     answer: 0
@@ -179,7 +186,7 @@ piles:
   title: Walls
   show: 2
   place: before "What to take with you"
-  note: '*Read the coefficients as an arrow.* It stands upright on the line or the plane. Dividing by its length turns a
+  note: '*Read the coefficients as an arrow.* If it is not $0$, it stands upright on the line or the plane. Dividing by its length turns a
     difference of prices into a distance.'
   items:
   - id: dev.lin.plane.scalar.shopping-list/distance-from-a-line
@@ -230,7 +237,7 @@ piles:
     - Its arrow points the other way, but it stands upright on the same planes. So it is parallel too.
     - Nearly. But the product of the arrows is $2+2-1=3$, and it must be $0$.
     answer: 0
-    explanation: Two planes stand at a right angle exactly if their upright arrows do. $(1,2,-1)\cdot(3,-1,1)=3-2-1=0$.
+    explanation: Two planes stand at a right angle exactly if their upright arrows do. To see this, look along the line in which the planes meet. Each plane then looks like a line, and its upright arrow is this line after a quarter turn. $(1,2,-1)\cdot(3,-1,1)=3-2-1=0$.
     lean:
       scope: To be written.
       status: open

@@ -2,6 +2,8 @@
 
 Archē is an open mathematical library for long-term study. This repo is content as code: YAML checked by validators, by computer algebra and by Lean. Several agents work on it at once, from different tools, on one machine and in the cloud. This file is the shared contract. Claude Code reads it through `CLAUDE.md`; OpenAI Codex reads it directly.
 
+**Read the standing decisions first**: one short page with what the owner has decided, for every tool. It lives on the working branch, so read its newest version there, whichever branch you are on: `git fetch origin claude/inquiry-uniform-fibres && git show FETCH_HEAD:docs/decisions.md`.
+
 What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs/vision/vision.md); the plan is in [docs/vision/strategy.md](docs/vision/strategy.md). Where any other document disagrees with the vision, the vision wins.
 
 ## Which work are you doing?
@@ -25,11 +27,13 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
 | Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in cloud sessions started by the owner | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | Editors' comments | Opus 5.6 sorts them and does the larger work, Sonnet 5.6 the smaller | Claude Code in the cloud, twice a day | Works on what editors write on the live site, by [docs/agents/editorial.md](docs/agents/editorial.md). |
-| The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
+| The owner | | GitHub | Assigns tickets, samples the result, and says yes to what goes online. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
+
+**Three passes before any verification** (the owner, 1 January 2027): a reading is drafted, lifted by a second session and given to a third one for its spark. Astra verifies it only after that. The briefs, the checklist and the record are in [docs/quality](docs/quality/README.md).
 
 Since 25 December 2026 the owner leaves missing Lean certificates, of old and new proofs, and the extensive reviews to GPT-6.3 Astra's batches, so that sessions here can give their time to ideas, designs and explanation. Where a piece of work cannot wait, Opus 5.6 subagents still write its Sage replay and its Lean certificate. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 

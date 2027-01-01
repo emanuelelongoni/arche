@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$. Let $\varepsilon>0$, and choose $N$ with $d(f_n(x),f(x))<\varepsilon$ for all $n\ge N$ and $x\in D$. For $m,n\ge N$ we have $d(f_m(x),f_n(x))<2\varepsilon$ for all $x\in D$. For a point $x\in D$ close enough to $a$ also $d(f_m(x),L_m)<\varepsilon$ and $d(f_n(x),L_n)<\varepsilon$. So $d(L_m,L_n)<4\varepsilon$.
+  *Step 1.* The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$. Let $\varepsilon>0$, and choose $N$ with $d(f_n(x),f(x))<\varepsilon$ for all $n\ge N$ and $x\in D$. For $m,n\ge N$ we have $d(f_m(x),f_n(x))<2\varepsilon$ for all $x\in D$. Some point $x\in D$ is so close to $a$ that also $d(f_m(x),L_m)<\varepsilon$ and $d(f_n(x),L_n)<\varepsilon$. So $d(L_m,L_n)<4\varepsilon$, and $\varepsilon$ was arbitrary.
 
   *Step 2.* We have $\lim_{x\to a}f(x)=L$. Let $\varepsilon>0$. Choose $n$ so large that $d(f_n(x),f(x))<\varepsilon$ for all $x\in D$, and $d(L_n,L)<\varepsilon$. For this $n$ choose $\delta>0$ with $d(f_n(x),L_n)<\varepsilon$ for all $x\in D$ with $d(x,a)<\delta$. For these $x$
   $$d(f(x),L)\le d(f(x),f_n(x))+d(f_n(x),L_n)+d(L_n,L)<3\varepsilon.$$
@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  The order of the choices matters. If $n$ depended on $x$, one would have to choose $\delta$ after $n$, and $n$ after $x$, and $x$ after $\delta$.
+  The order of the choices matters in this proof. If the convergence is only pointwise, $n$ may depend on $x$. Then one would have to choose $\delta$ after $n$, and $n$ after $x$, and $x$ after $\delta$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -34,10 +34,10 @@ techniques:
 requires:
 - atom: ana.near.limits
   capability: apply
-  reason: Distances pass to the limit, and limits are unique.
+  reason: Work with limits in a metric space.
 - atom: ana.exchange.uniform
   capability: apply
-  reason: One index serves for all points of the domain.
+  reason: One index serves for all points of the domain, and so does every later one.
 parts:
 - id: idea
   title: The idea
@@ -59,6 +59,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+- hypothesis: Each $f_n$ has the limit $L_n$ at $a$
+  used_in:
+  - s1
+  - s2
 - hypothesis: $Y$ is complete
   used_in:
   - s1
@@ -69,6 +73,6 @@ lean:
   path: lean/Arche/Lessons/First/W5Exchange/Limits.lean
   declaration: Arche.Lessons.First.W5Exchange.Limits.limits
   scope: 'For a map on a subset D, with every ball around a meeting D: the limit at a is unique, and for uniform
-    convergence and complete Y the Lₙ converge to some L with lim f(x) = L, by the two steps of the prose with 4ε
+    convergence, complete Y and limits Lₙ of all fₙ at a the Lₙ converge to some L with lim f(x) = L, by the two steps of the prose with 4ε
     and 3ε. The double sequence is derived from this for D = {1, 1/2, 1/3, …} and a = 0, with values in any complete
     space. Sequences are indexed from 0; the remark on the order of the choices is not formalised.'

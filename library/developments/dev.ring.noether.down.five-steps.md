@@ -106,8 +106,10 @@ Suppose not. Among the ideals $J$ with $JI \ne 0$ take one that contains no smal
 :::pause
 Now the $1$ comes in again. What follows from $a = ab$?
 +++
-$a(1 - b) = 0$. The element $b$ lies in $I$, and $I$ lies in every maximal ideal $M$, since $I = MI$. So $1 - b$ lies in no maximal ideal. Therefore it has an inverse, and $a = 0$. But $aI \ne 0$, a contradiction. So $I = 0$.
+$a(1 - b) = 0$. The element $b$ lies in $I$, and $I$ lies in every maximal ideal $M$, since $I = MI$. So $1 - b$ lies in no maximal ideal. Therefore [it has an inverse][^unit], and $a = 0$. But $aI \ne 0$, a contradiction. So $I = 0$.
 :::
+
+[^unit]: The multiples of $1 - b$ form an ideal, and [every ideal other than $R$ lies in a maximal one](/atom/ring.maximal.above). So this ideal is $R$, and $1$ is a multiple of $1 - b$.
 
 :::atom ring.artinian.zero-product | Maximal ideals with the product zero
 Let $R$ be a commutative Artinian ring with $1$. For some $n \ge 0$ there are maximal ideals $M_1, \dots, M_n$, not necessarily different, with $M_1M_2 \cdots M_n = 0$. The product of no factors is $R$, and it is needed only for the ring in which $1 = 0$.

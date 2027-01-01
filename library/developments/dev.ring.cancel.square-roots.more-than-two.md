@@ -4,6 +4,8 @@ title: How many numbers have the square one?
 status: draft
 commission: the reading "square-one" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.square-roots.more-than-two/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -12,7 +14,7 @@ Take a clock with eight hours, $0$ to $7$, where one adds and multiplies and [ke
 [^clock]: This is the ring $\mathbb{Z}/8$. What a ring is, and what the clock $\mathbb{Z}/n$ is, stands in [What does it mean that a ring acts?](/read/dev.mod.first.action.what-a-ring-does) A ring has a $1$, and its multiplication need not be commutative.
 
 [^eight]: ![eight]
-  An arrow goes from each hour to its square. Filled are the hours with the square one. The hours $0$ and $1$ are their own squares.
+  Six arrows lead from an hour to its square. The hours $0$ and $1$ are their own squares and have no arrow. Filled are the hours with the square one.
 
 Now take real $2 \times 2$ matrices. For every real number $t$, multiply this one by itself:
 
@@ -62,6 +64,8 @@ These are two solutions, unless $1 = -1$, as on the clock with two hours. Then t
 
 An extra square root of one tells a secret. On the clock with $n$ hours let $x^2 = 1$, but $x \ne 1$ and $x \ne -1$. Then $n$ divides the product $(x - 1)(x + 1)$ and divides neither factor. So a part of $n$ is in the one factor, and a part in the other. Computing the greatest common divisor of $x - 1$ and $n$ [splits $n$ into two smaller factors][^split].
 
+::live ring-cancel/own-roots show=split
+
 [^split]: Let $d$ be this divisor. If $d$ were $n$, then $n$ would divide $x - 1$. If $d$ were $1$, then $n$ would divide $x + 1$. So $1 < d < n$. For large numbers this is of use: a greatest common divisor is found quickly, and for factors no comparably quick method is known on ordinary computers.
 
 ::drills so
@@ -89,7 +93,7 @@ The same holds for $x \mapsto xa$, with the products in the other order. And to 
 [^three]: ![three]
   Above: times $3$ on the clock with eight hours. Every hour is reached exactly once. In the middle: times $2$ among the integers, drawn from $0$ on. No two lines end at the same number, but the odd numbers are missed. Below: times $2$ on the clock with eight hours.
 
-The fourth line, inverted but not cancelled, does not occur, as we have just seen. But look once more at the reason. It used $ba = 1$, and not $ab = 1$. If a ring is not commutative, and $a$ has an inverse on one side only, there is more to say, and it will need a page of its own.
+The fourth line, inverted but not cancelled, does not occur, as we have just seen. But look once more at the reason. It used $ba = 1$, and not $ab = 1$. If a ring is not commutative, and $a$ has an inverse on one side only, [there is more to say](/read/dev.ring.cancel.one-shift.the-lost-constant).
 
 ::drills cancel
 
@@ -150,7 +154,7 @@ Let $R$ be a ring, commutative or not, in which $2$ has an inverse. Then $x \map
 
 *The clock with fifteen hours.* Here $\tfrac12$ is $8$, as $2 \cdot 8 = 16$. The square roots of one are $1, 4, 11, 14$, and $x \mapsto 8(1 + x)$ sends them to $1, 10, 6, 0$. Indeed $10 \cdot 10 = 100$ leaves the remainder $10$, and $6 \cdot 6 = 36$ leaves $6$. Why are there four? An hour of this clock is as good as [a pair of remainders][^pairs], one on division by $3$ and one on division by $5$. Its square is $1$ if and only if both remainders have the square $1$. As $3$ and $5$ are primes, [the clocks with $3$ and with $5$ hours are fields](/atom/ring.residues.prime-field), so each remainder is $1$ or $-1$. [A square root of one is a pair of signs][^signs].
 
-[^pairs]: Because $3$ and $5$ have no common factor. [Which pairs of remainders occur?](/read/dev.ring.crt.pair.which-remainders-occur)
+[^pairs]: Because $3$ and $5$ have no common factor greater than $1$. [Which pairs of remainders occur?](/read/dev.ring.crt.pair.which-remainders-occur)
 
 [^signs]: ![signs]
   The numbers $0$ to $14$, placed by their remainders on division by $3$ and by $5$. The four square roots of one are filled.
@@ -173,10 +177,12 @@ How many hours have the square one on the clocks with $27$, with $33$ and with $
 +++
 On the clock with $27$ hours there are two, $1$ and $26$, although $27$ is not a prime. For $27$ divides $(x - 1)(x + 1)$. The two factors differ by $2$, so not both are divisible by $3$, and $27$ divides one of them.
 
-On the clock with $33$ hours there are four, one for each pair of signs at $3$ and $11$. On the clock with $24$ hours there are eight: four remainders on division by $8$, and two on division by $3$, and all pairs occur, since $8$ and $3$ have no common factor.
+On the clock with $33$ hours there are four, one for each pair of signs at $3$ and $11$. On the clock with $24$ hours there are eight: four remainders on division by $8$, and two on division by $3$, and all pairs occur, since $8$ and $3$ have no common factor greater than $1$.
 
 In general, one can show that more than two hours have the square one unless $n$ is $1$, $2$, $4$, a power of an odd prime, or twice such a power.
 :::
+
+::live ring-cancel/own-roots show=signs
 
 :::write whole-proof proof | Halves and signs, with nothing in front of you
 Let $R$ be a ring, not necessarily commutative, in which $2$ has an inverse $h$. Prove that $x \mapsto h(1 + x)$ is a bijection from the solutions of $x^2 = 1$ to the solutions of $e^2 = e$. Then find a ring in which the two equations have different numbers of solutions.
@@ -205,7 +211,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Stop at the word *cancel*. It is allowed for $a$ if $a$ kills nothing but $0$.
 - To cancel is less than to divide. The integers and the continuous functions show the difference.
 - An element of a ring is also a map, $x \mapsto ax$. Questions about $a$ become questions about this map.
-- Where $2$ has an inverse, the solutions of $x^2 = 1$ are the idempotents in disguise. Among functions, and on the clock with fifteen hours, they are choices of signs, and with several places to choose there are more than two.
+- Where $2$ has an inverse, the solutions of $x^2 = 1$ are the idempotents in disguise. Among all real functions on a set they are choices of a sign at each point, on the clock with fifteen hours choices of a sign modulo $3$ and another one modulo $5$. Two independent choices already give four solutions. Among the continuous functions on an interval one sign has to serve for all points, and there are only two.
 :::
 
 ## Problems

@@ -7,7 +7,7 @@ gist: A fraction goes to zero only if a multiple of its numerator does, and this
 body: |-
   *The idea*
 
-  An equation between fractions is an equation in the module after multiplication by some $u\in S$. Such a factor can be moved to the denominator.
+  An equation between fractions is an equation in the module after multiplication by some $u\in S$. If $u$ kills $g(b)$, then $ub$ can be lifted to $A$, and $\frac bs=\frac{ub}{us}$.
 
   *The argument*
 
@@ -49,5 +49,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/CommutativeRings/FractionsExact.lean
   declaration: Arche.Lessons.CommutativeRings.FractionsExact.fractions
-  scope: Moves a factor killing the numerator to the denominator to prove exactness, then applies it at all three
+  scope: Lifts ub if u kills the image g(b), and writes b/s as (ub)/(us), to prove exactness, then applies it at all three
     places of the submodule sequence to obtain injectivity and the quotient isomorphism over the localized ring.

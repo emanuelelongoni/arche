@@ -59,7 +59,7 @@ Exchange two neighbours in a word: $a\,b$ becomes $b\,a$. One pair "$a$ before $
 :::piece swaps
 :::
 
-*Press two neighbours to exchange them. Reach the lower word. Each exchange costs or brings one pair, and the balance may never be more than one away from the beginning.*
+*Press the arrow between two neighbouring letters to exchange them. Reach the lower word. Each exchange costs or brings one pair, and the balance may never be more than one away from the beginning.*
 
 Can one reach *every* word with the same numbers in this way? One would expect some word with the right numbers to lie out of reach.
 
@@ -225,7 +225,7 @@ So $U_1 = x\,z_1\,y$ and $V_1 = y\,z_1\,x$. Then $U_2 = x\,z_1\,y\;z_2\;y\,z_1\,
 
 The first picture shows the polygon at rest. The others show where the two marked corners go. A filled polygon has been turned over.
 
-*Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which group can you do this for ever?*
+*Choose a group, then $x$, $y$ and what happens in between. The rows show $U_k$ and $V_k$ as motions of the polygon. Keep the two sides different for as long as you can. In which of these groups can you do this for ever, if you choose well?*
 
 For example, take the square, with a reflection $s$ for $x$ and a quarter turn $r$ for $y$, and let nothing happen in between (press the first picture). Then $U_1 = s\,r$ and $V_1 = r\,s$. These are two different reflections. But $U_2 = s\,r\,r\,s$ and $V_2 = r\,s\,s\,r$ are both the half turn $r^2$. After two rounds the two sides are equal, and then they stay equal: if $U = V$, then also $U\,z\,V = V\,z\,U$.
 
@@ -279,7 +279,7 @@ So $D_4$ has class $2$, $D_8$ class $3$, and $D_{16}$ class $4$. In general a po
 The centre of $D_3$ is $\{e\}$. So $D_3/Z(D_3)$ is $D_3$ again. If $D_3$ had class $k + 1$, it would also have class $k$. This cannot be. So $D_3$ is not nilpotent. For $D_{12}$ one gets to $D_6$, then to $D_3$, and there one is stuck.
 :::
 
-With the triangle and with the hexagon the two sides can stay different for ever. For the triangle this is easy to see now. As long as $U \ne V$, the element $UV^{-1}$ is not in the centre $\{e\}$. So there is a $g$ that does not commute with it, and $z = V^{-1}g$ keeps the two sides different in the next round.
+With the triangle and with the hexagon the two sides can stay different for ever. For the triangle this is easy to see now. As long as $U \ne V$, the element $UV^{-1}$ is not in the centre $\{e\}$. So there is a $g$ that does not commute with it, and $z = V^{-1}g$ keeps the two sides different in the next round. The group of the hexagon contains a copy of the group of the triangle: a turn by $120°$ and a reflection generate it. So one can do the same there.
 
 ## What is different when the order is different
 
@@ -306,7 +306,7 @@ Now go from $k$ to $k + 1$. Sentence (b) for $k + 1$ says that each nested commu
 So the class counts three things at once: rounds of turns, centres that one has to divide out one after the other, and commutators in one another. [How far the subgroups on these ways differ although the numbers agree](R:dev.grp.nilpotent.two-series.eight-lamps) is a question of its own.
 
 :::found
-Where the letters are actions, one can ask whether the two orders do the same. The class is the number of rounds after which taking turns has made up for every advantage, whatever happens in between. Each round costs one centre.
+Where the letters are actions, one can ask whether the two orders do the same. If some number of rounds always makes the two sides equal, whatever one begins with and whatever happens in between, then the least such number is the class. Each round costs one centre.
 :::
 
 # When things can be undone
@@ -508,7 +508,7 @@ So at most a quarter of all $x$ commute with everything, and each other one with
 :::
 
 :::found
-Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is made of such groups, side by side. So its elements of coprime orders commute, and for finite groups this is also a test.
+Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is a direct product of groups, one for each prime that divides its order, and the number of elements of each is a power of its prime. So its elements of coprime orders commute, and for finite groups this is also a test.
 :::
 
 # What stays silent
@@ -568,11 +568,11 @@ So without something in between one is easily deceived. Not by much, though: Fri
 
 ## Two ways to be deep
 
-In a group whose elements are words with additional rules, one can define depth in two ways. One way is by nested commutators. The other way is by counting, now with integers again and not on a clock. Take finite sums of elements of the group with integers before them, such as $3g - 2h$, and multiply them as the group says. Here each element is $g = 1 + (g - 1)$, where $1$ stands for $e$, and the differences $g - 1$ play the role of the letters. An element $g$ has at least the depth $n$ in the second sense if $g - 1$ is a sum of products of $n$ such differences, with integers before the products.
+In a group whose elements are words with additional rules, one can define depth in two ways. One way is by nested commutators. The other way is by counting, now with integers again and not on a clock. Take finite sums of elements of the group with integers before them, such as $3g - 2h$, and multiply them as the group says. Here each element is $g = 1 + (g - 1)$, where $1$ stands for $e$, and the differences $g - 1$ play the role of the letters. For $n \ge 1$ an element $g$ has at least the depth $n$ in the second sense if $g - 1$ is a sum of products of $n$ such differences, with integers before the products.
 
 A nested commutator with $n$ entries has at least the depth $n$ in both senses. For the second one the calculation is that of the task on depths:
 $$[u, v] - 1 = \bigl((u - 1)(v - 1) - (v - 1)(u - 1)\bigr)(vu)^{-1} .$$
-The factor $(vu)^{-1}$ at the end does no harm. For $(g - 1)h = (gh - 1) - (h - 1)$, so a product of $n$ differences times an element $h$ is a difference of two such products. So if $u$ has at least the depth $i$ and $v$ at least the depth $j$, then $[u, v]$ has at least the depth $i + j$. The converse seems plausible: whatever has at least the depth $n$ by counting should be a product of nested commutators with $n$ entries and their inverses. For words without additional rules this is true, and more than once it was claimed for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [another one for $n = 7$](https://arxiv.org/abs/1805.10894). In it there is an element that has at least the depth $7$ by counting and is no product of nested commutators with $7$ entries and their inverses, while its third power is one. So the two instruments do not always show the same.
+The factor $(vu)^{-1}$ at the end does no harm. For $(g - 1)h = (gh - 1) - (h - 1)$, so a product of $n \ge 1$ differences times an element $h$ is a difference of two such products: one changes only the last factor. So if $u$ has at least the depth $i \ge 1$ and $v$ at least the depth $j \ge 1$, then $[u, v]$ has at least the depth $i + j$. The converse seems plausible: whatever has at least the depth $n$ by counting should be a product of nested commutators with $n$ entries and their inverses. For words without additional rules this is true, and more than once it was claimed for all groups. Eliyahu Rips found a group in $1972$ in which it fails for $n = 4$, and in $2018$ Laurent Bartholdi and Roman Mikhailov found [another one for $n = 7$](https://arxiv.org/abs/1805.10894). In it there is an element that has at least the depth $7$ by counting and is no product of nested commutators with $7$ entries and their inverses, while its third power is one. So the two instruments do not always show the same.
 
 ## The order that matters for ever
 

@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A line about π
+  ask: How does $\pi$ come into the area under a fraction of polynomials?
+  say: The fraction is a polynomial minus $\frac4{1 + x^2}$. The arc tangent has the slope $\frac1{1 + x^2}$, because it undoes the
+    tangent, whose slope is $1 + \tan^2$. From $0$ to $1$ it rises to the angle $\frac\pi4$.
+- part: The rules, read backwards
+  ask: What do the product rule and the chain rule say if one reads them as rules for areas?
+  say: 'The product rule: $\int_a^b uv''$ is the change of $uv$ minus $\int_a^b u''v$. The chain rule: $\int_a^b f(g(x))\,g''(x)\,dx$
+    is $\int f$ from $g(a)$ to $g(b)$. This holds for $u$, $v$, $g$ with continuous slopes and a continuous $f$. Neither finds the area.
+    Each puts another one in its place.'
+- part: A loaf cut in two directions
+  ask: Why does the order of two integrations not matter for a continuous function on a closed rectangle?
+  say: Cut the rectangle into small boxes. Whatever the order, the result lies between the sum of the smallest values times the areas
+    of the boxes and the same sum with the largest values. The function is continuous on a closed rectangle, so these two sums come
+    as close as one likes.
+- part: Under the bell
+  ask: No simple formula has the slope $e^{-x^2}$. Why can one find the whole area all the same?
+  say: 'Put the bell across itself: $e^{-x^2}e^{-y^2} = e^{-(x^2 + y^2)}$ depends only on the distance from the centre. Cut in slices,
+    the hill has the volume $I \cdot I$. Cut in rings, it gives $\int_0^\infty 2\pi r\,e^{-r^2}\,dr = \pi$, for the ring brings the
+    factor $r$ that was missing. That both ways may be used needs a proof.'
+- part: The same idea on a line
+  ask: What takes the place of the rings if one wants to stay with integrals over intervals?
+  say: Rays. The square of $a(X) = \int_0^X e^{-t^2}\,dt$ has a slope that one can write, with $t = Xs$, as an integral over $s$ from
+    $0$ to $1$. The order of two integrations may be changed on a closed rectangle, and then one of them is easy. What remains tends
+    to $\int_0^1\frac{ds}{1 + s^2} = \frac\pi4$.
+- part: When adding is too much work
+  ask: Let $f \ge 0$ never rise for $x \ge 1$. How far is $f(1) + \cdots + f(n)$ from the area under $f$ from $1$ to $n$, and why?
+  say: The sum is ahead by at least $0$ and at most $f(1)$. For the pieces between the boxes and the curve lie at heights that do not
+    overlap, so pushed together they fit into the first box. So the infinite sum has a value exactly if the areas stay below a bound.
+    Without "never rises" nothing of this holds.

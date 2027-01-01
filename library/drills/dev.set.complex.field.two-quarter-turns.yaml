@@ -88,8 +88,11 @@ piles:
     explanation: 'The arrow $(-4,2)$ is twice $(-2,1)$, and $(-2,1)$ is $(1,2)$ after a quarter turn to the left. So the
       factor is $2i$. Check: $2i(1+2i)=2i-4$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/TwoQuarterTurns.lean
+      declaration: Arche.Drills.Items.TwoQuarterTurns.find_the_factor
+      scope: "Over the complex numbers, w(1+2i) = -4+2i holds exactly for w = 2i, and each other option is checked to fail.
+        Also the steps of the explanation, multiplication by i as (x,y) to (-y,x), and the three notes."
 - name: divide
   title: Undo it
   show: 2
@@ -143,8 +146,11 @@ piles:
     - 1
     explanation: Lengths are multiplied. $5^3=125$. $(\sqrt2)^{10}=2^5=32$. And $2+i$ and $1-2i$ both have the length $\sqrt5$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/TwoQuarterTurns.lean
+      declaration: Arche.Drills.Items.TwoQuarterTurns.length_of_a_power
+      scope: "The three lengths are 125, 32 and 1. Also that lengths are multiplied, and the lengths 5, √2, √5 and √5 that
+        the explanation uses."
   - id: dev.set.complex.field.two-quarter-turns/when-is-it-real
     marks:
       purpose: conjugates

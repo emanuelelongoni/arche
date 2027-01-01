@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-measure
 status: draft
 title: Cut the space into small pieces
-gist: Finitely many small pieces have only finitely many masses, and numbers in a bounded interval have convergent subsequences.
+gist: Finitely many small pieces have only finitely many masses, and numbers in a bounded interval have convergent
+  subsequences.
 body: |-
   *The idea*
 
@@ -29,8 +30,8 @@ references: []
 proves: ana.measure.weak-limit
 techniques:
 - atom: tech.approach-and-take-the-limit
-  citation: The masses of finitely many pieces converge along a subsequence, and finer and finer pieces determine the
-    limit measure.
+  citation: The masses of finitely many pieces converge along a subsequence, and finer and finer pieces determine
+    the limit measure.
   distance: 1
   span: whole
 requires:
@@ -48,8 +49,8 @@ parts:
 steps:
 - id: s1
   title: Small pieces
-  output: For $j=1,2,\ldots$ there is a partition $\mathcal P_j$ of $X$ into finitely many nonempty Borel sets of diameter
-    at most $\frac1j$, such that each set of $\mathcal P_{j+1}$ lies in a set of $\mathcal P_j$.
+  output: For $j=1,2,\ldots$ there is a partition $\mathcal P_j$ of $X$ into finitely many nonempty Borel sets of
+    diameter at most $\frac1j$, such that each set of $\mathcal P_{j+1}$ lies in a set of $\mathcal P_j$.
 - id: s2
   title: Masses in the limit
   output: For a subsequence the limits $p(A)=\lim_i\mu_{k_i}(A)$ exist for all $A$ in all the partitions.
@@ -57,8 +58,8 @@ steps:
   - s1
 - id: s3
   title: A map from the interval
-  output: There is a Borel measurable $h:[0,1)\to X$ that maps an interval of length $p(A)$ close to $A$, for each piece
-    $A$.
+  output: There is a Borel measurable $h:[0,1)\to X$ that maps an interval of length $p(A)$ close to $A$, for each
+    piece $A$.
   after:
   - s1
   - s2
@@ -85,3 +86,10 @@ hypotheses:
 - hypothesis: $F$ is closed.
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaMeasureHeatAndGrids1/Limit.lean
+  declaration: Arche.Lessons.Astra.AnaMeasureHeatAndGrids1.Limit.certificate
+  scope: Both parts for every nonempty compact metric space and sequence of Borel probabilities. The five numbered
+    steps construct one subsequence and one image of length for all continuous real tests, and give the closed-set
+    limsup and mass-one implication for every weakly convergent subsequence. Boundary.lean
+    checks that a piece can lose its limiting mass. Step 3 gives closure membership and the distance bound, as needed.

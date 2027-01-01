@@ -100,6 +100,12 @@ for (const x of [-2, 0.4, 1, 3]) {
 }
 for (const t of [0.3, 1, 1.8]) near(X.rest(t, 1 / t), X.lowest(t));
 assert(X.lowest(0.3) < 0 && X.lowest(1) > 0 && X.lowest(0.1) < 0 && X.lowest(2) < 0);
+// a product of two sums of two squares, and three people who all want different sides
+for (const [a, b, c, d] of [[1, 2, 3, 4], [-2, 0.5, 3, -1], [0, 1, -1, 2]]) {
+  near((a * a + b * b) * (c * c + d * d), (a * c - b * d) ** 2 + (a * d + b * c) ** 2);
+  const list = [a * a - 1, b * b - 1, c * c - 1, 2 * (a * b + 1), 2 * (b * c + 1), 2 * (c * a + 1)];
+  near(((a + b + c) ** 2 - list.reduce((s, x) => s + x, 0)) / 3, -1);
+}
 
 // four letters and four numbers on the places of the cards
 const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), lin = (...l) => range(4).map((i) => range(4).map((j) => l.reduce((s, [c, M]) => s + c * M[i][j], 0)));

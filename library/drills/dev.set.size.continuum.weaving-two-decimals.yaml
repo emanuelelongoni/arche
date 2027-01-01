@@ -75,7 +75,7 @@ piles:
     lean:
       status: open
       scope: To be written.
-  - id: dev.set.size.continuum.weaving-two-decimals/nine-tail
+  - id: dev.set.size.continuum.weaving-two-decimals/zeros-forbidden
     marks:
       purpose: weave
       capability: explain
@@ -84,16 +84,17 @@ piles:
       needs: []
       world: decimals
       load: 3
-      belief: Weaving two allowed decimals may give a forbidden one.
+      belief: The gaps come from the choice of the forbidden decimals, and the other choice has none.
     form: yesno
     question: >-
-      Two decimals are woven, and neither of them ends in nines for ever. Can the woven decimal end in nines for
-      ever?
+      Somebody wants to repair the weaving of digits. They take the numbers $x$ and $y$ with $0<x,y\le1$, and forbid
+      the decimals that end in *zeros* for ever, so that $1=0.999\dots$ and $\frac12=0.4999\dots$ Does now every number
+      $t$ with $0<t\le1$ come from a pair?
     answer: false
     explanation: >-
-      If from some place on the woven decimal had only nines, then the odd places and the even places too would
-      be only nines from some place on. So both numbers would be of the forbidden kind. This is why different pairs
-      give different *numbers*, and not only different rows of digits.
+      The gap has only moved. The number $0.101010\dots$ would need $x=0.111\dots$ and $y=0.000\dots$, and this decimal
+      is now forbidden. It is tempting to blame the nines. But whichever tail one forbids, a good decimal can hide
+      a forbidden one at its even places. So one has to weave something other than single digits.
     lean:
       status: open
       scope: To be written.

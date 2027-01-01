@@ -82,6 +82,21 @@
   background: var(--air-2);
   border-radius: 6px;
 }
+.rowgame b:has(button) {
+  padding: 0;
+}
+.rowgame b button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-feature-settings: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--canopy);
+  border-radius: 6px;
+  cursor: pointer;
+}
 .rowgame b[data-on] {
   background: var(--moss-soft);
 }
@@ -146,11 +161,75 @@
   fill: var(--moss-soft);
 }
 
+/* A clash that is moved on by each repair. */
+.repairs text {
+  text-anchor: middle;
+  font-size: 23px;
+  font-feature-settings: "lnum", "tnum";
+}
+.repairs .repairs__set {
+  font-style: italic;
+}
+.repairs__line {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+.repairs__line[data-uses] {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}
+.repairs__line--out {
+  stroke-dasharray: 2 6;
+}
+.repairs__node {
+  cursor: pointer;
+  outline: none;
+}
+.repairs__node[aria-disabled] {
+  cursor: default;
+}
+.repairs__node rect {
+  fill: transparent;
+}
+.repairs circle {
+  fill: var(--air-2);
+}
+.repairs__node[data-uses] circle {
+  fill: var(--canopy);
+}
+.repairs__node:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.repairs__goal[data-many] circle {
+  fill: var(--other);
+}
+.repairs__goal[data-none] circle {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.repairs :is([data-uses], [data-many]) text {
+  fill: var(--air);
+  font-weight: 600;
+}
+
 /* Weaving decimals, and the two walkers. */
 .weave .grab circle:not(.hit) {
   r: 4px;
   stroke: var(--air);
   stroke-width: 1.5;
+}
+.weave .weave__seg .grab circle:not(.hit) {
+  r: 9px;
+}
+.weave__seg {
+  margin-top: 14px;
+}
+.weave__full {
+  fill: var(--moss-soft);
 }
 .weave__digits .duo__say {
   font-size: 17px;

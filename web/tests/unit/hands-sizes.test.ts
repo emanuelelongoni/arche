@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { after, back, before, number, spell, SIGNS, spot, type F } from "../../components/study/hands/set-size/fractions.ts";
+import { comers, SHOWN } from "../../components/study/hands/set-size/giving-way.ts";
 import { far, path, SHAPES } from "../../components/study/hands/set-size/figures.ts";
-import { bend, fields, height, LOW, weave } from "../../components/study/hands/set-size/weaving.ts";
+import { bend, fields, height, LOW, unweave, weave } from "../../components/study/hands/set-size/weaving.ts";
 import { club, common, steps } from "../../components/study/hands/set-size/clubs.ts";
 import { FAMILIES, missed, PARTNERS, START } from "../../components/study/hands/set-size/missed.ts";
 import { type H, plus, sign, value } from "../../components/study/hands/set-size/sums.ts";
@@ -42,9 +43,16 @@ test("each figure lies in the unit disc, touches its edge, and holds its own dis
   assert.match(path(0, 0.5, 100, 0, 0), /^M-50\.00 0\.00a50\.00/);
 });
 
+test("in the picture of the repairs only one choice is without a fault, and then the clash is at the edge", () => {
+  const good = Array.from({ length: 2 ** (SHOWN - 1) }, (_, k) => Array.from({ length: SHOWN }, (_, x) => x === 0 || ((k >> (x - 1)) & 1) === 1)).filter((u) => Array.from({ length: SHOWN - 1 }, (_, y) => comers(u, y).length).every((n) => n === 1));
+  assert.deepEqual(good, [Array.from({ length: SHOWN }, (_, x) => x % 2 === 0)]);
+  assert.deepEqual(comers(good[0], SHOWN - 1), [SHOWN - 2, SHOWN]);
+});
+
 test("weaving, the fields of the board, and the heights", () => {
   assert.equal(weave(333, 142), "313432");
   assert.equal(weave(5, 90), "000950");
+  for (let t = 0; t < 1e6; t += 997) assert.equal(+weave(...unweave(t)), t);
   for (const [x, y] of [[333, 142], [500, 500], [0, 999], [250, 610]])
     for (const f of fields(x, y)) {
       const t = +weave(f.p.from, f.q.from);

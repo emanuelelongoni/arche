@@ -13,15 +13,25 @@ People found clubs. The members of a club are natural numbers, and each club has
 
 If the first two clubs are the even numbers and the odd numbers, no third club can be founded. A third one would have infinitely many members. So it would have infinitely many even ones or infinitely many odd ones, and this is forbidden.
 
-So with two clubs everything can be full. How many can there be if one is more careful?
+So with two clubs everything can be full. Now be more careful. Let each prime number $p$ have a club, with the members $p,p^2,p^3,\dots$ These are endlessly many clubs, and no two of them share anything.
 
-:::write guess line | The largest number of clubs
-Is there a largest number of clubs that obey the law? Can there be endlessly many? If so, do they always fit into a list, as the numbers $0,1,2,\dots$ do? Say what you believe.
+:::pause yes
+Can one more club join them?
++++
+Yes, the club of the prime numbers $2,3,5,7,\dots$ themselves. It takes *one* member from each of the others, and that is allowed.
+
+This was no lucky case. Two clubs can be full, but if the clubs form an endless list, there is always room for one more. The last problem shows it.
+:::
+
+Even if one more joins them, they are still no more than a list. Does this go on for ever?
+
+:::write guess line | More than a list?
+Take as many clubs as you can, all at once, so that any two obey the law. Do they always fit into a list, as the numbers $0,1,2,\dots$ do? Or can there be more? Say what you believe.
 :::
 
 ## With a bound there is a list
 
-Let us first make the law stricter: *no* common members at all. There can still be endlessly many clubs. For each prime number $p$ let the numbers $p,p^2,p^3,\dots$ found a club. But there cannot be more than fit [into a list](/read/dev.set.match.next-fraction.no-fraction-twice). For every club has a smallest member, and different clubs have different ones. So clubs can be called by numbers.
+Let us first make the law stricter: *no* common members at all, as with the powers of the primes. Then there cannot be more clubs than fit [into a list](/read/dev.set.match.next-fraction.no-fraction-twice). For every club has a smallest member, and different clubs have different ones. So clubs can be called by numbers.
 
 Now allow *one* common member.
 
@@ -57,7 +67,7 @@ There is a set $\mathcal A$ of infinite subsets of $\mathbb N$ that has the size
 More is not possible, since $\mathbb N$ has only as many subsets as there are real numbers.
 
 :::recall guess
-There is no largest number, and one need not stop at a list either. There can be as many clubs as real numbers, all of them in the one small set $\mathbb N$.
+They need not fit into a list. There can be as many clubs as real numbers, all of them in the one small set $\mathbb N$.
 :::
 
 :::pause
@@ -95,7 +105,7 @@ Is this proof correct?
 No. It speaks of the *next* club, and there need not be one. Between a club and any larger one there may always be a further one. Where every club except the last has a next one, the proof is correct.
 :::
 
-And the assertion is wrong too. Let again the members be fractions. For every real number $x$ let [all fractions below $x$][^cut] form a club. If $x<y$, the club of $x$ lies inside the club of $y$, and it is a different one, since there is a fraction between $x$ and $y$. So there is a chain with as many clubs as real numbers.
+And the assertion is wrong too. Let again the members be fractions. For every real number $x$ let [all fractions below $x$][^cut] form a club. If $x<y$, the club of $x$ lies inside the club of $y$, and it is a different one, since there is a fraction between $x$ and $y$. (These are the sets by which [a number is known from answers](/read/dev.set.size.continuum.weaving-two-decimals): its members are the fractions $q$ for which "Is $q<x$?" is answered with yes.) So there is a chain with as many clubs as real numbers.
 
 [^cut]: ![cut]
   Two clubs of the chain. The larger one contains everything in the smaller one, and between the two there is one club for every number between $x$ and $y$.

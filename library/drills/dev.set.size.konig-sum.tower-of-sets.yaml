@@ -138,25 +138,26 @@ piles:
     lean:
       status: open
       scope: To be written.
-  - id: dev.set.size.konig-sum.tower-of-sets/by-functions
+  - id: dev.set.size.konig-sum.tower-of-sets/growing-parts
     marks:
       purpose: one-large-part
       capability: apply
       about:
       - set.size.konig-sum
       needs: []
-      world: functions
+      world: parts of the line
       load: 3
-      belief: A function with countably many values can take each of them rarely.
+      belief: A growing chain of smaller sets can reach any size in the end.
     form: yesno
     question: >-
-      Let $f:\mathbb R\to\mathbb N$ be any function. Must there be a number $n$ that is the value of $f$ at as many
-      points as the whole line has?
-    answer: true
+      Let $A_0\subseteq A_1\subseteq A_2\subseteq\dots$ be sets of real numbers, each inside the next, and let every
+      real number lie in one of them. Can all the sets $A_n$ be smaller than $\mathbb R$?
+    answer: false
     explanation: >-
-      Let $X_n$ be the set of all $x$ with $f(x)=n$. These countably many sets cover the line. So one of them has
-      the size of the line. If one only knew that countable unions of countable sets are countable, one could only
-      say that some $X_n$ is uncountable.
+      One thinks that they may creep up on the line, each a little larger than the one before, and reach it only in
+      the end. Some sets can be reached like this, but not the line. Countably many sets cover it here, so one of them
+      is as large as the line, and so are all that follow. For example, the numbers between $-1$ and $1$ are already
+      as many as all real numbers.
     lean:
       status: open
       scope: To be written.

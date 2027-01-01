@@ -19,6 +19,8 @@ Here is a beginning. To a point $(a,b)$ whose coordinates are fractions give the
 
 Move the two points. The sum always goes to the sum. And different points go to different numbers, [since $\sqrt2$ is no fraction][^root]. So as long as only these points are asked for, nobody can find out from sums whether they live in the plane or on the line.
 
+The numbers jump about in a strange way, however. Try to bring $p$ very near to $0$ on the line, while it stays away from $0$ in the plane.
+
 [^root]: If $a+b\sqrt2=a'+b'\sqrt2$ with fractions and $b\neq b'$, then $\sqrt2=\frac{a-a'}{b'-b}$ would be a fraction. So $b=b'$, and then $a=a'$.
 
 :::write guess line | Blind to the plane
@@ -42,7 +44,7 @@ What about the plane? Write both coordinates in this way. Then the points $(b,0)
 
 > Is the set $B$ as large as two copies of itself?
 
-If $B$ were finite, the answer would be no. But it is not.
+If $B$ were a finite set, the answer would be no. But $B$ is infinite.
 
 :::pause
 Why is $B$ infinite?
@@ -72,7 +74,7 @@ One list makes room for one more element, and even for a whole list of them. For
 :::pause
 How would you show that $X$ has as many elements as two copies of $X$? Suppose first that $X$ has been cut completely into endless lists.
 +++
-Two copies of a list can be matched with the one list, by taking turns. Do this with every list at the same time, and two copies of $X$ are matched with $X$. Nobody has to know how many lists there are.
+Two copies of a list can be matched with the one list, by taking turns. Do this with every list at the same time, and two copies of $X$ are matched with $X$. Nobody has to know how many lists there are. In the same way [two maps were turned into a bijection](/read/dev.set.match.two-parts.disc-and-square), separately on each line of ancestors.
 :::
 
 It remains to cut $X$ into lists. Take one list out of $X$. If infinitely many elements are left, take another list out of the rest. And so on, *as far as possible*. Consider all ways to take separate endless lists out of $X$. Among them there is one that cannot be continued, that is, no further list can be added. This is [Zorn's lemma][^zorn], the same tool that gave us a basis. What is left over cannot be infinite, for an infinite rest would contain one more list. So only finitely many elements are left. Put them in front of one of the lists, and everything is cut into lists.
@@ -88,7 +90,7 @@ There is a bijection $h:\mathbb R\to\mathbb R^2$ with $h(x+y)=h(x)+h(y)$ for all
 :::
 
 :::recall guess
-One can match them. Somebody who may only ask for sums can never find out whether they live on the line or in the plane, and not even whether it is space.
+One can match them. If the names are chosen well, *the line and the plane have the same table of sums*, and so has space. Somebody who may only ask for sums can never find out where they live.
 :::
 
 ::drills lists
@@ -97,7 +99,7 @@ One can match them. Somebody who may only ask for sums can never find out whethe
 
 Let us see what such an $h$ looks like. Let $v=h(1)$. Then $h(2)=2v$ and $h(\frac12)=\frac12v$, and for each fraction $q$ we get $h(q)=qv$. If $h$ were continuous, then $h(x)=xv$ for all real $x$, since every real number is a limit of fractions. But then all values would lie on one straight line through $0$, and $h$ would miss most of the plane.
 
-So $h$ sends the fractions [evenly along one line][^dense], and the other numbers somewhere else. Already in the beginning above, tiny numbers belong to far points: $(7,-5)$ goes to $7-5\sqrt2=-0.071\dots$
+So $h$ sends the fractions [evenly along one line][^dense], and the other numbers somewhere else. The same happened with the first points above. Tiny numbers belong to points that are far from $0$: $(7,-5)$ goes to $7-5\sqrt2=-0.071\dots$
 
 [^dense]: The fractions come near every real number, and $h$ keeps them on the line through $v$. An irrational number may go to a point far away from this line, although fractions as near as you like stay on it.
 
@@ -181,6 +183,11 @@ Consider the systems of endless lists of different elements of $X$, such that no
 Let $R$ be the set of the elements of $X$ that occur in no list of $S$. If $R$ were infinite, it would contain an endless list, and this could be added to $S$. So $R$ is finite. As $X$ is infinite, $S$ contains at least one list. Put the elements of $R$ in front of it. Now $X$ is cut completely into endless lists.
 
 Match two copies of each list $x_0,x_1,x_2,\dots$ with this list: $x_n$ of the first copy with $x_{2n}$, and $x_n$ of the second copy with $x_{2n+1}$. All this together is a bijection from two copies of $X$ to $X$.
+:::
+
+:::note
+![wild]
+For the next problem: some points of the graph. The large dots belong to fractions, and they lie on one straight line. The small ones belong to numbers $a+b\sqrt2$ with $b\neq0$.
 :::
 
 :::write wild proof | How wild a function of sums can be

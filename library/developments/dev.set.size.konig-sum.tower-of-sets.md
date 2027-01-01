@@ -23,11 +23,11 @@ To decide this we need a new kind of diagonal. So far each *row* had a place of 
 
 Six people belong to three families. Persons $1$ and $2$ form the first family, person $3$ alone the second, and $4,5,6$ the third. Each person writes down a word of three letters. The first letter must be $a$, $b$ or $c$, the second $d$ or $e$, and the third $u$, $v$, $w$ or $x$. Can the families arrange it so that every possible word is written?
 
-Of course not, since there are $3\cdot2\cdot4=24$ words. But forget the counting, and look for a word that nobody writes, *with one glance at each family*.
+Of course not, since there are $3\cdot2\cdot4=24$ words. But forget the counting, and look for a word that nobody writes, *with one glance at each family*. Below, the orange word is such a word. Press the letters to change them, and try to have it written by somebody.
 
 ::live set-size/columns
 
-The first family has two members, and there are three first letters. So one of the first letters is written by nobody *in this family*. Others may write it, but that does not matter. In the same way the second family leaves out a second letter, and the third family a third letter. Put these three letters together. The word differs from those of the first family in the first letter, from that of the second family in the second letter, and from those of the third family in the third.
+As soon as somebody writes the word, another one is missing. How is it found? The first family has two members, and there are three first letters. So one of the first letters is written by nobody *in this family*. Others may write it, but that does not matter. In the same way the second family leaves out a second letter, and the third family a third letter. Put these three letters together. The word differs from those of the first family in the first letter, from that of the second family in the second letter, and from those of the third family in the third.
 
 Nothing in this needs six people or three families. It only needs that each family is *too small for its own column*.
 
@@ -68,13 +68,21 @@ The sum has one element for each $i$, so it has the size of $I$. An element of t
 
 ## What the line is not made of
 
-A list of countable sets makes [only a countable set](/read/dev.set.match.next-fraction.no-fraction-twice). So the line is not a union of countably many countable sets. But perhaps there are sets that are larger than any list and still smaller than the line. Could countably many of *these* make up the line?
+Colour every point of a square dark or light, in any way, as wildly as you like. *Then there are as many dark points, or as many light points, as points in the whole square.* One glance at the vertical lines is enough.
 
-Suppose that $\mathbb R=X_0\cup X_1\cup X_2\cup\dots$ and that every $X_n$ is smaller than $\mathbb R$. Give *the line itself* to each of them as a partner: $Y_n=\mathbb R$. By König's inequality the sum of the $X_n$ is smaller than the product $\mathbb R\times\mathbb R\times\dots$, which consists of the sequences of real numbers. But these are as many as the real numbers. So the sum is smaller than $\mathbb R$, and yet it should cover $\mathbb R$. This is impossible.
+:::figure colours
+On the left, one vertical line is dark from end to end. On the right there is no such line. So every vertical line has a light point, and one is marked on each of those drawn.
+:::
+
+If some vertical line is dark throughout, the dark points contain a whole segment. If there is no such line, every vertical line has a light point. Choose one on each. Points on different lines are different, so there are at least as many light points as vertical lines, and these are as many as the points of a side. And [a side has as many points as the square](/read/dev.set.size.continuum.weaving-two-decimals).
+
+A point of the square has two coordinates, one for each colour. What if there are endlessly many colours, one for each natural number? Then we should like to have points with endlessly many coordinates. But we do have them. The sequences of real numbers are as many as the real numbers. So let us colour the *sequences* $(y_0,y_1,y_2,\dots)$ with the colours $0,1,2,\dots$
+
+For each $n$ look only at the sequences of the colour $n$, and only at their member $y_n$. If for some $n$ every real number occurs there, then there are at least as many sequences of this colour as real numbers, and more there cannot be. If this happens for no $n$, each colour $n$ leaves out some real number $y_n$. Choose one for each $n$. Then the sequence $(y_0,y_1,y_2,\dots)$ of these numbers has none of the colours, although every sequence has one. This is König's proof, and every colour has the line itself as its partner.
 
 > If the line is cut into countably many parts, one of the parts is as large as the line.
 
-[It does not matter][^ch] whether there are sizes between the list and the line. If there are none, the assertion follows from the first sentence of this section. If there are some, the line still cannot be put together from countably many such sets.
+We knew already that not all parts can be countable, since a list of countable sets makes [only a countable set](/read/dev.set.match.next-fraction.no-fraction-twice). But perhaps there are sets that are larger than any list and still smaller than the line. [It does not matter][^ch]. The line cannot be put together from countably many of these either.
 
 [^ch]: Whether there are any cannot be decided from the usual axioms. They forbid some possibilities, however. This is one of them.
 
@@ -88,9 +96,11 @@ In the last proof only one thing was special to the line: that it has no more se
 
 For the proof give $X$ itself as a partner to every part. The sum of the parts covers $X$, and it is smaller than the product $X\times X\times\dots$, the set of the sequences.
 
-The natural numbers are such a union, of sets with one element each. So this is the true reason why sequences enlarge $\mathbb N$. It is not that $\mathbb N$ is small. Are there large sets of this kind? One can build them. Let
+The natural numbers are such a union, of sets with one element each. So here is a reason why sequences enlarge $\mathbb N$, and it does not say that $\mathbb N$ is small. Are there [large sets of this kind][^cof]? One can build them. Let
 $$X_0=\mathbb N,\quad X_1=\mathcal P(X_0),\quad X_2=\mathcal P(X_1),\quad\dots$$
 Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the union of all storeys. No storey is as large as the tower, since the next storey is larger and also belongs to it.
+
+[^cof]: *The usual name.* The size of an infinite set that is made of countably many smaller ones is said to have *countable cofinality*. The size of the tower that we are going to build is called $\beth_\omega$, "beth omega".
 
 [^tower]: ![tower]
   Every storey consists of all subsets of the one below. The second storey, $X_1$, is as large as the line. There is no top storey.
@@ -138,18 +148,6 @@ By the bijection, each real number *is* a sequence. Look for a sequence that is 
 Let $F$ be a bijection from $\mathbb R$ to the set of all sequences of real numbers. Suppose that no $X_n$ has the size of $\mathbb R$. Then $X_n$ is smaller than $\mathbb R$, and there is no surjective map $X_n\to\mathbb R$.
 
 For each $n$ consider the map that sends $x\in X_n$ to the $n$-th member of the sequence $F(x)$. It is not surjective. So choose a real number $y_n$ that is not a value. Let $y=(y_0,y_1,y_2,\dots)$. As $F$ is surjective, there is a real number $x$ with $F(x)=y$. This $x$ lies in some $X_n$. Then $y_n$ is the $n$-th member of $F(x)$, although $y_n$ was no such value. This is a contradiction.
-:::
-
-:::write two-parts proof | A square in two colours
-Every point of a square is coloured red or blue, in any way. Show without König's inequality that there are as many red points as points of the line, or as many blue points as points of the line.
-+++ hint
-Is there a vertical line on which all points of the square are red?
-+++
-If on some vertical line all points of the square are red, then the red points contain a whole segment. So there are at least as many as points of the line. And there are at most as many, since the square has only as many points as the line.
-
-If there is no such vertical line, then on each vertical line there is a blue point. Choose one on each. Different vertical lines have different blue points. So there are at least as many blue points as vertical lines that meet the square, and these are as many as the points of its side. Again there are not more.
-
-This is König's proof with two families. A sequence takes the place of the pair $(x,y)$ if there are countably many colours.
 :::
 
 ::problem x.set.match.calm

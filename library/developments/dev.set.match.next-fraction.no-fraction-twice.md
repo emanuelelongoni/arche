@@ -12,7 +12,7 @@ assumes: []
 Take the number $1$, and repeat one step for ever. From $x$ go to
 $$\frac1{2\lfloor x\rfloor+1-x},$$
 where $\lfloor x\rfloor$ is the largest integer that is not greater than $x$. From $1$ you come to $\frac1{2+1-1}=\frac12$, from $\frac12$ to $\frac1{0+1-\frac12}=2$, from $2$ to $\frac1{4+1-2}=\frac13$. Always [calculate with fractions][^calculator]. The walk begins with
-$$1,\ \frac12,\ 2,\ \frac13,\ \frac32,\ \frac23,\ 3,\ \frac14,\ \frac43,\ \frac35,\ \frac52,\ \frac25,\ \frac53,\ \frac34,\ 4,\ \dots$$
+$$\begin{gathered}1,\ \frac12,\ 2,\ \frac13,\ \frac32,\ \frac23,\ 3,\ \frac14,\\[6pt]\frac43,\ \frac35,\ \frac52,\ \frac25,\ \frac53,\ \frac34,\ 4,\ \dots\end{gathered}$$
 
 [^calculator]: *Not with decimals.* A computer that keeps about $16$ digits finds a number a hair below $3$ in the seventh place. Its whole part is $2$ and not $3$, and so the next number comes out as $0.4999\dots$ and not as $\frac14$. The walk is lost after seven steps.
 
@@ -20,7 +20,7 @@ $$1,\ \frac12,\ 2,\ \frac13,\ \frac32,\ \frac23,\ 3,\ \frac14,\ \frac43,\ \frac3
 If you go on for ever, will every positive fraction come? Will one of them come twice? Write down what you believe.
 :::
 
-You cannot wait and see. After a million steps nearly every fraction is still missing, and that proves nothing. Whoever wants to know has to say something about steps that nobody will ever make.
+You cannot wait and see. After a million steps even $\frac1{21}$ has not come, and that proves nothing. Whoever wants to know has to say something about steps that nobody will ever make.
 
 ## A place for everybody
 
@@ -51,13 +51,23 @@ So the positive fractions fit into one list. Is our question settled? Only half 
 
 ## Walking back
 
-The rule becomes clear when one sees where its numbers stand. Write $\frac11$ at the top, and give every fraction $\frac ab$ two children, on the left $\frac a{a+b}$ and on the right $\frac{a+b}b$. So one child keeps the numerator, the other keeps the denominator, and the sum takes the place that is left.
+Look once more at the walk of the opening. From time to time it meets a whole number. Cut it behind each of these:
+$$\begin{gathered}1\;\big|\;\tfrac12,\,2\;\big|\;\tfrac13,\,\tfrac32,\,\tfrac23,\,3\;\big|\\[4pt]\tfrac14,\,\tfrac43,\,\tfrac35,\,\tfrac52,\,\tfrac25,\,\tfrac53,\,\tfrac34,\,4\;\big|\;\dots\end{gathered}$$
+The pieces have $1$, $2$, $4$ and $8$ numbers. So let us give each number of one piece *two children* in the next piece. The first number gets the first two, the second number gets the two after them, and so on.
 
-:::figure tree
-The first four rows, numbered from left to right. Read them along the thread, and compare with the walk of the opening.
+:::pause
+Which are the children of $\frac23$, and which are those of $\frac32$? How could one find them without the walk?
++++
+In its piece $\frac23$ is the third number, so its children are the fifth and the sixth of the next piece, $\frac25$ and $\frac53$. The children of $\frac32$ are $\frac35$ and $\frac52$. Each time the sum of the two numbers, here $5$, takes the place of one of them. The first child keeps the numerator, and the second keeps the denominator.
 :::
 
-Now there are two questions. Does this tree contain every fraction exactly once? And does the rule really read its rows, in all of them?
+So far this is something that we have seen in fifteen numbers. But now we can build without the walk. Write $\frac11$ at the top, and give every fraction $\frac ab$ two children, on the left $\frac a{a+b}$ and on the right $\frac{a+b}b$.
+
+:::figure tree
+The first four rows, numbered from left to right. Along the thread one reads the walk of the opening.
+:::
+
+Now there are two questions. Does this tree contain every fraction exactly once? And does the rule really read its rows, all of them and not only the first four?
 
 For the first question one would like to look at the whole tree, and it has no end. So let us not begin at the top. *Take any fraction and walk back.* Take $\frac{22}7$. If it stands in the tree, whose child is it? A left child $\frac a{a+b}$ is smaller than $1$, and a right child $\frac{a+b}b$ is larger. So $\frac{22}7$ can only be a right child, and its parent can only be $\frac{22-7}7=\frac{15}7$. Going on like this, one comes to
 $$\frac{22}7,\ \frac{15}7,\ \frac87,\ \frac17,\ \frac16,\ \frac15,\ \frac14,\ \frac13,\ \frac12,\ \frac11 .$$
@@ -90,7 +100,7 @@ $$s\Bigl(\frac x{1+x}\Bigr)=\frac1{1-\frac x{1+x}}=1+x .$$
 This is the right child of the same parent.
 
 *From a right child.* The whole part of $1+x$ is $\lfloor x\rfloor+1$. So
-$$s(1+x)=\frac1{2\lfloor x\rfloor+2-x}=\frac1{1+\frac1{s(x)}}=\frac{s(x)}{1+s(x)} ,$$
+$$\begin{aligned}s(1+x)&=\frac1{2\lfloor x\rfloor+2-x}\\[4pt]&=\frac1{1+\frac1{s(x)}}=\frac{s(x)}{1+s(x)} ,\end{aligned}$$
 because $\frac1{s(x)}=2\lfloor x\rfloor+1-x$. This is the left child of $s(x)$.
 
 So if the rule leads from each parent to its right neighbour, it does the same [for the children][^next]. One row hands it down to the next.
@@ -110,13 +120,29 @@ Every fraction comes, and none comes twice. If you doubted the second half, that
 
 (The tree is due to Neil Calkin and Herbert Wilf, who published it [in 2000](https://doi.org/10.1080/00029890.2000.12005205), and the rule to Moshe Newman.)
 
-::live set-size/own-fraction
+:::pause
+Read only the denominators of the walk, one after the other. Then read only the numerators. What do you notice?
++++
+The denominators are $1,2,1,3,2,3,1,4,\dots$, and the numerators are $1,1,2,1,3,2,3,1,4,\dots$ *Each denominator is the next numerator.* The rule says so itself. With $m=\lfloor\frac ab\rfloor$ it leads
+$$\text{from }\ \frac ab\ \text{ to }\ \frac b{(2m+1)\,b-a} .$$
+This is in lowest terms if $\frac ab$ is, since a common divisor of $b$ and $(2m+1)b-a$ divides $a$ as well.
+:::
+
+So behind all the fractions there is one single row of whole numbers,
+$$1,1,2,1,3,2,3,1,4,3,5,2,5,3,4,1,5,\dots,$$
+and the walk reads in it each number together with its right neighbour. Every fraction comes exactly once. This now says: *take any two positive integers without a common divisor except $1$, in any order, and there is exactly one place in this row where they stand side by side in this order.* The row is called *Stern's diatomic sequence*, after Moritz Stern, who studied it in 1858. Its numbers also count something, and nobody would guess this from the walk. One of the problems at the end asks what it is.
 
 ## The way is a name
 
 How can one know that $\frac{22}7$ comes at place $519$? Nobody has walked there. Read its way from the top: six times to the left, then three times to the right. Write $0$ for left and $1$ for right, and it becomes the word $000000111$. Every fraction has such a word, and every word leads to one fraction.
 
 Now number the places row by row. In the row number $k$ stand $2^{k-1}$ fractions, and before this row there are $2^{k-1}-1$. So the row has the numbers from $2^{k-1}$ to $2^k-1$. If $n=2^{k-1}+j$ is one of them, then $j$ fractions stand to the left of it, and their $2j$ children stand to the left of its own. So its children have the numbers $2^k+2j=2n$ and $2n+1$. *In base two, a step to the left puts a $0$ behind the number and a step to the right puts a $1$.* At the top stands $1$. So the place of $\frac{22}7$ is a $1$ followed by its word: $1000000111$ in base two, and this is $512+7=519$.
+
+Try a fraction of your own. Then look for the one that comes last, among all those with numerator and denominator up to $40$.
+
+::live set-size/own-fraction
+
+The word of $\frac1{21}$ consists of twenty zeros. So its place is $2^{20}=1\,048\,576$, and a million steps were not quite enough. And the last one of your fractions is $40$. Its word consists of $39$ ones, which is the longest possible, and it comes at place $2^{40}-1$. At one step in each second this takes more than thirty thousand years.
 
 :::pause
 What in this calculation speaks of fractions?
@@ -134,14 +160,16 @@ Take any finite alphabet with at least two letters. The set of all finite words 
 
 ::live set-size/own-text
 
-This is the quickest way to see that a set is countable. One need not walk through anything. It is enough to say how one would *write down* an element.
+*So every book has its number already, also the one that nobody has written yet.* Nearly all the other numbers belong to nonsense, but this does no harm.
+
+And this is the quickest way to see that a set is countable. One need not walk through anything. It is enough to say how one would *write down* an element.
 
 - A finite sequence of natural numbers: write its members one after the other, with commas.
 - A finite set of natural numbers: write its members in their natural order.
 - A polynomial with integers as coefficients: write it as usual, $3x^2-x+7$.
 - A text in any language, a computer program, a proof: they are words already.
 
-It does no harm that most words are nobody's name, nor that a thing could be written in several ways. Agree on one of them.
+Nor does it do harm that a thing could be written in several ways. Agree on one of them.
 
 But every name is a *finite* word. An endless row of zeros and ones, a real number with all its digits: these are not names. [Do such things fit into a list](/read/dev.set.match.missing-set.never-on-the-list), if one is clever enough?
 
@@ -160,7 +188,7 @@ The union of countably many countable sets is countable.
 :::pause
 "Write a list of $X_0$, a list of $X_1$, and so on." Is this harmless?
 +++
-Each $X_m$ *has* a list. It has a great many, and we need one of them for each $m$. These are [infinitely many choices](/read/dev.set.maps.choice.hats-in-a-line), and if no rule makes them, one needs the axiom of choice, here for a sequence of sets. This is no pedantry. Without the axiom one cannot even prove that the line of all real numbers is *not* a union of countably many countable sets. We quote this.
+Each $X_m$ *has* a list. It has a great many, and we need one of them for each $m$. These are [infinitely many choices](/read/dev.set.maps.choice.hats-in-a-line), and if no rule makes them, one needs the axiom of choice, here for a sequence of sets. This is no pedantry. Without the axiom one cannot even prove that the line of all real numbers is *not* a union of countably many countable sets, if the other axioms are free of contradictions. We quote this.
 
 For the fractions there was a rule. The list of the row $q$ is $\frac1q,\frac2q,\frac3q,\dots$ If somebody gives you the lists themselves and not only the promise that there are some, nothing has to be chosen.
 :::
@@ -203,6 +231,26 @@ $$x=m+r=2\Bigl\lceil\frac1y\Bigr\rceil-1-\frac1y .$$
 For $y=\frac35$ we have $\frac1y=\frac53$, so $x=4-1-\frac53=\frac43$. This is right. For $y=1$ the formula gives $0$, and indeed nothing comes before $1$.
 
 *The same rule in a mirror.* If $\frac1y$ is not an integer, then $\lceil\frac1y\rceil=\lfloor\frac1y\rfloor+1$, and the formula says that $x$ is $1$ divided by the number that comes after $\frac1y$. The tree shows why. In every row $\frac1y$ stands as far from the right end as $y$ from the left end. So a step back from $y$ is a step forward from $\frac1y$, seen in the mirror.
+:::
+
+:::write coins proof | What the row counts
+There are coins of the values $1,2,4,8,16,\dots$, and you have *two* of each. Let $b(n)$ be the number of ways to pay the amount $n$ exactly. The amount $0$ is paid in one way, with no coin at all, so $b(0)=1$. The amount $4$ can be paid in three ways, as $4$, $2+2$ and $2+1+1$, so $b(4)=3$.
+
+Find $b(1),\dots,b(8)$. Then prove that the number at place $n$ of the walk is $\dfrac{b(n-1)}{b(n)}$.
++++ hint
+How many coins of the value $1$ can you use if the amount is odd? And if it is even? What is left to pay?
++++ hint
+The children of the number at place $n$ stand at the places $2n$ and $2n+1$.
++++
+The numbers $b(0),\dots,b(8)$ are $1,1,2,1,3,2,3,1,4$.
+
+*An odd amount $2n+1$* needs exactly one coin of the value $1$. What is left is $2n$, to be paid with the coins $2,4,8,\dots$, and this is the same as to pay $n$ with $1,2,4,\dots$ So $b(2n+1)=b(n)$.
+
+*An even amount $2n$ with $n\ge1$* needs none of these coins or both. So $2n$ or $2n-2$ is left for the larger coins, and $b(2n)=b(n)+b(n-1)$.
+
+Now look at the fractions $y_n=\frac{b(n-1)}{b(n)}$. At the top stands $y_1=\frac11$. Suppose that the place $n$ of the tree holds $y_n=\frac ab$, with $a=b(n-1)$ and $b=b(n)$. Then
+$$\begin{aligned}y_{2n}&=\frac{b(2n-1)}{b(2n)}=\frac a{a+b},\\[4pt]y_{2n+1}&=\frac{b(2n)}{b(2n+1)}=\frac{a+b}b,\end{aligned}$$
+because $2n-1=2(n-1)+1$. These are the two children, and they stand at the places $2n$ and $2n+1$. So $y_n$ stands at place $n$ for every $n$, and the walk reads the places in their order.
 :::
 
 ::problem x.set.size.figure-eights

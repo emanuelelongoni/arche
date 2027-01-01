@@ -49,25 +49,25 @@ for v in [v for r in rows for v in r]:
     assert v == x
     x = 1 / (2 * math.floor(x) + 1 - x)
 
-with Fig("tree", 330, 640) as f:
-    pos = [[(320 + 600 * ((j + .5) / len(r) - .5), 34 + 84 * i) for j in range(len(r))] for i, r in enumerate(rows)]
+with Fig("tree", 392, 640) as f:
+    pos = [[(320 + 604 * ((j + .5) / len(r) - .5), 36 + 100 * i) for j in range(len(r))] for i, r in enumerate(rows)]
     for i in range(3):
         for j, (a, b) in enumerate(pos[i]):
             for k in (0, 1):
                 c, d = pos[i + 1][2 * j + k]
-                f.line(a + (c - a) * .22, b + 24, c - (c - a) * .16, d - 24, "h")
+                f.line(a + (c - a) * .25, b + 27, c - (c - a) * .18, d - 32, "h")
     # The thread: along each row, and from its end to the beginning of the next one.
     for i, r in enumerate(pos):
         for (a, b), (c, d) in zip(r, r[1:]):
-            f.path(f"M{n1(a + 17)} {n1(b)}H{n1(c - 17)}", "l", ' style="stroke:var(--moss);stroke-width:2.4"')
+            f.path(f"M{n1(a + 19)} {n1(b)}H{n1(c - 19)}", "l", ' style="stroke:var(--moss);stroke-width:2.4"')
         if i < 3:
             (a, b), (c, d) = r[-1], pos[i + 1][0]
-            m = (b + d) / 2 - 2
-            f.path(f"M{n1(a + 17)} {n1(b)}C{n1(a + 60)} {n1(b)} {n1(a + 60)} {n1(m)} {n1(a)} {n1(m)}H{n1(c)}C{n1(c - 44)} {n1(m)} {n1(c - 44)} {n1(d)} {n1(c - 17)} {n1(d)}", "l", ' style="stroke:var(--moss);stroke-width:1.3" stroke-dasharray="2 5"')
+            m = (b + d) / 2 + 6
+            f.path(f"M{n1(a + 19)} {n1(b)}C{n1(a + 60)} {n1(b)} {n1(a + 60)} {n1(m)} {n1(a)} {n1(m)}H{n1(c)}C{n1(c - 44)} {n1(m)} {n1(c - 44)} {n1(d)} {n1(c - 19)} {n1(d)}", "l", ' style="stroke:var(--moss);stroke-width:1.5" stroke-dasharray="2 5"')
     n = 1
     for r, q in zip(rows, pos):
         for v, (a, b) in zip(r, q):
-            frac(f, a, b, v, 18); f.text(a, b + 33, str(n), size=11.5); n += 1
+            frac(f, a, b, v, 26); f.text(a, b + 42, str(n), size=17); n += 1
 
 # If s leads from x to y, it leads from a child of x to the next child, and on to the left child of y.
 with Fig("next", 126) as f:
@@ -277,6 +277,29 @@ with Fig("step", 168) as f:
         f.dot(x, y, "b" if i == 2 else "a")
     f.text(pts[2][0] + 25, pts[2][1] + 14, "_x_"); f.text(pts[0][0] + 24, pts[0][1] - 6, "_z_₁")
 
+with Fig("colours", 274, 640) as f:
+    # Light bands on a dark square. On the left they shrink to nothing at the line `gap`, so that this line is dark.
+    def bands(x, c, gap):
+        thin = 1 if gap is None else max(0, min(1, (abs(x - gap) - 6) / 70)) ** .5
+        for k in range(3):
+            mid, half = 40 + 76 * k + 12 * math.sin(.045 * x + 2.1 * k + c), (17 + 7 * math.sin(.07 * x + k + 2 * c)) * thin
+            yield mid - half, mid + half
+    for x0, c, gap in ((48, 0, 118), (360, 1.3, None)):
+        f.raw(f'<rect x="{x0}" y="14" width="232" height="232" style="fill:var(--canopy)"/>')
+        for k in range(3):
+            edge = [(x, *list(bands(x, c, gap))[k]) for x in range(0, 233, 4)]
+            assert all(0 <= u <= v <= 232 for _, u, v in edge)
+            f.path("M" + "L".join(f"{n1(x0 + x)} {n1(14 + y)}" for x, y in [(x, u) for x, u, _ in edge] + [(x, v) for x, _, v in reversed(edge)]) + "Z", "", ' style="fill:var(--moss-soft)"')
+        if gap:
+            assert all(u == v for u, v in bands(gap, c, gap))
+            f.path(f"M{x0 + gap} 4V256", "l", ' style="stroke:var(--other);stroke-width:3.5"')
+        else:
+            for n in range(9):
+                x = 20 + 24 * n
+                lo, hi = list(bands(x, c, gap))[(2 * n + n // 3) % 3]
+                f.path(f"M{x0 + x} 4V256", "l", ' style="stroke:var(--other);stroke-width:1.4"')
+                f.raw(f'<circle cx="{x0 + x}" cy="{n1(14 + (lo + hi) / 2)}" r="7" style="fill:var(--other)"/>')
+
 with Fig("tower", 188) as f:
     for n in range(4):
         w = 44 + 48 * n
@@ -318,8 +341,17 @@ with Fig("border", 276, 640) as f:
     for u, v, w, h in ((x + a + 3, y0 - a, b, a), (x, y0 - a - b - 3, a, b), (x + a + 3, y0 - a - b - 3, b, b)):
         f.raw(f'<rect x="{u}" y="{v}" width="{w}" height="{h}" style="fill:var(--moss-soft)"/>')
     for (u, v), t in (((x + a / 2, y0 - a / 2), "_Y_ × _Y_"), ((x + a + 3 + b / 2, y0 - a / 2), "_Z_ × _Y_"), ((x + a / 2, y0 - a - b / 2 + 2), "_Y_ × _Z_"), ((x + a + 3 + b / 2, y0 - a - b / 2 + 2), "_Z_ × _Z_")):
-        if t == "_Y_ × _Y_": f.raw('<g style="--ink:var(--air)">')
         f.text(u, v + 5, t, size=17)
-        if t == "_Y_ × _Y_": f.raw("</g>")
+        if t == "_Y_ × _Y_": f.out[-1] = f.out[-1].replace('style="', 'style="fill:var(--moss-soft);')
     f.text(x + a / 2, y0 + 26, "_Y_", size=18); f.text(x + a + b / 2, y0 + 26, "_Z_", size=18)
     f.text(x - 20, y0 - a / 2 + 5, "_Y_", size=18); f.text(x - 20, y0 - a - b / 2 + 5, "_Z_", size=18)
+
+with Fig("wild", 250) as f:
+    # f(a + b sqrt 2) = a, for fractions a and b with denominators up to 5.
+    some = sorted({Q(n, d) for d in range(1, 6) for n in range(-4 * d, 4 * d + 1)})
+    X, Y = lambda x: 128 + 74 * x, lambda y: 125 - 74 * y
+    f.line(8, 125, 248, 125, "h"); f.line(128, 5, 128, 245, "h")
+    at = [(a + b * math.sqrt(2), a) for a in some for b in some if b]
+    f.path("".join(f"M{n1(X(x))} {n1(Y(a))}h.1" for x, a in at if abs(x) < 1.6 and abs(a) < 1.6), "l", ' style="stroke:var(--ink-3);stroke-width:2.2;stroke-linecap:round"')
+    for a in some:
+        if abs(a) < 1.6 and a.denominator <= 4: f.dot(X(a), Y(a), "a", 4)

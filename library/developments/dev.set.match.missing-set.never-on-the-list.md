@@ -13,7 +13,9 @@ A game with a pencil. In each of six rounds I write a row of six signs, and each
 
 ::live set-size/row-game
 
-Play it until you know how never to lose. Then let the game have no end. In every round I write a whole endless row of zeros and ones, whichever I like, and you add one sign to yours.
+Play it until you know how never to lose. Then change sides, write the six rows yourself, and try to catch me.
+
+Now let the game have no end. In every round I write a whole endless row of zeros and ones, whichever I like, and you add one sign to yours.
 
 :::write guess line | All the rows there are
 I have as many rounds as there are natural numbers, and in each of them I may write any row. Can I write in such an order that every possible endless row is on my list one day?
@@ -22,6 +24,8 @@ I have as many rounds as there are natural numbers, and in each of them I may wr
 ## One place for each row
 
 You never need to look at my whole row. In round $1$ look only at the *first* sign of my first row, and write the other one. In round $2$ look at the second sign of my second row, and write the other one. In round $i$ it is [the sign number $i$ of my row number $i$][^diagonal]. At the end your row differs from my row number $i$ at the place $i$, and rows that differ at one place are different rows.
+
+It would not even help me to know your trick. Whatever I write at the place at which you look, you write the other sign.
 
 [^diagonal]: ![diagonal]
   Above, six rows. Below, the row that has the other sign at each marked place. The marked places lie on the *diagonal* of the table.
@@ -35,6 +39,8 @@ In other words, the set of these rows is infinite and it is not [countable](/rea
 :::recall guess
 However I choose the order, I miss a row. And it is not one lucky row that slips through: you can force it against every list.
 :::
+
+There is a trap here. *Each* row can be on my list, for I can even begin with it. So no row is hopeless. And yet no list has *all* of them.
 
 :::pause
 "Then I put the missing row at the top of my list, and all is well." What do you answer?
@@ -123,6 +129,8 @@ The real algebraic numbers form a countable set. So between any two real numbers
 :::
 
 This is a new kind of proof. To show that a thing of some kind exists, it is enough to know that there are too few of the other kind.
+
+In 1873 Charles Hermite had proved, with great effort, that the one number $e$ is transcendental. A year later Cantor showed in a few lines that there are transcendental numbers in every interval, and he did not look at any of them. This was his [first paper on the sizes of infinite sets](https://doi.org/10.1515/crll.1874.77.258). He did not yet have the diagonal and used another proof that an interval does not fit into a list.
 
 :::pause
 Does this proof name a transcendental number, or does it only say that there are some?

@@ -15,6 +15,26 @@ test("whoever writes the other sign on the diagonal wins the game with rows", as
   await expect(plate).toContainText("Round 1");
 });
 
+test("whoever writes the six rows never catches the page", async ({ page }) => {
+  await open(page, read("match.missing-set.never-on-the-list"));
+  const plate = page.locator(".plate").first();
+  await plate.getByRole("button", { name: "you write the six rows" }).click();
+  await plate.getByRole("button", { name: /^Sign 1 of your row 1: 0/ }).click();
+  for (let i = 0; i < 6; i++) await plate.getByRole("button", { name: "Hand in the row" }).click();
+  await expect(plate).toContainText("My row is none of yours.");
+  await expect(plate.locator(".rowgame__own b").first()).toHaveText("0");
+});
+
+test("a clash is moved on by each repair until it reaches the edge", async ({ page }) => {
+  await open(page, read("match.two-parts.disc-and-square"));
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("Two numbers go to 1.");
+  await plate.getByRole("button", { name: "2 uses f" }).click();
+  await expect(plate).toContainText("Two numbers go to 3.");
+  for (const n of [4, 6]) await plate.getByRole("button", { name: `${n} uses f` }).click();
+  await expect(plate).toContainText("The clash has reached the edge.");
+});
+
 test("two figures of one's own are cut anew", async ({ page }) => {
   await open(page, read("match.two-parts.disc-and-square"));
   const plate = page.locator(".plate", { has: page.getByRole("group", { name: "The left figure" }) });
@@ -31,6 +51,13 @@ test("a small square across a line of the board is torn into parts", async ({ pa
   for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("lies in one of the hundred fields");
   await expect(plate.locator(".weave__both")).toHaveText("0.315432");
+  // The mark of the segment leads back into the square: a hundredth more is one field higher, or the foot of the next column.
+  await plate.getByRole("slider", { name: "The mark on the segment" }).focus();
+  for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
+  await expect(plate).toContainText("39 of 100 fields");
+  await page.keyboard.press("ArrowRight");
+  await expect(plate.locator(".weave__both")).toHaveText("0.405432");
+  await expect(plate.locator(".weave__digits")).toContainText("x = 0.453");
 });
 
 test("the walkers are equally high before they have changed places", async ({ page }) => {

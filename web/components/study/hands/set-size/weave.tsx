@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Grip } from "../kit";
 import { clamp } from "../numbers";
-import { fields, three, weave } from "./weaving";
+import { fields, three, unweave, weave } from "./weaving";
 import "./size.css";
 
 const S = 260;
@@ -16,10 +16,21 @@ const KINDS = ["w0", "w1", "w2", "w3"];
 /** A point of the square and its place on the side: the decimals of its two numbers, woven. */
 export default function Weave() {
   const svg = useRef<SVGSVGElement>(null);
+  const seg = useRef<SVGSVGElement>(null);
   const [[x, y], put] = useState([333, 142]);
-  const go = (a: number, b: number) => put([clamp(Math.round(a), 0, 999), clamp(Math.round(b), 0, 999)]);
+  const [pulled, setPulled] = useState(false); // whether the mark was moved last, and not the point
+  const go = (a: number, b: number) => {
+    put([clamp(Math.round(a), 0, 999), clamp(Math.round(b), 0, 999)]);
+    setPulled(false);
+  };
+  const pull = (v: number) => {
+    put(unweave(clamp(Math.round(v), 0, 999999)));
+    setPulled(true);
+  };
   const t = weave(x, y);
   const at = fields(x, y);
+  const full = Math.floor(+t / 1e4); // the fields that lie wholly behind the mark
+  const [col, row] = [Math.floor(full / 10), full % 10];
   const colour = ({ p, q }: (typeof at)[number]) => KINDS[2 * (p.d - at[0].p.d) + (q.d - at[0].q.d)];
   const kind = `x is 0.${three(x)}, y is 0.${three(y)}, woven 0.${t}`;
   return (
@@ -27,7 +38,8 @@ export default function Weave() {
       <div className="duo">
         <svg ref={svg} viewBox="0 0 280 280" className="art art--square" role="group" aria-label="A square with a movable point">
           <rect className="weave__board" x={L} y={T} width={S} height={S} />
-          {at.map((f) => (
+          {pulled && <path className="weave__full" d={`M${X(0)} ${Y(0)}V${Y(1000)}H${X(100 * col)}V${Y(100 * row)}H${X(100 * col + (row && 100))}V${Y(0)}Z`} />}
+          {at.map((f) => !pulled && (
             <rect key={f.at} className={colour(f)} x={X(f.p.from)} y={Y(f.q.to)} width={(S * (f.p.to - f.p.from)) / 1000} height={(S * (f.q.to - f.q.from)) / 1000} />
           ))}
           {Array.from({ length: 9 }, (_, i) => (
@@ -52,19 +64,23 @@ export default function Weave() {
           </p>
           <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
             <p>
-              {at.length === 1
+              {pulled
+                ? `As much of the square is filled as of the segment: ${full} of 100 fields. ${row === 9 ? "The next field lies at the foot of the next column." : "Each column is filled from its foot to its top."}`
+                : at.length === 1
                 ? "The small square around the point lies in one of the hundred fields. So all its points come into one hundredth of the segment. Move it across a line."
                 : `The small square around the point lies in ${at.length === 2 ? "two" : "four"} fields. Its parts, each in its own colour, come into ${at.length === 2 ? "two" : "four"} different hundredths of the segment.`}
             </p>
           </div>
         </div>
       </div>
-      <svg viewBox="0 0 640 66" className="art" role="img" aria-label={`The segment from 0 to 1, marked at 0.${t}`}>
+      <svg ref={seg} viewBox="0 0 640 66" className="art weave__seg" role="group" aria-label="The segment from 0 to 1, with a movable mark">
         <rect className="weave__board" x={SL} y={SY - 9} width={SEG} height={18} />
-        {at.map((f) => (
+        {pulled && <rect className="weave__full" x={SL} y={SY - 9} width={6 * full} height={18} />}
+        {at.map((f) => !pulled && (
           <rect key={f.at} className={colour(f)} x={SL + 6 * f.at} y={SY - 14} width={6} height={28} />
         ))}
         <path className="weave__mark" d={`M${SL + (SEG * +t) / 1e6} ${SY - 20}V${SY + 20}`} />
+        <Grip svg={seg} x={SL + (SEG * +t) / 1e6} y={SY} now={+t} min={0} max={999999} says={`0.${t}`} kind="a" label="The mark on the segment" move={(a) => pull(((a - SL) / SEG) * 1e6)} nudge={(d) => pull(+t + 1e4 * d)} />
         <text x={SL} y={SY + 38}>
           0
         </text>

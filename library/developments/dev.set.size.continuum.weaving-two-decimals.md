@@ -14,6 +14,8 @@ To say where a point of a square lies, one needs two numbers. For a point of its
 Now take two numbers between $0$ and $1$, for example $\frac13$ and $\frac17$, and *weave* their decimals. Take one digit from the first, one from the second, one from the first, and so on. From $0.3333\dots$ and $0.1428\dots$ one gets
 $$0.31343238\dots$$
 
+Move the point of the square. Then take hold of the mark on the segment below it, and pull it slowly from $0$ to $1$.
+
 ::live set-size/weave
 
 :::write guess line | More, or equally many?
@@ -26,7 +28,7 @@ In 1877 Georg Cantor sent Richard Dedekind a proof of what we are going to show.
 
 Let the square consist of the points $(x,y)$ with $0\le x<1$ and $0\le y<1$, and let the side be the set of the numbers $t$ with $0\le t<1$. Some numbers have [two decimals](/read/dev.set.numbers.unique.three-books), such as $0.5000\dots=0.4999\dots$ We forbid those that end in nines for ever. Then each number has exactly one.
 
-From the woven number one gets $x$ back from the digits at the odd places, and $y$ from the others. So different points of the square go to different points of the side. *The square is not larger than its side.*
+Can the *number* that we have woven come from another pair? Its decimal does not end in nines for ever, for then those of $x$ and of $y$ would do so too. So it is the one decimal of this number that is allowed. Its digits at the odd places give $x$ back, and the others give $y$. So different points of the square go to different points of the side. *The square is not larger than its side.*
 
 :::pause no
 Does every point of the side come from a point of the square? Try $\frac1{11}=0.090909\dots$
@@ -34,7 +36,9 @@ Does every point of the side come from a point of the square? Try $\frac1{11}=0.
 No. To get $\frac1{11}$ one would need $x=0.000\dots$ and $y=0.999\dots$, and this decimal is forbidden. (It would mean $y=1$, a point that does not belong to our square.) So weaving is injective, and it is not a bijection.
 :::
 
-One can mend this, and a problem at the end shows an elegant way. But nobody has to. In the other direction there is a map that needs no idea at all: $x\mapsto(x,0)$. So each of the two sets fits into the other, and [two injective maps are enough](/read/dev.set.match.two-parts.disc-and-square).
+Cantor, too, had begun with weaving, and it was Dedekind who showed him that some numbers are never reached. He had to [find another proof](https://doi.org/10.4169/amer.math.monthly.118.03.198). (One can also mend the weaving itself. A problem at the end shows an elegant way.)
+
+Today nobody has to mend anything. In the other direction there is a map that needs no idea at all: $x\mapsto(x,0)$. So each of the two sets fits into the other, and [two injective maps are enough](/read/dev.set.match.two-parts.disc-and-square).
 
 > A square has exactly as many points as its side.
 
@@ -44,7 +48,11 @@ And the whole line? By $x\mapsto\frac{x}{1+|x|}$ it is squeezed [between $-1$ an
   The numbers $0,\pm1,\pm2,\dots$ and their places between $-1$ and $1$. If $x$ is positive, its place is $1-\frac1{1+x}$, so it grows with $x$ and never reaches $1$.
 
 :::recall guess
-Both numbers can be read off, so the square has no more points than its side. Look at the colours above for the price: neighbours in the square need not be neighbours on the side.
+Both numbers can be read off, so the square has no more points than its side. The price is *nearness*. When you pulled the mark a little further, the point jumped from the top of one column to the foot of the next. And the small square around a point was torn into pieces that lie far apart on the segment.
+:::
+
+:::note
+*And what is kept?* Pull the mark to $0.37$, and $37$ of the hundred fields are filled. To each hundredth of the segment belongs one field, a hundredth of the square. With more digits the pieces are smaller, and the same is true. So weaving tears neighbours apart, but it turns length into area.
 :::
 
 ::drills weaving
@@ -58,7 +66,7 @@ $$|\mathbb R|=|\mathcal P(\mathbb N)|.$$
 
 [^list]: One question for each fraction, and the fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). So the answers form an endless row of yes and no.
 
-Now this is a test. *A set of things is not larger than the line if each thing is known from a list of yes-or-no answers.*
+Now this is a test. *A set of things is not larger than the line if each thing is known from a list of yes-or-no answers.* Think of the game in which one has to guess a thing by twenty questions, and let it go on for ever.
 
 Take the sequences $(x_0,x_1,x_2,\dots)$ of real numbers. Each member is known from a list of answers. So the sequence is known from a list of lists, that is, from [a table][^table]. And the places of a table fit into one list. So one list of answers is enough for the whole sequence, and there are no more sequences of real numbers than real numbers.
 
@@ -105,9 +113,7 @@ Only $\mathbb N^{\mathbb N}$ has not been mentioned. It contains the rows of zer
 
 ## Why a square is not a line all the same
 
-If all that counts is the number of points, a square, its side and space are the same. Yet nobody would take one for the other. What is lost is *nearness*. Weaving tears neighbours apart: cross a line of the board, and you jump to another part of the segment.
-
-Could a cleverer map avoid this? Let us ask for a map from the square to the line that is injective *and* continuous. Think of it as a height that is given to each point of the square. Then no two points may be equally high.
+If all that counts is the number of points, a square, its side and space are the same. Yet nobody would take one for the other. Weaving tore neighbours apart. Could a cleverer map avoid this? Let us ask for a map from the square to the line that is injective *and* continuous. Think of it as a height that is given to each point of the square. Then no two points may be equally high.
 
 Here is such a country. Two walkers want to change places.
 
@@ -122,7 +128,7 @@ Let $f$ be a continuous function on a space $X$ with real values. If two points 
 In a square two points can change places without meeting: let both run [half way round a circle][^circle]. So no continuous function from the square to the line is injective, however cleverly it is made. On a line two points cannot pass each other. *This is the difference between a line and a square, and no counting can see it.*
 
 [^circle]: ![circle]
-  Two opposite points of a circle change places. They are at opposite points all the time. So on a circle, too, every continuous function takes some value twice.
+  Two opposite points of a circle change places. They are at opposite points all the time. So every continuous function on a circle has the same value at some two *opposite* points. If the temperature along the equator changes continuously, there are at every moment two opposite places on it that are equally warm.
 
 :::pause
 There is a continuous map from the segment that [reaches every point of the square](/read/dev.top.compact.peano-curve.yes-and-no). Does this contradict what we have found?

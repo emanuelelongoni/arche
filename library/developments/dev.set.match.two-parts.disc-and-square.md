@@ -11,7 +11,7 @@ assumes: []
 
 A disc and a square, drawn on paper. The disc fits into the square, and if one makes the square smaller, it fits into the disc. Can one cut the disc into two parts, and the square into two parts, so that each part of the disc is [a copy of one part of the square][^copy], perhaps on another scale?
 
-[^copy]: *What is allowed.* A part may be moved and may be made larger or smaller as a whole. That is what "on another scale" means. If one had to keep the sizes, the question would be another one, and much harder, even for a disc and a square with equal areas.
+[^copy]: *What is allowed.* A part may be moved and may be made larger or smaller as a whole. That is what "on another scale" means. If one had to keep the sizes, the question would be another one, and much harder. Alfred Tarski asked it in 1925 for a disc and a square with equal areas. Miklós Laczkovich [proved in 1990](https://doi.org/10.1515/crll.1990.404.77) that finitely many parts are enough, but his proof needs an enormous number of them. We quote this.
 
 The parts may be as ragged as you like, and they may consist of many pieces. But there are only two of each. And the square has corners, while the disc has none.
 
@@ -31,12 +31,11 @@ So let us build a bijection $h:X\to Y$ from what we have. For each $x$ there are
 
 *First attempt.* Whoever can go back goes back. The others, who are not values of $g$, must use $f$.
 
-Then every $y$ gets a partner, since $g(y)$ goes back to it. But some get two. Try it with the simplest example: $X$ and $Y$ are two copies of $0,1,2,\dots$, and both maps lead [from $n$ to $n+1$][^ladder]. All go back except $0$. So $1$ goes to $0$, $2$ to $1$, $3$ to $2$. But $0$ has to use $f$ and goes to $1$ too.
+Then every $y$ gets a partner, since $g(y)$ goes back to it. But some get two. Try it with the simplest example: $X$ and $Y$ are two copies of $0,1,2,\dots$, and both maps lead from $n$ to $n+1$. All go back except $0$. So $1$ goes to $0$, $2$ to $1$, $3$ to $2$. But $0$ has to use $f$ and goes to $1$ too. Press a number above, and it takes its other partner. Can you get rid of the clash?
 
-[^ladder]: ![ladder]
-  Above $X$, below $Y$. Falling arrows are $f$, rising ones $g$. Strong are those that are used in the end: the even numbers use $f$, and the odd ones go back.
+::live set-size/repairs
 
-*Repair.* We cannot send $0$ anywhere else, so $2$ must give way. It has another partner, $f(2)=3$. But $4$ goes back to $3$. So $4$ must give way as well, and goes to $5$. Then $6$ must give way.
+*One repair after another.* We cannot send $0$ anywhere else, so $2$ must give way. It has another partner, $f(2)=3$. But $4$ goes back to $3$. So $4$ must give way as well, and goes to $5$. Then $6$ must give way.
 
 :::pause
 This never ends. Is that bad?
@@ -44,9 +43,12 @@ This never ends. Is that bad?
 No. We need not carry out the repairs one after the other. We can say at once who is concerned: $0,2,4,6,\dots$ They all use $f$, and all others go back. Now $h$ exchanges $0$ with $1$, $2$ with $3$, $4$ with $5$, and nobody clashes any more.
 :::
 
-Do the same for any two maps. Let $A_0$ be the set of all $x$ that are not values of $g$. They must use $f$. This drives away those who wanted to go back to the same partners, and these are the elements $g(f(x))$ with $x\in A_0$. Call their set $A_1$. They drive away the elements $g(f(x))$ with $x\in A_1$, and so on. Let
+So [the repaired map][^ladder] is very simple, although the way to it had no end. Do the same for any two maps. Let $A_0$ be the set of all $x$ that are not values of $g$. They must use $f$. This drives away those who wanted to go back to the same partners, and these are the elements $g(f(x))$ with $x\in A_0$. Call their set $A_1$. They drive away the elements $g(f(x))$ with $x\in A_1$, and so on. Let
 $$X_1=A_0\cup A_1\cup A_2\cup\dots$$
 be the set of all who are ever forced to use $f$, and let $X_2$ contain all others. *Whoever is in $X_1$ uses $f$, and whoever is in $X_2$ goes back.*
+
+[^ladder]: ![ladder]
+  Above $X$, below $Y$. Falling lines are $f$, rising ones $g$. Strong are those that are used in the end: the even numbers use $f$, and the odd ones go back.
 
 Is this a bijection? Everybody in $X_2$ can go back, since $A_0$ lies in $X_1$. Now take any $y\in Y$ and look for its partners. There are two candidates.
 
@@ -61,6 +63,10 @@ Let $f:X\to Y$ and $g:Y\to X$ be injective. Then $X$ can be divided into two par
 
 :::atom set.size.schroeder-bernstein | The theorem of Cantor, Schröder and Bernstein
 If $|X|\le|Y|$ and $|Y|\le|X|$, then $|X|=|Y|$. In words: two sets that fit into each other have the same size.
+:::
+
+:::note
+*Three names, and a fourth.* Cantor stated the theorem without a proof. The proof of Ernst Schröder had a gap. Felix Bernstein found a correct one in 1897, as a young student. Richard Dedekind had written one down ten years before, and had not published it.
 :::
 
 From now on nobody has to write down a matching in order to show that two sets have the same size. Two injective maps are enough, and they are often easy to find. And nothing has been chosen anywhere: the parts are given by a rule.
@@ -82,6 +88,8 @@ On the left the disc, on the right the square. The dark parts are equal. The lig
 
 What is the light part of the disc? It consists of the [four-cornered frames][^frames] between each square and the disc inside it, and of the point $0$. Enlarge it, and every frame moves to the place of the next larger one. The outermost frame of the disc becomes the corners of the square. So *the corners come from the inside*. They were in the disc all the time, in endless supply.
 
+Go once from the square to the disc, and it is the old trick of a hotel with endlessly many rooms, in which every room is taken. The four large corners are a new guest. So every frame moves inwards by one size and makes [room for one more](/read/dev.set.size.square.blind-to-the-plane). As there is no smallest frame, nobody is left without a place.
+
 [^frames]: Each frame consists of four corner pieces that touch at the points where the disc touches the square. To which part belong the circles and the edges of the squares? The rule has decided it: a point of the disc that is in the small square belongs to it, with its edge.
 
 :::recall guess
@@ -93,6 +101,10 @@ Check it with areas. The disc has the area $\pi$ and the square $4$. How large a
 +++
 The four outermost segments have together the area $\pi-2$, because the square in the disc has the area $c^2\cdot4=2$. Each following group has half the area of the one before. So the dark part has the area $(\pi-2)(1+\frac12+\frac14+\dots)=2\pi-4$. For the light part of the disc remain $\pi-(2\pi-4)=4-\pi$. Enlarged by the factor $\sqrt2$, it has twice the area, $8-2\pi$. And $(2\pi-4)+(8-2\pi)=4$.
 :::
+
+The picture shows more than one example. Take any two injective maps $f:X\to Y$ and $g:Y\to X$. Then the sets
+$$X\supseteq g(Y)\supseteq g(f(X))\supseteq g(f(g(Y)))\supseteq\dots$$
+lie inside one another, like disc, square, disc, square. What is in the first set but not in the second is $A_0$. What is in the third but not in the fourth is $A_1$, and so on. These are the dark rings, and they use $f$. All the rest goes back. *So whoever remembers the picture remembers the proof.*
 
 What was special about discs and squares? Only that each can be fitted into the other. Choose two figures of your own.
 
@@ -155,7 +167,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write memory proof | From memory
-Let $f:X\to Y$ and $g:Y\to X$ be injective. Prove that there is a bijection $X\to Y$.
+Two sets $X$ and $Y$ and two injective maps $f:X\to Y$ and $g:Y\to X$ are given. Prove that there is a bijection $X\to Y$.
 +++ hint
 Who must use $f$ in any case? Who must then use $f$ as well?
 +++

@@ -95,7 +95,7 @@ theorem square_values :
   rw [Nat.card_eq_fintype_card]
   decide +kernel
 
-/-- One generator allows only two homomorphisms. -/
+/-- One generator allows at most two homomorphisms. -/
 theorem one_generator {G : Type*} [Group G] (g : G) (h : Subgroup.closure {g} = ⊤) :
     Finite (G →* ℤˣ) ∧ Nat.card (G →* ℤˣ) ≤ 2 := by
   simpa using at_most (fun _ : Fin 1 => g) (by simpa using h)

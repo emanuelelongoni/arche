@@ -151,8 +151,8 @@ theorem find_the_coefficients :
   simp only [quad_eval]
   refine ⟨by decide +kernel, by decide +kernel, by decide, by decide, by decide⟩
 
-/-- `dev.ring.free.values.do-values-decide/how-many-are-left`. The numbers `343, 49, 7, 1`. The same numbers `49`
-and `7` for all given values, and in every field three values at three different places belong to exactly one of
+/-- `dev.ring.free.values.do-values-decide/how-many-are-left`. The numbers `343, 49, 7, 1`. For any given value at `1`
+there are `49`, and for any given values at both `1` and `2` there are `7`. In every field three values at three different places belong to exactly one of
 these polynomials; for a prime `n` this applies to `ℤ/n`. -/
 theorem how_many_are_left :
     ({p : (ZMod 7)[X] | ∃ c, p = quad c}.ncard = 343 ∧

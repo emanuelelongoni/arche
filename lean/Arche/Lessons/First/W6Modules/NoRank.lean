@@ -42,7 +42,7 @@ theorem pair_basis (ps : p * s = 1) (qt : q * t = 1) (pt : p * t = 0) (qs : q * 
     exact add_mem (smul_mem _ _ (subset_span ⟨0, rfl⟩)) (smul_mem _ _ (subset_span ⟨1, rfl⟩))
   exact ⟨Basis.mk li sp, by simp, by simp⟩
 
-/-- "All finite numbers": if `R ≅ R²`, then one summand of `R^n`, `n ≥ 1`, is replaced by two. -/
+/-- "All positive finite numbers": if `R ≅ R²`, then one summand of `R^n`, `n ≥ 1`, is replaced by two. -/
 theorem add_one (e : R ≃ₗ[R] (Fin 2 → R)) (n : ℕ) (hn : 1 ≤ n) :
     Nonempty ((Fin n → R) ≃ₗ[R] (Fin (n + 1) → R)) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
@@ -84,7 +84,7 @@ theorem noRank (e : Basis ℕ K V) :
         Nonempty ((Fin n → Module.End K V) ≃ₗ[Module.End K V] (Fin (n + 1) → Module.End K V)) ∧
         Nonempty (Module.End K V ≃ₗ[Module.End K V] (Fin n → Module.End K V)) ∧
         Nonempty (Basis (Fin n) (Module.End K V) (Module.End K V))) ∧
-      -- a map out of `V` is the same as two maps, and each half is a copy of `V`
+      -- a linear map `f` from `V` to `V` corresponds to the pair `f s`, `f t`, and `s`, `t` map `V` onto the two halves
       (∀ g h : Module.End K V, ∃! f : Module.End K V, f * s = g ∧ f * t = h) ∧
       (Injective s ∧ LinearMap.range s = span K (Set.range fun i => e (2 * i))) ∧
       (Injective t ∧ LinearMap.range t = span K (Set.range fun i => e (2 * i + 1))) ∧

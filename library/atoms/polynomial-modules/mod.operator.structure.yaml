@@ -2,19 +2,19 @@ id: mod.operator.structure
 kind: statement
 cluster: polynomial-modules
 status: draft
-title: Operators and module structures over polynomials are the same thing
-gist: The action of the variable may be any operator, and it decides how every polynomial acts.
+title: Operators correspond to the compatible module structures over polynomials
+gist: Let the constants act on an R-module as given. Then the variable may act by any R-linear map of the module to itself, and this map decides how every polynomial acts.
 body: |-
   Let $R$ be a ring with $1$ and $M$ a left $R$-module.
 
-  1. Let $T$ be an operator on $M$. Under $p \cdot_T v = \sum_i a_i T^i(v)$ the additive group $M$ is a left $R[t]$-module $M_T$. This structure is compatible with the $R$-module structure, and $t \cdot_T v = T(v)$.
+  1. Let $T$ be an operator on $M$, that is, an $R$-linear map $M\to M$. Under $p \cdot_T v = \sum_i a_i T^i(v)$ the additive group $M$ is a left $R[t]$-module $M_T$. This structure is compatible with the $R$-module structure, and $t \cdot_T v = T(v)$.
   2. Suppose that a compatible $R[t]$-module structure on $M$ is given, written $(p, v) \mapsto pv$. Then $T(v) = tv$ defines an operator on $M$, and
   $$pv = \sum_i a_i T^i(v) \qquad \text{for every } p = \sum_i a_i t^i \in R[t] \text{ and } v \in M .$$
   3. The two assignments
   $$\Phi \colon T \mapsto M_T, \qquad \Psi \colon (\text{structure}) \mapsto (v \mapsto tv)$$
   between $\operatorname{End}_R(M)$ and the set of compatible $R[t]$-module structures on $M$ satisfy $\Psi \circ \Phi = \operatorname{id}$ and $\Phi \circ \Psi = \operatorname{id}$.
 
-  So the action of the indeterminate may be any operator, and it determines the action of every polynomial.
+  So in a compatible structure the action of the indeterminate may be any operator, and it determines the action of every polynomial.
 
   *Degenerate cases.* If $M = 0$, there is one operator and one compatible structure. This includes the case in which $R$ is the zero ring, because then $M = 0$.
 source:

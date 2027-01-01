@@ -8,13 +8,13 @@ namespace Arche.Developments.OneGenerator.Claim1
 
 /-!
 Certificate for the claim `m1` of `dev.mod.first.cyclic.one-element`, stated in the opening and in the
-section "What the walk forgets". The clock with `n` hours is `ZMod n`.
+section "What the walk forgets". The clock with `n ≥ 1` hours is `ZMod n`.
 -/
 
 /-- The integer multiples of `x` in `ℤ/n`. -/
 def multiples {n : ℕ} (x : ZMod n) : Set (ZMod n) := {h | ∃ r : ℤ, h = r • x}
 
-/-- A multiple depends only on the remainder of the integer. -/
+/-- A multiple depends only on the class of the integer modulo `n`. -/
 theorem mem_multiples {n : ℕ} (x h : ZMod n) : h ∈ multiples x ↔ ∃ r : ZMod n, h = r * x := by
   constructor
   · rintro ⟨r, rfl⟩

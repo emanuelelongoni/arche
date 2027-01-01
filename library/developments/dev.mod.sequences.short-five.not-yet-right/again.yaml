@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'A diagram'
+  ask: 'Two short exact sequences stand one above the other, and three maps lead down. What does it say that the diagram commutes?'
+  say: 'In each square the two ways along the arrows give the same result. With $f$, $g$ above, $f''$, $g''$ below and $\alpha$, $\beta$, $\gamma$ leading down this says $\beta(f(a)) = f''(\alpha(a))$ and $\gamma(g(b)) = g''(\beta(b))$. So one may go round a square on either side.'
+- part: 'Does anything die?'
+  ask: 'A map leads from one short exact sequence to another, and the squares commute. The outer maps are injective. How does one show that the middle map kills only $0$?'
+  say: 'Let it kill $b$. Go right: the image of $b$ is killed by the right map, so it is $0$. Go back to the left: by exactness $b$ comes from some $a$. Go down: the left map kills $a$, because the lower left arrow is injective. So $a = 0$ and $b = 0$.'
+- part: 'Is everything reached?'
+  ask: 'A map leads from one short exact sequence to another, and the squares commute. The outer maps are surjective. How does one solve $\beta(b) = b''$ for the middle map $\beta$?'
+  say: 'First get the class right: choose $b$ so that $\beta(b)$ and $b''$ have the same image on the right. Then the error $b'' - \beta(b)$ dies there, so it comes from the left. The left map is surjective, so one can repair $b$ by an element from the left, and the class stays right.'
+- part: 'What the ends do not say'
+  ask: 'A map leads from one short exact sequence to another. Do the two outer maps determine the middle one?'
+  say: 'No. There may be many middle maps that fit, and there may be none. And if both outer maps are $0$, the middle one need not be $0$: double everything on the clock with four hours. The theorem speaks only of a middle map that is given.'

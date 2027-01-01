@@ -3,11 +3,11 @@ kind: proof
 cluster: forced-maps
 status: draft
 title: When a map descends to a quotient
-gist: A map is constant on cosets of an ideal exactly when it kills that ideal.
+gist: A ring homomorphism is constant on the cosets of an ideal exactly when it sends the ideal to zero.
 body: |-
   *The idea*
 
-  The quotient erases the difference between two representatives of the same class. A factor through it is possible precisely when the original map already sends every such difference to zero.
+  The quotient erases the difference between two representatives of the same class. A factor through it is possible precisely when the original ring homomorphism already sends every such difference to zero.
 
   *The argument*
 
@@ -32,7 +32,7 @@ references:
 - arche.forced.classes.answer
 techniques:
 - atom: tech.factor-through-the-quotient
-  citation: The map f sends all of I to 0, so it has the same value on all members of a class r + I. This value
+  citation: The ring homomorphism f sends all of I to 0, so it has the same value on all members of a class r + I. This value
     is taken as the value of the new map on R/I.
   distance: 1
   span: whole
@@ -60,9 +60,9 @@ lean:
     and everyClass proves uniqueness.
 steps:
 - id: lost
-  output: An ideal element has zero image.
+  output: If $f$ factors through the quotient, every element of $I$ has zero image.
 - id: same
-  output: Equal classes give equal f-values.
+  output: If $I\subseteq\ker f$, equal classes give equal values of $f$.
 - id: choose
   output: One name defines the value for each class.
   after:

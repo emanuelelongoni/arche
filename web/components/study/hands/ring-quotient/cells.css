@@ -1,0 +1,68 @@
+/* Numbers in a grid, each a place that can be pressed or only looked at. --n columns, --few of them on a phone. */
+.places {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 5px;
+}
+.places > :is(button, span) {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 42px;
+  padding: 2px;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.15;
+  font-feature-settings: "lnum";
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+}
+.places > button {
+  cursor: pointer;
+}
+.places > button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.places > [data-on="full"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.places > [data-on="part"] {
+  background: #f3cf9f;
+}
+.places > [data-on="none"] {
+  color: var(--ink-3);
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(74, 98, 83, 0.16) 6px 7px);
+}
+.places > [data-now] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.places > .places__name {
+  min-height: 0;
+  font-size: 16px;
+  color: var(--ink-3);
+  background: none;
+}
+@media (max-width: 720px) {
+  .places {
+    grid-template-columns: repeat(var(--few, var(--n)), minmax(0, 1fr));
+    gap: 4px;
+  }
+  .places > :is(button, span) {
+    font-size: 16px;
+  }
+}
+/* Words between two grids. */
+.page .plate .places + :is(p, .choose) {
+  margin-top: 12px;
+}
+/* Two lines in one place: what it is, and the number it holds. */
+.places small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.8;
+}

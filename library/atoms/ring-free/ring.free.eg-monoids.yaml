@@ -3,30 +3,29 @@ kind: example
 cluster: ring-free
 status: draft
 title: Five kinds of exponents
-gist: Polynomials in one or many variables, Laurent polynomials, polynomials in variables that do not commute and
-  group rings differ only in the monoid.
+gist: Polynomials in one or many variables, Laurent polynomials, polynomials in variables for which no rule xy = yx is imposed and group rings differ only in the monoid.
 body: |-
-  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is.
+  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones: from $xc=cx$ one gets $cx^{-1}=x^{-1}c$ by multiplying with $x^{-1}$ on both sides. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is. The conditions below are those for such a homomorphism. For a ring homomorphism that extends $\varphi$, the chosen elements must also commute with all $\varphi(r)$.
 
   *One variable*
 
-  $M=\{1,X,X^2,\ldots\}$ with $X^iX^j=X^{i+j}$. Then $R[M]=R[X]$. A homomorphism $M\to S$ is the choice of one element $s$.
+  $M=\{1,X,X^2,\ldots\}$, where all these powers are different and $X^iX^j=X^{i+j}$. Then $R[M]=R[X]$. A homomorphism $M\to S$ is the choice of one element $s$, and it sends $X^i$ to $s^i$.
 
   *Several variables*
 
-  $M$ consists of the products $X_1^{d_1}\cdots X_n^{d_n}$ with $d_i\ge0$, multiplied by adding exponents. Then $R[M]=R[X_1,\ldots,X_n]$. A homomorphism $M\to S$ is a choice of $n$ elements that commute with each other.
+  $M$ consists of the products $X_1^{d_1}\cdots X_n^{d_n}$ with integers $d_i\ge0$, multiplied by adding exponents. Then $R[M]=R[X_1,\ldots,X_n]$. A homomorphism $M\to S$ is a choice of $n$ elements $s_1,\ldots,s_n$ that commute with each other. They have to, since the $X_i$ do. Conversely, if they commute, then $X_1^{d_1}\cdots X_n^{d_n}\mapsto s_1^{d_1}\cdots s_n^{d_n}$ respects products.
 
   *Positive and negative powers*
 
-  $M=\{X^i:i\in\mathbb Z\}$ gives the *Laurent polynomials*, finite sums $\sum_ia_iX^i$ with $i\in\mathbb Z$. A homomorphism $M\to S$ is the choice of one invertible element $s$, since the image of $X^{-1}$ must be its inverse.
+  $M=\{X^i:i\in\mathbb Z\}$ gives the *Laurent polynomials*, finite sums $\sum_ia_iX^i$ with $i\in\mathbb Z$. A homomorphism $M\to S$ is the choice of one invertible element $s$, since the image of $X^{-1}$ must be its inverse. It sends $X^i$ to $s^i$ for every integer $i$.
 
   *Words*
 
-  $M$ consists of all finite words in the letters $x$ and $y$, multiplied by writing one behind the other, with the empty word as neutral element. In $R[M]$ we have $xy\ne yx$ if $1\ne0$ in $R$. A homomorphism $M\to S$ is a choice of two elements without any condition.
+  $M$ consists of all finite words in the letters $x$ and $y$, multiplied by writing one behind the other, with the empty word as neutral element. In $R[M]$ we have $xy\ne yx$ if $1\ne0$ in $R$. A homomorphism $M\to S$ is a choice of two elements, which need not commute with each other. A word goes to the product of the chosen elements in the order of its letters, and the empty word to $1$.
 
   *Groups*
 
-  If $M=G$ is a group, a homomorphism $G\to S$ under multiplication has invertible values, so it is a homomorphism from $G$ to the group of invertible elements of $S$. Take $R=K$ a field and $S=\operatorname{End}_K(V)$ for a vector space $V$ over $K$, with $\varphi(c)$ the multiplication by $c$. Then the ring homomorphisms $K[G]\to\operatorname{End}_K(V)$ that extend $\varphi$ correspond to the actions of $G$ on $V$ by linear maps.
+  If $M=G$ is a group, a homomorphism $G\to S$ under multiplication has invertible values, so it is a homomorphism from $G$ to the group of invertible elements of $S$. Take $R=K$ a field and $S=\operatorname{End}_K(V)$ for a vector space $V$ over $K$, with $\varphi(c)$ the multiplication by $c$. Then the ring homomorphisms $K[G]\to\operatorname{End}_K(V)$ that extend $\varphi$ correspond to the actions of $G$ on $V$ by linear maps, since such maps commute with all $\varphi(c)$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

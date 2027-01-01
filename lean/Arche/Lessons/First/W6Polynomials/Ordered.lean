@@ -16,7 +16,7 @@ namespace Arche.Lessons.First.W6Polynomials.Ordered
 
 open MonoidAlgebra
 
-/-- A total order on `M`, given by its relation `<`, that multiplication respects. -/
+/-- A total order on `M`, given by its relation `<`, that multiplication strictly respects. -/
 structure Respected (M : Type*) [Monoid M] (lt : M → M → Prop) : Prop where
   irrefl : ∀ m, ¬lt m m
   trans : ∀ {a b c}, lt a b → lt b c → lt a c
@@ -26,7 +26,7 @@ structure Respected (M : Type*) [Monoid M] (lt : M → M → Prop) : Prop where
 
 /-! ### Step 1: highest terms -/
 
-/-- A finite set that is not empty has a largest element. -/
+/-- In a total order a finite set that is not empty has a largest element. -/
 theorem exists_largest {M : Type*} [Monoid M] {lt : M → M → Prop} (h : Respected M lt)
     (s : Finset M) (hs : s.Nonempty) : ∃ m ∈ s, ∀ m' ∈ s, m' = m ∨ lt m' m := by
   induction hs using Finset.Nonempty.cons_induction with
@@ -223,7 +223,7 @@ theorem falseDomain (K : Type*) [Field K] :
         (single 1 1 + single g 1 : MonoidAlgebra K G).coeff 1 = 1 ∧
         (single 1 1 - single g 1 : MonoidAlgebra K G) ≠ 0 ∧
         (single 1 1 + single g 1 : MonoidAlgebra K G) ≠ 0 ∧
-        -- where the argument breaks: no order is respected
+        -- where the argument breaks: no strict total order is respected
         ∀ lt : G → G → Prop, (∀ {a b}, lt a b → lt (g * a) (g * b)) →
           (lt 1 g → lt g (g ^ 2) ∧ lt g 1) ∧ (lt g 1 → lt (g ^ 2) g ∧ lt 1 g) ∧
           ¬Respected G lt) ∧

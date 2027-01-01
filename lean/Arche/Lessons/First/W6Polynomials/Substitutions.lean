@@ -24,7 +24,7 @@ theorem sub_C (p : K[X]) (c : K) : sub p (C c) = C c := Universal.hom_C _ _ _ c
 
 theorem sub_X (p : K[X]) : sub p X = p := Universal.hom_X _ _ _
 
-/-- `φ_p` is the only homomorphism with its two values. -/
+/-- `φ_p` is the only homomorphism that fixes every constant and sends `X` to `p`. -/
 theorem eq_sub {F : K[X] →+* K[X]} {p : K[X]} (hC : ∀ c, F (C c) = C c) (hX : F X = p) :
     F = sub p :=
   Universal.unique (fun c => (hC c).trans (sub_C p c).symm) (hX.trans (sub_X p).symm)

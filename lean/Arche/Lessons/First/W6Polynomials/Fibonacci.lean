@@ -102,7 +102,7 @@ theorem residues (n : ℕ) (hn : 1 ≤ n) : (8 : ZMod 11) ^ n - 4 ^ n = 4 * Nat.
   rw [everywhere (8 : ZMod 11) (by decide) n hn, everywhere (4 : ZMod 11) (by decide) n hn]
   ring
 
-/-- Residues modulo 11: the period `10`. -/
+/-- Residues modulo 11: `10` is a period. -/
 theorem period (n : ℕ) (hn : 1 ≤ n) : (Nat.fib (n + 10) : ZMod 11) = Nat.fib n := by
   have h4 : (4 : ZMod 11) ^ 10 = 1 := by
     rw [show 10 = 5 * 2 from rfl, pow_mul, show (4 : ZMod 11) ^ 5 = 1 by decide, one_pow]

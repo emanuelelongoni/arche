@@ -4,15 +4,14 @@ piles:
   title: One rule for all powers
   show: 2
   place: after "never asked what it stood for"
-  note: '*Lower the degree step by step.* Each time a square appears, replace it by the equation. If an element is given,
+  note: '*Lower the degree step by step.* Each time $s^2$ appears, also as a factor of a higher power, replace it by the other side of the equation. If an element is given,
     calculate in the ring where it lives, and compare only at the end.'
   items:
   - id: dev.ring.free.universal.what-goes-for-x/another-rule
     marks: {purpose: reduce-powers-by-an-equation, capability: apply, about: [ring.free.eg-fibonacci], needs: [], world: any,
       load: 2, belief: One has to know what $s$ is.}
     form: numbers
-    question: In some ring an element $s$ satisfies $s^2 = 2s + 3$. Then $s^3 = as + b$ and $s^4 = cs + d$ with integers
-      $a, b, c, d$ that do not depend on the ring or on $s$. Find such integers.
+    question: Find four integers $a, b, c, d$ with the following property. Whenever $s$ is an element of a ring and $s^2 = 2s + 3$, then $s^3 = as + b$ and $s^4 = cs + d$. The same four integers have to be right for all such $s$ in all rings.
     rows:
     - $a$
     - $b$
@@ -24,8 +23,7 @@ piles:
     - 20
     - 21
     explanation: '$s^3 = 2s^2 + 3s = 2(2s + 3) + 3s = 7s + 6$, and $s^4 = 7s^2 + 6s = 7(2s + 3) + 6s = 20s + 21$. A test:
-      the integer $3$ satisfies the equation, and $81 = 60 + 21$. So does $-1$, and $1 = -20 + 21$. These two integers also
-      show that no other numbers $c, d$ will do.'
+      the integer $3$ satisfies the equation, and $81 = 60 + 21$. So does $-1$, and $1 = -20 + 21$. These two integers also show that no other four numbers will do. For $s^3$ they give $3a + b = 27$ and $-a + b = -1$, so $4a = 28$, and for $s^4$ they give $3c + d = 81$ and $-c + d = 1$, so $4c = 80$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
@@ -37,8 +35,7 @@ piles:
         rings, load: 2, belief: Only numbers can satisfy an equation.}
     form: choice
     many: true
-    question: Which of these satisfy $s^2 = s + 1$ in their ring? For a map, $s^2$ means that it is done twice, $1$ is the
-      map that does nothing, and sums are taken point by point.
+    question: Which of these satisfy $s^2 = s + 1$ in their ring? The two maps belong to the ring of the additive maps from the group of pairs of integers to itself. There $s^2$ means that the map is done twice, $1$ is the map that does nothing, and sums are taken point by point.
     options:
     - $3$, with remainders on division by $5$
     - $2$, with remainders on division by $7$
@@ -52,7 +49,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: With remainders on division by $5$ we have $3^2 = 9 = 4 = 3 + 1$. For the first map, twice gives $(x, y)
+    explanation: With remainders on division by $5$ we have $3^2 = 9 = 4 = 3 + 1$. Both maps respect sums, entry by entry, so they belong to the ring. For the first map, twice gives $(x, y)
       \mapsto (x + y,\ x + 2y)$, and this is the point $(y, x + y)$ plus $(x, y)$. The exchange done twice does nothing,
       and the exchange plus the map that does nothing is $(x, y) \mapsto (x + y, x + y)$. And $2^2 = 4$, while $2 + 1 =
       3$, which are different remainders on division by $7$.
@@ -74,8 +71,7 @@ piles:
     marks: {purpose: multiply-polynomials-over-a-ring, capability: apply, about: [ring.free.shift], needs: [], world: Z/6,
       load: 1, belief: Degrees always add.}
     form: numbers
-    question: The coefficients are remainders on division by $6$. Find the coefficients, from $0$ to $5$, of the product
-      $(1 + 2X)(1 + 3X)$.
+    question: The coefficients are remainders on division by $6$. Find the coefficients of $1$, $X$ and $X^2$ in the product $(1 + 2X)(1 + 3X)$, each as a number from $0$ to $5$.
     rows:
     - the coefficient of $1$
     - the coefficient of $X$
@@ -84,8 +80,7 @@ piles:
     - 1
     - 5
     - 0
-    explanation: Multiplying out gives $1 + 5X + 6X^2$, and $6$ is $0$ here. So the product of two polynomials of degree
-      $1$ has degree $1$. This can happen because $2 \cdot 3 = 0$ though neither factor is $0$.
+    explanation: Multiplying out gives $1 + 5X + 6X^2$, and $6$ is $0$ here. The degree of a polynomial that is not $0$ is the largest exponent whose coefficient is not $0$. So here the product of two polynomials of degree $1$ has degree $1$. This can happen because $2 \cdot 3 = 0$ though neither factor is $0$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
@@ -108,22 +103,18 @@ piles:
     - Calculate the values at $2$.
     - $X$ is not one of these three.
     answer: 1
-    explanation: The rows of coefficients are $0, 0, 0, 1$ and $0, 1$, so the polynomials are different. Their values at
-      $0, 1, 2$ are $0, 1, 8$ and $0, 1, 2$, and $8$ leaves the remainder $2$. In a larger ring their values may differ.
-      If $X$ itself is put in, the values are $X^3$ and $X$.
+    explanation: The rows of coefficients are $0, 0, 0, 1$ and $0, 1$, so the polynomials are different. The cubes of the integers $0, 1, 2$ are $0, 1, 8$, and $8$ leaves the remainder $2$. So both polynomials have the values $0, 1, 2$ at $0, 1, 2$. In a larger ring that contains $\mathbb{Z}/3$ their values may differ. For example, in $(\mathbb{Z}/3)[X]$ one can put in $X$ itself, and the values are $X^3$ and $X$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
       declaration: Arche.Drills.Items.WhatGoesForX.same_values
-      scope: Over ℤ/3 the polynomials X³ and X are different and have the same value at each remainder, at 2 the values
-        8 and 2, which are the same remainder. X is not a constant, and in the larger ring (ℤ/3)[X] the values at X are
+      scope: Over ℤ/3 the polynomials X³ and X are different and have the same value at each remainder, at 2 both have the value 2, since 2³ = 8 leaves the remainder 2. X is not a constant, and in the larger ring (ℤ/3)[X] the values at X are
         X³ and X, which are different.
 - name: putting-in
   title: Where does $X$ go?
   show: 2
   place: after "a vector space with one linear map"
-  note: '*One value decides.* A homomorphism respects sums and products, so follow $X$ and the integers, and the rest is
-    forced. When you count, do not forget that the coefficients have to be sent somewhere too.'
+  note: '*First the constants, then $X$.* A homomorphism respects sums and products and sends $1$ to $1$. If the constants are the integers, their images are forced, and one value, at $X$, decides the rest. When you count, do not forget that the coefficients have to be sent somewhere too. From $\mathbb{Z}/n$ this can be done, in exactly one way, only if $n \cdot 1 = 0$ in the other ring.'
   items:
   - id: dev.ring.free.universal.what-goes-for-x/follow-x
     marks: {purpose: follow-the-generator, capability: apply, about: [ring.free.universal], needs: [], world: Z/7, load: 1,
@@ -168,10 +159,9 @@ piles:
     - 0
     - 4
     explanation: From $\mathbb{Z}$ there is one homomorphism to each ring, so for $\mathbb{Z}[X]$ one only has to choose
-      the image of $X$, and there are $6$. From $\mathbb{Z}/2$ there is one to $\mathbb{Z}/2$, and $X$ can go to two places.
+      the image of $X$, and there are $6$. From $\mathbb{Z}/2$ there is one to $\mathbb{Z}/2$, since $0$ and $1$ must go to $0$ and $1$, and $X$ can go to two places.
       In $\mathbb{Z}/2$ we have $1 + 1 = 0$, but in $\mathbb{Z}/6$ we do not. So the coefficients cannot be sent there,
-      and there is no homomorphism at all. In the ring of pairs $1 + 1 = 0$ holds again. The $1$ goes to $(1, 1)$, and $X$
-      can go to any of the four pairs.
+      and there is no homomorphism at all. In the ring of pairs $1 + 1 = 0$ holds again. The only homomorphism on the constants is $a \mapsto (a, a)$, and $X$ can go to any of the four pairs, since this ring is commutative.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
@@ -207,18 +197,16 @@ piles:
     - 0
     - 1
     explanation: In $R[X]$ we have $Xc = cX$, so $s$ must commute with every matrix $c$, and this is enough. The matrix
-      $0$ and three times the identity do. The third matrix does not commute with $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$,
-      and the fourth not with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$.
+      $0$ and three times the identity do. The third matrix does not commute with $c = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. Here $sc = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ and $cs = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. The fourth does not commute with $c = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$. Here $sc = c$ and $cs = 2c$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
       declaration: Arche.Drills.Items.WhatGoesForX.which_matrices
       scope: For the rational 2 × 2 matrices the homomorphism exists for the matrix 0 and for three times the identity,
-        and not for (0 1; 1 0) and (1 0; 0 2). In every ring, commutative or not, it exists exactly if s commutes with all
-        elements. The products that the notes ask for are proved too, and they differ.
+        and not for (0 1; 1 0) and (1 0; 0 2). For every ring S, commutative or not, a homomorphism from S[X] to S that leaves all constants as they are and sends X to s exists exactly if s commutes with all elements of S. The products that the notes ask for are proved too, and they differ.
   - id: dev.ring.free.universal.what-goes-for-x/where-the-square-breaks
     marks: {purpose: which-elements-can-be-substituted, capability: explain, about: [ring.free.false-substitution], needs: [],
-      world: any, load: 2, belief: An identity between polynomials holds for all elements of the ring of coefficients.}
+      world: any, load: 2, belief: Putting in any element s of the ring of coefficients respects every product of polynomials.}
     form: fault
     question: Let $R$ be a ring that need not be commutative, and let $s$ and $c$ be any elements of $R$ with $s^2 = c^2$.
       Someone claims that then $(s - c)(s + c) = 0$. Which is the first line that does not follow?
@@ -228,9 +216,9 @@ piles:
     - Putting $s$ in place of $X$ gives $(s - c)(s + c) = s^2 - c^2$.
     - Since $s^2 = c^2$, the product $(s - c)(s + c)$ is $0$.
     answer: 2
-    explanation: The first two lines are correct, since $X$ commutes with the coefficients. The third line puts $s$ in place
-      of $X$. This respects products only if $s$ commutes with $c$. For additive maps of pairs of integers let $s(x, y)
-      = (y, x)$ and $c(x, y) = (x, -y)$. Then $s^2 = c^2 = 1$, but $(s - c)(s + c) = sc - cs$ is not $0$.
+    explanation: The first line holds by the distributive laws, and the second because $X$ commutes with the coefficients. The third line puts $s$ in place
+      of $X$. But $(s - c)(s + c) = s^2 - c^2 + (sc - cs)$, so the line is right only if $s$ commutes with $c$. For additive maps of pairs of integers let $s(x, y)
+      = (y, x)$ and $c(x, y) = (x, -y)$. Then $s^2 = c^2 = 1$, but $(s - c)(s + c) = sc - cs$ sends $(1, 0)$ to $(0, 1) - (0, -1) = (0, 2)$. The fourth line would follow from the third.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
@@ -266,8 +254,7 @@ piles:
     - 0
     - 2
     explanation: If $u = X - 5$, then $X = u + 5$, and if $u = 3 - X$, then $X = 3 - u$. Putting this in, every polynomial
-      in $X$ becomes a polynomial in $u$. With $u = 2X$ one only gets polynomials whose coefficient at $X$ is even, so $X$
-      is not among them. With $u = X^2$ one only gets polynomials in which every exponent is even.
+      in $X$ becomes a polynomial in $u$. With $u = 2X$ one gets $\sum 2^ia_iX^i$. Its coefficient at $X$ is $2a_1$, which is even, so $X$ is not among these polynomials. With $u = X^2$ one gets $\sum a_iX^{2i}$, in which only even exponents have coefficients other than $0$, so $X$ is not among them either.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean

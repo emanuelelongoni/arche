@@ -100,7 +100,7 @@ theorem domain_subring : IsDomain R ↔
       (RingHom.injective_iff_ker_eq_bot _).1 (Subtype.val_injective.comp e.injective)
     exact hk ▸ kernel_prime (S.subtype.comp e.toRingHom)
 
-/-- Step 5. The rule `θ(f(a)) = g(a)` defines an isomorphism exactly if the kernels are equal. -/
+/-- Step 5. For two surjective homomorphisms the rule `θ(f(a)) = g(a)` defines an isomorphism exactly if the kernels are equal. -/
 theorem same_kernel {K : Type v} {L : Type w} [Field K] [Field L] (f : R →+* K) (g : R →+* L)
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     RingHom.ker f = RingHom.ker g ↔ ∃ θ : K ≃+* L, ∀ a, g a = θ (f a) := by
@@ -193,7 +193,8 @@ theorem not_maximal : ¬ (⊥ : Ideal ℤ).IsMaximal := fun h =>
 theorem not_claim : ¬ Claim := fun H =>
   not_maximal (comap_bot ▸ H ℤ ℚ (Int.castRingHom ℚ) ⊥ bot_maximal)
 
-/-- The composite `R → T → K` has the kernel `f⁻¹(M)`. -/
+/-- If `M` is the kernel of `g : T → K`, then `g ∘ f : R → K` has the kernel `f⁻¹(M)`, since `g (f a) = 0` means
+`f a ∈ M`. -/
 theorem ker_comp {R : Type u} {T : Type v} {K : Type w} [CommRing R] [CommRing T] [Field K]
     (f : R →+* T) (g : T →+* K) : RingHom.ker (g.comp f) = (RingHom.ker g).comap f := rfl
 

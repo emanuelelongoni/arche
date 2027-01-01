@@ -108,7 +108,7 @@ theorem letters_that_do_not_commute :
 
 /-! ### What may be put in? -/
 
-/-- A ring homomorphism from sums with integer coefficients is a map from `M` that respects products and `1`. -/
+/-- Restricting to `M` is a bijection from the ring homomorphisms on sums with integer coefficients to the maps from `M` that respect products and `1`. -/
 theorem integer_maps (M S : Type*) [Monoid M] [Ring S] :
     Set.BijOn (fun (Φ : MonoidAlgebra ℤ M →+* S) (m : M) => Φ (single m 1)) Set.univ
       {μ | Claim3.Respects μ} := by
@@ -237,7 +237,7 @@ theorem cases_eq (a b c k : ℕ) : cases a b c k = (if a + 1 ≤ k ∧ k ≤ a +
   rfl
 
 /-- `dev.ring.free.monoid.instead-of-exponents/find-the-die`. The numbers `1, 4, 4` give these sums, and no other
-three positive numbers do. Also the product of the two polynomials. -/
+three positive numbers in order of size do. Also the product of the two polynomials. -/
 theorem find_the_die :
     (∀ a b c : ℕ, 1 ≤ a → a ≤ b → b ≤ c →
       ((cases a b c 2 = 1 ∧ cases a b c 3 = 1 ∧ cases a b c 4 = 1 ∧

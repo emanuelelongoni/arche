@@ -4,8 +4,7 @@ piles:
   title: Count the zeros
   show: 2
   place: after "is called a function"
-  note: '*Try them all, or use a factor.* If the ring is small, one can put in every element. Modulo a prime number the
-    degree is a limit. For the others look at products that are $0$.'
+  note: '*Try them all, or use a factor.* If the ring is small, one can put in every element. Modulo a prime number the degree is a limit, if the polynomial is not $0$ there. For the others look at products that are $0$.'
   items:
   - id: dev.ring.free.values.do-values-decide/how-many-roots
     marks: {purpose: count-roots, capability: apply, about: [ring.free.roots], needs: [], world: Z/n, load: 2, belief: A
@@ -23,8 +22,7 @@ piles:
     - 2
     - 3
     - 2
-    explanation: $1, 5, 7, 11$ have the square $1$ modulo $12$, since $1, 25, 49, 121$ leave $1$. Modulo $7$ only $1$ and
-      $6$ do. Modulo $9$ the square of $0$, $3$ and $6$ is $0$. Modulo $5$ we have $2^2 = 4 = -1$ and $3^2 = 9 = -1$. The
+    explanation: If $x^2 = 1$ modulo $12$, then a common divisor of $x$ and $12$ divides $x^2$ and $x^2 - 1$, so it divides $1$. So $x$ is $1$, $5$, $7$ or $11$. These have the square $1$, since $1, 25, 49, 121$ leave $1$. Modulo $7$ only $1$ and $6$ do. The number $9$ divides $x^2$ exactly if $3$ divides $x$, since $3$ is prime, and this leaves $0$, $3$ and $6$. Modulo $5$ we have $2^2 = 4 = -1$ and $3^2 = 9 = -1$. The
       numbers $7$ and $5$ are prime, so there a polynomial of degree $2$ has at most two roots.
     lean:
       status: certified
@@ -44,8 +42,7 @@ piles:
     - Since $b \ne 0$, it follows that $b + 1 = 0$.
     - So $b = 5$, and the only roots are $0$ and $5$.
     answer: 2
-    explanation: The first two lines are correct. The third would need that a product is $0$ only if a factor is, and in
-      $\mathbb{Z}/6$ this is false, since $2 \cdot 3 = 0$. Take $b = 2$. Then $b(b + 1) = 2 \cdot 3 = 0$, but neither factor
+    explanation: The first two lines are correct. The third uses nothing but $b \ne 0$ to cancel $b$. This would be allowed if a product were $0$ only if a factor is, but in $\mathbb{Z}/6$ it is not. Take $b = 2$. Then $b(b + 1) = 2 \cdot 3 = 0$, but neither factor
       is $0$. The roots are $0, 2, 3, 5$.
     lean:
       status: certified
@@ -58,8 +55,7 @@ piles:
   title: Choose the values
   show: 2
   place: after "and it is much older"
-  note: '*Start with the value at $0$.* It is the constant term. Then the other values give equations for the other coefficients,
-    and all of them are solved with remainders.'
+  note: '*If the value at $0$ is given, start with it.* It is the constant term. Then the other values give equations for the other coefficients. Over a field, to count the polynomials $c_0 + c_1X + c_2X^2$, fix three different places, the given ones among them, and ask how many values there are still free.'
   items:
   - id: dev.ring.free.values.do-values-decide/find-the-coefficients
     marks: {purpose: interpolate, capability: apply, about: [ring.interpolation.lagrange], needs: [], world: Z/5, load: 2,
@@ -76,8 +72,7 @@ piles:
     - 4
     - 4
     explanation: 'The value at $0$ gives $c_0 = 2$. The value at $1$ gives $c_1 + c_2 = -2 = 3$, and the value at $2$ gives
-      $2c_1 + 4c_2 = -1 = 4$. Twice the first equation is $2c_1 + 2c_2 = 1$. Subtract: $2c_2 = 3$, so $c_2 = 4$, because
-      $2 \cdot 4 = 8 = 3$. Then $c_1 = -1 = 4$.'
+      $2c_1 + 4c_2 = -1 = 4$. Twice the first equation is $2c_1 + 2c_2 = 1$. Subtract: $2c_2 = 3$. Multiply by $3$, the inverse of $2$, to get $c_2 = 9 = 4$. Then $c_1 = -1 = 4$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DoValuesDecide.lean
@@ -101,14 +96,12 @@ piles:
     - 7
     - 1
     explanation: There are $7^3 = 343$ choices of the coefficients. Since $7$ is prime, any three values at different places
-      belong to exactly one of these polynomials. If the value at $1$ is given, the values at two more places are free,
-      which makes $49$ possibilities. With two given values one more is free. With three there is one polynomial left.
+      belong to exactly one of these polynomials. So use the places $1$, $2$ and $4$ throughout, and count the values there. If the value at $1$ is given, those at $2$ and $4$ are free, with seven choices each, which makes $49$. If the values at $1$ and $2$ are given, the one at $4$ is free. With all three given there is one polynomial left.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DoValuesDecide.lean
       declaration: Arche.Drills.Items.DoValuesDecide.how_many_are_left
-      scope: Over ℤ/7 the four numbers of polynomials c₀ + c₁X + c₂X² are 343, 49, 7 and 1. The numbers 49 and 7 are the
-        same for all given values at 1 and 2. In every field, three values at three different places belong to exactly one
+      scope: Over ℤ/7 the four numbers of polynomials c₀ + c₁X + c₂X² are 343, 49, 7 and 1. For any given value at 1 there are 49, and for any given values at both 1 and 2 there are 7. In every field, three values at three different places belong to exactly one
         of these polynomials.
 - name: everywhere
   title: The same values everywhere
@@ -131,8 +124,7 @@ piles:
     - 2
     - 1
     - 1
-    explanation: 'For each of the three elements $a^3 = a$. So $a^4 = a^2$ and $a^5 = a^3 = a$. This gives $X^2 + X + 2$.
-      A test: at $2$ the first polynomial is $32 + 16 + 2 = 50 = 2$, and the second is $4 + 2 + 2 = 8 = 2$.'
+    explanation: 'For each of the three elements $a^3 = a$. So $a^4 = a^2$ and $a^5 = a^3 = a$. So $X^2 + X + 2$ has the same values. It is the only one with powers up to $X^2$, for the difference of two such polynomials would have three roots. A test: at $2$ the first polynomial is $32 + 16 + 2 = 50 = 2$, and the second is $4 + 2 + 2 = 8 = 2$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DoValuesDecide.lean
@@ -174,7 +166,7 @@ piles:
   show: 1
   place: after "No field is good at both"
   note: '*Compare two places.* Take $p(a) - p(b)$ and write it out with the coefficients. What do all its terms have in
-    common? If you find no reason against, look for a polynomial of degree $1$.'
+    common? If you find no reason against, try $u + k(X - a)$, where $u$ is the value at $a$.'
   items:
   - id: dev.ring.free.values.do-values-decide/two-values-modulo-six
     marks: {purpose: values-of-a-polynomial, capability: recognise, about: [ring.free.values], needs: [], world: Z/6, load: 2,

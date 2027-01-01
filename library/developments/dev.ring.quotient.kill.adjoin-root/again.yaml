@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What is in it'
+  ask: 'How do you know that not everything has become zero, when $X^2 + 1$ is set to zero in $\mathbb{R}[X]$?'
+  say: 'Every coset contains exactly one $a + bX$: divide by $X^2 + 1$ and keep the remainder. Two different ones cannot be equal, because a multiple of $X^2 + 1$ other than $0$ has at least the degree $2$. The same works for every divisor whose leading coefficient has an inverse.'
+- part: 'Is it a field?'
+  ask: 'Let $F$ be a field. When is $F[X]/(f)$ a field, and how does one find inverses in it?'
+  say: 'Exactly when $f$ is irreducible. If $f = gh$ with factors of smaller degree, the cosets of $g$ and $h$ are not $0$, but their product is. If $f$ is irreducible and does not divide $p$, then $up + vf = 1$ for some $u$ and $v$, and the coset of $u$ is the inverse of the coset of $p$.'
+- part: 'Any polynomial'
+  ask: 'A polynomial $p$ over a field $F$ is not constant. Why does it have a root in some larger field?'
+  say: 'Take an irreducible factor $f$ of $p$. In the field $F[X]/(f)$ the coset of $X$ is a root of $f$, and so of $p$. This field contains a copy of $F$, which one may replace by $F$ itself.'
+- part: 'Which root is it?'
+  ask: 'Why can two roots of the same irreducible polynomial over $F$ not be told apart by equations with coefficients in $F$?'
+  say: 'If $a$ is a root, the polynomials that vanish at $a$ are exactly the multiples of $f$. So $F(a)$ is a copy of $F[X]/(f)$, with $a$ in the place of the coset of $X$. The same is true of another root $b$. So there is an isomorphism from $F(a)$ to $F(b)$ that sends $a$ to $b$ and leaves $F$ as it is.'

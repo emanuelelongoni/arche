@@ -4,12 +4,16 @@ title: What does it mean that a ring acts?
 status: draft
 commission: the reading "what-is-a-ring" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
 mathematics: dev.mod.first.action.what-a-ring-does/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
-Think of a point with whole coordinates. Mine is $(3, 1)$. Turn it to the left by a quarter about $(0,0)$, which takes $(x, y)$ to $(-y, x)$, and add the result to the point you had: $(3, 1) + (-1, 3) = (2, 4)$. Do the same with $(2, 4)$, and you get $(-2, 6)$.
+Think of a point whose coordinates are integers. Mine is $(3, 1)$. Turn it to the left by a quarter about $(0,0)$, which takes $(x, y)$ to $(-y, x)$, and add the result to the point you had: $(3, 1) + (-1, 3) = (2, 4)$. Do the same with $(2, 4)$, and you get $(-2, 6)$.
 
-I do not know which point you took. But I know that after two steps you have twice its quarter turn. And if you go on, then after eight steps [you have your own point again][^spiral], sixteen times as far out.
+I do not know which point you took. But I know that after two steps you have twice its quarter turn. And if you go on, then after eight steps [you have sixteen times your own point][^spiral].
+
+::live mod-first/spiral
 
 [^spiral]: ![spiral]
   Eight steps from the point $(1, 0)$. The last one ends at $(16, 0)$.
@@ -24,7 +28,7 @@ This was a calculation with *things one can do*, as if they were numbers. We mul
 
 ## Adding maps, and doing one after the other
 
-Let $A$ be an [abelian group][^abelian], written with $+$, such as the points of the plane with whole coordinates, which we call $\mathbb{Z}^2$. Maps from $A$ to $A$ can be combined in two ways:
+Let $A$ be an [abelian group][^abelian], written with $+$, such as the points of the plane with integer coordinates, which we call $\mathbb{Z}^2$. Maps from $A$ to $A$ can be combined in two ways:
 
 $$\begin{aligned} (f + g)(a) &= f(a) + g(a) , \\ (fg)(a) &= f(g(a)) . \end{aligned}$$
 
@@ -46,7 +50,7 @@ Which maps $f$ are safe? Suppose that $f(g + h) = fg + fh$ holds for *all* maps 
 Let $g$ send everything to $u$, and $h$ everything to $v$. Then the rule says $f(u + v) = f(u) + f(v)$. As $u$ and $v$ were any elements, $f$ respects all sums. And if $f$ does so, then the two lines above are equal, whatever $g$ and $h$ are.
 :::
 
-So the rule itself tells us which maps to take. Call $f$ *additive* if $f(u + v) = f(u) + f(v)$ for all $u$ and $v$ in $A$. The quarter turn is additive. It leaves $0$ in place, and [it takes the parallelogram with the corners $0$, $u$, $u + v$, $v$ to a parallelogram][^parallel]. The step to the right is not additive. It takes parallelograms to parallelograms too, but it moves $0$.
+So the rule itself tells us which maps to take. Call $f$ *additive* if $f(u + v) = f(u) + f(v)$ for all $u$ and $v$ in $A$. The quarter turn is additive, since both $T((x, y) + (s, t))$ and $T(x, y) + T(s, t)$ are $(-y - t,\ x + s)$. It leaves $0$ in place, and [it takes the parallelogram with the corners $0$, $u$, $u + v$, $v$ to a parallelogram][^parallel]. The step to the right is not additive. It takes parallelograms to parallelograms too, but it moves $0$.
 
 [^parallel]: ![parallel]
   The fourth corner is $T(u + v)$, and it is also $Tu + Tv$.
@@ -64,7 +68,7 @@ Let $A$ be an abelian group. The additive maps from $A$ to $A$, with $f + g$ and
 
 $$f(g + h) = fg + fh , \qquad (f + g)h = fh + gh .$$
 
-This system is written $\operatorname{End}(A)$. In it a whole number $n$ stands for $1 + \cdots + 1$ with $n$ terms, the map $a \mapsto na$, and $-n$ for its negative.
+This system is written $\operatorname{End}(A)$. In it an integer $n \ge 1$ stands for $1 + \cdots + 1$ with $n$ terms, the map $a \mapsto na$, and $-n$ for its negative.
 :::
 
 These rules are all that one needs to multiply out brackets. So whatever we derive from them holds wherever they hold, whether or not we see any maps, and the list deserves a name.
@@ -154,18 +158,18 @@ The elements of the ring that acts are often called *scalars*. The last law is e
 ::drills laws
 
 :::write guess short
-Before you read on, guess. In how many ways can the integers act on a given abelian group? The fractions? The Gaussian integers? For each: always one way, at most one, or sometimes several?
+Before you read on, guess. In how many ways can the integers act on a given abelian group? The fractions? The Gaussian integers? For each: exactly one way for every group, never more than one but sometimes none, or sometimes several?
 :::
 
 ## In how many ways?
 
-A module is a homomorphism, so we can count modules by counting homomorphisms. And a homomorphism is less free than it looks, because it must send $1$ to $1$.
+A module is a homomorphism, so on a given group we can count the actions by counting homomorphisms. And a homomorphism is less free than it looks, because it must send $1$ to $1$.
 
 *The integers.* As $1$ must act as $1$, the number $2 = 1 + 1$ must act as $a \mapsto a + a$, and so on. So $n$ acts as $a \mapsto na$, and $-n$ as its negative. This is a homomorphism, since $(m + n)a = ma + na$ and $(mn)a = m(na)$. So there is exactly one way. Every abelian group is a $\mathbb{Z}$-module, and we never have to say how.
 
 *The residues.* Let $n \ge 1$. In $\mathbb{Z}/n$ the element $1$, added to itself $n$ times, is $0$. If this ring acts on $A$, then $na = 0$ for all $a$ in $A$. If that holds, the multiples of $a$ depend only on the remainder of the factor, and again there is exactly one way.
 
-*The fractions.* If $\mathbb{Q}$ acts, then $\tfrac12$ must undo doubling. So every element of $A$ is the double of exactly one element, and the same holds for each $q \ge 1$ in place of $2$. If $A$ has this property, then $\tfrac pq a$ can only be the element $b$ with $qb = pa$. Does this $b$ depend on how the fraction is written? From $qb = pa$ follows $(kq)b = (kp)a$, so $\tfrac{kp}{kq}$ gives the same $b$. The laws follow when one multiplies both sides by a common denominator, which is allowed because $a \mapsto qa$ never sends two elements to one.
+*The fractions.* If $\mathbb{Q}$ acts, then $\tfrac12$ must undo doubling. So every element of $A$ is the double of exactly one element, and the same holds for each $q \ge 1$ in place of $2$. If $A$ has this property, then $\tfrac pq a$ can only be the element $b$ with $qb = pa$. Does this $b$ depend on how the fraction is written? Let $\tfrac pq = \tfrac{p'}{q'}$, so that $pq' = p'q$, and let $q'b' = p'a$. Then $qq'b = pq'a = p'qa = qq'b'$, and so $b = b'$. The laws follow when one multiplies both sides by the product of the denominators that occur, which is allowed because $a \mapsto qa$ never sends two elements to one.
 
 :::atom mod.first.numbers | Three rings that leave no choice
 Let $A$ be an abelian group.
@@ -181,9 +185,11 @@ So the group $\mathbb{Z}$ is not a vector space over $\mathbb{Q}$, for $1$ is no
 
 $$(x, y) \mapsto (kx - (k^2 + 1)y,\ x - ky)$$
 
-is another square root of $-1$, except that $k = 0$ gives $T$ again. For smaller groups one can count.
+is another, except that $k = 0$ gives $T$ again. It is additive, and doing it twice gives $(-x, -y)$. As it takes $(1, 0)$ to $(k, 1)$, different $k$ give different maps. For smaller groups one can count.
 
 ::drills ways
+
+::live mod-first/turns
 
 :::recall guess
 This was your guess. Which ring surprised you?
@@ -210,6 +216,8 @@ For the integers a submodule is just a *subgroup*, a part that contains $0$ and 
 A map between two $R$-modules should respect what one can do there. It is called *linear* if $f(a + b) = f(a) + f(b)$ and $f(ra) = rf(a)$. The second condition says that it makes no difference whether the ring acts before $f$ or after it. For $\mathbb{Z}$-modules it follows from the first: every additive map is $\mathbb{Z}$-linear. For additive maps from $\mathbb{Z}^2$ to itself, with $i$ acting as $T$, it says that $fT = Tf$.
 
 ::drills sees
+
+::live mod-first/generates
 
 ## On which side do the scalars stand?
 
@@ -331,5 +339,5 @@ There is only one way: if $a = b + c$ with $b$ in $A_1$ and $c$ in $A_0$, then $
 
 For $a$ in $A_0$ we have $ra = (r1)a = r(1a) = r0 = 0$.
 
-So without the last law a group on which $R$ acts consists of a true module $A_1$ (for $1(ra) = (1r)a = ra$, so the action stays in it) and a part $A_0$ that every $r$ sends to $0$. The law excludes this second part, about which $R$ has nothing to say.
+So without the last law a group on which $R$ acts consists of a true module $A_1$ and a part $A_0$ that every $r$ sends to $0$. Both are subgroups, because $a \mapsto 1a$ is additive, and the action stays in $A_1$, for $1(ra) = (1r)a = ra$. The law says that the second part, about which $R$ has nothing to say, is only $0$.
 :::

@@ -6,8 +6,8 @@ import Mathlib.Tactic
 # Polynomials as the maps made from a shift
 
 Certificate for `ring.free.shift.proof`.  The ring `R` has a `1` and need not be commutative.
-The group `F` of the finite sequences is `ℕ →₀ R`, and `End(F)` is `AddMonoid.End (ℕ →₀ R)`:
-additive maps, added by values and multiplied by composition.  The product of sequences is defined
+The group `F` of the sequences with only finitely many entries other than `0` is `ℕ →₀ R`, and `End(F)` is `AddMonoid.End (ℕ →₀ R)`:
+additive maps, added by values and multiplied by composition.  The product of these sequences is defined
 here by its entries, and the laws of a ring are carried over from the maps.
 -/
 

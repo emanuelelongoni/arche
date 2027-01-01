@@ -12,7 +12,7 @@ Certificate for the claim `m5` of `dev.mod.free.rank.how-many`, stated in "What 
 open Module Function
 open Claim4
 
-/-- In a commutative ring the four equations give `1 = 0`. -/
+/-- In a commutative ring the images of `ps = 1`, `qt = 1` and `pt = 0` already give `1 = 0`. -/
 theorem collapse {S T : Type*} [Ring S] [CommRing T] {s t p q : S} (ps : p * s = 1) (qt : q * t = 1)
     (pt : p * t = 0) (φ : S →+* T) : (1 : T) = 0 := by
   calc (1 : T) = φ (p * s) * φ (q * t) := by rw [ps, qt, map_one, mul_one]
@@ -27,8 +27,8 @@ theorem matrices {K M : Type*} [Field K] [AddCommGroup M] [Module (Matrix (Fin 2
     finrank_self, smul_eq_mul] at h
   omega
 
-/-- The claim `m5`. The third part is the loss in the ring itself: `f ↦ fs` is linear for scalars from the left,
-surjective, and sends `q`, which is not `0`, to `0`. -/
+/-- The claim `m5`. The second part contains the loss in the ring of the hotel itself: `f ↦ fs` is linear for scalars
+from the left, surjective, and sends `q`, which is not `0`, to `0`. The third part is about the `2 × 2` matrices. -/
 theorem certificate :
     (∀ (S T : Type*) [Ring S] [CommRing T] (s t p q : S), p * s = 1 → q * t = 1 → p * t = 0 → q * s = 0 →
       ∀ _ : S →+* T, (1 : T) = 0) ∧

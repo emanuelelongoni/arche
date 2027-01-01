@@ -1014,6 +1014,7 @@ import Arche.Developments.ASpaceFromItsRing.Claim3
 import Arche.Developments.ASpaceFromItsRing.Claim4
 import Arche.Developments.ASpaceFromItsRing.Claim5
 import Arche.Developments.ASpaceFromItsRing.Claim6
+import Arche.Developments.ASpaceFromItsRing.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

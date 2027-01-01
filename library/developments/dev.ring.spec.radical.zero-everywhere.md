@@ -4,6 +4,8 @@ title: Can a function be zero at every point and not be zero?
 status: draft
 commission: the reading "which-functions-vanish-everywhere" of the inquiry "spectrum" in docs/proposals/levels/designs/spectrum.yaml (issue 1632)
 mathematics: dev.ring.spec.radical.zero-everywhere/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -100,6 +102,8 @@ The ideals without $1$ are those other than $R$. So it says that an ideal that i
 
 ::drills avoid
 
+::live ring-spec/avoid
+
 ## What the points do not see
 
 For integers and for polynomials with real coefficients, an element that is zero at every point is $0$. In general the points see a ring only up to its nilpotent elements. Two elements have the same value at every point exactly if their difference is nilpotent.
@@ -125,6 +129,8 @@ We had no choice. The inverse is [the sum $1 - aX + a^2X^2 - \cdots$](/read/dev.
 :::recall guess
 The powers of $2$ modulo $8$ are $2, 4, 0$. Modulo $6$ they are $2, 4, 2, 4, \dots$ and modulo $12$ they are $2, 4, 8, 4, 8, \dots$, and they never become $0$. So $1 + 2X$ has an inverse modulo $8$, namely $1 - 2X + 4X^2$, and it has none modulo $6$ and modulo $12$.
 :::
+
+::live ring-spec/inverse
 
 Now try $1 + aX + bX^2$ in the same way. The coefficients of the inverse are $1$, then $-a$, then $a^2 - b$, then $-a^3 + 2ab$, and it becomes unpleasant. From the fact that two such expressions in a row are $0$ one has to conclude that $a$ and $b$ are nilpotent.
 
@@ -155,6 +161,8 @@ The elements of $R$ in $Q$ form a prime ideal of $R$: if $bc$ is in $Q$, then $b
 So $1 - aX$ is zero at no point of $R[X]$. In particular it lies in no maximal ideal. But then [it has an inverse][^unit]. By the calculation with coefficients, applied to $-a$, the element $a$ is nilpotent. This proves the theorem again.
 
 [^unit]: Its multiples form an ideal, and every ideal other than the whole ring lies in a maximal one. So this ideal is the whole ring, and $1$ is a multiple of $1 - aX$.
+
+::proofs two-proofs
 
 The first proof invents a new kind of largest ideal. The second uses only maximal ideals, but of a ring with one more letter, where modulo $1 - aX$ the letter $X$ is an inverse of $a$. In our example the ideal of all multiples of $1 - 5X$ in $\mathbb{Z}_{(5)}[X]$ [is maximal][^half], and it contains no number of $\mathbb{Z}_{(5)}$ other than $0$. So the missing point $(0)$ comes back.
 

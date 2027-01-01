@@ -5,11 +5,13 @@ status: draft
 body: |-
   **Proof of statement 1: read off the reduced form.**
 
-  *Idea.* In a product of powers of different conjugates, the $b^{-n}$ at the end of one factor and the $b^{n'}$ at the start of the next combine to $b^{n' - n}$, which is not empty because $n' \ne n$. What remains is visibly a reduced word containing a letter $a$.
+  *Idea.* Take a non-empty product of powers of the conjugates, with exponents other than $0$ and with different conjugates next to each other. The $b^{-n}$ at the end of one factor and the $b^{n'}$ at the start of the next combine to $b^{n' - n}$, which is not empty because $n' \ne n$. What remains is visibly a reduced word containing a letter $a$ or $a^{-1}$.
 
   Let $w$ be a non-empty reduced word in symbols $z_n$ ($n \in \mathbb{Z}$), with block form $w = z_{n_1}^{k_1} z_{n_2}^{k_2} \cdots z_{n_r}^{k_r}$, $r \ge 1$, $k_i \ne 0$, $n_i \ne n_{i+1}$. Its value under $z_n \mapsto c_n$ is, using $c_n^k = b^n a^k b^{-n}$,
 
-  $$b^{n_1} a^{k_1} b^{-n_1} \cdot b^{n_2} a^{k_2} b^{-n_2} \cdots b^{n_r} a^{k_r} b^{-n_r} = b^{n_1}\, a^{k_1}\, b^{n_2 - n_1}\, a^{k_2}\, b^{n_3 - n_2} \cdots a^{k_r}\, b^{-n_r} .$$
+  $$b^{n_1} a^{k_1} b^{-n_1} \cdot b^{n_2} a^{k_2} b^{-n_2} \cdots b^{n_r} a^{k_r} b^{-n_r} = b^{n_1}\, a^{k_1} \Bigl( \prod_{i=2}^{r} b^{n_i - n_{i-1}}\, a^{k_i} \Bigr) b^{-n_r} .$$
+
+  The factors of the product stand in the order $i = 2, \dots, r$, and for $r = 1$ it is empty.
 
   On the right, the blocks in $a$ have the non-zero exponents $k_i$, the blocks in $b$ between them have the non-zero exponents $n_{i+1} - n_i$, and the two outer blocks $b^{n_1}$ and $b^{-n_r}$ may be empty. So the right-hand side is a word in block form, hence reduced, and it contains the block $a^{k_1}$, so it is not empty. By the uniqueness of the reduced form its value in $F$ is not $e$. So no non-empty reduced word in the $c_n$ has value $e$; the length-two word $c_n c_m^{-1}$ for $n\ne m$ shows that the elements $c_n$ are pairwise distinct. The free basis criterion now shows that they freely generate $C$. $\blacksquare$
 source:

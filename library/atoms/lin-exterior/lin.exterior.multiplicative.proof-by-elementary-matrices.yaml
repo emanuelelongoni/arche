@@ -7,7 +7,7 @@ gist: Over a field a matrix is singular or a product of elementary matrices, and
 body: |-
   *The idea*
 
-  Multiplying on the left by an elementary matrix is a row operation. Its effect on the determinant is known. Any invertible matrix is reached by such operations.
+  Multiplying on the left by an elementary matrix is a row operation. Its effect on the determinant is known. Over a field every invertible matrix arises from the identity matrix by such operations.
 
   *The argument*
 
@@ -15,9 +15,9 @@ body: |-
 
   *Step 1.* If $E$ is an elementary matrix, then $\det(EB)=\det E\det B$ for every $B$. The rows of $EB$ arise from the rows of $B$ by exchanging two of them, by multiplying one by $c\ne0$, or by adding a multiple of one to another. This multiplies the determinant by $-1$, by $c$ or by $1$. For $B=I$ we see that the factor is $\det E$.
 
-  *Step 2.* If $A$ is invertible, then $\det(AB)=\det A\det B$. By [[ring.sets.elimination]] row operations turn $A$ into the identity matrix. So $A=E_1\cdots E_k$ with elementary matrices. Using the first step again and again, $\det(AB)=\det E_1\cdots\det E_k\det B$. For $B=I$ the product of the $\det E_i$ is $\det A$.
+  *Step 2.* If $A$ is invertible, then $\det(AB)=\det A\det B$. The elimination in the proof of [[ring.sets.elimination]] uses only the three operations of the first step, and it turns $A$ into a matrix in reduced row echelon form. This matrix is invertible too, so it has no zero row. So it has a pivot in each of its $n$ rows, hence in each of its $n$ columns, and it is the identity matrix. Undoing the operations one after the other gives $A=E_1\cdots E_k$ with elementary matrices. Using the first step again and again, $\det(AB)=\det E_1\cdots\det E_k\det B$. For $B=I$ the product of the $\det E_i$ is $\det A$.
 
-  *Step 3.* If $A$ is not invertible, both sides are $0$. By [[lin.pivot.unit]] $\det A=0$. If $AB$ were invertible, $A$ would have the right inverse $B(AB)^{-1}$ and so be invertible. So $\det(AB)=0$ as well. $\blacksquare$
+  *Step 3.* If $A$ is not invertible, both sides are $0$. By [[lin.pivot.unit]] $\det A=0$. If $AB$ were invertible, $A$ would have the right inverse $B(AB)^{-1}$. Then $x\mapsto Ax$ would be surjective from $K^n$ to itself. By [[lin.dimension.injective-iff-surjective]] it would be bijective, and $A$ would be invertible. So $\det(AB)=0$ as well. $\blacksquare$
 
   *Remarks*
 
@@ -37,6 +37,9 @@ requires:
 - atom: lin.pivot.unit
   capability: apply
   reason: Recognise singular matrices by their determinant.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: See that a square matrix with a right inverse is invertible.
 parts:
 - id: idea
   title: The idea

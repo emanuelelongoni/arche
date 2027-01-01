@@ -1,0 +1,39 @@
+# How the two proofs of the reading hang together (web/lib/proofmap.ts). What stands lower is used by what stands higher.
+alt: >-
+  Two proofs that every list of remainders occurs, drawn as two stems that rise from one statement. The ground: for any two of the ideals,
+  1 = b + y with b in the one and y in the other. Such equations are multiplied, and 1 times 1 is 1. The left stem makes one element for each
+  place. The right stem joins two conditions into one, and then the next, and for joining two it uses the ground directly.
+caption: 'Both proofs multiply such equations. The left one does it once for each place, and the right one before each new ideal is joined.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: 'Every list of remainders occurs'
+    wide: [50, 48, 46, 70]
+    narrow: [50, 46, 82, 70]
+    tone: goal
+  once:
+    text: '**All at once**<br>$e_k$ is $1$ modulo $I_k$<br>and $0$ modulo<br>the others'
+    wide: [23, 212, 34, 130]
+    narrow: [23, 214, 42, 146]
+  after:
+    text: '**One by one**<br>two conditions<br>become one, then<br>comes the next'
+    wide: [77, 212, 34, 130]
+    narrow: [77, 214, 42, 146]
+  multiply:
+    text: 'Multiply such<br>equations: $1 \cdot 1 = 1$'
+    wide: [38, 396, 34, 88]
+    narrow: [33, 430, 55, 88]
+    tone: shared
+  ground:
+    text: 'For any two of the ideals $1 = b + y$<br>with $b$ in the one and $y$ in the other'
+    wide: [50, 584, 58, 90]
+    narrow: [50, 664, 86, 92]
+    tone: ground
+struts:
+  - [once, goal, 14, -20]
+  - [after, goal, 14, 20]
+  - [multiply, once, 12, -16]
+  - [multiply, after, 12, 16]
+  - [ground, multiply, 16, 0]
+  - [ground, after, 12, [70, 40]]

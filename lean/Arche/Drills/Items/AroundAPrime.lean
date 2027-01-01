@@ -8,7 +8,7 @@ Certificates for the drills of `library/drills/dev.ring.points.near.around-a-pri
 `q.num` and `q.den` are the numerator and the denominator of the rational number `q` in lowest terms. `seen A` is the
 ring of the rational numbers whose denominator in lowest terms is divisible by no prime number of the set `A`, and `Z5`
 is the case `A = {5}`. `Localization P.primeCompl` is the ring `R_P` of all fractions `a/s` with `s` outside `P`, and
-`Localization.mk a s` is the fraction `a/s`. `ZMod n` is the ring of remainders on division by `n`.
+`Localization.mk a s` is the fraction `a/s`. `ZMod n` for `n > 0` is the ring of remainders on division by `n`.
 -/
 
 set_option autoImplicit false
@@ -66,7 +66,8 @@ section Primes
 
 variable {A : Set ℕ} {hA : ∀ p ∈ A, p.Prime}
 
-/-- An element of the ring is a multiple of `p` in the ring exactly if `p` divides its numerator in lowest terms. -/
+/-- For `p` in `A`, an element of the ring is a multiple of `p` in the ring exactly if `p` divides its numerator in
+lowest terms. -/
 theorem dvd_iff {p : ℕ} (hp : p ∈ A) (x : seen A hA) : (p : seen A hA) ∣ x ↔ (p : ℤ) ∣ (x : ℚ).num := by
   have hp' := Nat.prime_iff_prime_int.1 (hA p hp)
   constructor
@@ -119,7 +120,7 @@ theorem other_prime {p : ℕ} (hp : p.Prime) (h : p ∉ A) : IsUnit (p : seen A 
     h ((Nat.prime_dvd_prime_iff_eq (hA q hq) hp).1 (Int.natCast_dvd_natCast.1 hd) ▸ hq)
   rwa [Int.cast_one, Int.cast_natCast, one_div] at this
 
-/-- A prime ideal that contains a natural number other than `0` contains a prime number. -/
+/-- A prime ideal that contains the image of a natural number `n ≠ 0` contains the image of a prime number. -/
 theorem prime_in {T : Type*} [CommRing T] (Q : Ideal T) (hQ : Q.IsPrime) (n : ℕ) (hn : n ≠ 0) (h : (n : T) ∈ Q) :
     ∃ p : ℕ, p.Prime ∧ (p : T) ∈ Q := by
   induction n using Nat.recOnMul with

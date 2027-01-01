@@ -5,6 +5,8 @@ status: draft
 commission: reading 7 in docs/vision/maps/iteration-1.md
 checks: dev.ring.splitting.idempotent.one-element/checks/
 mathematics: dev.ring.splitting.idempotent.one-element/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: ring.divisors.ring, capability: state}
   - {atom: ring.split.ideals, capability: apply}
@@ -133,6 +135,8 @@ In a commutative ring one has only to solve $x^2 = x$. Often the solutions come 
 
 ::drills two-parts
 
+::live ring-splitting/own-e
+
 ## How much choice is left?
 
 Suppose that you have found one part $I$ of a ring. Does it determine the other?
@@ -186,6 +190,8 @@ In general, let $e$ be idempotent and $f = 1 - e$, and suppose that $r \mapsto (
 ::drills central
 
 Could another idempotent split $M_2(\mathbb{Z})$? It would have to be central. Let $X$ have the rows $(a, b)$ and $(c, d)$. If $XP = PX$, then $b = c = 0$. If also $XN = NX$, then $a = d$. So $X = a \cdot 1$, and $X^2 = X$ says that $a^2 = a$. Hence $a$ is $0$ or $1$. The ring has [many idempotents][^many], but no central ones besides $0$ and $1$. It is not a product of two nonzero rings.
+
+::live ring-splitting/not-central
 
 [^many]: For every integer $c$ the matrix $\begin{pmatrix} 1 & 0 \\ c & 0 \end{pmatrix}$ is its own square.
 

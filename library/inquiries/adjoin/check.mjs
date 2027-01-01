@@ -97,8 +97,8 @@ for (const { roots, view } of X.bills) {
   let x = X.zero;
   for (const k of path) { x = X.keys[k === "+" ? "plus" : "turn"](x); assert(x.flat().every((v) => `${v}`.length < 10)); }
   assert.equal(path.length, 176), assert.deepEqual(x[0], [169590482n, 97913111n]);
-  assert(X.gap(x) > 10n ** 152n && Math.abs(X.value(x) - r3) < 1e-8), assert.equal(X.gapWords(X.gap(x)), "0.00000001");
-  assert.equal(X.gapWords(X.gap(X.zero)), "1.73205081"), assert.equal(X.gapWords(X.gap(walk("+ r"))), "0.31783725"), assert.equal(X.gapWords(10n ** 152n - 1n), "less than 0.00000001");
+  assert(X.gap(x) > 10n ** 152n && Math.abs(X.value(x) - r3) < 1e-8), assert.equal(X.gapWords(X.gap(x)), "about 0.00000001");
+  assert.equal(X.gapWords(X.gap(X.zero)), "about 1.73205081"), assert.equal(X.gapWords(X.gap(walk("+ r"))), "about 0.31783725"), assert.equal(X.gapWords(10n ** 152n - 1n), "less than 0.00000001");
 }
 // x^5 + x^4 - 4x^3 - 3x^2 + 3x + 1 is 1 + S1 + ... + S5, and the comparison of two sums by squaring
 { const S = [[2], [0, 1]]; for (let j = 1; j < 5; j++) { const a = [0, ...S[j]]; S[j - 1].forEach((c, i) => (a[i] -= c)); S.push(a); } const s = [1, 0, 0, 0, 0, 0]; S.slice(1).forEach((f) => f.forEach((c, i) => (s[i] += c))); assert.deepEqual(s, [1, 3, -3, -4, 1, 1]); }

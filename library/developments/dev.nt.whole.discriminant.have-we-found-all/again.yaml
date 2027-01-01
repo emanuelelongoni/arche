@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The size of a cell
+  ask: 'How can the area of a cell exclude that whole numbers are missing, without a look at a single fraction?'
+  say: 'More whole numbers would give a finer grid, and its cell would be smaller by an integer factor $f$. So the square of the area would be
+    divided by $f^2$. But this square is an integer for whole numbers. If no square greater than $1$ divides it, there can be no finer grid.'
+- part: A determinant of traces
+  ask: 'The images of a number may be complex. Why is the square of the determinant of the images nevertheless an integer for whole numbers?'
+  say: 'With the matrix $S$ of the images, $\det(S)^2 = \det(S^{\mathsf T}S)$, and the entries of $S^{\mathsf T}S$ are the traces $\operatorname{Tr}(b_ib_j)$.
+    Traces of whole numbers are integers, and so is a determinant of integers.'
+- part: There is a finest grid
+  ask: 'Why can the whole numbers of a number field not lie closer and closer together?'
+  say: 'Among the bases that consist of whole numbers take one whose discriminant has the least absolute value. If some whole number had a coordinate
+    that is not an integer, one could use it to replace a member of the basis and make the discriminant smaller by a factor $r^2$ with $0 < r
+    < 1$. Positive integers cannot go down for ever.'
+- part: What can be missing
+  ask: 'The discriminant of a basis of whole numbers is known. What does it say about the index of their integer combinations among all whole
+    numbers?'
+  say: 'It is $f^2 d_K$, where $f$ is the index and $d_K$ the discriminant of the field. So $f^2$ divides it. If no square of a prime divides
+    it, nothing is missing.'
+- part: Where $-23$ comes from
+  ask: 'For the powers $1, \theta, \dots, \theta^{n-1}$ of a number of degree $n$ one needs only the minimal polynomial to find the discriminant.
+    Why?'
+  say: 'The determinant of the images is the product of all differences of the roots, up to the sign. Its square is made from the roots in a symmetric
+    way. One finds it as the norm of $m''(\theta)$, up to a sign, and for $X^3 + pX + q$ it is $-4p^3 - 27q^2$.'
+- part: When a square divides
+  ask: 'A square of a prime $p$ divides the discriminant. Why is this not a proof that something is missing, and why is the search finite now?'
+  say: 'The square may belong to the discriminant of the field itself, as for $12$ and the root of $3$. If $p$ divides the index, then some whole
+    number outside is a combination of the basis divided by $p$. It is enough to try the coefficients $0, \dots, p - 1$, not all $0$.'

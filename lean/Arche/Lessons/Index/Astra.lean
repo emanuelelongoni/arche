@@ -489,6 +489,7 @@ import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Clock
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Loaf
 import Arche.Lessons.Astra.ClaimsDevGeoAffineLinesWhereDidItGo1.Affine
+import Arche.Lessons.Astra.ClaimsDevGeoAffineMeetWhenFlatsMeet1.Table
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations
@@ -502,6 +503,7 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Square
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Carry
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median
+import Arche.Lessons.Astra.ClaimsDevGeoProjectiveOrderOnePictureInCommon1.Tables
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
@@ -692,6 +694,12 @@ import Arche.Lessons.Astra.ClaimsDevLogicObjectsUniversesBoundIntoItself1.Shelf
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesSymmetryWhichHand1.Houses
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesTruthSquareIsTwo1.Clock
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards2.Courses
+import Arche.Lessons.Astra.ClaimsDevNtApproxConvergentsNameForEveryNumber1.Cylinder
+import Arche.Lessons.Astra.ClaimsDevNtApproxConvergentsNameForEveryNumber1.Records
+import Arche.Lessons.Astra.ClaimsDevNtDigitsExpansionDigitsToTheLeft1.Fractions
+import Arche.Lessons.Astra.ClaimsDevNtDivisionExponentsOneFactorisation1.Worlds
+import Arche.Lessons.Astra.ClaimsDevNtDivisionLinearCongruenceWhatRemaindersKeep1.Clocks
+import Arche.Lessons.Astra.ClaimsDevNtPadicHenselWhatWillLast1.Roots
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Pair
@@ -822,6 +830,12 @@ import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Der
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Factor
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Paradox
 import Arche.Lessons.Astra.ClaimsDevProbStatisticsSteinParadoxCatBridgeBook2.Zero
+import Arche.Lessons.Astra.ClaimsDevNtWholeGaussianTableWhenIIsAdmitted1.Count
+import Arche.Lessons.Astra.ClaimsDevNtWholeGaussianTableWhenIIsAdmitted1.Inert
+import Arche.Lessons.Astra.ClaimsDevNtWholeNormWhatOrdinaryIntegersKnow1.Grid
+import Arche.Lessons.Astra.ClaimsDevNtWholePowersWhichNumbersAreWhole1.Quadratic
+import Arche.Lessons.Astra.ClaimsDevNtWholeSplittingNoNumberToDivide1.Cubic
+import Arche.Lessons.Astra.ClaimsDevNtWholeSplittingNoNumberToDivide1.Values
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Cut
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Five
 import Arche.Lessons.Astra.ClaimsDevRingCircleCutOnePointRemoved1.Fractions

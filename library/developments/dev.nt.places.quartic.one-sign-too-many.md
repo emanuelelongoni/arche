@@ -5,6 +5,8 @@ status: draft
 commission: the reading "where-principle-fail" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.places.quartic.one-sign-too-many/checks/
 mathematics: dev.nt.places.quartic.one-sign-too-many/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.product, capability: apply}
   - {atom: nt.quadratic.formulas, capability: apply}
@@ -38,6 +40,8 @@ For every other prime $p$ the numbers $2$ and $17$ are units. If neither is a sq
 :::
 
 ::drills which-root
+
+::live nt-quadratic/quartic-place show=roots
 
 But this is a cheap trick. The equation says *or*: it hides three equations behind one, and at each place another one of them helps. Our two equations say *and*. Let us put them together honestly.
 
@@ -135,6 +139,8 @@ If $17$ divided $x$, it would divide $2y^2$, and so $y$. Then $17^2$ would divid
 Modulo $17$ this says $(6y)^2 = (x^2)^2$, so $6y = x^2$ or $6y = -x^2$. The number $-1 = 4^2 - 17$ is a square modulo $17$. So in both cases $6y$ is a square. The squares other than $0$ are $1, 2, 4, 8, 9, 13, 15, 16$, and $6$ is not among them. So $y$ is not a square modulo $17$, and $(y, 17)_{17} = -1$.
 :::
 
+::live nt-quadratic/quartic-place show=signs
+
 ## What was different for one equation?
 
 For $z^2 = ax^2 + by^2$ the signs decide everything: a place says no exactly if its sign is $-1$. There a minus sign is itself an obstacle. Here all places say yes, and the signs appear only when one looks at *what the solutions have in common*.
@@ -152,7 +158,7 @@ $$3x^3 + 4y^3 + 5z^3 = 0 .$$
 The equation $3x^3 + 4y^3 + 5z^3 = 0$ has a solution other than zero in the real numbers and in $\mathbb{Q}_p$ for every prime $p$.
 :::
 
-E. S. Selmer proved in 1951 that it has only the solution zero in fractions. [His proof][^selmer] is not given here. But that every place says yes we can see for ourselves. In the real numbers every number has a third root. And let $p$ be a prime that leaves the remainder $1$ modulo $3$.
+E. S. Selmer [proved in 1951][^selmer] that it has only the solution zero in fractions. That every place says yes we can see for ourselves. In the real numbers every number has a third root. And let $p$ be a prime that leaves the remainder $1$ modulo $3$.
 
 [^selmer]: *The Diophantine equation $ax^3 + by^3 + cz^3 = 0$*, Acta Mathematica 85 (1951), 203–362.
 

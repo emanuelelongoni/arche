@@ -1,0 +1,57 @@
+.nt-row {
+  font-size: 1.5em;
+  line-height: 1.3;
+  font-feature-settings: "tnum", "lnum";
+  overflow-wrap: anywhere;
+}
+.nt-row b {
+  font-weight: 400;
+  background: var(--moss-soft);
+  border-radius: 4px;
+}
+.nt-row span {
+  color: var(--ink-4);
+}
+.nt-pq {
+  display: inline-grid;
+  gap: 0 4px;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.nt-pq > * {
+  min-width: 1.9em;
+  padding: 3px 5px;
+}
+.nt-pq [data-head] {
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.nt-pq [data-on] {
+  background: var(--moss-soft);
+}
+.art .nt-shoot {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1.4;
+}
+.art .nt-shoot[data-on] {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.art .nt-dead {
+  fill: none;
+  stroke: var(--miss);
+  stroke-width: 2.2;
+}
+.art .nt-halo {
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 6;
+}
+@media (max-width: 720px) {
+  .nt-pq > * {
+    min-width: 1.5em;
+    padding: 3px 1px;
+    font-size: 16px;
+  }
+}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-lies-between" of the inquiry "positive-weights" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.between.hull.the-dog-is-home/checks/
 mathematics: dev.geo.between.hull.the-dog-is-home/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -82,6 +84,8 @@ $$(-1)^m = (\varepsilon_1 \varepsilon_2)(\varepsilon_2 \varepsilon_3) \cdots (\v
 
 because every sign occurs twice. So $m$ is even.
 
+::proofs two-reasons
+
 :::atom geo.between.polygon | A closed path crosses an even number of times
 Let $H$ be a hyperplane of an affine space over an ordered field. Let $P_1, \dots, P_n$ with $n \ge 2$ be points that do not lie on $H$, and put $P_{n+1} = P_1$. Then the number of indices $i$ with $1 \le i \le n$ for which $[P_i, P_{i+1}]$ meets $H$ is even.
 :::
@@ -93,6 +97,8 @@ With $n = 3$ this is a famous sentence about triangles. *A line in the plane of 
 [^pasch]: In his [lectures of 1882](https://archive.org/details/vorlesungenuber00pascgoog). In a plane that is given only by axioms and not by numbers one has to demand this sentence, or another one that does the same work. It is called the axiom of Pasch. Here it is a theorem, because we have an order of the numbers.
 
 ::drills crossing
+
+::live geo-between/walk
 
 ## Between many
 
@@ -141,6 +147,8 @@ Suppose that $\lambda_n$ is neither $0$ nor $1$. Average the first $n - 1$ point
 
 ::drills hull
 
+::live geo-between/walk show=hull
+
 The shadow of the hull is the hull of the shadows, if the rays are parallel. For then the shadow is made by an affine map, and an affine map does not change the weights of an average.
 
 :::atom geo.between.images | Shadows of convex sets
@@ -177,6 +185,8 @@ So the $n + 1$ hyperplanes through $n$ of the points divide the rest of the spac
 :::
 
 ::drills signs
+
+::live geo-between/countries
 
 :::recall guess
 This was your guess about the collar. Would you say it in the same way now?

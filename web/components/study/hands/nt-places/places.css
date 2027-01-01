@@ -1,0 +1,32 @@
+.nt-places {
+  display: grid;
+  grid-template-columns: 3.2em 5.4em minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.nt-places > * {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--rule-strong);
+}
+.nt-places > * {
+  margin-right: -16px;
+}
+.nt-places [data-head] {
+  min-height: 30px;
+  border: 0;
+  color: var(--ink-3);
+}
+.art .nt-up {
+  fill: var(--other);
+}
+.art .nt-down {
+  fill: var(--canopy);
+}
+@media (max-width: 720px) {
+  .nt-places {
+    grid-template-columns: 2em 5em minmax(0, 1fr);
+  }
+}

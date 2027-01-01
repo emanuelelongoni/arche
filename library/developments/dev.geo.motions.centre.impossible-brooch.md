@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-figures-have-which-groups" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.centre.impossible-brooch/checks/
 mathematics: dev.geo.motions.centre.impossible-brooch/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -83,6 +85,8 @@ So the four moves always end with a shift by a vector that is not $0$. No bounde
 
 ::drills parts
 
+::live geo-moves/two-turns
+
 ## Four kinds of maps
 
 Which symmetries can a brooch have at all? We go through the maps by their part $A$. If $A$ is a reflection, we say that $f$ *turns the plane over*. Two such maps, one after the other, do not. If $A$ does nothing, then $f$ is a shift. The other two cases are for you.
@@ -118,6 +122,8 @@ Every map of the plane that keeps distances and moves at least one point is exac
 *So if a map moves something, one knows its kind from two questions: does it turn the plane over, and does it leave a point alone?* For a bounded brooch with at least one point, no shift by a vector other than $0$ is a symmetry, and so no glide is one either, since a glide done twice is such a shift. Apart from the map that moves nothing, only turns and reflections remain, and all these turns have the same centre.
 
 ::drills kinds
+
+::live geo-moves/which-kind
 
 ## The middle
 
@@ -178,6 +184,8 @@ Let $H$ be a finite group of maps of the plane that keep distances and leave $0$
 In a brooch every number of turns is possible. In a crystal, where the places are the points $k\,p + l\,q$ with whole numbers $k$ and $l$ for two fixed vectors $p$ and $q$ that are not parallel, [most numbers are impossible](/read/dev.geo.motions.right-angle.squared-paper), and five is the first. If the turn by $\frac{360°}m$ about some point, with $m \ge 3$, is a symmetry of the crystal, it carries every place that is not its centre around a regular polygon with $m$ corners, all of them places. The problem at the end of that reading shows that there is no such polygon for $m = 5$ and for $m \ge 7$.
 
 ::drills catalogue
+
+::live geo-moves/arrow-brooch
 
 :::recall guess
 This was your guess about the jeweller. What would you say now?

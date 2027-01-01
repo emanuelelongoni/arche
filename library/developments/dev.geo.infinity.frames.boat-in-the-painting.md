@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-much-must-one-know" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.infinity.frames.boat-in-the-painting/checks/
 mathematics: dev.geo.infinity.frames.boat-in-the-painting/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -73,6 +75,8 @@ From $80u = 20(1 + u)$ we get $u = \frac13$, and then $20u + 60v = 20(1 + u)$ gi
 So you can tell your friend where to look without having measured anything at the wall. If you want it in centimetres, you need the width *and* the height of the frame. The photograph gives you neither, and not even their ratio. Whatever rectangle you take for the painting, there is a projective map that sends its corners to $A', B', C', D'$. Is there also a place for a camera? This is the last problem below.
 
 ::drills weights
+
+::live geo-infinity/own-frame
 
 ## How many points in general?
 

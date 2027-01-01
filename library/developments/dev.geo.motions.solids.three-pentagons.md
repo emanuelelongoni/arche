@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-regular-solids-there-why" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.solids.three-pentagons/checks/
 mathematics: dev.geo.motions.solids.three-pentagons/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -50,7 +52,7 @@ No gap at all is left if the product is $4$: for $(3, 6)$, $(4, 4)$ and $(6, 3)$
 
 Imagine that somebody has finished a convex solid, regular or not. Let it have $V$ corners, $E$ edges and $F$ faces. [Euler's formula][^euler] says that $V - E + F = 2$. Now add up the gaps at all corners.
 
-[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler), and we use it without a proof.
+[^euler]: For a cube $8 - 12 + 6 = 2$. The formula holds [for every convex solid](/atom/geo.polytopes.euler.proof).
 
 :::write total proof | The sum of the gaps
 The *gap* at a corner is $360°$ minus the sum of all the angles of faces at this corner. Show that the gaps of a convex solid add up to $720°$, whatever its faces are.
@@ -96,6 +98,8 @@ For [a square ring][^ring] the sum is $0°$, whatever its size is. The eight out
 
 ::drills gaps
 
+::live geo-moves/at-a-corner
+
 ## Without any angle
 
 Blow up a cube of rubber until it is a ball. The faces are bent now, the edges are curved, and the angles no longer help: on a round ball they add up to $360°$ at every corner, and no gap is left. But one can still count: the ball is divided into $6$ countries with $4$ borders each, and $3$ of them meet at every corner. Let us call a division *even* if every country has the same number $p$ of borders and at every corner the same number $q$ of countries meet. Which numbers can an even division of a ball have?
@@ -120,6 +124,8 @@ Let $p, q \ge 3$ be whole numbers.
 - $\frac1p + \frac1q > \frac12$ holds exactly for $(3, 3)$, $(3, 4)$, $(4, 3)$, $(3, 5)$ and $(5, 3)$.
 - If $V, E, F \ge 1$ are whole numbers with $pF = 2E = qV$ and $V - E + F = 2$, then $(p, q)$ is one of these pairs, and $E = \frac{2pq}{2p + 2q - pq}$.
 :::
+
+::proofs two-ways
 
 What did the two ways see?
 
@@ -172,6 +178,8 @@ If one goes from a solid to the centres of its faces, $p$ and $q$ change places.
 
 ::drills build
 
+::live geo-moves/in-hand
+
 ## Five solids, three groups
 
 How many turns of space send a regular solid to itself? Choose an edge and one of its two directions. A turn is known as soon as one knows where this arrow goes, and in the five solids it can go [to each edge, in both directions][^arrow]. (Take a model in your hand and try. For the last two solids this is a longer check with the coordinates.) So there are $2E$ turns, the one by $0°$ included: $12$ for the tetrahedron, $24$ for the cube and the octahedron, $60$ for the last two.
@@ -213,6 +221,8 @@ and so $\frac1p + \frac1q = \frac12 + \frac2N$. With $N = 2E$ this is, letter fo
 :::
 
 ::drills turns
+
+::live geo-moves/in-hand show=turns
 
 :::recall guess
 This was your guess about the gap and the pentagons. What would you say now?

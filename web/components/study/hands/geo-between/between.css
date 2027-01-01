@@ -1,0 +1,32 @@
+.art .geo-river {
+  fill: none;
+  stroke: color-mix(in srgb, var(--canopy) 26%, transparent);
+  stroke-width: 9;
+}
+.art .geo-zero {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.geo-signs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 6px 0 12px;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+}
+.geo-signs > * {
+  padding: 5px 2px;
+  color: var(--ink-3);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.geo-signs > [data-on] {
+  color: var(--ink);
+  background: var(--moss-soft);
+  box-shadow: none;
+}
+.geo-signs > [data-now] {
+  outline: 2px solid var(--canopy);
+}

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "flats" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.meet.when-flats-meet/checks/
 mathematics: dev.geo.affine.meet.when-flats-meet/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -139,6 +141,8 @@ It is the size of $U + W$. *If $U + W$ is the whole space $V$, the flats have a 
 
 ::drills decide
 
+::live geo-affine/voyages
+
 ## How much room do two flats need?
 
 Put $F$ and $G$ into one flat that is as small as possible. It needs the shifts in $U$, those in $W$, and the shift $Q - P$ that leads from one to the other. This is enough: the *join* of $F$ and $G$ is the flat through $P$ whose direction is spanned by $U$, $W$ and $Q - P$.
@@ -158,6 +162,8 @@ The join has the dimension $5 - \dim(U \cap W)$, which is at most $3$. So $U \ca
 :::
 
 ::drills room
+
+::live geo-affine/flat-table
 
 ### Where does the extra one come from?
 
@@ -181,6 +187,8 @@ So the cases must be hidden in $\widehat F \cap \widehat G$. Does this subspace 
 - $F$ and $G$ do not meet. Then all of $\widehat F \cap \widehat G$ lies at the height $0$. It is $U \cap W$, and no more.
 
 The join has one dimension less than $\widehat F + \widehat G$. Put the numbers in. In the first case the join has the dimension $\dim F + \dim G - \dim(U \cap W)$. In the second case one dimension less is subtracted, and this is the extra one.
+
+::proofs two-ways
 
 The picture shows something else. Two different parallel lines have no common point, but [their planes through zero have a line in common][^lift], at the height $0$. What they share is their direction. If one counts such a shared direction as a point, a point "at infinity", then two lines in a plane always meet. If one also gives the empty set the dimension $-1$, the formula has [one case only](/atom/geo.infinity.dimension).
 

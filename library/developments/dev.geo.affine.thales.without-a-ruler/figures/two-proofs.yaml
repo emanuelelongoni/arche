@@ -1,0 +1,44 @@
+# How the two proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs as two stems on one ground. Ground: the rays are parallel, and stick and tree are upright. Left stem, forget the direction of the rays: shifts count as the same if they differ by a shift along the rays; so the error between the shadow of the tree and the multiple of the shadow of the stick lies along the rays and along the ground, and it is 0. Right stem, find a map: the stick is carried until both shadows end in one point O; the map that stretches everything from O sends the stick to the tree. Both arrive at the top: the heights have the ratio of the shadows.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 640, narrow: 680}
+ground: {wide: 488, narrow: 528}
+rooms:
+  goal:
+    text: 'The heights have the<br>ratio of the shadows'
+    wide: [50, 50, 42, 82]
+    narrow: [50, 50, 70, 82]
+    tone: goal
+  zero:
+    text: '$s'' - ts$ lies along rays<br>and ground: it is $0$'
+    wide: [21, 205, 36, 108]
+    narrow: [24, 208, 46, 122]
+  map:
+    text: 'Stretching from $O$<br>sends stick to tree'
+    wide: [79, 205, 36, 94]
+    narrow: [76, 208, 46, 118]
+  same:
+    text: 'Forget the shifts<br>along the rays'
+    wide: [21, 378, 36, 92]
+    narrow: [24, 398, 46, 118]
+  tips:
+    text: 'Carry the stick until<br>the shadows end in $O$'
+    wide: [79, 378, 37, 92]
+    narrow: [76, 398, 46, 118]
+  ground:
+    text: 'Parallel rays, and two<br>upright things on the ground'
+    wide: [50, 560, 48, 96]
+    narrow: [50, 604, 84, 96]
+    tone: ground
+struts:
+  - [zero, goal, 14, -20]
+  - [map, goal, 14, 20]
+  - [same, zero, 13, -6]
+  - [tips, map, 13, 6]
+  - [ground, same, 15, -40]
+  - [ground, tips, 15, 40]
+routes:
+  - {text: forget<br> a direction, wide: [11, 110], narrow: [12, 112]}
+  - {text: find a map, wide: [88, 116], narrow: [86, 116]}

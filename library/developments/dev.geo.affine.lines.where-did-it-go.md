@@ -5,6 +5,8 @@ status: draft
 commission: the reading "maps-that-keep-lines" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.lines.where-did-it-go/checks/
 mathematics: dev.geo.affine.lines.where-did-it-go/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -120,6 +122,8 @@ The two fields must even be the same up to a new naming of the numbers. A plane 
 
 ::drills moving
 
+::live geo-affine/two-faces
+
 ## Why more than two numbers?
 
 This statement is about all dimensions, and our proof was about the plane. There is one gap. In space, two lines without a common point need not be parallel. Could two parallel lines $\ell$ and $m$ go to lines that pass each other in space?
@@ -181,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 What happens in dimension $1$? Let $f \colon \mathbb R \to \mathbb R$ be a bijection. The space $\mathbb R$ has only one line, and $f$ sends it to itself.
 
 1. Give such an $f$ that is not affine.
-2. At which place does the proof on this page break down?
+2. At which place does the proof above break down?
 3. Suppose now that $f$ also respects midpoints, $f(\frac{x + y}{2}) = \frac{f(x) + f(y)}{2}$, and that $f(x) < f(y)$ for $x < y$. Show that $f$ is affine.
 +++ hint
 For the third part, first make $f(0) = 0$ and $f(1) = 1$ by an affine change. Which numbers does $f$ then leave in their places?

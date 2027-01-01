@@ -5,6 +5,8 @@ status: draft
 commission: the reading "local-solutions-fit-together" of the inquiry "hasse" in docs/proposals/levels, asked for in issue 1582
 checks: dev.nt.quadratic.ternary.down-and-up/checks/
 mathematics: dev.nt.quadratic.ternary.down-and-up/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.quadratic.formulas, capability: apply}
   - {atom: nt.quadratic.product, capability: apply}
@@ -58,6 +60,8 @@ We have $|t^2 - a| \le \frac{b^2}4 + |b|$, because $|a| \le |b|$. Divide by $|b|
 
 ::drills first-step
 
+::live nt-quadratic/stairs show=down
+
 ## Down to the ground
 
 If $a$ or $b$ is a square, there is a solution at once. So we go on only as long as neither is one. Let $z^2 = ax^2 + by^2$ have a solution other than zero at every place. The new equation, with $b'$ in the place of $b$, has one at every place too. We take the square factors out of $b'$, and start again. The number $|a| + |b|$ becomes smaller in each step, as long as the larger one is at least $2$. So [after finitely many steps][^stairs] we cannot go on. There are two ways to end.
@@ -98,6 +102,8 @@ So a new solution is $z = tZ + aX$, $x = Z + tX$ and $y = b'Y$. It is not zero, 
 Try it at the bottom of the stairs. The equation $z^2 = 6x^2 + y^2$ has the solution $X = 0$, $Y = Z = 1$. The step $3^2 - 6 = 3 \cdot 1$ has $t = 3$. We get $z = 3$, $x = 1$ and $y = 1$. And indeed $3^2 = 6 + 3$.
 
 ::drills climb
+
+::live nt-quadratic/stairs show=up
 
 You will climb the other two steps yourself, in the problem below. If you take all numbers positive, the solution at the top is not the one from the beginning. There are infinitely many, even if one does not count multiples.
 

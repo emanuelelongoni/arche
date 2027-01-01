@@ -1,0 +1,44 @@
+# How the two proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two reasons as two stems on one ground. Ground: the rule, a numerator is the digit times the last numerator plus the one before. Left stem, a mirror: the numerator is a corner of a product of matrices; the reflection reverses the product and leaves this corner in its place. Right stem, a count: the numerator counts the ways to cover a strip of cells; and the strip can be turned round. Both arrive at the top: if all digits are at least 1, the list and the list read backwards have the same numerator.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 640, narrow: 690}
+ground: {wide: 488, narrow: 534}
+rooms:
+  goal:
+    text: 'Forwards and backwards<br>the numerator is the same'
+    wide: [50, 52, 42, 84]
+    narrow: [50, 52, 72, 84]
+    tone: goal
+  mirror:
+    text: 'A reflection reverses<br>the product, and the<br>corner $p_n$ stays'
+    wide: [22, 212, 34, 112]
+    narrow: [24, 216, 46, 128]
+  turn:
+    text: 'The strip can be<br>turned round'
+    wide: [78, 212, 32, 90]
+    narrow: [76, 216, 46, 108]
+  matrix:
+    text: '$p_n$ is a corner of a<br>product of matrices'
+    wide: [22, 386, 34, 92]
+    narrow: [24, 404, 46, 112]
+  strip:
+    text: '$p_n$ counts the ways to<br>cover a strip of cells'
+    wide: [78, 386, 36, 92]
+    narrow: [76, 404, 46, 112]
+  rule:
+    text: 'The rule: the digit times the last<br>numerator, plus the one before'
+    wide: [50, 562, 54, 96]
+    narrow: [50, 612, 90, 96]
+    tone: ground
+struts:
+  - [mirror, goal, 14, -20]
+  - [turn, goal, 14, 20]
+  - [matrix, mirror, 13, -6]
+  - [strip, turn, 13, 6]
+  - [rule, matrix, 15, -40]
+  - [rule, strip, 15, 40]
+routes:
+  - {text: a mirror, wide: [14, 116], narrow: [12, 120]}
+  - {text: a count, wide: [86, 116], narrow: [87, 124]}

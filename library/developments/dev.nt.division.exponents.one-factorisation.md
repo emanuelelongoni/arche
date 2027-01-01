@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-one-factorisation" of the inquiry "division" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.division.exponents.one-factorisation/checks/
 mathematics: dev.nt.division.exponents.one-factorisation/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -28,6 +30,8 @@ What do the ordinary numbers have that the numbers $1, 5, 9, 13, \dots$ do not h
 :::
 
 ::drills worlds
+
+::live nt-division/small-world
 
 ## Splitting comes to an end
 
@@ -114,6 +118,8 @@ The second proof subtracts. The difference of two numbers with the remainder $1$
 
 That a proof stops does not yet mean that the theorem is false. In the world of all odd positive integers one cannot subtract either, for the difference of two odd numbers is even. But factorisation is unique there, because it is the ordinary one. A proof that stops shows only what it needs.
 
+::live nt-division/small-world show=many
+
 ::proofs two-reasons
 
 The [two reasons][^descent] go different ways. The first finds a statement about *one* prime and *one* product, and it can be taken to other systems of numbers in which one can divide with a small remainder. There are many, and the polynomials in one variable with rational coefficients are one of them. The second is shorter, but it needs the order of the positive integers: for a least number, and for $p_1 < q_1$.
@@ -122,7 +128,7 @@ The [two reasons][^descent] go different ways. The first finds a statement about
 
 There is even [a third proof](/atom/grp.series.arithmetic-from-jordan-holder.comparison), for readers who know groups. It reads a number as the size of a group and its primes as the sizes of the pieces.
 
-One should not think that only worlds with holes are in danger. Admit a new number $\sqrt{-5}$, whose square is $-5$, beside the integers, and add, subtract and multiply as usual. Then [$21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$](/atom/nt.ideals.eg-twenty-one), and none of the four factors can be split, except by taking out a factor $-1$. We do not prove this here. What this world lacks is division with a small remainder.
+One should not think that only worlds with holes are in danger. Admit a new number $\sqrt{-5}$, whose square is $-5$, beside the integers, and add, subtract and multiply as usual. Then $21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$, and [none of the four factors can be split](/atom/nt.ideals.eg-twenty-one), except by taking out a factor $-1$. What this world lacks is division with a small remainder.
 
 ::drills proofs
 

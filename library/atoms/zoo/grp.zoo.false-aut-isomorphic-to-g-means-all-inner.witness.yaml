@@ -13,3 +13,16 @@ source:
 refutes: grp.zoo.false-aut-isomorphic-to-g-means-all-inner
 references:
 - grp.zoo.d4-automorphisms
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: It gives $D_4$, $r$ and $s$, from which the automorphism by $r \mapsto r,\ s \mapsto rs$ is defined.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: It states that $\mathrm{Aut}(D_4) \cong D_4$ has order $8$, that only $4$ automorphisms are inner, and that the displayed map is not one of them.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Calling the map inner or not inner uses conjugation by an element of $D_4$ as the defining test.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The notation $\mathrm{Aut}(D_4)$ refers to the automorphism group being counted.

@@ -19,9 +19,32 @@ references:
 - grp.foundations.eg-units-mod-8
 - grp.foundations.generated-by-commuting
 - lesson.grp.foundations.cyclic-by-counting
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders $1,2,4$ assigned in part (a) and the claim that every element has order at most $4$ use the definition of element order.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups $\langle 2\rangle$, $\langle 4,11\rangle$ and $\langle 2,14\rangle$ are computed from the elements that generate them.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Because $G$ is abelian, the theorem on commuting generators gives $\langle 4,11\rangle=\lbrace 4^i11^j\rbrace$ and describes $\langle 2,14\rangle$ as products of powers.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: An element of order at most $4$ has at most four different powers, which bounds the size of a cyclic subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) concludes that $G$ is not cyclic because a generator of a cyclic group of order $8$ would have $8$ different powers.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The conclusion $d(G)=2$ uses that $d(G)$ is the least number of generators, together with $G=\langle 2,14\rangle$.
 annotations:
   technique_note:
   - None from the registry. The solution lists powers and applies [[grp.foundations.generated-by-commuting]].
   related_uses:
-  - '[[grp.foundations.eg-units-mod-8]]; the question of which units groups are cyclic is taken up in
-    [[lesson.grp.foundations.cyclic-by-counting]].'
+  - '[[grp.foundations.eg-units-mod-8]]; the question of which units groups are cyclic is taken up in [[lesson.grp.foundations.cyclic-by-counting]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.gen02
+  scope: The elements and orders of the units mod 15 are listed, the three generated subgroups are determined, the
+    group is not cyclic and its rank is 2.

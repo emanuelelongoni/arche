@@ -19,6 +19,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: It treats $E$ as a groupoid and composes the arrows $(\operatorname{id}_x,q)$ and $(u,v)$ by the groupoid laws.
+- atom: grp.foundations.group
+  capability: read
+  reason: Step 4 uses the associative product, neutral element and inverses of a group to read it as a groupoid with one object and $\operatorname{refl}_*$ as the identity.
 proves: logic.typed.groupoids
 steps:
 - id: s1

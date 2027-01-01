@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It defines a normal subgroup, which the problem specifies is isomorphic to $C_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient is required to be isomorphic to $C_4$, so the quotient-group notion is part of the question.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The hypothesis and conclusion are stated in terms of subgroups isomorphic to $C_3$ and $C_4$.

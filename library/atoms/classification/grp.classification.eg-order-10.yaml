@@ -14,3 +14,22 @@ source:
   last: 325
 references:
 - grp.classification.order-2p
+requires:
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: The conclusion that a group of order $10$ is $C_{10}$ or $D_5$ comes from the classification of groups of order $2p$ used in the twist proof.
+- atom: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+  capability: apply
+  reason: The proof uses that the twist of an element $b$ of order $2$ on an element $a$ of order $5$ satisfies $t^2\equiv 1\pmod 5$.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: The values $t\equiv 1$ and $t\equiv 4\equiv -1$ distinguish $C_{10}$ from $D_5$ by the twist that determines the group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last paragraph tells the groups apart by counting elements of each order.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The model of $D_5$ is written with the permutation cycles $(0\,1\,2\,3\,4)$ and $(1\,4)(2\,3)$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The construction is a model of the dihedral group $D_5$ as the symmetries of a regular pentagon.

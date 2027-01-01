@@ -21,3 +21,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Every step starts from the commutators $[a,b]$, so their definition is needed to examine the argument.
+- atom: grp.foundations.subgroup-tests
+  capability: read
+  reason: Step (6) appeals to the subgroup test to infer that $C$ is a subgroup.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Steps (2) and (5) compute $(aba^{-1}b^{-1})^{-1}$ and $(ac)^{-1}$ by the rule for the inverse of a product.

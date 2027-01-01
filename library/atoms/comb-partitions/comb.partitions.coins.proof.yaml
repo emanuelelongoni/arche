@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Congruences modulo $b$ may be added and multiplied, which gives $a(b-1-x_n)\equiv n'\pmod b$ and so $x_{n'}=b-1-x_n$.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Since $a$ and $b$ are coprime, the congruence $ax_n\equiv n\pmod b$ has exactly one $x_n\in\{0,\ldots,b-1\}$.
 proves: comb.partitions.coins
 parts:
 - id: idea

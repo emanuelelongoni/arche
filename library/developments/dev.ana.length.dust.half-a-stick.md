@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-length-for-complicated-set" of the inquiry "measure" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.length.dust.half-a-stick/checks/
 mathematics: dev.ana.length.dust.half-a-stick/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -43,6 +45,8 @@ The cuts have the price $1$, and the dust has at least $\frac12$. (We shall see 
 
 What went wrong? The cuts are intervals themselves. The most natural way of covering them is to buy each cut, for $\frac14 + \frac18 + \cdots = \frac12$. But these are infinitely many.
 
+::live ana-length/price
+
 :::atom ana.lebesgue.existence | The price of a set
 For a set $A$ of real numbers let $\lambda^*(A)$ be the greatest number that is not larger than any sum
 
@@ -53,7 +57,7 @@ where $I_1, I_2, I_3, \dots$ is a finite or endless sequence of bounded interval
 
 A sequence, but not more. If one could buy an interval for each point, [every set][^points] would be free, for a single point costs nothing.
 
-[^points]: The interval $[x, x]$ has the length $0$. In the [plane or in space](/atom/ana.lebesgue.existence) one covers with boxes, and a box costs its area or its volume. Everything on this page goes in the same way there.
+[^points]: The interval $[x, x]$ has the length $0$. In the [plane or in space](/atom/ana.lebesgue.existence) one covers with boxes, and a box costs its area or its volume. Everything here goes in the same way there.
 
 ## Is everything free now?
 
@@ -174,6 +178,8 @@ The sets $A_1$, $A_2 \setminus A_1$, $A_3 \setminus A_2$ and so on have no commo
 
 After $n$ steps the $2^n$ sticks have together the length $1 - \frac14 - \cdots - \frac1{2^{n+1}} = \frac12 + \frac1{2^{n+1}}$, and the limit is $\frac12$.
 
+::proofs two-weighings
+
 Now take one stick $J$ of those that remain after $n$ steps. All of them are treated alike from here on. So each contains the same part of the dust, $\frac12$ divided by $2^n$. The stick itself is only a little longer.
 
 :::atom ana.length.dust | How much of a stick is dust
@@ -187,7 +193,7 @@ of the stick.
 For the whole stick this is one half. For the next two it is $\frac23$, then $\frac45$, then $\frac89$. The smaller the stick, the more of it is dust. Follow the sticks that contain one grain, step after step: the gaps nearly disappear! [They are still there][^share], but the part of the stick that they take up goes to $0$. Something like this is true for every measurable set $A$. For almost every point $x$ of $A$, the part of the interval from $x - r$ to $x + r$ that belongs to $A$ goes to $1$ when $r$ goes to $0$. This is [another story][^near].
 
 [^share]: ![share]
-  A stick after $0$, $1$, $2$ and $3$ steps, each drawn equally long. The dark part shows how much of its length is dust.
+  A stick after $0$, $1$, $2$ and $3$ steps, each drawn equally long. The left part of each stick shows how much of its length is dust.
 
 [^near]: [The theorem](/atom/ana.lebesgue.differentiation) speaks of sets that one gets from intervals step by step. Every measurable set differs from such a set only by a [set of length $0$](/atom/ana.lebesgue.existence).
 
@@ -196,6 +202,8 @@ And if the cuts had been larger? Take out $\frac13$, then twice $\frac19$, then 
 [^cantor]: Its points are the numbers that can be written in base three with the digits $0$ and $2$ only. [More about it](/atom/ana.measure.cantor-set)
 
 ::drills dust
+
+::live ana-length/into-the-dust
 
 ## What a measurable set looks like
 
@@ -211,7 +219,7 @@ Let $A$ be measurable with $\lambda^*(A)$ finite. Find $O$. You need one good co
 Take a cover of $A$ that costs less than $\lambda^*(A) + \frac\varepsilon2$. Make its intervals open and a little longer, for at most $\frac\varepsilon2$ more. Their union $O$ is open and costs less than $\lambda^*(A) + \varepsilon$. Now cut $O$ by $A$: $\lambda^*(O) = \lambda^*(A) + \lambda^*(O \setminus A)$. So $\lambda^*(O \setminus A) < \varepsilon$.
 :::
 
-For *every* set $A$ of finite outer length, measurable or not, there is an open set $O$ around it that costs less than $\lambda^*(A) + \varepsilon$. But only if $A$ cuts $O$ well does it follow that the difference $O \setminus A$ is cheap. [The other direction][^other], and sets of infinite length, need a few lines more.
+For *every* set $A$ of finite outer length, measurable or not, there is an open set $O$ around it that costs less than $\lambda^*(A) + \varepsilon$. That the difference $O \setminus A$ is then cheap as well, we have found by cutting $O$ by $A$ without loss. If $A$ is not measurable, we cannot count on this step, and the theorem says that for some $\varepsilon$ there is no such $O$ at all. [The other direction][^other], and sets of infinite length, need a few lines more.
 
 [^other]: [The whole proof](/atom/ana.length.open-outside). One uses that open sets cut well, and that a set is measurable if it differs from measurable sets by as little as one likes.
 

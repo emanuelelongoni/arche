@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks about a normal Sylow $13$-subgroup, a normal Sylow $3$-subgroup and a normal Sylow subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The word normal in all three parts requires the definition of a normal subgroup.

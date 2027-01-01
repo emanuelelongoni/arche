@@ -29,3 +29,13 @@ source_proof_group:
 references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.extensions.split-iff-class-zero
+requires:
+- atom: grp.extensions.h2-of-cyclic.proof-nth-power-of-a-lift
+  capability: read
+  reason: The comparison contrasts the power-of-a-lift proof, so its correction to a lift with $v^n = e$ and its resulting complement must be understood.
+- atom: grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle
+  capability: read
+  reason: The comparison also summarises the section-changing proof's normal form and its cochain $c$ with $dc = f_a$.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: The comparison applies it to conclude that $t^i \mapsto \iota(-c(t^i))\, u^i$ is a homomorphism once $dc = f_a$.

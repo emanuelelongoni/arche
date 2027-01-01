@@ -26,6 +26,25 @@ references:
 - grp.abelian.number-of-abelian-groups
 - tech.argue-one-prime-at-a-time
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The invariant translation speaks of elementary divisors $q_1, \dots, q_s$ and the p-type $(\lambda_1, \dots, \lambda_m)$, which are defined with elementary divisors.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The counts $|G[2]| = 8$, the values $32$ and $64$ for $|G[4]|$, and the formula $|G[p]| - 1 = p^m - 1$ use the size of a killed subgroup in a product of cyclic groups.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of an element $z_1 \cdots z_s$ of the decomposition is its least common multiple, which gives the exponent as the least common multiple of the $q_i$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The comparison of the two example groups and the translation of the invariants use the exponent of a finite abelian group.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The proof that $128$ is least starts by taking non-isomorphic $G$ and $H$ and applying the criterion that some prime has different p-types.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The different counts $|G[4]|$ show that the two example groups are not isomorphic because an isomorphism preserves element orders and hence the solutions of a fourth-power equation.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'

@@ -54,6 +54,43 @@ references:
 - tech.test-against-infinite-groups
 - x.grp.abelian.divisible.17
 - x.grp.abelian.not-sums-of-cyclics.13
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The listed cyclic groups are good because every subgroup of a cyclic group is cyclic.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part 3 gives that the proper subgroups of $\mathbb Z(p^\infty)$ are the finite cyclic layers.
+- atom: x.grp.abelian.mixed-sheet.06.solution
+  capability: apply
+  reason: The finite case $s=0$ uses the classification from Exercise 6 that a finite good non-cyclic group is $C_p\times C_p$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The proof uses that a cyclic group is finite or $\mathbb Z$, that a cyclic torsion group is finite, and that an infinite torsion group is not cyclic.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Case 1 writes a finitely generated $A$ as $\mathbb Z^s\times T$ with $T$ finite.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: When $C$ is ruled out as cyclic, it would be isomorphic to $\mathbb Z$, where two non-zero subgroups $m\mathbb Z$ and $n\mathbb Z$ have the non-zero element $mn$ in common.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The proof repeatedly uses finitely generated subgroups, especially $\langle x,y\rangle$, and finite generation itself.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Step 2a and Step 2b use the notions of a torsion element and of a torsion-free group.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: To divide an element by every integer $n\ge1$, the proof uses prime factorisation of $n$ and divides one prime at a time.
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Step 2b identifies the group obtained by division by every prime as divisible.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: Step 2c writes a torsion group as the direct sum of its primary components $A_p$.
+- atom: x.grp.abelian.divisible.17
+  capability: apply
+  reason: Step 2d invokes the classification that an infinite abelian group whose proper subgroups are all finite is $\mathbb Z(q^\infty)$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]; [[tech.study-the-nth-power-map]] in Step 2b, through $pA$;

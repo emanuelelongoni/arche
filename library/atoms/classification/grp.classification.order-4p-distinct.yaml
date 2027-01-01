@@ -13,9 +13,31 @@ body: |-
   | $\mathrm{Dic}_p$ | no | $C_4$ | $2$ | $1$ | $p - 1$ |
   | $F_{4p}$ | no | $C_4$ | $1$ | $p$ | $0$ |
 
-  The order of the centre and the type of a Sylow $2$-subgroup already separate all five.
+  The order of the centre and the type of a Sylow $2$-subgroup already separate the four or five groups that occur.
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 218
   last: 230
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_{2p} \times C_2$ is a direct product.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The table gives the invariants of the dihedral group $D_{2p}$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The table gives the invariants of the dicyclic group $\mathrm{Dic}_p$.
+- atom: grp.classification.f4p
+  capability: read
+  reason: The table gives the invariants of $F_{4p}$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: One column records the type of a Sylow $2$-subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: One column records the order of the centre.
+- atom: grp.foundations.involution
+  capability: read
+  reason: One column counts the involutions of each group.

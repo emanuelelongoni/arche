@@ -16,3 +16,25 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.points-and-hyperplanes
 - grp.linear.regular-action-on-bases
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order $168$ of $GL_3(\mathbb{F}_2)$ is needed in $168/7=24$ for a line stabiliser.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Statement 3 gives transitivity of $GL_3(\mathbb{F}_2)$ on the seven lines, while orbit-stabiliser then gives stabiliser order $24$.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: Statement 1 says $g$ fixes the line $\ker f$ exactly when $g^{-T}$ fixes the point $f^T$, producing the isomorphism between line and point stabilisers.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: For the transitive action on seven lines, the stabiliser has index $7$ and hence order $168/7$.
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The Fano plane supplies the seven points and seven lines and the incidence facts used to show that a point stabiliser has orbits $3$ and $4$ on lines.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Stabilisers of points on one orbit, and of lines on one orbit, are conjugate to one another.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: To conclude that $g\mapsto g^{-T}$ is not inner, the example uses that an inner automorphism carries every subgroup to a conjugate.

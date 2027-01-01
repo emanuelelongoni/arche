@@ -32,3 +32,13 @@ source:
   first: 116
   last: 141
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The shared property of the two groups is divisibility, meaning that every equation $ny = x$ or $y^n = x$ has a solution, as defined there.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The second case studies the group of complex $2$-power roots of unity, including the cyclic group $\mu_8$ used for contrast.
+- atom: lin.turn.fields
+  capability: read
+  reason: The description of the numbers $e^{2\pi i a/2^k}$ and their roots requires the complex numbers as introduced there.

@@ -26,12 +26,11 @@ references:
 - x.grp.cosets.product-of-subgroups.05
 annotations:
   technique_note:
-  - None from the registry. The solution rewrites one conjugate of $H$ as a conjugate by an element of
-    that conjugate, which is the step used in [[grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate]].
+  - None from the registry. The solution rewrites one conjugate of $H$ as a conjugate by an element of that conjugate,
+    which is the step used in [[grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate]].
   related_uses:
-  - '[[grp.cosets.maximal-permutable-normal]]; a related fact, that a proper subgroup of finite index
-    is not the union of its conjugates, is [[grp.actions.union-of-conjugates]]; the products in (b) were
-    described in [[x.grp.cosets.product-of-subgroups.05]].'
+  - '[[grp.cosets.maximal-permutable-normal]]; a related fact, that a proper subgroup of finite index is not the
+    union of its conjugates, is [[grp.actions.union-of-conjugates]]; the products in (b) were described in [[x.grp.cosets.product-of-subgroups.05]].'
 requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
@@ -42,3 +41,8 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The product set in (b) has 36/2 = 18 elements.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc15
+  scope: 'Part (a) for every group, proper subgroup and element; part (b) in S4 on {0,1,2,3} with the point 3 fixed
+    and g = (0 3): intersection, orders and the product set of 18 elements.'

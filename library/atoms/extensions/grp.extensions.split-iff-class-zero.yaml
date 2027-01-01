@@ -13,6 +13,25 @@ source:
   last: 167
 references:
 - grp.extensions.split-extension
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The theorem classifies the split extensions of $A$ by $Q$ up to equivalence of extensions.
+- atom: grp.extensions.section
+  capability: read
+  reason: It starts from a normalised section $s$ and changes it to $x \mapsto \iota(c(x))\, s(x)$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The extension splits when one of these sections is a homomorphism.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The criterion $dc = -f_s$ uses the factor set $f_s$ of the section and the class $[E]$ that it defines.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The cochains $c \in C^1(Q, A)$, the coboundary $dc$ and the group $H^2(Q, A)$ appear in the statement.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The standard extension that represents the split class has middle group $A \rtimes Q$.
 relations:
 - relation: uses
   target: grp.extensions.split-iff-complement

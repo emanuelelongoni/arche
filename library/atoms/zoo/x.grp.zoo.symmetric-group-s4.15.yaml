@@ -17,3 +17,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The question speaks of an action of $S_n$ and of its kernel and image, which are read from the associated homomorphism.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (a) asks that the kernel contain $A_n$.

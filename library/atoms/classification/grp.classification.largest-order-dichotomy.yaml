@@ -19,6 +19,22 @@ source:
   last: 141
 references:
 - grp.classification.order-8
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem is stated in terms of the largest order $m$ of an element of $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 1 concludes that $G = \langle a \rangle$ is cyclic.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part 2 says that every non-identity element is an involution.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 3 says that $\langle a \rangle$ is a normal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 says that $\langle a \rangle$ has index $2$ in $G$.
 relations:
 - relation: same-idea-as
   target: grp.free.metacyclic-by-generators

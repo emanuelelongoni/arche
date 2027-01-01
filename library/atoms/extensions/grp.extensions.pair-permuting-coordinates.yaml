@@ -36,3 +36,16 @@ source:
 references:
 - grp.extensions.false-maschke-in-any-characteristic
 - grp.extensions.maschke
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case 1 applies the six permutations $(1\,2)$, $(1\,3)$, $(2\,3)$, $(1\,2\,3)$ and $(1\,3\,2)$ to coordinates.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Case 1 starts from the standard basis $e_1, e_2, e_3$ of $\mathbb{Q}^3$ and extends each permutation linearly.
+- atom: lin.invariant.subspace
+  capability: read
+  reason: The comparison asks which subspaces are carried to themselves by every element of the group, which is the notion of an invariant subspace.
+- atom: lin.maps.direct
+  capability: read
+  reason: Both cases use that the fixed line and the complementary subspace meet only in zero and together give the whole space as a direct sum, as in $L \oplus S$.

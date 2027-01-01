@@ -15,3 +15,23 @@ references:
 - grp.homs.first-isomorphism
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.sl2-over-the-integers
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: apply
+  reason: Statement 2 supplies the reduction modulo $2$ onto $SL_2(\mathbb{Z}/2)$, and the matrix $E_{12}(2)=E_{12}(1)^2$ in $SL_2(\mathbb{Z})$ reduces to $I$ and is neither $I$ nor $-I$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem shows that the kernel $\Gamma$ is normal of index $6$, as the witness states.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Since $\{I,-I\}\le\Gamma$, this theorem reads $\Gamma/\{I,-I\}$ as a normal subgroup of $PSL_2(\mathbb{Z})$ of index $6$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A non-trivial normal subgroup of index $6$ shows that $PSL_2(\mathbb{Z})$ is not simple.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B12.lean
+  declaration: Arche.Lessons.Sol.L4.B12.psl2_int_not_simple
+  scope: Reduction mod 2 onto a group of order 6, the normal subgroup of index 6 of PSL_2(Z), hence not simple;
+    SL_2(F_2) is S_3 and SL_2(Z) is not perfect; the three reduction classes on P^1(Q) are blocks, the kernel preserves
+    each and moves 0 to 2, so the action is not primitive; the units of Z satisfy a^4 = 1. The remark that Step
+    1 of the transvection proof divides by a determinant is left out.

@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-proper-power-seen-in-the-reduced-word
 references:
 - grp.free.roots-in-free-groups
+requires:
+- atom: grp.free.roots-in-free-groups
+  capability: recognise
+  reason: The witness verifies that $a b b a^{-1} = (a b a^{-1})^2$ is a proper power, which uses the definition of proper power from the theorem on roots.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Recognising that $a b b a^{-1}$ is a reduced word, with no inverse pair, uses the definition of reduced words.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Because $a b b a^{-1}$ is already reduced, uniqueness of the reduced form tells us that this is the reduced word of that element.

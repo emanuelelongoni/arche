@@ -23,6 +23,25 @@ references:
 - grp.pgroups.false-heisenberg-exponent-p-for-all-p
 - grp.pgroups.order-p-cubed-models
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: It gives the matrix entries $a, b, c$ and the identity $I$ in which $g = I + N$ is expanded.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: It supplies matrix multiplication, which gives $N^2$ the entry $ab$ and makes $N^3 = 0$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It expands $g^p$ into the displayed sum $I + pN + \binom{p}{2} N^2$ used for both odd $p$ and the step that fails at $p = 2$.
+- atom: comb.count.binomial
+  capability: read
+  reason: It gives the binomial coefficients evaluated as $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ and $\binom{2}{2} = 1$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: It makes $p = 0$ in $\mathbb{F}_p$ and supplies the congruence arithmetic used in the expansion.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^p = I$ or $g^4 = I$ it identifies the possible orders and so turns non-identity into order $p$, $2$ or $4$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]].'

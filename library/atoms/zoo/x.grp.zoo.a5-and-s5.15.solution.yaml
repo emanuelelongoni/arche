@@ -23,9 +23,32 @@ references:
 - grp.zoo.eg-icosahedron-classes-by-angle
 - grp.zoo.s4-cube
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.zoo.a5-icosahedron
+  capability: apply
+  reason: 'The step identifying the action with an isomorphism $\rho : G \to A_5$ and locating the triple fixed by $D_3$ uses that entry.'
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: The answer reads off that the elements of $A_5$ of order $2$, $3$ and $5$ are precisely the double transpositions, the $3$-cycles and the $5$-cycles.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The inference that $\rho(g)$ has the same order as $g$ uses that an isomorphism preserves element orders.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The fixed-point counts $1$, $2$ and $0$ for a double transposition, a $3$-cycle and a $5$-cycle are read from their cycle types.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The answer speaks of elements of order $2$, $3$ and $5$, so the notion of the order of an element is required.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'
   related_uses:
-  - The kinds of rotation of the cube and the cycle types of $S_4$ ([[grp.zoo.s4-cube]]); the rotations
-    of the tetrahedron and $A_4$ ([[grp.zoo.a4-tetrahedron]]); [[grp.zoo.eg-icosahedron-classes-by-angle]].
+  - The kinds of rotation of the cube and the cycle types of $S_4$ ([[grp.zoo.s4-cube]]); the rotations of the tetrahedron
+    and $A_4$ ([[grp.zoo.a4-tetrahedron]]); [[grp.zoo.eg-icosahedron-classes-by-angle]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B9.lean
+  declaration: Arche.Lessons.Sol.L8.B9.icosahedron_cycle_types
+  scope: For the rotation group of the icosahedron acting on the five triples, every non-identity element has order
+    2, 3 or 5, with cycle type and number of fixed triples as in the answer, and diag(-1,-1,1) has order 2 and fixes
+    the coordinate triple. The kinds of rotation are told apart by their orders, so a fifth and two fifths of a
+    turn are treated together.

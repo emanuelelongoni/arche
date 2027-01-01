@@ -18,6 +18,13 @@ references:
 - grp.actions.class-in-normal-subgroup-of-prime-index
 - grp.actions.self-inverse-classes
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index
+  capability: apply
+  reason: The dichotomy between cases (a) and (b) of the prime-index theorem is applied to the condition that $|C_G(x)|$ is odd and gives that the class is the union of two classes of $H$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: In $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition, being abelian makes every conjugacy class a singleton, so $1$ cannot be conjugate to its inverse $3$.
 annotations:
   technique_note:
   - None from the registry. Part (a) is the prime-index theorem read in the contrapositive; part (b) is

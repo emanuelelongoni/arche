@@ -15,3 +15,19 @@ source:
   last: 153
 references:
 - grp.extensions.false-power-map-with-abelian-subgroup
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Both parts compute the transfer $V$, which is defined in the transfer theorem, and its value modulo $H'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 1 assumes $z \in Z(G) \cap H$ and part 2 assumes $H \le Z(G)$, both in terms of the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: The exponent $n$ in $V(z) = z^n H'$ and $V(g) = g^n$ is the index $[G:H]$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The formula $V(z) = z^n H'$ and the equality $H' = \lbrace e \rbrace$ of part 2 use the derived subgroup $H'$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 concludes that $g \mapsto g^n$ is a homomorphism from $G$ to $H$.

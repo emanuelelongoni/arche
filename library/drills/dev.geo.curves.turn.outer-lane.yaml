@@ -1,0 +1,201 @@
+owner: dev.geo.curves.turn.outer-lane
+piles:
+- name: bend
+  title: What one bend does
+  show: 2
+  note: '*The velocity of the lane is $(1 - d\kappa)\,T$.* If the number is negative, the lane leads backwards.'
+  items:
+  - id: dev.geo.curves.turn.outer-lane/bend-speed
+    marks: {purpose: use-the-factor, capability: apply, about: [geo.roads.lanes], needs: [], world: a bend of radius 10, load: 1}
+    form: numbers
+    question: A road bends to the left with the radius $10$ on a piece of length $30$. How long are the two lanes beside this piece, at the distance $2$
+      on the left and on the right?
+    rows:
+    - left
+    - right
+    answer:
+    - 24
+    - 36
+    explanation: 'The factors are $1 - \frac2{10}$ and $1 + \frac2{10}$, so the lanes have the lengths $24$ and $36$. They are arcs of the radii $8$ and
+      $12$ with the same angle of $3$ radians. The difference to the middle is $2 \cdot 3$ on each side: the distance times the angle, and the radius has
+      dropped out.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/bend-sharp
+    marks: {purpose: see-too-sharp, capability: recognise, about: [geo.roads.lanes], needs: [], world: a bend to the left, load: 1}
+    form: choice
+    question: A road bends to the left with the radius $3$. For which lanes is this bend too sharp?
+    options:
+    - For those more than $3$ away on the left
+    - For those more than $3$ away on either side
+    - For those more than $3$ away on the right
+    - For all lanes nearer than $3$
+    notes:
+    - ''
+    - On the right side the factor is $1 + \frac d3$, and this is never negative.
+    - The right side is outside of the bend. There is room.
+    - These lanes are fine. They are arcs of the radius $3 - d$ on the left and $3 + d$ on the right.
+    answer: 0
+    explanation: A lane on the left at the distance $d < 3$ has the radius $3 - d$. At $d = 3$ it is only the centre, and beyond the centre it leads backwards, with the radius $d - 3$.
+      On the right the radius $3 + d$ only grows. So the trouble is always on the inside of the bend, and "inside" changes the side when a bend to the left is followed by a bend to the right.
+    lean:
+      status: open
+      scope: To be written.
+- name: index
+  title: Adding up the bends
+  show: 2
+  note: '*If no bend is too sharp, only the sum of all turns counts.* If the direction at the end is that of the beginning, it is a whole number of full turns.'
+  items:
+  - id: dev.geo.curves.turn.outer-lane/index-belt
+    marks: {purpose: use-the-difference, capability: apply, about: [geo.roads.lanes], needs: [], world: a rope around the earth, load: 1}
+    form: numbers
+    question: A rope lies tightly around the equator of the earth. It is made $10$ metres longer and held straight above the equator, at the same height all the way round. How high is this,
+      in metres? (Give two decimals.) How high would it be if one did the same with a ball of the size of an orange?
+    rows:
+    - around the earth
+    - around the orange
+    answer:
+    - 1.59
+    - 1.59
+    explanation: The rope is a lane at the height $d$, so $2\pi d = 10$ and $d \approx 1.59$. The size of the ball does not occur. One expects almost nothing
+      for the earth, because $10$ metres are little compared with $40\,000$ kilometres. But the equator and the line around the orange both make one full turn. So what a lane has in addition depends only on its distance, and not on the length of the road.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/index-eight
+    marks: {purpose: count-the-turns, capability: recognise, about: [geo.roads.lanes], needs: [], world: a track with loops, load: 2}
+    form: choice
+    question: A closed track consists of four loops. In each loop the direction makes exactly one full turn, in three of them to the left and in one to the right. No bend is too sharp for its lanes. How much longer than the track itself is the right
+      lane at the distance $d$?
+    options:
+    - $4\pi d$
+    - $8\pi d$
+    - $2\pi d$
+    - It depends on the size of the loops
+    notes:
+    - ''
+    - Here all four turns are counted as if they went to the left.
+    - This is the answer for a track without crossings.
+    - The size only matters if a bend is too sharp.
+    answer: 0
+    explanation: The rotation index is $3 - 1 = 2$. So the right lane is longer than the track by $2 \cdot 2\pi d = 4\pi d$. Turns to the right are taken back from those
+      to the left. Whoever adds the sizes of the four turns gets $8\pi$. This is not what the difference between the right lane and the track needs. (It is not how much the driver works at the wheel either. Within a loop one may steer to both sides, and only the sum of this is one full turn.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/index-half
+    marks: {purpose: count-the-turns, capability: explain, about: [geo.roads.lanes], needs: [], world: a road that ends in another direction, load: 2}
+    form: yesno
+    question: A road ends at the place where it began, but in the opposite direction. No bend is too sharp. Can the lane at the distance $d$ on the right be longer than the road itself by exactly $\pi d$?
+    answer: true
+    explanation: The difference to the middle is $d$ times the angle by which the direction has turned. Here the direction has turned by an odd multiple
+      of half a turn, so $\pi d$ is possible. An example is the drop $(\sin t, -\sin^2t\cos t)$ for $0 \le t \le \pi$, enlarged until no bend is too sharp. It
+      leaves $0$ to the east, leads to the north in the middle and comes back to $0$ to the west. Its velocity to the east is $\cos t$, positive before the middle and negative after it. So the angle of the direction begins at $0$, stays between $-\frac\pi2$ and $\frac\pi2$ up to the middle and between $\frac\pi2$ and $\frac{3\pi}2$ after it, and ends at $\pi$. This is half a turn to the left. The whole number of full turns came only from the condition
+      that the direction is back at the end.
+    lean:
+      status: open
+      scope: To be written.
+- name: hopf
+  title: Two places at a time
+  show: 2
+  note: '*The triangle of pairs* has the road on its long side.'
+  items:
+  - id: dev.geo.curves.turn.outer-lane/hopf-where
+    marks: {purpose: find-the-condition, capability: explain, about: [geo.curves.rotation-index], needs: [], world: the triangle of all pairs, load: 2}
+    form: choice
+    question: Where does the proof of Hopf's theorem use that the road has no crossings?
+    options:
+    - The direction from an earlier place to a later one must exist for every pair except the start and the end.
+    - The direction of the road must be continuous
+    - There must be a lowest point
+    - The angle on the long side must be continuous
+    notes:
+    - ''
+    - This is needed, too, but it also holds for a figure eight.
+    - Every closed road has one, with or without crossings.
+    - It is continuous for every smooth road.
+    answer: 0
+    explanation: For $s = t$ and for the start and the end together the proof puts in the limits. If $\gamma(s) = \gamma(t)$ for another pair $s < t$, there is no direction from one to the other. Then the triangle has a hole at the point $(s, t)$,
+      and the way along the long side can give another angle than the way along the two short sides. A good question for each proof is which line fails
+      for the figure eight.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/hopf-lowest
+    marks: {purpose: find-the-condition, capability: reconstruct, about: [geo.curves.rotation-index], needs: [], world: the look from the lowest point,
+      load: 1}
+    form: choice
+    question: One stands at a lowest point of a closed road without crossings. A car starts there to the right and drives one round, and one follows it with the eyes. Why does the look turn by exactly half a turn,
+      although the car may drive in many loops and bends?
+    options:
+    - The look never goes below the horizon, so its angle is fixed by the start and the end.
+    - Because the car itself turns by half a turn
+    - Because the road is symmetric
+    - Because the car is always seen at a growing angle
+    notes:
+    - ''
+    - The direction of the car turns by a full turn.
+    - Nothing of this kind is assumed.
+    - The look may go back and forth. Only the beginning and the end count.
+    answer: 0
+    explanation: At the start the car leaves to the right, and at the end it comes from the left. It is never at your place in between, so there is always a direction to look. The angle stays between $0$ and $\pi$, because
+      no point is lower than you. So there is no room for another full turn. If one stood at a point inside the road's height, the look could go around
+      in circles.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/hopf-converse
+    marks: {purpose: test-the-converse, capability: recognise, about: [geo.curves.rotation-index], needs: [], world: a road with crossings, load: 2}
+    form: yesno
+    question: A closed road has the rotation index $1$. Can one conclude that it has no crossings?
+    answer: false
+    explanation: 'Take a circle to the left and add one small loop to the left and one small loop to the right. The two extra turns cancel, so the index
+      is still $1$, but there are crossings. Hopf''s theorem goes in one direction only: no crossings give the index $\pm1$. The index is a sum, and a sum
+      does not show its parts.'
+    lean:
+      status: open
+      scope: To be written.
+- name: wire
+  title: Wires without a kink
+  show: 2
+  note: '*A whole number that changes continuously does not change.*'
+  items:
+  - id: dev.geo.curves.turn.outer-lane/wire-which
+    marks: {purpose: use-the-index, capability: apply, about: [top.intersections.whitney-graustein], needs: [], world: four closed roads, load: 1}
+    form: choice
+    question: Which of these closed roads can be changed into a circle that is driven once to the left, without a kink but with passing through itself?
+    options:
+    - A circle to the left with one small loop to the left and one to the right
+    - A figure eight
+    - A circle that is driven twice to the left
+    - A circle that is driven once to the right
+    notes:
+    - ''
+    - Its index is $0$.
+    - Its index is $2$.
+    - Its index is $-1$. In the plane one cannot turn it over without a kink.
+    answer: 0
+    explanation: 'Only the index counts. For the first road it is $1 + 1 - 1 = 1$, as for the circle. So there is a way, although one does not see it at
+      once: the two loops have to destroy each other. That a circle cannot be turned inside out in the plane is surprising, too, because it has the same
+      shape in both directions.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.turn.outer-lane/wire-mean
+    marks: {purpose: repair-the-road, capability: apply, about: [top.intersections.whitney-graustein.proof], needs: [], world: two directions mixed, load: 2}
+    form: numbers
+    question: A road of length $1$ has the direction $1$ on its first half and the direction $i$ on its second half. Which number $c$ has one to subtract
+      from the velocity everywhere, so that the road ends where it began? Give the real part and the imaginary part.
+    rows:
+    - the real part
+    - the imaginary part
+    answer:
+    - 0.5
+    - 0.5
+    explanation: The end of the road is the mean of the directions, $c = \frac{1 + i}2$. Subtract it everywhere, and the integral becomes $0$. As $|c| =
+      \frac1{\sqrt2} < 1$, no velocity becomes $0$. The mean lies inside the circle because the directions are not all the same. Spread evenly, the correction
+      is as small as possible. For if $b(s)$ is any correction with the same integral, $|c| = \bigl|\int_0^1b\bigr| \le \int_0^1|b|$, so $|b|$ cannot be smaller than $|c|$ everywhere. (The road still has a kink in the middle and at the start. Here we only ask for the place.)
+    lean:
+      status: open
+      scope: To be written.

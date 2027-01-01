@@ -21,6 +21,25 @@ references:
 - grp.foundations.exponent-of-group
 - grp.foundations.false-element-of-order-exponent
 - grp.products.order-in-product
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: apply
+  reason: The proof starts from the definition of $\exp X$ as the least $N\ge1$ with $x^N=e$ for every element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Reducing $(x^{\exp X})^q$ and $x^r=x^N(x^{\exp X})^{-q}$ uses the laws of exponents.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The identity $(g,h)^N=(g^N,h^N)$ is multiplication to powers in the direct product.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: In part (b) the order of $(a,b)$ is identified with $\operatorname{lcm}(|a|,|b|)$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The bounds $|a|$ divides $m$ and $|b|$ divides $n$ use that an element order divides its finite group order.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The orders of the residues $1$ in $\mathbb{Z}/m$ and $\mathbb{Z}/n$ are $m$ and $n$, so $(1,1)$ has order $\operatorname{lcm}(m,n)$.
 annotations:
   technique_note:
   - None from the registry. The solution reduces a condition on all pairs to the same condition on each

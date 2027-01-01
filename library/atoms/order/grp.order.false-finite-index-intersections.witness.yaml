@@ -14,3 +14,13 @@ refutes: grp.order.false-finite-index-intersections
 references:
 - grp.cosets.false-infinite-intersection-finite-index
 - grp.order.intersection-structure
+requires:
+- atom: grp.cosets.eg-familiar-indices
+  capability: apply
+  reason: It gives both that $p\mathbb{Z}$ is a subgroup of $\mathbb{Z}$ and that its index is $p$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: For every nonzero integer $n$ the witness needs a prime $p>|n|$ that does not divide $n$, which the infinitude of primes supplies.
+- atom: grp.cosets.index
+  capability: read
+  reason: The final step reads $\bigcap_p p\mathbb{Z} = \lbrace 0 \rbrace$ as having infinite index, which uses the definition of index and its infinite case.

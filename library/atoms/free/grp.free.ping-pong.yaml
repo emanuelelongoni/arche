@@ -23,9 +23,9 @@ body: |-
 
   where $n$ ranges over the integers. Then $\varphi$ is injective.
 
-  In each case the conclusion says: the elements $a_i$ are pairwise different, no non-empty reduced word in them has value $e$, and they are a free basis of the subgroup $\langle a_i : i \in I \rangle$ ([[grp.free.basis-criterion]]). In particular each $a_i$ has infinite order.
+  In each case the conclusion says, with the two elements $a, b$ for the $a_i$ in case 1: the elements $a_i$ are pairwise different, no non-empty reduced word in them has value $e$, and they are a free basis of the subgroup $\langle a_i : i \in I \rangle$ ([[grp.free.basis-criterion]]). In particular each $a_i$ has infinite order.
 
-  Statement 1 is statement 2 for a family of two. What is used where: the inclusions are used for **every** non-zero exponent, since a block of a reduced word can have any non-zero exponent ([[grp.free.false-ping-pong-checked-on-generators-only]]). In statements 1 and 2, "disjoint" and "non-empty" are used once, at the end, to find a point that is moved; Exercise 10 shows how much of them is needed. With three or more sets, statement 2 needs no conjugation in its proof; with exactly two it does. Statement 3 needs neither disjointness nor conjugation: the point $p$ does their work.
+  Statement 1 is statement 2 for a family of two. What is used where: the inclusions are used for **every** non-zero exponent, since a block of a reduced word can have any non-zero exponent ([[grp.free.false-ping-pong-checked-on-generators-only]]). In statements 1 and 2, "disjoint" and "non-empty" are used once, at the end, to find a point that is moved; Exercise 10 shows how much of them is needed. With three or more sets, the proof given here for statement 2 needs no conjugation; with exactly two it uses one. Statement 3 needs neither disjointness nor conjugation: the point $p$ does their work.
 source:
   path: lessons/groups/free/12-ping-pong.md
   first: 146
@@ -34,6 +34,16 @@ references:
 - grp.free.basis-criterion
 - grp.free.false-ping-pong-checked-on-generators-only
 - grp.free.universal-property
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The group $G$ acts on $\Omega$, and every hypothesis says where powers $a_i^n$ send points and sets.
+- atom: grp.free.universal-property
+  capability: state
+  reason: The map $\varphi$ is the homomorphism from the free group that sends each symbol $x_i$ to $a_i$.
+- atom: grp.free.basis-criterion
+  capability: read
+  reason: The conclusion is restated as saying that the elements $a_i$ are a free basis of the subgroup they generate.
 relations:
 - relation: specialises
   target: grp.free.ping-pong-for-free-products

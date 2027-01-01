@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-has-area-sign" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.sign.two-squares/checks/
 mathematics: dev.lin.det.sign.two-squares/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -28,6 +30,8 @@ For $v, w \in \mathbb{R}^2$ let $A(v, w) \ge 0$ be the area of the parallelogram
 This is false. Take $v = (1, 0)$, $w = (0, 1)$ and $w' = (0, -1)$ again. The vectors $w$ and $w'$ give two unit squares, one above the line of $v$ and one below. The sum of the areas is $2$. But $w + w' = 0$, and the parallelogram over $v$ and $0$ has no area at all.
 
 There are two ways out. One can give up the rule, or one can give one of the squares the area $-1$. We take the second. *The price for the addition of areas is that they may be negative.* What do we get for it?
+
+::live lin-det/own-area show=add
 
 ## Stretch and slide
 
@@ -73,6 +77,8 @@ $$\begin{aligned} D(e_2, e_1 + e_2) &= D(-e_1, e_1 + e_2) \\ &= D(-e_1, e_2) = -
 
 So the exchange costs a sign. With this the formula holds for $a = 0$ too: $bc\,D(e_2, e_1) = -bc\,D(e_1, e_2)$.
 :::
+
+::live lin-det/own-area show=slide
 
 Look at what has happened. We put in slides, and stretching by every factor. Addition was not mentioned. It *came out*, because $ad - bc$ is linear in $(c, d)$ and in $(a, b)$. It also came out that an exchange of the two sides costs a sign. So the sign that would save the addition, and the sign for a side that is turned round, are the same sign.
 

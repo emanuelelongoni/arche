@@ -12,3 +12,13 @@ source:
   last: 440
 references:
 - grp.pgroups.p-th-power-map-class-two
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis uses the derived subgroup $G'$ together with the centre, so its definition is required.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbol $Z(G)$ in the hypothesis denotes the centre, whose definition is used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion says that the power map $x^p$ is a homomorphism, so the defining product rule is required.

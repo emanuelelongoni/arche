@@ -1,0 +1,33 @@
+# Every strut is a true dependence: what stands lower is used by what stands higher (web/lib/proofmap.ts).
+alt: >-
+  Two stems that rise to one goal: in D4 the subgroup M, which consists of e and the half turn, has no complement. The ground: a complement has exactly one element in each coset of M, so it is a copy of the quotient. Left stem, one coset: the coset of r has order 2, but r and its inverse have order 4. Right stem, all candidates: a complement would have four elements, and every subgroup with four elements contains the half turn.
+caption: 'The first proof needs a single coset, if one finds the right one. The second goes through all subgroups of the right size.'
+height: {wide: 530, narrow: 580}
+ground: {wide: 390, narrow: 436}
+rooms:
+  goal:
+    text: 'In $D_4$ the subgroup<br>$M = \lbrace e, r^2 \rbrace$ has no complement'
+    wide: [50, 52, 56, 84]
+    narrow: [50, 52, 84, 84]
+    tone: goal
+  left:
+    text: '**One coset**<br>$rM$ has order $2$,<br>$r$ and $r^3$ have $4$'
+    wide: [23, 226, 41, 108]
+    narrow: [24, 232, 43, 128]
+  right:
+    text: '**All candidates**<br>Each subgroup of<br>order $4$ contains $r^2$'
+    wide: [77, 226, 41, 108]
+    narrow: [76, 232, 43, 128]
+  foot:
+    text: 'A complement is a copy of $D_4/M$:<br>one element from each coset'
+    wide: [50, 458, 58, 96]
+    narrow: [50, 508, 84, 100]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [foot, left, 14, -20]
+  - [foot, right, 14, 20]
+routes:
+  - {text: orders, wide: [16, 136], narrow: [13, 142]}
+  - {text: a list, wide: [84, 136], narrow: [87, 142]}

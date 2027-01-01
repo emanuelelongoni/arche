@@ -18,3 +18,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The number $N(n,k)$ counts permutations in which $1$ lies in a cycle of length $k$, with length $1$ treated as a fixed point.
+- atom: prob.chance.discrete
+  capability: read
+  reason: Part (d) asks about a permutation chosen at random from the $n!$ equally likely possibilities.

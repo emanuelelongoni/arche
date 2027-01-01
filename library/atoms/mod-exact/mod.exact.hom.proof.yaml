@@ -36,3 +36,10 @@ lean:
   declaration: Arche.Lessons.ExactSequences.Hom.homExact
   scope: Both Hom sequences are left exact under their respective one-sided hypotheses. Postcomposition lifts pointwise
     by injectivity and precomposition descends through the surjection by kernel containment.
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Exactness says that the kernel of the second map is the image of the first.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: In the second part a map that vanishes on the kernel is defined on the images.

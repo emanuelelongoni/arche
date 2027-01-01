@@ -12,3 +12,13 @@ source:
   last: 403
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The claim compares two elements of $A_n$ by their cycle type, which is defined there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion that they are conjugate in $A_n$ uses the definition of conjugacy with the conjugating element in $A_n$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The ambient group $A_n$ in the claim is the alternating group, whose definition as the even permutations is needed here.

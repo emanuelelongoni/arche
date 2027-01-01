@@ -33,6 +33,10 @@ grep -qs '.elan/bin' "$HOME/.bashrc" || echo 'export PATH="$HOME/.elan/bin:$PATH
 elan toolchain list | grep -q "${toolchain##*:}" || { say "installing $toolchain"; elan toolchain install "$toolchain" || fail "toolchain"; }
 python3 -c 'import yaml' 2>/dev/null || python3 -m pip install -q --break-system-packages pyyaml pytest 2>/dev/null || python3 -m pip install -q pyyaml pytest || say "install pyyaml by hand"
 
+# the fence for building and checking outside libraries (tools/lean_library.py, tools/lean_outside.py)
+command -v bwrap >/dev/null || { [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null &&
+  { apt-get update && apt-get install -y bubblewrap; } >/dev/null 2>&1; } || say "no bubblewrap: outside libraries are built without a fence"
+
 work=$STORE/lean
 mkdir -p "$work/.lake/packages"
 cp "$src"/lean/lakefile.toml "$src"/lean/lean-toolchain "$src"/lean/lake-manifest.json "$work"/

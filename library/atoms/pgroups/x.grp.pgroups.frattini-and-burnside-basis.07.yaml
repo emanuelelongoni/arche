@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Both parts ask for finite $p$-groups with a stated failure of inclusion.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The inclusions being tested are $\Phi(G)\not\le Z(G)$ and $Z(G)\not\le\Phi(G)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z(G)$ is one of the two subgroups in each question.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The excluded example $D_8$ is the dihedral group of a regular octagon.

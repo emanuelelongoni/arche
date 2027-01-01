@@ -44,6 +44,25 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.search-the-small-groups-first
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: From $N \le L \subseteq NK$ it gives $L = N(K \cap L)$ in part (a).
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Once $N$ and $K \cap L$ are normal in $L$, meet trivially and multiply to $L$, this theorem recognises $L$ as their internal direct product.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The expressions decomposable and direct factor used in the counterexamples are defined there.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroups of order $2$ in $V_4$ provide the witness in part (b) and the two different decompositions $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$ in part (c).
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: In part (d) a minimal normal subgroup of the abelian group $\mathbb{Z} \times C_2$ must be simple, hence of prime order, which restricts it to $0 \times C_2$.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: Part 3 gives that $\mathbb{Q}$ is indecomposable, while the displayed argument shows that it is not cyclic, refuting part (e).
 annotations:
   technique_note:
   - (a) [[tech.apply-dedekind-modular-law]]. (b), (c) [[tech.search-the-small-groups-first]]. (d), (e)

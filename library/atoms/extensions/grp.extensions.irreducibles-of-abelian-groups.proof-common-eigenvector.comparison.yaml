@@ -15,3 +15,22 @@ source_proof_group:
 - grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
 - grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
 references: []
+requires:
+- atom: grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
+  capability: read
+  reason: The comparison contrasts the scalar proof's use of an eigenspace of $\rho(g)$ against irreducibility inside Schur's lemma.
+- atom: grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
+  capability: read
+  reason: It contrasts this with the proof that reaches an invariant line before using irreducibility.
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field
+  capability: read
+  reason: Both proofs are said to rest on the fact that a linear map of a non-zero finite-dimensional complex space has an eigenvalue.
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  capability: recognise
+  reason: Both proofs use that an eigenspace of a map commuting with the action is carried to itself.
+- atom: grp.extensions.schur-lemma
+  capability: state
+  reason: The scalar proof is described as testing the eigenspace inside Schur's lemma, so the content of that lemma is needed to see the contrast.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The comparison speaks throughout of irreducible, reducible and restricted complex representations, so the vocabulary of representations and irreducibility must be understood.

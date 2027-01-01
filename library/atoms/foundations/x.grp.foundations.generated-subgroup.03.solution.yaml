@@ -19,17 +19,35 @@ source:
 solves: x.grp.foundations.generated-subgroup.03
 techniques:
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing
-    from it the members of a set already known to generate.'
+  citation: '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing from it
+    the members of a set already known to generate.'
 references:
 - grp.foundations.check-on-generators
 - grp.foundations.eg-words-name-elements-many-ways
 - grp.linear.transvections-generate
 - grp.permutations.generators-of-sn
 - tech.reach-a-known-generating-set
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The products $UL$, $LU$ and $PUP$ are computed with matrix multiplication modulo $2$.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Part (a) counts the matrices for which $ad-bc$ is $1$ modulo $2$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The six matrices generate $GL_2(\mathbb{F}_2)$, and $U^2\equiv I$ gives $\langle U\rangle=\lbrace I,U\rbrace$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Since $PUP$ is shown to equal $L$, checking on generators gives that $\langle P,U\rangle$ contains $\langle U,L\rangle$.
 annotations:
   technique_note:
-  - '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing from
-    it the members of a set already known to generate.'
+  - '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing from it the members
+    of a set already known to generate.'
   related_uses:
   - '[[grp.permutations.generators-of-sn]]; [[grp.linear.transvections-generate]]; Exercise 20.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.gen03
+  scope: GL2 of the field with two elements has six elements, named by the words in U and L, the subgroup of U is
+    computed, LUL equals ULU, PUP equals L and both pairs generate.

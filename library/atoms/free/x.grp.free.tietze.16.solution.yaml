@@ -50,6 +50,31 @@ references:
 - tech.detect-in-a-concrete-model
 - tech.mutually-inverse-homs
 - x.grp.free.tietze.03
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Statement 3 gives the largest abelian quotient as $A=\langle a, b \mid a^m b^{-n}, aba^{-1}b^{-1} \rangle$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: After $m=dm'$ and $n=dn'$ it supplies integers $u,v$ with $um'+vn'=1$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements $(x^i,k)$ of $C_d \times \mathbb{Z}$ and componentwise multiplication are used in constructing $f$ and $g$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The computations $x^{um+vn}=x^d=e$ and the power $c^d$ in the abelian group $A$ use the laws of exponents.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: read
+  reason: It identifies the cyclic group written $C_d=\langle x\rangle$ with the order information used for $\lvert x\rvert=d$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: It constructs $f \colon A \to C_d \times \mathbb{Z}$ from the prescribed values of $a$ and $b$, and is also used for the permutation model in part (b).
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since $f \circ g$ and $g \circ f$ fix generating sets, the theorem says that both composites are identity maps.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The cycles $\alpha=(1\,2\,\dots\,m)$ and $\beta=(m\,\,m{+}1\,\dots\,m{+}n{-}1)$ and their products are read in cycle notation in part (b).
 annotations:
   technique_note:
   - '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]

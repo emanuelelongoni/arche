@@ -29,6 +29,31 @@ references:
 - tech.induct-on-the-order
 - tech.pass-through-a-characteristic-subgroup
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: Calling $K$ a Z-group uses the definition of Z-group as a group all of whose Sylow subgroups are cyclic.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: The smallest prime $p$ dividing $|G|$ gives a normal $p$-complement $K$, by the theorem for a cyclic Sylow subgroup at the smallest prime.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: The order of $K$ is $|G|/p^a$ and $K$ is normal, which is the normal $p$-complement definition and proposition.
+- atom: grp.extensions.z-group-is-solvable
+  capability: apply
+  reason: The subgroup $K$ of a Z-group is again a Z-group by part 1 of the theorem that Z-groups are solvable.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The subgroup $Q$ obtained in $K$ is called a Sylow $q$-subgroup of $K$ and later of $G$, so the definition of Sylow subgroup is used.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The subgroup $Q$ is the only Sylow $q$-subgroup of $K$, which uses the link between normality and uniqueness of a Sylow subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Carrying every Sylow $q$-subgroup to $Q$ makes $Q$ invariant under every automorphism of $K$, which is the definition of characteristic.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $K$ is normal in $G$ and $Q$ is characteristic in $K$, normality of $Q$ in $G$ is the proposition on characteristic subgroups of normal subgroups.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.use-the-smallest-prime-divisor]], [[tech.pass-through-a-characteristic-subgroup]].'

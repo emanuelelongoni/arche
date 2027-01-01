@@ -27,8 +27,8 @@ source:
 solves: x.grp.cosets.cosets.06
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct
-    cosets by testing whether $x^{-1} y \in H$.'
+  citation: '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct cosets
+    by testing whether $x^{-1} y \in H$.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.dedekind-group
@@ -37,13 +37,18 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct cosets
-    by testing whether $x^{-1} y \in H$.'
+  - '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct cosets by testing
+    whether $x^{-1} y \in H$.'
   related_uses:
-  - Which left cosets are also right cosets is answered in general by Exercise 18. The subgroups of $Q_8$
-    all have the property seen in (a) ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]). $A_4$ and its subgroups
-    are in [[grp.zoo.a4]].
+  - Which left cosets are also right cosets is answered in general by Exercise 18. The subgroups of $Q_8$ all have
+    the property seen in (a) ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]). $A_4$ and its subgroups are in [[grp.zoo.a4]].
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: A left coset gH that is a right coset must be Hg, since an element of a coset represents it.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.cosets06
+  scope: In the quaternion group (QuaternionGroup 2 with the stated relations checked) the left and right cosets
+    of <i>; in A4 all left and right cosets of <(1 2 3)>, that only H is both, and that the Klein four set is a
+    left and right transversal.

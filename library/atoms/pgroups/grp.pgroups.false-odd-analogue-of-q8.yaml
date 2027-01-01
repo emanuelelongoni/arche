@@ -18,3 +18,25 @@ references:
 - grp.pgroups.c-p-squared-by-c-p-recognition
 - grp.pgroups.omega-of-order-p-cubed
 - x.grp.pgroups.order-p-cubed.14
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd
+  capability: read
+  reason: The argument needs that there are only two non-abelian groups of order $p^3$ for odd $p$, namely the two cases treated.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The model $H_p$ supplies the subgroup $N$ and the elements written $(0,b,c)$ and $(a,0,0)$ used in the second case.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: apply
+  reason: The cited recognition theorem is what lets the first group be read off as a semidirect product with subgroups of orders $p^2$ and $p$.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Both subgroups of order $p^2$ are called normal because their index is $p$, which is the smallest prime dividing the group order.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem gives the internal semidirect product once the normal subgroup has a complement; here the orders $p^2$ and $p$, with trivial intersection, make the product the whole group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument concludes that the subgroups of order $p^2$ are normal, so the definition of a normal subgroup must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The argument speaks of subgroups of order $p^2$ and $p$ inside a group of order $p^3$, so the order of a finite group must be understood.

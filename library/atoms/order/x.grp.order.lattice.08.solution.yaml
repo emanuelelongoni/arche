@@ -22,6 +22,25 @@ references:
 - grp.order.false-sublattice-is-subposet-lattice
 - grp.order.ore-locally-cyclic
 - grp.order.sublattice-and-homomorphism
+requires:
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: It states that a union such as $\langle a\rangle \cup \langle b\rangle$ is a subgroup only when one contains the other, so step 4 is wrong.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroups $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$ meet pairwise in $\lbrace e \rbrace$ and any two generate $V_4$, which gives both sides of the distributive law in the counterexample.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: apply
+  reason: It identifies the meet in $Sub(G)$ with intersection and its join with the generated subgroup, not the union.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: It verifies the distributive identity for subsets one element at a time in the power-set lattice.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: Applied to $H \cap K$, the test shows that the intersection of two subgroups is a subgroup, which is step 3.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: Statement 1 is what makes step 5 correct for a genuine sublattice.
 annotations:
   technique_note:
   - None from the registry. The solution tests step 4 on the smallest group with two subgroups neither

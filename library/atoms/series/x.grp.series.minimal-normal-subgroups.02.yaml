@@ -14,3 +14,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The task asks for the minimal normal subgroups of $S_3\times S_3$ and uses the minimal normal subgroup $V_4$ of $S_4$.
+- atom: grp.series.socle
+  capability: read
+  reason: Part (a) asks for the order of the socle defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3\times S_3$ is an external direct product in the sense defined there.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The two factors $S_3\times S_3$ use the degree-three symmetric group defined there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The elements of $S_4$ whose action is asked for are permutations in the symmetric group defined there.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V_4$ that is the minimal normal subgroup in part (b) is described there inside $S_4$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (b) uses conjugation by elements of $S_4$ on $V_4$, which is the operation defined there.

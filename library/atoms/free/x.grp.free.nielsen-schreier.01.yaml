@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question works in the free group $F(a,b)$ and asks for a free basis of a subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: '$H$ is the kernel of the displayed homomorphism from $F(a,b)$ to $C_2$.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target $C_2$ is the cyclic group of order $2$, with the values $1$ and $0$ for $a$ and $b$.

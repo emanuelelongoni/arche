@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order, finite or infinite, of each bracketed element.
+- atom: grp.free.free-product
+  capability: read
+  reason: The brackets $[a, b, a]$ and the products $C_2 \ast C_3$, $C_2 \ast C_2$ and $\mathbb{Z} \ast C_2$ are read as reduced sequences in a free product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_2$ and $C_3$ refers to cyclic groups, whose elements supply the letters of the listed words.

@@ -58,3 +58,19 @@ references:
 - grp.free.schreier-index-formula
 - grp.free.spanning-tree
 - x.grp.free.nielsen-schreier.19
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The whole comparison is about subgroups of index $2$ and index $3$, so the index count must be understood.
+- atom: grp.free.eg-index-two-subgroups-of-f2
+  capability: read
+  reason: The three subgroups of index $2$ listed in the first table are the kernels described in this example.
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: The assertion that the listed bases are Schreier bases uses the Schreier basis theorem.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: The round trips through unused arrows are a free basis by the theorem producing a basis from a spanning tree.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: The count $kn-(k-1)$ and its value for $n=2$ use the Schreier index formula.

@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The phrase internal direct product of $S_1,\dots,S_k$ and the decomposition into the factors $S_I$ and its complement are the product notion used in the question.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The factors $S_i$ are required to be non-abelian simple groups, so their normal subgroups are only $\lbrace e\rbrace$ and $S_i$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: A normal endomorphism is exactly the kind of map whose possible forms $\pi_I$ the problem asks to determine.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The final question uses the direct product $C_p\times\cdots\times C_p$ of $k$ copies of $C_p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_p$ in that direct product denotes a cyclic group of order $p$.

@@ -37,6 +37,37 @@ references:
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.count-elements-by-order
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It makes a maximal subgroup normal of index $p$, and $g^p\in H$ for every $g$.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: It gives $Z(M)=\langle x^p\rangle$ and the number of elements of order $p^{n-1}$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It explains why $M/Z(M)$ is not cyclic from the fact that $M$ is not abelian.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It says that a non-cyclic group of order $p^2$ is $C_p\times C_p$.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: It gives the $p+1$ subgroups of order $p$ of $C_p\times C_p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It matches the maximal subgroups containing $Z(M)$ with the subgroups of order $p$ in $M/Z(M)$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes $H_1H_2$ a subgroup because $H_1$ and $H_2$ are normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes $|H_1\cap H_2|=p^{n-2}$ from the two orders $p^{n-1}$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It says that a cyclic group of order $p^{n-1}$ has $p^{n-1}-p^{n-2}$ generators.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It forbids a cyclic group from containing the non-cyclic subgroup $\langle w,y\rangle$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the maximal subgroups are counted in $M/Z(M)$. [[tech.count-elements-by-order]]:

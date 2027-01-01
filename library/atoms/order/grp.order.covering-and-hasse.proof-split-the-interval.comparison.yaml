@@ -19,3 +19,10 @@ source_proof_group:
 - grp.order.covering-and-hasse.proof-split-the-interval
 references:
 - grp.order.eg-rationals-no-covers
+requires:
+- atom: grp.order.covering-and-hasse.proof-longest-chain-is-saturated
+  capability: read
+  reason: The first half of the comparison describes this proof's choice of a longest strict sequence and its conclusion that such a sequence consists of covers.
+- atom: grp.order.covering-and-hasse.proof-split-the-interval
+  capability: read
+  reason: The second half contrasts this proof's procedure of splitting an interval and inserting elements with the longest-chain argument.

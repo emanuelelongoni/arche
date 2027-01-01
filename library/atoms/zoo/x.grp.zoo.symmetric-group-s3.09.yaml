@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The proof works with $S_3$, its elements $(1\,2)$ and $(1\,3)$, and permutations of $\lbrace1,2,3\rbrace$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof starts with $z\in Z(S_3)$ and shows that the only such element is $e$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$ and $(1\,3)$ for transpositions and the meaning of a permutation fixing a point are needed.

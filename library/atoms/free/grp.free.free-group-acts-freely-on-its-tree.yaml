@@ -15,6 +15,25 @@ source:
 references:
 - grp.free.cayley-graph
 - grp.free.tree-of-reduced-words
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: state
+  reason: The theorem is about the tree whose vertices are the reduced words, joined when one arises from the other by adding a letter.
+- atom: grp.free.free-group
+  capability: read
+  reason: '$F(X)$ acts on the vertices by left multiplication, the product being that of reduced words.'
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: Statements 2 and 3 assert that this action on the tree is free.
+- atom: grp.free.cayley-graph
+  capability: recognise
+  reason: Statement 1 identifies the tree with the Cayley graph of $F$ for $X$, without labels and directions.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Statement 3 describes the orbit of a vertex $r$ under a subgroup $H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: That orbit is stated to be the right coset $Hr$.
 relations:
 - relation: uses
   target: grp.free.tree-of-reduced-words

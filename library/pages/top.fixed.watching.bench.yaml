@@ -1,0 +1,50 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$T$ is continuous'
+- id: B
+  says: '$K$ is compact'
+- id: C
+  says: '$V$ is continuous, $V(p) = 0$, and $V > 0$ at all other points of $K$'
+- id: D
+  says: 'no step inside $K$ raises $V$'
+lines:
+- says: 'There is a positive $\varepsilon'' \le \varepsilon$ such that points closer than $\varepsilon''$ to $p$ go to points closer than $\varepsilon$.'
+  uses: [A]
+- says: 'Let $S$ be the broad rim, all points of $K$ at least $\varepsilon''$ away from $p$. It is compact and does not contain $p$.'
+  uses: [1, B]
+- says: 'On $S$ the height has a least value $m > 0$. (If $S$ is empty, let $m = 1$.)'
+  uses: [2, C]
+- says: 'All points closer than some $\delta \le \varepsilon''$ to $p$ have a height less than $m$.'
+  uses: [3, C]
+- says: 'Let $x$ be closer than $\varepsilon''$ to $p$. Then $x$ and $T(x)$ lie in $K$.'
+  uses: [1]
+- says: 'If moreover $V(x) < m$, then $V(T(x)) < m$. So $T(x)$ does not lie in $S$, and it is again closer than $\varepsilon''$ to $p$.'
+  uses: [3, 5, D]
+- says: 'Both properties are handed on. So whoever starts closer than $\delta$ stays closer than $\varepsilon''$ for ever.'
+  uses: [4, 6]
+without:
+  A:
+    instead: '$T$ may jump'
+    stands: []
+    why: 'Line 1 falls. A step can jump over every rim.'
+    still: 'All later lines use the distance that line 1 has found.'
+    example: 'On the line let $K$ be the interval from $-1$ to $1$ and $V(x) = x^2$. Let $T(x) = 5$ for $0 < |x| \le 1$ and $T(x) = x$ otherwise. No step *inside* $K$ raises $V$, and every near point is thrown out.'
+  B:
+    instead: '$K$ is any set that contains a ball around $p$'
+    stands: [1, 5]
+    why: 'Line 2 falls, and with it line 3. The height can come as near to $0$ as you like on the rim without being $0$.'
+    still: 'Lines 1 and 5 use only that $T$ is continuous.'
+    example: 'Take the sequences with a finite sum of squares, let $T(x_1, x_2, \dots) = (0, 2x_1, 2x_2, \dots)$ and $V(x) = \sum_n 4^{-n}x_n^2$. A step keeps $V$ and doubles the length.'
+  C:
+    instead: '$V$ may be $0$ at other points too'
+    stands: [1, 2, 5]
+    why: 'Line 3 falls. The least value on the rim may be $0$.'
+    still: 'Lines 1, 2 and 5 do not speak of $V$.'
+    example: 'Let $V$ be $0$ everywhere, and $T(x) = 2x$ on the line.'
+  D:
+    instead: 'a step may raise $V$'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. One can climb out of the water.'
+    still: 'The first five lines prepare the bowl and do not use that the height falls.'
+    example: 'Let $V(x) = x^2$, and $T(x) = 2x$ on the line.'

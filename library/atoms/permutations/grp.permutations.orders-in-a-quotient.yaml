@@ -13,6 +13,16 @@ source:
   first: 170
   last: 176
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition of a normal subgroup supplies the hypothesis on $N$ in the lemma.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition of the index supplies $d = [G:N]$ and the finite index assumption.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of the order of an element supplies the finite integer $k$ in the condition $\gcd(k, d) = 1$.
 relations:
 - relation: uses
   target: grp.cosets.order-in-quotient

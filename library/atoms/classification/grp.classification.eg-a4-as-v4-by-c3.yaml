@@ -25,3 +25,25 @@ source:
   first: 495
   last: 513
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The example uses $A_4$, its subgroup $V$, and the element $(1\,2\,3)$ of order $3$, so the data sheet of $A_4$ is needed.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The count that $VH$ has $12$ elements from $V\cap H=\{e\}$ uses the product formula for subgroup products.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The example records that $V$ is normal, so the definition of a normal subgroup is needed.
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: The generator of $H$ acts on $V$ by conjugation, so the conjugation action on elements must be known.
+- atom: grp.classification.order-12
+  capability: read
+  reason: The table compares the five groups of order $12$, so the classification listing them is needed.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: The theorem says an order-$12$ group either has a unique normal subgroup of order $3$, or is $A_4$, where $V_4$ is the normal Sylow $2$-subgroup.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The table includes the group $\mathrm{Dic}_3$, so its definition is needed.

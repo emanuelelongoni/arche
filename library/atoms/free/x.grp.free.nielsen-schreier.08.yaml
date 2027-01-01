@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question works in $F(a,b)$ and asks whether three elements form a free basis of a subgroup.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The subgroup $E$ is described as the words of even length, so the notion of length of a word is needed.

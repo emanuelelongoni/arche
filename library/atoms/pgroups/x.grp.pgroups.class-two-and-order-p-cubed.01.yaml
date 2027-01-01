@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The problem asks to compute commutators inside $Q_8$ and use its elements $-1,i,j,k$, so the quaternion group must be defined.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The symbol $[x,y]$ is used for all pairs in $Q_8$, so the definition of a commutator is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The last part asks for $Q_8'$, so the definition of the derived subgroup is needed.

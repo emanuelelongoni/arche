@@ -14,3 +14,22 @@ refutes: grp.extensions.false-self-normalising-sylow-suffices
 references:
 - grp.pgroups.order-p-squared
 - grp.sylow.counting
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The witness works in $S_4$ with specific permutations, so the data sheet for $S_4$ is needed to identify the group and its order.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: This theorem gives the three Sylow $2$-subgroups and four Sylow $3$-subgroups of $S_4$ used in the argument.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $2$-subgroups being three makes the normaliser have index three, as this theorem relates the two numbers.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expression $N_G(P)$ and the conclusion $N_G(P)=P$ use the definition of the normaliser of a subgroup.
+- atom: grp.extensions.normal-p-complement
+  capability: recognise
+  reason: A normal $2$-complement would be a normal subgroup of order $3$ in this witness, which is recognized from its definition.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Four Sylow $3$-subgroups rule out a normal subgroup of order $3$, as this criterion says a normal Sylow subgroup is unique.

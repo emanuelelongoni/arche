@@ -20,6 +20,34 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.series.abelian-composition-series
 - grp.series.order-from-factors
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The series $G = G_0 > G_1 > \cdots > G_m = 1$ is a composition series, so the reader needs its definition and the simplicity of its factors.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: The solution begins with a composition series of the finite group $G$, whose existence is guaranteed for finite groups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order $[G_i:G_{i+1}]$ of a factor divides $|G_i|$, which divides $p^n$ by Lagrange's theorem.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The factor $F = G_i/G_{i+1}$ has order $[G_i:G_{i+1}]$, the index of the quotient.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $F$ is simple, its only normal subgroups are $1$ and $F$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Its centre $Z(F)$ is not trivial by the theorem on $p$-groups.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The centre is an abelian normal subgroup, so $Z(F) = F$ makes $F$ abelian.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: An abelian simple factor $F$ has order $p$.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The order formula gives $p^n = |G| = p^m$, so $m = n$.
 annotations:
   technique_note:
   - None from the registry. The solution identifies the simple groups that can occur as factors and counts

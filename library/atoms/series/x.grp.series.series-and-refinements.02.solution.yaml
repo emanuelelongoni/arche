@@ -29,6 +29,31 @@ references:
 - grp.series.normal-closure-series
 - grp.series.refinement
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the products $r^k s$ and the conjugation relation used to list the subgroups and test normality.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The failures in (b) and (c) are shown by exhibiting a conjugate outside the proposed normal subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes the subgroups of the cyclic rotation group $\langle r\rangle$ normal and handles the abelian order-$4$ subgroup in (c).
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle r\rangle$ and $\langle r^2,s\rangle$ have index $2$, so they are normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The factor orders $2$, $6/3 = 2$ and $3$ are obtained from the orders of successive terms.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The factors are quotients of successive terms and their group orders are index orders.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every factor has prime order, so the factors are $C_2$ or $C_3$.
+- atom: grp.series.refinement
+  capability: apply
+  reason: The lists with the same multiset of factors are declared equivalent exactly by the definition of equivalent series.
 annotations:
   technique_note:
   - None from the registry. Each chain is tested against the definition, one step at a time, using the

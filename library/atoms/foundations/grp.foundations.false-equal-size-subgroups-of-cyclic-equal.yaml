@@ -12,3 +12,13 @@ source:
   last: 471
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim is about two subgroups of a cyclic group, so the definition of a cyclic group is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The objects compared are subgroups, so the notion of a subgroup and equality of subgroups must be understood.
+- atom: set.size.same-size
+  capability: read
+  reason: For a possibly infinite cyclic group, having the same number of elements has to be read as having the same cardinality.

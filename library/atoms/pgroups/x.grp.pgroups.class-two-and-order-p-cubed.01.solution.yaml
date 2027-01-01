@@ -21,6 +21,25 @@ references:
 - grp.pgroups.pair-d4-and-q8-commutators-and-squares
 - grp.solvable.pair-commutators-in-s3-and-d4
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The computation $[i,j]=ij i^{-1}j^{-1}$ and $[x,x]=1$ starts from the definition of a commutator.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies $i^{-1}=-i$, $j^{-1}=-j$, and the products in $k \cdot ij=k \cdot k=-1$, which give $[i,j]=-1$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The identity $[j,i]=[i,j]^{-1}$ follows from the commutator identities.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It identifies the centre of $Q_8$ with the two elements $1$ and $-1$, so $-1$ is central and the cosets of the centre are used in the count.
+- atom: grp.pgroups.class-two-commutator-pairing
+  capability: apply
+  reason: Because $-1$ is central, the pairing on cosets of the centre makes $[x,y]$ depend only on the cosets $xZ$ and $yZ$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Once the commutators generate the subgroup consisting of $1$ and $-1$, the definition of the derived subgroup gives that $Q_8'$ consists of these two elements.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

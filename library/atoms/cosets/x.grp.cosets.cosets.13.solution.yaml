@@ -19,11 +19,22 @@ techniques: []
 references:
 - grp.actions.coset-action
 - grp.cosets.product-formula
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The identities all concern products such as $S(T \cup U)$ and $ST \cap SU$, so the definition of a product of subsets as all products of elements is the main notion.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: In (c), from $at = au$ one cancels $a$ to obtain $t = u$, which is left cancellation.
 annotations:
   technique_note:
   - None from the registry. Each identity is proved by comparing elements, and (c) uses cancellation.
   related_uses:
-  - Part (c) says that left translation preserves intersections, so it carries disjoint cosets to disjoint
-    cosets; together with $a(gH) = (ag)H$, this shows that $x \mapsto ax$ permutes the left cosets of
-    $H$, which is the action of $G$ on $G/H$ ([[grp.actions.coset-action]]). Set products of subgroups
-    are the subject of [[grp.cosets.product-formula]].
+  - Part (c) says that left translation preserves intersections, so it carries disjoint cosets to disjoint cosets;
+    together with $a(gH) = (ag)H$, this shows that $x \mapsto ax$ permutes the left cosets of $H$, which is the
+    action of $G$ on $G/H$ ([[grp.actions.coset-action]]). Set products of subgroups are the subject of [[grp.cosets.product-formula]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets13
+  scope: Every identity and inclusion of (a), (b) and (c) for arbitrary subsets of an arbitrary group. The remark
+    on why the reverse inclusion fails is left to Exercise 14.

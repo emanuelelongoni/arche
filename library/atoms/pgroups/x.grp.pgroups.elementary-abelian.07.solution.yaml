@@ -30,6 +30,31 @@ references:
 - grp.pgroups.maximal-subgroup-count
 - tech.do-linear-algebra-over-fp
 - tech.dualise-the-statement
+requires:
+- atom: grp.pgroups.elementary-abelian-subgroup-count.proof-orbit-stabiliser-on-subspaces
+  capability: apply
+  reason: Part (a) uses the displayed count formula from the orbit proof of the subgroup-count theorem and reads off its symmetry under exchanging $k$ and $n-k$.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: Part (b) counts subgroups by counting vector subspaces, so the reader needs that a subgroup of an elementary abelian group is a subspace.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The proof works with a subspace $W$ of $\mathbb{F}_p^n$, so the reader needs the definition of a vector space and its subspaces.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: The set $W^\perp$ is identified with the kernel of $v\mapsto(v\cdot w_1,\dots,v\cdot w_k)$, so the fact that kernels are subspaces is used.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The $k\times n$ matrix with rows $w_1,\dots,w_k$ has row rank $k$, so the map is onto because row rank equals column rank.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The size $|W^\perp|=p^n/p^k$ follows from the first isomorphism theorem applied to the surjection onto $\mathbb{F}_p^k$.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: Since $W\subseteq(W^\perp)^\perp$ and both spaces have dimension $k$, equality follows from the criterion that a subspace with the same dimension as a finite-dimensional space is that space.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The proof chooses a basis $w_1,\dots,w_k$ of $W$ to form the linear map whose coordinate rows are those vectors.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]]: subgroups of order $p^k$ are matched with quotients of order $p^k$,

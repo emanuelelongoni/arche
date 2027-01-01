@@ -16,6 +16,13 @@ source:
   last: 112
 references:
 - grp.permutations.false-lcm-for-overlapping-cycles
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation is written as a product of disjoint cycles, whose lengths $k_i$ enter the formula.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem computes the order $|\sigma|$ of a permutation.
 relations:
 - relation: uses
   target: grp.permutations.cycle-decomposition

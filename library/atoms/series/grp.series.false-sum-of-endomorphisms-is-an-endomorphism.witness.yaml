@@ -13,3 +13,7 @@ source:
 refutes: grp.series.false-sum-of-endomorphisms-is-an-endomorphism
 references:
 - grp.series.sum-of-endomorphisms
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The witness takes the identity map on $S_3$ to be an endomorphism and then tests whether the resulting map is one, so the definition of endomorphism is needed.

@@ -19,6 +19,10 @@ references:
 - grp.products.crt
 - grp.products.crt-general-gcd
 - grp.products.eg-non-coprime-system
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The solution uses Bezout's identity for $u m + v n = g$, the equality for the intersection of the subgroup of multiples of $m$ and of $n$, and the counterexample that $4$ is not a multiple of $8$.
 annotations:
   technique_note:
   - None from the registry. The existence half writes a solution from Bezout coefficients; the uniqueness half is

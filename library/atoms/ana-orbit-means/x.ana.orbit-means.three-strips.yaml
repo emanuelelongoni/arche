@@ -13,6 +13,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The strips are cut from $[0,1)\times[0,1)$ and the map is required to preserve area.
+- atom: ana.ergodic.ergodic
+  capability: read
+  reason: Part (a) asks to show that the strip map is ergodic and part (b) asks whether $R$ is ergodic.
+- atom: ana.orbit-means.dough.proof
+  capability: explain
+  reason: Part (b) asks which step of the ergodicity proof fails, and this proof shows the step being tested by the map $R(x,y)=(2x-\lfloor2x\rfloor,y)$.
 exercises:
 - atom: ana.orbit-means.dough.proof
   capability: reconstruct

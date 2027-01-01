@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.11
 techniques:
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup
-    that meets it only in $e$ and whose product with it is the whole group.'
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets
+    it only in $e$ and whose product with it is the whole group.'
 references:
 - grp.classification.order-12
 - grp.products.crt
@@ -29,10 +29,38 @@ references:
 - grp.zoo.dn-subgroups
 - grp.zoo.false-dn-splits-off-its-centre
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The definition of $D_n$ provides the generators $r,s$ and the total size against which $|ZK| = 2 \cdot 2m$ is compared.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: 'The theorem shows that $r^m = r^{n/2}$ is central for even $n$: for even $n \ge 3$ it gives $Z(D_n) = \lbrace e, r^{n/2}\rbrace$, and for $n = 2$ it says that $D_2$ is abelian.'
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The subgroup theorem identifies $K = \langle r^2, s \rangle = H_{2,0}$ of order $n$ and gives $K \cong D_{n/2} = D_m$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The subgroup-product formula gives $|ZK| = |Z|\,|K| / |Z \cap K|$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $K$ has index $2$, it is normal, supplying one of the two normality claims.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Every subgroup of the centre is normal in the group, so the central subgroup $Z$ is normal.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $Z$ and $K$ normal, meeting trivially and satisfying $ZK = D_n$, the recognition theorem makes $D_n$ their internal direct product.
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets
-    it only in $e$ and whose product with it is the whole group.'
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets it only
+    in $e$ and whose product with it is the whole group.'
   related_uses:
-  - $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]); the group of the regular hexagon, $D_6 \cong C_2
-    \times S_3$; [[grp.classification.order-12]], where this group appears in the list.
+  - $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]); the group of the regular hexagon, $D_6 \cong C_2 \times S_3$;
+    [[grp.classification.order-12]], where this group appears in the list.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B20.lean
+  declaration: Arche.Lessons.Sol.L8.B20.split_centre
+  scope: 'Proved: for odd m, D_2m is isomorphic to C2 x D_m, with the stated properties of Z = <r^m> (the centre
+    when m is at least 3) and K = <r^2, s>; for even m at least 2, r^m lies in K, D_2m has an element of order 2m,
+    C2 x D_m has none, and the two are not isomorphic.'

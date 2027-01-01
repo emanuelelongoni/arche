@@ -14,3 +14,13 @@ refutes: grp.order.false-closure-of-union
 references:
 - grp.order.eg-closed-families-in-a-group
 - grp.zoo.v4
+requires:
+- atom: grp.order.closure-operator
+  capability: recognise
+  reason: The calculation uses the generated subgroups $\langle a\rangle$ and $\langle b\rangle$ as values of a closure operator, so subgroup generation must be recognised as a case of the notion being refuted.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notation $\langle a\rangle$, $\langle b\rangle$ and $\langle a,b\rangle$ is that of generated subgroups, so the reader must know that $\langle S\rangle$ is the smallest subgroup containing $S$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness takes $V_4=\lbrace e, a, b, ab\rbrace$, whose multiplication and element orders supply the count of three elements against four.

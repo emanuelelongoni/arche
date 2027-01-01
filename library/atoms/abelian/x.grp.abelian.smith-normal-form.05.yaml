@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both $\mathbb{Z}^2 / \langle (a, b) \rangle$ in (a) and $\mathbb{Z}^2 / R(A)$ in (b) and (c) are quotient groups.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The notation $R(A)$ and the integer matrices $A$ in parts (b) and (c) are those of the relation-matrix definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) ask whether the quotient is cyclic, finite or infinite.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Part (b) assumes an integer matrix with $\det A \ne 0$.

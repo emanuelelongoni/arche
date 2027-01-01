@@ -21,6 +21,31 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.invariants.invariant
+  capability: read
+  reason: The proof verifies that the product $D$ is fixed under every substitution and uses the same fixedness for an arbitrary invariant polynomial $F$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The number $\alpha_i\beta_j-\alpha_j\beta_i$ is read as the determinant of two linear forms, and the proof examines how this determinant transforms.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The proof says that $\alpha_i\beta_j-\alpha_j\beta_i$ does not change under a substitution of determinant $1$, which uses multiplicativity of the determinant.
+- atom: ring.roots.discriminant
+  capability: recognise
+  reason: For $c_0=1$ and $\alpha_i=1$, the product $\prod_{i<j}(\alpha_i\beta_j-\alpha_j\beta_i)^2$ is recognised as the discriminant of the polynomial with roots $\beta_i$.
+- atom: fld.equation.symmetric
+  capability: apply
+  reason: The proof writes the symmetric expression $\prod_{i<j}(z_i-z_j)^2$ as a polynomial in the elementary symmetric functions of the numbers $z_i$.
+- atom: ring.poly.identity
+  capability: apply
+  reason: Agreement of two polynomial expressions on the points with $c_0\ne0$ is turned into a polynomial identity, and $D\cdot(F-\psi(D))=0$ everywhere is turned into $F=\psi(D)$.
+- atom: ring.poly.many
+  capability: apply
+  reason: The polynomial ring in the coefficients is a domain, so the nonzero element $c_0=\prod\alpha_i$ allows the extension to $c_0=0$ and a vanishing product $D\cdot(F-\psi(D))$ forces one factor to vanish.
+- atom: lin.maps.extension
+  capability: apply
+  reason: The proof chooses a linear map sending the zeros of two factors to those of $x$ and $y$, using the freedom to prescribe the images of a basis.
 proves: ring.invariants.binary-forms
 parts:
 - id: idea

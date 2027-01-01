@@ -1,0 +1,297 @@
+owner: dev.set.match.next-fraction.no-fraction-twice
+piles:
+- name: places
+  title: Who gets a place?
+  show: 2
+  place: after the box on countable sets
+  note: >-
+    *How many stand before you?* Ask this for one element, not for the whole list. The answer must be a finite number,
+    and it must be so for each element.
+  items:
+  - id: dev.set.match.next-fraction.no-fraction-twice/which-orders
+    marks:
+      purpose: finite-places
+      capability: recognise
+      about:
+      - set.size.same-size
+      needs: []
+      world: orders of the integers
+      load: 1
+      belief: A list may have several endless parts, one after the other.
+    form: choice
+    many: true
+    question: >-
+      Which of these are lists of all integers, so that every integer has a place with a finite number?
+    options:
+    - $0,1,2,3,\dots$ and then $-1,-2,-3,\dots$
+    - $0,1,-1,2,-2,3,-3,\dots$
+    - $0,1,2,-1,3,4,-2,5,6,-3,\dots$, always two positive numbers and then a negative one
+    - $\dots,-2,-1,0,1,2,\dots$
+    notes:
+    - How many numbers stand before $-1$?
+    - ''
+    - ''
+    - Who is the first?
+    answer:
+    - 1
+    - 2
+    explanation: >-
+      In the second and in the third, only finitely many numbers stand before each integer. In the first, all of
+      $0,1,2,\dots$ stand before $-1$, so its turn never comes. In the last there is not even a first member. It
+      is tempting to look only at whether somebody has been forgotten. Ask instead how many stand before a given
+      one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/place-on-the-diagonal
+    marks:
+      purpose: finite-places
+      capability: apply
+      about:
+      - set.size.countable-union
+      needs: []
+      world: pairs
+      load: 2
+      belief: The place of a pair cannot be known without walking there.
+    form: numbers
+    question: >-
+      All pairs $(p,q)$ of positive integers are listed by their sum $p+q$, and pairs with the same sum by $p$,
+      the smallest $p$ first. So the list begins with $(1,1),(1,2),(2,1),(1,3),\dots$ At which place does each pair
+      stand?
+    rows:
+    - $(4,3)$
+    - $(1,10)$
+    answer:
+    - 19
+    - 46
+    explanation: >-
+      Before the pairs with the sum $s$ stand those with the sums $2,\dots,s-1$, and these are $1+2+\dots+(s-2)=\frac{(s-2)(s-1)}2$
+      pairs. For $(4,3)$ this is $\frac{5\cdot6}2=15$, and it is the fourth pair with its sum. For $(1,10)$ it is
+      $\frac{9\cdot10}2=45$. Pairs with a common divisor are not left out here, since these are pairs and not fractions.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/strike-out
+    marks:
+      purpose: lists-with-repetitions
+      capability: explain
+      about:
+      - set.size.same-size
+      needs: []
+      world: any sets
+      load: 1
+      belief: An element that occurs infinitely often spoils a list.
+    form: yesno
+    question: >-
+      In a list $x_0,x_1,x_2,\dots$ every element of a set $X$ occurs, and some of them occur infinitely often.
+      Is $X$ countable?
+    answer: true
+    explanation: >-
+      Give to each element the number of the place at which it occurs *first*. Different elements get different
+      numbers, so $X$ has the size of a subset of $\mathbb N$, and such a set is countable. The other places of
+      an element are not needed. It may happen that only finitely many elements are left, and then $X$ is finite.
+    lean:
+      status: open
+      scope: To be written.
+- name: names
+  title: Name it, and it is countable
+  show: 2
+  place: after the examples of names
+  note: >-
+    *How would you write one down?* The name of an element must be a finite word, and all names use one finite alphabet. That the set is endless does not matter,
+    and neither does it matter that the names get longer and longer.
+  items:
+  - id: dev.set.match.next-fraction.no-fraction-twice/walk-to-a-fraction
+    marks:
+      purpose: place-of-a-fraction
+      capability: apply
+      about:
+      - set.match.next-fraction
+      - set.size.calkin-wilf
+      needs: []
+      world: fractions
+      load: 2
+      belief: One must walk through the list to find a place in it.
+    form: numbers
+    question: >-
+      The walk $x_1=1$, $x_{n+1}=\frac1{2\lfloor x_n\rfloor+1-x_n}$ reads the tree in which $\frac ab$ has the left
+      child $\frac a{a+b}$ and the right child $\frac{a+b}b$. The children of the number at place $n$ stand at the
+      places $2n$ and $2n+1$. At which places stand these fractions?
+    rows:
+    - $\frac7{10}$
+    - $\frac{10}7$
+    answer:
+    - 38
+    - 57
+    explanation: >-
+      The way back from $\frac7{10}$ is $\frac73,\frac43,\frac13,\frac12,\frac11$. So from the top one goes left,
+      left, right, right, left. This is $100110$ in base two, or $1\to2\to4\to9\to19\to38$. The way back from $\frac{10}7$
+      is $\frac37,\frac34,\frac31,\frac21,\frac11$. From the top one goes right, right, left, left, right, so $1\to3\to7\to14\to28\to57$.
+      A common slip is to read the word from the wrong end.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/before-and-after
+    marks:
+      purpose: place-of-a-fraction
+      capability: apply
+      about:
+      - set.match.next-fraction
+      needs: []
+      world: fractions
+      load: 2
+      belief: The formula can only be used forwards.
+    form: choice
+    question: >-
+      The walk $x\mapsto\frac1{2\lfloor x\rfloor+1-x}$, begun at $1$, comes to every positive fraction exactly once.
+      Which number comes directly before $\frac74$?
+    options:
+    - $\frac47$
+    - $\frac37$
+    - $\frac{11}4$
+    - $\frac34$
+    notes:
+    - To which number does it lead?
+    - ''
+    - What is its whole part?
+    - This is the parent. Is it also the neighbour?
+    answer: 1
+    explanation: >-
+      Try the numbers. From $\frac47$ one comes to $\frac1{1-\frac47}=\frac73$, from $\frac37$ to $\frac1{1-\frac37}=\frac74$,
+      from $\frac{11}4$ to $\frac1{5-\frac{11}4}=\frac49$, and from $\frac34$ to $4$. In the tree $\frac37$ and
+      $\frac74$ are the two children of $\frac34$, and from a left child the walk goes to the right child of the
+      same parent.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/which-are-countable
+    marks:
+      purpose: names
+      capability: recognise
+      about:
+      - set.match.names
+      needs: []
+      world: sets of all kinds
+      load: 2
+      belief: A set that is infinite in several ways at once is too large for a list.
+    form: choice
+    many: true
+    question: >-
+      Which of these sets are countable because their elements can be written down with finitely many signs from
+      a finite alphabet?
+    options:
+    - All matrices with rational entries and finitely many rows and columns, of all these sizes
+    - All infinite sequences of natural numbers
+    - All equations $ax^3+by^3=c$ with integers $a,b,c$
+    - All graphs with finitely many vertices, where the vertices are natural numbers
+    notes:
+    - ''
+    - What would the name of one such sequence be?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: >-
+      A matrix with finitely many rational entries, an equation with integer coefficients and a finite graph on natural
+      numbers are finite objects, and each can be written down completely. For the infinite sequences no clever way
+      of naming can help. Suppose that some list contained them all, and take the sequence whose member number $n$
+      is by $1$ larger than the member number $n$ of the sequence number $n$ in the list. It differs from every sequence
+      in the list, so it is missing. The next reading looks at this idea more closely.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/two-words-one-thing
+    marks:
+      purpose: names
+      capability: explain
+      about:
+      - set.match.names
+      - set.size.same-size
+      needs: []
+      world: fractions
+      load: 1
+      belief: Naming needs exactly one name for each element.
+    form: yesno
+    question: >-
+      Every positive fraction is written as $p/q$ with decimal digits and a stroke. Then $1/2$, $2/4$ and $3/6$
+      are three names of one number, and words like $//7$ are no names at all. Do these names show that the positive
+      fractions are countable?
+    answer: true
+    explanation: >-
+      Take for each fraction its name in lowest terms and forget the others. Then different fractions have different
+      names, and that is all one needs. Words that name nothing do no harm either, because a subset of a countable
+      set is countable.
+    lean:
+      status: open
+      scope: To be written.
+- name: unions
+  title: Lists of lists
+  show: 2
+  place: after the pause on the choice of the lists
+  note: >-
+    *Who writes the lists?* First ask whether there are countably many of them. Then ask whether somebody hands
+    them to you, or whether you must choose them.
+  items:
+  - id: dev.set.match.next-fraction.no-fraction-twice/where-choice
+    marks:
+      purpose: choice-of-lists
+      capability: recognise
+      about:
+      - set.size.countable-union
+      needs: []
+      world: unions of sets
+      load: 2
+      belief: Every union of countably many sets needs the axiom of choice.
+    form: choice
+    many: true
+    question: >-
+      For each $m=0,1,2,\dots$ a countable set $X_m$ is given, and one wants to list the union of all of them. In
+      which cases does a rule supply a list of each $X_m$, so that nothing has to be chosen?
+    options:
+    - $X_m$ is the set of all multiples of $\frac1{m+1}$ by integers
+    - $X_m$ is a finite set of natural numbers
+    - $X_m$ is a countable set of real numbers, and nothing else is known
+    - $X_m$ is the set of all polynomials of degree at most $m$ with integer coefficients
+    notes:
+    - ''
+    - ''
+    - Which list of $X_m$ would you take?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: >-
+      For fractions with a fixed denominator and for finite sets of natural numbers one can say how to list them.
+      For sets $X_m$ of polynomials one can order the names. If only the word countable is known, each $X_m$ has
+      a list, but nothing says which list to take. In the third case one may not say "take the smallest number,
+      then the next one": a countable set of real numbers may have no smallest member.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.next-fraction.no-fraction-twice/broken-union
+    marks:
+      purpose: choice-of-lists
+      capability: explain
+      about:
+      - set.size.countable-union
+      needs: []
+      world: unions of sets
+      load: 2
+      belief: A union of countable sets is countable, however many sets there are.
+    form: fault
+    question: >-
+      Someone wants to prove that every set $X$ is countable. Which is the first line that does not follow?
+    lines:
+    - For each $x\in X$ the set $\lbrace x\rbrace$ is finite, so it is countable.
+    - The set $X$ is the union of all the sets $\lbrace x\rbrace$ with $x\in X$.
+    - A union of countable sets is countable, so $X$ is countable.
+    answer: 2
+    explanation: >-
+      The first two lines are right. The theorem speaks of *countably many* countable sets. Here there is one set
+      for each element of $X$, and whether these are countably many is just the question. Without the word "countably" it would be false.
+    lean:
+      status: open
+      scope: To be written.

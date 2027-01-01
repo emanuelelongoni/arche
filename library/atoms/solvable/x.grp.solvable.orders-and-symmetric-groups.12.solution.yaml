@@ -37,6 +37,37 @@ references:
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes a proper subgroup of $A_5$ have order below $60$ dividing $60$, and computes the index $k=120/|H|$ in part (c).
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It settles part (a) once the proper subgroup of $A_5$ is seen to have order below $60$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: Part (b) needs $A_5$ not solvable, and part (d) needs $S_4$ and $S_2$ solvable.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_5$ as a proper subgroup of $S_5$, giving the example used in part (b).
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It constructs the action of $S_5$ on the $k$ left cosets of $H$ and identifies the kernel as the core inside $H$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It supplies $|S_5|=120$ and the orders of the symmetric groups in which the image of the coset action would lie.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Since $|S_5|=120>24\ge k!$, the map cannot be injective, so this criterion gives $K\ne 1$.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The normal subgroups of $S_5$ being $1$, $A_5$ and $S_5$ forces the nontrivial kernel $K$ to contain $A_5$, hence $H$ contains $A_5$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It defines the direct product, which is what identifies the block-preserving permutations in $S_6$ as a copy of $S_4\times S_2$.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: It makes that direct product $S_4\times S_2$ solvable, giving the counterexample to part (d).
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]]; [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]]

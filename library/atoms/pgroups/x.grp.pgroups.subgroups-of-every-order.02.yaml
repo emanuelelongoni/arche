@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) asks for the centre of the group $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) ask for normal subgroups of prescribed orders.

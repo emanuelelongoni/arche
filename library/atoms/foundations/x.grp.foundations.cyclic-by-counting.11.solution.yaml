@@ -28,9 +28,31 @@ references:
 - grp.foundations.root-bound-mod-p
 - grp.homs.aut-of-cyclic
 - tech.exponent-map
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It supplies a primitive root $g$, so every unit is $g^m$ for exactly one $m$ with $0\le m\le p-2$.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: It gives that $x^2=1$ has only the solutions $\pm1$ modulo $p$, so $h=-1$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It gives $g^s=g^t$ exactly when $s\equiv t\pmod{p-1}$, which turns $g^m=(g^t)^2$ into $m\equiv2t$ and shows $h\ne1$ from its exponent.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The simplifications $(g^t)^2=g^{2t}$ and $a^{(p-1)/2}=h^m$ are uses of the exponent laws.
+- atom: grp.foundations.eg-generators-mod-small-primes
+  capability: apply
+  reason: It records that $2$ is a primitive root modulo $13$, which lets part (d) list the squares as the even powers of $2$.
 annotations:
   technique_note:
   - '[[tech.exponent-map]].'
   related_uses:
   - Exercise 8, where the same translation solves particular congruences; [[grp.foundations.generators-of-cyclic]],
     the same question for "generator" in place of "square"; [[grp.homs.aut-of-cyclic]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.squares_mod_p
+  scope: Parts (a) to (c) for every odd prime including that the squares are the even powers of a primitive root,
+    the two-to-one fact for squaring, the squares and square roots of -1 mod 13, and that 2 has order 12 mod 13
+    with its even powers listed.

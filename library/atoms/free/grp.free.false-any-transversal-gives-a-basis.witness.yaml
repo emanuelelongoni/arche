@@ -17,3 +17,10 @@ source:
 refutes: grp.free.false-any-transversal-gives-a-basis
 references:
 - grp.free.schreier-basis
+requires:
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: One must see that $\lbrace\epsilon,a^3\rbrace$ is a right transversal of $\langle a^2\rangle$ that is not closed under prefixes.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The relation $a^4\cdot a^{-2}\cdot a^{-2}=e$ shows that $a^{-2}$ and $a^4$ are not a free basis of the subgroup they generate.

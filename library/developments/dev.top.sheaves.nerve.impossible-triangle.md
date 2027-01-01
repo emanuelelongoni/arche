@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-pattern-of-overlaps-know" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.nerve.impossible-triangle/checks/
 mathematics: dev.top.sheaves.nerve.impossible-triangle/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}
@@ -104,6 +106,10 @@ There is only one such table in each class. If two of them differ by the differe
 :::
 
 So when we said that the friends around [the lamp](/read/dev.top.sheaves.exact.around-the-lamp) are like the corners of a tower, it was more than a likeness. Both are the same calculation for the same pattern, a triangle that is not filled.
+
+In other covers some triangles are filled. A filled triangle can make the group smaller, and never larger.
+
+::live top-sheaves/own-pattern
 
 ## What the pattern does not see
 

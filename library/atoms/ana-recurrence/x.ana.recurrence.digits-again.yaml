@@ -18,6 +18,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: Part (b) asks for the repeated occurrence of the block of the first $k$ digits along the expansion.
+- atom: ana.measure.space
+  capability: read
+  reason: Part (a) asks whether $T$ preserves length, and part (b) holds for almost every $x\in[0,1)$.
 exercises:
 - atom: ana.measure.recurrence
   capability: apply

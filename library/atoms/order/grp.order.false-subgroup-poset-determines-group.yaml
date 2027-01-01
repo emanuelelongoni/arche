@@ -19,3 +19,16 @@ references:
 - grp.order.maps-induced-on-subgroups
 - grp.order.subgroups-of-cyclic-as-divisors
 - grp.pgroups.modular-group
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The claim compares subgroup posets of groups, so the reader needs that the subgroups form a poset under inclusion.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The phrase isomorphic subgroup posets means an order isomorphism, so the reader needs that definition.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim concludes that the groups themselves are isomorphic, so the definition of a group isomorphism is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $C_2$ and $C_3$ Lagrange leaves only the trivial subgroup and the whole group, so each subgroup poset is a chain of two elements.

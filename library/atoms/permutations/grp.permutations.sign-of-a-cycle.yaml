@@ -10,3 +10,10 @@ source:
   first: 154
   last: 156
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The theorem is about a cycle of length $k$, including transpositions and $3$-cycles.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The sign $(-1)^{k-1}$ says whether the cycle is an even or an odd permutation.

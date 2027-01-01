@@ -21,6 +21,22 @@ references:
 - grp.free.conjugacy-in-free-groups
 - grp.free.free-group-small-rank
 - tech.abelianise
+requires:
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: Parts (a) and (c) use its description of the elements commuting with a symbol in $F(a, b)$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Part (b) uses the homomorphism from $F(a, b)$ to the additive group of integers fixed by the images of $a$ and $b$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Applying that homomorphism to the equation in part (b) gives the displayed contradiction.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Part (c) uses that reduced concatenations with no inverse pair at either junction are reduced words, and that the two displayed words with different first letters are distinct.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The check that $b^m a a$ and $a a b^m$ have no inverse pair at either junction uses the definition of reduced words.
 annotations:
   technique_note:
   - '[[tech.abelianise]] in (b), where the equation is pushed into $\mathbb{Z}$.'

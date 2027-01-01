@@ -12,6 +12,10 @@ source:
   last: 460
 references:
 - grp.abelian.finitely-generated-structure
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The definition says what it means for an abelian group to be a direct sum of cyclic groups, exactly the property the claim assigns to every abelian group.
 relations:
 - relation: generalises
   target: grp.abelian.false-torsion-free-is-free

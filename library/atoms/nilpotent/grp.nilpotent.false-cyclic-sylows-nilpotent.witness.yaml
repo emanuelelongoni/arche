@@ -12,3 +12,16 @@ source:
   last: 466
 refutes: grp.nilpotent.false-cyclic-sylows-nilpotent
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet gives $|S_3|=6$ and lists its three subgroups of order $2$ and its subgroup $A_3$ of order $3$, so it supplies all Sylow subgroups of $S_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: To see that the Sylow subgroups of $S_3$ have orders $2$ and $3$, the definition of a Sylow $p$-subgroup is used.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The Sylow subgroups of orders $2$ and $3$ are cyclic because a group of prime order is cyclic.
+- atom: grp.nilpotent.eg-s3-a4-s4-three-ways
+  capability: apply
+  reason: The refutation needs the fact that $S_3$ is not nilpotent, which this example records.

@@ -1,0 +1,33 @@
+# Two proofs that the inverse of a bijective homomorphism of groups is a homomorphism. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: the way back respects products. The ground: f is a bijection and respects products, and any two elements have a product. Left stem: go there, multiply, come back. Right stem: if f(a) f(b) = f(c), then ab = c, because ab is there already and f takes no value twice.
+caption: 'Both stems need that any two elements *have* a product. The left one uses it without a word, when it writes $r(x)\,r(y)$. The right one says it, and so one sees what is missing for an order.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'The way back<br>respects products'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 88, 82]
+    tone: goal
+  left:
+    text: 'Go there, multiply,<br>come back'
+    wide: [24, 240, 40, 112]
+    narrow: [24, 250, 45, 134]
+  right:
+    text: 'If $f(a)f(b) = f(c)$,<br>then $ab = c$:<br>no room for another'
+    wide: [76, 240, 40, 112]
+    narrow: [76, 250, 45, 134]
+  ground:
+    text: '$f$ is a bijection and<br>respects products, and any two<br>elements have a product'
+    wide: [50, 482, 60, 112]
+    narrow: [50, 542, 88, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]
+routes:
+  - {text: by calculation, wide: [16, 136], narrow: [14, 142]}
+  - {text: by comparing, wide: [84, 136], narrow: [86, 142]}

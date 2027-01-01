@@ -36,6 +36,34 @@ references:
 - tech.act-on-lines
 - tech.count-by-successive-choices
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: lin.bases.matrix
+  capability: read
+  reason: It identifies the columns of a matrix as the images of the standard basis, which makes the column count a basis count.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: It says a matrix is invertible exactly when its basis images, hence its columns, form a basis.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: It gives the $p$ elements of $\mathbb{F}_p$ from which the $p^2-1$ and $p^2-p$ columns are counted.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It turns the action of $GL_2(\mathbb{F}_2)$ on the three non-zero vectors into a homomorphism to $S_3$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives $\lvert S_3\rvert=6$, matching the order computed for $GL_2(\mathbb{F}_2)$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The injective map to $S_3$ is between groups of order $6$, so it is also surjective.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: A bijective homomorphism is an isomorphism, which proves $GL_2(\mathbb{F}_2)\cong S_3$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: It gives $\operatorname{Aut}(C_p^n)\cong GL_n(\mathbb{F}_p)$ for the computation of non-abelianness and centre.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row rule for a matrix product is used to compare $X_{12}X_{21}$ with $X_{21}X_{12}$ and $zE_{ij}$ with $E_{ij}z$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (a) and (b); [[tech.act-on-lines]] and [[tech.identify-by-a-faithful-action-and-order]]

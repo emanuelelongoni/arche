@@ -21,3 +21,28 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.actions.stabilisers-under-equivariant-maps
 - grp.actions.transitive-is-coset-action
+requires:
+- atom: grp.actions.eg-cube-rotations
+  capability: apply
+  reason: The $24$ rotations and their transitive actions on faces, vertices, edges, diagonals and axes are the cube rotations described there.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The stabiliser orders $24/6 = 4$, $24/8 = 3$, $24/12 = 2$, $24/4 = 6$ and $24/3 = 8$ come from orbit size times stabiliser order being $|G|$.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: It converts the five transitive actions into the coset spaces $G/F$, $G/V$, $G/E$, $G/D$ and $G/A$.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The maps from vertices to diagonals and from faces to axes are asserted to be equivariant in the sense needed here.
+- atom: grp.actions.maps-between-coset-spaces
+  capability: apply
+  reason: The theorem identifies equivariant maps from vertices to diagonals with the diagonals fixed by $V$, of which there is exactly one.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forbids an order $3$ subgroup $V$ inside a conjugate of an order $4$ subgroup $F$, ruling out a vertex-to-face equivariant map.
+- atom: grp.actions.automorphisms-of-a-coset-space
+  capability: apply
+  reason: 'The number of automorphisms of the vertex action is read as $[N_G(V) : V]$, and with $N_G(V)=D$ this gives $6/3=2$.'
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The conjugate $aVa^{-1}$ is identified with the stabiliser of the vertex $av$, so normality of $V$ can be tested by where $a$ sends $v$.

@@ -18,3 +18,19 @@ source_proof_group:
 - grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
 references:
 - grp.sylow.prime-power-subgroups
+requires:
+- atom: grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
+  capability: read
+  reason: This is the core proof whose extra normal $p$-subgroup conclusion and restatement character are compared.
+- atom: grp.sylow.prime-power-factorial-test.proof-act-on-cosets
+  capability: read
+  reason: This is the coset-action proof whose wider applicability to any subgroup of order $p^k$ and index $m$ is compared.
+- atom: grp.sylow.prime-power-subgroups
+  capability: read
+  reason: The comparison cites the availability of a subgroup of the required prime-power order.
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: The proofs are compared by the factorials $(m-1)!$ and $m!$ that measure non-simplicity.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both proofs conclude non-simplicity, and the point-stabiliser variant is stated for a non-abelian simple group.

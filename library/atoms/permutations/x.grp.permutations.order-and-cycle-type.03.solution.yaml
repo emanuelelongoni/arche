@@ -25,6 +25,16 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.involution-recurrence
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It supplies the formula $n!/\prod_i i^{m_i}m_i!$ used for the types $2^r$, $3^2$ and $1^22^2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The support and cyclic order of a $k$-cycle explain why it is chosen by its $k$ points and an arrangement of them.
+- atom: comb.count.binomial
+  capability: apply
+  reason: It counts the choices of the set of points supporting a $k$-cycle.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

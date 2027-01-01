@@ -23,3 +23,28 @@ source_proof_group:
 - grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order
 - grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple
 references: []
+requires:
+- atom: grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple
+  capability: read
+  reason: The comparison discusses the proof by a smallest counterexample, so its steps and its use of simplicity must be known.
+- atom: grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order
+  capability: read
+  reason: The comparison discusses the proof through composition factors, so its use of factors and of the order bound must be known.
+- atom: grp.sylow.no-simple-below-60
+  capability: read
+  reason: The comparison names the absence of non-abelian simple groups below $60$ as the common input of both proofs.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: The comparison says the minimal-counterexample proof needs part 3 of the closure theorem, so that statement about extensions is required.
+- atom: grp.series.composition-series-exists
+  capability: read
+  reason: The composition-factor proof is said to use the existence of composition series, so the theorem guaranteeing them is a prerequisite.
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: state
+  reason: The comparison refers to the equivalence of definition (c), so the exact labelled statements in the equivalence theorem must be known.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The comparison speaks of composition factors being cyclic of prime order and being determined by the prime factors, so the term composition factor must be known.
+- atom: grp.series.order-from-factors
+  capability: read
+  reason: The conclusion that the orders of the composition factors multiply to $|G|$ uses the theorem reading the order from the factors.

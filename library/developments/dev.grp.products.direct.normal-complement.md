@@ -7,6 +7,8 @@ checks: dev.grp.products.direct.normal-complement/checks/
 purpose: >-
   For a reader who knows direct products as groups of pairs: which conditions on two subgroups make a group the direct
   product of them, why normality can take the place of commuting, and how a second factor is found from a map.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}
@@ -107,6 +109,8 @@ For subgroups $H$ and $K$ of $G$ the following say the same:
 The second condition does not mention normality, but it contains it. For if $g = hk$ and $x$ is in $H$, then $gxg^{-1} = hkxk^{-1}h^{-1} = hxh^{-1}$ is in $H$.
 
 Use the first to find a direct product, and the second to compute in one.
+
+::live grp-products/factors
 
 ::drills partners
 

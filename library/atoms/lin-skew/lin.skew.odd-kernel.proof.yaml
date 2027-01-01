@@ -1,0 +1,63 @@
+id: lin.skew.odd-kernel.proof
+kind: proof
+cluster: lin-skew
+status: draft
+title: Write one row twice
+gist: An alternating matrix with two equal rows has the Pfaffian zero, and expanding it gives the equation.
+body: '*The argument*
+
+
+  *Step 1.* For an alternating matrix $C$ with an even number $m\ge2$ of rows,
+
+  $$\operatorname{Pf}C=\sum_{j=2}^m(-1)^j\,c_{1j}\operatorname{Pf}(C_{1j}),$$
+
+  where $C_{1j}$ is $C$ without the rows and columns $1$ and $j$. Sort the pairings by the partner $j$ of $1$. In
+  the sequence $1,j,i_2,j_2,\ldots$ the number $j$ has to pass the $j-2$ numbers $2,\ldots,j-1$ to come to its place.
+  This gives the sign $(-1)^{j-2}$.
+
+
+  *Step 2.* If an alternating matrix has two equal rows, its Pfaffian is $0$. Let the rows $h$ and $k$ of $C$ be
+  equal, and let all entries that these conditions leave free be different letters, over the whole numbers. By [[comb.matchings.pfaffian]]
+  $(\operatorname{Pf}C)^2=\det C=0$, so $\operatorname{Pf}C=0$ as a polynomial. Now put elements of the ring for
+  the letters. The conditions are that $c_{hk}=0$, because $c_{hk}=c_{kk}$, and $c_{hj}=c_{kj}$ for the other $j$.
+
+
+  *Step 3.* We have $Ap=0$. Fix $k$. Put a copy of the row $k$ above $A$ and its negative as a new first column,
+  with $0$ in the corner. As $a_{kk}=0$, this is an alternating matrix $C$ with $n+1$ rows, and its first row equals
+  the row $k+1$. In the first step the partner of the first index is now an index $j$ of $A$ in the place $j+1$,
+  so $0=\operatorname{Pf}C=\sum_j(-1)^{j+1}a_{kj}\operatorname{Pf}(A_j)=\sum_ja_{kj}p_j$.
+
+
+  *Step 4.* Over a field with $p\ne0$ the solutions are the multiples of $p$. Some $\operatorname{Pf}(A_i)$ is not
+  $0$, so $\det A_i=(\operatorname{Pf}A_i)^2\ne0$, and the rank of $A$ is at least $n-1$. It is not $n$, since $Ap=0$.
+  $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+proves: lin.skew.odd-kernel
+requires:
+- atom: comb.matchings.pfaffian
+  capability: apply
+  reason: Know that the square of the Pfaffian is the determinant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Expand along the first row.
+  title: Expand along the first row
+- id: s2
+  output: If an alternating matrix has two equal rows, its Pfaffian is $0$.
+  title: Two equal rows
+- id: s3
+  output: We have $Ap=0$.
+  title: The equation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Over a field with $p\ne0$ the solutions are the multiples of $p$.
+  title: All solutions
+  after:
+  - s3

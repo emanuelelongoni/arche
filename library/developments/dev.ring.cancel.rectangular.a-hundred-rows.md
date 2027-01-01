@@ -4,6 +4,8 @@ title: What does $1-ab$ know about $1-ba$?
 status: draft
 commission: the reading "two-orders" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.rectangular.a-hundred-rows/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -90,9 +92,13 @@ Let $u$ be a matrix with $m$ rows and $n$ columns and $v$ a matrix with $n$ rows
 
 For our matrix keep the column $u$ of ones, but let $v$ now be the row with the entries $-1$, so that $uv = -J$. Then $1 - vu = 101$, and we get $1 + u\,\tfrac1{101}v = 1 - \tfrac1{101}J$.
 
+::proofs three-checks
+
 This is of use in practice. Suppose that one knows the inverse of a large matrix $A$, and that one entry of $A$ changes. The new matrix is $A - uv$ with a column $u$ and a row $v$, and $A - uv = A\bigl(1 - (A^{-1}u)v\bigr)$. So a single number, $1 - vA^{-1}u$, tells whether the new matrix is invertible. If it is, the formula gives the inverse with little work.
 
 ::drills large
+
+::live ring-cancel/own-pair show=inverse
 
 ## Without the one
 
@@ -119,6 +125,8 @@ and we may exchange $\lambda^{-1}a$ and $b$. So $\lambda - ab$ is a unit if and 
 [^eigen]: The numbers $\lambda$ such that $Ax = \lambda x$ for some $x \ne 0$. For a square matrix this means that $\lambda - A$ is not invertible. [Which lines does a map keep?](/read/dev.lin.invariant.lines.ten-times)
 
 For square matrices $ab$ and $ba$ share even more than their eigenvalues other than $0$. [They have the same characteristic polynomial](/atom/lin.charpoly.ab-ba). But this needs determinants.
+
+::live ring-cancel/own-pair show=lines
 
 ::drills orders
 

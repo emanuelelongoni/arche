@@ -23,3 +23,37 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroups $B$ and $U$ are the invertible upper triangular and upper unitriangular matrix groups.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The notation $[G : N_G(U)]$ and $[G : B]$ uses the index of a subgroup.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(U)$ whose equality with $B$ is to be proved is the normaliser of $U$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Lines (c) and (h) speak of commuting with $U$ and of $C_G(U)$, the centraliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line (f) asserts that $U$ is normal in $B$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'Line (a) uses that $[G : N_G(U)]$ divides $[G : B]$ when $B \le N_G(U) \le G$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Line (e) turns the equal indices $[G : N_G(U)] = [G : B]$ into the equal orders $|N_G(U)| = |B|$.'
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Line (i) asserts that $U$ is a Sylow $p$-subgroup of $G$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'Lines (g) and (i) use $n_p \equiv 1 \pmod p$ and $n_p = [G : N_G(U)]$.'
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Line (d) uses $|G| = (p^2 - 1)(p^2 - p) = p(p - 1)^2(p + 1)$.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: Line (f) uses that the unitriangular subgroup $U$ is normal in the triangular subgroup $B$.

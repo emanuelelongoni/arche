@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks for a group that has a chief series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The same group must have no composition series.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The deductions concern Max-n, Min-n, Max-sn and Min-sn.

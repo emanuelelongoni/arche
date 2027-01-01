@@ -13,3 +13,16 @@ source:
 refutes: grp.foundations.false-power-of-size-is-neutral-in-a-monoid
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The witness checks that $\lbrace 0, 1 \rbrace$ under ordinary multiplication with neutral element $1$ is a finite monoid, so the reader needs what a monoid is.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The witness computes $0^2 = 0 \ne 1$ and notes that $0$ has no positive exponent, which uses powers in a monoid.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B02.lean
+  declaration: Arche.Lessons.Sol.First.B02.monoidPowerOfSize
+  scope: The monoid ZMod 2 under multiplication refutes the claim, with no positive power of 0 equal to 1, the map
+    x to 0x not injective, and the statement holding for units. The remark on where the product proof cancels is
+    left out.

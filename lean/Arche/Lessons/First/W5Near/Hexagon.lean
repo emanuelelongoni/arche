@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 /-!
 A hexagon as a unit ball: the norm `h(x,y) = max(|x|, |y|, |x-y|)` on the plane, its unit ball, its
-comparison with the larger entry, and walks with six steps.
+comparison with the larger absolute value, and walks with six steps.
 -/
 
 namespace Arche.Lessons.First.W5Near.Hexagon

@@ -23,3 +23,19 @@ source_proof_group:
 - grp.order.well-defined-map.proof-graph-is-single-valued
 - grp.order.well-defined-map.proof-compose-with-a-section
 references: []
+requires:
+- atom: grp.order.well-defined-map.proof-graph-is-single-valued
+  capability: reconstruct
+  reason: This is the graph proof that never names a representative and reads well-definedness as single-valuedness.
+- atom: grp.order.well-defined-map.proof-compose-with-a-section
+  capability: reconstruct
+  reason: This is the transversal proof that evaluates the induced map by a section.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The comparison speaks of the induced map on classes and of well-definedness for a rule stated with representatives.
+- atom: grp.order.transversal
+  capability: read
+  reason: The transversal proof names one representative of each class, which is the object defined as a transversal.
+- atom: grp.order.transversal-section-correspondence
+  capability: read
+  reason: The comparison speaks of a section and of composing it with the map, using the correspondence between transversals and sections.

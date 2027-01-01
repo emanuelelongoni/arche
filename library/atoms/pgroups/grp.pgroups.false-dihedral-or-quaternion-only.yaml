@@ -11,3 +11,13 @@ source:
   first: 541
   last: 549
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis speaks of a cyclic subgroup of index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim restricts to a subgroup whose index is $2$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The claim says such a group must be dihedral or generalised quaternion.

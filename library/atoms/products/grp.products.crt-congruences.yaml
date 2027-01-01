@@ -17,6 +17,16 @@ source:
   first: 155
   last: 163
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The rule $\Theta$ sends a residue class modulo $M$ to its residue classes modulo the $m_i$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target of $\Theta$ is the product $\mathbb{Z}/m_1 \times \cdots \times \mathbb{Z}/m_r$ with componentwise addition.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Part (a) says that $\Theta$ is an isomorphism.
 relations:
 - relation: generalises
   target: grp.products.crt

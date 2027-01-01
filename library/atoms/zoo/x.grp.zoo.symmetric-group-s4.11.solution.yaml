@@ -21,9 +21,35 @@ references:
 - grp.zoo.s4-normal-series
 - grp.zoo.s4-sylow-subgroups
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the true value $n_2=3$ and provides the subgroup $P_3$ used to disprove normality of an order-$8$ subgroup.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It gives the normal subgroups of $S_4$ with orders $1, 4, 12, 24$, showing that the conclusion of a normal subgroup of order $8$ is false.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes that conjugating $(1\,2)$ by $(2\,3)$ gives $(1\,3)$, which is not in $P_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that $P_3$ is not normal uses the requirement that a normal subgroup contain every conjugate of its elements.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It justifies step (5) by saying that a conjugate of a subgroup of order $8$ is again a subgroup of order $8$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The statement that step (2) is correct uses Sylow's existence and counting conditions for the subgroups of order $8$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], whose output is a list of candidates and not a single value.'
   related_uses:
-  - '[[grp.sylow.counting]]; [[grp.sylow.normal-iff-unique]]; the count $n_3 = 4$ for $S_4$ and $A_4$
-    ([[grp.zoo.a4]]), where the conditions allow $1$ and $4$.'
+  - '[[grp.sylow.counting]]; [[grp.sylow.normal-iff-unique]]; the count $n_3 = 4$ for $S_4$ and $A_4$ ([[grp.zoo.a4]]),
+    where the conditions allow $1$ and $4$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B34.lean
+  declaration: Arche.Lessons.Sol.L8.B34.s411
+  scope: The conditions of step 2 allow 1 and 3, the count is 3, a unique subgroup of order 8 would be normal, no
+    normal subgroup of order 8 exists, normal subgroups have orders 1, 4, 12 or 24, conjugates keep the order, and
+    the stabiliser P_3 of 12/34, named and listed with the points written 0 to 3, has order 8, contains (12) but
+    not its conjugate (13) by (23), and is not normal.

@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: Part (a) asks for ${\downarrow} x$ for each element, which is a principal down-set in this definition.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Part (b) asks whether a family of subsets is isomorphic to $D(12)$ in the inclusion order, so the definition of an order isomorphism is used.
+- atom: grp.order.eg-power-set
+  capability: read
+  reason: The target $\mathcal{P}(P)$ in part (a) is the set of subsets of $P$ ordered by inclusion.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: Parts (b) and (c) concern $D(12)$, the divisibility poset of the divisors of $12$.
+- atom: grp.order.product-order
+  capability: read
+  reason: Part (c) asks for an order embedding into a product of two chains, which is compared in the product order.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (c) speaks of a product of two chains, so the notion of a chain is used.

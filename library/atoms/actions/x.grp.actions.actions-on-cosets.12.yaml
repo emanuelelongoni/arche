@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Parts (a) and (b) use the product $HK$ of two subgroups as a set of group elements.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Parts (b) and (c) concern the left action of $G$ on the coset spaces $G/K$ and $G/H$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts (b) and (c) ask whether a subgroup acts transitively on a coset space.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (c) asks that every stabiliser of the action on six cosets be trivial.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Part (c) takes place in $S_4$, where $K$ fixes $4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (c) uses the four-cycle $(1 2 3 4)$ to define the subgroup $C$.

@@ -23,6 +23,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.choices.voting
+  capability: read
+  reason: The argument moves voters between profiles and reads $a\succ c$ in the common order, so it uses the voting-rule setting that turns individual preferences into one common order.
 proves: comb.choices.arrow
 parts:
 - id: idea

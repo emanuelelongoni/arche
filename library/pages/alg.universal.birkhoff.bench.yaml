@@ -1,0 +1,40 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: P
+  says: '$\mathcal K$ is closed under products'
+- id: S
+  says: '$\mathcal K$ is closed under parts'
+- id: H
+  says: '$\mathcal K$ is closed under images'
+lines:
+- says: 'Let all laws of $\mathcal K$ hold in $A$. Let $F$ be the free algebra of $\mathcal K$ on the elements of $A$ as letters.'
+  uses: []
+- says: 'For any two different elements of $F$ some member of $\mathcal K$ tells them apart. The product $Q$ of these members, one for each such pair, belongs to $\mathcal K$.'
+  uses: [1, P]
+- says: '$F$ is isomorphic to a part of this product $Q$.'
+  uses: [1]
+- says: 'So $F$ belongs to $\mathcal K$.'
+  uses: [2, 3, S]
+- says: 'Sending each letter to its element of $A$ gives a homomorphism from $F$ onto $A$.'
+  uses: [1]
+- says: 'So $A$ belongs to $\mathcal K$.'
+  uses: [4, 5, H]
+without:
+  P:
+    instead: '$\mathcal K$ is closed only under parts and images'
+    stands: [1, 3, 5]
+    why: 'Line 2 falls. The product is still there, but it need not belong to $\mathcal K$, and then neither need $F$.'
+    still: '$A$ is an image of a part of a product of members.'
+    example: 'The finite groups. Every law that holds in all of them holds in all groups.'
+  S:
+    instead: '$\mathcal K$ is closed only under products and images'
+    stands: [1, 2, 3, 5]
+    why: 'Line 4 falls. The product belongs to $\mathcal K$, but its part $F$ need not.'
+    still: '$A$ is an image of a part of a member.'
+    example: 'The groups in which every element is a square. $\mathbb{Q}$ with addition is one, and $\mathbb{Z}$ is not, although $\mathbb{Z}$ obeys all laws of $\mathbb{Q}$.'
+  H:
+    instead: '$\mathcal K$ is closed only under products and parts'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. The free algebras belong to $\mathcal K$, but their images need not.'
+    still: '$A$ is an image of a member.'
+    example: 'The groups in which only $e$ has finite order. $\mathbb{Z}$ is one, and its image $\mathbb{Z}/2$ is not.'

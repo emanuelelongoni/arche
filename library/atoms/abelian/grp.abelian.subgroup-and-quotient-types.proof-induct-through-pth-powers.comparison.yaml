@@ -29,3 +29,22 @@ source_proof_group:
 references:
 - grp.abelian.dual-group
 - grp.abelian.size-of-killed-subgroup
+requires:
+- atom: grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+  capability: recognise
+  reason: The first proof compared works at every level $k$ with the kernels $G[p^k]$ and the images $G^{p^k}$.
+- atom: grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers
+  capability: recognise
+  reason: The second proof compared needs only the first level and obtains higher levels by passing to $p$-th powers.
+- atom: grp.abelian.subgroup-and-quotient-types
+  capability: state
+  reason: The comparison concerns the bounds on subgroup and quotient types and their encoding in $r_{p,k}(X)$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The third route uses the theorem to describe $X^{p^{k-1}}$ as a product of cyclic subgroups of orders $n_i / \gcd(p^{k-1}, n_i)$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The text forms $X[p]$ and $X^{p^{k-1}}$ and their intersection, so the definitions of powers and $n$-torsion are used.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The third route begins with $X$ as an internal direct product of cyclic subgroups $Z_i$, which lets powers be taken factor by factor.

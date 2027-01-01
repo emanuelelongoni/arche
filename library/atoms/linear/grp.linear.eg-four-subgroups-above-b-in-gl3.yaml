@@ -36,3 +36,13 @@ references:
 - grp.linear.point-stabiliser-structure
 - x.grp.linear.borel-and-bruhat.19
 - x.grp.linear.borel-and-bruhat.21
+requires:
+- atom: grp.linear.parabolic-subgroups
+  capability: apply
+  reason: The subsets $J$ of $\lbrace1,2\rbrace$ give the four groups $B$, $P_{\lbrace1\rbrace}$, $P_{\lbrace2\rbrace}$ and $GL_3(F)$.
+- atom: grp.linear.point-stabiliser-structure
+  capability: read
+  reason: The group $P_{\lbrace2\rbrace}$ is described as the stabiliser of the line $V_1=\langle e_1\rangle$.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The identifications $P_{\lbrace1\rbrace}=B\cup C(213)$ and $P_{\lbrace2\rbrace}=B\cup C(132)$ use the cell notation $C(w)$ of the Bruhat decomposition.

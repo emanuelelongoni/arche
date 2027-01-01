@@ -21,6 +21,28 @@ references:
 - grp.pgroups.cyclic-maximal-subgroup
 - grp.pgroups.frattini-of-p-group
 - grp.pgroups.units-mod-prime-power
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For abelian $G$ the text uses $\Phi(G)=G^p=\langle x^p\rangle$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Every automorphism is $\alpha_k\colon g\mapsto g^k$ for a unit $k$ modulo $p^n$, and $K$ is read from the units $U(p^n)$.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: For odd $p$ the subgroup $\equiv1\pmod p$ is $\langle1+p\rangle$, and for $p=2$ the theorem gives $U(2^n)\cong\langle-1\rangle\times\langle5\rangle\cong C_2\times C_{2^{n-2}}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In the cyclic group $\langle x\rangle$, membership $x^{k-1}\in\langle x^p\rangle$ forces $p\mid(k-1)$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The conditions $\alpha_k\in K$ and $\alpha_k(g)\in g\Phi(G)$ are translated into $x^{k-1}\in\Phi(G)$ and powers lying in the required coset.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formula $\alpha_k(g)=g\cdot(g^l)^p$ for $k=1+pl$ uses exponent arithmetic.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The final non-cyclicity argument uses that a cyclic group has at most one element of order $2$.
 annotations:
   technique_note:
   - None from the registry. The solution reads $K$ off its definition and quotes the structure of the

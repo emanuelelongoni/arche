@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: All four pairs use cyclic groups such as $C_9$, $C_{15}$, $C_{16}$ and $C_7$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The subscripted multipliers such as $4$ and $7$ denote automorphisms of the cyclic normal factor.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups whose isomorphism is to be decided are semidirect products.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each part asks whether the two displayed groups are isomorphic and what witness or invariant settles it.

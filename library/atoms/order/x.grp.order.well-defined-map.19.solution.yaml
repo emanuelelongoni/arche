@@ -36,6 +36,19 @@ references:
 - grp.order.congruence-on-group
 - grp.order.well-defined-operation
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The proof checks reflexive, symmetric and transitive for $\sim_{i,p}$ and uses its classes.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Part (a) concludes that addition passes to the classes because compatibility is one-sided and addition is commutative.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: Part (d) uses that on a group a congruence is determined by the class of the identity.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Part (d) contrasts unequal class sizes in $\mathbb{N}$ with the fact that classes of a congruence on a group all have the same size.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'

@@ -19,3 +19,10 @@ source:
   first: 246
   last: 258
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The notation $G=N\rtimes H$ and the conditions $H=A\rtimes B$ and $G_i=G_{i-1}\rtimes H_i$ are those of internal semidirect products.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses $A\trianglelefteq H$ and $G_{i-1}\trianglelefteq G_i$, and the conclusion $NA\trianglelefteq G$, are normality assertions.

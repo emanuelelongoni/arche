@@ -19,3 +19,13 @@ references:
 - grp.free.psl2z-is-free-product
 - grp.linear.projective-groups
 - x.grp.free.presentations-of-standard-groups.09
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The witness group is $SL_2(\mathbb{Z})$, the integer $2\times 2$ matrices of determinant $1$, with each matrix identified with its negative.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Identifying each matrix with its negative means passing to the quotient by the normal subgroup $\lbrace I,-I\rbrace$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The classes of $S$ and $U$ are shown to have orders $2$ and $3$, and that of $SU$ to have infinite order.

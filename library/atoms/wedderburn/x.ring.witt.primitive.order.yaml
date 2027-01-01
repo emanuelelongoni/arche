@@ -10,5 +10,9 @@ source:
 references:
 - A.xVII.5.16
 - x.ring.witt.primitive
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The inverse condition makes every nonzero element of $R$ a two-sided unit, so this is the division-ring setting in which $|R|$ is to be shown to be a prime power.
 task:
   context: x.ring.witt.primitive

@@ -32,6 +32,13 @@ references:
 - grp.free.homs-from-a-free-group
 - tech.compare-sizes-to-force-equality
 - tech.sort-homomorphisms-by-image
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Homomorphisms $G \to K$ are sorted by their image, which has to be a subgroup $L$ of $K$ for the formula $h(G,K) = \sum_{L \le K} s(G,L)$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The conclusion is that an onto homomorphism between finite groups of equal order is a bijection, hence an isomorphism.
 annotations:
   technique_note:
   - '[[tech.sort-homomorphisms-by-image]], [[tech.compare-sizes-to-force-equality]].'

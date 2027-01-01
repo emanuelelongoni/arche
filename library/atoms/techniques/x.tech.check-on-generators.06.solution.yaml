@@ -28,6 +28,31 @@ references:
 - grp.free.universal-property
 - tech.check-on-generators
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It gives the homomorphism $\varphi \colon F \to S_4$ with $\varphi(a)=(1 2)$ and $\varphi(b)=(1 2 3 4)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The images of $a$ and $b$ and the computations of their products are permutations in $S_4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation computes $\varphi(b^2)=(1 3)(2 4)$ and the conjugate $\varphi(a b^2 a^{-1})=(2 3)(1 4)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It shows that $(1 2)$ has square $e$ and that $(1 3)(2 4)$ has order $2$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It makes $\varphi$ preserve products and inverses, so $\varphi(a^2)=e$, $\varphi(b^2)=(1 3)(2 4)$, and $\varphi(u v^{-1})=\varphi(u)\varphi(v)^{-1}$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Since $(1 3)(2 4)$ has order $2$, its powers give the subgroup $K$ consisting of $e$ and $(1 3)(2 4)$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The checks $e \in L$ and $\varphi(u v^{-1}) \in K$ for $u,v \in L$ show that $L=\varphi^{-1}(K)$ is a subgroup of $F$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Because $L$ contains $a^2$ and $b^2$, it contains the subgroup they generate, and the element outside $L$ is therefore outside that subgroup.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], with [[tech.extend-from-a-free-basis]] to define $\varphi$.'

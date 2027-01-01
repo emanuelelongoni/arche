@@ -16,3 +16,25 @@ references:
 - grp.nilpotent.closure-properties
 - grp.nilpotent.dihedral-nilpotent
 - grp.nilpotent.eg-groups-of-order-8-and-16
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $G$ is the restricted direct sum of the family $D_{2^k}$, with finitely many nonzero entries.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Each factor is $D_{2^k}=\langle r,s\rangle$ with $r$ of order $2^k$ and the relation $sr^as=r^{-a}$ used in the commutator calculation.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The example contrasts nilpotent factors with the non-nilpotence of their direct sum.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The element $[\dots[[r,s],s],\dots,s]$ is placed in $\gamma_{j+1}(D_{2^k})$ using the lower central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The lower central terms $\gamma_{j+1}(D)$ that receive the iterated commutators are commutators of subgroups.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: If $G$ had class $c$, part 1 would bound the class of its subgroup $D_{2^{c+1}}$ by $c$, contradicting the computed lower bound.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: state
+  reason: The opening assertion that each factor $D_{2^k}$ is nilpotent is the dihedral case stated there.

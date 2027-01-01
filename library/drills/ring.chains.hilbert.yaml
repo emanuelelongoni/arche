@@ -1,0 +1,153 @@
+owner: ring.chains.hilbert
+piles:
+- name: lists
+  title: From leading coefficients to a list
+  show: 2
+  note: '*Only where something new appears* one needs a new generator. Multiplying by $X$ does the rest.'
+  items:
+  - id: ring.chains.hilbert/how-many-needed
+    marks:
+      purpose: where-is-something-new
+      capability: apply
+      about:
+      - ring.chains.hilbert
+      needs: []
+      world: integer polynomials
+      load: 2
+      belief: One generator is needed for each degree.
+    form: choice
+    question: The leading coefficients of an ideal $J$ of $\mathbb{Z}[X]$ are the multiples of $12, 12, 4, 4, 2$ in the degrees
+      $0$ to $4$, and of $2$ from then on. In which degrees must one choose a generator, if one follows the first proof and
+      leaves out what multiplying by $X$ gives?
+    options:
+    - $0, 2, 4$
+    - $0, 1, 2, 3, 4$
+    - $0$
+    - $4$
+    notes:
+    - ''
+    - In degree $1$ take $X$ times the generator of degree $0$.
+    - The multiples of $12$ do not give $4$.
+    - Nothing can be carried down to a lower degree.
+    answer: 0
+    explanation: At the degrees $0$, $2$ and $4$ the ideal of leading coefficients becomes larger. In the others $X$ times
+      an earlier generator has what one needs.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.chains.hilbert/values-multiple-of-five
+    marks:
+      purpose: leading-coefficients-of-an-ideal
+      capability: apply
+      about:
+      - ring.chains.hilbert
+      needs: []
+      world: integer polynomials
+      load: 3
+      belief: The leading coefficient of a polynomial with all values divisible by $5$ is divisible by $5$.
+    form: numbers
+    question: Let $J$ consist of the integer polynomials whose values at all integers are multiples of $5$. Of which number
+      $d \ge 1$ are the leading coefficients in $J$ of this degree the multiples?
+    rows:
+    - degree $0$
+    - degree $4$
+    - degree $5$
+    - degree $7$
+    answer:
+    - 5
+    - 5
+    - 1
+    - 1
+    explanation: $5$ must divide $k!$ times the leading coefficient. For $k \le 4$ it does not divide $k!$. In degree $5$
+      the product $X(X-1)(X-2)(X-3)(X-4)$ lies in $J$, and so does $X^5 - X$.
+    lean:
+      scope: To be written.
+      status: open
+- name: which-proof
+  title: What does each proof use?
+  show: 1
+  note: '*Count the lists.* The first proof needs several finite lists, the second none.'
+  items:
+  - id: ring.chains.hilbert/climb-in-each-proof
+    marks:
+      purpose: compare-proofs
+      capability: explain
+      about:
+      - ring.chains.hilbert
+      - ring.chains.hilbert.proof
+      - ring.chains.hilbert.proof-by-least-degree
+      needs: []
+      world: polynomials over a ring
+      load: 3
+      belief: The second proof gives the list too.
+    form: choice
+    question: You can calculate the ideals $L_0, L_1, \dots$ of leading coefficients and know from which degree on they stay
+      the same. Which proof turns this into a list for $J$?
+    options:
+    - The first, floor by floor.
+    - The second, always the lowest.
+    - Neither.
+    notes:
+    - ''
+    - It never mentions the $L_k$, and it ends with a contradiction.
+    - The first builds the list from exactly this.
+    answer: 0
+    explanation: The first proof takes one polynomial for each coefficient on the finitely many lists. The second supposes
+      that there is no list and finds a contradiction.
+    lean:
+      scope: To be written.
+      status: open
+- name: words
+  title: What does it cover?
+  show: 2
+  note: '*Two steps are allowed.* Adjoin finitely many variables, and put something equal to $0$.'
+  items:
+  - id: ring.chains.hilbert/which-rings
+    marks:
+      purpose: does-it-apply
+      capability: recognise
+      about:
+      - ring.chains.hilbert
+      - ring.chains.finitely-many
+      needs: []
+      world: several
+      load: 2
+      belief: Every ring of polynomials is Noetherian.
+    form: choice
+    many: true
+    question: For which rings do the theorem and quotients show that every ideal has a finite list?
+    options:
+    - $\mathbb{Z}[X, Y, Z]$
+    - $\mathbb{Z}[\sqrt{-5}]$
+    - the polynomials in infinitely many variables over $\mathbb{Q}$
+    - every ring inside $\mathbb{Q}[x, y]$
+    notes:
+    - ''
+    - ''
+    - The ideal of all variables has no finite list.
+    - The polynomials that are constant for $x = 0$ are a counterexample.
+    answer:
+    - 0
+    - 1
+    explanation: The integers are Noetherian, and one adjoins finitely many variables. $\mathbb{Z}[\sqrt{-5}]$ is $\mathbb{Z}[X]$
+      with $X^2 + 5 = 0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.chains.hilbert/no-bound
+    marks:
+      purpose: is-there-a-bound
+      capability: state
+      about:
+      - ring.chains.hilbert
+      needs: []
+      world: integer polynomials
+      load: 2
+      belief: In $\mathbb{Z}[X]$ two generators are always enough.
+    form: yesno
+    question: Is there a number $N$ such that every ideal of $\mathbb{Z}[X]$ is generated by at most $N$ elements?
+    answer: false
+    explanation: The ideal of all $2^{n-i}X^i$ with $0 \le i \le n$ needs $n + 1$ generators.
+    lean:
+      scope: To be written.
+      status: open

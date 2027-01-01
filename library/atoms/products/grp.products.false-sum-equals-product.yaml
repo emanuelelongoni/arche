@@ -12,3 +12,10 @@ source:
   last: 456
 references:
 - grp.products.direct-sum
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The claim contrasts the direct sum of a family of groups with its direct product, so the restricted-product construction must be understood.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The direct product in the claim is taken over a family of groups, not just two factors.

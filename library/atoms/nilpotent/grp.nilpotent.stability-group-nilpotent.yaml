@@ -12,6 +12,16 @@ source:
   last: 151
 references:
 - grp.nilpotent.eg-stability-group-of-a-flag
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The object $\mathrm{St}(\mathcal{G})$ and the $n$-step chain $\mathcal{G}$ are defined there.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion gives a bound on the nilpotency class of $\mathrm{St}(\mathcal{G})$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that the chain is normal uses normality of subgroups.
 relations:
 - relation: generalises
   target: grp.nilpotent.unitriangular-nilpotent

@@ -35,3 +35,22 @@ source:
   last: 133
 references:
 - grp.permutations.centraliser-of-permutation
+requires:
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The counts $3 \cdot 1 = 3$ in $S_4$ and $3 \cdot 1^2 \cdot 2! = 6$ in $S_5$ come from the formula $\prod_i i^{m_i} m_i!$ for the number of permutations commuting with $x$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The permutations carrying $x$ to $y$ are said to form the coset $(2\,3)\lbrace e, x, x^2 \rbrace$, so the definition of a coset is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The listed elements are simplified in cycle notation, for instance $(2\,3)(1\,2\,3) = (1\,3)$, which needs the definition of cycles.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: To see that all three carriers are odd in $S_4$ and that three of the six are even in $S_5$, the reader needs the definition of even and odd permutations.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The conclusions that $x$ and $y$ are not conjugate in $A_4$ but are conjugate in $A_5$ use the definition of conjugacy by an even permutation.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The class of $x$ in $A_4$ has $12 / 3 = 4$ elements by the class-size formula, which is why the four conjugates listed are the whole class.

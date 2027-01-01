@@ -24,6 +24,19 @@ references:
 - grp.order.finite-poset-has-maximal
 - grp.order.height-and-levels
 - grp.order.maximal-and-greatest
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: If two maximal elements satisfy $m\le m'$, maximality forces $m=m'$, so $M$ is an antichain.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The proof works throughout with chains, antichains and maximal chains, and with maximality of the antichain $M$.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: The finite chain $C$ has a maximal element, and every $x\in P\setminus M$ lies below some maximal element $m$.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: In the finite total order $C$ its maximal element is a greatest element $c$, and an element $y$ with $c<y$ would give a larger chain.
 annotations:
   technique_note:
   - None from the registry. Part (a) reads off the definition of maximal; part (c) adds an element to

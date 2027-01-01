@@ -23,3 +23,10 @@ source:
   last: 155
 references:
 - grp.cosets.normal-closure
+requires:
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Each term $N_{i+1} = H^{N_i}$ of the series is the normal closure of $H$ in the term before it.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The theorem decides whether $H$ is subnormal in $G$ and reads off its defect.

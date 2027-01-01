@@ -1,0 +1,88 @@
+owner: mod.glue.fits
+piles:
+- name: decide
+  title: Does it come apart?
+  show: 2
+  note: '*Recognise the quotient*, and compare.'
+  items:
+  - id: mod.glue.fits/which-subgroups
+    marks:
+      purpose: complement-by-type
+      capability: apply
+      about:
+      - mod.glue.fits
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: A subgroup that is isomorphic to a summand is a summand.
+    form: choice
+    many: true
+    question: $E=\mathbb Z/4\oplus\mathbb Z/2$. Which subgroups with two elements have a complement?
+    options:
+    - $\langle(0,1)\rangle$
+    - $\langle(2,0)\rangle$
+    - $\langle(2,1)\rangle$
+    notes:
+    - ''
+    - Then $E$ would be $\mathbb Z/2\oplus\mathbb Z/2\oplus\mathbb Z/2$.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: The quotient has to be $\mathbb Z/4$. For $\langle(2,0)\rangle$ it is $\mathbb Z/2\oplus\mathbb Z/2$. For
+      the other two the class of $(1,0)$ has the order $4$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: mod.glue.fits/when-allowed
+    marks:
+      purpose: use-of-finiteness
+      capability: select
+      about:
+      - mod.glue.fits
+      - mod.exact.false-split
+      needs: []
+      world: modules
+      load: 3
+      belief: From $E\cong A\oplus E/A$ the splitting always follows.
+    form: choice
+    many: true
+    question: $E\cong A\oplus E/A$. When does the proof on this page show that $A$ has a complement?
+    options:
+    - $E$ is a finite module.
+    - $E$ is a space of finite dimension with an operator, and $A$ is kept.
+    - $E$ is an infinite sum of finite groups.
+    - $E=\mathbb Z^2$, $A=\mathbb Z\oplus0$.
+    notes:
+    - ''
+    - ''
+    - There may be infinitely many maps, and the claim can fail.
+    - There are infinitely many maps, so this count does not work.
+    answer:
+    - 0
+    - 1
+    explanation: 'One needs finitely many maps from $E/A$ to $A$ and to itself, or finite dimensions. For $\mathbb Z^2$ there
+      are infinitely many, though there the claim holds for another reason: $E/A$ has a basis or one uses the theorem of Miyata.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: mod.glue.fits/rank-decides
+    marks:
+      purpose: complement-by-type
+      capability: apply
+      about:
+      - mod.glue.fits
+      needs: []
+      world: block matrices
+      load: 3
+      belief: To see whether a corner can be cleared one has to find the shear.
+    form: yesno
+    question: $A=B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, and the block matrix $M$ with the corner $X$ satisfies $M^2=0$.
+      Is there a shear that clears $X$?
+    answer: true
+    explanation: $M$ is $4\times4$ with $M^2=0$. Its rank is at least $2$, as $A$ and $B$ have the rank $1$, and at most $2$,
+      since the image lies in the kernel. So $M$ is similar to the matrix with the corner $0$, and by the theorem a shear
+      does it.
+    lean:
+      scope: To be written.
+      status: open

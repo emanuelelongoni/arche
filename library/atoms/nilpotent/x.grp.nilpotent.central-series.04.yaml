@@ -16,3 +16,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, which uses the definition of a normal subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison of the image of $Z(G)$ with $Z(G/N)$ uses the centre of a group as defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ and its centre are read with the quotient group construction defined there.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The image of $Z(G)$ in $G/N$ is taken along the canonical projection onto the quotient defined there.

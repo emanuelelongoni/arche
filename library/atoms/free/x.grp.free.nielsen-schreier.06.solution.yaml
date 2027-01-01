@@ -28,6 +28,19 @@ references:
 - grp.free.schreier-index-formula
 - tech.count-by-successive-choices
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: apply
+  reason: The solution uses the description of $K$ by exponent sums to know which cosets the representatives $t_1$ and $t_2$ must represent.
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: A Schreier transversal is described as $\lbrace\epsilon,t_1,t_2\rbrace$ closed under prefixes with $t_1,t_2$ in the required cosets.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The number of basis elements is counted as the number of pairs $(t,x)$ with $t$ in the transversal and $tx\notin T$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The last count distinguishes when $tx$ is reduced and in $T$ and when cancellation occurs because $t$ ends with $x^{-1}$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]; [[tech.rewrite-along-a-transversal]].'

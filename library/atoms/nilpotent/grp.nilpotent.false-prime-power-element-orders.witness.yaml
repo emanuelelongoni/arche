@@ -12,3 +12,16 @@ source:
   last: 510
 refutes: grp.nilpotent.false-prime-power-element-orders
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement that the centre of $S_3$ is trivial uses the notion of centre defined there.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The classes of $S_3$ show that its element orders are $1, 2, 3$ and that its centre is trivial.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: Taking $N=S_3$ here, nilpotence of $S_3$ would force its centre to be non-trivial, contrary to the computed centre.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The stated equality $\gamma_2 = \gamma_3 = A_3$ concerns terms of the lower central series.

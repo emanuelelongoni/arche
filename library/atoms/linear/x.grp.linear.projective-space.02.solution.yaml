@@ -31,9 +31,30 @@ references:
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.points-and-hyperplanes
 - grp.linear.projective-space-action
+requires:
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: Fixed points are the points of the eigenspaces, as quoted from statement 3, and a $d$-dimensional eigenspace has $(q^d-1)/(q-1)$ projective points.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: The solution decides whether $1$ or $2$ is an eigenvalue by solving for the corresponding eigenspace in each case.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The calculations such as $E_{12}(1)v=(v_1 + v_2, v_2, v_3)$ use the row-by-column rule for a matrix acting on a vector.
+- atom: ring.residues.classes
+  capability: apply
+  reason: The eigenvector equations are solved with the residue-class arithmetic in $\\mathbb{F}_2$ and $\\mathbb{F}_3$.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: In $P^2$ the hyperplanes are the lines, and the last sentence uses that each matrix fixes as many hyperplanes as points.
 annotations:
   technique_note:
   - None from the registry. Each part solves $gv = \lambda v$ and counts the points of the solution spaces.
   related_uses:
   - The same reading of fixed points as eigenlines sorts Möbius maps in [[grp.linear.fixed-points-of-mobius-maps]];
     the matrix in (f) is that of [[grp.linear.eg-element-of-order-seven]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.space02
+  scope: For each of the six matrices, the number of fixed points and the number of fixed lines of the plane. The
+    lists of the eigenspaces and fixed points themselves are not stated.

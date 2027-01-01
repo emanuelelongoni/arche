@@ -12,3 +12,13 @@ source:
   last: 499
 refutes: grp.free.false-finitely-many-subgroups-of-index-two
 references: []
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The example is the direct sum $V$ of countably many copies of $C_2$, with its coordinate sequences.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Each coordinate map $V\to C_2$ is a homomorphism, and $K_i$ is its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the $i$-th coordinate map is onto $C_2$, its kernel $K_i$ has index $2$.

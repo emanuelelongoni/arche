@@ -31,6 +31,34 @@ references:
 - grp.series.eg-fitting-decomposition-of-two-matrices
 - grp.series.endomorphism-chains-stabilise
 - grp.series.pair-a-matrix-and-squaring-on-c12
+requires:
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: The conclusion that the kernels have not stopped when $\ker B\le\operatorname{im} B$ uses part 4(b) of this theorem.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The kernel dimension $1$ and the dimensions $1+2$ adding to $3$ use rank-nullity.
+- atom: lin.systems.rank
+  capability: apply
+  reason: The statements that independent rows give rank $2$ and that $B^2$ has rank $1$ use this notion of rank.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The ranks read from rows also control the column span and the dimension of the image.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: It identifies $\ker B^2$ as the plane and $\operatorname{im} B^2$ as spanned by $v$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Multiplying out gives $B^2$ and $B^3=2B^2$.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Since $\operatorname{im} B^2\cap\ker B^2=0$ and the dimensions add to $3$, the ambient space is their direct sum.
+- atom: lin.maps.direct
+  capability: apply
+  reason: The zero intersection together with the dimensions gives the direct-sum decomposition.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: In the basis $v,u,w$ the matrix of $B$ is the displayed matrix.
 annotations:
   technique_note:
   - None from the registry. The solution computes ranks, kernels and images of $B$ and $B^2$.

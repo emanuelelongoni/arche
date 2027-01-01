@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The hypothesis is that $G$ has a normal $p$-complement $K$, so the meaning of that subgroup is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The group $P$ in the statement is a Sylow $p$-subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion says that $P$ lies in the centre of $N_G(P)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lines use the centre of $N_G(P)$ and the equality $P \le Z(N_G(P))$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Line (f) says that since $|K|$ is prime to $p$, every element of $K$ has order prime to $p$, which uses that an element's order divides $|K|$.

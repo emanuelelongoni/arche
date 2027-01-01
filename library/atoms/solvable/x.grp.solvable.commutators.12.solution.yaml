@@ -31,6 +31,31 @@ references:
 - grp.solvable.eg-commutators-in-heisenberg
 - tech.compute-with-central-commutators
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.solvable.pair-commutators-in-s3-and-d4
+  capability: apply
+  reason: It supplies $[r,s]=r^2$ in $D_4$ and the $S_3$ value $[x,y]=(1 2 3)$, both used in the answer.
+- atom: grp.solvable.eg-commutators-in-q8
+  capability: apply
+  reason: It supplies the $Q_8$ example $[i,j]=-1$ and the orders compared in part (a).
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: The power formula determines the orders $4$, $2$ and $2$ of the listed Heisenberg triples in the ring modulo $4$.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It supplies $c^m=[x^m,y]=e$ and $c^n=[x,y^n]=e$ in the proof of the conjecture.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $c^m=e$ and $c^n=e$ it concludes that the order of $c$ divides $m$ and $n$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Part (d) uses that $[x,y]=e$ means $x$ and $y$ commute.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations $x=(1 2)$ and $y=(1 2 3)$, and the order $3$ of the latter, are read in cycle notation.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: It defines $H(R)$ over the ring modulo $4$ and gives the product and commutator formulas, so $[(1,0,0),(0,1,0)]=(0,0,1)$ and $[(1,0,0),(0,2,0)]=(0,0,2)$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.drop-a-hypothesis]].'

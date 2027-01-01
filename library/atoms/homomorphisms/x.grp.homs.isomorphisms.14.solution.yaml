@@ -29,6 +29,25 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.distinguish-by-an-invariant
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives $n(t+\mathbb{Z})=nt+\mathbb{Z}$ and that $\mathbb{Z}$ is the identity, on which the order computations rest.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It says two cosets $k/n+\mathbb{Z}$ and $k'/n+\mathbb{Z}$ agree exactly when $(k-k')/n\in\mathbb{Z}$, yielding $k\equiv k' \pmod n$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It turns finite order of $t+\mathbb{Z}$ and the equation $nx=0$ into a positive integer $n$ with $nt\in\mathbb{Z}$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 2 says isomorphic groups have the same finite orders, which separates $\mathbb{R}/\mathbb{Z}$ from $(\mathbb{R},+)$ and from $(\mathbb{R}^{\times},\times)$.
+- atom: grp.homs.circle-models
+  capability: apply
+  reason: It supplies the isomorphism from $\mathbb{R}/\mathbb{Z}$ onto $SO_2(\mathbb{R})$ sending $t+\mathbb{Z}$ to rotation by $2\pi t$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It gives $f(0)=I$ and $f(nx)=f(x)^n$ (with additive notation on $\mathbb{R}/\mathbb{Z}$), so the isomorphism carries solutions of $nx=0$ to solutions of $A^n=I$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in the last paragraph; [[tech.distinguish-by-an-invariant]]

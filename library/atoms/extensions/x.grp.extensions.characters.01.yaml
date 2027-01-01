@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The question asks whether the class functions $a$, $b$ and $c$ are characters of $S_3$, so the meanings of character and class function are needed.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: The three coordinates of the listed irreducible characters are their values on the three conjugacy classes of $S_3$, namely the identity, the transpositions and the $3$-cycles.

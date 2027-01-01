@@ -18,3 +18,22 @@ source_proof_group:
 - grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct
 references:
 - grp.series.counting-composition-series
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups.proof-chains-of-divisors
+  capability: reconstruct
+  reason: The comparison says this divisor-chain proof gives a bijection with words in the primes and lists every composition series and its factors.
+- atom: grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct
+  capability: reconstruct
+  reason: The comparison says this recursive proof gives only the count and the top factor by a recursion.
+- atom: grp.series.counting-composition-series
+  capability: state
+  reason: The comparison identifies the recursion over maximal normal subgroups as part 1 of the counting theorem.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: state
+  reason: The divisor-chain proof depends on the subgroups of $C_n$ being indexed by the divisors of $n$.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: state
+  reason: Both proofs use that a simple abelian group has prime order.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison counts composition series and their top factors.

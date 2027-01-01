@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Multiply out
+  ask: 'Three vectors in space are written in a basis, and a volume of them is multiplied out. Which of the $27$ terms can be different from $0$, and why
+    does one number decide them all?'
+  say: 'Only the $6$ terms in which the three basis vectors are different, since a volume is $0$ if two arguments are equal. Exchanges bring them into the
+    order $b_1, b_2, b_3$, and each exchange changes the sign. So all of them are known from $\omega(b_1, b_2, b_3)$.'
+- part: Is there a volume at all?
+  ask: 'The formula for the determinant was found by assuming that there is a volume. What had still to be shown, and what does it rest on?'
+  say: 'That the formula itself defines a volume. The point is that it gives $0$ if two columns are equal: then the terms for $\sigma$ and for $\sigma$
+    after the exchange of the two columns cancel. This needs that every permutation is even or odd, but not both.'
+- part: Compare at one place
+  ask: 'How does one prove that two functions of $n$ columns are equal, without comparing sums over permutations?'
+  say: 'Show that both are linear in each column and $0$ if two columns are equal. Then both are multiples of the determinant, and it is enough to compare
+    them at the unit columns. So one gets that the determinant of a matrix with a block of zeros below the diagonal is the product of the determinants of
+    the two square blocks on the diagonal.'
+- part: Slides are enough
+  ask: 'Over a field stretching and sliding force a function of $n$ vectors to be a volume. How does one prove it without keeping account of signs and factors?'
+  say: 'Subtract the right multiple of the determinant, so that the difference $E$ is $0$ at the basis. $E$ obeys the same two rules. By slides, exchanges
+    and factors one gets from any independent vectors to the basis, and whatever the factors are, they are multiplied by $0$. For dependent vectors slides
+    make one argument $0$.'
+- part: One vector too many
+  ask: 'Why is there no surjective linear map from $R^n$ to $R^m$ with $m > n$, if $R$ is a commutative ring with $1 \ne 0$?'
+  say: 'A map of $m > n$ vectors of $R^n$ that is linear in each, and $0$ for equal ones, is $0$ altogether: in every term one of the $n$ basis vectors
+    stands twice. But if $S : R^n \to R^m$ were surjective, $\det(Su_1, \dots, Su_m)$ would be such a map, and it would take the value $1$.'
+- part: What rests on what
+  ask: 'Which two facts carry this theory of volumes over a commutative ring, apart from the part on slides?'
+  say: 'One can multiply out, because a volume is linear in each argument. And every permutation is even or odd, but not both. No division is needed.'

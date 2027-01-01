@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: If an applicant were refused by all places, the $n$ places would have to keep $n$ different applicants among only $n-1$ others, which is impossible by the pigeonhole principle.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Once every applicant has a place and no place keeps two, an injective map between the $n$ applicants and the $n$ places is a bijection.
 proves: comb.order.stable
 parts:
 - id: idea

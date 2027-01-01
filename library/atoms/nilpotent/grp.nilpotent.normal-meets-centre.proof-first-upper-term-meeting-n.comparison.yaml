@@ -21,3 +21,16 @@ source_proof_group:
 references:
 - tech.choose-an-extremal-object
 - tech.commute-down-a-normal-subgroup
+requires:
+- atom: grp.nilpotent.normal-meets-centre.proof-commute-down-with-g
+  capability: reconstruct
+  reason: This is the commuting-down proof that walks from $N$ through commutators with $G$.
+- atom: grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n
+  capability: reconstruct
+  reason: This is the upper-series proof that takes the first term meeting $N$.
+- atom: tech.choose-an-extremal-object
+  capability: recognise
+  reason: The comparison says both proofs pick an extreme term of a chain, which is an instance of this technique.
+- atom: tech.commute-down-a-normal-subgroup
+  capability: recognise
+  reason: The comparison names this move as the idea behind the commuting-down proof and its commutator chain.

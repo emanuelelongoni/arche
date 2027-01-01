@@ -19,9 +19,25 @@ techniques: []
 references:
 - grp.zoo.dn-presentation-rotation-reflection
 - grp.zoo.dn-two-involutions.proof-product-plays-the-rotation
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $\langle r\rangle$ is cyclic, its powers commute, so the quoted computations of $xrx$ can be compared.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The answer speaks of elements of order $2$ and states that in $D_3$ the product $r$ of two distinct reflections has order $3$, so the definition of the order of an element is needed.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It shows $D_3$ has three distinct reflections and is not abelian, so the quoted abelian assumption is false and two different reflections can be chosen.
 annotations:
   technique_note:
   - None from the registry. The proof evaluates $xrx$ once with the assumption and once without, and compares.
   related_uses:
   - The same comparison, an element that both commutes with $r$ and inverts it, gives part 4 of [[grp.zoo.dn-presentation-rotation-reflection]]
     and, in the next lesson of the cluster, the centre of $D_n$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.ordered_proof
+  scope: 'Every group: the statements of lines C, F, B, I, A, E, H hold in this order under the assumption and give
+    the conclusion; D_3 witnesses that lines D and G are false in general. That no other ordering of the lines is
+    valid is not formalised.'

@@ -1,0 +1,114 @@
+owner: geo.plane.heron
+piles:
+- name: fields
+  title: Walk along the fences
+  show: 2
+  note: '*First $s$, then three differences.* If one of them is not positive, there is no triangle.'
+  items:
+  - id: geo.plane.heron/isosceles-field
+    marks: {purpose: use-the-formula, capability: apply, about: [geo.plane.heron], needs: [], world: a field, load: 1}
+    form: numbers
+    question: A field has the sides $13$, $20$ and $21$. Find its area.
+    rows:
+    - the area
+    answer:
+    - 126
+    explanation: '$s = 27$, and the differences are $14$, $7$, $6$. $27 \cdot 14 \cdot 7 \cdot 6 = 15\,876 = 126^2$. It helps to factor: $27 \cdot 6 = 162
+      = 2 \cdot 81$ and $14 \cdot 7 = 2 \cdot 49$, so the root is $2 \cdot 9 \cdot 7$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.heron/impossible-field
+    marks: {purpose: read-the-sign, capability: recognise, about: [geo.plane.heron], needs: [], world: a wrong measurement, load: 2, belief: 'A product
+        of four numbers is a square, so there is a triangle.'}
+    form: choice
+    question: Somebody has measured the sides $4$, $5$ and $10$. The formula gives $s(s - a)(s - b)(s - c) = 9.5 \cdot 5.5 \cdot 4.5 \cdot (-0.5)$. What
+      does this say?
+    options:
+    - There is no such triangle, because one side is longer than the two others together.
+    - The area is negative, because the triangle runs with the clock.
+    - The formula holds only for whole $s$.
+    - The triangle has an obtuse angle.
+    notes:
+    - ''
+    - The formula gives the *square* of the area. It cannot be negative.
+    - Nothing in the proof asks for this.
+    - An obtuse angle does no harm. Try $13$, $14$ and $25$.
+    answer: 0
+    explanation: $10 > 4 + 5$. Exactly one factor is negative, the one of the longest side. One may be tempted to take the absolute value and go on, but
+      there is nothing whose area it would be.
+    lean:
+      status: open
+      scope: To be written.
+- name: pieces
+  title: Four pieces of a line
+  show: 2
+  note: '*Where do the circles touch?*'
+  items:
+  - id: geo.plane.heron/tangent-lengths
+    marks: {purpose: find-the-contacts, capability: apply, about: [geo.plane.heron], needs: [], world: a triangle with its incircle, load: 1}
+    form: numbers
+    question: A triangle has the sides $a = 13$, $b = 14$, $c = 15$. How far is $A$ from the points where the incircle touches the sides $AB$ and $AC$?
+    rows:
+    - the distance
+    answer:
+    - 8
+    explanation: $s - a = 21 - 13 = 8$. The two distances from $A$ are equal. Together with $s - b = 7$ and $s - c = 6$ they add up to $s = 21$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.heron/two-radii-from-area
+    marks: {purpose: use-both-circles, capability: apply, about: [geo.plane.heron], needs: [], world: a triangle with integer sides, load: 2}
+    form: numbers
+    question: A triangle has the sides $a = 6$, $b = 25$, $c = 29$ and the area $60$. Find the radius of the incircle and that of the excircle at the side
+      $a$.
+    rows:
+    - the incircle
+    - the excircle at $a$
+    answer:
+    - 2
+    - 2.5
+    explanation: '$s = 30$. So $r = \frac{60}{30} = 2$ and $r_A = \frac{60}{30 - 6} = 2.5$. As a check: $r\,r_A = 5 = (30 - 25)(30 - 29)$. The excircle
+      is only a little larger here, because the side $6$ is short against $s$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: four
+  title: With a fourth side
+  show: 2
+  note: '*Are the corners on a circle?*'
+  items:
+  - id: geo.plane.heron/brahma-apply
+    marks: {purpose: use-four-factors, capability: apply, about: [geo.plane.heron], needs: [], world: a quadrilateral in a circle, load: 1}
+    form: numbers
+    question: A quadrilateral with its corners on a circle has the sides $7$, $15$, $20$, $24$ in this order. Find its area.
+    rows:
+    - the area
+    answer:
+    - 234
+    explanation: '$s = 33$, and the differences are $26$, $18$, $13$, $9$. Their product is $26 \cdot 13 \cdot 18 \cdot 9 = 338 \cdot 162 = 54\,756 = 234^2$.
+      As a check: $7^2 + 24^2 = 15^2 + 20^2 = 25^2$, so a diagonal is a diameter, and the two right triangles have the areas $84$ and $150$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.heron/rhombus-warning
+    marks: {purpose: check-the-circle, capability: explain, about: [geo.plane.heron], needs: [], world: four equal rods, load: 2, belief: Four sides determine
+        the area.}
+    form: choice
+    question: Four rods of the length $1$ are joined to a rhombus. The formula with four factors gives $F^2 = 1$. For which rhombi is this right?
+    options:
+    - only for the square
+    - for all, since the sides are the same
+    - for none, since a rhombus is no triangle
+    - only for the flat one
+    notes:
+    - ''
+    - Push the rhombus flat. What happens to its area?
+    - The formula speaks of quadrilaterals.
+    - Its area is $0$.
+    answer: 0
+    explanation: A rhombus has its corners on a circle only if opposite angles add up to $180^\circ$. They are equal, so they are right. It is tempting
+      to read the formula as one for four sides, but it is one for four sides *and* a circle. The square has the largest area of all these rhombi.
+    lean:
+      status: open
+      scope: To be written.

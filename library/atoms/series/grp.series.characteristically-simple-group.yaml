@@ -21,3 +21,25 @@ references:
 - grp.homs.simple-group
 - grp.series.false-characteristically-simple-is-a-product-of-simple-groups
 - grp.series.normal-subgroups-of-products-of-simple-groups
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The definition of characteristically simple quantifies over the characteristic subgroups of $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The simple groups $S_1,\dots,S_k$ and the excluded trivial group are those of the definition of a simple group.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Condition (ii) says that $G$ is the internal direct product of the subgroups $S_1,\dots,S_k$.
+- atom: grp.homs.simple-abelian
+  capability: read
+  reason: In the abelian case a simple group satisfies $S\cong C_p$ for a prime $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbol $C_p$ denotes the cyclic group of order $p$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The resulting group is an elementary abelian $p$-group of order $p^k$.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: state
+  reason: The assertion that the factors $S_1,\dots,S_k$ are determined by $G$ when $S$ is non-abelian is the cited result on normal subgroups of products.

@@ -25,6 +25,25 @@ references:
 - grp.homs.centre-characteristic
 - grp.pgroups.unique-subgroup-of-order-p
 - tech.describe-by-an-invariant-property
+requires:
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: It gives the orders of the elements of $D_4$, with $r$ and $r^3$ of order $4$ and six elements of order $1$ or $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It makes multiplication in $C_2\times C_4$ componentwise, so $(a^i b^j)^2=b^{2j}$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It verifies that $\lbrace 1, -1 \rbrace$ and the four solutions form subgroups from closure and the obvious inverses.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It rules out a subgroup of six elements in a group of order $8$, since $6$ does not divide $8$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: 'Part 3 says that the set $\lbrace x : x^2 = e \rbrace$ is characteristic, which settles the two cases where it is a subgroup.'
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives $A^2=B^2=C^2=-I$ and $(-X)^2=X^2$, so the six elements $A,-A,B,-B,C,-C$ square to $-I$ and only $I$ and $-I$ square to $I$.
 annotations:
   technique_note:
   - '[[tech.describe-by-an-invariant-property]].'

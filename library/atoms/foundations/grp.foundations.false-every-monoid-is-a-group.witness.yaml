@@ -13,3 +13,19 @@ source:
 refutes: grp.foundations.false-every-monoid-is-a-group
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The integers under multiplication must be recognised as a monoid from its associative product and identity $1$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The element $2$ is shown not to have an inverse because $2b = 1$ has no integer solution, which uses inverses in a monoid.
+- atom: grp.foundations.group
+  capability: read
+  reason: The failure of an inverse for $2$ shows that this monoid is not a group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B03.lean
+  declaration: Arche.Lessons.Sol.L1.B03.every_monoid_is_a_group_witness
+  scope: The integers under multiplication, the naturals under addition, and the subsets of any group under the
+    product of subsets are monoids with an element without inverse, so not every monoid is a group. The remark that
+    the units form a group is left out.

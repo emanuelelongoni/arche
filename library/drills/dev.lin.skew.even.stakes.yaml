@@ -1,0 +1,285 @@
+owner: dev.lin.skew.even.stakes
+piles:
+- name: tables
+  title: Tables that turn over
+  show: 2
+  place: before "Nobody sees themselves"
+  note: '*What one gains the other loses.*'
+  items:
+  - id: dev.lin.skew.even.stakes/balance-three
+    marks:
+      purpose: solve-three-moves
+      capability: apply
+      about:
+      - lin.exterior.odd-alternating
+      - lin.skew.odd-kernel
+      needs: []
+      world: a game
+      load: 2
+      belief: The larger the stake of a move, the more often one plays it.
+    form: numbers
+    question: Rock against scissors is worth $4$, scissors against paper $1$, paper against rock $7$. How often does one play each move in $12$ rounds, if each of the three constant replies gains $0$ in total?
+    rows:
+    - rock
+    - scissors
+    - paper
+    answer:
+    - 1
+    - 7
+    - 4
+    explanation: 'Each move has the weight of the stake that is played for without it: rock $1$, scissors $7$, paper $4$.
+      Check against rock: $4\cdot7=7\cdot4$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/which-are-alternating
+    marks:
+      purpose: definition
+      capability: recognise
+      about:
+      - lin.exterior.odd-alternating
+      needs: []
+      world: several fields
+      load: 2
+      belief: Changing signs is enough over every field.
+    form: choice
+    many: true
+    question: Which matrices are alternating?
+    options:
+    - $\begin{pmatrix}0&3\\-3&0\end{pmatrix}$ over $\mathbb R$
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ over the field with two elements
+    - $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ over the field with two elements
+    notes:
+    - ''
+    - There $-1=1$.
+    - The diagonal must be $0$.
+    answer:
+    - 0
+    - 1
+    explanation: Over the field with two elements the third one satisfies $a_{ji}=-a_{ij}$, but its diagonal is not $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/divide-by-two
+    marks:
+      purpose: division-by-two
+      capability: explain
+      about:
+      - lin.exterior.odd-alternating.comparison
+      needs: []
+      world: the field with two elements
+      load: 2
+      belief: One may always divide by two.
+    form: fault
+    question: Let $A$ be an alternating matrix with $5$ rows over the field with two elements. Which is the first line that
+      does not follow?
+    lines:
+    - $\det A=\det A^{\mathsf T}$.
+    - $\det A^{\mathsf T}=(-1)^5\det A$.
+    - $2\det A=0$.
+    - $\det A=0$.
+    answer: 3
+    explanation: In this field $2d=0$ holds also for $d=1$, so the line before does not give $d=0$. The claim is true, for the terms of a permutation and its inverse cancel.
+    lean:
+      scope: To be written.
+      status: open
+- name: split
+  title: Pairs and the rest
+  show: 2
+  place: before "Do it with a graph"
+  note: '*Split off partners as long as there are some, and look at what is left.*'
+  items:
+  - id: dev.lin.skew.even.stakes/rank-by-hand
+    marks:
+      purpose: rank-of-a-form
+      capability: apply
+      about:
+      - lin.skew.rank
+      needs: []
+      world: $\mathbb R^4$ and $\mathbb R^3$
+      load: 2
+      belief: The rank can be any number.
+    form: numbers
+    question: What is the rank of the alternating form? Values $b(e_i,e_j)$ with $i<j$ that are not mentioned are $0$.
+    rows:
+    - $b(e_1,e_2)=b(e_3,e_4)=1$ on $\mathbb R^4$
+    - $b(e_1,e_j)=1$ for $j=2,3,4$ on $\mathbb R^4$
+    - $b(e_1,e_2)=b(e_2,e_3)=1$, $b(e_1,e_3)=0$, on $\mathbb R^3$
+    answer:
+    - 4
+    - 2
+    - 2
+    explanation: In the first one $e_1$ and $e_2$ are partners, and $e_3$ and $e_4$ are partners. In the second one split
+      off $e_1$ and $e_2$. Then $e_3-e_2$ and $e_4-e_2$ are perpendicular to everything. In the third one split off $e_1$
+      and $e_2$. Then $e_3+e_1$ is perpendicular to everything.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/two-forms
+    marks:
+      purpose: classification
+      capability: apply
+      about:
+      - lin.skew.rank
+      needs: []
+      world: $\mathbb Q^2$
+      load: 2
+      belief: Alternating forms need signs as symmetric forms do.
+    form: choice
+    many: true
+    question: Over the rational numbers, which of these matrices can be carried into $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$
+      by a change of the basis $B^{\mathsf T}AB$?
+    options:
+    - $\begin{pmatrix}0&5\\-5&0\end{pmatrix}$
+    - $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}0&0\\0&0\end{pmatrix}$
+    notes:
+    - Divide one basis vector by $5$.
+    - Exchange the two basis vectors.
+    - The rank is $0$.
+    answer:
+    - 0
+    - 1
+    explanation: Only the rank counts. Scale one basis vector.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/coordinates-crossed
+    marks:
+      purpose: crossed-coordinates
+      capability: apply
+      about:
+      - lin.forms.alternating
+      needs: []
+      world: any field
+      load: 3
+      belief: The coordinate at $e$ is the value $b(v,e)$.
+    form: choice
+    question: Let $b$ be alternating with $b(e,f)=1$. Which expression is $x$ for each $v=xe+yf$, over every field?
+    options:
+    - $b(v,e)$
+    - $b(v,f)$
+    - $b(f,v)$
+    notes:
+    - This is $-y$.
+    - ''
+    - This is $-x$, which is $x$ only if $2=0$ in the field or $x=0$.
+    answer: 1
+    explanation: $b(v,f)=x\,b(e,f)+y\,b(f,f)=x$. And $b(v,e)=y\,b(f,e)=-y$.
+    lean:
+      scope: To be written.
+      status: open
+- name: graphs
+  title: Graphs
+  show: 1
+  place: before "Who sees nobody"
+  note: '*Split off a line $ef$. Switch the connection of two other points exactly if both are joined to $e$ or $f$, but not to the same ones.*'
+  items:
+  - id: dev.lin.skew.even.stakes/graph-ranks
+    marks:
+      purpose: rank-of-a-graph
+      capability: apply
+      about:
+      - lin.skew.rank
+      needs: []
+      world: graphs
+      load: 2
+      belief: The rank is the number of lines.
+    form: numbers
+    question: What is the rank of the graph over the field with two elements?
+    rows:
+    - 'a star: one point joined to five others'
+    - a triangle
+    - four points in a row
+    - a square
+    answer:
+    - 2
+    - 2
+    - 4
+    - 2
+    explanation: For a star split off the middle with one end. All others are joined only to the middle, so nothing is switched
+      and no line is left. For the triangle split off two points, and one is left. For four points in a row split off the
+      first two. The third one was joined to the second, and nothing to the first, so the line $34$ stays. For the square
+      with four points opposite points have the same row.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/odd-graph
+    marks:
+      purpose: odd-number-of-points
+      capability: explain
+      about:
+      - lin.skew.rank
+      needs: []
+      world: graphs
+      load: 2
+      belief: A graph with many lines has an invertible matrix.
+    form: yesno
+    question: Is there a graph with $7$ points, without loops and directions, whose matrix over the field with two elements is invertible?
+    answer: false
+    explanation: The rank is even, so it is at most $6$.
+    lean:
+      scope: To be written.
+      status: open
+- name: blind
+  title: Who sees nobody
+  show: 2
+  place: before "What to take with you"
+  note: '*Half the rank, and all that see nobody.*'
+  items:
+  - id: dev.lin.skew.even.stakes/largest-blind
+    marks:
+      purpose: half-the-dimension
+      capability: apply
+      about:
+      - lin.skew.half
+      - lin.skew.rank
+      needs: []
+      world: any field
+      load: 2
+      belief: Blind subspaces are lines.
+    form: numbers
+    question: What is the largest dimension of a subspace on which the alternating form is $0$?
+    rows:
+    - nondegenerate, dimension $6$
+    - rank $2$, dimension $5$
+    - rank $0$, dimension $3$
+    answer:
+    - 3
+    - 4
+    - 3
+    explanation: 'For a nondegenerate form it is half the dimension. In general let the rank be $2r$, and let $R$ be the space of the vectors that see nobody, of dimension $s$. Then it is $r+s$. Project a blind subspace along $R$ to a complement of $R$, where the form is nondegenerate of dimension $2r$. The image is blind, so it has at most the dimension $r$, and what goes to $0$ lies in $R$. And $R$ together with one vector from each pair reaches $r+s$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.even.stakes/blind-or-not
+    marks:
+      purpose: blind-subspaces
+      capability: apply
+      about:
+      - lin.skew.half
+      needs: []
+      world: four dimensions
+      load: 2
+      belief: A plane is never blind.
+    form: choice
+    many: true
+    question: On $K^4$ let $b$ be the alternating form with $b(e_1,f_1)=b(e_2,f_2)=1$, $b(f_1,e_1)=b(f_2,e_2)=-1$ and $0$ for all other pairs of basis vectors. Which planes are blind?
+    options:
+    - the plane of $e_1$ and $e_2$
+    - the plane of $e_1$ and $f_1$
+    - the plane of $e_1$ and $f_2$
+    - the plane of $e_1+f_2$ and $e_2+f_1$
+    notes:
+    - ''
+    - They are partners.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $b(e_1+f_2,\,e_2+f_1)=b(e_1,f_1)+b(f_2,e_2)=1-1=0$.
+    lean:
+      scope: To be written.
+      status: open

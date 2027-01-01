@@ -46,6 +46,28 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.identify-by-a-faithful-action-and-order
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication rules provide that $i$ and $j$ generate $Q_8$, that there are $6$ elements of order $4$, and that two elements of order $4$ that are not $\pm$ each other anticommute and multiply to $\pm$ the third.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The count $6\times4=24$ is an upper bound because an automorphism is determined by its values on the generators $i$ and $j$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The value $|Inn(Q_8)| = 4$ is taken from the theorem on inner automorphisms.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An automorphism permutes the three cyclic subgroups of order $4$ because it keeps element orders.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The permutation of the three cyclic subgroups gives a homomorphism from $Aut(Q_8)$ into the symmetric group on them.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem embeds $Out(Q_8)$ in a copy of $S_3$ after the kernel is identified.
+- atom: grp.homs.outer-automorphism-group
+  capability: apply
+  reason: The quotient $Out(Q_8)$ has order $6$ and is identified through the quotient by $Inn(Q_8)$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.count-by-successive-choices]], [[tech.identify-by-a-faithful-action-and-order]],

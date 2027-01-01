@@ -20,3 +20,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The definition of $N\rtimes_\varphi H$ supplies the pair product used in the displayed computation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks when $\mu$ is a homomorphism, so the product-preserving condition for homomorphisms is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final question about $N\trianglelefteq G$ requires the meaning of a normal subgroup.

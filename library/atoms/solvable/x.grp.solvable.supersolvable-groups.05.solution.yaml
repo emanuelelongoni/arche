@@ -19,6 +19,25 @@ references:
 - grp.solvable.p-groups-supersolvable
 - grp.solvable.supersolvable-closure
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Part (a) starts from quotient closure and the final discussion uses both quotient and subgroup closure, so the closure theorem is applied.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The normal series of $G/Z$ is lifted to subgroups $X_i$ containing $Z$ by the correspondence theorem.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The isomorphism $X_i/X_{i+1} \cong (X_i/Z)/(X_{i+1}/Z)$ is the third isomorphism theorem.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Every $Z_j$ lies in $Z$, so the rule that every subgroup of the centre is normal in $G$ makes the bottom terms normal in $G$, and the same rule makes the abelian group $\mathbb{Q}$ equal to its centre.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The centre $Z$ of the finite group $G$ is finitely generated, and the definition of finitely generated is used in the final criterion.
+- atom: grp.solvable.supersolvable-group
+  capability: apply
+  reason: The chain obtained has cyclic factors, so the definition of supersolvability is applied at the end.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

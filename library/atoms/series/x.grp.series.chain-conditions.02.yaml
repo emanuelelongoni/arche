@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: read
+  reason: The notation $360\mathbb{Z}$ and the question about subgroups of $\mathbb{Z}$ are read through this description.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: It defines $\mathbb{Z}(2^\infty)$ and the layers $L_n$, in particular $L_5$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) asks for the index of $f(\mathbb{Z})$ in $\mathbb{Z}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel of multiplication by $8$ on $\mathbb{Z}(2^\infty)$ is read with this definition.

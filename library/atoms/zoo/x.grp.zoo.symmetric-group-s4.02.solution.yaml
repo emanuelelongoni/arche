@@ -19,9 +19,30 @@ references:
 - grp.zoo.false-involutions-in-sn-are-transpositions
 - grp.zoo.q8
 - tech.count-by-successive-choices
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $\sigma^2=e$ with $\sigma\ne e$ says that $\sigma$ has order $2$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof counts transpositions and double transpositions as disjoint $2$-cycles and fixed points.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The proof reduces the possibilities for $\sigma$ to its disjoint cycle lengths summing to $4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Order $2$ forces every cycle length to be $1$ or $2$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The verification that a product such as $(1\,2)(3\,4)$ squares to $e$ uses that disjoint cycles commute.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - '[[grp.zoo.false-involutions-in-sn-are-transpositions]]; the count of involutions in $D_4$ and $Q_8$
-    ([[grp.zoo.d4]], [[grp.zoo.q8]]); Exercise 13.'
+  - '[[grp.zoo.false-involutions-in-sn-are-transpositions]]; the count of involutions in $D_4$ and $Q_8$ ([[grp.zoo.d4]],
+    [[grp.zoo.q8]]); Exercise 13.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.involutions
+  scope: The non-identity elements with square 1 are exactly the six transpositions and three double transpositions,
+    nine in all, each of order 2.

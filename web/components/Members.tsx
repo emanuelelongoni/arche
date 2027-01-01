@@ -57,7 +57,7 @@ export function TieRow({ to, m, why }: { to: Inquiry; m: Member; why: string }) 
     <li>
       <Link href={page ? `/read/${page}` : `/inquiry/${to.name}`} prefetch={false} dangerouslySetInnerHTML={{ __html: titleOf(m) }} />
       {m.dev === null && <span className="tag">to come</span>}
-      <Html className="why" html={inline(why)} />
+      {inline(why) !== titleOf(m) && <Html className="why" html={inline(why)} />}
     </li>
   );
 }

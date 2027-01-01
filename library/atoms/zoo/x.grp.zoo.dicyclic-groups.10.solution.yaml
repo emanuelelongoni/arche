@@ -32,10 +32,48 @@ references:
 - grp.zoo.dn
 - tech.recognise-a-product-from-inside
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The construction uses $|a|=2n=2^{s+1}m$ and $b^2=a^n$ from the standard pair in $\mathrm{Dic}_n$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The elements $a^{2^{s+1}}$ and $x=a^m$ have orders $m$ and $2^{s+1}$ by the order-of-a-power formula.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $\langle a^{2^{s+1}}\rangle$ has $m$ elements because a cyclic subgroup has as many elements as the order of its generator.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Both generators normalise $C$, since $a$ commutes with $a^{2^{s+1}}$ and $b$ inverts it, so normality follows on generators.
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Part 2 gives that the $2^{s+2}$ elements $x^ib^j$ are different.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The finite set of elements $x^ib^j$ is closed under multiplication, so the finite subgroup test makes it a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It contains $x$ and $b$ and consists of products of their powers, so it is $Q=\langle x,b\rangle$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $C\cap Q$ divides both the odd number $m$ and the power of two $2^{s+2}$, so it is $1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With $C\cap Q=\{e\}$, the product formula gives $|CQ|=m\cdot 2^{s+2}=4n$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The normal subgroup $C$ with complement $Q$ and $C\cap Q=\{e\}$, $CQ=\mathrm{Dic}_n$ makes $\mathrm{Dic}_n=C\rtimes Q$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]; the coprime orders are used as in [[tech.squeeze-by-coprime-divisibility]].'
   related_uses:
-  - Splitting off the odd part of a cyclic group is [[grp.products.crt]]; a normal subgroup of order prime
-    to its index has a complement in general, which is the Schur–Zassenhaus theorem; the dihedral group
-    $D_{2^s m}$ splits in the same way as $C_m \rtimes D_{2^s}$ ([[grp.zoo.dn]]).
+  - Splitting off the odd part of a cyclic group is [[grp.products.crt]]; a normal subgroup of order prime to its
+    index has a complement in general, which is the Schur–Zassenhaus theorem; the dihedral group $D_{2^s m}$ splits
+    in the same way as $C_m \rtimes D_{2^s}$ ([[grp.zoo.dn]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert10
+  scope: 'For every n = 2^s m with m odd: C is a normal cyclic subgroup of order m, Q is isomorphic to the dicyclic
+    group of order 2^(s+2) with standard pair (a^m, b), C and Q are complements with product of order 4n, the two
+    actions on C, Q is a Sylow 2-subgroup, cyclic of order 4 if s = 0. The case n = 6 with its action is proved.
+    The dicyclic model for s at least 1 is what the text calls generalised quaternion.'

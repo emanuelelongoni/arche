@@ -1,0 +1,177 @@
+owner: top.functions.normal-tests
+piles:
+- name: which-spaces-are-normal
+  title: Is it normal?
+  show: 2
+  note: '*Which closed sets are disjoint?* First list the closed sets, or see that there is a distance. Then look for room
+    between two of them.'
+  items:
+  - id: top.functions.normal-tests/normal-or-not
+    marks:
+      purpose: recognise-normal
+      capability: recognise
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: small spaces
+      load: 2
+      belief: A normal space must have closed points.
+    form: choice
+    many: true
+    question: Which spaces are normal?
+    options:
+    - every part of the plane
+    - a set with three points in which every subset is open
+    - an infinite set in which exactly the empty set and the sets with a finite complement are open
+    - the line with the closed half lines $x \ge a$, the empty set and the whole line as its closed sets
+    notes:
+    - ''
+    - ''
+    - Can two nonempty open sets be disjoint there?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first two have a distance. In the third every two nonempty open sets meet, but two different points are
+      disjoint closed sets. In the fourth any two nonempty closed sets have a common point, so nothing has to be separated.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.normal-tests/three-point-space
+    marks:
+      purpose: recognise-normal
+      capability: apply
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: three points
+      load: 1
+      belief: Finite spaces are always normal.
+    form: numbers
+    question: On the set $\lbrace 1, 2, 3 \rbrace$ let the open sets be $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace 1, 2
+      \rbrace$, $\lbrace 2, 3 \rbrace$ and $\lbrace 1, 2, 3 \rbrace$.
+    rows:
+    - How many closed sets are there?
+    - How many unordered pairs of nonempty closed sets without a common point?
+    - For how many of these pairs are there disjoint open sets around them?
+    answer:
+    - '5'
+    - '1'
+    - '0'
+    explanation: The closed sets are $\lbrace 1, 2, 3 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 3 \rbrace$, $\lbrace 1 \rbrace$
+      and $\varnothing$. Only $\lbrace 1 \rbrace$ and $\lbrace 3 \rbrace$ are disjoint and not empty. Every open set around
+      either contains $2$. So the space is not normal.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.normal-tests/closed-part
+    marks:
+      purpose: recognise-normal
+      capability: apply
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: any space
+      load: 1
+      belief: Normality passes to subspaces only if there is a distance.
+    form: yesno
+    question: $X$ is normal and $C$ is a closed subset. Is $C$, as a space of its own, normal?
+    answer: true
+    explanation: A set that is closed in $C$ is closed in $X$. Separate two such sets in $X$, and take the parts of the open
+      sets in $C$.
+    lean:
+      status: open
+      scope: To be written.
+- name: functions-between
+  title: The function between two sets
+  show: 2
+  note: '*What is promised, and what not?* The function is continuous, it is $0$ on the one set and $1$ on the other. Everything
+    else depends on the choice.'
+  items:
+  - id: top.functions.normal-tests/compute-between
+    marks:
+      purpose: function-between
+      capability: apply
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: real line
+      load: 1
+      belief: The function measures the distance from the first set.
+    form: numbers
+    question: On the line let $A$ consist of all $x \le 0$ and $B$ of all $x \ge 4$, and let $f(x) = \frac{d(x, A)}{d(x, A)
+      + d(x, B)}$. Compute.
+    rows:
+    - $f(1)$
+    - $f(3)$
+    - $f(-7)$
+    answer:
+    - 1/4
+    - 3/4
+    - '0'
+    explanation: Between the sets the two distances add up to $4$, so $f(x) = \frac x4$ there. At $-7$ the distance from $A$
+      is $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.normal-tests/promised
+    marks:
+      purpose: function-between
+      capability: recognise
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: normal spaces
+      load: 2
+      belief: The function is positive outside the first set.
+    form: choice
+    many: true
+    question: $A$ and $B$ are disjoint closed sets in a normal space, neither empty. What can one always have for a continuous
+      function $f$ from $X$ to $[0, 1]$?
+    options:
+    - $f = 0$ on $A$ and $f = 1$ on $B$
+    - $f = 0$ on $A$, $f = 1$ on $B$, and every value between $0$ and $1$ is taken
+    - $f = \frac13$ on $A$ and $f = \frac23$ on $B$
+    - $f = 0$ exactly on $A$
+    notes:
+    - ''
+    - What if the space is in two pieces?
+    - ''
+    - Is every closed set an intersection of countably many open sets?
+    answer:
+    - 0
+    - 2
+    explanation: If $X$ consists of two points, each open by itself, only two values occur. The third is obtained from the
+      first by $\frac{1 + f}3$. The fourth holds in spaces with a distance, but not in every normal space.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.functions.normal-tests/nested-only
+    marks:
+      purpose: build-function
+      capability: reconstruct
+      about:
+      - top.functions.normal-tests
+      - top.functions.false-nested
+      needs: []
+      world: normal spaces
+      load: 2
+      belief: Nested open sets give a continuous function.
+    form: fault
+    question: Someone constructs a function between the closed sets $A$ and $B$ of a normal space. Which is the first line
+      that does not follow?
+    lines:
+    - For each fraction $r$ from $0$ to $1$ with a power of two as its denominator choose an open $U(r)$ such that $A \subseteq
+      U(r)$, no $U(r)$ meets $B$, and $U(r) \subseteq U(s)$ for $r < s$.
+    - Let $f(x)$ be the greatest lower bound of all $r$ with $x \in U(r)$, and $1$ if there is none. Then $f = 0$ on $A$ and
+      $f = 1$ on $B$.
+    - For each $t$ with $0 < t \le 1$ the set where $f < t$ is the union of all $U(r)$ with $r < t$, so it is open.
+    - For the same reason the set where $f > t$ is open, so $f$ is continuous.
+    answer: 3
+    explanation: The set where $f > t$ is the union of the *complements* of the sets $U(r)$ with $r > t$. They are closed,
+      and an infinite union of them need not be open. If one asks that $\overline{U(r)} \subseteq U(s)$, one may take the
+      complements of the closures instead, and these are open.
+    lean:
+      status: open
+      scope: To be written.

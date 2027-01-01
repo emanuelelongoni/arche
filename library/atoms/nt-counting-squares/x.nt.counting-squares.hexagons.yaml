@@ -11,6 +11,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The value asked for is that of an infinite series written by displaying its first terms.
+- atom: ana.line.supremum
+  capability: read
+  reason: The second quoted fact speaks of a quotient tending to the area as $R\to\infty$, so the notion of a limit is needed.
 exercises:
 - atom: nt.counting-squares.pi-from-counting
   capability: apply

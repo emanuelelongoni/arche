@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The question asks whether a group of order $315$ can be simple, so the defining condition for a simple group is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The terms Sylow $3$-subgroup and Sylow $5$-subgroup are used in the statement to be proved.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The existence and counting of Sylow subgroups underlie the statement about a normal Sylow $3$-subgroup or a normal Sylow $5$-subgroup.
+- atom: grp.sylow.elements-of-order-p
+  capability: read
+  reason: The phrase counting elements refers to counting elements of prime order to test simplicity, which is the content of this theorem.
+- atom: grp.sylow.sylow-count-factorial
+  capability: read
+  reason: The factorial tests mentioned in the question are the bounds that exclude a simple group when an allowed Sylow number is too small.
+- atom: grp.sylow.prime-power-factorial-test
+  capability: read
+  reason: The prime-power test is one of the factorial tests whose effect on order $315$ the question asks one to check.

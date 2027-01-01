@@ -1,0 +1,155 @@
+/* Drawings of the readings on chance. */
+.pc-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 20px;
+}
+.pc-trust button {
+  min-height: 40px;
+  padding: 5px 15px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.pc-trust button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.pc-trust button[aria-pressed="true"] {
+  color: var(--canopy-fg);
+  background: var(--canopy-deep);
+}
+.art.pc-square {
+  max-width: 340px;
+}
+.art .pc-cell {
+  fill: var(--moss);
+  opacity: 0.36;
+}
+.art .pc-cell--high {
+  opacity: 0.95;
+}
+.art .pc-cell--low {
+  opacity: 1;
+  fill: var(--air-2);
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+.art .pc-dot {
+  fill: var(--canopy-deep);
+}
+/* These drawings are as wide as their box on a phone, so their words keep their size. */
+svg.art .pc-axis text,
+svg.art text.pc-name {
+  font-size: 15px;
+  fill: var(--ink-3);
+}
+.art .pc-axis text {
+  text-anchor: middle;
+}
+.art text.pc-name {
+  font-style: italic;
+  text-anchor: start;
+}
+.art text.pc-name--end {
+  text-anchor: end;
+}
+.pc-table {
+  max-width: 34em;
+  margin: 0 0 18px;
+  font-feature-settings: "tnum", "lnum";
+}
+.pc-table > div {
+  display: grid;
+  grid-template-columns: 4.4em repeat(6, minmax(0, 1fr));
+  align-items: center;
+  min-height: 34px;
+}
+.pc-table > div > * {
+  text-align: center;
+}
+.pc-table > div > :first-child {
+  text-align: left;
+  font-style: italic;
+}
+.pc-table .pc-quiet {
+  color: var(--ink-3);
+}
+.pc-table .pc-sum {
+  border-top: 1px solid var(--moss);
+}
+.art .pc-heap {
+  fill: var(--canopy);
+}
+.art .pc-floor {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+.art .pc-mean {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 5;
+}
+svg.art text.pc-tick {
+  font-size: 14px;
+  text-anchor: middle;
+  fill: var(--ink-3);
+}
+.art .pc-tick--on {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.art .pc-foot {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.art .pc-seen {
+  fill: var(--canopy-deep);
+  opacity: 0.6;
+}
+.pc-bets {
+  font-feature-settings: "tnum", "lnum";
+}
+.pc-bets > div {
+  display: grid;
+  grid-template-columns: 68px 54px 58px 54px minmax(0, 1fr);
+  align-items: center;
+  min-height: 34px;
+}
+.pc-bets > div.pc-quiet {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.pc-part {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) 50% 0 / 1px 100% no-repeat;
+}
+.pc-part i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 1px;
+  background: var(--canopy);
+}
+.pc-part .pc-minus {
+  background: var(--other);
+}
+@media (max-width: 720px) {
+  .pc-bets > div {
+    grid-template-columns: 58px 46px 50px 48px minmax(0, 1fr);
+  }
+  .pc-bets > div.pc-quiet {
+    font-size: 13.5px;
+  }
+}

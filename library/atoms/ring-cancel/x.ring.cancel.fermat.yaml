@@ -16,6 +16,28 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Part (a) states its additive-power identity for a commutative ring, so the extra commutativity condition is part of the setting used there.
+- atom: ring.characteristic
+  capability: read
+  reason: Parts (a) and (b) concern rings of characteristic $p$, whose defining condition is given there.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Part (a) explicitly asks to use the fact that the $p$th-power map respects sums in characteristic $p$.
+- atom: ring.residues.classes
+  capability: read
+  reason: Part (a) works in the residue ring modulo $p$, whose classes and operations are described there.
+- atom: ring.witt.field
+  capability: read
+  reason: Part (b) starts from a finite field, so the field law that every nonzero element can be divided by is needed.
+- atom: ring.maps.kinds
+  capability: read
+  reason: The request for an isomorphism in part (b) uses the notion of a bijective ring homomorphism.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Part (c) asks for two by two matrices over the residue ring modulo two, and that entry supplies their ring operations.
 exercises:
 - atom: ring.characteristic.additive-power
   capability: apply

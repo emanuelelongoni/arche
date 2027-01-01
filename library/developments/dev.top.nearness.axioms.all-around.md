@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-surrounds-a-point" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.axioms.all-around/checks/
 mathematics: dev.top.nearness.axioms.all-around/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -96,6 +98,8 @@ It contains $x$, and it lies in $N$ by the first rule. [Is it open?][^core] Let 
   $N$ is around each point of the shaded set $U$. The fourth rule gives each point $y$ of $U$ a set $M$ around $y$, and this set stays inside $U$.
 
 And why is there only one such topology? Because the neighbourhoods tell which sets are open.
+
+::live top-nearness/own-strip
 
 ::drills rules
 

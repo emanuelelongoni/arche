@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks which numbers occur as the number of Sylow $p$-subgroups.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The text quotes the counting theorem to say that such a number is $1$ modulo $p$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) asks for $n_2(D_k)$ for the dihedral group $D_k$ with $k$ odd.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) asks about $G \times H$ and its Sylow $p$-subgroups.

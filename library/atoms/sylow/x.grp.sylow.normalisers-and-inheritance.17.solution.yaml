@@ -30,6 +30,34 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting conditions force $n_3=1$ and $n_5=1$ for $|G|=45=3^2 \cdot 5$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Because $n_3=n_5=1$, the Sylow $3$-subgroup $P_3$ and the Sylow $5$-subgroup $P_5$ are both normal.
+- atom: grp.sylow.all-sylow-normal
+  capability: apply
+  reason: The normality of both Sylow subgroups gives $G \cong P_3 \times P_5$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It shows that the subgroup $P_3$ of order $9$ is abelian.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Applied to the abelian group $P_3$ of order $9$, it leaves the two possibilities $C_9$ and $C_3 \times C_3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup $P_5$ has prime order and is therefore cyclic, so $P_5 \cong C_5$.
+- atom: grp.products.crt
+  capability: apply
+  reason: Since $\gcd(9,5)=1$, it identifies $C_9 \times C_5$ with $C_{45}$ and combines the $C_5$ factor in $C_3 \times C_3 \times C_5$ to obtain $C_3 \times C_{15}$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It supplies an element of order $9$ in $C_{45}$ and forces the component orders in $C_3$ and $C_{15}$ to divide their group orders.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order formula for an element of a product shows that every element of $C_3 \times C_{15}$ has order dividing $15$, so it cannot have an element of order $9$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], [[tech.argue-one-prime-at-a-time]].'

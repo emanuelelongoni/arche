@@ -5,9 +5,7 @@ status: draft
 body: '**Comparing the two proofs.** The cycle-type proof counts the types and quotes that a cycle type is a single
   class. The centraliser proof takes the centraliser orders from the cycle-type proof and lets the arithmetic prove, for $S_5$, the
   half of [[grp.permutations.conjugacy-is-cycle-type]] that says permutations of the same type are conjugate.
-  It is the same comparison as for $S_4$ ([[grp.zoo.s4-cycle-types]]): the cycle-type proof carries over to every $S_n$
-  unchanged, the centraliser proof needs the arithmetic redone for each $n$. The proofs on $A_5$ use the same centralisers
-  from the cycle-type proof.'
+  It is the same comparison as for $S_4$ ([[grp.zoo.s4-cycle-types]]): both methods work for every $n$, and in both the table has to be worked out anew. If a permutation has $m_j$ cycles of length $j$ for each $j$, fixed points included, its centraliser in $S_n$ has $\prod_j j^{m_j}\, m_j!$ elements, from rotating each cycle and exchanging cycles of equal length. Counting the ways to write the cycles gives the size of the class as $n!$ divided by the same number. In $A_5$ the centraliser of an element consists of the even elements of its centraliser in $S_5$, which gives the orders $4$, $3$ and $5$ for $(1\,2)(3\,4)$, $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$.'
 source:
   path: lessons/groups/zoo/11-a5-and-s5.md
   first: 299
@@ -18,3 +16,16 @@ source_proof_group:
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.s4-cycle-types
+requires:
+- atom: grp.zoo.s5-classes.proof-count-by-cycle-type
+  capability: read
+  reason: The cycle-type proof is the one that only counts the types and quotes that a cycle type is a single class.
+- atom: grp.zoo.s5-classes.proof-classes-from-centralisers
+  capability: read
+  reason: The centraliser proof takes the centraliser orders and uses arithmetic to show that permutations of the same type are conjugate.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The comparison says that the centraliser proof establishes, for $S_5$, the half of this theorem about permutations of the same cycle type.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Both proofs are distinguished by whether they count cycle types, so the comparison uses what a cycle type of a permutation of five points is.

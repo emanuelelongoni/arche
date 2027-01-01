@@ -20,3 +20,19 @@ source:
   last: 444
 references:
 - grp.classification.false-order-statistics-complete
+requires:
+- atom: grp.classification.order-27
+  capability: read
+  reason: The table lists the five groups of the theorem, and the sentence that abelian and exponent separate all five quotes it.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The column 'Exponent' contains the values $27$, $9$ and $3$ and is one of the two columns said to separate the groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The column 'Order of centre' contains the values $27$ and $3$, so the centre is part of the invariants.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The last two columns are compared as order statistics, and the point is that they do not separate the non-abelian group from the abelian group in each pair.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The group $H_3$ in the table is a Heisenberg group of order $27$.

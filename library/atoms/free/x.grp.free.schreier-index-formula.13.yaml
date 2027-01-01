@@ -15,3 +15,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) asks about the direct product $\mathbb{Z} \times C_2$ and its subgroups.
+- atom: grp.free.free-product
+  capability: read
+  reason: The free products $C_2 \ast C_2$ and $C_2 \ast C_3$ are the other two groups in part (a).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_2$ and $C_3$ denote cyclic groups in all the groups named.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) concern subgroups of finite index and index $k$.
+- atom: grp.free.free-group
+  capability: read
+  reason: Part (a) asks whether the three groups are free and have free subgroups, and part (b) assumes a free subgroup.
+- atom: grp.free.rank
+  capability: read
+  reason: Part (b) speaks of a subgroup free of finite rank $m$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) restricts to groups without elements of finite order other than $e$.

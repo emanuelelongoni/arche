@@ -23,6 +23,25 @@ references:
 - grp.zoo.v4-automorphisms
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-automorphisms-are-matrices
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The field laws give $(x+y)^2=x^2+2xy+y^2$ in characteristic $2$, so the map $f(x)=x^2$ is additive.
+- atom: lin.maps.linear
+  capability: apply
+  reason: The solution checks that an additive map is linear over $\mathbb{F}_2$ and tests the maps $x\mapsto cx$ against linearity over $\mathbb{F}_4$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The additive group $(\mathbb{F}_4,+)$ is viewed as a vector space over $\mathbb{F}_2$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: It identifies the automorphism group of the two-dimensional $\mathbb{F}_2$-space with $GL_2(\mathbb{F}_2)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_2(\mathbb{F}_2)|=(4-1)(4-2)=6$ as the right number of automorphisms.
+- atom: lin.bases.free
+  capability: apply
+  reason: A linear map is fixed by its values on a basis, so the $\mathbb{F}_4$-linear maps are determined by the image of $1$ while the $\mathbb{F}_2$-basis $1,\omega$ determines additive maps.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], over the right field.'

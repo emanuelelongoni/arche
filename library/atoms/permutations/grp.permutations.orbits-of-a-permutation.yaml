@@ -18,6 +18,19 @@ source:
   first: 132
   last: 143
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The orbit of $x$ consists of the points $\sigma^k(x)$ for all integers $k$, negative ones included.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part 1 asserts that the relation $x \sim y$ is an equivalence relation whose classes are the orbits.
+- atom: grp.order.partition
+  capability: read
+  reason: The orbits of $\sigma$ are said to partition the set $X$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part 3 describes $\sigma$ on a finite orbit as an $m$-cycle and speaks of its fixed points.
 relations:
 - relation: specialises
   target: grp.actions.orbits-partition

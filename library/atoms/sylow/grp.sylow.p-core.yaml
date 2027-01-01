@@ -13,3 +13,13 @@ source:
   first: 149
   last: 155
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The proposition is about normal $p$-subgroups of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: '$O_p(G)$ is claimed to be normal and to contain every normal $p$-subgroup.'
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The $p$-core $O_p(G)$ is defined as the intersection of all the Sylow $p$-subgroups.

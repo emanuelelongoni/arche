@@ -14,6 +14,19 @@ source:
   first: 244
   last: 251
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem concerns a cyclic group $G = \langle g \rangle$ and the cyclic group $\mathbb{Z}$.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: state
+  reason: The map in part 1 is defined because a cyclic group of order $n$ has exactly one subgroup of order $d$ for each divisor $d$ of $n$.
+- atom: grp.order.order-isomorphism
+  capability: state
+  reason: Both parts say that a bijection matches divisibility with inclusion of subgroups, preserving the order in part 1 and reversing it in part 2.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: The divisors $D(n)$ and the natural numbers are here posets ordered by divisibility, with $1$ at the bottom of $(\mathbb{N}, \mid)$ and $0$ at the top.
 relations:
 - relation: uses
   target: grp.foundations.subgroups-of-cyclic

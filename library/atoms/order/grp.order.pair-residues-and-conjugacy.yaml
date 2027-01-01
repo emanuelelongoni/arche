@@ -34,3 +34,19 @@ source:
 references:
 - grp.order.equivalence-from-subset
 - grp.permutations.conjugation-relabels
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: The comparison uses the rule that conjugating a permutation relabels each entry of its cycle.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The second sorting is read as the fibres of the map sending a permutation to its cycle type.
+- atom: grp.order.equivalence-from-subset
+  capability: read
+  reason: The closing difference uses that a relation defined by a subset of a group has classes of one common size.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The discussion of reflexive, symmetric and transitive relations and their classes rests on this definition.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: Both sortings are described as the fibres of a map, that is, as the relation of having the same value.

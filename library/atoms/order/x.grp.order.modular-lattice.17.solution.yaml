@@ -36,6 +36,34 @@ references:
 - grp.zoo.dn
 - tech.search-the-small-groups-first
 - x.grp.order.modular-lattice.04
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The failure of the modular identity with $H$, $L$ and $K$ is what proves $\operatorname{Sub}(D_n)$ non-modular for composite $n$.
+- atom: grp.order.chain-length-bound
+  capability: apply
+  reason: The bound on lengths of subgroup chains shows that $|D_p|=2p$ has no chain longer than three elements and hence the lattice is modular as for $S_3$.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: Because chains of subgroups of $D_p$ have at most three elements, the pentagon cannot occur and the pentagon criterion gives modularity.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: The join $H \vee K$ contains any subgroup containing both $H$ and $K$, which is why containing $s$ and $rs$ makes it the whole group.
+- atom: grp.order.ore-locally-cyclic
+  capability: apply
+  reason: Ore's theorem rules out a distributive subgroup lattice once $D_n$ is shown not abelian, because distributivity forces local cyclicity.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $S_3$ witnesses that the small case $D_3 \cong S_3$ is modular.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $D_4$ supplies the failure of modularity in the first small case.
+- atom: grp.order.eg-small-groups-sorted
+  capability: apply
+  reason: That example gives the verdicts $D_5$ modular and $D_6$ not that start the conjecture.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal-form theorem gives the relations and the $2n$ elements, hence the forms $r^i$ and $r^is$ used to build $H$, $L$ and $K$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof by

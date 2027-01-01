@@ -1,0 +1,106 @@
+owner: geo.inversion.circles
+piles:
+- name: rods
+  title: Rods and hinges
+  show: 2
+  note: '*A product that stays the same is an inversion.*'
+  items:
+  - id: geo.inversion.circles/rods-product
+    marks: {purpose: use-the-product, capability: apply, about: [x.geo.circles.linkage], needs: [], world: rods of the lengths 5 and 3, load: 1}
+    form: numbers
+    question: In the machine the long rods have the length $5$ and the short ones the length $3$. How large is $|OP| \cdot |OQ|$? How far is $Q$ from $O$
+      if $|OP| = 2$?
+    rows:
+    - $|OP| \cdot |OQ|$
+    - $|OQ|$
+    answer:
+    - 16
+    - 8
+    explanation: 'The product is $a^2 - b^2 = 25 - 9 = 16$. So for $|OP| = 2$ we get $|OQ| = 8$. The rhombus is then completely flat: its diagonal
+      $PQ$ has the length $6$, twice the short rod. So $2$ is the smallest value that $|OP|$ can have here.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.circles/rods-circle
+    marks: {purpose: read-the-machine, capability: explain, about: [geo.inversion.circles], needs: [], world: a rod that is too long, load: 1}
+    form: choice
+    question: The seventh rod holds $P$ on a circle that does not go through $O$. On which curve does $Q$ move?
+    options:
+    - On a circle that does not go through $O$
+    - On a line
+    - On a circle through $O$
+    - On an ellipse
+    notes:
+    - ''
+    - For this the circle of $P$ must go through $O$.
+    - Such a circle comes from a line.
+    - An inversion carries circles only to circles and lines.
+    answer: 0
+    explanation: The machine carries out the inversion, whatever $P$ does. A circle that misses the centre goes to a circle that misses it. If $O$ is almost
+      on the circle of $P$, the image is very large, and $Q$ seems to move straight. So a small error in the seventh rod gives a slightly curved way.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.circles/rods-line
+    marks: {purpose: turn-it-round, capability: recognise, about: [geo.inversion.circles], needs: [], world: a guided hinge, load: 1}
+    form: yesno
+    question: One takes the seventh rod away and moves $P$ along a ruler that does not go through $O$. Does $Q$ move on a circle through $O$?
+    answer: true
+    explanation: A line that misses the centre goes to a circle through the centre. An inversion is its own way back, and so the machine can be used in
+      both directions. The hinges $P$ and $Q$ play the same part in the product. With the ruler at $P$ the machine draws an arc without a compass.
+    lean:
+      status: open
+      scope: To be written.
+- name: lengths
+  title: Factors that cancel
+  show: 2
+  note: '*Each point brings its own factor.* In a good quotient they cancel.'
+  items:
+  - id: geo.inversion.circles/lengths-two
+    marks: {purpose: compute-a-length, capability: apply, about: [geo.inversion.circles], needs: [], world: two points and the unit circle, load: 1}
+    form: numbers
+    question: Two points are $3$ apart, and their distances from $0$ are $2$ and $4$. How far apart are their images under the inversion in the unit circle,
+      and under the inversion in the circle around $0$ with the radius $4$?
+    rows:
+    - unit circle
+    - radius $4$
+    answer:
+    - 0.375
+    - 6
+    explanation: $\frac{3}{2 \cdot 4} = \frac38$, and with $r^2 = 16$ it is $6$. The two images differ by a stretching by $16$, so all distances have the
+      same quotient. One need not know the points themselves. The three lengths are enough, because only they stand in the formula.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.circles/lengths-kept
+    marks: {purpose: find-what-stays, capability: recognise, about: [geo.inversion.circles], needs: [], world: four expressions, load: 2}
+    form: choice
+    question: Which expression in the distances of four points does no inversion change (if no point is the centre)?
+    options:
+    - $\dfrac{|ab||cd|}{|ac||bd|}$
+    - $\dfrac{|ab|}{|cd|}$
+    - $\dfrac{|ab||bc|}{|ac|}$
+    - $|ab||cd| - |ac||bd|$
+    notes:
+    - ''
+    - The factors of all four points remain.
+    - Above, $b$ occurs twice, and below not at all.
+    - Both terms get the same factor, so only its sign stays.
+    answer: 0
+    explanation: 'The distance $|ab|$ gets a factor from $a$ and one from $b$. In the first expression each of the four letters stands once above and once
+      below. So everything cancels. The difference is interesting, too: whether it is zero is kept. That is the reason why the case of equality in Ptolemy''s
+      inequality is about circles.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.circles/lengths-equal
+    marks: {purpose: avoid-the-trap, capability: recognise, about: [geo.inversion.circles], needs: [], world: two equal chords, load: 1}
+    form: yesno
+    question: Two segments are equally long. Are the segments between the images of their ends always equally long?
+    answer: false
+    explanation: The factor of each point depends on its distance from the centre. A segment close to the centre becomes long and one far away becomes short.
+      They stay equal, for example, if the ends have the same two distances from the centre. In the chain of coins equal coins came from circles of very
+      different sizes.
+    lean:
+      status: open
+      scope: To be written.

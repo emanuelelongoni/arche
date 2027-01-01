@@ -17,3 +17,22 @@ task:
   form: prove
 references:
 - grp.foundations.eg-chain-of-roots-of-unity
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The roots $z$ are taken in $\mathbb{C}$ and multiplied as non-zero complex numbers.
+- atom: grp.foundations.eg-chain-of-roots-of-unity
+  capability: apply
+  reason: The statement uses the given subgroup $\mu_{2^\infty}$ and the chain of its finite subgroups $\mu_{2^k}$ inside the non-zero complex numbers.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (a) and (b) classify all subgroups of $\mu_{2^\infty}$ using the definition of a subgroup.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) says that every proper subgroup is finite, so the distinction between finite and infinite groups is needed.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim that $\mu_{2^\infty}$ has no maximal subgroup uses the definition of a maximal subgroup.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The assertion that the subgroups form a chain uses the order relation and comparability of elements of a partially ordered set.

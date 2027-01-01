@@ -20,6 +20,31 @@ references:
 - grp.linear.psl-simple
 - grp.sylow.eg-gl3-f2
 - grp.zoo.c7-c3
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: All four facts are about a group of order $168$ that is assumed to be simple.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: '$P$ is a Sylow $7$-subgroup, and $n_2$, $n_3$, $n_7$ count Sylow subgroups.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The first part excludes subgroups of index $k$ with $1 < k < 7$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The theorem determines the order and the structure of $N_G(P)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The third part states that $C_G(P) = P$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem counts the elements of order $7$ and excludes elements of order $14$ and $21$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The normaliser $N_G(P)$ is claimed not to be abelian.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: It defines the non-abelian group of order $21$ with which $N_G(P)$ is identified.
 relations:
 - relation: uses
   target: grp.zoo.c7-c3

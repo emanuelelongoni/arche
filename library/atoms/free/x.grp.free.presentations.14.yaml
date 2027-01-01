@@ -17,3 +17,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Each part asks for a presentation with specified numbers of generators and relators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for an infinite presented group in which both generators have order $3$.
+- atom: grp.free.word
+  capability: read
+  reason: Part (c) excludes relators that are a power of a single symbol, so the notion of a word and a relator is needed.

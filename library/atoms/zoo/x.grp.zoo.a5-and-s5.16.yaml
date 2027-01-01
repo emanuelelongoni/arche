@@ -15,3 +15,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks about the action of $S_5$ by conjugation on the set of its six subgroups of order $5$, which that entry describes.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The question asks whether this action is transitive, so this definition is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The question asks for the stabiliser of one of the six subgroups, so the term stabiliser must be understood.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The question asks whether the action is faithful, and that entry defines faithfulness of a permutation representation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The question asks whether the subgroup of $S_6$ fixes any of the six points, so fixed points of an action must be understood.

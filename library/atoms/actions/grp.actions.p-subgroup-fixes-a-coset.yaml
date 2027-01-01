@@ -3,8 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 title: A p-subgroup fixes a coset of a subgroup of index prime to p
-gist: A subgroup of prime power order lies in a conjugate of any subgroup whose index the prime does not
-  divide, and the cosets that name such conjugates are counted modulo the prime.
+gist: A subgroup of prime power order lies in a conjugate of any subgroup whose index is finite and not divisible by the prime, and the cosets that name such conjugates are counted modulo the prime.
 body: |-
   *The statement*
 
@@ -16,7 +15,7 @@ body: |-
 
   *What is not assumed*
 
-  The group $G$ need not be finite; only $H$ and the set of cosets of $P$ are. The subgroup $P$ need not be finite and need not be a $p$-group. Statement 3 needs its extra hypothesis: in the group $V_4 = \lbrace e, a, b, ab \rbrace$ with $p = 2$, $P = \lbrace e, a \rbrace$ and $H = \lbrace e, b \rbrace$, the index $[V_4 : P]$ is $2$, every conjugate of $P$ is $P$ because the group is abelian, and $H \not\le P$. The number in statement 2 is then $0$, which is congruent to $2$ modulo $2$, so statement 2 holds and gives nothing.
+  The group $G$ need not be finite; only $H$ and the set of cosets of $P$ are. The subgroup $P$ need not be finite and need not be a $p$-group. Statement 3 needs its extra hypothesis: in the group $V_4 = \lbrace e, a, b, ab \rbrace$ with $p = 2$, $P = \lbrace e, a \rbrace$ and $H = \lbrace e, b \rbrace$, the index $[V_4 : P]$ is $2$, every conjugate of $P$ is $P$ because the group is abelian, and $H \not\le P$. The number in statement 2 is then $0$, which is congruent to $2$ modulo $2$, so statement 2 holds and does not force a fixed coset.
 
   When $G$ is finite of order $p^n m$ with $p \nmid m$ and $P$ has order $p^n$, the index is $m$ and statement 3 says that every $p$-subgroup of $G$ lies in a conjugate of $P$; this case is [[grp.sylow.containment]].
 parts:
@@ -24,7 +23,7 @@ parts:
   title: The statement
 - id: not-assumed
   title: What is not assumed
-  reason: Only the index is asked to be finite, and the example in the four-group shows what the hypothesis
+  reason: H and the index of P are finite, and neither G nor P has to be; the example in the four-group shows what the hypothesis
     on the index is for.
 source:
   path: docs/vision/maps/orbit-sums.md
@@ -58,4 +57,4 @@ relations:
 lean:
   path: lean/Arche/Lessons/Actions/FixedCosetCounts.lean
   declaration: Arche.Lessons.Actions.FixedCosetCounts.countFixed
-  scope: "For finite index P and H of order p^k in any group, proves the fixed coset criterion, independence of representative, the congruence for the number of fixed cosets and nonvanishing with containment when p does not divide the index. Counts cosets with multiplicity over conjugates."
+  scope: "For a prime p, a subgroup P of finite index and a subgroup H of order p^k in any group, proves the fixed coset criterion, independence of representative, the congruence for the number of fixed cosets and nonvanishing with containment when p does not divide the index. Counts cosets with multiplicity over conjugates."

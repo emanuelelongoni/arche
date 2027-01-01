@@ -17,3 +17,10 @@ source:
 references:
 - grp.actions.cube-colourings
 - grp.actions.distinct-colourings
+requires:
+- atom: grp.actions.cube-colourings
+  capability: apply
+  reason: The quoted face, vertex and edge counts, such as the ten face colourings, come from this theorem on colouring a cube.
+- atom: grp.actions.distinct-colourings
+  capability: apply
+  reason: The count $6!/24=30$ of colourings with six different faces uses this theorem because the rotation group acts faithfully on the faces.

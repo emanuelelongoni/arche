@@ -12,3 +12,13 @@ source:
   last: 290
 refutes: grp.abelian.false-torsion-abelian-group-finite
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness is the quotient group $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The coset $\tfrac{1}{n}+\mathbb{Z}$ has order $n$, because $\tfrac{k}{n}$ is an integer exactly when $n$ divides $k$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The cosets $\tfrac{1}{n}+\mathbb{Z}$ for $n\ge2$ are distinct because the numbers $\tfrac{1}{n}$ lie strictly between $0$ and $1$ and are different.

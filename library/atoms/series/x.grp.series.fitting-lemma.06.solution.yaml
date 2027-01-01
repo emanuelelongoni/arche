@@ -19,6 +19,16 @@ references:
 - grp.series.endomorphism-chains-stabilise
 - grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: The ordered proof applies Min-n to the descending sequence of images produced by lines D and G.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Line D needs the theorem's statement that powers of a normal endomorphism are normal and that images are normal.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The counterexample to line Y uses the Prüfer group and its subgroups to show that an image can be the whole group while the map is not injective.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]].'

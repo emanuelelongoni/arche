@@ -1,0 +1,104 @@
+owner: top.connected.components
+piles:
+- name: pieces
+  title: Pieces, open or not
+  show: 2
+  note: '*Two questions, not one.* What are the pieces? And does every point have room inside its piece? The second decides
+    whether the pieces lie side by side or crowd together.'
+  items:
+  - id: top.connected.components/count-components
+    marks:
+      purpose: find-components
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: plane
+      load: 2
+      belief: Two discs that touch are always in one piece.
+    form: numbers
+    question: How many components has the part of the line or plane?
+    rows:
+    - all real $x$ with $x^3 \ne x$
+    - all $(x, y)$ with $x^2 + y^2 < 1$ or $(x - 2)^2 + y^2 < 1$
+    - all $(x, y)$ with $x^2 + y^2 \le 1$ or $(x - 2)^2 + y^2 < 1$
+    answer:
+    - '4'
+    - '2'
+    - '1'
+    explanation: The numbers $-1, 0, 1$ are missing, and four intervals remain. The two open discs have no common point, and
+      they are the two components. The closed disc contains the point $(1, 0)$, which touches the second disc. So the second
+      disc with this point is connected, and it meets the first.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.connected.components/countable-in-plane
+    marks:
+      purpose: countably-many-pieces
+      capability: apply
+      about:
+      - top.connected.components
+      needs: []
+      world: plane
+      load: 1
+      belief: An open set can fall into as many pieces as there are real numbers.
+    form: yesno
+    question: Can an open part of the plane have uncountably many components?
+    answer: false
+    explanation: The components are open and disjoint. Each contains a point with two rational coordinates, and different
+      components contain different ones. There are only countably many such points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.connected.components/closed-countable
+    marks:
+      purpose: countably-many-pieces
+      capability: recognise
+      about:
+      - top.connected.components
+      needs: []
+      world: real line
+      load: 2
+      belief: A set of real numbers has at most countably many pieces.
+    form: yesno
+    question: Can a closed part of the line have uncountably many components?
+    answer: true
+    explanation: Take the numbers from $0$ to $1$ that can be written with the digits $0$ and $9$ only. They form a closed
+      set, and between any two of them a number is missing. So each is a component by itself, and there are as many as sequences
+      of two digits, uncountably many.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.connected.components/component-facts
+    marks:
+      purpose: facts-on-components
+      capability: recognise
+      about:
+      - top.connected.components
+      needs: []
+      world: any space
+      load: 2
+      belief: Pieces of a space are always open.
+    form: choice
+    many: true
+    question: What holds for a component $C$ of *every* space $X$?
+    options:
+    - $C$ is closed.
+    - $C$ is open.
+    - Every connected part of $X$ that meets $C$ lies in $C$.
+    - One can walk from each point of $C$ to each other one.
+    - The complement of $C$ is a component or empty.
+    notes:
+    - ''
+    - Look at the fractions.
+    - ''
+    - Think of the curve $y = \sin \frac1x$ with its wall.
+    - There may be three pieces.
+    answer:
+    - 0
+    - 2
+    explanation: A connected part that meets $C$ has with $C$ a connected union, and $C$ is the largest. In the same way $C$
+      contains all points that it touches. The others hold in some spaces and fail in others.
+    lean:
+      status: open
+      scope: To be written.

@@ -12,3 +12,13 @@ source:
   last: 317
 references:
 - grp.foundations.group
+requires:
+- atom: grp.foundations.monoid
+  capability: recognise
+  reason: Both $(\mathbb{Z}, +)$ and $(\mathbb{Z}, \cdot)$ are shown to be commutative monoids on the same set.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: The two monoids are told apart by finding which integers have an inverse for addition and which for multiplication.
+- atom: grp.foundations.group
+  capability: recognise
+  reason: The conclusion is that $(\mathbb{Z}, +)$ is a group and $(\mathbb{Z}, \cdot)$ is not.

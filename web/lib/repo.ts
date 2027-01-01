@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, w
 import path from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { parse } from "yaml";
+import { onSite } from "./subjectKeys.ts";
+import { practised, type Facts } from "./practises.ts";
 
 /** The checkout this app stands in. Set ARCHE_ROOT when `web/` is run from elsewhere. */
 export const ROOT = process.env.ARCHE_ROOT ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..");
@@ -64,6 +66,8 @@ interface Store {
   paths?: Map<string, string>;
   families?: Map<string, string[]>;
   atoms: Map<string, Atom | null>;
+  /** While the pack is written: every file as it was read, since more than one step needs it. */
+  raw?: Map<string, Partial<Atom> | null>;
   links?: Links;
   pack?: Pack | null;
 }
@@ -98,12 +102,16 @@ export function writePack(): { atoms: number; bytes: number } {
   const places: PackIndex["places"] = [];
   const files = [...atomPaths()];
   // Some atoms from all over the library, so that every kind and subject lends its usual words.
-  const dictionary = Buffer.concat(files.filter((_, i) => i % Math.ceil(files.length / 24) === 0).map(([, file]) => readFileSync(file).subarray(0, 2000))).subarray(0, ASSUMED);
+  const dictionary = Buffer.concat(files.filter((_, i) => i % Math.ceil(files.length / 24) === 0).map(([id]) => Buffer.from(JSON.stringify(rawAtom(id))).subarray(0, 2000))).subarray(0, ASSUMED);
   const assumed = Buffer.concat([dictionary, Buffer.alloc(ASSUMED - dictionary.length, " ")]);
   const texts: Buffer[] = [assumed];
   let from = ASSUMED;
-  for (const [id, file] of files) {
-    const text = deflateRawSync(readFileSync(file), { level: 9, dictionary: assumed });
+  store.raw = new Map();
+  for (const [id] of files) {
+    // As JSON, which is read thirty times as fast as YAML: a page asks for a hundred atoms and more.
+    const raw = rawAtom(id);
+    store.raw.set(id, raw);
+    const text = deflateRawSync(JSON.stringify(raw), { level: 9, dictionary: assumed });
     places.push([id, from, text.length]);
     texts.push(text);
     from += text.length;
@@ -145,7 +153,26 @@ function atomText(id: string): string | null {
   return file ? readFileSync(file, "utf8") : null;
 }
 
-/** Every atom as it is written, for whoever looks through all of them and not into one. */
+/** What the file of an atom says, or null where nobody can read it. */
+function rawAtom(id: string): Partial<Atom> | null {
+  if (store.raw?.has(id)) return store.raw.get(id)!;
+  const text = atomText(id);
+  if (text === null) return null;
+  try {
+    const raw = (pack() ? JSON.parse(text) : parse(text)) as Partial<Atom> | null;
+    return raw && typeof raw === "object" ? raw : null;
+  } catch (e) {
+    console.warn(`atom ${id} could not be read:`, (e as Error).message);
+    return null;
+  }
+}
+
+/** What `npm run build` worked out for a server that has no library beside it, or null where the library is. */
+export function fromPack<T>(name: string): T | null {
+  return pack() ? (JSON.parse(readFileSync(path.join(PACK, name), "utf8")) as T) : null;
+}
+
+/** Every atom as it is written (in the pack: as JSON), for whoever looks through all of them and not into one. */
 export function* atomTexts(): Generator<[id: string, text: string]> {
   for (const id of (pack()?.places ?? atomPaths()).keys()) yield [id, atomText(id)!];
 }
@@ -156,6 +183,9 @@ const HEAD = new Set(["kind", "cluster", "title", "gist", "body", "refutes", "de
  * whoever reads all atoms would wait half a minute for them. It is not kept.
  */
 export function atomHead(id: string): Pick<Atom, "kind" | "cluster" | "title" | "gist" | "body" | "refutes" | "details" | "parts"> | null {
+  const whole = pack() || store.raw ? rawAtom(id) : undefined;
+  if (whole === null) return null;
+  if (whole) return { ...whole, kind: whole.kind ?? "atom", cluster: whole.cluster ?? "", body: whole.body ?? "" };
   const text = atomText(id);
   if (text === null) return null;
   const some = text.split(/^(?=[a-z_]+:)/m).filter((part) => HEAD.has(part.slice(0, part.indexOf(":"))));
@@ -171,7 +201,7 @@ function atomPaths(): Map<string, string> {
   if (!store.paths) {
     store.paths = new Map();
     for (const cluster of readdirSync(ATOMS, { withFileTypes: true })) {
-      if (!cluster.isDirectory()) continue;
+      if (!cluster.isDirectory() || !onSite(cluster.name)) continue;
       for (const f of readdirSync(path.join(ATOMS, cluster.name))) {
         if (f.endsWith(".yaml")) store.paths.set(f.slice(0, -5), path.join(ATOMS, cluster.name, f));
       }
@@ -195,24 +225,52 @@ export function familyIds(): Map<string, string[]> {
 
 export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);
 
+const readings = new Map<string, boolean>();
+/** Whether a reading is in this checkout. */
+export function hasReading(id: string): boolean {
+  if (!readings.has(id)) readings.set(id, onSite(id) && existsSync(path.join(ROOT, "library", "developments", `${id}.md`)));
+  return readings.get(id)!;
+}
+
+const LESSON = /^lessons\/(?:techniques|groups\/([\w-]+))\/(?:\d+-)?([\w-]+)\.md$/;
+/** What the text already says about where the exercise is stays as it is: a link beside it, or another lesson. */
+const ELSEWHERE = /^(?:\s?\([a-z]\))?,?\s+(?:\(\[\[x\.|of (?:the|lesson|that)\b|in (?:the )?lesson\b)/;
+/**
+ * Atoms cut out of a lesson still say "Exercise 17", which is an atom too, named after the lesson and the number.
+ * The words become a link to it. "Exercise 17 of [[lesson.…]]" is an exercise of that other lesson.
+ */
+export function linkExercises(body: string, source?: string): string {
+  const [, family, name] = LESSON.exec(source ?? "") ?? [];
+  const here = name && (family ? `grp.${family === "homomorphisms" ? "homs" : family}.${name}` : `tech.${name}`);
+  const link = (n: string, words: string, lesson = here) => (lesson && hasAtom(`x.${lesson}.${n.padStart(2, "0")}`) ? `[[x.${lesson}.${n.padStart(2, "0")}|${words}]]` : words);
+  return body
+    .replace(/\[\[[^\]]*\]\]|\bExercise\s+(\d+)(?![\d.]*\d)(?:((?:\s?\([a-z]\))?) of \[\[lesson\.([\w.-]+)\]\])?/g, (whole, n?: string, part?: string, other?: string, at?: number) => {
+      if (!n || (!other && ELSEWHERE.test(body.slice(at! + whole.length)))) return whole;
+      const made = link(n, `Exercise ${n}`, other);
+      return made.startsWith("[[") ? made + (part ?? "") : whole;
+    })
+    .replace(/\bExercises\s+(\d+(?:, \d+)*,? and \d+)\b(?!\s+of\b)/g, (_, all: string) => `Exercises ${all.replace(/\d+/g, (n) => link(n, n))}`);
+}
+
 /** One atom, or null when the catalogue has none by that name or the file cannot be read. */
 export function loadAtom(id: string): Atom | null {
   const known = store.atoms.get(id);
   if (known !== undefined) return known;
-  let atom: Atom | null = null;
-  const text = atomText(id);
-  if (text !== null) {
-    try {
-      const raw = parse(text) as Partial<Atom> | null;
-      if (raw && typeof raw === "object") {
-        atom = { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: raw.body ?? "" };
-      }
-    } catch (e) {
-      console.warn(`atom ${id} could not be read:`, (e as Error).message);
-    }
-  }
+  const raw = rawAtom(id);
+  const atom: Atom | null = raw && { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: linkExercises(raw.body ?? "", raw.source?.path) };
   store.atoms.set(id, atom);
   return atom;
+}
+
+/** The statement a proof, solution or witness belongs to; anything else is itself. */
+export function home(id: string): string | null {
+  let a = loadAtom(id);
+  for (let steps = 0; a && steps < 5; steps++) {
+    const of: string | undefined = a.kind === "proof" ? a.proves : a.kind === "solution" ? a.solves : a.kind === "witness" ? a.refutes : undefined;
+    if (!of || !hasAtom(of)) break;
+    a = loadAtom(of);
+  }
+  return a?.id ?? null;
 }
 
 /** Atoms that point at an atom, by the way they point at it. */
@@ -223,6 +281,8 @@ export interface Incoming {
   examples: string[];
   falseClaims: string[];
   problems: string[];
+  /** For a problem: at most two theorems or techniques that it trains, the first the most. See lib/practises.ts. */
+  practises: string[];
   /** Atoms of any kind that name this one among what they require. */
   usedBy: string[];
   /** Atoms that name this one in a relation. Which relation and why is in the atom that says it. */
@@ -235,9 +295,22 @@ export interface Incoming {
 }
 
 type Links = Map<string, Incoming>;
-const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], usedBy: [], relatedBy: [], comparisons: [], atWork: [], partOf: [] });
+const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], practises: [], usedBy: [], relatedBy: [], comparisons: [], atWork: [], partOf: [] });
 
 const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
+
+/** Of the entries that one entry requires, those on which none of the others rests. */
+export function furthest(of: ReadonlySet<string>, needs: ReadonlyMap<string, ReadonlySet<string>>): string[] {
+  const under = new Set<string>();
+  for (const t of of) {
+    const seen = new Set<string>([t]); // t itself stays, even if it stood on a circle
+    const next = [t];
+    for (let x = next.pop(); x; x = next.pop())
+      for (const y of needs.get(x) ?? []) if (!seen.has(y)) (seen.add(y), under.add(y), next.push(y));
+  }
+  const far = [...of].filter((t) => !under.has(t));
+  return far.length ? far : [...of]; // on a circle each would hide the other
+}
 
 /**
  * Reads every file once, by line and not as YAML: 21,000 full parses take most of a minute and
@@ -246,6 +319,9 @@ const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 function scanLinks(): Links {
   const links: Links = new Map();
   const titles: NonNullable<Store["titled"]> = [];
+  const needs = new Map<string, Set<string>>();
+  const shown: { id: string; list: "examples" | "falseClaims" | "problems" }[] = [];
+  const facts: Facts = { atoms: new Map(), needed: new Map() };
   const at = (id: string) => {
     let x = links.get(id);
     if (!x) links.set(id, (x = none()));
@@ -254,6 +330,10 @@ function scanLinks(): Links {
   for (const [id, file] of atomPaths()) {
     let section = "";
     let kind = "";
+    let cluster = "";
+    let named = false;
+    let last = "";
+    const uses = new Map<string, string>();
     const single: Record<string, string> = {};
     const targets = new Set<string>();
     const requires = new Set<string>();
@@ -267,15 +347,23 @@ function scanLinks(): Links {
       if (top) {
         section = top[1];
         if (section === "kind") kind = top[2].trim();
-        else if (section === "title" && top[2]) titles.push({ id, kind, title: top[2].trim().replace(/^(['"])(.*)\1$/, "$2").replaceAll("''", "'") });
+        else if (section === "cluster") cluster = top[2].trim();
+        else if (section === "body" && /^['"]?\*\*/.test(top[2])) named = true;
+        else if (section === "title" && top[2]) (named = true), titles.push({ id, kind, title: top[2].trim().replace(/^(['"])(.*)\1$/, "$2").replaceAll("''", "'") });
         else if (section === "proves" || section === "refutes" || section === "solves") single[section] = top[2].trim().replace(/^['"]|['"]$/g, "");
       } else if (section === "requires" || section === "relations" || section === "exercises") {
         const m = REF.exec(line);
         if (m) {
-          targets.add(m[1]);
-          if (section === "requires") requires.add(m[1]);
+          if (section === "requires") requires.add((last = m[1])), uses.set(last, "");
+          else targets.add(m[1]);
           if (section === "relations") relates.add(m[1]);
+        } else if (section === "requires") {
+          const c = /^\s+capability: (\w+)/.exec(line);
+          if (c) uses.set(last, c[1]);
         }
+      } else if (section === "body") {
+        // Older entries have their name in bold at the beginning.
+        if (!named && last !== "body" && line.trim()) (last = "body"), (named = /^\s*\*\*/.test(line));
       } else if (section === "techniques") {
         const m = REF.exec(line);
         if (m) moves.add(m[1]);
@@ -290,6 +378,9 @@ function scanLinks(): Links {
         if (m) mentions.add(m[1]);
       }
     }
+    needs.set(id, requires);
+    facts.atoms.set(id, { kind, cluster, named, uses, solves: single.solves });
+    for (const t of requires) facts.needed.set(t, (facts.needed.get(t) ?? 0) + 1);
     for (const t of requires) at(t).usedBy.push(id);
     for (const t of relates) at(t).relatedBy.push(id);
     for (const t of moves) at(t).atWork.push(id);
@@ -302,10 +393,24 @@ function scanLinks(): Links {
     if (kind === "problem") for (const t of mentions) targets.add(t);
     if (kind === "solution" && single.solves) for (const t of mentions) if (!at(t).problems.includes(single.solves)) at(t).problems.push(single.solves);
     const list = kind === "example" ? "examples" : kind === "refuted-claim" ? "falseClaims" : kind === "problem" ? "problems" : null;
-    if (list) for (const t of targets) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+    if (list) {
+      for (const t of targets) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+      shown.push({ id, list });
+    }
+  }
+  // An example needs the definition of a group, but it does not belong on the page of a group for that.
+  for (const { id, list } of shown) for (const t of furthest(needs.get(id)!, needs)) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+  // A basic page that would be left with none gets a few that require it directly, first those that require little else.
+  const bare = { examples: new Set<string>(), falseClaims: new Set<string>(), problems: new Set<string>() };
+  for (const { id, list } of shown) for (const t of needs.get(id)!) if (!at(t)[list].length) bare[list].add(t);
+  for (const { id, list } of shown.sort((a, b) => needs.get(a.id)!.size - needs.get(b.id)!.size || (a.id < b.id ? -1 : 1)))
+    for (const t of needs.get(id)!) if (bare[list].has(t) && at(t)[list].length < 8) at(t)[list].push(id);
+  for (const [p, trained] of practised(facts)) {
+    at(p).practises.push(...trained);
+    for (const t of trained) if (!at(t).problems.includes(p)) at(t).problems.push(p);
   }
   store.titled = titles;
-  for (const x of links.values()) for (const l of Object.values(x) as string[][]) l.sort();
+  for (const x of links.values()) for (const [k, l] of Object.entries(x) as [string, string[]][]) if (k !== "practises") l.sort();
   return links;
 }
 

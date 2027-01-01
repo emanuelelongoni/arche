@@ -22,6 +22,16 @@ references:
 - grp.pgroups.normalisers-grow.proof-centre-induction
 - grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
 - tech.induct-through-the-centre
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The counterexample uses the dihedral groups $D_8$ and $D_4$, so their defining notation is needed.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: It gives the quotient of $D_8$ by that centre as a copy of $D_4$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The relations of $D_4$ show that its rotation and reflection do not commute, so $D_4$ is not abelian and line H is false.
 annotations:
   technique_note:
   - '[[tech.induct-through-the-centre]].'

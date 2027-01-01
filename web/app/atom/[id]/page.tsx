@@ -8,13 +8,18 @@ import { ComeBack, Part } from "../../../components/ComeBack";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
-import { Header } from "../../../components/Mark";
+import { Veil } from "../../../components/Veil";
+import { ReadingBar } from "../../../components/study/ReadingBar";
+import { Header, TextTools } from "../../../components/Mark";
+import { NoIdea } from "../../../components/NoIdea";
 import { Sheet } from "../../../components/Sheet";
+import { Turns } from "../../../components/Turns";
 import { Answer } from "../../../components/study/Answer";
 import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
+import { cameFrom, turnName, turnsOf } from "../../../lib/false";
 import { againOf, STATEMENT } from "../../../lib/hands";
 import { gathered } from "../../../lib/inquiries";
 import { restsOn } from "../../../lib/next";
@@ -36,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   return { title: hasAtom(id) ? plainTitle(id) : "Not found" };
 }
+
+/** Above what becomes false when the theorem is turned round or loses an assumption. */
+const NOT_TRUE = "What is not true";
 
 const gistOf = (id: string) => {
   const g = loadAtom(id)?.gist;
@@ -145,7 +153,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const inCrown = devs[0]?.id ?? plans[0]?.id;
   const crown = inCrown ? `/map?at=${inCrown}` : "/map";
   const reading = from ? developments().get(from) : undefined;
-  const places = entriesOf(id);
+  // The front matter of a book says nothing about a theorem that it names.
+  const places = entriesOf(id).filter(({ chapter }) => !chapter.title.startsWith("Front matter"));
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
   // Some atoms have a page that teaches; what the library lists about them stands below it.
@@ -156,6 +165,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
     near.falseClaims = near.falseClaims.filter((x) => !page.named.has(x));
     for (const side of Object.keys(ties) as (keyof typeof ties)[]) ties[side] = ties[side].filter((t) => !page.named.has(t.id));
   }
+  const turns = turnsOf(id).filter((t) => !page?.named.has(t.claim));
+  near.falseClaims = near.falseClaims.filter((x) => !turns.some((t) => t.claim === x));
+  const origins = a.kind === "refuted-claim" ? cameFrom(id) : [];
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
   const compared = comparisons.map((c) => ({ id: c, ...splitReach(loadAtom(c)?.body ?? "") }));
@@ -171,6 +183,12 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const again = page ? againOf(id, true) : new Map();
   const recall = again.get(STATEMENT);
 
+  // What the solution does, under names that serve elsewhere. It stands behind the solution, since it would give it away.
+  const used = [...new Set(near.solutions.flatMap((s) => (loadAtom(s)?.techniques ?? []).flatMap((t) => (t && hasAtom(t.atom) ? [t.atom] : []))))].slice(0, 4);
+  // What a problem trains. Named behind the solution, and before it only to whoever asks for a second hint:
+  // there not the statement that the exercise itself asks for, and none that the solution does not apply.
+  const trains = near.practises.filter((t) => hasAtom(t) && !used.includes(t));
+  const helps = trains.filter((t) => loadAtom(t)?.kind === "statement" && id !== `x.${t}` && near.solutions.some((s) => loadAtom(s)?.requires?.some((r) => r?.atom === t && r.capability === "apply")));
   const technique = a.kind === "technique";
   const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
   const smaller = (a.components ?? []).filter(hasAtom);
@@ -191,7 +209,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
     reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
-    near.falseClaims.length && { id: "false", html: "False claims nearby" },
+    turns.length + near.falseClaims.length && { id: "false", html: turns.length ? NOT_TRUE : "False claims nearby" },
     problems.length && { id: "exercises", html: page ? "More exercises" : "Exercises" },
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
@@ -237,27 +255,35 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Header map={crown}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
-          {reading && (
-            <>
-              <i aria-hidden="true" className="crumbs__last" />
-              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
-            </>
-          )}
-        </nav>
-      </Header>
-      {parts.length > 1 && <Way title={title} parts={parts} />}
+      <Header map={crown} />
       <main className={page ? "page page--reading page--taught" : "page page--folio"} id="top">
         <header className="folio__head">
+          <nav className="crumbs" aria-label="Where you are">
+            <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
+            {reading && (
+              <>
+                <i aria-hidden="true" className="crumbs__last" />
+                <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
+              </>
+            )}
+          </nav>
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
+          <TextTools map={crown} path={["definition", "statement", "object", "construction", "technique", "representation"].includes(a.kind) ? `/way#atom-${id}` : undefined}>
+            {parts.length > 1 && <Way title={title} parts={parts} />}
+          </TextTools>
           {situation && (
             <p className="assumes">
               For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>
             </p>
           )}
+          {origins.map(({ theorem, turn }) => (
+            <p className="assumes" key={theorem}>
+              {turn.converse && "The converse of "}
+              <Link href={`/atom/${theorem}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(theorem) }} />
+              {turn.change && <span dangerouslySetInnerHTML={{ __html: `, ${inline(turn.change)}` }} />}
+            </p>
+          ))}
           {parent && hasAtom(parent) && (
             <p className="assumes">
               {a.proves ? "A proof of " : a.refutes ? "It shows to be false: " : "A solution of "}
@@ -265,19 +291,34 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </p>
           )}
         </header>
+        <Veil />
         {again.size ? <ComeBack>{taught}</ComeBack> : taught}
+        <ReadingBar text={id} />
         {page?.reading && (
           <p className="taught__from">
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
           </p>
         )}
         {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
+        {a.kind === "problem" && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (
           <details className="solution">
             <summary>Show a solution</summary>
             {near.solutions.map((s) => (
               <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
             ))}
+            {trains.length > 0 && (
+              <>
+                <h4>This practises</h4>
+                <AtomRows ids={trains} gist={gistOf} />
+              </>
+            )}
+            {used.length > 0 && (
+              <>
+                <h4>{used.length > 1 ? "Techniques" : "Technique"}</h4>
+                <AtomRows ids={used} gist={gistOf} />
+              </>
+            )}
           </details>
         )}
         {near.witnesses.map((w) => (
@@ -334,10 +375,12 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <List ids={near.examples} />
           </section>
         )}
-        {near.falseClaims.length > 0 && (
+        {turns.length + near.falseClaims.length > 0 && (
           <section className="folio__part" id="false">
-            <h2>False claims nearby</h2>
-            <List ids={near.falseClaims} />
+            <h2>{turns.length ? NOT_TRUE : "False claims nearby"}</h2>
+            {turns.length > 0 && <Turns turns={turns} />}
+            {turns.length > 0 && near.falseClaims.length > 0 && <h3>False claims nearby</h3>}
+            {near.falseClaims.length > 0 && <List ids={near.falseClaims} />}
           </section>
         )}
         {problems.length > 0 && (
@@ -410,7 +453,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <ul>
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
-                  <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
+                  <Link href={`/library/${shelf.name}/${chapter.key}#${entry.id}`} prefetch={false}>
                     {shelf.title}: {chapter.title}
                   </Link>
                 </li>

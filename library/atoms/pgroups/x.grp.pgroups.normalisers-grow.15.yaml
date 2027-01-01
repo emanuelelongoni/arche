@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ has order $p^n$, so the question is set among finite $p$-groups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) asks about the number of conjugates of a subgroup $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) counts subgroups that are not normal, so normality must be understood.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) asks to check the statement for the subgroups of order $2$ of $D_4$.

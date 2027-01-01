@@ -79,7 +79,7 @@ The mended function $g(z) = (z - a)^kf(z)$ has the value $c_k$ at $a$. If this w
 There remain the holes that no power of $z - a$ can calm. An example is $e^{1/z}$ at $0$. For small positive $z$ it is huge. For small negative $z$ it is nearly $0$. And [on the way round][^circles] from one to the other?
 
 [^circles]: ![circles]
-  The curves on which $|e^{1/z}|$ is constant, for the values $e^{\pm1}$, $e^{\pm2}$, $e^{\pm4}$. They are circles without the point $0$, and with it each of them would touch the vertical line there. To the right (dark) the function is large, to the left (red) it is small. Every disc around $0$, however small, meets all of them.
+  The curves on which $|e^{1/z}|$ is constant, for the values $e^{\pm1}$, $e^{\pm2}$, $e^{\pm4}$. They are circles without the point $0$, and with it each of them would touch the vertical line there. To the right the function is large, to the left (red) it is small. Every disc around $0$, however small, meets all of them.
 
 :::pause
 Let $c \ne 0$. Find points $z$ close to $0$ with $e^{1/z} = c$. How many are there with $|z| < \frac1{1000}$?

@@ -12,3 +12,13 @@ source:
   last: 439
 refutes: grp.series.false-series-class-passes-to-subgroups-without-subgroup-closure
 references: []
+requires:
+- atom: grp.series.eg-classes-of-groups
+  capability: read
+  reason: The witness identifies class 7 and its closure under quotients, which this example records and checks.
+- atom: grp.series.poly-x
+  capability: read
+  reason: The conclusion is tested by whether $S_3$ and its subgroup $A_3$ are poly-$\mathcal{X}$, so their definition is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The failure for $A_3$ is read from the factor $C_3$ in any subnormal series from $C_3$ to $1$, so the definition of such a series is needed.

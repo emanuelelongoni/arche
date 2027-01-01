@@ -28,9 +28,40 @@ references:
 - tech.induct-on-the-order
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Line F is Cauchy's theorem, so it supplies the subgroup $N$ needed by H once the prime $p$ of C is chosen.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It validates the first assertion of line H, that $N$ is normal because it is a subgroup of an abelian group.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: It lets the quotient $G/N$ used by E and H keep the abelian property required by the induction hypothesis.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It justifies line A by carrying the subgroup $Q$ of $G/N$ to the subgroup $L$ of $G$ containing $N$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It is the theorem behind line D, which counts the elements of $L$ from the subgroup $N\le L$ and the quotient order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It gives the quotient and its order used in lines E, G and H and in the count for line D.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It supplies the subgroup $N$ of order $2$ in $C_4$ that is used with $d=2$ to refute line G.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: Its list of the five subgroups of $V_4$ contains the three subgroups of order $2$ that refute line B.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'
   related_uses:
-  - The same lines, with "central" in place of "abelian" in H, prove [[grp.pgroups.subgroups-of-every-order]];
-    the lift in A and D is also the proof of [[grp.abelian.intermediate-subgroups]].
+  - The same lines, with "central" in place of "abelian" in H, prove [[grp.pgroups.subgroups-of-every-order]]; the
+    lift in A and D is also the proof of [[grp.abelian.intermediate-subgroups]].
+lean:
+  path: lean/Arche/Lessons/Sol/First/B03.lean
+  declaration: Arche.Lessons.Sol.First.B03.converse_of_lagrange_lines
+  scope: The content of lines C, F, H, E, A and D (each stated from what it uses), the theorem they prove for every
+    finite abelian group and every positive divisor, that V4 has exactly three subgroups of order 2 (against line
+    B), and a counterexample to line G. The remark that the order of the lines is forced is left out.

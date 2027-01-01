@@ -20,3 +20,19 @@ source:
   last: 390
 references:
 - grp.actions.class-size-is-centraliser-index
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The computation identifies the conjugacy class of $t_1$ as the set of all translations $t_b$ with $b \ne 0$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The text writes $C_G(t_1)$ for the elements commuting with $t_1$ and finds it to be the translation subgroup $T$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: 'It matches the class $\lbrace t_b : b \ne 0 \rbrace$ with the left cosets of $T$ and explains why both are infinite.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: The last part uses the centre $Z(G)$ and proves that its only element is $e$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It states that $aH=bH$ exactly when $a^{-1}b\in H$, which is the test used here for $f_{a,c}$ and $f_{a',c'}$.

@@ -25,12 +25,30 @@ references:
 - grp.foundations.false-one-sided-cancellation-suffices
 - grp.foundations.finite-cancellative-monoid
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Finiteness turns the injective maps sending $x$ to $ax$ and $x$ to $xa$ into surjective maps.
+- atom: grp.foundations.division-characterisation
+  capability: apply
+  reason: Once $aS=S$ and $Sa=S$ hold for every $a$, this theorem gives that the semigroup $S$ is a group.
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: Part (b) first observes that composition is associative, so $P$ is a finite non-empty semigroup to which part (a) applies.
+- atom: grp.foundations.group
+  capability: read
+  reason: The rest of part (b) uses that the group structure on $P$ has an identity element $u$ and an inverse $g$ for each $f$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: an injective translation of a finite set is onto.'
   related_uses:
   - 'Part (b) is the observation behind the historical remark under [[grp.foundations.finite-cancellative-monoid]]:
-    a finite set of permutations closed under composition is already a group. In the subgroup lesson it
-    becomes the finite subgroup test (`grp.foundations.finite-subgroup-test`): a finite non-empty subset
-    of a group closed under products is a subgroup. Exercise 14 gives a second proof of (a), through an
-    element equal to its own square.'
+    a finite set of permutations closed under composition is already a group. In the subgroup lesson it becomes
+    the finite subgroup test (`grp.foundations.finite-subgroup-test`): a finite non-empty subset of a group closed
+    under products is a subgroup. Exercise 14 gives a second proof of (a), through an element equal to its own square.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B18.lean
+  declaration: Arche.Lessons.Sol.L1.B18.first11
+  scope: A finite non-empty semigroup with both cancellation laws has an identity and inverses, a finite non-empty
+    set of bijections closed under composition contains the identity and inverses, and the operation returning the
+    second argument on two elements shows one-sided cancellation is not enough.

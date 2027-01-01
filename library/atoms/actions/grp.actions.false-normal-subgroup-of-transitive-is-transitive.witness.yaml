@@ -13,3 +13,22 @@ source:
 refutes: grp.actions.false-normal-subgroup-of-transitive-is-transitive
 references:
 - grp.permutations.a5-simple
+requires:
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The witness calls the action of $C_4$ on the four corners regular, the notion that gives it transitivity and faithfulness.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The two orbits of $\langle r^2 \rangle$ show that subgroup is not transitive, whose definition is that any point can be carried to any other.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The sets $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ are the orbits of $\langle r^2 \rangle$, and their being two shows the failure of transitivity.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $C_4$ is cyclic, this gives $C_4$ abelian, which the witness's normality reason uses.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $C_4$ is normal, so in particular $\langle r^2 \rangle$ is normal.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It defines a faithful action as one in which only the identity fixes every point, which is the faithfulness asserted for the action on the square's corners.

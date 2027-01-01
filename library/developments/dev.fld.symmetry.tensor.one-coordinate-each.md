@@ -5,6 +5,8 @@ status: draft
 commission: the reading "seen-from-itself" of the inquiry "symmetric-extension" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.symmetry.tensor.one-coordinate-each/checks/
 mathematics: dev.fld.symmetry.tensor.one-coordinate-each/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: lin.tensor.universal, capability: apply}
   - {atom: fld.symmetry.torsor, capability: apply}
@@ -117,6 +119,8 @@ For $X^3-3X+1$ there are three automorphisms, which move the roots around in a c
 
 So there are as many orbits as cases, and this is no accident. Your root can go to every other root, so each orbit contains pairs that begin with one fixed $r$. The automorphisms that fix $r$ permute the possible choices for mine. And [their orbits belong to the irreducible factors](/read/dev.fld.symmetry.relations.which-permutations) of the equation over $\mathbb{Q}(r)$.
 
+::live fld-symmetry/pairs
+
 What if roots coincide? Let $K$ have characteristic $2$, and let $b$ lie in an extension of $K$ and not in $K$, but $b^2$ in $K$. Then $X^2-b^2=(X-b)^2$ has only one root. There is nothing to choose, and still we have not met. In $K(b)\otimes_KK(b)$ the element $z=b\otimes1-1\otimes b$ is not $0$, for $1$ and $b$ are a basis of $K(b)$, and so $b\otimes1$ and $1\otimes b$ belong to a basis of the ring. But $z^2=b^2\otimes1-1\otimes b^2=0$. A homomorphism to a field makes your root and mine equal. In the ring they differ by something so small that its square is $0$.
 
 ::drills factors
@@ -186,6 +190,8 @@ Let $L/K$ be Galois, and let $S$ be the set of embeddings of $L$ over $K$ into a
 $$\begin{aligned}S\times G&\to S\times S,\\(x,g)&\mapsto(x,x\circ g)\end{aligned}$$
 
 is a bijection. In the square array of all pairs each $g$ has [its own places][^diagonals], one in each row and one in each column.
+
+::live fld-symmetry/pairs show=group
 
 [^diagonals]: ![diagonals]
   The pairs of points for a group with three elements. Dots of the same kind belong to the same $g$. They lie on diagonals: a dashed one that leaves the square at the top comes in again at the bottom. The main diagonal belongs to the identity.

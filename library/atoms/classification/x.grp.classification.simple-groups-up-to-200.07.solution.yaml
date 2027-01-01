@@ -30,6 +30,37 @@ references:
 - grp.permutations.a5-simple
 - grp.sylow.conjugacy
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: It supplies the counts $24$ five-cycles and $20$ three-cycles and the products of two disjoint transpositions used for the subgroups $V_i$ of order $4$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It gives a Sylow $2$-subgroup of $A_5$ order $4$ and a Sylow $3$-subgroup of $G$ order $9$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It makes every Sylow $2$-subgroup of $A_5$ conjugate to $V_5$, and the six Sylow $5$-subgroups conjugate.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It makes $g V_5 g^{-1}$ fix exactly $g(5)$, so that conjugate is $V_{g(5)}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives that the order of $(a, c^i)$ forces $c^i=e$ for an order equal to $5$ or a power of $2$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It makes $SZ$ a subgroup because $Z$ is central.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: It gives the order of $SZ$ as the product of the orders divided by the order of the intersection.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: It gives the kernel on $S$ order $9/3=3$ from the projection onto $C_3$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $K_0$, the kernel of the action on the Sylow $5$-subgroups, normal in $A_5$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: It forces $K_0$ to be trivial because $K_0$ is a proper normal subgroup of $A_5$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

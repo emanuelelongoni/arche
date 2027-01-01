@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-if-all-signs-plus" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.permanent.all-signs-plus/checks/
 mathematics: dev.lin.det.permanent.all-signs-plus/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,6 +51,8 @@ Let $r_1, \dots, r_n$ and $c_1, \dots, c_n$ be points, and let $a_{ij}$ be the n
 
 Such a drawing, with two kinds of points and with lines only between points of different kinds, is called a *bipartite graph*. The proof for the table works here too: when $\sigma$ is chosen, there are $a_{\sigma(j)j}$ lines to choose from for each $j$.
 
+::live lin-det/own-table show=count
+
 ::drills count
 
 ## What the signs were good for
@@ -87,6 +91,8 @@ For the table [they are $3$ and $-1$][^elsewhere].
 
 [^elsewhere]: Now put $0$ on the diagonal and $1$ everywhere else. The permanent counts the ways in which [nobody gets their own hat](/read/dev.comb.tally.exactly.what-overlaps). The determinant is $n - 1$ or $1 - n$. So for an even number of people the number of these ways is odd.
 
+::live lin-det/own-table show=signs
+
 ## Easy and hard
 
 A determinant of size $20$ needs [less than three thousand multiplications and divisions](/read/dev.lin.det.clever.seventy-seven-years), because slides change nothing. For the permanent this way is closed.
@@ -106,7 +112,7 @@ Sometimes one can be clever. If a determinant has the wrong signs for counting, 
 Here is a famous case. How many ways are there to cover a board with dominoes, each of which covers two neighbouring squares? Such a covering is called a *tiling*. A board with two rows and three columns has [three tilings][^three].
 
 [^three]: ![tilings]
-  The three tilings. The green squares are the black ones of the text.
+  The three tilings. The shaded squares are the black ones of the text.
 
 Colour the squares black and white like a chessboard. Each domino covers one black and one white square. So a tiling is a perfect matching between the black squares and the white ones. If there are as many black squares as white ones, the number of tilings is a permanent. If not, there is no tiling.
 
@@ -139,6 +145,8 @@ and $\det K = 1 \cdot (0 - i) - i\,(1 - i^2) = -i - 2i = -3i$. So there are thre
 :::
 
 For the whole chessboard $K$ has size $32$. The sum has $32!$ terms, a number with $36$ digits. But the determinant can be calculated with slides, and it says that there are exactly $12\,988\,816$ tilings.
+
+::live lin-det/board
 
 *A determinant is easy to calculate, because slides do not change it. If one can choose the entries so that all its terms other than $0$ are equal, one can use this to count something.*
 

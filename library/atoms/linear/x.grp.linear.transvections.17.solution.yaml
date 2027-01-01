@@ -45,6 +45,37 @@ references:
 - grp.permutations.minimal-transposition-length
 - tech.reduce-to-the-identity-by-generators
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The proof uses $g\in SL_2(F)$ as a matrix with rows $(a,b)$, $(c,d)$ satisfying $ad-bc=1$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: read
+  reason: It supplies the determinant expression for the condition $ad-bc=1$ satisfied by a matrix of $SL_2(F)$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The exclusion of $-I$ and $-t^{-1}$ as transvections uses the trace condition and the definition of a transvection.
+- atom: grp.linear.transvection-properties
+  capability: recognise
+  reason: The description of $h$ by rows $(1,\beta)$, $(0,1)$ in the basis $v,v'$ is recognised as the identity or a transvection through the basic properties of transvections.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: The step finding $v$ with $gv\notin\langle v\rangle$ uses that fixing every line forces a scalar matrix.
+- atom: grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension
+  capability: apply
+  reason: It gives the transvection $t$ with $t(gv)=v$ for the independent vectors $gv$ and $v$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 1 lets neighbouring factors of the same kind be merged when products of at most two or three elementary transvections are normalised.
+- atom: grp.linear.eg-diagonal-matrix-as-transvections
+  capability: apply
+  reason: It gives $\ell_e(g)\le4$ for a diagonal $g\ne I$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It supplies the orders of $SL_2(\mathbb F_3)$ and $SL_2(\mathbb F_5)$ behind the counts in part (a).
+- atom: grp.linear.eg-counting-transvections
+  capability: apply
+  reason: It supplies the count of transvections, which are the elements with $\ell=1$ in part (a).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for (a) and the conjectures; [[tech.reduce-to-the-identity-by-generators]]

@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks for the smallest $m$ such that $S_m$ has a suitable subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It asks for a subgroup isomorphic to $\mathrm{Dic}_3$.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The group $\mathrm{Dic}_3$ is the dicyclic group in question.

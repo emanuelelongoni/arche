@@ -50,10 +50,13 @@ const size = (o) => {
     c.height = Math.round(h * d);
     o.dirty = true;
   }
-  const narrow = w < 861;
-  const x0 = Math.max(w * 0.46, w * 0.04 + 590);
+  const narrow = w < 1001;
+  // The column of text is 38 per cent of the window wide, and at most 35rem.
+  const x0 = Math.max(w * 0.46, Math.min(w * 0.04 + 590, w * 0.42 + 104));
   Object.assign(o, { w, h, d, narrow });
-  o.r = narrow ? { x: 26, y: 40, w: w - 52, h: h - 72 } : { x: x0, y: h * 0.13, w: w - x0 - Math.max(24, w * 0.035), h: h * 0.74 };
+  // A phone held sideways has little height, so less of it is left empty.
+  const m = Math.min(40, h * 0.12);
+  o.r = narrow ? { x: 26, y: m, w: w - 52, h: h - 1.8 * m } : { x: x0, y: h * 0.13, w: w - x0 - Math.max(24, w * 0.035), h: h * 0.74 };
 };
 
 /** Where one is: whole numbers while a section is being read, in between while the next one comes up. `q` runs from 0 to 1 within it. */

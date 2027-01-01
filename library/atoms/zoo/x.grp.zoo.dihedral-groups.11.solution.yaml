@@ -30,10 +30,35 @@ references:
 - grp.zoo.dn-two-involutions
 - tech.compare-sizes-to-force-equality
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The relation $wzw=z^{-1}$ gives $z^k w=w z^{-k}$ for all $k$ through the power-of-a-conjugate formula.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The body shows that the set is closed under left multiplication by the generators and their inverses, so the description of the generated subgroup as all words gives the whole group.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The equal sizes of the two cosets make the bound $2n = |G| \le |\langle z\rangle| + |w\langle z\rangle| = 2d$ valid.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $z^n=e$, the criterion says the order $d$ of $z$ divides $n$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $\langle z\rangle$ has exactly $d$ elements when $z$ has order $d$.
+- atom: grp.zoo.dn-two-involutions
+  capability: apply
+  reason: With $x=w$ and $y=wz$ both of order $2$ and $xy=z$ of order $n$, the theorem gives $G\cong D_n$ and sends $\sigma$ to $w$ and $\rho$ to $z$.
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]] for the upper bound $2d$; [[tech.compare-sizes-to-force-equality]]
-    to turn $|G| = 2n$ into the exact order of $z$.'
+  - '[[tech.rewrite-to-a-normal-form]] for the upper bound $2d$; [[tech.compare-sizes-to-force-equality]] to turn
+    $|G| = 2n$ into the exact order of $z$.'
   related_uses:
   - 'The order of a group pinning down the orders of its generators in the same way: [[grp.classification.order-8]],
     where a group of order $8$ with an element of order $4$ is cut down to two presentations; [[grp.free.metacyclic-by-generators]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.order_pins_down
+  scope: 'All n at least 1, so including n = 1: normal forms, the order of z, w outside its powers, both orders
+    2, their product and generation, and an isomorphism from D_n sending the reflection to w and the rotation to
+    z. The remark on where the order hypothesis is used is not formalised.'

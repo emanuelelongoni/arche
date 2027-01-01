@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement assumes $N\trianglelefteq G$ and asks for $H\le N$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The coprimality hypothesis is between $[G:N]$ and the order of $H$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis makes $H$ a finite subgroup, so its order can be compared with $[G:N]$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The deduction speaks of a permutation of odd order in $S_n$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The deduction asks to show that such a permutation is even.

@@ -5,15 +5,15 @@ status: draft
 body: |-
   *The statement*
 
-  Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $S$ be a Sylow $p$-subgroup of $G$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then:
+  Let $p$ be a prime, let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $S$ be a Sylow $p$-subgroup of $G$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then:
 
   1. $n_p = [G : N_G(S)]$, so $n_p$ divides $|G|$;
   2. $n_p \equiv 1 \pmod p$;
   3. $[G : S] = n_p \cdot [N_G(S) : S]$ and $[G : S] = m$, so $n_p$ divides $m$.
 
-  *What each part needs*
+  *How each part is proved*
 
-  Part 2 does not need the conjugacy theorem; parts 1 and 3 do. Part 2 is stated apart, with its own proofs, as [[grp.sylow.number-is-one-modulo-p]]. Parts 1 and 3 need [[grp.sylow.conjugacy]], which makes the Sylow $p$-subgroups a single orbit of $G$ under conjugation. The equality $[G:S] = m$ in part 3 is [[grp.sylow.maximal-has-full-order]].
+  Part 2 has a proof that does not use the conjugacy theorem, and it is stated apart, with its own proofs, as [[grp.sylow.number-is-one-modulo-p]]. The formula in part 1 says the same as conjugacy, because $[G : N_G(S)]$ is the size of the orbit of $S$ under conjugation. Parts 1 and 3 are proved from [[grp.sylow.conjugacy]], which makes the Sylow $p$-subgroups a single orbit of $G$ under conjugation. The equality $[G:S] = m$ in part 3 is [[grp.sylow.maximal-has-full-order]].
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 144
@@ -37,8 +37,8 @@ relations:
   reason: That statement is part 2 alone, separated because it does not use conjugacy.
 - relation: uses
   target: grp.sylow.conjugacy
-  reason: Parts 1 and 3 count the orbit of S under conjugation, and conjugacy says that this orbit is
-    every Sylow p-subgroup.
+  reason: Parts 1 and 3 count the orbit of S under conjugation, and conjugacy says that this orbit is the set
+    of all Sylow p-subgroups.
 - relation: uses
   target: grp.sylow.maximal-has-full-order
   reason: It gives |S| = p^n, hence [G:S] = m in part 3.
@@ -49,13 +49,11 @@ requires:
 - atom: grp.cosets.normaliser
   capability: read
   reason: Parts 1 and 3 are stated with the normaliser of S and its index.
-title: The number of Sylow subgroups
-gist: The Sylow p-subgroups number the index of the normaliser of one of them, which is a divisor of m
-  and is 1 modulo p.
+title: The number of Sylow p-subgroups
+gist: The Sylow p-subgroups number the index of the normaliser of one of them, which is 1 modulo p and divides m, the largest divisor of the order of the group that p does not divide.
 parts:
 - id: statement
   title: The statement
 - id: needs
-  title: What each part needs
-  reason: The congruence holds before conjugacy is known and the two index statements do not, which is
-    why the congruence has its own atom.
+  title: How each part is proved
+  reason: The congruence has a proof that does not use conjugacy, and the formula for the number as an index is equivalent to conjugacy, which is why the congruence is stated apart.

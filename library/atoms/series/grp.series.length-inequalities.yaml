@@ -24,6 +24,19 @@ references:
 - x.grp.series.chief-series.17
 - x.grp.series.jordan-holder.10
 - x.grp.series.krull-remak-schmidt.10
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Every part compares some quantity with the composition length $l(G)$ or speaks of the composition factors of $G$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 1 bounds the length of a chain of subgroups each of which is subnormal in $G$.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Parts 3 and 4 involve the chief length $\operatorname{cl}(G)$ and the chief factors of $G$.
+- atom: grp.series.krull-remak-schmidt
+  capability: read
+  reason: The number $r(G)$ in part 4 counts the factors of a Remak decomposition, which this theorem shows to be the same for all of them.
 relations:
 - relation: uses
   target: grp.series.chief-factor-structure

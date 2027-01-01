@@ -28,3 +28,22 @@ source:
 references:
 - grp.free.infinite-dihedral-presentation
 - grp.free.von-dyck
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The entry identifies a homomorphism from $C_2$ with the image of its generator and tests an extension by $x^2=e$ and $xy=yx$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The multiplication of $(s,e)$ and $(e,t)$ in $V_4=C_2\times C_2$, and the construction of maps into it, use the componentwise product of the direct product.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: read
+  reason: The alternating-word description of $P$ and its unique normal forms are the substance of this case.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem provides the homomorphism from $P$ to $K$ for every pair with $x^2=y^2=e$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The count of square roots of $e$ and the explicit noncommuting transposition pair are computed in the symmetric group $S_3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The closing answer that a third group $P'$ is isomorphic to $P$ uses the notion of an isomorphism matching the copies.

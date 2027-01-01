@@ -16,3 +16,19 @@ source:
   last: 144
 references:
 - grp.solvable.false-solvable-has-normal-sylow-subgroup
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis that $G$ is solvable uses the definition of a solvable group through an abelian series.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Statement 2 uses the subgroup $G^{(n-1)}$ and the derived length $n$, both defined by the derived series.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Statements 2 and 3 assert that a subgroup is characteristic, so invariance under every automorphism is needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Statements 1 and 3 describe the subgroup as elementary abelian, so the definition of an elementary abelian $p$-group is needed.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Statement 1 quantifies over minimal normal subgroups, so the reader must know that these are non-trivial normal subgroups with no smaller non-trivial normal subgroup.

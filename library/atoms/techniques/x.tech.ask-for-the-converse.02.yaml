@@ -14,3 +14,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The question speaks of every left coset of $H$ and right cosets $Hk$, so the notion and notation of cosets are needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asks whether $H$ is normal in $G$, whose defining conjugation condition is the claim being tested.

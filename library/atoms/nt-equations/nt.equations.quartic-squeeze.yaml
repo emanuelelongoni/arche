@@ -17,6 +17,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The argument works with the degree-four polynomial $f=X^4+aX^3+bX^2+cX+d$ and asks whether it is the square of a polynomial over the rationals.
+- atom: ring.poly.evaluation
+  capability: read
+  reason: The condition $y^2=f(x)$ means that the polynomial $f$ is evaluated at the integer $x$.
 relations:
 - relation: generalises
   target: x.nt.diophantine.squeeze

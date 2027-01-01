@@ -17,6 +17,22 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.false-unique-maximal-is-greatest
 - grp.pgroups.burnside-basis
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It describes the subgroups of a cyclic group and their containment by order, giving the chain of proper subgroups when the order is $p^k$ and the subgroups of orders $n/p$ and $n/q$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of a subgroup divide $n$, so a subgroup containing subgroups of orders $n/p$ and $n/q$ has order divisible by their least common multiple $n$.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: It shows that the subgroups $\langle g^2\rangle$ and $\langle g^3\rangle$ have join $\langle g\rangle$, so under an isomorphism with $\mathbb{Z}$ the subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have no common proper supergroup.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The argument uses that every proper subgroup lies in the greatest proper subgroup $M$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the definition used when $G = \langle g \rangle$ is concluded to be cyclic.
 annotations:
   technique_note:
   - None from the registry. The key step reads "greatest" as "contains every proper subgroup", applies

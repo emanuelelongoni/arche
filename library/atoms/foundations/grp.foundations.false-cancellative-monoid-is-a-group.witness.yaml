@@ -12,3 +12,18 @@ source:
   last: 520
 refutes: grp.foundations.false-cancellative-monoid-is-a-group
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The non-negative integers $0, 1, 2, \dots$ under addition are checked to be a monoid with identity $0$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The absence of an inverse for $1$ has to be seen to contradict the group requirement that every element have an inverse.
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: state
+  reason: The verification that $m+x=m+y$ implies $x=y$ supplies the cancellation condition whose finiteness hypothesis the witness omits.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.cancellative_monoid_not_group
+  scope: The natural numbers under addition are a monoid with both cancellation laws in which 1 has no inverse,
+    translation by 1 is injective and misses 0, and the multiples of 1 never repeat.

@@ -13,6 +13,16 @@ source:
 references:
 - grp.abelian.false-converse-infinite
 - grp.abelian.false-converse-of-lagrange-nonabelian
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Commutativity of $G$ is the hypothesis that makes the converse of Lagrange's theorem true here.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The number $d$ ranges over the positive divisors of the order $|G|$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The theorem asserts that a subgroup of $G$ with exactly $d$ elements exists.
 relations:
 - relation: contrasts-with
   target: grp.cosets.lagrange

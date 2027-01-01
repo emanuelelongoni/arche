@@ -24,3 +24,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Each part asks which of the three defining properties of an equivalence relation holds, so reflexive, symmetric and transitive must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (f) uses the order $|x|$ of an element of a group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (i) asks whether $H$ is isomorphic to $K$, using the notion of isomorphic groups.

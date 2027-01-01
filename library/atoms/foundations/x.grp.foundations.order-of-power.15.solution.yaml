@@ -22,9 +22,31 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.permutations.order-from-cycle-type
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The witness takes the residue $1$ modulo $2$ under addition with $|a| = 2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness distinguishes $a^2 = e$ of order $1$ from $|a| = 2$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The verification that step (1) is correct uses the theorem for powers of commuting elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The verification of step (5) uses the criterion for a power to be the identity.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Correctness of step (5) also uses the defining property of the least common multiple $L$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], whose move states the hypothesis step (4) assumes.'
   related_uses:
-  - '[[grp.foundations.order-of-commuting-product]]; [[grp.permutations.order-from-cycle-type]], where
-    the cycles are disjoint and the hypothesis holds.'
+  - '[[grp.foundations.order-of-commuting-product]]; [[grp.permutations.order-from-cycle-type]], where the cycles
+    are disjoint and the hypothesis holds.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.sol15
+  scope: 'The claim is false, with both witnesses, and what the argument does prove: the order of ab divides the
+    lcm, with equality when the powers of a and of b share only the identity. The commentary on the steps of the
+    argument is not formalised as such.'

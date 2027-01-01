@@ -13,3 +13,16 @@ source:
 references:
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.pgroups.order-p-cubed
+  capability: read
+  reason: The classification of groups of order $p^3$ identifies the two non-abelian groups that the false claim compares with $D_4$ and $Q_8$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The pattern mentions a cyclic subgroup of index $p$, so the meaning of cyclic is part of the asserted shape.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition of index gives meaning to the subgroup having index $p$.
+- atom: grp.products.complement
+  capability: read
+  reason: The definition of a complement is needed to understand the asserted complement in the first of the two shapes.

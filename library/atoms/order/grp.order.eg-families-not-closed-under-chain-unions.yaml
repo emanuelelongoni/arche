@@ -13,3 +13,16 @@ source:
   first: 449
   last: 455
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The argument that $\mathbb{Q}$ is not cyclic, and that the subgroups $\tfrac{1}{n!}\mathbb{Z}$ belong to the family, uses the definition of a cyclic group.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The subgroups $\tfrac{1}{n!}\mathbb{Z}$ are said to form a chain, so the poset meaning of chain is used here.
+- atom: grp.order.supremum
+  capability: read
+  reason: The claim that an upper bound of this chain among cyclic subgroups would contain $\mathbb{Q}$ uses the notion of an upper bound.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: read
+  reason: The finite subgroups $P_n$ and their infinite union $P$ in the second bullet are the finite layers and union of the Prüfer group.

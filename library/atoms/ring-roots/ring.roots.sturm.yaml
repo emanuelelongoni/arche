@@ -13,3 +13,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.simple
+  capability: read
+  reason: The hypothesis that $f$ has no multiple complex roots means that all its roots are simple.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The list begins with $f_1=f'$, so the formal derivative of $f$ is part of the construction.
+- atom: ring.poly.division
+  capability: read
+  reason: The sequence uses division with remainder $f_{i-1}=q_if_i-f_{i+1}$ and the inequality $\deg f_{i+1}<\deg f_i$.

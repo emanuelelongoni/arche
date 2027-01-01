@@ -29,3 +29,19 @@ source_proof_group:
 references:
 - grp.products.coproduct-of-abelian-groups
 - x.grp.products.direct-product.10
+requires:
+- atom: grp.products.product-commutative-associative.proof-swap-coordinates
+  capability: read
+  reason: The comparison sets the direct proof that writes the isomorphisms down beside the universal-property proof, so the direct proof must be read.
+- atom: grp.products.product-commutative-associative.proof-by-universal-property
+  capability: read
+  reason: The comparison describes the proof that checks the universal property and lets uniqueness produce the isomorphism, so that proof must be read.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct proof is said to need nothing but the definition, which is the external direct product on pairs.
+- atom: grp.products.product-universal-property
+  capability: read
+  reason: The universal-property proof verifies the universal property and uses uniqueness of the induced maps, so that theorem is needed.
+- atom: x.grp.products.direct-product.10
+  capability: read
+  reason: The sketched associativity route uses the three-factor version of part (a), which is part (a) of this exercise, while the comparison contrasts that route with part (b) of the exercise.

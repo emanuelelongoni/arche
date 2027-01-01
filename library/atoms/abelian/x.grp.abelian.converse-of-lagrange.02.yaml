@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2\times C_2\times C_2$ is an iterated direct product.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question counts subgroups of order $2$ and of order $4$.

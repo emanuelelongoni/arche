@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Every part of the question concerns Sylow $p$-subgroups and their numbers.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The symbols $n_p(G)$ and $n_q(G)$ denote the numbers of Sylow subgroups as in the counting theorem.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks whether any two Sylow $p$-subgroups are isomorphic as groups.

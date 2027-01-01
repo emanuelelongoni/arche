@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: apply
+  reason: The proof uses the order bound $|T(\varphi)|\le C\|\varphi\|_N$, support, and derivatives of distributions and of $\delta$.
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Taylor's formula supplies the estimate $|\partial^\beta\varphi(x)|\le C_1|x|^{N+1-|\beta|}$ near $0$.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The derivatives of $\chi(x/\varepsilon)$ of order $k$ are bounded by $C_2\varepsilon^{-k}$.
+- atom: ana.linearise.product
+  capability: apply
+  reason: The product rule gives the derivative bounds for $\varphi_\varepsilon(x)=\varphi(x)\chi(x/\varepsilon)$.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: A cutoff test function $\chi$ equal to $1$ near $0$ and $0$ outside the ball of radius $2$ is needed.
 proves: ana.distributions.point
 parts:
 - id: idea

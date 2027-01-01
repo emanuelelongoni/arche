@@ -16,6 +16,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Part (a) asks for the entropy of a single digit of the row, and part (c) compares code length with entropy.
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Part (b) asks for a prefix code of the rows of $3m$ digits and its least average length.
+- atom: prob.entropy.blocks
+  capability: read
+  reason: Part (c) asks why the answer does not contradict the statement about coding many independent letters together, so that linked statement must be understood.
 exercises:
 - atom: prob.entropy.blocks
   capability: apply

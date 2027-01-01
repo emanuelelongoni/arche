@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms from $\mathbb{Z}/12$ to $\mathbb{Z}/18$ and from $\mathbb{Z}/m$ to $\mathbb{Z}/n$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The groups $\mathbb{Z}/12$, $\mathbb{Z}/18$, $\mathbb{Z}/m$ and $\mathbb{Z}/n$ are the groups of residues, and where each sends $1$ refers to the element $1$.

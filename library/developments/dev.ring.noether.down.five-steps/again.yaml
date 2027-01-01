@@ -1,0 +1,22 @@
+- part: An example, almost
+  ask: In which group does every way down end and some way up not? Why does it give no ring with $1$?
+  say: The fractions $\frac a{2^n}$ modulo the integers. Given $a$ and $b$, some $2^n$ kills $a$, and $b = 2^nc$ for
+    some $c$. So $ab = (2^na)c = 0$. All products are $0$, and no element can act as a $1$ on $\frac12$.
+- part: Every element shows its colours
+  ask: Why does an element of an Artinian ring that kills only $0$ have an inverse?
+  say: $(a) \supseteq (a^2) \supseteq \cdots$ ends, so $a^k = a^{k+1}r$. Cancel $a$ again and again. This leaves $1 = ar$.
+- part: Cut the ring into layers
+  ask: Maximal ideals have the product $0$. Why are the ways up and the ways down in the ring then the same question?
+  say: The products of the first ones cut the ring into layers, and each layer is a vector space over a field $R/M_k$. In a vector space both questions ask whether the dimension is finite. A way in a layer comes from a way in the ring,
+    so either condition on the ring makes every layer finite-dimensional. And each step in the ring shows in some layer, so then
+    the sum of the dimensions is a bound for all chains.
+- part: Where does the product come from?
+  ask: How does one find maximal ideals with the product $0$ in an Artinian ring?
+  say: Take a product $I$ of maximal ideals that contains no smaller one. Then $I^2 = I$, and $MI = I$, so $I$ lies in every
+    maximal ideal $M$. If $I \ne 0$, take $J$ with $JI \ne 0$ that contains no smaller ideal of this kind, and $a$ in $J$ with $aI \ne 0$. As $(aI)I = aI$,
+    we get $aI = J$, so $a = ab$ with some $b$ in $I$. But $b$ lies in all maximal ideals, so $1 - b$ has an inverse, and $a = 0$. This is a
+    contradiction.
+- part: Points, thin and thick
+  ask: What happens to the ring $\mathbb{C}[x]/(x^2 - c)$ when $c$ becomes $0$?
+  say: Two points become one thick point. There is one maximal ideal instead of two, but the longest chains of ideals still
+    have two steps.

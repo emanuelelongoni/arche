@@ -27,11 +27,11 @@ references:
 - grp.cosets.subgroup-times-normal
 annotations:
   technique_note:
-  - None from the registry. The solution applies [[grp.cosets.index-of-intersection-divides]] twice and
-    multiplies the two identities.
+  - None from the registry. The solution applies [[grp.cosets.index-of-intersection-divides]] twice and multiplies
+    the two identities.
   related_uses:
-  - The two-subgroup identity in [[grp.cosets.eg-lcm-and-gcd-in-z]]; Exercise 11 has the same two-step
-    shape for the bound.
+  - The two-subgroup identity in [[grp.cosets.eg-lcm-and-gcd-in-z]]; Exercise 11 has the same two-step shape for
+    the bound.
 requires:
 - atom: grp.cosets.poincare
   capability: apply
@@ -45,3 +45,9 @@ requires:
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
   reason: The product of a subgroup with a normal subgroup is a subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.poincare12
+  scope: 'Both parts proved for all groups and finite-index subgroups: the index identity and the divisibility under
+    the two product-subgroup hypotheses, and divisibility when AB = BA and C is normal. The closing pointer to a
+    counterexample atom is left out.'

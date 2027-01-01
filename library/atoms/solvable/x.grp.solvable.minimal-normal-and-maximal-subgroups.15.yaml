@@ -17,3 +17,34 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The group $G$ is assumed finite solvable throughout.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action is assumed faithful, which the permutation representation records through its kernel.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action on $X$ is assumed primitive and $|X| \ge 2$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The point stabiliser is named $M = G_x$ and appears also as $N \cap G_y$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) are about minimal normal subgroups and their action.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (a) asks that $N$ be an elementary abelian $p$-group.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Part (b) regards the elementary abelian group $N$ as a vector space over $\mathbb{F}_p$.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part (a) defines regular as transitive with all stabilisers $N \cap G_y$ trivial.
+- atom: lin.maps.linear
+  capability: read
+  reason: Part (b) requires $c$ to be an invertible $\mathbb{F}_p$-linear map and part (c) uses invertible linear maps $h$.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: Parts (b) and (c) concern groups of affine maps $v \mapsto c(v) + b$ of $V$.

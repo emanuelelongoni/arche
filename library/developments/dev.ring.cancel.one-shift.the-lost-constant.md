@@ -4,6 +4,8 @@ title: What if $ab=1$, but $ba$ is not $1$?
 status: draft
 commission: the reading "what-one-sided-inverse-allow" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.one-shift.the-lost-constant/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ $$\begin{aligned} ae &= a - (ab)a = 0 , \\ eb &= b - b(ab) = 0 , \\ e^2 &= e(1 -
 These three equations do most of the work on this page. For the polynomials, $e = 1 - JD$ takes $f$ to $f - \int_0^x f'$, and this is the constant $f(0)$. So $e$ sends $3x^2 + 5$ to $5$. The map that picks out the lost constant is an element of the ring.
 
 One can see it on [a ladder][^ladder]. Let the rungs be the polynomials $1$, $x$, $\tfrac{x^2}{2}$, $\tfrac{x^3}{6}$ and so on, $\tfrac{x^k}{k!}$ in general. Differentiating goes down one rung, and integrating goes up one. Up and then down is no change. But whoever goes down from the lowest rung falls to $0$, and no way leads back. The element $e$ keeps the lowest rung and sends all others to $0$.
+
+::live ring-cancel/own-word show=ladder
 
 [^ladder]: ![ladder]
   $J$ climbs and $D$ descends. From the lowest rung $D$ leads to $0$.
@@ -114,7 +118,7 @@ The $n \times n$ matrices have dimension $n^2$. There is no room for infinitely 
 
 $$\begin{pmatrix} 0 & 1 & 0 & \cdots \\ 0 & 0 & 1 & \cdots \\ 0 & 0 & 0 & \cdots \\ \vdots & \vdots & \vdots & \end{pmatrix} , \quad \begin{pmatrix} 0 & 0 & 0 & \cdots \\ 1 & 0 & 0 & \cdots \\ 0 & 1 & 0 & \cdots \\ \vdots & \vdots & \vdots & \end{pmatrix} .$$
 
-If one cuts out the upper left corner of the size $n \times n$ from each, the corner of $D$ times that of $J$ is no longer $1$. [The last one on the diagonal is missing][^cut].
+If one cuts out the upper left corner of the size $n \times n$ from each, with $n \ge 1$, the corner of $D$ times that of $J$ is no longer $1$. [The last one on the diagonal is missing][^cut].
 
 [^cut]: ![cut]
   The products of the two corners of size four: on the left the corner of $D$ times that of $J$, on the right in the other order. The dots are zeros. Now each lacks a $1$.
@@ -139,6 +143,8 @@ What is $eaxbe$? Does it give the coefficient $3$?
 $eabe = e$ and $ea(ba)be = e(ab)(ab)e = e$, but $ea(b^2a)be = e(ab)b(ab)e = ebe = 0$. So $eaxbe = 2e + 3e = 5e$. The coefficient of $ba$ is there, but that of $1 = b^0a^0$ has crept in. So one begins with the terms that have the fewest $a$'s, reads them off, takes them away, and goes on.
 :::
 
+In general let $j$ be the smallest number of $a$'s in the terms that are left. Put $ea^i$ in front and $b^je$ behind. A term with more than $j$ $a$'s becomes $0$, because after $a^lb^j = a^{l - j}$ an $a$ stands before $e$. A term $b^ka^j$ becomes $ea^ib^ke$, and this is $0$ for $k \ne i$, because $eb = 0$ and $ae = 0$. What remains is $e$ times the coefficient of $b^ia^j$.
+
 In this way every coefficient can be read off, whatever $a$ and $b$ are. So a sum of the $b^ia^j$ is $0$ only if all its coefficients are $0$.
 
 :::atom ring.cancel.one-shift | One way to be invertible on one side
@@ -154,6 +160,8 @@ The [homomorphism][^hom] sends $b^ia^j$ to $b'^ia'^j$. There is no other choice.
 So whoever has understood differentiation and integration of real polynomials has understood every pair with $ab = 1$ and $ba \ne 1$ in an algebra over the real numbers, as far as sums of products of $a$ and $b$ are concerned. What is lost need not be a single constant: $J^2D^2$ loses the constant and the linear term. But the pair $D^2, J^2$ still follows the rules of $D$ and $J$.
 
 ::drills coefficients
+
+::live ring-cancel/own-word show=rule
 
 :::write whole-proof proof | One too many, with nothing in front of you
 Let $a$ be an element of a ring that has a right inverse $b$, but is not a unit. Prove that $a$ has infinitely many right inverses. Do not assume that $1 + 1 \ne 0$.

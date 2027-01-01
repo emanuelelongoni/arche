@@ -24,6 +24,22 @@ references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.centre-nontrivial
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre $Z(G)$ is used as a subgroup of every $C_G(a)$ because its elements commute with $a$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centralisers $C_G(a)$ and their indices enter the assumption and the class equation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Lagrange''s theorem gives $|G| = [G : C_G(a)] \cdot |C_G(a)|$ and makes $|Z(G)|$ divide $|C_G(a)|$.'
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: 'The class equation $|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)]$ shows that $p$ divides $|Z(G)|$.'
+- atom: grp.actions.cauchy.proof-induction-with-the-class-equation
+  capability: read
+  reason: Its Case 2 is thereby shown to occur only for abelian $G$, while the non-abelian case goes to Case 1.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]].'

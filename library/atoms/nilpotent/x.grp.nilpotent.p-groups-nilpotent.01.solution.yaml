@@ -20,6 +20,31 @@ references:
 - grp.nilpotent.eg-order-sixteen-by-class
 - grp.pgroups.order-p-cubed
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The answer computes the centres of $D_4$ and $Q_8$ and uses that an abelian group is its own centre.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The orders $1,8$ and $1,2,8$ are the orders of the terms of the upper central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The classes $1$ and $2$ reported in the answer are instances of the nilpotency class defined there.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The computation in $D_4$ uses its rotations and reflections to decide which elements commute.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The subgroup $\lbrace\pm1\rbrace$ is the centre of the quaternion group as defined there.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: In both $D_4$ and $Q_8$ the quotient by the centre has order $4$, so this theorem makes it abelian.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: This theorem tells us that there are three abelian groups of order $p^3$ and two non-abelian ones.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: With $n=3$ it gives class at most $2$ for the non-abelian groups of order $p^3$.
 annotations:
   technique_note:
   - None from the registry. The answers are read off the definition of the upper series and the class

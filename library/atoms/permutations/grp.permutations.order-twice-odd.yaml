@@ -16,6 +16,25 @@ source:
   last: 163
 references:
 - grp.permutations.false-order-four-times-odd
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses on an element of order $2^a$ and on $t$ of order $2$ use the order of an element.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The map $\lambda(g)$ in the definition of $K$ is the left translation of the regular representation.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: read
+  reason: Being an even permutation of the finite group $G$ uses the sign of a permutation of an arbitrary finite set.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The set $K$ is asserted to be a normal subgroup of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion includes the value $2$ of the index of $K$ in $G$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The final clause describes $\lambda(t)$ as a product of $2k + 1$ disjoint transpositions.
 relations:
 - relation: uses
   target: grp.permutations.sign-of-a-cycle

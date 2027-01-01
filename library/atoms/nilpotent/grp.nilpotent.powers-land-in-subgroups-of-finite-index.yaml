@@ -12,6 +12,19 @@ source:
   last: 201
 references:
 - grp.nilpotent.false-powers-without-subnormality
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis on $H$ is that it is subnormal in $G$, which is the notion the theorem applies to.
+- atom: grp.cosets.index
+  capability: read
+  reason: The exponent is the finite index $[G:H]=n$ in the statement.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The second assertion concerns every subgroup of finite index in a nilpotent group.
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: The assertion for nilpotent groups follows because every subgroup of a nilpotent group is subnormal.
 relations:
 - relation: uses
   target: grp.nilpotent.subgroups-subnormal

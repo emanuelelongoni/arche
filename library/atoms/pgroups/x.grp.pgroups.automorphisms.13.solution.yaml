@@ -25,6 +25,25 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.automorphism-of-order-p
 - grp.pgroups.false-aut-of-abelian-is-abelian
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: If $G$ is cyclic, the text uses that $\operatorname{Aut}(G)$ is isomorphic to a group of units of a ring $\mathbb{Z}/m$, hence is abelian.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It gives an internal direct product $\langle x_1\rangle\times\langle x_2\rangle\times B$ with $x_1,x_2\ne e$ when $G$ is not cyclic.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Every element has a unique expression $x_1^m x_2^l c$ with $m$ modulo $p^{a_1}$ and $l$ modulo $p^{a_2}$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $w=x_2^{p^{a_2-1}}$ has order $p$ because $x_2$ has order $p^{a_2}$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The congruences for $m$ and $l$ make $w^m$ and $x_1^{m+l}$ depend only on the stated residues.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formulas for $\alpha$, $\beta$ and their inverses are checked by adding exponents.
 annotations:
   technique_note:
   - None from the registry beyond writing the two maps on a decomposition; the idea is to shear in two

@@ -17,6 +17,22 @@ techniques: []
 references:
 - grp.classification.order-up-to-7
 - grp.nilpotent.false-upper-series-reaches-1-or-g
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It supplies the quotient relation making the centre of $G/Z_k$ equal to $Z_{k+1}/Z_k$ and the stalling used to choose $Z_k$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It gives that a group of order at most $5$ is abelian and identifies the non-abelian group of order $6$ that can remain.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the strict inclusions into $\lvert Z_1 \rvert \ge 2$, $\lvert Z_2 / Z_1 \rvert \ge 2$ and $\lvert G \rvert = \lvert Z_k \rvert \cdot \lvert G / Z_k \rvert$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: For the example it gives $Z_1 = \langle r^6 \rangle$ of order $2$ in $D_{12}$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: It identifies $D_{12}/\langle r^3\rangle$ as dihedral of order $6$ with trivial centre, so the series stops at $Z_2$.
 annotations:
   technique_note:
   - None from the registry. A bound by orders, factor by factor along the upper series, and then a witness

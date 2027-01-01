@@ -13,3 +13,13 @@ source:
 refutes: grp.zoo.false-conjugate-in-sn-means-conjugate-in-an
 references:
 - grp.zoo.a4-elements-and-classes
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The theorem puts $(1\,2\,3)$ and $(1\,3\,2)$ in different classes $K$ and $K'$ of $A_4$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Different conjugacy classes mean that $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate inside $A_4$.
+- atom: grp.permutations.cycle-type
+  capability: recognise
+  reason: Both $(1\,2\,3)$ and $(1\,3\,2)$ are 3-cycles, so the definition of cycle type shows they have the same type.

@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts maps from $A_5$ to $C_{60}$ that preserve multiplication, which is what a homomorphism is.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The symbol $A_5$ denotes the alternating group of even permutations of five points.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The symbol $C_{60}$ denotes the cyclic group of order $60$, the target of the homomorphisms counted.

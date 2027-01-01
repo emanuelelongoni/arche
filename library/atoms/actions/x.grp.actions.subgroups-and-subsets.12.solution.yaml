@@ -26,6 +26,31 @@ references:
 - grp.sylow.order-pq
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation preserves cycle type, so the three elements of type $(2,2)$ form a whole conjugacy class, which makes $V$ normal and rules out carrying $(1\,2)(3\,4)$ to $(1\,2)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a cycle relabels its entries, giving the forms $(\sigma 1\,\sigma 2)$ and $(\sigma 3\,\sigma 4)$ used when conjugating $W$ by $\sigma$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The theorem embeds $N/C$ in $\mathrm{Aut}(V)$ and identifies the automorphisms obtained by conjugation from the normaliser.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: A class with $3$ elements in $S_4$ gives a centraliser of order $24/3 = 8$, and a class with $6$ elements gives $24/6 = 4$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The computation $N_{S_4}(V) = S_4$ uses the definition of the normaliser as the elements carrying a subgroup onto itself.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The sets called $C_{S_4}(V)$ and $C_{S_4}(W)$ are centralisers, so the elements commuting with every element of the subgroup are needed.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: apply
+  reason: The stated class sizes $3$ and $6$ for $(1\,2)(3\,4)$ and $(1\,2)$ are the conjugacy-class sizes in $S_4$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An automorphism of $V$ fixes the identity and is determined by its permutation of the other three elements, giving the bound $3! = 6$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.conjugate-by-relabelling]].'

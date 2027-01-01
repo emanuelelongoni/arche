@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks about non-zero subgroups of the additive group $\mathbb{Q}$ and about subgroups of $C_{p^k}$ that have a complement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_{p^k}$ denotes a cyclic group, whose subgroups are the object of part (b).
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts ask which subgroups have a complement, so the defining conditions of a complement are needed.

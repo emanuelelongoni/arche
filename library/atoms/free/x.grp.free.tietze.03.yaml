@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is specified by the presentation $\langle a, b \mid ab = ba,\ a^2 = b^3 \rangle$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Asking for one element that generates the group uses the definition of a cyclic group.

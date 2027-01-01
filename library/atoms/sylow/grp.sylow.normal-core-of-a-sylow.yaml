@@ -13,6 +13,19 @@ source:
   first: 135
   last: 141
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem starts with a Sylow $p$-subgroup $S\in\mathrm{Syl}_p(G)$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The normal subgroup $K$ is defined as the core $\bigcap_{g\in G}gSg^{-1}$ of $S$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion says that $K$ is a normal $p$-subgroup of $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final clause draws a conclusion about $G$ not being simple.
 relations:
 - relation: uses
   target: grp.actions.n-factorial

@@ -19,3 +19,19 @@ source_proof_group:
 - grp.foundations.no-proper-subgroups.proof-every-power-generates
 references:
 - grp.cosets.lagrange
+requires:
+- atom: grp.foundations.no-proper-subgroups.proof-any-element-generates
+  capability: reconstruct
+  reason: This is the subgroup-list proof described as reading the answer off the list of subgroups of a cyclic group.
+- atom: grp.foundations.no-proper-subgroups.proof-every-power-generates
+  capability: reconstruct
+  reason: This is the coprime-exponent proof described as turning the condition on non-identity powers into the condition that every $k<n$ is coprime to $n$.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: The comparison says the coprime-exponent proof uses the formula for the order of a power to obtain the coprimality condition.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: The comparison says the subgroup-list proof needs the main theorem listing the subgroups of a cyclic group.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: read
+  reason: The comparison also says the subgroup-list proof needs the infinite case of that subgroup list.

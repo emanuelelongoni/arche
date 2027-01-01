@@ -1,0 +1,27 @@
+id: x.set.complex.machin
+kind: problem
+cluster: set-complex
+status: draft
+title: Machin’s angles
+gist: A product of complex numbers with whole coordinates proves an exact relation between three angles.
+body: |-
+  Let $\alpha$ be the angle of $5+i$ and $\beta$ the angle of $239+i$, both between $0$ and a right angle.
+
+  (a) Calculate $(5+i)^4$ and compare it with $(1+i)(239+i)$.
+
+  (b) Show that $4\alpha-\beta$ is exactly half a right angle.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.turn
+  capability: read
+  reason: A product adds angles.
+exercises:
+- atom: set.complex.turn
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- length

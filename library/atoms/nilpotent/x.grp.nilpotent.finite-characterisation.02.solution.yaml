@@ -25,6 +25,22 @@ references:
 - grp.nilpotent.subgroups-split-over-primes
 - tech.compute-order-as-lcm
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table counts elements by their order and uses $|x|$ in the formula for a product, so the meaning of the order of an element is required.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives $|(x,y)|=\mathrm{lcm}(|x|,|y|)$ and hence the product rule when the two orders are powers of different primes.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: The cyclic counts such as $1,2,6$ for $C_9$ and $1,4$ for $C_5$ come from the number of elements of each order in a cyclic group.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies the numbers $1,5,2$ of elements of orders $1,2,4$ in $D_4$ used to form the product counts.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It supplies the numbers $1,1,6$ of elements of orders $1,2,4$ in $Q_8$ used to form the product counts.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]], [[tech.count-elements-by-order]].'

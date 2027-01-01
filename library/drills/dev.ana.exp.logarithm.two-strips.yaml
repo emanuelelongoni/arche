@@ -1,0 +1,197 @@
+owner: dev.ana.exp.logarithm.two-strips
+piles:
+- name: laws
+  title: Exponents
+  show: 2
+  place: before "One slope for all"
+  note: '*Say it with powers.* If a law for logarithms is forgotten, write both numbers as powers of the same base. Then
+    it is a law for exponents.'
+  items:
+  - id: dev.ana.exp.logarithm.two-strips/read-off-logarithms
+    marks:
+      purpose: logarithm-laws
+      capability: apply
+      about:
+      - ana.exp.logarithm
+      needs: []
+      world: numbers
+      load: 1
+      belief: $\log(x+y)=\log x+\log y$.
+    form: numbers
+    question: It is $\log_{10}2\approx0.301$ and $\log_{10}3\approx0.477$. Find these logarithms, to three digits after the point.
+    rows:
+    - $\log_{10}6$
+    - $\log_{10}5$
+    - $\log_{10}8$
+    - $\log_{10}0.03$
+    answer:
+    - '0.778'
+    - '0.699'
+    - '0.903'
+    - '-1.523'
+    explanation: $6=2\cdot3$, $5=\frac{10}2$, $8=2^3$ and $0.03=\frac3{100}$. So the logarithms are about $0.301+0.477$, $1-0.301$,
+      $3\cdot0.301$ and $0.477-2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.logarithm.two-strips/which-laws-hold
+    marks:
+      purpose: logarithm-laws
+      capability: recognise
+      about:
+      - ana.exp.logarithm
+      needs: []
+      world: numbers
+      load: 2
+      belief: $(\log x)^c=c\log x$.
+    form: choice
+    many: true
+    question: Which equations hold for all $x,y>1$ and the natural logarithm?
+    options:
+    - $\log\frac xy=\log x-\log y$
+    - $(\log x)^2=2\log x$
+    - $\frac{\log x}{\log y}=\log_yx$
+    - $\log(x+y)=\log x\cdot\log y$
+    notes:
+    - ''
+    - $\log(x^2)=2\log x$. Here the logarithm itself is squared.
+    - ''
+    - A sum inside the logarithm has no simple rule.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first is the rule for products, with $x=\frac xy\cdot y$. The third says that all logarithms differ
+      by a factor. The second fails for $x=e$: $1\ne2$. The fourth fails for $x=y=e$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: area
+  title: Read areas
+  show: 2
+  place: before "Slowly, but without end"
+  note: '*Stretch and press.* If an area under $\frac1x$ goes from $p$ to $q$, only the quotient of $q$ and $p$ matters.
+    Where it stands makes no difference.'
+  items:
+  - id: dev.ana.exp.logarithm.two-strips/equal-areas
+    marks:
+      purpose: area-as-logarithm
+      capability: recognise
+      about:
+      - ana.exp.logarithm
+      needs: []
+      world: areas
+      load: 2
+      belief: Pieces of the same width have the same area.
+    form: choice
+    many: true
+    question: Which areas under the curve $\frac1x$ are as large as the area from $2$ to $3$?
+    options:
+    - From $4$ to $6$
+    - From $3$ to $4$
+    - From $10$ to $15$
+    - From $\frac13$ to $\frac12$
+    notes:
+    - ''
+    - The width is the same, but the curve is lower there. The quotient is $\frac43$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The area from $p$ to $q$ is $\log q-\log p=\log\frac qp$. The quotients are $\frac32$, $\frac43$, $\frac32$
+      and $\frac32$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.logarithm.two-strips/slope-at-a-place
+    marks:
+      purpose: slope-of-logarithm
+      capability: apply
+      about:
+      - ana.exp.logarithm
+      needs: []
+      world: the real line
+      load: 2
+      belief: The slope of $\log(5x)$ is five times that of $\log x$.
+    form: numbers
+    question: Give the slope at $x=2$.
+    rows:
+    - $\log x$
+    - $\log(5x)$
+    - $\log(x^3)$
+    answer:
+    - 1/2
+    - 1/2
+    - 3/2
+    explanation: $\log(5x)=\log5+\log x$ differs from $\log x$ by a constant, so the slope is the same. $\log(x^3)=3\log
+      x$ has three times the slope.
+    lean:
+      scope: To be written.
+      status: open
+- name: growth
+  title: Who wins in the end?
+  show: 2
+  place: before "Wherever one multiplies"
+  note: '*Take logarithms of both sides.* This keeps the order of positive numbers, and it can make powers easier to compare.
+    "In the end" does not say when.'
+  items:
+  - id: dev.ana.exp.logarithm.two-strips/order-of-growth
+    marks:
+      purpose: growth-of-logarithms
+      capability: recognise
+      about:
+      - ana.exp.slow
+      needs: []
+      world: growth
+      load: 2
+      belief: A very small power is slower than a logarithm.
+    form: choice
+    many: true
+    question: For $x\to\infty$, which of these quotients tend to $0$?
+    options:
+    - $\frac{(\log x)^{5}}{\sqrt x}$
+    - $\frac{x^{100}}{2^x}$
+    - $\frac{\log(x^{7})}{\log x}$
+    - $\frac{x}{x\log x}$
+    notes:
+    - ''
+    - ''
+    - The seventh power makes $x$ much larger, but its logarithm only seven times as large. The quotient is $7$ for all $x>1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first is $\left(\frac{\log x}{x^{1/10}}\right)^5$, and the bracket tends to $0$. In the second the
+      exponential wins against every power. The last one is $\frac1{\log x}$, and the logarithm has no ceiling.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.logarithm.two-strips/larger-power
+    marks:
+      purpose: compare-with-logarithms
+      capability: apply
+      about:
+      - ana.exp.logarithm
+      needs: []
+      world: numbers
+      load: 2
+      belief: The number with the larger exponent is larger.
+    form: choice
+    question: Which is the largest of $2^{300}$, $3^{200}$ and $5^{100}$?
+    options:
+    - $3^{200}$
+    - $2^{300}$
+    - $5^{100}$
+    - $2^{300}$ and $3^{200}$ are equal
+    notes:
+    - ''
+    - It has the largest exponent, but $2^3<3^2$.
+    - It has the largest base, but $5<8$.
+    - They are close relatives, $8^{100}$ and $9^{100}$. But the second is more than a hundred thousand times as large.
+    answer: 0
+    explanation: 'Take the hundredth root of all three. This keeps the order: $8$, $9$ and $5$.'
+    lean:
+      scope: To be written.
+      status: open

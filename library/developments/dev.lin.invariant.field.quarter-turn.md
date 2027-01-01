@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-eigenvalue-depend-on" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.field.quarter-turn/checks/
 mathematics: dev.lin.invariant.field.quarter-turn/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -46,6 +48,8 @@ The entries $0$, $1$ and $-1$ exist in every field. So the quarter turn can be r
   The plane over the numbers modulo $5$ has $25$ points, with $0$ at the lower left. The large dots are the line $y = 2x$: it leaves at one edge and comes back at the other. The quarter turn keeps it, and leads its four other points around.
 
 *Whether a map keeps a line is a question about the map and about the numbers.*
+
+::live lin-invariant/own-field
 
 ::drills fields
 
@@ -173,6 +177,8 @@ No. Here $AB = B$ and $BA = 0$. In every basis the zero operator has the matrix 
 :::
 
 So the characteristic polynomial does not know everything about an operator. If $A$ can be inverted, there is no such difference: then $BA = A^{-1}(AB)A$.
+
+::live lin-invariant/own-products
 
 ::drills products
 

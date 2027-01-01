@@ -10,5 +10,15 @@ source:
 references:
 - A.xVII.5.14
 - x.ring.witt
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The letter $R$ denotes the division ring whose centre is under discussion, so its defining unit condition is needed.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: The definition of the centre says exactly that its elements commute with every element of the ring.
+- atom: ring.commutative
+  capability: read
+  reason: The final claim that $R$ is commutative uses the condition on multiplication defined there.
 task:
   context: x.ring.witt

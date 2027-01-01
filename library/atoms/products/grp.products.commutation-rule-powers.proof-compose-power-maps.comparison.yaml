@@ -17,3 +17,13 @@ source_proof_group:
 - grp.products.commutation-rule-powers.proof-compose-power-maps
 references:
 - grp.classification.twist-congruence
+requires:
+- atom: grp.products.commutation-rule-powers.proof-conjugate-repeatedly
+  capability: reconstruct
+  reason: The comparison calls this the repeated-conjugation proof, which works directly with elements.
+- atom: grp.products.commutation-rule-powers.proof-compose-power-maps
+  capability: reconstruct
+  reason: The comparison calls this the power-map proof, which shows that power maps compose by multiplying exponents $t^j$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: The comparison says this result, together with Exercise 19, forces $t^m \equiv 1 \pmod n$ when $b$ has order $m$.

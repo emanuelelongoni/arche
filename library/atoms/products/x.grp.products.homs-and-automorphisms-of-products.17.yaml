@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem counts homomorphisms from $C_2$, $C_4$, and $V_4$ into $D_4$ and $Q_8$, including the injective ones.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_2$ and $C_4$ are cyclic groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The third source group is the Klein four-group $V_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: One target group is $D_4$, whose multiplication and elements are needed to count homomorphisms into it.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The other target group is $Q_8$, whose multiplication and elements are needed for the comparison.

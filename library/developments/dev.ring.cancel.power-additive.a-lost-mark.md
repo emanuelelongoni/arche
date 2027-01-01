@@ -4,6 +4,8 @@ title: When is the power of a sum the sum of the powers?
 status: draft
 commission: the reading "wrong-formula" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.power-additive.a-lost-mark/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -41,17 +43,21 @@ As $3$ is not $0$ on this clock, [this polynomial is not][^poly] $X^3 + 1$. The 
 
 With coefficients from the clock with three hours, $(X + 1)^3 = X^3 + 1$ is right. Here the formula holds for a reason: the numbers in the middle, $3$ and $3$, are $0$ on this clock. So let us ask for laws, that is, for formulas that hold in many rings for such a reason.
 
+::proofs law-and-accident
+
 Recall that the [*characteristic*][^char] of a ring is the least $m \ge 1$ such that the sum of $m$ ones is $0$, and it is $0$ if there is none. The clock with $m$ hours has characteristic $m$, and so have the polynomials with coefficients from it. Now the question is: for which $m \ge 2$ and $n \ge 2$ does the formula hold in *all* commutative rings of characteristic $m$? Then we call it a *law*.
 
 [^char]: In a ring of characteristic $m$ we have $mr = 0$ for every $r$. [What does the number one know about addition?](/read/dev.ring.cancel.divisible.the-half-turn)
 
 ::drills clocks
 
+::live ring-cancel/own-formula
+
 ## The numbers in the middle
 
 In every commutative ring
 
-$$\begin{aligned} (a + b)^n = a^n &+ \binom n1 a^{n - 1}b + \cdots \\ &+ \binom n{n - 1}ab^{n - 1} + b^n , \end{aligned}$$
+$$(a + b)^n = a^n + \sum_{k = 1}^{n - 1} \binom nk a^{n - k}b^k + b^n ,$$
 
 where [$\binom nk$ is the number of ways][^choose] to choose $k$ things among $n$. Here one chooses the brackets $(a + b)$ from which $b$ is taken. For the formula to be a law in characteristic $m$, it is enough that $m$ divides all the numbers in the middle, those with $0 < k < n$. It is also necessary: put $a = X$ and $b = 1$ in the polynomials over $\mathbb{Z}/m$. The coefficients of $(X + 1)^n$ are exactly these numbers. If the formula holds, those in the middle are $0$ on the clock with $m$ hours, and $m$ divides them.
 
@@ -161,7 +167,7 @@ Here is another reason why a prime $p$ divides $\binom pk$ for $0 < k < p$. Pain
 +++ hint
 Suppose that turning by $d$ hours, with $0 < d < p$, changes nothing. By which other numbers of hours can you turn then?
 +++
-We show that the pictures after $0, 1, \dots, p - 1$ turns are all different. If two of them are equal, then turning by some $d$ with $0 < d < p$ changes nothing. Then turning by any multiple of $d$ hours changes nothing. As $p$ is a prime and does not divide $d$, the two have no common factor, and [some multiple](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ is $1$ on the clock with $p$ hours. So turning by one hour changes nothing. Then all hours have the same colour. But $0 < k < p$, so there are black hours and white ones.
+We show that the pictures after $0, 1, \dots, p - 1$ turns are all different. If two of them are equal, then turning by some $d$ with $0 < d < p$ changes nothing. Then turning by any multiple of $d$ hours changes nothing. As $p$ is a prime and does not divide $d$, the two have no common factor greater than $1$, and [some multiple](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ is $1$ on the clock with $p$ hours. So turning by one hour changes nothing. Then all hours have the same colour. But $0 < k < p$, so there are black hours and white ones.
 
 So the $\binom pk$ pictures fall into families of exactly $p$ pictures, those that arise from each other by turning. Hence $p$ divides $\binom pk$.
 

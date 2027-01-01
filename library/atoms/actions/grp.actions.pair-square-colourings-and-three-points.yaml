@@ -30,3 +30,22 @@ source:
   first: 88
   last: 111
 references: []
+requires:
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: The conclusion of both cases is that the average number of points fixed by a group element equals the number of orbits.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: Case 1 counts colourings of the four corners fixed by each rotation, which uses the definition of colourings and of fixed colourings.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Case 1 sorts the colourings by hand into orbits and counts the colourings in each orbit.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 1 uses the four rotations $e,r,r^2,r^3$ of the square and the way $r^2$ swaps pairs of corners.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case 2 uses the identity, the three transpositions and the two $3$-cycles of $S_3$ with the points each fixes.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The calculation that an orbit with $m$ points has stabilisers of order $4/m$ uses the finite orbit–stabiliser formula.

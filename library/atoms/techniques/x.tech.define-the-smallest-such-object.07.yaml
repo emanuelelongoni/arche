@@ -15,3 +15,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $M$ and its competitors are normal subgroups of $G$, so normality is the notion being quantified.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The final assertion that every element of $M_1$ commutes with every element of $M_2$ uses the definition of commuting elements.

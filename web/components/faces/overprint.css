@@ -1,0 +1,103 @@
+.face[data-face="overprint"] {
+  --ground: #f7f3ea;
+  --ink: #111;
+}
+[data-ink="yellow"] {
+  --print: #ffe100;
+}
+[data-ink="pink"] {
+  --print: #ff48b0;
+}
+[data-ink="blue"] {
+  --print: #0a84d0;
+}
+.face .overprint__sheet {
+  --side: min(84vh, 74vw);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--side);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+}
+.overprint__sheet:active {
+  cursor: grabbing;
+}
+.overprint__sheet:focus-visible {
+  outline-offset: -4px;
+}
+.overprint svg {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--side) / 2);
+  width: var(--side);
+  height: var(--side);
+  overflow: visible;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translate(calc(var(--x) * var(--side) / 100), calc(var(--y) * var(--side) / 100));
+}
+.overprint svg :is(.a, .b, .m) {
+  fill: var(--print);
+}
+.overprint svg .c {
+  fill: #fff;
+  stroke: var(--print);
+  stroke-width: 5;
+}
+.overprint svg .wash {
+  fill: color-mix(in srgb, var(--print) 62%, #fff);
+}
+.overprint svg :is(.l, .x) {
+  fill: none;
+  stroke: var(--print);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.overprint svg .h {
+  fill: none;
+  stroke: var(--print);
+  stroke-width: 3;
+}
+.overprint ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.overprint li a {
+  box-sizing: border-box;
+  display: block;
+  height: 100%;
+  min-height: 92px;
+  padding: 14px max(1.2vw, 14px) 20px;
+  background: var(--print);
+  color: #111;
+  font: 500 clamp(21px, 2vw, 34px) / 1.12 var(--serif);
+}
+.overprint li a:hover {
+  background: #111;
+  color: var(--print);
+}
+.overprint li a:focus-visible {
+  outline-offset: -6px;
+}
+@media (max-width: 700px) {
+  .face .overprint__sheet {
+    --side: 98vw;
+  }
+  .overprint ul {
+    display: block;
+  }
+  .overprint li a {
+    min-height: 0;
+    padding: 13px 14px 15px;
+  }
+}

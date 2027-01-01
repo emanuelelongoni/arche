@@ -14,3 +14,13 @@ refutes: grp.homs.false-injective-endo-onto
 references:
 - grp.foundations.false-not-isomorphic-to-proper-subgroup
 - grp.homs.injective-iff-trivial-kernel
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Doubling $n\mapsto 2n$ on $(\mathbb{Z},+)$ is checked as a homomorphism and its kernel is $\{0\}$, so the defining product rule is used.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The implication from kernel $\{0\}$ to injectivity of $n\mapsto 2n$ is exactly the quoted kernel criterion.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The image misses $1$, so the injective endomorphism is not onto and therefore not an automorphism.

@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.homs.circle-models
+  capability: read
+  reason: The model $\mathbb R/\mathbb Z$ makes $D(x)=2x$ well defined and turns $D^n(x)=x$ into the condition that $(2^n-1)x$ is an integer.
+- atom: top.dynamics.system
+  capability: read
+  reason: The notions of periodic point and of dense orbit are what parts (a) and (c) establish.
+- atom: top.base.dense
+  capability: apply
+  reason: Density follows from the spacing $\frac1{2^n-1}$ becoming arbitrarily small and from finding $D^m(x)$ within distance at most $2^{-n}$ of every $y$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The statements that the spacing gets arbitrarily small and that arbitrarily small $2^{-n}$ give closeness use real sequence limits.
 proves: top.dynamics.doubling
 parts:
 - id: idea

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Give the plan an end
+  ask: A player doubles the stake until heads comes, but stops after at most $k$ bets. What happens to the one bad evening as $k$ grows?
+  say: Its chance $\frac1{2^k}$ goes to zero and its loss $2^k - 1$ grows. The product is $1 - \frac1{2^k}$ and comes close to one whole coin. So each of these plans with at most $k$ bets is fair. Without the limit no outcome keeps the debt. Whenever heads comes at last, the total is one coin, and the average is $1$.
+- part: A table with two kinds of sums
+  ask: Each bet of the doubling player has the average zero, but the total is always one coin. How can both be true?
+  say: Put the wins, times their weights, into a table with a row for each bet and a column for each outcome. Each row has the sum zero, and the columns have the sums $\frac12, \frac14, \frac18, \dots$ In the first $k$ rows the missing debt stands to the right of the column $k$, and each new row pushes it further away.
+- part: An average that is infinite
+  ask: A bank pays $2^n$ coins if the first heads comes at toss $n$. Why is the average infinite, and what is it if the bank can only pay what it has?
+  say: Each $n$ contributes $2^n \cdot \frac1{2^n} = 1$. But a bank that owns $2^k$ coins and pays no more than it has makes the average only $k + 1$. Every single payment is finite, but no finite bank can promise all of them.
+- part: When may one exchange the sums?
+  ask: How does one find the mean of a waiting time without knowing how likely each single value is?
+  say: Add the chances that one waits at least once, at least twice, and so on. It is the area of a staircase, read by rows. The two sums may be exchanged because no term is negative.

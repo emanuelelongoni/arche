@@ -11,7 +11,8 @@
     scope: All parts of the claim, for all n, m ≥ 1. The inequality of the means is proved for any n ≥ 1 positive numbers,
       with equality only if all are equal to the mean, and both x_n < x_(n+1) and y_(n+1) < y_n are derived from it with
       the factors of the prose. Every x_n is less than every y_m, y_1 = 4, y_n - x_n = x_n/n < 4/n, and both sequences tend
-      to Real.exp 1.
+      to Real.exp 1. The proof in Lean takes the inequality of the means from 1 + x ≤ e^x and the limit of x_n from Mathlib; a
+      proof of the limit that uses neither is in the certificate of m3.
     status: certified
     axioms:
     - propext
@@ -77,15 +78,15 @@
 - id: m5
   place: '''Not a fraction'''
   claim: >-
-    e is irrational, by the argument of the page: if e = p/q with q >= 1, then q! e - q! s_q is an integer strictly between 0 and 1. For every fraction
-    a/b with whole numbers a and b >= 1, every m >= b and every whole number u with u/m! != a/b: 0 < e - s_m < |u/m! - a/b|. So the sums, whose denominators
-    are m!, are closer to e than a fraction with the denominator m! can come to a/b without being equal to it.
+    e is irrational, by the argument of the page: if e = p/q with integers p and q >= 1, then q! e - q! s_q is an integer strictly between 0 and 1. For every fraction
+    a/b with whole numbers a and b >= 1, every m >= b and every whole number u with u/m! != a/b: 0 < e - s_m < |u/m! - a/b|. So the sums s_m, which can be written with the denominator
+    m!, are closer to e than a fraction with the denominator m! can come to a/b without being equal to it.
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim5.lean
     declaration: Arche.Developments.TheGenerousBank.Claim5.certificate
     scope: 'All parts of the claim, by the argument of the text. For every q >= 1, q! s_q is a whole number and q! e - q! s_q is more than 0 and less than
       1/q; if e were p/q, this difference would be a whole number. That e is irrational is deduced from this. The comparison with a fixed fraction a/b holds
-      for every m >= b: the difference |u/m! - a/b| is at least 1/(m! b), and less than 1/(m! m) is missing from e.'
+      for every m >= b: the difference |u/m! - a/b|, if it is not 0, is at least 1/(m! b), and less than 1/(m! m) is missing from e.'
     status: certified
     axioms:
       - propext
@@ -104,7 +105,7 @@
     scope: 'All parts of the claim. The irrational values are found by the arguments of the exercise: one lemma for sums
       of c_k/k! with c_k = -1, 0 or 1 gives the first two parts, and the bounds of the text give the last. The bounds for
       the alternating series and for the number with the digits 0 and 1 are stated as well. That this number is not a root
-      of a polynomial with whole coefficients that are not all 0 is taken from Mathlib''s theorem on Liouville numbers.'
+      of a polynomial with integer coefficients, positive or negative, that are not all 0 is taken from Mathlib''s theorem on Liouville numbers.'
     status: certified
     axioms:
     - propext
@@ -120,7 +121,7 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim7.lean
     declaration: Arche.Developments.TheGenerousBank.Claim7.certificate
-    scope: All parts of the claim. The limit for x = p/q is found by the calculation of the text from the limit e for x
+    scope: All parts of the claim. The limit for x = p/q along the multiples n = p m is found by the calculation of the text from the limit e for x
       = 1. For x > 0 the strict rise is proved with the inequality of the means, and also 1 + x <= (1 + x/n)^n < e^x. The
       limit and the series for every real x, and 1 + x <= e^x for every real x, are taken from Mathlib.
     status: certified
@@ -142,7 +143,8 @@
       case of equality are deduced from 1 + x <= e^x and its case of equality, as in the text; that inequality itself is
       taken from Mathlib for every real x. From the series alone it is deduced for x >= 0, and for x = -t with 0 < t < 1
       by the argument of the text: the series of e^t is compared term by term with the geometric series, so e^t < 1/(1 -
-      t), and turned over 1 - t < e^(-t). The series of e^x and the value of the geometric series are taken from Mathlib.'
+      t), and turned over 1 - t < e^(-t). That e^(-t) = 1/e^t, the series of e^x and the value of the geometric series are taken from Mathlib.
+      None of these uses the inequality of the means.'
     status: certified
     axioms:
     - propext
@@ -167,3 +169,16 @@
       - Classical.choice
       - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: >-
+    The best dates for four payments (web/components/study/hands/ana-series/pay-dates.tsx)
+  claim: >-
+    Let 0 < t_1 < t_2 < t_3 < 1 and let g_1, ..., g_4 > 0 be the lengths of the four parts of the year between 0,
+    t_1, t_2, t_3, 1. Then the product of the 1 + g_i is at most (5/4)^4, with equality only if all g_i = 1/4. If
+    two of the g_i are different and are moved towards each other with the same sum, without passing each other,
+    and the other two stay as they are, the product grows.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaSeriesETheGenerousBank1/Bank.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaSeriesETheGenerousBank1.Bank.certificate
+    scope: "For all three strictly ordered payment dates, proves the sharp product bound, the exact equality criterion, and strict improvement when any two unequal gaps move closer without crossing, with fixed sum and all other gaps unchanged."

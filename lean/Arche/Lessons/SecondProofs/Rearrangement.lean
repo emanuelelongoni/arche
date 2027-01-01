@@ -362,8 +362,9 @@ lemma both (a : ℕ → ℝ)
       tendsto_atTop_add_const_right _ _ (tendsto_natCast_atTop_atTop.comp jt)
     exact (tendsto_atTop_mono (lower hM hp) low).congr (fun n => (s_sum n).symm)
 
-/-- ana.second-proofs.rearrangement.proof. Both parts, and the case of the limit `-∞`, which is part
-(b) for the numbers `-a n`. Index zero is the first term. -/
+/-- ana.second-proofs.rearrangement.proof. Both parts, and the case of the limit `-∞`: part (b) for
+the numbers `-a n` gives an order in which their partial sums tend to `∞`, and in this order those of
+the `a n` tend to `-∞`. Index zero is the first term. -/
 theorem rearrangement (a : ℕ → ℝ)
     (hc : ∃ s, Tendsto (fun n => ∑ i ∈ range n, a i) atTop (𝓝 s))
     (hd : ¬ Summable (fun n => |a n|)) :

@@ -23,3 +23,10 @@ references:
 - grp.free.eg-q8-from-a-template
 - grp.free.metacyclic-by-generators
 - grp.free.reduced-words.proof-van-der-waerden-action
+requires:
+- atom: grp.free.quaternion-presentation.proof-model-by-matrices
+  capability: read
+  reason: The comparison describes this as the matrix proof, which has a model in advance and gives the name at once.
+- atom: grp.free.quaternion-presentation.proof-act-on-the-normal-forms
+  capability: read
+  reason: The comparison describes this as the normal-form action proof, which builds its model from the presentation and needs two finite checks.

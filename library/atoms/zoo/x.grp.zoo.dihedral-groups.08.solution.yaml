@@ -20,10 +20,31 @@ references:
 - grp.foundations.order-of-element
 - grp.zoo.dn-presentation-rotation-reflection
 - grp.zoo.false-relations-force-the-order
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $r^n=e$, this criterion gives only that the order of $r$ divides $n$, not that it equals $n$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If the order of $r$ is $d$, the theorem says $\langle r\rangle$ has $d$ elements.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The quoted cosets of $\langle r\rangle$ are disjoint, so the corrected count is $|G|=2d$ rather than a double count.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The two cosets have the same size $d$, which gives the factor $2$ in $|G|=2d$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $n=6$ and $G=D_3$ with $r=\rho$ and $s=\sigma$, the normal forms give $|G|=6$ and the relations $r^6=e$, $s^2=e$, $srs=r^{-1}$ with $s\notin\langle r\rangle$.
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against what the hypotheses give; the witness is an image
-    of $D_6$.
+  - None from the registry. Each step is tested against what the hypotheses give; the witness is an image of $D_6$.
   related_uses:
   - Reading a relation $g^n = e$ as "the order is $n$" is the error behind [[grp.zoo.false-relations-force-the-order]];
     the correct reading, "the order divides $n$", is [[grp.foundations.order-of-element]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.wrong_step
+  scope: For every group and every n, steps 1 to 3 hold and the order is twice the order of r, which divides n,
+    hence 2n when that order is n; D_3 with n = 6 satisfies all hypotheses, has a rotation subgroup without 6 elements
+    and does not have order 12.

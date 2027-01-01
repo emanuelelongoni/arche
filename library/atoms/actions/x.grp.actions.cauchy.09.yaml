@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The question speaks of the coset $xN$, so the reader needs the definition of a coset.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: The hypothesis that the coset $xN$ has order $p$ in $G/N$ needs the definition of the order of a coset.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The questions speak of elements of order $p$, so the reader needs the definition of the order of an element.

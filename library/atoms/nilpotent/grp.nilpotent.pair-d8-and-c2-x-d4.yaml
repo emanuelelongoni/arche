@@ -30,3 +30,46 @@ source:
 references:
 - grp.nilpotent.class-bound-for-p-groups
 - grp.nilpotent.p-groups-nilpotent
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: Both cases climb the upper series through $Z_1,Z_2,Z_3$ and compare the factors by which the orders grow.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The lower series of $D_8$ and of $C_2\times D_4$ is read from the terms of the lower central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusions that the class is $3$ or $2$, and the argument about a possible class $4$, use the definition of class.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centres $Z(D_8)=\langle r^4\rangle$ and $\langle z\rangle\times\langle r^2\rangle$ are computed using the notion of centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cases pass to $D_8/\langle r^4\rangle$, $D_8/\langle r^2\rangle$ and the quotient by the centre.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The lower-series expressions and the derived subgroups in the two cases are commutators of subgroups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The cases use $D_8$ and $D_4$, with their generators $r,s$ and relations such as $s^{-1}rs=r^{-1}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Case 2 is the direct product $C_2\times D_4$ with centre $\langle z\rangle\times\langle r^2\rangle$ and derived subgroup $1\times\langle r^2\rangle$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: The centre and derived subgroup of the $D_4$ factor, namely $\langle r^2\rangle$, are used to determine those of $C_2\times D_4$.
+- atom: grp.cosets.cyclic-over-central
+  capability: apply
+  reason: The argument that a last factor of order $2$ would make the preceding quotient abelian uses the theorem on a cyclic quotient by the centre.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The conclusions that $D_8/\langle r^2\rangle$ and the quotient by the centre are abelian use the classification of groups of order $4$.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The shared explanation that every quotient $G/Z_i$ of order a power of $2$ has non-trivial centre, and hence that both groups are nilpotent, uses this theorem.
+- atom: tech.read-invariants-of-a-product-factorwise
+  capability: apply
+  reason: The centre $\langle z\rangle\times\langle r^2\rangle$ and derived subgroup $1\times\langle r^2\rangle$ of $C_2\times D_4$ are read factorwise.
+- atom: grp.nilpotent.commutator-subgroup-basics.proof-generators-go-to-generators
+  capability: read
+  reason: The convention $[a,b]=a^{-1}b^{-1}ab$ gives $[r,s]=r^{-1}(s^{-1}rs)=r^{-2}$ in Case 1.

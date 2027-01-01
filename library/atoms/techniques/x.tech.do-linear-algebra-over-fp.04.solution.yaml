@@ -21,6 +21,13 @@ references:
 - grp.pgroups.p-group-iff-prime-power-order
 - grp.zoo.heisenberg-p-exponent
 - tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime $q$ divides $|G|$, Cauchy's theorem produces an element of order $q$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation into primes shows that if the only possible prime divisor is $3$, then $|G|$ is a power of $3$.
 annotations:
   technique_note:
   - None from the registry. The solution applies Cauchy's theorem directly.

@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The participating lines repeatedly use that $N$ is normal and hence stable under conjugation.
+- atom: grp.actions.conjugation-action-properties
+  capability: read
+  reason: Line C and line F speak of the conjugation action, its orbits as classes, and its fixed points in $N\cap Z(G)$.
+- atom: grp.actions.orbit-equation
+  capability: read
+  reason: Line H writes $|N|$ as the number of fixed points plus the sizes of the other orbits.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Line B claims divisibility of conjugacy-class sizes, and line G invokes a competing divisibility reason, so the orbit-size theorem is needed to assess them.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line A uses that $|N|$ divides $|G|=p^n$, and line G explicitly invokes Lagrange's theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Several lines refer to the intersection $N\cap Z(G)$ and its elements.

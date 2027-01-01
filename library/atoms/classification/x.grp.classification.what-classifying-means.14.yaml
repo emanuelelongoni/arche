@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks about $\mathrm{Aut}(G)$ and $\mathrm{Aut}(H)$, so the definition of the automorphism group is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question writes $G\cong H$ and speaks of the isomorphism class of a group, both defined there.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The question asks that the isomorphism class of the automorphism group be an isomorphism invariant, whose definition is given there.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) names $V_4$, whose elements and multiplication must be known to compare it with $C_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) names $C_4$, the cyclic group of order $4$.

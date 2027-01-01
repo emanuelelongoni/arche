@@ -16,6 +16,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: The formulas involve $\mu(A)>0$ and the integrals $\int_Xh\,d\mu$ and $\int_A(r_A^2-r_A)\,d\mu$.
+- atom: ana.recurrence.words
+  capability: read
+  reason: The hypothesis that almost every point visits $A$ uses the notions of visiting and almost every point, and the formula uses the return time $r_A$.
+- atom: ana.recurrence.mean-wait.proof
+  capability: reconstruct
+  reason: Part (a) explicitly tells the reader to use the numbers $a_n$ and $b_n$ from the proof of the formula for the mean wait.
 exercises:
 - atom: ana.recurrence.mean-wait
   capability: reconstruct

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "a-space-with-a-product" of the inquiry "seen-from-below" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.extensions.finite-domain.room-to-divide/checks/
 mathematics: dev.fld.extensions.finite-domain.room-to-divide/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: lin.coords.basis, capability: apply}
   - {atom: lin.dimension.injective-iff-surjective, capability: state}
@@ -55,7 +57,7 @@ can be $2$ only if $ab=0$, since $\sqrt3$ is not rational. Then $a^2=2$ or $3b^2
 Let us bring the products back, one element at a time. Fix an $a$ in $L$, and multiply everything by it. The map $v\mapsto av$ respects sums, and $a(cv)=c(av)$ for every rational $c$. So it is linear. Seen from $\mathbb{Q}$, each element of $L$ has become [a linear map][^turn].
 
 [^turn]: ![turn]
-  Multiplication by $1+i$ in the plane of complex numbers. It sends $1$ and $i$ (hollow) to $1+i$ and $-1+i$. Every corner of the pale grid goes to a corner of the dark one.
+  Multiplication by $1+i$ in the plane of complex numbers. It sends $1$ and $i$ (hollow) to $1+i$ and $-1+i$. Every corner of the upright grid goes to a corner of the slanted one.
 
 To find an inverse of $a$ is to solve $av=1$. So the question is whether this map reaches the vector $1$. It is hard to say something about one particular vector. It is easier to ask what the map reaches *at all*.
 
@@ -141,6 +143,8 @@ So $1,\sqrt2,\sqrt3,\sqrt6$ is a basis of $L$, and $[L:\mathbb{Q}]=4$. Comparing
 $$-\frac{333+127\sqrt2+533\sqrt3+743\sqrt6}{22466} .$$
 
 Nobody would have guessed this. But we knew before that there is something of this form.
+
+::live fld-extensions/own-inverse
 
 The brackets show what happened: a number in $L$ has two coordinates in $M$, and [each of these has two coordinates in $\mathbb{Q}$][^grid].
 

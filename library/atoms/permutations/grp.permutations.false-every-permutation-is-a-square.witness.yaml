@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-every-permutation-is-a-square
 references:
 - grp.permutations.squares-in-sn
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The first counterexample is $(1\,2)$ in $S_2$, and the symmetric group definition shows that $S_2$ has only the identity and this permutation.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $(1\,2)$ is written in cycle notation, so the reader needs the definition of cycles to see what it does and that its square is the identity.

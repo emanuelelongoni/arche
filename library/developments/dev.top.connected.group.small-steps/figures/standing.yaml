@@ -1,0 +1,41 @@
+# How the two proofs that a discrete normal subgroup is central hang together. A strut from below says that the
+# statement above uses the one below.
+alt: >-
+  Two proofs that the elements of a normal subgroup with separate points commute with the whole connected group. The left one says that the
+  image of the whole group under g to g n g inverse is a single point, since the image of a connected space under a continuous map is connected. The right one says that the elements
+  that leave n in place form an open subgroup, and that an open subgroup of a connected group is everything. Both use that g n g inverse depends continuously on g and stays in N.
+caption: 'The first proof asks what the image of the whole group can be. The second looks only near $1$, and then uses that an open subgroup of a connected group is everything.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 500, narrow: 590}
+rooms:
+  goal:
+    text: '$gng^{-1} = n$ for all $g$'
+    wide: [50, 50, 46, 70]
+    narrow: [50, 46, 78, 66]
+    tone: goal
+  image:
+    text: '**All at once**<br>the image of $G$<br>is one point'
+    wide: [22, 206, 34, 116]
+    narrow: [22, 206, 42, 130]
+  open:
+    text: '**Near** $1$<br>those $g$ that leave $n$<br>in place form an<br>open subgroup'
+    wide: [77, 206, 36, 136]
+    narrow: [77, 206, 43, 160]
+  moves:
+    text: '$gng^{-1}$ depends continuously<br>on $g$ and stays in $N$'
+    wide: [50, 382, 44, 88]
+    narrow: [50, 424, 78, 92]
+    tone: shared
+  ground:
+    text: '$G$ is connected, and the points<br>of the normal subgroup $N$ stand apart'
+    wide: [50, 570, 56, 90]
+    narrow: [50, 664, 90, 96]
+    tone: ground
+struts:
+  - [image, goal, 14, -20]
+  - [open, goal, 14, 20]
+  - [moves, image, 12, -16]
+  - [moves, open, 12, 16]
+  - [ground, moves, 16, 0]
+  - [ground, image, 12, -90]
+  - [ground, open, 12, 90]

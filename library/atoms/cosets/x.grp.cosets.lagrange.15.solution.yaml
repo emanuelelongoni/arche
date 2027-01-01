@@ -32,12 +32,12 @@ annotations:
   technique_note:
   - '[[tech.split-cases-by-largest-element-order]].'
   related_uses:
-  - 'This is the case $|G| = 2p$ of Cauchy''s theorem [[grp.actions.cauchy]], which gives an element of
-    order $q$ for every prime $q$ dividing $|G|$. It is the first step of the classification of groups
-    of order $2p$ ([[grp.classification.order-2p]]). The hypothesis that $p$ is odd is used once, to rule
-    out a subgroup of order $4$. For $p = 2$ the conclusion still holds (a group of order $4$ has an element
-    of order $2$, by [[x.grp.cosets.lagrange.03]]), but the last case of the argument reaches no contradiction:
-    $V_4$ is a group of order $4$ in which every element squares to $e$.'
+  - 'This is the case $|G| = 2p$ of Cauchy''s theorem [[grp.actions.cauchy]], which gives an element of order $q$
+    for every prime $q$ dividing $|G|$. It is the first step of the classification of groups of order $2p$ ([[grp.classification.order-2p]]).
+    The hypothesis that $p$ is odd is used once, to rule out a subgroup of order $4$. For $p = 2$ the conclusion
+    still holds (a group of order $4$ has an element of order $2$, by [[x.grp.cosets.lagrange.03]]), but the last
+    case of the argument reaches no contradiction: $V_4$ is a group of order $4$ in which every element squares
+    to $e$.'
 requires:
 - atom: grp.cosets.order-of-element-divides
   capability: apply
@@ -54,3 +54,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A subgroup of order 4 would force 4 to divide 2p.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.order_two_p
+  scope: Every group of order 2p with p an odd prime has an element of order p, with the possible orders, the square
+    of an element of order 2p, and the four element subgroup used in the last case.

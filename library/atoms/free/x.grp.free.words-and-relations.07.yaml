@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The two displayed conditions in the question are read as groups fitting templates, so the definition of a fitting template is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the orders of $r^2$, $r^3$, $r^2s$ and $rs$ and of $ab$ and $a^2b$.

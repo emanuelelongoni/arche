@@ -1,0 +1,130 @@
+owner: comb.probabilistic.incidences
+piles:
+- name: use
+  title: Can it be drawn?
+  show: 2
+  note: '*First count the meetings, then compute the bound.* If the list has more meetings, it cannot be drawn. If it has fewer, nothing follows.'
+  items:
+  - id: comb.probabilistic.incidences/thousand-each
+    marks: {purpose: use-the-bound, capability: apply, about: [comb.probabilistic.incidences], needs: [], world: points and lines, load: 1}
+    form: numbers
+    question: Let there be $n = 1000$ points and $m = 1000$ lines in the real plane.
+    rows:
+    - the bound of the theorem
+    - the bound $m + n\sqrt m$ of every plane, rounded to a whole number
+    answer:
+    - 45000
+    - 32623
+    explanation: $4 \cdot (10^6)^{2/3} + 1000 + 4000 = 40\,000 + 5000$, and $1000 + 1000 \cdot 31.62\ldots = 32\,622.8$. For so few points the simple bound
+      is better.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.probabilistic.incidences/what-follows
+    marks: {purpose: use-the-bound, capability: explain, about: [comb.probabilistic.incidences], needs: [], world: lists of points and lines, load: 2, belief: A
+        list with few enough meetings can be drawn.}
+    form: choice
+    many: true
+    question: What may you conclude from the theorem?
+    options:
+    - If a list has more meetings than the bound, it cannot be drawn with straight lines.
+    - If a list has fewer meetings than the bound, it can be drawn.
+    - If a list obeys the rule on two points and is large, it can be drawn after removing one point.
+    - If each of $n$ lines contains $k$ of $n$ points in the real plane, and $k$ is large, then $n$ must be much larger than $k^2$.
+    notes:
+    - ''
+    - What about seven points and seven lines?
+    - How many meetings disappear with one point?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The bound is necessary and not sufficient. The list with seven points has only $21$ meetings and cannot be drawn. The last statement follows
+      from $kn \le 4n^{4/3} + 5n$, which gives $n \ge \frac{(k-5)^3}{64}$ for $k \ge 5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.probabilistic.incidences/dominant-term
+    marks: {purpose: which-term-counts, capability: recognise, about: [comb.probabilistic.incidences], needs: [], world: large numbers, load: 2}
+    form: choice
+    question: Let $n$ be very large and $m = n^{1/3}$, a whole number. Which bound for the meetings is best?
+    options:
+    - $2n$
+    - $4(mn)^{2/3} + m + 4n$, because $(mn)^{2/3}$ is much larger than $n$
+    - $mn$
+    - $m + n\sqrt m$
+    notes:
+    - ''
+    - Compute $(mn)^{2/3}$.
+    - Is this smaller than $2n$?
+    - Is this smaller than $2n$?
+    answer: 0
+    explanation: Since $m \le \sqrt n$, the simple count gives $n + m\sqrt n \le 2n$. Here $(mn)^{2/3} = n^{8/9}$ is smaller than $n$, and the theorem gives
+      a bit more than $4n$.
+    lean:
+      status: open
+      scope: To be written.
+- name: proof
+  title: Inside the drawing
+  show: 2
+  note: '*Edges and crossings.* Say how many edges the points on the lines give, and how often two of the curves can cross.'
+  items:
+  - id: comb.probabilistic.incidences/count-edges
+    marks: {purpose: draw-as-a-graph, capability: apply, about: [comb.probabilistic.incidences.proof], needs: [], world: lines as a graph, load: 1}
+    form: numbers
+    question: Five lines contain $6, 4, 3, 1, 0$ of the given points.
+    rows:
+    - How many meetings are there?
+    - How many edges has the drawing?
+    answer:
+    - 14
+    - 10
+    explanation: $6 + 4 + 3 + 1 = 14$. The lines with points give $5 + 3 + 2 + 0 = 10$ edges, and the last line is left out. So $e = I - 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.probabilistic.incidences/which-curves
+    marks: {purpose: which-rule-is-used, capability: recognise, about: [comb.probabilistic.incidences], needs: [], world: graphs of functions, load: 2,
+      belief: The proof needs straight lines.}
+    form: choice
+    many: true
+    question: For which families of curves does the claim on curves give the bound directly?
+    options:
+    - all graphs $y = ax^3 + b$ with $a, b$ real
+    - all graphs $y = e^x + ax + b$
+    - all graphs $y = x^3 + bx + c$
+    - all graphs $y = \sin(x + c)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - How often do two of these meet?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $ax^3 + b = a'x^3 + b'$ has at most one solution for different pairs, because $x^3$ takes each value once. In the second and third family
+      the difference is an affine function that is not zero, with at most one zero. Two different shifts of the sine meet infinitely often.
+    lean:
+      status: open
+      scope: To be written.
+  - id: comb.probabilistic.incidences/circles-fail
+    marks: {purpose: which-rule-is-used, capability: explain, about: [comb.probabilistic.incidences.proof], needs: [], world: circles of all sizes, load: 3}
+    form: choice
+    question: Someone repeats the proof for circles of *all* sizes in place of lines. Where is the first serious trouble?
+    options:
+    - Two points can be joined by many arcs, since many circles pass through both. So the drawing has multiple edges.
+    - Circles have no edges.
+    - Two circles can meet infinitely often.
+    - The crossing lemma holds only for straight edges.
+    notes:
+    - ''
+    - The arcs between neighbouring points are the edges.
+    - Two different circles have at most two common points.
+    - It holds for curves.
+    answer: 0
+    explanation: Euler's formula bounds the number of edges only if no two vertices are joined twice. For circles of one size at most two arcs join two
+      points, and one can keep one of them. For all sizes there is no such bound.
+    lean:
+      status: open
+      scope: To be written.

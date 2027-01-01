@@ -18,6 +18,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The squared lengths in $0<\left|v-u\right|^2=\left|v\right|^2+\left|u\right|^2-2u\cdot v$ are computed with the Euclidean inner product and length.
+- atom: geo.convex.extreme
+  capability: read
+  reason: The check that $e$ is extreme uses the definition that a point of $C$ is not the middle of two different points of $C$.
+- atom: ana.contract.compact
+  capability: apply
+  reason: The compactness of $C$ gives a convergent subsequence in any maximizing sequence for the function $y\mapsto|y-z|$.
 proves: geo.helly.farthest
 parts:
 - id: argument

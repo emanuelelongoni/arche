@@ -3,7 +3,7 @@ kind: proof
 cluster: mod-first
 status: draft
 title: Entries one way, finite sums the other
-gist: A map into a product is given by its entries, and a family with finite support is the sum of its entries.
+gist: A linear map into a product is given by its entries. A family with finite support is a finite sum of families that are 0 outside one place, so a linear map out of a direct sum is given by its values on these.
 body: |-
   *The argument*
 
@@ -55,6 +55,5 @@ lean:
   declaration: Arche.Lessons.First.W6Modules.Sum.maps
   scope: Parts (a) to (d) over any ring with 1, for any index set, with the formulas for the two maps, and the remark
     that sum and product agree for a finite index set. The proof follows the four steps. The direct sum is the submodule
-    of the families of finite support, as in the text; in (c) the sum of the two submodules is the module of pairs,
-    so its map is checked to be linear directly and not by Step 2, and in (d) the criterion for a basis comes from
+    of the families of finite support, as in the text; in (c) the direct sum A ⊕ B is the module of pairs, so the map (a, b) ↦ a + b to M is checked to be linear directly and not by Step 2, and in (d) the criterion for a basis comes from
     the certified mod.free.coordinates.

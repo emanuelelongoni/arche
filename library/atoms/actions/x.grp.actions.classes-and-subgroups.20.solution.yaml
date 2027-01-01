@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** Step (3) is wrong. Step (2) leaves $3$ as a possible size, and it occurs: the three transpositions form a class of size $3$, which is odd. In fact the class equation is $6 = 1 + 2 + 3$, and $Z(S_3) = \lbrace e \rbrace$.
 
-  Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes before them. The same argument is valid for a group of order $p^n$ with $p$ prime, where every class size greater than $1$ is a power of $p$ greater than $1$ ([[grp.actions.eg-centre-of-a-p-group]]).
+  Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes before them. The same argument is valid for a group of order $p^n$ with $p$ prime and $n \ge 1$, where every class size greater than $1$ is a power of $p$ greater than $1$ ([[grp.actions.eg-centre-of-a-p-group]]).
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 1006
@@ -16,6 +16,16 @@ references:
 - grp.actions.eg-centre-of-a-p-group
 - grp.actions.false-every-group-has-non-trivial-centre
 - grp.actions.fixed-point-congruence
+requires:
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: It gives the classes of $S_3$, including the class of three transpositions of size $3$, and gives $Z(S_3)=\lbrace e\rbrace$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The actual equation is $6=1+2+3$, so the step claiming all non-central class sizes are even fails.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: 'It justifies step (2): every class size divides $|S_3|=6$.'
 annotations:
   technique_note:
   - None from the registry. The flaw is found by computing one class.

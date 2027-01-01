@@ -37,6 +37,46 @@ references:
 - grp.solvable.supersolvable-chief-factors
 - tech.build-a-semidirect-product
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.linear.affine-group-with-linear-part
+  capability: apply
+  reason: The group of maps $v \mapsto Mv+w$ on $\mathbb{F}_5^2$ with $M\in Q$ is the affine group with linear part $Q$, whose translations form a normal subgroup and whose quotient is $Q$.
+- atom: grp.zoo.q8
+  capability: recognise
+  reason: The relations $i^2=j^2=-I$ and $ij=-ji$ show that $Q=\langle i,j\rangle$ is a copy of the quaternion group $Q_8$ of order $8$.
+- atom: lin.bases.matrix
+  capability: read
+  reason: The displayed matrices $i$ and $j$ are read as linear maps on $\mathbb{F}_5^2$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The products $i^2=j^2=-I$ and $ij=-ji$ are computed by composition of the corresponding matrices.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The line spanned by $(1,0)$ and the claim that a normal subgroup of $V$ is a subspace over $\mathbb{F}_5$ use the notions of vector space and subspace.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of $Q$ and then $|AB|=200$ from $100\cdot100/50$ use the subgroup-product size formula.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle i\rangle$ and $\langle j\rangle$ have index $2$ in $Q$, so they are normal.
+- atom: grp.homs.preimage-of-normal-subgroup
+  capability: apply
+  reason: Their preimages $A$ and $B$ under $G\to Q$ are then normal in $G$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The normal series $A>V>T_L>1$ with cyclic factors is what shows that $A$ and $B$ are supersolvable.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factors $V/T_L$ and $T_L$ have order $5$, so they are cyclic by the theorem on groups of prime order.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: A subgroup of $V=\mathbb{F}_5^2$ normal in $G$ is a subspace over $\mathbb{F}_5$ invariant under every $M\in Q$.
+- atom: lin.turn.eigen
+  capability: read
+  reason: A line of $\mathbb{F}_5^2$ fixed by $i$ is spanned by an eigenvector, and because $i$ is diagonal with distinct entries $2$ and $3$ the only such lines are the axes.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Since $V$ is minimal normal of order $25$, the chief-factor criterion shows that $G$ is not supersolvable.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'

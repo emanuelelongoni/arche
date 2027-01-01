@@ -21,6 +21,31 @@ references:
 - grp.actions.derangement-exists
 - grp.actions.false-equal-fixed-point-counts-isomorphic
 - grp.actions.false-no-common-fixed-point-gives-a-derangement
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The example uses the natural action of $S_3$ on three points and says how its transpositions and $3$-cycles act.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The two cosets are those of $A_3$, whose normality lets a $3$-cycle fix both of them.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The example makes $S_3$ act on the two left cosets of $A_3$ by left multiplication.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The example and the lower bound both work with the orbits of the action and with their sizes.
+- atom: grp.actions.derangement-exists
+  capability: apply
+  reason: A transitive action with at least two points would have an element fixing no point, contradicting the required property.
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: For a four-point counterexample the proof uses that every element permutes each of the two orbits of size two.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The sets $K_i$ are described as kernels of the homomorphisms from $G$ into the permutations of the two-point orbits.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The argument needs that each kernel $K_i$ is a subgroup of $G$ before it can discuss two proper subgroups covering $G$.
 annotations:
   technique_note:
   - None from the registry. The example is built from two coset actions, and the bound combines [[grp.actions.derangement-exists]]

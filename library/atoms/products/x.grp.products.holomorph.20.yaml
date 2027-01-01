@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The subgroup $\widehat{A}$ consists of the pairs $(e,a)$ with $a\in\operatorname{Aut}(G)$.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The ambient group is the holomorph $\operatorname{Hol}(G)$ with its semidirect-product multiplication.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks for the normaliser of $\widehat{A}$ in $\operatorname{Hol}(G)$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) asks that the normaliser be an internal direct product of $Z(\operatorname{Hol}(G))$ and $\widehat{A}$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z(\operatorname{Hol}(G))$ is one of the two direct factors in part (a).
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) compares point stabilisers for the action of $\operatorname{Hol}(G)$ on $G$.

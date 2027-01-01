@@ -20,6 +20,25 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: lin.tensor.universal
+  capability: apply
+  reason: Bilinearity of $z$ produces the linear maps $y\mapsto z(e_1,y)$ and $y\mapsto z(e_2,y)$ used to define $A$ and $B$.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: The linear maps $y\mapsto z(e_1,y)$ and $y\mapsto z(e_2,y)$ are represented by the matrices $A$ and $B$.
+- atom: geo.motions.space
+  capability: apply
+  reason: The identities for $|Ay+By|^2$ and the products $Ay\cdot By$ and $y\cdot Sy$ use the Euclidean inner product.
+- atom: grp.linear.orthogonal-group
+  capability: apply
+  reason: Because $A$ and $B$ preserve lengths they are orthogonal matrices, and the product $S=A^TB$ is orthogonal and invertible.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: It gives the identity $y\cdot Sy=Ay\cdot By$ for $S=A^TB$ by moving the transpose across the inner product.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The last contradiction uses $\det S=\det S^T=(-1)^n\det S=-\det S$ together with the determinant of an invertible orthogonal matrix being nonzero.
 proves: nt.counting-squares.no-odd-rule
 parts:
 - id: argument

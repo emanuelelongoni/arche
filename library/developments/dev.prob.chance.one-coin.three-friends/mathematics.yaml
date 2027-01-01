@@ -1,0 +1,49 @@
+# The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
+- id: rounds
+  place: '"In advance", after the pause'
+  claim: Toss a fair coin in rounds of two until a round is not TT. The last round is HH, HT, TH with the chance 1/3 each, and the mean number of tosses is 8/3.
+  lean:
+    status: open
+    scope: To be written.
+- id: dart
+  place: '"Any chance you like"'
+  claim: Let p in [0, 1). Begin with [0, 1) and replace the interval by its left or right half, by a fair coin, as long as p lies in the half-open interval. The procedure stops with the chance 1, after two halvings on average, and the last interval lies to the left of p with the chance p.
+  lean:
+    status: open
+    scope: To be written.
+- id: same-rounds
+  place: '"The same rounds again"'
+  claim: With the binary digits 0, 1, 0, 1, ... of 1/3 the tosses stop exactly at the words (TH)^m H with no and (TH)^m TT with yes, for m >= 0. In rounds of two tosses, repeated while the round is TH, the last round begins with H with the chance 2/3, and the means satisfy 8/3 - 2/3 = 2.
+  lean:
+    status: open
+    scope: To be written.
+- id: two-is-best
+  place: '"The same rounds again", the last argument'
+  claim: Let p in (0, 1) not be of the form a/2^n with whole numbers a and n >= 0. Every procedure with a fair coin that stops with the chance 1 and says yes with the chance p and no otherwise needs at least 2 tosses on average.
+  lean:
+    status: open
+    scope: To be written.
+- id: bent-to-every-chance
+  place: '"A coin that nobody trusts", after the proof'
+  claim: Let a coin show heads with the chance r, 0 < r < 1, independently, and let p in [0, 1]. The results of successive runs of the trick are independent fair tosses, and the procedure for p that uses them stops with the chance 1 and says yes with the chance p. It does not depend on r.
+  lean:
+    status: open
+    scope: To be written.
+- id: machine
+  place: '"A coin that nobody trusts", the last pause'
+  claim: Let a chain on {H, T} begin with H and keep its state with the chance 9/10 in each step. Take the results in pairs, first with second, third with fourth, and so on. The first pair with two different results is HT with the chance 19/28. With x and y the chances of this if the next pair begins with H or with T, we have x = 1/10 + 81/100 x + 9/100 y and y = 9/100 x + 81/100 y.
+  lean:
+    status: open
+    scope: To be written.
+- id: changes
+  place: '"A coin that nobody trusts", the pause after the machine'
+  claim: Let a chain on {H, T} keep its state with the chance 9/10 in each step, whatever came earlier. Write S for a step that keeps the state and D for one that changes it. A word with s letters S and d letters D has the chance (9/10)^s (1/10)^d, so the first of SD and DS among the pairs of letters is SD with the chance 1/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: no-faster
+  place: The problem "No faster way for three friends"
+  claim: Every procedure with a fair coin that stops with the chance 1 and gives three results the chance 1/3 each needs at least 8/3 tosses on average. For six results with the chance 1/6 each it needs at least 11/3.
+  lean:
+    status: open
+    scope: To be written.

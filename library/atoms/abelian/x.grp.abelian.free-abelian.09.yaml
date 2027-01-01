@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $\ker f$ and the homomorphism conditions on $f$ and $s$ are what the displayed expression and equality are about.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The notation $\ker f+s(F)$ is the sum of two subsets of an additive group, as defined there.

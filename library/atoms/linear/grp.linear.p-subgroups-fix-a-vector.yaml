@@ -16,6 +16,25 @@ source:
   last: 234
 references:
 - grp.linear.false-nilpotent-linear-groups-are-triangularisable
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The theorem concerns finite subgroups $P$ of $GL_n(F)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Statements 2 and 3 use the upper unitriangular groups $U_n(F)$ and $U_{p^k}(\mathbb{F}_p)$.
+- atom: ring.characteristic
+  capability: read
+  reason: The hypothesis is that the field $F$ has characteristic $p$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The equivalent formulation in statement 2 speaks of a chain of subspaces $W_j$ of $F^n$.
+- atom: lin.further.basis-size
+  capability: read
+  reason: The chain prescribes that $W_j$ has dimension $j$, so the notion of dimension as basis size is used.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The field $\mathbb{F}_p$ in statement 3 is the prime field of $p$ elements.
 relations:
 - relation: uses
   target: grp.actions.fixed-point-congruence

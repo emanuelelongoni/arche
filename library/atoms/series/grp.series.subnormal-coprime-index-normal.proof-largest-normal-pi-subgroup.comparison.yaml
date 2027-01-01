@@ -27,3 +27,22 @@ source_proof_group:
 references:
 - grp.sylow.conjugacy
 - grp.sylow.containment
+requires:
+- atom: grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup
+  capability: read
+  reason: The comparison says this climbing proof uses a subgroup defined without reference to $H$ and coprimality only at the top.
+- atom: grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order
+  capability: read
+  reason: The comparison says this proof uses $H$ itself and needs coprimality at each step.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Both proofs are described as passing normality through a characteristic subgroup of the next term, so the definition is needed.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The comparison speaks of subnormal subgroups belonging to a prescribed set of primes, so the definition of such subgroups is needed.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The comparison uses that $O_p(G)$ lies in some Sylow $p$-subgroup when it proves that the intersection of the Sylow subgroups is $O_p(G)$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The comparison uses that the conjugates of one Sylow $p$-subgroup are all the Sylow $p$-subgroups when it proves the converse containment.

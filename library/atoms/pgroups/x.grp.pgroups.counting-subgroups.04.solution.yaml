@@ -16,6 +16,19 @@ references:
 - grp.pgroups.counting-normal-subgroups
 - grp.pgroups.counting-subgroups
 - x.grp.pgroups.normalisers-grow.15
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem says every subgroup has order $p^k$ with $0 \le k \le n$, so the total count is the sum of the $s_k(G)$.
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: It makes each of the $n+1$ terms equal to $1$ modulo $p$, so their sum is $n+1$ modulo $p$.
+- atom: grp.pgroups.pair-subgroup-counts-of-d4-and-q8
+  capability: apply
+  reason: It supplies the subgroup counts $1+5+3+1=10$ for $D_4$ and $1+1+3+1=6$ for $Q_8$ used in the checks.
+- atom: x.grp.pgroups.counting-subgroups.01.solution
+  capability: apply
+  reason: It supplies the counts $1+13+4+1=19$ for the Heisenberg group of order $27$ used in the final check.
 annotations:
   technique_note:
   - None from the registry. The solution adds up the congruences of [[grp.pgroups.counting-subgroups]]

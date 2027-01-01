@@ -34,6 +34,28 @@ references:
 - tech.search-the-small-groups-first
 - x.grp.extensions.representations-and-maschke.11
 - x.grp.extensions.representations-and-maschke.16
+requires:
+- atom: grp.extensions.schur-lemma
+  capability: state
+  reason: The diagnosis of Step (2) uses Schur's lemma, whose scalar conclusion requires an irreducible finite-dimensional representation over an algebraically closed field.
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: It supplies faithful representations, homomorphisms of representations, and the regular faithful representation in item 8.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness is placed in $GL_2(\mathbb{C})$ as four diagonal matrices with entries $\pm 1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: For the abelian witness $G = V_4$ one has $Z(G) = G$, so the whole group would have to be cyclic.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Step (5) uses that a finite subgroup of the multiplicative group of a field is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The deduction that $V_4$ is not cyclic is read against the meaning of a cyclic group, since it has no element of order $4$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It states that every element of $V_4$ other than $e$ has order $2$, none has order $4$, and hence $V_4$ is not cyclic.
 annotations:
   technique_note:
   - '[[tech.commute-with-an-irreducible-action]] is the move that step (2) makes without its hypothesis;

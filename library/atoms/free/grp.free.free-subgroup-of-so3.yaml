@@ -16,3 +16,13 @@ source:
   last: 261
 references:
 - grp.linear.orthogonal-group
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The statement places the displayed matrices $\alpha$ and $\beta$ in $SO(3)$ as rotations, so the orthogonal group must be understood.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion that $\alpha$ and $\beta$ are a free basis of a subgroup uses the notion of a free group and free basis.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup of $SO(3)$ that $\alpha$ and $\beta$ generate is part of the claim.

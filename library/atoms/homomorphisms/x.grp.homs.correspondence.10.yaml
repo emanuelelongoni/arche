@@ -17,3 +17,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The normaliser, centre and centraliser are asked for inside the quotient $G/N$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) concerns the normaliser $N_G(H)$ and the normaliser of $H/N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) concerns the centre $Z(G)$ and the centre of $G/N$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (c) concerns the centraliser $C_G(x)$ and the centraliser of $xN$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The sets $Z(G)N$ and $C_G(x)N$ are products of subsets, while $N_G(H)/N$ is a set of cosets.

@@ -25,6 +25,37 @@ references:
 - grp.sylow.sylow-of-sp
 - tech.identify-by-a-faithful-action-and-order
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The facts that $n_5$ divides $72$ and is $1$ modulo $5$ use the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The exclusion $n_5\ne1$ from simplicity uses that a unique Sylow $5$-subgroup would be normal.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The simplicity of $G$ is used to rule out $n_5=1$, to make $\varphi$ injective, and to exclude an index-$2$ subgroup.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The assertion that the homomorphism $\varphi:G\to S_6$ has kernel not equal to $G$ because the six Sylow subgroups are conjugate is supplied by that theorem.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The triviality of the composite of $\varphi$ with the sign map rests on the fact that a subgroup of index $2$ would be normal and contradict simplicity.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusions that $\varphi(G)\le A_6$ and that both groups have order $360$ use the description of $A_6$ as the even permutations of index $2$ in $S_6$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The statement that in $A_6$ the elements of order $5$ are the $5$-cycles uses the determination of a permutation's order from its cycle lengths.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The count of $6$ choices of the fixed point and $4! = 24$ five-cycles on the other points uses the formula for the number of permutations of a cycle type.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The observation that the $5$-cycles are even uses the sign rule for a cycle of odd length.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count $n_5(A_6)=144/4=36$ uses that distinct subgroups of order $5$ meet in $e$ and each holds $4$ elements of order $5$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.identify-by-a-faithful-action-and-order]].'

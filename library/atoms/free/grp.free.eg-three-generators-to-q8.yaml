@@ -21,3 +21,13 @@ references:
 - grp.free.quaternion-presentation
 - x.grp.free.tietze.08
 - x.grp.free.von-dyck.14
+requires:
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: Statement 3 eliminates $c$ using the relator $abc^{-1}$ and substitutes $c = ab$ in the other two relators.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Tietze moves of types (T1) and (T2) justify adding $a^4$, $a^2b^{-2}$ and $bab^{-1}a$ as relators and deleting the old ones.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: It identifies the final presentation with $Q_8$ and names the images $A$, $B$ of $a$, $b$.

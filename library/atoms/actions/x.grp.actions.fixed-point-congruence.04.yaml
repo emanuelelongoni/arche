@@ -16,3 +16,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: The quoted proof starts from the fact that the orbits partition $X$, so that $|X|$ is the sum of the orbit sizes.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The proof speaks of a point fixed by $G$ and of the case in which no point is fixed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The missing step concerns the size of an orbit with more than one point, so the orbit of a point is needed.

@@ -22,6 +22,28 @@ references:
 - grp.series.eg-cancellation-identifies-a-complement
 - grp.series.false-direct-factor-is-a-product-of-given-factors
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Its second part says the normal subgroups of a direct factor such as $A$ or $B$ are normal in $G$, which gives the inherited chain conditions.
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: It provides Remak decompositions $A=A_1\times\cdots\times A_a$ and $B=B_1\times\cdots\times B_b$ under Max-n and Min-n.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Its second part combines those two decompositions into a Remak decomposition of $G$.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: It yields $a+b=r$ and a bijection between the listed factors preserving isomorphism.
+- atom: grp.products.product-isomorphism-swap-and-relabel
+  capability: apply
+  reason: It lets the factors indexed by $I$ be rearranged so that $A\cong\prod_{i\in I}H_i$ follows from the bijection.
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives $C_2\times C_3\times C_5\cong C_{30}$ in the example where the bound is attained.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: It shows the prime-order cyclic factors $C_2$, $C_3$, $C_5$ are indecomposable, so the products displayed there are Remak decompositions.
 annotations:
   technique_note:
   - None from the registry. The solution applies the main theorem to a decomposition of $G$ assembled

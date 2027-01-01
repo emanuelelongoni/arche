@@ -18,6 +18,19 @@ source:
   last: 209
 references:
 - grp.actions.equivariant-map
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The theorem compares how $GL_n(F)$ moves the points and the hyperplanes of $P^{n-1}(F)$, including the fixed ones.
+- atom: lin.maps.functional
+  capability: read
+  reason: Each hyperplane is written as $\ker f$ for a non-zero linear form $f$, which gives the bijection $\delta$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map $g \mapsto g^{-T}$ is asserted to be an automorphism of $GL_n(F)$.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Part 3 says that for $n \ge 3$ no equivariant bijection exists from the points to the hyperplanes.
 relations:
 - relation: illuminates
   target: grp.actions.false-equal-fixed-point-counts-isomorphic

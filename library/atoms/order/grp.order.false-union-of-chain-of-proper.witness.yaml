@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-union-of-chain-of-proper
 references:
 - grp.order.maximal-subgroup-exists
+requires:
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The first counterexample takes the Prüfer $2$-group $P$ to be the union of the chain of its proper subgroups $P_0\subsetneq P_1\subsetneq\cdots$, which is what the theorem on the Prüfer $p$-group supplies.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The witness presents $P_0\subsetneq P_1\subsetneq\cdots$ as a chain, so the definition of a chain is needed to recognise the object.

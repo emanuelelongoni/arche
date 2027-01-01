@@ -17,11 +17,27 @@ techniques: []
 references:
 - grp.cosets.centraliser
 - grp.foundations.powers-in-a-monoid
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: The counterexample is in $\mathrm{Map}(\lbrace1,2\rbrace)$ under composition, where $[2,1]\circ[1,1]=[2,2]$ and $[1,1]\circ[2,1]=[1,1]$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The statement that $b$ commutes with every element fails because the identity commutes with the swap, while the swap does not commute with the constant map $[1,1]$.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The step assuming that $a^n$ is invertible is excluded because an element of a monoid need not be invertible.
 annotations:
   technique_note:
-  - None from the registry. The proof is an induction on $n$, and the order is found by matching where
-    each line starts with where the previous line ends.
+  - None from the registry. The proof is an induction on $n$, and the order is found by matching where each line
+    starts with where the previous line ends.
   related_uses:
   - The same induction is the first step of law 3 in the inductive proof of [[grp.foundations.powers-in-a-monoid]].
-    Its consequence, that the elements commuting with $b$ are closed under products, is the first step
-    in showing that a centraliser is a subgroup ([[grp.cosets.centraliser]]).
+    It is a special case of a more general fact, that the elements commuting with $b$ are closed under products, which is the first step in showing
+    that a centraliser is a subgroup ([[grp.cosets.centraliser]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex08_order_the_lines
+  scope: In every monoid the equalities of lines B, C, D, E and the conclusion for all n, a counterexample to line
+    F among maps of two points, and a monoid showing that line H assumes too much. The ordering of the lines is
+    shown only through these chained equalities.

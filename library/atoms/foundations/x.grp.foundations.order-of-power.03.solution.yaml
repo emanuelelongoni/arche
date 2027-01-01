@@ -20,9 +20,20 @@ references:
 - grp.foundations.eg-powers-of-an-element-of-order-100
 - grp.foundations.roots-of-identity-among-powers
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: With $d=\gcd(m,24)$ the theorem identifies the solutions of $x^m=e$ as the $d$ powers of $g^{24/d}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The check writes $(g^8)^9=g^{72}=(g^{24})^3$ and $(g^4)^9=g^{36}=g^{12}$, using the exponent laws.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem directly.
   related_uses:
-  - '[[grp.foundations.eg-powers-of-an-element-of-order-100]]; in a cyclic group these sets are the subgroups
-    ([[grp.foundations.subgroups-of-cyclic]]).'
+  - '[[grp.foundations.eg-powers-of-an-element-of-order-100]]; in a cyclic group these sets are the subgroups ([[grp.foundations.subgroups-of-cyclic]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.orderOfPower03
+  scope: All three solution lists are proved complete and free of repetitions for an element of order 24 in any
+    group, with the check on (a).

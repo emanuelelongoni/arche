@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Undo the last step
+  ask: How does one read a word in $a=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $b=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ from its matrix?
+  say: As long as the first column $(x,y)$ has $y \ne 0$, compare $|x|$ and $|y|$. If $|x|$ is larger, the reduced word begins with a power of $a$, otherwise with a power of $b$. Undo the power that makes the larger absolute value smaller than the other one. If the first column is $(1,0)$, perhaps from the start, the matrix is the power $a^{q/2}$ with $q$ the upper right entry. For $q = 0$ no letter is added. This gives the reduced word.
+- part: Where is the point?
+  ask: Why does no reduced word in these two matrices except the empty one give the identity?
+  say: Each $a^n$ with $n \ne 0$ throws the points with $|x|<|y|$ to $|x|>|y|$, and each $b^n$ with $n \ne 0$ the other way. A reduced word that is not empty and begins and ends with a power of $a$ carries every point with $|x|<|y|$ to one with $|x|>|y|$. Other words are conjugated into this form.
+- part: With one in place of two
+  ask: What goes wrong with $1$ in place of $2$?
+  say: '$(ST^{-1}S)^4 = e$, because $ST^{-1}S$ is a quarter turn. In the proof the jump fails: $S^{-1}$ carries $(1,2)$ to $(-1,2)$, on the same side.'
+- part: The game in general
+  ask: What does the ping-pong lemma ask for?
+  say: Two subsets that are not empty and have no common point, so that every power $a^n$ with an integer $n \ne 0$, positive or negative, carries $B$ into $A$, and every power $b^n$ with $n \neq 0$ carries $A$ into $B$. To test only the letters is not enough.

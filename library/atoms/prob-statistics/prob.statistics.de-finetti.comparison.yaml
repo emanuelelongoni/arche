@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: prob.statistics.de-finetti
+  capability: read
+  reason: The comparison concerns exchangeable sequences $X_1,\ldots,X_N$ and the mixture-of-coins theorem proved by both arguments.
+- atom: prob.limits.helly
+  capability: read
+  reason: The first proof uses Helly's theorem to obtain a limit of the laws of the proportions.
+- atom: ana.measure.lp
+  capability: read
+  reason: The second proof uses completeness in mean square to obtain the limit $Y$ of the Cauchy sequence of proportions and an almost-surely convergent subsequence.
+- atom: prob.chance.law
+  capability: read
+  reason: Both proofs are compared through the laws of the proportions and the law $\nu$ of the limiting proportion.
+- atom: prob.finite.space
+  capability: apply
+  reason: The sampling with replacement from $N$ places and the quoted bound $\frac{n(n-1)}{2N}$ are finite-chance computations.
 compares:
 - prob.statistics.de-finetti.proof
 - prob.statistics.de-finetti.proof-by-frequencies

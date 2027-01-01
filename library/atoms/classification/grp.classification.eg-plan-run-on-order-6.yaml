@@ -23,3 +23,16 @@ source:
   last: 325
 references:
 - grp.classification.order-8
+requires:
+- atom: grp.classification.order-4.proof-largest-order
+  capability: read
+  reason: The two order $4$ rows follow the branches $m=4$ and $m=2$ of this proof by the largest order of an element.
+- atom: grp.classification.order-6.proof-largest-order
+  capability: read
+  reason: The four order $6$ rows follow the branches $m=6$, $m=3$ and $m=2$ of this proof.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: The method's first fork is the largest order $m$, and the conclusion that $m=2$ forces every square to be $e$ is the dichotomy on the largest order.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In the branch $m=3$ with $t=1$, $a$ and $b$ commute and have coprime orders $3$ and $2$, so $ab$ has order $6$, greater than $m=3$.

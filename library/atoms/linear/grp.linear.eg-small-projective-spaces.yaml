@@ -14,3 +14,10 @@ source:
   last: 436
 references:
 - grp.linear.projective-space-action
+requires:
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: Statement 4 supplies the point and line counts $13$ for $P^2(\mathbb{F}_3)$, the incidence numbers, and the general formula $q^2+q+1$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The equal totals $35\cdot3=15\cdot7=105$ are obtained by counting the same incident pairs from their two ends.

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.games.game
+  capability: read
+  reason: The proof works with positions, moves, players to move and winning strategies in the games defined there.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: One move is chosen for every pair that is marked with the player to move whenever such a move exists.
 proves: comb.games.zermelo
 parts:
 - id: idea

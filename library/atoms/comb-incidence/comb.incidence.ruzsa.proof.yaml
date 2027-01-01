@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The proof writes differences $d=b_d-c_d$ and concludes $b\in x+A-A$, so it uses the additive arithmetic of an abelian group.
+- atom: grp.order.finite-choice
+  capability: apply
+  reason: For every $d\in B-C$ the proof chooses $b_d\in B$ and $c_d\in C$ with $d=b_d-c_d$, a finite family of choices.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The argument compares the sizes of $A\times(B-C)$ and $(A-B)\times(A-C)$ and uses that the disjoint sets $x+A$ contribute $|X||A|$ elements.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The inequality $|X||A|\le K|A|$ counts each set $x+A$ as having the same size as $A$, so translation by $x$ must not identify two elements of $A$.
 proves: comb.incidence.ruzsa
 parts:
 - id: idea

@@ -22,3 +22,10 @@ source_proof_group:
 - grp.nilpotent.class-two-identities.proof-count-the-inversions
 references:
 - grp.linear.heisenberg-over-the-integers
+requires:
+- atom: grp.nilpotent.class-two-identities.proof-induct-on-n-moving-one-factor
+  capability: read
+  reason: The comparison describes how this inductive proof moves the block $y^n$ across one $x$ and needs part 2 first.
+- atom: grp.nilpotent.class-two-identities.proof-count-the-inversions
+  capability: read
+  reason: The comparison explains how this proof counts pairs to obtain the triangular exponent $n(n-1)/2$.

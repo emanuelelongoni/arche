@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-family-give-every-vector" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.basis.one-name/checks/
 mathematics: dev.lin.bases.basis.one-name/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -54,6 +56,8 @@ We have shown one direction. For the other, if each vector has exactly one name,
 
 The empty family is allowed too. Its only combination is the empty sum, which is $0$. So it is a basis of the space $\{0\}$.
 
+::live lin-bases/own-names
+
 ::drills names
 
 ## What makes a name ambiguous?
@@ -73,6 +77,8 @@ In a dependent family, is every vector a combination of the others?
 +++
 In $(1, 0), (0, 1), (0, 2)$ the last vector is twice the second, so the family is dependent. But $(1, 0)$ is not a combination of the other two. The relation is $0 \cdot (1, 0) + 2 \cdot (0, 1) - 1 \cdot (0, 2) = 0$. Only the vectors that really occur in a relation can be reached from the others.
 :::
+
+::live lin-bases/own-names show=needed
 
 ## Names can be added
 
@@ -120,6 +126,8 @@ How does one find the coordinates in the new basis? Write the values $p(0), p(1)
   The squares and their differences. On the left edge stand $0$, $1$, $2$, and $x^2 = 0 \cdot \binom x0 + 1 \cdot \binom x1 + 2 \cdot \binom x2$.
 
 Why? Let $p = c_0\binom x0 + c_1\binom x1 + c_2\binom x2 + \dots$. At $x = 0$ all of these are $0$ except the first, so $p(0) = c_0$. Now $\Delta$ is linear, and it sends constants to $0$. So $\Delta p = c_1\binom x0 + c_2\binom x1 + \dots$, and so $(\Delta p)(0) = c_1$. And so on.
+
+::live lin-bases/difference-table
 
 :::pause
 Another map, another good basis. For the derivative, find polynomials $q_0, q_1, q_2, \dots$ over the rational numbers, one of each degree, with $q_0 = 1$, $q_k' = q_{k-1}$, and $q_k(0) = 0$ for $k \ge 1$. What are the coordinates of $p$ in this basis?

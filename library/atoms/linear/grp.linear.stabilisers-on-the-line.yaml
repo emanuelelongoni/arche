@@ -14,3 +14,19 @@ source:
   first: 151
   last: 158
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The stabilisers are taken for the action of $PGL_2(F)$ on $P^1(F)$ by Möbius maps $z \mapsto (az+b)/(cz+d)$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The theorem describes the elements that fix one, two or three points of the line.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The stabilisers are identified with the images $\pi(B_2(F))$ and $\pi(T_2(F))$ of the upper triangular and diagonal matrices.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Part 4 says that all point stabilisers are conjugates of the stabiliser of $\infty$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 2 says that $a \mapsto (z \mapsto az)$ is an isomorphism from $F^\ast$ onto the two-point stabiliser.

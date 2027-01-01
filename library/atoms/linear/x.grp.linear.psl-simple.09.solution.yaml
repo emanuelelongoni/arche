@@ -17,8 +17,8 @@ source:
 solves: x.grp.linear.psl-simple.09
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one
-    of them is central.'
+  citation: '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one of them
+    is central.'
 references:
 - grp.actions.cauchy
 - grp.linear.false-sl-is-psl-times-centre
@@ -26,10 +26,45 @@ references:
 - grp.zoo.q8-versus-d4
 - grp.zoo.sl2-f3-not-s4
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The hypotheses $A\in SL_2(\mathbb{F}_q)$ and $A^2=I$ use the determinant-one condition for the matrices considered.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton gives $A^2-tA+I=0$ for the matrix $A$ with trace $t$, leading to $tA=2I$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: Because $q$ is odd, the entry gives $2\ne0$ in $\mathbb{F}_q$, so $t\ne0$ and $A=(2/t)I$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: An element of order $2$ satisfies $A^2=I$ and $A\ne I$, while $-I\ne I$ is shown to have order $2$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: For a scalar matrix $A=aI$, the centre description gives $a^2=\det A=1$, and it also shows that $-I$ commutes with every matrix.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: Together with the centre of order $2$, the order of $SL_2(\mathbb{F}_q)$ gives $|PSL_2(\mathbb{F}_q)|=q(q^2-1)/2$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $|H|$ is even, Cauchy's theorem supplies an element of order $2$ in $H$.
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: The centre of $PSL_2(\mathbb{F}_q)$ is trivial, while a subgroup isomorphic to it would contain the central element $-I$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves orders and the existence of a nonidentity central element, so the subgroup $H$ cannot be isomorphic to $PSL_2(\mathbb{F}_q)$.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The product $PSL_2(\mathbb{F}_q)\times C_2$ contains the subgroup $PSL_2(\mathbb{F}_q)\times\lbrace e\rbrace$, which an isomorphism would carry to a forbidden subgroup.
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one of them
-    is central.'
+  - '[[tech.distinguish-by-an-invariant]]: the number of elements of order $2$, and whether one of them is central.'
   related_uses:
-  - '[[grp.linear.false-sl-is-psl-times-centre]] has the case $q = 3$ by counting; [[grp.zoo.sl2-f3-not-s4]];
-    [[grp.zoo.q8-versus-d4]] separates two groups of order $8$ by the same count.'
+  - '[[grp.linear.false-sl-is-psl-times-centre]] has the case $q = 3$ by counting; [[grp.zoo.sl2-f3-not-s4]]; [[grp.zoo.q8-versus-d4]]
+    separates two groups of order $8$ by the same count.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B36.lean
+  declaration: Arche.Lessons.Sol.L4.B36.ex09
+  scope: 'For every finite field of odd order: parts (a), (b) and (c) with the intermediate facts, and the closing
+    remark for q at least 5 (perfect, simple quotient by a subgroup of order 2, which by (b) has no copy inside).'

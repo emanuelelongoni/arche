@@ -17,3 +17,16 @@ source:
   first: 148
   last: 158
 references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The quantity $\mathrm{Fix}(g)$ and its square in the sum are fixed-point sets of the given action.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The first assertion is the fixed-point average applied to the diagonal action on $X\times X$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts 2 and 3 assume that $G$ is transitive on $X$ and in part 3 on the ordered pairs of distinct points.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The count in part 2 is the number of orbits of the point stabiliser $G_x$ on $X$.

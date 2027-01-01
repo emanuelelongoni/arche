@@ -17,6 +17,19 @@ source:
   first: 184
   last: 194
 references: []
+requires:
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: Part 1 says that $G \times_Q H$ is a subdirect product of $G$ and $H$.
+- atom: grp.products.goursat
+  capability: read
+  reason: Parts 1 and 2 describe the fibre product by its axis parts and its Goursat quintuple.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: The maps $\bar\alpha$ and $\bar\beta$ are the isomorphisms induced on $G/\ker\alpha$ and $H/\ker\beta$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The construction starts from two surjective homomorphisms onto $Q$ and uses their kernels.
 relations:
 - relation: illuminates
   target: grp.products.crt

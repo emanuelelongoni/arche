@@ -3,6 +3,8 @@ id: dev.ring.interpolation.crt.three-theorems
 title: How many theorems is the theorem on remainders?
 status: draft
 commission: how-many-theorems in docs/proposals/levels/designs/split-ring.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 purpose: >-
   For a reader who can solve several congruences at once, and who knows linear maps: how the same line of algebra finds
   a polynomial with given values and splits a vector space along an operator, and how to recognise it in a problem that
@@ -85,6 +87,8 @@ The values $2$, $5$, $4$ at the points $1$, $2$, $3$ belong to
 $$\begin{aligned} p &= (x - 2)(x - 3) - 5 (x - 1)(x - 3) \\ &\quad + 2 (x - 1)(x - 2) \\ &= -2x^2 + 9x - 5 . \end{aligned}$$
 :::
 
+::live ring-interpolation/through
+
 ::drills through-the-points
 
 Here is a third problem with the same solution: write a fraction as a sum of fractions with simpler denominators. Divide the two lines at the beginning by $5 \cdot 7$ and by $(x - 5)(x - 7)$:
@@ -125,6 +129,8 @@ Put in $C$. The first term sends $v$ to $\tfrac13 (C^2 v + Cv + v)$, and here [e
   The vector $(1, 2, 6)$ is the sum of $(3, 3, 3)$ and $(-2, -1, 3)$. The first part does not change when the entries are moved on. The entries of the second add up to $0$.
 
 So $\mathbb{R}^3$ is the sum of a line and a plane. The line consists of the vectors with three equal entries, and $C - I$ sends it to $0$. The plane consists of the vectors with $a + b + c = 0$, and $C^2 + C + I$ sends it to $0$. Only $0$ lies in both.
+
+::live ring-interpolation/shift
 
 ::drills parts-of-a-vector
 
@@ -171,8 +177,12 @@ Let $K$ be a field in which $1 + 1 + 1 = 0$, for example $\mathbb{Z}/3$. Is $K^3
 +++
 The entries of $(1, 1, 1)$ add up to $3 = 0$. So the line lies in the plane, and their sum is only the plane.
 
+
+
 Over this field $x^3 - 1 = (x - 1)^3$, since the terms $3x^2$ and $3x$ vanish. The factors $x - 1$ and $x^2 + x + 1 = (x - 1)^2$ are not coprime. And the equation for $1$ had a $\tfrac13$ in it.
 :::
+
+::live ring-interpolation/shift show=mod
 
 So the factors have to be coprime. With integers it is the same. The remainders modulo $2$ and $3$ decide a number modulo $6$. The remainders modulo $2$ and $2$ do not decide it modulo $4$.
 

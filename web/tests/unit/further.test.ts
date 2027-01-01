@@ -1,38 +1,40 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DAY, type Belief } from "../../lib/study/known.ts";
-import { arrange, further, knows, type Further, type NextData, type Said } from "../../lib/study/next.ts";
+import { arrange, beliefOf, further, knows, type Further, type NextData, type Said } from "../../lib/study/next.ts";
 
 const step = (id: string, from: number[], more: Partial<Further> = {}): Further => ({ id, kind: "deepen", href: `/atom/${id}`, title: id, why: "", from, needs: [], ...more });
 const reading = (id: string, needs: number[]) => ({ id, slug: id, title: id, href: "", inquiry: "q", written: true, needs, tree: 0, minutes: 20, opens: 0, questions: [] });
 const d = (...steps: Further[]) => ({ subjects: [{ id: "groups", title: "Groups" }], readings: [reading("a", []), reading("b", [0]), reading("c", [])], owner: {}, devs: {}, inquiries: [], background: [], further: steps }) as unknown as NextData;
 const has = (...held: number[]) => ({ held }) as unknown as Belief;
 const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: 0.5, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {}, ...more });
+/** They say that they have these. */
+const own = (...ids: string[]) => ({ says: Object.fromEntries(ids.map((id) => [id, { has: true, at: 1 }])) });
 const now = Date.UTC(2026, 11, 24, 12);
 const chosen = (data: NextData, b: Belief, s: Said, at = now) => further(data, b, [], s, at, "deepen")?.id ?? null;
 
 test("a step is offered only from readings the reader has, all of them", () => {
   const data = d(step("x", [0]), step("y", [0, 1]));
-  assert.equal(chosen(data, has(0.3, 0.9, 0), said()), null);
-  for (let k = 0; k < 20; k++) assert.equal(chosen(data, has(0.9, 0.3, 0), said(), now + k * DAY), "x");
+  assert.equal(chosen(data, has(0.3, 0.9, 0), said(own("a", "b"))), null);
+  for (let k = 0; k < 20; k++) assert.equal(chosen(data, has(0.9, 0.3, 0), said(own("a", "b")), now + k * DAY), "x");
 });
 
 test("what the reader lacks, knows or has put off is not offered", () => {
   const data = d(step("x", [0], { needs: ["permutations"] }));
   const b = has(0.9, 0, 0);
-  assert.equal(chosen(data, b, said()), "x");
-  assert.equal(chosen(data, b, said({ lacks: ["permutations"] })), null);
-  assert.equal(chosen(data, b, said({ says: { x: { has: true, at: 1 } } })), null);
-  assert.equal(chosen(data, b, said({ later: { x: now + 1 } })), null);
-  assert.equal(chosen(data, b, said({ later: { x: now - 1 } })), "x");
-  assert.equal(further(data, b, [], said(), now, "expand"), null);
+  assert.equal(chosen(data, b, said(own("a", "c"))), "x");
+  assert.equal(chosen(data, b, said({ ...own("a"), lacks: ["permutations"] })), null);
+  assert.equal(chosen(data, b, said({ ...own("a", "x") })), null);
+  assert.equal(chosen(data, b, said({ ...own("a"), later: { x: now + 1 } })), null);
+  assert.equal(chosen(data, b, said({ ...own("a"), later: { x: now - 1 } })), "x");
+  assert.equal(further(data, b, [], said(own("a", "c")), now, "expand"), null);
 });
 
 test("a step stays for the day, and over the days each has its turn", () => {
   const data = d(step("x", [0]), step("y", [0]), step("z", [2]));
   const b = has(0.9, 0, 0.9);
-  assert.equal(chosen(data, b, said()), chosen(data, b, said(), now + 1000));
-  assert.deepEqual([...new Set(Array.from({ length: 60 }, (_, k) => chosen(data, b, said(), now + k * DAY)))].sort(), ["x", "y", "z"]);
+  assert.equal(chosen(data, b, said(own("a", "c"))), chosen(data, b, said(own("a", "c")), now + 1000));
+  assert.deepEqual([...new Set(Array.from({ length: 60 }, (_, k) => chosen(data, b, said(own("a", "c")), now + k * DAY)))].sort(), ["x", "y", "z"]);
 });
 
 test("proofs stand in the order in which the reader can follow them", () => {
@@ -63,9 +65,26 @@ test("a page is arranged only for somebody of whom enough is known", () => {
   assert.equal(knows(data, asked, said({ began: 0 })), null);
 });
 
-test("a beginner is offered no step, however the sets were drawn", () => {
-  // 0.67 is what somebody who has not begun is given for a first reading; a count of 1200 sets can say 0.71.
+test("a step is offered only from what the reader has given a sign of having", () => {
   const data = d(step("x", [0]));
-  assert.equal(chosen(data, has(0.71, 0, 0), said()), null);
-  assert.equal(chosen(data, has(0.8, 0, 0), said()), "x");
+  const log = (drill: string, result: "right" | "helped") => [{ drill, result, given: null, at: 1 }];
+  const from = (l: ReturnType<typeof log>, held = 0.99) => further({ ...data, devs: { a: 0, b: 1, c: 2 } }, has(held, 0.9, 0.9), l, said({ from: 0 }), now, "deepen")?.id ?? null;
+  assert.equal(from([]), null);
+  // Having come some way in the subject is a sign as well.
+  assert.equal(chosen(data, has(0.99, 0.9, 0.9), said({ from: 0.3 })), "x");
+  assert.equal(from(log("a", "helped")), null);
+  assert.equal(from(log("c", "right")), null);
+  assert.equal(from(log("a", "right")), "x");
+  // A good answer about what stands on it is a sign too, but no more than a sign.
+  assert.equal(from(log("b", "right")), "x");
+  assert.equal(from(log("b", "right"), 0.71), null);
+});
+
+test("who says that they know a reading is believed, also where they had begun nothing", () => {
+  const data = d();
+  for (const from of [null, 0]) {
+    const before = beliefOf(data, [], said({ from }), now).held[0];
+    const after = beliefOf(data, [], said({ from, ...own("a") }), now).held[0];
+    assert.ok(before < 0.5 && after > 0.85, `${before} ${after}`);
+  }
 });

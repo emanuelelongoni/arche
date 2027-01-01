@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.three-sat
+  capability: apply
+  reason: The reduction starts from clauses $c_1,\ldots,c_m$ with exactly three literals and transfers the hardness of 3-SAT to CLIQUE and 3-COL.
+- atom: logic.complexity.np
+  capability: apply
+  reason: The proof notes that both problems lie in $\mathbf{NP}$, with a set of vertices or a colouring as certificate.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: After reducing 3-SAT to the two graph problems, the proof concludes their NP-completeness from the facts on NP-complete problems and reductions.
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The constructed graphs have $3m$ vertices, respectively $3+2n+6m$ vertices, and the proof uses which pairs of vertices are joined by an edge.
+- atom: logic.sentences.values
+  capability: apply
+  reason: Choosing a true literal in each clause and conversely making literals of a joined set true uses the truth values of literals, their negations and their disjunctions.
 proves: logic.complexity.graphs
 parts:
 - id: idea

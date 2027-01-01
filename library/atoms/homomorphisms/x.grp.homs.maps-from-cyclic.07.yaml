@@ -15,3 +15,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks for a subgroup $L$ first of $\mathbb{Z}$ and then of a finite group $G$, so the subgroup notion is part of what is sought.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\theta$ and the possible maps $\mathbb{Z}\to K$ or $G\to K$ are homomorphisms, so the product-preserving condition is used.

@@ -21,6 +21,10 @@ references:
 - grp.linear.sl-perfect.proof-a-transvection-is-a-commutator
 - grp.solvable.an-perfect
 - tech.write-generators-as-commutators
+requires:
+- atom: ring.free.roots
+  capability: apply
+  reason: Over a field the polynomial $x^2-1$ of degree $2$ has at most two roots, so among at least three elements of $F^\ast$ one has $a^2\ne1$.
 annotations:
   technique_note:
   - '[[tech.write-generators-as-commutators]]: perfectness is reduced to writing each generator as a commutator.'

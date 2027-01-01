@@ -22,6 +22,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: The formula $z\mapsto c+e^{i\theta}(z-c)$ for the turn and the use of a unit complex factor $a$ rely on the description of plane rotations there.
+- atom: grp.homs.circle-models
+  capability: apply
+  reason: The reduction $1-e^{i\theta}=-2i\,e^{i\theta/2}\sin\frac\theta2$ works through the unit-circle model of rotations.
+- atom: lin.rail.pair
+  capability: read
+  reason: Complex conjugation and multiplication are used to solve $(1-e^{i\theta})c=q-e^{i\theta}p$ and to form $a=\frac{q-s}{p-r}$ with $|a|=1$.
+- atom: geo.affine.flat
+  capability: read
+  reason: The direction of $\ell_{p,q}$ and the test for the two lines being parallel or equal use the flat definition of lines and parallel lines.
 proves: geo.incidence.turns-are-lines
 parts:
 - id: argument

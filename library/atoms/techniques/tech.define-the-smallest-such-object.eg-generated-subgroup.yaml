@@ -19,3 +19,13 @@ references:
 - grp.foundations.generated-subgroup
 - grp.foundations.intersection-of-subgroups
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of all subgroups containing $S$ is a subgroup containing $S$ and lies in every subgroup containing $S$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: To show that the set $W$ of words is a subgroup, the proof checks that $e\in W$, that products stay in $W$, and that inverses stay in $W$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It rewrites the inverse of $s_1^{\varepsilon_1}\cdots s_k^{\varepsilon_k}$ as $s_k^{-\varepsilon_k}\cdots s_1^{-\varepsilon_1}$, so $W$ is closed under inverses.

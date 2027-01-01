@@ -124,7 +124,7 @@ theorem certificate :
     (∀ (X : Type u) (Y : Type v) (X' : Type u') (Y' : Type v') [MetricSpace X] [MetricSpace Y]
       [MetricSpace X'] [MetricSpace Y'] (i : X → Y) (i' : X' → Y'),
       IsCompletion i → IsCompletion i' → ∀ f : X → X', UniformContinuous f →
-        -- 1. there is exactly one map that continues `f`
+        -- 1. there is exactly one continuous map that continues `f`
         (∃! F : Y → Y', Continues i i' f F) ∧
         -- 2. the map of `g ∘ f` is the composite of the maps
         (∀ (X'' : Type u'') (Y'' : Type v'') [MetricSpace X''] [MetricSpace Y''] (i'' : X'' → Y''),

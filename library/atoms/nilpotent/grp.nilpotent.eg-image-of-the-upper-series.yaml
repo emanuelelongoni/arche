@@ -14,3 +14,19 @@ source:
   last: 369
 references:
 - grp.nilpotent.series-terms-characteristic
+requires:
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: state
+  reason: Part 2 is the statement whose surjectivity hypothesis is being tested at the step that chooses $g$ with $f(g)=h$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example compares $f(Z(C_2))$ with $Z(S_3)$ and uses the centre of the quotient as well.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map $D_4\to D_4/\langle r^2\rangle$ and its abelian target are read in the quotient group.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives $Z(D_4)=\langle r^2\rangle$ and the order data behind the quotient of order $4$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_3)=1$, so the image $\lbrace e,(1\,2)\rbrace$ is not contained in the target centre.

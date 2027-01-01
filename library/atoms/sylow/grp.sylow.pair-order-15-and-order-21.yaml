@@ -34,3 +34,19 @@ source:
   first: 104
   last: 131
 references: []
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The restrictions on $n_5$, $n_3$ and $n_7$ in the two cases are the divisibility and congruence conditions of the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The uniqueness $n_5=n_3=1$ in order $15$, and $n_7=1$, make the corresponding Sylow subgroups normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives that $P\cap Q$ has order dividing both $3$ and $5$, and gives the orders of the elements taken in $P$ and $Q$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The normality of $P$ and $Q$ is used to put $xyx^{-1}y^{-1}$ in both $Q$ and $P$.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The imitation modulo $5$ uses $c^4=1$ from Fermat's little theorem to conclude that $c^3=1$ forces $c=1$.

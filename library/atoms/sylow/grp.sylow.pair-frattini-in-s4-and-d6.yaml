@@ -36,3 +36,28 @@ source:
   first: 118
   last: 147
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The two cases discuss Sylow $3$-subgroups of normal subgroups, so their definition is required.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: In both cases $A_4$ and $N$ are called normal subgroups of index $2$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The computations find $N_{S_4}(P)$ and $N_{D_6}(P)$, so the normaliser notation must be understood.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $S_4 = A_4 \, N_{S_4}(P)$ is checked by counting $12 \cdot 6 / 3 = 24$ with the product formula.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The explanation that conjugates of $P$ under the whole group are the Sylow $3$-subgroups of $N$ uses conjugacy inside $N$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The conclusion $n_3(N) = [G : N_G(P)]$ and the count $[S_4 : N_{S_4}(P)] = 24/6 = 4$ use the Sylow count.'
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The elements of $A_4$ and $S_4$ are handled as permutations in the alternating and symmetric groups.
+- atom: tech.conjugate-by-relabelling
+  capability: apply
+  reason: The step conjugating $(1\,2\,3)$ by $g$ to $(g(1)\ g(2)\ g(3))$ is the relabelling rule for conjugating cycles.

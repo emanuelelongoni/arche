@@ -1,0 +1,136 @@
+owner: grp.linear.order-of-gl
+piles:
+- name: count
+  title: How many are there?
+  show: 2
+  note: '*Look for the bases.* Whoever counts matrices can count lists of vectors, and whoever counts lists of vectors asks at each step what is forbidden.'
+  items:
+  - id: grp.linear.order-of-gl/first-column-given
+    marks: {purpose: count-by-columns, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: the field with three elements, load: 1}
+    form: choice
+    question: How many invertible $2 \times 2$ matrices modulo $3$ have the first column $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$?
+    options:
+    - $6$
+    - $8$
+    - $9$
+    - $48$
+    notes:
+    - ''
+    - The second column may not be $0$. What else may it not be?
+    - May the second column be anything?
+    - These are all invertible matrices.
+    answer: 0
+    explanation: The second column must lie outside the span of the first, which has $3$ vectors. So $9 - 3 = 6$ remain. Every first column other than $0$
+      gives the same number, and $8 \cdot 6 = 48$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.order-of-gl/a-basis-with-a-sum
+    marks: {purpose: count-by-columns, capability: apply, about: [grp.linear.ordered-bases-are-a-torsor], needs: [], world: the field with two elements,
+      load: 2, belief: To count matrices with a condition one has to go through all of them.}
+    form: choice
+    question: How many invertible $3 \times 3$ matrices over the field with two elements have columns that add up to $e_1$?
+    options:
+    - $24$
+    - $42$
+    - $28$
+    - $168$
+    notes:
+    - ''
+    - These are the independent pairs. Is the third column always outside their span?
+    - How many vectors are there other than $0$, and is each of them the sum of the same number of bases?
+    - These are all invertible matrices.
+    answer: 0
+    explanation: The invertible matrices move the ordered bases, and the sums of the bases along with them. The sum of a basis is never $0$, and the group
+      carries each of the $7$ vectors other than $0$ to each other one. So each is the sum of equally many ordered bases, $168 / 7 = 24$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.order-of-gl/which-count-the-same
+    marks: {purpose: count-a-torsor, capability: recognise, about: [grp.linear.ordered-bases-are-a-torsor], needs: [], world: the field with five elements,
+      load: 2}
+    form: choice
+    many: true
+    question: Which of these numbers are equal to the number of invertible $2 \times 2$ matrices modulo $5$?
+    options:
+    - the number of automorphisms of the group $\mathbb{Z}/5 \times \mathbb{Z}/5$
+    - the number of isomorphisms from $\mathbb{Z}/5 \times \mathbb{Z}/5$ to another group of the same kind
+    - the number of bases of $\mathbb{F}_5^2$, as sets
+    - the number of ordered pairs of different lines through $0$ in $\mathbb{F}_5^2$
+    notes:
+    - ''
+    - ''
+    - Each set can be put in order in two ways.
+    - A line has four vectors other than $0$.
+    answer:
+    - 0
+    - 1
+    explanation: A homomorphism between such groups keeps multiples by whole numbers, so it is a linear map modulo $5$. The isomorphisms are as many as
+      the ordered bases of the target, $24 \cdot 20 = 480$. There are half as many bases as sets, $240$, and $6 \cdot 5 = 30$ ordered pairs of lines.
+    lean:
+      status: open
+      scope: To be written.
+- name: use
+  title: What one reads off
+  show: 2
+  note: '*Prime factors.* The number of the matrices says which orders of subgroups are possible. It does not say which occur.'
+  items:
+  - id: grp.linear.order-of-gl/order-of-elements
+    marks: {purpose: read-the-order, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: small fields, load: 2}
+    form: choice
+    many: true
+    question: Which of these groups have an element of order $7$?
+    options:
+    - the invertible $2 \times 2$ matrices modulo $2$
+    - the invertible $3 \times 3$ matrices modulo $2$
+    - the invertible $2 \times 2$ matrices modulo $7$
+    - the invertible $2 \times 2$ matrices modulo $5$
+    notes:
+    - There are $6$ of them.
+    - ''
+    - ''
+    - There are $480$ of them.
+    answer:
+    - 1
+    - 2
+    explanation: The orders are $6$, $168 = 7 \cdot 24$, $48 \cdot 42$ and $480$. By Cauchy's theorem there is an element of order $7$ if $7$ divides the
+      order, and by Lagrange's theorem only then. Modulo $7$ the matrix with rows $(1, 1)$ and $(0, 1)$ is one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.order-of-gl/singular-size-two
+    marks: {purpose: one-condition-on-the-entries, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: any finite field, load: 2}
+    form: choice
+    question: How many $2 \times 2$ matrices over a field with $q$ elements have determinant $0$?
+    options:
+    - $q^3 + q^2 - q$
+    - $q^3$
+    - $q^3 - q$
+    - $q^2 + q + 1$
+    notes:
+    - ''
+    - This is about right for large $q$. Try $q = 2$.
+    - This is how many have determinant $1$.
+    - 'Try $q = 2$: of the $16$ matrices $6$ are invertible.'
+    answer: 0
+    explanation: $q^4 - (q^2 - 1)(q^2 - q) = q^4 - (q^4 - q^3 - q^2 + q) = q^3 + q^2 - q$. For $q = 2$ this is $10 = 16 - 6$. Each of the other determinants
+      belongs to $q^3 - q$ matrices, so $0$ occurs a little more often than the others.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.order-of-gl/fault-in-the-recursion
+    marks: {purpose: count-an-orbit-and-go-on, capability: explain, about: [grp.linear.false-point-stabiliser-is-smaller-gl], needs: [], world: any finite
+        field, load: 2, belief: The matrices that fix one vector are the invertible matrices of the next smaller size.}
+    form: fault
+    question: Someone counts the invertible $3 \times 3$ matrices over the field with two elements. Which is the first line that does not follow?
+    lines:
+    - The group of these matrices carries $e_1$ to each of the $7$ vectors other than $0$.
+    - So its order is $7$ times the number of matrices that fix $e_1$.
+    - A matrix that fixes $e_1$ is given by an invertible $2 \times 2$ matrix, and there are $6$ of these.
+    - So there are $42$ invertible $3 \times 3$ matrices.
+    answer: 2
+    explanation: A matrix that fixes $e_1$ has the first column $e_1$. Below on the right stands an invertible $2 \times 2$ matrix, but the other two entries
+      of the first row are free. So $4 \cdot 6 = 24$ matrices fix $e_1$, and there are $7 \cdot 24 = 168$.
+    lean:
+      status: open
+      scope: To be written.

@@ -20,6 +20,25 @@ source:
   last: 185
 references:
 - grp.pgroups.two-groups-of-maximal-class-data
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It defines $Q_{2^n}$ and the pair $(x, y)$ in which every part of the theorem is written.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part 1 says that $z = x^{N/2}$ is the only involution of $Q$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 determines the centre $Z(Q)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 5 lists all the normal subgroups of $Q$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 5 identify the quotients of $Q$ by its centre and by the other normal subgroups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Several of these quotients are stated to be dihedral groups $D_d$.
 relations:
 - relation: specialises
   target: grp.zoo.dicn

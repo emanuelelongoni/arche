@@ -16,6 +16,16 @@ references:
 - grp.free.reduced-product-length
 - grp.free.schreier-basis
 - grp.free.schreier-basis.proof-the-middle-letter-survives
+requires:
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: Closure under prefixes puts $sy^{-1}$ in $T$, and uniqueness of the transversal member in a coset forces $sy^{-1}=t$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The displayed chain $Hsy^{-1}=Htyy^{-1}=Ht$ and the comparison of $sy^{-1}$ with $t$ use the criterion for equality of cosets.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The step treats $s\,y^{-1}=s\,z$ as a prefix of $t'$ before applying prefix closure.
 annotations:
   technique_note:
   - None from the registry. The step reads off what closure under prefixes says about one word and uses

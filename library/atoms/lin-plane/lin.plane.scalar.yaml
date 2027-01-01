@@ -1,0 +1,27 @@
+id: lin.plane.scalar
+kind: statement
+cluster: lin-plane
+status: draft
+title: The scalar product measures a shadow
+gist: A number made of coordinates turns out to depend on lengths and angles only.
+body: |-
+  For $p=(p_1,\ldots,p_n)$ and $q=(q_1,\ldots,q_n)$ in $\mathbb R^n$ the *scalar product* is the number
+  $$p\cdot q=p_1q_1+\cdots+p_nq_n .$$
+  The length of $p$ is $|p|=\sqrt{p\cdot p}$. For $n=2$ and $n=3$ this is the length of the arrow, by the theorem of Pythagoras.
+
+  (a) $p\cdot q=q\cdot p$, $(p+p')\cdot q=p\cdot q+p'\cdot q$ and $(tp)\cdot q=t(p\cdot q)$ for real $t$.
+
+  (b) $|p-q|^2=|p|^2+|q|^2-2\,p\cdot q$. So $p\cdot q$ can be calculated from the three lengths $|p|$, $|q|$ and $|p-q|$.
+
+  (c) Let $n$ be $2$ or $3$ and $p\ne0$. The perpendicular from $q$ to the line through $0$ and $p$ meets it at $tp$ with $t=\frac{p\cdot q}{|p|^2}$. So $p\cdot q$ is the length of $p$ times the length of the shadow of $q$ on this line, where the shadow counts as negative if it points away from $p$. If $q\ne0$ too and $\theta$ is the angle between $p$ and $q$, then
+  $$p\cdot q=|p|\,|q|\cos\theta,$$
+  and $p\cdot q=0$ exactly if the angle is a right angle.
+
+  (d) For every $n$ we have $|p\cdot q|\le|p|\,|q|$, the *inequality of Cauchy and Schwarz*. Equality holds exactly if one of the two is a multiple of the other.
+
+  For $n>3$ the angle between two arrows other than $0$ is defined by $\cos\theta=\frac{p\cdot q}{|p||q|}$ and $0\le\theta\le\pi$. By (d) there is exactly one such $\theta$.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires: []

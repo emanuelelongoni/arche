@@ -31,6 +31,31 @@ references:
 - grp.series.normal-endomorphism-properties
 - tech.dualise-the-statement
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: The images $I_k=\operatorname{im} f^k$ form a descending sequence of normal subgroups by part 1.
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Min-n gives $n$ with $I_n=I_{n+1}$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The map $f^n$ is injective as a composite of injective maps.
+- atom: grp.permutations.finitary-alternating-group
+  capability: apply
+  reason: The shift's image consists of elements of $S$ fixing $1$, which is a subgroup different from $1$ and $S$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $S$ is simple, that proper subgroup is not normal.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: The image of a normal endomorphism is a normal subgroup by part 2.
+- atom: grp.series.endomorphisms-under-chain-conditions
+  capability: apply
+  reason: If $f$ is surjective, part 1 gives injectivity using Max-n.
+- atom: grp.series.fitting-lemma
+  capability: apply
+  reason: The second proof uses the Fitting decomposition $G=H\times K$.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]] in (a); [[tech.dualise-the-statement]]: (a) is the mirror

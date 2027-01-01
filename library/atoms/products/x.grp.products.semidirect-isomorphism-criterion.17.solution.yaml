@@ -26,6 +26,28 @@ references:
 - grp.products.holomorph-as-normaliser
 - lesson.grp.products.holomorph
 - tech.shear-the-complement
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The product in $\operatorname{Hol}(N)$ and the computation of $\Phi$ are carried out with $(n_1,\gamma_1)(n_2,\gamma_2)=(n_1\gamma_1(n_2),\gamma_1\gamma_2)$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Checking multiplicativity of $\Phi$ and identifying its kernel and image uses the homomorphism laws and the definitions of kernel and image.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusions describe $\Phi$ as an isomorphism onto a subgroup and compare the resulting isomorphic products.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: If $\varphi$ is injective then $\ker\Phi$ is trivial, so $\Phi$ is injective onto its image.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: The trivial action in (c) makes $S_3 \rtimes_\varphi C_2$ the direct product $S_3\times C_2$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The map $c_\tau$ used to form $S_3 \rtimes \{\mathrm{id},c_\tau\}$ is an automorphism of $S_3$.
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: For the action by conjugation through $t(c)=\tau$ it identifies $S_3 \rtimes C_2$ with $S_3\times C_2$.
 annotations:
   technique_note:
   - 'None from the registry in (a) and (b): the map is checked against the two product rules. In (c),

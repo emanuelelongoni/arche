@@ -10,6 +10,13 @@ source:
   first: 156
   last: 163
 references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The definition of a relation on $X$ supplies the setting for $R$ and for the pairs $x_{i-1}\,R\,x_i$ in the sequence.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The definition of an equivalence relation gives the conditions that the least relation containing $R$ must satisfy.
 relations:
 - relation: specialises
   target: grp.order.generated-equivalence

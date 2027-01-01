@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.rail.direction
+  capability: read
+  reason: The eighteen objects are lines through the origin in four-dimensional space.
+- atom: lin.rail.inner
+  capability: read
+  reason: The entries of the table are checked to be vectors with pairwise zero inner products.
+- atom: lin.rail.right
+  capability: read
+  reason: Each row of the table is required to consist of four pairwise orthogonal lines.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The contradiction compares the total count of ones over the nine rows with the even count obtained because each of the eighteen lines occurs twice.
 proves: ana.quantum.kochen-specker
 parts:
 - id: idea

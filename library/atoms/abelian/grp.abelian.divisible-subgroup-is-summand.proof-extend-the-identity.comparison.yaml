@@ -16,3 +16,19 @@ source_proof_group:
 - grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
 - grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity
 references: []
+requires:
+- atom: grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
+  capability: read
+  reason: The maximal-subgroup proof is the first proof compared, and the comparison describes its maximal subgroup and where divisibility enters.
+- atom: grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity
+  capability: read
+  reason: The identity-extension proof is the second proof compared, and the comparison describes the map and the complements it yields.
+- atom: grp.order.zorn
+  capability: read
+  reason: The comparison states that both proofs take a maximal object by Zorn's lemma.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The comparison turns on where divisibility enters, so the definition of a divisible subgroup is needed.
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: read
+  reason: The identity-extension proof is placed inside the theorem that homomorphisms into a divisible group extend, which the comparison names.

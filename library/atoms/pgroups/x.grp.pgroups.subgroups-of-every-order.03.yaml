@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question concerns the quotient $G/Z$ and its subgroup $\overline{N}$ of order $p^{k-1}$.
+- atom: grp.homs.correspondence
+  capability: state
+  reason: Step (1) quotes the correspondence theorem to make $N$ a subgroup containing $Z$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The missing step must count the cosets $gZ$ of $Z$ and determine their sizes.

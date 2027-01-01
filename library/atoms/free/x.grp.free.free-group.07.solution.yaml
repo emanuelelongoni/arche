@@ -26,6 +26,25 @@ references:
 - grp.free.false-torsion-free-two-generator-is-free
 - grp.free.false-z-squared-is-free
 - grp.zoo.s3-subgroup-lattice
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The direct product supplies componentwise multiplication, which gives the second coordinate of powers and the embedded copy of $S_3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The second coordinate shows that $g$ and $h$ have no non-identity power equal to the identity, so both have infinite order.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data sheet supplies the permutations used, their products, and the fact that $S_3$ is non-abelian.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The list of proper subgroups shows that a subgroup containing two different transpositions must be the whole embedded $S_3$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The word $s^2 t s^{-2} t^{-1}$ is reduced, non-empty and has value $e$, so the criterion denies that the pair is a free basis.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The check that $s^2 t s^{-2} t^{-1}$ is reduced uses the definition of inverse pairs and reduced words.
 annotations:
   technique_note:
   - None from the registry. The solution applies the basis criterion to a group built so that a power

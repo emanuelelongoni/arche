@@ -20,3 +20,13 @@ task:
   marking: judged
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps 2 and 3 use normality of $\langle y \rangle$ and $\langle x \rangle$ to place certain conjugates in those subgroups.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The text uses the cyclic subgroups $\langle x \rangle$ and $\langle y \rangle$ and their intersection.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claimed conclusion is that $G$ is abelian, so the commuting condition must be understood.

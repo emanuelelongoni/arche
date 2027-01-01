@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: Lines A, B and D refer to $Q_8$, $-I$ and its order, so the definition of the quaternion group fixes the objects in the proposed proof.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks whether $Q_8$ can be a subgroup of $S_7$, so the definition of the symmetric group is needed.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Line C passes from an isomorphic copy in $S_n$ to a faithful action on $n$ points, so the definition of faithful action used there is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Lines A, B and E discuss the point stabiliser and whether it is trivial or all of $Q_8$, so its definition is needed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Lines B and F speak of the orbit of a point and its number of points, so the definition of an orbit is required.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Line B computes the orbit size as $|Q_8|/1=8$, which is the finite orbit-stabiliser formula in the case of a trivial stabiliser.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: Line A asserts that every non-trivial subgroup of $Q_8$ contains $-I$, which is precisely the subgroup list supplied there.

@@ -31,6 +31,16 @@ references:
 - grp.zoo.f20
 - tech.realise-inside-a-concrete-group
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The witness computes $[\mu,t]=(\mu t\mu^{-1})t^{-1}$ and $[t,\mu]$ in the affine group.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The inverse commutator relation is what turns the computed value $[\mu,t]=t$ into $[t,\mu]=t^{-1}$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The proof computes a conjugate of $t$ as $gtg^{-1}$ and shows that $t^{-1}$ is not among these conjugates.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.realise-inside-a-concrete-group]].'

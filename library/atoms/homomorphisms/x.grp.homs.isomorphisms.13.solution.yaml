@@ -36,6 +36,25 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - tech.split-cases-by-largest-element-order
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that the order of every element of $G$ divides $4$, leaving only $2$ or $4$ outside the identity.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns an element $g$ of order $4$ into $\langle g\rangle$ having $4$ elements, hence equal to $G$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: It identifies the cyclic group $G=\langle g\rangle$ of order $4$ with $C_4$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The table of $V_4$ with elements $\lbrace e,a',b',a'b'\rbrace$ matches the table forced for $G$ under $a\mapsto a'$, $b\mapsto b'$, $c\mapsto a'b'$.
+- atom: grp.foundations.same-table
+  capability: apply
+  reason: It justifies concluding $G\cong V_4$ once the two multiplication tables agree under the stated renaming.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It supplies that an isomorphism preserves element orders, so the order-$4$ element of $C_4$ against its absence in $V_4$ separates them.
 annotations:
   technique_note:
   - '[[tech.split-cases-by-largest-element-order]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]]

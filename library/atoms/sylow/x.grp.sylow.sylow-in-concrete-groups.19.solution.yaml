@@ -19,6 +19,25 @@ techniques: []
 references:
 - grp.sylow.sylow-intersection-normaliser
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The theorem identifies the normaliser as $N(U)=B$, gives the Sylow subgroup order, and supplies the comparison with $B$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: These definitions give the upper triangular group $B$ and the unitriangular group $U$, together with $|B|=(p-1)^n|U|$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The witness asserts that the diagonal matrix normalises $U$ while lying outside it.
+- atom: grp.linear.complete-flag-count-by-dimension
+  capability: apply
+  reason: Part (b) uses the product formula for the number of complete flags, each factor being $1$ modulo $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (c) uses Lagrange's theorem to restrict the intersection of a group of order $p$ to order $1$ or $p$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of two Sylow subgroups in part (c) is a subgroup before its order can be restricted.
 annotations:
   technique_note:
   - None from the registry. Each part is read off the theorem on $GL_n$.

@@ -34,6 +34,31 @@ references:
 - grp.products.aut-of-product-factorwise
 - tech.pin-down-a-map-by-generator-images
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: For $C_4 = \langle g\rangle$ and $C_6 = \langle g\rangle$ the elements of order $4$ or $6$ are $g$ and $g^{-1}$, and for $C_3 = \langle h\rangle$ they are $h$ and $h^{-1}$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism of a cyclic group is fixed by the image of its generator, as stated for $C_4 = \langle g\rangle$ and $C_3 = \langle h\rangle$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The claim that inversion is an automorphism of $C_4$ and $C_3$ needs that cyclic groups are abelian.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: The maps $g^3=g^{-1}$ and $h^2=h^{-1}$ are automorphisms because inversion is an automorphism of an abelian group.
+- atom: grp.zoo.v4-data
+  capability: recognise
+  reason: The identification of $C_2 \times C_2$ with $V_4$ is needed before the automorphisms of $V_4$ can be counted.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The count $6$ for $C_2 \times C_2$ is supplied by the theorem on automorphisms of $V_4$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The element $(1, 1)$ has order $lcm(2, 3) = 6$ by the formula for the order of a pair in a direct product.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Since $(1, 1)$ has order $6$, the group $C_2 \times C_3$ is cyclic and isomorphic to $C_6$, so its automorphisms are counted as for $C_6$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.transport-structure-along-an-isomorphism]] (for

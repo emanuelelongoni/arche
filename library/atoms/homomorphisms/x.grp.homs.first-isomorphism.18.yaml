@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question works in $G=\mathbb{Z}\times\mathbb{Z}$ under componentwise addition.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (a), (b) and (c) concern the quotient group $G/N_{a,b}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks which elements of $G/N_{a,b}$ have finite order.

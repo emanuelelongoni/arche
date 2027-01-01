@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-is-seen" of the inquiry "sentences" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.sentences.symmetry.which-hand/checks/
 mathematics: dev.logic.sentences.symmetry.which-hand/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -109,6 +111,8 @@ All of them: "the third house after the red one", "the second before it". A symm
 :::
 
 ::drills symmetry
+
+::live log-sentences/look-alike
 
 ## Is it always a symmetry?
 

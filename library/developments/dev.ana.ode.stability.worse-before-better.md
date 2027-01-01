@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-powers-matrix-long-run" of the inquiry "exponential" in docs/proposals/levels (issue 1651)
 checks: dev.ana.ode.stability.worse-before-better/checks/
 mathematics: dev.ana.ode.stability.worse-before-better/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -49,10 +51,12 @@ Let $A$ be a complex $n$ by $n$ matrix. All entries of $A^k$ tend to $0$ as $k \
 :::
 
 :::recall guess
-The eigenvalues decide, and not the size of the entries:
+The eigenvalues decide, and not the size of the entries alone:
 :::
 
-The factor $k^j$ is what makes it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
+Small entries are enough only if "small" is measured by the size $n$ of the matrix. If $c$ is the largest absolute value of an entry of $A$ and $nc < 1$, then no entry of $Ax$ is larger in absolute value than $nc$ times the largest one of $x$, so the powers tend to $0$. But the $n$ by $n$ matrix whose entries are all $\frac1n$ leaves the vector $(1, \dots, 1)$ as it is. And small entries are not needed: the square of $\begin{pmatrix} 0 & 1000 \\ 0 & 0 \end{pmatrix}$ is $0$.
+
+The factor $k^j$ is what can make it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
 
 ::drills steps
 
@@ -72,7 +76,7 @@ Let $A$ be a complex $n$ by $n$ matrix. The following are equivalent.
 If they hold and $A$ is real, then $P = \int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt$ is a symmetric matrix with $x^{\mathsf T}Px > 0$ for all real $x \ne 0$, and $A^{\mathsf T}P + PA = -I$.
 :::
 
-The constant $C$ is the price for the beginning. In our machine it must be more than $3$.
+The constant $C$ is the price for the beginning. In our machine it must be more than $3$, if one measures with the usual length.
 
 The last sentence of the theorem looks like an appendix. It is the best part.
 
@@ -80,7 +84,7 @@ The last sentence of the theorem looks like an appendix. It is the best part.
 
 We measured the state with the length $|x|$. From $(0, 1)$ it falls for a very short moment, and then it rises to almost four. Is this the fault of the machine or the fault of the ruler?
 
-Let us look for a better one. It should fall along *every* solution, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
+Let us look for a better one. For this construction take $A$ and the initial state to be real. The length should fall along *every* solution other than $0$, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
 
 $$V(x_0) = \int_0^\infty|x(t)|^2\,dt ,$$
 
@@ -112,7 +116,7 @@ $$\begin{aligned} &2xx' + 10x'y + 10xy' + 102yy' \\ &= -2x^2 + 20xy - 10xy + 100
 So $V$ has the slope $-(x^2 + y^2)$.
 :::
 
-[The curves on which $V$ is constant are ellipses][^ellipse]. Every solution other than $0$ crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
+[The curves on which $V$ has a constant positive value are ellipses][^ellipse]. Every solution other than $0$, followed through all times before and after, crosses each of them once, from the outside to the inside. Circles around $0$ are crossed outwards too by some solutions, such as the one from $(0, 1)$. *It never got worse. We had the wrong ruler.*
 
 [^ellipse]: ![ellipse]
   The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution goes inside the circle for a very short moment, too short to be seen here, and then far outside, before it comes back. For $t > 0$ it is always inside the ellipse.
@@ -124,6 +128,8 @@ One need not know the solutions to find $P$. The equation $A^{\mathsf T}P + PA =
 :::
 
 ::drills ruler
+
+::live ana-ode/ruler
 
 ## Nearly linear
 
@@ -149,17 +155,19 @@ $$\begin{aligned} \tfrac d{dt}V &= x^{\mathsf T}(A^{\mathsf T}P + PA)x + 2x^{\ma
 If $|x|$ is so small that $|r(x)| \le \frac{|x|}{4\|P\|}$, the last term is at most $\frac12|x|^2$.
 :::
 
-The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon > 0$ be such that the closed ball $|x| \le \varepsilon$ lies in $U$ and the estimate of the slope holds there. If we begin so near to $0$ that $|x(0)| < \varepsilon$ and $V(x(0)) < c_1\varepsilon^2$, for example with $|x(0)| \le \frac\varepsilon2\sqrt{c_1/c_2}$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
+The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon > 0$ be such that the closed ball $|x| \le 2\varepsilon$ lies in $U$ and the estimate of the slope holds for $|x| \le \varepsilon$. If we begin so near to $0$ that $|x(0)| < \varepsilon$ and $V(x(0)) < c_1\varepsilon^2$, for example with $|x(0)| \le \frac\varepsilon2\sqrt{c_1/c_2}$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
 
 $$\tfrac d{dt}V \le -\tfrac12|x|^2 \le -\frac1{2c_2}V .$$
 
 So $V$ falls at least as fast as $e^{-t/(2c_2)}$, and $|x|$ too, up to a constant and with half the exponent.
 
-[^ever]: Quoted from the theory of existence: near each start there is a solution for a short time, and as long as the solution stays in a closed ball in which $f$ is defined, this time does not become shorter and shorter. [When does a law of change fix the future?](/read/dev.ana.contract.picard.one-future)
+[^ever]: On the closed ball of radius $2\varepsilon$ the derivative of $f$ is bounded. So $f$ is bounded there and satisfies a Lipschitz condition, and [one and the same time $h > 0$](/read/dev.ana.contract.picard.one-future) serves for the short solutions that begin at any point with $|x| \le \varepsilon$. So a solution that stays among these points can always be continued by $h$, [and it never ends](/atom/ana.ode.linearise).
 
 With the usual length this proof can fail. It may go up for some time, and nobody could say how far the small terms would carry the solution before it comes back. *One finds the right ruler for the simple law and then trusts it for the true one.*
 
 ::drills nearly
+
+::live ana-ode/ruler show=nearly
 
 :::write whole-proof proof | A falling form is enough
 Let $A$ be a real square matrix, and let $P$ be a real symmetric matrix with $x^{\mathsf T}Px > 0$ for all $x \ne 0$ and $A^{\mathsf T}P + PA = -I$. Prove without looking back that every real solution of $x' = Ax$ tends to $0$.
@@ -180,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - $A^k \to 0$ exactly if all eigenvalues satisfy $|\lambda| < 1$, and $e^{tA} \to 0$ for $t \to \infty$ exactly if all have a negative real part.
 - Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are not perpendicular. If they are nearly parallel, it can be large.
-- If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
+- If $A$ is real and every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every real solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
 :::
 

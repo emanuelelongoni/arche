@@ -15,3 +15,16 @@ source:
   first: 432
   last: 434
 references: []
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: It defines $B_n$ with coordinatewise $\oplus$ and gives the formula $|A\mathbin{\triangle}B|=|A|+|B|-2|A\cap B|$ after translating weight.
+- atom: grp.foundations.eg-symmetric-difference
+  capability: apply
+  reason: It establishes that the subsets form a group under the displayed symmetric difference, with the empty set as identity and every subset its own inverse.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The explicit map from subsets to words is asserted to be an isomorphism, so the definition of isomorphic groups is used.
+- atom: grp.zoo.v4-characterisation
+  capability: recognise
+  reason: For $n=2$ the four displayed subsets form a group in which each subset is its own inverse, so the characterisation identifies it with $V_4$.

@@ -27,6 +27,22 @@ references:
 - grp.free.schreier-lemma
 - grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: Schreier's lemma supplies the elements $\gamma(t,s)$ and says that those different from $e$ generate $H$.
+- atom: grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+  capability: apply
+  reason: The coset graph with the right cosets of $H$ as vertices and edges labelled $s$ from $v$ to $vs$ is the graph constructed there.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since $S$ generates $G$, every vertex $Hg$ is reached by a walk from $H$ reading a word in $S$.
+- atom: grp.free.spanning-tree
+  capability: apply
+  reason: A spanning tree $Y$ gives the unique paths $P_v$ and the words $t_v$ used to build the right transversal $T$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Since $H$ has finite index $k$, its right cosets are exactly the $k$ vertices of the graph.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

@@ -27,9 +27,36 @@ references:
 - grp.abelian.primary-decomposition
 - grp.foundations.commuting-coprime-orders
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: With $m=|u|$, the exponent theorem gives that every element order divides $m$, hence $g^m=e$ for all $g\in G$.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The primary decomposition writes $G=G_{p_1}\times\cdots\times G_{p_r}$ and $u=u_1\cdots u_r$ with $u_i\in G_{p_i}$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The commuting factors $u_i$ have orders that are powers of distinct primes, so $m=|u|=|u_1|\cdots|u_r|$.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  capability: apply
+  reason: Once $u_i$ is shown to have the largest order in $G_{p_i}$, the splitting theorem gives $G_{p_i}=\langle u_i\rangle\times X_i$.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Grouping the $2r$ subgroups $\langle u_1\rangle,\dots,\langle u_r\rangle,X_1,\dots,X_r$ uses the recognition of an internal direct product with unique expressions.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The final comparison uses $|U|=|u_1|\cdots|u_r|=m=|\langle u\rangle|$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument repeatedly works with the element orders $m$, $|u_i|$ and orders of elements $g$ in the primary components.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'
   related_uses:
-  - 'Splitting off an element whose order is the exponent and repeating gives the invariant factors directly:
-    [[grp.abelian.invariant-factors]]. The reduction to one prime at a time is [[grp.abelian.primary-decomposition]].'
+  - 'Splitting off an element whose order is the exponent and repeating gives the invariant factors directly: [[grp.abelian.invariant-factors]].
+    The reduction to one prime at a time is [[grp.abelian.primary-decomposition]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B1.lean
+  declaration: Arche.Lessons.Sol.L4.B1.ex14
+  scope: For every finite abelian group and every element u of largest order, <u> has a complement. It is proved
+    by extending a character of <u> to the whole group, not by splitting into primary components.

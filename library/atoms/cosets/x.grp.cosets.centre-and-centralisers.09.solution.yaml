@@ -35,11 +35,11 @@ annotations:
   - '[[tech.check-on-generators]] in (a), [[tech.bezout-on-exponents]] in (b), [[tech.test-against-infinite-groups]]
     in (c).'
   related_uses:
-  - 'The same identity $x = (x^k)^a$ shows that $\langle x^k \rangle = \langle x \rangle$ when $k$ is
-    coprime to $n$ ([[grp.foundations.order-of-power]]), and that conjugation by $x$ and by $x^k$ fix
-    the same subgroups in that case. Equivalently, (a) is parts 2 and 3 of [[grp.cosets.centraliser]]:
-    $C_G(x) = C_G(\langle x \rangle)$ by part 2 with $S = \lbrace x \rbrace$, and $C_G(\langle x \rangle)
-    \subseteq C_G(x^k)$ by part 3, since $x^k \in \langle x \rangle$.'
+  - 'The same identity $x = (x^k)^a$ shows that $\langle x^k \rangle = \langle x \rangle$ when $k$ is coprime to
+    $n$ ([[grp.foundations.order-of-power]]), and that conjugation by $x$ and by $x^k$ fix the same subgroups in
+    that case. Equivalently, (a) is parts 2 and 3 of [[grp.cosets.centraliser]]: $C_G(x) = C_G(\langle x \rangle)$
+    by part 2 with $S = \lbrace x \rbrace$, and $C_G(\langle x \rangle) \subseteq C_G(x^k)$ by part 3, since $x^k
+    \in \langle x \rangle$.'
 requires:
 - atom: grp.products.direct-product
   capability: read
@@ -47,3 +47,8 @@ requires:
 - atom: grp.cosets.eg-centres-of-small-groups
   capability: apply
   reason: The centraliser of a 3-cycle in S_3 is A_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centraliserPowers
+  scope: Parts (a) and (b) in every group, the example in Z times S_3 with its stated properties, and the fact that
+    x is a power of x to the k only for k equal to plus or minus 1 when x has infinite order.

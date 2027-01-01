@@ -30,6 +30,16 @@ references:
 - grp.pgroups.class-sizes-powers-of-p
 - tech.class-equation
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The one-element classes are the sets $\lbrace z\rbrace$ with $z\in Z(G)$, so the centre gives their number.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The verification that the class of $e$ is $\lbrace e\rbrace$, since $g e g^{-1}=e$, uses the definition of conjugacy classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: To pass from $|Z(G)|\ge p$ to $|Z(G)|$ equal to $p$ or $p^2$, the proof uses that the order of the subgroup $Z(G)$ divides $p^2$.
 annotations:
   technique_note:
   - '[[tech.class-equation]], [[tech.orbit-sizes-divide-the-order]].'

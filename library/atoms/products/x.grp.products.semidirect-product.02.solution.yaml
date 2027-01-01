@@ -30,6 +30,19 @@ references:
 - grp.products.semidirect-structure
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: Applied with the letters exchanged, $a b a^{-1}=b^k$ gives $a^v b^u=b^{u k^v}a^v$.
+- atom: grp.products.commutation-rule-product
+  capability: recognise
+  reason: The hypothesis is exactly the commutation-rule hypothesis for products written in the form $b^i a^j$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The step from $b^i\,(a^v b^u)\,a^j$ to $b^{\,i+u k^v}a^{\,v+j}$ combines powers of $b$ and powers of $a$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Computing $(b^3 a^2)^{-1}$ uses $(xy)^{-1}=y^{-1}x^{-1}$ to obtain $a^{-2}b^{-3}$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]]: every product is pushed into the shape $b^x a^y$ by moving $a$''s

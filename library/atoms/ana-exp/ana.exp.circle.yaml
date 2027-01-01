@@ -1,0 +1,25 @@
+id: ana.exp.circle
+kind: statement
+cluster: ana-exp
+status: draft
+title: Cosine and sine from two infinite sums
+gist: Two power series run once round the circle with speed one, and so they are the cosine and the sine.
+body: |-
+  For real $t$ let
+  $$C(t)=1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots,\qquad S(t)=t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots .$$
+
+  (a) Both series converge for all $t$, and $C'=-S$, $S'=C$, $C(0)=1$, $S(0)=0$. For all $s$ and $t$ we have $C(t)^2+S(t)^2=1$, $C(s+t)=C(s)C(t)-S(s)S(t)$ and $S(s+t)=S(s)C(t)+C(s)S(t)$.
+
+  (b) $C$ has a smallest positive zero. It lies between $1$ and $2$ and is called $\frac\pi2$. There $S$ has the value $1$.
+
+  (c) While $t$ runs from $0$ to $2\pi$, the point $\bigl(C(t),S(t)\bigr)$ runs exactly once round the circle with radius $1$ and centre $0$, starting at $(1,0)$ and turning to the left, that is, against the clock, and always with speed $1$. After that it begins again: $C(t+2\pi)=C(t)$ and $S(t+2\pi)=S(t)$.
+
+  So the arc from $(1,0)$ to $\bigl(C(t),S(t)\bigr)$ has the length $t$ for $0\le t\le2\pi$, and half of the circle has the length $\pi$. If angles are measured by the length of this arc, $C(t)$ and $S(t)$ are the cosine and the sine of the angle $t$. One writes $\cos t$ and $\sin t$.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.series
+  capability: read
+  reason: The two series are the real and the imaginary part of the exponential series at $it$.

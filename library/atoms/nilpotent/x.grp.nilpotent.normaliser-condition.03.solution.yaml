@@ -25,6 +25,34 @@ references:
 - grp.nilpotent.powers-land-in-subgroups-of-finite-index
 - grp.series.subnormal-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness in part (a) is the group $D_4$ with the elements $r$ and $s$ satisfying $s^r = r^2 s$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both inclusions in the witness have index $2$, so this theorem establishes the two normalities claimed before $s^r$ is tested.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first subgroup is shown not to be normal because $s^r = r^2 s$ lies outside it, so the conjugate criterion for normality is used.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The witness $D_4$ must satisfy the hypothesis of part (a), and it is nilpotent as a group of order $8$ by this theorem.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of the transpositions and 3-cycles used to evaluate $x^3 = x$ and $x^4 = x$ come from their cycle types.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup $H$ of $S_3$ is computed to have index $3$ from the order formula for a subgroup and its cosets.
+- atom: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+  capability: apply
+  reason: Part (c) is this theorem with $n = 4$, after the subgroup is known to be subnormal.
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: This theorem supplies the subnormality of an arbitrary subgroup of the nilpotent group in part (c) before the power theorem is applied.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: Part (d) uses the displayed 3-cycle subgroup as the subgroup of index $4$ in $A_4$, and its order is $3$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

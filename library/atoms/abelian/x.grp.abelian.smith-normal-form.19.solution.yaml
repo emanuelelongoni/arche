@@ -25,9 +25,38 @@ references:
 - grp.abelian.subgroups-of-n-generated
 - grp.abelian.surjection-onto-free-splits
 - tech.split-with-a-section
+requires:
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: It splits the surjection $G\to G/H$ onto a free abelian group, giving $G=H\oplus C$ with $C\cong G/H$ and hence the product decomposition used in (a) and (c).
+- atom: grp.homs.eg-cyclic-groups-as-quotients-of-z
+  capability: apply
+  reason: It gives that the stated case $G=\mathbb{Z}$ and $H=2\mathbb{Z}$ has $G/H\cong C_2$, the counterexample in (b).
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: It makes $\mathbb{Z}$ and $\mathbb{Z}^k$ recognizable as free abelian groups to which the splitting theorem applies.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: It shows that the missing element of order $2$ distinguishes $\mathbb{Z}$ from $2\mathbb{Z}\times C_2$.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: It shows that $H$ is finitely generated as a subgroup of the finitely generated abelian group $G$ before its decomposition is used.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: It writes $H\cong\mathbb{Z}^t\times T_0$ with $T_0$ finite, so the free part has the rank $t$ used in part (c).
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: apply
+  reason: It makes the free rank in the decomposition unique, so the displayed $G\cong\mathbb{Z}^{t+k}\times T_0$ has rank $t+k$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]].'
   related_uses:
-  - Part (b) is the false statement [[grp.abelian.false-every-surjection-splits]] of lesson 09; part (a)
-    is the step of the torsion-splitting proof of [[grp.abelian.finitely-generated-structure]] that splits off the free part.
+  - Part (b) is the false statement [[grp.abelian.false-every-surjection-splits]] of lesson 09; part (a) is the
+    step of the torsion-splitting proof of [[grp.abelian.finitely-generated-structure]] that splits off the free
+    part.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B6.lean
+  declaration: Arche.Lessons.Sol.L4.B6.true_or_false
+  scope: (a) is proved for all abelian groups; (b) is refuted with G = Z and H = 2Z; (c) is proved with H finitely
+    generated, G isomorphic to H x Z^k, and rank taken as the dimension over the integers (finrank). The intermediate
+    decompositions of H and G into a free part and a finite part are not restated.

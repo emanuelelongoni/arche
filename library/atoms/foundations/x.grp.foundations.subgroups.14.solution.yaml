@@ -30,13 +30,31 @@ references:
 - grp.foundations.generated-subgroup
 - grp.foundations.union-of-two-subgroups
 - grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The proof uses that $K$ is closed under products when it puts a product of two elements of $G\setminus H$ into $K$, and that $H$ is a subgroup throughout.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The first paragraph uses $x=(x^{-1})^{-1}$ to move between $x$ and $x^{-1}$.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The rewrites $g=(gx)x^{-1}$ and $x=g^{-1}(gx)$ use the group laws for identity, inverses and products.
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: The distinct right cosets of $H$ partition $G$, so two right cosets with a common element are equal and $Hg$ differs from $H$ for $g \notin H$.
 annotations:
   technique_note:
-  - None from the registry. The solution multiplies an element of $H$ by an element outside $H$, which
-    lands outside $H$, the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]];
-    part (d) adds the bookkeeping of right cosets.
+  - None from the registry. The solution multiplies an element of $H$ by an element outside $H$, which lands outside
+    $H$, the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]]; part (d) adds
+    the bookkeeping of right cosets.
   related_uses:
   - Part (b) says that the complement of a proper subgroup generates the group ([[grp.foundations.generated-subgroup]]).
-    Part (c) is the consequence in [[grp.foundations.union-of-two-subgroups]], reached here without choosing
-    elements from both differences. The first half of (d) is the multiplication of the quotient by a subgroup
-    of index $2$, [[grp.cosets.index-two-normal]].
+    Part (c) is the consequence in [[grp.foundations.union-of-two-subgroups]], reached here without choosing elements
+    from both differences. The first half of (d) is the multiplication of the quotient by a subgroup of index $2$,
+    [[grp.cosets.index-two-normal]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.subgroups14_all
+  scope: All of (a) to (d) for every group and proper subgroup, cosets taken as right cosets, and the two closing
+    instances in S_3, on the points 0, 1, 2.

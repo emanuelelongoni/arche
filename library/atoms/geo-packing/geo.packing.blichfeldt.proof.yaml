@@ -21,6 +21,28 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: The final estimate is inserted into the definition of the upper density of a packing of unit balls.
+- atom: geo.motions.space
+  capability: read
+  reason: Step 1 expands Euclidean squared distances, and Step 2 uses the distances $|x-x_i|<\sqrt2$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The sum over pairs uses $4\binom m2=2m(m-1)$.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: The integral of $\varphi$ is computed in spherical shells.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: Integration over the ball and the volume $V_n(R+2)^n$ are taken with Lebesgue measure.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: The radial integral $\int_0^{\sqrt2}\bigl(1-\frac{r^2}2\bigr)r^{n-1}dr$ is evaluated using antiderivatives.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: The pointwise bound is integrated over the ball and the cloud integrals are summed using linearity and monotonicity of the measure integral.
 proves: geo.packing.blichfeldt
 parts:
 - id: idea

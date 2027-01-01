@@ -12,3 +12,16 @@ source:
   first: 345
   last: 347
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part (b) checks symmetry and transitivity and finds the latter failing for the relation on the non-identity elements of $C_6$.
+- atom: grp.order.poset
+  capability: read
+  reason: Part (a) says that divisibility on the positive integers is reflexive, transitive and not symmetric, hence a partial order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|x|$ and $|y|$ in the definition of the relation are the orders of elements.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The displayed values $|g^3|=2$, $|g|=6$ and $|g^2|=3$ follow from the theorem on the order of a power for the element $g$ of $C_6=\langle g\rangle$.

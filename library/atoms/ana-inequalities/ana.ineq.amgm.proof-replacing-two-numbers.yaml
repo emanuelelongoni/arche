@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-inequalities
 status: draft
 title: Moving two numbers without changing the sum
-gist: 'Replace a number by the mean and let another one take up the difference: the sum stays and the product grows.'
+gist: 'Take a number below the mean and one above it, replace one by the mean and let the other take up the difference: the sum stays, and the product of the two grows.'
 body: |-
   *The idea*
 
-  If the numbers are not all equal, one is below the mean and one is above it. Moving them towards each other keeps the sum and makes the product larger. If one of them lands on the mean each time, the process soon ends with a list of equal numbers.
+  If the numbers are not all equal, one is below the mean and one is above it. Moving both towards each other by the same amount keeps the sum and makes the product of the two larger. If one of them lands on the mean each time, the process soon ends with a list of equal numbers.
 
   *The argument*
 
@@ -23,6 +23,7 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires: []
 proves: ana.ineq.amgm
 parts:
 - id: idea
@@ -45,6 +46,7 @@ hypotheses:
 - hypothesis: All $a_i\ge0$.
   used_in:
   - s1
+  - s2
 - hypothesis: $n\ge1$.
   used_in:
   - s2

@@ -19,3 +19,16 @@ source_proof_group:
 - grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both
 - grp.permutations.orders-in-a-quotient.proof-count-the-cosets-inside-the-product
 references: []
+requires:
+- atom: grp.permutations.orders-in-a-quotient.proof-count-the-cosets-inside-the-product
+  capability: read
+  reason: The comparison calls this the coset-counting proof, which needs $G$ finite and uses the product formula for orders.
+- atom: grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both
+  capability: read
+  reason: The comparison calls this the quotient proof, which needs only the index of $N$ and the order of $x$ to be finite.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: 'The comparison states that the cosets of $N$ inside $\langle x \rangle N$ are the powers of $xN$, so that $[\langle x \rangle N : N]$ is the order of $xN$ in $G/N$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The index $[\langle x \rangle N : N]$ and the index of $N$ are the numbers that both proofs count.'

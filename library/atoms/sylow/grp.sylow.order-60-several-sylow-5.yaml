@@ -15,6 +15,13 @@ source:
 references:
 - grp.permutations.a5-simple
 - grp.sylow.eg-a5
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The number $n_5$ is the number of Sylow $5$-subgroups, whose divisibility and congruence properties come from the counting theorem.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that $G$ is simple uses the definition of a simple group.
 relations:
 - relation: generalises
   target: grp.permutations.a5-simple

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks whether $G$ has a normal subgroup of order $p$ or of order $q$, so the reader must know what makes a subgroup normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) asks about $G/N$ for a normal subgroup $N$, so the quotient group and its elements must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) requires that both $N$ and $G/N$ be abelian, so the definition of an abelian group is needed.

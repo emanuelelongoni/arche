@@ -29,20 +29,20 @@ source:
 solves: x.grp.linear.borel-and-bruhat.21
 techniques:
 - atom: tech.act-by-conjugation-on-subgroups
-  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
-    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
-    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
-    of chains.'
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time,
+    each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers of
+    chains.'
 - atom: tech.induct-on-word-length
-  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
-    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
-    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
-    of chains.'
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time,
+    each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers of
+    chains.'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
-    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
-    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
-    of chains.'
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time,
+    each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers of
+    chains.'
 references:
 - grp.linear.bn-pair-of-gl
 - grp.linear.bruhat
@@ -55,16 +55,49 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.induct-on-word-length
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Every $g$ in the hypothesis is written as $bP_wb'$ with $b,b'\in B$.
+- atom: grp.linear.parabolic-subgroups
+  capability: apply
+  reason: The conditions $B\le P_J,P_K$, the identity $P_\emptyset=B$, and the implication $P_w\in P_J$ for $w\in W_J$ come from the parabolic-subgroup theorem.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: The induction uses the inversion criterion and the conjugation formula $P_wE_{ac}(1)P_w^{-1}=E_{w(a)w(c)}(1)$ from the permutation-matrix lemma.
+- atom: grp.linear.bn-pair-of-gl.proof-reduce-to-a-two-by-two-block
+  capability: apply
+  reason: Step 3 of that proof gives $E_{i+1\,i}(1)=E_{i\,i+1}(1)P_{s_i}d_1\in BP_{s_i}B$, which forces $s_i\in W_K$.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The induction is on $\ell(w)$, with base $\ell(w)=0$ giving $w=e$ and the step using $\ell(w')=\ell(w)-1$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Taking $K=J$ in part (a) shows that every element normalising $P_J$ lies in $P_J$, hence $N_G(P_J)=P_J$.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The conjugates of $P_J$ correspond to cosets of its normaliser, so their number is $[G:N_G(P_J)]=[G:P_J]$.
+- atom: grp.linear.flag-action.proof-adapt-a-basis-to-the-flag
+  capability: apply
+  reason: The final count identifies the conjugates with chains of subspaces by adapting a basis to a chain, as in the adapted-basis argument for flags.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrices $E_{ac}(1)$ and $E_{i+1\,i}(1)$ used in the induction are the elementary transvections defined there.
 annotations:
   technique_note:
-  - '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time,
-    each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
-    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
-    of chains.'
+  - '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time, each time
+    showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]] for the
+    count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers of chains.'
   related_uses:
   - The same peeling step is the key lemma of [[grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections]];
-    the two classes of $S_4$ in $GL_3(\mathbb{F}_2)$ ([[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]) are
-    the case $n = 3$, $q = 2$; the general fact that a subgroup containing the normaliser of a Sylow subgroup
-    is its own normaliser is [[grp.sylow.normaliser-self-normalising]], which gives $N_G(P_J) = P_J$ over
-    $\mathbb{F}_q$ without (a), since $P_J$ contains $B = N_G(U)$; it does not give that different $P_J$
-    are not conjugate.
+    the two classes of $S_4$ in $GL_3(\mathbb{F}_2)$ ([[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]) are the case
+    $n = 3$, $q = 2$; the general fact that a subgroup containing the normaliser of a Sylow subgroup is its own
+    normaliser is [[grp.sylow.normaliser-self-normalising]], which gives $N_G(P_J) = P_J$ over $\mathbb{F}_q$ without
+    (a), since $P_J$ contains $B = N_G(U)$; it does not give that different $P_J$ are not conjugate.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B17.lean
+  declaration: Arche.Lessons.Sol.L4.B17.parabolics_not_conjugate
+  scope: 'Over every field and size: conjugacy of P_J onto P_K forces J = K and g in P_J, each P_J is self-normalising,
+    and the number of its conjugates and the number of chains of subspaces of the dimensions indexed by the cuts
+    both equal the index of P_J. Over finite fields the GL_3 example: P_1 and P_2 have equal order and q^2+q+1 conjugates
+    each.'

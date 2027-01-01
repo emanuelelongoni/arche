@@ -213,7 +213,7 @@ theorem what_follows :
     ⟨fun n x _ => hasDerivWithinAt_const _ _ _, const _⟩
   have never : ¬ ∃ v : ℝ, Tendsto (fun n : ℕ => (n : ℝ)) atTop (𝓝 v) := fun ⟨v, hv⟩ =>
     not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop v hv
-  -- A function with a slope that is not continuous at `0`.
+  -- The function `x + 2x² sin(1/x)`, with the value `0` at `0`: its slope is not continuous at `0`.
   have jump : ∃ h h' : ℝ → ℝ, SlopesConverge (fun _ => h) (fun _ => h') h' ∧
       ¬ ContinuousOn h' (Icc 0 1) := by
     obtain ⟨diff, d0, dn, -⟩ := Arche.Lessons.Derivatives.Sign.ripples

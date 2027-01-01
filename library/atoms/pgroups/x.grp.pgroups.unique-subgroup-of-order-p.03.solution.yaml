@@ -7,7 +7,7 @@ body: |-
 
   (a) $Q_8$: its abelian subgroups are its five proper subgroups, all cyclic, and $Q_8$ is not abelian.
 
-  (b) The maximal subgroups of a $p$-group are its subgroups of index $p$ ([[grp.pgroups.maximal-subgroups]]), and a $p$-group with at most one maximal subgroup is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]).
+  (b) The maximal subgroups of a finite $p$-group are its subgroups of index $p$ ([[grp.pgroups.maximal-subgroups]]), and a finite $p$-group with at most one maximal subgroup is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]).
 
   (c) $D_4$: its centre $\lbrace e, r^2 \rbrace$ is cyclic and it has five involutions. Another witness is $M_{16}$, with cyclic centre $\langle x^2 \rangle$ of order $4$ and three involutions.
 
@@ -33,6 +33,43 @@ references:
 - grp.pgroups.maximal-subgroups
 - grp.pgroups.minimal-normal-order-p
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The list of six subgroups of $Q_8$ shows that its five proper subgroups are cyclic.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The conjugacy classes and centre of $Q_8$ show that $Q_8$ is not abelian and give $Q_8/\{\pm 1\} \cong V_4$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: For a finite $p$-group this identifies the maximal subgroups with the subgroups of index $p$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: A finite $p$-group with at most one maximal subgroup is cyclic, which proves part (b).
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the centre has order $2$ and there are five involutions, giving the counterexample to part (c).
+- atom: grp.pgroups.every-abelian-subgroup-cyclic
+  capability: apply
+  reason: This theorem makes the centre of a $p$-group with one subgroup of order $p$ cyclic, as used at the start of part (d).
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It shows that the centre in part (d) is not trivial and therefore contains the unique subgroup of order $p$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A nontrivial subgroup of order a power of $p$ contains an element of order $p$, applied to the centre in part (d).
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $p$ generates a subgroup of order $p$, which in part (d) must be the unique subgroup $P$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: A nontrivial cyclic $p$-group has exactly $p-1$ elements of order $p$, which gives the count in the converse of part (d).
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: Each subgroup of order $p$ accounts for $p-1$ elements of order $p$, turning the count $p-1$ into $(p-1)/(p-1)=1$ subgroup.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It states that $V_4$ has exactly three subgroups of order $2$, which the quotient $Q_8/\{\pm 1\}\cong V_4$ therefore has.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are

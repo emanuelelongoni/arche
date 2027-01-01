@@ -18,3 +18,25 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PGL_2(\mathbb{F}_4)$ in the statement is defined there.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Step 1 uses the action of $PGL_2(\mathbb{F}_4)$ on the five points of $P^1(\mathbb{F}_4)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Step 2 speaks of $S_5$ and of $K$ as a group of permutations of five points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Step 4 compares $K$ with $A_5$, whose order is $60$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Step 4 speaks of every $3$-cycle and of a subgroup containing them.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 2 says that $K$ has index $2$ in $S_5$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: Step 4 uses the quoted fact that the $3$-cycles generate $A_5$.

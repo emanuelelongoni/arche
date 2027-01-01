@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The clubs become vectors in $\mathbb F_2^n$, and $v\cdot w=\sum_kv_kw_k$ is computed modulo $2$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: If $\sum_ic_iv_i=0$ implies every $c_j=0$, the vectors $v_1,\ldots,v_m$ are linearly independent.
+- atom: lin.coords.basis
+  capability: read
+  reason: The standard coordinates show that $\mathbb F_2^n$ has a basis of $n$ vectors and hence dimension $n$.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: An independent list in a space spanned by $n$ vectors has at most $n$ members, giving $m\le n$.
 proves: comb.algebraic.oddtown
 parts:
 - id: idea

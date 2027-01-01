@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses say that $a$ has order $4$ and that $b^2=a^k$, so the order of an element and its powers are used.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The notation $\langle a\rangle$ and the condition $b\notin\langle a\rangle$ require the generated subgroup.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $G$ is non-abelian and the assertion in step 1 that $b$ commutes with $b^2$ use the notions of an abelian group and of commuting elements.

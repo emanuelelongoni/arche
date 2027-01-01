@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The first game
+  ask: Why does the order matter in the game in which $aba$ may be struck out?
+  say: In $ababa$ the block stands twice, and the two blocks share the letter in the middle. Whoever strikes out one destroys the other. One player ends with $ba$, the other with $ab$, and neither can go on.
+- part: A town without round trips
+  ask: Why does each word in $a$, $b$ and their partners have only one reduced form?
+  say: Read the word as a walk in the tree of reduced words. A letter beside its partner is a step out and straight back, so striking it out does not move the end of the walk. The walk of a reduced word ends at this word itself. So every way of finishing leads to the end of the one walk. And each game does finish, since a move takes away two letters.
+- part: Can one calculate with words?
+  ask: Why is the product of reduced words associative, and why is it not enough to look at the two places where the words meet?
+  say: $(u \ast v) \ast w$ and $u \ast (v \ast w)$ are both the reduced form of the one word $uvw$, and there is only one. The two places need not stay apart. If $v$ vanishes while letters of $u$ and of $w$ are left, these meet, as for $u = ab$, $v = b^{-1}$, $w = a^{-1}$.
+- part: How often does everything vanish?
+  ask: Choose each letter of a long word independently, one of $a$, $b$ and their partners with probability $\frac14$ each. Why is it rare that the word can be struck out completely?
+  say: Such a word is a walk in the tree that returns to its beginning. At each crossing except the first, three roads lead further away and one leads back. Weigh each walk with $3^{-d/2}$, where $d$ is the distance of its end. One more step multiplies the total weight by at most $2\sqrt3$, and there are four times as many walks. So the probability of being back after $n$ steps is at most $\bigl(\frac{\sqrt3}2\bigr)^n$.

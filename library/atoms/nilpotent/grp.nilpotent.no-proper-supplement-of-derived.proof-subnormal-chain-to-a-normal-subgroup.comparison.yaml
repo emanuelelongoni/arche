@@ -18,3 +18,16 @@ source_proof_group:
 - grp.nilpotent.no-proper-supplement-of-derived.proof-lower-series-inside-h-gamma
 - grp.nilpotent.no-proper-supplement-of-derived.proof-subnormal-chain-to-a-normal-subgroup
 references: []
+requires:
+- atom: grp.nilpotent.no-proper-supplement-of-derived.proof-lower-series-inside-h-gamma
+  capability: reconstruct
+  reason: This is the direct lower-series computation carried out modulo $\gamma_{i+1}$.
+- atom: grp.nilpotent.no-proper-supplement-of-derived.proof-subnormal-chain-to-a-normal-subgroup
+  capability: reconstruct
+  reason: This is the proof through subnormality and the quotient $G/M$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The sharper statement in the comparison refers to $G = H \gamma_i$ and to the later terms $\gamma_j$ of the lower central series.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The normal-subgroup proof and the generalisation stated in the comparison both use subnormal subgroups.

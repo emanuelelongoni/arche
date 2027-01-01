@@ -14,3 +14,10 @@ source:
   last: 128
 references:
 - grp.series.schreier-refinement
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: It defines the series that are refined and compared.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Equivalent series have isomorphic factors.

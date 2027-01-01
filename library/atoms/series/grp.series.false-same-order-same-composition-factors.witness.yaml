@@ -18,3 +18,10 @@ references:
 - grp.series.order-from-factors
 - grp.sylow.no-simple-below-60
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The witness exhibits different lists of composition factors, so the meaning of composition factors and their multiplicities is needed to see the disagreement.
+- atom: grp.series.eg-c60-and-a5
+  capability: read
+  reason: This example supplies the order $60$ and the stated factors $C_2,C_2,C_3,C_5$ for $C_{60}$ and the single factor $A_5$ for $A_5$.

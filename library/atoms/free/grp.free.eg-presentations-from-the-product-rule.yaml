@@ -27,3 +27,19 @@ references:
 - grp.free.product-presentations
 - grp.products.eg-a4
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.free.product-presentations
+  capability: apply
+  reason: The rule builds the displayed presentation from the presentations of the two factors and supplies the normal forms $\bar u \bar v$ counted in every line.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: read
+  reason: It supplies the cyclic presentations $\langle a \mid a^2 \rangle$ and $\langle b \mid b^4 \rangle$ used as starting factors, as well as the product presentation noted in item 1.
+- atom: grp.free.dihedral-presentation
+  capability: read
+  reason: It gives the presentation $\langle r, s \mid r^3, s^2, srsr \rangle$ of $D_3 \cong S_3$ and the two-involution presentation of $V_4$ used as inputs to the product rule.
+- atom: grp.products.eg-a4
+  capability: read
+  reason: It supplies $A_4 = V_4 \rtimes C_3$, the elements $u, v$ of $V_4$ and the conjugation values $c u c^{-1} = uv$, $c v c^{-1} = u$ used in item 5.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: It justifies replacing the internal semidirect product $V_4 \rtimes C_3$ by the external one via $(n, h) \mapsto nh$ before the rule is applied.

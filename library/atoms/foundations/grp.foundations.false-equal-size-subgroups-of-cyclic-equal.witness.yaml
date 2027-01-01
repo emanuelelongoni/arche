@@ -12,3 +12,19 @@ source:
   last: 471
 refutes: grp.foundations.false-equal-size-subgroups-of-cyclic-equal
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness takes $\mathbb{Z}$ as the cyclic group in which the two subgroups live.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The sets $2\mathbb{Z}$ and $3\mathbb{Z}$ are subgroups of $\mathbb{Z}$ by the description of the subgroups of the integers.
+- atom: set.size.same-size
+  capability: read
+  reason: The maps $k \mapsto 2k$ and $k \mapsto 3k$ are used to show that the two subgroups have the same size in the sense of cardinals.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B03.lean
+  declaration: Arche.Lessons.Sol.L1.B03.equal_size_subgroups_witness
+  scope: 2Z and 3Z are different subgroups of Z, both in bijection with Z by k to 2k and 3k; every non-trivial subgroup
+    of Z is in bijection with Z; the claim is false. The discussion of why the finite proofs break down is left
+    out.

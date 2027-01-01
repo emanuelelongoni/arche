@@ -18,3 +18,10 @@ source_proof_group:
 - grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre
 - grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
 references: []
+requires:
+- atom: grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre
+  capability: read
+  reason: The comparison describes the cyclic-quotient proof as working in $G/Z(G)$ and using the lemma that a cyclic central quotient forces commutativity.
+- atom: grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
+  capability: read
+  reason: The comparison describes the centraliser proof as staying inside $G$ and finding a centraliser strictly between the centre and the group.

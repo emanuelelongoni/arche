@@ -13,6 +13,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: The curves $S$ and $D$ are ellipses, whose definition is needed to understand the claim.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The hypothesis that $D$ lies in the interior of $S$ uses the notion of interior of a set.
 relations:
 - relation: specialises
   target: geo.conics.poncelet

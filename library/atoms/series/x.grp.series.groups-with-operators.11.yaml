@@ -17,3 +17,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The claim and argument concern $W$-subgroups, a $W$-group and a $W$-isomorphism.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The hypothesis says that every element of $A$ normalising $B$ is needed before the second isomorphism theorem can be applied.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: 'The map $\varphi : A/(A \cap B) \to AB/B$ and its bijectivity are given by the second isomorphism theorem.'
+- atom: grp.series.operator-isomorphism-theorems
+  capability: read
+  reason: The quotient structures and the statement that the isomorphism can be checked on operators use the operator version of the theorem.

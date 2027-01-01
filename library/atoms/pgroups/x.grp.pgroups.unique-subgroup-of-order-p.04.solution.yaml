@@ -16,6 +16,19 @@ references:
 - grp.actions.cauchy
 - grp.foundations.unique-involution-central
 - grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Because $S$ is a nontrivial $2$-group, Cauchy's theorem gives an element of order $2$ in $S$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The missing step identifies an element of order $2$ as the only involution of $G$ lying in $S$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $2$ generates a subgroup with exactly $2$ elements, so one involution gives one subgroup of order $2$.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: Once $S$ has exactly one subgroup of order $2$, this theorem yields that $S$ is cyclic or generalised quaternion.
 annotations:
   technique_note:
   - None from the registry. The step restricts the hypothesis from $G$ to a subgroup, as Step 1 of the maximal-abelian-subgroup proof does.

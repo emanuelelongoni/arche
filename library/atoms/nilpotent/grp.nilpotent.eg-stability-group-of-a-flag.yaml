@@ -22,3 +22,16 @@ references:
 - grp.nilpotent.stability-group-nilpotent
 - grp.nilpotent.unitriangular-nilpotent
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The text identifies the automorphisms of the additive group $V=\mathbb{F}_p^n$ with invertible matrices through the vector-space description of an elementary abelian group.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The subgroup stabilising $V=W_0>W_1>\dots>W_n=0$ is the stability group of the chain whose definition is used here.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: The assertion that $U_n(\mathbb{F}_p)$ has class exactly $n-1$ cites the theorem on upper unitriangular matrices.
+- atom: grp.nilpotent.stability-group-nilpotent
+  capability: recognise
+  reason: The statement that the bound is attained for every $n\ge1$ compares $U_n(\mathbb{F}_p)$ with the nilpotence bound for stability groups.

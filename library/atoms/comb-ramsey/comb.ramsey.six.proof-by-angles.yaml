@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: There are $\binom63=20$ triangles and $\binom53=10$ triangles, as counted by binomial coefficients.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The mixed angles are counted at the points and again through the triangles that contain them.
 proves: comb.ramsey.six
 parts:
 - id: idea

@@ -20,6 +20,13 @@ references:
 - grp.series.jordan-holder
 - grp.series.refine-to-composition-series
 - grp.series.schreier-refinement
+requires:
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The theorem compares $W$-series and $W$-composition series up to $W$-equivalence.
+- atom: grp.series.refinement
+  capability: read
+  reason: Parts 1 and 2 speak of proper refinements and of refinements of two given series.
 relations:
 - relation: generalises
   target: grp.series.jordan-holder

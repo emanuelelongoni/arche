@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis $G'=G$ and the codomain $H/H'$ both use the derived subgroup.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question concerns the transfer $G\to H/H'$ for every subgroup $H$ of finite index.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase finite index of $H$ requires the index of a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The target $H/H'$ is a quotient of $H$ by its derived subgroup.

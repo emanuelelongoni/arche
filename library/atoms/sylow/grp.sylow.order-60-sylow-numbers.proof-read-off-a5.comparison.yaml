@@ -16,3 +16,22 @@ source_proof_group:
 - grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise
 - grp.sylow.order-60-sylow-numbers.proof-read-off-a5
 references: []
+requires:
+- atom: grp.sylow.order-60-sylow-numbers.proof-read-off-a5
+  capability: read
+  reason: It is the direct-reading proof whose shorter length and dependence on earlier identifications the comparison discusses.
+- atom: grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise
+  capability: read
+  reason: It is the intersection proof whose handling of $n_2 = 15$ and normalisers is compared.
+- atom: grp.sylow.simple-of-order-60
+  capability: read
+  reason: The direct-reading proof is shorter because it uses the prior identification of $G$ with $A_5$.
+- atom: grp.sylow.eg-a5
+  capability: read
+  reason: The comparison refers to the earlier computation of the Sylow subgroups of $A_5$ from its cycle types.
+- atom: grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+  capability: read
+  reason: The direct-reading proof never has to rule out $n_2 = 15$ directly because the six-subgroups proof is already behind it.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: The intersection proof uses that a subgroup of order $12$ with two Sylow $2$-subgroups has a normal subgroup of order $3$.

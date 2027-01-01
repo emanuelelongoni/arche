@@ -44,6 +44,31 @@ references:
 - tech.pass-to-the-character-group
 - x.grp.abelian.finite-structure.05
 - x.grp.abelian.primary-decomposition.12
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: It gives $G = G_2 \times G_3$ with $|G_2| = 16$ and $|G_3| = 9$.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Part 2 gives the number of cyclic factors from $\log_2 |G[2]| = 2$ and $\log_2 (|G[4]| / |G[2]|) = 2$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $G[2]$, $G[4]$ and $G[3]$ for the killed subgroups is used throughout.
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives $C_4 \times C_3 \cong C_{12}$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: For a subgroup $H \le G$, the proof uses that $H$ is the internal direct product of $H \cap G_2$ and $H \cap G_3$.
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: apply
+  reason: Part 3 is used to count the subgroups of order $8$ of $G_2$ as the three of order $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: A subgroup of order $8$ in $|G_2| = 16$ has index $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counts use which nonidentity elements have order $2$ or $4$, and $1 + 3 = 4$, $1 + 3 + 12 = 16$, $1 + 8 = 9$ count the killed subgroups.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] in (a) and for the cyclic subgroups; [[tech.argue-one-prime-at-a-time]]

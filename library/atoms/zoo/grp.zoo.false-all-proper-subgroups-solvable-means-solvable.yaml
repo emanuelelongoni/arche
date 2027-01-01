@@ -11,3 +11,16 @@ source:
   first: 563
   last: 571
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim restricts to a finite group, so the definition of finiteness and order is used.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim infers that a finite group is solvable from the solvability of the smaller groups inside it, and these are its subgroups.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Only the proper subgroups are assumed solvable; proper leaves out the finite group itself, whose solvability is what the claim concludes.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis and conclusion both use solvable, so the existence of a subnormal series with abelian factors is the property being tested.

@@ -13,3 +13,7 @@ source:
 refutes: grp.permutations.false-conjugator-is-unique
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness takes $\tau = \rho = (1 2 3)$ and checks powers such as $(1 3 2)$, so cycle notation is needed.

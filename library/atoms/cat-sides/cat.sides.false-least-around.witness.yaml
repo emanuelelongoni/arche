@@ -16,6 +16,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Open sets and their closure under unions are the topological notions used to form the greatest open subset of every set.
+- atom: top.family.line
+  capability: apply
+  reason: On the ordinary real line an open $U$ containing $K$ has a point $t>1$, and the set $U\setminus\{t\}$ is again open and still contains $K$.
 refutes: cat.sides.false-least-around
 parts:
 - id: argument

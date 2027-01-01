@@ -26,6 +26,28 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.lift-from-a-quotient
 - tech.take-a-minimal-normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The chosen $M$ is a non-trivial normal subgroup of $G$ contained in $N$, and normality in the quotient is carried back.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The minimality of $M$ makes $M/1$ a chief factor of $G$.
+- atom: grp.nilpotent.chief-factors-central
+  capability: apply
+  reason: Because $G$ is a $p$-group, the cited theorem gives $\lvert M\rvert=p$ for the chief factor $M/1$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/M$ and the normal subgroup $N/M$ are formed to apply induction.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: The proof applies the induction hypothesis to the $p$-group $G/M$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem turns a normal subgroup of order $p^{j'}$ in $G/M$ into $L/M$ with $M\le L\le N$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders $p^{k-1}$ of $N/M$ and $p^{j'+1}$ of $L$ follow from quotient orders and $\lvert M\rvert=p$.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-normal-subgroup]]; [[tech.lift-from-a-quotient]].'

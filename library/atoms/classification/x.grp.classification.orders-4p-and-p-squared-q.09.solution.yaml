@@ -22,6 +22,25 @@ references:
 - grp.classification.false-order-20-element-of-order-10
 - grp.classification.twist-congruence
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: When $p<q$ are primes and $p$ divides $q-1$, a non-abelian group of order $pq$ exists; here $2$ divides $7-1$, so $H$ need not be cyclic.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The subgroup $\langle r^2,s\rangle$ of order $14$ has $s$ inverting $r^2$, so it is $D_7$ rather than cyclic.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The witness $G=D_{14}$ uses the element $r$ of order $14$, the reflection $s$, and the subgroup $\langle r^2,s\rangle$ described by the normal forms.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The images of $r$, $s$ and $rs$ and the quotient $G/P$ of order $4$ are read in the quotient group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The listed preimages $\langle r\rangle$, $\langle r^2,s\rangle$ and $\langle r^2,rs\rangle$ are the subgroups above $P$ corresponding to the three order-$2$ subgroups of $G/P$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The tested congruence only counts subgroups of order $7$ in $H$, whose number divides $2$ and is therefore $1$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the groups of order $28$; the flaw tests the condition

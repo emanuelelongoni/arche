@@ -19,6 +19,22 @@ source:
   first: 222
   last: 234
 references: []
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The theorem is about the group $SL_2(\mathbb{Z})$ and its elements $S$, $T$, $L$ and $U$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: '$PSL_2(\mathbb{Z})$ is the quotient of $SL_2(\mathbb{Z})$ by $\lbrace I, -I \rbrace$, in which $\overline{S}$ and $\overline{U}$ live.'
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first statement gives the orders of $S$, $U$ and their images.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The second statement says which pairs of matrices generate $SL_2(\mathbb{Z})$ and $PSL_2(\mathbb{Z})$.
+- atom: grp.free.free-product
+  capability: read
+  reason: The main claim is that $PSL_2(\mathbb{Z})$ is the free product $C_2 \ast C_3$.
 relations:
 - relation: uses
   target: grp.free.ping-pong-for-free-products

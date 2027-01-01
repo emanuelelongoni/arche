@@ -19,6 +19,28 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Step 1 chooses a nonzero subspace of least dimension mapped to itself by all operators in the family.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The proof works with the characteristic polynomial on invariant subspaces and quotients, so the definition of the characteristic polynomial is needed.
+- atom: lin.invariant.blocks
+  capability: apply
+  reason: The characteristic polynomial on an invariant subspace or quotient divides the original one, which supplies the root or factor needed at the restriction and quotient stages.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: A root in the field of the characteristic polynomial of the restriction gives a nonzero eigenvector.
+- atom: lin.invariant.flag
+  capability: apply
+  reason: The final induced triangular form on the quotient is lifted to the basis $v_1$, $v_2$ up to $v_n$, where upper triangularity is read from invariant initial spans.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Step 2 passes to the quotient by the span of $v_1$ and lets the commuting operators act there.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The induction needs the quotient by the span of $v_1$ to have dimension $n-1$.
 proves: lin.second.flag
 parts:
 - id: idea

@@ -33,6 +33,37 @@ references:
 - grp.series.chief-iff-minimal-normal-factors
 - tech.count-fixed-points-mod-p
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The subgroup $D=K(H\cap P)$ is a product of normal subgroups and $H\cap P$ is an intersection of normal subgroups, so both are normal in $G$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: Because $H/K$ is a chief factor, the normal subgroup $D$ with $K\le D\le H$ is either $K$ or $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $P$ and $H$ places $h x^{-1} h^{-1}$ in $P$ and $x h x^{-1}$ in $H$, and normality is used again for conjugation invariance when $Y$ is shown normal in $G/K$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: apply
+  reason: Showing that every $x\in P$ acts trivially on $H/K$ is the condition $x\in C_G(H/K)$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: In the case $D=H$, the second isomorphism theorem identifies $H/K$ with $(H\cap P)/(K\cap P)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that $|H/K|$ divides $|P|$, hence is a positive power of $p$ greater than $1$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof lets $P$ act on the finite set $H/K$ by conjugation.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed-point congruence gives $|Y|\equiv |H/K|\equiv 0\pmod p$ for the fixed-point set $Y$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The fixed-point set $Y$ is checked to be a subgroup of $H/K$ by noting that it contains the identity and is closed under products and inverses.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Since $Y$ is a non-trivial normal subgroup of $G/K$ contained in $H/K$, minimality of $H/K$ forces $Y=H/K$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]] in the second case; [[tech.trap-a-commutator-in-two-normal-subgroups]]

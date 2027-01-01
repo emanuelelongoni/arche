@@ -12,3 +12,13 @@ source:
   last: 345
 references:
 - grp.homs.preimage-of-subgroup
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f$ is a group homomorphism, so the claim concerns normality of its preimage and of a subgroup of $H$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The notation $f^{-1}(L)$ denotes the preimage of the subset $L$ under $f$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and conclusion are both assertions of normality, for $f^{-1}(L)$ in $G$ and for $L$ in $H$.

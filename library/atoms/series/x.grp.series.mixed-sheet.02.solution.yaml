@@ -50,6 +50,52 @@ references:
 - x.grp.series.chief-series.02
 - x.grp.series.composition-factors-in-practice.03
 - x.grp.series.krull-remak-schmidt.02
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The table and the calculations concern chief series, chief factors and the chief length of each group.
+- atom: grp.series.socle
+  capability: read
+  reason: The required order of the socle uses the socle of each group, for example $C_{12}$ has socle of order $6$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The column counting central chief factors uses the distinction between central and non-central chief factors.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The values $r=2$ for $C_{12}$, $r=1$ for $\mathrm{Dic}_3$ and the other values of $r(G)$ are read from the indecomposability of the groups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_{12}$ every subgroup is normal and there is one subgroup of each order dividing $12$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: The three chief series of $C_{12}$ correspond to the three possible orders of its factors of orders $2,2,3$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The decompositions $C_{12}\cong C_4\times C_3$ and $C_6\times C_2\cong C_2\times C_2\times C_3$ follow from the Chinese remainder theorem.
+- atom: grp.series.length-inequalities
+  capability: apply
+  reason: For $C_6\times C_2$ the equality $r=\operatorname{cl}=l=3$ is an instance of the length inequalities.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Part 3 gives $c(V_4\times C_3)=\binom31\cdot3\cdot1=9$ chief series for $C_6\times C_2$.
+- atom: grp.series.eg-reading-the-lattice-of-normal-subgroups
+  capability: apply
+  reason: For $D_6$ this example supplies chief length $3$, socle $\langle r\rangle$, $r(D_6)=2$ and four chief series.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In $D_6$ the element $srs^{-1}r^{-1}=r^{-2}$ is computed to show that the middle chief factor is not central.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A normal subgroup of $\mathrm{Dic}_3$ containing an element of order $4$ has order divisible by $4$, which limits the possible chief series.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: For $A_4$ the only normal subgroups are $1$, $V_4$ and $A_4$, giving one chief series of length $2$ and socle $V_4$.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: The number of central factors does not depend on the chosen chief series, so it may be computed from any one of them.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The data sheet gives the six elements $a^i b$ of order $4$ and the five normal subgroups $1$, $\langle a^3\rangle$, $\langle a^2\rangle$, $\langle a\rangle$ and $G$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]. [[tech.count-by-successive-choices]] for the chief series of

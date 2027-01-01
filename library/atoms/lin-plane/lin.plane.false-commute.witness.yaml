@@ -1,0 +1,21 @@
+id: lin.plane.false-commute.witness
+kind: witness
+cluster: lin-plane
+status: draft
+title: A turn and a mirror
+gist: A quarter turn and a mirror give two different mirrors, depending on what comes first.
+body: |-
+  Let $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ be the quarter turn to the left and $B=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ the mirror that exchanges left and right. Then
+  $$AB=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad BA=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+  Follow the arrow $(1,0)$. If the mirror comes first, it goes to $(-1,0)$ and then to $(0,-1)$. If the turn comes first, it goes to $(0,1)$ and stays there.
+
+  Both products are mirrors, in the two diagonals.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+refutes: lin.plane.false-commute
+requires:
+- atom: lin.plane.product
+  capability: apply
+  reason: Multiply two tables, reading from the right.

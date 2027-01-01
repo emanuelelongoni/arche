@@ -28,3 +28,22 @@ references:
 - grp.extensions.transfer-into-central-subgroup
 - grp.solvable.abelianisation-universal-property
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $H=Z(G)$ is abelian and has finite index $n$, so every $c_j$ it contains is central.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion concerns $x\in G'$, and $H/H'=H$ is used because $H=Z(G)$ is abelian.
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: It supplies the homomorphism $V\colon G\to H$ attached to the index-$n$ subgroup $H$.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: The formula $V(g)=c_1\cdots c_r$ from the cycle lengths $n_1,\dots,n_r$ identifies each factor with a power of $g$.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The law for combining powers gives $g^{n_1}g^{n_2}\cdots g^{n_r}=g^{n_1+\dots+n_r}=g^n$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Since $V$ has an abelian target, the universal property forces it to vanish on $G'$.

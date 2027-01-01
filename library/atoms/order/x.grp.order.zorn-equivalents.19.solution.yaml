@@ -18,6 +18,13 @@ references:
 - grp.order.bourbaki-witt
 - grp.order.zorn
 - grp.order.zorn.proof-transfinite-climb
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma gives a maximal element $m$ of $P$ from the hypothesis that every chain has an upper bound.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Maximality of $m$ is used to conclude $f(m) = m$ from $m \le f(m)$.
 annotations:
   technique_note:
   - None from the registry. The solution applies Zorn's lemma and reads off a fixed point from maximality;

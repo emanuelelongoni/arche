@@ -28,6 +28,10 @@ references:
 - grp.order.generated-from-below
 - grp.order.knaster-tarski.proof-iterate-from-the-bottom
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: The stages $A_n$, their stopping, and the final union being the closure are all read from the stage construction defined there.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds nothing;

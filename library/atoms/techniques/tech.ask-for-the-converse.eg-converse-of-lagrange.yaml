@@ -11,7 +11,7 @@ body: |-
 
   *Witness.* $A_4$, of order $12$, with $d = 6$. Suppose $H \le A_4$ has order $6$. It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ has order $2$; hence $g^2 \in H$ for every $g \in A_4$. Each $3$-cycle $x$ is a square, $x = x^4 = (x^2)^2$, so $H$ contains the eight $3$-cycles and $e$: nine elements, more than six. The subgroups of $A_4$ have orders $1, 2, 3, 4, 12$. By the search, $A_4$ is a smallest witness; among the $28$ groups of order at most $15$ it is the only one.
 
-  *Extra hypotheses.* The converse holds for finite abelian groups ([[grp.abelian.converse-of-lagrange]]) and for groups of prime power order ([[grp.pgroups.subgroups-of-every-order]]). It is not inherited by subgroups: $S_4$ satisfies it (subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$; see [[grp.abelian.eg-s4-is-clt]]) while its subgroup $A_4$ does not. Guessing the extra hypothesis too generously is the third false statement below.
+  *Extra hypotheses.* The converse holds for finite abelian groups ([[grp.abelian.converse-of-lagrange]]) and for groups of prime power order ([[grp.pgroups.subgroups-of-every-order]]). It is not inherited by subgroups: $S_4$ satisfies it (subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$; see [[grp.abelian.eg-s4-is-clt]]) while its subgroup $A_4$ does not. Guessing the extra hypothesis too generously is the mistake in [[tech.ask-for-the-converse.false-solvable-groups-are-clt]].
 source:
   path: lessons/techniques/ask-for-the-converse.md
   first: 131
@@ -24,3 +24,26 @@ references:
 - grp.cosets.lagrange
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.pgroups.subgroups-of-every-order
+- tech.ask-for-the-converse.false-solvable-groups-are-clt
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the divisor relation behind the converse and the count of cosets for a subgroup of order $6$ in $A_4$.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: During the search, a group of prime-power order is said to have a subgroup of every order dividing its order, and this theorem supplies those subgroups.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Groups of order twice an odd prime get subgroups of order $2$ and $p$ from elements of those orders, which Cauchy's theorem supplies.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In the witness for $A_4$, a subgroup of order $6$ has index $2$, and this theorem makes it normal so that the quotient exists.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The witness forms the quotient by the subgroup of order $6$, and the quotient-group entry supplies that group and its order.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: The quotient in the witness has order $2$, and the forced table of a two-element group gives that every element squares to the identity.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The witness counts the eight three-cycles together with $e$ in $A_4$, so the theorem listing the elements of $A_4$ supplies that count.

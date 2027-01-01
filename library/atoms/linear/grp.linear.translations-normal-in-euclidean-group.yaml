@@ -16,6 +16,25 @@ source:
   first: 158
   last: 167
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines the sets $E_2$, $O_2$ and $\mathrm{Trans}_2$ and the translations $t_a$ that the theorem relates.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: state
+  reason: It shows that $E_2$ is a group and writes each isometry as $t_a s$, which the map $L$ uses.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 2 says that the translations form a normal subgroup of $E_2$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part 3 says that $E_2$ is the internal semidirect product of $\mathrm{Trans}_2$ by $O_2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 4 says that $L$ is a surjective homomorphism with kernel $\mathrm{Trans}_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 4 identifies the quotient $E_2/\mathrm{Trans}_2$ with $O_2$.
 relations:
 - relation: uses
   target: grp.products.internal-semidirect-product

@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 2 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 3 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -61,7 +61,7 @@ One session leads, and gives each pass to a fresh subagent. It hands over the br
 3. Spark. Commit.
 4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree. What comes in has to earn its place, and what it makes needless goes. Changes of this kind belong to the lift and the spark, so they come before the check. If one of them changes the argument, the opening or the end, compare again. Then `note … compare --won new --sure 84`.
 5. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
-6. Note what other texts can learn from this one, as the next section but one says. Commit.
+6. Note what other texts can learn from this one, as the next section but one says. In a test, note candidates for hard problems too ([questions.md](questions.md), section 3). Commit.
 7. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
 Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
@@ -129,6 +129,8 @@ Every text moves something along a line from the particular to the universal:
 A change of meaning raises `version` by one, and the item gets this number as its `since`. Its `id` stays. A text that was checked with an older version needs only the items that are newer, and `status` names them. Better wording alone raises nothing. Each version gets an entry below, with the evidence for it.
 
 ## Versions
+
+**3, 1 January 2027.** The floor is unchanged. The owner had asked what each kind of question is for, and had said that nothing can replace hard problems. [questions.md](questions.md), designed by another session, answers the first. `why` now says how to look: with all folds closed. The page on the sums of two squares had passed its check although the proof of one theorem and the bound of the last column stood only in folds. `ladder`, exercises with less and less help, is **on trial**: it holds for the texts of the three tests only, and the owner judges it there. New are also the two loops ([loops.md](loops.md)) and the recorded comparison.
 
 **2, 1 January 2027.** The floor is unchanged, so nothing that was checked with version 1 has to be checked again. New are the design, the comparison with the best that exists elsewhere, the severe question at its end, and five ideas in the palette. It comes from a second round on `dev.nt.squares.next.fifteen-steps`, after the owner had called its first lift superior but not ne plus ultra.
 

@@ -130,7 +130,7 @@ def situation(record, now, items):
 
 def subjects(items, root=ROOT):
     """What a note can be about."""
-    return {i["id"] for part in ("floor", "palette") for i in items[part]} | {
+    return {i["id"] for part in ("floor", "trial", "palette") for i in items.get(part, [])} | {
         p.stem for p in (root / "docs/quality/briefs").glob("*.md")} | {"new"}
 
 
@@ -170,10 +170,10 @@ def undecided(records, decided):
 
 def problems(root=ROOT):
     bad, items = [], checklist(root)
-    ids = [i["id"] for part in ("floor", "palette") for i in items[part]]
+    ids = [i["id"] for part in ("floor", "trial", "palette") for i in items.get(part, [])]
     bad += [f"checklist: {i} stands twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    for part, keys in (("floor", ("asks", "see", "seen")), ("palette", ("idea", "seen"))):
-        for item in items[part]:
+    for part, keys in (("floor", ("asks", "see", "seen")), ("trial", ("asks", "see", "seen")), ("palette", ("idea", "seen"))):
+        for item in items.get(part, []):
             bad += [f"checklist: {item['id']} has no `{k}`" for k in (*keys, "since") if not item.get(k)]
             if item.get("since", 0) > items["version"]:
                 bad.append(f"checklist: {item['id']} is newer than the checklist")

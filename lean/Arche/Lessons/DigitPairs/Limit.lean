@@ -394,9 +394,9 @@ theorem share_eq {b : ℕ} {X : Set (ℤ × ℤ)} (hX : IsHexagonal b X) :
   push_cast
   ring
 
-/-- **The limit.** If `S b` contains from each class modulo `b` an element for which
-`x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the pairs without
-a carry tend to the volume of `Pairs`. -/
+/-- **The limit.** If `S b` consists of exactly one element of each class modulo `b`,
+one for which `x² + xy + y²` is smallest, whichever is taken if there are several, the shares of the
+pairs without a carry tend to the volume of `Pairs`. -/
 theorem share_tendsto (S : ℕ → Set (ℤ × ℤ)) (hS : ∀ b, 1 ≤ b → IsHexagonal b (S b)) :
     Tendsto (fun b => share (S b)) atTop (𝓝 (volume.real Pairs)) := by
   have hO := count_tendsto (isBounded_pairs.subset pairsO_subset) isOpen_pairsO.measurableSet

@@ -589,7 +589,7 @@ So for the gifts $1, 0, 1, 0, \dots$ there is no choice without a carry. If one 
 There is an abelian group with the whole numbers as steps in which a choice without any carry exists over the multiples of each single place, but not over all places.
 :::
 
-And this shows how special the theorem with the two ninths is. It needs a vote in which each place has the same weight, and all weights together are $1$. With infinitely many places this is not possible: equal weights would add up to $0$ or grow beyond every number. Of infinitely many pairs we have not even said what a share should be.
+And this shows that the theorem with the two ninths cannot simply be carried over. Our proof uses a vote in which each place has the same weight, and all weights together are $1$. With infinitely many places there are no such weights: equal weights would add up to $0$ or grow beyond every number. Of infinitely many pairs we have not even said what a share should be.
 
 # What stays
 @ Where does one meet a remainder of all choices?
@@ -662,7 +662,7 @@ Let all points be divided by $b$. Then no chosen point lies outside the hexagon,
 
 As $H$ is symmetric about $0$, this is the area of the common part of $H$ and $H$ shifted by $(u, v)$, added up over all $(u, v)$ in $H$ and divided by $3 \cdot 3 = 9$. The map $(u, v) \mapsto (u - v, u)$ sends $H$ to itself. If one applies it again and again, it leads through six equal parts of $H$, and one of them is $0 \le v \le u \le 1$. There the two squares have a rectangle with the sides $2 - u$ and $2 - v$ in common, and two triangles with legs $1 - v$ are cut off from it. This gives the integral. The inner one is $3u - 2u^2 + \frac{u^3}6$, the outer one $\frac78$, and $\frac69 \cdot \frac78 = \frac7{12}$.
 
-Because this contradicts a conjecture in print, we had a computer check a proof of the share $\frac7{12}$ step by step, with the definitions of that paper. It differs from the proof here in two places: how one sees which points are chosen, and the order of integration. The number itself is older. In a paper of 2004 on pictures whose points lie in a hexagonal pattern [a table](https://bigwww.epfl.ch/publications/vandeville0402.pdf) contains $\frac{42}{72}$. This is the share of the pairs of points of a regular hexagon whose sum lies in the hexagon, and a change of coordinates makes ours regular without changing the share. We have found nobody who used it for digits before, in searches up to January 2027.
+Because this contradicts a conjecture in print, we had a computer check a proof of the share $\frac7{12}$ step by step, with the definitions of that paper. It differs from the proof here in two places: how one sees which points are chosen, and the order of integration. The number itself is older. In a paper of 2004 on pictures whose points lie in a hexagonal pattern [a table](https://bigwww.epfl.ch/publications/vandeville0402.pdf) contains $\frac{42}{72}$. This is the share of the pairs of points of a regular hexagon with its centre at $0$ whose sum lies in the hexagon, and a change of coordinates makes ours regular without changing the share. We have found nobody who used it for digits before, in searches up to January 2027.
 
 Does the best share tend to $\frac7{12}$ for large $b$, or are there again and again bases with a clearly larger one? There is not much room. Shao has shown that for large $b$ the share cannot be larger than $1 - \frac{3\sqrt3}{4\pi}$, about $0.587$, by more than a given small amount, and $\frac7{12}$ is about $0.583$.
 

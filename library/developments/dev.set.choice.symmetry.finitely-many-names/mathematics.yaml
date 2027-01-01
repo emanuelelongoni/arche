@@ -49,9 +49,10 @@
   claim: >-
     Let $u$ be a sequence that is generic over a countable transitive model for the finite functions from $\mathbb N\times\mathbb N$ to $\{0,1\}$. For each finite function $s$ from a part of $\mathbb N$ to $\{0,1\}$ infinitely many of its rows extend $s$. So if the rows are shared out among two bags, and for each bag some infinite set of row numbers that belongs to the model lies in it, both bags contain infinitely many different rows that extend $s$.
   lean:
-    scope: To be written.
-    status: open
-
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevSetChoiceSymmetryFinitelyManyNames1/Rows.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Rows.generic_rows
+    scope: "Every finite partial bit pattern occurs at infinitely many indices and on infinitely many distinct rows in a generic matrix over a countable transitive ZF model (TauCeti’s first-order ZF and inherited membership on ZFSet), both overall and in each bag containing an infinite ground-model set of indices. Separation constructs the dense tests in the model. Rows.pointwise_split disproves the reading that only individual indices must belong to the model."
 - id: m7
   place: A lamp that notices every switch, the margin note on the lamp
   claim: >-
@@ -75,5 +76,7 @@
   claim: >-
     In the world of [[logic.symmetric.things]] with $r=3$ every set of sets with four elements has a choice function, and the sequence of the sets $T_n\times\{0,1\}$, which have six elements, has none.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevSetChoiceSymmetryFinitelyManyNames1/Triples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Triples.four_and_six
+    scope: "In the extensional hierarchy over triples of atoms with all simultaneous turns, every hereditarily symmetric family of four-element sets admits a hereditarily symmetric choice graph. Each product T_n × {0,1} has exactly six elements, its sequence is hereditarily symmetric, and a choice graph there would project to a forbidden choice of triple atoms."

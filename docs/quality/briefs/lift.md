@@ -13,7 +13,7 @@ Read first: the text as a reader does, from the first line to the last, on the b
 1. The opening, and the one idea. If a better question leads to the same theorem, change the opening. If a better example carries the thought, change the example, and make a drill of the old one if it still teaches something.
 2. The turning points. Turn what is told into something that the reader finds. Make the reason visible. Look for a shorter or more transparent proof.
 3. What the text stops short of: the edge, the next surprise, the question that it raises and leaves.
-4. Tools and pictures. Use them as a stranger.
+4. Questions, tools and pictures. Use them as a stranger. Each kind of question has one job ([questions.md](../questions.md), section 1). Then read the page with all folds closed: the theorems and their reasons must still stand there.
 5. Cut. Go through the text once only to take out. There is no limit on length, and no credit for it: a text may grow if every new part earns its place, and padding goes, old or new. Say in the report how much the text grew and what the reader gets for it.
 6. Every sentence once more, aloud.
 

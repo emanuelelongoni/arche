@@ -35,7 +35,7 @@ Everything. Any two of the three even determine the third one. If the lamp is li
 
 So we need a stronger word.
 
-*Random variables $X_1, \dots, X_n$ are independent if $P(X_1 = x_1, \dots, X_n = x_n) = P(X_1 = x_1) \cdots P(X_n = x_n)$ for all values $x_1, \dots, x_n$.* If this is known only for any two of them, we say that they are *independent in pairs*.
+*On a countable probability space random variables $X_1, \dots, X_n$ are independent if $P(X_1 = x_1, \dots, X_n = x_n) = P(X_1 = x_1) \cdots P(X_n = x_n)$ for all values $x_1, \dots, x_n$.* If this is known only for any two of them, we say that they are *independent in pairs*.
 
 For the lamp, "heads, heads, dark" has the chance $0$, and not $\frac18$. In the [cube of all eight combinations][^cube] the four that can happen are corners of which no two are joined by an edge.
 
@@ -46,11 +46,11 @@ For the lamp, "heads, heads, dark" has the chance $0$, and not $\frac18$. In the
 *It is false* that three random variables are independent if any two of them are.
 :::
 
-Now the two sheets are easy to make. The first friend tosses a coin for each square. The second sheet copies the first one where the picture is to be light, and shows the opposite where it is to be dark. Draw something, and watch the second sheet.
+Now the two sheets are easy to make. The first friend tosses a fair coin for each square, all independent of each other and of the picture. The second sheet copies the first one where the picture is to be light, and shows the opposite where it is to be dark. Draw something, and watch the second sheet.
 
 ::live prob-independence/own-sheets
 
-A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw, as long as you do not look at either sheet to decide what to draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
+Fix a picture. All first sheets are equally likely, and to turn over the coins at the dark squares only exchanges these sheets among themselves. So all second sheets are equally likely, too, whatever the picture is. The second sheet stays noise, as long as you do not look at either sheet to decide what to draw. (The sheets on this page are patterns that a fixed rule makes to look like tosses. They only illustrate this.) *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
 
 [^pad]: The first sheet is the key, and the second one is the message in cipher. No computer can read the cipher alone, since every picture gives this sheet with the same chance. But use the key only once! Two ciphers with the same key agree exactly where the two pictures agree.
 
@@ -100,7 +100,7 @@ The full independence of $1023$ such questions would need $2^{1023}$ outcomes, a
 
 Why does (b) hold? *Independence in pairs becomes a right angle.*
 
-Regard each variable as a list of numbers, one for each of the $m$ outcomes. For two such lists $Z$ and $Z'$ we use the average of the product, $E(ZZ')$, as a product of vectors. If it is $0$, the lists are at right angles. Here are the four lists for two coins, with $+1$ and $-1$ as answers.
+Take questions with the answers yes and no, and write numbers for the answers. Then each question is a list of numbers, one for each of the $m$ outcomes. For two such lists $Z$ and $Z'$ we use the average of the product, $E(ZZ')$, as a product of vectors. If it is $0$, the lists are at right angles. Here are the four lists for two coins, with $+1$ and $-1$ as answers.
 
 | | $HH$ | $HT$ | $TH$ | $TT$ |
 |---|---|---|---|---|
@@ -119,9 +119,11 @@ In general, for each $X_i$ choose a value that it takes with a chance $p_i$ stri
 
 [^right]: If $c_0Z_0 + c_1Z_1 + \dots + c_nZ_n = 0$, multiply by $Z_j$ and take the average. Only $c_jE(Z_j^2) = 0$ is left, so $c_j = 0$. This is the other meaning of *independent*: it speaks of sums of lists, and not of products of chances.
 
-Nothing in this speaks of coins. Draw one of twelve cards, all alike. Are there eleven questions with the chance $\frac12$, any two of them independent? [There are.][^twelve] With six cards there are not even two, for two such questions divide the cards into four equal parts. So let the number of cards be a multiple of four. Is there always a full list, with only one question less than there are cards? Its table of signs, together with the row "always one", is called a *Hadamard matrix*. *The question is old, and nobody knows the answer.*
+Nothing in this speaks of coins. Draw one of twelve cards, all alike. Are there eleven questions with the chance $\frac12$, any two of them independent? [There are.][^twelve] With six cards there are not even two, for two such questions divide the cards into four equal parts. So let the number of cards be a multiple of four. Is there always a full list, with only one question less than there are cards? Its table of signs, together with the row "always one", is called a *Hadamard matrix*, as does every square table of signs of which [any two rows are at right angles][^signs]. *The question is old, and nobody knows the answer.*
 
-[^twelve]: Number the cards $0, 1, \dots, 10$, and let the last one be a joker. Question $j$, for $j = 0, \dots, 10$: is the card the joker, or does its number plus $j$ have one of the remainders $1, 3, 4, 5, 9$ for division by $11$? These are the remainders of the squares of $1, 2, \dots, 10$. Each question gets yes from six cards, and any two of them get yes from three in common.
+[^signs]: From every such table one gets a full list of questions. Change all signs in each column that begins with a minus. This changes no product of two rows, and now the first row is "always one". Every other row is at right angles to it, so it has as many $+$ as $-$. And if two such rows are at right angles, they agree in half of the places. So each of the four pairs of signs comes equally often, and the two questions are independent.
+
+[^twelve]: Number the cards $0, 1, \dots, 10$, and let the last one be a joker. Question $j$, for $j = 0, \dots, 10$: is the card the joker, or does its number plus $j$ have one of the remainders $1, 3, 4, 5, 9$ for division by $11$? These are the remainders of the squares of $1, 2, \dots, 10$. Each question gets yes from six cards. And any two of them get yes from three in common: the joker and two numbers. To see this, count the members of $\{1, 3, 4, 5, 9\}$ that are still in this set after adding $1$, $2$, $3$, $4$ or $5$ modulo $11$. They go to $4, 5$, to $3, 5$, to $1, 4$, to $5, 9$ and to $3, 9$, always two. A larger shift is one of these backwards.
 
 ## The safe way
 
@@ -199,9 +201,9 @@ Ten coins have room for ten independent questions. [Is there a draw with room fo
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Two observations can each say nothing and say everything together. So variables can be independent in pairs, and still two of them may determine a third.
-- Independence of $n$ variables that are not constant needs at least $2^n$ outcomes. Independence in pairs needs at least $n + 1$, because it gives right angles.
+- Take $n$ variables, none of them constant with the chance $1$. Independence needs at least $2^n$ outcomes of positive chance. Independence in pairs needs at least $n + 1$, because it gives right angles.
 - To prove full independence, add the variables one by one. Each new one must say nothing about all earlier ones together.
-- Look first whether your argument uses only pairs. Averages of sums need no independence at all, and variances need the pairs.
+- Look first whether your argument uses only pairs. For finitely many variables with finite averages, the average of the sum needs no independence at all. For the variance of the sum, if the averages of the squares are finite, pairs are enough.
 :::
 
 ## Problems

@@ -103,7 +103,7 @@ export const pieces = {
       under.replaceChildren();
       const { P, Q, R } = at, u = X.middleLine(P, Q), v = X.middleLine(Q, R), O = X.crossing(u, v), apart = Math.min(X.far(P, Q), X.far(Q, R), X.far(P, R)) > 12;
       poly(under, [P, Q, R, P], "tri");
-      svg.setAttribute("aria-label", apart ? told : "The corners P, Q and R, without folds");
+      svg.setAttribute("aria-label", apart ? (third ? "A triangle with the folds u of P and Q, v of Q and R, and w of P and R" : told) : "The corners P, Q and R, without folds");
       const far = O && Math.hypot(O[0] - 360, O[1] - 220) > 6000, flat = !O || far;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
       if (apart && O && way && X.far(O, P) > 1) long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d");
